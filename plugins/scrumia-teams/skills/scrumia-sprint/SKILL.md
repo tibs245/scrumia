@@ -239,8 +239,11 @@ is rebased on the default branch, then all three levels run in full — every un
 every integration test, every automated journey, or the project's declared manual walk
 where end-to-end automation is deferred. It is a routine against side effects and should
 never fire; when it does, the red is fixed and the retrospective asks which row of the
-impact mapping missed it. A red end-to-end run blocks gate 3 on this PR. The trigger, the
-scope and the blocking are [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
+impact mapping missed it. A red end-to-end run blocks gate 3 on this PR. The full run and
+the non-deterministic or paid measurements start together on the rebased head, none
+waiting for another; a red's fix relaunches only what it touches; each
+check's start and end time goes in this PR's body. The trigger, the scope, the blocking
+and that parallel start are [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
 § *Which test level runs when*; this step performs them.
 
 The sprint's PR is the draft opened in Step 4a: the gather adds one `Closes #<n>` line per ticket to its body and marks it ready for review — never a second PR. Its body also carries the full run's coverage summary, per level and as a union — a map of what no level reaches, never a threshold: nothing here blocks on a coverage figure.

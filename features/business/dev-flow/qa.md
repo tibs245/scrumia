@@ -978,6 +978,21 @@ And a skill whose steps name a level cadence differing from this feature's table
   one that must change
 ```
 
+### AC-63 — The end-of-sprint checks start together on the final head; a red relaunches only what its fix touches
+
+```gherkin
+Given the sprint branch's final head, produced by the autosquash or the rebase
+And the end-of-sprint checks: the full run in CI, a non-deterministic or paid measurement,
+  the global review
+When the orchestrator starts them
+Then every check that reads no other's output starts on that head without waiting for
+  another to finish — a measurement started only once the CI run is green is the failure
+  case
+And a red's fix is a new head on which only the checks whose inputs it changes run again,
+  the others keeping their result with the head they ran on named beside it
+And the sprint PR's body carries each check's start and end time
+```
+
 ## Out of scope
 
 - Which model executes a ticket (`scope/*` × `risk/*` → `scrumia-pick-model`) — specified

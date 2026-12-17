@@ -200,7 +200,12 @@ performs, and the reason a green taken before the squash certifies nothing after
 ## Step 10 — Re-check on the post-squash state
 
 A green CI taken before the squash is not a certification of the state after
-it. Rebase `sprint/<slug>` on the default branch, then re-run:
+it. Rebase `sprint/<slug>` on the default branch, then start the checks below
+**together**, on the same head — none waits for another to finish, a red's fix
+relaunches only the checks it touches, and each check's start and end time goes in
+the sprint PR's body. That rule is stated once in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
+§ *Which test level runs when* — *The end-of-sprint checks start together*; this step
+performs it:
 
 1. **The end-of-sprint full run** on the post-squash, post-rebase
    `sprint/<slug>` — all three levels in full: every unit test, every
@@ -222,7 +227,8 @@ summary goes into the sprint PR's body at Step 11. It is a map of what no level
 reaches, not a threshold — nothing here blocks on the figure.
 
 The sprint PR opens only when this re-check is clean. A red CI or a new
-finding sends the sprint back to Step 8.
+finding sends the sprint back to Step 8; on the head that comes back, only the
+checks the fix touches run again.
 
 ## Step 11 — Mark the sprint PR ready
 

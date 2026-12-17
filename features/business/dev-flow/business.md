@@ -647,11 +647,24 @@ and is never discovered at this gate.
 and its union summary goes in the sprint PR's body. It is a map of what no level reaches,
 not a threshold: nothing in this feature blocks on a coverage number.
 
+**The end-of-sprint checks start together.** Once the autosquash — or the rebase — has
+produced the sprint branch's final head, every check that does not read another's output
+starts at once, on that head: the full run in CI, the non-deterministic or paid
+measurements, the global review, the declared manual walk. None waits for another to
+finish; a check that consumes another's output waits for that output and for nothing
+else. Run in series, the close costs the sum of the durations for a result that was
+available at the longest one. **A red relaunches only what its fix touches**: the fix is a
+new head, the checks whose inputs it changes run again on it, and a check whose inputs it
+leaves unchanged keeps its result, with the head it ran on named beside it. **The
+orchestrator records each check's start and end time in the sprint PR's body**, so the
+parallelism can be read there and a serialised close cannot pass for a parallel one.
+
 **This section is the one statement of the cadence.** `scrumia-github-project:scrumia-ticket`
 (gate 1 of a ticket), `scrumia-teams:scrumia-sprint` (its execution outline and its gather)
 and `scrumia-teams:scrumia-sprint-fast` (its per-ticket merge, its autosquash and its
-post-squash re-check) cite it and restate no moment beside the citation. A skill naming a
-level cadence that differs from this table is the one that must change.
+post-squash re-check) cite it and restate no moment beside the citation — nor the parallel start of the
+end-of-sprint checks. A skill naming a level cadence that differs from this table, or
+running those checks one after another, is the one that must change.
 
 ### Gate 2's verdict — recorded by the role, not asserted by the executor
 

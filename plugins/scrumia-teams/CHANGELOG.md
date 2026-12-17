@@ -4,6 +4,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-17
+### Changed
+- `scrumia-sprint-fast` Step 10 and `scrumia-sprint` Step 5 start the end-of-sprint
+  checks together on the post-squash head — the full run in CI, the non-deterministic or
+  paid measurements, the global review — instead of one after another; a red's fix
+  relaunches only the checks it touches, and the sprint PR's body records each check's
+  start and end time. Cited from `features/business/dev-flow/` § *Which test level runs
+  when*, never restated (#496).
+
 ## [0.6.1] - 2026-09-14
 ### Changed
 - `scrumia-sprint` — its execution outline names the level each step runs (the touched
