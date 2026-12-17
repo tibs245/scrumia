@@ -3,6 +3,14 @@
 Reverse-chronological. One entry per notable change, one category each.
 The reasoning is in the issues; earlier history is in git and the tracker.
 
+## 2026-12-17 — The end-of-sprint checks start together on the final head; a red relaunches only what its fix touches (AC-63)
+- Issue: #496
+- Category: Added
+- Breaking: no — a close that already ran its checks side by side satisfies the rule;
+  what changes is that a measurement or a review held back until CI turns green is now
+  the failure case, and the sprint PR's body carries each check's start and end time.
+  `scrumia-sprint-fast` Step 10 and `scrumia-sprint` Step 5 cite the rule.
+
 ## 2026-09-14 — Gate 1 is no longer one undifferentiated "tests": three moments, an impacted selection derived from the diff, a full run at the end of the sprint (AC-56 to AC-62)
 - Issue: #480
 - Category: Added

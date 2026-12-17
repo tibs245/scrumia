@@ -74,7 +74,7 @@
       "name": "scrumia-teams",
       "source": "./plugins/scrumia-teams",
       "description": "The team slot — standing roles and sprint execution as dynamic workflows. Configurable: roles, models, escalation thresholds.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "category": "workflow",
       "tags": [
         "scrumia",
