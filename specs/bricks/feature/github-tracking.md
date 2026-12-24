@@ -1,5 +1,6 @@
 # GitHub tracking
 
+- area: How work moves
 - uses: mechanism/github-ticket-lifecycle
 - uses: mechanism/read-the-github-board
 - uses: data/github-labels

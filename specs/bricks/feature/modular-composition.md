@@ -1,5 +1,6 @@
 # Modular composition
 
+- area: Modules
 - uses: data/module-declaration
 - uses: mechanism/module-resolution
 - uses: mechanism/settings-cascade

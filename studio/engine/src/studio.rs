@@ -1,6 +1,7 @@
 //! Everything the screens draw, computed once so the window and the exported page show
 //! exactly the same thing.
 
+use crate::area::Area;
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::legacy::Legacy;
@@ -17,6 +18,7 @@ pub struct Studio<'a> {
     pub bricks: Vec<BrickView<'a>>,
     /// Words of the middle feature, to say what "big" is here.
     pub middle: usize,
+    pub areas: &'a [Area],
     pub legacy: &'a [Legacy],
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
@@ -27,6 +29,7 @@ pub struct BrickView<'a> {
     pub id: &'a str,
     pub kind: &'a str,
     pub title: &'a str,
+    pub area: Option<&'a str>,
     pub params: &'a [String],
     pub uses: &'a [Use],
     pub facts: &'a [Fact],
@@ -57,6 +60,7 @@ pub fn view(p: &Project) -> Studio<'_> {
         kinds: KINDS,
         views: VIEWS,
         middle: weight::middle(p),
+        areas: &p.areas,
         legacy: &p.legacy,
         findings: check::all(p),
         bricks: p
@@ -66,6 +70,7 @@ pub fn view(p: &Project) -> Studio<'_> {
                 id: &b.id,
                 kind: b.kind(),
                 title: &b.title,
+                area: b.area.as_deref(),
                 params: &b.params,
                 uses: &b.uses,
                 facts: &b.facts,
@@ -101,17 +106,19 @@ const STYLE: &str = include_str!("../../ui/style.css");
 const SCRIPT: &str = include_str!("../../ui/app.js");
 const TOKENS: &str = include_str!("../../../design/tokens.css");
 
-const FONTS: [(&str, &[u8]); 3] = [
-    ("Sora", include_bytes!("../../../site/assets/fonts/sora-latin.woff2")),
-    ("Source Sans 3", include_bytes!("../../../site/assets/fonts/source-sans-3-latin.woff2")),
-    ("JetBrains Mono", include_bytes!("../../../site/assets/fonts/jetbrains-mono-latin.woff2")),
+const FONTS: [(&str, &str, &[u8]); 5] = [
+    ("Sora", "200 800", include_bytes!("../../../site/assets/fonts/sora-latin.woff2")),
+    ("Source Sans 3", "200 800", include_bytes!("../../../site/assets/fonts/source-sans-3-latin.woff2")),
+    ("JetBrains Mono", "200 800", include_bytes!("../../../site/assets/fonts/jetbrains-mono-latin.woff2")),
+    ("OpenDyslexic", "400", include_bytes!("../../ui/fonts/opendyslexic-latin-400-normal.woff2")),
+    ("OpenDyslexic", "700", include_bytes!("../../ui/fonts/opendyslexic-latin-700-normal.woff2")),
 ];
 
 fn fonts() -> String {
     FONTS
         .iter()
-        .map(|(name, bytes)| {
-            format!("@font-face{{font-family:\"{name}\";font-weight:200 800;src:url(data:font/woff2;base64,{}) format(\"woff2\")}}\n", base64(bytes))
+        .map(|(name, weight, bytes)| {
+            format!("@font-face{{font-family:\"{name}\";font-weight:{weight};src:url(data:font/woff2;base64,{}) format(\"woff2\")}}\n", base64(bytes))
         })
         .collect()
 }

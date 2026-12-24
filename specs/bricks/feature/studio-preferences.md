@@ -1,0 +1,32 @@
+# The studio: what each person reads with
+
+- area: Specs and studio
+- sketch: sketches/studio-preferences.html
+
+## Why
+
+- `value`: For anyone who reads specs for hours, and for a reader the usual typeface tires or stops. They choose once and find it in every project, without imposing it on the others.
+- `measure`: Not instrumented today; read by asking the people who use the studio whether they changed it.
+
+## Rules
+
+- `personal`: A preference belongs to a person, not to a project. It is kept in their own configuration folder and no repository holds it, so it is chosen once for all projects.
+- `applied-at-once`: A choice applies when it is made. There is nothing to save.
+- `unreadable-is-said`: A preference file that cannot be read is reported and left as it is, never replaced by the defaults.
+
+## Screen
+
+- `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
+- `theme`: The system's, light or dark.
+- `where-it-is-kept`: The page says which file holds the choices. The copy that opens in a browser keeps them there.
+
+## Data
+
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `font` and `theme`. A key this version does not know is kept.
+
+## Criteria
+
+- `kept-between-openings` (nominal): Given a typeface chosen in the window, when the window reads its page again, then the typeface is applied, and the project holds nothing of it. Test: `studio/tests/window.js`.
+- `one-folder-for-all-projects` (nominal): Given a person's environment, when the path of their preferences is asked for, then it is in their configuration folder and does not depend on the project. Test: `preferences_live_in_the_persons_own_folder`.
+- `unreadable-file-left-alone` (limit): Given a preference file that is not valid, when a choice is made, then the choice is refused with the reason and the file is unchanged. Test: `choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read`.
+- `widest-typeface-fits` (a11y): Given OpenDyslexic on a screen 390 pixels wide, when the main screens are opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.

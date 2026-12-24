@@ -1,5 +1,6 @@
 # Local extension
 
+- area: Modules
 - uses: constraint/one-module-standard
 - uses: data/module-location
 - uses: data/local-material

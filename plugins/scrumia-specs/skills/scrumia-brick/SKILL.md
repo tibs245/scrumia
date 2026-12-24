@@ -29,6 +29,7 @@ Experimental: a project uses this beside the per-feature format, and converts on
 
 - One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`), then the text.
 - Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion.
+- A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- 🔁 Follow-up (violet): What is under way.` A shared brick has none.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - Nothing else is allowed in the file. No ticket number.
 

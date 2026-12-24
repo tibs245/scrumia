@@ -1,5 +1,6 @@
 # Release versioning
 
+- area: Modules
 - uses: mechanism/withdraw-a-published-name
 
 ## Why

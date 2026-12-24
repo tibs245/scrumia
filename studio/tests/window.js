@@ -15,7 +15,9 @@ fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { re
 fs.mkdirSync(path.join(project, "features/business/older"), { recursive: true });
 fs.writeFileSync(path.join(project, "features/business/older/index.md"), "# Older feature\n\n**Status**: active\n\n## In brief\n\nStill one directory of files.\n");
 const file = (p) => path.join(project, "specs", p);
-const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit" });
+// Its own settings folder: a test never touches the preferences of whoever runs it.
+const settings = path.join(project, "settings");
+const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, XDG_CONFIG_HOME: settings } });
 let session;
 
 async function call(method, route, body) {
@@ -46,10 +48,31 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   const started = await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } });
   session = started.sessionId;
 
+  await shows("What the product does");
+  const features = fs.readdirSync(file("bricks/feature")).length;
+  assert.equal(await js("return document.querySelectorAll('.tree > section > ul > li').length"), features + 1);
+  await shows("Not converted yet");
+  await shot("tree");
+  // The real engine answers the quick search here; the exported copy has its own.
+  await js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
+  await js("const q = document.getElementById('query'); q.value = 'two processes write at once'; q.dispatchEvent(new Event('input'))");
+  await until("a rule answers", () => js("return !!document.querySelector('#answers [aria-label=Rules] a')"));
+  await shot("search");
+  await js("document.getElementById('palette').close()");
+
+  await go("#/preferences");
+  await shows("What you read with");
+  await click("input[value=opendyslexic]");
+  const kept = path.join(settings, "scrumia/preferences.json");
+  await until("the choice is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8")).font === "opendyslexic");
+  await js("location.reload()");
+  await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
+  await shot("preferences");
+
+  await go("#/map");
   await shows("What the specs are made of");
   const bricks = fs.readdirSync(file("bricks"), { recursive: true }).filter((f) => f.endsWith(".md")).length;
   assert.equal(await js("return document.querySelectorAll('.node').length"), bricks);
-  await shows("Not converted yet");
   await shot("map");
 
   await go("#/find/two%20processes%20write%20at%20once");

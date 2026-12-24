@@ -1,5 +1,6 @@
 # Feature format
 
+- area: Specs and studio
 - uses: data/spec-changelog
 
 ## Why

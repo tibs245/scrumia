@@ -1,5 +1,7 @@
 # Knowledge placement
 
+- area: Specs and studio
+
 ## Why
 
 - `value`: For an agent that has just learned something during a run, and for whoever will need it in three weeks without knowing it was ever learned: one tree from "what did I just find out" to exactly one destination, and a test that says when the answer is "nowhere durable". The default destination costs nothing to write and everything to retrieve: a fact in one agent's local memory is invisible to every other agent, every other machine, and the human who will hit the same wall.

@@ -1,5 +1,6 @@
 # Runtime validation
 
+- area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the schema library's own documentation", excluded = "a blog post, a tutorial, a conference talk, a community pattern, community advice")
 - uses: constraint/pinned-to-a-major-version (source = "`https://zod.dev/llms.txt`")
 - uses: constraint/scoped-by-default (modules = "`scrumia-impl-reactjs` and `scrumia-impl-solidjs`", gained = "validation directives", others = "a project that runs neither React nor SolidJS (a Node service, a CLI, a server-rendered app), schema validation not being a UI concern")

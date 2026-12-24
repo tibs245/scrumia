@@ -67,6 +67,12 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                 out.push(error(&b.id, format!("the sketch of {} draws `{name}`, which is none of its rules", b.id)));
             }
         }
+        if b.area.is_some() && b.kind() != "feature" {
+            out.push(error(&b.id, format!("{} has an area: only a feature hangs from the tree", b.id)));
+        }
+        if let Some(a) = b.area.as_ref().filter(|a| !project.areas.is_empty() && !project.areas.iter().any(|x| x.name == **a)) {
+            out.push(error(&b.id, format!("{} is in the area `{a}`, which {} does not list", b.id, crate::area::PATH)));
+        }
         if b.kind() == "feature" {
             for view in ["Why", "Criteria"] {
                 if !b.facts.iter().any(|f| f.view == view) {

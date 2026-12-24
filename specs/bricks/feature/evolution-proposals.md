@@ -1,5 +1,6 @@
 # Proposals for what comes next
 
+- area: Specs and studio
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal
 - uses: constraint/unplanned-additions

@@ -1,5 +1,6 @@
 # Specs composed of bricks
 
+- area: Specs and studio
 - uses: data/brick
 - uses: constraint/one-place-per-rule
 - uses: constraint/computed-never-stored
@@ -13,7 +14,7 @@
 ## Rules
 
 - `ask-then-open`: A reader asks a question or names a brick, gets it with the list of what it includes and their sizes, then opens the ones they lack. Everything included is never poured in unasked.
-- `one-feature-at-a-time`: A project converts its features one at a time. Those still in the per-feature format are searched and shown on the map beside the others, and a feature exists in one format only.
+- `one-feature-at-a-time`: A project converts its features one at a time. Those still in the per-feature format are searched and listed beside the others, and a feature exists in one format only.
 - `conversion-is-reviewed`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
 
 ## Criteria

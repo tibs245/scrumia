@@ -14,14 +14,21 @@
 <header>
   <a class="brand" href="#/">ScrumIA Studio</a>
   <nav aria-label="Screens">
-    <a href="#/">Map</a>
-    <a href="#/analysis">Analysis</a>
-    <a href="#/proposals">Proposals</a>
-    <a href="#/problems">Problems <span id="problem-count"></span></a>
+    <a href="#/" data-icon="tree">Features</a>
+    <a href="#/map" data-icon="map">Map</a>
+    <a href="#/proposals" data-icon="road">Roadmap</a>
+    <a href="#/todo" data-icon="todo">To do <span id="todo-count"></span></a>
+    <a href="#/analysis" data-icon="bars">Analysis</a>
   </nav>
-  <form id="search" role="search"><input id="query" type="search" placeholder="Find a rule" aria-label="Find a rule"></form>
+  <a class="mine" href="#/preferences" data-icon="sliders">Preferences</a>
+  <button type="button" id="search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-icon="search">Search or go to <kbd></kbd></button>
 </header>
 <main id="main" tabindex="-1"></main>
+<dialog id="palette" aria-label="Search or go to">
+  <input id="query" type="text" role="combobox" aria-expanded="true" aria-controls="answers" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A feature, a rule, a view" aria-label="Search or go to">
+  <div id="answers" role="listbox" aria-label="Answers"></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
 <div id="status" role="status"></div>
 <script>window.SNAPSHOT = /*SNAPSHOT*/null</script>
 <script>/*SCRIPT*/</script>

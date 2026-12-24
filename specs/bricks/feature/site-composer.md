@@ -1,5 +1,6 @@
 # The composer of the home page
 
+- area: The site
 - uses: constraint/site-slot-row (group = "composer-slot")
 - uses: constraint/site-actor-colours
 - uses: constraint/site-tokens-only

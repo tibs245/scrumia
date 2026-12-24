@@ -1,5 +1,5 @@
 use scrumia_spec::proposal::{self, Change};
-use scrumia_spec::{brick, check, cross, search, sketch, studio, weight, Project};
+use scrumia_spec::{brick, check, cross, preferences, search, sketch, studio, weight, Project};
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
@@ -324,6 +324,61 @@ fn a_proposal_may_concern_a_brick_it_does_not_change() {
     let seen = studio::view(&p);
     assert_eq!(seen.bricks.iter().find(|b| b.id == "feature/inbox").unwrap().proposals, ["settle-it"]);
     assert!(!seen.proposals[0].blockers.iter().any(|b| b.contains("convert it first")));
+}
+
+#[test]
+fn only_a_feature_hangs_from_the_tree() {
+    let with = |kind: &str| format!("# A title\n\n- area: Follow-up\n\n## Why\n\n- `value`: For {kind}.\n\n## Criteria\n\n- `holds` (nominal): Given a {kind}, when read, then it holds. Test: none.\n");
+    let p = project(&[("specs/bricks/feature/new.md", &with("feature")), ("specs/bricks/data/new.md", &with("brick"))]);
+    let found = errors(&p);
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].contains("data/new has an area"), "{found:?}");
+    assert_eq!(studio::view(&p).bricks.iter().find(|b| b.id == "feature/new").unwrap().area, Some("Follow-up"));
+    assert_eq!(brick::render(&p.bricks["feature/new"]), with("feature"));
+}
+
+#[test]
+fn areas_are_listed_once_with_a_known_colour() {
+    let feature = |area: &str| format!("# A title\n\n- area: {area}\n\n## Why\n\n- `value`: For someone.\n\n## Criteria\n\n- `holds` (nominal): Given it, when read, then it holds. Test: none.\n");
+    let areas = |extra: &str| format!("# Areas\n\n- 🔁 Follow-up (violet): What is under way.\n{extra}");
+    let ok = project(&[("specs/areas.md", &areas("- 🛠️ Tools (gold): What helps.\n")), ("specs/bricks/feature/new.md", &feature("Follow-up"))]);
+    assert!(errors(&ok).is_empty(), "{:?}", errors(&ok));
+    assert_eq!(studio::view(&ok).areas.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Follow-up", "Tools"]);
+    let found = errors(&project(&[("specs/areas.md", &areas("")), ("specs/bricks/feature/new.md", &feature("Folow-up"))]));
+    assert!(found.len() == 1 && found[0].contains("`Folow-up`"), "{found:?}");
+    for (line, expected) in [("- 🔁 Follow-up (gold): Again.\n", "written twice"), ("- 🔁 Tools (red): Red.\n", "not a colour"), ("- Tools (gold): No icon.\n", "expected `- <icon>")] {
+        let found = errors(&project(&[("specs/areas.md", &areas(line))]));
+        assert!(found.len() == 1 && found[0].contains(expected), "{line}: {found:?}");
+    }
+}
+
+// Preferences
+
+#[test]
+fn preferences_live_in_the_persons_own_folder() {
+    let at = |vars: &'static [(&str, &str)]| preferences::path_from(move |n| vars.iter().find(|(k, _)| *k == n).map(|(_, v)| v.into()));
+    assert_eq!(at(&[("HOME", "/home/ana")]).unwrap(), PathBuf::from("/home/ana/.config/scrumia/preferences.json"));
+    assert_eq!(at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "/cfg")]).unwrap(), PathBuf::from("/cfg/scrumia/preferences.json"));
+    assert_eq!(at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "relative")]).unwrap(), PathBuf::from("/home/ana/.config/scrumia/preferences.json"));
+    assert!(at(&[]).is_err());
+}
+
+#[test]
+fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read() {
+    let dir = std::env::temp_dir().join(format!("scrumia-preferences-{}", std::process::id()));
+    let file = dir.join("scrumia/preferences.json");
+    assert!(preferences::read(&file).unwrap().is_empty());
+    preferences::choose(&file, "font", "opendyslexic").unwrap();
+    fs::write(&file, r#"{"font":"mono","from_a_later_version":[1]}"#).unwrap();
+    let all = preferences::choose(&file, "theme", "dark").unwrap();
+    assert_eq!(serde_json::Value::from(all.clone()), serde_json::json!({"font": "mono", "theme": "dark", "from_a_later_version": [1]}));
+    assert_eq!(preferences::read(&file).unwrap(), all);
+    assert!(preferences::choose(&file, "font", "comic").unwrap_err().contains("opendyslexic"));
+    assert!(preferences::choose(&file, "size", "big").is_err());
+    fs::write(&file, "{ half").unwrap();
+    assert!(preferences::choose(&file, "theme", "light").unwrap_err().contains("not a JSON object"));
+    assert_eq!(fs::read_to_string(&file).unwrap(), "{ half");
+    fs::remove_dir_all(dir).unwrap();
 }
 
 // Weight and sketches

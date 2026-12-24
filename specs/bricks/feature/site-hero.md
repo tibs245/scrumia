@@ -1,5 +1,6 @@
 # The hero of the home page
 
+- area: The site
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages

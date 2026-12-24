@@ -1,5 +1,6 @@
 # The studio: what a feature weighs
 
+- area: Specs and studio
 - uses: data/brick
 - uses: constraint/computed-never-stored
 - sketch: sketches/studio-analysis.html

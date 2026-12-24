@@ -1,5 +1,7 @@
 # Local tracking
 
+- area: How work moves
+
 ## Why
 
 - `value`: For a project whose tracker slot is empty (no platform account, no remote, no quota, privacy, no network) and for whoever wants the method run end to end without one: the rules that let a tracker live entirely on disk. Without them such a project cannot run the method, and one that finds itself needing a tracker has only the platform's shape to copy.

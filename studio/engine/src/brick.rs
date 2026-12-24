@@ -29,6 +29,8 @@ pub struct Fact {
 pub struct Brick {
     pub id: String,
     pub title: String,
+    /// The branch of the tree a feature hangs from.
+    pub area: Option<String>,
     pub params: Vec<String>,
     pub uses: Vec<Use>,
     pub sketch: Option<String>,
@@ -167,10 +169,12 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
 fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
     let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
     match key.trim() {
+        "area" if value.trim().is_empty() => return Err("`area` names nothing".into()),
+        "area" => brick.area = Some(value.trim().to_string()),
         "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
         "uses" => brick.uses.push(parse_use(value)?),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
-        other => return Err(format!("unknown key `{other}`, expected params, uses or sketch")),
+        other => return Err(format!("unknown key `{other}`, expected area, params, uses or sketch")),
     }
     Ok(())
 }
@@ -200,7 +204,7 @@ pub(crate) fn render_fact(f: &Fact) -> String {
 
 pub fn render(brick: &Brick) -> String {
     let mut out = format!("# {}\n", brick.title);
-    let mut head = String::new();
+    let mut head = brick.area.as_ref().map(|a| format!("- area: {a}\n")).unwrap_or_default();
     if !brick.params.is_empty() {
         head += &format!("- params: {}\n", brick.params.join(", "));
     }

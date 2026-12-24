@@ -1,6 +1,7 @@
 //! The whole specs tree, read from the disk or from a git revision. Everything a reader
 //! asks for is computed here on demand; nothing computed is ever written back.
 
+use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
 use crate::legacy::{self, Legacy};
 use crate::proposal::{self, Proposal};
@@ -15,6 +16,7 @@ pub struct Project {
     pub bricks: BTreeMap<String, Brick>,
     pub proposals: BTreeMap<String, Proposal>,
     pub legacy: Vec<Legacy>,
+    pub areas: Vec<Area>,
     pub sketches: Files,
     /// What could not be read, as (file, message).
     pub unreadable: Vec<(String, String)>,
@@ -31,7 +33,11 @@ impl Project {
     pub fn from_files(files: &Files) -> Self {
         let mut p = Project::default();
         for (path, text) in files {
-            if let Some(id) = path.strip_prefix("specs/bricks/").and_then(|r| r.strip_suffix(".md")) {
+            if path == area::PATH {
+                let (areas, problems) = area::parse(text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.areas = areas;
+            } else if let Some(id) = path.strip_prefix("specs/bricks/").and_then(|r| r.strip_suffix(".md")) {
                 if !brick::is_id(id) {
                     p.unreadable.push((path.clone(), format!("expected specs/bricks/<{}>/<name>.md", brick::KINDS.join("|"))));
                     continue;

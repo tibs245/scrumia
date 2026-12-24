@@ -1,5 +1,6 @@
 # Module authoring
 
+- area: Modules
 - uses: constraint/one-module-standard
 - uses: constraint/absence-is-a-statement
 - uses: data/module-location

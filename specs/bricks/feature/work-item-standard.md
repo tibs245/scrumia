@@ -1,5 +1,6 @@
 # Standard work item form
 
+- area: How work moves
 - uses: constraint/work-item-form
 
 ## Why

@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use scrumia_spec::project::find_root;
-use scrumia_spec::{proposal, search, studio, Project};
+use scrumia_spec::{preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -52,12 +52,23 @@ fn approve(root: State<Root>, id: String) -> Result<Vec<Text>, String> {
     Ok(tickets.iter().map(|t| Text { title: t.title.clone(), body: proposal::ticket_body(t) }).collect())
 }
 
+#[tauri::command]
+fn preferences() -> Result<serde_json::Value, String> {
+    let path = preferences::path()?;
+    Ok(serde_json::json!({ "path": path, "chosen": preferences::read(&path)? }))
+}
+
+#[tauri::command]
+fn prefer(name: String, value: String) -> Result<(), String> {
+    preferences::choose(&preferences::path()?, &name, &value).map(|_| ())
+}
+
 fn main() {
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
-        .invoke_handler(tauri::generate_handler![studio, find, open, decide, approve])
+        .invoke_handler(tauri::generate_handler![studio, find, open, decide, approve, preferences, prefer])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

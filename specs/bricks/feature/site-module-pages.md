@@ -1,5 +1,6 @@
 # The page of each module
 
+- area: The site
 - uses: constraint/site-both-languages
 - uses: constraint/site-tokens-only
 - uses: constraint/site-absence-in-words (thing = "A register a module opens and nobody contributes to", words = "no contribution")

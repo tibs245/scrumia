@@ -1,5 +1,6 @@
-# The studio: proposals
+# The studio: the roadmap of proposals
 
+- area: Specs and studio
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal
 - sketch: sketches/studio-proposals.html
@@ -11,7 +12,7 @@
 
 ## Screen
 
-- `board`: One column per state: to decide, next version, later, declined. Each card gives the reason, and whether something has to be settled first.
+- `board`: One column per state, in the order they are read as a roadmap: next version, later, to decide, declined. Each card gives the reason, and whether something has to be settled first.
 - `one-proposal`: Each change is shown as the text today and the text proposed, with what blocks approval, the features to check again and the tickets it would open.
 - `decide-here`: The person moves it with a reason, or approves it. Approval stays closed while something blocks it, and then shows the tickets.
 - `copy-is-read-only`: The copy that opens in a browser shows the same and decides nothing.

@@ -1,5 +1,6 @@
 # Form management
 
+- area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the form library's own documentation", excluded = "a blog post, a tutorial, a conference talk, a community pattern, community advice")
 - uses: constraint/pinned-to-a-major-version (source = "`https://react-hook-form.com`")
 - uses: constraint/scoped-by-default (modules = "`scrumia-impl-reactjs`", gained = "form directives", others = "a React project that does not run the broader ScrumIA composition, the form library's API standing on its own")

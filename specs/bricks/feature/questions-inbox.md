@@ -1,5 +1,6 @@
 # The questions inbox
 
+- area: How work moves
 - uses: constraint/session-mod
 - uses: data/question
 - uses: constraint/typed-by-the-person

@@ -1,5 +1,6 @@
 # Compound components
 
+- area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the compound pattern page of patterns.dev", excluded = "a blog post, an opinion piece, a tutorial, a conference talk, an ad-hoc community convention")
 - uses: constraint/scoped-by-default (modules = "the implementation modules shipped with ScrumIA whose framework supports context or its equivalent (`scrumia-impl-reactjs`, `scrumia-impl-vue`, `scrumia-impl-solidjs`, `scrumia-impl-angular`)", gained = "composition directives", others = "a project that runs none of these frameworks: a static site, a documentation tool, an HTML-only prototype")
 - uses: constraint/taught-and-audited (topic = "component composition", problems = "the recurring compound problems a component library meets: tabs with controlled state, accordions with exclusive open sections, menus with keyboard navigation, listboxes with selection state, comboboxes with async data (a trade-off is, for example, flexibility against surface area)", question = "is this compound composed correctly?", learned = "the principle", slip = "a leaked internal")

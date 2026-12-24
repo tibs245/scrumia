@@ -1,5 +1,6 @@
 # The ground and the shell of the site
 
+- area: The site
 - uses: constraint/site-tokens-only
 - uses: constraint/site-actor-colours
 - uses: constraint/site-arrival-motion

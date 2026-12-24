@@ -3,12 +3,50 @@ const main = document.getElementById("main");
 const status = document.getElementById("status");
 const invoke = window.__TAURI__?.core?.invoke;
 const KIND = { constraint: "Shared constraints", data: "Data", mechanism: "Mechanisms", feature: "Features" };
-const STATE = { undecided: "To decide", next: "Next version", later: "Later", declined: "Declined" };
+const STATE = { next: "Next version", later: "Later", undecided: "To decide", declined: "Declined" };
+const PLACES = [
+  ["Features", "#/", "Everything the product does, by area", "tree"],
+  ["Map", "#/map", "Explore what is tied to what", "map"],
+  ["Roadmap", "#/proposals", "What comes next, later, or not at all", "road"],
+  ["To do", "#/todo", "What waits for you", "todo"],
+  ["Analysis", "#/analysis", "What each feature weighs", "bars"],
+  ["Preferences", "#/preferences", "The typeface and the theme you read with", "sliders"],
+];
+const CHOICES = {
+  font: ["Typeface", { standard: "Standard", mono: "Monospace", opendyslexic: "OpenDyslexic", system: "Your system's" }],
+  theme: ["Theme", { system: "Same as the system", light: "Light", dark: "Dark" }],
+};
 const VIEW = {
   Everything: null,
   Product: ["Why", "Rules", "Screen"],
   Developer: ["Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
   Test: ["Criteria"],
+};
+const ICON = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  chevron: '<path d="M9 6l6 6-6 6"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  tree: '<path d="M5 4v14h6M5 10h6M14 7h6v5h-6zM14 15h6v5h-6z"/>',
+  map: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 11l9-5M7.5 13l9 5"/>',
+  road: '<path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/>',
+  todo: '<path d="M4 12l5 5L20 6"/>',
+  bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+  access: '<circle cx="12" cy="4.5" r="1.7"/><path d="M5 9l7 1.5L19 9M12 10.5V15M12 15l-3 6M12 15l3 6"/>',
+  contract: '<path d="M8 4c-3 0-2 4-2 6s-2 2-2 2 2 0 2 2-1 6 2 6M16 4c3 0 2 4 2 6s2 2 2 2-2 0-2 2 1 6-2 6"/>',
+  data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  untested: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>',
+  idea: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"/>',
+};
+/** Read from the specs, never written in them: a tag cannot be out of date. */
+const TAG = {
+  screen: ["Screen", (b) => b.facts.some((f) => f.view === "Screen")],
+  access: ["Accessibility", (b) => b.facts.some((f) => f.case === "a11y")],
+  contract: ["Contract", (b) => b.facts.some((f) => f.view === "Contract")],
+  data: ["Data", (b) => b.facts.some((f) => f.view === "Data")],
+  untested: ["No automated test", (b) => !b.weight.tested],
+  idea: ["Ideas waiting", (b) => ideas(b).length > 0],
 };
 let data = window.SNAPSHOT;
 let chosenView = "Everything";
@@ -24,6 +62,14 @@ function h(tag, props, ...children) {
   }
   el.append(...children.flat(9).filter((c) => c != null && c !== false));
   return el;
+}
+/** Drawn from the constants above only, never from a spec. */
+function icon(name) {
+  const box = document.createElement("span");
+  box.className = "icon";
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `<svg viewBox="0 0 24 24">${ICON[name]}</svg>`;
+  return box;
 }
 const show = (...children) => main.replaceChildren(...children.flat(9).filter((c) => c != null && c !== false && c !== ""));
 const prose = (text) => text.split("`").map((t, i) => (i % 2 ? h("code", {}, t) : t));
@@ -103,6 +149,105 @@ function arrange(columns, edges) {
   }
 }
 
+const features = () => data.bricks.filter((b) => b.kind === "feature");
+const purpose = (b) => b.facts.find((f) => f.view === "Why")?.text ?? "";
+const ideas = (b) => data.proposals.filter((p) => b.proposals.includes(p.id) && p.state !== "declined");
+const tagsOf = (b) => Object.keys(TAG).filter((t) => TAG[t][1](b));
+const areaOf = (b) => data.areas.find((a) => a.name === b?.area) ?? { icon: "•", name: b?.area ?? "Without an area", colour: "slate", text: "" };
+const tile = (area) => h("span", { class: "tile", "data-colour": area.colour, "aria-hidden": "true" }, area.icon);
+
+/** One line of the tree. What is under it is built when it opens, so a broken loop of inclusions cannot hang the page. */
+function branch(id, top = true) {
+  const b = bricks.get(id);
+  const parts = b ? [...new Set(b.uses.map((u) => u.id))] : [];
+  const line = h("div", { class: "line" },
+    top && b ? h("button", { type: "button", class: "name", "aria-haspopup": "dialog", onclick: () => openDrawer(b) }, b.title) : h("a", { class: "name", href: link(id) }, titleOf(id)),
+    top && b && h("span", { class: "marks" }, tagsOf(b).map((t) => h("span", { title: TAG[t][0], class: `mark ${t}` }, icon(t), h("span", { class: "unseen" }, TAG[t][0])))));
+  const item = h("li", { "data-id": id }, line);
+  if (parts.length) {
+    line.prepend(h("button", { type: "button", class: "fold", "aria-label": `What ${titleOf(id)} includes`, "aria-expanded": "false", onclick: (e) => {
+      const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+      if (open) item.append(h("ul", {}, parts.map((p) => branch(p, false))));
+      else item.querySelector("ul").remove();
+    } }, icon("chevron")));
+  }
+  return item;
+}
+
+const chosenTags = new Set();
+function screenTree() {
+  const all = features();
+  const names = [...data.areas.map((a) => a.name), ...new Set(all.map((b) => b.area ?? "").filter((n) => !data.areas.some((a) => a.name === n)).sort((a, b) => (!a) - (!b) || a.localeCompare(b)))];
+  const byTitle = (list) => [...list].sort((a, b) => a.title.localeCompare(b.title));
+  const area = (a, list) => h("section", { "data-colour": a.colour }, h("header", {}, tile(a), h("div", {}, h("h2", {}, a.name), a.text && h("p", { class: "soft" }, a.text)), h("span", { class: "count" }, String(list.length))),
+    h("ul", {}, byTitle(list).map((x) => branch(x.id))));
+  const tree = h("div", { class: "tree" });
+  const found = h("p", { class: "soft", role: "status" });
+  const draw = () => {
+    const kept = all.filter((b) => [...chosenTags].every((t) => TAG[t][1](b)));
+    tree.replaceChildren(...names.map((n) => [n, kept.filter((b) => (b.area ?? "") === n)]).filter(([, list]) => list.length).map(([, list]) => area(areaOf(list[0]), list)));
+    if (data.legacy.length && !chosenTags.size) tree.append(area({ icon: "📦", name: "Not converted yet", colour: "slate", text: "Still in the older format." }, data.legacy));
+    found.textContent = chosenTags.size ? `${kept.length} of ${plural(all.length, "feature")}${chosenTags.size > 1 ? " with all of these" : ""}` : `${plural(all.length + data.legacy.length, "feature")}. Choose one to know more, or unfold it to see what it is made of.`;
+  };
+  draw();
+  show(h("div", { class: "stack" }, h("h1", {}, "What the product does"), found,
+    h("div", { class: "chips", role: "group", "aria-label": "Keep only" }, Object.entries(TAG).map(([t, [label, has]]) =>
+      h("button", { type: "button", class: `chip ${t}`, "aria-pressed": String(chosenTags.has(t)), onclick: (e) => {
+        if (!chosenTags.delete(t)) chosenTags.add(t);
+        e.currentTarget.setAttribute("aria-pressed", String(chosenTags.has(t)));
+        draw();
+      } }, icon(t), label, h("small", {}, String(all.filter(has).length)))))), tree);
+}
+
+const drawer = document.getElementById("drawer");
+/** Enough to know whether this is the one, without leaving the tree. */
+function openDrawer(b) {
+  const a = areaOf(b);
+  const w = b.weight;
+  const parts = [...new Set(b.uses.map((u) => u.id))];
+  const list = (title, items) => items.length ? h("section", { class: "stack" }, h("h3", {}, title), h("ul", { class: "links" }, items)) : null;
+  drawer.dataset.colour = a.colour;
+  drawer.replaceChildren(
+    h("header", {}, tile(a), h("div", {}, h("p", { class: "soft" }, a.name), h("h2", { id: "drawer-title" }, b.title)),
+      h("button", { type: "button", class: "bare", "aria-label": "Close", onclick: () => drawer.close() }, icon("close"))),
+    h("div", { class: "inside" },
+      h("p", {}, prose(purpose(b))),
+      h("div", { class: "chips" }, tagsOf(b).map((t) => h("span", { class: `chip ${t}` }, icon(t), TAG[t][0]))),
+      h("dl", { class: "figures" }, [[w.total.toLocaleString("en"), "words, all included"], [`${w.tested} of ${w.criteria}`, "criteria with a test"], [String(parts.length), parts.length === 1 ? "brick included" : "bricks included"]]
+        .map(([n, what]) => h("div", {}, h("dt", {}, what), h("dd", {}, n)))),
+      list("Ideas waiting on it", ideas(b).map((p) => h("li", {}, h("a", { href: `#/proposal/${p.id}` }, p.title), h("small", { class: "soft" }, STATE[p.state])))),
+      list("Made of", parts.map((p) => h("li", {}, h("a", { href: link(p) }, titleOf(p)))))),
+    h("footer", {}, h("a", { class: "go", href: link(b.id) }, "Read it"), h("a", { href: `#/analysis/${b.id}` }, "Analysis")));
+  drawer.showModal();
+}
+
+/** What a person has to settle, computed from the specs. */
+function waiting() {
+  const open = data.proposals.filter((p) => p.state === "undecided");
+  return {
+    questions: open.filter((p) => p.questions.length),
+    ready: data.proposals.filter((p) => p.state === "next" && p.changes.length && !p.blockers.length),
+    unsorted: open.filter((p) => !p.questions.length),
+  };
+}
+
+function screenTodo() {
+  const { questions, ready, unsorted } = waiting();
+  const part = (title, hint, all, body) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("p", { class: "soft measure" }, hint),
+    h("div", { class: "cards" }, all.map((p) => h("a", { class: "card", href: `#/proposal/${p.id}` }, h("h3", {}, p.title), body(p))))) : "";
+  const why = (p) => h("p", { class: "soft" }, prose(p.reason));
+  const problem = (f) => h("li", {}, prose(f.message), bricks.has(f.about) ? [" ", h("a", { href: link(f.about) }, "Open")] : "");
+  const repair = [["To repair", data.findings.filter((f) => f.error)], ["To look at", data.findings.filter((f) => !f.error)]]
+    .map(([title, all]) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("ul", { class: "list measure" }, all.map(problem))) : "");
+  const nothing = !questions.length && !ready.length && !unsorted.length && !data.findings.length;
+  show(h("h1", {}, nothing ? "Nothing waits for you" : "What waits for you"),
+    repair,
+    part("Questions to answer", "The idea stays closed until someone answers.", questions, (p) => h("ul", { class: "asked" }, p.questions.map((q) => h("li", {}, prose(q))))),
+    part("Ready to be approved", "Nothing blocks them: approving writes them into the specs.", ready, why),
+    part("Ideas to sort", "Next version, later, or declined.", unsorted, why));
+}
+
 function screenMap() {
   const edges = data.bricks.flatMap((b) => [...new Set(b.uses.map((u) => u.id))].map((u) => [u, b.id]));
   const of = (...kinds) => data.bricks.filter((b) => kinds.includes(b.kind)).map((b) => b.id);
@@ -113,13 +258,10 @@ function screenMap() {
     const n = bricks.get(id).proposals.length;
     return node(id, n ? plural(n, "proposal") : null);
   }))));
-  const old = data.legacy;
   show(
     h("div", { class: "stack" }, h("h1", {}, "What the specs are made of"),
       h("p", { class: "soft measure" }, "Each feature on the right is assembled from the bricks before it. Point at one to see everything it is tied to, open it to read it.")),
     map,
-    old.length ? h("section", { class: "stack" }, h("h2", {}, `Not converted yet (${old.length})`),
-      h("div", { class: "rows" }, old.map((l) => h("a", { href: `#/old/${l.id}` }, h("span", {}, l.title), h("small", { class: "soft" }, plural(l.words, "word")))))) : "",
   );
   wire(map, edges);
 }
@@ -159,7 +301,7 @@ function tabs(b, here) {
   return h("div", { class: "tabs" }, [["Read", `#/brick/${b.id}`], ["Analysis", `#/analysis/${b.id}`]].map(([name, href]) =>
     h("a", { href, "aria-current": name === here && "page" }, name)));
 }
-const heading = (b, here) => h("div", { class: "stack" }, h("span", { class: "id" }, b.id), h("h1", {}, b.title), tabs(b, here));
+const heading = (b, here) => h("div", { class: "stack" }, b.kind === "feature" ? h("div", { class: "where" }, tile(areaOf(b)), h("span", {}, areaOf(b).name), h("span", { class: "id" }, b.id)) : h("span", { class: "id" }, b.id), h("h1", {}, b.title), tabs(b, here));
 
 function screenBrick(id) {
   const b = bricks.get(id);
@@ -266,7 +408,7 @@ function screenOld(id) {
 
 function screenProposals() {
   show(
-    h("div", { class: "stack" }, h("h1", {}, "What was thought of"),
+    h("div", { class: "stack" }, h("h1", {}, "The roadmap"),
       h("p", { class: "soft measure" }, "Nothing here is built, and nobody should build it: a proposal enters the specs only when it is approved. Declined ones stay, so the same idea is not studied twice.")),
     h("div", { class: "board" }, Object.entries(STATE).map(([state, name]) => {
       const all = data.proposals.filter((p) => p.state === state);
@@ -322,22 +464,119 @@ function decision(p) {
       Object.entries(STATE).filter(([s]) => s !== p.state).map(([s, name]) => h("button", { type: "button", "data-state": s, onclick: () => move(s) }, `Move to ${name.toLowerCase()}`))));
 }
 
-function screenProblems() {
-  const part = (title, all) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("ul", { class: "list measure" }, all.map((f) =>
-    h("li", {}, prose(f.message), bricks.has(f.about) ? [" ", h("a", { href: link(f.about) }, "Open")] : "")))) : "";
-  const all = data.findings;
-  show(h("h1", {}, all.length ? "What does not hold together" : "Everything holds together"), part("Errors", all.filter((f) => f.error)), part("To look at", all.filter((f) => !f.error)));
-}
-
-async function screenFind(query) {
+/** The copy has no engine behind it: it keeps the facts that hold every word. */
+async function answersTo(query) {
+  if (invoke) return invoke("find", { query });
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  // The copy has no engine behind it: it keeps the facts that hold every word.
-  const hits = invoke ? await invoke("find", { query }) : data.bricks.flatMap((b) => b.facts
+  return data.bricks.flatMap((b) => b.facts
     .filter((f) => words.every((w) => `${b.title} ${f.name} ${f.text}`.toLowerCase().includes(w)))
     .map((f) => ({ at: `${b.id}.${f.name}`, title: b.title, text: f.text, source: "brick" }))).slice(0, 12);
-  const target = (hit) => hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
+}
+const target = (hit) => hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
+const short = (text, max) => (text.length > max ? text.slice(0, max) + "…" : text);
+
+async function screenFind(query) {
+  const hits = await answersTo(query);
   show(h("h1", {}, hits.length ? `Closest to “${query}”` : `Nothing for “${query}”`),
-    h("div", { class: "list" }, hits.map((x) => h("a", { class: "card", href: target(x) }, h("h3", {}, x.title), h("p", {}, prose(x.text.length > 420 ? x.text.slice(0, 420) + "…" : x.text)), h("span", { class: "id" }, x.at)))));
+    h("div", { class: "list" }, hits.map((x) => h("a", { class: "card", href: target(x) }, h("h3", {}, x.title), h("p", {}, prose(short(x.text, 420))), h("span", { class: "id" }, x.at)))));
+}
+
+const palette = document.getElementById("palette");
+const query = document.getElementById("query");
+const answers = document.getElementById("answers");
+
+/** Lower is closer: the start of the name, then of one of its words, then anywhere in it, then around it. */
+function closeness(words, name, around = "") {
+  const [n, a] = [name.toLowerCase(), around.toLowerCase()];
+  if (!words.every((w) => n.includes(w) || a.includes(w))) return null;
+  if (n.startsWith(words[0])) return 0;
+  if (n.split(/[^\p{L}\p{N}]+/u).some((x) => x.startsWith(words[0]))) return 1;
+  return n.includes(words[0]) ? 2 : 3;
+}
+function closest(words, items, max) {
+  return items.map((x) => [closeness(words, x.name, x.around), x]).filter(([c]) => c != null).sort(([a], [b]) => a - b).slice(0, max).map(([, x]) => x);
+}
+
+function named(text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const places = PLACES.map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
+  if (!words.length) return [["Go to", places]];
+  const brick = (b) => ({ name: b.title, href: link(b.id), note: b.area ?? KIND[b.kind], sign: b.kind === "feature" && tile(areaOf(b)), around: `${b.id} ${b.area ?? ""}` });
+  return [
+    ["Go to", closest(words, places, 3)],
+    ["Features", closest(words, [...features().map(brick), ...data.legacy.map((l) => ({ name: l.title, href: link(l.id), note: "Not converted yet", around: l.id }))], 6)],
+    ["Shared bricks", closest(words, data.bricks.filter((b) => b.kind !== "feature").map(brick), 4)],
+    ["Roadmap", closest(words, data.proposals.map((p) => ({ name: p.title, href: `#/proposal/${p.id}`, note: STATE[p.state], sign: icon("idea") })), 4)],
+  ];
+}
+
+function mark(option) {
+  answers.querySelector("[aria-selected=true]")?.setAttribute("aria-selected", "false");
+  option?.setAttribute("aria-selected", "true");
+  option?.scrollIntoView({ block: "nearest" });
+  if (option) query.setAttribute("aria-activedescendant", option.id);
+  else query.removeAttribute("aria-activedescendant");
+}
+
+function offer(groups, empty) {
+  const kept = answers.querySelector("[aria-selected=true]")?.getAttribute("href");
+  let n = 0;
+  answers.replaceChildren(...groups.filter(([, all]) => all.length).map(([title, all]) => h("div", { role: "group", "aria-label": title }, h("p", { class: "soft", "aria-hidden": "true" }, title),
+    all.map((x) => h("a", { role: "option", id: `answer-${n++}`, tabindex: -1, href: x.href, "aria-selected": "false" }, x.sign, h("span", { class: "what" }, x.name), x.note && h("small", {}, x.note))))));
+  if (!n) answers.append(h("p", { class: "soft", role: "status" }, empty));
+  return [...answers.querySelectorAll("[role=option]")].find((o) => o.getAttribute("href") === kept);
+}
+
+let asked = 0;
+async function narrow() {
+  const mine = ++asked;
+  const text = query.value.trim();
+  const groups = named(text);
+  mark(null);
+  offer(groups, "Looking in the rules…");
+  mark(answers.querySelector("[role=option]"));
+  if (!text) return;
+  await new Promise((go) => setTimeout(go, 120));
+  const hits = mine === asked ? await answersTo(text).catch(() => []) : [];
+  if (mine !== asked) return;
+  const rules = hits.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: target(x), note: x.title }));
+  if (hits.length > rules.length) rules.push({ name: `Every rule close to “${text}”`, href: `#/find/${encodeURIComponent(text)}` });
+  mark(offer([...groups, ["Rules", rules]], `Nothing for “${text}”.`) ?? answers.querySelector("[role=option]"));
+}
+
+for (const el of document.querySelectorAll("[data-icon]")) el[el.id === "search" ? "append" : "prepend"](icon(el.dataset.icon));
+
+function openPalette() {
+  if (!data || palette.open) return;
+  query.value = "";
+  palette.showModal();
+  narrow();
+}
+
+/** The copy keeps them in the browser; a page that may not store anything still applies them until it closes. */
+const KEPT = "scrumia-preferences";
+let mine = { path: null, chosen: {} };
+async function preferences() {
+  if (invoke) mine = await invoke("preferences");
+  else try { mine.chosen = JSON.parse(localStorage.getItem(KEPT)) ?? {}; } catch { /* no storage here */ }
+  apply();
+}
+function apply() {
+  for (const name of Object.keys(CHOICES)) document.documentElement.dataset[name] = mine.chosen[name] ?? "";
+}
+async function prefer(name, value) {
+  if (invoke) await invoke("prefer", { name, value });
+  mine.chosen = { ...mine.chosen, [name]: value };
+  if (!invoke) try { localStorage.setItem(KEPT, JSON.stringify(mine.chosen)); } catch { say("This browser keeps nothing: the choice lasts until the page closes."); }
+  apply();
+}
+
+function screenPreferences() {
+  show(h("div", { class: "stack" }, h("h1", {}, "What you read with"),
+    h("p", { class: "soft measure" }, "Yours alone: it follows you in every project, and no repository holds it.")),
+    Object.entries(CHOICES).map(([name, [title, all]]) => h("fieldset", {}, h("legend", {}, title), Object.entries(all).map(([value, label]) =>
+      h("label", { "data-sample": name === "font" && value }, h("input", { type: "radio", name, value, checked: (mine.chosen[name] ?? Object.keys(all)[0]) === value, onchange: () => prefer(name, value).catch((e) => { say(String(e)); screenPreferences(); }) }), label)))),
+    mine.path ? h("p", { class: "soft" }, "Kept in ", h("code", {}, mine.path)) : h("p", { class: "soft" }, "This copy keeps them in the browser."));
 }
 
 function missing(id) {
@@ -356,9 +595,9 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, problems: screenProblems, find: screenFind }[screen] || screenMap)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", problems: "#/problems" }[screen];
-  for (const a of document.querySelectorAll("nav a")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind }[screen] || screenTree)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", map: "#/map", todo: "#/todo", preferences: "#/preferences" }[screen];
+  for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 
 async function reload(draw = true) {
@@ -369,13 +608,33 @@ async function reload(draw = true) {
 
 function use() {
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
-  document.getElementById("problem-count").textContent = data.findings.length || "";
+  const { questions, ready, unsorted } = waiting();
+  document.getElementById("todo-count").textContent = questions.length + ready.length + unsorted.length + data.findings.length || "";
 }
 
-addEventListener("hashchange", async () => { say(""); await route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
-document.getElementById("search").addEventListener("submit", (e) => {
+addEventListener("hashchange", async () => { say(""); drawer.close(); await route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
+const search = document.getElementById("search");
+search.querySelector("kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+search.addEventListener("click", openPalette);
+addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k") return;
   e.preventDefault();
-  const q = document.getElementById("query").value.trim();
-  if (q) location.hash = `#/find/${encodeURIComponent(q)}`;
+  if (palette.open) palette.close();
+  else openPalette();
 });
-if (data) { use(); route(); } else if (invoke) reload().catch((e) => chooseFolder(String(e)));
+query.addEventListener("input", narrow);
+query.addEventListener("keydown", (e) => {
+  const all = [...answers.querySelectorAll("[role=option]")];
+  const at = all.findIndex((o) => o.getAttribute("aria-selected") === "true");
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (step && all.length) { e.preventDefault(); mark(all[(at + step + all.length) % all.length]); }
+  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); all[at]?.click(); }
+});
+answers.addEventListener("pointermove", (e) => { const o = e.target.closest("[role=option]"); if (o && o.getAttribute("aria-selected") !== "true") mark(o); });
+palette.addEventListener("click", (e) => { if (e.target === palette || e.target.closest("[role=option]")) palette.close(); });
+drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.close(); });
+palette.addEventListener("close", () => asked++);
+(async () => {
+  await preferences().catch((e) => say(`Your preferences could not be read. ${e}`));
+  if (data) { use(); route(); } else if (invoke) reload().catch((e) => chooseFolder(String(e)));
+})();
