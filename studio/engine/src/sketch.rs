@@ -30,15 +30,20 @@ pub fn resolve(p: &Project, brick: &str, name: &str) -> Option<String> {
     there.then(|| format!("{id}.{fact}"))
 }
 
+/// A drawing with the pencil's style, ready for a frame.
+pub fn page(p: &Project, html: &str) -> String {
+    let style = p.sketches.get("sketches/pencil.css").map(String::as_str).unwrap_or("");
+    format!("<!doctype html><meta charset=utf-8><style>{style}</style>{html}")
+}
+
 pub fn sketch(p: &Project, brick: &str) -> Option<Sketch> {
     let source = p.sketches.get(p.bricks.get(brick)?.sketch.as_ref()?)?;
-    let style = p.sketches.get("sketches/pencil.css").map(String::as_str).unwrap_or("");
     let names = drawn(source);
     let numbered = names.iter().enumerate().fold(source.clone(), |html, (n, name)| {
         html.replace(&format!("{MARK}{name}\""), &format!("{MARK}{name}\" data-n=\"{}\"", n + 1))
     });
     Some(Sketch {
-        html: format!("<!doctype html><meta charset=utf-8><style>{style}</style>{numbered}"),
+        html: page(p, &numbered),
         rules: names.iter().map(|n| resolve(p, brick, n).unwrap_or_else(|| n.to_string())).collect(),
     })
 }

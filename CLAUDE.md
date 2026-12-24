@@ -75,6 +75,7 @@ catalog: sections Why, Rules, Screen, Contract, Data, Technical
 ```
 
 - Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
+- `specs/decisions/` holds questions and why they were answered so: `scrumia-spec decisions <words>` before proposing another way.
 - `specs/proposals/` holds what was thought of and not approved. Nothing there is to be built.
 - `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
 - The engine is `studio/engine`: `cargo build --manifest-path studio/Cargo.toml`, then

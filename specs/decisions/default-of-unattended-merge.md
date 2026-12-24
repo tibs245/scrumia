@@ -1,0 +1,30 @@
+# How does a project say that nothing merges without a person?
+
+- state: open
+- answer: an-empty-list
+- impact: medium
+- domain: security
+- moment: design
+- about: constraint/unattended-merge.value-space-is-a-list
+- about: feature/dev-flow
+
+## Why
+
+- The setting is a list of allowed kinds of change: none allowed is an empty list, with no special word to know.
+
+## Context
+
+- Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
+- The rule on unattended merges accepts only a list, and names `none` among what is refused. The development flow speaks of a `none` default, and the setup skill still writes `none`.
+
+## Options
+
+- `an-empty-list`: With an empty list, `[]`, which is also the default.
+  - for: One shape to read, and what this repository already uses.
+  - against: Projects that wrote `none` have to be told.
+- `the-word-none`: With the word `none`.
+  - for: Reads plainly in the file.
+  - against: Two shapes for one setting, and a word misread could open a merge.
+- `both`: Either one; `none` is read as an empty list.
+  - for: No project breaks.
+  - against: The tolerance stays for ever.

@@ -1,6 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
-use scrumia_spec::{check, cross, proposal, search, studio, weight, Project};
+use scrumia_spec::submit::{self, Refused};
+use scrumia_spec::{check, cross, decision, news, proposal, search, studio, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -33,6 +34,16 @@ Propose
   tickets <id>                   the tickets it would open
   approve <id>                   write it into the specs, delete it, print its tickets
 
+Decide
+  decisions [<words…>]           one line each, the most pressing first; with words, the five nearest
+  decision <id>                  the question, the answer, why, and the choices compared
+  submit <decision|proposal> <id> <file|->  [--seen <id,id>]
+                                 take in a new one; what resembles it is shown first
+  settle <id> <option> --said <their words> [--own <answer>]
+                                 a person settles it; --own when they chose none of the options
+  changes [--since <rev>] [--for <brick>]
+                                 what to tell agents at work: names only, since the last commit
+
 Check
   check                          everything wrong; fails when there is an error
   cross <a> <b> [--base <rev>]   contradictions between two branches
@@ -53,7 +64,7 @@ impl Args {
             match w.as_str() {
                 "--json" => a.json = true,
                 "--full" => a.full = true,
-                "--root" | "--view" | "--with" | "--base" => {
+                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--since" | "--for" => {
                     let v = it.next().ok_or(format!("{w} needs a value"))?;
                     a.options.push((w, v));
                 }
@@ -173,6 +184,40 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             let blockers = proposal::blockers(&project, p);
             say!("\n{}", if blockers.is_empty() { "Can be approved.".into() } else { format!("Cannot be approved yet:\n- {}", blockers.join("\n- ")) });
         }
+        "decisions" if a.words.len() > 1 => {
+            let near = submit::search(&project, &a.words[1..].join(" "));
+            if a.json {
+                json(&near)?;
+            } else {
+                print_near(&near);
+            }
+        }
+        "decisions" => {
+            let all = decision::by_priority(&project);
+            if a.json {
+                json(&all)?;
+            } else {
+                for d in all {
+                    say!("{}\n  {}{}", d.id, if d.blocks { "BLOCKS. " } else { "" }, d.brief());
+                }
+            }
+        }
+        "decision" => {
+            let id = a.word(1, "a decision")?;
+            let d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?;
+            if a.json { json(d)? } else { put!("{}", decision::render(d)) }
+        }
+        "submit" => return take_in(&root, a),
+        "settle" => {
+            let d = decision::settle(&root, a.word(1, "a decision")?, a.words.get(2).map(String::as_str).unwrap_or(""), a.option("--own"), a.option("--said").unwrap_or(""))?;
+            say!("{}\nWrite what it changes into the bricks it names: {}", d.brief(), d.about.join(", "));
+        }
+        "changes" => {
+            let since = a.option("--since").unwrap_or("HEAD");
+            let only = a.option("--for").map(|b| one(&project, b)).transpose()?;
+            let n = news::between(&Project::at_revision(&root, since)?, &project, only.as_deref());
+            if a.json { json(&n)? } else { put!("{}", news::brief(&n, if since == "HEAD" { "the last commit" } else { since })) }
+        }
         "stamp" => {
             let p = get_proposal(&project, a)?;
             proposal::refuse_unreadable(&project, &p.id)?;
@@ -195,7 +240,7 @@ fn run(a: &Args) -> Result<ExitCode, String> {
                 for f in &findings {
                     say!("{}: {}", if f.error { "error" } else { "warning" }, f.message);
                 }
-                say!("{} bricks, {} proposals, {errors} error(s), {} warning(s)", project.bricks.len(), project.proposals.len(), findings.len() - errors);
+                say!("{} bricks, {} decisions, {} proposals, {errors} error(s), {} warning(s)", project.bricks.len(), project.decisions.len(), project.proposals.len(), findings.len() - errors);
             }
             return Ok(if errors > 0 { ExitCode::FAILURE } else { ExitCode::SUCCESS });
         }
@@ -208,6 +253,35 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         other => return Err(format!("unknown command `{other}`\n\n{HELP}")),
     }
     Ok(ExitCode::SUCCESS)
+}
+
+fn print_near(near: &[submit::Near]) {
+    if near.is_empty() {
+        say!("Nothing resembles it.");
+    }
+    for n in near {
+        say!("{} ({})\n  {}", n.id, n.kind, n.brief);
+    }
+}
+
+fn take_in(root: &Path, a: &Args) -> Result<ExitCode, String> {
+    let (kind, id, from) = (a.word(1, "decision or proposal")?, a.word(2, "a name")?, a.word(3, "a file, or - for the standard input")?);
+    let text = if from == "-" { std::io::read_to_string(std::io::stdin()) } else { std::fs::read_to_string(from) }.map_err(|e| format!("{from}: {e}"))?;
+    let seen: Vec<&str> = a.option("--seen").map(|s| s.split(',').map(str::trim).collect()).unwrap_or_default();
+    match submit::submit(root, kind, id, &text, &seen) {
+        Ok(file) => {
+            say!("{file}");
+            Ok(ExitCode::SUCCESS)
+        }
+        Err(Refused::Invalid(all)) => Err(all.join("\n")),
+        Err(Refused::Look(near)) => {
+            say!("Not written yet: it resembles what is already there.\n");
+            print_near(&near);
+            let all: Vec<&str> = near.iter().map(|n| n.id.as_str()).chain(seen).collect();
+            say!("\nOpen them (`scrumia-spec decision <id>`, `scrumia-spec proposal <id>`).\nThe same question, answered for reasons that still hold: stop here.\nA reason they did not weigh: say so in yours, and submit again with --seen {}", all.join(","));
+            Ok(ExitCode::FAILURE)
+        }
+    }
 }
 
 fn crossed(root: &Path, a: &Args) -> Result<ExitCode, String> {
@@ -282,6 +356,13 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
         for i in left {
             let b = &project.bricks[&i.id];
             say!("  {:<44} {:>4} words  {}", i.id, b.words(), b.title);
+        }
+    }
+    let decided = decision::of(project, &id);
+    if !decided.is_empty() {
+        say!("\nDecided or still open (scrumia-spec decision <name>):");
+        for d in decided {
+            say!("  {}: {}", d.id, d.brief());
         }
     }
     let guard = proposal::guard(project, &id);

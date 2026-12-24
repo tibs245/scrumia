@@ -4,13 +4,16 @@ pub mod area;
 pub mod brick;
 pub mod check;
 pub mod cross;
+pub mod decision;
 pub mod legacy;
+pub mod news;
 pub mod preferences;
 pub mod project;
 pub mod proposal;
 pub mod search;
 pub mod sketch;
 pub mod studio;
+pub mod submit;
 pub mod weight;
 
 pub use project::Project;

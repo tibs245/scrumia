@@ -1,0 +1,26 @@
+# A decision
+
+- uses: constraint/names-not-numbers
+
+## Data
+
+- `file`: One Markdown file, `specs/decisions/<name>.md`, so two branches that each add one never conflict.
+- `question`: The title is the question, and ends with a question mark.
+- `answer-first`: Then, in this order: the answer, why, the context, the options. A reader who stops early has the most useful part.
+- `options`: At least two, each with what it gains and what it costs. The answer is one of them. While the question is open, it is the suggested one.
+- `state`: `open`, `settled-by-agent` when an agent chose alone, `settled-by-person`. Settled carries its day.
+- `sorted-by`: What it is about (bricks or rules), its impact if it is wrong (high, medium, low), its domain (product, UX, security, technical, data, legal, process), the moment it came up (design, development, review), and whether it blocks work.
+- `drawing`: Optional: a drawing of `specs/sketches/`, when seeing it says more than reading it.
+
+## Rules
+
+- `short-form`: The question, the answer, who settled it, when and the impact make one line, computed from the file. It is all that is shown until someone opens it.
+- `priority-is-computed`: Open ones first, then those an agent settled alone; within each, what blocks, then the impact, then how many features it reaches. Nobody maintains a second scale.
+- `person-in-their-words`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs.
+- `too-heavy-for-an-agent`: An agent settles nothing alone when the impact is high or the domain is security or legal: it leaves the question open, with its suggestion.
+
+## Criteria
+
+- `incomplete-is-refused` (limit): Given a decision with one option, no context, an answer outside its options, or an answer without a why, when the specs are checked, then each is an error. Test: `a_decision_that_cannot_be_judged_is_an_error`.
+- `agent-never-signs-for-a-person` (limit): Given a decision marked as settled by a person without their words, or settled by an agent on a legal, security or high-impact matter, when the specs are checked, then it is an error. Test: `an_agent_never_signs_for_a_person_nor_settles_what_is_too_heavy`.
+- `about-something-real` (limit): Given a decision about a rule that no longer exists, when the specs are checked, then it is an error. Test: `a_decision_about_nothing_is_an_error`.

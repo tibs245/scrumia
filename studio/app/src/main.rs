@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use scrumia_spec::project::find_root;
-use scrumia_spec::{preferences, proposal, search, studio, Project};
+use scrumia_spec::{decision, news, preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -53,6 +53,17 @@ fn approve(root: State<Root>, id: String) -> Result<Vec<Text>, String> {
 }
 
 #[tauri::command]
+fn settle(root: State<Root>, id: String, option: String, own: String, said: String) -> Result<(), String> {
+    decision::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
+}
+
+#[tauri::command]
+fn changes(root: State<Root>) -> Result<String, String> {
+    let root = root.get()?;
+    Ok(news::brief(&news::between(&Project::at_revision(&root, "HEAD")?, &Project::open(&root)?, None), "the last commit"))
+}
+
+#[tauri::command]
 fn preferences() -> Result<serde_json::Value, String> {
     let path = preferences::path()?;
     Ok(serde_json::json!({ "path": path, "chosen": preferences::read(&path)? }))
@@ -68,7 +79,7 @@ fn main() {
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
-        .invoke_handler(tauri::generate_handler![studio, find, open, decide, approve, preferences, prefer])
+        .invoke_handler(tauri::generate_handler![studio, find, open, decide, approve, preferences, prefer, settle, changes])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

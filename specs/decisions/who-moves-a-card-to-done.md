@@ -1,0 +1,30 @@
+# Who moves a card to `Done` when the work is merged?
+
+- state: open
+- answer: the-step-that-merges
+- impact: medium
+- domain: process
+- moment: development
+- about: mechanism/github-ticket-lifecycle.to-done
+- about: mechanism/github-ticket-lifecycle.to-done-with-the-sprint
+
+## Why
+
+- A card left in review counts as unfinished work in every reading of the board.
+
+## Context
+
+- Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
+- The lifecycle has a step `done`, and says in the same breath that no skill performs it.
+
+## Options
+
+- `the-step-that-merges`: The skill that sees the merge moves it.
+  - for: The same behaviour on GitHub and on a local tracker.
+  - against: A merge made by hand on the site is only noticed at the next reading.
+- `the-platform`: A GitHub project automation moves it.
+  - for: Works for merges made by hand too, with no code here.
+  - against: To be set up in every project, and nothing equivalent without GitHub.
+- `nobody`: A person moves it.
+  - for: Nothing to build.
+  - against: It is forgotten, and the board drifts away from the truth.

@@ -69,6 +69,22 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
 
+  await go("#/decision/how-agents-learn-what-changed");
+  await shows("An agent chose, nobody has confirmed");
+  // Tauri tightens the page's policy: a drawing and a bar must keep their styles all the same.
+  await until("the drawing is drawn", () => js("return getComputedStyle(document.querySelector('iframe').contentDocument.querySelector('.box')).borderTopWidth === '2px'"));
+  await js("const o = document.getElementById('own'); o.value = 'A bell rings.'; o.dispatchEvent(new Event('input')); document.getElementById('said').value = 'I want to hear it.'");
+  await click(".decide .primary");
+  await shows("Decided. The bricks it concerns");
+  const settled = fs.readFileSync(file("decisions/how-agents-learn-what-changed.md"), "utf8");
+  assert.match(settled, /- state: settled-by-person\n- answer: own-answer\n/);
+  assert.match(settled, /- said: I want to hear it\.\n/);
+  await shot("decided");
+
+  await go("#/analysis/feature/roadmap");
+  await until("the bar has its parts", () => js("const w = [...document.querySelectorAll('.part')].map((p) => p.offsetWidth); return w.length > 2 && Math.max(...w) > 2 * Math.min(...w)"));
+  await shot("analysis");
+
   await go("#/map");
   await shows("What the specs are made of");
   const bricks = fs.readdirSync(file("bricks"), { recursive: true }).filter((f) => f.endsWith(".md")).length;

@@ -13,7 +13,7 @@ pub struct Hit {
     pub source: &'static str,
 }
 
-fn tokens(text: &str) -> Vec<String> {
+pub(crate) fn tokens(text: &str) -> Vec<String> {
     text.to_lowercase()
         .split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.len() > 1)
@@ -38,6 +38,14 @@ pub fn find(project: &Project, query: &str, limit: usize) -> Vec<Hit> {
             title: format!("{} [{}]", p.title, p.state),
             text: format!("{} {}", p.reason, what.join(" ")),
             source: "proposal",
+        });
+    }
+    for d in project.decisions.values() {
+        docs.push(Hit {
+            at: crate::decision::path(&d.id),
+            title: format!("{} [{}]", d.title, d.state),
+            text: format!("{} {} {}", d.chosen().map(|c| c.text.as_str()).unwrap_or(""), d.why.join(" "), d.context.join(" ")),
+            source: "decision",
         });
     }
     for l in &project.legacy {

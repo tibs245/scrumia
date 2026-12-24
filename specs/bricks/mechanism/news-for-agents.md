@@ -1,0 +1,15 @@
+# Telling agents at work what changed
+
+- uses: data/decision
+
+## Rules
+
+- `names-only`: The message names the decisions that changed, each in its short form, and the rules added, reworded or removed, by name. It says how to read each one, and gives no other text.
+- `computed`: It is the difference between the specs at a given commit and the specs as they are. No list is kept by hand.
+- `narrowed-to-a-feature`: Narrowed to a feature, it keeps what touches it or a brick it includes. That is what an agent asks for, from the commit it started at.
+- `nothing-is-said`: When nothing changed, it says so in one line.
+
+## Criteria
+
+- `only-what-changed` (nominal): Given a decision settled and a rule reworded since a commit, when the message is asked for, then it names both, and neither the rule's text nor the unchanged ones. Test: `the_message_names_what_changed_and_nothing_else`.
+- `only-what-concerns` (nominal): Given a change in a brick a feature does not include, when the message is narrowed to that feature, then it says that nothing changed. Test: `the_message_names_what_changed_and_nothing_else`.

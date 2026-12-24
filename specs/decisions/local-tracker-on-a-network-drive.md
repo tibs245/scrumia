@@ -1,0 +1,27 @@
+# Is the local tracker supported on a network drive?
+
+- state: open
+- answer: not-supported
+- impact: medium
+- domain: technical
+- moment: design
+- about: feature/local-tracking.one-machine-one-filesystem
+- about: feature/local-tracking.why-mkdir
+
+## Why
+
+- Its lock is not certain there, and a lock that fails loses tickets without a word.
+
+## Context
+
+- Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
+- One rule says no guarantee holds across a network share. The reason given for the lock says it works on such directories.
+
+## Options
+
+- `not-supported`: No, and the documentation says so.
+  - for: No promise that cannot be kept.
+  - against: Whoever works from a network folder has to put the store elsewhere.
+- `supported`: Yes.
+  - for: Works wherever the project is.
+  - against: Has to be proven on each kind of drive, and cannot be on the oldest.

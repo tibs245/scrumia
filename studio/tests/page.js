@@ -6,134 +6,149 @@ const [page_, shots] = process.argv.slice(2);
 (async () => {
   const browser = await chromium.launch();
   const errors = [];
-  for (const [name, viewport] of Object.entries({ wide: { width: 1280, height: 860 }, narrow: { width: 390, height: 844 } })) {
-    for (const colorScheme of ["light", "dark"]) {
-      const page = await browser.newPage({ viewport, colorScheme });
-      page.on("pageerror", (e) => errors.push(String(e)));
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-      const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
-      const routes = ["", "map", "todo", "preferences", "proposals", "analysis", "find/queue", ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
-      for (const route of routes) {
-        await page.evaluate((r) => (location.hash = `#/${r}`), route);
-        await page.waitForTimeout(20);
-        assert.ok(await page.locator("h1").count(), `${route} shows nothing`);
-        assert.equal(await page.locator("h1", { hasText: "Not here any more" }).count(), 0, route);
-        const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-        assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
-        const dead = await page.evaluate(() => [...document.querySelectorAll("main a")].map((a) => a.getAttribute("href")).filter((h) => {
-          const [, screen, ...rest] = h.split("/");
-          if (["", "map", "todo", "analysis", "proposals", "preferences"].includes(screen) && !rest.length) return false;
-          const id = rest.join("/");
-          return !({ brick: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals }[screen] || []).some((x) => x.id === id);
-        }));
-        assert.deepEqual(dead, [], `${route} leads nowhere`);
-      }
-      if (shots) {
-        for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"]]) {
-          await page.evaluate((r) => (location.hash = `#/${r}`), route);
-          await page.waitForTimeout(80);
-          await page.screenshot({ path: `${shots}/${name}-${colorScheme}-${file}.png` });
-        }
-      }
-      if (name === "wide") {
-        await page.evaluate(() => (location.hash = "#/analysis/feature/roadmap"));
-        const sprint = data.bricks.find((b) => b.id === "feature/roadmap").weight.parts.findIndex((p) => p.id === "data/sprint");
-        await page.locator(`.part[data-part="${sprint}"]`).hover();
-        assert.match(await page.locator(".tip").innerText(), /^\d+ words A sprint of the roadmap, \d+ %$/);
-        assert.equal(await page.locator("details.on").getAttribute("data-row"), String(sprint));
-        for (const b of data.bricks.filter((x) => x.sketch)) {
-          await page.evaluate((id) => (location.hash = `#/brick/${id}`), b.id);
-          await page.locator("h1", { hasText: b.title }).waitFor();
-          const drawing = page.frameLocator("iframe");
-          await drawing.locator("body").waitFor();
-          const numbers = await drawing.locator("[data-n]").evaluateAll((all) => [...new Set(all.map((e) => e.dataset.n))]);
-          assert.ok(numbers.length, `${b.id}: the sketch draws no rule`);
-          const ids = await page.locator("main .id").allInnerTexts();
-          assert.equal(new Set(ids).size, ids.length, `${b.id}: a rule is shown twice`);
-          assert.deepEqual(await page.locator(".number").allInnerTexts(), numbers, `${b.id}: the drawing and the rules disagree`);
-        }
-        await page.evaluate(() => (location.hash = "#/map"));
-        const shared = page.locator('.node[data-id="constraint/one-write-queue"]');
-        await shared.focus();
-        const lit = await page.locator(".node.on").evaluateAll((all) => all.map((n) => n.dataset.id));
-        for (const f of ["issues-table", "questions-inbox", "roadmap"]) assert.ok(lit.includes(`feature/${f}`), `${f} is not lit`);
-        assert.ok(!lit.includes("feature/studio-map"));
-
-        await page.evaluate(() => (location.hash = "#/"));
-        await page.getByRole("button", { name: /^Contract/ }).click();
-        const hasContract = data.bricks.filter((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Contract")).length;
-        assert.equal(await page.locator(".tree > section > ul > li").count(), hasContract);
-        await page.getByRole("button", { name: /^Contract/ }).click();
-        await page.getByRole("button", { name: "The questions inbox", exact: true }).click();
-        const drawer = page.getByRole("dialog", { name: "The questions inbox" });
-        await drawer.getByText("For the person who drives long agent sessions").waitFor();
-        if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-drawer.png` });
-        await page.keyboard.press("Escape");
-        assert.equal(await drawer.count(), 0);
-        assert.equal(await page.evaluate(() => document.activeElement.textContent), "The questions inbox");
-        await page.keyboard.press("Enter");
-        await drawer.getByRole("link", { name: "Read it" }).click();
-        await page.locator("h1", { hasText: "The questions inbox" }).waitFor();
-        assert.equal(await drawer.count(), 0);
-        await page.evaluate(() => (location.hash = "#/"));
-
-        const row = page.locator('.tree li[data-id="feature/questions-inbox"]');
-        await row.locator(".fold").first().click();
-        const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
-        assert.deepEqual(await row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id)), uses);
-        const nested = row.locator(":scope > ul > li:has(.fold)").first();
-        await nested.locator(".fold").first().click();
-        assert.ok(await nested.locator(":scope > ul > li").count());
-
-        const box = page.getByRole("combobox");
-        const options = page.getByRole("option");
-        await page.keyboard.press("Control+k");
-        assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Map", "Roadmap", "To do", "Analysis", "Preferences"]);
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("Enter");
-        await page.locator("h1", { hasText: "What the specs are made of" }).waitFor();
-        await page.keyboard.press("Control+k");
-        await page.keyboard.type("questions inb");
-        await page.keyboard.press("Enter");
-        await page.locator("h1", { hasText: "The questions inbox" }).waitFor();
-        await page.getByRole("link", { name: "Analysis", exact: true }).first().focus();
-        await page.keyboard.press("Control+k");
-        await page.keyboard.type("zzqx");
-        await page.getByText("Nothing for “zzqx”").waitFor();
-        const before = page.url();
-        await page.keyboard.press("Enter");
-        assert.equal(page.url(), before);
-        await page.keyboard.press("Escape");
-        assert.equal(await box.count(), 0);
-        assert.equal(await page.evaluate(() => document.activeElement.textContent), "Analysis");
-        await page.getByRole("button", { name: /Search or go to/ }).click();
-        await box.fill("two processes");
-        await options.filter({ hasText: "are not protected" }).first().click();
-        await page.locator("h1", { hasText: "Writes go through one queue" }).waitFor();
-        await page.getByRole("button", { name: "Test" }).click();
-        await page.getByText("Nothing of its own for this reader.").waitFor();
-        assert.equal(await page.getByRole("button", { name: /Approve/ }).count(), 0);
-      }
-      // The widest typeface must fit everywhere too, and a theme chosen here wins over the system's.
-      await page.evaluate(() => (location.hash = "#/preferences"));
-      const other = colorScheme === "light" ? "Dark" : "Light";
-      await page.getByLabel(other, { exact: true }).check();
-      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), other.toLowerCase());
-      await page.getByLabel("OpenDyslexic").check();
-      assert.ok(await page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes("OpenDyslexic") && f.status === "loaded"))));
-      for (const route of ["", "map", "todo", "preferences", "proposals", "analysis", "brick/feature/questions-inbox", "analysis/feature/roadmap", "proposal/protect-two-processes"]) {
-        await page.evaluate((r) => (location.hash = `#/${r}`), route);
-        await page.waitForTimeout(40);
-        const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-        assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over} in OpenDyslexic`);
-        if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-dyslexic-${route.replaceAll("/", "-") || "tree"}.png` });
-      }
-      await page.reload();
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.font), "opendyslexic");
-      await page.evaluate(() => localStorage.clear());
-      await page.close();
+  const sizes = { wide: { width: 1280, height: 860 }, narrow: { width: 390, height: 844 } };
+  // One page per size and theme, each with its own storage, all at once.
+  await Promise.all(Object.entries(sizes).flatMap(([name, viewport]) => ["light", "dark"].map(async (colorScheme) => {
+    const page = await browser.newPage({ viewport, colorScheme });
+    page.on("pageerror", (e) => errors.push(String(e)));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
+    const routes = ["", "map", "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    for (const route of routes) {
+      await page.evaluate((r) => (location.hash = `#/${r}`), route);
+      await page.waitForTimeout(20);
+      assert.ok(await page.locator("h1").count(), `${route} shows nothing`);
+      assert.equal(await page.locator("h1", { hasText: "Not here any more" }).count(), 0, route);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
+      const dead = await page.evaluate(() => [...document.querySelectorAll("main a")].map((a) => a.getAttribute("href")).filter((h) => {
+        const [, screen, ...rest] = h.split("/");
+        if (["", "map", "todo", "analysis", "proposals", "decisions", "preferences"].includes(screen) && !rest.length) return false;
+        const id = rest.join("/");
+        return !({ brick: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions }[screen] || []).some((x) => x.id === id);
+      }));
+      assert.deepEqual(dead, [], `${route} leads nowhere`);
     }
-  }
+    if (shots) {
+      for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"], ["decisions", "decisions"], ["decision", "decision/how-agents-learn-what-changed"]]) {
+        await page.evaluate((r) => (location.hash = `#/${r}`), route);
+        await page.waitForTimeout(80);
+        await page.screenshot({ path: `${shots}/${name}-${colorScheme}-${file}.png` });
+      }
+    }
+    if (name === "wide") {
+      await page.evaluate(() => (location.hash = "#/analysis/feature/roadmap"));
+      const sprint = data.bricks.find((b) => b.id === "feature/roadmap").weight.parts.findIndex((p) => p.id === "data/sprint");
+      await page.locator(`.part[data-part="${sprint}"]`).hover();
+      assert.match(await page.locator(".tip").innerText(), /^\d+ words A sprint of the roadmap, \d+ %$/);
+      assert.equal(await page.locator("details.on").getAttribute("data-row"), String(sprint));
+      for (const b of data.bricks.filter((x) => x.sketch)) {
+        await page.evaluate((id) => (location.hash = `#/brick/${id}`), b.id);
+        await page.locator("h1", { hasText: b.title }).waitFor();
+        const drawing = page.frameLocator("iframe");
+        await drawing.locator("body").waitFor();
+        const numbers = await drawing.locator("[data-n]").evaluateAll((all) => [...new Set(all.map((e) => e.dataset.n))]);
+        assert.ok(numbers.length, `${b.id}: the sketch draws no rule`);
+        const ids = await page.locator("main .id").allInnerTexts();
+        assert.equal(new Set(ids).size, ids.length, `${b.id}: a rule is shown twice`);
+        assert.deepEqual(await page.locator(".number").allInnerTexts(), numbers, `${b.id}: the drawing and the rules disagree`);
+      }
+      await page.evaluate(() => (location.hash = "#/map"));
+      const shared = page.locator('.node[data-id="constraint/one-write-queue"]');
+      await shared.focus();
+      const lit = await page.locator(".node.on").evaluateAll((all) => all.map((n) => n.dataset.id));
+      for (const f of ["issues-table", "questions-inbox", "roadmap"]) assert.ok(lit.includes(`feature/${f}`), `${f} is not lit`);
+      assert.ok(!lit.includes("feature/studio-map"));
+
+      await page.evaluate(() => (location.hash = "#/"));
+      await page.getByRole("button", { name: /^Contract/ }).click();
+      const hasContract = data.bricks.filter((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Contract")).length;
+      assert.equal(await page.locator(".tree > section > ul > li").count(), hasContract);
+      await page.getByRole("button", { name: /^Contract/ }).click();
+      await page.getByRole("button", { name: "The questions inbox", exact: true }).click();
+      const drawer = page.getByRole("dialog", { name: "The questions inbox" });
+      await drawer.getByText("For the person who drives long agent sessions").waitFor();
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-drawer.png` });
+      await page.keyboard.press("Escape");
+      assert.equal(await drawer.count(), 0);
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), "The questions inbox");
+      await page.keyboard.press("Enter");
+      await drawer.getByRole("link", { name: "Read it" }).click();
+      await page.locator("h1", { hasText: "The questions inbox" }).waitFor();
+      assert.equal(await drawer.count(), 0);
+      await page.evaluate(() => (location.hash = "#/"));
+
+      await page.evaluate(() => (location.hash = "#/decisions"));
+      const cards = page.locator("main .asks");
+      assert.equal(await cards.count(), data.decisions.length);
+      await page.getByLabel("State").selectOption("settled-by-agent");
+      assert.equal(await cards.count(), data.decisions.filter((d) => d.state === "settled-by-agent").length);
+      await page.getByLabel("State").selectOption("");
+      await cards.first().click();
+      await page.locator("h1", { hasText: data.decisions[0].title }).waitFor();
+      const read = (await page.locator("main").innerText()).toLowerCase();
+      const order = [data.decisions[0].title, "suggested answer", "the choices", "where it comes from"].map((t) => read.indexOf(t.toLowerCase()));
+      assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), `not answer first: ${order}`);
+      assert.equal(await page.getByRole("button", { name: "Decide" }).count(), 0);
+      await page.evaluate(() => (location.hash = "#/"));
+
+      const row = page.locator('.tree li[data-id="feature/questions-inbox"]');
+      await row.locator(".fold").first().click();
+      const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
+      assert.deepEqual(await row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id)), uses);
+      const nested = row.locator(":scope > ul > li:has(.fold)").first();
+      await nested.locator(".fold").first().click();
+      assert.ok(await nested.locator(":scope > ul > li").count());
+
+      const box = page.getByRole("combobox");
+      const options = page.getByRole("option");
+      await page.keyboard.press("Control+k");
+      assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Map", "Roadmap", "Decisions", "To do", "Analysis", "Preferences"]);
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+      await page.locator("h1", { hasText: "What the specs are made of" }).waitFor();
+      await page.keyboard.press("Control+k");
+      await page.keyboard.type("questions inb");
+      await page.keyboard.press("Enter");
+      await page.locator("h1", { hasText: "The questions inbox" }).waitFor();
+      await page.getByRole("link", { name: "Analysis", exact: true }).first().focus();
+      await page.keyboard.press("Control+k");
+      await page.keyboard.type("zzqx");
+      await page.getByText("Nothing for “zzqx”").waitFor();
+      const before = page.url();
+      await page.keyboard.press("Enter");
+      assert.equal(page.url(), before);
+      await page.keyboard.press("Escape");
+      assert.equal(await box.count(), 0);
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), "Analysis");
+      await page.getByRole("button", { name: /Search or go to/ }).click();
+      await box.fill("two processes");
+      await options.filter({ hasText: "are not protected" }).first().click();
+      await page.locator("h1", { hasText: "Writes go through one queue" }).waitFor();
+      await page.getByRole("button", { name: "Test" }).click();
+      await page.getByText("Nothing of its own for this reader.").waitFor();
+      assert.equal(await page.getByRole("button", { name: /Approve/ }).count(), 0);
+    }
+    // The widest typeface must fit everywhere too, and a theme chosen here wins over the system's.
+    await page.evaluate(() => (location.hash = "#/preferences"));
+    const other = colorScheme === "light" ? "Dark" : "Light";
+    await page.getByLabel(other, { exact: true }).check();
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), other.toLowerCase());
+    await page.getByLabel("OpenDyslexic").check();
+    assert.ok(await page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes("OpenDyslexic") && f.status === "loaded"))));
+    for (const route of ["", "map", "todo", "preferences", "proposals", "decisions", "decision/how-agents-learn-what-changed", "analysis", "brick/feature/questions-inbox", "analysis/feature/roadmap", "proposal/protect-two-processes"]) {
+      await page.evaluate((r) => (location.hash = `#/${r}`), route);
+      await page.waitForTimeout(40);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over} in OpenDyslexic`);
+      if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-dyslexic-${route.replaceAll("/", "-") || "tree"}.png` });
+    }
+    await page.reload();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.font), "opendyslexic");
+    await page.evaluate(() => localStorage.clear());
+    await page.close();
+  })));
   assert.deepEqual(errors, []);
   await browser.close();
   console.log("page: every screen opens, fits and leads somewhere");

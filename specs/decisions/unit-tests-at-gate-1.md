@@ -1,0 +1,27 @@
+# Which unit tests run before a ticket is reviewed?
+
+- state: open
+- answer: the-touched-app
+- impact: low
+- domain: technical
+- moment: development
+- about: constraint/test-levels-by-moment.at-gate-1
+- about: constraint/test-levels-by-moment.gate-1-runs-unit-and-impacted
+
+## Why
+
+- The full run already happens at the end of the sprint, and this check runs again after each rebase.
+
+## Context
+
+- Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
+- The rule says all unit tests; its own criterion says those of the touched app.
+
+## Options
+
+- `the-touched-app`: All those of the app the ticket touches.
+  - for: Fast enough to run at every rebase.
+  - against: A break in another app is found only at the end of the sprint.
+- `all-apps`: All those of the project.
+  - for: Nothing breaks elsewhere unseen.
+  - against: Slower with each app added, for a rare catch.

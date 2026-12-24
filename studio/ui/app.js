@@ -8,10 +8,14 @@ const PLACES = [
   ["Features", "#/", "Everything the product does, by area", "tree"],
   ["Map", "#/map", "Explore what is tied to what", "map"],
   ["Roadmap", "#/proposals", "What comes next, later, or not at all", "road"],
+  ["Decisions", "#/decisions", "What was settled, by whom, and what is open", "scales"],
   ["To do", "#/todo", "What waits for you", "todo"],
   ["Analysis", "#/analysis", "What each feature weighs", "bars"],
   ["Preferences", "#/preferences", "The typeface and the theme you read with", "sliders"],
 ];
+const SETTLED = { open: "To decide", "settled-by-agent": "Chosen by an agent alone", "settled-by-person": "Decided by a person" };
+const ANSWERED = { open: "Suggested answer", "settled-by-agent": "An agent chose, nobody has confirmed", "settled-by-person": "Decided" };
+const DOMAIN = { product: "🎯 Product", ux: "👁️ UX", security: "🔒 Security", technical: "⚙️ Technical", data: "🗄️ Data", legal: "⚖️ Legal", process: "🔁 Process" };
 const CHOICES = {
   font: ["Typeface", { standard: "Standard", mono: "Monospace", opendyslexic: "OpenDyslexic", system: "Your system's" }],
   theme: ["Theme", { system: "Same as the system", light: "Light", dark: "Dark" }],
@@ -29,6 +33,9 @@ const ICON = {
   tree: '<path d="M5 4v14h6M5 10h6M14 7h6v5h-6zM14 15h6v5h-6z"/>',
   map: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 11l9-5M7.5 13l9 5"/>',
   road: '<path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/>',
+  scales: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+  plus: '<path d="M12 6v12M6 12h12"/>',
+  minus: '<path d="M6 12h12"/>',
   todo: '<path d="M4 12l5 5L20 6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
@@ -37,6 +44,7 @@ const ICON = {
   contract: '<path d="M8 4c-3 0-2 4-2 6s-2 2-2 2 2 0 2 2-1 6 2 6M16 4c3 0 2 4 2 6s2 2 2 2-2 0-2 2 1 6-2 6"/>',
   data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
   untested: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>',
+  ask: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.5v.3"/>',
   idea: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z"/>',
 };
 /** Read from the specs, never written in them: a tag cannot be out of date. */
@@ -47,6 +55,7 @@ const TAG = {
   data: ["Data", (b) => b.facts.some((f) => f.view === "Data")],
   untested: ["No automated test", (b) => !b.weight.tested],
   idea: ["Ideas waiting", (b) => ideas(b).length > 0],
+  ask: ["Decisions waiting", (b) => pending(b).length > 0],
 };
 let data = window.SNAPSHOT;
 let chosenView = "Everything";
@@ -152,6 +161,8 @@ function arrange(columns, edges) {
 const features = () => data.bricks.filter((b) => b.kind === "feature");
 const purpose = (b) => b.facts.find((f) => f.view === "Why")?.text ?? "";
 const ideas = (b) => data.proposals.filter((p) => b.proposals.includes(p.id) && p.state !== "declined");
+const decided = (b) => data.decisions.filter((d) => b.decisions.includes(d.id));
+const pending = (b) => decided(b).filter((d) => d.state !== "settled-by-person");
 const tagsOf = (b) => Object.keys(TAG).filter((t) => TAG[t][1](b));
 const areaOf = (b) => data.areas.find((a) => a.name === b?.area) ?? { icon: "•", name: b?.area ?? "Without an area", colour: "slate", text: "" };
 const tile = (area) => h("span", { class: "tile", "data-colour": area.colour, "aria-hidden": "true" }, area.icon);
@@ -216,6 +227,7 @@ function openDrawer(b) {
       h("div", { class: "chips" }, tagsOf(b).map((t) => h("span", { class: `chip ${t}` }, icon(t), TAG[t][0]))),
       h("dl", { class: "figures" }, [[w.total.toLocaleString("en"), "words, all included"], [`${w.tested} of ${w.criteria}`, "criteria with a test"], [String(parts.length), parts.length === 1 ? "brick included" : "bricks included"]]
         .map(([n, what]) => h("div", {}, h("dt", {}, what), h("dd", {}, n)))),
+      list("Decisions", decided(b).map((d) => h("li", {}, h("a", { href: `#/decision/${d.id}` }, prose(d.title)), h("small", { class: d.state === "settled-by-person" ? "soft" : "yours" }, SETTLED[d.state])))),
       list("Ideas waiting on it", ideas(b).map((p) => h("li", {}, h("a", { href: `#/proposal/${p.id}` }, p.title), h("small", { class: "soft" }, STATE[p.state])))),
       list("Made of", parts.map((p) => h("li", {}, h("a", { href: link(p) }, titleOf(p)))))),
     h("footer", {}, h("a", { class: "go", href: link(b.id) }, "Read it"), h("a", { href: `#/analysis/${b.id}` }, "Analysis")));
@@ -226,6 +238,8 @@ function openDrawer(b) {
 function waiting() {
   const open = data.proposals.filter((p) => p.state === "undecided");
   return {
+    decisions: data.decisions.filter((d) => d.state === "open"),
+    alone: data.decisions.filter((d) => d.state === "settled-by-agent"),
     questions: open.filter((p) => p.questions.length),
     ready: data.proposals.filter((p) => p.state === "next" && p.changes.length && !p.blockers.length),
     unsorted: open.filter((p) => !p.questions.length),
@@ -233,17 +247,20 @@ function waiting() {
 }
 
 function screenTodo() {
-  const { questions, ready, unsorted } = waiting();
+  const { decisions, alone, questions, ready, unsorted } = waiting();
   const part = (title, hint, all, body) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("p", { class: "soft measure" }, hint),
     h("div", { class: "cards" }, all.map((p) => h("a", { class: "card", href: `#/proposal/${p.id}` }, h("h3", {}, p.title), body(p))))) : "";
   const why = (p) => h("p", { class: "soft" }, prose(p.reason));
   const problem = (f) => h("li", {}, prose(f.message), bricks.has(f.about) ? [" ", h("a", { href: link(f.about) }, "Open")] : "");
   const repair = [["To repair", data.findings.filter((f) => f.error)], ["To look at", data.findings.filter((f) => !f.error)]]
     .map(([title, all]) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("ul", { class: "list measure" }, all.map(problem))) : "");
-  const nothing = !questions.length && !ready.length && !unsorted.length && !data.findings.length;
+  const choices = (title, hint, all) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("p", { class: "soft measure" }, hint), h("div", { class: "cards" }, all.map(decisionCard))) : "";
+  const nothing = !decisions.length && !alone.length && !questions.length && !ready.length && !unsorted.length && !data.findings.length;
   show(h("h1", {}, nothing ? "Nothing waits for you" : "What waits for you"),
+    choices("To decide", "The most pressing first. Each has a suggested answer.", decisions),
+    choices("Chosen without you", "An agent settled them while working. Confirm them, or choose otherwise.", alone),
     repair,
-    part("Questions to answer", "The idea stays closed until someone answers.", questions, (p) => h("ul", { class: "asked" }, p.questions.map((q) => h("li", {}, prose(q))))),
+    part("Questions on an idea", "The idea stays closed until someone answers.", questions, (p) => h("ul", { class: "asked" }, p.questions.map((q) => h("li", {}, prose(q))))),
     part("Ready to be approved", "Nothing blocks them: approving writes them into the specs.", ready, why),
     part("Ideas to sort", "Next version, later, or declined.", unsorted, why));
 }
@@ -278,13 +295,18 @@ function section(brick, view, drawn) {
   return wanted(view) && all.length ? h("section", { class: "section" }, h("h2", {}, view), all.map((f) => fact(f))) : null;
 }
 
-/** The drawing beside the sentences it draws, joined by a number. */
-function screenWithSketch(b) {
-  const { html, rules } = b.sketch;
-  const frame = h("iframe", { sandbox: "allow-same-origin", srcdoc: html, title: `Sketch of ${b.title}` });
+function drawingFrame(html, title) {
+  const frame = h("iframe", { sandbox: "allow-same-origin", srcdoc: html, title });
   // No script runs in there: the page only reads how tall the drawing is.
   const fit = () => { const doc = frame.contentDocument; if (doc?.body) frame.style.height = `${doc.documentElement.offsetHeight + 4}px`; };
   frame.addEventListener("load", () => { fit(); new ResizeObserver(fit).observe(frame); });
+  return frame;
+}
+
+/** The drawing beside the sentences it draws, joined by a number. */
+function screenWithSketch(b) {
+  const { html, rules } = b.sketch;
+  const frame = drawingFrame(html, `Sketch of ${b.title}`);
   const drawn = rules.map((r, i) => {
     const [id, name] = r.split(".");
     const from = bricks.get(id);
@@ -315,6 +337,7 @@ function screenBrick(id) {
     h("div", { class: "switch", role: "group", "aria-label": "Reader" }, Object.keys(VIEW).map((v) =>
       h("button", { type: "button", "aria-pressed": String(v === chosenView), onclick: () => { chosenView = v; screenBrick(id); main.querySelector("[aria-pressed=true]").focus(); } }, v))),
     proposals.length ? h("p", { class: "soft" }, "Thought of, not approved: ", proposals.flatMap((p, i) => [i ? ", " : "", h("a", { href: `#/proposal/${p.id}` }, p.title), ` (${STATE[p.state].toLowerCase()})`])) : "",
+    decided(b).length ? h("p", { class: "soft" }, "Decisions behind it: ", decided(b).flatMap((d, i) => [i ? ", " : "", h("a", { href: `#/decision/${d.id}` }, prose(d.title)), ` (${SETTLED[d.state].toLowerCase()})`])) : "",
     h("div", {}, own.length ? own : h("p", { class: "soft" }, "Nothing of its own for this reader.")),
   );
 }
@@ -438,11 +461,11 @@ function screenProposal(id) {
         list("Features to check again", p.recheck.map((r) => h("li", {}, h("a", { href: link(r) }, titleOf(r))))),
         list("Tickets it would open", p.tickets.map((t) => h("li", {}, t.title, t.after.length ? h("small", { class: "soft" }, ` after ${t.after.map(titleOf).join(", ")}`) : "")))),
     ),
-    invoke ? decision(p) : h("p", { class: "soft" }, "This is a read-only copy. Decide from the application or with `scrumia-spec decide`.".replaceAll("`", "")),
+    invoke ? sorting(p) : h("p", { class: "soft" }, "This is a read-only copy. Decide from the application or with `scrumia-spec decide`.".replaceAll("`", "")),
   );
 }
 
-function decision(p) {
+function sorting(p) {
   const reason = h("textarea", { id: "reason", rows: 2 });
   reason.value = p.reason;
   const act = async (work, done) => {
@@ -464,6 +487,72 @@ function decision(p) {
       Object.entries(STATE).filter(([s]) => s !== p.state).map(([s, name]) => h("button", { type: "button", "data-state": s, onclick: () => move(s) }, `Move to ${name.toLowerCase()}`))));
 }
 
+const chosenAnswer = (d) => d.options.find((o) => o.name === d.answer);
+const about = (d) => h("div", { class: "chips" }, h("span", { class: "chip" }, DOMAIN[d.domain] ?? d.domain), h("span", { class: `chip impact ${d.impact}` }, `${d.impact[0].toUpperCase()}${d.impact.slice(1)} impact`), d.blocks && h("span", { class: "chip idea" }, "Blocks work"));
+
+function decisionCard(d) {
+  return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, h("h3", {}, prose(d.title)),
+    chosenAnswer(d) && h("p", {}, h("small", {}, `${ANSWERED[d.state]}: `), prose(chosenAnswer(d).text)), about(d));
+}
+
+const narrowed = { state: "", domain: "", impact: "" };
+function screenDecisions() {
+  const cards = h("div", { class: "cards" });
+  const found = h("p", { class: "soft", role: "status" });
+  const draw = () => {
+    const kept = data.decisions.filter((d) => Object.entries(narrowed).every(([k, v]) => !v || d[k] === v));
+    cards.replaceChildren(...kept.map(decisionCard));
+    found.textContent = kept.length === data.decisions.length ? `${plural(kept.length, "question")}, the most pressing first.` : `${kept.length} of ${plural(data.decisions.length, "question")}`;
+  };
+  const pick = (key, label, names) => h("label", {}, label, h("select", { onchange: (e) => { narrowed[key] = e.target.value; draw(); } },
+    [["", "All"], ...Object.entries(names)].map(([v, name]) => h("option", { value: v, selected: narrowed[key] === v }, name))));
+  const text = h("pre", { hidden: true, tabindex: 0 });
+  draw();
+  show(h("div", { class: "stack" }, h("h1", {}, "What was decided, and what is open"), found,
+    h("div", { class: "filters" }, pick("state", "State", SETTLED), pick("domain", "Domain", DOMAIN), pick("impact", "Impact", { high: "High", medium: "Medium", low: "Low" }))),
+    cards,
+    invoke ? h("section", { class: "stack" }, h("h2", {}, "Tell the agents at work"), h("p", { class: "soft measure" }, "What changed since the last commit, by name only. Each agent opens what concerns it."),
+      h("div", {}, h("button", { type: "button", id: "changes", onclick: async () => { try { text.textContent = await invoke("changes"); text.hidden = false; text.focus(); } catch (e) { say(String(e)); } } }, "Write the message")), text) : "");
+}
+
+/** Answer first, then why, then the choices side by side, then where the question comes from. */
+function screenDecision(id) {
+  const d = data.decisions.find((x) => x.id === id);
+  if (!d) return missing(id);
+  const answer = chosenAnswer(d);
+  const lines = (all, sign) => all.map((t) => h("li", { class: sign }, icon(sign), h("span", {}, h("span", { class: "unseen" }, sign === "plus" ? "For: " : "Against: "), prose(t))));
+  show(
+    h("div", { class: "stack measure" }, h("h1", {}, prose(d.title)), about(d)),
+    h("section", { class: `answer ${d.state}` }, h("p", { class: "soft" }, ANSWERED[d.state], d.settled && `, ${d.settled}`),
+      h("p", { class: "said" }, answer ? prose(answer.text) : "No answer suggested yet."),
+      d.why.length ? h("ul", { class: "why" }, d.why.map((w) => h("li", {}, prose(w)))) : "", d.said && !d.why.some((w) => w.includes(d.said)) && h("p", { class: "soft" }, `“${d.said}”`)),
+    d.drawn ? drawingFrame(d.drawn, `Drawing for: ${d.title}`) : "",
+    h("section", { class: "stack" }, h("h2", {}, "The choices"), h("div", { class: "options" }, d.options.map((o) => h("div", { class: "card" + (o.name === d.answer ? " picked" : "") }, h("h3", {}, prose(o.text)),
+      o.name === d.answer && h("small", {}, d.state === "open" ? "Suggested" : "Chosen"), h("ul", { class: "trade" }, lines(o.gains, "plus"), lines(o.costs, "minus")))))),
+    h("section", { class: "stack measure" }, h("h2", {}, "Where it comes from"), h("ul", { class: "why" }, d.context.map((c) => h("li", {}, prose(c)))),
+      h("p", {}, "It concerns ", d.about.flatMap((a, i) => [i ? ", " : "", h("a", { href: link(a.split(".")[0]) }, titleOf(a.split(".")[0]))]), "."),
+      d.reach.length ? h("details", {}, h("summary", {}, `Another answer would reach ${plural(d.reach.length, "feature")}`), h("ul", { class: "links body" }, d.reach.map((r) => h("li", {}, h("a", { href: link(r) }, titleOf(r)))))) : ""),
+    invoke ? settling(d) : h("p", { class: "soft" }, "This is a read-only copy. Decide from the application, or tell your agent."));
+}
+
+function settling(d) {
+  const said = h("textarea", { id: "said", rows: 2, placeholder: "Your reason, if you want to leave one" });
+  const own = h("input", { id: "own", type: "text", "aria-label": "Another answer", placeholder: "Another answer", oninput: () => { form.elements.option.value = "own-answer"; } });
+  const form = h("form", { class: "decide", onsubmit: async (e) => {
+    e.preventDefault();
+    const option = form.elements.option.value;
+    const mine = option === "own-answer";
+    if (mine && !own.value.trim()) { own.focus(); return say("Write your answer, or choose one of the others."); }
+    const text = mine ? own.value : d.options.find((o) => o.name === option)?.text;
+    try { await invoke("settle", { id: d.id, option, own: mine ? own.value : "", said: said.value.trim() || `Chosen in the studio: ${text}` }); await reload(); scrollTo(0, 0); say("Decided. The bricks it concerns may need rewording."); } catch (x) { say(String(x)); }
+  } }, h("h2", {}, { open: "Your decision", "settled-by-agent": "Confirm it, or choose otherwise" }[d.state] ?? "Change your mind"),
+    h("div", { class: "list", role: "radiogroup", "aria-label": "Answer" }, d.options.filter((o) => o.name !== "own-answer").map((o) => h("label", { class: "pick" }, h("input", { type: "radio", name: "option", value: o.name, checked: o.name === d.answer, required: true }), h("span", {}, prose(o.text)))),
+      h("div", { class: "pick" }, h("input", { type: "radio", name: "option", value: "own-answer", "aria-label": "Another answer, written beside", checked: d.answer === "own-answer" }), own)),
+    h("label", { for: "said" }, "Why"), said, h("div", {}, h("button", { class: "primary" }, "Decide")));
+  if (d.answer === "own-answer") own.value = chosenAnswer(d).text;
+  return form;
+}
+
 /** The copy has no engine behind it: it keeps the facts that hold every word. */
 async function answersTo(query) {
   if (invoke) return invoke("find", { query });
@@ -472,7 +561,7 @@ async function answersTo(query) {
     .filter((f) => words.every((w) => `${b.title} ${f.name} ${f.text}`.toLowerCase().includes(w)))
     .map((f) => ({ at: `${b.id}.${f.name}`, title: b.title, text: f.text, source: "brick" }))).slice(0, 12);
 }
-const target = (hit) => hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
+const target = (hit) => hit.source === "decision" ? `#/decision/${hit.at.split("/").pop().replace(".md", "")}` : hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
 const short = (text, max) => (text.length > max ? text.slice(0, max) + "…" : text);
 
 async function screenFind(query) {
@@ -506,6 +595,7 @@ function named(text) {
     ["Go to", closest(words, places, 3)],
     ["Features", closest(words, [...features().map(brick), ...data.legacy.map((l) => ({ name: l.title, href: link(l.id), note: "Not converted yet", around: l.id }))], 6)],
     ["Shared bricks", closest(words, data.bricks.filter((b) => b.kind !== "feature").map(brick), 4)],
+    ["Decisions", closest(words, data.decisions.map((d) => ({ name: d.title.replaceAll("`", ""), href: `#/decision/${d.id}`, note: SETTLED[d.state], sign: icon("scales") })), 4)],
     ["Roadmap", closest(words, data.proposals.map((p) => ({ name: p.title, href: `#/proposal/${p.id}`, note: STATE[p.state], sign: icon("idea") })), 4)],
   ];
 }
@@ -595,8 +685,8 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind }[screen] || screenTree)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", map: "#/map", todo: "#/todo", preferences: "#/preferences" }[screen];
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind }[screen] || screenTree)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", preferences: "#/preferences" }[screen];
   for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 
@@ -608,8 +698,7 @@ async function reload(draw = true) {
 
 function use() {
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
-  const { questions, ready, unsorted } = waiting();
-  document.getElementById("todo-count").textContent = questions.length + ready.length + unsorted.length + data.findings.length || "";
+  document.getElementById("todo-count").textContent = Object.values(waiting()).reduce((n, all) => n + all.length, data.findings.length) || "";
 }
 
 addEventListener("hashchange", async () => { say(""); drawer.close(); await route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });

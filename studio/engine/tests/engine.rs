@@ -1,5 +1,6 @@
 use scrumia_spec::proposal::{self, Change};
-use scrumia_spec::{brick, check, cross, preferences, search, sketch, studio, weight, Project};
+use scrumia_spec::submit::{self, Refused};
+use scrumia_spec::{brick, check, cross, decision, news, preferences, search, sketch, studio, weight, Project};
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
@@ -526,4 +527,119 @@ fn the_exported_page_carries_its_data_and_cannot_be_broken_by_it() {
     assert!(page.contains("\\u003c/script>"));
     assert!(!page.contains("Shows </script>"));
     assert!(studio::page(None).unwrap().contains("window.SNAPSHOT = null"));
+}
+
+const BELL: &str = "specs/decisions/bell.md";
+fn bell(head: &str) -> String {
+    format!("# Does the inbox ring a bell?\n\n{head}- moment: design\n- about: feature/inbox.value\n\n## Why\n\n- A bell interrupts whoever is thinking.\n\n## Context\n\n- Questions wait and nobody notices.\n\n## Options\n\n- `silent`: No, a number shows how many wait.\n  - for: Nobody is interrupted.\n  - against: Can be missed.\n- `ring`: Yes, a bell rings for each question.\n  - for: Noticed at once.\n  - against: Breaks concentration.\n")
+}
+fn silent() -> String {
+    bell("- state: settled-by-agent\n- answer: silent\n- impact: medium\n- domain: ux\n- settled: 2026-12-24\n")
+}
+
+#[test]
+fn a_decision_survives_a_round_trip() {
+    let (d, problems) = decision::parse("bell", &silent());
+    assert_eq!(problems, Vec::<String>::new());
+    assert_eq!(decision::parse("bell", &decision::render(&d)), (d, vec![]));
+}
+
+#[test]
+fn a_decision_that_cannot_be_judged_is_an_error() {
+    let wrong = |text: String, expected: &str| {
+        let all = errors(&project(&[(BELL, &text)]));
+        assert!(all.iter().any(|m| m.contains(expected)), "{expected}: {all:?}");
+    };
+    wrong(silent().replace("answer: silent", "answer: loud"), "none of its options");
+    wrong(silent().replace("- Questions wait and nobody notices.\n", ""), "no context");
+    wrong(silent().replace("- A bell interrupts whoever is thinking.\n", ""), "without a why");
+    wrong(silent().split("- `ring`").next().unwrap().to_string(), "not a choice");
+    wrong(silent().replace("bell?", "bell"), "question mark");
+    wrong(silent().replace("2026-12-24", "yesterday"), "which day");
+}
+
+#[test]
+fn an_agent_never_signs_for_a_person_nor_settles_what_is_too_heavy() {
+    let at = |t: String| errors(&project(&[(BELL, &t)])).join(" ");
+    assert!(at(silent().replace("settled-by-agent", "settled-by-person")).contains("their words are missing"));
+    assert!(at(silent().replace("impact: medium", "impact: high")).contains("too heavy"));
+    assert!(at(silent().replace("domain: ux", "domain: legal")).contains("too heavy"));
+    assert_eq!(at(silent()), "");
+}
+
+#[test]
+fn a_decision_about_nothing_is_an_error() {
+    assert!(errors(&project(&[(BELL, &silent().replace("inbox.value", "inbox.gone"))])).iter().any(|m| m.contains("feature/inbox.gone, which does not exist")));
+}
+
+#[test]
+fn a_feature_shows_the_decisions_about_what_it_includes() {
+    let t = Tree::new(&[(BELL, &silent().replace("feature/inbox.value", "constraint/queue"))]);
+    let (code, out) = t.cli(&["show", "inbox"]);
+    assert!(code == 0 && out.contains("bell: Does the inbox ring a bell? -> No, a number shows how many wait. [chosen by an agent alone, 2026-12-24; medium impact]"), "{out}");
+}
+
+#[test]
+fn what_presses_most_comes_first() {
+    let open = |impact: &str, more: &str| bell(&format!("- state: open\n- answer: silent\n- impact: {impact}\n- domain: ux\n{more}"));
+    let p = project(&[(BELL, &silent()), ("specs/decisions/low.md", &open("low", "")), ("specs/decisions/high.md", &open("high", "")), ("specs/decisions/stuck.md", &open("low", "- blocks: yes\n"))]);
+    assert_eq!(decision::by_priority(&p).iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["stuck", "high", "low", "bell"]);
+}
+
+#[test]
+fn an_idea_already_settled_is_shown_before_anything_is_written() {
+    let t = Tree::new(&[(BELL, &silent())]);
+    let idea = "# Ring a bell when a question enters the inbox\n\n- state: undecided\n- reason: Questions wait and nobody notices them.\n- touches: feature/inbox\n";
+    let Err(Refused::Look(near)) = submit::submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
+    assert_eq!(near[0].id, "bell");
+    assert!(near[0].brief.contains("chosen by an agent alone, 2026-12-24"));
+    assert!(!t.0.join("specs/proposals/ring.md").exists());
+    assert!(t.cli(&["decisions", "nobody", "notices"]).1.starts_with("bell (decision)"));
+    submit::submit(&t.0, "proposal", "ring", idea, &["bell"]).unwrap();
+    assert!(t.0.join("specs/proposals/ring.md").exists());
+}
+
+#[test]
+fn an_idea_that_resembles_nothing_goes_through() {
+    let t = Tree::new(&[(BELL, &silent())]);
+    let idea = "# Export the roadmap as a calendar\n\n- state: undecided\n- reason: Sprints have dates people want beside their meetings.\n- touches: feature/roadmap\n";
+    submit::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
+    assert!(matches!(submit::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
+    assert_eq!(t.read("specs/proposals/calendar.md"), idea);
+}
+
+#[test]
+fn a_person_confirms_or_answers_otherwise() {
+    let t = Tree::new(&[(BELL, &silent())]);
+    assert!(decision::settle(&t.0, "bell", "silent", None, " ").is_err());
+    assert!(decision::settle(&t.0, "bell", "loud", None, "x").is_err());
+    let d = decision::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.").unwrap();
+    assert_eq!((d.state.as_str(), d.why.len()), (decision::BY_PERSON, 1));
+    assert!(d.why[0].contains("interrupts"));
+    let d = decision::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.").unwrap();
+    assert_eq!(d.chosen().unwrap().text, "A light blinks.");
+    assert!(!d.why[0].contains("interrupts"));
+    assert_eq!(errors(&Project::open(&t.0).unwrap()), Vec::<String>::new());
+}
+
+#[test]
+fn the_message_names_what_changed_and_nothing_else() {
+    let t = Tree::new(&[]);
+    t.git(&["init", "-q"]);
+    t.commit_all();
+    t.write(BELL, &silent());
+    t.write("specs/bricks/feature/inbox.md", &INBOX.replace("Questions wait for the person.", "Questions wait quietly."));
+    let before = Project::at_revision(&t.0, "HEAD").unwrap();
+    let now = Project::open(&t.0).unwrap();
+    let text = news::brief(&news::between(&before, &now, None), "x");
+    assert!(text.contains("bell: Does the inbox") && text.contains("- feature/inbox: reworded value"), "{text}");
+    assert!(!text.contains("quietly") && !text.contains("kept-all"), "{text}");
+    assert_eq!(news::between(&before, &now, Some("feature/roadmap")), news::News::default());
+    let (code, out) = t.cli(&["changes", "--for", "roadmap"]);
+    assert_eq!((code, out.as_str()), (0, "Nothing changed in the specs since the last commit.\n"));
+}
+
+#[test]
+fn days_become_dates() {
+    assert_eq!([0, 11_016, 20_811].map(decision::date), ["1970-01-01", "2000-02-29", "2026-12-24"]);
 }

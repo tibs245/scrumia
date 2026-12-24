@@ -1,0 +1,34 @@
+# The register of questions and decisions
+
+- area: Specs and studio
+- uses: data/decision
+- uses: mechanism/submit-without-duplicate
+- uses: mechanism/news-for-agents
+- sketch: sketches/decision-register.html
+
+## Why
+
+- `value`: For the person responsible for the product, who sees in one place what waits for them and what was chosen without them, and can choose otherwise before more is built on it. For the agents, who find why something is done this way before proposing to do it differently.
+- `measure`: Not instrumented today. What would show it: choices found in review that nobody had written down, and ideas argued again after being settled.
+
+## Rules
+
+- `an-agent-writes-its-choices`: An agent that settles something the specs do not say writes it down when it does so, with what it set aside.
+- `confirm-or-choose-otherwise`: A person may confirm what an agent settled alone, choose another option, or give an answer of their own. The reasons argued for the former answer go with it.
+- `the-rule-goes-in-the-spec`: Once settled, what the product does is written in the brick; the decision keeps the why and what was set aside. A choice of structure for the whole project remains an ADR.
+- `shown-with-the-feature`: Reading a feature lists, in short form, the decisions about it and about what it includes.
+
+## Screen
+
+- `one-list`: One view lists every question with its answer, the most pressing first, narrowed by state, domain or impact.
+- `answer-first`: A decision opens on the question and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
+- `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
+- `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
+- `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
+
+## Criteria
+
+- `waits-until-confirmed` (nominal): Given a decision an agent settled alone, when the studio opens, then it is among what waits for the person, until they confirm it or choose otherwise. Test: `studio/tests/window.js`.
+- `own-answer` (nominal): Given a person who picks none of the options, when they write their own and decide, then the file holds it as the answer, with their words, as settled by a person. Test: `studio/tests/window.js`, `a_person_confirms_or_answers_otherwise`.
+- `reads-answer-first` (nominal): Given any decision, when it is opened, then the question, the answer, the options and the context come in that order. Test: `studio/tests/page.js`.
+- `narrowed-by-state` (nominal): Given decisions in several states, when one state is chosen, then only those remain. Test: `studio/tests/page.js`.

@@ -3,6 +3,7 @@
 
 use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
+use crate::decision::{self, Decision};
 use crate::legacy::{self, Legacy};
 use crate::proposal::{self, Proposal};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -15,6 +16,7 @@ pub type Files = BTreeMap<String, String>;
 pub struct Project {
     pub bricks: BTreeMap<String, Brick>,
     pub proposals: BTreeMap<String, Proposal>,
+    pub decisions: BTreeMap<String, Decision>,
     pub legacy: Vec<Legacy>,
     pub areas: Vec<Area>,
     pub sketches: Files,
@@ -49,6 +51,10 @@ impl Project {
                 let (prop, problems) = proposal::parse(id, text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
                 p.proposals.insert(id.into(), prop);
+            } else if let Some(id) = path.strip_prefix("specs/decisions/").and_then(|r| r.strip_suffix(".md")) {
+                let (d, problems) = decision::parse(id, text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.decisions.insert(id.into(), d);
             } else if let Some(name) = path.strip_prefix("specs/sketches/") {
                 p.sketches.insert(format!("sketches/{name}"), text.clone());
             }

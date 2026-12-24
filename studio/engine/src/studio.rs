@@ -4,6 +4,7 @@
 use crate::area::Area;
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
+use crate::decision::{self, Decision};
 use crate::legacy::Legacy;
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
@@ -20,6 +21,8 @@ pub struct Studio<'a> {
     pub middle: usize,
     pub areas: &'a [Area],
     pub legacy: &'a [Legacy],
+    /// The most pressing first.
+    pub decisions: Vec<DecisionView<'a>>,
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
 }
@@ -38,6 +41,15 @@ pub struct BrickView<'a> {
     pub used_by: Vec<&'a str>,
     pub reaches: Vec<String>,
     pub proposals: Vec<&'a str>,
+    pub decisions: Vec<&'a str>,
+}
+
+#[derive(Serialize)]
+pub struct DecisionView<'a> {
+    #[serde(flatten)]
+    pub decision: &'a Decision,
+    pub drawn: Option<String>,
+    pub reach: Vec<String>,
 }
 
 #[derive(Serialize)]
@@ -79,8 +91,10 @@ pub fn view(p: &Project) -> Studio<'_> {
                 used_by: p.direct_dependents(&b.id),
                 reaches: p.dependents(&b.id).into_iter().map(|(d, _)| d).collect(),
                 proposals: p.proposals.values().filter(|x| x.bricks().contains(&b.id) || x.touches.contains(&b.id)).map(|x| x.id.as_str()).collect(),
+                decisions: decision::of(p, &b.id).into_iter().map(|d| d.id.as_str()).collect(),
             })
             .collect(),
+        decisions: decision::by_priority(p).into_iter().map(|d| DecisionView { decision: d, drawn: decision::drawing(p, d), reach: decision::reach(p, d).into_iter().collect() }).collect(),
         proposals: p
             .proposals
             .values()

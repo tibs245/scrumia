@@ -25,6 +25,7 @@ pub fn all(project: &Project) -> Vec<Finding> {
     let mut out: Vec<Finding> = project.unreadable.iter().map(|(f, m)| error(f, format!("{f}: {m}"))).collect();
     out.extend(bricks(project));
     out.extend(proposals(project));
+    out.extend(decisions(project));
     out
 }
 
@@ -96,6 +97,11 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
     }
     out
+}
+
+fn decisions(project: &Project) -> Vec<Finding> {
+    let of = |d: &crate::decision::Decision| crate::decision::findings(project, d).into_iter().map(|(wrong, m)| if wrong { error(&crate::decision::path(&d.id), m) } else { warning(&crate::decision::path(&d.id), m) }).collect::<Vec<_>>();
+    project.decisions.values().flat_map(of).collect()
 }
 
 fn proposals(project: &Project) -> Vec<Finding> {
