@@ -399,8 +399,11 @@ def test_ac12_module_page_shows_what_it_plugs_into() -> None:
           str(contributors))
 
     discovery = (REPO / "site" / "modules" / "scrumia-discovery.html").read_text(encoding="utf-8")
+    uncontributed = [reg for reg, info in real_map["registers"].items()
+                     if info["module"] == "scrumia-discovery" and not real_map["directives"].get(reg)]
     check("an opened register with no contributor still shows, spelled out",
-          discovery.count('<span class="conn-none">no contribution</span>') == 2, discovery)
+          bool(uncontributed)
+          and discovery.count('<span class="conn-none">no contribution</span>') == len(uncontributed), discovery)
 
 
 # --- AC-13 -------------------------------------------------------------------

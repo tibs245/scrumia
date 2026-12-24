@@ -35,6 +35,8 @@ Per-feature, TDD-oriented specs. A contextual file catalog instead of a single d
 | `scrumia-specs-setup` | Creates the specs tree |
 | `scrumia-feature` | Creates, updates or audits a feature |
 | `scrumia-specs-find` | Navigates: finds the rule, walks the dependencies, loads minimal context |
+| `scrumia-brick` | Experimental: writes or converts a spec as composed bricks |
+| `scrumia-proposal` | Keeps what was thought of and not approved, and decides on what no ticket asked for |
 
 **What it assumes**: specs live in the repo, next to the code.
 **What it costs**: more judgment at writing time than with a fixed template.

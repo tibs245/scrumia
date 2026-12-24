@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs the specs engine, which is compiled and therefore installed apart from this module.
+set -euo pipefail
+
+self=$(realpath -- "${BASH_SOURCE[0]}")
+candidates=()
+[ -n "${SCRUMIA_SPEC_BIN:-}" ] && candidates+=("$SCRUMIA_SPEC_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia-spec 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-$HOME/.cargo}/bin/scrumia-spec")
+
+for engine in "${candidates[@]}"; do
+  [ -x "$engine" ] || continue
+  # Another copy of this launcher would call itself for ever.
+  [ "$(realpath -- "$engine")" = "$self" ] && continue
+  [ "$(head -c 2 -- "$engine" | tr -d '\0')" = '#!' ] && continue
+  exec "$engine" "$@"
+done
+
+cat >&2 <<'MSG'
+scrumia-spec: the specs engine is not installed. With Rust on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec
+
+or point SCRUMIA_SPEC_BIN at a build of it. Until then, read specs/bricks/ as plain Markdown.
+MSG
+exit 127

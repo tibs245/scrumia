@@ -2,6 +2,18 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [0.6.0] - 2026-12-24
+### Added
+- Composed specs, experimental: `scrumia-brick` writes a spec as small files that include
+  each other by name, beside the per-feature format, which is unchanged. A project without
+  a `specs/bricks` directory sees no difference.
+- `scrumia-proposal` says what to do with something no ticket asked for, and keeps ideas as
+  proposals: undecided, next version, later or declined, each with its reason.
+- `scrumia-spec` on PATH launches the engine that searches, assembles, checks and crosses
+  those specs. The engine is compiled and installed apart; without it the command says how.
+- `extends.json` contributes the unplanned-addition rule to `implement` and `review`, and
+  the reading of proposals to `scope-idea`.
+
 ## [0.5.0] - 2026-08-17
 ### Added
 - The catalog splits into **angles**: one directory per angle under

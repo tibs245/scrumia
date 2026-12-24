@@ -5,11 +5,22 @@
       "read": "skills/scrumia-specs-find/SKILL.md" },
     { "name": "One test per acceptance criterion", "type": "norm", "when": "required",
       "summary": "Criteria carry stable identifiers and become the tests — that is what makes them acceptance criteria",
-      "read": "skills/scrumia-feature/references/catalog.md" }
+      "read": "skills/scrumia-feature/references/catalog.md" },
+    { "name": "Nothing unplanned slips in", "type": "norm", "when": "required",
+      "summary": "Before adding what the ticket does not ask for, look whether it was declined or postponed; otherwise keep it as a proposal",
+      "read": "skills/scrumia-proposal/SKILL.md" }
   ],
   "review": [
     { "name": "Spec and code moved together", "type": "norm", "when": "required",
       "summary": "A behaviour changed with no spec entry, or a spec changed with no code, is the gap a diff-only reviewer cannot see",
-      "read": "skills/scrumia-feature/references/catalog.md" }
+      "read": "skills/scrumia-feature/references/catalog.md" },
+    { "name": "No unplanned addition goes unsaid", "type": "norm", "when": "required",
+      "summary": "What the change adds beyond its ticket is either needed by a criterion and said, or belongs in a proposal",
+      "read": "skills/scrumia-proposal/SKILL.md" }
+  ],
+  "scope-idea": [
+    { "name": "What was already thought of", "type": "reference", "when": "context",
+      "summary": "Read the proposals, declined ones included, before scoping an idea again",
+      "read": "skills/scrumia-proposal/SKILL.md" }
   ]
 }

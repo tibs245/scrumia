@@ -1,0 +1,60 @@
+---
+name: scrumia-brick
+description: Writes, changes or converts a spec made of composed bricks (specs/bricks/) — one rule in one place, included by name. Use it when a project has a specs/bricks directory, or to move a feature out of the per-feature format.
+---
+
+# Writing composed specs
+
+A **brick** is one file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`. A brick includes others by name, so a rule several features follow is written once.
+
+Experimental: a project uses this beside the per-feature format, and converts one feature at a time. A feature exists in one format only.
+
+## The format
+
+```markdown
+# Writes go through one queue
+
+- params: store, things
+- uses: constraint/names-not-numbers
+- sketch: sketches/inbox.html
+
+## Rules
+
+- `nothing-lost`: Writes to {store} go through one queue, so {things} at the same moment are all kept.
+
+## Criteria
+
+- `parallel-writes` (limit): Given two writes at the same moment, when both resolve, then both are there. Test: `two_writes_are_kept`.
+```
+
+- One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`), then the text.
+- Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion.
+- Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
+- Nothing else is allowed in the file. No ticket number.
+
+## Before writing
+
+1. `scrumia-spec find <words>`: the rule may exist already.
+2. `scrumia-spec show <brick> --view dev`: what it says, what it includes, and what was thought of and **not** approved.
+3. `scrumia-spec dependents <brick>`: what your change reaches. Read those features before changing a shared brick.
+
+## When to make a brick
+
+- A second feature needs the same rule: move it out, and include it from both.
+- A shared brick says only what is true for **every** feature that includes it. This is the mistake conversions make: a rule true for one feature, moved into the shared brick, becomes false for the others.
+- One reader, one feature: leave it where it is. Splitting further costs a jump and saves nothing.
+
+## Converting a feature
+
+1. Copy every rule and criterion, keeping its old identifier in square brackets: `` - `parked-in-order` (nominal) [AC-1, BR-q3]: … ``.
+2. Move out what other bricks already say, or what two features now share.
+3. Have someone who did not write it compare both versions, rule by rule, looking for what was lost, weakened, invented or shared too far. Do not skip this: it finds something every time.
+4. Delete the older directory and repoint what cited it.
+
+## After writing
+
+```bash
+scrumia-spec check
+```
+
+Before merging beside other branches, `scrumia-spec cross <branch> <other>` reports contradictions git merges without a word.

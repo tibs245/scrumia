@@ -13,6 +13,19 @@ The targeted-files format is only worth anything if you read little. This skill 
 
 Reading all of `features/` cancels the entire benefit of the splitting. If you catch yourself doing it, the question asked is too vague: rephrase it before reading.
 
+## If the project has composed specs
+
+A `specs/bricks` directory means some features are written as bricks (`scrumia-brick`). Ask the tool before opening files: it searches both formats at once.
+
+```bash
+scrumia-spec find <words>            # the few sentences that answer
+scrumia-spec show <brick> --view dev # one brick, and the list of what it includes
+```
+
+`show` lists the included bricks with their sizes. Open the ones you lack with `--with <id,id>`; `--full` pours in everything and is rarely what you want. What it prints under "Not approved, do not build" is exactly that.
+
+If the command says it is not installed, `specs/bricks/` is plain Markdown: read the feature's file, then the files its `uses` lines name.
+
 ## Finding the feature that owns a rule
 
 1. Read the global index first — the file named by the contract's `global_index` key, at the root of `specs_root` (`features/index.md` in this project). One line per feature: stratum, status, brief. It narrows the search before any per-feature file is opened.
