@@ -6,7 +6,7 @@
   "app": {
     "withGlobalTauri": true,
     "windows": [{ "title": "ScrumIA Studio", "width": 1280, "height": 860, "minWidth": 420, "minHeight": 480 }],
-    "security": { "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; connect-src ipc: http://ipc.localhost; frame-src 'self' about:" }
+    "security": { "dangerousDisableAssetCspModification": ["style-src"], "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; connect-src ipc: http://ipc.localhost; frame-src 'self' about:" }
   },
   "bundle": { "active": false, "icon": ["icons/icon.png"] }
 }
