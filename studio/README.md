@@ -1,6 +1,6 @@
 # The specs engine and the studio
 
-Experimental. Reads the specs written as composed bricks in `specs/`, and the features still in `features/`.
+Experimental. Reads the specs written as composed bricks in `specs/`, and, in a project that still has some, the features in `features/`.
 
 | Directory | What it is |
 |---|---|

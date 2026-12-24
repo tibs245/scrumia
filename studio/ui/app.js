@@ -77,8 +77,9 @@ function wire(map, edges) {
     paths.forEach((p) => p.el.classList.toggle("on", on.has(p.a) && on.has(p.b)));
   };
   nodes.forEach((n, id) => {
-    n.addEventListener("pointerenter", () => light(id));
-    n.addEventListener("pointerleave", () => light(null));
+    // Not pointerenter: scrolling under a still pointer would take the light from the keyboard.
+    n.addEventListener("pointermove", () => light(id));
+    n.addEventListener("pointerleave", () => light(map.querySelector(".node:focus-visible")?.dataset.id ?? null));
     n.addEventListener("focus", () => light(id));
     n.addEventListener("blur", () => light(null));
   });

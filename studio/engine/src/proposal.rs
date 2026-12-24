@@ -281,7 +281,7 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
         out.push("It was declined: decide again first.".to_string());
     }
     out.extend(p.questions.iter().map(|q| format!("Open question: {q}")));
-    out.extend(p.touches.iter().map(|t| format!("{t} is still in the per-feature format: convert it first.")));
+    out.extend(p.touches.iter().filter(|t| !is_id(t)).map(|t| format!("{t} is still in the per-feature format: convert it first.")));
     if !p.changes.iter().any(|c| match c {
         Change::Add { fact, .. } => fact.view == "Criteria",
         Change::Change { brick, name, .. } => {

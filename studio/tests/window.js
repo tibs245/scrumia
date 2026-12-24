@@ -11,7 +11,9 @@ const PORT = 4460;
 
 const project = fs.mkdtempSync(path.join(os.tmpdir(), "studio-"));
 fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { recursive: true });
-fs.cpSync(path.join(__dirname, "../../features"), path.join(project, "features"), { recursive: true });
+// One feature in the older format, as in a project half way through its conversion.
+fs.mkdirSync(path.join(project, "features/business/older"), { recursive: true });
+fs.writeFileSync(path.join(project, "features/business/older/index.md"), "# Older feature\n\n**Status**: active\n\n## In brief\n\nStill one directory of files.\n");
 const file = (p) => path.join(project, "specs", p);
 const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit" });
 let session;

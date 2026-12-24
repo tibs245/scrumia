@@ -73,7 +73,7 @@ pub fn view(p: &Project) -> Studio<'_> {
                 weight: weight::weigh(p, &b.id),
                 used_by: p.direct_dependents(&b.id),
                 reaches: p.dependents(&b.id).into_iter().map(|(d, _)| d).collect(),
-                proposals: p.proposals.values().filter(|x| x.bricks().contains(&b.id)).map(|x| x.id.as_str()).collect(),
+                proposals: p.proposals.values().filter(|x| x.bricks().contains(&b.id) || x.touches.contains(&b.id)).map(|x| x.id.as_str()).collect(),
             })
             .collect(),
         proposals: p

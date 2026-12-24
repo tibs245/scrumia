@@ -102,7 +102,7 @@ fn proposals(project: &Project) -> Vec<Finding> {
                 out.push(warning(&about, format!("proposal {} no longer fits: {e}", p.id)));
             }
         }
-        for t in p.touches.iter().filter(|t| !project.legacy.iter().any(|l| l.id == **t)) {
+        for t in p.touches.iter().filter(|t| !project.bricks.contains_key(*t) && !project.legacy.iter().any(|l| l.id == **t)) {
             out.push(error(&about, format!("proposal {} touches {t}, which does not exist", p.id)));
         }
     }

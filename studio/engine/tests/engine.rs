@@ -316,6 +316,16 @@ fn a_change_names_what_it_writes() {
     assert_eq!(c.target(), "data/x");
 }
 
+#[test]
+fn a_proposal_may_concern_a_brick_it_does_not_change() {
+    let text = "# Settle it\n\n- state: undecided\n- reason: Two sentences disagree.\n- question: Which one holds?\n- touches: feature/inbox\n";
+    let p = project(&[("specs/proposals/settle-it.md", text)]);
+    assert!(errors(&p).is_empty(), "{:?}", errors(&p));
+    let seen = studio::view(&p);
+    assert_eq!(seen.bricks.iter().find(|b| b.id == "feature/inbox").unwrap().proposals, ["settle-it"]);
+    assert!(!seen.proposals[0].blockers.iter().any(|b| b.contains("convert it first")));
+}
+
 // Weight and sketches
 
 #[test]
