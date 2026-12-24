@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance tests for the authoring pass (#289, #290).
 
-AC-1 through AC-10 of features/business/module-authoring/.
+AC-1 through AC-10 of specs/bricks/feature/module-authoring.md.
 
 Two halves, because the pass has two halves. AC-1 and AC-9 assert something about an
 artefact — a module built the way `scrumia-author` Step 4 orders it is accepted by
@@ -397,37 +397,34 @@ check("…and nothing inside the local module has moved",
 check("…and nothing inside the destination has moved either",
       digest(ac11_destination) == ac11_digests["destination"], digest(ac11_destination))
 
-business_text = (ROOT / "features" / "business" / "module-authoring" / "business.md").read_text()
-br9 = business_text.partition("- **BR-9**")[2].partition("## Vocabulary")[0]
-br9_lower = br9.lower()
-check("BR-9 sits in module-authoring's Business rules list, after BR-8",
-      bool(br9.strip()))
-check("BR-9 names the destination-already-carries condition",
-      "destination already carries a module of that name" in br9_lower
-      and "refused before any file moves" in br9_lower)
-check("BR-9 names the qualified key shape <source>:<name>",
-      "<source>:<name>" in br9)
-check("BR-9 cites modular-composition BR-11 by name",
-      "modular-composition" in br9_lower and "br-11" in br9_lower)
+spec = (ROOT / "specs" / "bricks" / "feature" / "module-authoring.md").read_text()
+
+
+def carrying(identifier: str) -> str:
+    return "\n".join(line for line in spec.splitlines()
+                     if identifier in line.partition("]:")[0].partition("[")[2].split(", "))
+
+
+br9 = carrying("BR-9")
+rules, _, criteria = br9.partition("shadowing-move-refused")
+check("BR-9 refuses, before any file moves, a destination that already carries the name",
+      "destination already carries a module of that name" in rules
+      and "refused before any file moves" in rules)
+check("BR-9 names the qualified key shape <source>:<name>", "<source>:<name>" in rules)
+check("BR-9 defers published names to modular-composition", "feature/modular-composition" in rules)
 check("BR-9 names both conformant paths",
-      "rename first" in br9_lower and "different destination" in br9_lower)
-check("BR-9 cites the release-versioning rename window by line range",
-      "release-versioning" in br9_lower and "107–119" in br9)
+      "rename first" in rules and "different destination" in rules)
+check("BR-9 cites the release-versioning rename window", "feature/release-versioning" in rules)
 
-qa_text = (ROOT / "features" / "business" / "module-authoring" / "qa.md").read_text()
-ac11 = qa_text.partition("### AC-11")[2]
-check("AC-11 sits in the Refusals section, with two Given/When/Then scenarios",
-      ac11.count("Given") == 2 and ac11.count("When") == 2 and ac11.count("Then") == 2)
-check("AC-11's first scenario is the shadow case",
-      "already\n  publishes a module of the same name" in ac11)
-check("AC-11's second scenario is the swap case",
-      "Given instead a destination marketplace whose existing module of that name is itself\n  being withdrawn" in ac11)
-check("AC-11's swap scenario conditions on the rename's N release",
-      "n release" in ac11.lower() and "107–119" in ac11)
-
-changelog = (ROOT / "features" / "business" / "module-authoring" / "CHANGELOG.md").read_text()
-check("CHANGELOG carries an AC-11 / BR-9 entry tied to #376",
-      "AC-11" in changelog and "BR-9" in changelog and "#376" in changelog)
+ac11 = carrying("AC-11").splitlines()
+check("AC-11 is two criteria, each with its given, when and then",
+      len(ac11) == 2 and all(w in line for line in ac11 for w in ("Given ", " when ", " then ")))
+check("AC-11's first criterion is the shadow case",
+      "already publishes one of the same name" in ac11[0])
+check("AC-11's second criterion is the swap case",
+      "is being withdrawn at the same release" in ac11[1])
+check("AC-11's swap criterion conditions on the rename's first release",
+      "the rename's first release is produced in the destination first" in ac11[1])
 
 # ------------------------------------------------------------------------- the pass itself
 
@@ -441,12 +438,12 @@ check("AC-2 names all three reaches",
       all(reach in lower for reach in
           ("this project's alone", "across their projects", "anyone's who runs scrumia")))
 check("AC-2 names the version obligation, and sends the bump to release-versioning",
-      "features/business/release-versioning/" in pass_text and "bumps" in lower)
+      "specs/bricks/feature/release-versioning.md" in pass_text and "bumps" in lower)
 check("AC-2 names the deprecation window before a renamed thing disappears",
       "deprecation window" in lower)
 # A literal path here is what the third reach's criterion forbids.
 check("AC-2 reaches the shared checkout through local-extension, naming no path itself",
-      "features/business/local-extension/" in pass_text
+      "specs/bricks/feature/local-extension.md" in pass_text
       and "never something to write into a file" in lower
       and not re.search(r"[~$][\w/.]*shared|/shared[\w/.]*", pass_text, re.I))
 
@@ -515,7 +512,7 @@ check("AC-5 keeps the two runs apart rather than merging them",
       "difference between the two" in step0_lower and "step 5" in step0_lower)
 check("AC-3 states the two things a move changes, and that both are outside the module",
       "outside the module" in step0_lower and "byte-identical" in step0_lower)
-check("AC-3 names the manifest as inside the boundary, on business.md's decision",
+check("AC-3 names the manifest as inside the boundary, on the spec's decision",
       "manifest included" in step0_lower)
 check("AC-3 asks for the diff rather than for the claim",
       "diff -r" in step0_lower and "is not evidence" in step0_lower)
@@ -525,7 +522,7 @@ check("AC-4 sends the withdrawal to release-versioning and invents nothing in it
               ("do not open an issue", "do not message anyone", "do not add a field")))
 check("AC-6 names the type and the scope and sends the level to release-versioning",
       "**type**" in step0_lower and "**scope**" in step0_lower
-      and "features/business/release-versioning/" in step0)
+      and "specs/bricks/feature/release-versioning.md" in step0)
 # The polarity guard, and the limit named in this file's docstring: it catches a level
 # named outside the prohibition, not one written into it.
 check("AC-6 forbids announcing a level rather than merely omitting one",

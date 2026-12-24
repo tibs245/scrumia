@@ -6,7 +6,7 @@ carrier and the read.
 
 ## The venue is a comment on the ticket's own issue
 
-`features/business/dev-flow/` requires that a ticket at gate 2 carry the outcome
+`specs/bricks/feature/dev-flow.md` requires that a ticket at gate 2 carry the outcome
 of its review as a record that survives the executor's death — one of `run`,
 `not_required`, or `not_run` with a cause. Three properties no other carrier
 has: **unfalsifiable by omission** (no role-signed comment = no review, whatever
@@ -66,8 +66,8 @@ text above.
 
 | What it owns | Where |
 |---|---|
-| The venue, why an issue comment, who posts it, the read-back query | `features/business/github-tracking/business.md` § *A role review verdict is a comment on the ticket's own issue* |
-| Why the record must outlive the executor | `features/business/github-tracking/business.md` § *A deviation record is a comment on the ticket's own issue* |
+| The venue, why an issue comment, who posts it, the read-back query | `specs/bricks/data/github-role-verdict.md` |
+| Why the record must outlive the executor | `specs/bricks/data/github-deviation-record.md` |
 | The vocabulary the carrier carries | `rules/role-verdict-format.md` (beside this file) |
 
 Those paths name files in the ScrumIA repository, which is not installed beside

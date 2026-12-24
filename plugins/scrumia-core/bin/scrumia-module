@@ -33,7 +33,7 @@ EXIT = {"clean": 0, "error": 1, "usage": 2, "findings": 3, "not_a_module": 4}
 # A finding cites a document by absolute URL, never by a relative path: this runs in
 # projects that never had this repository's features/ tree, where a relative path is dead.
 CANONICAL = "https://github.com/tibs245/scrumia/blob/main/"
-BR7_URL = CANONICAL + "features/business/modular-composition/business.md"
+BR7_URL = CANONICAL + "specs/bricks/constraint/pluggable-module.md"
 CONTAINMENT_HINT = (
     "reach another module by the name it publishes on PATH, and cite a document by "
     f"absolute URL — {BR7_URL}"
@@ -142,7 +142,7 @@ class Checker:
                 ".claude-plugin/plugin.json",
                 "module-anatomy/BR-13",
                 f"field `{key}` is not one the plugin schema defines — {CANONICAL}"
-                "features/business/module-anatomy/business.md",
+                "specs/bricks/data/module-manifest.md",
             )
         for key in sorted(set(MANIFEST_ALWAYS) - keys):
             self.report(
@@ -150,7 +150,7 @@ class Checker:
                 "module-anatomy/BR-13",
                 f"field `{key}` is one BR-13 marks always-present, "
                 f"and this manifest omits it — {CANONICAL}"
-                "features/business/module-anatomy/business.md",
+                "specs/bricks/data/module-manifest.md",
             )
 
     # ---------------------------------------------------------------- the README

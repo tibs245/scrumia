@@ -1,0 +1,32 @@
+# Local extension
+
+- uses: constraint/one-module-standard
+- uses: data/module-location
+- uses: data/local-material
+- uses: mechanism/find-a-module
+- uses: mechanism/claude-md-claims
+
+## Why
+
+- `value`: For a project that needs ScrumIA to do something no published module does, and for a person with the same house rules across every project they run: three declared places a module may live, one resolution that finds all three, and an answer to the question before them, whether a module was needed at all. The alternative is forking the marketplace, and a fork stops receiving everything it did not fork for.
+- `measure`: The number of steps between having a module on disk and seeing it in a register's table, expected to be one declaration and nothing else.
+
+## Rules
+
+- `most-needs-are-smaller-than-a-module` [BR-3]: Most of what a project needs to add is smaller than a module, and creating one for it is the expensive answer.
+- `home-of-what-fits-no-shape`: Something a project owns that fits none of the three shapes is a finding about this feature: `scrumia-place` sends it here.
+- `extended-without-a-module` [BR-4]: A project with local material and no local module is correctly extended, and nothing reports it as carrying a malformed module: a project whose whole extension is four directives has none to be malformed. The directory the configuration sits in is not a module, and no surface reads it as one.
+- `precedence-is-elsewhere`: Where a project-local directive sits relative to a module's, and which wins, is `feature/modular-composition`'s.
+- `claims-stay-true-for-a-clone` [BR-8]: What a project's `CLAUDE.md` claims stays true for someone who clones it without any of the local material.
+- `declared-absence` [BR-8]: A capability reachable only from a location a clone cannot reach is reported as a declared absence naming the module and the source its key states. It is never reported as present and never causes a failure.
+- `two-comparisons` [BR-8]: Every declaration is compared with the roots resolution found, which says what this machine has; the text of each `CLAUDE.md` in the declaration's scope is compared with the state each declaration resolved to, which says whether that file is true for whoever reads it. Neither reads English.
+- `the-cost-of-a-shared-checkout` [BR-8]: A module or directive inside the project travels with the clone; a person's shared directory travels with nobody. A module that lives only on one machine is one the project cannot be handed to someone else with, which whoever chooses that location should be able to read.
+
+## Criteria
+
+- `a-clone-is-told-and-works` (nominal) [AC-6, BR-8]: Given a composition naming a module that lives only in a shared checkout on another machine, when it is read on a fresh clone, then the capability is a declared absence naming the module and the kind of location it would come from, every register that module contributed to renders without it, and nothing fails. Test: `tools/test_scrumia_extends.py` > `test_ac6_a_clone_that_cannot_reach_the_module_is_told_and_still_works`.
+- `only-local-material` (limit) [AC-8, BR-3, BR-4]: Given a project whose only extension is a set of directives and a rules section they name, with no module of its own, when the composition is checked and the anatomy checker is pointed at its configuration's directory, then it is reported as correctly extended, the directives appear in their registers, the checker answers that the directory is not a module, and no finding claims a module is missing or malformed. Test: `tools/test_scrumia_extends.py` > `test_ac8_local_material_without_a_module_is_not_a_malformed_module`.
+- `a-directive-needs-no-installation` (nominal) [AC-10, BR-3]: Given a project adding one directive to a register a module opened, when that register is asked for, then the directive appears with no module created, versioned or installed for it. Test: `tools/test_scrumia_extends.py` > `test_ac9_ac10_no_versioned_path_and_no_installation`.
+- `contract-roots-are-not-local-material` (limit) [AC-12, BR-3]: Given a project holding only a `specs_root` and a `design_root` named by their modules' contracts, with no directive, rules section or skill of its own, when the composition is checked and the anatomy checker runs, then it is reported as correctly extended, those roots are reported as read by the contracts that declare them, not by the list of local material, and no finding names one a malformed module, directive or rules section. Test: none automated. Check such a project by hand.
+- `contract-roots-beside-a-directive` (limit) [AC-12, BR-3]: Given the same project holding one directive as well, when the composition is checked, then the directive is reported as it would be without the contract roots, the roots are still reported by their contracts, and the two are not conflated. Test: none automated. Check such a project by hand.
+- `the-bound-and-its-exclusion` (nominal) [AC-13, BR-3]: Given the rules of `data/local-material`, when the brick is read end to end, then they name the bounded shapes and state that project-owned material declared by another module's contract is not local material, so a reader who knows the three shapes alone has the full claim and the full exclusion. `scrumia-place` cites that list. Test: none automated. Read the brick.

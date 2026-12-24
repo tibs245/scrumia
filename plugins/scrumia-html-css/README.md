@@ -46,4 +46,4 @@ An app that extends this module; within it, the JSX/TSX files are what the rules
 
 ## Decisions
 
-Three, `BR-1` through `BR-3` — one per refusal above, for a reviewer who wants the reasoning rather than just the rule. They live in `features/business/html-css-and-accessibility/business.md`, not in the plugin.
+Three, `BR-1` through `BR-3` — one per refusal above, for a reviewer who wants the reasoning rather than just the rule. They live in `specs/bricks/feature/html-css-and-accessibility.md`, not in the plugin.

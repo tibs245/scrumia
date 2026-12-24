@@ -2,8 +2,8 @@
 """Acceptance tests for the modules that consume the settings cascade.
 
 AC-18's consuming half, AC-19, AC-20 and AC-21 of
-features/business/modular-composition/, and AC-22 of
-features/business/execution-policy/: a module resolves its configuration through
+specs/bricks/feature/modular-composition.md, and AC-22 of
+specs/bricks/feature/execution-policy.md: a module resolves its configuration through
 `scrumia-extends --settings` rather than out of the raw config, the layer decides which
 value answers and the shape never does, a key written bare is an absence at any depth, and
 a module that cannot resolve stops instead of answering from its own defaults.

@@ -36,5 +36,5 @@ A project running at least one framework module the pattern transfers to, or no 
 
 ## Decisions
 
-- The plugin contributes only to the `implement` register — never to `review`. A compound's review is the same review any component passes: props shape, accessibility, performance. Duplicating that coverage under another name would be a rule no module owes. Documented in [`features/business/compound-components/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/compound-components/business.md) § *What the plugin contributes*.
+- The plugin contributes only to the `implement` register — never to `review`. A compound's review is the same review any component passes: props shape, accessibility, performance. Duplicating that coverage under another name would be a rule no module owes. Documented in [`specs/bricks/feature/compound-components.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/compound-components.md).
 - The framework docs state the same principle in each idiom rather than translating the React example alone. A reader who already works in Vue should not have to read React to understand Vue; the four are written to be read in any order.

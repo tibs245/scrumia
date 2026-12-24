@@ -9,7 +9,7 @@
 - `reason`: Why it was thought of, or why it was decided so. Mandatory.
 - `questions`: What a person still has to answer.
 - `changes`: What it does to the specs: create a brick, include one, add, reword or remove a fact. It is written as the specs would read, not as an intention.
-- `touches`: The features still in the older format that it concerns.
+- `touches`: What it concerns without rewording it: a brick a question is about, or a feature still in the older format.
 
 ## Rules
 

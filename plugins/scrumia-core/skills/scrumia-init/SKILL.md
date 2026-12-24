@@ -168,7 +168,7 @@ A module's configuration resolves from three layers, each overriding the one bef
 
 **A block one module reads goes in that module's `params:`.** The rule that every key here carry a comment naming its reader existed because `settings:` was one flat bag in which nothing said who read what; under `params:` the key above the block says it, and a comment restating it is one more thing to keep in sync. What still earns a comment is a value whose *meaning* is not obvious — a grid's capability order, an enum's spelling — and every key left in `settings:`, where the reader is genuinely not written down.
 
-Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up (`features/business/modular-composition/`'s *Out of scope*, handing it to `features/business/module-anatomy/`). A comment in a consumer's config was a second answer free to drift from the first.
+Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up (`specs/bricks/feature/modular-composition.md`, handing it to `specs/bricks/feature/module-anatomy.md`). A comment in a consumer's config was a second answer free to drift from the first.
 
 The cost of layer 3 is stated rather than hidden: two machines resolve different values from one repository. A composition is reproducible in its **modules**, which the qualified key guarantees, and not necessarily in its **values**.
 
@@ -180,7 +180,7 @@ The cost of layer 3 is stated rather than hidden: two machines resolve different
 
 ### Migrating a configuration that predates this shape
 
-Two retired shapes exist, and both are still read, with a warning on every call. How long that lasts is not this skill's to promise — the window is counted in releases by [`features/business/release-versioning/`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md) § *What a module owes to be upgradable*, and the module's own changelog names the release that removes them. What is worth saying here is that leaving a project on a retired shape is not a neutral choice in the meantime: a warning that fires on every command is a warning nobody reads by the end of the week.
+Two retired shapes exist, and both are still read, with a warning on every call. How long that lasts is not this skill's to promise — the window is counted in releases by [`specs/bricks/mechanism/withdraw-a-published-name.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/withdraw-a-published-name.md), and the module's own changelog names the release that removes them. What is worth saying here is that leaving a project on a retired shape is not a neutral choice in the meantime: a warning that fires on every command is a warning nobody reads by the end of the week.
 
 | What the file carries | What it becomes |
 |---|---|
@@ -231,7 +231,7 @@ The alias in `extraKnownMarketplaces` is a **cross-check, not the source**. The 
 **Make sure the project's `.gitignore` excludes both, and create neither.** They are
 written by whoever installs on a machine, and a repository that commits either has put one
 machine's layout into a versioned file — which is the thing the `<source>:<module>` key
-exists to keep out of it (`features/business/local-extension/` BR-6). Their absence is the
+exists to keep out of it (`specs/bricks/data/module-location.md` BR-6). Their absence is the
 correct state of a fresh clone: a module declared `shared:` then reports as a declared
 absence, every register renders without it, and nothing fails.
 
@@ -355,7 +355,7 @@ remote: claude-design
 
 Write only the lines of modules actually plugged in. A table naming an absent module sends agents to a skill that doesn't exist.
 
-**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `features/business/local-extension/`'s AC-7. Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
+**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `specs/bricks/mechanism/claude-md-claims.md`'s AC-7. Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
 
 **The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in `docs/adr/0012-specs-contract.md`: consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
 

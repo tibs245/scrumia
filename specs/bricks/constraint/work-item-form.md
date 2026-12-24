@@ -1,0 +1,19 @@
+# What holds for a work item under any form
+
+## Rules
+
+- `tracker-renders` [BR-1]: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.
+- `kept-as-written` [BR-5]: What is written into a work item stays as written: it is not recomputed when a rule changes, so it keeps what was known and required when it was opened. Judging one again is an explicit act that leaves its own trace.
+- `rule-changes-do-not-propagate` [BR-5]: A rule that changes does not reach the work items already open. Bringing them into line is work someone decides to do, on the items they choose.
+- `composed-by-the-modules` [BR-6]: A work item carries a definition of ready and a definition of done, and the form writes the content of neither. Each module the project runs contributes what it requires before work starts in its territory and before work is called finished, so two apps with different modules get different lists without a second form.
+- `two-levels` [BR-9]: A work item is either a unit of value to be split or a piece of work to be executed. One form covers both: the level is a condition on the contributed rules, since ready to be split and ready to be started are not the same thing. There are two values and no more, or the form diverges again from underneath.
+- `level-is-declared-elsewhere` [BR-9]: The form reads the level and does not define it: the module that owns the work items' vocabulary does, and says how. The level is declared, not inferred from having children, which do not exist yet when the item is written.
+- `classification-meaning-is-elsewhere`: A work item carries a measure of reach and a measure of risk; what each level of them means is specified in `feature/execution-policy`.
+- `flow-is-elsewhere`: Where a work item is in its flow (columns, cards, transitions), and what is a ticket and what is a discussion, is specified in `feature/github-tracking`.
+- `shipping-is-elsewhere`: How the change reaches the default branch (branches, isolation, the reviewable proposal) is specified in `feature/dev-flow`. A form states no branch name: a name a tool derives and a human can mistype has one failure mode and no benefit.
+
+## Criteria
+
+- `lists-come-from-the-modules` (nominal) [AC-7]: Given two apps of one project whose module lists differ, when the definition of ready is composed for a work item of each, then the two lists differ by exactly the rules those modules contribute, and the form module carries neither list in its own files. Test: none automated. Compose both lists and compare them.
+- `not-recomputed` (limit) [AC-10]: Given an open issue written under a set of rules, when one of those rules changes, then the issue's body is unchanged and nothing marks it out of date on its own. Test: none automated. Change a rule and read an open issue.
+- `other-level-not-reached` (limit) [AC-13]: Given a contributed rule whose condition names one level, when the rules are assembled for a work item of the other level, then that rule is absent, and the level was read from the module that owns it, not decided by the form. Test: none automated. Assemble the rules for each level.

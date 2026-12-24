@@ -65,10 +65,10 @@ these to argue with the rule, never to apply it — what runs is the text above.
 | What it owns | Where |
 |---|---|
 | The decision to adopt this axis, and the label table | `docs/adr/0015-scope-measures-reach.md` |
-| The live statement of question 2 — reach, not medium | `features/business/execution-policy/business.md` § *The scope axis measures reach, not medium* |
-| When the signal is owed, and to whom | `features/business/dev-flow/business.md` § *Gate 2's scoping signal* |
-| The record's venue, and the echo | `features/business/github-tracking/business.md` |
-| Why the retrospective needs the record | `features/business/ceremonies/business.md` |
+| The live statement of question 2 — reach, not medium | `specs/bricks/data/scope-label.md` |
+| When the signal is owed, and to whom | `specs/bricks/mechanism/role-review.md` |
+| The record's venue, and the echo | `specs/bricks/feature/github-tracking.md` |
+| Why the retrospective needs the record | `specs/bricks/feature/ceremonies.md` |
 | That the exit grid reads the diff and no label | `docs/adr/0005-validation-gates.md` |
 
 Those paths name files in the ScrumIA repository, which is not installed beside this

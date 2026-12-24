@@ -73,10 +73,10 @@ Open these to argue with the rule, never to apply it — what runs is the text a
 
 | What it owns | Where |
 |---|---|
-| The condition, the four subsections, and the rationale | `features/business/agent-team/business.md` § *When a role must be consulted* |
-| Why a role is asked by domain, not by invitation | `features/business/agent-team/business.md` § *Roles* |
-| How a missing role degrades — measured on a single sprint | `features/business/agent-team/business.md` § *Reaching a role requires a restart after install* |
-| Acceptance criteria that close the rule | `features/business/agent-team/qa.md` AC-17 to AC-21 |
+| The condition, the four subsections, and the rationale | `specs/bricks/mechanism/consult-a-role.md` |
+| Why a role is asked by domain, not by invitation | `specs/bricks/feature/agent-team.md` |
+| How a missing role degrades — measured on a single sprint | `specs/bricks/mechanism/convene-a-role.md` |
+| Acceptance criteria that close the rule | `specs/bricks/mechanism/consult-a-role.md` AC-17 to AC-21 |
 
 Those paths name files in the ScrumIA repository, which is not installed beside
 this module. They are provenance: if one of them cannot be reached, nothing above

@@ -58,8 +58,7 @@ Kotlin rules, Compose and Views). A Material 3 token has no equivalent in
 here. Reaching for one in the other's lane is a refusal on both sides.
 
 Provenance pointer: this dissociation is stated in the home-repo's
-[`features/business/modular-composition/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/modular-composition/business.md)
-§ *Lanes — Material 3, distinct from `scrumia-design`*. The inline statement above
+[`specs/bricks/constraint/module-lanes.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/module-lanes.md). The inline statement above
 is what an agent applies; the URL is where the rule is owned in source. This restate
 is required by the home-repo's BR-7 and AC-23 because this plugin owns its source
 file but not the consumer's `features/` tree — a consumer's `scrumia-specs` instance
@@ -111,7 +110,7 @@ than 48dp — without forking the module.
 
 ## Standing role — open question
 
-The home-repo's `features/business/agent-team/` AC-16 says a module ships the
+The home-repo's `specs/bricks/feature/agent-team.md` AC-16 says a module ships the
 standing role that guards its capability. `scrumia-design` ships `designer` for the
 web lane; whether `scrumia-material3` ships its own `material3-guardian` for the
 Android lane, or relies on `scrumia-design`'s `designer` for both lanes, is a

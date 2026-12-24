@@ -1,0 +1,19 @@
+# The commits reference the issue, one pull request closes it
+
+## Rules
+
+- `reference-on-every-commit`: Every commit of the branch carries a `Refs: #<n>` trailer. It does nothing on GitHub and must never be written as though it might close; it is the lookup path, `git log --grep '#<n>'`. A redundant reference is fine; a missing one breaks the lookup, whose partial answer reads as complete.
+- `one-close-in-the-body`: `Closes #<n>` is written exactly once, in the body of the pull request that takes the change into the default branch. GitHub closes the issue when that pull request merges.
+- `github-closes-not-a-skill`: No skill calls `gh issue close` for a ticket a pull request delivers: a second closer is a second source of truth about when the work landed.
+- `no-keyword-in-a-commit`: A closing keyword works wherever GitHub finds it, a commit message reaching the default branch included. Repeated per commit it is a defect: which artefact performed the close can no longer be answered, and a commit cherry-picked or merged outside its pull request closes a ticket it does not deliver.
+- `subject-line-trap`: A keyword followed by an issue number in a commit's subject closes that issue too, meant or not, and `fix` is both a closing keyword and a commit type: `fix(core): fixes #<n>'s lock contention` closes the ticket on reaching the default branch. A commit that mentions another ticket names it without a keyword, or in the `Refs:` trailer.
+
+## Data
+
+- `closing-keywords`: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved`.
+
+## Criteria
+
+- `closed-by-the-merge` (limit) [AC-12]: Given a branch whose commits each carry a `Refs: #<n>` trailer and whose pull request body carries `Closes #<n>` exactly once, when the pull request merges, then GitHub closed the issue, no skill called `gh issue close`, and the trailer closed nothing. Test: none automated. Read who closed the issue in its timeline.
+- `keyword-in-commits-refused` (limit) [AC-12]: Given a branch whose commits each repeat `Closes #<n>` in their message, when it reaches the default branch, then it is non-conforming: several artefacts each claim the close. Test: none automated. Search the branch's messages for a closing keyword.
+- `every-commit-found` (limit) [AC-12]: Given a merged ticket whose commits each carry the trailer, when they are looked up by `git log --grep` on the ticket's number, then every commit of that ticket is returned; a lookup that returns only some of them fails. Test: none automated. Compare the lookup with the pull request's commits.

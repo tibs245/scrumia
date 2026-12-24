@@ -17,7 +17,7 @@
 ## Rules
 
 - `a-lot`: A lot is whatever the person asks the session to take into account: a milestone, a list of ticket numbers, a board column, or something else. A sprint here is one such lot, as the roadmap names it. The agent resolves it and records it with its source.
-- `not-the-sprint-of-dev-flow`: It is not dev-flow's sprint, a batch of tickets executed in parallel on a branch of its own (`features/business/dev-flow/business.md`, "The sprint branch"): a roadmap sprint may never be executed that way, and a batch executed that way need not be on the roadmap.
+- `not-the-sprint-of-dev-flow`: It is not dev-flow's sprint, a batch of tickets executed in parallel on a branch of its own (`mechanism/sprint-branch`): a roadmap sprint may never be executed that way, and a batch executed that way need not be on the roadmap.
 - `order-is-unique` [BR-r1]: A sprint recorded under a new name with the order of another is refused, naming that sprint; recorded under its own name it keeps its order.
 - `testable-never-silently-empty` [BR-r2]: The testable list names what a person can try, or is empty together with an explicit statement that nothing is testable, which the pane shows in words. An empty list without that statement is refused, and so is that statement beside a non-empty list.
 - `form-not-truth` [BR-r11]: The mod checks the form of the testable list, not its truth. It cannot judge whether a line is really something a person can try; that stays with the agent and the person who reads the card.

@@ -364,7 +364,7 @@ def composer_additions(lang: str, modules: list[dict]) -> dict[str, str]:
 
 def declared_modules(cfg: dict) -> list[str]:
     """The module names a composition declares, in the shape precedence
-    `features/business/modular-composition/tech.md` fixes: `modules:` is read when
+    `specs/bricks/feature/modular-composition.md` fixes: `modules:` is read when
     present, the retired `extends:` otherwise.
 
     Testing only for `extends:` is the failure that precedence exists to prevent —

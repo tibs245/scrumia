@@ -82,8 +82,7 @@ Present the batch **and the sprint design** before launching: number, title, sco
 One dynamic workflow per ticket, in parallel, each with `isolation: worktree`. This
 skill — the sprint orchestrator — is the one and only layer that creates the worktree
 for that ticket. The execution skill (`scrumia-github-project:scrumia-ticket`) cites
-the rule from [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *Isolation: the
-orchestrator decides the execution mode, the executor does not isolate itself* and
+the rule from [`specs/bricks/mechanism/run-isolation.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/run-isolation.md) and
 neither calls `git worktree add` nor cleans up afterwards: a second layer doing so is
 the drift the rule exists to refuse.
 
@@ -99,7 +98,7 @@ fails outright in restricted modes. Both rules apply to whatever cwd this skill 
 ### Step 4a — Create and push the sprint branch, once
 
 The trigger, the obligation, the close form, and the deletion rule are stated once
-in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch* —
+in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) —
 this step performs them.
 
 ```bash
@@ -171,8 +170,7 @@ Each execution follows the same outline:
 5. Self-review, then review by the roles according to scope
 6. Open the PR
 
-**Which test level each of those steps runs is stated once** in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when* — inside the cycle, the touched app's unit suite; at the
+**Which test level each of those steps runs is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) — inside the cycle, the touched app's unit suite; at the
 ticket's gate 1 and after every rebase, all unit tests and only the integration tests the
 diff impacts. This skill cites it and names no cadence of its own; a level a gate did not
 run is named with its reason in that gate's report. What a level *is*, and the per-level
@@ -193,7 +191,7 @@ If a role cannot be reached either way, the PR says the review did not run as th
 ## Step 5 — Gather
 
 For each ticket, in this order, the gather reads the ticket's issue and the rules
-named by `features/business/dev-flow/`:
+named by `specs/bricks/feature/dev-flow.md`:
 
 1. **The verdict.** Read the ticket's issue comments for a `Verdict: … by scrumia-*`
    token, attributable to a role. The role's verdict is the record; the executor's
@@ -211,16 +209,15 @@ named by `features/business/dev-flow/`:
    verdict lands on an open PR: the PR stays open, the card returns to `in_progress`,
    and the gather flags the ticket. Gate 3 keeps the merge regardless.
    The gather also reads the PR's base and body against the rule in
-   [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch* and its
-   materialisation in [`features/business/github-tracking/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)
-   § *The close lives on the sprint's PR*, and reports the drift.
+   [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and its
+   materialisation in [`specs/bricks/mechanism/github-reference-and-close.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-reference-and-close.md), and reports the drift.
 3. **The net.** If the ticket's issue carries no role-signed verdict at gate 3, the
    orchestrator runs the role review on that absence — a checkable fact, not a
    declaration by the executor. The net is the immune system to the executor's
    report failing twice.
 
 The sprint branch's state is read alongside the per-ticket verdict under the same
-rule in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch*;
+rule in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md);
 the gather is the surface that names it when the rule is broken.
 
 The gather's report carries, per ticket: the verdict state, the role (or `not_required`),
@@ -240,8 +237,7 @@ every integration test, every automated journey, or the project's declared manua
 where end-to-end automation is deferred. It is a routine against side effects and should
 never fire; when it does, the red is fixed and the retrospective asks which row of the
 impact mapping missed it. A red end-to-end run blocks gate 3 on this PR. The trigger, the
-scope and the blocking are [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when*; this step performs them.
+scope and the blocking are [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md); this step performs them.
 
 The sprint's PR is the draft opened in Step 4a: the gather adds one `Closes #<n>` line per ticket to its body and marks it ready for review — never a second PR. Its body also carries the full run's coverage summary, per level and as a union — a map of what no level reaches, never a threshold: nothing here blocks on a coverage figure.
 

@@ -4,7 +4,7 @@ ScrumIA composition — ScrumIA (tibs245/scrumia)
   Modules this project declares
   ──────────────────────────────────────
   tibs245/scrumia:scrumia-specs
-      root=features, strates=["business","app"]
+      root=specs/bricks
   tibs245/scrumia:scrumia-github-project
       autonomy={"level":"guided","auto_merge":[]}, project=ScrumIA,
       project_number=6, columns=["Backlog","Ready for dev","To dev","In

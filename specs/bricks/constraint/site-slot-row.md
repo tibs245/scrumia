@@ -1,0 +1,12 @@
+# A slot is drawn one way on the site
+
+- params: group
+- uses: constraint/site-absence-in-words (thing = "An empty slot", words = "nothing installed")
+
+## Rules
+
+- `one-drawing`: `design/components/slot-index/spec.md` is the only component that draws a slot, and carries its refusals: no card alongside it, no "coming soon", no count, no signal by dashes only, no script to open or close.
+- `anatomy`: A row is a sign, a name, a question, a dotted leader and a fill, in that order; the fill says what answers the question. There is one row per slot, six in all: `specs`, `tracker`, `team`, `discovery`, `implementation`, `design`.
+- `empty-row`: An empty row has a muted name and a dashed leader beside its words.
+- `native-accordion`: Rows are `<details name="{group}">`: opening one closes the last one of the same group, entirely through the browser. No script tracks which row is open.
+- `what-a-slot-is-lives-elsewhere`: What the six slots are, their questions and what an absent capability means belong to `feature/modular-composition`; the site draws them and does not redefine them.

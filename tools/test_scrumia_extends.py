@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Acceptance tests for plugins/scrumia-core/bin/scrumia-extends (#302, #291).
 
-AC-17 and AC-18 of features/business/modular-composition/: a module is declared by
+AC-17 and AC-18 of specs/bricks/feature/modular-composition.md: a module is declared by
 source and a bare name is not a declaration; a setting resolves through three layers
 in a stated order.
 
-AC-1..AC-11 of features/business/local-extension/: each source resolves from its own
+AC-1..AC-11 of specs/bricks/feature/local-extension.md: each source resolves from its own
 location, resolution states which, one declaration answered by two distinct modules is a
 conflict that binds neither, and one naming no location is a shadow. A declaration no
 location answers is an absence every surface survives (AC-6), what `CLAUDE.md` claims is

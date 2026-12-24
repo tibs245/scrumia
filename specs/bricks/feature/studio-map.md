@@ -29,4 +29,4 @@
 - `opens-on-the-project` (nominal): Given a folder with composed specs, when the window opens on it, then the map shows every brick and every unconverted feature. Test: `studio/tests/window.js`.
 - `markup-stays-text` (limit): Given a fact holding markup, when the copy is written, then it shows as text and closes nothing. Test: `the_exported_page_carries_its_data_and_cannot_be_broken_by_it`.
 - `narrow-screen-fits` (a11y): Given a screen 390 pixels wide, when each screen is opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.
-- `keyboard-lights-the-map` (a11y): Given the map, when a brick receives the keyboard focus, then what it is tied to is lit. Test: `studio/tests/page.js`.
+- `keyboard-lights-the-map` (a11y): Given the map, when a brick receives the keyboard focus, then what it is tied to is lit, even when the page scrolls under a mouse that does not move. Test: `studio/tests/page.js`.

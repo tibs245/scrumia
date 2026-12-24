@@ -14,8 +14,7 @@ SOFT_SETTINGS=no
 # Bounds for cmd_read's confirm-retry (AC-4); overridable so tests don't sleep for real.
 DEFAULT_RETRY_MAX=2
 DEFAULT_RETRY_DELAY=1
-# The one label read as a subtraction — features/business/github-tracking/, "Labels and
-# their consumers". Spelled once here so the two readings that owe it cannot each spell
+# The one label read as a subtraction — specs/bricks/data/github-labels.md. Spelled once here so the two readings that owe it cannot each spell
 # it differently.
 DISCUSSION_LABEL="discussion"
 
@@ -39,8 +38,7 @@ scrumia-board <command> [args]
                                 Search issues in every state — not the board
 
 `read` defaults to "-status:Done"; pass --all to lift it.
-`overlap` computes what only the tickets' meeting shows (features/business/dev-flow/,
-§ Sprint design) and decides nothing; run it from the repository root so surfaces resolve.
+`overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
 `issues` searches issues, never the board: a board read is scoped to live work, which is
 why it takes no --state flag and always covers open and closed alike. --limit defaults to
 30 and the answer reports truncated when it is reached.
@@ -454,8 +452,8 @@ cmd_epic() {
      sub_issues: $kids}' <<<"$out"
 }
 
-# Crosses footprints (features/business/work-item-format/standard/, BR-5) — the sprint
-# design's input (features/business/dev-flow/, § Sprint design). Reads issues, not the
+# Crosses footprints (specs/bricks/feature/work-item-standard.md, BR-5) — the sprint
+# design's input (specs/bricks/mechanism/sprint-design.md). Reads issues, not the
 # board: a footprint is body text, and a collision with a ticket already in flight is a
 # collision, so no column filters it. Surfaces resolve against the current directory,
 # which is why the caller runs it from the repository root.
@@ -537,7 +535,7 @@ print()
 
 # Deliberately leaves Projects v2 alone: a board read is scoped to live work, so it answers
 # "never raised" for anything settled — the one answer this search must not give (BR-6,
-# features/business/knowledge-placement/). No `--state` flag for the same reason: making it
+# specs/bricks/feature/knowledge-placement.md). No `--state` flag for the same reason: making it
 # overridable would make the failure a caller's to avoid rather than impossible.
 cmd_issues() {
   local terms="" limit=30

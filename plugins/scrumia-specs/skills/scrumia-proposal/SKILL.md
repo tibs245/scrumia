@@ -38,7 +38,7 @@ Take the first line that applies.
 ```
 
 - Write the sentences the specs would hold, not an intention: they become the tickets.
-- Also available: `` create `mechanism/lock`: Its title ``, `` use `feature/inbox` -> mechanism/lock (what = "…") ``, `` remove `brick.fact` ``. `- touches: features/business/<name>` names a feature still in the per-feature format.
+- Also available: `` create `mechanism/lock`: Its title ``, `` use `feature/inbox` -> mechanism/lock (what = "…") ``, `` remove `brick.fact` ``. `- touches: feature/inbox` names a brick it concerns without rewording it, such as the one a question is about; `- touches: features/business/<name>`, a feature still in the per-feature format.
 - A `question` is what only the person can answer. It blocks approval.
 - Then `scrumia-spec stamp <name>` records which wording it was written against, and `scrumia-spec check`.
 

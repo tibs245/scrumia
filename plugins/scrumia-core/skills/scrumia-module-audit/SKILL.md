@@ -6,7 +6,7 @@ description: Audits one ScrumIA module against the anatomy rules a program canno
 # Auditing a module's anatomy
 
 The anatomy standard —
-[`features/business/module-anatomy/`](https://github.com/tibs245/scrumia/blob/main/features/business/module-anatomy/business.md)
+[`specs/bricks/feature/module-anatomy.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)
 — is one authority applied through two surfaces. The procedural check —
 `scrumia-module check` — takes what a program can decide from a module's tree alone. This
 skill takes the half that has to be read to be judged: whether a file answers one concern,

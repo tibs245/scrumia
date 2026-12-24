@@ -17,9 +17,7 @@ sprint orchestrator, a sub-agent it dispatched, or a human invoking the skill
 directly outside any sprint — is the orchestrator for that call and is the one that
 decides whether to isolate and how.
 
-The rule is stated once in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) §
-*Isolation: the orchestrator decides the execution mode, the executor does not
-isolate itself*. A second `git worktree add` here would nest the ticket inside
+The rule is stated once in [`specs/bricks/mechanism/run-isolation.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/run-isolation.md). A second `git worktree add` here would nest the ticket inside
 itself; this skill refuses to be that second layer and cites the rule instead.
 
 A relative worktree path the orchestrator used (`.worktrees/<type>/<n>-<slug>`)
@@ -142,7 +140,7 @@ The branch naming follows the project's commit-type vocabulary from
 
 **Resolve the base once, here, before any step that reads a diff.** The rule, the
 fallback, and the merge form are stated once in
-[`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch*; this
+[`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md); this
 step applies it.
 
 ```bash
@@ -175,18 +173,18 @@ git add -A && git commit -m "<type>(<scope>): <what changed>
 Refs: #<n>"
 ```
 
-The scope is not optional, and the `Refs:` trailer goes on **every** commit of the branch — a lookup returning some of a ticket's commits reads exactly like one returning all of them. `<scope>` names what the commit changes: a module (its plugin name with the vendor prefix dropped), an app (from `apps[]` in `.scrumia/config.yaml`), a feature (the directory holding its `index.md` under the specs root), or the literal `repo` for what belongs to none of the three. **A change atomic across several of them names them all, comma-separated** — this generalizes past ADR-0017 §2's original module-only form and its closing "nothing else carries two tokens," which the ADR is not re-edited to say but no longer governs on this point (`features/business/dev-flow/business.md` § *What a commit carries*). Only the module tokens named still bump, at that level and no other; naming an app, a feature or `repo` alongside one buys it nothing, and none of them may hide a module — every module a commit changes is still named individually. Once a commit spans more scopes than are worth naming individually — typically past three — `<type>(*):` covers the rest without listing them; `*` derives no bump on its own and never stands in for a module, so a module that must bump is still named alongside it (`refactor(specs,*):`). Why the scope is mandatory, and what each token buys, are in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *What a commit carries* and [ADR-0017](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The signal*.
+The scope is not optional, and the `Refs:` trailer goes on **every** commit of the branch — a lookup returning some of a ticket's commits reads exactly like one returning all of them. `<scope>` names what the commit changes: a module (its plugin name with the vendor prefix dropped), an app (from `apps[]` in `.scrumia/config.yaml`), a feature (the directory holding its `index.md` under the specs root), or the literal `repo` for what belongs to none of the three. **A change atomic across several of them names them all, comma-separated** — this generalizes past ADR-0017 §2's original module-only form and its closing "nothing else carries two tokens," which the ADR is not re-edited to say but no longer governs on this point (`specs/bricks/constraint/commits-and-history.md`). Only the module tokens named still bump, at that level and no other; naming an app, a feature or `repo` alongside one buys it nothing, and none of them may hide a module — every module a commit changes is still named individually. Once a commit spans more scopes than are worth naming individually — typically past three — `<type>(*):` covers the rest without listing them; `*` derives no bump on its own and never stands in for a module, so a module that must bump is still named alongside it (`refactor(specs,*):`). Why the scope is mandatory, and what each token buys, are in [`specs/bricks/constraint/commits-and-history.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/commits-and-history.md) and [ADR-0017](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The signal*.
 
 **If the project documents no such convention**, keep the shape but read the alphabet off its own history rather than importing this one: this paragraph describes ScrumIA's, and a consuming project may spell its scopes differently.
 
-The rule, and what counts as yielding control, are stated once in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *Who decides, on each path* → **Execution**. Read it there rather than inferring it from this skill: it is written as the general case, so it covers yields the steps below do not name — including ones added to this skill after this sentence.
+The rule, and what counts as yielding control, are stated once in [`specs/bricks/constraint/committed-before-a-yield.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/committed-before-a-yield.md). Read it there rather than inferring it from this skill: it is written as the general case, so it covers yields the steps below do not name — including ones added to this skill after this sentence.
 
 This sits before Step 3 because Step 2 is where the branch starts existing and Step 3 can already yield. The steps that name it — 3, 5, 6, and *When you're blocked* — are where it bites in practice, not the extent of it.
 
 **The base that Step 2 computed is what Step 6's diff and Step 7's PR read.**
 Storing it once and reusing it — rather than re-resolving per step — is what keeps
 the two surfaces consistent. The rule and the fallback are stated in
-[`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch*; this skill
+[`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md); this skill
 cites it.
 
 ## Step 3 — Update the spec first
@@ -222,7 +220,7 @@ The order the table prints is the precedence: this project's own `.scrumia/exten
 
 Whether an implementation module is plugged in or not: if a specs module is documented, cover each criterion in `ac_id_format` from the file named by `acceptance_file` with a test that can fail; in every case, run the project's tests and linter.
 
-**Which tests, and when, is stated once** in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *Which test level runs when*: inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — all of its unit tests plus only the integration tests your diff impacts. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
+**Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — all of its unit tests plus only the integration tests your diff impacts. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
 
 Stay within the ticket's scope. What you notice in passing that exceeds it becomes an issue, not an extra line of diff. A PR that overflows is hard to validate — and human validation is the system's bottleneck.
 
@@ -242,7 +240,7 @@ Commit those fixes before going further, per *Commit before you yield* above.
 git status --porcelain   # must print nothing before a role is spawned
 ```
 
-`git diff <base>...HEAD` below reads committed history, so a role routed off it reviews the branch and nothing else. **`<base>` is whatever Step 2 resolved.** Step 6 reads the base Step 2 stored; it does not re-derive it. The rule is in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch*.
+`git diff <base>...HEAD` below reads committed history, so a role routed off it reviews the branch and nothing else. **`<base>` is whatever Step 2 resolved.** Step 6 reads the base Step 2 stored; it does not re-derive it. The rule is in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md).
 
 If a team module is plugged in, route the review by what your diff actually touches. List it first — `git diff <base>...HEAD --name-only` from the worktree — then apply gate 2's table ([`docs/adr/0005-validation-gates.md`](https://github.com/tibs245/scrumia/blob/main/docs/adr/0005-validation-gates.md)), in the specs module's own vocabulary from Step 1:
 
@@ -250,7 +248,7 @@ If a team module is plugged in, route the review by what your diff actually touc
 |---|---|
 | 1 app, no spec | your Step 5 self-review, already done |
 | Code, an App spec | the tech role |
-| A business feature under `specs_root`, or a `catalog` legal/compliance file | the tech role + the business role |
+| A business feature under `specs_root` (any brick, in composed specs), or a `catalog` legal/compliance file | the tech role + the business role |
 | ≥2 apps, or an interface-contract file from `catalog` | the tech role, + the business role if business is at stake |
 
 This is the same table `scrumia-review` applies at gate 2, deliberately: the two must never disagree about who owed this PR a review.
@@ -267,7 +265,7 @@ Now, not at PR time, and on the issue rather than in the PR body: the retrospect
 
 **Apply the same role-consultation rule as refinement.** The condition is in [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md). If the refinement recorded an answer on the ticket that still conditions the change, the execution references it rather than re-asking (AC-19). If the ticket's blocker is a question the execution meets first, the execution consults and records on the ticket — same condition, same reporting.
 
-The table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`features/business/execution-policy/`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
+The table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`specs/bricks/feature/execution-policy.md`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
 
 Spawn the role by its agent type — `scrumia-teams:scrumia-tech`, `scrumia-teams:scrumia-business`. If the type does not resolve, the module that ships it was installed or updated without a restart since; say so rather than reviewing anyway, and fall back to a subprocess, prompt on stdin:
 
@@ -288,7 +286,7 @@ Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>
 
 The executor does not write the verdict on the role's behalf — the role's name is the attribution, and the substitution path a structured field written by the executor's return would reopen is the one the attribution clause closes. The pull-request body echoes the verdict for a human reading the diff, but the echo is a courtesy: the record is on the issue, where a run that dies between review and PR still leaves it behind. The vocabulary and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the venue and the read-back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md). This step states only that the role posts it and the executor does not.
 
-**If the role's agent type does not resolve**, the verdict is `not_run` with cause "agent type did not resolve" — and the PR body says the review did not run as that role. A general agent handed the role's `.md` file is not that role, and the difference is measured (`features/business/agent-team/` AC-10); a fallback that reads as the real thing is worse than a fallback that names itself.
+**If the role's agent type does not resolve**, the verdict is `not_run` with cause "agent type did not resolve" — and the PR body says the review did not run as that role. A general agent handed the role's `.md` file is not that role, and the difference is measured (`specs/bricks/feature/agent-team.md` AC-10); a fallback that reads as the real thing is worse than a fallback that names itself.
 
 Without a team module plugged in, your self-review from step 5 is the only review before the human. Say so explicitly in the PR: the reviewer must know what was checked and by whom.
 
@@ -301,9 +299,8 @@ gh pr create --base <base> --title "<type>(<scope>): <expected outcome>" --body 
 ```
 
 **`<base>` is what Step 2 resolved.** The rule is in
-[`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch* and the
-materialisation in [`features/business/github-tracking/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)
-§ *The close lives on the sprint's PR*; this step passes the base and lets
+[`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and the
+materialisation in [`specs/bricks/mechanism/github-reference-and-close.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-reference-and-close.md); this step passes the base and lets
 GitHub do the rest.
 
 Same `<type>` vocabulary as the branch and the commits, same mandatory scope.

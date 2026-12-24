@@ -200,4 +200,4 @@ And the prohibition that matters: **never assume another module is present**. If
 
 ## Considered and not built
 
-- **`scrumia-ceremonies`** — the retrospective and the debt audit survived their specification; the module did not, and the refactor session was dropped outright. The decision and the three reasons behind it are stated once, in `features/business/ceremonies/`; this entry records the verdict rather than defining it.
+- **`scrumia-ceremonies`** — the retrospective and the debt audit survived their specification; the module did not, and the refactor session was dropped outright. The decision and the three reasons behind it are stated once, in `specs/bricks/feature/ceremonies.md`; this entry records the verdict rather than defining it.

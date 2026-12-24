@@ -62,9 +62,9 @@ text above.
 
 | What it owns | Where |
 |---|---|
-| The three states, the cause requirement, the self-applied clause | `features/business/agent-team/business.md` § *The verdict vocabulary, posted by the role* |
-| Why the role posts its own verdict, not the executor | `features/business/dev-flow/business.md` § *Who decides, on each path* |
-| Acceptance criteria that close the rule | `features/business/agent-team/qa.md` AC-10, AC-20 |
+| The three states, the cause requirement, the self-applied clause | `specs/bricks/feature/agent-team.md` |
+| Why the role posts its own verdict, not the executor | `specs/bricks/mechanism/role-review.md` |
+| Acceptance criteria that close the rule | `specs/bricks/feature/agent-team.md` AC-10, AC-20 |
 
 Those paths name files in the ScrumIA repository, which is not installed beside
 this module. They are provenance: if one of them cannot be reached, nothing

@@ -1,0 +1,8 @@
+# The rules are pinned to a major version of the library
+
+- params: source
+
+## Rules
+
+- `pin-beside-the-citation`: The plugin's README cites {source} and names beside it the major version the rules were written against.
+- `drifted-is-rewritten` [BR-3]: A rule whose citation has drifted is rewritten against the pinned version.

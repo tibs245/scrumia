@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance tests for the writing side of `modules:` (#303).
 
-AC-17 and AC-18 of features/business/modular-composition/, from the half that produces a
+AC-17 and AC-18 of specs/bricks/feature/modular-composition.md, from the half that produces a
 configuration rather than the half that reads one. The reading side is asserted by
 tools/test_scrumia_extends.py and tools/test_settings_cascade.py; nothing there can fail
 when the installer writes a shape no reader accepts, which is what this file covers.
@@ -286,19 +286,15 @@ def test_ac18_the_three_layers_are_stated_in_order() -> None:
 # --------------------------------------------------- this repository, the first adopter
 
 def test_the_writing_rule_has_a_rule_upstream_of_its_criterion() -> None:
-    # qa.md carries one scenario per rule in business.md, never a rule of its own.
     print("AC-17 — the writer-side scenario has a business rule above it")
-    business = (ROOT / "features" / "business" / "modular-composition"
-                / "business.md").read_text(encoding="utf-8")
-    br13 = business[business.index("- **BR-13**"):business.index("- **BR-14**")]
-    check("BR-13 governs writing a key and not only reading one",
-          "writes" in br13 or "written" in br13, br13[:200])
-    check("it names the manifest as the marketplace source",
-          "manifest" in br13, br13[:200])
+    spec = (ROOT / "specs" / "bricks" / "data" / "module-declaration.md").read_text(encoding="utf-8")
+    br13 = "\n".join(line for line in spec.partition("## Criteria")[0].splitlines() if "[BR-13]" in line)
+    check("BR-13 governs writing a key and not only reading one", "writes such a key" in br13, br13[:200])
+    check("it names the manifest as the marketplace source", "manifest" in br13, br13[:200])
     check("and it refuses to settle an ambiguous name when writing",
           "reported and left unwritten" in br13, br13[:300])
     check("the asymmetry between resolving and recording is stated in prose too",
-          "may settle an ambiguous name for the length of one call" in business)
+          "may settle an ambiguous name for the length of one call" in br13)
 
 
 def test_claude_md_names_the_keys_its_config_declares() -> None:

@@ -5,8 +5,7 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "features"
-      strates: [business, app]
+      root: "specs/bricks"
 
   "tibs245/scrumia:scrumia-github-project":
     params:

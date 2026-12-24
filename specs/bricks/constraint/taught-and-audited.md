@@ -1,0 +1,9 @@
+# The module teaches to design and to audit
+
+- params: topic, problems, question, learned, slip
+
+## Rules
+
+- `patterns-with-their-cost` [BR-6]: The module provides patterns for {problems}. Each pattern carries its source citation, its trade-offs and the failure mode it prevents.
+- `design-and-audit` [BR-7]: The module teaches how to design and audit {topic}, not only what it should be. The audit skill answers "{question}" the way an implementation module answers "is this code correct?": by refusing the shape that would otherwise pass.
+- `reader-can-catch-it` [BR-7]: A reader of the module's docs finishes with both {learned} and the practice of catching {slip}.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests scrumia-module check against features/business/module-anatomy/'s criteria.
+"""Tests scrumia-module check against specs/bricks/feature/module-anatomy.md's criteria.
 
 One test per criterion this ticket owns — AC-1, AC-3, AC-4, AC-6, AC-7, AC-8, AC-9,
 AC-10, AC-11, AC-16. Every module is a fixture built in a temp directory, so nothing

@@ -24,7 +24,7 @@ In a trial on another project's specs, two agents, one reading as a product pers
 
 **One engine, in Rust, behind both the command line and the window.** It has no dependency but the reading of JSON. The window (`studio/`, Tauri) is a local view on the files; the same interface can be exported as one read-only page.
 
-**Conversion is one feature at a time**, each compared with its original by someone who did not write it. The engine reads both formats, so nothing disappears from the search meanwhile.
+**A conversion counts once someone who did not write it has compared it with the original.** This repository's features are all converted. The engine reads both formats, so a project can convert one feature at a time and nothing disappears from the search meanwhile.
 
 ## Consequences
 
@@ -32,9 +32,10 @@ In a trial on another project's specs, two agents, one reading as a product pers
 
 **What we accept**
 
-- Two formats side by side until the last feature is converted.
+- Two formats that `scrumia-specs` ships side by side, for projects that have not converted.
+- Decisions already accepted cite `features/`, and are not edited: those paths are read at commit `dc62763`.
 - A compiled tool to install, where the rest of ScrumIA is Markdown and shell. Without it the bricks remain readable files, but nobody assembles them.
-- A mistake in a shared brick is wrong in every feature at once. The first conversion made exactly that one, seven criteria true of one mod and shared with another, and only the outside comparison found it.
+- A mistake in a shared brick is wrong in every feature at once. The conversions made exactly that one several times, and only the outside comparison found it.
 - Contradictions in meaning between two sentences are not detected: only a reader sees them.
 - The skills of the other modules still read the per-feature contract. They reach composed specs through `scrumia-specs-find`.
 
@@ -43,4 +44,4 @@ In a trial on another project's specs, two agents, one reading as a product pers
 - **Storing the specs in a database or as JSON.** The tool would be simpler and every review harder: a pull request has to show sentences.
 - **Transclusion markers inside the existing files.** It keeps the numbers, the reflowed paragraphs and the shared end of file, which are what conflicts.
 - **Generating the assembled feature into the repository.** It is one more file that is wrong as soon as someone forgets to run the generator.
-- **Converting everything at once.** Each conversion needs its comparison; twenty-eight unread ones would be worth less than one read.
+- **Converting without the comparison.** Across twenty-eight features it found rules lost, one brick overwritten by another, and tests said to prove more than they do.

@@ -51,7 +51,7 @@ number cannot give.
 
 **A `Deprecated` entry names the release that removes the deprecated name** — the release,
 not a version number, which is not yet derivable at the release that deprecates. That
-release is not the module's to pick freely: `features/business/release-versioning/` owns
+release is not the module's to pick freely: `specs/bricks/feature/release-versioning.md` owns
 the window itself; this file only says the entry must name where it ends.
 
 **Versions move per module.** A number here promises that *this* module changed, not that

@@ -14,7 +14,7 @@ that will be corrected once. Where it seems to belong in two, one of them is the
 and the other points at it; a pointer is not a second placement.
 
 The rules are
-[`features/business/knowledge-placement/`](https://github.com/tibs245/scrumia/blob/main/features/business/knowledge-placement/business.md)'s.
+[`specs/bricks/feature/knowledge-placement.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/knowledge-placement.md)'s.
 This skill applies them and defines none of them.
 
 ## What you can hand it
@@ -149,7 +149,7 @@ applies, it goes to whichever reads it **first**; the later one takes a pointer 
 one.
 
 Where no module owns it at all, do not create one for it —
-[`module-authoring`](https://github.com/tibs245/scrumia/blob/main/features/business/module-authoring/business.md)
+[`module-authoring`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-authoring.md)
 refuses a module for a single rule. It still has to live where a reader will find it, so it
 takes question 3's branch, and the answer says plainly that its reach is wider than the
 place now holding it. That is the honest form of the refusal, and it is not a reason to
@@ -166,12 +166,12 @@ name the closest feature **and say you are choosing rather than reading** — a 
 as a guess is usable; a guess reported as a placement is not.
 
 Do not pick the file inside it: which file receives what is the specs module's
-([`feature-format`](https://github.com/tibs245/scrumia/blob/main/features/business/feature-format/business.md)),
+([`feature-format`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/feature-format.md)),
 and this skill stops at the feature.
 
 **3 — the project.** This branch is how work is done here, not what the product does — a
 convention, a house rule, a prerequisite. Name which of the shapes
-[`local-extension`](https://github.com/tibs245/scrumia/blob/main/features/business/local-extension/business.md)
+[`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)
 lists it should take, and why that one, in a line. That list is stated there and nowhere
 else, this one included — read it rather than a copy of it. Naming the shape is the answer;
 which register a directive joins is settled where it is written, not here. Where none of
@@ -233,7 +233,7 @@ pointer-not-a-second-copy move Step 2 makes.
 declares for an issue holding a discussion, so that the readings which count what is
 waiting to be started can subtract it. The label's spelling, where it is declared, and who
 reads it are
-[`github-tracking`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)'s
+[`github-tracking`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s
 — read it there, and do not invent a spelling: a label nothing queries is documentation
 rather than a filter, and one spelled freshly at filing time is queried by nothing.
 

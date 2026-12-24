@@ -22,7 +22,7 @@ wrong default accumulates silently: a `var` where `val` would have stated the in
 an `!!` that compiles on the day it is written and breaks on the day the contract moves,
 a `GlobalScope.launch` that outlives the screen it was launched from. The module names
 six rule families, each grounded on the Kotlin language documentation, and each carrying
-at least one falsifiable scenario in `features/business/modular-composition/qa.md`.
+at least one falsifiable scenario in `specs/bricks/feature/modular-composition.md`.
 
 ## What it refuses
 

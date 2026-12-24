@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the home page's #extends section (features/app/site/extends-map/, #296).
+"""Tests for the home page's #extends section (specs/bricks/feature/site-extends-map.md, #296).
 
 Run from anywhere: python3 tools/test_extends_map.py
 Exit code 0 when everything passes, 1 otherwise. No dependencies beyond PyYAML,

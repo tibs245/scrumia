@@ -2,7 +2,7 @@
 """Validate the ScrumIA marketplace: the plugin manifest, the specs tree, and what neither.
 
 Every module rule `scrumia-module check` applies is delegated to it, never reimplemented
-here. What this gate keeps is what no surface applies — features/business/module-anatomy/'s
+here. What this gate keeps is what no surface applies — specs/bricks/feature/module-anatomy.md's
 BR-5, and main() names each residue where it sits.
 
 Run from the repo root: python3 tools/validate.py
@@ -96,7 +96,7 @@ def check_marketplace() -> dict[str, dict]:
 
 
 def check_module_anatomy() -> None:
-    """Delegate to `scrumia-module check`, once per module, per features/business/module-anatomy/tech.md.
+    """Delegate to `scrumia-module check`, once per module, per specs/bricks/feature/module-anatomy.md.
 
     Reached by path, not by the name it publishes: CI runs no harness, so no plugin's bin/
     is on PATH. Branching on `state` and never on the finding list is what keeps a run that
@@ -336,7 +336,7 @@ def check_extends_tool_runs() -> None:
     dependency unchecked, and a publisher declaring no repository only notes it.
 
     `--claims` then holds this repository's own CLAUDE.md to AC-7 of
-    features/business/local-extension/. Green by construction while every module here
+    specs/bricks/feature/local-extension.md. Green by construction while every module here
     comes from this same repository — gated rather than reasoned about, because the day
     one is declared `shared:` nothing else would notice the file still claiming it.
     """
@@ -694,6 +694,8 @@ def check_global_index_drift() -> None:
     Same pattern as check_composition_drift: nobody reads the generator's source to
     know if the committed file is current, so the gate recomputes rather than trusts it.
     """
+    if not (ROOT / "features").is_dir():
+        return  # every feature is composed: `scrumia-spec check` is their gate
     index_path = ROOT / "features" / "index.md"
     if not index_path.exists():
         error(f"{index_path.relative_to(ROOT)}: missing — run python3 tools/build_features_index.py")

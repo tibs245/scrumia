@@ -23,7 +23,7 @@ The scope that matters is the diff's, not the one announced in the issue. A `sco
 (*Sprint-level routing*), then continue at Step 3. The per-ticket routing in
 Step 2 is the wrong tool here: a single reviewer's verdict on one ticket's diff
 does not see the contradictions between two tickets, and a single verdict for
-the whole sprint is the mode `features/business/dev-flow/` § *sprint-fast*
+the whole sprint is the mode `specs/bricks/mechanism/sprint-fast.md`
 defines. The base of `gh pr diff <n>` is the default branch, which is the right
 read for the aggregate — every ticket PR is in the head branch's history.
 
@@ -41,7 +41,8 @@ ticket and the reviewers are the union:
    ```
 2. For each ticket PR, apply the Step 2 routing table to its file set and
    record the answer. A `scope/S` ticket draws no one; a ticket touching
-   `features/business/**` draws the business role; a ticket touching an
+   `features/business/**`, or a brick under `specs/bricks/` in a project with
+   composed specs, draws the business role; a ticket touching an
    interface-contract file draws business when business is at stake.
 3. Take the union. One reviewer may answer multiple tickets; run them once.
 
@@ -51,10 +52,9 @@ make sense alone and contradict each other, a rule changed by one and consumed
 by another, a style drift visible only across five diffs. One pass, both
 readings. Findings from the per-ticket routing and the aggregate read both
 land in Step 5's synthesis; the verdict itself is written once, on the sprint
-PR, in the format `features/business/agent-team/` defines. The carrier is the
+PR, in the format `specs/bricks/feature/agent-team.md` defines. The carrier is the
 sprint PR, not any ticket of the sprint — see
-[`features/business/github-tracking/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)
-§ *A sprint-fast sprint carries its verdict on the sprint's PR* for the venue
+[`specs/bricks/data/github-role-verdict.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/github-role-verdict.md) for the venue
 and the read.
 
 **The gap becomes a reportable scoping signal only when the axis's own three questions — how many apps, does a rule consumed beyond one feature or app change, does an interface contract change — would have answered higher than the label carries.** The two grids disagree routinely and correctly, so a disagreement on its own reports nothing; calling every one of them a mislabel fires on a whole class of correctly-labelled ticket. The questions, the label conditions and the reach-not-medium reading of question 2 are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md) — read it before deciding, not after.
@@ -133,8 +133,7 @@ it is the union's components. The synthesis carries the verdict in the same
 `Verdict: … — #<sprint-pr> — by scrumia-*` format the per-ticket venue uses;
 the ticket number in the format is **the sprint PR's number**, not any
 ticket's, because the carrier names the artefact the verdict sits on
-(`features/business/github-tracking/` § *A sprint-fast sprint carries its
-verdict on the sprint's PR*).
+(`specs/bricks/data/github-role-verdict.md`).
 
 **Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself (AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
 
@@ -154,6 +153,6 @@ ticket's issue and not in the executor's report. The substitution path the
 attribution clause closes is the one a verdict written by this skill would
 reopen.
 
-A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`features/business/github-tracking/`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
+A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
 **Do not merge.** Do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them — unless `settings.autonomy.auto_merge` in `.scrumia/config.yaml` explicitly says otherwise. Read it before deciding: `none` (its absence defaults to the same) merges nothing, ever; `docs-only` merges when the diff touches no code — specs, docs, config; `all` merges any PR this skill verdicted mergeable. In every case CI must be green and the verdict clean — reservations or a block always fall back to the human, whatever the setting says.

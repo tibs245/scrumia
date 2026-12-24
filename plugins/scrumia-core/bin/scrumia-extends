@@ -256,7 +256,7 @@ load_env_local() {
 # included — already resolved (ADR-0018). That is what lets an extension be a data file and
 # nothing else: no module has to publish an executable just to be readable, and no path
 # into a sibling is ever written. The other two are plain directories, stated in
-# features/business/local-extension/'s tech.md.
+# specs/bricks/mechanism/find-a-module.md.
 discover_roots() {
   local dir loc root name src
   load_env_local

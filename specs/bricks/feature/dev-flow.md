@@ -1,0 +1,58 @@
+# From an idea to merged code
+
+- uses: constraint/committed-before-a-yield
+- uses: constraint/process-or-tracker
+- uses: constraint/commits-and-history
+- uses: constraint/test-levels-by-moment
+- uses: constraint/unattended-merge
+- uses: mechanism/role-review
+- uses: mechanism/run-isolation
+- uses: mechanism/sprint-branch
+- uses: mechanism/sprint-design
+- uses: mechanism/sprint-fast
+
+## Why
+
+- `value`: For the humans steering brainstorming and the agents executing tickets, everyone whose next move depends on which of the two paths they are on: a clean split of who decides what, plus the code-cycle rules (a branch per ticket, a commit before every yield, the gates) that any tracker traces rather than redefines.
+- `what-it-refuses`: A ticket with no verifiable acceptance criterion, a run whose in-flight work is not committed before it yields, and a tracker feature restating the process instead of tracing it.
+- `measure`: Not instrumented today: no measure counts refused executions or compliance with committing before a yield; both are read from the ticket and the branch, not from a dashboard.
+
+## Rules
+
+- `two-paths`: Two paths are kept deliberately apart. Brainstorming goes from an idea to a scoped ticket, human-led and agent-challenged; execution goes from a scoped ticket to a reviewable PR, agent-led with the human validating at the end.
+- `the-ticket-is-the-boundary` [AC-3, AC-6]: A ticket is the boundary between the two paths: it exists once it carries at least one verifiable acceptance criterion and names the feature it belongs to.
+- `feature-to-be-created` [AC-18]: A ticket whose deliverable is the parent feature itself, the bootstrap case, names that feature the same way; its acceptance criteria carry the intent, since the feature is what the ticket produces. On the feature's account a ticket is refused only when it names none, not when the named one does not yet exist.
+- `human-decides-in-brainstorming`: In brainstorming, the human decides whether the idea proceeds, its scope, its priority, and any business rule invented along the way to move it forward.
+- `agent-challenges`: The agent (`scrumia-discovery`, when plugged in) challenges: it questions the problem, the edge cases, the unstated assumptions, the legal exposure. It never decides in the human's place.
+- `no-discovery-module` [AC-8]: If the discovery slot is empty, the human scopes by hand and says so rather than improvising a scoping pass. This is a degraded path, not a broken one.
+- `gate-0` [AC-1]: Before an idea becomes a ticket it passes gate 0, content validation (ADR-0005): an agent proposes a verdict and the human decides on that proposal in all cases. It blocks on a refusal, a re-route or pending clarity.
+- `five-criteria` [AC-1]: Gate 0 checks that the problem is real; that the solution solves it; that it belongs to a named feature, or is a stated bootstrap exception; that it contradicts no existing rule; that it carries at least one verifiable acceptance criterion. An idea that restates an existing rule is re-routed by the replacement test of `constraint/process-or-tracker`, not refused.
+- `four-outcomes` [AC-1, AC-2, AC-3, AC-4, AC-5]: Gate 0 ends in one of four outcomes: refused (reason recorded), routed (belongs elsewhere), pending (questions remain open), ready (becomes one or more tickets).
+- `agents-decide-the-implementation`: In execution, agents decide the implementation, within the ticket's scope.
+- `roles-decide-what-they-own`: The standing roles decide within what they own, never outside it: `scrumia-tech` on architecture and implementation quality, `scrumia-business` on the consistency of business rules.
+- `missing-rule-escalates` [AC-7]: Neither `scrumia-tech` nor `scrumia-business` settles a business rule found missing during an execution: that stops the run and escalates, per `settings.team.escalation.to_human` in `.scrumia/config.yaml`.
+- `the-merge-is-the-humans`: The human's unconditional decision point is the merge, as gate 3 says.
+- `gate-1` [AC-39, AC-56]: Gate 1, automatic, on execution: CI, linter and tests. It blocks on a red check, at the levels `constraint/test-levels-by-moment` gives this gate.
+- `gate-2` [AC-11]: Gate 2, agent, on execution: the roles, routed by the diff's actual scope. It blocks on a Blocked verdict (`mechanism/role-review`).
+- `gate-3` [AC-10]: Gate 3, human, on execution: the merge, always, unless `settings.autonomy.auto_merge` names a category whose allowed-path set contains every file in the change and the three other conditions of `constraint/unattended-merge` hold (level, CI, verdict).
+- `autonomy-level` [AC-9, AC-10]: `settings.autonomy.level` in `.scrumia/config.yaml` widens or narrows how far into execution the human reaches, without ever removing gate 3. `guided` adds a human check on each ticket's scoping, a second decision before any agent starts; `assisted` and `autonomous` do not. Only `autonomous`, and only where `auto_merge` reaches past its `none` default, lets gate 3 go unattended.
+- `enacted-by-the-plugins`: No app code implements this feature: the plugin composition enacts it directly (`scrumia-discovery`, `scrumia-github-project`, `scrumia-teams`).
+- `not-the-model`: Out of scope: which model executes a ticket (`scope/*` and `risk/*` through `scrumia-pick-model`). `feature/execution-policy` specifies it.
+- `not-the-ceremonies`: Out of scope: the ceremonies (retrospective, refactor session, debt audit), their trigger, cadence, artefact and which are admitted at all. `feature/ceremonies` specifies them. A gate is a decision point inside the path, not a ceremony, and stays here.
+- `not-the-artefacts`: Out of scope: the concrete artefacts the cycle is traced through (the pull request, the board column, the milestone, the spellings of a commit's reference and of the closing keyword). Whichever feature fills the tracker slot specifies them, today `feature/github-tracking`; none redefines the process.
+- `not-the-version-worth`: Out of scope: what a commit's type and scope are worth (which bump each earns, what a bump promises, how long a renamed thing keeps working). `feature/release-versioning` specifies it; here a commit only carries them.
+- `not-the-roles`: Out of scope: who the roles are and what each owns, the manager included. `feature/agent-team` specifies it.
+- `not-the-test-levels`: Out of scope: what a test level is, what each needs to run and asserts, how each is written, and when end-to-end automation may be declared deferred. The module the app extends for its testing practice specifies it, today `scrumia-tdd`; here is only when each level runs.
+
+## Criteria
+
+- `agent-proposes-human-decides` (nominal) [AC-1]: Given an idea an agent assesses against the five criteria of gate 0, when the agent proposes a verdict (refused, routed, pending or ready), then the human decides: no agent closes or routes an idea without the human's decision. Test: none automated. Read from the idea's record.
+- `refusal-keeps-its-reason` (limit) [AC-2]: Given an idea an agent judges non-pertinent or contradicted by an existing rule, when it reports the refusal, then it cites the rule or principle contradicted, and the reason is recorded so it can be revisited if the idea is proposed again. Test: none automated. Read from the idea's record.
+- `incomplete-idea-is-pending` (limit) [AC-3]: Given an idea that carries no verifiable acceptance criterion, or is not assigned to a named feature, when it is checked against the ticket boundary, then it is marked pending rather than refused: the agent names what is missing, and the idea remains available for the human to address. Test: none automated. Read from the idea's record.
+- `misplaced-idea-is-routed` (limit) [AC-4]: Given an idea that is sound and verifiable, but which the replacement test says belongs to a different feature than where it was proposed, when the agent makes this assessment, then it proposes re-routing with the target feature named, and the human decides whether to move it or close it. Test: none automated. Read from the idea's record.
+- `ready-idea-becomes-tickets` (nominal) [AC-5]: Given an idea that passes all five criteria and carries at least one verifiable acceptance criterion and a feature name, when it is marked ready, then it becomes a ticket, or several if it spans more than one, naming the feature and carrying its acceptance criteria. Test: none automated. Read from the tickets.
+- `no-criterion-no-execution` (limit) [AC-6]: Given a ticket with no acceptance criterion that can fail, when execution starts (`scrumia-ticket` Step 0), then it is refused, a comment on the issue names precisely what is missing, and nothing is executed on a guessed intent. Test: none automated. Read from the ticket and its comments.
+- `feature-it-produces-is-enough` (limit) [AC-18]: Given a ticket whose deliverable is the parent feature it names (an empty `specs_root` on the project's first ticket being the canonical instance), when execution starts (`scrumia-ticket` Step 0), then it runs and produces the feature rather than being refused for the feature's absence. Test: none automated. Read from the ticket and the specs it produced.
+- `missing-rule-stops-the-run` (limit) [AC-7]: Given an execution run that finds a business rule missing, or contradicted by another feature, when the contradiction surfaces, then the run stops, comments on the issue, and calls on the business role instead of deciding the rule itself. Test: none automated. Read from the ticket's comments.
+- `scoped-by-hand-and-said` (limit) [AC-8]: Given the discovery slot is empty in `.scrumia/config.yaml`, when an idea needs scoping, then the human scopes it by hand into a ticket, and the absence of a scoping pass is stated rather than silently improvised. Test: none automated. Read from the configuration and the ticket.
+- `guided-asks-before-execution` (nominal) [AC-9]: Given `settings.autonomy.level` is `guided`, when a ticket finishes scoping, then the human validates the transition to execution before an agent starts it. Test: none automated. Read from the configuration and the ticket.

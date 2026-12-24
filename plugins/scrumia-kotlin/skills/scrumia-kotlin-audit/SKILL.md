@@ -209,7 +209,7 @@ have meant package-private.**
 One finding per line: the file, the line, the rule's identifier
 (`kotlin-language/BR-1` through `kotlin-language/BR-6`), and one line of what was not
 met. The six rule families each carry their own BR-number — the ACs in
-`features/business/modular-composition/qa.md` pin the identifiers, so a finding's
+`specs/bricks/feature/modular-composition.md` pin the identifiers, so a finding's
 identifier is greppable against the spec.
 
 Each finding cites the source the rule is derived from — the Kotlin language

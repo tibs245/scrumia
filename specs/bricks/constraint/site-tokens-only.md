@@ -1,0 +1,7 @@
+# On the site, every value comes from the design tokens
+
+## Rules
+
+- `values-from-the-tokens`: What the site draws holds no literal colour, spacing or duration of its own: each is a `var(--token)` of `design/tokens.css`, the only vocabulary. The only literals left are the geometry of a single control that appears once.
+- `derived-not-copied`: No value is a literal restatement of another token. A wash, a glow or a rim light derived from the accent is a `color-mix()` of `--accent` (`--glow-accent`, `--halo-near`, `--limb-glow`), never that accent's hex spelled out again: a derivation copied by hand stops being one the moment the source token moves.
+- `theme-is-a-token-redefinition`: A theme is a token redefinition, written once per token as a `light-dark()` pair in `design/tokens.css`; a section writes nothing per theme.

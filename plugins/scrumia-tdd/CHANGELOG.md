@@ -45,7 +45,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `settings.practices.scrumia-tdd` and `.scrumia/practices/scrumia-tdd.md` — read for now.
   Use this module's own `params:` and `.scrumia/overrides/scrumia-tdd.md`; both retired
   names go in the release that closes the window
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md) fixes.
+  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md) fixes.
 
 ## [0.4.0] - 2026-08-10
 ### Added
