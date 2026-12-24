@@ -58,6 +58,16 @@
 
   --ok: light-dark(#16704F, #54CE94);
 
+  /* Areas. A project groups its features, and each group keeps one hue wherever it
+   * shows. Never alone: an icon and a name always say the same thing. The four hues
+   * keep clear of the accent and of both actors, and stay apart for colour-blind
+   * readers; slate is the fifth, for what needs no hue. */
+  --area-violet: light-dark(#6529A9, #AF7AFE);
+  --area-gold: light-dark(#926E10, #C39308);
+  --area-pink: light-dark(#B22578, #ED60AC);
+  --area-green: light-dark(#3C5F00, #768B09);
+  --area-slate: light-dark(#56616E, #94A3B3);
+
   /* Elevation. On navy a shadow is invisible, so depth is carried by the surface
    * step and a hairline; the shadow only deepens what is already there. A shadow's
    * colour is the absence of light rather than a palette entry, which is why these

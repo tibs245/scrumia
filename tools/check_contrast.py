@@ -48,6 +48,8 @@ PAIRS = [
     ("text-faint", "human-surface", 4.5, ".key-entry-label, on a chosen option"),
     ("border-strong", "surface-sunken", 3.0, ".key-entry-field's own boundary"),
     ("border-strong", "human-surface", 3.0, "that boundary's outer edge, on a chosen option"),
+    *((f"area-{hue}", "surface", 4.5, "the studio: an area's name and mark on its card")
+      for hue in ("violet", "gold", "pink", "green", "slate")),
 ]
 
 # identity.md decision 4: the human blue lives a hue category off the accent

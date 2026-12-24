@@ -48,6 +48,10 @@ The old site already split its flow into human steps and AI steps and coloured t
    two things point. This is the rule a later "harmonisation" is most likely to
    undo without noticing.
 
+5. **A group has a hue, and says its name.** Where features are shown by area, each area
+   keeps one hue out of `--area-*`, always with its icon and its name. These hues sort;
+   they never point (cyan does) and never say who acts (coral and blue do).
+
 ## What coral costs, stated
 
 Decision 1 puts Claude's colour on the agent, which is the thing doing the work. That
