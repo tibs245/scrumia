@@ -32,6 +32,13 @@ Experimental: a project uses this beside the per-feature format, and converts on
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - Nothing else is allowed in the file. No ticket number.
 
+## The sketch
+
+A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. It shows what is on the screen and in what order, never a finished design.
+
+- An element that draws a rule names it: `<p data-rule="nothing-lost">…</p>`, or `data-rule="kind/name.fact"` for a rule it includes. The studio numbers it and puts the sentence beside it.
+- What the person already has without the feature takes `class="around"`: it shows grey, so what the feature brings stands out.
+
 ## Before writing
 
 1. `scrumia-spec find <words>`: the rule may exist already.
@@ -55,6 +62,9 @@ Experimental: a project uses this beside the per-feature format, and converts on
 
 ```bash
 scrumia-spec check
+scrumia-spec weigh <brick>
 ```
+
+`weigh` counts the words once everything it includes is brought in. A part that is large and included by one feature only gains nothing from being apart.
 
 Before merging beside other branches, `scrumia-spec cross <branch> <other>` reports contradictions git merges without a word.
