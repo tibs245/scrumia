@@ -1,0 +1,12 @@
+//! Specs written as small bricks that include each other by name.
+
+pub mod brick;
+pub mod check;
+pub mod cross;
+pub mod legacy;
+pub mod project;
+pub mod proposal;
+pub mod search;
+pub mod studio;
+
+pub use project::Project;

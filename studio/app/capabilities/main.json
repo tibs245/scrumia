@@ -1,0 +1,1 @@
+{ "identifier": "main", "description": "The one window reads and writes only through this application's own commands", "windows": ["main"], "permissions": ["core:default"] }

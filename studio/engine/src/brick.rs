@@ -1,0 +1,224 @@
+//! One brick, one file. The path gives the id, so two branches creating the same brick
+//! collide in git instead of silently sharing a name.
+
+use serde::Serialize;
+use std::collections::BTreeMap;
+
+pub const KINDS: [&str; 4] = ["constraint", "data", "mechanism", "feature"];
+pub const VIEWS: [&str; 7] = ["Why", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"];
+
+pub type Args = BTreeMap<String, String>;
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Use {
+    pub id: String,
+    pub args: Args,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Fact {
+    pub name: String,
+    pub view: String,
+    pub case: Option<String>,
+    /// Identifiers this fact had in the per-feature format.
+    pub was: Vec<String>,
+    pub text: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Brick {
+    pub id: String,
+    pub title: String,
+    pub params: Vec<String>,
+    pub uses: Vec<Use>,
+    pub sketch: Option<String>,
+    pub facts: Vec<Fact>,
+}
+
+impl Brick {
+    pub fn kind(&self) -> &str {
+        self.id.split('/').next().unwrap_or("")
+    }
+    pub fn fact(&self, name: &str) -> Option<&Fact> {
+        self.facts.iter().find(|f| f.name == name)
+    }
+    pub fn words(&self) -> usize {
+        self.facts.iter().map(|f| f.text.split_whitespace().count()).sum()
+    }
+}
+
+pub fn is_name(s: &str) -> bool {
+    !s.is_empty()
+        && !s.starts_with('-')
+        && !s.ends_with('-')
+        && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+/// `kind/name`, both well formed.
+pub fn is_id(s: &str) -> bool {
+    s.split_once('/').is_some_and(|(k, n)| KINDS.contains(&k) && is_name(n))
+}
+
+/// Short fingerprint of a text, so a proposal knows which wording it was written against.
+pub fn fingerprint(text: &str) -> String {
+    let hash = text.bytes().fold(0x811c_9dc5u32, |h, b| (h ^ u32::from(b)).wrapping_mul(0x0100_0193));
+    format!("{hash:08x}")
+}
+
+/// Reads `` `name` `` at the start, returns the name and what follows it.
+pub(crate) fn backticked(s: &str) -> Option<(&str, &str)> {
+    let (name, rest) = s.strip_prefix('`')?.split_once('`')?;
+    Some((name, rest.trim_start()))
+}
+
+/// Reads an optional `(…)` then the rest.
+pub(crate) fn parenthesised(s: &str) -> (Option<&str>, &str) {
+    match s.strip_prefix('(').and_then(|r| r.split_once(')')) {
+        Some((inside, rest)) => (Some(inside.trim()), rest.trim_start()),
+        None => (None, s),
+    }
+}
+
+/// `kind/name (param = "value", other = "value")`. Values may hold parentheses and commas.
+pub(crate) fn parse_use(s: &str) -> Result<Use, String> {
+    let s = s.trim();
+    let (id, mut rest) = match s.split_once(' ') {
+        Some((id, rest)) => (id, rest.trim()),
+        None => (s, ""),
+    };
+    let mut args = Args::new();
+    if !rest.is_empty() {
+        rest = rest
+            .strip_prefix('(')
+            .and_then(|r| r.strip_suffix(')'))
+            .ok_or_else(|| format!("unreadable parameters: {s}"))?;
+        while !rest.trim().is_empty() {
+            let (key, after) = rest.split_once('=').ok_or_else(|| format!("unreadable parameters: {s}"))?;
+            let after = after.trim_start().strip_prefix('"').ok_or_else(|| format!("a value needs quotes: {s}"))?;
+            let (value, after) = after.split_once('"').ok_or_else(|| format!("a value needs quotes: {s}"))?;
+            if args.insert(key.trim().to_string(), value.to_string()).is_some() {
+                return Err(format!("parameter given twice: {}", key.trim()));
+            }
+            let after = after.trim_start();
+            rest = match after.strip_prefix(',') {
+                Some(next) => next,
+                None if after.is_empty() => "",
+                None => return Err(format!("unreadable parameters: {s}")),
+            };
+        }
+    }
+    Ok(Use { id: id.to_string(), args })
+}
+
+pub(crate) fn render_use(u: &Use) -> String {
+    if u.args.is_empty() {
+        return u.id.clone();
+    }
+    let args: Vec<_> = u.args.iter().map(|(k, v)| format!("{k} = \"{v}\"")).collect();
+    format!("{} ({})", u.id, args.join(", "))
+}
+
+/// Nothing outside the format is accepted: a sentence the tool cannot place would be a
+/// sentence nobody is served, and it would be lost when an approval rewrites the file.
+pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
+    let mut brick = Brick { id: id.to_string(), ..Brick::default() };
+    let mut problems = vec![];
+    let mut view: Option<String> = None;
+    for (n, line) in source.lines().enumerate().map(|(n, l)| (n + 1, l.trim_end())) {
+        if line.is_empty() {
+            continue;
+        }
+        if let Some(title) = line.strip_prefix("# ") {
+            if brick.title.is_empty() {
+                brick.title = title.trim().to_string();
+            } else {
+                problems.push(format!("line {n}: a second title"));
+            }
+        } else if let Some(name) = line.strip_prefix("## ") {
+            if !VIEWS.contains(&name.trim()) {
+                problems.push(format!("line {n}: unknown section `{name}`, expected one of {}", VIEWS.join(", ")));
+            }
+            view = Some(name.trim().to_string());
+        } else if let Some(item) = line.strip_prefix("- ") {
+            match &view {
+                None => {
+                    if let Err(e) = header(&mut brick, item) {
+                        problems.push(format!("line {n}: {e}"));
+                    }
+                }
+                Some(v) => match fact(v, item) {
+                    Ok(f) if brick.fact(&f.name).is_some() => {
+                        problems.push(format!("line {n}: `{}` is written twice", f.name));
+                    }
+                    Ok(f) => brick.facts.push(f),
+                    Err(e) => problems.push(format!("line {n}: {e}")),
+                },
+            }
+        } else {
+            problems.push(format!("line {n}: outside the format: {line}"));
+        }
+    }
+    if brick.title.is_empty() {
+        problems.push("no title".into());
+    }
+    (brick, problems)
+}
+
+fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
+    let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
+    match key.trim() {
+        "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
+        "uses" => brick.uses.push(parse_use(value)?),
+        "sketch" => brick.sketch = Some(value.trim().to_string()),
+        other => return Err(format!("unknown key `{other}`, expected params, uses or sketch")),
+    }
+    Ok(())
+}
+
+fn fact(view: &str, item: &str) -> Result<Fact, String> {
+    let (name, rest) = backticked(item).ok_or("a fact starts with its name between backticks")?;
+    if !is_name(name) {
+        return Err(format!("`{name}` is not a name: lowercase letters, digits and hyphens"));
+    }
+    let (case, rest) = parenthesised(rest);
+    let (was, rest) = match rest.strip_prefix('[').and_then(|r| r.split_once(']')) {
+        Some((ids, rest)) => (ids.split(',').map(|i| i.trim().to_string()).collect(), rest),
+        None => (vec![], rest),
+    };
+    let text = rest.trim_start().strip_prefix(':').map(str::trim).unwrap_or("");
+    if text.is_empty() {
+        return Err(format!("`{name}` has no text after a colon"));
+    }
+    Ok(Fact { name: name.into(), view: view.into(), case: case.map(Into::into), was, text: text.into() })
+}
+
+pub(crate) fn render_fact(f: &Fact) -> String {
+    let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
+    let was = if f.was.is_empty() { String::new() } else { format!(" [{}]", f.was.join(", ")) };
+    format!("- `{}`{case}{was}: {}\n", f.name, f.text)
+}
+
+pub fn render(brick: &Brick) -> String {
+    let mut out = format!("# {}\n", brick.title);
+    let mut head = String::new();
+    if !brick.params.is_empty() {
+        head += &format!("- params: {}\n", brick.params.join(", "));
+    }
+    for u in &brick.uses {
+        head += &format!("- uses: {}\n", render_use(u));
+    }
+    if let Some(s) = &brick.sketch {
+        head += &format!("- sketch: {s}\n");
+    }
+    if !head.is_empty() {
+        out += &format!("\n{head}");
+    }
+    for view in VIEWS {
+        let facts: Vec<_> = brick.facts.iter().filter(|f| f.view == view).collect();
+        if !facts.is_empty() {
+            out += &format!("\n## {view}\n\n");
+            out.extend(facts.into_iter().map(render_fact));
+        }
+    }
+    out
+}

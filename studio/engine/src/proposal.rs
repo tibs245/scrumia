@@ -1,0 +1,460 @@
+//! A proposal is a change to the specs that nobody has taken yet, with what was decided
+//! about it. Approving one writes its changes into the bricks and deletes it.
+
+use crate::brick::{self, backticked, fingerprint, is_id, is_name, parenthesised, parse_use, render_use, Brick, Fact, Use, VIEWS};
+use crate::project::Project;
+use serde::Serialize;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+pub const STATES: [&str; 4] = ["undecided", "next", "later", "declined"];
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(tag = "op", rename_all = "lowercase")]
+pub enum Change {
+    Create { brick: String, title: String },
+    Use { brick: String, target: Use },
+    Add { brick: String, fact: Fact },
+    Change { brick: String, name: String, seen: Option<String>, text: String },
+    Remove { brick: String, name: String, seen: Option<String> },
+}
+
+impl Change {
+    pub fn brick(&self) -> &str {
+        match self {
+            Change::Create { brick, .. }
+            | Change::Use { brick, .. }
+            | Change::Add { brick, .. }
+            | Change::Change { brick, .. }
+            | Change::Remove { brick, .. } => brick,
+        }
+    }
+    /// The one thing it writes: two proposals writing the same are in competition.
+    pub fn target(&self) -> String {
+        match self {
+            Change::Create { brick, .. } => brick.clone(),
+            Change::Use { brick, target } => format!("{brick} -> {}", target.id),
+            Change::Add { brick, fact } => format!("{brick}.{}", fact.name),
+            Change::Change { brick, name, .. } | Change::Remove { brick, name, .. } => format!("{brick}.{name}"),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Proposal {
+    pub id: String,
+    pub title: String,
+    pub state: String,
+    pub reason: String,
+    pub questions: Vec<String>,
+    /// Features still in the per-feature format that it would also change.
+    pub touches: Vec<String>,
+    pub changes: Vec<Change>,
+}
+
+impl Proposal {
+    pub fn bricks(&self) -> BTreeSet<String> {
+        self.changes.iter().map(|c| c.brick().to_string()).collect()
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Ticket {
+    pub brick: String,
+    pub title: String,
+    pub proposal: String,
+    pub changes: Vec<Written>,
+    pub criteria: Vec<String>,
+    /// Bricks of the same proposal whose ticket has to land first.
+    pub after: Vec<String>,
+    pub recheck: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Written {
+    pub op: String,
+    pub target: String,
+    pub before: Option<String>,
+    pub after: Option<String>,
+}
+
+pub fn path(id: &str) -> String {
+    format!("specs/proposals/{id}.md")
+}
+
+pub fn parse(id: &str, source: &str) -> (Proposal, Vec<String>) {
+    let mut p = Proposal { id: id.into(), ..Proposal::default() };
+    let mut problems = vec![];
+    let mut in_changes = false;
+    for (n, line) in source.lines().enumerate().map(|(n, l)| (n + 1, l.trim_end())) {
+        let result = if line.is_empty() {
+            Ok(())
+        } else if let Some(title) = line.strip_prefix("# ") {
+            p.title = title.trim().into();
+            Ok(())
+        } else if line == "## Changes" {
+            in_changes = true;
+            Ok(())
+        } else if let Some(item) = line.strip_prefix("- ") {
+            if in_changes {
+                change(item).map(|c| p.changes.push(c))
+            } else {
+                header(&mut p, item)
+            }
+        } else {
+            Err(format!("outside the format: {line}"))
+        };
+        if let Err(e) = result {
+            problems.push(format!("line {n}: {e}"));
+        }
+    }
+    if !is_name(id) {
+        problems.push(format!("`{id}` is not a name: lowercase letters, digits and hyphens"));
+    }
+    if p.title.is_empty() {
+        problems.push("no title".into());
+    }
+    if !STATES.contains(&p.state.as_str()) {
+        problems.push(format!("state `{}`: expected one of {}", p.state, STATES.join(", ")));
+    }
+    if p.reason.is_empty() {
+        problems.push("no reason: a decision nobody can explain is taken again later".into());
+    }
+    if p.changes.is_empty() && p.touches.is_empty() {
+        problems.push("changes nothing: a proposal names what it would change".into());
+    }
+    (p, problems)
+}
+
+fn header(p: &mut Proposal, item: &str) -> Result<(), String> {
+    let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
+    let value = value.trim().to_string();
+    match key.trim() {
+        "state" => p.state = value,
+        "reason" => p.reason = value,
+        "question" => p.questions.push(value),
+        "touches" => p.touches.push(value.trim_end_matches('/').into()),
+        other => return Err(format!("unknown key `{other}`, expected state, reason, question or touches")),
+    }
+    Ok(())
+}
+
+fn change(item: &str) -> Result<Change, String> {
+    let (op, rest) = item.split_once(' ').ok_or_else(|| format!("unreadable: {item}"))?;
+    let (target, rest) = backticked(rest).ok_or_else(|| format!("a change names its target between backticks: {item}"))?;
+    let text = |r: &str| match r.trim_start().strip_prefix(':').map(str::trim) {
+        Some(t) if !t.is_empty() => Ok(t.to_string()),
+        _ => Err(format!("no text after a colon: {item}")),
+    };
+    let (brick, name) = target.split_once('.').unwrap_or((target, ""));
+    if !is_id(brick) {
+        return Err(format!("`{brick}` is not a brick"));
+    }
+    let brick = brick.to_string();
+    if matches!(op, "add" | "change" | "remove") && !is_name(name) {
+        return Err(format!("`{target}` names no fact"));
+    }
+    let name = name.to_string();
+    let seen = |r: &str| -> (Option<String>, String) {
+        match r.strip_prefix('@') {
+            Some(r) => {
+                let end = r.find(|c: char| !c.is_ascii_hexdigit()).unwrap_or(r.len());
+                (Some(r[..end].into()), r[end..].into())
+            }
+            None => (None, r.into()),
+        }
+    };
+    Ok(match op {
+        "create" => Change::Create { brick, title: text(rest)? },
+        "use" => {
+            let target = rest.strip_prefix("->").ok_or_else(|| format!("expected `->` then a brick: {item}"))?;
+            Change::Use { brick, target: parse_use(target)? }
+        }
+        "add" => {
+            let rest = rest.strip_prefix("in ").ok_or_else(|| format!("expected `in <section>`: {item}"))?;
+            let end = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
+            let view = &rest[..end];
+            if !VIEWS.contains(&view) {
+                return Err(format!("unknown section `{view}`, expected one of {}", VIEWS.join(", ")));
+            }
+            let (case, rest) = parenthesised(rest[end..].trim_start());
+            Change::Add { brick, fact: Fact { name, view: view.into(), case: case.map(Into::into), was: vec![], text: text(rest)? } }
+        }
+        "change" => {
+            let (seen, rest) = seen(rest);
+            Change::Change { brick, name, seen, text: text(&rest)? }
+        }
+        "remove" => Change::Remove { brick, name, seen: seen(rest).0 },
+        other => return Err(format!("unknown change `{other}`, expected create, use, add, change or remove")),
+    })
+}
+
+pub fn render(p: &Proposal) -> String {
+    let mut out = format!("# {}\n\n- state: {}\n- reason: {}\n", p.title, p.state, p.reason);
+    out.extend(p.questions.iter().map(|q| format!("- question: {q}\n")));
+    out.extend(p.touches.iter().map(|t| format!("- touches: {t}\n")));
+    if !p.changes.is_empty() {
+        out += "\n## Changes\n\n";
+    }
+    let at = |s: &Option<String>| s.as_ref().map(|s| format!(" @{s}")).unwrap_or_default();
+    for c in &p.changes {
+        out += &match c {
+            Change::Create { brick, title } => format!("- create `{brick}`: {title}\n"),
+            Change::Use { brick, target } => format!("- use `{brick}` -> {}\n", render_use(target)),
+            Change::Add { brick, fact } => {
+                let case = fact.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
+                format!("- add `{brick}.{}` in {}{case}: {}\n", fact.name, fact.view, fact.text)
+            }
+            Change::Change { brick, name, seen, text } => format!("- change `{brick}.{name}`{}: {text}\n", at(seen)),
+            Change::Remove { brick, name, seen } => format!("- remove `{brick}.{name}`{}\n", at(seen)),
+        };
+    }
+    out
+}
+
+/// Records which wording each change was written against.
+pub fn stamp(project: &Project, p: &Proposal) -> Result<Proposal, String> {
+    let mut p = p.clone();
+    for c in &mut p.changes {
+        let target = c.target();
+        if let Change::Change { brick, name, seen, .. } | Change::Remove { brick, name, seen } = c {
+            let fact = project.bricks.get(brick).and_then(|b| b.fact(name)).ok_or(format!("{target} does not exist"))?;
+            *seen = Some(fingerprint(&fact.text));
+        }
+    }
+    Ok(p)
+}
+
+/// The project once the proposal is in, or why its changes no longer fit.
+pub fn apply(project: &Project, p: &Proposal) -> Result<Project, String> {
+    let mut next = project.clone();
+    // Creations first, so the order in which the changes are written does not matter.
+    for c in &p.changes {
+        if let Change::Create { brick, title } = c {
+            if next.bricks.contains_key(brick) {
+                return Err(format!("{brick} already exists"));
+            }
+            next.bricks.insert(brick.clone(), Brick { id: brick.clone(), title: title.clone(), ..Brick::default() });
+        }
+    }
+    for c in &p.changes {
+        let target = c.target();
+        let b = next.bricks.get_mut(c.brick()).ok_or(format!("{} does not exist", c.brick()))?;
+        match c {
+            Change::Create { .. } => {}
+            Change::Use { target: u, .. } => {
+                if b.uses.contains(u) {
+                    return Err(format!("{target} is already there"));
+                }
+                b.uses.push(u.clone());
+            }
+            Change::Add { fact, .. } => {
+                if b.fact(&fact.name).is_some() {
+                    return Err(format!("{target} already exists"));
+                }
+                b.facts.push(fact.clone());
+            }
+            Change::Change { name, seen, .. } | Change::Remove { name, seen, .. } => {
+                let at = b.facts.iter().position(|f| f.name == *name).ok_or(format!("{target} does not exist"))?;
+                match seen {
+                    None => return Err(format!("{target}: not stamped, run `scrumia-spec stamp {}`", p.id)),
+                    Some(s) if *s != fingerprint(&b.facts[at].text) => {
+                        return Err(format!("{target} was reworded since the proposal was written"))
+                    }
+                    Some(_) => {}
+                }
+                if let Change::Change { text, .. } = c {
+                    b.facts[at].text = text.clone();
+                } else {
+                    b.facts.remove(at);
+                }
+            }
+        }
+    }
+    Ok(next)
+}
+
+/// Every reason the proposal cannot be approved today, in words.
+pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
+    let mut out = vec![];
+    if p.state == "declined" {
+        out.push("It was declined: decide again first.".to_string());
+    }
+    out.extend(p.questions.iter().map(|q| format!("Open question: {q}")));
+    out.extend(p.touches.iter().map(|t| format!("{t} is still in the per-feature format: convert it first.")));
+    if !p.changes.iter().any(|c| match c {
+        Change::Add { fact, .. } => fact.view == "Criteria",
+        Change::Change { brick, name, .. } => {
+            project.bricks.get(brick).and_then(|b| b.fact(name)).is_some_and(|f| f.view == "Criteria")
+        }
+        _ => false,
+    }) {
+        out.push("No criterion: nothing would say that it is done.".into());
+    }
+    match apply(project, p) {
+        Err(e) => out.push(format!("{e}.")),
+        Ok(next) => {
+            let known: BTreeSet<_> = crate::check::bricks(project).into_iter().filter(|f| f.error).map(|f| f.message).collect();
+            out.extend(
+                crate::check::bricks(&next)
+                    .into_iter()
+                    .filter(|f| f.error && !known.contains(&f.message))
+                    .map(|f| format!("It would break the specs: {}.", f.message)),
+            );
+        }
+    }
+    out
+}
+
+/// A brick that two others use has its own ticket, because each of them waits for it. A
+/// brick used by one other rides in that one's ticket.
+pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
+    let next = apply(project, p)?;
+    let mut groups: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for brick in p.bricks() {
+        let users = next.direct_dependents(&brick);
+        let owner = match users[..] {
+            [only] if !brick.starts_with("feature/") => only.to_string(),
+            _ => brick.clone(),
+        };
+        groups.entry(owner).or_default().insert(brick);
+    }
+    let touched = p.bricks();
+    let owners: BTreeSet<String> = groups.keys().cloned().collect();
+    let mut out: Vec<Ticket> = groups
+        .into_iter()
+        .map(|(owner, bricks)| {
+            let changes: Vec<&Change> = p.changes.iter().filter(|c| bricks.contains(c.brick())).collect();
+            let included: BTreeSet<String> = next.assemble(&owner).into_iter().map(|i| i.id).collect();
+            Ticket {
+                title: format!("{} ({})", p.title, next.bricks.get(&owner).map_or(owner.as_str(), |b| &b.title)),
+                proposal: p.id.clone(),
+                criteria: changes
+                    .iter()
+                    .filter_map(|c| match c {
+                        Change::Add { brick, fact } if fact.view == "Criteria" => Some(format!("{brick}.{}", fact.name)),
+                        Change::Change { brick, name, .. } if next.bricks[brick].fact(name).is_some_and(|f| f.view == "Criteria") => Some(c.target()),
+                        _ => None,
+                    })
+                    .collect(),
+                changes: changes.into_iter().map(|c| written(project, c)).collect(),
+                after: owners.iter().filter(|o| **o != owner && included.contains(*o)).cloned().collect(),
+                recheck: next.dependent_features(&bricks).difference(&touched).filter(|f| **f != owner).cloned().collect(),
+                brick: owner,
+            }
+        })
+        .collect();
+    out.sort_by_key(|t| (t.after.len(), t.brick.clone()));
+    Ok(out)
+}
+
+pub fn written(project: &Project, c: &Change) -> Written {
+    let before = |b: &str, n: &str| project.bricks.get(b).and_then(|b| b.fact(n)).map(|f| f.text.clone());
+    let (op, before, after) = match c {
+        Change::Create { title, .. } => ("create", None, Some(title.clone())),
+        Change::Use { target, .. } => ("use", None, Some(render_use(target))),
+        Change::Add { fact, .. } => ("add", None, Some(fact.text.clone())),
+        Change::Change { brick, name, text, .. } => ("change", before(brick, name), Some(text.clone())),
+        Change::Remove { brick, name, .. } => ("remove", before(brick, name), None),
+    };
+    Written { op: op.into(), target: c.target(), before, after }
+}
+
+pub fn ticket_body(t: &Ticket) -> String {
+    let mut out = format!("## What changes in the specs\n\nBrick: `{}`\n\n", t.brick);
+    for w in &t.changes {
+        out += &format!("- **{}** `{}`\n", w.op, w.target);
+        if let Some(b) = &w.before {
+            out += &format!("  - before: {b}\n");
+        }
+        if let Some(a) = &w.after {
+            out += &format!("  - after: {a}\n");
+        }
+    }
+    let list = |title: &str, items: &[String], none: &str| {
+        let body = if items.is_empty() { format!("{none}\n") } else { items.iter().map(|i| format!("- `{i}`\n")).collect() };
+        format!("\n## {title}\n\n{body}")
+    };
+    out += &list("Criteria to satisfy", &t.criteria, "None in this ticket: the proposal's criteria are in its other tickets.");
+    out += &list("Has to land first", &t.after, "Nothing.");
+    out += &list("Features to check again", &t.recheck, "None beyond the brick itself.");
+    out += "\n## To complete by hand\n\nCode files touched, size, risk, and the order against tickets of other proposals.\n";
+    out + &format!("\nFrom proposal `{}`, deleted when it was approved: `git log --diff-filter=D -- {}` gives it back.\n", t.proposal, path(&t.proposal))
+}
+
+/// Pairs of proposals that write the same thing: approving one makes the other stale.
+pub fn competing(project: &Project) -> Vec<(String, String, String)> {
+    let all: Vec<&Proposal> = project.proposals.values().filter(|p| p.state != "declined").collect();
+    let mut out = vec![];
+    for (i, a) in all.iter().enumerate() {
+        let targets: BTreeSet<String> = a.changes.iter().map(Change::target).collect();
+        for b in &all[i + 1..] {
+            out.extend(b.changes.iter().map(Change::target).filter(|t| targets.contains(t)).map(|t| (a.id.clone(), b.id.clone(), t)));
+        }
+    }
+    out
+}
+
+/// What someone building this brick must not build: proposals nobody has approved.
+pub fn guard<'a>(project: &'a Project, brick: &str) -> Vec<&'a Proposal> {
+    let scope: BTreeSet<String> = project.assemble(brick).into_iter().map(|i| i.id).chain([brick.to_string()]).collect();
+    project
+        .proposals
+        .values()
+        .filter(|p| p.bricks().iter().any(|b| scope.contains(b)) || p.touches.iter().any(|t| t == brick))
+        .collect()
+}
+
+pub fn decide(root: &Path, id: &str, state: &str, reason: &str) -> Result<Proposal, String> {
+    let project = Project::open(root)?;
+    let mut p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?.clone();
+    refuse_unreadable(&project, id)?;
+    if !STATES.contains(&state) {
+        return Err(format!("state `{state}`: expected one of {}", STATES.join(", ")));
+    }
+    let reason = reason.split_whitespace().collect::<Vec<_>>().join(" ");
+    if reason.is_empty() {
+        return Err("a decision needs its reason".into());
+    }
+    p.state = state.into();
+    p.reason = reason;
+    write(&root.join(path(id)), &render(&p))?;
+    Ok(p)
+}
+
+/// Rewriting a file the parser did not fully read would delete the lines it skipped.
+pub fn refuse_unreadable(project: &Project, id: &str) -> Result<(), String> {
+    match project.unreadable.iter().find(|(f, _)| *f == path(id)) {
+        Some((f, m)) => Err(format!("{f}: {m}")),
+        None => Ok(()),
+    }
+}
+
+/// Writes the changes into the bricks, deletes the proposal, returns the tickets. Every
+/// check runs before the first write.
+pub fn approve(root: &Path, id: &str) -> Result<Vec<Ticket>, String> {
+    let project = Project::open(root)?;
+    let p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?;
+    if let Some((file, message)) = project.unreadable.first() {
+        return Err(format!("{file}: {message}"));
+    }
+    let blockers = blockers(&project, p);
+    if !blockers.is_empty() {
+        return Err(blockers.join("\n"));
+    }
+    let tickets = tickets(&project, p)?;
+    let next = apply(&project, p)?;
+    for brick in p.bricks() {
+        write(&root.join(format!("specs/bricks/{brick}.md")), &brick::render(&next.bricks[&brick]))?;
+    }
+    std::fs::remove_file(root.join(path(id))).map_err(|e| format!("{}: {e}", path(id)))?;
+    Ok(tickets)
+}
+
+pub fn write(path: &Path, text: &str) -> Result<(), String> {
+    let fail = |e: std::io::Error| format!("{}: {e}", path.display());
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir).map_err(fail)?;
+    }
+    std::fs::write(path, text).map_err(fail)
+}

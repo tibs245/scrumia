@@ -33,8 +33,9 @@ them per-machine.
 |---|---|---|
 | `site` | `site` | none |
 | `tools` | `tools` | none |
+| `studio` | `studio` | none |
 
-Neither app declares a module of its own, so follow the conventions of the neighbouring
+No app declares a module of its own, so follow the conventions of the neighbouring
 code. `plugins/` is the product itself — markdown, not code — and is deliberately absent
 from this table: no module speaks for it.
 
@@ -71,6 +72,19 @@ changelog: CHANGELOG.md
 catalog: business.md, legal.md, archi.md, api-contract.md, tech.md, ux.md, security.md, devx.md
 ```
 
+### Composed specs (experimental)
+
+`specs/bricks/` holds specs written as small files that include each other by name, and
+`specs/proposals/` what was thought of and not approved. The session mods, the composed
+specs themselves and the studio are written there; every other feature is still under
+`features/`, and a feature exists in one format only. `docs/adr/0027` and `0028` say why.
+
+- Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; both formats are searched.
+- `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
+- Nothing under `specs/proposals/` is to be built.
+- The engine is `studio/engine`: `cargo build --manifest-path studio/Cargo.toml`, then
+  `SCRUMIA_SPEC_BIN=$PWD/studio/target/debug/scrumia-spec`.
+
 ### Design contract
 
 `scrumia-design` — this project's design module — describes itself with the block below.
@@ -88,7 +102,8 @@ card_marker: @dsCard
 remote: claude-design
 ```
 
-`site/` is the only app this contract applies to. `design/tokens.css` is the vocabulary;
+`site/` is the app this contract was written for; `studio/` takes its values from the same
+`design/tokens.css`, included when it is compiled. `design/tokens.css` is the vocabulary;
 `tools/build_site.py` mirrors it into `site/assets/tokens.css`, which is generated and
 must never be edited. `site/assets/style.css` consumes those tokens and holds no literal
 colour, spacing or duration of its own — a value it needs and the tokens do not carry is

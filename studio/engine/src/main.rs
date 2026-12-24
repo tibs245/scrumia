@@ -1,0 +1,305 @@
+use scrumia_spec::brick::{self, VIEWS};
+use scrumia_spec::project::{fill, find_root, git, Included};
+use scrumia_spec::{check, cross, proposal, search, studio, Project};
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+/// A reader such as `head` may close the pipe early; that is not a failure.
+macro_rules! put {
+    ($($arg:tt)*) => {{ let _ = write!(std::io::stdout(), $($arg)*); }};
+}
+macro_rules! say {
+    () => { put!("\n") };
+    ($($arg:tt)*) => {{ let _ = writeln!(std::io::stdout(), $($arg)*); }};
+}
+
+const HELP: &str = "scrumia-spec <command> [--root <dir>] [--json]
+
+Read
+  find <words…>                  the few sentences that answer, in both formats
+  show <brick> [--view <v>]      a brick, and the list of what it includes with sizes
+       --with <id,id> | --full     add some of the included bricks, or all of them
+       views: product, dev, screen, test
+  list                           every brick, one line each
+  dependents <brick>             what a change to it reaches, and through what
+
+Propose
+  proposals [<state>]            what was thought of: undecided, next, later, declined
+  proposal <id>                  one proposal, what it changes, what blocks it
+  stamp <id>                     record the wording a new proposal was written against
+  decide <id> <state> <reason…>  move a proposal, with the reason
+  tickets <id>                   the tickets it would open
+  approve <id>                   write it into the specs, delete it, print its tickets
+
+Check
+  check                          everything wrong; fails when there is an error
+  cross <a> <b> [--base <rev>]   contradictions between two branches
+  export <file>                  the studio as one read-only page";
+
+struct Args {
+    words: Vec<String>,
+    options: Vec<(String, String)>,
+    json: bool,
+    full: bool,
+}
+
+impl Args {
+    fn parse() -> Result<Self, String> {
+        let mut a = Args { words: vec![], options: vec![], json: false, full: false };
+        let mut it = std::env::args().skip(1);
+        while let Some(w) = it.next() {
+            match w.as_str() {
+                "--json" => a.json = true,
+                "--full" => a.full = true,
+                "--root" | "--view" | "--with" | "--base" => {
+                    let v = it.next().ok_or(format!("{w} needs a value"))?;
+                    a.options.push((w, v));
+                }
+                _ if w.starts_with("--") && w != "--help" => return Err(format!("unknown option {w}")),
+                _ => a.words.push(w),
+            }
+        }
+        Ok(a)
+    }
+    fn option(&self, name: &str) -> Option<&str> {
+        self.options.iter().find(|(n, _)| n == name).map(|(_, v)| v.as_str())
+    }
+    fn word(&self, at: usize, what: &str) -> Result<&str, String> {
+        self.words.get(at).map(String::as_str).ok_or(format!("{what} expected"))
+    }
+}
+
+fn main() -> ExitCode {
+    match Args::parse().and_then(|a| run(&a)) {
+        Ok(code) => code,
+        Err(e) => {
+            eprintln!("scrumia-spec: {e}");
+            ExitCode::from(2)
+        }
+    }
+}
+
+fn json<T: serde::Serialize>(value: &T) -> Result<(), String> {
+    say!("{}", serde_json::to_string_pretty(value).map_err(|e| e.to_string())?);
+    Ok(())
+}
+
+fn run(a: &Args) -> Result<ExitCode, String> {
+    let command = a.words.first().map(String::as_str).unwrap_or("help");
+    if matches!(command, "help" | "--help" | "-h") {
+        say!("{HELP}");
+        return Ok(ExitCode::SUCCESS);
+    }
+    let here = std::env::current_dir().map_err(|e| e.to_string())?;
+    let root: PathBuf = match a.option("--root") {
+        Some(r) => r.into(),
+        None => find_root(&here).ok_or("no specs/bricks here or above")?,
+    };
+    let project = Project::open(&root)?;
+    match command {
+        "find" => {
+            let hits = search::find(&project, &a.words[1..].join(" "), 8);
+            if a.json {
+                json(&hits)?;
+            } else if hits.is_empty() {
+                say!("Nothing.");
+            } else {
+                for h in hits {
+                    say!("{}\n  {}: {}\n", h.at, h.title, clip(&h.text, 60));
+                }
+            }
+        }
+        "list" => {
+            for b in project.bricks.values() {
+                say!("{:<48} {:>5} words  {}", b.id, b.words(), b.title);
+            }
+            for l in &project.legacy {
+                say!("{:<48} {:>5} words  {} (per-feature format)", l.id, l.words, l.title);
+            }
+        }
+        "show" => show(&project, a)?,
+        "dependents" => {
+            let id = one(&project, a.word(1, "a brick")?)?;
+            let all = project.dependents(&id);
+            if all.is_empty() {
+                say!("Nothing relies on {id}.");
+            }
+            for (d, path) in all {
+                say!("{d}  (through {})", path.join(" -> "));
+            }
+        }
+        "proposals" => {
+            let wanted = a.words.get(1).map(String::as_str);
+            let list: Vec<_> = project.proposals.values().filter(|p| wanted.is_none_or(|w| p.state == w)).collect();
+            if a.json {
+                json(&list)?;
+            } else {
+                for state in proposal::STATES {
+                    for p in list.iter().filter(|p| p.state == state) {
+                        say!("[{state}] {}: {}\n  {}", p.id, p.title, p.reason);
+                    }
+                }
+            }
+        }
+        "proposal" => {
+            let p = get_proposal(&project, a)?;
+            put!("{}", proposal::render(p));
+            let blockers = proposal::blockers(&project, p);
+            say!("\n{}", if blockers.is_empty() { "Can be approved.".into() } else { format!("Cannot be approved yet:\n- {}", blockers.join("\n- ")) });
+        }
+        "stamp" => {
+            let p = get_proposal(&project, a)?;
+            proposal::refuse_unreadable(&project, &p.id)?;
+            let stamped = proposal::stamp(&project, p)?;
+            proposal::write(&root.join(proposal::path(&p.id)), &proposal::render(&stamped))?;
+            say!("{} is written against today's specs.", p.id);
+        }
+        "decide" => {
+            let p = proposal::decide(&root, a.word(1, "a proposal")?, a.word(2, "a state")?, &a.words[3..].join(" "))?;
+            say!("{} is now {}.", p.id, p.state);
+        }
+        "tickets" => print_tickets(&proposal::tickets(&project, get_proposal(&project, a)?)?, a.json)?,
+        "approve" => print_tickets(&proposal::approve(&root, a.word(1, "a proposal")?)?, a.json)?,
+        "check" => {
+            let findings = check::all(&project);
+            let errors = findings.iter().filter(|f| f.error).count();
+            if a.json {
+                json(&findings)?;
+            } else {
+                for f in &findings {
+                    say!("{}: {}", if f.error { "error" } else { "warning" }, f.message);
+                }
+                say!("{} bricks, {} proposals, {errors} error(s), {} warning(s)", project.bricks.len(), project.proposals.len(), findings.len() - errors);
+            }
+            return Ok(if errors > 0 { ExitCode::FAILURE } else { ExitCode::SUCCESS });
+        }
+        "cross" => return crossed(&root, a),
+        "export" => {
+            let file = a.word(1, "a file")?;
+            proposal::write(Path::new(file), &studio::page(Some(&studio::view(&project)))?)?;
+            say!("{file}");
+        }
+        other => return Err(format!("unknown command `{other}`\n\n{HELP}")),
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
+fn crossed(root: &Path, a: &Args) -> Result<ExitCode, String> {
+    let (left, right) = (a.word(1, "a branch")?, a.word(2, "a second branch")?);
+    let base = match a.option("--base") {
+        Some(b) => b.to_string(),
+        None => git(root, &["merge-base", "--end-of-options", left, right])?.trim().to_string(),
+    };
+    let at = |r: &str| Project::at_revision(root, r);
+    let clashes = cross::cross(&at(&base)?, &at(left)?, &at(right)?);
+    if a.json {
+        json(&clashes)?;
+    } else if clashes.is_empty() {
+        say!("Nothing crosses.");
+    } else {
+        for c in &clashes {
+            say!("{}: {}", if c.contradiction { "contradiction" } else { "read again" }, c.message);
+        }
+    }
+    Ok(if clashes.iter().any(|c| c.contradiction) { ExitCode::FAILURE } else { ExitCode::SUCCESS })
+}
+
+fn one(project: &Project, wanted: &str) -> Result<String, String> {
+    let mut found = project.resolve(wanted);
+    match found.len() {
+        1 => Ok(found.remove(0)),
+        0 => Err(format!("no brick `{wanted}`: try `scrumia-spec find {wanted}`")),
+        _ => Err(format!("`{wanted}` is several bricks: {}", found.join(", "))),
+    }
+}
+
+fn get_proposal<'a>(project: &'a Project, a: &Args) -> Result<&'a proposal::Proposal, String> {
+    let id = a.word(1, "a proposal")?;
+    project.proposals.get(id).ok_or(format!("no proposal `{id}`"))
+}
+
+fn views(name: Option<&str>) -> Result<Vec<&'static str>, String> {
+    Ok(match name {
+        None => VIEWS.to_vec(),
+        Some("product") => vec!["Why", "Rules", "Screen"],
+        Some("dev") => vec!["Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
+        Some("screen") => vec!["Screen", "Rules"],
+        Some("test") => vec!["Criteria"],
+        Some(other) => return Err(format!("unknown view `{other}`: product, dev, screen or test")),
+    })
+}
+
+/// What is included is listed, not poured in: a reader who knows a brick already should
+/// not pay for it again.
+fn show(project: &Project, a: &Args) -> Result<(), String> {
+    let id = one(project, a.word(1, "a brick")?)?;
+    let views = views(a.option("--view"))?;
+    let all = project.assemble(&id);
+    let with: Vec<&str> = a.option("--with").map(|w| w.split(',').map(str::trim).collect()).unwrap_or_default();
+    if let Some(unknown) = with.iter().find(|w| !all.iter().any(|i| i.id == **w)) {
+        return Err(format!("{id} does not include `{unknown}`"));
+    }
+    if a.json {
+        let shown: Vec<_> = all.iter().map(|i| (&i.args, &project.bricks[&i.id])).collect();
+        return json(&shown);
+    }
+    let mut left = vec![];
+    for (n, i) in all.iter().enumerate() {
+        if n == 0 || a.full || with.contains(&i.id.as_str()) {
+            print_brick(project, i, &views);
+        } else {
+            left.push(i);
+        }
+    }
+    if !left.is_empty() {
+        say!("Also included (add with --with <id,id>, or --full):");
+        for i in left {
+            let b = &project.bricks[&i.id];
+            say!("  {:<44} {:>4} words  {}", i.id, b.words(), b.title);
+        }
+    }
+    let guard = proposal::guard(project, &id);
+    if !guard.is_empty() {
+        say!("\nNot approved, do not build:");
+        for p in guard {
+            say!("  [{}] {}: {}", p.state, p.title, p.reason);
+        }
+    }
+    Ok(())
+}
+
+fn print_brick(project: &Project, i: &Included, views: &[&str]) {
+    let b: &brick::Brick = &project.bricks[&i.id];
+    say!("[{}] {}", b.id, b.title);
+    for v in views {
+        let facts: Vec<_> = b.facts.iter().filter(|f| f.view == *v).collect();
+        if !facts.is_empty() {
+            say!("{v}");
+        }
+        for f in facts {
+            let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
+            say!("- {}{case}: {}", f.name, fill(&f.text, &i.args));
+        }
+    }
+    say!();
+}
+
+fn print_tickets(tickets: &[proposal::Ticket], as_json: bool) -> Result<(), String> {
+    if as_json {
+        return json(&tickets);
+    }
+    for t in tickets {
+        say!("# {}\n\n{}\n---\n", t.title, proposal::ticket_body(t));
+    }
+    say!("{} ticket(s). Nothing was sent to the tracker.", tickets.len());
+    Ok(())
+}
+
+fn clip(text: &str, words: usize) -> String {
+    let all: Vec<&str> = text.split_whitespace().collect();
+    if all.len() <= words {
+        return all.join(" ");
+    }
+    format!("{} … ({} words)", all[..words].join(" "), all.len())
+}

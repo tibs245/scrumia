@@ -1,0 +1,432 @@
+use scrumia_spec::proposal::{self, Change};
+use scrumia_spec::{brick, check, cross, search, studio, Project};
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+use std::sync::atomic::{AtomicU32, Ordering};
+
+const QUEUE: &str = "# One queue\n\n- params: store\n\n## Rules\n\n- `kept` [BR-1]: Writes to {store} go through one queue.\n- `two`: Two processes are not protected.\n";
+const INBOX: &str = "# Inbox\n\n- uses: constraint/queue (store = \"the inbox\")\n\n## Why\n\n- `value`: Questions wait for the person.\n\n## Criteria\n\n- `kept-all` (limit): Given two questions, when parked at once, then both show.\n";
+const ROADMAP: &str = "# Roadmap\n\n- uses: constraint/queue (store = \"the roadmap\")\n\n## Why\n\n- `value`: Sprints are read in order.\n\n## Criteria\n\n- `ordered`: Given two sprints, when read, then the first comes first.\n";
+
+fn base() -> Vec<(&'static str, String)> {
+    vec![
+        ("specs/bricks/constraint/queue.md", QUEUE.into()),
+        ("specs/bricks/feature/inbox.md", INBOX.into()),
+        ("specs/bricks/feature/roadmap.md", ROADMAP.into()),
+    ]
+}
+
+fn project(extra: &[(&str, &str)]) -> Project {
+    let mut files: scrumia_spec::project::Files = base().into_iter().map(|(p, t)| (p.to_string(), t)).collect();
+    files.extend(extra.iter().map(|(p, t)| (p.to_string(), t.to_string())));
+    Project::from_files(&files)
+}
+
+fn errors(p: &Project) -> Vec<String> {
+    check::all(p).into_iter().filter(|f| f.error).map(|f| f.message).collect()
+}
+
+/// A directory of its own per test, removed at the end.
+struct Tree(PathBuf);
+impl Tree {
+    fn new(extra: &[(&str, &str)]) -> Self {
+        static N: AtomicU32 = AtomicU32::new(0);
+        let dir = std::env::temp_dir().join(format!("scrumia-spec-{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
+        let t = Tree(dir);
+        for (p, text) in base() {
+            t.write(p, &text);
+        }
+        for (p, text) in extra {
+            t.write(p, text);
+        }
+        t
+    }
+    fn write(&self, path: &str, text: &str) {
+        proposal::write(&self.0.join(path), text).unwrap();
+    }
+    fn read(&self, path: &str) -> String {
+        fs::read_to_string(self.0.join(path)).unwrap()
+    }
+    fn git(&self, args: &[&str]) {
+        let out = Command::new("git")
+            .current_dir(&self.0)
+            .args(["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"])
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    }
+    fn commit_all(&self) {
+        self.git(&["add", "specs"]);
+        self.git(&["commit", "-qm", "x"]);
+    }
+    fn cli(&self, args: &[&str]) -> (i32, String) {
+        let out = Command::new(env!("CARGO_BIN_EXE_scrumia-spec")).current_dir(&self.0).args(args).output().unwrap();
+        (out.status.code().unwrap(), String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr))
+    }
+}
+impl Drop for Tree {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn proposal_file(state: &str, extra: &str, changes: &str) -> String {
+    format!("# Protect two processes\n\n- state: {state}\n- reason: Seen in use.\n{extra}\n## Changes\n\n{changes}")
+}
+
+fn good() -> String {
+    let seen = brick::fingerprint("Two processes are not protected.");
+    proposal_file(
+        "next",
+        "",
+        &format!("- change `constraint/queue.two` @{seen}: A lock protects two processes.\n- add `constraint/queue.locked` in Criteria (limit): Given two processes, when both write, then both writes are kept.\n"),
+    )
+}
+const LOCK: &str = "specs/proposals/lock.md";
+
+// Format
+
+#[test]
+fn a_brick_survives_being_read_and_written() {
+    for (path, text) in base() {
+        let id = path.trim_start_matches("specs/bricks/").trim_end_matches(".md");
+        let (b, problems) = brick::parse(id, &text);
+        assert!(problems.is_empty(), "{problems:?}");
+        assert_eq!(brick::render(&b), text);
+    }
+}
+
+#[test]
+fn values_may_hold_commas_and_parentheses() {
+    let (b, problems) = brick::parse("feature/x", "# X\n\n- uses: constraint/queue (a = \"one, two (three)\", b = \"z\")\n");
+    assert!(problems.is_empty());
+    assert_eq!(b.uses[0].args["a"], "one, two (three)");
+    assert_eq!(b.uses[0].args["b"], "z");
+}
+
+#[test]
+fn a_line_outside_the_format_is_an_error() {
+    let p = project(&[("specs/bricks/data/x.md", "# X\n\nA loose sentence.\n")]);
+    assert!(errors(&p).iter().any(|e| e.contains("line 3: outside the format")));
+}
+
+#[test]
+fn a_fact_written_twice_is_an_error() {
+    let p = project(&[("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: One.\n- `a`: Two.\n")]);
+    assert!(errors(&p).iter().any(|e| e.contains("`a` is written twice")));
+}
+
+#[test]
+fn a_file_outside_the_four_kinds_is_an_error() {
+    let p = project(&[("specs/bricks/rule/x.md", "# X\n")]);
+    assert!(errors(&p).iter().any(|e| e.contains("specs/bricks/rule/x.md")));
+}
+
+// Assembly
+
+#[test]
+fn an_included_brick_takes_the_values_of_the_one_that_includes_it() {
+    let p = project(&[]);
+    let all = p.assemble("feature/inbox");
+    assert_eq!(all.len(), 2);
+    let text = &p.bricks["constraint/queue"].facts[0].text;
+    assert_eq!(scrumia_spec::project::fill(text, &all[1].args), "Writes to the inbox go through one queue.");
+}
+
+#[test]
+fn values_pass_through_a_brick_in_between() {
+    let p = project(&[
+        ("specs/bricks/mechanism/store.md", "# Store\n\n- params: what\n- uses: constraint/queue (store = \"{what}\")\n"),
+        ("specs/bricks/feature/z.md", "# Z\n\n- uses: mechanism/store (what = \"the notes\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n"),
+    ]);
+    assert!(errors(&p).is_empty(), "{:?}", errors(&p));
+    assert_eq!(p.assemble("feature/z")[2].args["store"], "the notes");
+}
+
+#[test]
+fn dependents_come_with_the_path_that_leads_to_them() {
+    let p = project(&[("specs/bricks/feature/top.md", "# Top\n\n- uses: feature/inbox\n")]);
+    let reached = p.dependents("constraint/queue");
+    assert_eq!(reached.len(), 3);
+    assert!(reached.contains(&("feature/top".into(), vec!["constraint/queue".into(), "feature/inbox".into()])));
+}
+
+#[test]
+fn an_old_identifier_still_finds_its_brick() {
+    assert_eq!(project(&[]).resolve("br-1"), ["constraint/queue"]);
+    assert_eq!(project(&[]).resolve("inbox"), ["feature/inbox"]);
+}
+
+// Checks
+
+#[test]
+fn sound_specs_have_no_error() {
+    assert_eq!(errors(&project(&[])), Vec::<String>::new());
+}
+
+#[test]
+fn broken_links_parameters_and_cycles_are_errors() {
+    let p = project(&[
+        ("specs/bricks/data/a.md", "# A\n\n- uses: data/b\n- uses: data/none\n- uses: constraint/queue\n\n## Data\n\n- `x`: Holds {hole}.\n"),
+        ("specs/bricks/data/b.md", "# B\n\n- uses: data/a (extra = \"1\")\n"),
+    ]);
+    let all = errors(&p).join("\n");
+    for expected in ["data/none, which does not exist", "without giving `store`", "does not have: `extra`", "data/a includes itself: data/a -> data/b -> data/a", "mentions `{hole}`"] {
+        assert!(all.contains(expected), "{expected} missing from\n{all}");
+    }
+}
+
+#[test]
+fn a_feature_needs_a_why_and_a_criterion() {
+    let all = errors(&project(&[("specs/bricks/feature/x.md", "# X\n")])).join("\n");
+    assert!(all.contains("feature/x has no Why") && all.contains("feature/x has no Criteria"));
+}
+
+#[test]
+fn a_ticket_number_and_a_repeated_sentence_are_errors() {
+    let p = project(&[
+        ("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: See #412.\n- `b`: One long sentence that is certainly written in two places.\n"),
+        ("specs/bricks/data/y.md", "# Y\n\n## Data\n\n- `b`: One long sentence that is certainly written in two places.\n"),
+    ]);
+    let all = errors(&p).join("\n");
+    assert!(all.contains("data/x.a cites a ticket"));
+    assert!(all.contains("data/y.b repeats data/x.b"));
+}
+
+// Proposals
+
+#[test]
+fn a_proposal_survives_being_read_and_written() {
+    let text = proposal_file(
+        "undecided",
+        "- question: Which lock?\n- touches: features/business/x\n",
+        "- create `mechanism/lock`: A lock\n- use `feature/inbox` -> mechanism/lock (a = \"b\")\n- add `mechanism/lock.takes` in Rules: It waits.\n- change `constraint/queue.two` @0123abcd: New.\n- remove `constraint/queue.kept` @0123abcd\n",
+    );
+    let (p, problems) = proposal::parse("lock", &text);
+    assert!(problems.is_empty(), "{problems:?}");
+    assert_eq!(proposal::render(&p), text);
+}
+
+#[test]
+fn a_proposal_without_reason_or_with_an_unknown_state_is_an_error() {
+    let p = project(&[(LOCK, "# L\n\n- state: maybe\n\n## Changes\n\n- create `data/z`: Z\n")]);
+    let all = errors(&p).join("\n");
+    assert!(all.contains("no reason") && all.contains("state `maybe`"));
+}
+
+#[test]
+fn approving_writes_the_specs_and_deletes_the_proposal() {
+    let t = Tree::new(&[(LOCK, &good())]);
+    let tickets = proposal::approve(&t.0, "lock").unwrap();
+    assert!(t.read("specs/bricks/constraint/queue.md").contains("A lock protects two processes."));
+    assert!(!t.0.join(LOCK).exists());
+    assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
+    assert_eq!(tickets.len(), 1);
+    assert_eq!(tickets[0].changes[0].before.as_deref(), Some("Two processes are not protected."));
+    assert_eq!(tickets[0].criteria, ["constraint/queue.locked"]);
+    assert_eq!(tickets[0].recheck, ["feature/inbox", "feature/roadmap"]);
+    assert!(errors(&Project::open(&t.0).unwrap()).is_empty());
+}
+
+#[test]
+fn what_blocks_an_approval_is_said_and_nothing_is_written() {
+    let stale = good().replace(&brick::fingerprint("Two processes are not protected."), "00000000");
+    let cases = [
+        (good().replace("state: next", "state: declined"), "declined"),
+        (good().replace("- reason: Seen in use.\n", "- reason: Seen in use.\n- question: Which lock?\n"), "Which lock?"),
+        (stale, "was reworded"),
+        (proposal_file("next", "", "- add `constraint/queue.more` in Rules: More.\n"), "No criterion"),
+        (good() + "- use `feature/inbox` -> mechanism/none\n", "mechanism/none, which does not exist"),
+        (good().replace("- reason: Seen in use.\n", "- reason: Seen in use.\n- touches: features/business/x\n"), "convert it first"),
+    ];
+    for (text, why) in cases {
+        let t = Tree::new(&[(LOCK, &text)]);
+        let e = proposal::approve(&t.0, "lock").unwrap_err();
+        assert!(e.contains(why), "expected {why}, got {e}");
+        assert_eq!(t.read("specs/bricks/constraint/queue.md"), QUEUE);
+        assert!(t.0.join(LOCK).exists());
+    }
+}
+
+#[test]
+fn two_proposals_on_one_fact_compete_and_the_first_makes_the_second_stale() {
+    let other = good().replace("A lock protects", "Nothing protects").replace("queue.locked", "queue.other");
+    let t = Tree::new(&[(LOCK, &good()), ("specs/proposals/other.md", &other)]);
+    let p = Project::open(&t.0).unwrap();
+    assert_eq!(proposal::competing(&p), [("lock".into(), "other".into(), "constraint/queue.two".into())]);
+    proposal::approve(&t.0, "lock").unwrap();
+    assert!(proposal::approve(&t.0, "other").unwrap_err().contains("was reworded"));
+}
+
+#[test]
+fn stamping_records_todays_wording() {
+    let p = project(&[(LOCK, &good().replace(&format!(" @{}", brick::fingerprint("Two processes are not protected.")), ""))]);
+    let unstamped = &p.proposals["lock"];
+    assert!(proposal::blockers(&p, unstamped)[0].contains("not stamped"));
+    let stamped = proposal::stamp(&p, unstamped).unwrap();
+    assert!(proposal::blockers(&p, &stamped).is_empty());
+}
+
+#[test]
+fn deciding_needs_a_reason_and_keeps_the_changes() {
+    let t = Tree::new(&[(LOCK, &good())]);
+    assert!(proposal::decide(&t.0, "lock", "declined", "  ").is_err());
+    assert!(proposal::decide(&t.0, "lock", "never", "x").is_err());
+    let before = Project::open(&t.0).unwrap().proposals["lock"].changes.clone();
+    proposal::decide(&t.0, "lock", "declined", "One\nprocess is enough.").unwrap();
+    let after = Project::open(&t.0).unwrap().proposals["lock"].clone();
+    assert_eq!((after.state.as_str(), after.reason.as_str()), ("declined", "One process is enough."));
+    assert_eq!(after.changes, before);
+}
+
+#[test]
+fn a_file_only_half_understood_is_never_rewritten() {
+    let text = good() + "A note the format does not know.\n";
+    let t = Tree::new(&[(LOCK, &text)]);
+    assert!(proposal::decide(&t.0, "lock", "later", "x").is_err());
+    assert!(proposal::approve(&t.0, "lock").is_err());
+    assert_eq!(t.read(LOCK), text);
+}
+
+#[test]
+fn a_brick_two_others_use_has_its_ticket_and_a_brick_one_uses_rides_along() {
+    let changes = "- create `mechanism/shared`: Shared\n- add `mechanism/shared.r` in Rules: Shared rule.\n- create `mechanism/lone`: Lone\n- add `mechanism/lone.r` in Rules: Lone rule.\n- use `feature/inbox` -> mechanism/shared\n- use `feature/roadmap` -> mechanism/shared\n- use `feature/inbox` -> mechanism/lone\n- add `feature/inbox.c` in Criteria: Given.\n";
+    let p = project(&[(LOCK, &proposal_file("next", "", changes))]);
+    let tickets = proposal::tickets(&p, &p.proposals["lock"]).unwrap();
+    let order: Vec<_> = tickets.iter().map(|t| t.brick.as_str()).collect();
+    assert_eq!(order, ["mechanism/shared", "feature/inbox", "feature/roadmap"]);
+    assert!(tickets[1].changes.iter().any(|c| c.target == "mechanism/lone.r"));
+    assert_eq!(tickets[1].after, ["mechanism/shared"]);
+    assert!(proposal::ticket_body(&tickets[1]).contains("git log --diff-filter=D -- specs/proposals/lock.md"));
+}
+
+#[test]
+fn whoever_builds_a_brick_is_told_what_was_not_approved() {
+    let p = project(&[(LOCK, &good())]);
+    assert_eq!(proposal::guard(&p, "feature/inbox")[0].id, "lock");
+    let other = project(&[(LOCK, &proposal_file("later", "", "- add `feature/roadmap.x` in Rules: X.\n"))]);
+    assert!(proposal::guard(&other, "feature/inbox").is_empty());
+}
+
+#[test]
+fn a_change_names_what_it_writes() {
+    let c = Change::Create { brick: "data/x".into(), title: "X".into() };
+    assert_eq!(c.target(), "data/x");
+}
+
+// Search
+
+#[test]
+fn a_question_finds_bricks_proposals_and_old_specs() {
+    let p = project(&[
+        (LOCK, &good().replace("state: next", "state: declined")),
+        ("features/business/old/index.md", "# Old thing\n\n**Status**: active\n\n## In brief\n\nIt keeps tokens. More.\n"),
+        ("features/business/old/business.md", "# Rules\n\n## Expiry\n\nA token expires after an hour.\n"),
+    ]);
+    assert_eq!(search::find(&p, "when does a token expire", 1)[0].at, "features/business/old/business.md § Expiry");
+    let lock = search::find(&p, "lock two processes", 3);
+    assert!(lock.iter().any(|h| h.source == "proposal" && h.title.contains("[declined]")));
+    assert!(search::find(&p, "zebra", 5).is_empty());
+}
+
+#[test]
+fn an_old_feature_keeps_its_brief_and_its_links() {
+    let p = project(&[
+        ("features/business/a/index.md", "# A\n\n**Status**: draft\n\n## In brief\n\nFirst. Second.\n\n## Links\n\n- Consumes: `features/business/a/child/business.md`, `specs/bricks/feature/inbox.md`\n"),
+        ("features/business/a/child/index.md", "# Child\n"),
+    ]);
+    let a = p.legacy.iter().find(|l| l.id == "features/business/a").unwrap();
+    assert_eq!((a.status.as_str(), a.brief.as_str()), ("draft", "First."));
+    assert_eq!(a.links, ["features/business/a/child", "feature/inbox"]);
+}
+
+// Crossing two branches
+
+#[test]
+fn branches_that_write_different_facts_do_not_cross() {
+    let a = project(&[("specs/bricks/feature/inbox.md", &(INBOX.to_string() + "- `new`: Given a.\n"))]);
+    let b = project(&[("specs/bricks/feature/roadmap.md", &(ROADMAP.to_string() + "- `new`: Given b.\n"))]);
+    assert_eq!(cross::cross(&project(&[]), &a, &b), []);
+}
+
+#[test]
+fn contradictions_git_would_merge_are_found() {
+    let base = project(&[]);
+    let reworded = project(&[("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "protected"))]);
+    let other = project(&[("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "refused"))]);
+    let removed = project(&[("specs/bricks/constraint/queue.md", &QUEUE.replace("- `two`: Two processes are not protected.\n", ""))]);
+    let say = |a: &Project, b: &Project| cross::cross(&base, a, b).iter().map(|c| c.message.clone()).collect::<Vec<_>>().join("\n");
+    assert!(say(&reworded, &other).contains("both sides reword"));
+    assert!(say(&removed, &other).contains("one side removes"));
+    assert_eq!(cross::cross(&base, &reworded, &reworded), []);
+
+    // One side adds a parameter, the other a new use of the brick without it.
+    let param = project(&[
+        ("specs/bricks/constraint/queue.md", &QUEUE.replace("params: store", "params: store, owner").replace("Two processes", "Two of {owner}")),
+        ("specs/bricks/feature/inbox.md", &INBOX.replace("(store", "(owner = \"us\", store")),
+        ("specs/bricks/feature/roadmap.md", &ROADMAP.replace("(store", "(owner = \"us\", store")),
+    ]);
+    let new_use = project(&[("specs/bricks/feature/z.md", "# Z\n\n- uses: constraint/queue (store = \"z\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n")]);
+    assert!(say(&param, &new_use).contains("once merged, feature/z uses constraint/queue without giving `owner`"));
+}
+
+#[test]
+fn a_change_to_what_the_other_side_relies_on_is_to_be_read_again() {
+    let a = project(&[("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "protected"))]);
+    let b = project(&[("specs/bricks/feature/inbox.md", &(INBOX.to_string() + "- `new`: Given a.\n"))]);
+    let found = cross::cross(&project(&[]), &a, &b);
+    assert_eq!(found.len(), 1);
+    assert!(!found[0].contradiction && found[0].message.contains("feature/inbox"));
+}
+
+// Command line
+
+#[test]
+fn crossing_reads_real_branches() {
+    let t = Tree::new(&[]);
+    t.git(&["init", "-q", "-b", "main"]);
+    t.commit_all();
+    for (branch, word) in [("a", "protected"), ("b", "refused")] {
+        t.git(&["checkout", "-q", "-b", branch, "main"]);
+        t.write("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", word));
+        t.commit_all();
+    }
+    let (code, out) = t.cli(&["cross", "a", "b"]);
+    assert_eq!(code, 1, "{out}");
+    assert!(out.contains("contradiction: both sides reword `constraint/queue.two` differently"));
+    assert_eq!(t.cli(&["cross", "a", "main"]).0, 0);
+    assert_eq!(t.cli(&["cross", "a", "nowhere"]).0, 2);
+}
+
+#[test]
+fn showing_a_brick_lists_what_it_includes_without_pouring_it_in() {
+    let t = Tree::new(&[(LOCK, &good())]);
+    let (_, short) = t.cli(&["show", "inbox", "--view", "dev"]);
+    assert!(short.contains("constraint/queue") && !short.contains("Writes to the inbox"));
+    assert!(short.contains("Not approved, do not build:\n  [next] Protect two processes"));
+    assert!(!short.contains("Questions wait for the person"));
+    let (_, full) = t.cli(&["show", "inbox", "--full"]);
+    assert!(full.contains("Writes to the inbox go through one queue."));
+    let (_, with) = t.cli(&["show", "inbox", "--with", "constraint/queue"]);
+    assert!(with.contains("Writes to the inbox"));
+}
+
+#[test]
+fn the_check_fails_on_an_error_only() {
+    assert_eq!(Tree::new(&[]).cli(&["check"]).0, 0);
+    assert_eq!(Tree::new(&[("specs/bricks/data/alone.md", "# Alone\n")]).cli(&["check"]).0, 0);
+    assert_eq!(Tree::new(&[("specs/bricks/feature/x.md", "# X\n")]).cli(&["check"]).0, 1);
+}
+
+// The page
+
+#[test]
+fn the_exported_page_carries_its_data_and_cannot_be_broken_by_it() {
+    let p = project(&[("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: Shows </script><b>.\n")]);
+    let page = studio::page(Some(&studio::view(&p))).unwrap();
+    assert!(page.contains("\\u003c/script>"));
+    assert!(!page.contains("Shows </script>"));
+    assert!(studio::page(None).unwrap().contains("window.SNAPSHOT = null"));
+}

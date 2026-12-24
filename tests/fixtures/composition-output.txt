@@ -23,10 +23,11 @@ ScrumIA composition — ScrumIA (tibs245/scrumia)
       root=design, remote=claude-design,
       project_id=67f47e14-97d0-4e2b-8a10-abb2b2d5e51f
 
-  App    Path   Modules
-  ─────────────────────
-  site   site   none
-  tools  tools  none
+  App     Path    Modules
+  ───────────────────────
+  site    site    none
+  tools   tools   none
+  studio  studio  none
 
   What each module contributes, and to which register: scrumia-extends --list.
   Change any of this with /scrumia-core:scrumia-compose.

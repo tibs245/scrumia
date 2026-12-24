@@ -2,7 +2,7 @@ name: Validate marketplace
 
 on:
   push:
-    branches: [main]
+    branches: [main, scrumia-2027]
   pull_request:
   workflow_dispatch:
 
@@ -63,3 +63,32 @@ jobs:
         run: |
           python3 tools/build_site.py
           git diff --exit-code site/
+
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the specs engine
+        run: cargo test --manifest-path studio/Cargo.toml -p scrumia-spec
+      - name: Check the composed specs
+        run: studio/target/debug/scrumia-spec check
+      - name: Install what the window is drawn with, and what drives it
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev webkit2gtk-driver xvfb
+          cargo install tauri-driver --version 2.0.4 --locked
+          npm install --no-save --prefix "$RUNNER_TEMP" playwright@1
+          "$RUNNER_TEMP/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Open every screen of the exported page
+        run: |
+          studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
+          NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
+      - name: Drive the real window
+        run: |
+          cargo build --manifest-path studio/Cargo.toml -p scrumia-studio
+          xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio

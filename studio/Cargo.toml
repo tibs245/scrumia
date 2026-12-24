@@ -1,0 +1,16 @@
+[workspace]
+members = ["engine", "app"]
+# The window needs system display libraries; the engine needs none. A plain `cargo build`
+# must therefore work on a machine that only wants the command line.
+default-members = ["engine"]
+resolver = "2"
+
+[workspace.package]
+version = "2027.0.0-alpha.1"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/tibs245/scrumia"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

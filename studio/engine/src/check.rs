@@ -1,0 +1,141 @@
+//! What is wrong with the specs as they stand. An error stops CI; a warning is a question
+//! for whoever wrote the brick.
+
+use crate::project::Project;
+use crate::proposal;
+use serde::Serialize;
+use std::collections::BTreeMap;
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Finding {
+    pub error: bool,
+    pub about: String,
+    pub message: String,
+}
+
+fn error(about: &str, message: String) -> Finding {
+    Finding { error: true, about: about.into(), message }
+}
+fn warning(about: &str, message: String) -> Finding {
+    Finding { error: false, about: about.into(), message }
+}
+
+pub fn all(project: &Project) -> Vec<Finding> {
+    let mut out: Vec<Finding> = project.unreadable.iter().map(|(f, m)| error(f, format!("{f}: {m}"))).collect();
+    out.extend(bricks(project));
+    out.extend(proposals(project));
+    out
+}
+
+pub fn bricks(project: &Project) -> Vec<Finding> {
+    let mut out = vec![];
+    let mut texts: BTreeMap<String, String> = BTreeMap::new();
+    for b in project.bricks.values() {
+        for u in &b.uses {
+            let Some(target) = project.bricks.get(&u.id) else {
+                out.push(error(&b.id, format!("{} uses {}, which does not exist", b.id, u.id)));
+                continue;
+            };
+            for p in target.params.iter().filter(|p| !u.args.contains_key(*p)) {
+                out.push(error(&b.id, format!("{} uses {} without giving `{p}`", b.id, u.id)));
+            }
+            for p in u.args.keys().filter(|p| !target.params.contains(p)) {
+                out.push(error(&b.id, format!("{} gives {} a parameter it does not have: `{p}`", b.id, u.id)));
+            }
+        }
+        if let Some(cycle) = cycle(project, &b.id) {
+            out.push(error(&b.id, format!("{} includes itself: {}", b.id, cycle.join(" -> "))));
+        }
+        let holes: Vec<String> = b
+            .facts
+            .iter()
+            .flat_map(|f| placeholders(&f.text))
+            .chain(b.uses.iter().flat_map(|u| u.args.values().flat_map(|v| placeholders(v))))
+            .collect();
+        for h in holes.iter().filter(|h| !b.params.contains(h)) {
+            out.push(error(&b.id, format!("{} mentions `{{{h}}}` but declares no such parameter", b.id)));
+        }
+        for p in b.params.iter().filter(|p| !holes.contains(p)) {
+            out.push(warning(&b.id, format!("{} declares `{p}` and never uses it", b.id)));
+        }
+        if let Some(s) = b.sketch.as_ref().filter(|s| !project.sketches.contains_key(*s)) {
+            out.push(error(&b.id, format!("{} shows {s}, which does not exist", b.id)));
+        }
+        if b.kind() == "feature" {
+            for view in ["Why", "Criteria"] {
+                if !b.facts.iter().any(|f| f.view == view) {
+                    out.push(error(&b.id, format!("{} has no {view}", b.id)));
+                }
+            }
+        } else if project.direct_dependents(&b.id).is_empty() {
+            out.push(warning(&b.id, format!("{} is used by nothing", b.id)));
+        }
+        for f in &b.facts {
+            let here = format!("{}.{}", b.id, f.name);
+            if cites_ticket(&f.text) {
+                out.push(error(&b.id, format!("{here} cites a ticket: the tracker holds those")));
+            }
+            // Short sentences repeat by accident; a long one that repeats is a missing brick.
+            if f.text.split_whitespace().count() >= 8 {
+                if let Some(first) = texts.insert(f.text.to_lowercase(), here.clone()) {
+                    out.push(error(&b.id, format!("{here} repeats {first} word for word: share a brick")));
+                }
+            }
+        }
+    }
+    out
+}
+
+fn proposals(project: &Project) -> Vec<Finding> {
+    let mut out = vec![];
+    for p in project.proposals.values() {
+        let about = proposal::path(&p.id);
+        // A declined or postponed idea may well outlive the wording it was written against.
+        if matches!(p.state.as_str(), "undecided" | "next") {
+            if let Err(e) = proposal::apply(project, p) {
+                out.push(warning(&about, format!("proposal {} no longer fits: {e}", p.id)));
+            }
+        }
+        for t in p.touches.iter().filter(|t| !project.legacy.iter().any(|l| l.id == **t)) {
+            out.push(error(&about, format!("proposal {} touches {t}, which does not exist", p.id)));
+        }
+    }
+    for (a, b, t) in proposal::competing(project) {
+        out.push(warning(&proposal::path(&a), format!("proposals {a} and {b} both write {t}: one of them has to go")));
+    }
+    out
+}
+
+fn cycle(project: &Project, from: &str) -> Option<Vec<String>> {
+    fn go(project: &Project, at: &str, from: &str, path: &mut Vec<String>) -> bool {
+        for u in project.bricks.get(at).iter().flat_map(|b| &b.uses) {
+            if u.id == from {
+                path.push(from.into());
+                return true;
+            }
+            if !path.contains(&u.id) {
+                path.push(u.id.clone());
+                if go(project, &u.id, from, path) {
+                    return true;
+                }
+                path.pop();
+            }
+        }
+        false
+    }
+    let mut path = vec![from.to_string()];
+    go(project, from, from, &mut path).then_some(path)
+}
+
+fn placeholders(text: &str) -> Vec<String> {
+    text.split('{')
+        .skip(1)
+        .filter_map(|r| r.split_once('}').map(|(n, _)| n))
+        .filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_lowercase() || c == '_'))
+        .map(Into::into)
+        .collect()
+}
+
+fn cites_ticket(text: &str) -> bool {
+    text.split('#').skip(1).any(|r| r.starts_with(|c: char| ('1'..='9').contains(&c)))
+}

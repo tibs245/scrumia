@@ -75,6 +75,10 @@ apps:
     path: "tools"
     type: "cli"
     modules: {}
+  - name: "studio"
+    path: "studio"
+    type: "desktop"
+    modules: {}
 
 settings:
   team:

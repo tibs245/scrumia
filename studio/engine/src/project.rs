@@ -1,0 +1,172 @@
+//! The whole specs tree, read from the disk or from a git revision. Everything a reader
+//! asks for is computed here on demand; nothing computed is ever written back.
+
+use crate::brick::{self, Args, Brick};
+use crate::legacy::{self, Legacy};
+use crate::proposal::{self, Proposal};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+pub type Files = BTreeMap<String, String>;
+
+#[derive(Clone, Default)]
+pub struct Project {
+    pub bricks: BTreeMap<String, Brick>,
+    pub proposals: BTreeMap<String, Proposal>,
+    pub legacy: Vec<Legacy>,
+    pub sketches: Files,
+    /// What could not be read, as (file, message).
+    pub unreadable: Vec<(String, String)>,
+}
+
+/// One brick as it appears inside another: its parameters are resolved.
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+pub struct Included {
+    pub id: String,
+    pub args: Args,
+}
+
+impl Project {
+    pub fn from_files(files: &Files) -> Self {
+        let mut p = Project::default();
+        for (path, text) in files {
+            if let Some(id) = path.strip_prefix("specs/bricks/").and_then(|r| r.strip_suffix(".md")) {
+                if !brick::is_id(id) {
+                    p.unreadable.push((path.clone(), format!("expected specs/bricks/<{}>/<name>.md", brick::KINDS.join("|"))));
+                    continue;
+                }
+                let (b, problems) = brick::parse(id, text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.bricks.insert(id.into(), b);
+            } else if let Some(id) = path.strip_prefix("specs/proposals/").and_then(|r| r.strip_suffix(".md")) {
+                let (prop, problems) = proposal::parse(id, text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.proposals.insert(id.into(), prop);
+            } else if let Some(name) = path.strip_prefix("specs/sketches/") {
+                p.sketches.insert(format!("sketches/{name}"), text.clone());
+            }
+        }
+        p.legacy = legacy::read(files);
+        p
+    }
+
+    pub fn open(root: &Path) -> Result<Self, String> {
+        let mut files = Files::new();
+        for dir in ["specs", "features"] {
+            walk(root, &root.join(dir), &mut files)?;
+        }
+        Ok(Self::from_files(&files))
+    }
+
+    pub fn at_revision(root: &Path, revision: &str) -> Result<Self, String> {
+        let list = git(root, &["ls-tree", "-r", "-z", "--name-only", "--end-of-options", revision, "--", "specs"])?;
+        let mut files = Files::new();
+        for path in list.split('\0').filter(|p| !p.is_empty()) {
+            files.insert(path.into(), git(root, &["show", "--end-of-options", &format!("{revision}:{path}")])?);
+        }
+        Ok(Self::from_files(&files))
+    }
+
+    /// The brick then everything it includes, each once per set of parameters.
+    pub fn assemble(&self, id: &str) -> Vec<Included> {
+        let mut out: Vec<Included> = vec![];
+        let mut stack = vec![Included { id: id.into(), args: Args::new() }];
+        while let Some(next) = stack.pop() {
+            let Some(b) = self.bricks.get(&next.id) else { continue };
+            if out.contains(&next) {
+                continue;
+            }
+            for u in b.uses.iter().rev() {
+                let args = u.args.iter().map(|(k, v)| (k.clone(), substitute(v, &next.args))).collect();
+                stack.push(Included { id: u.id.clone(), args });
+            }
+            out.push(next);
+        }
+        out
+    }
+
+    pub fn direct_dependents(&self, id: &str) -> Vec<&str> {
+        self.bricks.values().filter(|b| b.uses.iter().any(|u| u.id == id)).map(|b| b.id.as_str()).collect()
+    }
+
+    /// Everything a change to this brick reaches, with the path that leads there.
+    pub fn dependents(&self, id: &str) -> Vec<(String, Vec<String>)> {
+        let mut seen = BTreeSet::from([id.to_string()]);
+        let mut out = vec![];
+        let mut queue = VecDeque::from([(id.to_string(), vec![])]);
+        while let Some((at, path)) = queue.pop_front() {
+            let path: Vec<String> = path.into_iter().chain([at.clone()]).collect();
+            for d in self.direct_dependents(&at) {
+                if seen.insert(d.to_string()) {
+                    out.push((d.to_string(), path.clone()));
+                    queue.push_back((d.to_string(), path.clone()));
+                }
+            }
+        }
+        out
+    }
+
+    pub fn dependent_features(&self, ids: &BTreeSet<String>) -> BTreeSet<String> {
+        ids.iter()
+            .flat_map(|t| self.dependents(t))
+            .map(|(d, _)| d)
+            .filter(|d| d.starts_with("feature/") && !ids.contains(d))
+            .collect()
+    }
+
+    /// Resolves an id, a short name, or an identifier from the per-feature format.
+    pub fn resolve(&self, wanted: &str) -> Vec<String> {
+        let id = wanted.split('.').next().unwrap_or(wanted);
+        if self.bricks.contains_key(id) {
+            return vec![id.into()];
+        }
+        self.bricks
+            .values()
+            .filter(|b| b.id.split('/').nth(1) == Some(id) || b.facts.iter().any(|f| f.was.iter().any(|w| w.eq_ignore_ascii_case(wanted))))
+            .map(|b| b.id.clone())
+            .collect()
+    }
+}
+
+fn substitute(text: &str, args: &Args) -> String {
+    args.iter().fold(text.to_string(), |t, (k, v)| t.replace(&format!("{{{k}}}"), v))
+}
+
+/// Replaces `{param}`; a sentence that starts with one still starts with a capital.
+pub fn fill(text: &str, args: &Args) -> String {
+    let out = substitute(text, args);
+    if text.starts_with('{') && out != text {
+        let mut chars = out.chars();
+        return chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default();
+    }
+    out
+}
+
+pub fn find_root(from: &Path) -> Option<PathBuf> {
+    from.ancestors().find(|d| d.join("specs/bricks").is_dir()).map(Path::to_path_buf)
+}
+
+fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), String> {
+    if !dir.is_dir() {
+        return Ok(());
+    }
+    for entry in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        let path = entry.map_err(|e| e.to_string())?.path();
+        if path.is_dir() {
+            walk(root, &path, files)?;
+        } else if path.extension().is_some_and(|x| x == "md" || x == "html" || x == "css") {
+            let name = path.strip_prefix(root).map_err(|e| e.to_string())?.to_string_lossy().replace('\\', "/");
+            files.insert(name, std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?);
+        }
+    }
+    Ok(())
+}
+
+pub fn git(root: &Path, args: &[&str]) -> Result<String, String> {
+    let out = Command::new("git").arg("-C").arg(root).args(args).output().map_err(|e| format!("git: {e}"))?;
+    if !out.status.success() {
+        return Err(format!("git {}: {}", args[0], String::from_utf8_lossy(&out.stderr).trim()));
+    }
+    String::from_utf8(out.stdout).map_err(|e| format!("git {}: {e}", args[0]))
+}

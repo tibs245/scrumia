@@ -1,0 +1,83 @@
+// Drives the real window through WebDriver, on a throwaway copy of the specs.
+// Usage: node window.js <scrumia-studio binary> [<directory for screenshots>]
+// Needs tauri-driver and WebKitWebDriver on PATH, and a display (xvfb-run provides one).
+const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const [binary, shots] = process.argv.slice(2);
+const PORT = 4460;
+
+const project = fs.mkdtempSync(path.join(os.tmpdir(), "studio-"));
+fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { recursive: true });
+fs.cpSync(path.join(__dirname, "../../features"), path.join(project, "features"), { recursive: true });
+const file = (p) => path.join(project, "specs", p);
+const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit" });
+let session;
+
+async function call(method, route, body) {
+  const r = await fetch(`http://127.0.0.1:${PORT}${route}`, { method, body: body && JSON.stringify(body) });
+  const { value } = await r.json();
+  if (!r.ok) throw new Error(`${route}: ${value?.message || r.status}`);
+  return value;
+}
+const js = (script, ...args) => call("POST", `/session/${session}/execute/sync`, { script, args });
+const click = async (css) => {
+  const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
+  await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
+};
+async function until(what, test) {
+  for (let i = 0; i < 100; i++) {
+    const got = await test().catch(() => null);
+    if (got) return got;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
+}
+const shows = (text) => until(text, () => js("return document.body.innerText.includes(arguments[0])", text));
+const go = (hash) => js("location.hash = arguments[0]", hash);
+const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-${name}.png`), Buffer.from(await call("GET", `/session/${session}/screenshot`), "base64"));
+
+(async () => {
+  await until("the driver answers", () => call("GET", "/status").then(() => true));
+  const started = await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } });
+  session = started.sessionId;
+
+  await shows("What the specs are made of");
+  const bricks = fs.readdirSync(file("bricks"), { recursive: true }).filter((f) => f.endsWith(".md")).length;
+  assert.equal(await js("return document.querySelectorAll('.node').length"), bricks);
+  await shows("Not converted yet");
+  await shot("map");
+
+  await go("#/find/two%20processes%20write%20at%20once");
+  await shows("Closest to");
+  await shows("Writes go through one queue");
+
+  await go("#/proposal/protect-two-processes");
+  await shows("Has it been seen in use");
+  assert.equal(await js("return document.getElementById('approve').disabled"), true);
+  await js("document.getElementById('reason').value = 'Waits for a real case.'");
+  await click("[data-state=later]");
+  await shows("Now: Later.");
+  const moved = fs.readFileSync(file("proposals/protect-two-processes.md"), "utf8");
+  assert.match(moved, /- state: later\n- reason: Waits for a real case\.\n/);
+
+  await go("#/proposal/tell-a-question-number-from-a-ticket");
+  await until("approval is open", () => js("return document.getElementById('approve')?.disabled === false"));
+  await shot("proposal");
+  await click("#approve");
+  await shows("Written into the specs");
+  await shows("What changes in the specs");
+  assert.ok(!fs.existsSync(file("proposals/tell-a-question-number-from-a-ticket.md")));
+  assert.match(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /numbers-without-a-hash/);
+  assert.doesNotMatch(fs.readFileSync(file("bricks/mechanism/ticket-detection.md"), "utf8"), /limit-question-numbers/);
+  await shot("approved");
+  console.log("window: opens on the project, finds, decides and approves");
+})()
+  .catch((e) => { console.error(e); process.exitCode = 1; })
+  .finally(async () => {
+    if (session) await call("DELETE", `/session/${session}`).catch(() => {});
+    driver.kill();
+    fs.rmSync(project, { recursive: true, force: true });
+  });
