@@ -39,7 +39,8 @@ ticket or a review actually needs.
 | `scrumia-specs-setup` | Installs the `features/business` and `features/app/<app>` tree, and hands `scrumia-init` this module's composition line. |
 | `scrumia-brick` | Experimental. Writes or converts a spec as composed bricks under `specs/bricks/`: one rule in one place, included by name. |
 | `scrumia-proposal` | Decides what to do with something no ticket asked for, and keeps ideas tied to the specs, declined ones included. |
-| `scrumia-spec` | On PATH: launches the engine behind those two. It is installed apart, with `cargo install`; without it the command says how. |
+| `scrumia-decision` | Experimental. Records a question and its answer, answer first, finds what was already settled, and tells agents at work what changed. |
+| `scrumia-spec` | On PATH: launches the engine behind those three. It is installed apart, with `cargo install`; without it the command says how. |
 | `/feature` | Slash command — loads `scrumia-feature` and passes its argument through. |
 
 ## Settings it reads

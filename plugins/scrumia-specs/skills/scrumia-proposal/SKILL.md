@@ -15,7 +15,7 @@ Take the first line that applies.
 
 | Situation | What to do |
 |---|---|
-| `scrumia-spec find <the idea>` gives a declined or postponed proposal | Do not build it |
+| `scrumia-spec decisions <the idea>` gives a declined or postponed proposal, or a decision whose reasons still hold | Do not build it |
 | A criterion of the ticket cannot be met without it | Build it, and say so in the pull request |
 | Leaving it out leaks data, loses data or stops the service | Stop and ask the person |
 | The project's rules already require it | It is not an addition: apply them |
@@ -40,6 +40,7 @@ Take the first line that applies.
 - Write the sentences the specs would hold, not an intention: they become the tickets.
 - Also available: `` create `mechanism/lock`: Its title ``, `` use `feature/inbox` -> mechanism/lock (what = "…") ``, `` remove `brick.fact` ``. `- touches: feature/inbox` names a brick it concerns without rewording it, such as the one a question is about; `- touches: features/business/<name>`, a feature still in the per-feature format.
 - A `question` is what only the person can answer. It blocks approval.
+- Submit it: `scrumia-spec submit proposal <name> <file>`. It shows first what resembles it, already settled or declined.
 - Then `scrumia-spec stamp <name>` records which wording it was written against, and `scrumia-spec check`.
 
 ## Browsing and deciding
