@@ -1,0 +1,14 @@
+# The statuses are the tracker's columns
+
+## Rules
+
+- `never-a-written-list` [BR-i5, BR-r1]: The statuses are the columns the tracker module is configured with, plus `Unknown`, never a list written into the mod. A project with other columns gets its own.
+- `refused-with-the-list` [BR-i5, BR-r1]: Any other status is refused with the list of columns. A status is matched whatever its case and stored as the tracker spells it.
+- `done-column` [BR-i5, BR-r5]: The column that closes a ticket is the one `board.flow.done` names, else the last one; it is never recognised by a name written into the mod.
+- `defaults` [BR-i6, BR-r1]: When the columns cannot be read (the command is missing, fails, declares no tracker module or no columns), six default columns serve: `Backlog`, `Ready for dev`, `To dev`, `In progress`, `In review`, `Done`, plus `Unknown`. The pane says so. The mod never stops working for want of a tracker.
+- `failure-not-kept` [BR-i6]: Only a successful read is kept for the process. After a failure the defaults serve that one call and the next call reads again, so a tracker that was briefly unreachable is picked up as soon as it answers.
+
+## Data
+
+- `source` [BR-i5]: `columns` of `scrumia-github-project`, read through `scrumia-extends --settings`; when it declares none, the keys of its `board.options`.
+- `when-read` [BR-i5]: They are read when the session starts, before the tool is registered, so the tool's schema lists them.

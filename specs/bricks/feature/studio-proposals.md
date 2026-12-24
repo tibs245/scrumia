@@ -1,0 +1,23 @@
+# The studio: proposals
+
+- uses: data/proposal
+- uses: mechanism/approve-a-proposal
+- sketch: sketches/studio-proposals.html
+
+## Why
+
+- `value`: For the person who decides what comes next: they read each idea as the sentences it would change, see what it costs, and decide where they read it.
+- `measure`: Not instrumented today; read by using it to prepare a sprint.
+
+## Screen
+
+- `board`: One column per state: to decide, next version, later, declined. Each card gives the reason, and whether something has to be settled first.
+- `one-proposal`: Each change is shown as the text today and the text proposed, with what blocks approval, the features to check again and the tickets it would open.
+- `decide-here`: The person moves it with a reason, or approves it. Approval stays closed while something blocks it, and then shows the tickets.
+- `copy-is-read-only`: The copy that opens in a browser shows the same and decides nothing.
+
+## Criteria
+
+- `decided-in-the-window` (nominal): Given the window open on a project, when the person moves a proposal with a reason, then its file holds both. Test: `studio/tests/window.js`.
+- `approved-in-the-window` (nominal): Given a proposal nothing blocks, when the person approves it, then the bricks hold its changes, its file is gone, and the tickets are shown. Test: `studio/tests/window.js`.
+- `blocked-in-the-window` (limit): Given a proposal with an open question, when it is opened, then the question shows and approval is closed. Test: `studio/tests/window.js`.

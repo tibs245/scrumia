@@ -229,6 +229,7 @@ def check_doc_links() -> None:
         *ROOT.glob("docs/**/*.md"),
         *ROOT.glob("plugins/**/*.md"),
         *ROOT.glob("features/**/*.md"),
+        *ROOT.glob("specs/**/*.md"),
         ROOT / "README.md",
     ]):
         rel = md.relative_to(ROOT)

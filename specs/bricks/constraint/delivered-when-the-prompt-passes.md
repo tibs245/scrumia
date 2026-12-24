@@ -1,0 +1,8 @@
+# Delivered only once the prompt went through
+
+- params: carried
+
+## Rules
+
+- `counted-after` [BR-q10, BR-i8]: {carried} counts as delivered only once the prompt carrying it went through; a prompt refused further down leaves it to the next one.
+- `once` [BR-q9, BR-i8]: {carried} is delivered once.

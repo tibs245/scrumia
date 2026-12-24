@@ -1,0 +1,23 @@
+# A row of the issues table
+
+- uses: constraint/refused-with-its-reason (thing = "a record", store = "the table")
+- uses: data/tracker-columns
+
+## Data
+
+- `ticket` [BR-i3]: Its number, an integer from 1, as named by the person or by the agent.
+- `in-session` [BR-i3]: `yes` when the session worked on or covered the ticket, `no` when it only named it, `?` while nobody has assessed it. The agent gives it as a boolean; `?` is only the mod's own mark. A ticket merely named is not taken into account.
+- `status` [BR-i3]: A column of the tracker, or `Unknown`.
+- `remaining` [BR-i3]: What exactly is left to do, in a sentence from which the state can be read, or `nothing` when nothing is left. Never empty: a row never carries a status without that sentence.
+- `title` [BR-i1, BR-i3]: Optional short text.
+
+## Rules
+
+- `mandatory-parts` [BR-i1, BR-i3]: Number, in-session mark, status and remaining are mandatory in a call; the title is not.
+- `one-row-per-ticket` [BR-i1]: Recording a ticket already in the table updates its row in place; a ticket is never listed twice.
+- `not-assessed` [BR-i2]: The row of a ticket nobody has assessed reads `?`, status `Unknown` and `Not assessed yet`. It stays in the table until the agent records it: nothing is silently forgotten.
+
+## Criteria
+
+- `updated-in-place` (nominal) [AC-20, BR-i1]: Given a ticket recorded as `Backlog`, when the agent records it again as `Done` with nothing remaining, then the table still holds one row for it and no ticket is open. Test: recording > updates a ticket in place instead of listing it twice.
+- `malformed-refused` (limit) [AC-21, BR-i3]: Given a call whose number is text, fractional, below one or missing, whose taken-into-account mark is missing or not a boolean, whose status is outside the columns or missing, whose remaining text is empty or missing, or whose title is not text, when the agent records it, then the call is refused with a reason naming the fault, and the pane lists no such ticket. Test: recording > a malformed call is refused with its reason and stores nothing (eleven cases).

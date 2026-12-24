@@ -4,8 +4,8 @@ Experimental. A Claude Code **mod** — function hooks, not a skill
 module — that keeps the roadmap of the sprints the agent planned, with what will really be
 testable at the end of each.
 
-Specified in [`features/business/session-mods/`](https://github.com/tibs245/scrumia/blob/main/features/business/session-mods/business.md)
-(section `scrumia-roadmap`); where it lives is
+Specified in [`specs/bricks/feature/roadmap.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/roadmap.md)
+and in the bricks it includes; where it lives is
 [ADR-0026](https://github.com/tibs245/scrumia/blob/main/docs/adr/0026-session-mods-are-plugins-of-their-own.md).
 
 ## What it answers

@@ -1,0 +1,24 @@
+# Specs composed of bricks
+
+- uses: data/brick
+- uses: constraint/one-place-per-rule
+- uses: constraint/computed-never-stored
+- uses: mechanism/cross-two-branches
+
+## Why
+
+- `value`: For whoever writes, reads or builds from a spec, person or agent. A rule shared by several features is written once and read where it applies, a reader gets the few sentences they need instead of a whole directory, and changing a brick says which features it reaches.
+- `measure`: The words an agent reads to answer a question. In one trial on another project's specs, the same questions took 62 % fewer words than with the per-feature format, for answers graded the same; part of that comes from the text also being condensed, and each case was tried once.
+
+## Rules
+
+- `ask-then-open`: A reader asks a question or names a brick, gets it with the list of what it includes and their sizes, then opens the ones they lack. Everything included is never poured in unasked.
+- `one-feature-at-a-time`: A project converts its features one at a time. Those still in the per-feature format are searched and shown on the map beside the others, and a feature exists in one format only.
+- `conversion-is-reviewed`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
+
+## Criteria
+
+- `includes-are-listed` (nominal): Given a feature that includes a brick, when it is shown, then the brick is listed with its size and its text is not; asked for by name, the text comes with this feature's values. Test: `showing_a_brick_lists_what_it_includes_without_pouring_it_in`.
+- `reach-is-given-with-its-path` (nominal): Given a brick included through another, when its dependents are asked for, then each comes with the path that leads to it. Test: `dependents_come_with_the_path_that_leads_to_them`.
+- `both-formats-are-searched` (nominal): Given a rule in an unconverted feature, when a question about it is asked, then its section answers. Test: `a_question_finds_bricks_proposals_and_old_specs`.
+- `broken-composition-refused` (limit): Given a brick that includes one that does not exist, forgets a parameter or includes itself, when the specs are checked, then each is an error. Test: `broken_links_parameters_and_cycles_are_errors`.

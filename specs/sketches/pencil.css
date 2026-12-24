@@ -1,0 +1,12 @@
+/* A sketch says what is on a screen and in what order. It must never look finished. */
+body { margin: 0; padding: 20px; background: #fdfcf8; color: #3a3a3a; font: 16px/1.45 "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive; }
+.box { border: 2px solid #6b6b6b; border-radius: 14px 6px 16px 5px / 6px 15px 5px 14px; padding: 12px 14px; margin: 0 0 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.cols { display: flex; gap: 14px; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.btn { border: 2px solid #3a3a3a; border-radius: 12px 5px 13px 6px / 6px 12px 5px 13px; padding: 4px 12px; }
+.on { background: #e4e4de; }
+.dim { color: #8a8a8a; }
+.note { color: #7a5b2e; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; border-bottom: 1.5px dashed #a5a5a5; padding: 6px 8px 6px 0; vertical-align: top; }
