@@ -7,6 +7,8 @@ pub mod legacy;
 pub mod project;
 pub mod proposal;
 pub mod search;
+pub mod sketch;
 pub mod studio;
+pub mod weight;
 
 pub use project::Project;

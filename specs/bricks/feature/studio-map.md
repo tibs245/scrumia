@@ -13,7 +13,8 @@
 
 - `map`: Shared bricks on one side, features on the other, a line for each inclusion. Pointing at a brick, or reaching it with the keyboard, lights up everything tied to it, directly or not.
 - `not-converted`: Features still in the older format are listed under the map and open on their summary and links.
-- `brick`: What it includes, itself, and what includes it are drawn first; then its text, its sketch, and each included brick folded, read with this feature's values.
+- `brick`: It opens on what it is about: why it exists, its screen, then its rules. What it includes and what it weighs are in another tab, because they answer another question.
+- `numbered-sketch`: The sketch stands beside the rules it draws, joined by a number. What the person has without the feature is grey.
 - `readers`: The same brick is narrowed for a product reader, a developer or a tester.
 - `problems`: Everything the check finds is listed, and each leads to its brick.
 - `narrow-screen`: On a narrow screen the lines disappear and the columns stack; everything remains reachable.

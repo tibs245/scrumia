@@ -1,6 +1,6 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
-use scrumia_spec::{check, cross, proposal, search, studio, Project};
+use scrumia_spec::{check, cross, proposal, search, studio, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -22,6 +22,7 @@ Read
        --with <id,id> | --full     add some of the included bricks, or all of them
        views: product, dev, screen, test
   list                           every brick, one line each
+  weigh [<brick>]                words once everything it includes is brought in
   dependents <brick>             what a change to it reaches, and through what
 
 Propose
@@ -119,6 +120,30 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             }
         }
         "show" => show(&project, a)?,
+        "weigh" => match a.words.get(1) {
+            Some(wanted) => {
+                let id = one(&project, wanted)?;
+                let w = weight::weigh(&project, &id);
+                if a.json {
+                    json(&w)?;
+                    return Ok(ExitCode::SUCCESS);
+                }
+                say!("{id}: {} words, middle feature {}", w.total, weight::middle(&project));
+                for p in &w.parts {
+                    say!("  {:>5}  {:>3} %  {}", p.words, (p.words * 100 + w.total / 2) / w.total.max(1), p.id);
+                }
+                for c in &w.checks {
+                    say!("  [{}] {}", if c.met { "x" } else { " " }, c.what);
+                }
+            }
+            None => {
+                let mut all: Vec<_> = project.bricks.keys().filter(|i| i.starts_with("feature/")).map(|i| (weight::weigh(&project, i), i)).collect();
+                all.sort_by_key(|(w, _)| std::cmp::Reverse(w.total));
+                for (w, id) in all {
+                    say!("{:>5} words, {:>3} % its own, {} of {} criteria name a test  {id}", w.total, (w.parts[0].words * 100 + w.total / 2) / w.total.max(1), w.tested, w.criteria);
+                }
+            }
+        },
         "dependents" => {
             let id = one(&project, a.word(1, "a brick")?)?;
             let all = project.dependents(&id);

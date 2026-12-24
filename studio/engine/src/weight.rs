@@ -1,0 +1,78 @@
+//! What a brick weighs once everything it includes is brought in, and what can be said of
+//! it by counting alone. Nothing here is a judgment: same files, same numbers.
+
+use crate::brick::{Args, Fact};
+use crate::project::{fill, Project};
+use serde::Serialize;
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Weight {
+    pub total: usize,
+    /// The brick itself first, then what it includes, in reading order.
+    pub parts: Vec<Part>,
+    pub criteria: usize,
+    /// Criteria that name an automated test. The name is not looked up in the code.
+    pub tested: usize,
+    /// The longest fact, as (identifier, words).
+    pub longest: Option<(String, usize)>,
+    pub checks: Vec<Check>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Part {
+    pub id: String,
+    pub args: Args,
+    pub words: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Check {
+    pub met: bool,
+    pub what: String,
+}
+
+pub fn names_a_test(f: &Fact) -> bool {
+    f.text.split_once("Test:").is_some_and(|(_, t)| !t.trim().is_empty() && !t.trim_start().starts_with("none"))
+}
+
+pub fn weigh(p: &Project, id: &str) -> Weight {
+    let mut parts = vec![];
+    let mut facts: Vec<(String, &Fact, usize)> = vec![];
+    for i in p.assemble(id) {
+        let b = &p.bricks[&i.id];
+        let mut words = 0;
+        for f in &b.facts {
+            let n = fill(&f.text, &i.args).split_whitespace().count();
+            words += n;
+            facts.push((format!("{}.{}", b.id, f.name), f, n));
+        }
+        parts.push(Part { id: i.id, args: i.args, words });
+    }
+    let criteria: Vec<_> = facts.iter().filter(|(_, f, _)| f.view == "Criteria").collect();
+    let tested = criteria.iter().filter(|(_, f, _)| names_a_test(f)).count();
+    let has = |view: &str| facts.iter().any(|(_, f, _)| f.view == view);
+    let mut checks = vec![
+        Check { met: has("Why"), what: "It says why it exists".into() },
+        Check { met: !criteria.is_empty(), what: "It has criteria".into() },
+        Check { met: !criteria.is_empty() && tested == criteria.len(), what: format!("Every criterion names an automated test ({tested} of {})", criteria.len()) },
+        Check { met: criteria.iter().any(|(_, f, _)| f.case.as_deref() == Some("limit")), what: "At least one criterion covers a limit case".into() },
+    ];
+    if p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == "Screen")) {
+        checks.push(Check { met: p.bricks[id].sketch.is_some(), what: "Its screen is drawn".into() });
+    }
+    Weight {
+        total: parts.iter().map(|x| x.words).sum(),
+        criteria: criteria.len(),
+        tested,
+        longest: facts.iter().max_by_key(|(_, _, n)| *n).map(|(id, _, n)| (id.clone(), *n)),
+        parts,
+        checks,
+    }
+}
+
+/// The middle total of the project's features: "big" only means something beside the others.
+pub fn middle(p: &Project) -> usize {
+    let mut all: Vec<usize> = p.bricks.keys().filter(|id| id.starts_with("feature/")).map(|id| weigh(p, id).total).collect();
+    all.sort_unstable();
+    all.get(all.len() / 2).copied().unwrap_or(0)
+}

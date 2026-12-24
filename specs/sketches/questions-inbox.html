@@ -1,10 +1,14 @@
-<div class="box row"><span>3 questions wait, 1 blocks</span><span class="btn">Open the inbox</span></div>
-<div class="row" style="margin-bottom:12px"><span><span class="btn on">All</span> <span class="btn">Blocking</span> <span class="btn">Can wait</span></span></div>
-<div class="box"><b>1. Which date format in the export?</b> (blocks)
-<p class="dim">The context, then what changes with the answer</p>
-<p>(•) ISO dates, recommended<br>( ) Local dates<br>( ) Other, needs a note</p>
-<div class="box dim">Additional notes</div>
-<div class="row"><span class="dim">Remove</span></div></div>
-<div class="box dim">2. The next question, can wait…</div>
-<div class="btn" style="display:inline-block">Send 2 answers</div>
-<p class="note">Questions that are not ready stay here after sending.</p>
+<div class="box around">The conversation goes on: the agent keeps working on what does not depend on the answer…</div>
+<div class="box row"><span data-rule="band">3 questions wait, 1 blocks</span><span class="btn">Open the inbox</span></div>
+<div class="box around">The prompt, where the person types</div>
+<div class="box"><p><b>Inbox</b></p>
+<p data-rule="blocking-first"><span class="btn on">All 3</span> <span class="btn">Blocking 1</span> <span class="btn">Can wait 2</span></p>
+<div class="box"><p><b>Question 1, blocks:</b> which date format in the export?</p>
+<p class="dim">Context: other tools will read the file.<br>Impact: changing it later breaks them.</p>
+<p data-rule="recommended-is-preselected">(•) ISO dates <b>recommended</b></p>
+<p>( ) Local dates</p>
+<p data-rule="other">( ) Other <span class="dim">needs a note</span></p>
+<p data-rule="additional-notes"><span class="btn dim">Additional notes…</span></p>
+<p data-rule="remove"><u>Remove this question</u></p></div>
+<div class="box dim">Question 2, can wait…</div>
+<p data-rule="one-pass"><span class="btn on">Send 2 answers</span> <span class="dim">the third is not ready, it stays</span></p></div>

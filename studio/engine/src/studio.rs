@@ -4,8 +4,10 @@
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::legacy::Legacy;
-use crate::project::{Included, Project};
+use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
+use crate::sketch::{self, Sketch};
+use crate::weight::{self, Weight};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -13,6 +15,8 @@ pub struct Studio<'a> {
     pub kinds: [&'static str; 4],
     pub views: [&'static str; 7],
     pub bricks: Vec<BrickView<'a>>,
+    /// Words of the middle feature, to say what "big" is here.
+    pub middle: usize,
     pub legacy: &'a [Legacy],
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
@@ -26,9 +30,8 @@ pub struct BrickView<'a> {
     pub params: &'a [String],
     pub uses: &'a [Use],
     pub facts: &'a [Fact],
-    pub words: usize,
-    pub sketch: Option<String>,
-    pub includes: Vec<Included>,
+    pub sketch: Option<Sketch>,
+    pub weight: Weight,
     pub used_by: Vec<&'a str>,
     pub reaches: Vec<String>,
     pub proposals: Vec<&'a str>,
@@ -53,6 +56,7 @@ pub fn view(p: &Project) -> Studio<'_> {
     Studio {
         kinds: KINDS,
         views: VIEWS,
+        middle: weight::middle(p),
         legacy: &p.legacy,
         findings: check::all(p),
         bricks: p
@@ -65,9 +69,8 @@ pub fn view(p: &Project) -> Studio<'_> {
                 params: &b.params,
                 uses: &b.uses,
                 facts: &b.facts,
-                words: b.words(),
-                sketch: b.sketch.as_ref().and_then(|s| sketch(p, s)),
-                includes: p.assemble(&b.id).into_iter().skip(1).collect(),
+                sketch: sketch::sketch(p, &b.id),
+                weight: weight::weigh(p, &b.id),
                 used_by: p.direct_dependents(&b.id),
                 reaches: p.dependents(&b.id).into_iter().map(|(d, _)| d).collect(),
                 proposals: p.proposals.values().filter(|x| x.bricks().contains(&b.id)).map(|x| x.id.as_str()).collect(),
@@ -91,13 +94,6 @@ pub fn view(p: &Project) -> Studio<'_> {
             })
             .collect(),
     }
-}
-
-/// The sketch with the shared pencil style put in, so it stands alone in a frame.
-fn sketch(p: &Project, name: &str) -> Option<String> {
-    let html = p.sketches.get(name)?;
-    let style = p.sketches.get("sketches/pencil.css").map(String::as_str).unwrap_or("");
-    Some(format!("<!doctype html><meta charset=utf-8><style>{style}</style>{html}"))
 }
 
 const INDEX: &str = include_str!("../../ui/index.html");

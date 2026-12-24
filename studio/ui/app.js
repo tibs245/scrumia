@@ -123,43 +123,134 @@ function screenMap() {
   wire(map, edges);
 }
 
-function facts(brick, args) {
-  const wanted = VIEW[chosenView];
-  return data.views.filter((v) => !wanted || wanted.includes(v)).map((view) => {
-    const all = brick.facts.filter((f) => f.view === view);
-    return all.length && h("section", { class: "section" }, h("h3", {}, view), all.map((f) =>
-      h("div", { class: "fact" }, h("p", {}, prose(fill(f.text, args))), h("span", { class: "id" }, [f.name, f.case, ...f.was].filter(Boolean).join("  ")))));
-  }).filter(Boolean);
+const wanted = (view) => !VIEW[chosenView] || VIEW[chosenView].includes(view);
+
+function fact(f, args, number) {
+  return h("div", { class: "fact" }, number && h("span", { class: "number" }, number),
+    h("p", {}, prose(fill(f.text, args))), h("span", { class: "id" }, [f.name, f.case, ...f.was].filter(Boolean).join("  ")));
 }
+
+function section(brick, view, drawn) {
+  const all = brick.facts.filter((f) => f.view === view && !drawn.includes(`${brick.id}.${f.name}`));
+  return wanted(view) && all.length ? h("section", { class: "section" }, h("h2", {}, view), all.map((f) => fact(f))) : null;
+}
+
+/** The drawing beside the sentences it draws, joined by a number. */
+function screenWithSketch(b) {
+  const { html, rules } = b.sketch;
+  const frame = h("iframe", { sandbox: "allow-same-origin", srcdoc: html, title: `Sketch of ${b.title}` });
+  // No script runs in there: the page only reads how tall the drawing is.
+  const fit = () => { const doc = frame.contentDocument; if (doc?.body) frame.style.height = `${doc.documentElement.offsetHeight + 4}px`; };
+  frame.addEventListener("load", () => { fit(); new ResizeObserver(fit).observe(frame); });
+  const drawn = rules.map((r, i) => {
+    const [id, name] = r.split(".");
+    const from = bricks.get(id);
+    return fact(from.facts.find((f) => f.name === name), b.weight.parts.find((p) => p.id === id)?.args, i + 1);
+  });
+  const rest = b.facts.filter((f) => f.view === "Screen" && !rules.includes(`${b.id}.${f.name}`));
+  return h("section", { class: "section" }, h("h2", {}, "Screen"),
+    h("p", { class: "soft" }, "Numbers mark what this feature brings. Grey is what is there without it."),
+    h("div", { class: "drawn" }, frame, h("div", { class: "section" }, drawn)),
+    rest.map((f) => fact(f)));
+}
+
+function tabs(b, here) {
+  return h("div", { class: "tabs" }, [["Read", `#/brick/${b.id}`], ["Analysis", `#/analysis/${b.id}`]].map(([name, href]) =>
+    h("a", { href, "aria-current": name === here && "page" }, name)));
+}
+const heading = (b, here) => h("div", { class: "stack" }, h("span", { class: "id" }, b.id), h("h1", {}, b.title), tabs(b, here));
 
 function screenBrick(id) {
   const b = bricks.get(id);
   if (!b) return missing(id);
-  const around = h("div", { class: "map" },
-    h("div", { class: "list" }, h("h2", {}, "Includes"), b.uses.length ? [...new Set(b.uses.map((u) => u.id))].map((u) => node(u)) : h("p", { class: "soft" }, "Nothing.")),
-    h("div", { class: "list" }, node(b.id, null, true)),
-    h("div", { class: "list" }, h("h2", {}, "Included by"), b.used_by.length ? b.used_by.map((u) => node(u)) : h("p", { class: "soft" }, "Nothing.")));
-  const own = facts(b, {});
+  const drawn = b.sketch && wanted("Screen");
+  const order = ["Why", "Screen", ...data.views.filter((v) => v !== "Why" && v !== "Screen")];
+  const own = order.map((v) => (v === "Screen" && drawn ? screenWithSketch(b) : section(b, v, drawn ? b.sketch.rules : []))).filter(Boolean);
   const proposals = data.proposals.filter((p) => b.proposals.includes(p.id));
   show(
-    h("div", { class: "stack" }, h("span", { class: "id" }, b.id), h("h1", {}, b.title)),
-    around,
+    heading(b, "Read"),
     h("div", { class: "switch", role: "group", "aria-label": "Reader" }, Object.keys(VIEW).map((v) =>
       h("button", { type: "button", "aria-pressed": String(v === chosenView), onclick: () => { chosenView = v; screenBrick(id); main.querySelector("[aria-pressed=true]").focus(); } }, v))),
-    h("div", { class: "page" },
-      h("div", {},
-        own.length ? own : h("p", { class: "soft" }, "Nothing of its own for this reader."),
-        b.sketch && chosenView !== "Test" && h("section", { class: "section" }, h("h3", {}, "Sketch"), h("iframe", { sandbox: "", srcdoc: b.sketch, title: `Sketch of ${b.title}` })),
-        b.includes.length ? h("section", { class: "section" }, h("h2", {}, "Included from elsewhere"), b.includes.map((i) => {
-          const inner = bricks.get(i.id);
-          return h("details", {}, h("summary", {}, h("span", {}, inner.title), h("small", { class: "soft" }, plural(inner.words, "word"))),
-            h("div", { class: "body" }, facts(inner, i.args), h("p", {}, h("a", { href: link(i.id) }, "Open this brick"))));
-        })) : ""),
-      h("aside", { class: "stack" },
-        h("h2", {}, "A change here reaches"),
-        b.reaches.length ? h("ul", { class: "list" }, b.reaches.map((r) => h("li", {}, h("a", { href: link(r) }, titleOf(r))))) : h("p", { class: "soft" }, "Nothing else."),
-        proposals.length ? [h("h2", {}, "Thought of, not approved"), h("ul", { class: "list" }, proposals.map((p) => h("li", {}, h("a", { href: `#/proposal/${p.id}` }, p.title), h("br"), h("small", { class: "soft" }, STATE[p.state]))))] : "")),
+    proposals.length ? h("p", { class: "soft" }, "Thought of, not approved: ", proposals.flatMap((p, i) => [i ? ", " : "", h("a", { href: `#/proposal/${p.id}` }, p.title), ` (${STATE[p.state].toLowerCase()})`])) : "",
+    h("div", {}, own.length ? own : h("p", { class: "soft" }, "Nothing of its own for this reader.")),
   );
+}
+
+const share = (n, total) => {
+  const percent = (100 * n) / Math.max(1, total);
+  return percent > 0 && percent < 1 ? "under 1 %" : `${Math.round(percent)} %`;
+};
+
+/** One segment per part. Two colours only: its own text, and what it brings in; the name is in the table and under the pointer. */
+function weightBar(b, scale, onPoint) {
+  const w = b.weight;
+  const bar = h("div", { class: "bar", style: `width:${(100 * w.total) / scale}%` }, w.parts.filter((p) => p.words).map((p) =>
+    h("span", { class: "part" + (p.id === b.id ? " own" : ""), style: `flex-grow:${p.words}`, "data-part": w.parts.indexOf(p) })));
+  if (onPoint) {
+    bar.addEventListener("pointermove", (e) => onPoint(e.target.dataset.part ?? null, e));
+    bar.addEventListener("pointerleave", () => onPoint(null));
+  }
+  return h("div", { class: "track", role: "img", "aria-label": `${plural(w.total, "word")}, ${share(w.parts[0].words, w.total)} its own` }, bar);
+}
+const legend = () => h("p", { class: "legend soft" }, h("i", { class: "own" }), "Its own text", h("i"), "Brought in from shared bricks");
+
+function screenAnalysis(id) {
+  return id ? analysisOf(id) : analysisOfAll();
+}
+
+function analysisOfAll() {
+  const all = data.bricks.filter((b) => b.kind === "feature").sort((a, b) => b.weight.total - a.weight.total);
+  const scale = Math.max(1, ...all.map((b) => b.weight.total));
+  show(h("div", { class: "stack" }, h("h1", {}, "What each feature weighs"),
+    h("p", { class: "soft measure" }, `The words an agent holds in its context if it brings in the whole feature. The middle one here is ${plural(data.middle, "word")}.`), legend()),
+  h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Feature", "Words", "", "Criteria with a test", "Checks met"].map((t) => h("th", { scope: "col" }, t)))),
+    h("tbody", {}, all.map((b) => h("tr", {},
+      h("th", { scope: "row" }, h("a", { href: `#/analysis/${b.id}` }, b.title)),
+      h("td", { class: "figure" }, b.weight.total.toLocaleString("en")),
+      h("td", { class: "wide" }, weightBar(b, scale)),
+      h("td", { class: "figure" }, `${b.weight.tested} of ${b.weight.criteria}`),
+      h("td", { class: "figure" }, `${b.weight.checks.filter((c) => c.met).length} of ${b.weight.checks.length}`)))))));
+}
+
+function analysisOf(id) {
+  const b = bricks.get(id);
+  if (!b) return missing(id);
+  const w = b.weight;
+  const tip = h("div", { class: "tip", hidden: true });
+  const rows = w.parts.map((p, i) => {
+    const inner = bricks.get(p.id);
+    const others = inner.used_by.filter((u) => u !== b.id).length;
+    return h("details", { "data-row": i }, h("summary", {}, h("span", { class: "name" }, h("i", { class: i ? "" : "own" }), i ? inner.title : "Its own text"),
+      h("span", { class: "soft" }, i ? (others ? `also in ${plural(others, "other brick")}` : "only here") : ""), h("span", { class: "figure" }, plural(p.words, "word")), h("span", { class: "figure" }, share(p.words, w.total))),
+    h("div", { class: "body" }, data.views.map((v) => { const all = inner.facts.filter((f) => f.view === v); return all.length ? h("section", { class: "section" }, h("h3", {}, v), all.map((f) => fact(f, p.args))) : null; }),
+      i ? h("p", {}, h("a", { href: link(p.id) }, "Open this brick")) : null));
+  });
+  const point = (part, e) => {
+    rows.forEach((r) => r.classList.toggle("on", r.dataset.row === part));
+    box.querySelectorAll(".part").forEach((s) => s.classList.toggle("off", part != null && s.dataset.part !== part));
+    tip.hidden = part == null;
+    if (part == null) return;
+    const p = w.parts[part];
+    tip.replaceChildren(h("b", {}, plural(p.words, "word")), ` ${+part ? titleOf(p.id) : "Its own text"}, ${share(p.words, w.total)}`);
+    if (e) tip.style.left = `${Math.min(Math.max(0, e.clientX - box.getBoundingClientRect().left), box.clientWidth - tip.offsetWidth)}px`;
+  };
+  const box = h("div", { class: "weigh" }, weightBar(b, w.total, point), tip);
+  rows.forEach((r) => { r.addEventListener("pointerenter", () => point(r.dataset.row)); r.addEventListener("pointerleave", () => point(null)); });
+  const times = data.middle ? w.total / data.middle : 0;
+  const around = h("div", { class: "map" },
+    h("div", { class: "list" }, h("h3", {}, "Includes"), b.uses.length ? [...new Set(b.uses.map((u) => u.id))].map((u) => node(u)) : h("p", { class: "soft" }, "Nothing.")),
+    h("div", { class: "list" }, node(b.id, null, true)),
+    h("div", { class: "list" }, h("h3", {}, "Included by"), b.used_by.length ? b.used_by.map((u) => node(u)) : h("p", { class: "soft" }, "Nothing.")));
+  const further = b.reaches.filter((r) => !b.used_by.includes(r));
+  show(heading(b, "Analysis"),
+    h("section", { class: "stack" }, h("h2", {}, `${plural(w.total, "word")} once everything is brought in`),
+      b.kind === "feature" && times ? h("p", { class: "soft" }, `${times.toFixed(1)} times the middle feature of this project (${plural(data.middle, "word")}).`) : "",
+      box, legend(), h("div", { class: "parts" }, rows)),
+    b.kind === "feature" ? h("section", { class: "stack" }, h("h2", {}, "What can be checked by counting"),
+      h("ul", { class: "list" }, w.checks.map((c) => h("li", { class: c.met ? "met" : "unmet" }, h("b", {}, c.met ? "Yes" : "No"), c.what))),
+      w.longest ? h("p", { class: "soft" }, "Longest sentence to read: ", h("code", {}, w.longest[0]), `, ${plural(w.longest[1], "word")}.`) : "") : "",
+    h("section", { class: "stack" }, h("h2", {}, "What it is tied to"), around,
+      further.length ? h("p", {}, "A change here also reaches ", further.flatMap((r, i) => [i ? ", " : "", h("a", { href: link(r) }, titleOf(r))]), ".") : ""));
   wire(around, [...b.uses.map((u) => [u.id, b.id]), ...b.used_by.map((u) => [b.id, u])]);
 }
 
@@ -264,8 +355,8 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, old: screenOld, proposals: screenProposals, proposal: screenProposal, problems: screenProblems, find: screenFind }[screen] || screenMap)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", proposal: "#/proposals", proposals: "#/proposals", problems: "#/problems" }[screen];
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, problems: screenProblems, find: screenFind }[screen] || screenMap)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", problems: "#/problems" }[screen];
   for (const a of document.querySelectorAll("nav a")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 

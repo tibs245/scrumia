@@ -3,6 +3,7 @@
 
 use crate::project::Project;
 use crate::proposal;
+use crate::sketch;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -60,6 +61,11 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
         if let Some(s) = b.sketch.as_ref().filter(|s| !project.sketches.contains_key(*s)) {
             out.push(error(&b.id, format!("{} shows {s}, which does not exist", b.id)));
+        }
+        if let Some(html) = b.sketch.as_ref().and_then(|s| project.sketches.get(s)) {
+            for name in sketch::drawn(html).into_iter().filter(|n| sketch::resolve(project, &b.id, n).is_none()) {
+                out.push(error(&b.id, format!("the sketch of {} draws `{name}`, which is none of its rules", b.id)));
+            }
         }
         if b.kind() == "feature" {
             for view in ["Why", "Criteria"] {

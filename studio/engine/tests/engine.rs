@@ -1,5 +1,5 @@
 use scrumia_spec::proposal::{self, Change};
-use scrumia_spec::{brick, check, cross, search, studio, Project};
+use scrumia_spec::{brick, check, cross, search, sketch, studio, weight, Project};
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
@@ -314,6 +314,38 @@ fn whoever_builds_a_brick_is_told_what_was_not_approved() {
 fn a_change_names_what_it_writes() {
     let c = Change::Create { brick: "data/x".into(), title: "X".into() };
     assert_eq!(c.target(), "data/x");
+}
+
+// Weight and sketches
+
+#[test]
+fn a_feature_weighs_what_it_includes_with_its_own_values() {
+    let w = weight::weigh(&project(&[]), "feature/inbox");
+    // "Writes to the inbox go through one queue." is 8 words once filled, 7 before.
+    assert_eq!(w.parts.iter().map(|p| p.words).collect::<Vec<_>>(), [15, 13]);
+    assert_eq!(w.total, 28);
+    assert_eq!(w.longest, Some(("feature/inbox.kept-all".into(), 10)));
+}
+
+#[test]
+fn a_criterion_counts_as_tested_only_when_it_names_an_automated_test() {
+    let text = INBOX.to_string() + "- `a`: Given a. Test: `x`.\n- `b`: Given b. Test: none automated.\n";
+    let w = weight::weigh(&project(&[("specs/bricks/feature/inbox.md", &text)]), "feature/inbox");
+    assert_eq!((w.criteria, w.tested), (3, 1));
+    let unmet: Vec<_> = w.checks.iter().filter(|c| !c.met).map(|c| c.what.as_str()).collect();
+    assert_eq!(unmet, ["Every criterion names an automated test (1 of 3)"]);
+}
+
+#[test]
+fn a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones() {
+    let brick = INBOX.replace("\n\n## Why", "\n- sketch: sketches/x.html\n\n## Why");
+    let draw = |html: &str| project(&[("specs/bricks/feature/inbox.md", brick.as_str()), ("specs/sketches/x.html", html)]);
+    let p = draw("<p data-rule=\"value\">a</p><p data-rule=\"constraint/queue.kept\">b</p><p data-rule=\"value\">c</p>");
+    let s = sketch::sketch(&p, "feature/inbox").unwrap();
+    assert_eq!(s.rules, ["feature/inbox.value", "constraint/queue.kept"]);
+    assert_eq!(s.html.matches("data-n=\"1\"").count(), 2);
+    assert!(errors(&p).is_empty());
+    assert!(errors(&draw("<p data-rule=\"gone\">a</p>"))[0].contains("draws `gone`"));
 }
 
 // Search

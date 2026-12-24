@@ -1,12 +1,19 @@
-/* A sketch says what is on a screen and in what order. It must never look finished. */
-body { margin: 0; padding: 20px; background: #fdfcf8; color: #3a3a3a; font: 16px/1.45 "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive; }
-.box { border: 2px solid #6b6b6b; border-radius: 14px 6px 16px 5px / 6px 15px 5px 14px; padding: 12px 14px; margin: 0 0 12px; }
-.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.cols { display: flex; gap: 14px; align-items: flex-start; }
-.cols > * { flex: 1; min-width: 0; }
-.btn { border: 2px solid #3a3a3a; border-radius: 12px 5px 13px 6px / 6px 12px 5px 13px; padding: 4px 12px; }
-.on { background: #e4e4de; }
-.dim { color: #8a8a8a; }
-.note { color: #7a5b2e; font-size: 14px; }
+/* A sketch says what is on a screen and in what order. It must never look finished.
+ * Grey is what the person already has; a number marks what the feature brings. */
+* { box-sizing: border-box; }
+html { background: #fdfcf8; }
+body { margin: 0; padding: 18px; color: #2f2f2f; font: 16px/1.45 "Comic Sans MS", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive, sans-serif; }
+p { margin: 6px 0; }
+.box { border: 2px solid #5c5c5c; border-radius: 14px 6px 16px 5px / 6px 15px 5px 14px; padding: 12px 14px; margin: 0 0 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.cols { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.cols > * { flex: 1 1 150px; min-width: 0; }
+.btn { display: inline-block; border: 2px solid #2f2f2f; border-radius: 12px 5px 13px 6px / 6px 12px 5px 13px; padding: 3px 12px; background: #fff; }
+.on { background: #dde8ee; }
+.around { color: #767676; border-color: #bdbdbd; border-style: dashed; background: #f3f2ed; }
+.dim { color: #6b6b6b; }
+.fill { height: 14px; border: 2px solid #5c5c5c; }
+.dark { background: #5c5c5c; }
 table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; border-bottom: 1.5px dashed #a5a5a5; padding: 6px 8px 6px 0; vertical-align: top; }
+[data-n]::before { content: attr(data-n); display: inline-block; min-width: 22px; height: 22px; margin-right: 7px; border-radius: 50%; background: #0A6076; color: #fff; font: 700 13px/22px sans-serif; text-align: center; }
