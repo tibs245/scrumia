@@ -32,6 +32,8 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0024](0024-no-category-of-module.md) | There is no category of module, and no vocabulary naming one | accepted — completes [0019](0019-extends-replaces-composition-and-practices.md) |
 | [0025](0025-sprint-design-one-analysis-before-the-sprint.md) | A sprint is designed once, before its first worktree; tickets carry a footprint the design crosses | accepted |
 | [0026](0026-session-mods-are-plugins-of-their-own.md) | A session mod is a plugin of its own, without a slot | accepted |
+| [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | proposed — tried on the `scrumia-2027` branch |
+| [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | proposed — amends [0008](0008-state-lives-in-github.md) |
 
 ## Scope of the decisions
 
@@ -52,11 +54,14 @@ Not all carry the same weight. Some commit the whole project, others commit only
 | **The project** — every module it ships, and what an agent reads before acting | 0020 (a skill is extended by data, amending 0009 and extending 0018) |
 | **The `team` module, plus `tracker` and the work-item form** | 0025 (a sprint is designed once; a ticket carries a footprint) |
 | **The session mods** — each plugin that is a Claude Code mod | 0026 (a plugin of its own, no slot) |
+| **The `specs` module**, and every project that adopts composed specs | 0027 (composed bricks), 0028 (proposals beside the specs, amending 0008) |
 
 A module decision is contested by writing another module, not by debating this one.
 
 ## To revisit first
 
+- **0027** — once two more features are converted: does sharing still remove text, or only move it
+- **0028** — after three sprints: are proposals written instead of unplanned code, and is the folder still read
 - **0002** — when agent teams leave experimental status, in particular if nested teams or session resumption appear
 - **0004** — after three real projects, with the feature sizes actually observed
 - **0009** — if a project changes modules frequently on the same slot
