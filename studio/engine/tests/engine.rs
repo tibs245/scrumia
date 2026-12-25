@@ -531,7 +531,7 @@ fn the_exported_page_carries_its_data_and_cannot_be_broken_by_it() {
 
 const BELL: &str = "specs/decisions/bell.md";
 fn bell(head: &str) -> String {
-    format!("# Does the inbox ring a bell?\n\n{head}- moment: design\n- about: feature/inbox.value\n\n## Why\n\n- A bell interrupts whoever is thinking.\n\n## Context\n\n- Questions wait and nobody notices.\n\n## Options\n\n- `silent`: No, a number shows how many wait.\n  - for: Nobody is interrupted.\n  - against: Can be missed.\n- `ring`: Yes, a bell rings for each question.\n  - for: Noticed at once.\n  - against: Breaks concentration.\n")
+    format!("# Does the inbox ring a bell?\n\n- situation: You are writing, and an agent asks something.\n{head}- moment: design\n- about: feature/inbox.value\n\n## Why\n\n- A bell interrupts whoever is thinking.\n\n## Context\n\n- Questions wait and nobody notices.\n\n## Options\n\n- `silent`: No, a number shows how many wait.\n  - for: Nobody is interrupted.\n  - against: Can be missed.\n- `ring`: Yes, a bell rings for each question.\n  - for: Noticed at once.\n  - against: Breaks concentration.\n")
 }
 fn silent() -> String {
     bell("- state: settled-by-agent\n- answer: silent\n- impact: medium\n- domain: ux\n- settled: 2026-12-24\n")
@@ -551,6 +551,7 @@ fn a_decision_that_cannot_be_judged_is_an_error() {
         assert!(all.iter().any(|m| m.contains(expected)), "{expected}: {all:?}");
     };
     wrong(silent().replace("answer: silent", "answer: loud"), "none of its options");
+    wrong(silent().replace("- situation: You are writing, and an agent asks something.\n", ""), "no situation");
     wrong(silent().replace("- Questions wait and nobody notices.\n", ""), "no context");
     wrong(silent().replace("- A bell interrupts whoever is thinking.\n", ""), "without a why");
     wrong(silent().split("- `ring`").next().unwrap().to_string(), "not a choice");

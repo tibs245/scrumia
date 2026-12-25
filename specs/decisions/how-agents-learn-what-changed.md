@@ -1,5 +1,6 @@
 # How does an agent at work learn that a rule or an answer changed?
 
+- situation: Two agents are working, and you change a rule one of them is using. How does it find out?
 - state: settled-by-agent
 - answer: computed-from-git
 - impact: medium

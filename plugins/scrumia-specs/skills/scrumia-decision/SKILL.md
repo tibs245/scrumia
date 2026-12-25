@@ -27,11 +27,12 @@ No `specs/bricks` directory in this project? Then there is no register: ask the 
 
 ## Writing one
 
-Answer first, then the reasons, then the rest: the reader may stop at any line and must already have the most useful part.
+A situation the reader can picture, the answer, then the reasons, then the rest: the reader may stop at any line and must already have the most useful part.
 
 ```markdown
 # When does the pull request of a sprint open?
 
+- situation: Five tickets are being built at the same time. Can you already open one page that shows the whole batch, or only when all five are finished?
 - state: open
 - answer: draft-at-design
 - impact: medium
@@ -58,6 +59,7 @@ Answer first, then the reasons, then the rest: the reader may stop at any line a
 ```
 
 - The title is one question, in words a person who was not there understands. Two questions, two files.
+- `situation` is one concrete case, told to someone who has never opened the project: who does what, and what they wonder. No name of a role, a gate, a label, a file or a command. If you cannot write it, the question is not ready.
 - The answer is the option you find most likely right, listed first.
 - `Why` holds the reasons that carry the answer, strongest first, three at most, each one independent of the others.
 - `Context` says what brought the question up, not the history of the project.
@@ -75,6 +77,12 @@ scrumia-spec submit decision when-the-sprint-pull-request-opens draft.md
 ```
 
 It is refused with what is missing, or with what resembles it. Look at those as above, and only then submit again with `--seen <names>`.
+
+## Asking the person
+
+- First sort: a question that is internal, reversible and not heavy is yours. Settle it as `settled-by-agent` and let them overturn it. A person asked about details stops answering.
+- Ask one at a time, in their language: the situation, your suggestion, what it changes for them. Any word they would have to look up is replaced by what it means.
+- They say it is not clear: rewrite the question in the register too, not only in the chat.
 
 ## The person answers
 

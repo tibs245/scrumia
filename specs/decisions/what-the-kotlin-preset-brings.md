@@ -1,5 +1,6 @@
 # Does the Kotlin preset bring its six companion modules by itself?
 
+- situation: You start a Kotlin mobile app and add our ready-made pack. Is that enough, or do you still have to add six other modules by hand?
 - state: open
 - answer: one-line-brings-all
 - impact: medium

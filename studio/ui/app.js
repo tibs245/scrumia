@@ -491,7 +491,7 @@ const chosenAnswer = (d) => d.options.find((o) => o.name === d.answer);
 const about = (d) => h("div", { class: "chips" }, h("span", { class: "chip" }, DOMAIN[d.domain] ?? d.domain), h("span", { class: `chip impact ${d.impact}` }, `${d.impact[0].toUpperCase()}${d.impact.slice(1)} impact`), d.blocks && h("span", { class: "chip idea" }, "Blocks work"));
 
 function decisionCard(d) {
-  return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, h("h3", {}, prose(d.title)),
+  return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, h("h3", {}, prose(d.title)), d.state !== "settled-by-person" && h("p", { class: "soft" }, prose(d.situation)),
     chosenAnswer(d) && h("p", {}, h("small", {}, `${ANSWERED[d.state]}: `), prose(chosenAnswer(d).text)), about(d));
 }
 
@@ -522,7 +522,7 @@ function screenDecision(id) {
   const answer = chosenAnswer(d);
   const lines = (all, sign) => all.map((t) => h("li", { class: sign }, icon(sign), h("span", {}, h("span", { class: "unseen" }, sign === "plus" ? "For: " : "Against: "), prose(t))));
   show(
-    h("div", { class: "stack measure" }, h("h1", {}, prose(d.title)), about(d)),
+    h("div", { class: "stack measure" }, h("h1", {}, prose(d.title)), h("p", { class: "situation" }, prose(d.situation)), about(d)),
     h("section", { class: `answer ${d.state}` }, h("p", { class: "soft" }, ANSWERED[d.state], d.settled && `, ${d.settled}`),
       h("p", { class: "said" }, answer ? prose(answer.text) : "No answer suggested yet."),
       d.why.length ? h("ul", { class: "why" }, d.why.map((w) => h("li", {}, prose(w)))) : "", d.said && !d.why.some((w) => w.includes(d.said)) && h("p", { class: "soft" }, `“${d.said}”`)),

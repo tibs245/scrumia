@@ -196,6 +196,7 @@ select { max-width: 100%; min-width: 0; font: inherit; color: var(--text); backg
 .impact.high { font-weight: var(--weight-strong); border-color: currentColor; }
 .answer { display: grid; gap: var(--space-3); padding: var(--space-6); border-left: 3px solid var(--human); border-radius: var(--radius-md); background: var(--human-surface); }
 .answer.settled-by-person { border-left-color: var(--ok); background: var(--surface); }
+.situation { font-size: var(--text-md); }
 .said { max-width: 60ch; font: var(--weight-strong) var(--text-lg)/var(--leading-snug) var(--font-display); }
 .why { display: grid; gap: var(--space-2); max-width: 72ch; padding-left: var(--space-5); list-style: disc; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-4); align-items: start; }

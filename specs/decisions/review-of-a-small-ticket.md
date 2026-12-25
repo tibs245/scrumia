@@ -1,5 +1,6 @@
 # Is a small ticket reviewed when it touches what the product does?
 
+- situation: Someone fixes a detail in ten minutes. Does a second reader have to look at it before it goes in?
 - state: settled-by-person
 - answer: own-answer
 - impact: high

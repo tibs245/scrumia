@@ -1,5 +1,6 @@
 # Can a project choose the key of its local tracker?
 
+- situation: Without GitHub, tickets are kept on your machine, in a place chosen from the project's folder. Can you point the project at another place?
 - state: open
 - answer: yes-for-tests
 - impact: low

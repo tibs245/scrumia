@@ -1,5 +1,6 @@
 # Who moves a card to `Done` when the work is merged?
 
+- situation: You merge a finished piece of work. On the board, its card still says it is waiting for review: does something move it, or do you have to?
 - state: open
 - answer: the-step-that-merges
 - impact: medium

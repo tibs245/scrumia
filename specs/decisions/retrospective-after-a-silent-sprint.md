@@ -1,5 +1,6 @@
 # Is there a retrospective when nothing was recorded?
 
+- situation: A sprint ends, and nobody wrote down any problem. Do we still hold the meeting where we look back on it?
 - state: open
 - answer: only-when-asked
 - impact: low

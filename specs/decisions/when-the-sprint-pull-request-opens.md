@@ -1,5 +1,6 @@
 # When does the pull request of a sprint open?
 
+- situation: Five tickets are being built at the same time. Can you already open one page on GitHub that shows the whole batch, or does that page appear only when all five are finished?
 - state: open
 - answer: draft-at-design
 - impact: medium

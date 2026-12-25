@@ -1,4 +1,4 @@
-//! A question and what was decided, written answer first: the question, the answer, why,
+//! A question and what was decided: the question, a situation it shows in, the answer, why,
 //! the context, then the choices with what each one gains and costs.
 
 use crate::brick::{backticked, is_name};
@@ -32,6 +32,8 @@ pub struct Choice {
 pub struct Decision {
     pub id: String,
     pub title: String,
+    /// One concrete case, in everyday words, so the question means something before the answer.
+    pub situation: String,
     pub state: String,
     /// The option chosen; while the question is open, the one suggested.
     pub answer: Option<String>,
@@ -114,6 +116,7 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
         return Err(format!("`{}` is empty", key.trim()));
     }
     match key.trim() {
+        "situation" => d.situation = value,
         "state" => d.state = value,
         "answer" => d.answer = Some(value),
         "impact" => d.impact = value,
@@ -125,7 +128,7 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
         "settled" => d.settled = Some(value),
         "said" => d.said = Some(value),
         "drawing" => d.drawing = Some(value),
-        other => return Err(format!("unknown key `{other}`, expected state, answer, impact, domain, moment, blocks, about, settled, said or drawing")),
+        other => return Err(format!("unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, said or drawing")),
     }
     Ok(())
 }
@@ -158,6 +161,7 @@ fn incomplete(d: &Decision) -> Vec<String> {
     let mut out = vec![];
     let mut need = |ok: bool, what: String| if !ok { out.push(what) };
     need(d.title.ends_with('?'), "the title is the question, and ends with a question mark".into());
+    need(!d.situation.is_empty(), "no situation: say in everyday words when the question arises, `- situation: …`".into());
     for (key, value, known) in [("state", &d.state, &STATES[..]), ("impact", &d.impact, &IMPACTS), ("domain", &d.domain, &DOMAINS), ("moment", &d.moment, &MOMENTS)] {
         need(known.contains(&value.as_str()), format!("{key} `{value}`: expected one of {}", known.join(", ")));
     }
@@ -185,7 +189,7 @@ fn incomplete(d: &Decision) -> Vec<String> {
 }
 
 pub fn render(d: &Decision) -> String {
-    let mut out = format!("# {}\n\n- state: {}\n", d.title, d.state);
+    let mut out = format!("# {}\n\n- situation: {}\n- state: {}\n", d.title, d.situation, d.state);
     let mut head = |key: &str, value: Option<&String>| if let Some(v) = value { out += &format!("- {key}: {v}\n") };
     head("answer", d.answer.as_ref());
     head("impact", Some(&d.impact));

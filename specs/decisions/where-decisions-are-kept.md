@@ -1,5 +1,6 @@
 # Where are questions and decisions kept?
 
+- situation: In six months, someone wonders why it was done this way. Where do they look?
 - state: settled-by-person
 - answer: one-file-each-with-the-specs
 - impact: medium

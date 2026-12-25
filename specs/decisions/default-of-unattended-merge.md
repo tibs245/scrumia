@@ -1,9 +1,10 @@
 # How does a project say that nothing merges without a person?
 
+- situation: A project wants a person to approve every change. Its settings file has a line for that, and our own documents show two ways of writing it.
 - state: open
 - answer: an-empty-list
 - impact: medium
-- domain: security
+- domain: technical
 - moment: design
 - about: constraint/unattended-merge.value-space-is-a-list
 - about: feature/dev-flow

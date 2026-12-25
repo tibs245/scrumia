@@ -1,5 +1,6 @@
 # How is an idea that was already settled noticed?
 
+- situation: An agent has a good idea that you already turned down last month. What tells it so?
 - state: settled-by-agent
 - answer: words-then-reading
 - impact: medium

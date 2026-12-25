@@ -6,6 +6,7 @@
 
 - `file`: One Markdown file, `specs/decisions/<name>.md`, so two branches that each add one never conflict.
 - `question`: The title is the question, and ends with a question mark.
+- `situation`: One concrete case where the question arises, in everyday words, without the vocabulary of the project. Mandatory: whoever answers has to picture it first.
 - `answer-first`: Then, in this order: the answer, why, the context, the options. A reader who stops early has the most useful part.
 - `options`: At least two, each with what it gains and what it costs. The answer is one of them. While the question is open, it is the suggested one.
 - `state`: `open`, `settled-by-agent` when an agent chose alone, `settled-by-person`. Settled carries its day.
@@ -21,6 +22,6 @@
 
 ## Criteria
 
-- `incomplete-is-refused` (limit): Given a decision with one option, no context, an answer outside its options, or an answer without a why, when the specs are checked, then each is an error. Test: `a_decision_that_cannot_be_judged_is_an_error`.
+- `incomplete-is-refused` (limit): Given a decision with one option, no situation, no context, an answer outside its options, or an answer without a why, when the specs are checked, then each is an error. Test: `a_decision_that_cannot_be_judged_is_an_error`.
 - `agent-never-signs-for-a-person` (limit): Given a decision marked as settled by a person without their words, or settled by an agent on a legal, security or high-impact matter, when the specs are checked, then it is an error. Test: `an_agent_never_signs_for_a_person_nor_settles_what_is_too_heavy`.
 - `about-something-real` (limit): Given a decision about a rule that no longer exists, when the specs are checked, then it is an error. Test: `a_decision_about_nothing_is_an_error`.

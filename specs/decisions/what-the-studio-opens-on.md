@@ -1,5 +1,6 @@
 # What does the studio open on?
 
+- situation: You open the studio in the morning. What is the first thing on the screen?
 - state: settled-by-person
 - answer: the-tree
 - impact: high

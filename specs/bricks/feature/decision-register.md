@@ -21,7 +21,7 @@
 ## Screen
 
 - `one-list`: One view lists every question with its answer, the most pressing first, narrowed by state, domain or impact.
-- `answer-first`: A decision opens on the question and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
+- `answer-first`: A decision opens on the question, the situation it arises in and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
 - `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
@@ -30,5 +30,5 @@
 
 - `waits-until-confirmed` (nominal): Given a decision an agent settled alone, when the studio opens, then it is among what waits for the person, until they confirm it or choose otherwise. Test: `studio/tests/window.js`.
 - `own-answer` (nominal): Given a person who picks none of the options, when they write their own and decide, then the file holds it as the answer, with their words, as settled by a person. Test: `studio/tests/window.js`, `a_person_confirms_or_answers_otherwise`.
-- `reads-answer-first` (nominal): Given any decision, when it is opened, then the question, the answer, the options and the context come in that order. Test: `studio/tests/page.js`.
+- `reads-answer-first` (nominal): Given any decision, when it is opened, then the question, the situation, the answer, the options and the context come in that order. Test: `studio/tests/page.js`.
 - `narrowed-by-state` (nominal): Given decisions in several states, when one state is chosen, then only those remain. Test: `studio/tests/page.js`.

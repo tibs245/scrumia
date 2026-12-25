@@ -88,7 +88,7 @@ const [page_, shots] = process.argv.slice(2);
       await cards.first().click();
       await page.locator("h1", { hasText: data.decisions[0].title }).waitFor();
       const read = (await page.locator("main").innerText()).toLowerCase();
-      const order = [data.decisions[0].title, "suggested answer", "the choices", "where it comes from"].map((t) => read.indexOf(t.toLowerCase()));
+      const order = [data.decisions[0].title, data.decisions[0].situation, "suggested answer", "the choices", "where it comes from"].map((t) => read.indexOf(t.toLowerCase()));
       assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), `not answer first: ${order}`);
       assert.equal(await page.getByRole("button", { name: "Decide" }).count(), 0);
       await page.evaluate(() => (location.hash = "#/"));

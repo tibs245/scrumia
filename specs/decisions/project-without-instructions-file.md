@@ -1,5 +1,6 @@
 # Is a project without a `CLAUDE.md` in error?
 
+- situation: You try ScrumIA on a new folder and have not written the file of instructions for agents yet. Does the check fail?
 - state: open
 - answer: no-claim
 - impact: low

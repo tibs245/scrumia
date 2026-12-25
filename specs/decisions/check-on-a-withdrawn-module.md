@@ -1,5 +1,6 @@
 # Does the dependency check fail when a module was withdrawn?
 
+- situation: Your project uses a module, and its author removes it from the marketplace. Does your next check stop you, or carry on?
 - state: open
 - answer: it-fails
 - impact: medium
