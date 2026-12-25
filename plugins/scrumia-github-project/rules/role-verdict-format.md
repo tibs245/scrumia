@@ -65,9 +65,9 @@ text above.
 
 | What it owns | Where |
 |---|---|
-| The three states, the cause requirement, the self-applied clause | `specs/bricks/feature/agent-team.md` |
+| The three states, the cause requirement, the self-applied clause | `specs/bricks/mechanism/role-review.md` |
 | Why the role posts its own verdict, not the executor | `specs/bricks/mechanism/role-review.md` |
-| Acceptance criteria that close the rule | `specs/bricks/feature/agent-team.md` AC-10, AC-20 |
+| Acceptance criteria that close the rule | `specs/bricks/mechanism/role-review.md`, `specs/bricks/feature/agent-team.md` |
 
 Those paths name files in the ScrumIA repository, which is not installed beside
 this module. They are provenance: if one of them cannot be reached, nothing
