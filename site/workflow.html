@@ -231,11 +231,11 @@ Human     │ review PR, test → Done</code></pre>
 
 <pre><code>autonomy:
   level: autonomous
-  auto_merge: docs-only   <span class="c"># a PR touching documentation and nothing else</span></code></pre>
+  auto_merge: []   <span class="c"># no category named: a human merges everything</span></code></pre>
 
   <div class="note note-human">
-    <span class="note-title">One scalar, not a whitelist</span>
-    <p><code>auto_merge</code> is a single setting for the whole project, not a per-category list: <code>none</code> (nothing merges unattended, the default), <code>docs-only</code> (a PR touching documentation and nothing else), or <code>all</code>.</p>
+    <span class="note-title">A list of what you allow, empty by default</span>
+    <p><code>auto_merge</code> lists the kinds of change that may merge without you, each with the paths it allows. Empty, its default, nothing does. There is no word for “everything”.</p>
   </div>
 </section>
 

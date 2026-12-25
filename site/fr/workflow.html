@@ -231,11 +231,11 @@ Human     │ revue PR, test → Done</code></pre>
 
 <pre><code>autonomy:
   level: autonomous
-  auto_merge: docs-only   <span class="c"># une PR qui touche seulement de la documentation</span></code></pre>
+  auto_merge: []   <span class="c"># aucune catégorie : un humain fusionne tout</span></code></pre>
 
   <div class="note note-human">
-    <span class="note-title">Un scalaire, pas une liste blanche</span>
-    <p><code>auto_merge</code> est un réglage unique pour tout le projet, pas une liste par catégorie : <code>none</code> (rien ne fusionne sans surveillance, par défaut), <code>docs-only</code> (une PR qui touche seulement de la documentation), ou <code>all</code>.</p>
+    <span class="note-title">La liste de ce que vous autorisez, vide par défaut</span>
+    <p><code>auto_merge</code> liste les types de changement qui peuvent fusionner sans vous, chacun avec les chemins qu'il autorise. Vide, sa valeur par défaut, rien ne fusionne seul. Aucun mot ne veut dire « tout ».</p>
   </div>
 </section>
 

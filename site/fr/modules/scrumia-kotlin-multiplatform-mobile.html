@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scrumia-kotlin-multiplatform-mobile — ScrumIA</title>
-<meta name="description" content="scrumia-kotlin-multiplatform-mobile : le preset de composition Kotlin Multiplatform Mobile — règles KMP spécifiques (expect/actual entre source sets, disposition des source sets, split iOS/Android, interop Cocoapods et Swift, déclaration de targets, câblage Gradle en forme KMP). Re-exporte six satellites par configuration.">
+<meta name="description" content="scrumia-kotlin-multiplatform-mobile : le preset de composition Kotlin Multiplatform Mobile — règles KMP spécifiques (expect/actual entre source sets, disposition des source sets, split iOS/Android, interop Cocoapods et Swift, déclaration de targets, câblage Gradle en forme KMP). Accompagne six satellites déclarés à côté.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/fr/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="scrumia-kotlin-multiplatform-mobile — ScrumIA">
-<meta property="og:description" content="scrumia-kotlin-multiplatform-mobile : le preset de composition Kotlin Multiplatform Mobile — règles KMP spécifiques (expect/actual entre source sets, disposition des source sets, split iOS/Android, interop Cocoapods et Swift, déclaration de targets, câblage Gradle en forme KMP). Re-exporte six satellites par configuration.">
+<meta property="og:description" content="scrumia-kotlin-multiplatform-mobile : le preset de composition Kotlin Multiplatform Mobile — règles KMP spécifiques (expect/actual entre source sets, disposition des source sets, split iOS/Android, interop Cocoapods et Swift, déclaration de targets, câblage Gradle en forme KMP). Accompagne six satellites déclarés à côté.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/fr/modules/scrumia-kotlin-multiplatform-mobile.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -80,7 +80,7 @@
 <p><a href="../reference.html">← Tous les modules</a></p>
 
 <h1><span class="mod-ico">🌐</span> <code>scrumia-kotlin-multiplatform-mobile</code></h1>
-<p class="section-intro">Le preset de composition Kotlin Multiplatform Mobile — six familles de règles KMP spécifiques et une clé unique qui re-exporte les satellites qu'un projet KMP fait tourner.</p>
+<p class="section-intro">Le preset de composition Kotlin Multiplatform Mobile — six familles de règles KMP spécifiques, à déclarer à côté des satellites qu'un projet KMP fait tourner.</p>
 
 <p class="mod-foot">
   <span class="pill">slot · <code>implementation</code></span>
@@ -89,7 +89,7 @@
 
 <section id="responsibilities">
   <h2>Ce dont il est responsable</h2>
-  <p>Six refus qui façonnent un projet Kotlin Multiplatform Mobile pour que les règles multiplateformes s'appliquent là où elles s'appliquent et ne fuient jamais là où elles ne le font pas. <code>expect</code>/<code>actual</code> reste dans <code>commonMain</code> pour le contrat, dans le source set plateforme pour l'implémentation ; la disposition des source sets garde le code plateforme dans son propre source set ; les tests plateforme et les dépendances partagées vivent là où ils compilent pour chaque target ; un pod Cocoapods est déclaré une seule fois entre le module KMP et le projet iOS ; la liste des targets est celle du DSL Gradle, pas celle qu'un IDE invente ; le câblage Gradle passe par le DSL source-set du plugin Kotlin Multiplatform, pas par un <code>implementation(...)</code> brut. Livre une compétence de référence <code>scrumia-kotlin-multiplatform-mobile</code> et re-exporte les six satellites (<code>scrumia-kotlin</code>, <code>scrumia-gradle</code>, <code>scrumia-ktor</code>, <code>scrumia-material3</code>, <code>scrumia-effect</code>, <code>scrumia-functional-programming</code>) par configuration.</p>
+  <p>Six refus qui façonnent un projet Kotlin Multiplatform Mobile pour que les règles multiplateformes s'appliquent là où elles s'appliquent et ne fuient jamais là où elles ne le font pas. <code>expect</code>/<code>actual</code> reste dans <code>commonMain</code> pour le contrat, dans le source set plateforme pour l'implémentation ; la disposition des source sets garde le code plateforme dans son propre source set ; les tests plateforme et les dépendances partagées vivent là où ils compilent pour chaque target ; un pod Cocoapods est déclaré une seule fois entre le module KMP et le projet iOS ; la liste des targets est celle du DSL Gradle, pas celle qu'un IDE invente ; le câblage Gradle passe par le DSL source-set du plugin Kotlin Multiplatform, pas par un <code>implementation(...)</code> brut. Livre une compétence de référence <code>scrumia-kotlin-multiplatform-mobile</code> et accompagne les six satellites que le projet déclare à côté (<code>scrumia-kotlin</code>, <code>scrumia-gradle</code>, <code>scrumia-ktor</code>, <code>scrumia-material3</code>, <code>scrumia-effect</code>, <code>scrumia-functional-programming</code>) par configuration.</p>
 </section>
 
 <section id="refusals">
@@ -99,7 +99,7 @@
 
 <section id="philosophy">
   <h2>L'hypothèse qu'il fait</h2>
-  <p>Présume que Kotlin Multiplatform Mobile est une surface distincte d'un projet purement JVM, et que les règles sur ce qui traverse les source sets et ce qui ne le fait pas sont l'ensemble de règles qu'un projet KMP doit. Le pivot est compose-only : il livre une référence, pas une adhésion de pile ; les satellites sont dissociables ; le pivot est la façon d'avoir les sept ensemble plutôt que la façon dont l'un d'eux dépend d'un autre. Coûte la friction d'une liste de satellites à mettre à jour quand on en ajoute un, le rend en une clé unique qui re-exporte les règles qu'un projet KMP fait tourner.</p>
+  <p>Présume que Kotlin Multiplatform Mobile est une surface distincte d'un projet purement JVM, et que les règles sur ce qui traverse les source sets et ce qui ne le fait pas sont l'ensemble de règles qu'un projet KMP doit. Le pivot est compose-only : il livre une référence, pas une adhésion de pile ; les satellites sont dissociables ; et aucun des sept ne dépend d'un autre. Coûte aujourd'hui sept déclarations, une par module, et le rend en règles écrites chacune à un seul endroit.</p>
 </section>
 
 <section id="skills">

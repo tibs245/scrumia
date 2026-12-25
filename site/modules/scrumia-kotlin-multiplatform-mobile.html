@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scrumia-kotlin-multiplatform-mobile — ScrumIA</title>
-<meta name="description" content="scrumia-kotlin-multiplatform-mobile: the Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Re-exports six satellites by configuration.">
+<meta name="description" content="scrumia-kotlin-multiplatform-mobile: the Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Goes with six satellites declared beside it.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/modules/scrumia-kotlin-multiplatform-mobile.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="scrumia-kotlin-multiplatform-mobile — ScrumIA">
-<meta property="og:description" content="scrumia-kotlin-multiplatform-mobile: the Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Re-exports six satellites by configuration.">
+<meta property="og:description" content="scrumia-kotlin-multiplatform-mobile: the Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Goes with six satellites declared beside it.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/modules/scrumia-kotlin-multiplatform-mobile.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -80,7 +80,7 @@
 <p><a href="../reference.html">← All modules</a></p>
 
 <h1><span class="mod-ico">🌐</span> <code>scrumia-kotlin-multiplatform-mobile</code></h1>
-<p class="section-intro">The Kotlin Multiplatform Mobile composition preset — six KMP-specific rule families and a single key that re-exports the satellites a KMP project runs.</p>
+<p class="section-intro">The Kotlin Multiplatform Mobile composition preset — six KMP-specific rule families, to declare beside the satellites a KMP project runs.</p>
 
 <p class="mod-foot">
   <span class="pill">slot · <code>implementation</code></span>
@@ -89,7 +89,7 @@
 
 <section id="responsibilities">
   <h2>What it is responsible for</h2>
-  <p>Six refusals that shape a Kotlin Multiplatform Mobile project so the multiplatform rules apply where they apply and never leak where they don't. <code>expect</code>/<code>actual</code> stays in <code>commonMain</code> for the contract, in the platform source set for the implementation; source-set layout keeps platform code in its own source set; platform tests and shared dependencies live where they compile for every target; a Cocoapods pod is declared once across the KMP module and the iOS project; the target list is the one in the Gradle DSL, not the one an IDE invents; Gradle wiring goes through the Kotlin Multiplatform plugin's source-set DSL, not raw <code>implementation(...)</code>. Ships a <code>scrumia-kotlin-multiplatform-mobile</code> reference skill and re-exports the six satellites (<code>scrumia-kotlin</code>, <code>scrumia-gradle</code>, <code>scrumia-ktor</code>, <code>scrumia-material3</code>, <code>scrumia-effect</code>, <code>scrumia-functional-programming</code>) by configuration.</p>
+  <p>Six refusals that shape a Kotlin Multiplatform Mobile project so the multiplatform rules apply where they apply and never leak where they don't. <code>expect</code>/<code>actual</code> stays in <code>commonMain</code> for the contract, in the platform source set for the implementation; source-set layout keeps platform code in its own source set; platform tests and shared dependencies live where they compile for every target; a Cocoapods pod is declared once across the KMP module and the iOS project; the target list is the one in the Gradle DSL, not the one an IDE invents; Gradle wiring goes through the Kotlin Multiplatform plugin's source-set DSL, not raw <code>implementation(...)</code>. Ships a <code>scrumia-kotlin-multiplatform-mobile</code> reference skill, and goes with the six satellites the project declares beside it (<code>scrumia-kotlin</code>, <code>scrumia-gradle</code>, <code>scrumia-ktor</code>, <code>scrumia-material3</code>, <code>scrumia-effect</code>, <code>scrumia-functional-programming</code>).</p>
 </section>
 
 <section id="refusals">
@@ -99,7 +99,7 @@
 
 <section id="philosophy">
   <h2>The assumption it makes</h2>
-  <p>Assumes Kotlin Multiplatform Mobile is a distinct surface from a pure-JVM project, and that the rules on what crosses source sets and what doesn't are the rule set a KMP project is owed. The pivot is compose-only: it ships a reference, not a stack-membership; the satellites are dissociable; the pivot is the way to get the seven together rather than the way any one of them depends on another. Costs the friction of a satellite list to update when one is added, pays back in a single key that re-exports the rules a KMP project runs.</p>
+  <p>Assumes Kotlin Multiplatform Mobile is a distinct surface from a pure-JVM project, and that the rules on what crosses source sets and what doesn't are the rule set a KMP project is owed. The pivot is compose-only: it ships a reference, not a stack-membership; the satellites are dissociable; and none of the seven depends on another. Costs seven declarations today, one per module, and pays back in rules kept in one place each.</p>
 </section>
 
 <section id="skills">
