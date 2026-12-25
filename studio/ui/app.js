@@ -11,6 +11,7 @@ const PLACES = [
   ["Decisions", "#/decisions", "What was settled, by whom, and what is open", "scales"],
   ["To do", "#/todo", "What waits for you", "todo"],
   ["Analysis", "#/analysis", "What each feature weighs", "bars"],
+  ["Tickets", "#/tickets", "What is ready, under way and done", "ticket"],
   ["Links", "#/links", "Environments and documentation", "link"],
   ["Preferences", "#/preferences", "The typeface and the theme you read with", "sliders"],
 ];
@@ -39,6 +40,7 @@ const ICON = {
   minus: '<path d="M6 12h12"/>',
   todo: '<path d="M4 12l5 5L20 6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  ticket: '<path d="M4 7h16v3.5a1.5 1.5 0 0 0 0 3V17H4v-3.5a1.5 1.5 0 0 0 0-3zM14 7v2M14 11v2M14 15v2"/>',
   link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
   screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
@@ -431,6 +433,56 @@ function screenOld(id) {
     l.links.length ? h("section", { class: "stack" }, h("h2", {}, "Its index names"), h("div", { class: "rows" }, l.links.map((x) => h("a", { href: link(x) }, titleOf(x))))) : "");
 }
 
+/** The copy that opens in a browser holds no ticket: it would show yesterday's as today's. */
+const hasTickets = () => Boolean(invoke && data.tickets);
+let board = null;
+let boardShown = null;
+async function readTickets(finished) {
+  try { board = { ...(await invoke("tickets", { finished })), at: new Date(), problem: null }; } catch (e) { board = { ...board, problem: String(e) }; }
+}
+function ticketCard(t, where) {
+  const body = [h("h3", {}, t.title), h("small", {}, [t.number ? `#${t.number}` : "Draft", where].filter(Boolean).join(" · ")),
+    t.labels.length ? h("span", { class: "chips" }, t.labels.map((l) => h("span", { class: "chip" }, l))) : null];
+  return t.url ? h("a", { class: "card ticket", ...outside({ address: t.url }) }, body) : h("div", { class: "card ticket" }, body);
+}
+function lanes(groups) {
+  return h("div", { class: "lanes", tabindex: 0, role: "group", "aria-label": "Tickets" }, groups.map(([name, all, where]) => h("section", { class: "stack" }, h("h2", {}, `${name} (${all.length})`),
+    all.length ? all.map((t) => ticketCard(t, where?.(t))) : h("p", { class: "soft" }, "None."))));
+}
+/** The nearest date first; a sprint without a date after them, and tickets without a sprint last. */
+function bySprint() {
+  const all = board.columns.flatMap((c) => c.tickets.map((t) => ({ ...t, status: c.name })));
+  const sprints = all.reduce((m, t) => m.set(t.milestone ?? "", [...(m.get(t.milestone ?? "") ?? []), t]), new Map());
+  const due = (list) => list.find((t) => t.due)?.due ?? "9999";
+  return [...sprints].sort(([a, x], [b, y]) => (!a) - (!b) || due(x).localeCompare(due(y)) || a.localeCompare(b, undefined, { numeric: true })).map(([name, list]) => [name || "No sprint", list, (t) => t.status]);
+}
+async function screenTickets() {
+  const here = location.hash;
+  const read = async (finished) => {
+    say("Reading the tickets…");
+    await readTickets(finished);
+    if (location.hash !== here) return;
+    say("");
+    draw();
+  };
+  const draw = () => {
+    const shown = boardShown ?? data.tickets.shown;
+    const known = board?.at;
+    const button = (label, act, pressed) => h("button", { type: "button", "aria-pressed": pressed, onclick: act }, label);
+    show(h("div", { class: "stack" }, h("h1", {}, "Tickets"),
+      board?.problem && h("div", { class: "decide", role: "alert" }, h("h2", {}, "The tickets could not be read"), h("p", {}, board.problem), known && h("p", { class: "soft" }, "What follows is from the last time.")),
+      known && h("p", { class: "soft" }, `Read at ${board.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. ${board.finished ? "" : "Finished tickets are left out. "}Nothing can be changed from here.`),
+      known && board.read < board.total && h("p", {}, `Only ${board.read} of ${plural(board.total, "ticket")} are shown: the tracker holds more than one reading brings.`),
+      h("div", { class: "switch" }, known && [["board", "By column"], ["sprints", "By sprint"]].map(([v, label]) => button(label, () => { boardShown = v; draw(); }, String(shown === v))),
+        button("Read again", () => read(board?.finished ?? false)), known && button("With finished ones", () => read(!board.finished), String(board.finished)))),
+      known && lanes(shown === "sprints" ? bySprint() : board.columns.map((c) => [c.name, c.tickets, (t) => t.milestone])),
+      known && [["Closed without being finished", board.closed], ["Discussions", board.discussions]].map(([title, all]) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("div", { class: "cards" }, all.map((t) => ticketCard(t, t.status)))) : null));
+  };
+  if (board) return draw();
+  show(h("h1", {}, "Tickets"), h("p", { class: "soft" }, "Reading the tickets…"));
+  await read(false);
+}
+
 const outside = (l) => ({ href: l.address, target: "_blank", rel: "noopener noreferrer" });
 /** A module that is not installed brings no link, and without any link this screen does not exist. */
 function screenLinks() {
@@ -597,9 +649,12 @@ function closest(words, items, max) {
   return items.map((x) => [closeness(words, x.name, x.around), x]).filter(([c]) => c != null).sort(([a], [b]) => a - b).slice(0, max).map(([, x]) => x);
 }
 
+/** A part no module and no project asked for has no place anywhere. */
+const absent = (href) => ({ "#/links": !data.links.length, "#/tickets": !hasTickets() })[href] ?? false;
+
 function named(text) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  const places = PLACES.filter(([, href]) => href !== "#/links" || data.links.length).map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
+  const places = PLACES.filter(([, href]) => !absent(href)).map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
   if (!words.length) return [["Go to", places]];
   const brick = (b) => ({ name: b.title, href: link(b.id), note: b.area ?? KIND[b.kind], sign: b.kind === "feature" && tile(areaOf(b)), around: `${b.id} ${b.area ?? ""}` });
   return [
@@ -689,7 +744,7 @@ function chooseFolder(error) {
   const input = h("input", { id: "folder", required: true, placeholder: "/path/to/project" });
   show(h("form", { class: "stack measure", onsubmit: async (e) => {
     e.preventDefault();
-    try { await invoke("open", { path: input.value }); await reload(); say(""); } catch (x) { say(String(x)); }
+    try { await invoke("open", { path: input.value }); board = null; await reload(); say(""); } catch (x) { say(String(x)); }
   } }, h("h1", {}, "Which project?"), h("p", { class: "soft" }, error), h("label", { for: "folder" }, "Folder that holds specs/bricks"), input, h("div", {}, h("button", { class: "primary" }, "Open"))));
 }
 
@@ -697,8 +752,8 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks }[screen] || screenTree)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", preferences: "#/preferences" }[screen];
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks, tickets: hasTickets() && screenTickets }[screen] || screenTree)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", tickets: "#/tickets", preferences: "#/preferences" }[screen];
   for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 
@@ -710,7 +765,7 @@ async function reload(draw = true) {
 
 function use() {
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
-  document.querySelector('nav [href="#/links"]').hidden = !data.links.length;
+  for (const a of document.querySelectorAll("nav a")) a.hidden = absent(a.getAttribute("href"));
   document.getElementById("todo-count").textContent = Object.values(waiting()).reduce((n, all) => n + all.length, data.findings.length) || "";
 }
 

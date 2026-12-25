@@ -212,6 +212,11 @@ select { max-width: 100%; min-width: 0; font: inherit; color: var(--text); backg
 .pick input[type=radio] { flex: none; width: auto; accent-color: var(--human); }
 
 /* Proposals */
+/* Tickets: the tracker decides how many columns there are, so they scroll in their own frame. */
+.lanes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--space-4); align-items: start; overflow-x: auto; padding-bottom: var(--space-3); }
+.ticket { align-content: start; }
+.ticket .chips { gap: var(--space-1); }
+.ticket .chip { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
 .asked { display: grid; gap: var(--space-2); }
 .asked li { padding-left: var(--space-3); border-left: 2px solid var(--human); }
@@ -237,6 +242,7 @@ pre { margin: 0; padding: var(--space-4); background: var(--surface-sunken); bor
   .map, .page, .drawn { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .map svg { display: none; }
   .board { grid-template-columns: minmax(0, 1fr); }
+  .lanes { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); }
   td.wide, thead th:nth-child(3) { display: none; }
   .parts summary { grid-template-columns: minmax(0, 1fr) auto 50px; }
   .parts summary .name { grid-column: 1 / -1; }

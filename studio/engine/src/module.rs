@@ -2,17 +2,16 @@
 //! never run: `bricks/` holds bricks to include, `studio.json` names the parts of the
 //! studio it wants and gives their settings.
 
+use crate::board::{Tickets, FROM, SHOWN};
 use crate::brick;
 use crate::project::{walk, Files, Project};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Output};
 
 pub const CONFIG: &str = ".scrumia/config.yaml";
-/// One entry per part of the studio a module may configure.
-pub const PARTS: [&str; 1] = ["links"];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Module {
@@ -31,6 +30,7 @@ pub struct Composition {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Parts {
     pub links: Vec<Link>,
+    pub tickets: Option<Tickets>,
     /// What could not be shown, in words for the person at the screen.
     pub problems: Vec<String>,
 }
@@ -140,10 +140,44 @@ pub fn parts(composition: &Composition, project: &Result<Map<String, Value>, Str
             Err(e) => out.problems.push(format!("What `{}` asks of the studio is not valid JSON: {e}", m.name)),
         }
     }
+    out.settle_tickets();
     out
 }
 
 impl Parts {
+    /// The project comes first, so what it chose is kept and a module fills the rest in.
+    fn take_tickets(&mut self, who: &str, module: Option<&str>, asked: &Map<String, Value>) {
+        let mut known = |key: &str, allowed: &[&str]| match asked.get(key) {
+            None | Some(Value::Null) => String::new(),
+            Some(Value::String(v)) if allowed.contains(&v.as_str()) => v.clone(),
+            Some(v) => {
+                self.problems.push(format!("{who} asks for tickets with `{key}` {v}, which this studio does not know: it knows {}.", allowed.join(", ")));
+                String::new()
+            }
+        };
+        let (from, shown) = (known("from", &FROM), known("shown", &SHOWN));
+        match &mut self.tickets {
+            Some(t) if !t.from.is_empty() && !from.is_empty() => self.problems.push(format!("{who} also brings tickets. Only the first are shown.")),
+            Some(t) => {
+                if t.shown.is_empty() {
+                    t.shown = shown;
+                }
+                if !from.is_empty() {
+                    (t.from, t.module) = (from, module.map(Into::into));
+                }
+            }
+            None => self.tickets = Some(Tickets { from, shown, module: module.map(Into::into) }),
+        }
+    }
+
+    fn settle_tickets(&mut self) {
+        // Without a place to read them from, there are none: a choice alone shows nothing.
+        self.tickets = self.tickets.take().filter(|t| !t.from.is_empty());
+        if let Some(t) = self.tickets.as_mut().filter(|t| t.shown.is_empty()) {
+            t.shown = SHOWN[0].into();
+        }
+    }
+
     fn take(&mut self, module: Option<&str>, asked: &Map<String, Value>) {
         let who = module.map_or("This project".to_string(), |m| format!("`{m}`"));
         for (part, settings) in asked {
@@ -160,6 +194,8 @@ impl Parts {
                         }
                     }
                 }
+                ("tickets", Value::Object(asked)) => self.take_tickets(&who, module, asked),
+                ("tickets", _) => self.problems.push(format!("{who} gives `tickets` in another form than `from` and `shown`.")),
                 ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
                 _ => self.problems.push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),
             }
@@ -168,7 +204,7 @@ impl Parts {
 }
 
 /// Only what a browser opens as a page: never a file, a script or another program.
-fn is_web(address: &str) -> bool {
+pub(crate) fn is_web(address: &str) -> bool {
     let rest = address.strip_prefix("https://").or_else(|| address.strip_prefix("http://"));
     rest.is_some_and(|r| !r.is_empty() && !address.chars().any(|c| c.is_whitespace() || c.is_control()))
 }
@@ -207,8 +243,17 @@ pub fn bring(project: &mut Project, composition: &Composition) {
 
 fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, String> {
     const TOOL: &str = "scrumia-extends";
+    let out = run(TOOL, "`scrumia-core`", root, args, env)?;
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
+    }
+    String::from_utf8(out.stdout).map_err(|e| format!("{TOOL}: {e}"))
+}
+
+/// Runs a command a module publishes. `owner` says what is missing when it is not there.
+pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<Output, String> {
     let run = |path: Option<OsString>| {
-        let mut c = Command::new(TOOL);
+        let mut c = Command::new(tool);
         c.current_dir(root).args(args).envs(env.iter().copied());
         if let Some(p) = path {
             c.env("PATH", p);
@@ -220,11 +265,7 @@ fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, Strin
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => run(Some(path_of_plugins(root)?)),
         other => other,
     };
-    let out = out.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { "`scrumia-core` is not installed for this project.".to_string() } else { format!("{TOOL}: {e}") })?;
-    if !out.status.success() {
-        return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
-    }
-    String::from_utf8(out.stdout).map_err(|e| format!("{TOOL}: {e}"))
+    out.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { format!("{owner} is not installed for this project.") } else { format!("{tool}: {e}") })
 }
 
 fn path_of_plugins(root: &Path) -> Result<OsString, String> {

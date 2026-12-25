@@ -38,9 +38,11 @@ settings:
   studio:
     links:
       Staging: https://staging.example.org
+    tickets:
+      shown: sprints
 ```
 
-They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML.
+They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML. The tickets also need `scrumia-github-project`, and `gh` signed in with the right to read projects.
 
 ## Tests
 

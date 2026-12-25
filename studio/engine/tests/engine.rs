@@ -1,3 +1,4 @@
+use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
@@ -726,4 +727,41 @@ fn a_module_not_found_here_is_said_once() {
 fn plugins_are_found_when_a_person_opens_the_window() {
     let list = json!([{"enabled": true, "installPath": "/cache/a", "readFromFolder": "/src/a"}, {"enabled": true, "installPath": "/cache/b"}, {"enabled": false, "installPath": "/cache/c"}]);
     assert_eq!(module::plugin_folders(&list.to_string()).unwrap(), [PathBuf::from("/src/a/bin"), PathBuf::from("/cache/b/bin")]);
+}
+
+fn asks(t: &Tree, project: serde_json::Value, modules: &[(&str, serde_json::Value)]) -> Parts {
+    for (name, asked) in modules {
+        t.write(&format!("{name}/studio.json"), &asked.to_string());
+    }
+    let c = Composition { modules: modules.iter().map(|(n, _)| module(t, n)).collect(), problems: vec![] };
+    module::parts(&c, &Ok(project.as_object().unwrap().clone()))
+}
+
+#[test]
+fn a_module_brings_tickets_and_the_project_chooses_how_they_show() {
+    let t = Tree::new(&[]);
+    let hub = ("hub", json!({"tickets": {"from": "github", "shown": "board"}}));
+    let shown = |p: &Parts| p.tickets.clone().map(|t| (t.from, t.shown, t.module));
+    let brought = |how: &str| Some(("github".to_string(), how.to_string(), Some("hub".to_string())));
+    assert_eq!(shown(&asks(&t, json!({}), &[hub.clone()])), brought("board"));
+    assert_eq!(shown(&asks(&t, json!({"tickets": {"shown": "sprints"}}), &[hub.clone()])), brought("sprints"));
+    // A choice without a tracker shows nothing: no module, no view.
+    assert_eq!(shown(&asks(&t, json!({"tickets": {"shown": "sprints"}}), &[])), None);
+    let odd = asks(&t, json!({}), &[("odd", json!({"tickets": {"from": "pigeons"}}))]);
+    assert!(odd.tickets.is_none() && odd.problems.len() == 1 && odd.problems[0].contains("pigeons"), "{odd:?}");
+    let two = asks(&t, json!({}), &[hub, ("other", json!({"tickets": {"from": "github"}}))]);
+    assert!(two.problems.len() == 1 && two.problems[0].contains("`other` also brings tickets"), "{:?}", two.problems);
+}
+
+#[test]
+fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
+    let ticket = |n: u64, url: &str| json!({"number": n, "title": "T", "labels": [], "url": url});
+    let answer = json!({"ok": true, "count": 3, "total_matching": 9, "order": ["Backlog", "Doing", "Done"], "columns": [{"status": "New one", "items": [ticket(1, "javascript:alert(1)")]}, {"status": "doing", "items": [ticket(2, "https://example.org/2")]}], "closed_without_pr": [ticket(3, "https://example.org/3")], "discussions": []});
+    let b = board::parse(&answer.to_string(), false).unwrap();
+    assert_eq!(b.columns.iter().map(|c| (c.name.as_str(), c.tickets.len())).collect::<Vec<_>>(), [("Backlog", 0), ("Doing", 1), ("New one", 1)]);
+    // Finished tickets not asked for are not shown as an empty column.
+    assert_eq!(board::parse(&answer.to_string(), true).unwrap().columns[2].name, "Done");
+    assert_eq!((b.read, b.total), (3, 9));
+    assert!(b.holds("https://example.org/2") && b.holds("https://example.org/3") && !b.holds("javascript:alert(1)"));
+    assert_eq!(board::parse(r#"{"ok":false,"error":"gh is not signed in"}"#, false).unwrap_err(), "gh is not signed in");
 }

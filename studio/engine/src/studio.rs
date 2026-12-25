@@ -2,6 +2,7 @@
 //! exactly the same thing.
 
 use crate::area::Area;
+use crate::board::Tickets;
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
@@ -27,6 +28,8 @@ pub struct Studio<'a> {
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
     pub links: &'a [Link],
+    /// Where tickets are read from. They are never in here: reading them reaches the network.
+    pub tickets: Option<&'a Tickets>,
 }
 
 #[derive(Serialize)]
@@ -81,6 +84,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),
         links: &parts.links,
+        tickets: parts.tickets.as_ref(),
         bricks: p
             .bricks
             .values()

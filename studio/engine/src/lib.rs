@@ -1,6 +1,7 @@
 //! Specs written as small bricks that include each other by name.
 
 pub mod area;
+pub mod board;
 pub mod brick;
 pub mod check;
 pub mod cross;

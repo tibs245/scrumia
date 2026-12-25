@@ -2,6 +2,7 @@
 
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
+use scrumia_spec::board::{self, Board};
 use scrumia_spec::{decision, news, preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -19,6 +20,9 @@ struct Root(Mutex<Option<PathBuf>>);
 struct Asked(Mutex<Option<(Stamp, Answer)>>);
 type Stamp = Vec<(PathBuf, Option<SystemTime>)>;
 type Answer = (Composition, Result<serde_json::Map<String, serde_json::Value>, String>);
+
+/// The tickets on screen, so that their addresses can be opened and no other.
+struct Seen(Mutex<Option<Board>>);
 
 impl Asked {
     fn get(&self, root: &Path) -> Result<Answer, String> {
@@ -70,11 +74,26 @@ fn find(root: State<Root>, asked: State<Asked>, query: String) -> Result<Vec<sea
     Ok(search::find(&project, &query, 12))
 }
 
-/// Opens a link in the person's own browser, where their sessions are. Only a link the
-/// project or its modules name: the page cannot have any other address opened.
+/// Reaches the network, so it answers only when a tracker is installed and the person asks.
 #[tauri::command(async)]
-fn browse(root: State<Root>, asked: State<Asked>, address: String) -> Result<(), String> {
-    if !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
+fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: bool) -> Result<serde_json::Value, String> {
+    let root = root.get()?;
+    if asked.parts(&root)?.tickets.is_none() {
+        return Err("No module of this project brings tickets.".into());
+    }
+    let board = board::read(&root, finished)?;
+    let answer = serde_json::to_value(&board).map_err(|e| e.to_string())?;
+    *seen.0.lock().map_err(|e| e.to_string())? = Some(board);
+    Ok(answer)
+}
+
+/// Opens a link in the person's own browser, where their sessions are. Only a link the
+/// project or its modules name, or a ticket on screen: the page cannot have any other
+/// address opened.
+#[tauri::command(async)]
+fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
+    let ticket = seen.0.lock().map_err(|e| e.to_string())?.as_ref().is_some_and(|b| b.holds(&address));
+    if !ticket && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
         return Err("This address is not one of the project's links.".into());
     }
     let (program, before): (&str, &[&str]) = if cfg!(target_os = "windows") {
@@ -134,7 +153,8 @@ fn main() {
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
         .manage(Asked(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![studio, find, browse, open, decide, approve, preferences, prefer, settle, changes])
+        .manage(Seen(Mutex::new(None)))
+        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, open, decide, approve, preferences, prefer, settle, changes])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

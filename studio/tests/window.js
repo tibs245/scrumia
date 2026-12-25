@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const [binary, shots] = process.argv.slice(2);
-const PORT = 4460;
+const PORT = Number(process.env.STUDIO_TEST_PORT ?? 4460);
 
 const project = fs.mkdtempSync(path.join(os.tmpdir(), "studio-"));
 fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { recursive: true });
@@ -20,14 +20,22 @@ fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n
 execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
 // A module and links of its own, found by the real tool, and a browser that only writes down what it is given.
 const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, at)), { recursive: true }); fs.writeFileSync(path.join(project, at), text, { mode }); };
-put(".scrumia/config.yaml", 'modules:\n  "acme/market:net": {}\n  "acme/market:gone": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
+put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
 put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n");
 put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
 put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "hologram": {} }');
 put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n- `ten`: Ten seconds at most.\n");
 put("specs/bricks/feature/window-test.md", "# Included by the window test\n\n- area: Specs and studio\n- uses: net:constraint/limit\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
-const PATH = [path.join(project, "bin"), path.join(__dirname, "../../plugins/scrumia-core/bin"), process.env.PATH].join(path.delimiter);
+// The real reader of the board, on a GitHub that is only a file.
+const plugins = path.join(__dirname, "../../plugins");
+fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, "modules/scrumia-github-project"));
+const card = (number, title, status, more) => ({ content: { number, type: "Issue", url: `https://github.com/acme/shop/issues/${number}` }, title, status, labels: [], ...more });
+const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items.length, items }));
+cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
+put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN" }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
+put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
+const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
 const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings } });
@@ -81,6 +89,26 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await js("location.reload()");
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
+
+  assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
+  await go("#/tickets");
+  await shows("Pay in two clicks");
+  const lanes = () => js("return [...document.querySelectorAll('.lanes > section')].map((s) => s.querySelector('h2').textContent + ' ' + [...s.querySelectorAll('.ticket small')].map((t) => t.textContent).join(', '))");
+  assert.deepEqual(await lanes(), ["Backlog (2) #8 · Sprint 1, #10", "In progress (1) #7 · Sprint 2"]);
+  await shows("Closed without being finished (1)");
+  await shows("Read at");
+  await shot("tickets");
+  await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'By sprint').click()");
+  assert.deepEqual(await lanes(), ["Sprint 1 (1) #8 · Backlog", "Sprint 2 (1) #7 · In progress", "No sprint (1) #10 · Backlog"]);
+  await shot("sprints");
+  await click('main a[href="https://github.com/acme/shop/issues/8"]');
+  await until("the ticket opens in the person's browser", async () => fs.readFileSync(path.join(project, "opened"), "utf8").endsWith("/issues/8"));
+  fs.renameSync(path.join(project, "items.json"), path.join(project, "gone.json"));
+  await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'Read again').click()");
+  await shows("The tickets could not be read");
+  await shows("gh is not signed in");
+  await shows("Send the receipt");
+  await shot("tickets-unread");
 
   await go("#/links");
   await shows("Net guide");
