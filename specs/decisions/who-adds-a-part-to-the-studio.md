@@ -1,0 +1,28 @@
+# Who adds a part the studio does not have?
+
+- situation: A module for another ticket tool wants to show its board, and the studio only knows GitHub's. Does the module bring its own code, or is the part added to the studio?
+- state: settled-by-agent
+- answer: the-studio-adds-it
+- impact: medium
+- domain: technical
+- moment: design
+- about: mechanism/module-contribution.parts-ship-with-the-studio
+- settled: 2026-12-25
+
+## Why
+
+- Installing a module then never runs unknown code in the window, and a person who is not technical compiles nothing.
+
+## Context
+
+- The owner asked that extensions be settings of parts already there, and that the whole stay simple.
+- The studio names a part it lacks and shows the rest, so a module may ask early.
+
+## Options
+
+- `the-studio-adds-it`: It is added to the studio, for every module.
+  - for: Nothing unknown runs, and one part serves several modules.
+  - against: A module's author has to propose it here and wait.
+- `the-module-brings-it`: The module ships its own code.
+  - for: Nobody waits for anybody.
+  - against: Code from anyone runs beside the specs, and every version of the studio has to keep running it.

@@ -5,6 +5,7 @@
 - uses: constraint/one-place-per-rule
 - uses: constraint/computed-never-stored
 - uses: mechanism/cross-two-branches
+- uses: mechanism/module-contribution
 
 ## Why
 
