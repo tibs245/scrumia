@@ -13,10 +13,13 @@ A role review produces one of three states, of which one is a failure:
   transport that reached the role is not a state in itself: a `claude -p --agent`
   subprocess is `run` when it ran as the role, and `not_run` when it did not —
   what matters is who answered, not how the answer was reached.
-- **`not_required`** — the ticket's scope prescribes no review (`scope/S`). This
-  is a label-derived state: the executor does not declare it. An executor that
-  asserts `not_required` on a `scope/M` or `scope/L` is asserting a substitution
-  the gate refuses, and the record is read as non-compliant.
+- **`not_required`** — the change is small and obvious: `scope/S`, `risk/low` or
+  `risk/medium`, its answer already given by a rule or common practice, and no
+  business impact ([the test](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)).
+  It is derived from the labels and the diff, with what makes it obvious: the
+  executor does not declare it. An executor that asserts `not_required` where a
+  review is called for is asserting a substitution the gate refuses, and the record
+  is read as non-compliant.
 - **`not_run`** — a required review did not run as its role. **Cause is
   mandatory** in the carrier: the same record that names the state names the
   reason — the role's agent type did not resolve, the role disclaimed, the

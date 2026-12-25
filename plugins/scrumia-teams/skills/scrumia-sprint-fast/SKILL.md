@@ -114,8 +114,9 @@ branch itself. The review runs once on the aggregate.
 **The reviewers are the union of gate 2's answers over each ticket's own file
 set.** Each ticket's file set is still knowable because its PR is merged, not
 lost — the routing table in `scrumia-review` applies per ticket and the
-reviewers are the union. A single ticket touching a business feature draws the
-business role for the whole review; a `scope/S` ticket draws no one.
+reviewers are the union. A single ticket with a business impact draws the
+business role for the whole review; a small and obvious one
+draws no one.
 
 **The review reads the aggregate against the sprint design first** — the draft
 sprint PR's body and the design commit's spec edits: is the aggregate what the

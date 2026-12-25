@@ -198,9 +198,12 @@ named by `specs/bricks/feature/dev-flow.md`:
    report is not. The verdict is one of three states:
    - `run` — the role review ran as the role, with a verdict attached (`Approved`,
      `Reservations`, `Blocked`).
-   - `not_required` — the ticket's scope is `scope/S`. This is derived from the
-     scope label, not asserted by the executor — an executor that declares
-     `not_required` on a `scope/M` or `scope/L` produces a non-compliant record.
+   - `not_required` — the change is small and obvious: `scope/S`, `risk/low` or
+     `risk/medium`, its answer already given by a rule or common practice, and no
+     business impact ([the test](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)).
+     Derive it yourself from the labels and the diff, and say what makes it obvious;
+     in doubt, the review is required. An executor that declares it where a review is
+     called for produces a non-compliant record.
    - `not_run` — a required review did not run as its role. **Cause is mandatory**:
      `skipped`, `unreachable`, `agent type did not resolve`, `self-applied`,
      whatever the case is. A `not_run` without a cause is non-compliant.

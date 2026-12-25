@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
+  by a rule or common practice, no business impact) draws no role review, even when it edits a
+  spec; a business impact always draws one, and so does a doubt.
 
 ## [0.6.1] - 2026-09-14
 ### Changed

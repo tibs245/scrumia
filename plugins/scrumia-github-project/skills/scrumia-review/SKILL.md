@@ -40,7 +40,7 @@ ticket and the reviewers are the union:
    gh pr list --state merged --base sprint/<slug> --json number,title,files
    ```
 2. For each ticket PR, apply the Step 2 routing table to its file set and
-   record the answer. A `scope/S` ticket draws no one; a ticket touching
+   record the answer. A small and obvious ticket, by Step 2's test, draws no one; any other touching
    `features/business/**`, or a brick under `specs/bricks/` in a project with
    composed specs, draws the business role; a ticket touching an
    interface-contract file draws business when business is at stake.
@@ -79,10 +79,13 @@ Never trust a commit SHA a review brief or ticket names as the tip: run `git log
 
 | What the PR touches | Reviewers |
 |---|---|
+| A small and obvious change, by the test below | self-review only, already done at execution |
 | 1 app, no spec | self-review only, already done at execution |
 | Code, an App spec | `scrumia-tech` |
 | A business feature under `specs_root`, or a `catalog` legal/compliance file | `scrumia-tech` + `scrumia-business` |
 | ≥2 apps, or an interface-contract file from `catalog` | `scrumia-tech` + `scrumia-business` if business is at stake |
+
+**A small and obvious change draws no role, even when it edits a spec.** All three must hold: the ticket is `scope/S` with `risk/low` or `risk/medium`; a rule, a spec or common practice already gives the right answer, so nobody would reasonably have done otherwise (a basic UX, security or technical fix); it changes nothing for the business. A business rule, its vocabulary, an amount or a legal commitment always draws `scrumia-business`, however small. In doubt on any of the three, the table applies. The rule is [`specs/bricks/mechanism/role-review.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)'s.
 
 Run the reviewers in parallel when there are two: they don't depend on each other, and their angles are deliberately different.
 

@@ -1,16 +1,18 @@
 # Is a small ticket reviewed when it touches what the product does?
 
-- state: open
-- answer: the-diff-decides
+- state: settled-by-person
+- answer: own-answer
 - impact: high
 - domain: process
 - moment: review
 - about: mechanism/role-review.small-label-business-diff
 - about: mechanism/role-review.state-not-required
+- settled: 2026-12-25
+- said: Cela dépends de l'impact et du niveau d'évidence je pense. Si c'est de l'UX basique, de la sécurité ou du tech c'est facilement déductible sans trop d'impact. Si cela impact le métier cela nécessite une relecture
 
 ## Why
 
-- The label is a guess made before the work; the diff is what was really done.
+- A person chose it: Cela dépends de l'impact et du niveau d'évidence je pense. Si c'est de l'UX basique, de la sécurité ou du tech c'est facilement déductible sans trop d'impact. Si cela impact le métier cela nécessite une relecture
 
 ## Context
 
@@ -25,3 +27,4 @@
 - `the-label-decides`: No: the small label is enough to skip the review.
   - for: Known before starting, and cheaper.
   - against: A mislabelled ticket changes the product and nobody reads it.
+- `own-answer`: It depends on the impact and on how obvious the change is: basic UX, security or technical work with little impact is not reviewed; anything that touches the business is.

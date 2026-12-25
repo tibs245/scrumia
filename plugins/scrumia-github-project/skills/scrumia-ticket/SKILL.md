@@ -246,14 +246,17 @@ If a team module is plugged in, route the review by what your diff actually touc
 
 | What the diff touches | Required review |
 |---|---|
+| A small and obvious change, by the test below | your Step 5 self-review, already done |
 | 1 app, no spec | your Step 5 self-review, already done |
 | Code, an App spec | the tech role |
 | A business feature under `specs_root` (any brick, in composed specs), or a `catalog` legal/compliance file | the tech role + the business role |
 | ≥2 apps, or an interface-contract file from `catalog` | the tech role, + the business role if business is at stake |
 
+**A small and obvious change draws no role, even when it edits a spec.** All three must hold: the ticket is `scope/S` with `risk/low` or `risk/medium`; a rule, a spec or common practice already gives the right answer, so nobody would reasonably have done otherwise (a basic UX, security or technical fix); it changes nothing for the business. A business rule, its vocabulary, an amount or a legal commitment always draws `scrumia-business`, however small. You may ask for a review nobody requires, never decide alone to go without: in doubt on any of the three, the table applies. The rule is [`specs/bricks/mechanism/role-review.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)'s.
+
 This is the same table `scrumia-review` applies at gate 2, deliberately: the two must never disagree about who owed this PR a review.
 
-**Do not gate this on the `scope/*` label.** The label says which review to *expect*, and comparing the two is worth a line in the PR — but a wrong label is precisely the failure a review exists to catch, so it cannot be what decides whether the review runs. Where the diff's row asks for more than the label implied, and **only when the axis's own questions would have answered higher**, report that gap as a scoping signal — the questions and the reach-not-medium reading are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md). The label reads a rule's reach; the exit grid reads the diff's paths. They disagree routinely and correctly — a specs-only diff whose rule nothing beyond its feature consumes is a correct `scope/M` that still draws a business reviewer — and calling that a mislabel fires on a whole class of correctly-labelled ticket.
+**Do not gate this on the `scope/*` label alone.** The label says which review to *expect*, and comparing the two is worth a line in the PR — but a wrong label is precisely the failure a review exists to catch, so it cannot by itself decide that no review runs. Where the diff's row asks for more than the label implied, and **only when the axis's own questions would have answered higher**, report that gap as a scoping signal — the questions and the reach-not-medium reading are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md). The label reads a rule's reach; the exit grid reads the diff's paths. They disagree routinely and correctly — a specs-only diff whose rule nothing beyond its feature consumes is a correct `scope/M` that still draws a business reviewer — and calling that a mislabel fires on a whole class of correctly-labelled ticket.
 
 **Where the signal is owed, comment it on the issue now, addressed to the manager** — the role that set the label and routes on it. Name the label the ticket carries, what the diff's row asked for, and which of the axis's questions would have answered higher:
 
@@ -265,7 +268,7 @@ Now, not at PR time, and on the issue rather than in the PR body: the retrospect
 
 **Apply the same role-consultation rule as refinement.** The condition is in [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md). If the refinement recorded an answer on the ticket that still conditions the change, the execution references it rather than re-asking (AC-19). If the ticket's blocker is a question the execution meets first, the execution consults and records on the ticket — same condition, same reporting.
 
-The table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`specs/bricks/feature/execution-policy.md`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
+Apart from that small and obvious change, the table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`specs/bricks/feature/execution-policy.md`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
 
 Spawn the role by its agent type — `scrumia-teams:scrumia-tech`, `scrumia-teams:scrumia-business`. If the type does not resolve, the module that ships it was installed or updated without a restart since; say so rather than reviewing anyway, and fall back to a subprocess, prompt on stdin:
 
