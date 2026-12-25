@@ -4,6 +4,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Changed
+- `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means
+  nothing merges; `all` and `docs-only` are refused and the merge stays with the human.
+- `scrumia-status` — moves to `done` the card of a ticket whose pull request is merged.
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.
