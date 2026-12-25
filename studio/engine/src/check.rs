@@ -32,10 +32,13 @@ pub fn all(project: &Project) -> Vec<Finding> {
 pub fn bricks(project: &Project) -> Vec<Finding> {
     let mut out = vec![];
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
-    for b in project.bricks.values() {
+    for b in project.bricks.values().filter(|b| project.is_reached(&b.id)) {
         for u in &b.uses {
             let Some(target) = project.bricks.get(&u.id) else {
-                out.push(error(&b.id, format!("{} uses {}, which does not exist", b.id, u.id)));
+                out.push(error(&b.id, match crate::module::split(&u.id) {
+                    Some((m, own)) => format!("{} uses {own} from the module {m}, which does not ship it or is not installed here", b.id),
+                    None => format!("{} uses {}, which does not exist", b.id, u.id),
+                }));
                 continue;
             };
             for p in target.params.iter().filter(|p| !u.args.contains_key(*p)) {

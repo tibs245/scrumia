@@ -29,6 +29,19 @@ cargo run --manifest-path studio/Cargo.toml -p scrumia-studio
 
 It opens the project it is started in, or the folder given as its argument.
 
+## What modules add
+
+An installed module may bring bricks and configure a part of the studio, as data: `bricks/` and `studio.json` at its root ([how](../plugins/scrumia-core/skills/scrumia-extend/SKILL.md)). The project asks for the same parts under `settings.studio` in `.scrumia/config.yaml`:
+
+```yaml
+settings:
+  studio:
+    links:
+      Staging: https://staging.example.org
+```
+
+They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML.
+
 ## Tests
 
 ```bash

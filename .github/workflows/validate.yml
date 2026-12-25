@@ -87,7 +87,7 @@ jobs:
           "$RUNNER_TEMP/node_modules/.bin/playwright" install --with-deps chromium
       - name: Open every screen of the exported page
         run: |
-          studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
+          PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
           NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
       - name: Drive the real window
         run: |

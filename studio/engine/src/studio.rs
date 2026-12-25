@@ -6,6 +6,7 @@ use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::legacy::Legacy;
+use crate::module::{Link, Parts};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
 use crate::sketch::{self, Sketch};
@@ -25,12 +26,15 @@ pub struct Studio<'a> {
     pub decisions: Vec<DecisionView<'a>>,
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
+    pub links: &'a [Link],
 }
 
 #[derive(Serialize)]
 pub struct BrickView<'a> {
     pub id: &'a str,
     pub kind: &'a str,
+    /// The module that ships it; none for the project's own.
+    pub module: Option<&'a str>,
     pub title: &'a str,
     pub area: Option<&'a str>,
     pub params: &'a [String],
@@ -67,20 +71,24 @@ pub struct ProposalView<'a> {
     pub tickets: Vec<Ticket>,
 }
 
-pub fn view(p: &Project) -> Studio<'_> {
+pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
+    let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
         kinds: KINDS,
         views: VIEWS,
         middle: weight::middle(p),
         areas: &p.areas,
         legacy: &p.legacy,
-        findings: check::all(p),
+        findings: check::all(p).into_iter().chain(asked).collect(),
+        links: &parts.links,
         bricks: p
             .bricks
             .values()
+            .filter(|b| p.is_reached(&b.id))
             .map(|b| BrickView {
                 id: &b.id,
                 kind: b.kind(),
+                module: b.module(),
                 title: &b.title,
                 area: b.area.as_deref(),
                 params: &b.params,

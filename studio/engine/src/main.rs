@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, news, proposal, search, studio, weight, Project};
+use scrumia_spec::{check, cross, decision, module, news, proposal, search, studio, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -108,7 +108,11 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         Some(r) => r.into(),
         None => find_root(&here).ok_or("no specs/bricks here or above")?,
     };
-    let project = Project::open(&root)?;
+    // What a reader may choose from: these also name the bricks nobody includes yet.
+    let project = match command {
+        "find" | "list" | "show" => Project::open_with(&root, &module::compose(&root))?,
+        _ => Project::open(&root)?,
+    };
     match command {
         "find" => {
             let hits = search::find(&project, &a.words[1..].join(" "), 8);
@@ -247,7 +251,10 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         "cross" => return crossed(&root, a),
         "export" => {
             let file = a.word(1, "a file")?;
-            proposal::write(Path::new(file), &studio::page(Some(&studio::view(&project)))?)?;
+            let composition = module::compose(&root);
+            let parts = module::parts(&composition, &module::project_settings(&root, false));
+            let project = Project::open_with(&root, &composition)?;
+            proposal::write(Path::new(file), &studio::page(Some(&studio::view(&project, &parts)))?)?;
             say!("{file}");
         }
         other => return Err(format!("unknown command `{other}`\n\n{HELP}")),

@@ -18,9 +18,19 @@ const file = (p) => path.join(project, "specs", p);
 // Its own proposal: a real one is approved some day, and leaves.
 fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n\n- state: next\n- reason: Something to approve.\n\n## Changes\n\n- add `feature/questions-inbox.added-by-the-test` in Rules: The test wrote this.\n- remove `mechanism/ticket-detection.limit-colours`\n- add `feature/questions-inbox.done-by-the-test` in Criteria (nominal): Given this test, when it approves, then this line is written.\n");
 execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
+// A module and links of its own, found by the real tool, and a browser that only writes down what it is given.
+const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, at)), { recursive: true }); fs.writeFileSync(path.join(project, at), text, { mode }); };
+put(".scrumia/config.yaml", 'modules:\n  "acme/market:net": {}\n  "acme/market:gone": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
+put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n");
+put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
+put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "hologram": {} }');
+put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n- `ten`: Ten seconds at most.\n");
+put("specs/bricks/feature/window-test.md", "# Included by the window test\n\n- area: Specs and studio\n- uses: net:constraint/limit\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
+put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
+const PATH = [path.join(project, "bin"), path.join(__dirname, "../../plugins/scrumia-core/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
-const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, XDG_CONFIG_HOME: settings } });
+const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings } });
 let session;
 
 async function call(method, route, body) {
@@ -72,6 +82,25 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
 
+  await go("#/links");
+  await shows("Net guide");
+  await shows("Local copy");
+  await shot("links");
+  await click('main a[href="https://example.org/guide"]');
+  await until("the person's browser gets the address", async () => fs.readFileSync(path.join(project, "opened"), "utf8") === "https://example.org/guide");
+  await js("window.refused = null; window.__TAURI__.core.invoke('browse', { address: 'https://elsewhere.example.org/' }).catch((e) => { window.refused = String(e); })");
+  await until("another address is refused", () => js("return window.refused?.includes('not one of the project')"));
+  await go("#/todo");
+  await shows("asks for hologram, a part this studio does not have");
+  await shows("gone is not installed on this machine");
+  await go("#/brick/net:constraint/limit");
+  await shows("Comes with the module net");
+  // A page that leaves the machine carries the project's links, never the machine's own.
+  const exported = path.join(project, "studio.html");
+  execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["export", exported, "--root", project], { env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules") } });
+  const page = fs.readFileSync(exported, "utf8");
+  assert.ok(page.includes("https://example.org/guide") && page.includes('"name":"Production"') && !page.includes("localhost:3000"));
+
   await go("#/decision/how-agents-learn-what-changed");
   await shows("An agent chose, nobody has confirmed");
   // Tauri tightens the page's policy: a drawing and a bar must keep their styles all the same.
@@ -91,7 +120,8 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await go("#/map");
   await shows("What the specs are made of");
   const bricks = fs.readdirSync(file("bricks"), { recursive: true }).filter((f) => f.endsWith(".md")).length;
-  assert.equal(await js("return document.querySelectorAll('.node').length"), bricks);
+  // Its own, and the one its module brings.
+  assert.equal(await js("return document.querySelectorAll('.node').length"), bricks + 1);
   await shot("map");
 
   await go("#/find/two%20processes%20write%20at%20once");

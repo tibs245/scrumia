@@ -28,7 +28,7 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
             news.decisions.push((id.clone(), format!("{} -> withdrawn", d.title)));
         }
     }
-    let ids: BTreeSet<&String> = before.bricks.keys().chain(now.bricks.keys()).filter(|b| mine(b)).collect();
+    let ids: BTreeSet<&String> = before.bricks.keys().chain(now.bricks.keys()).filter(|b| mine(b) && crate::module::split(b).is_none()).collect();
     for id in ids {
         let facts = |p: &Project| -> BTreeMap<String, String> {
             p.bricks.get(id).iter().flat_map(|b| b.facts.iter().map(|f| (f.name.clone(), format!("{}{:?}{}", f.view, f.case, f.text)))).collect()

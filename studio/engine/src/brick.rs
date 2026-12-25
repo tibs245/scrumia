@@ -39,7 +39,11 @@ pub struct Brick {
 
 impl Brick {
     pub fn kind(&self) -> &str {
-        self.id.split('/').next().unwrap_or("")
+        self.id.split('/').next().map_or("", |k| k.rsplit(':').next().unwrap_or(k))
+    }
+    /// The module that ships it; none for the project's own.
+    pub fn module(&self) -> Option<&str> {
+        crate::module::split(&self.id).map(|(m, _)| m)
     }
     pub fn fact(&self, name: &str) -> Option<&Fact> {
         self.facts.iter().find(|f| f.name == name)

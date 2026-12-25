@@ -1,0 +1,243 @@
+//! What the modules a project runs add to its specs and to the studio. A module is read,
+//! never run: `bricks/` holds bricks to include, `studio.json` names the parts of the
+//! studio it wants and gives their settings.
+
+use crate::brick;
+use crate::project::{walk, Files, Project};
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use std::ffi::OsString;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+pub const CONFIG: &str = ".scrumia/config.yaml";
+/// One entry per part of the studio a module may configure.
+pub const PARTS: [&str; 1] = ["links"];
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Module {
+    pub name: String,
+    pub root: PathBuf,
+}
+
+/// The modules found on this machine, and what kept others from being found.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Composition {
+    pub modules: Vec<Module>,
+    pub problems: Vec<String>,
+}
+
+/// What the modules and the project ask of the studio.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Parts {
+    pub links: Vec<Link>,
+    /// What could not be shown, in words for the person at the screen.
+    pub problems: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Link {
+    pub name: String,
+    pub address: String,
+    /// The module that brings it; none when the project names it itself.
+    pub module: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct Row {
+    module: String,
+    state: String,
+    roots: Vec<Place>,
+}
+#[derive(Deserialize)]
+struct Place {
+    root: PathBuf,
+}
+
+/// `<module>:<kind>/<name>` names a brick a module ships.
+pub fn split(id: &str) -> Option<(&str, &str)> {
+    id.split_once(':')
+}
+
+/// Asks `scrumia-extends`, so the studio and the agents never disagree on what is installed.
+pub fn compose(root: &Path) -> Composition {
+    if !root.join(CONFIG).is_file() {
+        return Composition::default();
+    }
+    match ask(root, &["--modules", "--json"], &[]) {
+        Ok(answer) => read_rows(&answer),
+        Err(e) => Composition { modules: vec![], problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")] },
+    }
+}
+
+pub fn read_rows(answer: &str) -> Composition {
+    let mut out = Composition::default();
+    let rows: Vec<Row> = match serde_json::from_str(answer) {
+        Ok(rows) => rows,
+        Err(e) => {
+            out.problems.push(format!("The list of modules could not be read: {e}"));
+            return out;
+        }
+    };
+    for row in rows {
+        let problem = match (row.state.as_str(), row.roots.first()) {
+            ("resolved" | "shadow", Some(at)) => {
+                let found = Module { name: row.module, root: at.root.clone() };
+                // One module declared by two apps is one module.
+                if !out.modules.contains(&found) {
+                    out.modules.push(found);
+                }
+                continue;
+            }
+            ("conflict", _) => format!("`{}` is installed in two versions and neither is chosen: what it adds does not show.", row.module),
+            _ => format!("`{}` is not installed on this machine: what it adds does not show.", row.module),
+        };
+        if !out.problems.contains(&problem) {
+            out.problems.push(problem);
+        }
+    }
+    out
+}
+
+/// What the project itself asks of the studio, under `settings.studio`. A page meant to
+/// leave this machine asks without `with_local`: an address written in the machine's own
+/// file must not travel.
+pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Value>, String> {
+    if !root.join(CONFIG).is_file() {
+        return Ok(Map::new());
+    }
+    let without: &[(&str, &str)] = if with_local { &[] } else { &[("SCRUMIA_CONFIG_LOCAL", "/dev/null")] };
+    let answer = ask(root, &["--settings"], without)?;
+    let all: Value = serde_json::from_str(&answer).map_err(|e| format!("The settings of this project could not be read: {e}"))?;
+    match all.get("studio") {
+        None | Some(Value::Null) => Ok(Map::new()),
+        Some(Value::Object(asked)) => Ok(asked.clone()),
+        Some(_) => Err(format!("`settings.studio` in {CONFIG} is not a list of parts.")),
+    }
+}
+
+/// Everything asked of the studio, the project's own first.
+pub fn parts(composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
+    let mut out = Parts { problems: composition.problems.clone(), ..Parts::default() };
+    match project {
+        Ok(asked) => out.take(None, asked),
+        // The tool that lists the modules reads the settings too: its failure is said once.
+        Err(e) if out.problems.iter().any(|p| p.contains(e.as_str())) => {}
+        Err(e) => out.problems.push(e.clone()),
+    }
+    for m in &composition.modules {
+        let path = m.root.join("studio.json");
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(e) => {
+                out.problems.push(format!("`{}`: {}: {e}", m.name, path.display()));
+                continue;
+            }
+        };
+        match serde_json::from_str::<Map<String, Value>>(&text) {
+            Ok(asked) => out.take(Some(&m.name), &asked),
+            Err(e) => out.problems.push(format!("What `{}` asks of the studio is not valid JSON: {e}", m.name)),
+        }
+    }
+    out
+}
+
+impl Parts {
+    fn take(&mut self, module: Option<&str>, asked: &Map<String, Value>) {
+        let who = module.map_or("This project".to_string(), |m| format!("`{m}`"));
+        for (part, settings) in asked {
+            match (part.as_str(), settings) {
+                ("links", Value::Object(all)) => {
+                    for (name, address) in all {
+                        match address {
+                            // How a machine takes away a link the project names.
+                            Value::Null => {}
+                            Value::String(a) if is_web(a) && !name.trim().is_empty() => {
+                                self.links.push(Link { name: name.trim().into(), address: a.clone(), module: module.map(Into::into) });
+                            }
+                            _ => self.problems.push(format!("{who} names a link `{name}` whose address does not start with http:// or https://.")),
+                        }
+                    }
+                }
+                ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
+                _ => self.problems.push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),
+            }
+        }
+    }
+}
+
+/// Only what a browser opens as a page: never a file, a script or another program.
+fn is_web(address: &str) -> bool {
+    let rest = address.strip_prefix("https://").or_else(|| address.strip_prefix("http://"));
+    rest.is_some_and(|r| !r.is_empty() && !address.chars().any(|c| c.is_whitespace() || c.is_control()))
+}
+
+/// Adds the bricks of each module, under its name. Always the installed version: nothing
+/// is copied into the project.
+pub fn bring(project: &mut Project, composition: &Composition) {
+    let mut wrong = vec![];
+    for m in &composition.modules {
+        let mut files = Files::new();
+        if let Err(e) = walk(&m.root, &m.root.join("bricks"), &mut files) {
+            project.unreadable.push((m.name.clone(), e));
+            continue;
+        }
+        for (path, text) in &files {
+            let Some(own) = path.strip_prefix("bricks/").and_then(|r| r.strip_suffix(".md")).filter(|i| brick::is_id(i) && !i.starts_with("feature/")) else {
+                wrong.push((m.name.clone(), format!("{path}: a module ships bricks/<constraint|data|mechanism>/<name>.md")));
+                continue;
+            };
+            let id = format!("{}:{own}", m.name);
+            let (mut b, problems) = brick::parse(&id, text);
+            for u in b.uses.iter_mut().filter(|u| split(&u.id).is_none()) {
+                u.id = format!("{}:{}", m.name, u.id);
+            }
+            wrong.extend(problems.into_iter().map(|p| (id.clone(), p)));
+            if b.sketch.take().is_some() {
+                wrong.push((id.clone(), "a module's brick has no drawing".into()));
+            }
+            project.bricks.insert(id, b);
+        }
+    }
+    // A fault in a brick nobody includes is its author's business, not this project's.
+    let reached: Vec<_> = wrong.into_iter().filter(|(id, _)| project.is_reached(id)).collect();
+    project.unreadable.extend(reached);
+}
+
+fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, String> {
+    const TOOL: &str = "scrumia-extends";
+    let run = |path: Option<OsString>| {
+        let mut c = Command::new(TOOL);
+        c.current_dir(root).args(args).envs(env.iter().copied());
+        if let Some(p) = path {
+            c.env("PATH", p);
+        }
+        c.output()
+    };
+    let out = match run(None) {
+        // Opened by a person, not by an agent: Claude Code did not put the modules on PATH.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => run(Some(path_of_plugins(root)?)),
+        other => other,
+    };
+    let out = out.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { "`scrumia-core` is not installed for this project.".to_string() } else { format!("{TOOL}: {e}") })?;
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
+    }
+    String::from_utf8(out.stdout).map_err(|e| format!("{TOOL}: {e}"))
+}
+
+fn path_of_plugins(root: &Path) -> Result<OsString, String> {
+    let out = Command::new("claude").current_dir(root).args(["plugin", "list", "--json"]).output().map_err(|_| "Neither `scrumia-extends` nor `claude` was found.".to_string())?;
+    let answer = String::from_utf8_lossy(&out.stdout);
+    let mut all = plugin_folders(&answer).ok_or("`claude plugin list` gave no list.")?;
+    all.extend(std::env::var_os("PATH").iter().flat_map(std::env::split_paths));
+    std::env::join_paths(all).map_err(|e| e.to_string())
+}
+
+/// Where each plugin enabled here publishes its commands.
+pub fn plugin_folders(answer: &str) -> Option<Vec<PathBuf>> {
+    let all: Vec<Value> = serde_json::from_str(answer).ok()?;
+    let at = |p: &Value| ["readFromFolder", "installPath"].iter().find_map(|k| p[*k].as_str()).map(|f| Path::new(f).join("bin"));
+    Some(all.iter().filter(|p| p["enabled"] == true).filter_map(at).collect())
+}

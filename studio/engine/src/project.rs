@@ -5,7 +5,8 @@ use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
 use crate::decision::{self, Decision};
 use crate::legacy::{self, Legacy};
-use crate::proposal::{self, Proposal};
+use crate::module::{self, Composition};
+use crate::proposal::{self, Change, Proposal};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -63,7 +64,20 @@ impl Project {
         p
     }
 
+    /// The project's specs, and the bricks of its modules when it includes one of them:
+    /// finding the modules takes half a second, which most readings need not pay.
     pub fn open(root: &Path) -> Result<Self, String> {
+        Ok(Self::own(root)?.completed(root))
+    }
+
+    /// The project's specs and every brick its modules offer, included or not.
+    pub fn open_with(root: &Path, composition: &Composition) -> Result<Self, String> {
+        let mut p = Self::own(root)?;
+        module::bring(&mut p, composition);
+        Ok(p)
+    }
+
+    fn own(root: &Path) -> Result<Self, String> {
         let mut files = Files::new();
         for dir in ["specs", "features"] {
             walk(root, &root.join(dir), &mut files)?;
@@ -77,7 +91,24 @@ impl Project {
         for path in list.split('\0').filter(|p| !p.is_empty()) {
             files.insert(path.into(), git(root, &["show", "--end-of-options", &format!("{revision}:{path}")])?);
         }
-        Ok(Self::from_files(&files))
+        Ok(Self::from_files(&files).completed(root))
+    }
+
+    fn completed(mut self, root: &Path) -> Self {
+        let proposed = self.proposals.values().flat_map(|p| &p.changes).filter_map(|c| if let Change::Use { target, .. } = c { Some(target) } else { None });
+        if self.bricks.values().flat_map(|b| &b.uses).chain(proposed).any(|u| module::split(&u.id).is_some()) {
+            let composition = module::compose(root);
+            module::bring(&mut self, &composition);
+            if self.bricks.values().flat_map(|b| &b.uses).any(|u| !self.bricks.contains_key(&u.id)) {
+                self.unreadable.extend(composition.problems.into_iter().map(|m| (module::CONFIG.to_string(), m)));
+            }
+        }
+        self
+    }
+
+    /// Whether a brick of a module counts here: only once the project includes it.
+    pub fn is_reached(&self, id: &str) -> bool {
+        module::split(id).is_none() || self.dependents(id).iter().any(|(d, _)| module::split(d).is_none())
     }
 
     /// The brick then everything it includes, each once per set of parameters.
@@ -159,7 +190,7 @@ pub fn find_root(from: &Path) -> Option<PathBuf> {
     from.ancestors().find(|d| d.join("specs/bricks").is_dir()).map(Path::to_path_buf)
 }
 
-fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), String> {
+pub(crate) fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), String> {
     if !dir.is_dir() {
         return Ok(());
     }

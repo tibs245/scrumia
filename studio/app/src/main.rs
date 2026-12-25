@@ -1,15 +1,45 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use scrumia_spec::project::find_root;
+use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::{decision, news, preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::Mutex;
+use std::time::SystemTime;
 use tauri::State;
 
-/// The project on screen. Nothing else is remembered: every answer is read from the files
-/// again, because an agent may be writing them at the same moment.
+/// The project on screen. Every answer is read from the files again, because an agent may
+/// be writing them at the same moment.
 struct Root(Mutex<Option<PathBuf>>);
+
+/// The one thing remembered: which modules the project runs, and what it asks of the
+/// studio. Asking takes a second, so it is asked again only when the configuration moved.
+struct Asked(Mutex<Option<(Stamp, Answer)>>);
+type Stamp = Vec<(PathBuf, Option<SystemTime>)>;
+type Answer = (Composition, Result<serde_json::Map<String, serde_json::Value>, String>);
+
+impl Asked {
+    fn get(&self, root: &Path) -> Result<Answer, String> {
+        let stamp: Stamp = [module::CONFIG, ".scrumia/config.local.yaml", ".scrumia/.env.local"]
+            .map(|f| root.join(f))
+            .into_iter()
+            .map(|f| (f.clone(), std::fs::metadata(f).and_then(|m| m.modified()).ok()))
+            .collect();
+        let mut kept = self.0.lock().map_err(|e| e.to_string())?;
+        if let Some((_, answer)) = kept.as_ref().filter(|(s, _)| *s == stamp) {
+            return Ok(answer.clone());
+        }
+        let answer = (module::compose(root), module::project_settings(root, true));
+        *kept = Some((stamp, answer.clone()));
+        Ok(answer)
+    }
+    fn parts(&self, root: &Path) -> Result<Parts, String> {
+        let (composition, settings) = self.get(root)?;
+        Ok(module::parts(&composition, &settings))
+    }
+}
 
 impl Root {
     fn get(&self) -> Result<PathBuf, String> {
@@ -23,15 +53,39 @@ struct Text {
     body: String,
 }
 
-#[tauri::command]
-fn studio(root: State<Root>) -> Result<serde_json::Value, String> {
-    let project = Project::open(&root.get()?)?;
-    serde_json::to_value(studio::view(&project)).map_err(|e| e.to_string())
+// `async` keeps the window drawing while the modules are looked for.
+#[tauri::command(async)]
+fn studio(root: State<Root>, asked: State<Asked>) -> Result<serde_json::Value, String> {
+    let root = root.get()?;
+    let project = Project::open_with(&root, &asked.get(&root)?.0)?;
+    serde_json::to_value(studio::view(&project, &asked.parts(&root)?)).map_err(|e| e.to_string())
 }
 
-#[tauri::command]
-fn find(root: State<Root>, query: String) -> Result<Vec<search::Hit>, String> {
-    Ok(search::find(&Project::open(&root.get()?)?, &query, 12))
+#[tauri::command(async)]
+fn find(root: State<Root>, asked: State<Asked>, query: String) -> Result<Vec<search::Hit>, String> {
+    let root = root.get()?;
+    let mut project = Project::open_with(&root, &asked.get(&root)?.0)?;
+    let shown: Vec<String> = project.bricks.keys().filter(|id| project.is_reached(id)).cloned().collect();
+    project.bricks.retain(|id, _| shown.contains(id));
+    Ok(search::find(&project, &query, 12))
+}
+
+/// Opens a link in the person's own browser, where their sessions are. Only a link the
+/// project or its modules name: the page cannot have any other address opened.
+#[tauri::command(async)]
+fn browse(root: State<Root>, asked: State<Asked>, address: String) -> Result<(), String> {
+    if !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
+        return Err("This address is not one of the project's links.".into());
+    }
+    let (program, before): (&str, &[&str]) = if cfg!(target_os = "windows") {
+        ("rundll32", &["url.dll,FileProtocolHandler"])
+    } else if cfg!(target_os = "macos") {
+        ("open", &[])
+    } else {
+        ("xdg-open", &[])
+    };
+    let done = Command::new(program).args(before).arg(&address).status().map_err(|e| format!("No browser could be opened ({program}: {e})."))?;
+    if done.success() { Ok(()) } else { Err(format!("No browser could be opened for {address}.")) }
 }
 
 #[tauri::command]
@@ -79,7 +133,8 @@ fn main() {
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
-        .invoke_handler(tauri::generate_handler![studio, find, open, decide, approve, preferences, prefer, settle, changes])
+        .manage(Asked(Mutex::new(None)))
+        .invoke_handler(tauri::generate_handler![studio, find, browse, open, decide, approve, preferences, prefer, settle, changes])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

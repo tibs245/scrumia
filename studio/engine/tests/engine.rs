@@ -1,6 +1,8 @@
+use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
 use scrumia_spec::{brick, check, cross, decision, news, preferences, search, sketch, studio, weight, Project};
+use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
@@ -322,7 +324,8 @@ fn a_proposal_may_concern_a_brick_it_does_not_change() {
     let text = "# Settle it\n\n- state: undecided\n- reason: Two sentences disagree.\n- question: Which one holds?\n- touches: feature/inbox\n";
     let p = project(&[("specs/proposals/settle-it.md", text)]);
     assert!(errors(&p).is_empty(), "{:?}", errors(&p));
-    let seen = studio::view(&p);
+    let parts = Parts::default();
+    let seen = studio::view(&p, &parts);
     assert_eq!(seen.bricks.iter().find(|b| b.id == "feature/inbox").unwrap().proposals, ["settle-it"]);
     assert!(!seen.proposals[0].blockers.iter().any(|b| b.contains("convert it first")));
 }
@@ -334,7 +337,7 @@ fn only_a_feature_hangs_from_the_tree() {
     let found = errors(&p);
     assert_eq!(found.len(), 1, "{found:?}");
     assert!(found[0].contains("data/new has an area"), "{found:?}");
-    assert_eq!(studio::view(&p).bricks.iter().find(|b| b.id == "feature/new").unwrap().area, Some("Follow-up"));
+    assert_eq!(studio::view(&p, &Parts::default()).bricks.iter().find(|b| b.id == "feature/new").unwrap().area, Some("Follow-up"));
     assert_eq!(brick::render(&p.bricks["feature/new"]), with("feature"));
 }
 
@@ -344,7 +347,7 @@ fn areas_are_listed_once_with_a_known_colour() {
     let areas = |extra: &str| format!("# Areas\n\n- 🔁 Follow-up (violet): What is under way.\n{extra}");
     let ok = project(&[("specs/areas.md", &areas("- 🛠️ Tools (gold): What helps.\n")), ("specs/bricks/feature/new.md", &feature("Follow-up"))]);
     assert!(errors(&ok).is_empty(), "{:?}", errors(&ok));
-    assert_eq!(studio::view(&ok).areas.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Follow-up", "Tools"]);
+    assert_eq!(studio::view(&ok, &Parts::default()).areas.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Follow-up", "Tools"]);
     let found = errors(&project(&[("specs/areas.md", &areas("")), ("specs/bricks/feature/new.md", &feature("Folow-up"))]));
     assert!(found.len() == 1 && found[0].contains("`Folow-up`"), "{found:?}");
     for (line, expected) in [("- 🔁 Follow-up (gold): Again.\n", "written twice"), ("- 🔁 Tools (red): Red.\n", "not a colour"), ("- Tools (gold): No icon.\n", "expected `- <icon>")] {
@@ -523,7 +526,7 @@ fn the_check_fails_on_an_error_only() {
 #[test]
 fn the_exported_page_carries_its_data_and_cannot_be_broken_by_it() {
     let p = project(&[("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: Shows </script><b>.\n")]);
-    let page = studio::page(Some(&studio::view(&p))).unwrap();
+    let page = studio::page(Some(&studio::view(&p, &Parts::default()))).unwrap();
     assert!(page.contains("\\u003c/script>"));
     assert!(!page.contains("Shows </script>"));
     assert!(studio::page(None).unwrap().contains("window.SNAPSHOT = null"));
@@ -643,4 +646,84 @@ fn the_message_names_what_changed_and_nothing_else() {
 #[test]
 fn days_become_dates() {
     assert_eq!([0, 11_016, 20_811].map(decision::date), ["1970-01-01", "2000-02-29", "2026-12-24"]);
+}
+
+fn module(t: &Tree, name: &str) -> Module {
+    Module { name: name.into(), root: t.0.join(name) }
+}
+const RETRY: &str = "# Retry\n\n- params: call\n- uses: constraint/limit\n\n## Rules\n\n- `thrice`: {call} is tried three times.\n";
+
+/// A module shipping two bricks, one of which includes the other, and a feature that includes it.
+fn with_a_module() -> (Tree, Composition) {
+    let t = Tree::new(&[
+        ("specs/bricks/feature/pay.md", "# Pay\n\n- uses: net:mechanism/retry (call = \"the payment\")\n\n## Why\n\n- `value`: For whoever pays.\n\n## Criteria\n\n- `paid`: Given a card, when it is charged, then it is paid.\n"),
+        ("net/bricks/mechanism/retry.md", RETRY),
+        ("net/bricks/constraint/limit.md", "# Limit\n\n## Rules\n\n- `ten`: Ten seconds at most.\n"),
+        ("net/bricks/data/spare.md", "# Spare\n\nnot in the format\n"),
+    ]);
+    let modules = vec![module(&t, "net")];
+    (t, Composition { modules, problems: vec![] })
+}
+
+#[test]
+fn a_brick_of_a_module_is_included_by_name_and_weighed() {
+    let (t, c) = with_a_module();
+    let p = Project::open_with(&t.0, &c).unwrap();
+    assert_eq!(errors(&p), Vec::<String>::new());
+    let weighed: Vec<_> = weight::weigh(&p, "feature/pay").parts.into_iter().map(|x| (x.id, x.words)).collect();
+    assert_eq!(weighed[1..], [("net:mechanism/retry".to_string(), 6), ("net:constraint/limit".to_string(), 4)]);
+    let parts = Parts::default();
+    let seen = studio::view(&p, &parts);
+    let of = |id: &str| seen.bricks.iter().find(|b| b.id == id);
+    assert_eq!((of("net:mechanism/retry").unwrap().kind, of("net:mechanism/retry").unwrap().module), ("mechanism", Some("net")));
+    // Offered to whoever writes, absent from the screens until it is included.
+    assert!(p.bricks.contains_key("net:data/spare") && of("net:data/spare").is_none());
+}
+
+#[test]
+fn a_missing_module_is_named_and_its_bricks_are_not_the_projects_to_change() {
+    let (t, _) = with_a_module();
+    let found = errors(&Project::open_with(&t.0, &Composition::default()).unwrap());
+    assert!(found.len() == 1 && found[0].contains("mechanism/retry from the module net"), "{found:?}");
+    t.write("specs/proposals/other.md", "# Other\n\n- state: undecided\n- reason: Because.\n\n## Changes\n\n- add `net:mechanism/retry.more` in Rules: Four times.\n");
+    assert!(errors(&Project::open_with(&t.0, &Composition::default()).unwrap()).iter().any(|e| e.contains("`net:mechanism/retry` is not a brick")));
+}
+
+#[test]
+fn a_module_asks_for_parts_and_what_is_unknown_is_said() {
+    let t = Tree::new(&[
+        ("net/studio.json", r#"{"links": {"Official guide": "https://example.org/guide", "Trap": "javascript:alert(1)"}, "hologram": {}}"#),
+        ("broken/studio.json", "{"),
+    ]);
+    let c = Composition { modules: ["net", "broken", "quiet"].map(|n| module(&t, n)).into(), problems: vec![] };
+    let asked = json!({"links": {"Staging": "https://staging.example.org", "Gone": null}});
+    let parts = module::parts(&c, &Ok(asked.as_object().unwrap().clone()));
+    let links: Vec<_> = parts.links.iter().map(|l| (l.name.as_str(), l.module.as_deref())).collect();
+    assert_eq!(links, [("Staging", None), ("Official guide", Some("net"))]);
+    assert_eq!(parts.problems.len(), 3, "{:?}", parts.problems);
+    for expected in ["`net` asks for `hologram`", "`net` names a link `Trap`", "`broken` asks of the studio is not valid JSON"] {
+        assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
+    }
+}
+
+#[test]
+fn a_project_without_modules_is_asked_nothing() {
+    let t = Tree::new(&[]);
+    let c = module::compose(&t.0);
+    assert_eq!(c, Composition::default());
+    assert_eq!(module::parts(&c, &module::project_settings(&t.0, true)), Parts::default());
+}
+
+#[test]
+fn a_module_not_found_here_is_said_once() {
+    let row = |module: &str, state: &str, roots: &[&str]| json!({"module": module, "state": state, "roots": roots.iter().map(|r| json!({"root": r})).collect::<Vec<_>>()});
+    let c = module::read_rows(&json!([row("a", "resolved", &["/x/a"]), row("a", "resolved", &["/x/a"]), row("b", "absent", &[]), row("b", "absent", &[]), row("c", "conflict", &["/x/c", "/y/c"])]).to_string());
+    assert_eq!(c.modules, [Module { name: "a".into(), root: "/x/a".into() }]);
+    assert!(c.problems.len() == 2 && c.problems[0].contains("`b` is not installed") && c.problems[1].contains("`c` is installed in two versions"), "{:?}", c.problems);
+}
+
+#[test]
+fn plugins_are_found_when_a_person_opens_the_window() {
+    let list = json!([{"enabled": true, "installPath": "/cache/a", "readFromFolder": "/src/a"}, {"enabled": true, "installPath": "/cache/b"}, {"enabled": false, "installPath": "/cache/c"}]);
+    assert_eq!(module::plugin_folders(&list.to_string()).unwrap(), [PathBuf::from("/src/a/bin"), PathBuf::from("/cache/b/bin")]);
 }

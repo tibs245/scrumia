@@ -13,7 +13,8 @@ const [page_, shots] = process.argv.slice(2);
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
-    const routes = ["", "map", "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    assert.ok(data.links.length, "export with scrumia-extends on PATH, or the links are not tried");
+    const routes = ["links", "", "map", "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
     for (const route of routes) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(20);
@@ -21,16 +22,17 @@ const [page_, shots] = process.argv.slice(2);
       assert.equal(await page.locator("h1", { hasText: "Not here any more" }).count(), 0, route);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
-      const dead = await page.evaluate(() => [...document.querySelectorAll("main a")].map((a) => a.getAttribute("href")).filter((h) => {
+      const dead = await page.evaluate(() => [...document.querySelectorAll("main a:not([target=_blank])")].map((a) => a.getAttribute("href")).filter((h) => {
         const [, screen, ...rest] = h.split("/");
-        if (["", "map", "todo", "analysis", "proposals", "decisions", "preferences"].includes(screen) && !rest.length) return false;
+        if (["", "map", "todo", "analysis", "proposals", "decisions", "preferences", "links"].includes(screen) && !rest.length) return false;
         const id = rest.join("/");
         return !({ brick: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions }[screen] || []).some((x) => x.id === id);
       }));
       assert.deepEqual(dead, [], `${route} leads nowhere`);
     }
+    assert.equal(await page.locator("nav a", { hasText: "Links" }).isVisible(), true);
     if (shots) {
-      for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"], ["decisions", "decisions"], ["decision", "decision/how-agents-learn-what-changed"]]) {
+      for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["links", "links"], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"], ["decisions", "decisions"], ["decision", "decision/how-agents-learn-what-changed"]]) {
         await page.evaluate((r) => (location.hash = `#/${r}`), route);
         await page.waitForTimeout(80);
         await page.screenshot({ path: `${shots}/${name}-${colorScheme}-${file}.png` });
@@ -105,7 +107,7 @@ const [page_, shots] = process.argv.slice(2);
       const box = page.getByRole("combobox");
       const options = page.getByRole("option");
       await page.keyboard.press("Control+k");
-      assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Map", "Roadmap", "Decisions", "To do", "Analysis", "Preferences"]);
+      assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Map", "Roadmap", "Decisions", "To do", "Analysis", "Links", "Preferences"]);
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Enter");
       await page.locator("h1", { hasText: "What the specs are made of" }).waitFor();
@@ -124,6 +126,10 @@ const [page_, shots] = process.argv.slice(2);
       assert.equal(await box.count(), 0);
       assert.equal(await page.evaluate(() => document.activeElement.textContent), "Analysis");
       await page.getByRole("button", { name: /Search or go to/ }).click();
+      await box.fill("two processes");
+      await options.filter({ hasText: "are not protected" }).first().waitFor();
+      await box.fill("public si");
+      assert.equal(await page.getByRole("option", { name: /Public site/ }).getAttribute("href"), data.links.find((l) => l.name === "Public site").address);
       await box.fill("two processes");
       await options.filter({ hasText: "are not protected" }).first().click();
       await page.locator("h1", { hasText: "Writes go through one queue" }).waitFor();

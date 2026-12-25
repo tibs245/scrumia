@@ -11,6 +11,7 @@ const PLACES = [
   ["Decisions", "#/decisions", "What was settled, by whom, and what is open", "scales"],
   ["To do", "#/todo", "What waits for you", "todo"],
   ["Analysis", "#/analysis", "What each feature weighs", "bars"],
+  ["Links", "#/links", "Environments and documentation", "link"],
   ["Preferences", "#/preferences", "The typeface and the theme you read with", "sliders"],
 ];
 const SETTLED = { open: "To decide", "settled-by-agent": "Chosen by an agent alone", "settled-by-person": "Decided by a person" };
@@ -38,6 +39,7 @@ const ICON = {
   minus: '<path d="M6 12h12"/>',
   todo: '<path d="M4 12l5 5L20 6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
   screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
   access: '<circle cx="12" cy="4.5" r="1.7"/><path d="M5 9l7 1.5L19 9M12 10.5V15M12 15l-3 6M12 15l3 6"/>',
@@ -323,7 +325,7 @@ function tabs(b, here) {
   return h("div", { class: "tabs" }, [["Read", `#/brick/${b.id}`], ["Analysis", `#/analysis/${b.id}`]].map(([name, href]) =>
     h("a", { href, "aria-current": name === here && "page" }, name)));
 }
-const heading = (b, here) => h("div", { class: "stack" }, b.kind === "feature" ? h("div", { class: "where" }, tile(areaOf(b)), h("span", {}, areaOf(b).name), h("span", { class: "id" }, b.id)) : h("span", { class: "id" }, b.id), h("h1", {}, b.title), tabs(b, here));
+const heading = (b, here) => h("div", { class: "stack" }, b.kind === "feature" ? h("div", { class: "where" }, tile(areaOf(b)), h("span", {}, areaOf(b).name), h("span", { class: "id" }, b.id)) : h("span", { class: "id" }, b.id), b.module && h("p", { class: "soft" }, "Comes with the module ", h("code", {}, b.module), ", and is changed there."), h("h1", {}, b.title), tabs(b, here));
 
 function screenBrick(id) {
   const b = bricks.get(id);
@@ -427,6 +429,15 @@ function screenOld(id) {
     h("div", { class: "stack measure" }, h("span", { class: "id" }, l.id), h("h1", {}, l.title), h("p", {}, prose(l.brief)),
       h("p", { class: "soft" }, `${plural(l.words, "word")}, status ${l.status || "unknown"}. Still one directory of files: it can be searched here, and read there.`)),
     l.links.length ? h("section", { class: "stack" }, h("h2", {}, "Its index names"), h("div", { class: "rows" }, l.links.map((x) => h("a", { href: link(x) }, titleOf(x))))) : "");
+}
+
+const outside = (l) => ({ href: l.address, target: "_blank", rel: "noopener noreferrer" });
+/** A module that is not installed brings no link, and without any link this screen does not exist. */
+function screenLinks() {
+  const from = [...new Set(data.links.map((l) => l.module))];
+  show(h("div", { class: "stack" }, h("h1", {}, "Links"), h("p", { class: "soft measure" }, "They open in your own browser.")),
+    from.map((m) => h("section", { class: "stack" }, h("h2", {}, m ?? "This project"),
+      h("div", { class: "cards" }, data.links.filter((l) => l.module === m).map((l) => h("a", { class: "card", ...outside(l) }, h("h3", {}, l.name), h("span", { class: "id" }, l.address)))))));
 }
 
 function screenProposals() {
@@ -588,11 +599,12 @@ function closest(words, items, max) {
 
 function named(text) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  const places = PLACES.map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
+  const places = PLACES.filter(([, href]) => href !== "#/links" || data.links.length).map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
   if (!words.length) return [["Go to", places]];
   const brick = (b) => ({ name: b.title, href: link(b.id), note: b.area ?? KIND[b.kind], sign: b.kind === "feature" && tile(areaOf(b)), around: `${b.id} ${b.area ?? ""}` });
   return [
     ["Go to", closest(words, places, 3)],
+    ["Links", closest(words, data.links.map((l) => ({ ...outside(l), name: l.name, note: l.module ?? "This project", sign: icon("link"), around: `${l.address} ${l.module ?? ""}` })), 4)],
     ["Features", closest(words, [...features().map(brick), ...data.legacy.map((l) => ({ name: l.title, href: link(l.id), note: "Not converted yet", around: l.id }))], 6)],
     ["Shared bricks", closest(words, data.bricks.filter((b) => b.kind !== "feature").map(brick), 4)],
     ["Decisions", closest(words, data.decisions.map((d) => ({ name: d.title.replaceAll("`", ""), href: `#/decision/${d.id}`, note: SETTLED[d.state], sign: icon("scales") })), 4)],
@@ -612,7 +624,7 @@ function offer(groups, empty) {
   const kept = answers.querySelector("[aria-selected=true]")?.getAttribute("href");
   let n = 0;
   answers.replaceChildren(...groups.filter(([, all]) => all.length).map(([title, all]) => h("div", { role: "group", "aria-label": title }, h("p", { class: "soft", "aria-hidden": "true" }, title),
-    all.map((x) => h("a", { role: "option", id: `answer-${n++}`, tabindex: -1, href: x.href, "aria-selected": "false" }, x.sign, h("span", { class: "what" }, x.name), x.note && h("small", {}, x.note))))));
+    all.map((x) => h("a", { role: "option", id: `answer-${n++}`, tabindex: -1, href: x.href, target: x.target, rel: x.rel, "aria-selected": "false" }, x.sign, h("span", { class: "what" }, x.name), x.note && h("small", {}, x.note))))));
   if (!n) answers.append(h("p", { class: "soft", role: "status" }, empty));
   return [...answers.querySelectorAll("[role=option]")].find((o) => o.getAttribute("href") === kept);
 }
@@ -685,8 +697,8 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind }[screen] || screenTree)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", preferences: "#/preferences" }[screen];
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks }[screen] || screenTree)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", preferences: "#/preferences" }[screen];
   for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 
@@ -698,9 +710,17 @@ async function reload(draw = true) {
 
 function use() {
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
+  document.querySelector('nav [href="#/links"]').hidden = !data.links.length;
   document.getElementById("todo-count").textContent = Object.values(waiting()).reduce((n, all) => n + all.length, data.findings.length) || "";
 }
 
+// The window has no tabs: it hands a link to the person's own browser.
+if (invoke) addEventListener("click", (e) => {
+  const out = e.target.closest?.("a[target=_blank]");
+  if (!out) return;
+  e.preventDefault();
+  invoke("browse", { address: out.getAttribute("href") }).catch((x) => say(String(x)));
+});
 addEventListener("hashchange", async () => { say(""); drawer.close(); await route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
 const search = document.getElementById("search");
 search.querySelector("kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
