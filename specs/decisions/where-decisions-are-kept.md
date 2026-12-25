@@ -1,13 +1,14 @@
 # Where are questions and decisions kept?
 
-- state: settled-by-agent
+- state: settled-by-person
 - answer: one-file-each-with-the-specs
 - impact: medium
 - domain: product
 - moment: development
 - about: data/decision.file
 - about: feature/decision-register
-- settled: 2026-12-24
+- settled: 2026-12-25
+- said: Garder dans le dépôt
 
 ## Why
 
