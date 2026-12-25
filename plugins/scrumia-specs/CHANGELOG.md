@@ -2,6 +2,11 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+
 ## [0.6.0] - 2026-12-24
 ### Added
 - Composed specs, experimental: `scrumia-brick` writes a spec as small files that include

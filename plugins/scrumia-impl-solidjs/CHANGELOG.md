@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   module contributes to is `extends.json`'s to declare, and `scrumia-extends` reads it.
 
 ### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
 - `extends.json` — the six guides and four refusals are contributed to the `implement`,
   `review` and `audit` registers, so a skill applies them without naming this module.
 

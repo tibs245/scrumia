@@ -1,5 +1,8 @@
 {
   "links": {
     "Compound components": "https://www.patterns.dev/react/compound-pattern/"
+  },
+  "documentation": {
+    "Compound component rules": "rules"
   }
 }

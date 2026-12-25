@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
 - `send-to-the-collection-directly` — the module posts a closed body to the tool's
   collection on the site's own domain instead of loading the tool's script.
 - `the-proxy-opens-one-route` — one relayed route with its conditions, the client

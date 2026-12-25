@@ -1,5 +1,9 @@
 {
   "links": {
     "React reference": "https://react.dev/reference/react"
+  },
+  "documentation": {
+    "React guides": "skills/scrumia-reactjs/guides",
+    "React decisions": "skills/scrumia-reactjs/decisions"
   }
 }

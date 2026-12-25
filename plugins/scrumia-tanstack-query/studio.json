@@ -1,5 +1,9 @@
 {
   "links": {
     "TanStack Query documentation": "https://tanstack.com/query"
+  },
+  "documentation": {
+    "TanStack Query guides": "skills/scrumia-tanstack-query/guides",
+    "TanStack Query decisions": "skills/scrumia-tanstack-query/decisions"
   }
 }

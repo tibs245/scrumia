@@ -1,5 +1,9 @@
 {
   "links": {
     "Effect documentation": "https://effect.website/docs"
+  },
+  "documentation": {
+    "Effect guides": "skills/scrumia-effect/guides",
+    "Effect decisions": "skills/scrumia-effect/decisions"
   }
 }

@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+
 ### Changed
 - `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means
   nothing merges; `all` and `docs-only` are refused and the merge stays with the human.
