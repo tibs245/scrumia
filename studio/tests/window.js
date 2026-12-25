@@ -2,7 +2,7 @@
 // Usage: node window.js <scrumia-studio binary> [<directory for screenshots>]
 // Needs tauri-driver and WebKitWebDriver on PATH, and a display (xvfb-run provides one).
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
+const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -15,6 +15,9 @@ fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { re
 fs.mkdirSync(path.join(project, "features/business/older"), { recursive: true });
 fs.writeFileSync(path.join(project, "features/business/older/index.md"), "# Older feature\n\n**Status**: active\n\n## In brief\n\nStill one directory of files.\n");
 const file = (p) => path.join(project, "specs", p);
+// Its own proposal: a real one is approved some day, and leaves.
+fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n\n- state: next\n- reason: Something to approve.\n\n## Changes\n\n- add `feature/questions-inbox.added-by-the-test` in Rules: The test wrote this.\n- remove `mechanism/ticket-detection.limit-colours`\n- add `feature/questions-inbox.done-by-the-test` in Criteria (nominal): Given this test, when it approves, then this line is written.\n");
+execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
 const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, XDG_CONFIG_HOME: settings } });
@@ -104,15 +107,15 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   const moved = fs.readFileSync(file("proposals/protect-two-processes.md"), "utf8");
   assert.match(moved, /- state: later\n- reason: Waits for a real case\.\n/);
 
-  await go("#/proposal/tell-a-question-number-from-a-ticket");
+  await go("#/proposal/window-test");
   await until("approval is open", () => js("return document.getElementById('approve')?.disabled === false"));
   await shot("proposal");
   await click("#approve");
   await shows("Written into the specs");
   await shows("What changes in the specs");
-  assert.ok(!fs.existsSync(file("proposals/tell-a-question-number-from-a-ticket.md")));
-  assert.match(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /numbers-without-a-hash/);
-  assert.doesNotMatch(fs.readFileSync(file("bricks/mechanism/ticket-detection.md"), "utf8"), /limit-question-numbers/);
+  assert.ok(!fs.existsSync(file("proposals/window-test.md")));
+  assert.match(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /added-by-the-test/);
+  assert.doesNotMatch(fs.readFileSync(file("bricks/mechanism/ticket-detection.md"), "utf8"), /limit-colours/);
   await shot("approved");
   console.log("window: opens on the project, finds, decides and approves");
 })()
