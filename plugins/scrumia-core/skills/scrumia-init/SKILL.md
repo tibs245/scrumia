@@ -89,7 +89,7 @@ modules:
     params:
       autonomy:
         level: guided        # guided | assisted | autonomous — gates ticket-transition approval
-        auto_merge: none     # none | docs-only | all — checked before a merge, defaults to none
+        auto_merge: []       # named categories of change that may merge without a human; empty: none may
       project: "<board name>"
       # The board's number, columns and field/option ids are the tracker module's to add
       # in Step 4 — it reads the board, so it is the only thing that can. Where it writes

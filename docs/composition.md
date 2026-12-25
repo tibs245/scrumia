@@ -128,7 +128,7 @@ apps:
 settings:
   autonomy:
     level: guided
-    auto_merge: none
+    auto_merge: []
   team:
     roles: [manager, business, tech]
 

@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- `scrumia-init` seeds `auto_merge: []` instead of `none`.
+- `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
 
 ## [0.4.2] - 2026-10-10
 ### Changed

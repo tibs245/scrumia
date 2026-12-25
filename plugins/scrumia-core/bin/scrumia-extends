@@ -783,6 +783,18 @@ cmd_claims() {
     # CI run with whatever they happen to be at.
     local project_root
     project_root=$(dirname -- "$SCRUMIA_DIR")
+    # With no file at any scope, nobody was told anything that could be wrong.
+    local any_file=no
+    [ ! -e "$project_root/CLAUDE.md" ] || any_file=yes
+    while IFS= read -r app_path; do
+      [ -n "$app_path" ] || continue
+      case "$app_path" in /*) ;; *) app_path="$project_root/$app_path" ;; esac
+      [ ! -e "$app_path/CLAUDE.md" ] || any_file=yes
+    done < <(jq -r '.apps[]?.path // empty' <<<"$SCOPES")
+    if [ "$any_file" = no ]; then
+      printf 'No CLAUDE.md in this project: it claims nothing, so there is nothing to reconcile.\n'
+      return 0
+    fi
     reconcile_claims_file "$project_root/CLAUDE.md" "project-wide"
     while IFS=$'\t' read -r app_path app_name; do
       [ -n "$app_path" ] || continue

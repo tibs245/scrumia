@@ -757,9 +757,9 @@ def test_ac7_what_claude_md_claims_survives_a_clone() -> None:
           code != 0 and "not claimed" in out, f"exit {code}: {out[:300]}")
 
     claude.unlink()
-    code, _, err = run(["--claims"], config)
-    check("and a project whose CLAUDE.md went away fails on its unclaimed declarations",
-          code != 0 and "does not exist" in err, f"exit {code}: {err.strip()}")
+    code, out, err = run(["--claims"], config)
+    check("and a project whose only CLAUDE.md went away claims nothing, and says so",
+          code == 0 and "claims nothing" in out, f"exit {code}: {err.strip()}")
     shutil.rmtree(project)
 
     # A key the grammar refuses names no module to look for, and looking for nothing finds
@@ -894,6 +894,26 @@ modules:
     code, out, _ = run(["--claims"], project / ".scrumia" / "config.yaml")
     check("a module the file never names, that resolves, is unclaimed",
           code == 0 and "| unclaimed |" in out, f"exit {code}: {out[:400]}")
+    shutil.rmtree(project)
+
+
+def test_a_project_with_no_claude_md_claims_nothing() -> None:
+    print("no CLAUDE.md anywhere is reported and is not a failure")
+    absent = """
+project: { name: "Starting" }
+modules:
+  "shared:acme-conventions": {}
+apps:
+  - { name: web, path: web }
+"""
+    project = project_with(absent)
+    code, out, err = run(["--claims"], project / ".scrumia" / "config.yaml")
+    check("it says so and passes", code == 0 and "claims nothing" in out, f"exit {code}: {err.strip() or out[:200]}")
+    # One file is enough for the composition to have a reader, and the check to resume.
+    (project / "web").mkdir()
+    (project / "web" / "CLAUDE.md").write_text("The web app.\n", encoding="utf-8")
+    code, out, _ = run(["--claims"], project / ".scrumia" / "config.yaml")
+    check("an app's own file brings the check back", code != 0 and "not claimed" in out, f"exit {code}: {out[:200]}")
     shutil.rmtree(project)
 
 
@@ -1133,6 +1153,7 @@ def main() -> int:
     test_ac7_what_claude_md_claims_survives_a_clone()
     test_claims_matches_a_name_at_its_edges_and_only_where_reach_is_at_stake()
     test_claims_answers_for_a_shadow_a_conflict_and_a_named_file()
+    test_a_project_with_no_claude_md_claims_nothing()
     test_claims_refuses_to_answer_when_it_could_not_read()
     test_ac14_per_app_stub_is_reconciled_against_its_own_scope()
     test_ac8_local_material_without_a_module_is_not_a_malformed_module()
