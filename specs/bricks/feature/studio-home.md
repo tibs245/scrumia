@@ -16,9 +16,9 @@
 - `tags`: Marks say what a feature holds: a screen, accessibility, a contract, data, no automated test, ideas waiting, decisions waiting. They are computed from the specs. The same marks, with their names and their counts, sit above the tree and keep only the features that have all those chosen.
 - `colour-means-area`: Colour says the area and nothing else, and never alone: the icon and the name are always there. What waits for a person stays blue.
 - `drawer`: Choosing a feature opens a drawer beside the tree: what it is for in full, its marks with their names, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of, and the way to read it whole.
-- `views`: Six views on the same specs: the features, the map to explore what is tied to what, the roadmap, the decisions, what waits for a person, and the analysis. A view of the links appears when the project or a module names one.
+- `views`: Six views on the same specs: the features, the map to explore what is tied to what, the roadmap, the decisions, what waits for a person, and the analysis. A view of the links appears when the project or a module names one. So does a view of the documentation.
 - `to-do`: What waits for a person gathers the open questions, what an agent settled alone, the ideas ready to be approved, the ideas nobody has sorted, and what does not hold together. It is computed from the specs; tickets are not in it.
-- `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top. Before anything is typed it offers the views, and the preferences. Typing narrows the views, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer.
+- `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top. Before anything is typed it offers the views, and the preferences. Typing narrows the views, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
 
 ## Criteria

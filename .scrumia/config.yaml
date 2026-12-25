@@ -80,11 +80,15 @@ apps:
     modules: {}
 
 settings:
-  # What the studio shows for this project: feature/studio-links.
+  # What the studio shows for this project: feature/studio-links, feature/studio-documentation.
   studio:
     links:
       Public site: https://tibs245.github.io/scrumia/
       Repository: https://github.com/tibs245/scrumia
+    documentation:
+      Composition: docs/composition.md
+      Architecture: docs/architecture.md
+      Development flow: docs/dev-flow.md
   team:
     roles:
       - name: manager
