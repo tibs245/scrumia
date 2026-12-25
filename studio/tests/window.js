@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const [binary, shots] = process.argv.slice(2);
-const PORT = 4460;
+const PORT = Number(process.env.STUDIO_TEST_PORT ?? 4460);
 
 const project = fs.mkdtempSync(path.join(os.tmpdir(), "studio-"));
 fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { recursive: true });
@@ -21,9 +21,12 @@ execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["st
 // A module and links of its own, found by the real tool, and a browser that only writes down what it is given.
 const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, at)), { recursive: true }); fs.writeFileSync(path.join(project, at), text, { mode }); };
 put(".scrumia/config.yaml", 'modules:\n  "acme/market:net": {}\n  "acme/market:gone": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
-put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n");
+put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n    documentation:\n      Notes of this machine: notes\n");
+put("notes/mine.md", "# Kept here\n\nOnly on this machine.\n");
 put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
-put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "hologram": {} }');
+put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "documentation": { "Net guides": "guides", "Elsewhere": "../../specs" }, "hologram": {} }');
+put("modules/net/guides/retry.md", "# Trying again\n\nSee [the limit](more/limit.md#ten), or [the site](https://elsewhere.example.org/).\n\n<img src=x onerror=\"window.broken = 1\">\n\n| Case | Tries |\n|---|---|\n| `net` | **three** |\n");
+put("modules/net/guides/more/limit.md", "# How long to wait\n\nA zebra waits ten seconds.\n");
 put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n- `ten`: Ten seconds at most.\n");
 put("specs/bricks/feature/window-test.md", "# Included by the window test\n\n- area: Specs and studio\n- uses: net:constraint/limit\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
@@ -95,11 +98,29 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("gone is not installed on this machine");
   await go("#/brick/net:constraint/limit");
   await shows("Comes with the module net");
+  await go("#/documentation");
+  await shows("Notes of this machine");
+  await click('main a[href="#/page/net%3Aguides%2Fretry.md"]');
+  await shows("Trying again");
+  await until("a page is drawn as text", () => js("return document.querySelector('.reading td strong')?.textContent === 'three' && document.querySelector('.reading').textContent.includes('<img src=x') && !document.querySelector('.reading img') && !window.broken && document.querySelectorAll('.reading a').length === 1"));
+  await js("return new Promise((r) => setTimeout(r, 300))");
+  await shot("page");
+  await click(".reading a");
+  await shows("A zebra waits ten seconds.");
+  await js("window.kept = null; window.__TAURI__.core.invoke('page', { id: 'specs/areas.md' }).catch((e) => { window.kept = String(e); })");
+  await until("another file is refused", () => js("return window.kept?.includes('not one of the project')"));
+  await js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
+  await js("const q = document.getElementById('query'); q.value = 'zebra'; q.dispatchEvent(new Event('input'))");
+  await until("a page answers the search", () => js("return document.querySelector('#answers [aria-label=Documentation] a')?.textContent.includes('How long to wait')"));
+  await js("document.getElementById('palette').close()");
+  await go("#/todo");
+  await shows("Elsewhere: ../../specs leaves its folder");
   // A page that leaves the machine carries the project's links, never the machine's own.
   const exported = path.join(project, "studio.html");
   execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["export", exported, "--root", project], { env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules") } });
   const page = fs.readFileSync(exported, "utf8");
   assert.ok(page.includes("https://example.org/guide") && page.includes('"name":"Production"') && !page.includes("localhost:3000"));
+  assert.ok(page.includes("A zebra waits") && !page.includes("Only on this machine"));
 
   await go("#/decision/how-agents-learn-what-changed");
   await shows("An agent chose, nobody has confirmed");

@@ -3,6 +3,7 @@
 //! studio it wants and gives their settings.
 
 use crate::brick;
+use crate::documentation::{self, Page};
 use crate::project::{walk, Files, Project};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -12,7 +13,7 @@ use std::process::Command;
 
 pub const CONFIG: &str = ".scrumia/config.yaml";
 /// One entry per part of the studio a module may configure.
-pub const PARTS: [&str; 1] = ["links"];
+pub const PARTS: [&str; 2] = ["links", "documentation"];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Module {
@@ -31,6 +32,7 @@ pub struct Composition {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Parts {
     pub links: Vec<Link>,
+    pub pages: Vec<Page>,
     /// What could not be shown, in words for the person at the screen.
     pub problems: Vec<String>,
 }
@@ -117,10 +119,10 @@ pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Val
 }
 
 /// Everything asked of the studio, the project's own first.
-pub fn parts(composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
+pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
     let mut out = Parts { problems: composition.problems.clone(), ..Parts::default() };
     match project {
-        Ok(asked) => out.take(None, asked),
+        Ok(asked) => out.take(None, root, asked),
         // The tool that lists the modules reads the settings too: its failure is said once.
         Err(e) if out.problems.iter().any(|p| p.contains(e.as_str())) => {}
         Err(e) => out.problems.push(e.clone()),
@@ -136,7 +138,7 @@ pub fn parts(composition: &Composition, project: &Result<Map<String, Value>, Str
             }
         };
         match serde_json::from_str::<Map<String, Value>>(&text) {
-            Ok(asked) => out.take(Some(&m.name), &asked),
+            Ok(asked) => out.take(Some(&m.name), &m.root, &asked),
             Err(e) => out.problems.push(format!("What `{}` asks of the studio is not valid JSON: {e}", m.name)),
         }
     }
@@ -144,7 +146,7 @@ pub fn parts(composition: &Composition, project: &Result<Map<String, Value>, Str
 }
 
 impl Parts {
-    fn take(&mut self, module: Option<&str>, asked: &Map<String, Value>) {
+    fn take(&mut self, module: Option<&str>, root: &Path, asked: &Map<String, Value>) {
         let who = module.map_or("This project".to_string(), |m| format!("`{m}`"));
         for (part, settings) in asked {
             match (part.as_str(), settings) {
@@ -160,6 +162,8 @@ impl Parts {
                         }
                     }
                 }
+                ("documentation", Value::Object(all)) => documentation::read(&who, module, root, all, &mut self.pages, &mut self.problems),
+                ("documentation", _) => self.problems.push(format!("{who} gives `documentation` in another form than a name and a path each.")),
                 ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
                 _ => self.problems.push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),
             }

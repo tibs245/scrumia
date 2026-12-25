@@ -12,6 +12,7 @@ const PLACES = [
   ["To do", "#/todo", "What waits for you", "todo"],
   ["Analysis", "#/analysis", "What each feature weighs", "bars"],
   ["Links", "#/links", "Environments and documentation", "link"],
+  ["Documentation", "#/documentation", "The guides of the project and its modules", "book"],
   ["Preferences", "#/preferences", "The typeface and the theme you read with", "sliders"],
 ];
 const SETTLED = { open: "To decide", "settled-by-agent": "Chosen by an agent alone", "settled-by-person": "Decided by a person" };
@@ -40,6 +41,7 @@ const ICON = {
   todo: '<path d="M4 12l5 5L20 6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  book: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
   screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
   access: '<circle cx="12" cy="4.5" r="1.7"/><path d="M5 9l7 1.5L19 9M12 10.5V15M12 15l-3 6M12 15l3 6"/>',
@@ -440,6 +442,126 @@ function screenLinks() {
       h("div", { class: "cards" }, data.links.filter((l) => l.module === m).map((l) => h("a", { class: "card", ...outside(l) }, h("h3", {}, l.name), h("span", { class: "id" }, l.address)))))));
 }
 
+const pageAt = (id) => `#/page/${encodeURIComponent(id)}`;
+/** The first line that holds a word asked for. */
+const passage = (text, words) => text.split("\n").find((l) => words.some((w) => l.toLowerCase().includes(w)))?.replace(/^[#>\s*|-]+/, "") ?? "";
+
+function screenDocumentation() {
+  const whose = [...new Set(data.pages.map((p) => p.module))];
+  const rows = (all) => h("div", { class: "rows" }, all.map(([p, name]) => h("a", { href: pageAt(p.id) }, name)));
+  // A source of one page is that page: its name is enough.
+  const sources = (all) => {
+    const named = [...new Set(all.map((p) => p.source))].map((s) => [s, all.filter((p) => p.source === s)]);
+    const alone = named.filter(([, of]) => of.length === 1).map(([s, [p]]) => [p, s]);
+    return [alone.length ? rows(alone) : null, ...named.filter(([, of]) => of.length > 1).map(([s, of]) => h("section", { class: "stack" }, h("h3", {}, s), rows(of.map((p) => [p, p.title]))))];
+  };
+  show(h("div", { class: "stack" }, h("h1", {}, "Documentation"), h("p", { class: "soft measure" }, "What the project and its modules give to read. The search looks in it too.")),
+    whose.map((m) => h("section", { class: "stack source" }, h("h2", {}, m ?? "This project"), sources(data.pages.filter((p) => p.module === m)))));
+}
+
+async function screenPage(id) {
+  const p = data.pages.find((x) => x.id === id);
+  if (!p) return missing(id);
+  let text;
+  try { text = p.text ?? (await invoke("page", { id })); } catch (e) { return say(String(e)); }
+  if (decodeURIComponent(location.hash) !== `#/page/${id}`) return;
+  show(h("div", { class: "stack measure" }, h("p", { class: "soft" }, h("a", { href: "#/documentation" }, "Documentation"), `, ${p.module ?? "this project"}, ${p.source}`), h("h1", {}, p.title), h("span", { class: "id" }, p.path)),
+    h("article", { class: "reading measure" }, markdown(text, p, true)));
+}
+
+/** Where a link of a page leads: another page, or one of the project's links. Anything else stays text. */
+function follow(href, page) {
+  if (/^https?:/.test(href)) return data.links.some((l) => l.address === href) ? outside({ address: href }) : null;
+  const path = [];
+  for (const part of [...page.path.split("/").slice(0, -1), ...href.split("#")[0].split("/")]) part === ".." ? path.pop() : part && part !== "." && path.push(part);
+  const at = (page.module ? `${page.module}:` : "") + path.join("/");
+  return href[0] !== "#" && data.pages.some((p) => p.id === at) ? { href: pageAt(at) } : null;
+}
+
+/** Only what guides use. Every piece of text goes through `h`, so markup in a page is shown, never applied. */
+function inline(text, page) {
+  const out = [];
+  const found = /(`+)(.+?)\1(?!`)|\*\*(.+?)\*\*|(?<![\w*])[*_](?![\s*_])([^*_]+?)[*_](?![\w*])|!?\[((?:`[^`]*`|[^\]`])*)\]\(([^)\s]+)[^)]*\)|<(https?:[^>\s]+)>|\\([!-/:-@[-`{-~])/;
+  for (let m; (m = found.exec(text)); text = text.slice(m.index + m[0].length)) {
+    out.push(text.slice(0, m.index));
+    if (m[2] != null) out.push(h("code", {}, m[2].trim()));
+    else if (m[3] != null) out.push(h("strong", {}, inline(m[3], page)));
+    else if (m[4] != null) out.push(h("em", {}, inline(m[4], page)));
+    else if (m[8] != null) out.push(m[8]);
+    else {
+      const [label, href] = m[7] ? [null, m[7]] : [m[5], m[6]];
+      const to = follow(href, page);
+      const shown = label == null || label === href ? [href] : inline(label, page);
+      out.push(to ? h("a", to, shown) : shown, !to && label !== href && label != null && /^https?:/.test(href) ? h("span", { class: "id" }, ` ${href}`) : null);
+    }
+  }
+  return [...out, text];
+}
+
+function markdown(text, page, whole = false) {
+  const lines = (whole ? text.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/<!--[\s\S]*?-->/g, "") : text).split(/\r?\n/);
+  const out = [];
+  const ITEM = /^(\s*)([-*+]|\d+[.)])(\s+)(.*)$/;
+  const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replaceAll("\\|", "|"));
+  const rule = (l) => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(l ?? "") && l.includes("|");
+  const starts = (i) => /^\s*(```|~~~|#{1,6}\s|>)/.test(lines[i]) || ITEM.test(lines[i]) || (lines[i].includes("|") && rule(lines[i + 1]));
+  let titled = !whole;
+  const first = lines.findIndex((l) => l.trim());
+  if (whole && lines[first]?.trim() === page.title) lines[first] = "";
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    const fence = /^(\s*)(`{3,}|~{3,})/.exec(line);
+    const head = /^\s*(#{1,6})\s+(.*?)\s*#*$/.exec(line);
+    const item = ITEM.exec(line);
+    if (!line.trim()) i++;
+    else if (fence) {
+      const code = [];
+      for (i++; i < lines.length && !(lines[i].trim().startsWith(fence[2]) && !lines[i].trim().replaceAll(fence[2][0], "")); i++) code.push(lines[i].startsWith(fence[1]) ? lines[i].slice(fence[1].length) : lines[i]);
+      i++;
+      out.push(h("pre", { tabindex: 0 }, code.join("\n")));
+    } else if (head) {
+      // The first title is the one of the screen.
+      if (head[1].length === 1 && !titled) titled = true;
+      else out.push(h(`h${Math.max(2, head[1].length)}`, {}, inline(head[2], page)));
+      i++;
+    } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push(h("hr")); i++; }
+    else if (/^\s*>/.test(line)) {
+      const quoted = [];
+      for (; i < lines.length && /^\s*>/.test(lines[i]); i++) quoted.push(lines[i].replace(/^\s*> ?/, ""));
+      out.push(h("blockquote", {}, markdown(quoted.join("\n"), page)));
+    } else if (item) {
+      const items = [];
+      const numbered = /\d/.test(item[2]);
+      for (let m; i < lines.length && (m = ITEM.exec(lines[i])) && m[1].length === item[1].length && /\d/.test(m[2]) === numbered;) {
+        const deep = m[1].length + m[2].length + Math.min(m[3].length, 4);
+        const inner = [m[4]];
+        for (i++; i < lines.length; i++) {
+          const indent = lines[i].search(/\S/);
+          if (indent >= deep || (indent > m[1].length && ITEM.test(lines[i]))) inner.push(lines[i].slice(Math.min(indent, deep)));
+          else if (indent < 0) {
+            const next = lines.slice(i).find((l) => l.trim());
+            if (!next || (next.search(/\S/) < deep && !(next.search(/\S/) === m[1].length && ITEM.test(next)))) break;
+            inner.push("");
+          } else if (!starts(i) && inner.at(-1)) inner.push(lines[i].trim());
+          else break;
+        }
+        items.push(h("li", {}, markdown(inner.join("\n"), page)));
+      }
+      out.push(h(numbered ? "ol" : "ul", numbered ? { start: parseInt(item[2], 10) } : {}, items));
+    } else if (line.includes("|") && rule(lines[i + 1])) {
+      const top = cells(line);
+      const rows = [];
+      for (i += 2; i < lines.length && lines[i].includes("|") && lines[i].trim(); i++) rows.push(cells(lines[i]));
+      out.push(h("div", { class: "scrolls", tabindex: 0 }, h("table", {}, h("thead", {}, h("tr", {}, top.map((c) => h("th", {}, inline(c, page))))), h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, inline(c, page)))))))));
+    } else {
+      const words = [line.trim()];
+      for (i++; i < lines.length && lines[i].trim() && !starts(i); i++) words.push(lines[i].trim());
+      out.push(h("p", {}, inline(words.join(" "), page)));
+    }
+  }
+  return out;
+}
+
 function screenProposals() {
   show(
     h("div", { class: "stack" }, h("h1", {}, "The roadmap"),
@@ -570,9 +692,10 @@ async function answersTo(query) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   return data.bricks.flatMap((b) => b.facts
     .filter((f) => words.every((w) => `${b.title} ${f.name} ${f.text}`.toLowerCase().includes(w)))
-    .map((f) => ({ at: `${b.id}.${f.name}`, title: b.title, text: f.text, source: "brick" }))).slice(0, 12);
+    .map((f) => ({ at: `${b.id}.${f.name}`, title: b.title, text: f.text, source: "brick" }))).slice(0, 12).concat(data.pages.filter((p) => words.every((w) => `${p.title} ${p.text}`.toLowerCase().includes(w))).slice(0, 5)
+    .map((p) => ({ at: p.id, title: p.title, text: passage(p.text, words), source: "page" })));
 }
-const target = (hit) => hit.source === "decision" ? `#/decision/${hit.at.split("/").pop().replace(".md", "")}` : hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
+const target = (hit) => hit.source === "page" ? pageAt(hit.at) : hit.source === "decision" ? `#/decision/${hit.at.split("/").pop().replace(".md", "")}` : hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
 const short = (text, max) => (text.length > max ? text.slice(0, max) + "…" : text);
 
 async function screenFind(query) {
@@ -599,7 +722,7 @@ function closest(words, items, max) {
 
 function named(text) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  const places = PLACES.filter(([, href]) => href !== "#/links" || data.links.length).map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
+  const places = PLACES.filter(([, href]) => (href !== "#/links" || data.links.length) && (href !== "#/documentation" || data.pages.length)).map(([name, href, note, sign]) => ({ name, href, note, sign: icon(sign) }));
   if (!words.length) return [["Go to", places]];
   const brick = (b) => ({ name: b.title, href: link(b.id), note: b.area ?? KIND[b.kind], sign: b.kind === "feature" && tile(areaOf(b)), around: `${b.id} ${b.area ?? ""}` });
   return [
@@ -641,9 +764,11 @@ async function narrow() {
   await new Promise((go) => setTimeout(go, 120));
   const hits = mine === asked ? await answersTo(text).catch(() => []) : [];
   if (mine !== asked) return;
-  const rules = hits.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: target(x), note: x.title }));
-  if (hits.length > rules.length) rules.push({ name: `Every rule close to “${text}”`, href: `#/find/${encodeURIComponent(text)}` });
-  mark(offer([...groups, ["Rules", rules]], `Nothing for “${text}”.`) ?? answers.querySelector("[role=option]"));
+  const pages = hits.filter((x) => x.source === "page").map((x) => ({ name: x.title, href: target(x), note: data.pages.find((p) => p.id === x.at)?.source, sign: icon("book") }));
+  const all = hits.filter((x) => x.source !== "page");
+  const rules = all.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: target(x), note: x.title }));
+  if (all.length > rules.length) rules.push({ name: `Every rule close to “${text}”`, href: `#/find/${encodeURIComponent(text)}` });
+  mark(offer([...groups, ["Rules", rules], ["Documentation", pages]], `Nothing for “${text}”.`) ?? answers.querySelector("[role=option]"));
 }
 
 for (const el of document.querySelectorAll("[data-icon]")) el[el.id === "search" ? "append" : "prepend"](icon(el.dataset.icon));
@@ -697,8 +822,8 @@ async function route() {
   if (!data) return;
   const path = decodeURIComponent(location.hash.slice(2));
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
-  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks }[screen] || screenTree)(rest);
-  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", preferences: "#/preferences" }[screen];
+  await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks, documentation: data.pages.length && screenDocumentation, page: screenPage }[screen] || screenTree)(rest);
+  const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", documentation: "#/documentation", page: "#/documentation", preferences: "#/preferences" }[screen];
   for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
 }
 
@@ -711,6 +836,7 @@ async function reload(draw = true) {
 function use() {
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
   document.querySelector('nav [href="#/links"]').hidden = !data.links.length;
+  document.querySelector('nav [href="#/documentation"]').hidden = !data.pages.length;
   document.getElementById("todo-count").textContent = Object.values(waiting()).reduce((n, all) => n + all.length, data.findings.length) || "";
 }
 

@@ -5,6 +5,7 @@ use crate::area::Area;
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
+use crate::documentation::Page;
 use crate::legacy::Legacy;
 use crate::module::{Link, Parts};
 use crate::project::Project;
@@ -27,6 +28,7 @@ pub struct Studio<'a> {
     pub proposals: Vec<ProposalView<'a>>,
     pub findings: Vec<Finding>,
     pub links: &'a [Link],
+    pub pages: &'a [Page],
 }
 
 #[derive(Serialize)]
@@ -81,6 +83,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),
         links: &parts.links,
+        pages: &parts.pages,
         bricks: p
             .bricks
             .values()

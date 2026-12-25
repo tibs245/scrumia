@@ -2,7 +2,7 @@
 
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
-use scrumia_spec::{decision, news, preferences, proposal, search, studio, Project};
+use scrumia_spec::{decision, documentation, news, preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -37,7 +37,7 @@ impl Asked {
     }
     fn parts(&self, root: &Path) -> Result<Parts, String> {
         let (composition, settings) = self.get(root)?;
-        Ok(module::parts(&composition, &settings))
+        Ok(module::parts(root, &composition, &settings))
     }
 }
 
@@ -58,7 +58,16 @@ struct Text {
 fn studio(root: State<Root>, asked: State<Asked>) -> Result<serde_json::Value, String> {
     let root = root.get()?;
     let project = Project::open_with(&root, &asked.get(&root)?.0)?;
-    serde_json::to_value(studio::view(&project, &asked.parts(&root)?)).map_err(|e| e.to_string())
+    let mut parts = asked.parts(&root)?;
+    parts.pages.iter_mut().for_each(|p| p.text.clear());
+    serde_json::to_value(studio::view(&project, &parts)).map_err(|e| e.to_string())
+}
+
+/// The text of one page, looked up among those named: no other file can be asked for.
+#[tauri::command(async)]
+fn page(root: State<Root>, asked: State<Asked>, id: String) -> Result<String, String> {
+    let parts = asked.parts(&root.get()?)?;
+    parts.pages.into_iter().find(|p| p.id == id).map(|p| p.text).ok_or_else(|| "This page is not one of the project's documentation.".into())
 }
 
 #[tauri::command(async)]
@@ -67,7 +76,9 @@ fn find(root: State<Root>, asked: State<Asked>, query: String) -> Result<Vec<sea
     let mut project = Project::open_with(&root, &asked.get(&root)?.0)?;
     let shown: Vec<String> = project.bricks.keys().filter(|id| project.is_reached(id)).cloned().collect();
     project.bricks.retain(|id, _| shown.contains(id));
-    Ok(search::find(&project, &query, 12))
+    let mut hits = search::find(&project, &query, 12);
+    hits.extend(documentation::find(&asked.parts(&root)?.pages, &query, 5));
+    Ok(hits)
 }
 
 /// Opens a link in the person's own browser, where their sessions are. Only a link the
@@ -134,7 +145,7 @@ fn main() {
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
         .manage(Asked(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![studio, find, browse, open, decide, approve, preferences, prefer, settle, changes])
+        .invoke_handler(tauri::generate_handler![studio, find, browse, page, open, decide, approve, preferences, prefer, settle, changes])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

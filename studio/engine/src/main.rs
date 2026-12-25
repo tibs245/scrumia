@@ -252,7 +252,7 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         "export" => {
             let file = a.word(1, "a file")?;
             let composition = module::compose(&root);
-            let parts = module::parts(&composition, &module::project_settings(&root, false));
+            let parts = module::parts(&root, &composition, &module::project_settings(&root, false));
             let project = Project::open_with(&root, &composition)?;
             proposal::write(Path::new(file), &studio::page(Some(&studio::view(&project, &parts)))?)?;
             say!("{file}");
