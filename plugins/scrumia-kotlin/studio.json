@@ -1,5 +1,8 @@
 {
   "links": {
     "Kotlin documentation": "https://kotlinlang.org/docs/"
+  },
+  "documentation": {
+    "Kotlin rules": "rules"
   }
 }

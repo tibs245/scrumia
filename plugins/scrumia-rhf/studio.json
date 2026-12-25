@@ -1,5 +1,8 @@
 {
   "links": {
     "React Hook Form documentation": "https://react-hook-form.com/docs"
+  },
+  "documentation": {
+    "React Hook Form rules": "rules"
   }
 }

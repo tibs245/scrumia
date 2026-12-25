@@ -2,5 +2,8 @@
   "tickets": {
     "from": "github",
     "shown": "board"
+  },
+  "documentation": {
+    "Working with roles on tickets": "rules"
   }
 }

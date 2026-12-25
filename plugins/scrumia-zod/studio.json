@@ -1,5 +1,8 @@
 {
   "links": {
     "Zod documentation": "https://zod.dev"
+  },
+  "documentation": {
+    "Zod rules": "rules"
   }
 }

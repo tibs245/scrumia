@@ -2,7 +2,7 @@ use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{brick, check, cross, decision, news, preferences, search, sketch, studio, weight, Project};
+use scrumia_spec::{brick, check, cross, decision, documentation, news, preferences, search, sketch, studio, weight, Project};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -698,7 +698,7 @@ fn a_module_asks_for_parts_and_what_is_unknown_is_said() {
     ]);
     let c = Composition { modules: ["net", "broken", "quiet"].map(|n| module(&t, n)).into(), problems: vec![] };
     let asked = json!({"links": {"Staging": "https://staging.example.org", "Gone": null}});
-    let parts = module::parts(&c, &Ok(asked.as_object().unwrap().clone()));
+    let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
     let links: Vec<_> = parts.links.iter().map(|l| (l.name.as_str(), l.module.as_deref())).collect();
     assert_eq!(links, [("Staging", None), ("Official guide", Some("net"))]);
     assert_eq!(parts.problems.len(), 3, "{:?}", parts.problems);
@@ -712,7 +712,7 @@ fn a_project_without_modules_is_asked_nothing() {
     let t = Tree::new(&[]);
     let c = module::compose(&t.0);
     assert_eq!(c, Composition::default());
-    assert_eq!(module::parts(&c, &module::project_settings(&t.0, true)), Parts::default());
+    assert_eq!(module::parts(&t.0, &c, &module::project_settings(&t.0, true)), Parts::default());
 }
 
 #[test]
@@ -734,7 +734,7 @@ fn asks(t: &Tree, project: serde_json::Value, modules: &[(&str, serde_json::Valu
         t.write(&format!("{name}/studio.json"), &asked.to_string());
     }
     let c = Composition { modules: modules.iter().map(|(n, _)| module(t, n)).collect(), problems: vec![] };
-    module::parts(&c, &Ok(project.as_object().unwrap().clone()))
+    module::parts(&t.0, &c, &Ok(project.as_object().unwrap().clone()))
 }
 
 #[test]
@@ -764,4 +764,32 @@ fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
     assert_eq!((b.read, b.total), (3, 9));
     assert!(b.holds("https://example.org/2") && b.holds("https://example.org/3") && !b.holds("javascript:alert(1)"));
     assert_eq!(board::parse(r#"{"ok":false,"error":"gh is not signed in"}"#, false).unwrap_err(), "gh is not signed in");
+}
+
+#[test]
+fn pages_are_read_inside_their_own_folder_only() {
+    let t = Tree::new(&[
+        ("net/studio.json", r#"{"documentation": {"Guides": "guides", "Again": "guides/a.md", "Out": "../secret", "Gone": "nowhere", "Code": "guides/x.txt"}}"#),
+        ("net/guides/a.md", "---\nk: v\n---\n\n```\n# not this\n```\n\n# The `first` one\n\nA payment is retried.\n"),
+        ("net/guides/deep/b.md", "A bare title\n\n# Later\n\nText.\n"),
+        ("net/guides/x.txt", "Text."),
+        ("net/guides/.hidden/c.md", "# Hidden\n"),
+        ("secret/s.md", "# Secret\n"),
+        ("docs/own.md", "Not a title, since it ends.\n"),
+    ]);
+    #[cfg(unix)]
+    for (to, at) in [("../../secret/s.md", "net/guides/link.md"), ("../../secret", "net/guides/folder"), ("..", "net/guides/loop")] {
+        std::os::unix::fs::symlink(to, t.0.join(at)).unwrap();
+    }
+    let c = Composition { modules: vec![module(&t, "net")], problems: vec![] };
+    let asked = json!({"documentation": {"Ours": "docs/own.md", "Taken away": null, "Absolute": "/etc"}});
+    let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
+    let pages: Vec<_> = parts.pages.iter().map(|p| (p.id.as_str(), p.title.as_str(), p.source.as_str())).collect();
+    assert_eq!(pages, [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]);
+    for expected in ["This project names the documentation `Absolute`: `/etc` leaves", "`Out`: `../secret` leaves", "`Gone`: `nowhere`", "`Code`: `guides/x.txt` is not a Markdown file", "`Guides`: `guides/"] {
+        assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
+    }
+    assert_eq!(parts.problems.len(), 5, "{:?}", parts.problems);
+    let hits = documentation::find(&parts.pages, "payment retried", 5);
+    assert!(hits.len() == 1 && hits[0].at == "net:guides/a.md" && hits[0].source == "page", "{hits:?}");
 }

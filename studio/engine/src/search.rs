@@ -60,7 +60,7 @@ pub fn find(project: &Project, query: &str, limit: usize) -> Vec<Hit> {
 }
 
 /// BM25, the title and the identifier counting double: they are what a reader names.
-fn rank(docs: Vec<Hit>, query: &str, limit: usize) -> Vec<Hit> {
+pub(crate) fn rank(docs: Vec<Hit>, query: &str, limit: usize) -> Vec<Hit> {
     let bags: Vec<BTreeMap<String, f64>> = docs
         .iter()
         .map(|d| {

@@ -12,7 +12,7 @@
 
 ## Data
 
-- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`. For the project, `settings.studio`. The parts today are `links` and `tickets`.
+- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`. For the project, `settings.studio`. The parts today are `links`, `tickets` and `documentation`.
 
 ## Technical
 

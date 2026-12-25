@@ -1,5 +1,9 @@
 {
   "links": {
     "Gradle Kotlin DSL": "https://docs.gradle.org/current/kotlin_dsl.html"
+  },
+  "documentation": {
+    "Gradle guides": "skills/scrumia-gradle/guides",
+    "Gradle decisions": "skills/scrumia-gradle/decisions"
   }
 }

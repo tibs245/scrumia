@@ -40,7 +40,11 @@ settings:
       Staging: https://staging.example.org
     tickets:
       shown: sprints
+    documentation:
+      How we work: docs/guides
 ```
+
+`documentation` takes a folder of Markdown files, or one, inside the project.
 
 They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML. The tickets also need `scrumia-github-project`, and `gh` signed in with the right to read projects.
 

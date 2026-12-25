@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+
 ### Changed
 - `scrumia-sprint` — a ticket's gate 1 runs the unit tests of the app it touches, not of all.
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given

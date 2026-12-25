@@ -6,6 +6,7 @@ use crate::board::Tickets;
 use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
+use crate::documentation::Page;
 use crate::legacy::Legacy;
 use crate::module::{Link, Parts};
 use crate::project::Project;
@@ -30,6 +31,7 @@ pub struct Studio<'a> {
     pub links: &'a [Link],
     /// Where tickets are read from. They are never in here: reading them reaches the network.
     pub tickets: Option<&'a Tickets>,
+    pub pages: &'a [Page],
 }
 
 #[derive(Serialize)]
@@ -85,6 +87,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         findings: check::all(p).into_iter().chain(asked).collect(),
         links: &parts.links,
         tickets: parts.tickets.as_ref(),
+        pages: &parts.pages,
         bricks: p
             .bricks
             .values()

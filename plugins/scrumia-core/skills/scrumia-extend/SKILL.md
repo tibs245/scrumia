@@ -105,14 +105,20 @@ only says which part it wants, and with what. Nothing here is executed. The part
 |---|---|
 | `links` | name → address, `http://` or `https://` only |
 | `tickets` | `from`: where they are read, `github` today; `shown`: `board` or `sprints` first |
+| `documentation` | title → a folder or a `.md` file inside this module |
 
 ```json
-{ "links": { "Kotlin documentation": "https://kotlinlang.org/docs/" } }
+{
+  "links": { "Kotlin documentation": "https://kotlinlang.org/docs/" },
+  "documentation": { "Kotlin rules": "rules" }
+}
 ```
 
 A project asks for the same parts for itself, under `settings.studio` in
 `.scrumia/config.yaml`; an address that only holds on one machine goes in
-`.scrumia/config.local.yaml`, and a page exported from the studio leaves it out. A part the
+`.scrumia/config.local.yaml`, and a page exported from the studio leaves it out. A page
+of documentation is Markdown already on the machine: a path that leaves the module, or the
+project when the project names it, is refused and named. A part the
 studio does not have is named on its screen and the rest shows, so a module may ask for one
 that is newer than the reader's studio.
 

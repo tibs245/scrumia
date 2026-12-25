@@ -1,0 +1,35 @@
+# The studio: the documentation at hand
+
+- area: Specs and studio
+- uses: mechanism/module-contribution
+- sketch: sketches/studio-documentation.html
+
+## Why
+
+- `value`: For whoever builds or reviews: the good practices the project follows are one search away, instead of somewhere in the folder of a module.
+- `measure`: Not instrumented today; read by asking whether people open the guides of their modules from here.
+
+## Rules
+
+- `sources`: The section gathers sources: the guides each installed module names, and the folders or files the project names. Each page says which source it comes from.
+- `on-the-machine-only`: Only Markdown files already on the machine are read. A path that leaves the folder of whoever names it, through a link of the file system included, is not read, and the studio says which.
+- `read-only`: Nothing is edited there, and a page runs no script: what it holds is shown as text, markup included.
+- `export-carries-the-pages`: A page exported from the studio carries the text of the documentation the project and its modules name, so that it can be read elsewhere. What a machine's own settings name is left out.
+
+## Screen
+
+- `grouped`: The pages of the project come first, then those of each module under its name, each under the title its source was given.
+- `links-in-a-page`: A link to another page of the documentation opens it here. An address of the web opens only when it is one of the project's links; any other is written out, to be copied.
+- `searched-too`: The quick search answers with these pages, after the features and the rules.
+- `no-source-no-screen`: Without any page, neither the screen nor its place in the menu and the search exists.
+
+## Data
+
+- `setting`: A title and a path each, under `documentation` of a module's `studio.json`, or of `settings.studio` for the project. The path names a folder, read with what it holds, or one `.md` file.
+
+## Criteria
+
+- `module-guides-listed` (nominal): Given a project that runs a module shipping guides, when the section is opened, then they are listed under that module and open for reading; without the module, they are not there. Test: `studio/tests/window.js`, `a_project_without_modules_is_asked_nothing`.
+- `stays-in-its-folder` (limit): Given a source whose path or whose file leads out of its folder, when the documentation is read, then nothing outside is read, the studio names it, and the other pages show. Test: `pages_are_read_inside_their_own_folder_only`.
+- `markup-is-text` (limit): Given a page that holds an HTML element with a script, when it is opened, then the element is shown as text and nothing runs. Test: `studio/tests/window.js`.
+- `found-by-the-quick-search` (nominal): Given a word that only a page holds, when it is typed in the quick search, then the page is offered after the rules. Test: `studio/tests/window.js`, `studio/tests/page.js`.
