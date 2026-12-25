@@ -6,6 +6,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
+- `scrumia-brick` gives each new brick an icon nobody carries yet, so that people find it at
+  a glance in the studio.
 
 ## [0.6.0] - 2026-12-24
 ### Added

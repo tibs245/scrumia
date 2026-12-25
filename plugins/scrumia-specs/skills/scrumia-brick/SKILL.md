@@ -14,6 +14,7 @@ Experimental: a project uses this beside the per-feature format, and converts on
 ```markdown
 # Writes go through one queue
 
+- icon: list-end
 - params: store, things
 - uses: constraint/names-not-numbers
 - sketch: sketches/inbox.html
@@ -29,7 +30,8 @@ Experimental: a project uses this beside the per-feature format, and converts on
 
 - One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`), then the text.
 - Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion.
-- A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- 🔁 Follow-up (violet): What is under way.` A shared brick has none.
+- A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
+- `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - Nothing else is allowed in the file. No ticket number.
 
