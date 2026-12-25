@@ -16,7 +16,7 @@
 
 - `error-in-both`: Both `scrumia-extends --check` and `tools/validate.py` make an error of a `runs` name nothing publishes, and of a `runs` name published from another source.
 - `error-in-the-project-check`: Only `scrumia-extends --check` makes an error of a contribution to a register nobody opens, and of two modules opening one register.
-- `error-in-the-validator`: Only `tools/validate.py` makes an error of a fragment path that leaves its module, a fragment path that names no file, a register naming a skill the module does not ship, a register the module opens that no skill of its own asks for, and a line of `dependencies.jsonl` that is not a name.
+- `error-in-the-validator`: Only `tools/validate.py` makes an error of a fragment path that leaves its module, a fragment path that names no file, a register naming a skill the module does not ship, a register the module opens that no skill of its own asks for, a line of `dependencies.jsonl` that is not a name, and a module brought with another that this marketplace does not carry.
 - `softer-in-the-project`: A `runs` name with no source at all is reported and passes in `--check`, and is an error in the validator. A publisher declaring no repository is reported and passes in `--check`, and is a warning in the validator.
 - `nothing-for-an-empty-register`: A register nothing contributes to raises nothing in either: an empty table is an answer.
 - `orphan-contribution-is-an-error`: A contribution to a register nobody opens is an error because it is the silent one: a register name is a free string, one typo turns a module's whole contribution into a file nobody reads, and no other signal exists.

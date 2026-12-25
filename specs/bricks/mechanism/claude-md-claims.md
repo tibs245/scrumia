@@ -20,7 +20,8 @@
 
 - `honoured`: The declaration is `resolved` or `shadow` and the file names it, whichever way. The capability is here.
 - `unclaimed`: The declaration is `resolved` or `shadow` and the file does not name it. The capability is here either way.
-- `not-claimed` [BR-8]: `not claimed`: the declaration is `absent` or `conflict` and the file of its scope does not name it, a claim the composition makes that nobody stated. Exit non-zero.
+- `comes-with-another`: `comes with <key>`: the declaration was brought by another module, is `absent` or `conflict`, and the file does not name it. Nobody wrote it, so the file owes no sentence about it. Exit 0.
+- `not-claimed` [BR-8]: `not claimed`: the project wrote the declaration, it is `absent` or `conflict`, and the file of its scope does not name it, a claim the composition makes that nobody stated. Exit non-zero.
 - `unsourced`: The declaration is `absent` or `conflict`, states no source the grammar admits (from the retired list, no source, or a fourth thing such as `foo:x`), and the file names only the module. No wording could have repeated an origin the configuration does not give; keying the declaration by source is the fix. The test is the source, not the key's shape.
 - `named-as-absent`: `named as absent`: the declaration is `absent` or `conflict` and the file names its key, so the reader sees what is missing and where it would come from.
 - `reachable`: The declaration is `absent` or `conflict`, from a marketplace or inside the project, or bound under another key, and the file names only the module. What is missing is the module, not the sentence.
