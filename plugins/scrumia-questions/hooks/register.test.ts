@@ -46,8 +46,8 @@ const said = (ran: { text?: string; result?: unknown; deny?: string }) =>
 describe('questions inbox', () => {
   test('parks a question and numbers them in order', async ($, on) => {
     prepare(on)
-    expect(said(await $.tool.call(ASK))).toContain('#1 parked')
-    expect(said(await $.tool.call(ASK))).toContain('#2 parked')
+    expect(said(await $.tool.call(ASK))).toContain('Question 1 parked')
+    expect(said(await $.tool.call(ASK))).toContain('Question 2 parked')
   })
 
   test('a blocking question says not to go ahead, a non-blocking one says to carry on', async ($, on) => {
@@ -59,7 +59,7 @@ describe('questions inbox', () => {
   test('three parallel calls keep three questions', async ($, on) => {
     prepare(on)
     const ran = await Promise.all([$.tool.call(ASK), $.tool.call(ASK), $.tool.call(ASK)])
-    expect(ran.map(said).join(' ')).toMatch(/#1 .*#2 .*#3/)
+    expect(ran.map(said).join(' ')).toMatch(/Question 1 .*Question 2 .*Question 3/)
     const ui = await $.ui.mount({ plugin: 'scrumia-questions', surface: 'terminal', ...PANE })
     for (const key of ['q1', 'q2', 'q3']) {
       expect(await ui.find({ key })).toBeDefined()
@@ -103,7 +103,7 @@ describe('questions inbox', () => {
         prepare(on)
         const ran = await $.tool.call(input as typeof ASK)
         expect(ran.deny).toContain(reason)
-        expect(said(await $.tool.call(ASK))).toContain('#1 parked')
+        expect(said(await $.tool.call(ASK))).toContain('Question 1 parked')
       })
     }
 
@@ -116,14 +116,14 @@ describe('questions inbox', () => {
     test('a multi-line context and impact are accepted', async ($, on) => {
       prepare(on)
       const ran = await $.tool.call({ ...ASK, context: 'Line one\n\nLine two', impact: 'A\nB' })
-      expect(said(ran)).toContain('#1 parked')
+      expect(said(ran)).toContain('Question 1 parked')
     })
   })
 
   test('six options are accepted, seven are refused', async ($, on) => {
     prepare(on)
     const six = ['1', '2', '3', '4', '5', '6']
-    expect(said(await $.tool.call({ ...ASK, options: six, recommended: '1' }))).toContain('#1 parked')
+    expect(said(await $.tool.call({ ...ASK, options: six, recommended: '1' }))).toContain('Question 1 parked')
     expect((await $.tool.call({ ...ASK, options: [...six, '7'], recommended: '1' })).deny).toContain('1 to 6')
   })
 
@@ -147,7 +147,7 @@ describe('questions inbox', () => {
       expect(seen.texts[0]).toBe('go on')
       expect(seen.contexts[0]!.join('\n')).toContain('Answer: 30 euros / 6')
       expect(seen.contexts[0]!.join('\n')).toContain('Additional notes: surtout pas plus de 6')
-      expect(seen.contexts[0]!.join('\n')).toContain('#1 (#3528)')
+      expect(seen.contexts[0]!.join('\n')).toContain('question 1 (#3528)')
       expect(seen.contexts[1]).toEqual([])
       await ui.unmount()
     })
@@ -201,8 +201,8 @@ describe('questions inbox', () => {
       const ui = await $.ui.mount({ plugin: 'scrumia-questions', surface, ...PANE })
       await ui.press({ key: 'send-all' })
       await $.prompt.submit({ text: 'go', origin: COMPOSER })
-      expect(seen.contexts[0]!.join('\n')).toContain('#1')
-      expect(seen.contexts[0]!.join('\n')).not.toContain('#2')
+      expect(seen.contexts[0]!.join('\n')).toContain('question 1')
+      expect(seen.contexts[0]!.join('\n')).not.toContain('question 2')
       expect(await ui.find({ key: 'q1' })).toBeUndefined()
       expect(await ui.find({ key: 'q2' })).toBeDefined()
       await ui.unmount()
@@ -214,7 +214,7 @@ describe('questions inbox', () => {
       const ui = await $.ui.mount({ plugin: 'scrumia-questions', surface, ...PANE })
       await ui.press({ key: 'remove' })
       expect(await ui.find({ key: 'q1' })).toBeUndefined()
-      expect(said(await $.tool.call(ASK))).toContain('#2 parked')
+      expect(said(await $.tool.call(ASK))).toContain('Question 2 parked')
       await ui.unmount()
     })
   }
@@ -242,10 +242,10 @@ describe('questions inbox', () => {
     seen.root = '/project-b'
     await $.prompt.submit({ text: 'elsewhere', origin: COMPOSER })
     expect(seen.contexts[0]).toEqual([])
-    expect(said(await $.tool.call(ASK))).toContain('#1 parked')
+    expect(said(await $.tool.call(ASK))).toContain('Question 1 parked')
     seen.root = '/project-a'
     await $.prompt.submit({ text: 'back', origin: COMPOSER })
-    expect(seen.contexts[1]!.join('\n')).toContain('#1 (#3528)')
+    expect(seen.contexts[1]!.join('\n')).toContain('question 1 (#3528)')
     await ui.unmount()
   })
 
@@ -305,8 +305,8 @@ describe('questions inbox', () => {
     await ui.press({ key: 'filter-non-blocking' })
     await ui.press({ key: 'send-all' })
     await $.prompt.submit({ text: 'go', origin: COMPOSER })
-    expect(seen.contexts[0]!.join('\n')).toContain('#2')
-    expect(seen.contexts[0]!.join('\n')).not.toContain('#1')
+    expect(seen.contexts[0]!.join('\n')).toContain('question 2')
+    expect(seen.contexts[0]!.join('\n')).not.toContain('question 1')
     await ui.press({ key: 'filter-all' })
     await ui.unmount()
   })

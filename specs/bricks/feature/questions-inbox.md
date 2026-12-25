@@ -5,8 +5,8 @@
 - uses: data/question
 - uses: constraint/typed-by-the-person
 - uses: constraint/delivered-when-the-prompt-passes (carried = "a sent answer")
-- uses: constraint/kept-on-the-machine (state = "the inbox", owner = "the project root the questions were asked in")
-- uses: constraint/one-write-queue (store = "the inbox", things = "questions parked", owner = "project")
+- uses: constraint/kept-on-the-machine (owner = "the project root the questions were asked in", state = "the inbox")
+- uses: constraint/one-write-queue (owner = "project", store = "the inbox", things = "questions parked")
 - sketch: sketches/questions-inbox.html
 
 ## Why
@@ -24,6 +24,7 @@
 - `shared-by-the-project` [BR-q12]: Two sessions open on the same project share its inbox: an answer given in one session is delivered at the next typed prompt of whichever session reads the project first.
 - `dropped-after-thirty-days` [BR-q14]: A delivered question is dropped thirty days after it was delivered, at the next delivery that follows. A question stored without its delivery time counts from the day it was asked. A question not yet answered or not yet delivered is never dropped by age.
 - `what-it-is-not`: It is not a tracker and not a chat: it holds no decision once delivered, and it asks nothing of the person on its own. It reads nothing of the other modules; the linked ticket is free text.
+- `numbers-without-a-hash`: A question's number is written "question 3", never with a leading hash, so nothing reads it as a ticket.
 
 ## Screen
 
@@ -63,3 +64,4 @@
 - `untyped-prompt-carries-nothing` (limit) [AC-62, BR-q9]: Given an answer sent, when a prompt arrives from a task notification, a peer, a coordinator, a scheduled trigger, an unclassified origin, another plugin, or with no origin, then the person types a prompt, then the first carries nothing and the answer is not marked delivered; the typed one carries it. Test: the answers wait for a prompt the person typed (each untyped origin leaves them where they are; a prompt with no origin leaves them where they are).
 - `typed-prompt-takes-answers` (nominal) [AC-63, BR-q9, BR-q12]: Given an answer sent, in a project that two sessions share, when a prompt typed by the person reaches the session that reads the project first, then that prompt carries the answer, once. Test: the answers wait for a prompt the person typed (composer, bridge and a plugin submitting as the person take them).
 - `dropped-from-asking` (limit) [AC-64, BR-q14]: Given a delivered question stored without a delivery time, asked forty days ago, and another asked five days ago, when the next delivery happens, then the first is dropped and the second kept. Test: a delivered question stored without deliveredAt is purged from the day it was asked.
+- `number-is-not-a-ticket` (limit): Given an answer returned for question 3, when the issues table reads the conversation, then it lists no ticket 3. Test: a parked question is numbered without a hash by the inbox's own tests; `plugins/scrumia-issues/hooks/register.test.ts` > a question number is not a ticket.

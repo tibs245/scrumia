@@ -13,7 +13,6 @@
 - `not-a-ticket` [BR-i10]: Code spans and fenced code are left out. A number preceded by a word character, `&` or `/` (an entity, a link fragment) is not a ticket. A hash followed by a number with a leading zero (`0012`, `000`) is not a ticket, since a ticket number starts with 1 to 9.
 - `limit-colours` [BR-i10]: Known limit: a three-digit colour made of digits other than zeros (`111`), outside code, is read as a ticket.
 - `limit-final-text` [BR-i11]: Known limit: only the final text of a turn is seen. A ticket named only in text the agent wrote before a tool call within the turn is missed, and that is stated rather than hidden.
-- `limit-question-numbers`: Known limit: the `scrumia-questions` mod writes its own numbers with a hash too, so an agent that cites a question that way adds a ticket that does not exist, as not assessed. The mod cannot tell a question from a ticket; the agent records it as `Unknown` with `remaining` saying so, or the person ignores the row.
 
 ## Criteria
 

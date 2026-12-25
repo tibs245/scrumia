@@ -164,7 +164,7 @@ const deliveryNote = (ready: Question[]) =>
     '[scrumia-questions] The person answered questions you parked. The question texts are yours; the answers and notes are theirs.',
     ...ready.map(
       one =>
-        `- #${one.id}${one.ticket ? ` (${one.ticket})` : ''} ${one.question}\n  Answer: ${one.answer!.text}${one.answer!.notes ? `\n  Additional notes: ${one.answer!.notes}` : ''}`,
+        `- question ${one.id}${one.ticket ? ` (${one.ticket})` : ''} ${one.question}\n  Answer: ${one.answer!.text}${one.answer!.notes ? `\n  Additional notes: ${one.answer!.notes}` : ''}`,
     ),
   ].join('\n')
 
@@ -232,8 +232,8 @@ export const register: Register = on => {
 
     return {
       result: asked.isBlocking
-        ? `Question #${id} parked and it blocks. Do not go ahead on the part that depends on it; carry on with what does not. The answer arrives in a later prompt.`
-        : `Question #${id} parked. Carry on without waiting; the answer arrives in a later prompt.`,
+        ? `Question ${id} parked and it blocks. Do not go ahead on the part that depends on it; carry on with what does not. The answer arrives in a later prompt.`
+        : `Question ${id} parked. Carry on without waiting; the answer arrives in a later prompt.`,
     }
   })
 
@@ -358,7 +358,7 @@ export const register: Register = on => {
                   {readyAnswer(one, draftOf(one)) ? '✓ ready ' : `… ${missing(one, draftOf(one))} `}
                 </Text>
                 <Text bold={one.id === current.id}>
-                  #{one.id} {one.ticket ? `${one.ticket} · ` : ''}
+                  {one.id}. {one.ticket ? `${one.ticket} · ` : ''}
                   {one.question.slice(0, 60)}
                 </Text>
               </Button>
@@ -378,7 +378,7 @@ export const register: Register = on => {
                 {isBlockingQuestion(current) ? '● BLOCKING' : '○ CAN WAIT'}
               </Text>
               {current.ticket && <Text dimColor>{current.ticket}</Text>}
-              <Text dimColor>#{current.id}</Text>
+              <Text dimColor>question {current.id}</Text>
               <Button key="remove" label="Remove" onPress={() => remove($, current.id)} />
             </Box>
             <Text bold>{current.question}</Text>
