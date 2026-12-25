@@ -3,9 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
-### Changed
-- The description no longer promises the six satellites in one key: each is declared beside
-  the pivot. One line bringing them all is a proposal, not a capability.
+### Added
+- Installing and declaring this module now brings its six satellites, as its description
+  promised: they are its manifest's `dependencies`. A project that lists the seven by hand
+  keeps working, and its own declarations win.
 
 ## [0.2.0] - 2026-08-22
 ### Added

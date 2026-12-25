@@ -897,6 +897,75 @@ modules:
     shutil.rmtree(project)
 
 
+def test_a_module_brings_the_ones_its_manifest_names() -> None:
+    print("one line declares a preset and the modules it comes with")
+    six = {"scrumia-kotlin", "scrumia-gradle", "scrumia-ktor", "scrumia-material3",
+           "scrumia-effect", "scrumia-functional-programming"}
+    preset = "scrumia-kotlin-multiplatform-mobile"
+    app = f"""
+project: {{ name: "Mobile" }}
+modules: {{}}
+apps:
+  - name: mobile
+    path: mobile
+    modules:
+      "tibs245/scrumia:{preset}": {{}}
+  - {{ name: web, path: web }}
+"""
+    config = config_with(app)
+    code, out, err = run(["implement", "--app", "mobile", "--json"], config)
+    got = {row["module"] for row in json.loads(out)} if code == 0 else set()
+    check("the real preset's six modules are in the app's table", six | {preset} <= got, f"{got} {err}")
+    code, out, _ = run(["implement", "--app", "web", "--json"], config)
+    check("and in no other app's", code == 0 and json.loads(out) == [], out[:200])
+    code, out, _ = run(["--modules"], config)
+    check("the list says who brought them", "1 declared, 6 brought, 7 resolved" in out
+          and out.count(f"comes with `tibs245/scrumia:{preset}`") == 6, out[:300])
+    config.unlink()
+
+    shared = Path(tempfile.mkdtemp())
+    def brings(name: str, *others) -> None:
+        make_module(shared / name, name)
+        manifest = shared / name / ".claude-plugin" / "plugin.json"
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        manifest.write_text(json.dumps({**data, "dependencies": list(others)}), encoding="utf-8")
+    brings("pack", "one", {"name": "two", "version": "^1.0.0"}, "far@elsewhere",
+           {"name": "farther", "marketplace": "elsewhere"}, "missing")
+    brings("one", "pack")
+    brings("two", "three")
+    make_module(shared / "three", "three")
+    project = project_with("""
+project: { name: "Pack" }
+modules:
+  "shared:pack": {}
+""")
+    config = project / ".scrumia" / "config.yaml"
+    code, out, _ = run(["--modules", "--json"], config, shared=shared)
+    keys = [row["key"] for row in json.loads(out)]
+    check("from the preset's own source, through the ones it brings, once each",
+          sorted(keys) == ["shared:missing", "shared:one", "shared:pack", "shared:three", "shared:two"], keys)
+    (project / "CLAUDE.md").write_text("We run `shared:pack`.\n", encoding="utf-8")
+    code, out, err = run(["--claims"], config, shared=shared)
+    check("the file owes no sentence about one that came along, even missing",
+          code == 0 and "comes with `shared:pack`" in out, f"exit {code}: {err or out[:300]}")
+
+    (project / ".scrumia" / "modules").mkdir(parents=True)
+    make_module(project / ".scrumia" / "modules" / "one", "one")
+    config.write_text("""
+project: { name: "Pack" }
+modules:
+  "shared:pack": {}
+  "local:one": { params: { strict: true } }
+apps:
+  - { name: web, path: web, modules: { "shared:pack": {} } }
+""", encoding="utf-8")
+    code, out, _ = run(["--modules", "--json"], config, shared=shared)
+    ones = [row["key"] for row in json.loads(out) if row["module"] == "one"]
+    check("the project's own declaration wins, in its apps too", ones == ["local:one"], ones)
+    shutil.rmtree(shared)
+    shutil.rmtree(project)
+
+
 def test_a_project_with_no_claude_md_claims_nothing() -> None:
     print("no CLAUDE.md anywhere is reported and is not a failure")
     absent = """
@@ -1153,6 +1222,7 @@ def main() -> int:
     test_ac7_what_claude_md_claims_survives_a_clone()
     test_claims_matches_a_name_at_its_edges_and_only_where_reach_is_at_stake()
     test_claims_answers_for_a_shadow_a_conflict_and_a_named_file()
+    test_a_module_brings_the_ones_its_manifest_names()
     test_a_project_with_no_claude_md_claims_nothing()
     test_claims_refuses_to_answer_when_it_could_not_read()
     test_ac14_per_app_stub_is_reconciled_against_its_own_scope()

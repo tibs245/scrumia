@@ -16,7 +16,7 @@ The six rule families the module contributes are organised by what they govern, 
 | KMP target declaration | [`${CLAUDE_SKILL_DIR}/../../rules/kmp-target-declaration.md`](${CLAUDE_SKILL_DIR}/../../rules/kmp-target-declaration.md) |
 | KMP-shaped Gradle wiring | [`${CLAUDE_SKILL_DIR}/../../rules/kmp-shaped-gradle-wiring.md`](${CLAUDE_SKILL_DIR}/../../rules/kmp-shaped-gradle-wiring.md) |
 
-The module is the **pivot** for Kotlin Multiplatform Mobile in a composition. It goes with six satellites (`scrumia-kotlin`, `scrumia-gradle`, `scrumia-ktor`, `scrumia-material3`, `scrumia-effect`, `scrumia-functional-programming`), which the project declares beside it in `.scrumia/config.yaml` to receive their rules too: declaring the pivot alone brings the KMP-specific rules only. A project that does not declare the pivot but does declare the satellites still receives their rules unchanged; the pivot is not a prerequisite for any of them.
+The module is the **pivot** for Kotlin Multiplatform Mobile in a composition. It brings six satellites (`scrumia-kotlin`, `scrumia-gradle`, `scrumia-ktor`, `scrumia-material3`, `scrumia-effect`, `scrumia-functional-programming`), named in its manifest: declaring the pivot in `.scrumia/config.yaml` is enough to receive their rules too. A project that does not declare the pivot but does declare the satellites still receives their rules unchanged; the pivot is not a prerequisite for any of them.
 
 ## The dissociation
 
