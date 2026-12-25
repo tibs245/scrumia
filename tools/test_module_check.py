@@ -365,6 +365,15 @@ def test_ac10_extension_data(tmp: Path) -> None:
     check("a directive reading a file the module does not ship is a finding",
           any("gone.md" in f["message"] for f in envelope["findings"]), messages(envelope))
 
+    _, envelope = verdict(module(tmp / "studio", **{
+        "README.md": README,
+        "studio.json": "[]",
+        "bricks__constraint__kept.md": "# Kept\n",
+        "bricks__feature__pay.md": "# Pay\n",
+    }))
+    check("a studio.json that is no object and a brick of a kind no module ships are each a finding",
+          sorted(f["file"] for f in envelope["findings"]) == ["bricks/feature/pay.md", "studio.json"], messages(envelope))
+
     # Whose bin/ publishes a name is invisible from one tree, so a source that resolves
     # nowhere is not this surface's to refuse — only an entry that names none.
     _, envelope = verdict(module(tmp / "ac10f", **{

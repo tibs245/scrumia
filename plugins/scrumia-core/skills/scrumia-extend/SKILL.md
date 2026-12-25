@@ -1,6 +1,6 @@
 ---
 name: scrumia-extend
-description: The ScrumIA extension protocol — how a main skill opens a register, how any module contributes directives to it as pure data, and how scrumia-extends renders the table an agent picks from. Load it before writing or changing a module's extends.json, registers.json or dependencies.jsonl, or before adding an extension point to a skill.
+description: The ScrumIA extension protocol — how a main skill opens a register, how any module contributes directives to it as pure data, and how scrumia-extends renders the table an agent picks from. Load it before writing or changing a module's extends.json, registers.json, dependencies.jsonl, studio.json or bricks/, or before adding an extension point to a skill.
 ---
 
 # Extending a skill
@@ -19,11 +19,11 @@ The skill gets a table. It takes what the task needs. Nothing about that table i
 into the skill, so a project that runs different modules gets different directives from
 the same skill, and adding a module changes what the skill applies without editing it.
 
-## The three files a module may ship
+## The data a module may ship
 
-All three sit at the **module root**, next to `.claude-plugin/`. All three are pure data:
+All of it sits at the **module root**, next to `.claude-plugin/`. It is all pure data:
 no path outside the module, no condition, no prose that instructs. A module ships the ones
-it needs and omits the rest — omitting all three is a valid module.
+it needs and omits the rest — omitting everything is a valid module.
 
 The first two are JSON because they are keyed — a register groups its directives, and the
 key is written once. The third is JSONL because it is a flat list, where a grouping key
@@ -34,6 +34,8 @@ would have nothing to group.
 | `registers.json` | which registers this module **opens** | register → `{ skill, purpose }` |
 | `extends.json` | what this module **contributes** | register → array of directives |
 | `dependencies.jsonl` | what this module **runs** | one `<source>:<name>` per line |
+| `studio.json` | which parts of ScrumIA Studio it **configures** | part → its settings |
+| `bricks/` | spec bricks a project may **include** | `<constraint\|data\|mechanism>/<name>.md` |
 
 ### `registers.json` — what this module opens
 
@@ -94,6 +96,33 @@ the module installs them, and declaring it declares them, in the same scope. It 
 preset, whose job is to bring a stack: a module that only runs another's command names it in
 `dependencies.jsonl`, below.
 
+### `studio.json` — what this module shows in the studio
+
+What needs code is part of the studio and stays asleep until something asks for it; a module
+only says which part it wants, and with what. Nothing here is executed. The parts that exist:
+
+| Part | Shape |
+|---|---|
+| `links` | name → address, `http://` or `https://` only |
+
+```json
+{ "links": { "Kotlin documentation": "https://kotlinlang.org/docs/" } }
+```
+
+A project asks for the same parts for itself, under `settings.studio` in
+`.scrumia/config.yaml`; an address that only holds on one machine goes in
+`.scrumia/config.local.yaml`, and a page exported from the studio leaves it out. A part the
+studio does not have is named on its screen and the rest shows, so a module may ask for one
+that is newer than the reader's studio.
+
+### `bricks/` — specs this module brings
+
+A project whose specs are composed of bricks includes one by the module's name:
+`- uses: scrumia-kotlin:constraint/null-safety`. The text is read from the installed module
+each time and never copied. Inside the module, one brick includes another by its plain name.
+Ship a constraint, a data or a mechanism, never a feature: what the product does is the
+project's to say.
+
 ### `dependencies.jsonl` — what this module runs
 
 The outward edges, declared by the caller rather than inferred from prose. One record per
@@ -140,7 +169,7 @@ repository makes the source *unchecked*, reported as such and never as a match.
 
 ## Where the module contributing this may live
 
-Nowhere in this protocol does it matter. A module contributes the same three files and
+Nowhere in this protocol does it matter. A module contributes the same files and
 gets the same rows whether it sits in a marketplace, in a directory of checkouts shared
 between a person's projects, or at `.scrumia/modules/<module>/` inside one project — and
 the anatomy standard is the same in all three, which is what makes moving between them

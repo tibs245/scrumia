@@ -425,6 +425,17 @@ class Checker:
                     self.report(path, "module-anatomy/BR-8", f"`{register}` → {label} reads a file this module does not ship → {frag}")
 
         self.check_dependencies()
+        self.check_studio()
+
+    def check_studio(self) -> None:
+        """Whether the studio has the parts asked for is the studio's to say: its version
+        is not in this tree."""
+        self.data_file("studio.json")
+        folder = self.root / "bricks"
+        for path in sorted(p for p in folder.rglob("*") if p.is_file()) if folder.is_dir() else ():
+            name = path.relative_to(folder).as_posix()
+            if not re.fullmatch(r"(constraint|data|mechanism)/[a-z0-9]+(-[a-z0-9]+)*\.md", name):
+                self.report(path, "module-anatomy/BR-8", f"`bricks/{name}` is never read — a brick is bricks/<constraint|data|mechanism>/<name>.md")
 
     def check_dependencies(self) -> None:
         path = self.root / "dependencies.jsonl"
