@@ -4,10 +4,9 @@ The Kotlin Multiplatform Mobile implementation slot: a composition preset carryi
 KMP-specific rules for `expect`/`actual` across source sets, the source-set layout
 (commonMain, androidMain, iosMain, the JVM desktop target), the iOS/Android split
 (platform-specific tests and dependencies), Cocoapods and Swift interop, target declaration,
-and KMP-shaped Gradle wiring. Re-exports six satellites by configuration: `scrumia-kotlin`,
-`scrumia-gradle`, `scrumia-ktor`, `scrumia-material3`, `scrumia-effect`,
-`scrumia-functional-programming`. Plugs in app by app; a Kotlin Multiplatform Mobile
-project declares one key and gets the KMP rules *and* the satellites' rules.
+and KMP-shaped Gradle wiring. Plugs in app by app. It goes with six satellites, which the
+project declares beside it to get their rules too: `scrumia-kotlin`, `scrumia-gradle`,
+`scrumia-ktor`, `scrumia-material3`, `scrumia-effect`, `scrumia-functional-programming`.
 
 A Kotlin Multiplatform Mobile project names this pivot in its own `modules` the same way
 a Rust app names `scrumia-impl-rust` or a pure-JVM/Android project names `scrumia-kotlin`
