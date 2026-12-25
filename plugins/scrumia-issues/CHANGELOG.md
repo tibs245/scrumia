@@ -2,6 +2,11 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Changed
+- The README drops a known limit: `scrumia-questions` no longer writes its numbers like
+  tickets.
+
 ## [0.1.2] - 2026-10-10
 ### Fixed
 - The colour of a status in the pane is derived from the tracker's columns (the done column

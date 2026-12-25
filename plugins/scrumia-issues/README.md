@@ -115,9 +115,6 @@ claude --plugin-dir plugins/scrumia-issues
 - The status is what the agent reports; the mod does not read the board.
 - Once the columns have been read successfully they are kept for the process; a change of
   tracker settings needs a new process. A failed read is retried at the next call.
-- The `scrumia-questions` mod writes its numbers with a hash too (`#1`): an agent citing
-  "question #2" adds a ticket that does not exist to the table, as not assessed. The mod
-  cannot tell the two apart.
 - The queue serialises writes inside one process; two processes writing the same session at
   the same instant are not protected.
 - Interface strings are English; the free text is in whatever language the agent writes.
