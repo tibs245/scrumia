@@ -12,7 +12,7 @@
 ## Rules
 
 - `where-they-come-from`: The project names its own links and its environments; an installed module may add the official documentation of what it covers. An address that only holds on one machine stays in that machine's settings, and a page exported from the studio leaves it out.
-- `web-addresses-only`: A link is a web address. Anything else is refused and said, and the window opens no address that is not one of these links.
+- `web-addresses-only`: A link is a web address. Anything else is refused and said, and the window opens no address that is neither one of these links nor a ticket on screen.
 
 ## Screen
 
