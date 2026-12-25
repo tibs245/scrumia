@@ -171,7 +171,7 @@ Each execution follows the same outline:
 6. Open the PR
 
 **Which test level each of those steps runs is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) — inside the cycle, the touched app's unit suite; at the
-ticket's gate 1 and after every rebase, all unit tests and only the integration tests the
+ticket's gate 1 and after every rebase, all of that app's unit tests and only the integration tests the
 diff impacts. This skill cites it and names no cadence of its own; a level a gate did not
 run is named with its reason in that gate's report. What a level *is*, and the per-level
 commands and path mapping, come from the module the app extends for its testing practice
