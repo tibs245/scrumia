@@ -176,7 +176,7 @@
   "mod_slot_material3": "no slot",
   "mod_material3_d": "Material 3 the UI system, stated in Material 3's terms — Compose as the default toolkit, Views as an explicit choice, tokens and components pulled from Material 3 rather than reinvented per project. Eight rules, an audit skill that measures an existing Android or Kotlin Multiplatform Mobile surface against them.",
   "mod_material3_cmd": "claude plugin install scrumia-material3@scrumia",
-  "mod_kmm_d": "The Kotlin Multiplatform Mobile composition preset — six KMP-specific rule families (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring), to declare beside the six satellites a KMP project runs.",
+  "mod_kmm_d": "The Kotlin Multiplatform Mobile composition preset — six KMP-specific rule families (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring), and the six other modules a KMP project runs, brought by the same line.",
   "mod_kmm_cmd": "claude plugin install scrumia-kotlin-multiplatform-mobile@scrumia",
   "mod_slot_ktor": "no slot",
   "mod_ktor_d": "HTTP server and client rules for a Ktor codebase — routing declared as a tree, content negotiation installed once, a long-lived HttpClient, named authentication providers, tests on the in-memory engine, configuration outside the code, and a stated choice between WebSockets and SSE. Nine rule families, an audit skill that measures a Ktor project against them.",
