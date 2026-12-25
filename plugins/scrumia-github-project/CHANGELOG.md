@@ -3,6 +3,11 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read
+  only.
+- `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
+  its `url`, its `milestone` and that milestone's `due` date.
 ### Changed
 - `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means
   nothing merges; `all` and `docs-only` are refused and the merge stays with the human.

@@ -104,6 +104,7 @@ only says which part it wants, and with what. Nothing here is executed. The part
 | Part | Shape |
 |---|---|
 | `links` | name → address, `http://` or `https://` only |
+| `tickets` | `from`: where they are read, `github` today; `shown`: `board` or `sprints` first |
 
 ```json
 { "links": { "Kotlin documentation": "https://kotlinlang.org/docs/" } }

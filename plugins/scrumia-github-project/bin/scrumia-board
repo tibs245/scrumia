@@ -140,7 +140,7 @@ load_settings() {
   # decide what the layer decides, and discard a per-machine layer still written the old
   # way (`modular-composition` AC-20). Narrowed to what this script reads, so the block
   # says what it consumes.
-  TRACKER=$(jq -c '{owner, project_number, board}' <<<"$out")
+  TRACKER=$(jq -c '{owner, project_number, columns, board}' <<<"$out")
 }
 
 need_project() {
@@ -379,6 +379,7 @@ cmd_read() {
 
   jq --arg q "$query" --argjson trunc "$truncated" --argjson suspect "$suspect" \
      --argjson explicit "$explicit_query" --argjson matching "$matching" \
+     --argjson order "$(jq -c '.columns // (.board.options // {} | keys_unsorted)' <<<"$TRACKER")" \
      --argjson states "$states" --arg done_col "$done_column" --arg disc "$DISCUSSION_LABEL" '
     (reduce $states[] as $s ({}; .[$s.number|tostring] = $s.state)) as $by_number
     | (.items | map(. + {state: ($by_number[(.content.number|tostring)] // null)})) as $items
@@ -390,24 +391,23 @@ cmd_read() {
     # Closed-in-Done is a normal merge, not the AC-8 gap.
     | ($rest | map(select(.state != "CLOSED" or .status == $done_col))) as $live
     | ($rest | map(select(.state == "CLOSED" and .status != $done_col))) as $stale
-    | {ok: true, query: (if $q == "" then null else $q end),
+    | def item: {number: .content.number, title: .title, type: .content.type,
+         labels: [.labels[]?], state, url: (.content.url // null),
+         milestone: (.milestone.title? // null), due: (.milestone.dueOn? // null)};
+      {ok: true, query: (if $q == "" then null else $q end),
        query_was_explicit: $explicit, count: (.items|length),
        total_matching: $matching,
        truncated: $trunc, filter_suspect: $suspect,
        closed_without_pr_count: ($stale|length),
        discussion_count: ($discussions|length),
+       order: $order,
        columns: ($live | group_by(.status) | map({
          status: (.[0].status // "(no status)"),
          count: length,
-         items: map({number: .content.number, title: .title,
-                     type: .content.type, labels: [.labels[]?], state})
+         items: map(item)
        })),
-       discussions: ($discussions | map({number: .content.number, title: .title,
-         status: (.status // "(no status)"), type: .content.type,
-         labels: [.labels[]?], state})),
-       closed_without_pr: ($stale | map({number: .content.number, title: .title,
-         status: (.status // "(no status)"), type: .content.type,
-         labels: [.labels[]?], state}))}' <<<"$out"
+       discussions: ($discussions | map(item + {status: (.status // "(no status)")})),
+       closed_without_pr: ($stale | map(item + {status: (.status // "(no status)")}))}' <<<"$out"
 }
 
 cmd_ready() {
