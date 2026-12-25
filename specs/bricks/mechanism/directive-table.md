@@ -1,5 +1,7 @@
 # How a skill learns what to apply
 
+- uses: constraint/contributions-name-no-consumer
+
 ## Rules
 
 - `skill-states-its-goal-and-stops` [BR-10]: A main skill states its description and its goal, and stops. What it must apply is contributed by other modules as data and rendered on demand into one table, never recomposed by the agent from one module's prose about another: nothing checks such a recomposition, the prose copies it produces outlive their original.
@@ -7,7 +9,6 @@
 - `register-is-a-question` [BR-1]: A register is a question, not a module. An extension point exists independently of whether any installed module currently contributes to it; a register nothing extends yields an empty table, which is an answer and not a failure.
 - `one-skill-opens-it` [BR-8]: A module opens a register by naming it, the main skill that consumes it, and its purpose. A register is opened by exactly one main skill, and may be extended by any number of modules. Two modules opening the same register is a conflict named by the check, never arbitrated by declaration order: `modules` carries no order to arbitrate by.
 - `open-vocabulary`: A module may open a register nobody had. There is no kernel-owned list: the vocabulary of a project is the union of what its installed modules open, so the only honest answer to "which registers exist here" is to ask the tool. A closed list would forbid a third-party module anything the kernel did not anticipate without a `scrumia-core` release. The cost is that a typo in a register name produces silence instead of an error, which is why an unmatched contribution is a named finding of the check.
-- `names-no-consumer` [BR-9]: A contribution names no consumer. A module declares what it offers (a directive's name, its type, whether it is required, one line of what it says, the fragment to open) and to which register; it does not name, and may not encode, which skill takes it. Naming one would make every cross-cutting module enumerate the modules that could ever use it; without it one fragment serves implementation, review and audit, and adding an implementation module reopens no other.
 - `data-and-nothing-else`: A contribution is data: no executable, no condition, no logic. Contributing costs one file, since a module is discovered from the environment the harness already provides. A fragment path that leaves the module is refused.
 - `order-is-the-composition-s`: The order is the composition's, never a module's: project-local first, then the modules the app declares, then the project-wide ones; `required` before `optional` within a tier. Specific beats generic, and a project override beats both. A module does not rank itself against modules it has never heard of.
 - `arbitrates-nothing` [BR-12]: The table arbitrates nothing. Two contributions whose prose contradicts each other are both printed, in the computed order; resolving them is a composition decision a person makes, not one a generator, which cannot read English, may make silently. What the mechanism claims is only that they are visible in one place.
@@ -16,7 +17,6 @@
 - `summary-says-what-it-says`: The `summary` is written as what the fragment says, not what it is about. "One reason to change per unit" is usable without opening the file; "About the Single Responsibility Principle" is not, and an agent that must open every row has gained nothing over reading the whole module.
 - `required-is-a-promise`: `required` is a promise that every unit of work in scope obeys the directive. One marked required that applies only sometimes teaches an agent to discount the column.
 - `each-register-its-own-row`: A module contributes to `review` and `audit` separately, and differently. The same fragment usually enters `implement` as a `norm` (what to do) and `review` as a `refusal` (what to look for); an identical row in three registers means the module has probably not decided what each is for.
-- `no-condition-in-the-data` [BR-9]: An extension holds no skill name, no module name, no "only when the app is Rust". A directive that should reach only some apps is that app's own `modules` doing its job, not a condition inside data.
 
 ## Technical
 

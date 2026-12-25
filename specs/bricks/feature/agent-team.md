@@ -15,9 +15,6 @@
 
 - `words-in-an-arbitration`: A verdict is a role's explicit answer: approved or blocked, compliant or non-compliant, or their "with reservations" variants.
 - `verdict-line`: `Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>`. One of the three outcomes a role can sign, the ticket the verdict belongs to, and the role that produced it.
-- `state-run`: `run`: the review ran as the role and a verdict is attached. How the role was reached is not a state: a `claude -p --agent` subprocess is `run` when it ran as the role and `not_run` when it did not.
-- `state-not-required`: `not_required`: the change is small and obvious, by the test of `mechanism/role-review`. It is derived from the labels and the diff, never declared by the executor.
-- `state-not-run`: `not_run`, the one failure among the three: a required review did not run as its role. "Skipped" and "unreachable" are causes of it, not states, since at gate 3 the human takes the same decision for any review required and absent.
 
 ## Rules
 
@@ -41,16 +38,8 @@
 - `two-sessions-for-two-sprints`: Preparing sprint N+1 while sprint N executes takes two Claude Code sessions on the same repository: a subagent cannot spawn subagents (`docs/adr/0002-standing-roles.md`), so the manager that launches one sprint's parallel executions cannot be scoping the next at the same time. The two do not coordinate directly; they agree through the board, which each reads fresh and neither holds in memory.
 - `last-writer-wins`: Shared state has no compare-and-swap, no lock, no claim and no lease. No session may assume its write depended on what it last read: two sessions writing the same card race, no error comes back, and the last write stands. Each decides from a fresh read at the point of decision.
 - `out-of-scope`: Not here: the grid and the mechanics of `scrumia-pick-model`; any mechanism that claims or enforces concurrent writes (session tags, leases, locks); personal data, payment or user content, which the team's own workflow does not touch.
-- `verdict-posted-by-the-role`: The role's agent writes its own verdict on the ticket's issue, not the executor, in a form a later reader finds without running the review again.
-- `no-signed-comment-no-review`: Without a comment signed by the role there was no review, whatever the executor's report says. A summary the executor wrote in the pull request's body is not a verdict and is not what the gate reads.
-- `verdict-outlives-the-executor`: The verdict is on the issue so that it survives the run, as the deviation record and the scoping signal do; a field in the agent's return would die with the session.
-- `verdict-found-by-filtering`: A read finds the verdict by filtering the issue's comments on the `Verdict:` prefix and the `by scrumia-*` token, in the same call the board read uses for the deviation record.
-- `attribution-required`: A verdict that does not name the role that produced it is treated as absent, `not_run`. The token lets the gate tell a role's verdict from a comment that happens to match the format, and closes the substitution an executor's field would reopen.
-- `cause-required`: The record that says `not_run` names the cause: the role's agent type did not resolve, the role disclaimed, the executor fell back to a self-applied review, or whatever else made the review unreachable.
-- `executor-cannot-waive`: An executor that asserts `not_required` where the labels, the diff or a doubt call for a review asserts a substitution the gate refuses, and the record is read as non-compliant.
-- `self-applied-is-not-run`: The executor running its own diff through a general agent handed the role's `agents/` file is not a role review: the gate counts it as `not_run`, with that cause. On the same five diffs, self-applied reviews returned five approvals and two reservations where the roles returned one blocker and nine reservations.
-- `review-as-a-net`: Where no role-signed verdict is in the tracker at gate 3, the orchestrator runs the review on that absence, a checkable fact, and not on a declaration by the executor, whose report is the record that already failed.
-- `verdict-venue-is-the-trackers`: The venue and the read are `feature/github-tracking`'s to materialise. The vocabulary, and the rule that the role posts its own verdict, are stated here, and `feature/dev-flow` cites them.
+- `verdict-posted-by-the-role`: The role's agent writes its own verdict on the ticket's issue, not the executor, in a form a later reader finds without running the review again. A field in the agent's return would die with the session, and a summary the executor wrote is not a verdict.
+- `the-gate-is-elsewhere`: Which changes are reviewed, the states a review's record may take and what happens when it is missing are `mechanism/role-review`'s. Where the verdict sits and how it is read back are the tracker's, `data/github-role-verdict` on GitHub.
 
 ## Technical
 
@@ -73,6 +62,3 @@
 - `last-write-stands` (limit) [AC-15]: Given two sessions that target the same ticket's card, when both write to it one after the other, then the write executed last stands, and the shared state raises no error and no lock. Test: none automated. Checked by reading the card.
 - `stale-write-accepted` (limit) [AC-16]: Given a session that decided its write from a read no longer current, when it writes anyway, then the write is accepted whatever state was read. Test: none automated. Checked by reading the card.
 - `verdict-names-its-role` (nominal) [AC-22]: Given a role review that ran as the role and reached a verdict, when the verdict is recorded on the ticket's issue, then the comment is the role's and not the executor's, and carries the `Verdict:` prefix, one of `Approved`, `Reservations`, `Blocked`, the ticket number and the `by scrumia-<role>` token. Test: none automated. Checked by reading the issue's comments.
-- `unattributed-is-absent` (limit) [AC-22]: Given a verdict posted on the ticket's issue without the `by scrumia-*` token, when the gather reads it, then it is treated as absent and the state is `not_run`. Test: none automated. Checked by reading the gather's report against the issue.
-- `not-required-comes-from-the-label` (limit) [AC-23]: Given a small and obvious change, when the gather reads its ticket, then it reports `not_required`, derived from the labels and the diff; an executor that asserts it where a review is called for produces a non-compliant record. Test: none automated. Checked by reading the gather's report against the labels and the diff.
-- `not-run-carries-its-cause` (limit) [AC-24]: Given a `not_run` the gather reports on a ticket, when the record is read, then the cause ("skipped", "unreachable", "self-applied", "agent type did not resolve") is named in the same field as the state; a state without a cause is non-compliant. Test: none automated. Checked by reading the record.
