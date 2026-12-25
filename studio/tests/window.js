@@ -33,9 +33,9 @@ put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
 // The real reader of the board, on a GitHub that is only a file.
 const plugins = path.join(__dirname, "../../plugins");
 fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, "modules/scrumia-github-project"));
-const card = (number, title, status, more) => ({ content: { number, type: "Issue", url: `https://github.com/acme/shop/issues/${number}` }, title, status, labels: [], ...more });
+const card = (number, title, status, { body, ...more } = {}) => ({ content: { number, body, type: "Issue", url: `https://github.com/acme/shop/issues/${number}` }, title, status, labels: [], ...more });
 const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items.length, items }));
-cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
+cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
 put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN" }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
 put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
@@ -106,6 +106,15 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shot("sprints");
   await click('main a[href="https://github.com/acme/shop/issues/8"]');
   await until("the ticket opens in the person's browser", async () => fs.readFileSync(path.join(project, "opened"), "utf8").endsWith("/issues/8"));
+  await go("#/brick/feature/questions-inbox");
+  await click('.tabs a[href="#/tickets/feature/questions-inbox"]');
+  await shows("Send the receipt");
+  assert.deepEqual(await js("return [...document.querySelectorAll('.ticket small')].map((t) => t.textContent)"), ["#8 · Backlog · Sprint 1"]);
+  await shot("feature-tickets");
+  await go("#/tickets/feature/roadmap");
+  await shows("No ticket names it.");
+  await go("#/tickets");
+  await shows("Pay in two clicks");
   fs.renameSync(path.join(project, "items.json"), path.join(project, "gone.json"));
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'Read again').click()");
   await shows("The tickets could not be read");

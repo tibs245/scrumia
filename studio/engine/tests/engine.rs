@@ -793,3 +793,15 @@ fn pages_are_read_inside_their_own_folder_only() {
     let hits = documentation::find(&parts.pages, "payment retried", 5);
     assert!(hits.len() == 1 && hits[0].at == "net:guides/a.md" && hits[0].source == "page", "{hits:?}");
 }
+
+#[test]
+fn a_ticket_belongs_to_the_bricks_it_names_as_its_work() {
+    let t = Tree::new(&[("specs/proposals/lock.md", "# Lock it\n\n- state: next\n- reason: Because.\n\n## Changes\n\n- add `constraint/queue.lock` in Rules: One at a time.\n- add `constraint/queue.locked` in Criteria (nominal): Given two writes, when at once, then one waits.\n")]);
+    let p = Project::open(&t.0).unwrap();
+    let written = proposal::ticket_body(&proposal::tickets(&p, &p.proposals["lock"]).unwrap()[0]);
+    assert!(written.contains("- `feature/inbox`"), "{written}");
+    // The features to check again are named in it, and are not what it works on.
+    assert_eq!(board::named(&written), ["constraint/queue"]);
+    assert_eq!(board::named("See specs/bricks/feature/inbox.md, `feature/roadmap.ordered` and features/business/dev-flow/qa.md; net:mechanism/retry too."), ["feature/inbox", "feature/roadmap", "feature/dev-flow", "net:mechanism/retry"]);
+    assert_eq!(board::named("The feature/ folder, a feature or/and data / x, https://example.org/data/Report"), Vec::<String>::new());
+}

@@ -360,6 +360,10 @@ pub fn written(project: &Project, c: &Change) -> Written {
     Written { op: op.into(), target: c.target(), before, after }
 }
 
+/// Sections of a ticket naming bricks it does not work on.
+pub const LANDS_FIRST: &str = "Has to land first";
+pub const TO_RECHECK: &str = "Features to check again";
+
 pub fn ticket_body(t: &Ticket) -> String {
     let mut out = format!("## What changes in the specs\n\nBrick: `{}`\n\n", t.brick);
     for w in &t.changes {
@@ -376,8 +380,8 @@ pub fn ticket_body(t: &Ticket) -> String {
         format!("\n## {title}\n\n{body}")
     };
     out += &list("Criteria to satisfy", &t.criteria, "None in this ticket: the proposal's criteria are in its other tickets.");
-    out += &list("Has to land first", &t.after, "Nothing.");
-    out += &list("Features to check again", &t.recheck, "None beyond the brick itself.");
+    out += &list(LANDS_FIRST, &t.after, "Nothing.");
+    out += &list(TO_RECHECK, &t.recheck, "None beyond the brick itself.");
     out += "\n## To complete by hand\n\nCode files touched, size, risk, and the order against tickets of other proposals.\n";
     out + &format!("\nFrom proposal `{}`, deleted when it was approved: `git log --diff-filter=D -- {}` gives it back.\n", t.proposal, path(&t.proposal))
 }

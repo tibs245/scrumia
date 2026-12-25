@@ -326,7 +326,7 @@ function screenWithSketch(b) {
 }
 
 function tabs(b, here) {
-  return h("div", { class: "tabs" }, [["Read", `#/brick/${b.id}`], ["Analysis", `#/analysis/${b.id}`]].map(([name, href]) =>
+  return h("div", { class: "tabs" }, [["Read", `#/brick/${b.id}`], ["Analysis", `#/analysis/${b.id}`], ...(hasTickets() ? [["Tickets", `#/tickets/${b.id}`]] : [])].map(([name, href]) =>
     h("a", { href, "aria-current": name === here && "page" }, name)));
 }
 const heading = (b, here) => h("div", { class: "stack" }, b.kind === "feature" ? h("div", { class: "where" }, tile(areaOf(b)), h("span", {}, areaOf(b).name), h("span", { class: "id" }, b.id)) : h("span", { class: "id" }, b.id), b.module && h("p", { class: "soft" }, "Comes with the module ", h("code", {}, b.module), ", and is changed there."), h("h1", {}, b.title), tabs(b, here));
@@ -458,7 +458,12 @@ function bySprint() {
   const due = (list) => list.find((t) => t.due)?.due ?? "9999";
   return [...sprints].sort(([a, x], [b, y]) => (!a) - (!b) || due(x).localeCompare(due(y)) || a.localeCompare(b, undefined, { numeric: true })).map(([name, list]) => [name || "No sprint", list, (t) => t.status]);
 }
-async function screenTickets() {
+/** All the tickets, or those that name one brick. */
+async function screenTickets(id) {
+  const b = id && bricks.get(id);
+  if (id && !b) return missing(id);
+  const title = () => (b ? heading(b, "Tickets") : h("h1", {}, "Tickets"));
+  const own = () => [...board.columns.flatMap((c) => c.tickets.map((t) => ({ ...t, status: c.name }))), ...board.closed.map((t) => ({ ...t, status: "Closed without being finished" })), ...board.discussions.map((t) => ({ ...t, status: "Discussion" }))].filter((t) => t.bricks.includes(b.id));
   const here = location.hash;
   const read = async (finished) => {
     say("Reading the tickets…");
@@ -471,17 +476,18 @@ async function screenTickets() {
     const shown = boardShown ?? data.tickets.shown;
     const known = board?.at;
     const button = (label, act, pressed) => h("button", { type: "button", "aria-pressed": pressed, onclick: act }, label);
-    show(h("div", { class: "stack" }, h("h1", {}, "Tickets"),
+    show(h("div", { class: "stack" }, title(),
       board?.problem && h("div", { class: "decide", role: "alert" }, h("h2", {}, "The tickets could not be read"), h("p", {}, board.problem), known && h("p", { class: "soft" }, "What follows is from the last time.")),
       known && h("p", { class: "soft" }, `Read at ${board.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. ${board.finished ? "" : "Finished tickets are left out. "}Nothing can be changed from here.`),
       known && board.read < board.total && h("p", {}, `Only ${board.read} of ${plural(board.total, "ticket")} are shown: the tracker holds more than one reading brings.`),
-      h("div", { class: "switch" }, known && [["board", "By column"], ["sprints", "By sprint"]].map(([v, label]) => button(label, () => { boardShown = v; draw(); }, String(shown === v))),
+      h("div", { class: "switch" }, known && !b && [["board", "By column"], ["sprints", "By sprint"]].map(([v, label]) => button(label, () => { boardShown = v; draw(); }, String(shown === v))),
         button("Read again", () => read(board?.finished ?? false)), known && button("With finished ones", () => read(!board.finished), String(board.finished)))),
-      known && lanes(shown === "sprints" ? bySprint() : board.columns.map((c) => [c.name, c.tickets, (t) => t.milestone])),
-      known && [["Closed without being finished", board.closed], ["Discussions", board.discussions]].map(([title, all]) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("div", { class: "cards" }, all.map((t) => ticketCard(t, t.status)))) : null));
+      known && b && (own().length ? h("div", { class: "cards" }, own().map((t) => ticketCard(t, [t.status, t.milestone].filter(Boolean).join(" · ")))) : h("p", {}, "No ticket names it. One that writes ", h("code", {}, b.id), " in its text shows here.")),
+      known && !b && lanes(shown === "sprints" ? bySprint() : board.columns.map((c) => [c.name, c.tickets, (t) => t.milestone])),
+      known && !b && [["Closed without being finished", board.closed], ["Discussions", board.discussions]].map(([title, all]) => all.length ? h("section", { class: "stack" }, h("h2", {}, `${title} (${all.length})`), h("div", { class: "cards" }, all.map((t) => ticketCard(t, t.status)))) : null));
   };
   if (board) return draw();
-  show(h("h1", {}, "Tickets"), h("p", { class: "soft" }, "Reading the tickets…"));
+  show(title(), h("p", { class: "soft" }, "Reading the tickets…"));
   await read(false);
 }
 
@@ -879,7 +885,7 @@ async function route() {
   const [screen, rest] = [path.split("/")[0], path.split("/").slice(1).join("/")];
   await ({ brick: screenBrick, analysis: screenAnalysis, old: screenOld, proposals: screenProposals, proposal: screenProposal, decisions: screenDecisions, decision: screenDecision, map: screenMap, todo: screenTodo, preferences: screenPreferences, find: screenFind, links: data.links.length && screenLinks, tickets: hasTickets() && screenTickets, documentation: data.pages.length && screenDocumentation, page: screenPage }[screen] || screenTree)(rest);
   const section = { "": "#/", brick: "#/", old: "#/", analysis: "#/analysis", proposal: "#/proposals", proposals: "#/proposals", decisions: "#/decisions", decision: "#/decisions", map: "#/map", todo: "#/todo", links: "#/links", tickets: "#/tickets", documentation: "#/documentation", page: "#/documentation", preferences: "#/preferences" }[screen];
-  for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === section);
+  for (const a of document.querySelectorAll("nav a, .mine")) a.toggleAttribute("aria-current", a.getAttribute("href") === (screen === "tickets" && rest ? "#/" : section));
 }
 
 async function reload(draw = true) {

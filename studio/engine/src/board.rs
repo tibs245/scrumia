@@ -2,7 +2,9 @@
 //! a GitHub board: a second one here would forget what that one learnt (hidden pages, a
 //! late index), and the two would disagree.
 
+use crate::brick;
 use crate::module::{self, is_web};
+use crate::proposal::{LANDS_FIRST, TO_RECHECK};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -50,6 +52,11 @@ pub struct Ticket {
     pub due: Option<String>,
     #[serde(default)]
     pub url: Option<String>,
+    /// The bricks it names as its own work.
+    #[serde(skip_deserializing)]
+    pub bricks: Vec<String>,
+    #[serde(default, skip_serializing)]
+    body: String,
 }
 
 #[derive(Deserialize)]
@@ -70,10 +77,11 @@ struct Group {
 
 /// Reaches the network: only ever called when the person opens the tickets.
 pub fn read(root: &Path, finished: bool) -> Result<Board, String> {
-    let args: &[&str] = if finished { &["read", "--all"] } else { &["read"] };
+    let args: &[&str] = if finished { &["read", "--bodies", "--all"] } else { &["read", "--bodies"] };
     let out = module::run("scrumia-board", "The module that reads the tickets", root, args, &[])?;
     let answer = String::from_utf8_lossy(&out.stdout);
     match parse(&answer, finished) {
+        Err(_) if out.status.code() == Some(2) => Err("The module that reads the tickets is older than this studio: update `scrumia-github-project`.".into()),
         Err(_) if answer.trim().is_empty() => Err(String::from_utf8_lossy(&out.stderr).trim().to_string()),
         other => other,
     }
@@ -85,7 +93,7 @@ pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
         return Err(value["error"].as_str().unwrap_or("The tracker did not say why.").to_string());
     }
     let a: Answer = serde_json::from_value(value).map_err(|e| format!("The answer of the tracker could not be read: {e}"))?;
-    let clean = |all: Vec<Ticket>| -> Vec<Ticket> { all.into_iter().map(|t| Ticket { url: t.url.filter(|u| is_web(u)), ..t }).collect() };
+    let clean = |all: Vec<Ticket>| -> Vec<Ticket> { all.into_iter().map(|t| Ticket { bricks: named(&format!("{}\n{}", t.title, t.body)), body: String::new(), url: t.url.filter(|u| is_web(u)), ..t }).collect() };
     // Finished tickets were not asked for: an empty column would say there are none.
     let mut columns: Vec<Column> = a.order.into_iter().filter(|name| finished || !name.eq_ignore_ascii_case("done")).map(|name| Column { name, tickets: vec![] }).collect();
     for g in a.columns {
@@ -97,6 +105,32 @@ pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
         }
     }
     Ok(Board { columns, closed: clean(a.closed_without_pr), discussions: clean(a.discussions), read: a.count, total: a.total_matching, finished })
+}
+
+/// `feature/roadmap`, also inside a path, and `features/<area>/roadmap` as older tickets
+/// write it. What a ticket only waits for, or asks to check again, is not its work.
+pub fn named(text: &str) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    let mut aside = false;
+    for line in text.lines() {
+        if let Some(title) = line.strip_prefix("## ") {
+            aside = [LANDS_FIRST, TO_RECHECK].contains(&title.trim());
+        }
+        if aside {
+            continue;
+        }
+        for word in line.split(|c: char| !(c.is_ascii_alphanumeric() || "-_/:".contains(c))) {
+            let steps: Vec<&str> = word.split('/').collect();
+            let mut found: Vec<String> = steps.windows(2).map(|w| w.join("/")).filter(|id| brick::is_id(id.rsplit(':').next().unwrap_or(id))).collect();
+            found.extend(steps.windows(3).filter(|w| w[0] == "features" && brick::is_name(w[2])).map(|w| format!("feature/{}", w[2])));
+            for id in found {
+                if !out.contains(&id) {
+                    out.push(id);
+                }
+            }
+        }
+    }
+    out
 }
 
 impl Board {
