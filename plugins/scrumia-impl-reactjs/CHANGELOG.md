@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
+
 ### Changed
 - **Breaking — the project override moves to `.scrumia/overrides/scrumia-impl-reactjs.md`,
   from `.scrumia/impl/scrumia-impl-reactjs.md`.** `.scrumia/impl/` and

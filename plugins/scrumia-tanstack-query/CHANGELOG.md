@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
 - `extends.json` — the query-key contract, `queryOptions` and the no-duplication refusal
   are contributed to the `implement` and `review` registers.
 

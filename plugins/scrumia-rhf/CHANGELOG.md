@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   A project with an override file must move it; left where it is, it is not read.
 
 ### Added
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
 - `extends.json` — the three refusals (`form-has-resolver`,
   `inputs-are-registered`, `state-through-library`) are contributed to
   the `implement` and `review` registers, so a skill applies them
