@@ -127,13 +127,13 @@ Installing or updating a module that ships agents requires a **restart**: `/relo
 
 - [Composition](docs/composition.md) — the slots, the config, how to write a module
 - [Architecture](docs/architecture.md) — the intent and the choices
-- [Modules](docs/modules.md) — the twelve modules and their scope
+- [Modules](docs/modules.md) — the modules and their scope
 - [Implementation modules](docs/modules-implementation.md) — the contract and how modules compose around it
 - [The three roles](docs/agents.md)
 - [Feature format](plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md)
 - [Changelog format](docs/format-changelog.md)
 - [The end-to-end flow](docs/dev-flow.md)
-- [Architecture decisions](docs/adr/) — twelve ADRs, with their rejected alternatives
+- [Architecture decisions](docs/adr/) — the ADRs, with their rejected alternatives
 - [Roadmap](docs/roadmap.md)
 
 ## Repository layout

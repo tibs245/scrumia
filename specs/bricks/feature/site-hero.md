@@ -14,7 +14,7 @@
 
 ## Rules
 
-- `counts-are-a-dated-debt`: The three counts of `.counts` (slots, modules shipped, human touchpoints) are literals and not values computed from `.claude-plugin/marketplace.json` and `.scrumia/config.yaml`. The debt was taken on 2026-08-09 and ends when they are computed. The manifest enumerator has landed since and the numbers are still literals: the comment beside them in `site/templates/index.html` names a closed issue, and needs a live one or the derivation done outright.
+- `counts-are-computed`: The three figures of `.counts` are counted when the site is built, never typed: the modules from `.claude-plugin/marketplace.json`, the slots from the rows the page shows, the human touchpoints from the moments it describes. A figure that counts nothing fails the build.
 - `only-the-hero`: The feature is the hero alone, built in the direction of `design/explorations/orbit.html`. What stands below it belongs to `feature/site-slot-index`, `feature/site-run-horizon` and the others; the header and the human and agent colour rule belong to `feature/site-ground-and-shell`.
 
 ## Screen
@@ -35,7 +35,7 @@
 
 - `renders-with-its-breaks` (nominal) [AC-1]: Given the site built by `tools/build_site.py`, when the English and French home pages are read, then the hero has no unresolved template token and the authored `<br>` breaks land in the same place whatever the viewport width, with nothing re-wrapped by `text-wrap: balance`. Test: none automated. Checked by a person on the built pages, in both languages and at several widths.
 - `one-filled-control` (nominal) [AC-2]: Given the rendered hero, when every control in it is inspected, then exactly one carries `.btn-primary`, and no other element in the hero's viewport is filled with the accent colour. Test: none automated. Checked by a person on the page.
-- `count-derived-or-debt-dated` (limit) [AC-3]: Given the three numbers of `.counts`, when their source is checked, then either they are computed from `.claude-plugin/marketplace.json` and `.scrumia/config.yaml`, or a dated comment naming the issue that will compute them sits next to them in `site/templates/index.html`. Test: none automated. Checked by reading the template.
+- `counts-match-the-page` (limit) [AC-3]: Given the built home page in either language, when the three figures of `.counts` are read, then they equal the number of modules in the marketplace, of slot rows and of human moments on that page. Test: `tools/test_build_site.py` > `test_the_hero_counts_what_the_page_shows`.
 - `arrival-plays-once` (a11y) [AC-4]: Given a reader with JavaScript and no reduced-motion preference, when the hero loads, then the ring is visible from the first frame and not faded in with the rest, Hop's segments and eye animate in once inside it under the same `.js` class the shell sets and never repeat, and the eyebrow, headline and lead fade in after the ring, never before. Test: none automated. Checked by a person in a browser.
 - `assembled-without-motion` (a11y) [AC-4]: Given a reader with JavaScript disabled or `prefers-reduced-motion: reduce`, when the hero loads, then Hop is already assembled with its eye lit and nothing travels. Test: none automated. Checked by a person with each setting.
 - `no-actor-colour-spent` (nominal) [AC-5]: Given the rendered hero, when the colour every element spends is inspected, then none uses `--human`, `--human-surface`, `--agent` or `--agent-surface`, and only `--accent`, `--text`, `--ground` and the surface tokens appear. Test: none automated. Checked by reading the styles applied.

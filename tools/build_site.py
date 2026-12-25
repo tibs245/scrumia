@@ -567,6 +567,20 @@ def render_page(lang: str, cfg: dict, page: str, tpl_path: Path, extra: dict[str
     out.write_text(html, encoding="utf-8")
 
 
+def hero_counts(modules: list[dict]) -> dict[str, str]:
+    """The three figures of the hero, counted from what the page itself goes on to show."""
+    page = (TPL / "index.html").read_text(encoding="utf-8")
+    counts = {
+        "@count_slots": len(re.findall(r'<details[^>]* name="slot"', page)),
+        "@count_modules": len(modules),
+        "@count_touchpoints": page.count('<div class="moment">'),
+    }
+    for name, count in counts.items():
+        if not count:
+            ERRORS.append(f"index: {{{{{name}}}}} counts nothing — the markup it reads has moved")
+    return {name: str(count) for name, count in counts.items()}
+
+
 def copy_tokens() -> None:
     """Mirror the design tokens into the published tree.
 
@@ -599,7 +613,8 @@ def build() -> int:
         cfg["out"].mkdir(parents=True, exist_ok=True)
         labels = load_common(lang)
         # Rebuilt per language: the additions shelf carries each module's own tagline.
-        index_specials = {**extends_specials, **composer_additions(lang, modules)}
+        index_specials = {**extends_specials, **composer_additions(lang, modules),
+                          **(hero_counts(modules) if "index" in PAGES else {})}
         for page in PAGES:
             extra = {**emoji_specials, **link_specials, **(index_specials if page == "index" else {})}
             render_page(lang, cfg, page, TPL / f"{page}.html", extra)

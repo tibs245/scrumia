@@ -9,6 +9,7 @@ only proven by a build that actually fails, and the repo's own build must pass.
 """
 
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -498,6 +499,16 @@ def test_composer_additions_are_derived_from_the_slot() -> None:
 # --- AC-14 -------------------------------------------------------------------
 
 
+def test_the_hero_counts_what_the_page_shows() -> None:
+    print("the hero's three figures are the page's own")
+    modules = len(json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["plugins"])
+    for page in ("site/index.html", "site/fr/index.html"):
+        html = (REPO / page).read_text(encoding="utf-8")
+        shown = re.findall(r'<span class="count"><b>(\d+)</b>', html)
+        real = [len(re.findall(r'<details[^>]* name="slot"', html)), modules, html.count('<div class="moment">')]
+        check(f"{page}: slots, modules, touchpoints", shown == [str(n) for n in real], f"{shown} != {real}")
+
+
 def test_ac14_default_root_tracks_root_and_real_repo_is_named() -> None:
     print("AC-14 load_extends_map's default root tracks ROOT, and the real-repo read is named")
 
@@ -565,7 +576,8 @@ def main() -> int:
                  test_ac12_module_page_shows_what_it_plugs_into,
                  test_ac13_module_page_shows_what_it_goes_well_with,
                  test_ac14_default_root_tracks_root_and_real_repo_is_named,
-                 test_composer_additions_are_derived_from_the_slot):
+                 test_composer_additions_are_derived_from_the_slot,
+                 test_the_hero_counts_what_the_page_shows):
         test()
     print()
     if FAILURES:

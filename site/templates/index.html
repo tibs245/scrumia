@@ -28,13 +28,10 @@
     </svg>
   </figure>
 
-  <!-- Literal until #65 (the manifest enumerator) lands: these three counts are
-       facts that drift rather than values computed from .claude-plugin/marketplace.json
-       and .scrumia/config.yaml. Debt noted 2026-08-09, sequence a recount after #65. -->
   <p class="counts" role="group" aria-label="{{stats_aria}}">
-    <span class="count"><b>7</b><span>{{stat_slots}}</span></span>
-    <span class="count"><b>12</b><span>{{stat_modules}}</span></span>
-    <span class="count"><b>3</b><span>{{stat_touchpoints}}</span></span>
+    <span class="count"><b>{{@count_slots}}</b><span>{{stat_slots}}</span></span>
+    <span class="count"><b>{{@count_modules}}</b><span>{{stat_modules}}</span></span>
+    <span class="count"><b>{{@count_touchpoints}}</b><span>{{stat_touchpoints}}</span></span>
   </p>
 </div>
 
