@@ -1,13 +1,14 @@
 # Is there a retrospective when nothing was recorded?
 
 - situation: A sprint ends, and nobody wrote down any problem. Do we still hold the meeting where we look back on it?
-- state: open
+- state: settled-by-agent
 - answer: only-when-asked
 - impact: low
 - domain: process
 - moment: review
 - about: mechanism/retrospective.no-new-record-no-retrospective
 - about: mechanism/retrospective.asked-for-on-a-silent-period
+- settled: 2026-12-25
 
 ## Why
 

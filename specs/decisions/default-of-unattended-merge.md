@@ -1,13 +1,14 @@
 # How does a project say that nothing merges without a person?
 
 - situation: A project wants a person to approve every change. Its settings file has a line for that, and our own documents show two ways of writing it.
-- state: open
+- state: settled-by-agent
 - answer: an-empty-list
 - impact: medium
 - domain: technical
 - moment: design
 - about: constraint/unattended-merge.value-space-is-a-list
 - about: feature/dev-flow
+- settled: 2026-12-25
 
 ## Why
 
@@ -16,7 +17,7 @@
 ## Context
 
 - Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
-- The rule on unattended merges accepts only a list, and names `none` among what is refused. The development flow speaks of a `none` default, and the setup skill still writes `none`.
+- The rule on unattended merges accepts only a list, and names `none` among what is refused. The development flow speaks of a `none` default, and the setup skill wrote `none`.
 
 ## Options
 

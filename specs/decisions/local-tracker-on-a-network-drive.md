@@ -1,13 +1,14 @@
 # Is the local tracker supported on a network drive?
 
 - situation: Without GitHub, tickets are kept in files. Two people open them at the same time from a shared network folder: do we promise nothing gets lost?
-- state: open
+- state: settled-by-agent
 - answer: not-supported
 - impact: medium
 - domain: technical
 - moment: design
 - about: feature/local-tracking.one-machine-one-filesystem
 - about: feature/local-tracking.why-mkdir
+- settled: 2026-12-25
 
 ## Why
 

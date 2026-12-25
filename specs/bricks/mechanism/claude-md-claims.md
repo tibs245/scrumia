@@ -13,7 +13,7 @@
 - `bound-under-another-key`: A module another declaration bound is present whatever this one did, so it is `reachable`. Failing there would demand `shared:` over a module that ships in the repository after a promotion; the stale key is `--modules`' finding, where both rows show.
 - `fails-on-the-sentence-only` [BR-8]: What may fail is the reconciliation, and what it reports belongs to the file, never to the absence.
 - `silent-for-its-author`: On the machine that wrote the file everything resolves and the check says nothing. The clone gets the answer, which is the point: the claim is about a reader who is not the author.
-- `no-file-no-claim`: A project with no `CLAUDE.md` anywhere claims nothing, which is reported and is not a failure.
+- `no-file-no-claim`: A project with no `CLAUDE.md` anywhere claims nothing, at the root or in an app: that is reported and is not a failure. As soon as one exists, every scope is checked.
 - `a-named-file-must-be-there`: A file the caller names that is missing or cannot be read is an error. Read as empty it would clear every claim and exit clean.
 
 ## Contract

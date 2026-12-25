@@ -19,9 +19,9 @@
 - `to-to-dev`: `Ready for dev` to `To dev`: a ticket is selected into a sprint's batch. No flow step and no skill performs it: selecting a ticket does not move its card.
 - `to-in-progress`: `To dev` to `In progress`: execution starts on the ticket. Step `in_progress`.
 - `to-in-review`: `In progress` to `In review`: the pull request opens. Step `in_review`.
-- `to-done`: `In review` to `Done`, no sprint running: the pull request merges into the default branch. Step `done`, which no skill performs today: merging does not by itself move the card.
+- `to-done`: `In review` to `Done`, no sprint running: the pull request merges into the default branch. Step `done`. Merging does not by itself move the card: the skill that merges, or the next reading of the board that finds the pull request merged, moves it.
 - `dwell-in-review`: `In review` to `In review`: the pull request merged into the sprint branch while the sprint is not validated. No step: that intermediate state is read off the pull request, not off the card.
-- `to-done-with-the-sprint`: `In review` to `Done`, in a sprint: the sprint's own pull request merges into the default branch. Step `done`.
+- `to-done-with-the-sprint`: `In review` to `Done`, in a sprint: the sprint's own pull request merges into the default branch. Step `done`, moved in the same way.
 
 ## Criteria
 

@@ -1,13 +1,14 @@
 # Which unit tests run before a ticket is reviewed?
 
 - situation: A ticket changes only the website. Before it is reviewed, do we also run the quick tests of the other applications?
-- state: open
+- state: settled-by-agent
 - answer: the-touched-app
 - impact: low
 - domain: technical
 - moment: development
 - about: constraint/test-levels-by-moment.at-gate-1
 - about: constraint/test-levels-by-moment.gate-1-runs-unit-and-impacted
+- settled: 2026-12-25
 
 ## Why
 
