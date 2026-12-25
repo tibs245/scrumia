@@ -1,5 +1,7 @@
 # The scope label
 
+- icon: tag
+
 ## Data
 
 - `scope-label`: `scope/*`, set by the manager at refinement: how far a change reaches. Four values, `S`, `M`, `L` and `XL`, decided by three verifiable questions: how many apps the change touches, whether a rule consumed beyond one feature or app changes, whether an interface contract changes. `docs/adr/0015-scope-measures-reach.md` decided the axis, the questions and the condition of each tier; it supersedes `docs/adr/0006-ticket-routing.md`, whose table words the second question by file location.

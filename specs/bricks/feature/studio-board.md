@@ -1,5 +1,6 @@
 # The studio: the tickets of the project
 
+- icon: square-kanban
 - area: Specs and studio
 - uses: mechanism/module-contribution
 - uses: mechanism/read-the-github-board

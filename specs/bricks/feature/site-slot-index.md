@@ -1,5 +1,6 @@
 # The slot index of the home page
 
+- icon: layout-grid
 - area: The site
 - uses: constraint/site-slot-row (group = "slot")
 - uses: constraint/site-shows-what-runs

@@ -1,5 +1,6 @@
 # Telling agents at work what changed
 
+- icon: newspaper
 - uses: data/decision
 
 ## Rules

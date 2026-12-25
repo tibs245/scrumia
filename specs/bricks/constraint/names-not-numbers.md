@@ -1,5 +1,7 @@
 # Names, not numbers
 
+- icon: case-sensitive
+
 ## Rules
 
 - `a-name-says-what-it-is`: Bricks, facts and proposals are identified by a name in lowercase words joined with hyphens. No counter hands out the next number, so two branches cannot take the same one.

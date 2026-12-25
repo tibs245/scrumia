@@ -1,5 +1,6 @@
 # The roadmap
 
+- icon: map
 - area: How work moves
 - uses: constraint/session-mod
 - uses: data/sprint

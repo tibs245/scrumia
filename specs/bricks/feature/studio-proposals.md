@@ -1,5 +1,6 @@
 # The studio: the roadmap of proposals
 
+- icon: milestone
 - area: Specs and studio
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal

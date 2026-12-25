@@ -1,5 +1,6 @@
 # The extension section of the home page
 
+- icon: network
 - area: The site
 - uses: constraint/site-shows-what-runs
 - uses: constraint/site-absence-in-words (thing = "A register with no contribution", words = "no contribution")

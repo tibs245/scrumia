@@ -1,13 +1,15 @@
 # A brick
 
+- icon: brick-wall
 - uses: constraint/names-not-numbers
 
 ## Data
 
 - `file`: One Markdown file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`.
-- `head`: A title, then optional lines: `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `sketch` a drawing of its screen.
+- `head`: A title, then optional lines: `icon` the picture that tells it from the others, `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `sketch` a drawing of its screen.
+- `icon`: A name of the studio's family of pictures, chosen for what the brick is about. `scrumia-spec icons <words>` lists those nobody carries, `scrumia-spec icon <brick> <name>` writes one. Without it, a brick shows the picture of its kind.
 - `drawing`: A sketch is a fragment of HTML in `specs/sketches/`. An element that draws a rule names it with `data-rule`: a fact of the brick, or `kind/name.fact` for one it includes.
-- `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.
+- `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the same family, or a character such as an emoji. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.
 - `facts`: One line each under a section: a name, an optional case, the identifiers it used to have, then the text. One line per fact keeps two branches that touch two facts from conflicting on a reflowed paragraph.
 - `sections`: Why, Rules, Screen, Contract, Data, Technical, Criteria. A reader asks for the ones they need; an absent section says there is nothing to say.
 
@@ -24,6 +26,7 @@
 - `sketch-draws-real-rules` (limit): Given a sketch that names a rule its brick does not have, when the specs are checked, then it is an error; the rules it does have are numbered in the order they are drawn. Test: `a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones`.
 - `read-and-written-unchanged` (nominal): Given a well-formed brick, when it is read then written, then the file is identical. Test: `a_brick_survives_being_read_and_written`.
 - `area-on-a-shared-brick-refused` (limit): Given a shared brick that names an area, when the specs are checked, then it is an error. Test: `only_a_feature_hangs_from_the_tree`.
+- `unknown-icon-refused` (limit): Given a brick whose icon is not in the family, when the specs are checked, then it is an error; when two bricks carry the same one, it is a warning, because two branches may each have chosen it in good faith. Test: `an_icon_is_known_and_two_bricks_with_the_same_one_are_said`.
 - `unknown-area-refused` (limit): Given a project that lists its areas, when a feature names another one, then it is an error naming the area. Test: `areas_are_listed_once_with_a_known_colour`.
 - `loose-sentence-refused` (limit): Given a sentence outside a fact, when the specs are checked, then it is an error naming the line. Test: `a_line_outside_the_format_is_an_error`.
 - `incomplete-feature-refused` (limit): Given a feature with no Why or no criterion, when the specs are checked, then each is an error. Test: `a_feature_needs_a_why_and_a_criterion`.

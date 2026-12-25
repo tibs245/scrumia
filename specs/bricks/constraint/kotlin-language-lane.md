@@ -1,5 +1,7 @@
 # Idiomatic Kotlin
 
+- icon: braces
+
 ## Rules
 
 - `the-lane`: `scrumia-kotlin` fills the language lane for a Kotlin codebase: six rule families a project receives through the `implement` and `review` registers, without depending on any other Kotlin ecosystem module. Each family carries at least one scenario that can fail.

@@ -1,5 +1,6 @@
 # The sprint's pull request on GitHub
 
+- icon: git-pull-request
 - uses: mechanism/github-reference-and-close
 
 ## Rules

@@ -1,5 +1,6 @@
 # A parked question
 
+- icon: message-circle-question-mark
 - uses: constraint/refused-with-its-reason (thing = "a question", store = "the inbox")
 
 ## Data

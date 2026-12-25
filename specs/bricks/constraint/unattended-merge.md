@@ -1,5 +1,7 @@
 # What a merge without a human requires
 
+- icon: git-merge
+
 ## Rules
 
 - `four-conditions` [AC-10, AC-18.5]: Gate 3 opens unattended only when four conditions all hold: (1) the level, (2) the paths, (3) CI, (4) the verdict. Each is necessary, none is sufficient alone, and failing any one falls back to the human. None makes up for another: a `not_run` verdict cannot be made up by widened paths, nor CI by a clean verdict.

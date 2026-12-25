@@ -1,5 +1,6 @@
 # The studio: the links of the project
 
+- icon: link
 - area: Specs and studio
 - uses: mechanism/module-contribution
 - sketch: sketches/studio-links.html

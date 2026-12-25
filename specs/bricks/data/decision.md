@@ -1,5 +1,6 @@
 # A decision
 
+- icon: gavel
 - uses: constraint/names-not-numbers
 
 ## Data

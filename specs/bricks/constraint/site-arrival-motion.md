@@ -1,5 +1,7 @@
 # On the site, an arrival effect never costs the content
 
+- icon: sparkles
+
 ## Rules
 
 - `nothing-waits-for-a-script`: Nothing is hidden by CSS that JavaScript has to un-hide. What arrives is hidden only under the class `.js` on the root; without it (no JavaScript, a failed script, an old browser, `prefers-reduced-motion: reduce`) nothing matches, and everything is drawn in its resting state from the first frame.

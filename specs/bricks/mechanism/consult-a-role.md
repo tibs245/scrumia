@@ -1,5 +1,7 @@
 # Consulting a role
 
+- icon: message-circle
+
 ## Rules
 
 - `when-a-role-is-consulted`: A role is consulted when any of these holds, and this is the entire condition: a business rule is ambiguous, missing or contradicted by two written statements; the change reaches beyond one feature or one app, the rule it changes being read elsewhere; an interface contract changes, or two apps disagree on what it says; the same question blocks several tickets, in which case one consultation serves them all.

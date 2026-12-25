@@ -1,5 +1,6 @@
 //! The branches of the tree, in the order the project wants them: `specs/areas.md`, one line
-//! each, `- <icon> <name> (<colour>): <what it covers>`.
+//! each, `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the studio's
+//! family, or a character drawn as it is.
 
 use serde::Serialize;
 
@@ -33,8 +34,8 @@ fn one(line: &str) -> Option<Area> {
     let (icon, rest) = line.strip_prefix("- ")?.split_once(' ')?;
     let (name, rest) = rest.split_once(" (")?;
     let (colour, text) = rest.split_once("): ")?;
-    // An icon is a drawing: a line that starts with a word has forgotten it.
-    let drawn = !icon.is_empty() && !icon.chars().any(|c| c.is_ascii_alphanumeric());
+    // A line that starts with an unknown word has forgotten its icon.
+    let drawn = crate::icon::family().contains_key(icon) || (!icon.is_empty() && !icon.chars().any(|c| c.is_ascii_alphanumeric()));
     (drawn && !name.trim().is_empty() && !text.trim().is_empty())
         .then(|| Area { icon: icon.into(), name: name.trim().into(), colour: colour.into(), text: text.trim().into() })
 }

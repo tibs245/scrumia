@@ -1,5 +1,7 @@
 # What fails in a composition, and what says so
 
+- icon: triangle-alert
+
 ## Rules
 
 - `declares-what-it-runs` [BR-11]: A module declares the published names it executes, each qualified by the source that publishes it, in its `dependencies.jsonl`. The caller declaring its own edges is what lets a broken call site be found other than by reading prose. The check reports every name nothing satisfies, including a name whose actual publisher ships from another source.

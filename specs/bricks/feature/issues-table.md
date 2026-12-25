@@ -1,5 +1,6 @@
 # The issues table
 
+- icon: table
 - area: How work moves
 - uses: constraint/session-mod
 - uses: data/ticket-row

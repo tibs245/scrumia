@@ -2,7 +2,7 @@ use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{brick, check, cross, decision, documentation, news, preferences, search, sketch, studio, weight, Project};
+use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, weight, Project};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -346,7 +346,7 @@ fn only_a_feature_hangs_from_the_tree() {
 fn areas_are_listed_once_with_a_known_colour() {
     let feature = |area: &str| format!("# A title\n\n- area: {area}\n\n## Why\n\n- `value`: For someone.\n\n## Criteria\n\n- `holds` (nominal): Given it, when read, then it holds. Test: none.\n");
     let areas = |extra: &str| format!("# Areas\n\n- 🔁 Follow-up (violet): What is under way.\n{extra}");
-    let ok = project(&[("specs/areas.md", &areas("- 🛠️ Tools (gold): What helps.\n")), ("specs/bricks/feature/new.md", &feature("Follow-up"))]);
+    let ok = project(&[("specs/areas.md", &areas("- hammer Tools (gold): What helps.\n")), ("specs/bricks/feature/new.md", &feature("Follow-up"))]);
     assert!(errors(&ok).is_empty(), "{:?}", errors(&ok));
     assert_eq!(studio::view(&ok, &Parts::default()).areas.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Follow-up", "Tools"]);
     let found = errors(&project(&[("specs/areas.md", &areas("")), ("specs/bricks/feature/new.md", &feature("Folow-up"))]));
@@ -355,6 +355,33 @@ fn areas_are_listed_once_with_a_known_colour() {
         let found = errors(&project(&[("specs/areas.md", &areas(line))]));
         assert!(found.len() == 1 && found[0].contains(expected), "{line}: {found:?}");
     }
+}
+
+// Icons
+
+#[test]
+fn an_icon_is_known_and_two_bricks_with_the_same_one_are_said() {
+    let with = |text: &str, icon: &str| text.replacen("\n\n", &format!("\n\n- icon: {icon}\n"), 1);
+    let unknown = project(&[("specs/bricks/feature/inbox.md", &with(INBOX, "no-such-picture"))]);
+    assert!(errors(&unknown).iter().any(|e| e.contains("`no-such-picture`")), "{:?}", errors(&unknown));
+    let twice = project(&[("specs/bricks/feature/inbox.md", &with(INBOX, "inbox")), ("specs/bricks/feature/roadmap.md", &with(ROADMAP, "inbox"))]);
+    let said: Vec<_> = check::all(&twice).into_iter().filter(|f| f.message.contains("same icon")).collect();
+    assert!(said.len() == 1 && !said[0].error && said[0].message.contains("feature/inbox"), "{said:?}");
+}
+
+#[test]
+fn a_picture_is_given_once_and_written_with_the_brick() {
+    let t = Tree::new(&[]);
+    icon::give(&t.0, "feature/inbox", "inbox").unwrap();
+    let written = fs::read_to_string(t.0.join("specs/bricks/feature/inbox.md")).unwrap();
+    assert_eq!(written, INBOX.replacen("\n\n", "\n\n- icon: inbox\n", 1));
+    assert!(icon::give(&t.0, "feature/roadmap", "inbox").unwrap_err().contains("already the icon of feature/inbox"));
+    assert!(icon::give(&t.0, "feature/roadmap", "no-such-picture").is_err());
+    assert!(icon::give(&t.0, "net:constraint/limit", "map").unwrap_err().contains("changed there"));
+    icon::give(&t.0, "feature/inbox", "map").unwrap();
+    let p = Project::open(&t.0).unwrap();
+    assert_eq!(icon::free(&p, &["inbox".into()]), ["inbox"]);
+    assert!(!icon::free(&p, &[]).contains(&"map"));
 }
 
 // Preferences
@@ -403,7 +430,7 @@ fn a_criterion_counts_as_tested_only_when_it_names_an_automated_test() {
     let w = weight::weigh(&project(&[("specs/bricks/feature/inbox.md", &text)]), "feature/inbox");
     assert_eq!((w.criteria, w.tested), (3, 1));
     let unmet: Vec<_> = w.checks.iter().filter(|c| !c.met).map(|c| c.what.as_str()).collect();
-    assert_eq!(unmet, ["Every criterion names an automated test (1 of 3)"]);
+    assert_eq!(unmet, ["Every criterion names an automated test"]);
 }
 
 #[test]

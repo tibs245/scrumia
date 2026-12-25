@@ -1,5 +1,7 @@
 # What a session mod is
 
+- icon: app-window
+
 ## Rules
 
 - `function-hooks`: A session mod is a Claude Code mod: a plugin whose behaviour is function hooks registered against the session, not skills an agent reads. It acts while the session runs: it adds a tool the model may call, a band above the prompt, a command, a pane.

@@ -1,5 +1,6 @@
 # Module authoring
 
+- icon: pencil-ruler
 - area: Modules
 - uses: constraint/one-module-standard
 - uses: constraint/absence-is-a-statement

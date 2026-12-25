@@ -1,5 +1,6 @@
 # The framework scope is a default
 
+- icon: scan
 - params: modules, gained, others
 
 ## Rules

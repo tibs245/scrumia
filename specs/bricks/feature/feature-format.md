@@ -1,5 +1,6 @@
 # Feature format
 
+- icon: file-text
 - area: Specs and studio
 - uses: data/spec-changelog
 

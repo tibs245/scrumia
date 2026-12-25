@@ -1,5 +1,6 @@
 # Runtime validation
 
+- icon: shield-check
 - area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the schema library's own documentation", excluded = "a blog post, a tutorial, a conference talk, a community pattern, community advice")
 - uses: constraint/pinned-to-a-major-version (source = "`https://zod.dev/llms.txt`")

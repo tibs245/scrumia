@@ -1,5 +1,6 @@
 # Taking in an idea without studying it twice
 
+- icon: copy-check
 - uses: data/decision
 - uses: data/proposal
 

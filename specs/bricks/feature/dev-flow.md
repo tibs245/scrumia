@@ -1,5 +1,6 @@
 # From an idea to merged code
 
+- icon: workflow
 - area: How work moves
 - uses: constraint/committed-before-a-yield
 - uses: constraint/process-or-tracker

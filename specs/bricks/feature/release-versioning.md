@@ -1,5 +1,6 @@
 # Release versioning
 
+- icon: rocket
 - area: Modules
 - uses: mechanism/withdraw-a-published-name
 

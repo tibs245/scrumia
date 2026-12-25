@@ -88,6 +88,7 @@ jobs:
       - name: Open every screen of the exported page
         run: |
           PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
+          node studio/tests/words.js
           NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
       - name: Drive the real window
         run: |

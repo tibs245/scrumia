@@ -1,5 +1,6 @@
 # How a ticket reaches the table without the agent
 
+- icon: radar
 - uses: constraint/typed-by-the-person
 - uses: constraint/delivered-when-the-prompt-passes (carried = "the reminder for a ticket")
 

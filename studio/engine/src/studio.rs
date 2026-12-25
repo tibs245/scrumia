@@ -41,6 +41,7 @@ pub struct BrickView<'a> {
     /// The module that ships it; none for the project's own.
     pub module: Option<&'a str>,
     pub title: &'a str,
+    pub icon: Option<&'a str>,
     pub area: Option<&'a str>,
     pub params: &'a [String],
     pub uses: &'a [Use],
@@ -97,6 +98,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 kind: b.kind(),
                 module: b.module(),
                 title: &b.title,
+                icon: b.icon.as_deref(),
                 area: b.area.as_deref(),
                 params: &b.params,
                 uses: &b.uses,
@@ -133,6 +135,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
 const INDEX: &str = include_str!("../../ui/index.html");
 const STYLE: &str = include_str!("../../ui/style.css");
 const SCRIPT: &str = include_str!("../../ui/app.js");
+const WORDS: &str = include_str!("../../ui/words.js");
 const TOKENS: &str = include_str!("../../../design/tokens.css");
 
 const FONTS: [(&str, &str, &[u8]); 5] = [
@@ -176,6 +179,8 @@ pub fn page(snapshot: Option<&Studio>) -> Result<String, String> {
         .replace("/*FONTS*/", &fonts())
         .replace("/*TOKENS*/", TOKENS)
         .replace("/*STYLE*/", STYLE)
+        .replace("/*WORDS*/", WORDS)
+        .replace("/*ICONS*/null", &crate::icon::FAMILY.replace('<', "\\u003c"))
         .replace("/*SCRIPT*/", SCRIPT)
         .replace("/*SNAPSHOT*/null", &data))
 }

@@ -1,5 +1,6 @@
 # Local tracking
 
+- icon: folder-kanban
 - area: How work moves
 
 ## Why

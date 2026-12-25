@@ -1,5 +1,6 @@
 # The deviation record on GitHub
 
+- icon: route-off
 - uses: constraint/record-on-the-issue (record = "the deviation record")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a deviation record", substance = "reason", terms = "'Deviation:' 'cell L/low'", token = "its `cell` token")
 

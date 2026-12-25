@@ -1,5 +1,6 @@
 # A sprint reviewed once, at its end
 
+- icon: zap
 - uses: mechanism/sprint-branch
 
 ## Rules

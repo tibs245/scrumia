@@ -1,5 +1,7 @@
 # The board is read through a filter, never whole
 
+- icon: funnel
+
 ## Rules
 
 - `through-scrumia-board`: No skill composes a `gh project` call. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read goes through `scrumia-board`, which always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.

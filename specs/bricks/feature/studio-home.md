@@ -1,5 +1,6 @@
 # The studio: the tree of features and the quick search
 
+- icon: list-tree
 - area: Specs and studio
 - uses: data/brick
 - sketch: sketches/studio-home.html
@@ -11,14 +12,16 @@
 
 ## Screen
 
-- `tree`: The window opens on every feature, one card per area with its icon, its colour and what it covers, in the order the project gives. A line holds a name and marks, never a cut sentence. A feature unfolds on the bricks it includes, and those on theirs.
+- `tree`: The window opens on every feature, one card per area with its icon, its colour and what it covers, in the order the project gives. The cards take the whole width. A line holds a brick's mark, its name and what it holds, never a cut sentence. A feature unfolds on the bricks it includes, and those on theirs; one control unfolds them all, another hides the marks.
 - `no-area`: Features that name no area have a card of their own, last. Those still in the older format follow, as not converted yet.
 - `tags`: Marks say what a feature holds: a screen, accessibility, a contract, data, no automated test, ideas waiting, decisions waiting. They are computed from the specs. The same marks, with their names and their counts, sit above the tree and keep only the features that have all those chosen.
-- `colour-means-area`: Colour says the area and nothing else, and never alone: the icon and the name are always there. What waits for a person stays blue.
-- `drawer`: Choosing a feature opens a drawer beside the tree: what it is for in full, its marks with their names, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of, and the way to read it whole.
-- `views`: Six views on the same specs: the features, the map to explore what is tied to what, the roadmap, the decisions, what waits for a person, and the analysis. The tickets, the documentation and the links have a view when the project or a module brings some.
+- `marks-of-a-brick`: Wherever a brick is named, it carries a mark: the colour and the shape of the frame say its kind, the picture inside says which brick it is. No two bricks of a project share a picture. The head of a page or a card about one brick wears the colour of its kind whole.
+- `area-is-a-tag`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
+- `change-a-picture`: The drawer offers another picture for a brick, among those nobody carries. The choice is written with the brick, so everyone sees it. The copy that opens in a browser offers none.
+- `drawer`: Choosing a brick opens a drawer: what it is for in full, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable.
+- `views`: A menu on the left leads to every screen: the features, the relations of one brick, the map of all; what waits for a person, the decisions, the roadmap; the analysis. The tickets, the documentation and the links are there when the project or a module brings some. On a narrow screen the menu folds.
 - `to-do`: What waits for a person gathers the open questions, what an agent settled alone, the ideas ready to be approved, the ideas nobody has sorted, and what does not hold together. It is computed from the specs; tickets are not in it.
-- `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top. Before anything is typed it offers the views, and the preferences. Typing narrows the views, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
+- `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
 
 ## Criteria
@@ -26,8 +29,10 @@
 - `opens-on-the-tree` (nominal): Given a folder with composed specs and one feature in the older format, when the window opens on it, then every feature shows in the tree and the older one is listed as not converted. Test: `studio/tests/window.js`.
 - `unfolds-on-its-bricks` (nominal): Given the tree, when a feature is unfolded, then the bricks it includes show under it, and unfold in turn. Test: `studio/tests/page.js`.
 - `drawer-without-leaving` (a11y): Given the tree, when a feature is chosen with the keyboard and the drawer closed with Escape, then the drawer showed its whole purpose and the focus is back on the feature. Test: `studio/tests/page.js`.
+- `picture-for-everyone` (nominal): Given a brick in the window, when another picture is chosen for it, then its file holds the new one and nothing else changed. Test: `studio/tests/window.js`.
+- `picture-already-taken` (limit): Given a picture another brick carries, when it is asked for, then it is refused and that brick is named. Test: `a_picture_is_given_once_and_written_with_the_brick`.
 - `tags-narrow-the-tree` (nominal): Given features of which some have a contract, when that mark is chosen, then only those remain. Test: `studio/tests/page.js`.
 - `shortcut-to-a-feature` (a11y): Given any screen, when the person presses the shortcut, types part of a name and presses Enter, then that feature opens, without a mouse. Test: `studio/tests/page.js`.
-- `shortcut-to-a-view` (nominal): Given the search just opened, when nothing is typed, then the six views and the preferences are offered, and choosing one opens it. Test: `studio/tests/page.js`.
+- `shortcut-to-a-view` (nominal): Given the search just opened, when nothing is typed, then every screen is offered, and choosing one opens it. Test: `studio/tests/page.js`.
 - `no-answer-is-said` (limit): Given words nothing matches, when they are typed, then the search says so and Enter leads nowhere. Test: `studio/tests/page.js`.
 - `escape-gives-the-focus-back` (a11y): Given the search opened from a link that had the focus, when the person presses Escape, then the search closes and the link has the focus again. Test: `studio/tests/page.js`.

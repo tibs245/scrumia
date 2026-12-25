@@ -1,5 +1,7 @@
 # Where a module lives
 
+- icon: folder-search
+
 ## Data
 
 - `marketplace` [local-extension/BR-1, module-authoring/BR-2]: For a need of anyone who runs ScrumIA. Reached by anyone who declares it, found wherever the harness installed it, which the harness makes reachable. Its key's source is `<owner>/<repo>`.

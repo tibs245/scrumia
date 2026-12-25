@@ -1,5 +1,7 @@
 # The debt audit
 
+- icon: receipt
+
 ## Rules
 
 - `a-human-call-on-a-named-area`: Its whole trigger is a human call on a named area. Nothing recorded carries an area, so the same area collecting findings is something a human notices, not an event a tool can fire.

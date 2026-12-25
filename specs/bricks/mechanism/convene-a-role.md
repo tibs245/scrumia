@@ -1,5 +1,7 @@
 # Convening the roles
 
+- icon: bell-ring
+
 ## Data
 
 - `contribution`: The roles a composition offers. Each module that ships a role declares it in its own `extends.json`, under the `convene` register, with a name, a type, when it applies, a summary, the file to read and an `extends:` list, the `<source>:<module>` keys that contribute the role. `scrumia-extends convene` gives the union.

@@ -1,5 +1,6 @@
 # The hero of the home page
 
+- icon: megaphone
 - area: The site
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-tokens-only

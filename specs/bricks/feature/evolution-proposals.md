@@ -1,5 +1,6 @@
 # Proposals for what comes next
 
+- icon: sprout
 - area: Specs and studio
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal

@@ -1,5 +1,6 @@
 # The register of questions and decisions
 
+- icon: scale
 - area: Specs and studio
 - uses: data/decision
 - uses: mechanism/submit-without-duplicate

@@ -1,5 +1,7 @@
 # What to do with something nobody asked for
 
+- icon: circle-plus
+
 ## Rules
 
 - `look-first`: Before adding anything the ticket does not ask for, look whether it was already thought of. What was declined or postponed is not built.

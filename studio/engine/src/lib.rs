@@ -7,6 +7,7 @@ pub mod check;
 pub mod cross;
 pub mod decision;
 pub mod documentation;
+pub mod icon;
 pub mod legacy;
 pub mod module;
 pub mod news;

@@ -1,5 +1,7 @@
 # How a module's settings resolve
 
+- icon: layers-2
+
 ## Data
 
 - `three-layers` [BR-14]: Three layers, each overriding the one before: 1, `settings:` in `.scrumia/config.yaml`, versioned; 2, the module's own `modules[<key>].params:`, versioned; 3, `.scrumia/config.local.yaml`, gitignored and never committed.

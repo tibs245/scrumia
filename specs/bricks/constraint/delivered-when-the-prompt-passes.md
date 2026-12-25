@@ -1,5 +1,6 @@
 # Delivered only once the prompt went through
 
+- icon: mail-check
 - params: carried
 
 ## Rules

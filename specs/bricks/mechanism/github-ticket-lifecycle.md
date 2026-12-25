@@ -1,5 +1,7 @@
 # A ticket's life on the GitHub board
 
+- icon: refresh-cw
+
 ## Rules
 
 - `card-only-for-work`: A card is what makes an issue visible as work: an issue that is work takes one, an issue that is not takes none. `scrumia-board read` and `ready` only see cards, so a ticket without one is as forgotten as no ticket: it reaches no status reading, no sprint and no reviewer. An issue nobody intends to start takes none, because a card with no Status is work someone has to triage.

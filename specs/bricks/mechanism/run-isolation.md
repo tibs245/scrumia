@@ -1,5 +1,6 @@
 # Where a run executes
 
+- icon: container
 - uses: constraint/committed-before-a-yield
 
 ## Rules

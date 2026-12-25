@@ -1,5 +1,7 @@
 # A contribution names no consumer
 
+- icon: venetian-mask
+
 ## Contract
 
 - `keyed-by-register`: `extends.json` keys a contribution by the name of the register it feeds, never by a section named after a consumer.

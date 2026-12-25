@@ -1,5 +1,6 @@
 # The module teaches to design and to audit
 
+- icon: graduation-cap
 - params: topic, problems, question, learned, slip
 
 ## Rules

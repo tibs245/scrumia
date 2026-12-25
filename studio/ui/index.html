@@ -11,30 +11,19 @@
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="#/">ScrumIA Studio</a>
-  <nav aria-label="Screens">
-    <a href="#/" data-icon="tree">Features</a>
-    <a href="#/map" data-icon="map">Map</a>
-    <a href="#/proposals" data-icon="road">Roadmap</a>
-    <a href="#/decisions" data-icon="scales">Decisions</a>
-    <a href="#/todo" data-icon="todo">To do <span id="todo-count"></span></a>
-    <a href="#/analysis" data-icon="bars">Analysis</a>
-    <a href="#/tickets" data-icon="ticket" hidden>Tickets</a>
-    <a href="#/links" data-icon="link" hidden>Links</a>
-    <a href="#/documentation" data-icon="book" hidden>Documentation</a>
-  </nav>
-  <a class="mine" href="#/preferences" data-icon="sliders" title="Preferences"><span class="unseen">Preferences</span></a>
-  <button type="button" id="search" aria-label="Search or go to" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-icon="search">Search <kbd></kbd></button>
-</header>
-<main id="main" tabindex="-1"></main>
-<dialog id="palette" aria-label="Search or go to">
-  <input id="query" type="text" role="combobox" aria-expanded="true" aria-controls="answers" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A feature, a rule, a view" aria-label="Search or go to">
-  <div id="answers" role="listbox" aria-label="Answers"></div>
+<div id="app">
+  <nav id="side"></nav>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="drawer" tabindex="-1" aria-labelledby="drawer-title"></dialog>
+</div>
+<dialog id="palette">
+  <input id="query" type="text" role="combobox" aria-expanded="true" aria-controls="answers" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+  <div id="answers" role="listbox"></div>
 </dialog>
-<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
 <div id="status" role="status"></div>
 <script>window.SNAPSHOT = /*SNAPSHOT*/null</script>
+<script>window.ICONS = /*ICONS*/null</script>
+<script>/*WORDS*/</script>
 <script>/*SCRIPT*/</script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 # HTML, CSS and accessibility
 
+- icon: accessibility
 - area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the W3C and Mozilla corpus", excluded = "a blog post, an opinion piece, a Stack Overflow answer")
 - uses: constraint/scoped-by-default (modules = "`scrumia-impl-reactjs` and `scrumia-impl-solidjs`", gained = "accessibility directives", others = "a project with no React or SolidJS at all: a server-rendered app, a static site, an HTML-only prototype")

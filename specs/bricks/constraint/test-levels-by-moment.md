@@ -1,5 +1,7 @@
 # Which test level runs when
 
+- icon: flask-conical
+
 ## Rules
 
 - `derived-from-the-diff` [AC-57]: What a gate runs is derived from the diff, and what it does not run it names. A batch that replays every check on every pass pays hours for a red almost never in the part it replayed; one that picks by hand skips the one thing that would have gone red.

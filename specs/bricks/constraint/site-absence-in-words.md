@@ -1,5 +1,6 @@
 # On the site, an absence is shown and said in words
 
+- icon: text-cursor-input
 - params: thing, words
 
 ## Rules

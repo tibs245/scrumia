@@ -5,7 +5,7 @@ Experimental. Reads the specs written as composed bricks in `specs/`, and, in a 
 | Directory | What it is |
 |---|---|
 | `engine/` | The `scrumia-spec` library and command line. No system dependency. |
-| `ui/` | The interface: one HTML file, one style sheet, one script, no build step. |
+| `ui/` | The interface: one HTML file, one style sheet, one script, its words in French, and a family of icons ([Lucide](https://lucide.dev), [ISC licence](ui/icons-LICENSE.txt)). No build step. |
 | `app/` | The window (Tauri 2) on that interface. |
 | `tests/` | What drives the exported page and the real window. |
 
@@ -54,4 +54,4 @@ They are found with `scrumia-extends`, which needs `scrumia-core` installed for 
 cargo test --manifest-path studio/Cargo.toml
 ```
 
-`tests/page.js` needs Playwright. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Both say how to call them on their first lines, and CI runs all three.
+`tests/words.js` checks that every sentence of the interface has its French, and needs Node alone. `tests/page.js` needs Playwright. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Each says how to call it on its first lines, and CI runs them all.

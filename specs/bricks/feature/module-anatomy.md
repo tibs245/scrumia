@@ -1,5 +1,6 @@
 # Module anatomy
 
+- icon: bone
 - area: Modules
 - uses: constraint/one-module-standard
 - uses: constraint/absence-is-a-statement

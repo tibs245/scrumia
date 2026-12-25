@@ -29,6 +29,8 @@ pub struct Part {
 pub struct Check {
     pub met: bool,
     pub what: String,
+    /// How many of how many, when it is counted.
+    pub of: Option<(usize, usize)>,
 }
 
 pub fn names_a_test(f: &Fact) -> bool {
@@ -52,13 +54,13 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
     let tested = criteria.iter().filter(|(_, f, _)| names_a_test(f)).count();
     let has = |view: &str| facts.iter().any(|(_, f, _)| f.view == view);
     let mut checks = vec![
-        Check { met: has("Why"), what: "It says why it exists".into() },
-        Check { met: !criteria.is_empty(), what: "It has criteria".into() },
-        Check { met: !criteria.is_empty() && tested == criteria.len(), what: format!("Every criterion names an automated test ({tested} of {})", criteria.len()) },
-        Check { met: criteria.iter().any(|(_, f, _)| f.case.as_deref() == Some("limit")), what: "At least one criterion covers a limit case".into() },
+        Check { met: has("Why"), what: "It says why it exists".into(), of: None },
+        Check { met: !criteria.is_empty(), what: "It has criteria".into(), of: None },
+        Check { met: !criteria.is_empty() && tested == criteria.len(), what: "Every criterion names an automated test".into(), of: Some((tested, criteria.len())) },
+        Check { met: criteria.iter().any(|(_, f, _)| f.case.as_deref() == Some("limit")), what: "At least one criterion covers a limit case".into(), of: None },
     ];
     if p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == "Screen")) {
-        checks.push(Check { met: p.bricks[id].sketch.is_some(), what: "Its screen is drawn".into() });
+        checks.push(Check { met: p.bricks[id].sketch.is_some(), what: "Its screen is drawn".into(), of: None });
     }
     Weight {
         total: parts.iter().map(|x| x.words).sum(),

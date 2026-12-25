@@ -1,5 +1,6 @@
 # Knowledge placement
 
+- icon: library
 - area: Specs and studio
 
 ## Why

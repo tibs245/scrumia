@@ -1,5 +1,6 @@
 # State kept on the machine, never in the repository
 
+- icon: hard-drive
 - params: state, owner
 
 ## Rules

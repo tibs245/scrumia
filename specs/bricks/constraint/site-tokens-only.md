@@ -1,5 +1,7 @@
 # On the site, every value comes from the design tokens
 
+- icon: swatch-book
+
 ## Rules
 
 - `values-from-the-tokens`: What the site draws holds no literal colour, spacing or duration of its own: each is a `var(--token)` of `design/tokens.css`, the only vocabulary. The only literals left are the geometry of a single control that appears once.

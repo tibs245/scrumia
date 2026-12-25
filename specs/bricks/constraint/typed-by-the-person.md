@@ -1,5 +1,7 @@
 # What counts as typed by the person
 
+- icon: keyboard
+
 ## Rules
 
 - `typed` [BR-q9, BR-i9]: Only the person's own gesture (the prompt box, the Remote Control bridge) and a plugin submitting explicitly as the person count as typed.

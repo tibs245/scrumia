@@ -1,5 +1,6 @@
 # A sprint of the roadmap
 
+- icon: calendar-range
 - uses: constraint/refused-with-its-reason (thing = "a sprint", store = "the roadmap")
 - uses: data/tracker-columns
 

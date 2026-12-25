@@ -1,5 +1,6 @@
 # The rules are pinned to a major version of the library
 
+- icon: pin
 - params: source
 
 ## Rules

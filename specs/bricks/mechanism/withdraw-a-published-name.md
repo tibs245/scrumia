@@ -1,5 +1,7 @@
 # How a module withdraws something it published
 
+- icon: undo-2
+
 ## Rules
 
 - `unpublished-is-free`: A module may rename or remove anything it does not publish. What it publishes, it keeps reading in the old spelling for a window counted in releases, that is in versions published to the marketplace, never in commits, merges or "a while".

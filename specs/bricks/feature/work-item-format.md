@@ -1,5 +1,6 @@
 # Work item format
 
+- icon: notebook-pen
 - area: How work moves
 - uses: constraint/work-item-form
 

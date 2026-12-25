@@ -1,5 +1,6 @@
 # The questions inbox
 
+- icon: inbox
 - area: How work moves
 - uses: constraint/session-mod
 - uses: data/question

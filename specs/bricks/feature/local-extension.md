@@ -1,5 +1,6 @@
 # Local extension
 
+- icon: puzzle
 - area: Modules
 - uses: constraint/one-module-standard
 - uses: data/module-location

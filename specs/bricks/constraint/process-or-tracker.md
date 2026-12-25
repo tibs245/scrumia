@@ -1,5 +1,7 @@
 # Which feature owns a rule about how code ships
 
+- icon: split
+
 ## Rules
 
 - `process-is-owned-by-dev-flow` [AC-12]: `feature/dev-flow` owns the code cycle: how a scoped ticket becomes a reviewable change (isolation per ticket, when work is committed, what must be reviewed and when, what may merge unattended) is specified there, and only there.

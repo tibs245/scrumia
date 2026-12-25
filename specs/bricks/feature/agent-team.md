@@ -1,5 +1,6 @@
 # The agent team
 
+- icon: users
 - area: How work moves
 - uses: data/scope-label
 - uses: mechanism/convene-a-role

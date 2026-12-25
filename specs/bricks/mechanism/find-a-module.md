@@ -1,5 +1,6 @@
 # From a declaration to a directory
 
+- icon: compass
 - uses: data/module-location
 
 ## Rules

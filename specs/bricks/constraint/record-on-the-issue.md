@@ -1,5 +1,6 @@
 # The record is a comment on the ticket's own issue
 
+- icon: message-square-text
 - params: record
 
 ## Rules

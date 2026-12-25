@@ -1,5 +1,6 @@
 # The composer of the home page
 
+- icon: sliders-horizontal
 - area: The site
 - uses: constraint/site-slot-row (group = "composer-slot")
 - uses: constraint/site-actor-colours

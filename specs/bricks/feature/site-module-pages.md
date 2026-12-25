@@ -1,5 +1,6 @@
 # The page of each module
 
+- icon: files
 - area: The site
 - uses: constraint/site-both-languages
 - uses: constraint/site-tokens-only

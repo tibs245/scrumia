@@ -1,5 +1,6 @@
 # The manifest of a module
 
+- icon: file-json
 - uses: constraint/absence-is-a-statement
 
 ## Data

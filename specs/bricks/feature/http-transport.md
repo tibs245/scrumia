@@ -1,5 +1,6 @@
 # HTTP transport
 
+- icon: arrow-left-right
 - area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the Ktor documentation", excluded = "a blog post, a tutorial, a conference talk, a community pattern, community advice")
 - uses: constraint/pinned-to-a-major-version (source = "`https://ktor.io/docs/welcome.html`")

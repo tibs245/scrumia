@@ -1,5 +1,6 @@
 # A slot is drawn one way on the site
 
+- icon: rows-3
 - params: group
 - uses: constraint/site-absence-in-words (thing = "An empty slot", words = "nothing installed")
 

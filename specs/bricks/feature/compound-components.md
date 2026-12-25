@@ -1,5 +1,6 @@
 # Compound components
 
+- icon: component
 - area: Writing code
 - uses: constraint/rules-cite-their-source (source = "the compound pattern page of patterns.dev", excluded = "a blog post, an opinion piece, a tutorial, a conference talk, an ad-hoc community convention")
 - uses: constraint/scoped-by-default (modules = "the implementation modules shipped with ScrumIA whose framework supports context or its equivalent (`scrumia-impl-reactjs`, `scrumia-impl-vue`, `scrumia-impl-solidjs`, `scrumia-impl-angular`)", gained = "composition directives", others = "a project that runs none of these frameworks: a static site, a documentation tool, an HTML-only prototype")

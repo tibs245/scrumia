@@ -1,5 +1,7 @@
 # On the site, every string exists in every language
 
+- icon: languages
+
 ## Rules
 
 - `same-keys-in-every-language`: The strings of every page are loaded from `site/i18n/<lang>/`, through the same `load_strings` and `render` path. A key present in one language and absent in another fails the build of `tools/build_site.py`.

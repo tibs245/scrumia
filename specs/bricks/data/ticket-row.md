@@ -1,5 +1,6 @@
 # A row of the issues table
 
+- icon: table-rows-split
 - uses: constraint/refused-with-its-reason (thing = "a record", store = "the table")
 - uses: data/tracker-columns
 

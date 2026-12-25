@@ -1,5 +1,7 @@
 # The procedural check of a module
 
+- icon: clipboard-pen
+
 ## Rules
 
 - `decides-from-the-tree` [BR-5]: It takes what a program can decide from one module's tree without reading for meaning: a README exists, the extension data files parse, a link resolves, a script a skill invokes ships, nothing resolves outside the module.

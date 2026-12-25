@@ -1,5 +1,6 @@
 # The retrospective
 
+- icon: rewind
 - uses: constraint/no-record-proves-nothing (record = "the facts a retrospective reads", claim = "a clean period")
 
 ## Rules

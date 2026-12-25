@@ -1,5 +1,7 @@
 # What holds for a work item under any form
 
+- icon: clipboard-list
+
 ## Rules
 
 - `tracker-renders` [BR-1]: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.

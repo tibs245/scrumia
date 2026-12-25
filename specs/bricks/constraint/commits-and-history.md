@@ -1,5 +1,7 @@
 # What a commit carries, and who may rewrite one
 
+- icon: git-commit-horizontal
+
 ## Rules
 
 - `type-and-scope` [AC-16]: Every commit carries a type and a scope: `<type>(<scope>): <subject>`. The scope is mandatory here, on top of a standard that makes it optional, because which modules a change touches has to be readable from history without opening a diff.

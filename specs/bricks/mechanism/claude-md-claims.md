@@ -1,5 +1,6 @@
 # Reconciling what CLAUDE.md claims
 
+- icon: file-check
 - uses: data/module-location
 
 ## Rules

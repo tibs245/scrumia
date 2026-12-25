@@ -1,5 +1,6 @@
 # Web audience measurement
 
+- icon: chart-column
 - area: Writing code
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose

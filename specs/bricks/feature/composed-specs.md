@@ -1,5 +1,6 @@
 # Specs composed of bricks
 
+- icon: blocks
 - area: Specs and studio
 - uses: data/brick
 - uses: constraint/one-place-per-rule

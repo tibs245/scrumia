@@ -1,5 +1,6 @@
 # Writes go through one queue
 
+- icon: list-end
 - params: store, things, owner
 
 ## Rules

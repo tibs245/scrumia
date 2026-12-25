@@ -1,5 +1,7 @@
 # The changelog of a feature
 
+- icon: history
+
 ## Data
 
 - `an-entry`: One entry per notable change, in reverse-chronological order: the date, a one-line title, the issue that carries the change, the category of change, and whether it is breaking.

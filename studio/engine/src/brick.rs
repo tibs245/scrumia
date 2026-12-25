@@ -29,6 +29,8 @@ pub struct Fact {
 pub struct Brick {
     pub id: String,
     pub title: String,
+    /// What it is about, as one picture of the studio's family.
+    pub icon: Option<String>,
     /// The branch of the tree a feature hangs from.
     pub area: Option<String>,
     pub params: Vec<String>,
@@ -173,12 +175,14 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
 fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
     let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
     match key.trim() {
+        "icon" if value.trim().is_empty() => return Err("`icon` names nothing".into()),
+        "icon" => brick.icon = Some(value.trim().to_string()),
         "area" if value.trim().is_empty() => return Err("`area` names nothing".into()),
         "area" => brick.area = Some(value.trim().to_string()),
         "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
         "uses" => brick.uses.push(parse_use(value)?),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
-        other => return Err(format!("unknown key `{other}`, expected area, params, uses or sketch")),
+        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses or sketch")),
     }
     Ok(())
 }
@@ -208,16 +212,15 @@ pub(crate) fn render_fact(f: &Fact) -> String {
 
 pub fn render(brick: &Brick) -> String {
     let mut out = format!("# {}\n", brick.title);
-    let mut head = brick.area.as_ref().map(|a| format!("- area: {a}\n")).unwrap_or_default();
+    let line = |key: &str, value: &Option<String>| value.as_ref().map(|v| format!("- {key}: {v}\n")).unwrap_or_default();
+    let mut head = line("icon", &brick.icon) + &line("area", &brick.area);
     if !brick.params.is_empty() {
         head += &format!("- params: {}\n", brick.params.join(", "));
     }
     for u in &brick.uses {
         head += &format!("- uses: {}\n", render_use(u));
     }
-    if let Some(s) = &brick.sketch {
-        head += &format!("- sketch: {s}\n");
-    }
+    head += &line("sketch", &brick.sketch);
     if !head.is_empty() {
         out += &format!("\n{head}");
     }

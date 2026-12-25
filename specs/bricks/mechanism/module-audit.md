@@ -1,5 +1,7 @@
 # The audit of a module
 
+- icon: microscope
+
 ## Rules
 
 - `takes-what-has-to-be-read` [BR-5]: It takes what has to be read to be judged: this file answers two questions, this index carries what it should route to, this paragraph restates another module's rule instead of pointing at it.

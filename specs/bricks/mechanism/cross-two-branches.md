@@ -1,5 +1,6 @@
 # Crossing two branches
 
+- icon: git-compare
 - uses: constraint/computed-never-stored
 
 ## Rules

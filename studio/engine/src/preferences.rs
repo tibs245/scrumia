@@ -5,8 +5,23 @@ use serde_json::{Map, Value};
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
-pub const CHOICES: [(&str, &[&str]); 2] =
-    [("font", &["standard", "mono", "opendyslexic", "system"]), ("theme", &["system", "light", "dark"])];
+/// Those of the areas come last: a person may want one of them for a kind all the same.
+const COLOURS: &[&str] = &["teal", "red", "blue", "ink", "violet", "gold", "pink", "green", "slate"];
+
+/// The first value of each is what holds before anything is chosen, but for the four colours.
+pub const CHOICES: [(&str, &[&str]); 11] = [
+    ("language", &["system", "en", "fr"]),
+    ("font", &["standard", "mono", "opendyslexic", "system"]),
+    ("theme", &["system", "light", "dark"]),
+    ("feature-colour", COLOURS),
+    ("constraint-colour", COLOURS),
+    ("data-colour", COLOURS),
+    ("mechanism-colour", COLOURS),
+    ("feature-symbol", &["flag", "star", "window", "🎯", "✨"]),
+    ("constraint-symbol", &["octagon", "lock", "shield", "⛔", "📏"]),
+    ("data-symbol", &["cylinder", "grid", "sheet", "🗄️", "📦"]),
+    ("mechanism-symbol", &["gear", "bolt", "play", "⚙️", "🔁"]),
+];
 
 pub fn path() -> Result<PathBuf, String> {
     path_from(|name| std::env::var_os(name).filter(|v| !v.is_empty()))

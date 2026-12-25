@@ -1,5 +1,6 @@
 # Every rule of the module cites its source
 
+- icon: quote
 - params: source, excluded
 
 ## Rules

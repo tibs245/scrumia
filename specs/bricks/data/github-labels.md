@@ -1,5 +1,7 @@
 # The labels and who reads them
 
+- icon: tags
+
 ## Rules
 
 - `a-label-has-a-reader`: A label is declared only when something queries it, or as a marker said to be for humans. A label nothing queries is documentation, not a filter.

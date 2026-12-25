@@ -1,5 +1,7 @@
 # Work is committed before control is given away
 
+- icon: save
+
 ## Rules
 
 - `commit-before-yield`: An execution commits its in-flight work to the ticket's branch before the run yields control. A yield is any pause that hands the next move to someone else: a role review, a sub-agent, a human verdict, a wait on a check.

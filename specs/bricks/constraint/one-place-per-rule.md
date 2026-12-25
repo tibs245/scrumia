@@ -1,5 +1,7 @@
 # A rule is written in one place
 
+- icon: map-pin
+
 ## Rules
 
 - `include-never-copy`: A rule several features follow is a brick of its own, included by name. A feature that needs it with another value gives that value as a parameter; it does not write the rule again.

@@ -1,5 +1,6 @@
 # The execution policy
 
+- icon: cpu
 - area: How work moves
 - uses: data/scope-label
 - uses: constraint/no-record-proves-nothing (record = "deviations", claim = "a run that followed the policy")

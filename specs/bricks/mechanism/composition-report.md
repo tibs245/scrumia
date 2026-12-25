@@ -1,5 +1,7 @@
 # How the composition is reported
 
+- icon: chart-pie
+
 ## Rules
 
 - `read-never-remembered` [BR-6]: The composition is reported by reading `.scrumia/config.yaml`, never from memory: a composition an agent retypes drifts, invisibly, because the prose still reads plausibly.

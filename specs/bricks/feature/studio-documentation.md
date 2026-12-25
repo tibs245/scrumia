@@ -1,5 +1,6 @@
 # The studio: the documentation at hand
 
+- icon: book-marked
 - area: Specs and studio
 - uses: mechanism/module-contribution
 - sketch: sketches/studio-documentation.html

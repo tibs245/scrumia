@@ -1,5 +1,6 @@
 # Modular composition
 
+- icon: layers
 - area: Modules
 - uses: data/module-declaration
 - uses: mechanism/module-resolution

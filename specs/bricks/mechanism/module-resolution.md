@@ -1,5 +1,6 @@
 # How a declared module becomes a directory
 
+- icon: folder-open
 - uses: data/module-declaration
 
 ## Rules

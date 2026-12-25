@@ -1,5 +1,7 @@
 # What an installed module adds to the specs and the studio
 
+- icon: gift
+
 ## Rules
 
 - `parts-ship-with-the-studio`: What needs code is part of the studio and does nothing until something asks for it. A module never brings code to the window, and nobody compiles anything to add one: a part that is missing is added to the studio, for every module.

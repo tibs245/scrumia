@@ -1,5 +1,7 @@
 # The branch of a sprint
 
+- icon: git-branch
+
 ## Rules
 
 - `one-integration-branch` [AC-29]: A sprint runs on its own integration branch, `sprint/<milestone-slug>`, cut from the default branch at sprint opening and pushed before the first worktree exists. The milestone is the sprint's boundary, so two successive sprints cannot share a branch by accident, and the name says which sprint it is.

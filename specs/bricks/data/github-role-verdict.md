@@ -1,5 +1,6 @@
 # The role's review verdict on GitHub
 
+- icon: badge-check
 - uses: constraint/record-on-the-issue (record = "a role's verdict on one ticket, except in a sprint-fast sprint,")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one ticket", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
 

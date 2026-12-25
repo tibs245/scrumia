@@ -1,5 +1,6 @@
 # How a skill learns what to apply
 
+- icon: list-checks
 - uses: constraint/contributions-name-no-consumer
 
 ## Rules

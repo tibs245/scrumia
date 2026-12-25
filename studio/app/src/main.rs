@@ -3,7 +3,7 @@
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::board::{self, Board};
-use scrumia_spec::{decision, documentation, news, preferences, proposal, search, studio, Project};
+use scrumia_spec::{decision, documentation, icon, news, preferences, proposal, search, studio, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -141,6 +141,12 @@ fn settle(root: State<Root>, id: String, option: String, own: String, said: Stri
     decision::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
 }
 
+/// Written in the brick's own file: the picture is the same for everyone.
+#[tauri::command]
+fn give_icon(root: State<Root>, id: String, icon: String) -> Result<(), String> {
+    icon::give(&root.get()?, &id, &icon)
+}
+
 #[tauri::command]
 fn changes(root: State<Root>) -> Result<String, String> {
     let root = root.get()?;
@@ -165,7 +171,7 @@ fn main() {
         .manage(Root(Mutex::new(root)))
         .manage(Asked(Mutex::new(None)))
         .manage(Seen(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes])
+        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

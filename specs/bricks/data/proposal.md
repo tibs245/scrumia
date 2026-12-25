@@ -1,5 +1,6 @@
 # A proposal
 
+- icon: lightbulb
 - uses: constraint/names-not-numbers
 
 ## Data

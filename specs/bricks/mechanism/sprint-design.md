@@ -1,5 +1,6 @@
 # The design of a sprint
 
+- icon: drafting-compass
 - uses: mechanism/sprint-branch
 
 ## Rules

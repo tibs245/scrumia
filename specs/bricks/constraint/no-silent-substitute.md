@@ -1,5 +1,6 @@
 # What is missing is said, never replaced in silence
 
+- icon: replace
 - params: missing
 
 ## Rules

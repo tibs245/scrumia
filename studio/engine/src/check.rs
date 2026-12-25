@@ -71,6 +71,13 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                 out.push(error(&b.id, format!("the sketch of {} draws `{name}`, which is none of its rules", b.id)));
             }
         }
+        if let Some(i) = b.icon.as_ref().filter(|i| !crate::icon::family().contains_key(*i)) {
+            out.push(error(&b.id, format!("{} carries `{i}`, which is not an icon of the studio", b.id)));
+        }
+        // Two branches may each take the same picture in good faith: nothing is broken by it.
+        if let Some(first) = b.icon.as_ref().filter(|_| b.module().is_none()).and_then(|i| crate::icon::carrier(project, i)).filter(|x| x.id != b.id) {
+            out.push(warning(&b.id, format!("{} has the same icon as {}: a picture tells one brick from the others", b.id, first.id)));
+        }
         if b.area.is_some() && b.kind() != "feature" {
             out.push(error(&b.id, format!("{} has an area: only a feature hangs from the tree", b.id)));
         }

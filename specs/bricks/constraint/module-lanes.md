@@ -1,5 +1,7 @@
 # Which module owns which subject
 
+- icon: signpost
+
 ## Rules
 
 - `refining-module-is-ordinary`: A module that refines another is a module like any other: declared in an app's own `modules`, alongside the implementation module. No key, category or vocabulary sets apart one that only carries good practice for extending a stack, since both answer the same question, how an app is built, at two granularities.

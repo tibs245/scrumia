@@ -1,5 +1,7 @@
 # The statuses are the tracker's columns
 
+- icon: columns-3
+
 ## Rules
 
 - `never-a-written-list` [BR-i5, BR-r1]: The statuses are the columns the tracker module is configured with, plus `Unknown`, never a list written into the mod. A project with other columns gets its own.

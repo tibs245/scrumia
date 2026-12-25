@@ -1,5 +1,7 @@
 # What a project adds without a module
 
+- icon: house
+
 ## Data
 
 - `a-directive` [local-extension/BR-3]: The project contributes a directive to a register it did not open. It reaches every skill that consults that register, and is data: no skill, no version, no installation. It sits in the project's own `extends.json`, beside its configuration.

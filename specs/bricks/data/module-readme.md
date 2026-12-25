@@ -1,5 +1,6 @@
 # The README of a module
 
+- icon: book-open
 - uses: constraint/absence-is-a-statement
 
 ## Data

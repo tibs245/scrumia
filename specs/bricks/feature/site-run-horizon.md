@@ -1,5 +1,6 @@
 # The run of seven steps on the home page
 
+- icon: footprints
 - area: The site
 - uses: constraint/site-actor-colours
 - uses: constraint/site-arrival-motion

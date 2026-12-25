@@ -1,5 +1,6 @@
 # A malformed call is refused with its reason
 
+- icon: circle-x
 - params: thing, store
 
 ## Rules

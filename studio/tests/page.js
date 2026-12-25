@@ -15,7 +15,7 @@ const [page_, shots] = process.argv.slice(2);
     const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
     assert.ok(data.links.length, "export with scrumia-extends on PATH, or the links are not tried");
     assert.ok(data.pages.length);
-    const routes = ["links", "documentation", ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    const routes = ["links", "documentation", ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
     for (const route of routes) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(20);
@@ -25,15 +25,19 @@ const [page_, shots] = process.argv.slice(2);
       assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
       const dead = await page.evaluate(() => [...document.querySelectorAll("main a:not([target=_blank])")].map((a) => a.getAttribute("href")).filter((h) => {
         const [, screen, ...rest] = h.split("/");
-        if (["", "map", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation"].includes(screen) && !rest.length) return false;
+        if (["", "map", "relations", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation"].includes(screen) && !rest.length) return false;
         const id = decodeURIComponent(rest.join("/"));
-        return !({ brick: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages }[screen] || []).some((x) => x.id === id);
+        return !({ brick: window.SNAPSHOT.bricks, relations: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages }[screen] || []).some((x) => x.id === id);
       }));
       assert.deepEqual(dead, [], `${route} leads nowhere`);
     }
+    if (name === "narrow") {
+      assert.equal(await page.locator("nav a", { hasText: "Links" }).isVisible(), false);
+      await page.getByRole("button", { name: "Menu" }).click();
+    }
     assert.equal(await page.locator("nav a", { hasText: "Links" }).isVisible(), true);
     if (shots) {
-      for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["links", "links"], ["documentation", "documentation"], ["page", `page/${encodeURIComponent(data.pages.find((p) => p.text.includes("|---")).id)}`], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"], ["decisions", "decisions"], ["decision", "decision/how-agents-learn-what-changed"]]) {
+      for (const [file, route] of [["tree", ""], ["map", "map"], ["todo", "todo"], ["preferences", "preferences"], ["brick", "brick/feature/questions-inbox"], ["relations", "relations/feature/questions-inbox"], ["analysis", "analysis"], ["weight", "analysis/feature/roadmap"], ["links", "links"], ["documentation", "documentation"], ["page", `page/${encodeURIComponent(data.pages.find((p) => p.text.includes("|---")).id)}`], ["proposals", "proposals"], ["proposal", "proposal/protect-two-processes"], ["decisions", "decisions"], ["decision", "decision/how-agents-learn-what-changed"]]) {
         await page.evaluate((r) => (location.hash = `#/${r}`), route);
         await page.waitForTimeout(80);
         await page.screenshot({ path: `${shots}/${name}-${colorScheme}-${file}.png` });
@@ -52,8 +56,10 @@ const [page_, shots] = process.argv.slice(2);
         await drawing.locator("body").waitFor();
         const numbers = await drawing.locator("[data-n]").evaluateAll((all) => [...new Set(all.map((e) => e.dataset.n))]);
         assert.ok(numbers.length, `${b.id}: the sketch draws no rule`);
-        const ids = await page.locator("main .id").allInnerTexts();
-        assert.equal(new Set(ids).size, ids.length, `${b.id}: a rule is shown twice`);
+        // Its own rules and those of what it includes, each once: a Why is read apart.
+        const ids = (await page.locator(".fact .id").allTextContents()).map((x) => x.split(" ")[0]).sort();
+        const holds = b.weight.parts.flatMap((p) => data.bricks.find((x) => x.id === p.id).facts.filter((f) => f.view !== "Why").map((f) => `${p.id}.${f.name}`)).sort();
+        assert.deepEqual(ids, holds, `${b.id}: a rule is missing or shown twice`);
         assert.deepEqual(await page.locator(".number").allInnerTexts(), numbers, `${b.id}: the drawing and the rules disagree`);
       }
       await page.evaluate(() => (location.hash = "#/map"));
@@ -62,6 +68,21 @@ const [page_, shots] = process.argv.slice(2);
       const lit = await page.locator(".node.on").evaluateAll((all) => all.map((n) => n.dataset.id));
       for (const f of ["issues-table", "questions-inbox", "roadmap"]) assert.ok(lit.includes(`feature/${f}`), `${f} is not lit`);
       assert.ok(!lit.includes("feature/studio-map"));
+
+      await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
+      await page.locator(".relations").waitFor();
+      const inbox = data.bricks.find((b) => b.id === "feature/questions-inbox");
+      const drawn = await page.locator(".relations .node").evaluateAll((all) => all.map((n) => n.dataset.id));
+      for (const { id } of inbox.weight.parts) assert.ok(drawn.includes(id), `${id} is not drawn`);
+      for (const f of ["issues-table", "roadmap"]) assert.ok(drawn.includes(`feature/${f}`), `${f} shares a brick and is not drawn`);
+      assert.ok(await page.locator(".relations .wires path[d]").count() >= inbox.weight.parts.length);
+      assert.ok(await page.locator(".relations .wires .far").count());
+      // Beside the drawer the room is short: the columns stack instead of squeezing the names.
+      await page.locator('.relations .node[data-id="feature/roadmap"]').click();
+      await page.locator("#drawer h2", { hasText: "The roadmap" }).waitFor();
+      const widths = await page.locator(".relations .node").evaluateAll((all) => all.map((n) => n.clientWidth));
+      assert.ok(Math.min(...widths) >= 200, `names squeezed in ${Math.min(...widths)}px beside the drawer`);
+      await page.getByRole("button", { name: "Close" }).click();
 
       await page.evaluate(() => (location.hash = "#/"));
       await page.getByRole("button", { name: /^Contract/ }).click();
@@ -100,15 +121,16 @@ const [page_, shots] = process.argv.slice(2);
       const row = page.locator('.tree li[data-id="feature/questions-inbox"]');
       await row.locator(".fold").first().click();
       const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
-      assert.deepEqual(await row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id)), uses);
-      const nested = row.locator(":scope > ul > li:has(.fold)").first();
+      assert.deepEqual(await row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id).sort()), uses.sort());
+      const nested = row.locator(":scope > ul > li:has(button.fold)").first();
       await nested.locator(".fold").first().click();
       assert.ok(await nested.locator(":scope > ul > li").count());
 
       const box = page.getByRole("combobox");
       const options = page.getByRole("option");
       await page.keyboard.press("Control+k");
-      assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Map", "Roadmap", "Decisions", "To do", "Analysis", "Links", "Documentation", "Preferences"]);
+      assert.deepEqual(await options.locator(".what").allInnerTexts(), ["Features", "Relations", "Map", "To do", "Decisions", "Roadmap", "Analysis", "Documentation", "Links", "My display"]);
+      await page.keyboard.press("ArrowDown");
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Enter");
       await page.locator("h1", { hasText: "What the specs are made of" }).waitFor();
@@ -126,7 +148,7 @@ const [page_, shots] = process.argv.slice(2);
       await page.keyboard.press("Escape");
       assert.equal(await box.count(), 0);
       assert.equal(await page.evaluate(() => document.activeElement.textContent), "Analysis");
-      await page.getByRole("button", { name: /Search or go to/ }).click();
+      await page.getByRole("button", { name: "Search", exact: true }).click();
       await box.fill("two processes");
       await options.filter({ hasText: "are not protected" }).first().waitFor();
       await box.fill(data.pages[0].title);
@@ -138,8 +160,21 @@ const [page_, shots] = process.argv.slice(2);
       await box.fill("two processes");
       await options.filter({ hasText: "are not protected" }).first().click();
       await page.locator("h1", { hasText: "Writes go through one queue" }).waitFor();
-      await page.getByRole("button", { name: "Test" }).click();
-      await page.getByText("Nothing of its own for this reader.").waitFor();
+      await page.getByRole("button", { name: "Test", exact: true }).click();
+      await page.getByText("Nothing here for this reading.").waitFor();
+      // What is hidden here is hidden on the next brick, and one control brings it back.
+      await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+      const rules = page.locator("main .part-of h2", { hasText: "Rules" });
+      await page.locator("main .part-of h2", { hasText: "Criteria" }).waitFor();
+      assert.equal(await rules.count(), 0);
+      await page.getByRole("button", { name: /^Rules/ }).click();
+      assert.equal(await rules.count(), 1);
+      await page.getByRole("button", { name: "All", exact: true }).click();
+      await page.getByRole("button", { name: "Hide Rules" }).click();
+      assert.equal(await rules.count(), 0);
+      assert.equal(await page.locator(".fact[open]:not(:has(.number))").count(), 0);
+      await page.getByRole("button", { name: "In full" }).click();
+      assert.equal(await page.locator(".fact:not([open])").count(), 0);
       assert.equal(await page.getByRole("button", { name: /Approve/ }).count(), 0);
     }
     // The widest typeface must fit everywhere too, and a theme chosen here wins over the system's.
@@ -147,16 +182,28 @@ const [page_, shots] = process.argv.slice(2);
     const other = colorScheme === "light" ? "Dark" : "Light";
     await page.getByLabel(other, { exact: true }).check();
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), other.toLowerCase());
+    const wears = (kind) => page.locator(`section[aria-label="${kind}"] .band`).getAttribute("data-hue");
+    await page.getByRole("group", { name: "Colour, Feature" }).getByRole("button", { name: "Red" }).click();
+    assert.deepEqual([await wears("Feature"), await wears("Constraint")], ["red", "teal"]);
+    await page.getByRole("button", { name: "Back to the first settings" }).click();
+    assert.deepEqual([await wears("Feature"), await wears("Constraint")], ["teal", "red"]);
+    // French is the longer of the two languages.
+    await page.getByLabel("Français").check();
+    await page.locator("h1", { hasText: "Mon affichage" }).waitFor();
     await page.getByLabel("OpenDyslexic").check();
     assert.ok(await page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes("OpenDyslexic") && f.status === "loaded"))));
-    for (const route of ["", "map", "todo", "preferences", "proposals", "decisions", "decision/how-agents-learn-what-changed", "analysis", "brick/feature/questions-inbox", "analysis/feature/roadmap", "proposal/protect-two-processes"]) {
+    for (const route of ["", "map", "relations/feature/questions-inbox", "todo", "links", "documentation", "find/queue", "preferences", "proposals", "decisions", "decision/how-agents-learn-what-changed", "analysis", "brick/feature/questions-inbox", "analysis/feature/roadmap", "proposal/protect-two-processes"]) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(40);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over} in OpenDyslexic`);
+      const cut = await page.evaluate(() => [...document.querySelectorAll(".places a, .places button, .node")].filter((x) => x.scrollWidth > x.clientWidth || x.scrollHeight > x.clientHeight + 1).map((x) => x.textContent));
+      assert.deepEqual(cut, [], `${name}: ${route || "tree"} cuts words in OpenDyslexic`);
       if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-dyslexic-${route.replaceAll("/", "-") || "tree"}.png` });
     }
+    assert.deepEqual(await page.evaluate(() => [...window.UNTRANSLATED]), [], "left in English");
     await page.reload();
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "fr");
     assert.equal(await page.evaluate(() => document.documentElement.dataset.font), "opendyslexic");
     await page.evaluate(() => localStorage.clear());
     await page.close();

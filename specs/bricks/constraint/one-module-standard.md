@@ -1,5 +1,7 @@
 # One standard for every module
 
+- icon: ruler
+
 ## Rules
 
 - `same-artefact-everywhere` [local-extension/BR-1]: A module is the same artefact in a marketplace, in a shared checkout and inside a project.

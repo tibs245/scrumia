@@ -1,5 +1,6 @@
 # Ceremonies
 
+- icon: party-popper
 - area: How work moves
 - uses: mechanism/retrospective
 - uses: mechanism/debt-audit

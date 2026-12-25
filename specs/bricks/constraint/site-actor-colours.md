@@ -1,5 +1,7 @@
 # On the site, an actor colour says who acts
 
+- icon: palette
+
 ## Rules
 
 - `who-acts`: `--human` marks what a person does or decides, `--agent` what an agent does (`design/identity.md`, decision 1). There is no third actor colour.

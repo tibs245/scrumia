@@ -1,5 +1,6 @@
 # A fielded comment is found by its tokens
 
+- icon: fingerprint-pattern
 - params: record, substance, terms, token
 
 ## Rules

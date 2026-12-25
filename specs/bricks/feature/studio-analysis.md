@@ -1,5 +1,6 @@
 # The studio: what a feature weighs
 
+- icon: weight
 - area: Specs and studio
 - uses: data/brick
 - uses: constraint/computed-never-stored
@@ -22,7 +23,6 @@
 - `bar`: One bar stands for the whole, one part for each brick, in proportion. Its own text has one colour, what it brings in another. Pointing at a part gives its name, its words and its share.
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
 - `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone.
-- `ties`: What it includes and what includes it are drawn last, with what a change would reach further on.
 - `all-features`: One table compares every feature on the same scale, the heaviest first.
 
 ## Criteria

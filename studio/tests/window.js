@@ -84,8 +84,25 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shot("search");
   await js("document.getElementById('palette').close()");
 
+  // A picture chosen here is written with the brick, and nothing else in its file moves.
+  const brick = file("bricks/constraint/one-write-queue.md");
+  const before = fs.readFileSync(brick, "utf8");
+  await go("#/relations/constraint/one-write-queue");
+  await click('.node[data-id="feature/roadmap"]');
+  await until("the drawer opens", () => js("return document.querySelector('#drawer h2')?.textContent === 'The roadmap'"));
+  await js("document.getElementById('drawer').close()");
+  await go("#/relations/feature/roadmap");
+  await click('.node[data-id="constraint/one-write-queue"]');
+  await click("#drawer .swap summary");
+  assert.equal(await js("return document.querySelector('#drawer .pick [title=map]')"), null, "a picture already carried is offered");
+  await shot("picture");
+  await click("#drawer .pick [title=anchor]");
+  await until("the picture is written", async () => fs.readFileSync(brick, "utf8") === before.replace(/^- icon: .*$/m, "- icon: anchor"));
+  await shows("Its icon is changed");
+  await js("document.getElementById('drawer').close()");
+
   await go("#/preferences");
-  await shows("What you read with");
+  await shows("Yours alone");
   await click("input[value=opendyslexic]");
   const kept = path.join(settings, "scrumia/preferences.json");
   await until("the choice is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8")).font === "opendyslexic");
@@ -98,7 +115,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("Pay in two clicks");
   const lanes = () => js("return [...document.querySelectorAll('.lanes > section')].map((s) => s.querySelector('h2').textContent + ' ' + [...s.querySelectorAll('.ticket small')].map((t) => t.textContent).join(', '))");
   assert.deepEqual(await lanes(), ["Backlog (2) #8 · Sprint 1, #10", "In progress (1) #7 · Sprint 2"]);
-  await shows("Closed without being finished (1)");
+  await until("the closed ones apart", () => js("return [...document.querySelectorAll('.part-of > header')].some((x) => x.textContent === 'Closed without being finished1')"));
   await shows("Read at");
   await shot("tickets");
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'By sprint').click()");
@@ -170,6 +187,14 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.match(settled, /- state: settled-by-person\n- answer: own-answer\n/);
   assert.match(settled, /- said: I want to hear it\.\n/);
   await shot("decided");
+  await go("#/preferences");
+  await click("input[value=fr]");
+  await shows("Mon affichage");
+  for (const [at, said] of [["#/tickets", "Rien ne se change d'ici."], ["#/decision/how-agents-learn-what-changed", "Changer d'avis"], ["#/proposal/window-test", "Votre décision"], ["#/decisions", "Prévenir les agents au travail"]]) { await go(at); await shows(said); }
+  assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
+  await go("#/preferences");
+  await click("input[value=en]");
+  await shows("My display");
 
   await go("#/analysis/feature/roadmap");
   await until("the bar has its parts", () => js("const w = [...document.querySelectorAll('.part')].map((p) => p.offsetWidth); return w.length > 2 && Math.max(...w) > 2 * Math.min(...w)"));

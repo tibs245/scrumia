@@ -1,5 +1,7 @@
 # What a module owes to be pluggable
 
+- icon: plug
+
 ## Rules
 
 - `three-things`: A module owes three things to be pluggable, no more: a `SKILL.md`, never assuming another module is present, and every reference it writes resolving inside itself. A module that skips one still runs, until a project composes it with a different set of modules than the one it was written against, and then breaks silently.

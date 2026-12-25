@@ -1,5 +1,6 @@
 # Approving a proposal
 
+- icon: stamp
 - uses: data/proposal
 - uses: constraint/computed-never-stored
 

@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, module, news, proposal, search, studio, weight, Project};
+use scrumia_spec::{check, cross, decision, icon, module, news, proposal, search, studio, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -33,6 +33,10 @@ Propose
   decide <id> <state> <reason…>  move a proposal, with the reason
   tickets <id>                   the tickets it would open
   approve <id>                   write it into the specs, delete it, print its tickets
+
+Draw
+  icons [<words…>]               the pictures no brick carries yet, by name
+  icon <brick> <name>            give a brick its picture, in its own file
 
 Decide
   decisions [<words…>]           one line each, the most pressing first; with words, the five nearest
@@ -135,6 +139,12 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             }
         }
         "show" => show(&project, a)?,
+        "icons" => say!("{}", icon::free(&project, &a.words[1..]).join(" ")),
+        "icon" => {
+            let id = one(&project, a.word(1, "a brick")?)?;
+            icon::give(&root, &id, a.word(2, "the name of an icon")?)?;
+            say!("{id} carries `{}`.", a.word(2, "the name of an icon")?);
+        }
         "weigh" => match a.words.get(1) {
             Some(wanted) => {
                 let id = one(&project, wanted)?;
@@ -148,7 +158,7 @@ fn run(a: &Args) -> Result<ExitCode, String> {
                     say!("  {:>5}  {:>3} %  {}", p.words, (p.words * 100 + w.total / 2) / w.total.max(1), p.id);
                 }
                 for c in &w.checks {
-                    say!("  [{}] {}", if c.met { "x" } else { " " }, c.what);
+                    say!("  [{}] {}{}", if c.met { "x" } else { " " }, c.what, c.of.map(|(n, all)| format!(" ({n} of {all})")).unwrap_or_default());
                 }
             }
             None => {

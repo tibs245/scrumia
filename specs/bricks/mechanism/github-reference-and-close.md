@@ -1,5 +1,7 @@
 # The commits reference the issue, one pull request closes it
 
+- icon: link-2
+
 ## Rules
 
 - `reference-on-every-commit`: Every commit of the branch carries a `Refs: #<n>` trailer. It does nothing on GitHub and must never be written as though it might close; it is the lookup path, `git log --grep '#<n>'`. A redundant reference is fine; a missing one breaks the lookup, whose partial answer reads as complete.

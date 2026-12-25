@@ -1,5 +1,6 @@
 # GitHub tracking
 
+- icon: folder-git-2
 - area: How work moves
 - uses: mechanism/github-ticket-lifecycle
 - uses: mechanism/read-the-github-board
