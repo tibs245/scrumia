@@ -48,9 +48,15 @@ The old site already split its flow into human steps and AI steps and coloured t
    two things point. This is the rule a later "harmonisation" is most likely to
    undo without noticing.
 
-5. **A group has a hue, and says its name.** Where features are shown by area, each area
-   keeps one hue out of `--area-*`, always with its icon and its name. These hues sort;
-   they never point (cyan does) and never say who acts (coral and blue do).
+5. **In the studio, colour says the kind; the picture says which one.** A feature, a
+   constraint, a piece of data and a mechanism each wear one strong colour out of
+   `--kind-*`, on whole heads and on solid frames, always with a frame of their own shape
+   and their name. Inside the frame, a line picture out of one family says what this brick
+   is about, and no two bricks share one: fifteen constraints under the same sign could not
+   be told apart. An area keeps one hue out of `--area-*`, only ever pale, on a tag that
+   holds its picture and its name. A person may choose another colour for a kind; the shape
+   and the word stay. These hues sort; they never point (cyan does) and never say who acts
+   (coral and blue do).
 
 ## What coral costs, stated
 

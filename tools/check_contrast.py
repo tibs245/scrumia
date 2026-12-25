@@ -50,6 +50,8 @@ PAIRS = [
     ("border-strong", "human-surface", 3.0, "that boundary's outer edge, on a chosen option"),
     *((f"area-{hue}", "surface", 4.5, "the studio: an area's name and mark on its card")
       for hue in ("violet", "gold", "pink", "green", "slate")),
+    *((f"kind-{hue}", "surface", 4.5, "the studio: a kind of brick, and white laid on it")
+      for hue in ("teal", "red", "blue", "ink")),
 ]
 
 # identity.md decision 4: the human blue lives a hue category off the accent

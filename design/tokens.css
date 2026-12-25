@@ -67,6 +67,15 @@
   --area-green: light-dark(#3C5F00, #768B09);
   --area-slate: light-dark(#56616E, #94A3B3);
 
+  /* Kinds of brick, in the studio. The strongest colour of a page: whole heads are laid
+   * on it in white, always with the light value, so each clears body text on --surface.
+   * None is an area's. Never alone: the shape of the frame and the word say it too, which
+   * is what tells teal from blue for a reader who sees neither. */
+  --kind-teal: light-dark(#0B7A6F, #3FD0BC);
+  --kind-red: light-dark(#B3261E, #FF8A7E);
+  --kind-blue: light-dark(#1B6FC2, #5AA9F5);
+  --kind-ink: light-dark(#1C2733, #E3E9F0);
+
   /* Elevation. On navy a shadow is invisible, so depth is carried by the surface
    * step and a hairline; the shadow only deepens what is already there. A shadow's
    * colour is the absence of light rather than a palette entry, which is why these
