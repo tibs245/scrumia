@@ -75,6 +75,8 @@ const [page_, shots] = process.argv.slice(2);
       const drawn = await page.locator(".relations .node").evaluateAll((all) => all.map((n) => n.dataset.id));
       for (const { id } of inbox.weight.parts) assert.ok(drawn.includes(id), `${id} is not drawn`);
       for (const f of ["issues-table", "roadmap"]) assert.ok(drawn.includes(`feature/${f}`), `${f} shares a brick and is not drawn`);
+      // The lines are drawn once the columns have their size, all in one pass.
+      await page.locator(".relations .wires path[d]").first().waitFor({ state: "attached" });
       assert.ok(await page.locator(".relations .wires path[d]").count() >= inbox.weight.parts.length);
       assert.ok(await page.locator(".relations .wires .far").count());
       // Beside the drawer the room is short: the columns stack instead of squeezing the names.
