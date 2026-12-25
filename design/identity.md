@@ -29,7 +29,7 @@ Concretely, in order of how badly each one hurts:
 - Diagrams built from labelled columns (INPUT → CONTEXT → QUERY → RESULT), which is how the deck explains mechanism instead of asserting benefit
 - A narrative spine — the deck runs a day, `07:00 collect` to `20:00 close`, and the flow section of the site already wants that shape
 
-**Claude Code's palette** is the second input: the warm coral (`#D97757`) and paper cream against the deck's cold navy. That contrast is the one worth building on, and the direction it runs in is not free. Coral *is* Claude's colour, and ScrumIA is a composition that runs on Claude Code — so coral belongs on the thing doing the work. **Warm marks the agent, cold marks the human.**
+**Claude Code's palette** is the second input: a warm coral and paper cream against the deck's cold navy. That contrast is the one worth building on, and the direction it runs in is not free. Coral *is* Claude's colour, and ScrumIA is a composition that runs on Claude Code — so coral belongs on the thing doing the work. **Warm marks the agent, cold marks the human.**
 
 The old site already split its flow into human steps and AI steps and coloured them orange and blue by accident. The split is the part worth promoting from decoration to rule; the direction is not. Adopting the accident wholesale — as this file did until #52 — put Claude's own colour on the one actor that is never an agent, which reads as a mistake to anyone who knows the ecosystem. What becomes the rule is the *distinction*, inverted.
 
