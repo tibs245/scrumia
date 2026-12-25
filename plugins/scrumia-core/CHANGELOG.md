@@ -3,7 +3,13 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia-extends` — declaring a module declares the ones its manifest names in
+  `dependencies`, from the same source and in the same scope. `--modules` says what came with
+  what, and `--claims` asks no sentence about a module nobody wrote down.
 ### Changed
+- `scrumia-extend` and `scrumia-compose` say how a module brings others, and not to declare
+  those again.
 - `scrumia-init` seeds `auto_merge: []` instead of `none`.
 - `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
 

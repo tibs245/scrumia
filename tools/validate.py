@@ -92,6 +92,11 @@ def check_marketplace() -> dict[str, dict]:
         source = entry.get("source")
         if source != f"./plugins/{name}":
             error(f"marketplace.json: entry '{name}' source '{source}' is not ./plugins/{name}")
+        for dep in manifest.get("dependencies", []):
+            brought = dep if isinstance(dep, str) else dep.get("name", "")
+            elsewhere = "@" in brought or (isinstance(dep, dict) and "marketplace" in dep)
+            if not elsewhere and brought not in entries:
+                error(f"plugins/{name}: brings '{brought}', which marketplace.json does not carry")
     return entries
 
 

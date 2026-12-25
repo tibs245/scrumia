@@ -87,6 +87,13 @@ refused by `tools/validate.py`, for the reason
 [ADR-0018](https://github.com/tibs245/scrumia/blob/main/docs/adr/0018-modules-reach-by-name.md)
 gives.
 
+### `dependencies` in `plugin.json` — the modules this one comes with
+
+The plugin schema's own field, a list of module names from the same marketplace. Installing
+the module installs them, and declaring it declares them, in the same scope. It is for a
+preset, whose job is to bring a stack: a module that only runs another's command names it in
+`dependencies.jsonl`, below.
+
 ### `dependencies.jsonl` — what this module runs
 
 The outward edges, declared by the caller rather than inferred from prose. One record per

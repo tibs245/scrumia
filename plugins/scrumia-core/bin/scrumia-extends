@@ -258,7 +258,7 @@ load_env_local() {
 # into a sibling is ever written. The other two are plain directories, stated in
 # specs/bricks/mechanism/find-a-module.md.
 discover_roots() {
-  local dir loc root name src
+  local dir loc root name src brings
   load_env_local
   ROOTS=$(
     {
@@ -291,11 +291,16 @@ discover_roots() {
     src=$(jq -r '(.repository // .homepage // "")
       | sub("^[a-z+]+://[^/]+/"; "") | sub("\\.git$"; "") | sub("/$"; "")' \
       "$root/.claude-plugin/plugin.json" 2>/dev/null)
-    MODULES=$(jq -c --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" \
+    # A dependency from another marketplace names it by an alias only the harness knows, so
+    # no declaration can be written for it.
+    brings=$(jq -c '[(.dependencies // [])[]
+      | if type == "string" then . elif type == "object" and (has("marketplace") | not) then .name else empty end
+      | select(type == "string" and (test("@") | not))]' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+    MODULES=$(jq -c --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" --argjson b "${brings:-[]}" \
       --slurpfile ex <(read_json "$root/extends.json") \
       --slurpfile rg <(read_json "$root/registers.json") \
       --slurpfile dp <(read_jsonl "$root/dependencies.jsonl") \
-      '. + [{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0]}]' \
+      '. + [{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0], brings: $b}]' \
       <<<"$MODULES")
   done <<<"$ROOTS"
 
@@ -421,13 +426,32 @@ bindings() {
       + [ $scopes.apps[] | .name as $a | bound(.modules; $mods)[] | . + {scope: $a} ]
     # A conflict resolved nowhere, so it is credited with nowhere: naming the narrowest of
     # the roots it refused to pick between would read as the one it picked.
-    | map({ key, module, source, scope, state
+    | map({ key, module, source, scope, state, brought_by
           , location: ( if .state == "resolved" or .state == "shadow" then .roots[0].location
                         elif .state == "conflict" then "—"
                         elif .legacy then "any"
                         elif .source == "" then "(none)"
                         else (.source | tier) end )
           , roots: [.roots[] | {location, root}] })' <<<"$MODULES"
+}
+
+# A module's manifest names the modules it comes with, in the field the harness installs
+# them from; declaring it declares them, from the same source and in the same scope. The
+# project's own declaration of one of them wins, and since it is already there by then, two
+# modules bringing each other end as soon as nothing is new.
+declare_brought() {
+  SCOPES=$(jq -c --argjson mods "$MODULES" "$BIND_DEFS"'
+    def grow($taken): . as $decls
+      | ([$decls[], $taken[]] | map(.module)) as $known
+      | ([ usable($decls; $mods)[] | . as $d | (.roots[0].brings // [])[]
+           | select(. as $n | $known | index($n) | not)
+           | { key: (if $d.legacy then . else $d.source + ":" + . end), source: $d.source, module: .
+             , params: {}, legacy: $d.legacy, brought_by: $d.key } ]
+         | reduce .[] as $n ([]; if any(.[]; .module == $n.module) then . else . + [$n] end)) as $new
+      | if ($new | length) == 0 then . else $decls + $new | grow($taken) end;
+    .project as $own
+    | .project |= grow([])
+    | .apps |= map(.modules |= grow($own))' <<<"$SCOPES") || die "could not read what the declared modules bring"
 }
 
 # One root per module name, for every check that reasons about identity rather than about
@@ -532,8 +556,9 @@ cmd_modules() {
 
   if [ "$as_json" = yes ]; then jq '.' <<<"$all"; return; fi
 
-  printf '# modules — %s declared, %s resolved\n\n' \
-    "$(jq 'length' <<<"$all")" "$(jq '[.[] | select(.state == "resolved")] | length' <<<"$all")"
+  printf '# modules — %s, %s resolved\n\n' \
+    "$(jq -r '([.[] | select(.brought_by)] | length) as $b
+      | "\(length - $b) declared" + (if $b > 0 then ", \($b) brought" else "" end)' <<<"$all")" "$(jq '[.[] | select(.state == "resolved")] | length' <<<"$all")"
 
   if [ "$(jq 'length' <<<"$all")" -eq 0 ]; then
     printf 'This project declares no module: `%s` in %s is empty.\n' "$KEY_READ" "$CONFIG"
@@ -541,7 +566,7 @@ cmd_modules() {
   fi
 
   printf '| Declared as | Scope | Location | State | Resolved to |\n|---|---|---|---|---|\n'
-  jq -r '.[] | "| `" + .key + "` | " + .scope + " | " + .location + " | " + .state + " | "
+  jq -r '.[] | "| `" + .key + "`" + (if .brought_by then " (comes with `" + .brought_by + "`)" else "" end) + " | " + .scope + " | " + .location + " | " + .state + " | "
              + (if (.roots | length) == 0 then "—"
                 else ([.roots[] | "`" + .root + "`"] | join(", ")) end) + " |"' <<<"$all"
 
@@ -819,7 +844,7 @@ cmd_claims() {
 # file carried, and the reconciliation names it.
 reconcile_claims_file() {
   local file=$1 scope=$2
-  local decls key mod state loc reach elsewhere origin named keyed verdict
+  local decls key mod state loc reach elsewhere origin by named keyed verdict
   local rows="" file_unbacked=""
   local must_exist=0 file_present=0
 
@@ -856,10 +881,11 @@ reconcile_claims_file() {
        (if $r.source == "shared" then "shared" else "everyone" end),
        (if ($bound | index($r.module)) then "bound" else "unbound" end),
        (if $r.source == "shared" or $r.source == "local"
-           or ($r.source | test("^[^/]+/[^/]+$")) then "stated" else "none" end)] | @tsv' <<<"$all") ||
+           or ($r.source | test("^[^/]+/[^/]+$")) then "stated" else "none" end),
+       (.brought_by // "-")] | @tsv' <<<"$all") ||
     die "could not reconcile the declarations"
 
-  while IFS=$'\t' read -r key mod state loc reach elsewhere origin; do
+  while IFS=$'\t' read -r key mod state loc reach elsewhere origin by; do
     [ -n "$key" ] || continue
     named=no; keyed=no
     if [ "$file_present" = 1 ]; then
@@ -870,6 +896,9 @@ reconcile_claims_file() {
     if [ "$state" = resolved ] || [ "$state" = shadow ]; then
       # It binds, so the claim is true for this reader whichever way the file words it.
       [ "$named" = yes ] && verdict=honoured || verdict=unclaimed
+    elif [ "$named" = no ] && [ "$by" != - ]; then
+      # Nobody wrote this declaration, so nobody owes the file a sentence about it.
+      verdict="comes with \`$by\`"
     elif [ "$named" = no ]; then
       # The declaration was made in the configuration, but neither the scope file nor any
       # other one in the walk mentioned it. A claim the composition made that no file
@@ -984,6 +1013,7 @@ done
 
 load_config
 discover_roots
+declare_brought
 resolve_identity
 
 if [ -n "${APP_PATH:-}" ]; then

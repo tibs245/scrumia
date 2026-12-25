@@ -90,7 +90,9 @@ limitation of the command — the rule is
    `scrumia-extends --modules` answers both at once. If not, give the install command, or
    name the directory the checkout is missing from, and stop.
 2. Read its documentation to learn the settings it expects under `settings`.
-3. Update `.scrumia/config.yaml`.
+3. Update `.scrumia/config.yaml`. Leave out the modules it brings with it, which
+   `--modules` shows as `comes with`: declare one only to configure it or to take it from
+   elsewhere.
 4. Invoke its install skill if it exists.
 5. Regenerate the `CLAUDE.md` section.
 6. For a change to what an app draws on, flag the app's per-app `CLAUDE.md` stub (if one exists at `apps[].path`) as out of date — `scrumia-init` checks and reports drift on it, it does not overwrite it for you.
