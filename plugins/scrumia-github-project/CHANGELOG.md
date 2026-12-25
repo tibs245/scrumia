@@ -7,7 +7,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read
   only, and this module's own guides in its documentation and its search.
 - `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
-  its `url`, its `milestone` and that milestone's `due` date.
+  its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text.
 
 ### Changed
 - `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means

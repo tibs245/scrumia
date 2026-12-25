@@ -49,7 +49,7 @@ YAML
 cat > "$WORKDIR/item-list.json" <<'JSON'
 {"totalCount": 3, "items": [
   {"content": {"number": 201, "type": "Issue"}, "title": "Stale ticket", "status": "Ready for dev", "labels": []},
-  {"content": {"number": 202, "type": "Issue", "url": "https://github.com/acme/widgets/issues/202"}, "milestone": {"title": "Sprint 3", "dueOn": "2027-01-08T00:00:00Z"}, "title": "Live ticket", "status": "Ready for dev", "labels": []},
+  {"content": {"number": 202, "type": "Issue", "body": "Brick: `feature/pay`", "url": "https://github.com/acme/widgets/issues/202"}, "milestone": {"title": "Sprint 3", "dueOn": "2027-01-08T00:00:00Z"}, "title": "Live ticket", "status": "Ready for dev", "labels": []},
   {"content": {"number": 203, "type": "Issue"}, "title": "Merged ticket", "status": "Done", "labels": []}
 ]}
 JSON
@@ -93,6 +93,12 @@ check "the columns come in the board's order, the empty ones named too" \
 live=$(jq -r '.columns[].items[] | select(.number==202) | [.url, .milestone, .due] | join(" ")' <<<"$OUT")
 check "a ticket carries its address, its sprint and the sprint's date" \
   "$([ "$live" = "https://github.com/acme/widgets/issues/202 Sprint 3 2027-01-08T00:00:00Z" ] && echo true || echo false)" "got: $live"
+
+check "a text comes only when asked for" \
+  "$([ "$(jq '[.columns[].items[] | has("body")] | any' <<<"$OUT")" = false ] && echo true || echo false)"
+WITH=$(PATH="$WORKDIR:$PATH" SCRUMIA_CONFIG="$WORKDIR/.scrumia/config.yaml" "$BOARD_SH" read --all --bodies 2>/dev/null)
+check "with --bodies each ticket carries its text" \
+  "$([ "$(jq -r '.columns[].items[] | select(.number==202) | .body' <<<"$WITH")" = 'Brick: `feature/pay`' ] && echo true || echo false)"
 
 # --- AC-4: a filtered, non-empty read confirms before it's trusted ---
 WORKDIR2=$(mktemp -d)
