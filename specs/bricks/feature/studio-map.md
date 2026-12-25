@@ -20,7 +20,7 @@
 
 ## Technical
 
-- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person opens the tickets of a project that has a tracker.
+- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person opens the tickets of a project, or of a feature, that has a tracker.
 - `copy`: The same interface can be written as one file that opens in a browser, read only.
 
 ## Criteria
