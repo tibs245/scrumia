@@ -5,7 +5,7 @@
 
 ## Why
 
-- `serves`: Someone looking back over the whole project, at a sprint's end or in a retrospective: they can gather the records of one sort left on tickets, such as departures from the chosen model or review verdicts, without opening tickets one by one.
+- `serves`: Someone looking back over the whole project, at a sprint's end or in a retrospective: they can gather every record of one sort, on tickets and on pull requests, such as departures from the chosen model or review verdicts, without opening them one by one.
 - `origin`: Pull request descriptions were once the only trace of repeated departures from the chosen model, and nobody counted them. The record moved to a comment on the ticket, searchable across the project.
 
 ## Rules
@@ -17,8 +17,11 @@
 ## Technical
 
 - `read-one-ticket`: For one ticket: `gh issue view <n> --json comments`.
-- `search-the-project`: Across the project: `gh search issues --repo <owner>/<repo> --match comments {terms}`. The two terms are ANDed.
+- `search-the-project`: Across the project, two searches: `gh search issues --repo <owner>/<repo> --limit 1000 --match comments {terms}`, then the same with `gh search prs`. The two terms are ANDed.
+- `pull-requests-too`: `gh search issues` never returns a pull request, and one kind of record is left there: a `sprint-fast` sprint's verdict. One search alone gives a list that looks whole.
+- `limit-is-asked-for`: Without `--limit`, `gh` stops at 30 results and says nothing.
 
 ## Criteria
 
 - `found-without-opening-tickets` (limit) [AC-11, AC-18]: Given issues across the project carrying {record} on different tickets, when {record} is searched by its tokens, then the matching issues are returned by a search over comment text, without enumerating a board or opening each issue; a term matching nothing returns nothing, and a search that returns the whole repository fails. Test: none automated. Run the search on tokens known to be present, then on one known to be absent.
+- `on-both-carriers` (limit): Given {record} on tickets and on pull requests, more than 30 in all, when the project is searched, then every one is returned, whichever it sits on. Test: none automated. Compare the count of each search with the total GitHub gives for the same terms.

@@ -7,10 +7,12 @@
 - `closed-keeps-its-status` [08bcdef8]: Closing a ticket does not move its card, which keeps its last status. Done means only merged tickets.
 - `state-tells-live-work` [c37a08cc]: Whether a ticket is still work is read from its state, open or closed, not from its column.
 - `columns` [4cfd9a39]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
-- `flow-steps` [784a5aea]: Four flow steps: ready, in progress, in review, done. Each points to one column.
+- `flow-steps` [24dc9f53]: Five flow steps: ready, picked for the sprint, in progress, in review, done. Each points to one column.
 - `to-backlog` [b060006f]: A created ticket enters Backlog by its name, once, with no flow step.
 - `to-ready` [cd9579c9]: Refinement moves the ticket to Ready for dev once its four conditions are met.
-- `to-to-dev` [0743adc7]: Ready for dev to To dev: choosing a ticket for a sprint batch moves no card.
+- `to-to-dev` [e41ee4cb]: When you launch a sprint, its tickets move to To dev. One taken out before it starts goes back.
+- `selection-may-not-show, no-column-for-the-selection` [e8e033e8]: A board without that column stays as it is: the sprint goes on, and you are told.
+- `selected-shows-on-the-board` [45e5d748]: A picked ticket shows in the column your project chose, or in To dev.
 - `to-in-progress, to-in-review` [65cd173a]: The ticket moves to In progress when its work starts, then to In review when its pull request opens.
 - `to-done` [5947fa5c]: In review to Done, outside a sprint: merging alone does not move the card. The merging skill, or the next board reading, does.
 - `dwell-in-review` [3b531306]: A pull request merged into the sprint branch, before validation, is read from it, not from the card.
