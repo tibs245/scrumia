@@ -1,3 +1,5 @@
+- `serves` [622016bd]: You see where tickets will collide before launch, and agents follow the same decisions.
+- `origin` [4ab00b53]: On a real project, work that passed separately broke once merged together.
 - `one-analysis-before-the-sprint` [34bccf6d]: The sprint design is made once, between the batch and the launch, by the roles concerned. Executors apply it without redoing it.
 - `on-the-branch-before-any-worktree, durable-decisions-are-spec-edits` [b2452210]: Durable decisions are specification edits, made on the sprint branch before any working copy is cut.
 - `the-spec-is-the-record` [aa3b38ad]: A decision written only in the page is not made: the specification is the record.

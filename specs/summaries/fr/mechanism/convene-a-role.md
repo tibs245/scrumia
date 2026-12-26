@@ -1,5 +1,7 @@
 # Réunir les rôles [2aadf5aa]
 
+- `serves` [c4eef41f]: Vous savez quels relecteurs le projet a vraiment, et aucun ne manque sans que vous le sachiez.
+- `origin` [00ae3705]: Le module de design a apporté son propre rôle, que le responsable n'aurait pas vu avec une seule liste.
 - `contribution` [c45d73ae]: Chaque module déclare dans sa fiche les rôles qu'il offre au projet, et leur union forme la liste.
 - `enablement` [c58abad1]: Le projet fixe ses rôles dans ses réglages, chacun activé ou non, avec le module qui le fournit.
 - `three-states` [1d83d9c9]: Un rôle est coupé, activé avec son module, ou activé sans lui. Ce dernier cas est le pire : un relecteur annoncé n'existe pas.

@@ -1,5 +1,7 @@
 # La pull request du sprint sur GitHub [bf87a2c8]
 
+- `serves` [2792f424]: Pendant un sprint, vous voyez son plan à un seul endroit, et ses tickets se ferment ensemble.
+- `origin` [46413216]: Le plan du sprint devait être écrit quelque part avant le premier ticket : la pull request s'ouvre donc tôt.
 - `ticket-targets-the-sprint-branch, ticket-only-references` [0a2099d6]: Pendant un sprint, la pull request d’un ticket vise la branche du sprint et cite le ticket, sans mot-clé de fermeture.
 - `sprint-closes-every-ticket` [47fd834b]: La pull request du sprint porte une ligne de fermeture par ticket, et les tickets se ferment à sa fusion.
 - `opened-as-a-draft-at-design` [bf74d2b9]: La pull request du sprint s’ouvre en brouillon dès le commit de conception, avant la première copie de travail.

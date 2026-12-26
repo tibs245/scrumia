@@ -1,3 +1,4 @@
+- `serves` [d1a079a9]: For each ticket named in a session, you see where it stands and what is left.
 - `ticket` [b6dd1c8e]: The ticket's number, a whole number from one, as the person or the agent names it.
 - `in-session` [87b67f5c]: Yes if the session worked on the ticket, no if it was only named. The module alone writes "?" for a ticket not yet assessed.
 - `status` [9e73f997]: A column of the tracker, or `Unknown`.

@@ -1,3 +1,5 @@
+- `serves` [645b1c14]: An idea not yet approved is kept with its reason, and not built unasked.
+- `origin` [7223ba5a]: Refused ideas had no place, so they came back, got built anyway, or were lost.
 - `file` [5b243705]: Each proposal is one Markdown file, kept in the proposals folder.
 - `state, reason` [9f7420de]: Each has one state, `undecided`, `next`, `later` or `declined`, and a reason that is always required.
 - `questions` [24482394]: Each lists what a person still has to answer.

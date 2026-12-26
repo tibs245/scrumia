@@ -3,6 +3,11 @@
 - icon: git-pull-request
 - uses: mechanism/github-reference-and-close
 
+## Why
+
+- `serves`: The person running a sprint and whoever takes one of its tickets. One page shows the order and the shared decisions from the start, and every ticket closes together when the sprint reaches the main branch.
+- `origin`: When sprints began to be designed once before their first ticket, the design needed a home. The sprint's pull request, which already had to close the tickets, was opened earlier to carry it. `docs/adr/0025`
+
 ## Rules
 
 - `ticket-targets-the-sprint-branch`: While a sprint runs, a ticket's pull request targets `sprint/<milestone-slug>`, not the default branch (`feature/dev-flow`, the sprint branch).

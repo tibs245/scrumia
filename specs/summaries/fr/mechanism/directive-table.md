@@ -1,5 +1,7 @@
 # Comment un agent sait quelles consignes appliquer [349cab31]
 
+- `serves` [0d969e63]: L'agent reçoit en un seul tableau les consignes à suivre, au lieu de deviner ou de suivre une vieille copie.
+- `origin` [e6bd6794]: Une règle avait été recopiée cinq fois, et les agents suivaient les copies.
 - `skill-states-its-goal-and-stops` [6e200828]: Un savoir-faire principal dit son but et s'arrête. Ce qu'il applique vient des modules, en un tableau, jamais recomposé par l'agent.
 - `never-merged-into-fragments, order-is-the-composition-s` [003b6c8a]: Le tableau ordonne les apports sans jamais les fondre dans les fragments. L'ordre appartient au projet, jamais à un module.
 - `register-is-a-question` [d8023c3f]: Un registre est une question : il existe même sans apport. Vide, il donne un tableau vide, qui est une réponse.

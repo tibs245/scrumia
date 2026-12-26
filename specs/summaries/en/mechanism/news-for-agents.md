@@ -1,3 +1,5 @@
+- `serves` [ece9462f]: An agent already at work learns what changed since it started, without rereading everything.
+- `origin` [190700a8]: Several agents work at once, and one answer can change what another is writing.
 - `names-only` [994c02d5]: The message names the decisions changed, each in short form, the rules and the inclusions that moved, the ways between screens, and the new ideas, not to be built. It says how to read each one, with no other text.
 - `computed, nothing-is-said` [037f9801]: It is computed between a given commit and today's specifications, with no hand-kept list. When nothing changed, it says so in one line.
 - `narrowed-to-a-feature` [a7ec3cf6]: Narrowed to a feature, it keeps what touches it or a brick it includes, since the commit an agent started from.

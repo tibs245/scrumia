@@ -2,6 +2,11 @@
 
 - icon: microscope
 
+## Why
+
+- `serves`: A module's author, or someone judging one before adopting it: they are told what only reading can show, such as a muddled file or a rule copied from elsewhere, cheaply enough to ask at every change.
+- `origin`: A module is written in prose, and a program cannot judge its meaning: the rules that need a reader were given to an agent with closed questions.
+
 ## Rules
 
 - `takes-what-has-to-be-read` [BR-5]: It takes what has to be read to be judged: this file answers two questions, this index carries what it should route to, this paragraph restates another module's rule instead of pointing at it.

@@ -1,5 +1,6 @@
 # Comment les modules choisis sont présentés [d70d85df]
 
+- `serves` [ba078164]: Vous voyez les modules vraiment déclarés, pas le souvenir d'un agent, et ceux qui ne sont pas installés.
 - `read-never-remembered, checked-against-the-runtime` [894cc775]: Les modules choisis par le projet sont lus dans sa configuration, jamais de mémoire, puis recoupés avec ce qui est installé avant affichage.
 - `closes-by-running-the-script` [37bf1a3d]: Les savoir-faire qui présentent les modules finissent par lancer le script de statut, sans reformuler son tableau.
 - `reporting-is-not-resolving` [68a4c55a]: Rien n'appelle le script pour savoir qui fournit quoi, et il ne résout rien à la place d'un agent.

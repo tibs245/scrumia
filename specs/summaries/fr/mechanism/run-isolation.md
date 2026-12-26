@@ -1,5 +1,6 @@
 # Où tourne une exécution [ed606a9e]
 
+- `serves` [434dabbd]: Celui qui lance les tickets choisit où chacun travaille, et l'agent n'ajoute pas de copie de son côté.
 - `orchestrator-decides` [fe9d5141]: Celui qui assemble un lot en choisit le mode, et un ticket seul ne décide jamais pour lui-même.
 - `sprint-orchestrator, one-layer-creates-the-worktree` [f291e053]: Un sprint choisit le mode et crée les copies de travail, alors que l'exécutant ne les crée jamais et s'arrête si la branche manque.
 - `human-orchestrator` [c7de8be3]: Un humain qui lance un seul ticket décide s'il isole le travail, depuis une copie déjà posée sur la branche du ticket.

@@ -2,6 +2,11 @@
 
 - icon: bell-ring
 
+## Why
+
+- `serves`: A person bringing up the team learns which reviewers the project really has, so none is counted on while nothing can reach it.
+- `origin`: The design module brought its own role, which the manager, reading a single list in the project settings, would not have seen. `docs/adr/0014`
+
 ## Data
 
 - `contribution`: The roles a composition offers. Each module that ships a role declares it in its own `extends.json`, under the `convene` register, with a name, a type, when it applies, a summary, the file to read and an `extends:` list, the `<source>:<module>` keys that contribute the role. `scrumia-extends convene` gives the union.

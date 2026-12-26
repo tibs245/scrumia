@@ -1,3 +1,5 @@
+- `serves` [35f87bfc]: A module's author can rename or remove things, and projects using it are warned in time.
+- `origin` [f8ad6687]: Nothing said what a new version number promised a project already using a module.
 - `unpublished-is-free` [3b68a46a]: A module may rename or remove what it does not publish. What it publishes keeps working under the old name for a window counted in published versions, never commits.
 - `release-n-renames` [fad7597a]: At version N, both names work and the new one is preferred. The changelog files the old one under `Deprecated` and says when it goes, without a number.
 - `release-n-plus-one-keeps, release-n-plus-two-may-remove` [311c04fd]: At N+1, both names still work. The old one may go at N+2 or later, with a breaking signal.

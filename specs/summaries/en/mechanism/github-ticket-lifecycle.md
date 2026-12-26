@@ -1,3 +1,4 @@
+- `serves` [263d2eff]: Looking at the board, you can tell where each ticket stands, with none forgotten.
 - `card-only-for-work` [9dc32249]: An issue that is work has a card, and one that is not takes none. Without a card, it appears in no board reading.
 - `tickets-only` [1a7f1625]: This cycle covers only tickets: a discussion has no card and enters no column.
 - `reservation-needs-its-card` [b9fa4980]: A reservation raised in review is handled only once its ticket carries a card.

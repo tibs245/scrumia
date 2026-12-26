@@ -2,6 +2,11 @@
 
 - icon: layers-2
 
+## Why
+
+- `serves`: A person setting up modules: they can set a value for the whole project, for one module or for their own machine only, and know which one a module will use.
+- `origin`: Settings were still filed under categories the module list had dropped, and nothing said which of the two places won. `docs/adr/0021`
+
 ## Data
 
 - `three-layers` [BR-14]: Three layers, each overriding the one before: 1, `settings:` in `.scrumia/config.yaml`, versioned; 2, the module's own `modules[<key>].params:`, versioned; 3, `.scrumia/config.local.yaml`, gitignored and never committed.

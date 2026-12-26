@@ -3,6 +3,11 @@
 - icon: git-compare
 - uses: constraint/computed-never-stored
 
+## Why
+
+- `serves`: Whoever is about to merge two branches of specs. Before merging, they learn which changes contradict each other or must be read together, where git says nothing.
+- `origin`: In the former format two branches took the same next number and git merged them without a word. The composed specs were meant to catch branches that disagree before the merge. `docs/adr/0027`
+
 ## Rules
 
 - `contradiction`: Both sides reword a fact differently, add the same name with two texts, or one removes what the other rewords. So is anything the two would break once merged though each is sound alone, a decision left about a rule that is gone included.

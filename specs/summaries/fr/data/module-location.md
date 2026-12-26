@@ -1,5 +1,6 @@
 # Où se trouve un module [aea71eae]
 
+- `serves` [38e56548]: Un module peut servir un seul projet, tous les vôtres, ou tout le monde.
 - `marketplace` [d5858083]: Pour un besoin de tous les utilisateurs de ScrumIA, le module vit sur la marketplace, que chacun peut déclarer. Sa source est son propriétaire et son dépôt.
 - `shared-checkout` [7f1bc5d1]: Pour le besoin d'une personne sur tous ses projets, le module vit dans un dossier partagé que chaque machine désigne pour elle-même. Sa source est partagée.
 - `inside-the-project` [ebea77ad]: Pour un besoin de ce seul projet, le module vit dans un dossier modules à côté de la configuration. Sa source est locale.

@@ -2,6 +2,11 @@
 
 - icon: funnel
 
+## Why
+
+- `serves`: A person or an agent asking what is ready or running, from a skill or from the studio: they get the whole answer, or are told it is partial, instead of planning on a list that silently misses tickets.
+- `origin`: GitHub hands back only the first 30 cards with no warning, and just after cards move it can return too few: one sprint read gave four of five. `plugins/scrumia-github-project/skills/scrumia-status/references/projects-v2.md`,
+
 ## Rules
 
 - `through-scrumia-board`: No skill composes a `gh project` call. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read goes through `scrumia-board`, which always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.

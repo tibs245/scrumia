@@ -5,7 +5,7 @@
 - `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
 - `brick` [0a12f9f9]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
-- `why-a-constraint` [9a1eced1]: Une contrainte dit d'abord ce qu'elle protège et d'où elle vient, puis ce qu'elle demande.
+- `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
 - `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
 - `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
@@ -26,7 +26,7 @@
 - `narrow-screen-fits` [7eb0ddca]: Sur un écran de 390 pixels, aucun écran ne défile latéralement.
 - `keyboard-lights-the-map` [85366121]: Sur la carte, une brique atteinte au clavier allume ce qui s'y rattache, même si la page défile sous une souris immobile.
 - `brought-rules-are-shown` [4ce25503]: Une fonctionnalité qui inclut des briques partagées montre chaque règle qui la concerne, une seule fois.
-- `constraint-tells-its-reason` [389835c6]: Sa raison se lit sur sa page, dans le panneau et sous chacune de ses règles.
+- `shared-brick-tells-its-reason` [fb629e8d]: Sa raison se lit sur sa page, dans le panneau et sous chacune de ses règles.
 - `ordered-lists` [1ef714a3]: Sur la page d'une fonctionnalité, les types suivent leur ordre, l'essentiel en tête de chacun, et chaque ligne nomme son origine.
 - `origin-hidden` [2edb8392]: Quand un module est caché, il ne reste que les règles du projet.
 - `summary-opens-on-its-rules` [6ba133a3]: Un résumé ouvert affiche les règles qu'il résume, mot pour mot.

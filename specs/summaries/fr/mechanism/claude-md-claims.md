@@ -1,5 +1,6 @@
 # Vérifier ce qu'affirme CLAUDE.md [e98b9e94]
 
+- `serves` [86617b88]: Si vous copiez un projet, son `CLAUDE.md` ne vous promet pas un module que seul l'auteur possède.
 - `one-file-per-scope` [0a9dd6b3]: Chaque déclaration est comparée au `CLAUDE.md` de sa portée, racine ou application. Le lecteur d'une application est celui de son fichier.
 - `a-named-file-alone, a-named-file-must-be-there` [ae7ab886]: Un fichier que vous nommez est lu seul. Manquant ou illisible, c'est une erreur : lu comme vide, il effacerait toutes les affirmations.
 - `the-key-states-the-source` [700ef345]: Un nom seul promet une capacité. Pour un module hors d'atteinte, le fichier cite la clé, ou ne l'affirme pas.

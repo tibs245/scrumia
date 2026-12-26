@@ -1,5 +1,7 @@
 # Consulter un rôle [d2a8042a]
 
+- `serves` [3cdadd30]: L'agent sait quand poser une question à un rôle, au lieu de deviner ou de vous la renvoyer.
+- `origin` [d3fdb6b8]: Lors d'un tri de tickets, la plupart des blocages venaient d'une question qu'un rôle aurait réglée en trois minutes.
 - `when-a-role-is-consulted` [0e74a9cd]: Un rôle permanent est consulté dans quatre cas seulement : règle floue, absente ou contredite, changement qui déborde, contrat d'interface en cause, question bloquant plusieurs tickets.
 - `a-condition-not-an-invitation, every-entry-point` [9f80ff12]: La même condition vaut pour l'affinage, l'exécution et la relecture, et les règles la citent, jamais comme « quand c'est utile ».
 - `the-report-says-who-was-asked` [60b6315d]: Chaque rapport dit qui a été consulté et où la réponse est notée, ou pourquoi personne n'était requis. Un rapport muet n'est pas conforme.

@@ -4,6 +4,10 @@
 - uses: constraint/typed-by-the-person
 - uses: constraint/delivered-when-the-prompt-passes (carried = "the reminder for a ticket")
 
+## Why
+
+- `serves`: The person following a long session: a ticket that they or the agent mention reaches the table even when the agent does not think to record it, so it does not drop out of sight.
+
 ## Rules
 
 - `named-in-a-prompt` [BR-i8]: Every ticket number written with a leading hash in a prompt the person typed is added to the table at once as not assessed. A prompt the person did not type is never read for ticket numbers.

@@ -1,5 +1,7 @@
 # Une proposition [f017a7e2]
 
+- `serves` [7b9d24f1]: Une idée pas encore validée reste notée avec sa raison, et personne ne la construit sans accord.
+- `origin` [cb4a5deb]: Une idée refusée n'avait aucune place : elle revenait, se faisait quand même ou se perdait.
 - `file` [17e87c3c]: Chaque proposition est un seul fichier Markdown, rangé dans le dossier des propositions.
 - `state, reason` [88a881ee]: Chacune a un état, parmi `undecided`, `next`, `later` ou `declined`, et une raison toujours exigée.
 - `questions` [4b80626f]: Chacune liste ce qu'une personne doit encore trancher.

@@ -1,3 +1,5 @@
+- `serves` [a5cc970c]: Writers and readers of specs find each piece of information in the same place.
+- `origin` [9c6475db]: Shared rules were written several times, and fixing one copy left the others.
 - `file, head` [f4b050af]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch.
 - `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
 - `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
@@ -10,7 +12,7 @@
 - `a-feature-says-why` [003f3a98]: Every feature has at least one Why and one criterion.
 - `scope-apart-from-rules` [bcc7e2ed]: What a brick covers, and what it leaves to others, is written apart from its rules. Agents always read it.
 - `overwrite-is-written` [bbca04cb]: A feature may replace a shared rule by its own, by writing it down. The former stays true everywhere else.
-- `a-constraint-says-why` [b57259c8]: What a constraint protects is always written. Where it comes from is too, when it is known, never guessed.
+- `a-shared-brick-says-why` [9723fc8a]: What a shared brick protects or serves is always written. Where it comes from is too, when it is known, never guessed.
 - `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
 - `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
@@ -21,4 +23,4 @@
 - `loose-sentence-refused, incomplete-feature-refused` [ab3ff3e4]: A sentence outside any fact is an error naming its line, and so is a feature missing its Why or its criterion.
 - `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [5ab1eca7]: A replaced rule is no longer read there. Replacing a rule that does not exist, or twice, is refused.
 - `scope-is-marked` [f4c2e56c]: Each line of a scope says whether it is in or out.
-- `constraint-without-why-is-said` [4c71b17e]: A constraint without its reason is a warning, not an error.
+- `shared-brick-without-why-is-said` [568d3155]: A shared brick without its reason is a warning, not an error.

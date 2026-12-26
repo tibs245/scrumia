@@ -2,6 +2,11 @@
 
 - icon: undo-2
 
+## Why
+
+- `serves`: A project that uses a module, and the module's author. The author can still rename or remove things, and the project is warned in time to adapt instead of finding out when something breaks or quietly changes.
+- `origin`: Twelve modules shipped from one repository and nothing said what moving a version number promised a project already using one. The time given before a name disappears was decided with that promise. `docs/adr/0017`
+
 ## Rules
 
 - `unpublished-is-free`: A module may rename or remove anything it does not publish. What it publishes, it keeps reading in the old spelling for a window counted in releases, that is in versions published to the marketplace, never in commits, merges or "a while".

@@ -1,3 +1,4 @@
+- `serves` [d0eec3d7]: A module can be kept for one project, for your own projects, or for everyone.
 - `marketplace` [61dac96f]: For a need of everyone running ScrumIA, the module lives on the marketplace, which anyone can declare. Its source is the owner and the repository.
 - `shared-checkout` [e7da11fc]: For one person's need across projects, the module lives in a shared folder that each machine names for itself. Its source is shared.
 - `inside-the-project` [88beaa46]: For a need of this project alone, the module lives in a modules folder beside the configuration. Its source is local.

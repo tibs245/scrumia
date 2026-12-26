@@ -1,10 +1,12 @@
+- `serves` [cd1120a3]: Each declared module leads to the right copy, and you know where it came from.
+- `origin` [62f8f2aa]: With modules kept in several places, two machines could run different code.
 - `one-pass-three-tiers, a-stated-place-never-a-search` [1f4027f0]: The three places are read in one pass, and none replaces another. Each place reads one folder per entry, and never searches deeper.
 - `location-in-the-key, no-path-outside-the-project` [79efa536]: The key carries the module and its source, with no other field to disagree. No versioned file names a path outside the project, or leaves out the place.
 - `the-machines-half` [5b7ad8b5]: The `shared` place is given by the `SCRUMIA_SHARED_DIR` variable in the local file, never committed. A clone without it reports declared absences, which is the right start.
 - `a-path-not-a-setting` [b7e8c20f]: This machine's paths and values live in two local files, both kept out of Git. The shared folder variable is not a setting.
 - `the-environment-wins, whoever-resolves-loads-it` [ba50664b]: A variable already set in the environment beats the file. Every reader that turns a declaration into a place loads that file.
 - `an-empty-file-is-reported` [261d24c0]: A local file that sets nothing, or names a missing folder, is reported rather than ignored.
-- `declares-not-runs` [3a05042a]: A display that only repeats declarations proves no presence: its heading says declared, never running.
+- `declares-not-runs` [946587f5]: A display that only repeats declarations proves no presence: its heading says declared, never running.
 - `one-module-two-routes, the-declaration-already-chose` [fbaeeac4]: Two paths to the same files make one module, and a copy in an undeclared place is not a rival.
 - `location-is-reported` [f23963b9]: Each module reports where it came from, so a diverging local copy cannot run silently.
 - `brought-modules` [ae5a9d4a]: A module brings its dependencies, from the same source and scope. The project's own declaration wins, and a dependency on another marketplace brings no declaration.

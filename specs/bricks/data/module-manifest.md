@@ -3,6 +3,11 @@
 - icon: file-json
 - uses: constraint/absence-is-a-statement
 
+## Why
+
+- `serves`: Whoever installs or checks a module can learn its name and version, and what it ships, from one file the platform can load, without guessing from the folder.
+- `origin`: ScrumIA ships as native Claude Code plugins rather than with an installer of its own, and the manifest belongs to that platform. `docs/adr/0001`
+
 ## Data
 
 - `the-file`: `.claude-plugin/plugin.json`, a file the module ships.

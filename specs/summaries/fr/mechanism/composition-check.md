@@ -1,5 +1,7 @@
 # Ce qui échoue dans un assemblage de modules, et qui le dit [4576dfbb]
 
+- `serves` [846fb698]: Il vous dit qu'une commande manque ou qu'un apport est perdu, au lieu de laisser croire à un silence normal.
+- `origin` [4ff39f31]: Avant, un appel cassé ne se découvrait qu'en lisant le texte des modules.
 - `declares-what-it-runs` [a5f701c8]: Chaque nom lancé porte la source qui le publie, et un nom que personne ne publie, ou publié ailleurs, est signalé.
 - `absent-is-not-silent` [b4df2dd2]: Un nom absent n'est jamais lu comme « ce module n'apporte rien » : sinon un module qui attend un redémarrage passe pour sans règles.
 - `opening-is-the-promise` [dc88f229]: Ouvrir un registre, c'est promettre de le consulter : ouvert et jamais demandé, il est signalé. Le consulter sans l'ouvrir ne demande aucune déclaration.

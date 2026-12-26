@@ -4,6 +4,11 @@
 - uses: data/proposal
 - uses: constraint/computed-never-stored
 
+## Why
+
+- `serves`: The person who decides what comes next. Once a sprint takes an idea, its sentences reach the specs and its tickets are drafted without retyping, while the main branch keeps describing only what is built.
+- `origin`: Keeping ideas as tracker issues was refused: the spec sentences would have to be written again later, and nothing would show that an idea no longer fits. So an idea holds the sentences, ready to apply. `docs/adr/0028`
+
 ## Rules
 
 - `what-approving-does`: Its changes are written into the bricks, its file is deleted, and its tickets are given. Git history keeps the file, and each ticket says how to get it back.

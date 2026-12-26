@@ -1,3 +1,4 @@
+- `serves` [b5ef9f12]: You see the modules really declared, not an agent's memory of them, and which are missing.
 - `read-never-remembered, checked-against-the-runtime` [15604ccb]: The modules a project chose are read from its configuration, never from memory, then checked against what is installed.
 - `closes-by-running-the-script` [f2083476]: Skills that show the modules end by running the status script, without retyping its table.
 - `reporting-is-not-resolving` [23322674]: Nothing calls the script to find out who provides what, and it never resolves a name for an agent.

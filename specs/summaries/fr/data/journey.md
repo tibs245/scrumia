@@ -1,5 +1,6 @@
 # Un parcours à travers les écrans [a05842b7]
 
+- `serves` [c9a4d453]: Vous décrivez ce que quelqu'un vient faire, et vous voyez tôt où le chemin se coupe.
 - `file` [a2a94f26]: Un parcours est un petit fichier : qui est la personne, ce qu'elle vient chercher, puis ce qu'elle fait étape par étape.
 - `step` [842533a0]: Chaque étape nomme l'écran où elle se passe. Un parcours en a au moins deux.
 - `moves` [642fb2f7]: Chaque écran dit où il mène, et comment. Les parcours ne font que suivre.

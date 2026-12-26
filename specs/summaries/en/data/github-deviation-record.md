@@ -1,3 +1,5 @@
+- `serves` [882bb91d]: When someone departs from the model choice, you can find it later, with its reason.
+- `origin` [16e3a968]: Once, only pull requests noted these gaps, and repeated ones went uncounted.
 - `what-is-recorded` [18903199]: A deviation is a human decision against the policy, or a refused split. It is recorded once, in one place, in fields, and found by its cell.
 - `posted-before-the-work` [16771250]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
 - `reason-is-mandatory` [7fde75fb]: The `Reason:` line is mandatory: a deviation without a reason is flagged as non-compliant, not counted as explained.

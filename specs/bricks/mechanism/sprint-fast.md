@@ -3,6 +3,10 @@
 - icon: zap
 - uses: mechanism/sprint-branch
 
+## Why
+
+- `serves`: A person with a small batch of tickets can spare a review for each one and still have the whole batch reviewed before it reaches the main code.
+
 ## Rules
 
 - `when-it-is-chosen`: `sprint-fast` is the mode a small batch of tickets chooses when a role review per ticket costs more than it protects.
@@ -10,7 +14,7 @@
 - `normal-sprint-unchanged` [AC-47]: The `scrumia-sprint` skill is unchanged in its review policy: a review per ticket and a verdict per issue remain its path.
 - `merged-on-ci-alone` [AC-39]: Each ticket runs `scrumia-ticket` without its per-ticket role review, and its PR merges into the sprint branch as soon as CI is green: gate 1 alone.
 - `labelled` [AC-49]: A `process/sprint-fast` label (`feature/github-tracking`) carries what the per-issue verdict no longer does, so a reader two months later can tell that this ticket's gate 2 was a sprint-level verdict and knows where to find it.
-- `one-global-review` [AC-41]: When every ticket is merged, one global review runs on the sprint branch against the default branch. Its reviewers are the union of gate 2's answers over each ticket's own file set, still knowable because its PR is merged, not lost: the table in `scrumia-review` applies per ticket. A single ticket touching a business feature draws the business role for the whole review.
+- `one-global-review` [AC-41]: When every ticket is merged, one global review runs on the sprint branch against the default branch. Its reviewers are the union of gate 2's answers over each ticket's own file set, still knowable because its PR is merged, not lost: the table in `scrumia-review` applies per ticket. A single ticket with a business impact draws the business role for the whole review.
 - `aggregate-is-read-too` [AC-42]: The global review also reads the aggregate diff for what no per-ticket review could see: two tickets that each make sense alone and contradict each other, a rule changed by one and consumed by another, a style drift visible only across several diffs. One pass, both readings.
 - `fixes-are-fixups` [AC-44]: The findings are applied by one or more fix agents as `fixup!` commits, on fix branches cut from the sprint branch's tip, never on the sprint branch itself.
 - `orchestrator-autosquashes-once` [AC-50]: The orchestrator alone collects those commits and runs `git rebase --autosquash` on the sprint branch, exactly once.

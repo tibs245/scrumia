@@ -1,5 +1,7 @@
 # Les statuts sont les colonnes de l'outil de suivi [4d431d4a]
 
+- `serves` [dfaec19d]: Vous lisez les statuts avec les mots de votre propre tableau.
+- `origin` [c7c5d0df]: La feuille de route avait ses propres noms de statuts, et une relecture les a remplacés.
 - `never-a-written-list` [be4e5837]: Les statuts sont les colonnes configurées du tableau, plus `Unknown`. Un projet avec d'autres colonnes a les siennes.
 - `refused-with-the-list` [66eb9300]: Un statut est reconnu sans tenir compte de la casse, et gardé tel que le tableau l'écrit. Un autre est refusé avec la liste des colonnes.
 - `done-column` [aaa78a61]: La colonne qui ferme un ticket est celle que `board.flow.done` désigne, sinon la dernière. Jamais un nom écrit dans le module.

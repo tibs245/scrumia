@@ -1,5 +1,7 @@
 # Comparer deux branches [c0f193a1]
 
+- `serves` [dafd2b93]: Avant de réunir deux branches, vous voyez où leurs specs se contredisent, même quand git se tait.
+- `origin` [5f157354]: Deux branches prenaient le même numéro, et git les réunissait sans rien dire.
 - `contradiction` [1805aab1]: Deux branches se contredisent : elles reformulent un fait autrement, l'une retire ce que l'autre reformule, un nom reçoit deux textes, ou une fusion casse.
 - `read-again` [fe1b7529]: Une modification d'une brique et une modification de ce qui l'inclut peuvent se contredire sans que rien le signale : il faut les lire ensemble.
 - `what-it-cannot-see` [ab69d53a]: Deux faits qui se contredisent seulement par le sens passent inaperçus : une personne ou un agent doit les lire.

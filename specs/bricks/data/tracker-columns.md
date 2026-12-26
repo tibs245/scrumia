@@ -2,6 +2,11 @@
 
 - icon: columns-3
 
+## Why
+
+- `serves`: A person following tickets in the issues table or the roadmap reads statuses in their own board's words, even when their columns differ from the usual ones.
+- `origin`: A review of the roadmap mod replaced the lists of status names written into its code with the tracker's own columns. `plugins/scrumia-roadmap/CHANGELOG.md`
+
 ## Rules
 
 - `never-a-written-list` [BR-i5, BR-r1]: The statuses are the columns the tracker module is configured with, plus `Unknown`, never a list written into the mod. A project with other columns gets its own.

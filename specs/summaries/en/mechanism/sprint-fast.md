@@ -1,7 +1,8 @@
+- `serves` [924ced0d]: For a small batch, you skip one review per ticket and still review it all.
 - `when-it-is-chosen` [75082849]: A small batch of tickets chooses the fast sprint when a role review per ticket costs more than it protects.
 - `first-steps-are-the-sprints, normal-sprint-unchanged` [085d0229]: Steps 1 to 3 are those of the normal sprint, which keeps its review per ticket and verdict per issue.
 - `merged-on-ci-alone, labelled` [8b881f4a]: Each ticket merges on green CI alone, and carries a label that marks its verdict as held at sprint level.
-- `one-global-review, aggregate-is-read-too` [755843a6]: One global review runs once every ticket is merged, drawing every reviewer the tickets need and reading the combined diff.
+- `one-global-review, aggregate-is-read-too` [8692e5c1]: One global review runs once every ticket is merged, drawing every reviewer the tickets need and reading the combined diff.
 - `fixes-are-fixups` [b1fe552f]: Fixes are fixup commits on fix branches cut from the sprint branch, never on the sprint branch itself.
 - `orchestrator-autosquashes-once` [e6269919]: Only the orchestrator collects the fixups and squashes the sprint branch, once.
 - `fixup-keeps-the-scope` [53e53ee8]: A fixup keeps the scope of the commit it corrects, because the squash keeps that commit's subject.

@@ -1,3 +1,5 @@
+- `serves` [d9209873]: One file tells you a module's name, version and contents.
+- `origin` [0e5be4ec]: ScrumIA uses Claude Code's own plugin system, which brings this file.
 - `the-file` [b3501944]: A module's manifest is the file `.claude-plugin/plugin.json`, which the module ships itself.
 - `always-present` [674ade37]: Every manifest carries a name, a version and a description.
 - `publication-fields, other-conditional-fields` [7d974ac9]: The fields repository, homepage, author, license and keywords appear only when the module has something to fill them with.

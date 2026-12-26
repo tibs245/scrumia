@@ -1,3 +1,5 @@
+- `serves` [827bd304]: The agent gets every instruction to follow in one table, instead of guessing or using a stale copy.
+- `origin` [b4023038]: One rule had been copied five times, and agents followed the copies.
 - `skill-states-its-goal-and-stops` [a5f3cbeb]: A main skill states its goal and stops. What it applies comes from modules as one table, never recomposed by the agent.
 - `never-merged-into-fragments, order-is-the-composition-s` [ad4f26f6]: The table orders contributions and never merges them into fragments. The order belongs to the project, never to a module.
 - `register-is-a-question` [4bea543b]: A register is a question: it exists even with no contribution, and an empty one gives an empty table, which is an answer.

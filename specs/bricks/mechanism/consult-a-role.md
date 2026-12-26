@@ -2,6 +2,11 @@
 
 - icon: message-circle
 
+## Why
+
+- `serves`: An agent refining, building or reviewing a ticket knows when to put a question to a standing role, instead of guessing or passing it straight to the person.
+- `origin`: One refinement pass showed it: most tickets sent back as blocked were waiting on a question that a role would have answered in three minutes.
+
 ## Rules
 
 - `when-a-role-is-consulted`: A role is consulted when any of these holds, and this is the entire condition: a business rule is ambiguous, missing or contradicted by two written statements; the change reaches beyond one feature or one app, the rule it changes being read elsewhere; an interface contract changes, or two apps disagree on what it says; the same question blocks several tickets, in which case one consultation serves them all.

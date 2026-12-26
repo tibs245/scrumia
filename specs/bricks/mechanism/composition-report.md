@@ -2,6 +2,10 @@
 
 - icon: chart-pie
 
+## Why
+
+- `serves`: The person setting up or changing a project's modules: they see what the configuration really declares, not what an agent remembers of it, and are told when a declared module is not installed.
+
 ## Rules
 
 - `read-never-remembered` [BR-6]: The composition is reported by reading `.scrumia/config.yaml`, never from memory: a composition an agent retypes drifts, invisibly, because the prose still reads plausibly.

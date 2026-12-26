@@ -1,3 +1,5 @@
+- `serves` [06eab880]: Someone looking back over the project finds the records of one sort left on tickets without opening each ticket.
+- `origin` [830e5923]: Repeated changes of model went uncounted, because only pull request descriptions recorded them.
 - `why-a-comment` [df464b49]: A comment carries the content beside the ticket, where a label carries none and a board field would move state onto the board.
 - `trust-the-token` [77cf1bbb]: Across the project, a record is recognised by its token, because its prefix alone also matches the prose that talks about it.
 - `qualifier-never-folded` [a601c888]: The comments filter is its own option, never optional: folded into the query, it returns every issue with no warning.

@@ -3,6 +3,11 @@
 - icon: list-checks
 - uses: constraint/contributions-name-no-consumer
 
+## Why
+
+- `serves`: An agent about to write, review or specify: it gets in one table every instruction this project's modules add, instead of guessing which apply or following an outdated copy.
+- `origin`: A review of the modules' skills found one provider's rule copied in five places, and the copies were what agents followed. `docs/adr/0019`
+
 ## Rules
 
 - `skill-states-its-goal-and-stops` [BR-10]: A main skill states its description and its goal, and stops. What it must apply is contributed by other modules as data and rendered on demand into one table, never recomposed by the agent from one module's prose about another: nothing checks such a recomposition, the prose copies it produces outlive their original.

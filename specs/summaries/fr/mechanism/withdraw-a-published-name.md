@@ -1,5 +1,7 @@
 # Comment un module retire ce qu'il a publié [dbdcf120]
 
+- `serves` [54b3f221]: L'auteur d'un module peut renommer ou retirer des choses, et les projets qui l'utilisent sont prévenus à temps.
+- `origin` [09ccc197]: Rien ne disait ce qu'un nouveau numéro de version promettait à un projet déjà utilisateur.
 - `unpublished-is-free` [91a7dc67]: Un module peut renommer ou retirer librement ce qu'il ne publie pas. Ce qu'il publie reste utilisable sous l'ancien nom pendant un délai compté en versions publiées, jamais en commits.
 - `release-n-renames` [d91760a9]: À la version N, les deux noms marchent et le nouveau est préféré. Le journal range l'ancien sous `Deprecated` et dit quand il partira, sans numéro.
 - `release-n-plus-one-keeps, release-n-plus-two-may-remove` [99b4a9e6]: À N+1, les deux noms marchent encore. Retirer l'ancien est possible en N+2 ou plus, avec un signal de rupture.

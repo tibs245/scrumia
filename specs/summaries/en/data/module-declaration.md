@@ -1,3 +1,5 @@
+- `serves` [cfcf032c]: Anyone can read which modules a project runs, and where each comes from.
+- `origin` [dedaccdc]: A plain list of names could not say where a module came from.
 - `modules-mapping` [168814a6]: A project lists its modules in one map, each key naming a source and a module. Each app may have a map of its own.
 - `three-sources` [d9b907d0]: A source is a marketplace, a shared folder used by several projects, or the project's own folder.
 - `keyed-by-source` [878d38ba]: A module is always declared by its source and name: a bare name declares nothing, and no other field repeats the origin.

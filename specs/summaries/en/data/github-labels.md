@@ -1,3 +1,4 @@
+- `serves` [3cdcc46a]: You know what each label changes, and who reads it.
 - `a-label-has-a-reader` [11c89fe7]: A label exists only if something reads it, or as a marker for people.
 - `one-meaning-per-label` [9e7b38eb]: A label read two ways becomes two labels, and the second one drifts.
 - `gates-ignore-the-scope-label` [d6ab0e92]: Gate 2 routes by what the change actually touches, not by the scope label: a label cannot check itself.

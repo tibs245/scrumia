@@ -1,3 +1,5 @@
+- `serves` [7da56b18]: You understand what a rule asks in plain words, possibly in your own language.
+- `origin` [1bb64f5a]: The languages are listed per project because two were fixed, and gaps went unnoticed.
 - `languages` [ff8a50f5]: The project lists the languages it is read in, and marks the one its specs are written in. One more line adds a language.
 - `file` [8a393ff2]: Each brick has one summary file per language.
 - `line` [791db208]: One line sums up one rule, or several that say the same thing. The order of the lines is the reading order.

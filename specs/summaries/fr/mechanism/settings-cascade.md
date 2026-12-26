@@ -1,5 +1,7 @@
 # Comment se calculent les réglages d'un module [3d3c42bd]
 
+- `serves` [978a2d27]: Vous réglez le projet, un module ou votre seule machine, et vous savez quelle valeur l'emporte.
+- `origin` [ac868512]: Les réglages étaient rangés à deux endroits, sans dire lequel gagnait.
 - `three-layers` [4de1e42f]: Trois couches se superposent, la dernière gagnant : réglages communs, paramètres du module, puis réglages locaux, jamais versionnés.
 - `order-decides` [c62fa470]: L'ordre des couches décide, et rien dans l'écriture d'une valeur ne le change. Il est écrit là où sont les couches, donc vérifiable.
 - `own-key-in-params` [a1d698ed]: Une clé lue par un seul module va dans ses paramètres. Les réglages communs ne portent que ce qui n'appartient à aucun module.

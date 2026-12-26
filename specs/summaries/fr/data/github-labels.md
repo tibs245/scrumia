@@ -1,5 +1,6 @@
 # Les étiquettes, et qui les lit [a3d2524b]
 
+- `serves` [2a46f943]: Vous savez ce que change chaque étiquette, et qui la lit.
 - `a-label-has-a-reader` [da1495f7]: Une étiquette n’existe que si quelque chose la lit, ou comme repère pour les humains.
 - `one-meaning-per-label` [962f20b9]: Une étiquette lue de deux façons devient deux étiquettes, dont la seconde dérive.
 - `gates-ignore-the-scope-label` [deb1035f]: Le contrôle 2 route selon ce que le changement touche, pas selon l’étiquette de périmètre : une étiquette ne peut pas se contrôler elle-même.

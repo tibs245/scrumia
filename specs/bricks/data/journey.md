@@ -3,6 +3,10 @@
 - icon: goal
 - uses: constraint/names-not-numbers
 
+## Why
+
+- `serves`: The person who designs a product with several screens: they write down what someone comes to do and the way they take, so that a missing passage between two screens shows before a user meets it.
+
 ## Data
 
 - `file`: One Markdown file, `specs/journeys/<name>.md`: a title, `- who:` the person, `- goal:` what they came for, then under `## Steps` one line per step.

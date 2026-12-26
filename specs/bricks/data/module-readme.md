@@ -3,6 +3,10 @@
 - icon: book-open
 - uses: constraint/absence-is-a-statement
 
+## Why
+
+- `serves`: A person deciding whether to run a module can learn what it is for, where it stops and what it needs, without reading the instructions written for the agent.
+
 ## Scope
 
 - `not-the-contract` (out) [BR-4]: It is not the `SKILL.md` contract, which `feature/modular-composition` requires and which addresses the agent, and does not restate it. Neither stands in for the other: a contract that explains what the module is for has the wrong audience too.

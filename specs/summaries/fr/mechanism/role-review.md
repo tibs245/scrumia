@@ -1,5 +1,7 @@
 # La relecture par les rôles, contrôle 2 [acb647e2]
 
+- `serves` [3384e2aa]: Avant de fusionner, vous savez qu'un second lecteur a vérifié le changement, ou que personne ne l'a fait.
+- `origin` [67020036]: La validation a été découpée en étapes, pour ne pas tout vous demander sans cesser de vérifier les agents.
 - `routed-by-the-diff` [f84b017a]: Le contrôle 2 se règle sur ce que le changement fait réellement, pas sur l'étiquette seule. Un écart entre les deux ne signale rien à lui seul.
 - `small-and-obvious-needs-none` [6a058812]: Pas de relecture si le ticket est de taille S, à risque faible ou moyen, sans impact métier, et qu'une règle ou un usage répond déjà.
 - `business-impact-is-reviewed` [2e5d00d7]: Tout changement métier, règle, vocabulaire, montant ou engagement légal, est relu par le métier avec le tech, même petit.

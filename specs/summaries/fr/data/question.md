@@ -1,5 +1,7 @@
 # Une question mise de côté [92b46333]
 
+- `serves` [4fdce205]: Vous répondez plus tard à la question d'un agent, sans relire toute la session.
+- `origin` [52c5b03e]: Elle évite que l'agent arrête tout sur un choix qui vous revient.
 - `context, question, impact, blocks, suggested-answers` [ffaa4073]: Obligatoire : contexte, question, impact, bloquante ou non, et une à six réponses proposées.
 - `linked-ticket` [0d9682a9]: En option : le ticket lié.
 - `number` [a32f9151]: Les questions sont numérotées dans l'ordre. Un numéro ne sert qu'une fois.

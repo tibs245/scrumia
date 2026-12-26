@@ -4,6 +4,10 @@
 - uses: constraint/refused-with-its-reason (thing = "a record", store = "the table")
 - uses: data/tracker-columns
 
+## Why
+
+- `serves`: The person driving a long session where many tickets get named: for each one they can tell whether it was really handled, where it stands and what is left, without scrolling back.
+
 ## Data
 
 - `ticket` [BR-i3]: Its number, an integer from 1, as named by the person or by the agent.

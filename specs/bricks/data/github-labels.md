@@ -2,6 +2,10 @@
 
 - icon: tags
 
+## Why
+
+- `serves`: People and skills adding or reading a label on a ticket know what each one changes, so a label is not read two ways and an open discussion is not mistaken for work waiting to start.
+
 ## Rules
 
 - `a-label-has-a-reader`: A label is declared only when something queries it, or as a marker said to be for humans. A label nothing queries is documentation, not a filter.

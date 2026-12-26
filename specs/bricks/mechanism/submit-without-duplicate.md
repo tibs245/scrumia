@@ -4,6 +4,11 @@
 - uses: data/decision
 - uses: data/proposal
 
+## Why
+
+- `serves`: An agent or a person about to suggest something: they find out that it was already settled or turned down, and why, before spending effort on it again.
+- `origin`: A turned-down idea was kept nowhere, so it came back and was weighed all over again. `docs/adr/0028`
+
 ## Rules
 
 - `compared-on-entry`: A new decision or a new proposal is compared with all those already written, declined ones included. When some resemble it, nothing is written yet: their short forms are shown. A plain search is wider and gives the five nearest, since it blocks nothing.

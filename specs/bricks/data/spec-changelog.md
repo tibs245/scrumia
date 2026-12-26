@@ -2,6 +2,11 @@
 
 - icon: history
 
+## Why
+
+- `serves`: Whoever follows a feature over time, person or agent: they see what changed in it, when, and whether it breaks something, in a few lines and without rereading the whole spec or digging through git.
+- `origin`: Its kinds of change come from Keep a Changelog 1.0.0, minus the two that mean nothing for a document. `plugins/scrumia-specs`
+
 ## Data
 
 - `an-entry`: One entry per notable change, in reverse-chronological order: the date, a one-line title, the issue that carries the change, the category of change, and whether it is breaking.

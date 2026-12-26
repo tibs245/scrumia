@@ -1,3 +1,4 @@
+- `serves` [6d452ddc]: The designer writes what someone comes to do, and spots a missing step early.
 - `file` [b63e8af3]: A journey is a small file: who the person is, what they came for, then what they do step by step.
 - `step` [7e5ea05e]: Each step names the screen where it happens. A journey has at least two.
 - `moves` [d6f5ec23]: Each screen says where it leads and how. The journeys only follow.

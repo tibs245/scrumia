@@ -3,6 +3,10 @@
 - icon: container
 - uses: constraint/committed-before-a-yield
 
+## Why
+
+- `serves`: Whoever launches tickets, a person or the sprint, knows it is their job to choose where each one runs, so an agent never sets up a second working copy on its own.
+
 ## Rules
 
 - `orchestrator-decides` [AC-19]: The orchestrator decides the execution mode of a batch: one worktree per ticket in parallel, sequentially after the previous one, in the main tree without isolation, or another shape. The choice depends on how many tickets there are, whether they conflict and whether they can run at once, which only the layer that assembled the batch knows; a ticket executing alone must not decide for itself.

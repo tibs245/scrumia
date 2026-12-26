@@ -2,6 +2,11 @@
 
 - icon: receipt
 
+## Why
+
+- `serves`: A person who suspects one part of the project is piling up debt, where no ticket goes, can have it examined and get issues they can plan.
+- `origin`: A module for occasions such as this one was considered and turned down; the audit itself was kept, to be run through the modules already in place. `docs/modules.md`
+
 ## Rules
 
 - `a-human-call-on-a-named-area`: Its whole trigger is a human call on a named area. Nothing recorded carries an area, so the same area collecting findings is something a human notices, not an event a tool can fire.

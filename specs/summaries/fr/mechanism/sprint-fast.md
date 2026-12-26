@@ -1,9 +1,10 @@
 # Un sprint relu une seule fois, à la fin [2401231c]
 
+- `serves` [20547084]: Pour un petit lot, vous évitez une relecture par ticket sans perdre la relecture de l'ensemble.
 - `when-it-is-chosen` [d53ef847]: Un petit lot de tickets choisit le sprint rapide quand une relecture par rôle et par ticket coûte plus qu'elle ne protège.
 - `first-steps-are-the-sprints, normal-sprint-unchanged` [3c6eef93]: Les étapes 1 à 3 sont celles du sprint normal, qui garde sa relecture et son verdict pour chaque ticket.
 - `merged-on-ci-alone, labelled` [7068433c]: Chaque ticket est fusionné dès que son CI est vert, et porte une étiquette qui marque son verdict comme tenu au niveau du sprint.
-- `one-global-review, aggregate-is-read-too` [62c7d487]: Une relecture globale a lieu quand tous les tickets sont fusionnés : elle réunit les relecteurs requis et lit les modifications combinées.
+- `one-global-review, aggregate-is-read-too` [d6322dae]: Une relecture globale a lieu quand tous les tickets sont fusionnés : elle réunit les relecteurs requis et lit les modifications combinées.
 - `fixes-are-fixups` [ff63d886]: Les corrections sont des commits fixup, sur des branches de correction issues de la branche du sprint, jamais sur elle.
 - `orchestrator-autosquashes-once` [acff3d7d]: Seul l'orchestrateur rassemble les correctifs et regroupe les commits de la branche du sprint, une seule fois.
 - `fixup-keeps-the-scope` [a7ad5a6f]: Un commit fixup garde la portée du commit qu'il corrige, car le regroupement conserve le titre de celui-ci.

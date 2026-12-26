@@ -1,5 +1,6 @@
 # Une ligne du tableau des tickets [df3eb166]
 
+- `serves` [4cc0e51d]: Pour chaque ticket cité dans la session, vous voyez où il en est et ce qui reste.
 - `ticket` [098d9ad9]: Le numéro du ticket, un entier à partir de un, tel que la personne ou l'agent le cite.
 - `in-session` [d9710689]: Oui si la session a traité le ticket, non s'il n'était que nommé. Le module seul écrit « ? » pour un ticket non évalué.
 - `status` [ba9513d9]: Une colonne du suivi, ou `Unknown`.

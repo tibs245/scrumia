@@ -1,5 +1,6 @@
 # Ce qu'un projet ajoute sans module [a0ba2aa8]
 
+- `serves` [15ff14ec]: Votre projet peut ajouter ce qui lui manque sans créer un module entier.
 - `a-directive` [583de4a3]: Un projet peut ajouter une consigne à un registre qu'il n'ouvre pas, sans savoir-faire, sans version et sans installation.
 - `a-rules-section` [d68e00ed]: Un sujet trop long se découpe en fragments propres au projet, appelés par une consigne. Un fragment sans appel n'est qu'un document ordinaire, pas un défaut.
 - `a-skill` [474692ca]: Un projet peut aussi se donner un savoir-faire, quand aucun registre ne le demande.

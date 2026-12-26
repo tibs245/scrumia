@@ -1,3 +1,5 @@
+- `serves` [d76614b5]: Whoever merges two branches learns beforehand where their specs disagree, even when git says nothing.
+- `origin` [59ba6df2]: Two branches once took the same number, and git merged them without a word.
 - `contradiction` [13034740]: Branches clash when both reword a fact differently, one removes what the other rewords, a name gets two texts, or a merge breaks.
 - `read-again` [f507e9ba]: A change to a brick and a change to something that includes it may disagree unnoticed, so someone must read them together.
 - `what-it-cannot-see` [c9c2cd3e]: Two facts that contradict only in meaning go unseen, so a person or an agent must read for them.

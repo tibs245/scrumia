@@ -3,6 +3,11 @@
 - icon: fingerprint-pattern
 - params: record, substance, terms, token
 
+## Why
+
+- `serves`: Someone looking back over the whole project, at a sprint's end or in a retrospective: they can gather the records of one sort left on tickets, such as departures from the chosen model or review verdicts, without opening tickets one by one.
+- `origin`: Pull request descriptions were once the only trace of repeated departures from the chosen model, and nobody counted them. The record moved to a comment on the ticket, searchable across the project.
+
 ## Rules
 
 - `why-a-comment`: {record} is neither a label nor a Projects v2 field. A label can be queried and carries no {substance}, which is what matters; a field moves the record into board-side state, against the documented composition of `docs/adr/0009`. A comment carries the {substance}, lives beside the ticket, survives the executor and reuses a carrier the project already writes to.

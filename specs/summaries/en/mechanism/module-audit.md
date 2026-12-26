@@ -1,3 +1,5 @@
+- `serves` [67caf79b]: It spots what only reading can show, such as a muddled file or a copied rule.
+- `origin` [fc787f11]: A program cannot grasp what a text means, so a reader was needed.
 - `takes-what-has-to-be-read` [74b4d9d5]: The audit takes in what must be read to judge: a file answering two questions, an index holding content, a rule copied instead of pointed to.
 - `a-skill-not-a-binary` [a1122226]: The audit is an agent skill, not a program: a closed checklist of questions, asked one at a time, on one file at a time.
 - `no-rule-of-its-own` [d792fb23]: Each question restates one rule of the standard, in closed form. The audit adds no rule: what it cannot ask that way belongs to the procedural check, or to nothing.

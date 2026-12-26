@@ -1,3 +1,5 @@
+- `serves` [424fcd5c]: Only the modules your project chose apply, even if the machine holds others.
+- `origin` [14f211a6]: The machine says which modules are installed, and the project says which run.
 - `reachable-and-run` [8272c6e8]: Declaring is not enough: the system decides what is reachable, the configuration decides what runs. A declared but disabled module is reported as absent, not as an error.
 - `undeclared-is-dropped` [7e184b09]: A module found on the machine but absent from the configuration is discarded: this project does not run it.
 - `finding-is-elsewhere` [f7b396b4]: Out of scope: how folders are searched, and the cases of zero or two answers, are described elsewhere.

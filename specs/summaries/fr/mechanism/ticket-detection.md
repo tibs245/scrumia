@@ -1,5 +1,6 @@
 # Comment un ticket arrive au tableau sans l'agent [2ea4383c]
 
+- `serves` [27a50f78]: Dans une longue session, un ticket cité par vous ou par l'agent ne disparaît pas de la vue.
 - `named-in-a-prompt` [ec600401]: Dans un message tapé, chaque numéro précédé d'un dièse entre dans la table comme non évalué. Un message non tapé n'en livre jamais.
 - `reminder` [dca481a5]: Le message suivant porte un rappel, marqué du nom du module, demandant à l'agent de lire et d'enregistrer le statut de chaque ticket.
 - `named-by-the-agent, unfinished-turn` [e7ee7a39]: Seul le texte final d'un tour terminé est lu : ses tickets entrent comme non évalués. Un tour interrompu ou en échec ne l'est pas.

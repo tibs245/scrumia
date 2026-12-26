@@ -3,6 +3,11 @@
 - icon: compass
 - uses: data/module-location
 
+## Why
+
+- `serves`: A person who runs published, shared or home-made modules: each name leads to the right copy on any machine, and they are told where it came from, or that it is missing or ambiguous.
+- `origin`: Once a module could also sit in a shared folder or inside the project, two machines could read one list of names and run different code. `docs/adr/0021`
+
 ## Rules
 
 - `one-pass-three-tiers` [BR-1]: Resolution looks in all three locations in one pass, every root found tagged with the tier it came from. No tier replaces another and none is searched only because another came up empty: a fallback would make the answer depend on what is missing.
@@ -14,7 +19,7 @@
 - `the-environment-wins` [BR-6]: A variable already set in the environment wins over the file, so one run can be pointed at another checkout without editing a machine's state, and tests and CI need no fixture file.
 - `an-empty-file-is-reported` [BR-6]: A `.scrumia/.env.local` that sets nothing, or names a directory that is not there, is reported. Read as an empty location it would take every `shared:` module with it, and every register would simply render shorter.
 - `whoever-resolves-loads-it` [BR-6]: Every reader that turns a declaration into a location loads that file; one that skipped it would report absent a module the machine can reach.
-- `declares-not-runs` [BR-6]: A reader that only repeats what the configuration declares resolves nothing and needs nothing, and does not phrase its output as presence: its heading says these are the modules this project declares, never the ones it runs. `compose-status.sh` is that reader: it does not load the file and distinguishes no outcome.
+- `declares-not-runs` [BR-6]: A reader that only repeats what the configuration declares resolves nothing and needs nothing, and does not phrase its output as presence: its heading says these are the modules this project declares, never the ones it runs. The table `compose-status.sh` prints is one of these; its comparison with what is installed goes apart, as a warning (`mechanism/composition-report`).
 - `brought-modules`: Declaring a module declares the ones its manifest names in `dependencies`, from the same source and in the same scope, and so on through those they name. What the project declares itself wins: a module already declared there, or project-wide, is not brought a second time, whatever its source. That is also how a project configures one of them. A dependency on another marketplace names it by an alias only the harness knows, so it brings no declaration.
 - `location-is-reported` [BR-5]: Resolution states the location each module came from. Otherwise a local copy that diverged from a published module could be the one running with nothing saying so, and the composition would describe a module nobody executes.
 - `one-module-two-routes` [BR-7]: Two routes to the same files (a checkout linked into the project, the same directory reached twice) are one module, resolved, used, its location reported once. Identity is the physical path, every root being resolved through its links before being compared.

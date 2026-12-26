@@ -1,5 +1,6 @@
 # Un sprint de la feuille de route [2461c85e]
 
+- `serves` [1ef424be]: Pour chaque lot de tickets, vous voyez le but, l'avancée et ce que vous pourrez essayer.
 - `name, order` [5d63a007]: Un sprint a un nom non vide qui le désigne, et un numéro d'ordre entier, unique dans le projet.
 - `objective, testable` [ed5b0561]: L'objectif est un texte non vide. La liste des essais montre ce qu'une personne pourra vraiment tester, pas seulement ce qui est codé.
 - `source` [694e8828]: La source est de type jalon, tickets, colonne ou autre, avec une référence non vide.

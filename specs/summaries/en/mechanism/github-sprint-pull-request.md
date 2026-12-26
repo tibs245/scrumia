@@ -1,3 +1,5 @@
+- `serves` [6722a164]: Whoever runs or works in a sprint sees its plan in one place, and its tickets close together.
+- `origin` [3f9655ac]: A sprint's design needed a home before the first ticket, so this pull request opens early.
 - `ticket-targets-the-sprint-branch, ticket-only-references` [931bea63]: While a sprint runs, a ticket's pull request targets the sprint branch and cites the ticket, with no closing keyword.
 - `sprint-closes-every-ticket` [abc713a2]: The sprint's pull request carries one closing line per ticket, and the tickets close when it merges.
 - `opened-as-a-draft-at-design` [ac23d24d]: The sprint's pull request opens as a draft once the design commit is pushed, before the first working copy.

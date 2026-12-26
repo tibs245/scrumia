@@ -3,6 +3,11 @@
 - icon: lightbulb
 - uses: constraint/names-not-numbers
 
+## Why
+
+- `serves`: The person deciding what comes next, and the agents that build: an idea not yet approved keeps its wording, its state and its reason, so it is neither built unasked nor studied all over again.
+- `origin`: Agents add things nobody asked for, and a refused or postponed idea had no place to stay: it was studied again, built anyway or lost. `docs/adr/0028`
+
 ## Data
 
 - `file`: One Markdown file, `specs/proposals/<name>.md`.

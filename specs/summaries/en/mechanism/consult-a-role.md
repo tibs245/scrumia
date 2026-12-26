@@ -1,3 +1,5 @@
+- `serves` [d7b8f8c0]: An agent knows when to ask a role, instead of guessing or asking you.
+- `origin` [456afbe3]: In one refinement pass, most blocked tickets waited on a question a role could answer in minutes.
 - `when-a-role-is-consulted` [fc699349]: Only four cases consult a standing role: unclear, missing or contradicted rule, change beyond its scope, interface contract at stake, question blocking several tickets.
 - `a-condition-not-an-invitation, every-entry-point` [5abe72ae]: The same condition holds for refinement, execution and review, and the rules state it, never as "when useful".
 - `the-report-says-who-was-asked` [f1fffaa1]: Every report says who was consulted and where the answer is noted, or why no role was needed. A silent report does not comply.

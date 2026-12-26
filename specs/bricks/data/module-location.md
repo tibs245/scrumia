@@ -2,6 +2,10 @@
 
 - icon: folder-search
 
+## Why
+
+- `serves`: A module's author can keep it as close as the need is, for one project, for their own projects or for everyone, and whoever runs it knows where to look for its files.
+
 ## Scope
 
 - `location-is-not-a-slot` (out): A location is where the files sit. It is not a slot, and not a source in a manifest: a module has one location and may fill zero or one slot.

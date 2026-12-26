@@ -1,3 +1,5 @@
+- `serves` [d46dd6e6]: Before suggesting an idea, you learn whether it was already settled or refused, and why.
+- `origin` [a4964eff]: Refused ideas were kept nowhere, so they came back and were studied again.
 - `compared-on-entry` [cb7070f7]: Each new idea is compared with all others, declined ones included. Resembling ones show, and nothing is written. A plain search lists the five nearest, blocking nothing.
 - `look-then-judge` [20f79bf9]: Whoever submits opens the resembling ones. If question and reasons hold, it is a known choice and they stop. Otherwise they give the unweighed reason and resubmit, naming those read.
 - `resembles-by-its-words` [76369f05]: Two texts resemble each other by their rarer words, the words all specs share counting little.

@@ -1,5 +1,7 @@
 # Ce qu'un module installé ajoute aux spécifications et au studio [8fd09b22]
 
+- `serves` [9e2b9009]: Un module apporte ses règles, liens et écrans au projet, sans rien copier ni exécuter de code inconnu.
+- `origin` [50f1a8d5]: Le propriétaire a voulu de simples réglages sur des pièces déjà prêtes dans le studio.
 - `parts-ship-with-the-studio` [3c3369e1]: Le code d'une pièce fait partie du studio et ne sert que sur demande. Un module n'apporte jamais de code, et une pièce manquante s'ajoute pour tous.
 - `a-module-configures` [63f15ac7]: Un module nomme les pièces qu'il veut, avec leurs réglages. Le projet les demande de la même façon, et ce qu'il demande passe en premier.
 - `bricks` [bcd24aaa]: Un module livre contraintes, données et mécanismes, jamais une fonctionnalité. Le projet les inclut par leur nom, préfixé du module, et lit leur texte dans la version installée.

@@ -1,3 +1,5 @@
+- `serves` [82a6ad58]: You learn from several finished tickets and fix a rule that keeps being wrong.
+- `origin` [e3f00b72]: ScrumIA dropped BMAD's compulsory meetings. This one came back because it starts from recorded facts.
 - `fired-by-recorded-facts` [fc88cdd8]: A person calls it, often at a sprint's end. It is worth it once one new fact is recorded, such as a deviation or a Blocked verdict.
 - `no-new-record-no-retrospective` [aee26aec]: With no new record, no retrospective is held unless a person asks. That silence never proves the period was clean.
 - `sprint-verdict-counts` [00a154b9]: A fast sprint has one role-signed verdict, on its pull request, and a Blocked there counts. With no verdict in either place, the period is silent.

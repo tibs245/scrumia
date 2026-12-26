@@ -3,6 +3,11 @@
 - icon: folder-open
 - uses: data/module-declaration
 
+## Why
+
+- `serves`: A person whose machine holds more modules than one project needs: only what their project declares applies there, and a declared module that cannot be used is reported as missing.
+- `origin`: Which modules are installed came to be read from the harness itself, not from names written into skills, leaving the project's configuration to say which of them run. `docs/adr/0020`
+
 ## Scope
 
 - `finding-is-elsewhere` (out): Which directories are looked in, what binds a declaration to one of them, and what happens when none or two answer are `mechanism/find-a-module`'s.

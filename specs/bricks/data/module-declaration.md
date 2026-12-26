@@ -2,6 +2,11 @@
 
 - icon: file-cog
 
+## Why
+
+- `serves`: Anyone who opens a project, person or agent, can read which modules it runs and where each comes from, so the same file does not quietly mean different code on another machine.
+- `origin`: An earlier flat list of module names could not say where a module came from, so two machines could read the same file and run different code. `docs/adr/0021`
+
 ## Data
 
 - `modules-mapping`: `modules` is a mapping in `.scrumia/config.yaml`, keyed by each module's qualified source (`docs/adr/0021`), for example `"tibs245/scrumia:scrumia-specs"` with `params:` holding `root: features`, or `"local:acme-docs-rules"` with an empty value. Each entry of `apps` (`name`, `path`) may carry a `modules` mapping of its own, keyed the same way.

@@ -1,3 +1,5 @@
+- `serves` [bdc573a0]: You can have a neglected part of the project examined, and get issues to plan.
+- `origin` [8f02c0f3]: A module for such occasions was turned down, but the audit itself was kept.
 - `a-human-call-on-a-named-area, the-area-comes-first` [36b045d6]: A person triggers it on a perimeter named in advance: an audit of the whole project yields a list nobody sorts.
 - `for-what-no-ticket-walks-past` [9d53353f]: Debt met on a ticket's path is already filed by step 4 of `scrumia-ticket`. This occasion covers the rest.
 - `what-it-reads, runs-the-shipped-audits` [c941a796]: It reads the area with the audits of the plugged-in modules, and fixes nothing. The gap between spec and code is mostly read by hand.

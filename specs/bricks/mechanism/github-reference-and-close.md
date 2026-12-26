@@ -2,6 +2,11 @@
 
 - icon: link-2
 
+## Why
+
+- `serves`: Whoever later asks which commits did a ticket, or what closed it: a person or an agent. They get every commit and a single moment of closing, not a partial list that looks complete.
+- `origin`: Searching this repository's history for a ticket returned mostly other tickets' work and missed most of its own, while many commit messages carried closing words. `docs/adr/0017`
+
 ## Rules
 
 - `reference-on-every-commit`: Every commit of the branch carries a `Refs: #<n>` trailer. It does nothing on GitHub and must never be written as though it might close; it is the lookup path, `git log --grep '#<n>'`. A redundant reference is fine; a missing one breaks the lookup, whose partial answer reads as complete.

@@ -1,3 +1,4 @@
+- `serves` [5ce5001a]: If you clone a project, its `CLAUDE.md` does not promise a module only the author has.
 - `one-file-per-scope` [4246844b]: Each declaration is checked against the `CLAUDE.md` of its scope, root or application. An application's reader is the reader of its own file.
 - `a-named-file-alone, a-named-file-must-be-there` [9e0dd05d]: A file you name is read alone. Missing or unreadable, it is an error: read as empty, it would clear every claim.
 - `the-key-states-the-source` [7a38ba05]: A bare name promises a capability. For a module out of reach, the file cites its key, or makes no claim.

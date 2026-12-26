@@ -3,6 +3,10 @@
 - icon: file-check
 - uses: data/module-location
 
+## Why
+
+- `serves`: Someone who clones a project is not told by its `CLAUDE.md` that they have a module which only its author's machine holds.
+
 ## Rules
 
 - `one-file-per-scope` [BR-8]: `scrumia-extends --claims` reads the root `CLAUDE.md` and every `apps[].path/CLAUDE.md` that exists, and holds each declaration against the file of its own scope: the root file for project-wide ones, the app's stub for that app's. It gives one row, and one verdict, per pair of a declaration and the file of its scope. A stub's reader is the app's reader. `scrumia-init` writes that stub, so it is covered as the root file is.

@@ -1,3 +1,5 @@
+- `serves` [41741b3e]: People and agents find why something was chosen, by whom, and what was set aside.
+- `origin` [716dec4f]: A first tool forgot each question once answered, so they are now kept in the project.
 - `file, question` [d5d3e003]: A decision is a single file whose title is its question, which ends with a question mark.
 - `situation` [7defbd7e]: A concrete situation where the question arises is required, in plain words, without project jargon.
 - `answer-first` [1ad52372]: Then come, in this order: the answer, the why, the context, then the options. A reader who stops early has the most useful part.

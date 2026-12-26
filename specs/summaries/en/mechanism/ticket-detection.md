@@ -1,3 +1,4 @@
+- `serves` [c7e0bd77]: In a long session, a ticket you or the agent mention is not lost from view.
 - `named-in-a-prompt` [6509d307]: In a typed message, each number after a hash enters the table as not assessed. Untyped messages never yield one.
 - `reminder` [f77cf0f4]: The next prompt carries a reminder, marked with the module's name, asking the agent to read and record each ticket's status.
 - `named-by-the-agent, unfinished-turn` [af098b77]: Only the final text of a completed turn is read: its tickets enter as not assessed. An interrupted or failed turn is not read.

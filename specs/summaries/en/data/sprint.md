@@ -1,3 +1,4 @@
+- `serves` [275b252d]: For each batch of tickets, you see the goal, the progress and what you can try.
 - `name, order` [f75cc1d1]: A sprint has a non-empty name that identifies it, and an integer order unique in the project.
 - `objective, testable` [bea3b932]: The objective is non-empty text. The testable list shows what a person can really try once the sprint is over, not just what is coded.
 - `source` [2131af4a]: The source has a kind among milestone, tickets, column or other, with a non-empty reference.

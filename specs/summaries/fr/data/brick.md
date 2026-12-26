@@ -1,5 +1,7 @@
 # Une brique [bbbf7f09]
 
+- `serves` [46117ae6]: Qui écrit ou lit les spécifications trouve chaque information toujours au même endroit.
+- `origin` [9a5e7fc3]: La même règle était écrite plusieurs fois : en corriger une laissait les autres fausses.
 - `file, head` [dc324340]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
@@ -12,7 +14,7 @@
 - `a-feature-says-why` [feab79f1]: Chaque fonctionnalité a au moins un bloc Why et un critère.
 - `scope-apart-from-rules` [e173cfef]: Ce qu'une brique traite, et ce qu'elle laisse à d'autres, s'écrit à part de ses règles. Les agents le lisent toujours.
 - `overwrite-is-written` [249af1d3]: Une fonctionnalité peut remplacer une règle partagée par la sienne, en l'écrivant clairement. L'ancienne reste vraie partout ailleurs.
-- `a-constraint-says-why` [32a836ad]: Une contrainte dit toujours ce qu'elle protège. Elle dit aussi d'où elle vient, quand on le sait, sans jamais deviner.
+- `a-shared-brick-says-why` [20deff49]: Une brique partagée dit toujours ce qu'elle protège ou à quoi elle sert. Elle dit aussi d'où elle vient, quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.
@@ -23,4 +25,4 @@
 - `loose-sentence-refused, incomplete-feature-refused` [b112ea96]: Une phrase hors de tout fait est une erreur qui nomme sa ligne, et il en va de même pour une fonctionnalité sans Why ou sans critère.
 - `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [0e1d4293]: Une règle remplacée n'est plus lue à cet endroit. Remplacer une règle qui n'existe pas, ou deux fois la même, est refusé.
 - `scope-is-marked` [7db1b6fb]: Chaque ligne d'un périmètre dit si c'est traité ici ou non.
-- `constraint-without-why-is-said` [1bb06d9d]: Une contrainte sans raison écrite est signalée, sans rien bloquer.
+- `shared-brick-without-why-is-said` [34f781cf]: Une brique partagée sans raison écrite est signalée, sans rien bloquer.

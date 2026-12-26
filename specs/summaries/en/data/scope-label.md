@@ -1,3 +1,5 @@
+- `serves` [fd582bc7]: Everyone reads a ticket's size the same way: who to ask, which model to use.
+- `origin` [38750369]: The old test made every spec change large, so people kept overruling it.
 - `scope-label` [f98ebcf6]: The manager sets the `scope/*` label at refinement, from S to XL, by three verifiable questions.
 - `blast-radius` [9f2afca1]: A rule's blast radius is how far other features or apps consume it.
 - `reach-not-medium` [58278fba]: The second question reads a rule's reach, never the location of the file changed.

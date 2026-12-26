@@ -2,6 +2,11 @@
 
 - icon: glasses
 
+## Why
+
+- `serves`: The person who approves a merge can rely on a second reader having looked at any change that needs one, or be told plainly that nobody did.
+- `origin`: Validation was split into stages so that people are not asked about everything, while agents that go wrong in believable ways are still checked. `docs/adr/0005`
+
 ## Rules
 
 - `routed-by-the-diff` [AC-11]: Gate 2 routes by what the change actually does. The scope label alone never spares a review, because a wrong label is precisely the failure a review exists to catch. Label and diff therefore disagree routinely and correctly, and a disagreement on its own reports nothing.

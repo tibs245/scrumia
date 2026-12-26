@@ -3,6 +3,11 @@
 - icon: gavel
 - uses: constraint/names-not-numbers
 
+## Why
+
+- `serves`: Whoever later wonders why something was chosen, person or agent: they find what was picked, by whom and what was set aside, before arguing it again. The person responsible also sees what still waits for them.
+- `origin`: A first tool kept questions on one machine until they were answered, then forgot them. The project chose to keep them in the repository instead. `specs/decisions/where-decisions-are-kept`
+
 ## Data
 
 - `file`: One Markdown file, `specs/decisions/<name>.md`, so two branches that each add one never conflict.

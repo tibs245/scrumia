@@ -1,3 +1,5 @@
+- `serves` [349b135e]: Whoever asks what is ready gets every ticket, or is told that some are missing.
+- `origin` [3ba32611]: GitHub can return only part of the board without saying so.
 - `through-scrumia-board` [142926aa]: Never call `gh project` directly: by default it returns thirty items without warning. The module's command reads the board and reports any cut.
 - `filter-not-a-bigger-limit` [907a5634]: A read is narrowed by milestone, status or query. Raising the limit helps once only: the board outgrows it fast.
 - `subtract-not-drop` [d786f627]: What a read takes out of the columns arrives in its own group, named and counted. A read that silently returned fewer items than the board holds would lie.

@@ -3,6 +3,11 @@
 - icon: drafting-compass
 - uses: mechanism/sprint-branch
 
+## Why
+
+- `serves`: The person launching a sprint sees where its tickets will collide before any work starts, and the agents share the same decisions instead of each inventing its own.
+- `origin`: On a project running tickets in parallel, branches that each passed alone broke when merged, and every agent redid the same analysis. `docs/adr/0025`
+
 ## Rules
 
 - `one-analysis-before-the-sprint` [AC-51]: A sprint is designed once, between its batch and its launch (ADR-0025). The design is one analysis of the batch, specs and code together, made by the roles the batch's surfaces draw: tech always, business when a rule moves, design when a screen does. Executors implement, test and debug along its lines; they do not redo the analysis.

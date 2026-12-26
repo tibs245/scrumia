@@ -1,5 +1,7 @@
 # Le contrôle automatique d'un module [0cbfe635]
 
+- `serves` [906b7043]: Vous apprenez tout de suite qu'un lien est cassé ou qu'un script manque dans votre module.
+- `origin` [45f6eca1]: Un module est surtout du texte : rien ne signalait ses erreurs.
 - `decides-from-the-tree` [2a5ead5a]: Le contrôle ne juge que ce qu'un programme peut trancher seul : fichiers présents, données lisibles, liens valides, rien hors du module.
 - `reads-nothing-else, what-it-cannot-see` [286ef556]: Il ne lit que l'arbre du module, jamais les modules choisis par le projet. Une règle sur les spécifications ou entre deux modules lui échappe.
 - `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.

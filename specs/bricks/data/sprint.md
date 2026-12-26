@@ -4,6 +4,10 @@
 - uses: constraint/refused-with-its-reason (thing = "a sprint", store = "the roadmap")
 - uses: data/tracker-columns
 
+## Why
+
+- `serves`: The person who hands a session several lots of tickets: for each lot they can read its goal, its tickets, how far it is and what they will be able to try, without rebuilding that from the conversation.
+
 ## Scope
 
 - `not-the-sprint-of-dev-flow` (out): It is not dev-flow's sprint, a batch of tickets executed in parallel on a branch of its own (`mechanism/sprint-branch`): a roadmap sprint may never be executed that way, and a batch executed that way need not be on the roadmap.

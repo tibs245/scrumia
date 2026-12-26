@@ -1,3 +1,5 @@
+- `serves` [77f27275]: You see what changed in a feature, when, and whether it breaks something.
+- `origin` [6e2b3cf9]: The kinds of change come from a public convention, Keep a Changelog.
 - `an-entry` [b750bab1]: One entry per notable change, newest first: the date, a one-line title, the ticket carrying the change, its category, and whether it breaks what exists.
 - `never-the-why, three-places-for-history` [aebbfffe]: The changelog never says why, the ticket does. History lives in three places: the changelog for what and when, commits for who, tickets for why and the paths rejected.
 - `only-what-exists-when-written` [5912ee9c]: An entry names only what exists when written: the ticket yes, the pull request number no. An empty field gets a placeholder, which looks filled.

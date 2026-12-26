@@ -2,6 +2,11 @@
 
 - icon: clipboard-pen
 
+## Why
+
+- `serves`: A module's author, even before any project runs it, and whoever publishes it: they learn at once about a broken link, a missing script or unreadable data, which an agent would otherwise hit while working.
+- `origin`: Modules are mostly text, so nothing compiled them: a renamed file or a script never shipped went unnoticed until an agent tried to use it.
+
 ## Scope
 
 - `not-a-linter-nor-the-gate` (out): It is not a linter for a language and not the marketplace gate, which is a consumer of it.

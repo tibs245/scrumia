@@ -1,5 +1,7 @@
 # Une décision [f1e503ca]
 
+- `serves` [d1d210d0]: Vous et les agents retrouvez pourquoi un choix a été fait, par qui, et ce qui a été écarté.
+- `origin` [779bd695]: Un premier outil oubliait chaque question une fois répondue. On les garde donc dans le projet.
 - `file, question` [e3c34d6c]: Une décision est un seul fichier dont le titre est la question, qui finit par un point d'interrogation.
 - `situation` [e797c980]: Une situation concrète où la question se pose est obligatoire, en mots courants, sans jargon du projet.
 - `answer-first` [9702655d]: Viennent ensuite, dans cet ordre : la réponse, le pourquoi, le contexte, puis les options. Un lecteur qui s'arrête tôt a déjà le plus utile.

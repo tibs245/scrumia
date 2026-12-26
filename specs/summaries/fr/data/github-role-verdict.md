@@ -1,5 +1,7 @@
 # L'avis de relecture d'un rôle sur GitHub [b3525ef7]
 
+- `serves` [ce0014d6]: Vous voyez si une relecture a vraiment eu lieu, sans croire l'exécutant sur parole.
+- `origin` [7502b44d]: Lors d'un sprint d'août 2026, le compte rendu de l'exécutant sur les relectures s'est révélé peu fiable.
 - `the-gate-is-elsewhere` [b88443c1]: Quand un verdict est dû, la relecture par rôle le dit. Ici, on dit seulement où il se trouve et comment on le lit.
 - `fixed-format` [b8ede040]: Le format est fixe pour tous les rôles et tous les tickets. Un verdict qui ne le suit pas est lu comme absent.
 - `posted-by-the-role, reported-from-the-comment` [8d30e7de]: C’est l’agent du rôle relecteur qui poste le verdict en fin de revue, jamais l’exécutant, et jamais le seul corps de la pull request.

@@ -1,3 +1,4 @@
+- `serves` [dc744f4b]: A sprint's tickets gather apart from the main code, and each is reviewed alone.
 - `one-integration-branch` [71f92582]: Each sprint has its own integration branch, cut from the default branch and pushed before the first working copy. Two sprints never share a branch.
 - `deleted-on-merge` [2ba99982]: The sprint branch is deleted once it merges into the default branch, so it cannot serve as the next sprint's base by accident.
 - `slug` [780d298a]: The branch name comes from the milestone title in lowercase, each run of special characters becoming one dash. Every tool must compute it the same way.

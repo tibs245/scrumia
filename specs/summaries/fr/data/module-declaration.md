@@ -1,5 +1,7 @@
 # Comment un projet déclare ses modules [95f43e09]
 
+- `serves` [651019ea]: Chacun peut lire quels modules un projet utilise, et d'où vient chacun.
+- `origin` [2e6a3bb3]: Une simple liste de noms ne disait pas d'où venait un module.
 - `modules-mapping` [dad82b2a]: Un projet liste ses modules dans une seule table, chaque clé nommant une source et un module. Chaque application peut avoir sa propre table.
 - `three-sources` [f4c74769]: Une source est une place de marché, un dossier partagé par plusieurs projets, ou le dossier propre au projet.
 - `keyed-by-source` [cae82093]: Un module est toujours déclaré par sa source et son nom : un nom seul ne déclare rien, et aucun autre champ ne répète l'origine.

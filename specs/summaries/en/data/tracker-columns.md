@@ -1,3 +1,5 @@
+- `serves` [678fe6bf]: You read statuses in the words of your own board.
+- `origin` [be18dae7]: The roadmap once kept its own status names, and a review replaced them.
 - `never-a-written-list` [51b81678]: The statuses are the tracker's configured columns plus `Unknown`. A project with other columns gets its own.
 - `refused-with-the-list` [5d2508a4]: A status is matched regardless of case and stored as the tracker spells it. Any other is refused with the list of columns.
 - `done-column` [ba89eefa]: The column that closes a ticket is the one `board.flow.done` names, else the last. A name is never written into the module.

@@ -2,6 +2,11 @@
 
 - icon: tag
 
+## Why
+
+- `serves`: The manager who sizes a ticket, and everyone who then acts on that size: one test says how far a change reaches, so the same ticket gets the same answer about who is asked and how strong a model runs it.
+- `origin`: The former question asked whether a spec file changed, so where the product is specs every ticket came out large, and one sprint overrode all five of its answers. `docs/adr/0015`
+
 ## Data
 
 - `scope-label`: `scope/*`, set by the manager at refinement: how far a change reaches. Four values, `S`, `M`, `L` and `XL`, decided by three verifiable questions: how many apps the change touches, whether a rule consumed beyond one feature or app changes, whether an interface contract changes. `docs/adr/0015-scope-measures-reach.md` decided the axis, the questions and the condition of each tier; it supersedes `docs/adr/0006-ticket-routing.md`, whose table words the second question by file location.

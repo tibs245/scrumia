@@ -3,6 +3,11 @@
 - icon: brick-wall
 - uses: constraint/names-not-numbers
 
+## Why
+
+- `serves`: The people and agents who write specs or work from them. Each finds a given kind of information at the same place in every file, reads only that part, and the tools can tell when something is missing or misplaced.
+- `origin`: Under one folder per feature, rules shared between features were written several times over, and correcting one copy left the others. `docs/adr/0027`
+
 ## Data
 
 - `file`: One Markdown file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`.
@@ -19,7 +24,7 @@
 - `nothing-outside-the-format`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
 - `only-a-feature-has-an-area`: The area is a few words the project chooses, the same for features read together. A shared brick has none: it belongs to all that include it.
 - `a-feature-says-why`: A feature has at least one Why and one criterion.
-- `a-constraint-says-why`: A constraint says what it `protects`: what is lost, and for whom, the day it is not followed. It gives its `origin` too, the event, decision or law that made it a rule, but only when that is written somewhere: a guessed origin would be believed.
+- `a-shared-brick-says-why`: A constraint says what it `protects`: what is lost, and for whom, the day it is not followed. A mechanism or a kind of data says what it `serves`: who needs it, and for what. Each gives its `origin` too, the event, decision or law that made it exist, but only when that is written somewhere: a guessed origin would be believed.
 - `scope-apart-from-rules`: What a brick covers and what it leaves to others goes under Scope, marked `in` or `out`: a rule asks for something, a scope says where to stop. An agent is always given it, whatever part it asks for. It names who owns what is left out, and is written only where somebody would plausibly go wrong.
 - `overwrite-is-written`: A brick may replace a rule it includes by one of its own, with `overwrite: <kind>/<name>.<rule> (<own rule>)`. The replaced rule is no longer read with this brick, nor with those that include it, and holds everywhere else. Two rules that contradict each other without this line are a mistake, not a choice.
 - `a-criterion-can-fail`: A criterion describes a situation that can turn out false, and names the test that proves it after `Test:`, or says that none is automated and how it is checked.
@@ -38,4 +43,4 @@
 - `overwrite-of-nothing-refused` (limit): Given an overwrite naming a rule that does not exist, a brick not included, or a replacement the file does not hold, when the specs are checked, then each is an error. Test: `an_overwrite_names_two_rules_that_exist`.
 - `two-overwrites-refused` (limit): Given two bricks read together that overwrite the same rule, when the specs are checked, then it is an error naming both, until one overwrites the other. Test: `two_rules_overwriting_the_same_one_have_to_be_settled`.
 - `scope-is-marked` (limit): Given a line of a scope that says neither `in` nor `out`, when the specs are checked, then it is an error. Test: `a_scope_says_what_is_in_and_what_is_out`.
-- `constraint-without-why-is-said` (limit): Given a constraint with no Why, when the specs are checked, then it is a warning and not an error: an older one is still followed while its reason is looked for. Test: `a_constraint_says_what_it_protects`.
+- `shared-brick-without-why-is-said` (limit): Given a shared brick with no Why, when the specs are checked, then it is a warning and not an error: an older one is still followed while its reason is looked for. Test: `a_constraint_says_what_it_protects`, `a_shared_brick_says_what_it_serves`.

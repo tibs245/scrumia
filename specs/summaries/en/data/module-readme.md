@@ -1,3 +1,4 @@
+- `serves` [65aa1724]: Before adopting a module, you can see what it does and what it refuses.
 - `name-and-paragraph, what-it-answers, what-it-refuses, what-it-ships` [aee1f2ae]: Always present: the name with a paragraph, the question it answers, what it refuses, and what it ships.
 - `settings-it-reads, what-it-expects-to-find` [62f94f64]: Settings read and outside needs are optional: their absence says the module has none.
 - `decisions` [e689da71]: Decisions appear only if the module ships some. Their absence says it ships none.

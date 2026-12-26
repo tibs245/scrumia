@@ -2,6 +2,11 @@
 
 - icon: gift
 
+## Why
+
+- `serves`: A person or agent whose project runs a module: the spec pieces, links and screens it knows about come with it, with nothing to copy or compile, and no unknown code running in the studio.
+- `origin`: The owner asked that extensions be settings of parts the studio already has, and that the whole stay simple. `specs/decisions/who-adds-a-part-to-the-studio.md`
+
 ## Rules
 
 - `parts-ship-with-the-studio`: What needs code is part of the studio and does nothing until something asks for it. A module never brings code to the window, and nobody compiles anything to add one: a part that is missing is added to the studio, for every module.

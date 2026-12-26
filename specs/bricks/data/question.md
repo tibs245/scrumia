@@ -3,6 +3,11 @@
 - icon: message-circle-question-mark
 - uses: constraint/refused-with-its-reason (thing = "a question", store = "the inbox")
 
+## Why
+
+- `serves`: The person who has something to decide while an agent works: they get enough to answer later without rereading the session, and see whether the work is waiting on them.
+- `origin`: It came with the first session mod, tried so that a model could set aside a decision belonging to the person instead of stopping the session on it. `docs/adr/0026`
+
 ## Data
 
 - `context`: The situation it arises from. Mandatory, non-empty text.

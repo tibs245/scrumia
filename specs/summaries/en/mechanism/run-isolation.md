@@ -1,3 +1,4 @@
+- `serves` [a72715fd]: Whoever launches tickets chooses where each runs, and no agent adds a copy of its own.
 - `orchestrator-decides` [519c3b8b]: The layer assembling a batch picks its mode, and a ticket running alone never decides for itself.
 - `sprint-orchestrator, one-layer-creates-the-worktree` [a84c18c9]: A sprint picks the mode and creates the worktrees, while the executor never creates one and stops if the branch is missing.
 - `human-orchestrator` [56e889b3]: A human starting one ticket alone decides whether to isolate the work, from a tree already on the ticket's branch.

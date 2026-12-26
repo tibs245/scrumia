@@ -2,6 +2,11 @@
 
 - icon: scroll
 
+## Why
+
+- `serves`: The person who wants to understand what a feature asks without reading the precise wording written for agents, possibly in a language other than the one the specs are written in.
+- `origin`: For its list of languages: two were once built into the tool for every project, and nothing told anyone that a sentence was missing in one. `specs/decisions/which-languages-a-project-is-read-in`
+
 ## Data
 
 - `languages`: `specs/languages.md` lists those the project is read in, one line each: `- <code> <name>`, with `(main)` after the one the specs are written in. The others translate it. Adding a line adds a language.

@@ -1,3 +1,5 @@
+- `serves` [0fa9a149]: A module brings its rules, links and screens to your project, with no unknown code running.
+- `origin` [9e83fa91]: The owner asked for simple settings on parts the studio already has.
 - `parts-ship-with-the-studio` [8d605029]: A part's code belongs to the studio and runs only when asked. A module never brings code, and a missing part is added for everyone.
 - `a-module-configures` [8647cfef]: A module names the parts it wants, with their settings. The project asks the same way for itself, and its own requests come first.
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.

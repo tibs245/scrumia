@@ -2,6 +2,10 @@
 
 - icon: package
 
+## Why
+
+- `serves`: A person starting a project on a stack that takes several modules: they name one and get them all, without copying a list in which one is easily forgotten. `specs/decisions/what-the-kotlin-preset-brings.md`
+
 ## Rules
 
 - `one-key-for-a-stack`: A composition preset is a module that joins a stack of modules it never duplicates. Its module, the pivot, contributes the rules that are stack-shaped rather than module-shaped: the ones no satellite owns because they exist only when the stack does.

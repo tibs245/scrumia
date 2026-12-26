@@ -4,6 +4,11 @@
 - uses: constraint/record-on-the-issue (record = "the deviation record")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a deviation record", substance = "reason", terms = "'Deviation:' 'cell L/low'", token = "its `cell` token")
 
+## Why
+
+- `serves`: Whoever tunes the model choice can find every time a person overrode it, or an executor refused a split, with the reason, instead of relying on memory.
+- `origin`: Pull request descriptions were once the only record of a deviation, and a sprint that overrode the same choice again and again never counted it.
+
 ## Rules
 
 - `what-is-recorded`: A deviation is a human overriding the model the policy chose, or an executor refusing a split and taking the cell's fallback. `feature/execution-policy` requires it to be recorded once, durably, in one venue for both kinds, fielded rather than in prose, and findable by its cell; this is what that becomes on GitHub.

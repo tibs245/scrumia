@@ -1,5 +1,6 @@
 # La branche d'un sprint [24fb0c5e]
 
+- `serves` [c78d0a0b]: Les tickets d'un sprint se rassemblent à part avant le code principal, et chacun est relu seul.
 - `one-integration-branch` [07f24778]: Chaque sprint a sa branche d'intégration, prise sur la branche principale et poussée avant la première copie de travail. Deux sprints ne partagent jamais une branche.
 - `deleted-on-merge` [c40d952f]: La branche du sprint est supprimée dès sa fusion dans la branche principale, pour ne pas servir de base au sprint suivant par accident.
 - `slug` [92beb4bc]: La branche prend le titre du jalon en minuscules, chaque suite de caractères spéciaux devenant un tiret. Tous les outils le calculent pareil.

@@ -1,12 +1,14 @@
 # De la déclaration d'un module à son dossier [9fd35b0f]
 
+- `serves` [f6ccba83]: Chaque module déclaré mène à la bonne copie, et vous savez d'où elle vient ou pourquoi elle manque.
+- `origin` [f2de04c2]: Avec des modules rangés à plusieurs endroits, deux machines pouvaient lancer un code différent.
 - `one-pass-three-tiers, a-stated-place-never-a-search` [8dacef8c]: Les trois lieux sont lus en une passe, et aucun ne remplace un autre. Chaque lieu ne lit qu'un dossier par entrée, sans fouiller.
 - `location-in-the-key, no-path-outside-the-project` [10788358]: La clé porte le module et sa source, sans autre champ à contredire. Aucun fichier versionné ne nomme de chemin hors du projet, ni n'omet le lieu.
 - `the-machines-half` [03517632]: Le lieu `shared` est donné par la variable `SCRUMIA_SHARED_DIR` du fichier local, jamais versionné. Un clone sans lui signale des absences, et c'est le bon départ.
 - `a-path-not-a-setting` [44f38ff6]: Les chemins et valeurs de cette machine vivent dans deux fichiers locaux, exclus de Git. La variable de dossier partagé n'est pas un réglage.
 - `the-environment-wins, whoever-resolves-loads-it` [fc85a0f5]: Une variable déjà posée dans l'environnement l'emporte sur le fichier. Tout lecteur qui transforme une déclaration en lieu charge ce fichier.
 - `an-empty-file-is-reported` [8f7b78e9]: Un fichier local qui ne pose rien, ou qui nomme un dossier absent, est signalé et non ignoré.
-- `declares-not-runs` [26633c11]: Un affichage qui ne fait que répéter les déclarations ne prouve aucune présence : son titre dit « déclarés », jamais « en marche ».
+- `declares-not-runs` [545a8c0c]: Un affichage qui ne fait que répéter les déclarations ne prouve aucune présence : son titre dit « déclarés », jamais « en marche ».
 - `one-module-two-routes, the-declaration-already-chose` [a3a8c0ca]: Deux chemins vers les mêmes fichiers forment un seul module, et une copie dans un lieu non déclaré n'est pas un rival.
 - `location-is-reported` [71e89a53]: Chaque module signale d'où il vient, pour qu'une copie locale divergente ne tourne pas en silence.
 - `brought-modules` [a38e6e5f]: Un module apporte ses dépendances, à même source et portée. La déclaration du projet l'emporte, et une dépendance vers un autre marché n'apporte aucune déclaration.

@@ -1,3 +1,5 @@
+- `serves` [cd21430a]: You learn which reviewers the project really has, and none goes missing unnoticed.
+- `origin` [d0e8f4f9]: The design module brought its own role, which a single list in the settings would have hidden.
 - `contribution` [9f140e30]: Each module lists in its manifest the roles it offers the project, and their union forms the list.
 - `enablement` [05096250]: The project sets its roles in its settings, each enabled or not, with the module that provides it.
 - `three-states` [a0261fb8]: A role is off, on with its module, or on without it. The last case is the worst: a promised reviewer does not exist.

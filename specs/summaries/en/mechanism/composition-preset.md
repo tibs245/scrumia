@@ -1,3 +1,4 @@
+- `serves` [ecf54309]: You name one module for a whole technical stack, without forgetting any of the others.
 - `one-key-for-a-stack` [a3b74383]: A preset joins modules without duplicating them. Its central module brings the rules that exist only when the stack does.
 - `ships-like-any-module` [62405622]: It ships like any module: a reference, its directives, a README, a changelog, and a line in this specification.
 - `brings-its-satellites` [fe83d176]: It lists the modules it brings in its dependencies. Installing it installs them, and declaring it declares them.

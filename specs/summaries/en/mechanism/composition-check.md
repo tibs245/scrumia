@@ -1,3 +1,5 @@
+- `serves` [fb97bd0d]: It tells you a command is missing or a contribution is lost, instead of staying silent.
+- `origin` [14cb0e57]: Before, a broken call could only be found by reading the modules' text.
 - `declares-what-it-runs` [7738dfd2]: Each name a module runs carries the source that publishes it, and a name nobody publishes, or published elsewhere, is reported.
 - `absent-is-not-silent` [51e96fe2]: An absent name is never read as "this module adds nothing": a module awaiting a restart would then pass for having no rules.
 - `opening-is-the-promise` [6d73de5a]: Opening a register is a promise to consult it: opened and never asked for, it is reported. Consulting one unopened needs no declaration.

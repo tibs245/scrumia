@@ -1,5 +1,6 @@
 # La vie d'un ticket sur le tableau GitHub [1f86bfc5]
 
+- `serves` [45b29af1]: Sur le tableau, vous voyez où en est chaque ticket, sans en oublier.
 - `card-only-for-work` [8000fe19]: Un ticket qui est du travail a une carte, un autre n’en a pas. Sans carte, il n’apparaît dans aucune lecture du tableau.
 - `tickets-only` [4255f1e7]: Ce cycle ne concerne que les tickets : une discussion n’a pas de carte et n’entre dans aucune colonne.
 - `reservation-needs-its-card` [5e35a119]: Une réserve posée en revue n’est traitée qu’une fois son ticket porté par une carte.

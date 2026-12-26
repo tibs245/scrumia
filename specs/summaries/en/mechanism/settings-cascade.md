@@ -1,3 +1,5 @@
+- `serves` [887e059c]: You set the project, one module or just your machine, and know which value wins.
+- `origin` [f4539b90]: Settings sat in two places, and nothing said which one won.
 - `three-layers` [bcd1e31c]: Three layers stack, the last one winning: shared settings, the module's own parameters, then local settings, never committed.
 - `order-decides` [c720011f]: Layer order decides, and no way of writing a value overrides it. The order is written where the layers are, so it is checkable.
 - `own-key-in-params` [eb1f0ba4]: A key one module reads belongs in its parameters. Shared settings hold only what no module owns.

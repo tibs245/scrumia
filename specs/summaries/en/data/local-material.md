@@ -1,3 +1,4 @@
+- `serves` [ae954890]: Your project can add what it needs without creating a whole module.
 - `a-directive` [0640eca6]: A project can add a directive to a register it does not open, with no skill, no version and no install.
 - `a-rules-section` [062b0fe7]: A topic too long for one file is split into project fragments, called by a directive. A fragment no directive calls is an ordinary document, not a defect.
 - `a-skill` [17df7bba]: A project may also ship a skill to itself, when no register asks for it.

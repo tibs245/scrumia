@@ -1,5 +1,6 @@
 # La page de présentation d'un module [0a9d5388]
 
+- `serves` [adf14003]: Avant d'adopter un module, vous voyez ce qu'il fait et ce qu'il refuse.
 - `name-and-paragraph, what-it-answers, what-it-refuses, what-it-ships` [8c1ab873]: Toujours présents : le nom suivi d'un paragraphe, la question à laquelle il répond, ce qu'il refuse, ce qu'il livre.
 - `settings-it-reads, what-it-expects-to-find` [a49ff920]: Les réglages lus et les besoins extérieurs sont facultatifs : leur absence dit qu'il n'en a aucun.
 - `decisions` [7d86e8a1]: Les décisions ne figurent que si le module en livre. Leur absence dit qu'il n'en livre aucune.

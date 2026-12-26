@@ -4,6 +4,11 @@
 - uses: constraint/record-on-the-issue (record = "a role's verdict on one ticket, except in a sprint-fast sprint,")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one ticket", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
 
+## Why
+
+- `serves`: The person or agent gathering finished tickets can see whether a role really reviewed the work and what it decided, without taking the executor's word for it.
+- `origin`: On the sprint of 8 August 2026, the executor's report about its reviews is what failed: it could not tell a review that ran from one that was skipped.
+
 ## Scope
 
 - `the-gate-is-elsewhere` (out): When a verdict is owed, what its absence means and who then runs the review are `mechanism/role-review`'s. Here is only where the verdict sits on GitHub and how it is read.

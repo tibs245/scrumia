@@ -1,5 +1,7 @@
 # La rétrospective [a0c46665]
 
+- `serves` [08b3dbe0]: Vous tirez les leçons de plusieurs tickets finis et corrigez une règle qui se trompe souvent.
+- `origin` [28792fe7]: ScrumIA a retiré les réunions obligatoires de la méthode BMAD. Celle-ci est revenue parce qu'elle part de faits déjà notés.
 - `fired-by-recorded-facts` [695e3d2a]: Une personne la convoque, souvent en fin de sprint. Elle vaut la peine dès qu'un fait nouveau est noté, comme un écart ou un avis Bloqué.
 - `no-new-record-no-retrospective` [b6af46ba]: Sans nouvel enregistrement, aucune rétrospective ne se tient, sauf si une personne la demande. Ce silence ne prouve jamais que la période était propre.
 - `sprint-verdict-counts` [46610427]: Un sprint rapide a un seul avis signé par rôle, sur sa pull request, et un Bloqué y compte. Sans avis en aucun des deux lieux, la période est silencieuse.

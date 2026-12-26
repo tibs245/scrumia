@@ -1,5 +1,6 @@
 # Une sélection qui apporte tous ses modules [4fd41a29]
 
+- `serves` [6c3500f7]: Vous nommez un seul module pour toute une pile technique, sans oublier un des autres.
 - `one-key-for-a-stack` [7142c635]: Une sélection toute prête réunit des modules sans les dupliquer. Son module central apporte les règles qui n'existent que lorsque la pile est là.
 - `ships-like-any-module` [451187c5]: Elle se livre comme tout module : sa référence, ses consignes, son README, son journal et une ligne de cette spécification.
 - `brings-its-satellites` [4b698be0]: Elle liste dans ses dépendances les modules qu'elle amène. L'installer installe ces modules, et la déclarer les déclare.

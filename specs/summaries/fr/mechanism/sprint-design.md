@@ -1,5 +1,7 @@
 # La conception d'un sprint [2cbdd200]
 
+- `serves` [5d0eae85]: Vous voyez avant de lancer où les tickets vont se heurter, et les agents suivent les mêmes décisions.
+- `origin` [fd0a7edc]: Sur un projet réel, des travaux réussis chacun de leur côté ont cassé une fois réunis.
 - `one-analysis-before-the-sprint` [ebb57c02]: La conception du sprint se fait une fois, entre le lot et le lancement, par les rôles concernés. Les exécutants l'appliquent sans la refaire.
 - `on-the-branch-before-any-worktree, durable-decisions-are-spec-edits` [cc76d1b8]: Les décisions durables sont des modifications de spécification, sur la branche du sprint, avant toute copie de travail.
 - `the-spec-is-the-record` [291cb8b2]: Une décision écrite seulement dans la page n'est pas prise : la spécification fait foi.

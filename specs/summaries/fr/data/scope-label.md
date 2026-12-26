@@ -1,5 +1,7 @@
 # L'étiquette de taille [c7f2a18e]
 
+- `serves` [cb939f7d]: La taille d'un ticket se lit pareil pour tous : qui consulter, quel modèle choisir.
+- `origin` [4a586544]: L'ancien test classait tout changement de spécification comme grand, et il fallait sans cesse le corriger.
 - `scope-label` [c79aeef8]: Le manager pose l'étiquette `scope/*` à l'affinage, de S à XL, selon trois questions vérifiables.
 - `blast-radius` [0d51d3f0]: La portée d'une règle, c'est jusqu'où d'autres fonctionnalités ou applications la consomment.
 - `reach-not-medium` [98503b02]: La deuxième question regarde la portée d'une règle, jamais l'endroit du fichier modifié.

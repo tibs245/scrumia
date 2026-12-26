@@ -2,6 +2,11 @@
 
 - icon: triangle-alert
 
+## Why
+
+- `serves`: A person who has plugged several modules together, or a module's author: they learn that a command is missing or a contribution is lost, which otherwise passes for a module with nothing to say.
+- `origin`: Until then a module called commands it never listed, and a broken call could only be found by reading its text. `docs/adr/0020`
+
 ## Rules
 
 - `declares-what-it-runs` [BR-11]: A module declares the published names it executes, each qualified by the source that publishes it, in its `dependencies.jsonl`. The caller declaring its own edges is what lets a broken call site be found other than by reading prose. The check reports every name nothing satisfies, including a name whose actual publisher ships from another source.

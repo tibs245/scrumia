@@ -1,5 +1,7 @@
 # La trace d'un écart sur GitHub [4e93fd64]
 
+- `serves` [56dabe9a]: Quand quelqu'un s'écarte du choix de modèle, vous le retrouvez plus tard, avec la raison.
+- `origin` [566dc0e5]: Avant, seules les pull requests notaient ces écarts, et leur répétition n'a pas été comptée.
 - `what-is-recorded` [2c4ce5d7]: Un écart est une décision humaine contre la politique, ou un refus de découpage. Il se consigne une fois, au même endroit, en champs, et se retrouve par sa cellule.
 - `posted-before-the-work` [6220f3d4]: Celui qui exécute le ticket le publie avant le début du travail, non à l'ouverture de la pull request.
 - `reason-is-mandatory` [27f0f0f6]: La ligne `Reason:` est obligatoire : un écart sans raison est signalé non conforme, pas compté comme expliqué.

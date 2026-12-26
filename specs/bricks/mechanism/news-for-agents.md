@@ -3,6 +3,11 @@
 - icon: newspaper
 - uses: data/decision
 
+## Why
+
+- `serves`: An agent already at work when a rule or an answer changes under it: it learns what moved since it started without reading the specs all over again.
+- `origin`: Several agents work at once, and an answer given to one can change what another is writing. A short message worked out from git was chosen over a list kept by hand. `specs/decisions/how-agents-learn-what-changed`
+
 ## Rules
 
 - `names-only`: The message names the decisions that changed, each in its short form, the rules added, reworded or removed, the bricks included or left out or given other values, the moves between screens and the journeys that changed, and the ideas that are new or changed state, said not to be built. It says how to read each one, and gives no other text.

@@ -2,6 +2,10 @@
 
 - icon: house
 
+## Why
+
+- `serves`: A project that needs something no published module gives can add it in a small form of its own, without having to create and maintain a whole module.
+
 ## Scope
 
 - `not-a-contracts-root` (out) [local-extension/BR-3]: Project-owned material another module's contract in `CLAUDE.md` declares (the `specs_root` that `scrumia-specs` names, the `design_root` that `scrumia-design` names, any other contract-defined root) is not local material and this list does not cover it. It lives by the contract that names it: its shape, the file it is filed in and the reading of it are that contract's.

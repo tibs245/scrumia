@@ -1,5 +1,7 @@
 # Le résumé d'une brique [64391ba7]
 
+- `serves` [1a9165a9]: Vous comprenez ce que demande une règle avec des mots simples, peut-être dans votre langue.
+- `origin` [843d4daf]: Deux langues étaient imposées à tous, et personne ne voyait les phrases manquantes. D'où la liste.
 - `languages` [48fd2f40]: Le projet liste les langues dans lesquelles on le lit, et marque celle de ses spécifications. Une ligne de plus ajoute une langue.
 - `file` [65a61e31]: Chaque brique a un fichier de résumé par langue.
 - `line` [754a8e20]: Une ligne résume une règle, ou plusieurs qui disent la même chose. L'ordre des lignes est l'ordre de lecture.

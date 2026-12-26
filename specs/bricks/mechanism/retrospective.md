@@ -3,6 +3,11 @@
 - icon: rewind
 - uses: constraint/no-record-proves-nothing (record = "the facts a retrospective reads", claim = "a clean period")
 
+## Why
+
+- `serves`: The person steering the project can learn from several finished tickets at once and correct a rule or a setting that keeps proving wrong.
+- `origin`: Compulsory meetings from the BMAD method were removed from ScrumIA. This one was let back because it starts from facts already recorded and leaves something behind. `specs/bricks/feature/ceremonies.md`
+
 ## Scope
 
 - `a-venue-not-a-reader` (out): It is a venue where the deviation record is read when it is read. It settles neither who counts, nor the threshold at which a cell is edited, nor whether anything surfaces the record unprompted. It specifies its own timing only, and does not speak for the other two candidate venues, a sprint boundary and a status pass.
