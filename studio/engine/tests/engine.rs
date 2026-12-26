@@ -849,7 +849,7 @@ fn a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones() {
     let p = draw("<p data-rule=\"value\">a</p><p data-rule=\"constraint/queue.kept\">b</p><p data-rule=\"value\">c</p>");
     let s = sketch::sketch(&p, "feature/inbox").unwrap();
     assert_eq!(s.rules, ["feature/inbox.value", "constraint/queue.kept"]);
-    assert_eq!(s.html.matches("data-n=\"1\"").count(), 2);
+    assert_eq!(s.html.matches("\" data-n=\"1\"").count(), 2);
     assert!(errors(&p).is_empty());
     assert!(errors(&draw("<p data-rule=\"gone\">a</p>"))[0].contains("draws `gone`"));
 }
