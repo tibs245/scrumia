@@ -20,12 +20,12 @@
 - `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
 - `theme`: The system's, light or dark.
 - `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the project wrote stays in its own language, and so does what the tool says of a file.
-- `own-marks`: For each kind of brick, a colour and a symbol among those offered, emoji included. Two kinds never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the kind is always readable. One button goes back to the first settings.
+- `own-marks`: For each kind of brick and for the acceptance criteria, a colour and a symbol among those offered, emoji included. Two of them never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the type is always readable. For each module of the project, a colour and a picture. One button goes back to the first settings.
 - `where-it-is-kept`: The page says which file holds the choices. The copy that opens in a browser keeps them there.
 
 ## Data
 
-- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `font`, `theme`, and for each kind `<kind>-colour` and `<kind>-symbol`. A key this version does not know is kept.
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `font`, `theme`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
 
 ## Criteria
 

@@ -1,0 +1,2 @@
+- `not-in-the-repository, one-owner` [43e20296]: Everything stays on your machine, never in the repository.
+- `a-buffer` [07d63ed4]: It is a place things pass through: the state of the project is kept in the tickets.

@@ -1,0 +1,1 @@
+- `typed, not-typed` [422a43bc]: Only a message sent by you, or in your name, counts as yours.

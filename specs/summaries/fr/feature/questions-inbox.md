@@ -1,0 +1,28 @@
+- `value` [6462298e]: Pour qui conduit de longues sessions avec un agent. Ce qui est à vous de décider vous attend, sans bloquer le travail ni se perdre dans la conversation. L'agent continue sans deviner à votre place.
+- `measure` [8412440b]: Rien ne la mesure aujourd'hui : on la juge en l'essayant.
+- `band` [a0663b50]: Un bandeau dit combien de questions attendent, et combien bloquent. Il disparaît quand rien n'attend.
+- `blocking-first` [7ff536e9]: Les questions qui bloquent passent en premier. Un filtre les sépare des autres.
+- `recommended-is-preselected` [2101c4dc]: La réponse recommandée est déjà choisie.
+- `other` [4890cbd0]: « Autre » est toujours proposé, et demande une note.
+- `additional-notes` [fdfb9b9c]: Vous pouvez ajouter une note à chaque réponse.
+- `remove` [946de207]: Vous pouvez retirer une question : rien n'est envoyé.
+- `one-pass` [99152c36]: Un seul bouton envoie toutes les réponses prêtes.
+- `park-instead-of-block` [c85a7146]: L'agent met sa question de côté et avance sur le reste.
+- `beside-the-prompt` [81bf0db7]: Vos réponses partent avec votre prochain message. Votre texte n'est jamais modifié.
+- `whose-words` [10969b3b]: Ce que l'agent a écrit ne passe jamais pour vos mots.
+- `what-to-do-next` [ce1129e4]: Si la question bloque, l'agent ne touche pas à ce qui en dépend.
+- `what-an-answer-carries` [632a1387]: Une réponse revient avec sa question, vos notes et son ticket.
+- `shared-by-the-project` [941f353f]: Deux fenêtres du même projet partagent la boîte.
+- `dropped-after-thirty-days` [5253b0a0]: Une question livrée disparaît après 30 jours. Une question en attente, jamais.
+- `numbers-without-a-hash` [e5933d82]: On écrit « question 3 », sans dièse, pour ne pas la prendre pour un ticket.
+- `what-it-is-not` [02e484dd]: Ce n'est ni un outil de tickets, ni un chat.
+- `names` [bcb9264d]: Le module s'appelle `scrumia-questions`, et son outil `ask_later`.
+- `tests` [6c0cc0f0]: Chaque critère nomme le test qui le prouve.
+- `told-what-to-do-next` [d88a3a26]: L'agent sait s'il doit attendre ou continuer.
+- `one-action-sends-the-view, other-needs-a-note, notes-travel, recommended-counts` [70051c77]: Un seul bouton envoie les réponses prêtes, avec leurs notes, et laisse les autres.
+- `delivered-once, refused-prompt-keeps-answers, untyped-prompt-carries-nothing, typed-prompt-takes-answers` [abe8ceff]: La réponse part une seule fois, avec un message de vous, même si le précédent a été refusé.
+- `carries-its-ticket, labelled-texts` [7b8ba3f0]: Elle arrive avec son ticket, et dit qui a écrit quoi.
+- `one-project-only, parallel-questions` [84a5aa74]: Rien ne se mélange entre deux projets, ni entre trois questions posées ensemble.
+- `removed, dropped-from-delivery, dropped-from-asking` [27add4c8]: Une question retirée ou trop ancienne disparaît, et pas une autre.
+- `band-counts, number-is-not-a-ticket` [171aa906]: Le bandeau compte juste, et « question 3 » n'est pas prise pour un ticket.
+- `tried-by-a-person` [d49c0977]: Une personne l'a essayée pour de vrai.

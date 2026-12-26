@@ -17,10 +17,10 @@
 
 ## Rules
 
-- `park-instead-of-block`: The model parks a question that belongs to the person instead of blocking the session on it; the person reads and answers from a pane when they choose; the answers return together, with their next prompt.
+- `park-instead-of-block` (essential): The model parks a question that belongs to the person instead of blocking the session on it; the person reads and answers from a pane when they choose; the answers return together, with their next prompt.
 - `what-to-do-next` [BR-q2]: Parking answers the model at once and says what to do next. A question that blocks tells the model not to go ahead on what depends on it and to carry on with what does not; a question that can wait tells it to carry on. The answer arrives later, in a prompt.
-- `beside-the-prompt` [BR-q9]: A sent answer reaches the model as context beside the next prompt the person typed. The text the person typed is never altered. A prompt the person did not type leaves the answers where they are.
-- `whose-words` [BR-q9]: The question texts are labelled as the model's own and the answers and notes as the person's, so the model's words never pass for the person's voice.
+- `beside-the-prompt` (essential) [BR-q9]: A sent answer reaches the model as context beside the next prompt the person typed. The text the person typed is never altered. A prompt the person did not type leaves the answers where they are.
+- `whose-words` (essential) [BR-q9]: The question texts are labelled as the model's own and the answers and notes as the person's, so the model's words never pass for the person's voice.
 - `what-an-answer-carries` [BR-q9, BR-q11]: Each returned answer carries the question's number, its linked ticket when there is one, the question, the answer and the notes. When a ticket is linked, the decision taken is reported in it, because state lives in the tracker: what the inbox held is gone once delivered and purged.
 - `shared-by-the-project` [BR-q12]: Two sessions open on the same project share its inbox: an answer given in one session is delivered at the next typed prompt of whichever session reads the project first.
 - `dropped-after-thirty-days` [BR-q14]: A delivered question is dropped thirty days after it was delivered, at the next delivery that follows. A question stored without its delivery time counts from the day it was asked. A question not yet answered or not yet delivered is never dropped by age.

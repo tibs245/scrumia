@@ -14,7 +14,8 @@
 
 ## Data
 
-- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`. For the project, `settings.studio`. The parts today are `links`, `tickets` and `documentation`.
+- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`, with their summaries under `summaries/<language>/` in the same layout. For the project, `settings.studio`. The parts today are `links`, `tickets` and `documentation`.
+- `look`: Beside its parts, a module gives its `look`: an `icon` of the studio's family and a `colour`. They tell its rules, its guides and its links from the project's. Without it, the module shows a plain brick in grey.
 
 ## Technical
 
@@ -26,3 +27,4 @@
 - `unknown-part-is-said` (limit): Given a module that asks for a part this studio does not have, when the project opens, then the studio names the module and the part, and shows everything else. Test: `studio/tests/window.js`.
 - `not-installed-is-said` (limit): Given a module the project declares and this machine lacks, when the project opens, then the studio names it once; a feature that includes one of its bricks is an error of the check. Test: `studio/tests/window.js`, `a_missing_module_is_named_and_its_bricks_are_not_the_projects_to_change`.
 - `included-by-name` (nominal): Given a project that runs a module shipping a brick, when a feature includes that brick, then its text is read from the module and weighed with the feature. Test: `a_brick_of_a_module_is_included_by_name_and_weighed`.
+- `look-that-cannot-be-drawn-is-said` (limit): Given a module whose look names an unknown icon or colour, when the project opens, then the studio names the module and shows it in grey. Test: `a_module_gives_its_look`.

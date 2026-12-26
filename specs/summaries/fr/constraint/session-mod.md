@@ -1,0 +1,3 @@
+- `function-hooks` [43e1c577]: Le module agit pendant la session : un outil, un bandeau, une commande ou un panneau.
+- `a-plugin-of-its-own, a-technique-not-a-need, a-plugin-like-any-other` [0299ec48]: C'est un module à part, qu'un projet peut ne pas installer.
+- `frozen-names` [41071650]: Son nom ne change pas sans être annoncé.

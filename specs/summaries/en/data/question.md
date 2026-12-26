@@ -1,0 +1,7 @@
+- `context, question, impact, blocks, suggested-answers` [f0cd2c3a]: Required: context, question, impact, blocking or not, and one to six suggested answers.
+- `linked-ticket` [bd9b4569]: Optional: the linked ticket.
+- `number` [8d8e1661]: Questions are numbered in order. A number is used once.
+- `single-lines` [bf6c5ace]: The question and its answers each hold on one line, so that they never pass for yours.
+- `several-lines` [5249279e]: Context and impact may take several lines.
+- `older-shape` [d4fbb153]: A question in an older format still shows.
+- `parked-in-order, malformed-refused, older-shape-shows, line-break-refused, long-context-accepted` [368f3bca]: A question badly filled in is refused. An old or a long one shows well.

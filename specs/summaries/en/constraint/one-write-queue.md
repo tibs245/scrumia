@@ -1,0 +1,1 @@
+- `nothing-lost, one-process` [9351b6ee]: What is written at the same moment is kept, except between two processes.

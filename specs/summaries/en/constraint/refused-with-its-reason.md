@@ -1,0 +1,1 @@
+- `nothing-stored, call-again` [7f58b5e1]: An incomplete request is refused, with the reason. The agent corrects it and tries again.

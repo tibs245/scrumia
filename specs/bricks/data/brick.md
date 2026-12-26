@@ -11,6 +11,7 @@
 - `drawing`: A sketch is a fragment of HTML in `specs/sketches/`. An element that draws a rule names it with `data-rule`: a fact of the brick, or `kind/name.fact` for one it includes.
 - `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the same family, or a character such as an emoji. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.
 - `facts`: One line each under a section: a name, an optional case, the identifiers it used to have, then the text. One line per fact keeps two branches that touch two facts from conflicting on a reflowed paragraph.
+- `case`: For a criterion, `nominal`, `limit` or `a11y`. For a rule, `essential`: without it, the person loses something, is misled, or the feature is of no use. A few per feature, or the word says nothing.
 - `sections`: Why, Rules, Screen, Contract, Data, Technical, Criteria. A reader asks for the ones they need; an absent section says there is nothing to say.
 
 ## Rules

@@ -1,0 +1,1 @@
+- `typed, not-typed` [422a43bc]: Seul un message envoyé par vous, ou en votre nom, compte comme le vôtre.

@@ -1,0 +1,1 @@
+- `once, counted-after` [4387ffff]: Ce qui accompagne votre message est livré une seule fois. Si le message est refusé, cela part avec le suivant.

@@ -1,0 +1,3 @@
+- `function-hooks` [43e1c577]: The module acts while the session runs: a tool, a band, a command or a pane.
+- `a-plugin-of-its-own, a-technique-not-a-need, a-plugin-like-any-other` [0299ec48]: It is a module of its own, which a project may leave out.
+- `frozen-names` [41071650]: Its name does not change without notice.

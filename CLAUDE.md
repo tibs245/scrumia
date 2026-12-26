@@ -75,6 +75,8 @@ catalog: sections Why, Rules, Screen, Contract, Data, Technical
 ```
 
 - Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
+- `specs/summaries/<en|fr>/` holds what people read first, in plain words. When you change a
+  rule, correct its summary, then `scrumia-spec reread <brick>`. The rule is what holds.
 - `specs/decisions/` holds questions and why they were answered so: `scrumia-spec decisions <words>` before proposing another way.
 - `specs/proposals/` holds what was thought of and not approved. Nothing there is to be built.
 - `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
@@ -134,7 +136,8 @@ script by the name it publishes under its `bin/`, and cite this repository's own
 and `specs/` by absolute URL. `tools/validate.py` refuses the rest.
 
 Files are in English — including comments, commit messages and workflow names. Only
-`site/fr/` is French.
+`site/fr/`, `specs/summaries/fr/` and the French words of the studio (`studio/ui/words.js`) are
+French.
 
 A commit is `<type>(<scope>): <subject>` with a `Refs: #<n>` trailer, and its type comes
 from the one vocabulary that also names branches and titles PRs — defined in
