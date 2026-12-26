@@ -115,9 +115,7 @@ These gaps are invisible to a reviewer who only looks at the code:
 - A spec modified without code, or the reverse, when the ticket asked for both
 - A missing `Closes #<n>`
 - A `gh search` command written into a spec, skill or script, not run against a negative control before approval — this failure mode returns full recall with exit 0, so eyeballing the rows proves nothing
-- A restated rule sitting beside a `features/` citation that duplicates the source's *trigger* or *obligation* rather than its *reason* — the test is whether the two copies could ever command different behavior, not whether the wording overlaps; a duplicated reason is allowed, since a citation with no inline summary degrades to nothing once the link can't be followed
-- A cross-cutting rule newly nested under one `## Step N` of a SKILL.md, when the skill has an earlier yield point — a role spawn, a human escalation, a wait — the rule's wording doesn't reach
-- A PR changing a `plugins/` behavior, without a grep of the whole tree for prose in *other* skills and agents that still asserts the old one — `tools/validate.py` checks that a link resolves, never that a sentence stays true, and skills routinely state what a sibling does. Grep the old rule's phrasing *and* any new phrasing the PR itself introduces — a rule re-keyed mid-review can leave the previous sweep's replacement wording stale too
+- A restated rule sitting beside a citation of its source that duplicates the source's *trigger* or *obligation* rather than its *reason* — the test is whether the two copies could ever command different behavior, not whether the wording overlaps; a duplicated reason is allowed, since a citation with no inline summary degrades to nothing once the link can't be followed
 
 ## Step 5 — Synthesize
 

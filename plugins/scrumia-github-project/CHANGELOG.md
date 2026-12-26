@@ -20,6 +20,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.
 
+### Fixed
+- `scrumia-review` no longer asks every project for two checks that only concern ScrumIA's own
+  repository. They are now in that repository's `CLAUDE.md`.
+
 ## [0.6.1] - 2026-09-14
 ### Changed
 - `scrumia-ticket` Step 4 — which tests a ticket runs, and when: the touched app's unit

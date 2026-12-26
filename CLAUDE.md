@@ -137,6 +137,16 @@ PATH is not the resolution ADR-0009 rejected. Here that means: reach another mod
 script by the name it publishes under its `bin/`, and cite this repository's own `docs/`
 and `specs/` by absolute URL. `tools/validate.py` refuses the rest.
 
+Reviewing a change to `plugins/`, look for two gaps the diff does not show:
+
+- **Prose elsewhere that still asserts the old behavior.** `tools/validate.py` checks that a
+  link resolves, never that a sentence stays true, and skills routinely state what a sibling
+  does. Grep the whole tree for the old rule's phrasing *and* for any new phrasing the PR
+  introduces: a rule re-keyed mid-review leaves the previous sweep's wording stale too.
+- **A cross-cutting rule nested under one `## Step N` of a `SKILL.md`**, when the skill has an
+  earlier yield point — a role spawn, a human escalation, a wait — that its wording does not
+  reach.
+
 Files are in English — including comments, commit messages and workflow names. Only
 `site/fr/`, `specs/summaries/fr/` and the French words of the studio (`studio/ui/words.js`) are
 French.
