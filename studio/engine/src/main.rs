@@ -388,8 +388,17 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
         return Err(format!("{id} does not include `{unknown}`"));
     }
     if a.json {
-        let shown: Vec<_> = all.iter().map(|i| (&i.args, &project.bricks[&i.id])).collect();
-        return json(&shown);
+        let whole = |n: usize, i: &Included| n == 0 || a.full || with.contains(&i.id.as_str());
+        let (shown, left): (Vec<_>, Vec<_>) = all.iter().enumerate().partition(|(n, i)| whole(*n, i));
+        let brick = |(_, i): &(usize, &Included)| {
+            let mut b = project.bricks[&i.id].clone();
+            b.facts.retain(|f| views.contains(&f.view.as_str()));
+            b.facts.iter_mut().for_each(|f| f.text = fill(&f.text, &i.args));
+            b
+        };
+        let named = |(_, i): &(usize, &Included)| serde_json::json!({"id": i.id, "title": project.bricks[&i.id].title, "words": project.bricks[&i.id].words()});
+        let ideas: Vec<_> = proposal::guard(project, &id).into_iter().map(|p| serde_json::json!({"id": p.id, "title": p.title, "state": p.state, "reason": p.reason})).collect();
+        return json(&serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}));
     }
     let mut left = vec![];
     for (n, i) in all.iter().enumerate() {

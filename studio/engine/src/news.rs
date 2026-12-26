@@ -35,11 +35,24 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
         };
         let (old, new) = (facts(before), facts(now));
         let names: BTreeSet<&String> = old.keys().chain(new.keys()).collect();
-        let changed: Vec<String> = names
+        let mut changed: Vec<String> = names
             .into_iter()
             .filter(|n| old.get(*n) != new.get(*n))
             .map(|n| format!("{} {n}", match (old.contains_key(n), new.contains_key(n)) { (false, _) => "added", (_, false) => "removed", _ => "reworded" }))
-            .collect();
+            .collect::<Vec<_>>();
+        // A brick rewords its own rules by what it includes, and by the values it gives.
+        let uses = |p: &Project| -> BTreeMap<String, Vec<crate::brick::Args>> {
+            let mut out: BTreeMap<String, Vec<_>> = BTreeMap::new();
+            p.bricks.get(id).iter().flat_map(|b| &b.uses).for_each(|u| out.entry(u.id.clone()).or_default().push(u.args.clone()));
+            out
+        };
+        let (old, new) = (uses(before), uses(now));
+        let ids: BTreeSet<&String> = old.keys().chain(new.keys()).collect();
+        changed.extend(ids.into_iter().filter(|u| old.get(*u) != new.get(*u)).map(|u| match (old.contains_key(u), new.contains_key(u)) {
+            (false, _) => format!("now includes {u}"),
+            (_, false) => format!("no longer includes {u}"),
+            _ => format!("includes {u} with other values"),
+        }));
         if !changed.is_empty() {
             news.rules.insert(id.clone(), changed);
         }

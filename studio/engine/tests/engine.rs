@@ -123,6 +123,16 @@ fn a_fact_written_twice_is_an_error() {
 }
 
 #[test]
+fn a_brick_that_would_be_read_two_ways_is_refused() {
+    let says = |inbox: &str| errors(&project(&[("specs/bricks/feature/inbox.md", inbox)])).join(" ");
+    assert!(says(&INBOX.replace("# Inbox\n\n", "# Inbox\n\n- icon: map\n- icon: anchor\n")).contains("`icon` is written twice"));
+    assert!(says(&INBOX.replace("(limit)", "(limite)")).contains("is marked `limite`"));
+    let both = project(&[("features/business/inbox/index.md", "# Inbox\n")]);
+    assert!(errors(&both).iter().any(|m| m.contains("one format only")), "{:?}", errors(&both));
+    assert!(check::all(&project(&[])).iter().any(|f| !f.error && f.message.contains("inbox.kept-all names no test")));
+}
+
+#[test]
 fn a_file_outside_the_four_kinds_is_an_error() {
     let p = project(&[("specs/bricks/rule/x.md", "# X\n")]);
     assert!(errors(&p).iter().any(|e| e.contains("specs/bricks/rule/x.md")));
@@ -245,11 +255,19 @@ fn what_blocks_an_approval_is_said_and_nothing_is_written() {
         (good() + "- use `feature/inbox` -> mechanism/none\n", "mechanism/none, which does not exist"),
         (good().replace("- reason: Seen in use.\n", "- reason: Seen in use.\n- touches: features/business/x\n"), "convert it first"),
     ];
+    let t = Tree::new(&[(LOCK, &good()), ("specs/bricks/data/x.md", "# X\n\nA line out of place.\n")]);
+    let p = Project::open(&t.0).unwrap();
+    assert!(proposal::blockers(&p, &p.proposals["lock"]).iter().any(|b| b.contains("data/x.md cannot be read")), "the button would stay open");
+    let removal = good() + &format!("- remove `constraint/queue.kept` @{}\n", brick::fingerprint("Writes to {store} go through one queue."));
+    let t = Tree::new(&[(LOCK, &removal), (BELL, &silent().replace("feature/inbox.value", "constraint/queue.kept"))]);
+    let e = proposal::approve(&t.0, "lock").unwrap_err();
+    assert!(e.contains("decision bell is about constraint/queue.kept"), "{e}");
     for (text, why) in cases {
         let t = Tree::new(&[(LOCK, &text)]);
         let e = proposal::approve(&t.0, "lock").unwrap_err();
         assert!(e.contains(why), "expected {why}, got {e}");
         assert_eq!(t.read("specs/bricks/constraint/queue.md"), QUEUE);
+        assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
         assert!(t.0.join(LOCK).exists());
     }
 }
@@ -435,6 +453,15 @@ fn a_translation_follows_the_sentence_it_translates() {
     let old = || check::all(&open()).into_iter().filter(|f| f.message.contains("read again")).map(|f| f.message).collect::<Vec<_>>();
     summary::reread(&t.0, &open(), "feature/inbox", None).unwrap();
     assert_eq!(old(), Vec::<String>::new());
+    // Even when the two do not gather the same rules in one sentence.
+    let grouped = std::fs::read_to_string(t.0.join("specs/summaries/fr/feature/inbox.md")).unwrap();
+    t.write("specs/summaries/fr/feature/inbox.md", "# La boîte\n\n- `value, kept-all`: On attend votre réponse.\n");
+    summary::reread(&t.0, &open(), "feature/inbox", None).unwrap();
+    let english = std::fs::read_to_string(t.0.join("specs/summaries/en/feature/inbox.md")).unwrap();
+    t.write("specs/summaries/en/feature/inbox.md", &english.replace("waited for", "expected"));
+    assert!(old().iter().any(|m| m.contains("the fr summary")), "{:?}", old());
+    t.write("specs/summaries/en/feature/inbox.md", &english);
+    t.write("specs/summaries/fr/feature/inbox.md", &grouped);
     // The rule stays, the main sentence moves: only the translation has work.
     let main = std::fs::read_to_string(t.0.join("specs/summaries/en/feature/inbox.md")).unwrap();
     t.write("specs/summaries/en/feature/inbox.md", &main.replace("waited for", "expected"));
@@ -618,6 +645,20 @@ fn a_change_to_what_the_other_side_relies_on_is_to_be_read_again() {
     let found = cross::cross(&project(&[]), &a, &b);
     assert_eq!(found.len(), 1);
     assert!(!found[0].contradiction && found[0].message.contains("feature/inbox"));
+    // Beginning to include it counts as much as writing a rule.
+    let z = |uses: &str| format!("# Z\n\n{uses}## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n");
+    let before = project(&[("specs/bricks/feature/z.md", &z(""))]);
+    let a = project(&[("specs/bricks/feature/z.md", &z("")), ("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "protected"))]);
+    let b = project(&[("specs/bricks/feature/z.md", &z("- uses: constraint/queue (store = \"z\")\n\n"))]);
+    assert!(cross::cross(&before, &a, &b).iter().any(|c| c.message.contains("feature/z")));
+}
+
+#[test]
+fn a_decision_left_about_a_removed_rule_is_a_contradiction() {
+    let a = project(&[("specs/bricks/constraint/queue.md", &QUEUE.replace("- `two`: Two processes are not protected.\n", ""))]);
+    let b = project(&[(BELL, &silent().replace("feature/inbox.value", "constraint/queue.two"))]);
+    let found = cross::cross(&project(&[]), &a, &b);
+    assert!(found.iter().any(|c| c.contradiction && c.message.contains("decision bell is about constraint/queue.two")), "{found:?}");
 }
 
 // Command line
@@ -643,8 +684,11 @@ fn crossing_reads_real_branches() {
 fn showing_a_brick_lists_what_it_includes_without_pouring_it_in() {
     let t = Tree::new(&[(LOCK, &good())]);
     let (_, short) = t.cli(&["show", "inbox", "--view", "dev"]);
-    assert!(short.contains("constraint/queue") && !short.contains("Writes to the inbox"));
-    assert!(short.contains("Not approved, do not build:\n  [next] Protect two processes"));
+    let words = Project::open(&t.0).unwrap().bricks["constraint/queue"].words();
+    assert!(short.lines().any(|l| l.contains("constraint/queue") && l.contains(&format!("{words} words"))) && !short.contains("Writes to the inbox"));
+    assert!(short.contains("Not approved, do not build:\n  [next] Protect two processes") && short.contains("Seen in use."));
+    let (_, asked) = t.cli(&["show", "inbox", "--view", "dev", "--json"]);
+    assert!(asked.contains("not_approved_do_not_build") && asked.contains("Seen in use.") && !asked.contains("Writes to the inbox"), "{asked}");
     assert!(!short.contains("Questions wait for the person"));
     let (_, full) = t.cli(&["show", "inbox", "--full"]);
     assert!(full.contains("Writes to the inbox go through one queue."));
@@ -705,7 +749,9 @@ fn an_agent_never_signs_for_a_person_nor_settles_what_is_too_heavy() {
     let at = |t: String| errors(&project(&[(BELL, &t)])).join(" ");
     assert!(at(silent().replace("settled-by-agent", "settled-by-person")).contains("their words are missing"));
     assert!(at(silent().replace("impact: medium", "impact: high")).contains("too heavy"));
-    assert!(at(silent().replace("domain: ux", "domain: legal")).contains("too heavy"));
+    for domain in ["legal", "security"] {
+        assert!(at(silent().replace("domain: ux", &format!("domain: {domain}"))).contains("too heavy"));
+    }
     assert_eq!(at(silent()), "");
 }
 
@@ -734,6 +780,7 @@ fn an_idea_already_settled_is_shown_before_anything_is_written() {
     let idea = "# Ring a bell when a question enters the inbox\n\n- state: undecided\n- reason: Questions wait and nobody notices them.\n- touches: feature/inbox\n";
     let Err(Refused::Look(near)) = submit::submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
     assert_eq!(near[0].id, "bell");
+    assert!(near[0].brief.contains("No, a number shows how many wait."));
     assert!(near[0].brief.contains("chosen by an agent alone, 2026-12-24"));
     assert!(!t.0.join("specs/proposals/ring.md").exists());
     assert!(t.cli(&["decisions", "nobody", "notices"]).1.starts_with("bell (decision)"));
@@ -761,6 +808,9 @@ fn a_person_confirms_or_answers_otherwise() {
     let d = decision::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.").unwrap();
     assert_eq!(d.chosen().unwrap().text, "A light blinks.");
     assert!(!d.why[0].contains("interrupts"));
+    // Another answer of their own leaves the reasons of the first one behind too.
+    let d = decision::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.").unwrap();
+    assert!(d.why.len() == 1 && d.why[0].contains("Seen from afar"), "{:?}", d.why);
     assert_eq!(errors(&Project::open(&t.0).unwrap()), Vec::<String>::new());
 }
 
@@ -776,6 +826,10 @@ fn the_message_names_what_changed_and_nothing_else() {
     let text = news::brief(&news::between(&before, &now, None), "x");
     assert!(text.contains("bell: Does the inbox") && text.contains("- feature/inbox: reworded value"), "{text}");
     assert!(!text.contains("quietly") && !text.contains("kept-all"), "{text}");
+    // Other values, or one brick more, reword the feature without a rule of its own moving.
+    let with = |inbox: String| news::between(&project(&[]), &project(&[("specs/bricks/feature/inbox.md", &inbox)]), None).rules.remove("feature/inbox").unwrap_or_default();
+    assert_eq!(with(INBOX.replace("the inbox", "the tray")), ["includes constraint/queue with other values"]);
+    assert_eq!(with(INBOX.replace("- uses: constraint/queue (store = \"the inbox\")\n", "")), ["no longer includes constraint/queue"]);
     assert_eq!(news::between(&before, &now, Some("feature/roadmap")), news::News::default());
     let (code, out) = t.cli(&["changes", "--for", "roadmap"]);
     assert_eq!((code, out.as_str()), (0, "Nothing changed in the specs since the last commit.\n"));
@@ -849,14 +903,15 @@ fn a_module_gives_its_look() {
     let t = Tree::new(&[
         ("net/studio.json", r#"{"look": {"icon": "anchor", "colour": "gold"}}"#),
         ("odd/studio.json", r#"{"look": {"icon": "no-such-picture", "colour": "gold"}}"#),
+        ("dull/studio.json", r#"{"look": {"icon": "anchor", "colour": "no-such-colour"}}"#),
         ("net/bricks/constraint/limit.md", "# Limit\n\n## Rules\n\n- `kept`: Holds.\n"),
         ("net/summaries/fr/constraint/limit.md", "- `kept`: Tient.\n"),
         ("specs/bricks/feature/inbox.md", &INBOX.replace("- uses: constraint/queue", "- uses: net:constraint/limit\n- uses: constraint/queue")),
     ]);
-    let c = Composition { modules: ["net", "odd"].map(|n| module(&t, n)).into(), problems: vec![] };
+    let c = Composition { modules: ["net", "odd", "dull"].map(|n| module(&t, n)).into(), problems: vec![] };
     let parts = module::parts(&t.0, &c, &Ok(Default::default()));
     assert_eq!(parts.looks.iter().map(|l| (l.module.as_str(), l.icon.as_str(), l.colour.as_str())).collect::<Vec<_>>(), [("net", "anchor", "gold")]);
-    assert!(parts.problems.len() == 1 && parts.problems[0].contains("`odd` gives a `look`"), "{:?}", parts.problems);
+    assert!(parts.problems.len() == 2 && parts.problems[0].contains("`odd` gives a `look`") && parts.problems[1].contains("`dull` gives a `look`"), "{:?}", parts.problems);
     let p = Project::open_with(&t.0, &c).unwrap();
     assert_eq!(studio::view(&p, &parts).bricks.iter().find(|b| b.id == "net:constraint/limit").unwrap().summaries["fr"][0].text, "Tient.");
     assert!(!check::all(&p).iter().any(|f| f.message.contains("read again")), "its author's business");

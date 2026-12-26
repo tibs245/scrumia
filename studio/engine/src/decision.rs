@@ -272,6 +272,7 @@ pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str
     if said.is_empty() {
         return Err("a person settles in their own words: say what they said".into());
     }
+    let former = d.options.iter().find(|o| o.name == OWN).map(|o| o.text.clone());
     let option = match own.map(line).filter(|o| !o.is_empty()) {
         Some(text) => {
             d.options.retain(|o| o.name != OWN);
@@ -280,10 +281,11 @@ pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str
         }
         None => option,
     };
+    let replaced = option == OWN && d.options.iter().find(|o| o.name == OWN).map(|o| &o.text) != former.as_ref();
     if !d.options.iter().any(|o| o.name == option) {
         return Err(format!("`{option}` is none of its options: {}", d.options.iter().map(|o| o.name.as_str()).collect::<Vec<_>>().join(", ")));
     }
-    if d.answer.as_deref() != Some(option) {
+    if d.answer.as_deref() != Some(option) || replaced {
         // The reasons argued for another answer.
         d.why = vec![format!("A person chose it: {said}")];
     }

@@ -174,6 +174,8 @@ const features = () => data.bricks.filter((b) => b.kind === "feature");
 const purpose = (b) => b.facts.find((f) => f.view === "Why")?.text;
 const ideas = (b) => data.proposals.filter((p) => b.proposals.includes(p.id) && p.state !== "declined");
 const decided = (b) => data.decisions.filter((d) => b.decisions.includes(d.id));
+/** What a person settled is green, with a check and the day, wherever the decision is named. */
+const standing = (d) => (d.state === "settled-by-person" ? h("small", { class: "settled" }, icon("circle-check"), t(ANSWERED[d.state]), d.settled && [", ", dayOf(d.settled)]) : h("small", { class: "waits" }, t(SETTLED[d.state])));
 const pending = (b) => decided(b).filter((d) => d.state !== "settled-by-person");
 const tagsOf = (b) => Object.keys(TAG).filter((k) => TAG[k][2](b));
 const tagWaits = (k) => (k === "idea" || k === "ask" ? "waits" : "");
@@ -194,14 +196,20 @@ function sharing(b) {
   for (const { b: x } of once(included(b))) for (const f of reachedBy(x)) if (f !== b.id) out.set(f, [...(out.get(f) ?? []), x.id]);
   return out;
 }
+/** Two features under the same constraint do not work together: only a mechanism or a data ties them. */
+const onlyConstraints = (ids) => ids.every((id) => bricks.get(id).kind === "constraint");
 
 /* ---------- Parts shared by the screens ---------- */
 const chosen = (props, on, ...children) => h("button", { type: "button", "aria-pressed": String(on), ...props }, ...children);
 const group = (label, ...children) => h("div", { class: "switch", role: "group", "aria-label": label }, ...children);
-/** Redraws a screen after one of its own controls was used, and gives the focus back to it. */
-function redraw(screen) {
+/** Draws the screen again after one of its own controls was used: neither the focus nor what the person was writing is lost. */
+async function redraw(screen = route) {
   const key = document.activeElement?.dataset.key;
-  screen();
+  const typed = ["own", "said"].map((id) => [id, document.getElementById(id)?.value]);
+  const picked = document.querySelector("input[name=option]:checked")?.value;
+  await screen();
+  for (const [id, value] of typed) if (value != null && document.getElementById(id)) document.getElementById(id).value = value;
+  for (const x of document.querySelectorAll("input[name=option]")) x.checked = x.value === picked;
   if (key) document.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
 }
 const titled = (title, ...under) => h("div", { class: "stack" }, h("h1", {}, title), ...under);
@@ -319,18 +327,19 @@ function openDrawer(b) {
   const w = b.weight;
   const parts = once(included(b)).map((x) => x.b);
   const list = (title, items) => items.length > 0 && h("section", { class: "stack" }, h("h3", {}, title), h("ul", { class: "links" }, items));
-  const why = purpose(b);
+  const why = b.facts.find((f) => f.view === "Why");
+  const inWords = (f) => prose(summed(b, f)?.text ?? f.text);
   drawer.replaceChildren(
     h("header", { class: "band", "data-hue": hueOf(b.kind) }, mark(b, "big"), h("div", { class: "stack" }, h("p", { class: "row" }, h("b", {}, kindWord(b.kind)), areaTag(areaOf(b))), spec("h2", { id: "drawer-title" }, prose(b.title))),
       h("button", { type: "button", class: "bare", "aria-label": t("Close"), onclick: () => drawer.close() }, icon("x"))),
     h("div", { class: "inside" },
       h("div", { class: "row" }, h("a", { class: "button go", href: link(b.id) }, t("Read it")), h("a", { class: "button", href: `#/relations/${b.id}` }, icon("share-2"), t("See its relations"))),
       iconPicker(b),
-      why ? spec("p", {}, prose(why)) : h("ul", { class: "stack" }, b.facts.filter((f) => f.view !== "Criteria").map((f) => spec("li", {}, h("b", {}, words(f.name)), h("p", { class: "soft" }, prose(f.text))))),
+      why ? spec("p", {}, inWords(why), " ", toRead(summed(b, why))) : h("ul", { class: "stack" }, b.facts.filter((f) => f.view !== "Criteria").map((f) => spec("li", {}, h("b", {}, words(f.name)), h("p", { class: "soft" }, inWords(f), " ", toRead(summed(b, f)))))),
       b.kind === "feature" && h("div", { class: "row" }, tagsOf(b).map((k) => h("span", { class: `label ${tagWaits(k)}` }, icon(TAG[k][1]), t(TAG[k][0])))),
       h("dl", { class: "figures" }, [[number(w.total), t("words, all included")], [t("{n} of {all}", { n: w.tested, all: w.criteria }), t("criteria with a test")], b.kind === "feature" ? [String(parts.length), t("shared bricks")] : [String(reachedBy(b).length), t("features reached")]]
         .map(([n, what]) => h("div", {}, h("dt", {}, what), h("dd", {}, n)))),
-      list(t("Decisions"), decided(b).map((d) => h("li", { class: "split" }, spec("a", { href: `#/decision/${d.id}` }, prose(d.title)), h("small", { class: d.state === "settled-by-person" ? "soft" : "waits" }, t(SETTLED[d.state]))))),
+      list(t("Decisions"), decided(b).map((d) => h("li", { class: "split" }, spec("a", { href: `#/decision/${d.id}` }, prose(d.title)), standing(d)))),
       list(t("Ideas waiting on it"), ideas(b).map((p) => h("li", { class: "split" }, spec("a", { href: `#/proposal/${p.id}` }, p.title), h("small", { class: "soft" }, t(STATE[p.state]))))),
       list(t("Made of"), parts.map((p) => nameOf(p.id))),
       list(t("Included by"), b.used_by.map(nameOf))));
@@ -423,11 +432,17 @@ function screenRelations(id) {
   const reached = isFeature ? sharing(b) : new Map(reachedBy(b).map((f) => [f, [b.id]]));
   const seen = [...reached].map(([f, by]) => [f, by.filter((x) => x === b.id || shown.some((s) => s.b.id === x))]).filter(([, by]) => by.length).sort((x, y) => y[1].length - x[1].length);
   const direct = (f, x) => bricks.get(f).uses.some((u) => u.id === x);
-  const places = [...new Set(seen.map(([f]) => bricks.get(f).area ?? ""))].sort((x, y) => (data.areas.findIndex((a) => a.name === x) + 1 || 99) - (data.areas.findIndex((a) => a.name === y) + 1 || 99));
-  const tied = places.map((name) => family(null, areaTag(areaOf({ area: name })) ?? t("Without an area"), seen.filter(([f]) => (bricks.get(f).area ?? "") === name).map(([f, by]) => {
-    edges.push(...by.map((x) => [x, f, !direct(f, x)]));
-    return node(bricks.get(f), isFeature ? plural(by.length, "brick in common", "bricks in common") : direct(f, b.id) ? t("Includes it directly") : t("Through another brick"));
-  })));
+  const inCommon = (by) => rich("In common: {names}", { names: by.length === 1 ? spec("span", {}, titleOf(by[0])) : by.map((x) => h("span", { class: "shared", title: titleOf(x) }, mark(bricks.get(x)), spec("span", { class: "unseen" }, titleOf(x), ". "))) });
+  const byArea = (list) => {
+    const rank = (x) => data.areas.findIndex((a) => a.name === x) + 1 || 99;
+    return [...new Set(list.map(([f]) => bricks.get(f).area ?? ""))].sort((x, y) => rank(x) - rank(y)).map((name) => family(null, areaTag(areaOf({ area: name })) ?? t("Without an area"), list.filter(([f]) => (bricks.get(f).area ?? "") === name).map(([f, by]) => {
+      edges.push(...by.map((x) => [x, f, !direct(f, x)]));
+      return node(bricks.get(f), isFeature ? inCommon(by) : direct(f, b.id) ? t("Includes it directly") : t("Through another brick"));
+    })));
+  };
+  const loose = isFeature ? seen.filter(([f]) => onlyConstraints(reached.get(f))) : [];
+  const close = seen.filter((x) => !loose.includes(x));
+  const tied = [byArea(close), loose.length > 0 && h("div", { class: "family loose" }, h("h3", {}, t("Only the same constraint")), soft(t("These features follow a common constraint. Nothing else ties them."))), byArea(loose)];
   const column = (title, inside) => h("div", { class: "column" }, h("h2", {}, title), inside);
   const madeColumn = all.length > 0 && column(t("What it includes"), made);
   const map = h("div", { class: `map relations ${["one", "two", "three"][(all.length > 0) + (reached.size > 0)]}` }, !isFeature && madeColumn, column(t("In the centre"), node(b, areaTag(areaOf(b)) ?? kindWord(b.kind), true)), isFeature && madeColumn,
@@ -456,7 +471,8 @@ function sentence(f, args) {
     rest.length > 0 && h("p", { class: "soft" }, rich("Test: {name}", { name: spec("span", {}, prose(rest.join(" Test: "))) }))];
 }
 /** What its summary says of one rule, when that is all the summary speaks of. */
-const brief = (b, f) => (reading.length === "short" ? shortOf(b).find((l) => l.facts.length === 1 && l.facts[0] === f.name) : null);
+const summed = (b, f) => shortOf(b).find((l) => l.facts.length === 1 && l.facts[0] === f.name);
+const brief = (b, f) => (reading.length === "short" ? summed(b, f) : null);
 const toRead = (l) => l?.old && h("span", { class: "tag waits" }, t("Summary to read again"));
 function fact(brick, f, args, numbered) {
   const short = brief(brick, f);
@@ -536,16 +552,19 @@ function glance(b, inc) {
   const own = (v) => b.facts.filter((f) => f.view === v).length;
   const all = (v) => own(v) + inc.reduce((n, x) => n + x.b.facts.filter((f) => f.view === v).length, 0);
   const isFeature = b.kind === "feature";
-  const others = isFeature ? [...sharing(b).keys()] : reachedBy(b);
+  const shares = [...sharing(b)];
+  const others = isFeature ? shares.filter(([, by]) => !onlyConstraints(by)).map(([f]) => f) : reachedBy(b);
+  const loose = isFeature ? shares.length - others.length : 0;
   const kinds = ORDER.map((k) => [k, once(inc).filter((x) => x.b.kind === k).length]).filter(([, n]) => n);
   const big = (n) => h("b", { class: "big" }, number(n));
   return h("section", { class: "panel stack" }, h("h2", {}, t("At a glance")),
     h("p", {}, big(all("Rules")), " ", t("rules"), inc.length > 0 && h("span", { class: "soft" }, ", ", t("{own} its own, {brought} brought by shared bricks", { own: own("Rules"), brought: all("Rules") - own("Rules") }))),
     h("p", {}, big(b.weight.criteria), " ", kindMark("criterion"), " ", t("criteria"), h("span", { class: "soft" }, ", ", t("{n} name an automated test", { n: b.weight.tested }))),
     kinds.length > 0 && h("div", { class: "row" }, kinds.map(([k, n]) => h("span", { class: "label" }, kindMark(k), h("b", {}, String(n)), kindWord(k, n).toLowerCase()))),
-    decided(b).length > 0 && h("div", {}, h("p", { class: "soft" }, t("Decisions behind it")), h("ul", { class: "links" }, decided(b).map((d) => h("li", { class: "split" }, spec("a", { href: `#/decision/${d.id}` }, prose(d.title)), h("small", { class: d.state === "settled-by-person" ? "soft" : "waits" }, t(SETTLED[d.state])))))),
+    decided(b).length > 0 && h("div", {}, h("p", { class: "soft" }, t("Decisions behind it")), h("ul", { class: "links" }, decided(b).map((d) => h("li", { class: "split" }, spec("a", { href: `#/decision/${d.id}` }, prose(d.title)), standing(d))))),
     b.proposals.length > 0 && h("div", {}, h("p", { class: "soft" }, t("Thought of, not approved")), h("ul", { class: "links" }, data.proposals.filter((p) => b.proposals.includes(p.id)).map((p) => h("li", { class: "split" }, spec("a", { href: `#/proposal/${p.id}` }, p.title), h("small", { class: "soft" }, t(STATE[p.state])))))),
-    others.length ? h("div", {}, h("p", { class: "soft" }, isFeature ? t("Shares bricks with") : t("Features it reaches")), h("ul", { class: "links" }, others.map(nameOf))) : h("p", { class: "soft" }, isFeature ? t("Shares no brick with another feature.") : t("Reaches no feature.")));
+    others.length ? h("div", {}, h("p", { class: "soft" }, isFeature ? t("Shares bricks with") : t("Features it reaches")), h("ul", { class: "links" }, others.map(nameOf))) : h("p", { class: "soft" }, !isFeature ? t("Reaches no feature.") : loose ? t("Shares no data and no mechanism with another feature.") : t("Shares no brick with another feature.")),
+    loose > 0 && h("p", {}, h("a", { href: `#/relations/${b.id}` }, t("{features} only follow the same constraint.", { features: plural(loose, "other feature") }))));
 }
 
 function screenBrick(id) {
@@ -935,14 +954,6 @@ const offered = (d) => d.options.filter((o) => o.name !== "own-answer");
 const briefly = (d) => [d.title, d.situation, ...offered(d).filter((o) => o.name === d.answer).map((o) => o.text)];
 const wholly = (d) => [d.title, d.situation, ...d.why.filter((w) => !d.said || !w.includes(d.said)), ...d.context, ...offered(d).flatMap((o) => [o.text, ...o.gains, ...o.costs])];
 
-/** Draws the screen again without losing what the person was writing in it. */
-async function redraw() {
-  const typed = ["own", "said"].map((id) => [id, document.getElementById(id)?.value]);
-  const picked = document.querySelector("input[name=option]:checked")?.value;
-  await route();
-  for (const [id, value] of typed) if (value != null && document.getElementById(id)) document.getElementById(id).value = value;
-  for (const x of document.querySelectorAll("input[name=option]")) x.checked = x.value === picked;
-}
 const toChoose = () => data.decisions.filter((d) => d.state !== "settled-by-person");
 function translator(texts) {
   const main = data.languages.find((l) => l.main)?.code;
@@ -976,7 +987,7 @@ const about = (d) => h("div", { class: "row" }, h("span", { class: "tag hued", "
 
 function decisionCard(d) {
   return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, spec("h3", {}, prose(inWords(d.title))), d.state !== "settled-by-person" && spec("p", { class: "soft" }, prose(inWords(d.situation))),
-    chosenAnswer(d) && h("p", { class: "outcome" }, h("small", {}, d.state === "settled-by-person" && icon("circle-check"), rich("{state}: ", { state: t(ANSWERED[d.state]) })), spec("span", {}, prose(inWords(chosenAnswer(d).text)))), about(d));
+    chosenAnswer(d) && h("p", { class: "outcome" }, h("small", {}, d.state === "settled-by-person" && icon("circle-check"), rich("{state}: ", { state: t(ANSWERED[d.state]) }), d.state === "settled-by-person" && d.settled && h("span", { class: "on" }, dayOf(d.settled))), spec("span", {}, prose(inWords(chosenAnswer(d).text)))), about(d));
 }
 
 const narrowed = { state: "", domain: "", impact: "" };
@@ -1102,7 +1113,7 @@ function named(text) {
   if (leads) return found;
   return [
     ["Go to", closest(asked, places, 3)],
-    ["Links", closest(asked, data.links.map((l) => ({ ...outside(l), name: l.name, note: l.module ?? t("This project"), sign: icon("link"), around: `${l.address} ${l.module ?? ""}` })), 4)],
+    ["Links", closest(asked, data.links.map((l) => ({ ...outside(l), name: l.name, note: l.address, sign: icon("link"), around: `${l.address} ${l.module ?? ""}` })), 4)],
     ...found,
     ["Decisions", closest(asked, data.decisions.map((d) => ({ name: d.title.replaceAll("`", ""), href: `#/decision/${d.id}`, note: t(SETTLED[d.state]), sign: icon("scale") })), 4)],
     ["Roadmap", closest(asked, data.proposals.map((p) => ({ name: p.title, href: `#/proposal/${p.id}`, note: t(STATE[p.state]), sign: icon("lightbulb") })), 4)],
@@ -1140,7 +1151,11 @@ async function narrow() {
   const hits = mine === asked ? await answersTo(text).catch(() => []) : [];
   if (mine !== asked) return;
   const pages = hits.filter((x) => x.source === "page").map((x) => ({ name: x.title, href: opens(x), note: data.pages.find((p) => p.id === x.at)?.source, sign: icon("book-open") }));
-  const all = hits.filter((x) => x.source !== "page");
+  // Found by what they say rather than by their name: they join their own kind, a rule is something else.
+  const joined = (title, source) => groups.find(([g]) => g === title)?.[1].push(...hits.filter((x) => x.source === source && !groups.some(([, l]) => l.some((y) => y.href === opens(x)))).slice(0, 2).map((x) => ({ name: x.title.replaceAll("`", ""), href: opens(x), sign: signOf(x) })));
+  joined("Decisions", "decision");
+  joined("Roadmap", "proposal");
+  const all = hits.filter((x) => x.source !== "page" && x.source !== "decision" && x.source !== "proposal");
   const rules = all.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: opens(x), note: x.title, sign: signOf(x) }));
   if (all.length > rules.length) rules.push({ name: t("Every rule close to “{words}”", { words: text }), href: `#/find/${encodeURIComponent(text)}`, sign: icon("search") });
   point(offer([...groups, ["Rules", rules], ["Documentation", pages]], t("Nothing for “{words}”.", { words: text })) ?? answers.querySelector("[role=option]"));

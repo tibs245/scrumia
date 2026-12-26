@@ -174,6 +174,16 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
 
 fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
     let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
+    let twice = match key.trim() {
+        "icon" => brick.icon.is_some(),
+        "area" => brick.area.is_some(),
+        "params" => !brick.params.is_empty(),
+        "sketch" => brick.sketch.is_some(),
+        _ => false,
+    };
+    if twice {
+        return Err(format!("`{}` is written twice", key.trim()));
+    }
     match key.trim() {
         "icon" if value.trim().is_empty() => return Err("`icon` names nothing".into()),
         "icon" => brick.icon = Some(value.trim().to_string()),

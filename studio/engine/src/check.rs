@@ -14,6 +14,8 @@ pub struct Finding {
     pub message: String,
 }
 
+const CASES: [&str; 4] = ["nominal", "limit", "a11y", "essential"];
+
 fn error(about: &str, message: String) -> Finding {
     Finding { error: true, about: about.into(), message }
 }
@@ -24,6 +26,7 @@ fn warning(about: &str, message: String) -> Finding {
 pub fn all(project: &Project) -> Vec<Finding> {
     let mut out: Vec<Finding> = project.unreadable.iter().map(|(f, m)| error(f, format!("{f}: {m}"))).collect();
     out.extend(bricks(project));
+    out.extend(both_formats(project));
     out.extend(proposals(project));
     out.extend(decisions(project));
     out.extend(crate::summary::findings(project).into_iter().map(|(wrong, about, message)| Finding { error: wrong, about, message }));
@@ -96,6 +99,12 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);
+            if f.view == "Criteria" && b.module().is_none() && !f.text.contains("Test:") {
+                out.push(warning(&b.id, format!("{here} names no test: end it with `Test:` and the test that proves it, or `none automated` and how it is checked")));
+            }
+            if let Some(c) = f.case.as_ref().filter(|c| !CASES.contains(&c.as_str())) {
+                out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", CASES.join(", "))));
+            }
             if cites_ticket(&f.text) {
                 out.push(error(&b.id, format!("{here} cites a ticket: the tracker holds those")));
             }
@@ -108,6 +117,22 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
     }
     out
+}
+
+/// A feature still written in the older format too would be read in two versions.
+fn both_formats(project: &Project) -> Vec<Finding> {
+    let name = |id: &str| id.rsplit('/').next().unwrap_or(id).to_string();
+    project
+        .legacy
+        .iter()
+        .filter(|l| project.bricks.contains_key(&format!("feature/{}", name(&l.id))))
+        .map(|l| error(&l.id, format!("{} is also written as feature/{}: a feature exists in one format only, delete the older one", l.id, name(&l.id))))
+        .collect()
+}
+
+/// What a change to the rules can break: the bricks, and the decisions that speak of them.
+pub fn rules(project: &Project) -> Vec<Finding> {
+    bricks(project).into_iter().chain(decisions(project)).collect()
 }
 
 fn decisions(project: &Project) -> Vec<Finding> {

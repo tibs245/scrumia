@@ -280,6 +280,8 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     if p.state == "declined" {
         out.push("It was declined: decide again first.".to_string());
     }
+    // Approving rewrites files: none may hold a line nobody could read.
+    out.extend(project.unreadable.iter().map(|(file, m)| format!("{file} cannot be read: {m}.")));
     out.extend(p.questions.iter().map(|q| format!("Open question: {q}")));
     out.extend(p.touches.iter().filter(|t| !is_id(t)).map(|t| format!("{t} is still in the per-feature format: convert it first.")));
     if !p.changes.iter().any(|c| match c {
@@ -294,9 +296,9 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     match apply(project, p) {
         Err(e) => out.push(format!("{e}.")),
         Ok(next) => {
-            let known: BTreeSet<_> = crate::check::bricks(project).into_iter().filter(|f| f.error).map(|f| f.message).collect();
+            let known: BTreeSet<_> = crate::check::rules(project).into_iter().filter(|f| f.error).map(|f| f.message).collect();
             out.extend(
-                crate::check::bricks(&next)
+                crate::check::rules(&next)
                     .into_iter()
                     .filter(|f| f.error && !known.contains(&f.message))
                     .map(|f| format!("It would break the specs: {}.", f.message)),
@@ -312,11 +314,10 @@ pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
     let next = apply(project, p)?;
     let mut groups: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for brick in p.bricks() {
-        let users = next.direct_dependents(&brick);
-        let owner = match users[..] {
-            [only] if !brick.starts_with("feature/") => only.to_string(),
-            _ => brick.clone(),
-        };
+        let mut owner = brick.clone();
+        while let ([only], false) = (&next.direct_dependents(&owner)[..], owner.starts_with("feature/")) {
+            owner = only.to_string();
+        }
         groups.entry(owner).or_default().insert(brick);
     }
     let touched = p.bricks();
@@ -405,7 +406,7 @@ pub fn guard<'a>(project: &'a Project, brick: &str) -> Vec<&'a Proposal> {
     project
         .proposals
         .values()
-        .filter(|p| p.bricks().iter().any(|b| scope.contains(b)) || p.touches.iter().any(|t| t == brick))
+        .filter(|p| p.bricks().iter().any(|b| scope.contains(b)) || p.touches.iter().any(|t| scope.contains(t)))
         .collect()
 }
 
@@ -439,9 +440,6 @@ pub fn refuse_unreadable(project: &Project, id: &str) -> Result<(), String> {
 pub fn approve(root: &Path, id: &str) -> Result<Vec<Ticket>, String> {
     let project = Project::open(root)?;
     let p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?;
-    if let Some((file, message)) = project.unreadable.first() {
-        return Err(format!("{file}: {message}"));
-    }
     let blockers = blockers(&project, p);
     if !blockers.is_empty() {
         return Err(blockers.join("\n"));

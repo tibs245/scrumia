@@ -68,6 +68,13 @@ const [page_, shots] = process.argv.slice(2);
       const lit = await page.locator(".node.on").evaluateAll((all) => all.map((n) => n.dataset.id));
       for (const f of ["issues-table", "questions-inbox", "roadmap"]) assert.ok(lit.includes(`feature/${f}`), `${f} is not lit`);
       assert.ok(!lit.includes("feature/studio-map"));
+      // The page moving under a mouse that rests must not steal what the keyboard lit.
+      const map = await page.locator(".map").boundingBox();
+      await page.mouse.move(map.x + map.width - 40, 300);
+      await page.locator('.node[data-id="data/brick"]').focus();
+      await page.evaluate(() => scrollBy(0, 200));
+      await page.waitForTimeout(100);
+      assert.ok(await page.locator('.node.on[data-id="data/brick"]').count(), "a resting mouse steals the light from the keyboard");
 
       await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
       await page.locator(".relations").waitFor();
@@ -75,6 +82,15 @@ const [page_, shots] = process.argv.slice(2);
       const drawn = await page.locator(".relations .node").evaluateAll((all) => all.map((n) => n.dataset.id));
       for (const { id } of inbox.weight.parts) assert.ok(drawn.includes(id), `${id} is not drawn`);
       for (const f of ["issues-table", "roadmap"]) assert.ok(drawn.includes(`feature/${f}`), `${f} shares a brick and is not drawn`);
+      // A common constraint is not a tie like a common mechanism: the two are never listed as one.
+      await page.evaluate(() => (location.hash = "#/relations/feature/html-css-and-accessibility"));
+      await page.locator(".relations .loose h3", { hasText: "Only the same constraint" }).waitFor();
+      await page.locator('.relations .node[data-id="feature/http-transport"]', { hasText: "In common: Every rule of the module cites its source" }).click();
+      const said = data.bricks.find((b) => b.id === "feature/http-transport").summaries.en.find((l) => l.facts.includes("value")).text;
+      assert.equal(await page.locator("#drawer .inside > p").first().textContent(), `${said} `);
+      await page.getByRole("button", { name: "Close" }).click();
+      await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
+      await page.locator('.relations .node[data-id="feature/roadmap"]').waitFor();
       // The lines are drawn once the columns have their size, all in one pass.
       await page.locator(".relations .wires path[d]").first().waitFor({ state: "attached" });
       assert.ok(await page.locator(".relations .wires path[d]").count() >= inbox.weight.parts.length);
@@ -87,13 +103,15 @@ const [page_, shots] = process.argv.slice(2);
       await page.getByRole("button", { name: "Close" }).click();
 
       await page.evaluate(() => (location.hash = "#/"));
-      await page.getByRole("button", { name: /^Contract/ }).click();
+      await page.getByRole("button", { name: /^Contract/ }).focus();
+      await page.keyboard.press("Enter");
+      assert.match(await page.evaluate(() => document.activeElement.textContent), /^Contract/, "a control that redraws its screen loses the focus");
       const hasContract = data.bricks.filter((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Contract")).length;
       assert.equal(await page.locator(".tree > section > ul > li").count(), hasContract);
       await page.getByRole("button", { name: /^Contract/ }).click();
       await page.getByRole("button", { name: "The questions inbox", exact: true }).click();
       const drawer = page.getByRole("dialog", { name: "The questions inbox" });
-      await drawer.getByText("For the person who drives long agent sessions").waitFor();
+      await drawer.getByText(inbox.summaries.en.find((l) => l.facts.includes("value")).text).waitFor();
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
       if (shots) await page.screenshot({ path: `${shots}/${name}-${colorScheme}-drawer.png` });
       await page.keyboard.press("Escape");

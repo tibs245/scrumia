@@ -124,6 +124,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("Nobody waits long.");
   assert.equal(await origin(), "pink");
 
+  assert.ok(!Object.keys(fs.readdirSync(project, { recursive: true }).filter((f) => f.endsWith("preferences.json") && !f.startsWith("settings"))).length, "a personal choice is written in the project");
   assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
   await go("#/tickets");
   await shows("Pay in two clicks");
@@ -163,12 +164,13 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await js("window.refused = null; window.__TAURI__.core.invoke('browse', { address: 'https://elsewhere.example.org/' }).catch((e) => { window.refused = String(e); })");
   await until("another address is refused", () => js("return window.refused?.includes('not one of the project')"));
   await go("#/todo");
-  await shows("asks for hologram, a part this studio does not have");
+  await shows("net asks for hologram, a part this studio does not have");
   await shows("gone is not installed on this machine");
   await go("#/brick/net:constraint/limit");
   await shows("Comes with the module net");
   await go("#/documentation");
   await shows("Notes of this machine");
+  assert.ok(await js("return [...document.querySelectorAll('main section')].some((s) => /net/i.test(s.querySelector('h2')?.textContent ?? '') && s.querySelector('a[href=\"#/page/net%3Aguides%2Fretry.md\"]'))"), "a guide is listed away from its module");
   await click('main a[href="#/page/net%3Aguides%2Fretry.md"]');
   await shows("Trying again");
   await until("a page is drawn as text", () => js("return document.querySelector('.reading td strong')?.textContent === 'three' && document.querySelector('.reading').textContent.includes('<img src=x') && !document.querySelector('.reading img') && !window.broken && document.querySelectorAll('.reading a').length === 1"));
@@ -191,6 +193,9 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.ok(page.includes("https://example.org/guide") && page.includes('"name":"Production"') && !page.includes("localhost:3000"));
   assert.ok(page.includes("A zebra waits") && !page.includes("Only on this machine"));
 
+  const waiting = () => js("return !!document.querySelector('main a[href=\"#/decision/how-agents-learn-what-changed\"]')");
+  await go("#/todo");
+  await until("what an agent settled alone waits for the person", waiting);
   await go("#/decision/how-agents-learn-what-changed");
   await shows("An agent chose, nobody has confirmed");
   // Tauri tightens the page's policy: a drawing and a bar must keep their styles all the same.
@@ -203,6 +208,8 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.match(settled, /- said: I want to hear it\.\n/);
   assert.ok(await js("return document.querySelector('.answer.settled-by-person') && !document.querySelector('details:has(> .decide)').open"), "changing one's mind is folded");
   await shot("decided");
+  await go("#/todo");
+  await until("once settled it waits no more", async () => !(await waiting()));
   await go("#/preferences");
   await click("input[name=language][value=fr]");
   await shows("Mon affichage");

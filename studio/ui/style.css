@@ -217,6 +217,7 @@ summary > .icon:first-child { transition: transform var(--dur-1) var(--ease-move
 .whole .node { min-height: var(--space-10); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2); border-color: var(--border); }
 .node:hover, .node.on { border-color: var(--accent); }
 .node small { display: block; color: var(--text-soft); font-size: var(--text-sm); }
+.shared { display: inline-block; margin: var(--space-1) 0 0 var(--space-1); vertical-align: middle; }
 .node.here { padding: var(--space-4); border: 2px solid var(--accent); background: var(--accent-surface); font: var(--weight-strong) var(--text-md)/var(--leading-snug) var(--font-display); }
 .node.here small { margin-top: var(--space-2); font: var(--weight-body) var(--text-sm)/1.4 var(--font-body); }
 .consequence { flex-wrap: nowrap; font-weight: var(--weight-medium); }
@@ -333,6 +334,9 @@ select { max-width: 100%; min-width: 0; min-height: var(--space-10); font: inher
 .card.asks { border-left: 4px solid var(--human); }
 .card.asks.settled-by-person { border-left-color: var(--ok); }
 .settled-by-person .outcome { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--done); font-weight: var(--weight-medium); }
+.settled { white-space: nowrap; color: var(--ok); font-weight: var(--weight-medium); }
+.settled .icon { margin-right: var(--space-1); }
+.settled-by-person .outcome .on { font-weight: var(--weight-body); }
 .settled-by-person .outcome small { display: flex; align-items: center; gap: var(--space-1); color: var(--ok); font-weight: var(--weight-strong); }
 .answer { display: grid; gap: var(--space-3); padding: var(--space-6); border-left: 4px solid var(--human); border-radius: var(--radius-md); background: var(--human-surface); }
 .answer { overflow: hidden; }

@@ -135,7 +135,8 @@ fn followed<'a>(p: &'a Project, id: &str, lang: &str) -> Option<&'a Summary> {
 fn wording(b: &Brick, l: &Line, main: Option<&Summary>) -> Option<String> {
     let mut texts: Vec<&str> = l.facts.iter().map(|f| b.fact(f).map(|x| x.text.as_str())).collect::<Option<_>>()?;
     if let Some(m) = main {
-        texts.push(m.lines.iter().find(|x| x.facts == l.facts).map_or("", |x| &x.text));
+        // The two languages may group the rules differently: every main sentence on one of them counts.
+        texts.extend(m.lines.iter().filter(|x| x.facts.iter().any(|f| l.facts.contains(f))).map(|x| x.text.as_str()));
     }
     Some(fingerprint(&texts.join("\n")))
 }
@@ -180,7 +181,8 @@ pub fn states(p: &Project) -> Vec<State> {
             let mut put = |id: &str, whole: bool, old: bool| match (whole, old) {
                 (false, _) => s.missing.push(id.into()),
                 (_, true) => s.again.push(id.into()),
-                _ => s.done += 1,
+                // The count is one of bricks: the areas only show when they need someone.
+                _ => s.done += (id != AREAS) as usize,
             };
             for b in own() {
                 let Some(found) = p.summaries.get(&b.id).and_then(|x| x.get(&language.code)) else {

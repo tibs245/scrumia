@@ -44,7 +44,10 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
     let bricks = |c: &BTreeMap<String, Option<&str>>| -> BTreeSet<String> {
         c.keys().filter_map(|k| k.split('.').next().map(Into::into)).collect()
     };
-    let (ba, bb) = (bricks(&ca), bricks(&cb));
+    let rewired = |side: &Project| -> BTreeSet<String> {
+        side.bricks.iter().filter(|(id, x)| base.bricks.get(*id).is_none_or(|old| old.uses != x.uses)).map(|(id, _)| id.clone()).collect()
+    };
+    let (ba, bb) = (&bricks(&ca) | &rewired(a), &bricks(&cb) | &rewired(b));
     for (mine, theirs, project, who) in [(&ba, &bb, b, "first"), (&bb, &ba, a, "second")] {
         for brick in mine.iter().filter(|x| !theirs.contains(*x)) {
             for reached in project.dependents(brick).into_iter().map(|(d, _)| d).filter(|d| theirs.contains(d)) {
@@ -58,9 +61,9 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
     // Each side is sound alone; what the merge would break shows only once both are in.
     let merged = merge(base, a, b);
     let known: BTreeSet<String> =
-        [a, b].iter().flat_map(|p| check::bricks(p)).filter(|f| f.error).map(|f| f.message).collect();
+        [a, b].iter().flat_map(|p| check::rules(p)).filter(|f| f.error).map(|f| f.message).collect();
     out.extend(
-        check::bricks(&merged)
+        check::rules(&merged)
             .into_iter()
             .filter(|f| f.error && !known.contains(&f.message))
             .map(|f| Clash { contradiction: true, message: format!("once merged, {}", f.message) }),
@@ -73,6 +76,10 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
 fn merge(base: &Project, a: &Project, b: &Project) -> Project {
     let mut out = a.clone();
     out.sketches.extend(b.sketches.clone());
+    for (id, theirs) in b.decisions.iter().filter(|(id, d)| base.decisions.get(*id) != Some(*d)) {
+        out.decisions.insert(id.clone(), theirs.clone());
+    }
+    out.decisions.retain(|id, d| b.decisions.contains_key(id) || base.decisions.get(id) != Some(d));
     for (id, theirs) in &b.bricks {
         let before = base.bricks.get(id);
         match (before, out.bricks.get_mut(id)) {
