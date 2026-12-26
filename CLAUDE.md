@@ -33,10 +33,11 @@ them per-machine.
 |---|---|---|
 | `site` | `site` | none |
 | `tools` | `tools` | none |
-| `studio` | `studio` | none |
+| `studio` | `studio` | `scrumia-impl-reactjs`, `scrumia-tanstack-query`, `scrumia-compound-design` and `scrumia-html-css` for `ui/`, `scrumia-impl-rust` for the rest |
 
-No app declares a module of its own, so follow the conventions of the neighbouring
-code. `plugins/` is the product itself — markdown, not code — and is deliberately absent
+`site` and `tools` declare no module of their own, so follow the conventions of the
+neighbouring code there. No module covers Panda CSS, TanStack Form and Charts, or Motion:
+in `studio/ui`, follow what is already written. `plugins/` is the product itself — markdown, not code — and is deliberately absent
 from this table: no module speaks for it.
 
 ### What rules apply, and where they are written
@@ -148,7 +149,7 @@ Reviewing a change to `plugins/`, look for two gaps the diff does not show:
   reach.
 
 Files are in English — including comments, commit messages and workflow names. Only
-`site/fr/`, `specs/summaries/fr/` and the French words of the studio (`studio/ui/words.js`) are
+`site/fr/`, `specs/summaries/fr/` and the French words of the studio (`words.ts` and `told.ts` in `studio/ui/src/lib/`) are
 French.
 
 A commit is `<type>(<scope>): <subject>` with a `Refs: #<n>` trailer, and its type comes
