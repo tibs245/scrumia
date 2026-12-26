@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scrumia-board's cmd_read and cmd_issues — the criteria are named per check. `gh`
+# Tests scrumia-board's cmd_read, cmd_issues, cmd_move and cmd_overlap — the criteria are named per check. `gh`
 # is stubbed with a fixture: no network call, no dependency on the live board.
 
 set -uo pipefail
@@ -328,6 +328,67 @@ check "selected falls back on To dev where the board has it and names no step" \
 OUT=$(selected 'Backlog: "b", Doing: "d"' 'in_progress: "Doing"')
 check "selected on a board without such a column is refused and moves nothing" \
   "$(jq -r .error <<<"$OUT" | grep -q "known: Backlog, Doing" && [ ! -s "$MOVES_LOG" ] && echo true || echo false)" "got: $OUT"
+
+# --- cmd_overlap: footprints cite specs by name or by path, whichever format the project has ---
+CROSS="$WORKDIR/cross"; mkdir -p "$CROSS/.scrumia" "$CROSS/specs/bricks/feature" "$CROSS/features/business/pay" "$CROSS/src"
+cp "$WORKDIR/.scrumia/config.yaml" "$CROSS/.scrumia/config.yaml"
+touch "$CROSS/specs/bricks/feature/pay.md" "$CROSS/features/business/pay/business.md" "$CROSS/src/pay.ts"
+cat > "$CROSS/gh" <<'STUB'
+#!/usr/bin/env bash
+case "$1 $2" in
+  "issue list") cat "$FIXTURE_DIR/issues.json" ;;
+  *) echo "unstubbed gh call: $*" >&2; exit 1 ;;
+esac
+STUB
+chmod +x "$CROSS/gh"
+overlap() { # contract's specs_root, surfaces of 601, surfaces of 602, retired by 601, reused by 602
+  printf '## Specs contract\n\n```\nspecs_root: %s\n```\n' "$1" > "$CROSS/CLAUDE.md"
+  jq -n --arg a "$2" --arg b "$3" --arg r "$4" --arg u "$5" '
+    [{number: 601, title: "A", body: "### Footprint\n- Retires: \($r)\n- Surfaces: \($a)"},
+     {number: 602, title: "B", body: "### Footprint\n- Reuses: \($u)\n- Surfaces: \($b)"}]' > "$CROSS/issues.json"
+  (cd "$CROSS" && PATH="$CROSS:$PATH" FIXTURE_DIR="$CROSS" SCRUMIA_CONFIG=.scrumia/config.yaml \
+    "$BOARD_SH" overlap --milestone S 2>/dev/null | jq -r '[.findings[].kind] | join(",")')
+}
+OUT=$(overlap specs/bricks/ '`feature/pay`' '`feature/pay.vat-by-country`' none none)
+check "a composed spec named as a surface is found in the tree, and two tickets may share it" \
+  "$([ -z "$OUT" ] && echo true || echo false)" "got: $OUT"
+OUT=$(overlap specs/bricks/ '`feature/gone`' '`src/pay.ts`' none none)
+check "a composed spec that does not exist is a stale surface" \
+  "$([ "$OUT" = "stale_surface" ] && echo true || echo false)" "got: $OUT"
+OUT=$(overlap specs/bricks/ none none '`constraint/queue.nothing-lost`' '`constraint/queue.nothing-lost`')
+check "a rule retired by one ticket and reused by another is reported, cited by name" \
+  "$([ "$OUT" = "retired_while_reused" ] && echo true || echo false)" "got: $OUT"
+OUT=$(overlap specs/bricks/ none none '`constraint/queue.nothing-lost`' '`constraint/queue.in-order`')
+check "two rules of one brick are not taken for the same" \
+  "$([ -z "$OUT" ] && echo true || echo false)" "got: $OUT"
+OUT=$(overlap features/ 'features/business/pay/business.md; src/pay.ts' 'features/business/pay/business.md; src/pay.ts' none none)
+check "one directory per feature: a shared spec file is no collision, a shared source file is" \
+  "$([ "$OUT" = "shared_surface" ] && echo true || echo false)" "got: $OUT"
+
+echo
+
+# --- the hook against state files ---
+HOOK="$HERE/../hooks/no-state-files.sh"
+GUARDED="$WORKDIR/guarded"; mkdir -p "$GUARDED/.scrumia"; git init -q "$GUARDED"; touch "$GUARDED/.scrumia/config.yaml"
+composed() { printf 'specs_root: specs/bricks/\nfeature_index: feature/<name>.md\n' > "$GUARDED/CLAUDE.md"; }
+former() { printf 'specs_root: features/\nfeature_index: index.md\n' > "$GUARDED/CLAUDE.md"; }
+hook() { # file, expected exit code, name of the check
+  mkdir -p "$GUARDED/$(dirname "$1")"
+  (cd "$GUARDED" && jq -n --arg f "$(pwd -P)/$1" '{tool_input: {file_path: $f}}' | "$HOOK" 2>/dev/null)
+  local code=$?
+  check "$3" "$([ "$code" = "$2" ] && echo true || echo false)" "got: exit $code"
+}
+composed
+hook specs/bricks/feature/backlog.md 0 "a feature may be called backlog where its file bears its name"
+hook specs/summaries/en/feature/board.md 0 "so may its summary, beside the bricks"
+hook specs/status.md 2 "a state file at the root of the specs is still blocked"
+hook backlog.md 2 "and so is one at the root of the project"
+former
+hook features/business/pay/status.md 2 "one directory per feature: a state file inside is blocked as before"
+rm "$GUARDED/CLAUDE.md"
+hook specs/bricks/feature/backlog.md 2 "without a contract nothing tells a spec from a state file"
+
+echo
 
 if [ "$FAILURES" -eq 0 ]; then
   echo "All checks passed."

@@ -8,8 +8,8 @@ body:
     id: parent-feature
     attributes:
       label: Parent feature
-      description: Path to the feature this ticket belongs to.
-      placeholder: e.g. features/app/web/checkout (see the Specs contract in CLAUDE.md)
+      description: The feature this ticket belongs to, named as the Specs contract in CLAUDE.md says.
+      placeholder: e.g. feature/checkout, or features/app/web/checkout where each feature is a directory
     validations:
       required: true
 
@@ -25,11 +25,11 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria
-      description: The acceptance criteria identifiers (e.g. AC-1, AC-2 — see the Specs contract in CLAUDE.md) from the parent feature's acceptance file that this ticket satisfies. New criteria belong in the spec first, not only here.
+      description: The acceptance criteria this ticket satisfies, cited from the parent feature and what it includes by the identifiers the Specs contract in CLAUDE.md defines. New criteria belong in the spec first, not only here.
       placeholder: |
         e.g. (following the project's Specs contract)
-        AC-1: ...
-        AC-2: ...
+        feature/checkout.vat-by-country: ...
+        constraint/one-write-queue.parallel-writes: ...
     validations:
       required: true
 

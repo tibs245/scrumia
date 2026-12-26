@@ -103,7 +103,7 @@ This record is written and never read back. It is evidence for editing the grid 
 
 ## Step 1 — Load the context, not the repo
 
-Read `CLAUDE.md`'s `## Specs contract` section first — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`), written there by `scrumia-init` from that module's own `## Composition block` (`docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s file names directly: a different module can occupy the `specs` slot with a different layout, and this step must keep working unchanged.
+Read `CLAUDE.md`'s `## Specs contract` section first — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`), written there by `scrumia-init` from that module's own `## Composition block` (`docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s file names directly: a different module can occupy the `specs` slot with a different layout, and this step must keep working unchanged. A key names a file, a section of one, or a command, depending on that module: read it as it is written.
 
 **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and go straight to the code neighboring the area to modify. Degraded, not blocked.
 
@@ -111,10 +111,12 @@ Otherwise, read, in this order, and stop as soon as you know enough:
 
 0. **The sprint design, when a sprint is running** — the body of the draft pull request from `sprint/<milestone-slug>` to the default branch (`gh pr list --head sprint/<slug> --state open`), and the spec edits of its design commit on that branch. It says which seams this ticket consumes, what it must not create because a neighbour does, and in which order it lands. Implement along its lines; a line you cannot follow is a comment on the sprint PR and a yield, not a private re-design. No sprint, no draft PR: skip.
 1. The ticket's own footprint (*Additional information*): what it reuses is what you cite, what it retires is what you grep for readers before removing
-2. The parent feature's file named by `feature_index` — it says which files exist and why
-3. The file named by `acceptance_file` — the criteria you must satisfy, identified in `ac_id_format`
-4. Whichever other files listed under `catalog` the index marks relevant — a rule, an interface, or a technical choice the ticket touches
+2. The parent feature's file named by `feature_index` — what the feature is for, and which other specs it leads to or includes
+3. The criteria you must satisfy, where `acceptance_file` says and identified in `ac_id_format` — those of the specs the feature includes count too
+4. Whatever `catalog` lists that the ticket touches — a rule, an interface, a technical choice: other files the index marks relevant, or other sections of the file you already have open
 5. The code neighboring the area to modify
+
+Where the specs section of `CLAUDE.md` names a command that reads the specs, use it: it also brings what a feature includes, which the file alone only names. If it is not installed, say so and open the file, then each spec it includes.
 
 Do not load all of the directory named by `specs_root`. The format exists so you don't have to.
 
@@ -173,7 +175,7 @@ git add -A && git commit -m "<type>(<scope>): <what changed>
 Refs: #<n>"
 ```
 
-The scope is not optional, and the `Refs:` trailer goes on **every** commit of the branch — a lookup returning some of a ticket's commits reads exactly like one returning all of them. `<scope>` names what the commit changes: a module (its plugin name with the vendor prefix dropped), an app (from `apps[]` in `.scrumia/config.yaml`), a feature (the directory holding its `index.md` under the specs root), or the literal `repo` for what belongs to none of the three. **A change atomic across several of them names them all, comma-separated** — this generalizes past ADR-0017 §2's original module-only form and its closing "nothing else carries two tokens," which the ADR is not re-edited to say but no longer governs on this point (`specs/bricks/constraint/commits-and-history.md`). Only the module tokens named still bump, at that level and no other; naming an app, a feature or `repo` alongside one buys it nothing, and none of them may hide a module — every module a commit changes is still named individually. Once a commit spans more scopes than are worth naming individually — typically past three — `<type>(*):` covers the rest without listing them; `*` derives no bump on its own and never stands in for a module, so a module that must bump is still named alongside it (`refactor(specs,*):`). Why the scope is mandatory, and what each token buys, are in [`specs/bricks/constraint/commits-and-history.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/commits-and-history.md) and [ADR-0017](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The signal*.
+The scope is not optional, and the `Refs:` trailer goes on **every** commit of the branch — a lookup returning some of a ticket's commits reads exactly like one returning all of them. `<scope>` names what the commit changes: a module (its plugin name with the vendor prefix dropped), an app (from `apps[]` in `.scrumia/config.yaml`), a feature (its own name under the specs root, `checkout` for the one `feature_index` locates there), or the literal `repo` for what belongs to none of the three. **A change atomic across several of them names them all, comma-separated** — this generalizes past ADR-0017 §2's original module-only form and its closing "nothing else carries two tokens," which the ADR is not re-edited to say but no longer governs on this point (`specs/bricks/constraint/commits-and-history.md`). Only the module tokens named still bump, at that level and no other; naming an app, a feature or `repo` alongside one buys it nothing, and none of them may hide a module — every module a commit changes is still named individually. Once a commit spans more scopes than are worth naming individually — typically past three — `<type>(*):` covers the rest without listing them; `*` derives no bump on its own and never stands in for a module, so a module that must bump is still named alongside it (`refactor(specs,*):`). Why the scope is mandatory, and what each token buys, are in [`specs/bricks/constraint/commits-and-history.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/commits-and-history.md) and [ADR-0017](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The signal*.
 
 **If the project documents no such convention**, keep the shape but read the alphabet off its own history rather than importing this one: this paragraph describes ScrumIA's, and a consuming project may spell its scopes differently.
 
@@ -193,9 +195,10 @@ Skip this step in the degraded case from Step 1: no specs module documented, no 
 
 Otherwise, if the ticket changes a behavior, the spec changes **before** the code — not after:
 
-- Consult the feature's `feature_index` file for which of its `catalog` files covers what changed — its "why this file exists" listing is what points you there without this skill assuming a fixed name. On the producer side if it's an interface contract.
+- Find where the rule that changed is written. The feature's `feature_index` file leads there: to one of its `catalog` files, to a section of the file itself, or to a spec the feature includes. On the producer side if it's an interface contract.
+- **A rule the feature only includes changes for every feature that includes it.** Find those first. If one of them should not follow the change, that is a contradiction, below: do not settle it by rewriting the shared rule.
 - **Before writing a word into that file, load the specs module's own authoring rules** — not just which file to open, but how it wants that file written. For `scrumia-specs`, that's `scrumia-brick` when `specs_root` is `specs/bricks/`, `scrumia-feature` otherwise — invoke it, or read the `SKILL.md` the harness resolves for it; this skill holds no path into another module ([ADR-0018](https://github.com/tibs245/scrumia/blob/main/docs/adr/0018-modules-reach-by-name.md)) — for `scrumia-feature`, §§ *Never put history in a spec* and *`business.md`'s boundary*: the must/must-not checklist that keeps a spec stating current truth rather than narrating how it got there. A different specs module without a documented authoring checklist degrades to "no authoring checklist documented — proceed on judgment" rather than silently skipping this bullet.
-- Update that file, and the file named by `acceptance_file` if the criteria themselves move.
+- Update it there, and the criteria where `acceptance_file` says if they move.
 - In every case, add an entry to the file named by `changelog`, with the issue number. A contract that says `none` there asks for no entry.
 
 Writing the spec first surfaces contradictions before they get encoded in code. That's where the cost is lowest.
@@ -218,7 +221,7 @@ An empty table is an answer, not a gap: no module the project runs speaks for th
 
 The order the table prints is the precedence: this project's own `.scrumia/extends.json` first, then the modules the app extends, then the project-wide ones — *specific beats generic, and a project override beats both*. What the table does **not** do is arbitrate: two rows whose prose contradicts each other are both printed, and a genuine conflict is a composition problem to escalate, not a judgment call to make silently. Inside a module, that module's own routing table and `section.json` globs still decide what else to open.
 
-Whether an implementation module is plugged in or not: if a specs module is documented, cover each criterion in `ac_id_format` from the file named by `acceptance_file` with a test that can fail; in every case, run the project's tests and linter.
+Whether an implementation module is plugged in or not: if a specs module is documented, cover each criterion the ticket owes, as `acceptance_file` and `ac_id_format` name them, with a test that can fail — and where the spec writes a criterion's test beside it, put the name of the real one; in every case, run the project's tests and linter.
 
 **Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — all of its unit tests plus only the integration tests your diff impacts. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
 
@@ -226,7 +229,7 @@ Stay within the ticket's scope. What you notice in passing that exceeds it becom
 
 ## Step 5 — Self-review
 
-Reread your own diff before proposing it. Look for: an uncovered `AC`, an ignored error case, a contract modified without its file, dead code, a secret, an out-of-scope file.
+Reread your own diff before proposing it. Look for: an uncovered criterion, an ignored error case, a contract modified without its file, dead code, a secret, an out-of-scope file.
 
 Fix what you find. What you can't fix here becomes an explicit note in the PR.
 
@@ -250,7 +253,7 @@ If a team module is plugged in, route the review by what your diff actually touc
 | 1 app, no spec | your Step 5 self-review, already done |
 | Code, an App spec | the tech role |
 | A business feature under `specs_root` (any brick, in composed specs), or a `catalog` legal/compliance file | the tech role + the business role |
-| ≥2 apps, or an interface-contract file from `catalog` | the tech role, + the business role if business is at stake |
+| ≥2 apps, or an interface contract, the file or section `catalog` names for it | the tech role, + the business role if business is at stake |
 
 **A small and obvious change draws no role, even when it edits a spec.** All three must hold: the ticket is `scope/S` with `risk/low` or `risk/medium`; a rule, a spec or common practice already gives the right answer, so nobody would reasonably have done otherwise (a basic UX, security or technical fix); it changes nothing for the business. A business rule, its vocabulary, an amount or a legal commitment always draws `scrumia-business`, however small. You may ask for a review nobody requires, never decide alone to go without: in doubt on any of the three, the table applies. The rule is [`specs/bricks/mechanism/role-review.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)'s.
 
@@ -266,7 +269,7 @@ gh issue comment <issue> --body "Scoping signal: label <label> — review routed
 
 Now, not at PR time, and on the issue rather than in the PR body: the retrospective's trigger counts these gaps and a run that dies before `gh pr create` must still leave one behind — the same reason Step 0's deviation record lives there. Step 7 echoes it in the PR for a human reading the diff, and that echo is a copy.
 
-**Apply the same role-consultation rule as refinement.** The condition is in [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md). If the refinement recorded an answer on the ticket that still conditions the change, the execution references it rather than re-asking (AC-19). If the ticket's blocker is a question the execution meets first, the execution consults and records on the ticket — same condition, same reporting.
+**Apply the same role-consultation rule as refinement.** The condition is in [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md). If the refinement recorded an answer on the ticket that still conditions the change, the execution references it rather than re-asking ([`execution-reuses-the-answer`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-19). If the ticket's blocker is a question the execution meets first, the execution consults and records on the ticket — same condition, same reporting.
 
 Apart from that small and obvious change, the table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`specs/bricks/feature/execution-policy.md`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
 
@@ -289,7 +292,7 @@ Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>
 
 The executor does not write the verdict on the role's behalf — the role's name is the attribution, and the substitution path a structured field written by the executor's return would reopen is the one the attribution clause closes. The pull-request body echoes the verdict for a human reading the diff, but the echo is a courtesy: the record is on the issue, where a run that dies between review and PR still leaves it behind. The vocabulary and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the venue and the read-back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md). This step states only that the role posts it and the executor does not.
 
-**If the role's agent type does not resolve**, the verdict is `not_run` with cause "agent type did not resolve" — and the PR body says the review did not run as that role. A general agent handed the role's `.md` file is not that role, and the difference is measured (`specs/bricks/feature/agent-team.md` AC-10); a fallback that reads as the real thing is worse than a fallback that names itself.
+**If the role's agent type does not resolve**, the verdict is `not_run` with cause "agent type did not resolve" — and the PR body says the review did not run as that role. A general agent handed the role's `.md` file is not that role, and the difference is measured ([`review-not-run-as-the-role-says-so`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)); a fallback that reads as the real thing is worse than a fallback that names itself.
 
 Without a team module plugged in, your self-review from step 5 is the only review before the human. Say so explicitly in the PR: the reviewer must know what was checked and by whom.
 
@@ -314,7 +317,7 @@ the specs modified, the verdict of the agent reviews — echoing the label/diff 
 Step 6 recorded, where there was one, the comment on the issue being the record and
 this its copy — and the open reservations with their issues.
 
-**The description names the roles consulted during execution, their answers, and where the answer is recorded — or states that no role was needed and which condition did not apply.** A review that ran as a fallback because the agent type did not resolve is named as such, never reported as the role itself (AC-20).
+**The description names the roles consulted during execution, their answers, and where the answer is recorded — or states that no role was needed and which condition did not apply.** A review that ran as a fallback because the agent type did not resolve is named as such, never reported as the role itself.
 
 If Step 0 recorded a deviation, echo it here — kind, cell, what the policy chose, what ran, why — for a human reading the diff. The echo, not the record: the comment on the issue is what a later reader queries, and the PR body is a copy of it.
 

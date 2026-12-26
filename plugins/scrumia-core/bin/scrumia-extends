@@ -99,11 +99,9 @@ command -v jq >/dev/null 2>&1 || die "jq not found"
 # Same loader as scrumia-board, scrumia-pick-model and compose-status.sh: one of the two
 # YAML readers the machine already has, never a third dependency.
 yaml_to_json() {
-  if command -v yq >/dev/null 2>&1; then
-    yq -o=json '.' "$1" 2>/dev/null
-  else
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  yq -o=json '.' "$1" 2>/dev/null ||
     python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$1" 2>/dev/null
-  fi
 }
 
 load_config() {
@@ -642,9 +640,9 @@ cmd_list() {
 # order is the only thing left that can decide. Reconciled afterwards instead, the shape
 # would decide where BR-14 says the layer does — and the layer it would discard is the
 # per-machine one, which is never committed and so is never the one a migration carries
-# forward (`modular-composition`'s tech.md, § *Which shape a module's own settings are read
-# in*). What the retired nest is called is the asking module's to say, not this tool's:
-# core naming another module's block is the reach into a sibling that ADR-0018 refuses.
+# forward (`settings-cascade`'s `normalised-before-merging`). What the retired nest is
+# called is the asking module's to say, not this tool's: core naming another
+# module's block is the reach into a sibling that ADR-0018 refuses.
 cmd_settings() {
   local key=$1 app=$2 answer
   if [ -n "$key" ] &&

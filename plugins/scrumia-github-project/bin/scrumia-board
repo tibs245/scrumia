@@ -51,13 +51,10 @@ EOF
 
 load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
-  if command -v yq >/dev/null 2>&1; then
-    CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null)
-  elif python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1; then
-    CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
-  else
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null) || CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null) ||
+    command -v yq >/dev/null 2>&1 || python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1 ||
     die "need yq or python3+PyYAML to read $CONFIG"
-  fi
   [ -n "${CFG:-}" ] || die "$CONFIG is empty or not valid YAML"
 
   # `project.repo` is not a setting: it names the repository, not this module's
@@ -361,8 +358,8 @@ cmd_read() {
   local truncated=false
   [ "$count" -lt "$matching" ] && { truncated=true; warn "showing $count of $matching matching items — raise --limit or narrow --query"; }
 
-  # Status survives a close (index.md); only the issue's own state tells live
-  # from abandoned (qa.md AC-8) — one batched query, not one round-trip per item.
+  # Status survives a close; only the issue's own state tells live from abandoned
+  # (mechanism/read-the-github-board.closed-is-not-in-progress) — one batched query, not one round-trip per item.
   local states="[]" colours="{}" painted=""
   # Asked in the same request, and only by a reader that draws them.
   $bodies && painted="labels(first:20){ nodes { name color } }"
@@ -508,6 +505,16 @@ def footprint(body):
             if item and item.lower() not in ("none", "aucun", "aucune", "—", "-", "empty"):
                 fp[key].append(item)
     return fp
+# A composed spec is cited by its name, feature/checkout.vat-by-country, which is no path.
+SPECS = ""
+if os.path.isfile("CLAUDE.md"):
+    with open("CLAUDE.md", encoding="utf-8", errors="replace") as contract:
+        root = re.search(r"(?m)^specs_root:[ \t]*(\S+)", contract.read())
+        SPECS = root.group(1).rstrip("/") if root else ""
+def located(x):
+    if not SPECS or os.path.exists(x): return x
+    brick = SPECS + "/" + x.split(".")[0] + ".md"
+    return brick if os.path.isfile(brick) else x
 def norm(x): return re.sub(r"[`\s]+", " ", x).strip().lower()
 def symbol(x): return re.split(r"[\s(§]", norm(x))[0].split("/")[-1]
 def is_path(x): return "/" in x and " " not in x.strip() and "§" not in x
@@ -520,6 +527,7 @@ for i in issues:
     tickets.append({"number": i["number"], "title": i["title"], "milestone": (i.get("milestone") or {}).get("title"), "footprint": fp is not None})
     if fp is None:
         findings.append({"kind": "no_footprint", "tickets": [i["number"]], "detail": "no Footprint section in the issue body"}); continue
+    fp["surfaces"] = [located(s) for s in fp["surfaces"]]
     i["_fp"] = fp
     for sfc in fp["surfaces"]:
         if is_path(sfc) and not os.path.exists(sfc.strip("`")):

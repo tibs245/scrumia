@@ -43,13 +43,10 @@ command -v jq >/dev/null 2>&1 || die "jq not found"
 # machine already has, never a third dependency.
 load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
-  if command -v yq >/dev/null 2>&1; then
-    CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null)
-  elif python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1; then
-    CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
-  else
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null) || CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null) ||
+    command -v yq >/dev/null 2>&1 || python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1 ||
     die "need yq or python3+PyYAML to read $CONFIG"
-  fi
   [ -n "${CFG:-}" ] || die "$CONFIG is empty or not valid YAML"
 }
 

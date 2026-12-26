@@ -165,9 +165,9 @@ that knows which of them the rule is read from. Where the composition offers no 
 name the closest feature **and say you are choosing rather than reading** — a guess reported
 as a guess is usable; a guess reported as a placement is not.
 
-Do not pick the file inside it: which file receives what is the specs module's
-([`feature-format`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/feature-format.md)),
-and this skill stops at the feature.
+Do not pick the place inside it. Which file or section receives the rule, and whether it
+belongs in a part several features share, is the specs module's to say; this skill stops at
+the feature.
 
 **3 — the project.** This branch is how work is done here, not what the product does — a
 convention, a house rule, a prerequisite. Name which of the shapes

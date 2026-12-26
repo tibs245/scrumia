@@ -17,6 +17,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - `scrumia-ticket` follows the writing rules of the format the project uses, and asks for no
   changelog entry where the specs contract names none.
+- `scrumia-ticket`, `scrumia-refine`, `scrumia-review` and `scrumia-status` read the specs the
+  same way whether a contract key names a file, a section or a command. The specs a feature
+  includes count: their criteria are to be tested, and changing one reaches every feature that
+  includes it.
+- The ticket template cites `feature/checkout.vat-by-country`, no longer `AC-1`.
 - **Breaking** — `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means
   nothing merges; `all` and `docs-only` are refused and the merge stays with the human.
 - `scrumia-status` — moves to `done` the card of a ticket whose pull request is merged.
@@ -25,12 +30,18 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   spec; a business impact always draws one, and so does a doubt.
 
 ### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
 - Reading role verdicts back across the project also searches pull requests, where a
   `sprint-fast` sprint's verdict is, and no longer stops at the first 30 results.
 - `scrumia-review` no longer asks every project for two checks that only concern ScrumIA's own
   repository. They are now in that repository's `CLAUDE.md`.
 - `scrumia-board` — a `yaml.py` or a `json.py` at the root of a project is no longer run
   in place of Python's own when a tool reads the configuration.
+- The hook against state files lets a spec be called `feature/backlog.md` or `feature/board.md`,
+  where the project names a spec file after its feature.
+- `scrumia-board overlap` recognises a surface written as the name of a composed spec, instead
+  of reporting it as missing from the tree.
 
 ## [0.6.1] - 2026-09-14
 ### Changed

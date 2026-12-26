@@ -31,7 +31,7 @@ SELF = "scrumia-module"
 EXIT = {"clean": 0, "error": 1, "usage": 2, "findings": 3, "not_a_module": 4}
 
 # A finding cites a document by absolute URL, never by a relative path: this runs in
-# projects that never had this repository's features/ tree, where a relative path is dead.
+# projects that never had this repository's specs/ tree, where a relative path is dead.
 CANONICAL = "https://github.com/tibs245/scrumia/blob/main/"
 BR7_URL = CANONICAL + "specs/bricks/constraint/pluggable-module.md"
 CONTAINMENT_HINT = (
@@ -148,7 +148,7 @@ class Checker:
             self.report(
                 ".claude-plugin/plugin.json",
                 "module-anatomy/BR-13",
-                f"field `{key}` is one BR-13 marks always-present, "
+                f"field `{key}` is always-present in a manifest, "
                 f"and this manifest omits it — {CANONICAL}"
                 "specs/bricks/data/module-manifest.md",
             )
@@ -520,8 +520,9 @@ def main(argv: list[str]) -> int:
             return usage()
 
     root = Path(target or ".")
-    # The four fields tech.md fixes, and no fifth: the audit must emit this same envelope,
-    # and a field only one surface knows about is where the two shapes start to diverge.
+    # Four fields, and no fifth (module-anatomy's `one-shape-for-both`): the audit must
+    # emit this same envelope, and a field only one surface knows about is where the two
+    # shapes start to diverge.
     # Why a run could not conclude goes to stderr, where a human reads it.
     envelope = {"ok": False, "state": "error", "module": None, "findings": []}
     reason = ""

@@ -18,6 +18,9 @@ and is answered from one file — never by holding the rest of the module in con
 is what lets it run on the cheapest model available, which is the condition of it running
 at all: an audit that costs as much as a review is one that gets run once and never again.
 
+The `rule` a finding cites is the identifier `scrumia-module check` prints for the same
+rule. The specs keep it in square brackets, after the rule's name.
+
 It writes nothing. Like the procedural check, it reports; it does not repair, reformat, or
 scaffold what it found missing.
 
@@ -90,10 +93,9 @@ Record which files answered yes to which, and to what.
 ### Q7 — If this file is `.claude-plugin/plugin.json`, do its publication fields, when present, resolve today? (`module-anatomy/BR-13`)
 
 `repository` and `homepage` are conditional fields. A manifest carrying neither raises no
-finding — the absence is the statement BR-13 takes as conformant, and the procedural
-check under AC-22 already enforces the closed set. The audit's half of BR-13 is the
-question neither surface can decide from the tree alone: a publication URL that resolves
-on the day the audit runs.
+finding — leaving them out is conformant, and the procedural check already enforces the
+closed set of fields. The audit's half of the rule is the question no program can decide
+from the tree alone: a publication URL that resolves on the day the audit runs.
 
 Fetch each present field's value once. A field that does not open — wrong host, moved,
 behind authentication, returning a non-success status the agent can read — is a finding
@@ -102,7 +104,7 @@ fails is the same finding. Caching past the run is not done: "the day the audit 
 snapshots the URL, and what it points at tomorrow is tomorrow's audit's question.
 
 - Finding: `{ module, file: ".claude-plugin/plugin.json", rule: "module-anatomy/BR-13", message: "field \`<name>\` does not resolve today → \`<value>\`" }`
-- No finding: the field is absent (conformant by BR-13) or fetched cleanly today.
+- No finding: the field is absent (conformant) or fetched cleanly today.
 
 ## Step 3 — Compare the record against the README
 
@@ -120,7 +122,7 @@ Four comparisons, one per optional section:
 
 **The reverse direction is not this audit's.** A README section present where Step 2 found
 nothing is not flagged here — `module-anatomy/BR-4` requires an absent section to be true,
-not a present one to be necessary, and AC-14 tests only the omission.
+not a present one to be necessary.
 
 - Finding: `{ module, file: "README.md", rule: "module-anatomy/BR-4", message: "reads a setting <name> but carries no 'Settings it reads' section" }` (and the equivalent for the other three rows)
 

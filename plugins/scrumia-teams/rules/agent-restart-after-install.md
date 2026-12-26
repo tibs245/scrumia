@@ -44,7 +44,7 @@ text above.
 | The condition, the failure mode, the measured difference | `specs/bricks/mechanism/convene-a-role.md` |
 | Why the three call shapes are treated as interchangeable | `docs/adr/0002-standing-roles.md` |
 | The verdict the gate reads when the type does not resolve | `rules/role-verdict-format.md` (in `scrumia-github-project`) |
-| Acceptance criteria that close the rule | `specs/bricks/mechanism/convene-a-role.md` AC-11 |
+| Acceptance criteria that close the rule | `specs/bricks/mechanism/convene-a-role.md`, `restart-is-named` |
 
 Those paths name files in the ScrumIA repository, which is not installed beside
 this module. They are provenance: if one of them cannot be reached, nothing

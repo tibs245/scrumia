@@ -27,6 +27,20 @@ case "$rel_path" in
   docs/*|.scrumia/*) exit 0 ;;
 esac
 
+# Where a spec file is named after its feature, `feature/backlog.md` is a spec, not a state file.
+contract="$project_dir/CLAUDE.md"
+if grep -q '^feature_index:.*<name>\.md' "$contract" 2>/dev/null; then
+  specs=$(sed -n 's/^specs_root:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$contract" | head -1)
+  specs=${specs#./}
+  specs=${specs%/}
+  specs=${specs%/bricks} # summaries, journeys and decisions sit beside the bricks
+  if [ -n "$specs" ]; then
+    case "$rel_path" in
+      "$specs"/*/*) exit 0 ;;
+    esac
+  fi
+fi
+
 basename_lower=$(basename "$file_path" | tr '[:upper:]' '[:lower:]')
 
 case "$basename_lower" in

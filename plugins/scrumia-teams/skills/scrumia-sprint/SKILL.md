@@ -66,10 +66,10 @@ An empty answer means no layer carries `sprint.design.model`: `opus` stands in, 
 
 One page comes out, in this order:
 
-1. **The seams** — what crosses apps: a shared contract that changes, a migration and its order, a port two tickets need, a spec file two tickets write, a retirement another ticket reads. Each seam ends in a decision: merge these two into one lot, order those two, name this surface, write that rule here.
+1. **The seams** — what crosses apps: a shared contract that changes, a migration and its order, a port two tickets need, a spec two tickets write or a shared rule two features include, a retirement another ticket reads. Each seam ends in a decision: merge these two into one lot, order those two, name this surface, write that rule here.
 2. **Per app** — what the sprint does in each app, on which files, consuming the seams.
 
-**Bounded.** A line that changes neither a file, nor an order, nor a lot has no place in it; the inside of a ticket stays the ticket's. **Durable decisions become spec edits** — a named port, a changed contract, a reserved migration, written into the features' own files under the specs module's authoring rules, with a changelog entry naming the sprint — committed in Step 4a. The page is their copy; the spec is the record, and a decision that exists only on the page has not been made. What is true only for this sprint (order, merged lots, "this ticket leaves the batch if that PR is not merged") stays on the page and becomes the draft sprint PR's body in Step 4a.
+**Bounded.** A line that changes neither a file, nor an order, nor a lot has no place in it; the inside of a ticket stays the ticket's. **Durable decisions become spec edits** — a named port, a changed contract, a reserved migration, written into the specs under the specs module's authoring rules, with an entry naming the sprint where the specs contract names a changelog — committed in Step 4a. The page is their copy; the spec is the record, and a decision that exists only on the page has not been made. What is true only for this sprint (order, merged lots, "this ticket leaves the batch if that PR is not merged") stays on the page and becomes the draft sprint PR's body in Step 4a.
 
 ## Step 3 — Get the batch validated
 

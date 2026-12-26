@@ -41,9 +41,9 @@ ticket and the reviewers are the union:
    ```
 2. For each ticket PR, apply the Step 2 routing table to its file set and
    record the answer. A small and obvious ticket, by Step 2's test, draws no one; any other touching
-   `features/business/**`, or a brick under `specs/bricks/` in a project with
-   composed specs, draws the business role; a ticket touching an
-   interface-contract file draws business when business is at stake.
+   a business feature under `specs_root` (any brick, in composed specs) draws the
+   business role; a ticket touching an interface contract draws business when
+   business is at stake.
 3. Take the union. One reviewer may answer multiple tickets; run them once.
 
 The aggregate diff (`gh pr diff <n>` against the default branch) is also read
@@ -75,15 +75,15 @@ Never trust a commit SHA a review brief or ticket names as the tip: run `git log
 
 ## Step 2 — Route
 
-**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`), used below to tell what kind of spec a PR touches. **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and route by the code-only rows.
+**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`), used below to tell what kind of spec a PR touches. **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and route by the code-only rows.
 
 | What the PR touches | Reviewers |
 |---|---|
 | A small and obvious change, by the test below | self-review only, already done at execution |
 | 1 app, no spec | self-review only, already done at execution |
 | Code, an App spec | `scrumia-tech` |
-| A business feature under `specs_root`, or a `catalog` legal/compliance file | `scrumia-tech` + `scrumia-business` |
-| ≥2 apps, or an interface-contract file from `catalog` | `scrumia-tech` + `scrumia-business` if business is at stake |
+| A business feature under `specs_root` (any brick, in composed specs), or a `catalog` legal/compliance file | `scrumia-tech` + `scrumia-business` |
+| ≥2 apps, or an interface contract, the file or section `catalog` names for it | `scrumia-tech` + `scrumia-business` if business is at stake |
 
 **A small and obvious change draws no role, even when it edits a spec.** All three must hold: the ticket is `scope/S` with `risk/low` or `risk/medium`; a rule, a spec or common practice already gives the right answer, so nobody would reasonably have done otherwise (a basic UX, security or technical fix); it changes nothing for the business. A business rule, its vocabulary, an amount or a legal commitment always draws `scrumia-business`, however small. In doubt on any of the three, the table applies. The rule is [`specs/bricks/mechanism/role-review.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)'s.
 
@@ -109,9 +109,10 @@ criteria below alone, and say so rather than inventing rules.
 
 These gaps are invisible to a reviewer who only looks at the code:
 
-- An identifier in `ac_id_format` in the file named by `acceptance_file` with no matching test
-- An API contract changed without updating its interface-contract file from `catalog`, or without updating the consumers
-- A behavior changed with no entry in the file named by `changelog`
+- A criterion, where `acceptance_file` says and named in `ac_id_format`, with no matching test, or whose spec names a test that does not exist
+- An API contract changed without updating where `catalog` says it is written, or without updating the consumers
+- A behavior changed with no entry in the file named by `changelog`, unless the contract says there is none
+- A rule shared by several features changed for the need of one, with the others not read
 - A spec modified without code, or the reverse, when the ticket asked for both
 - A missing `Closes #<n>`
 - A `gh search` command written into a spec, skill or script, not run against a negative control before approval — this failure mode returns full recall with exit 0, so eyeballing the rows proves nothing
@@ -136,7 +137,7 @@ the ticket number in the format is **the sprint PR's number**, not any
 ticket's, because the carrier names the artefact the verdict sits on
 (`specs/bricks/data/github-role-verdict.md`).
 
-**Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself (AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
+**Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself ([`review-names-what-ran`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
 
 When Business and Tech diverge, that is first-order information: it's exactly the case that calls for human arbitration. Don't smooth it over.
 

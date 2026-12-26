@@ -33,7 +33,7 @@ Don't ask what you can deduce. Inspect:
 
 - `apps/`, `packages/`, npm/pnpm workspaces, `turbo.json`, `Cargo.toml`, `go.work`
 - Which applications exist, and above all **on which stack** — that determines each app's implementation module
-- New project or existing one
+- New project or existing one, and whether it already holds specs: where, and in which shape
 - `git remote get-url origin` for the repo
 
 Present what you found in one pass, and ask for confirmation.
@@ -82,7 +82,7 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "specs/bricks"
+      root: "specs/bricks"   # for a new project; existing specs keep the directory they are in
 
   "tibs245/scrumia:scrumia-github-project":
     params:
@@ -167,7 +167,7 @@ A module's configuration resolves from three layers, each overriding the one bef
 
 **A block one module reads goes in that module's `params:`.** The rule that every key here carry a comment naming its reader existed because `settings:` was one flat bag in which nothing said who read what; under `params:` the key above the block says it, and a comment restating it is one more thing to keep in sync. What still earns a comment is a value whose *meaning* is not obvious — a grid's capability order, an enum's spelling — and every key left in `settings:`, where the reader is genuinely not written down.
 
-Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up (`specs/bricks/feature/modular-composition.md`, handing it to `specs/bricks/feature/module-anatomy.md`). A comment in a consumer's config was a second answer free to drift from the first.
+Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up ([`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)). A comment in a consumer's config was a second answer free to drift from the first.
 
 The cost of layer 3 is stated rather than hidden: two machines resolve different values from one repository. A composition is reproducible in its **modules**, which the qualified key guarantees, and not necessarily in its **values**.
 
@@ -230,7 +230,7 @@ The alias in `extraKnownMarketplaces` is a **cross-check, not the source**. The 
 **Make sure the project's `.gitignore` excludes both, and create neither.** They are
 written by whoever installs on a machine, and a repository that commits either has put one
 machine's layout into a versioned file — which is the thing the `<source>:<module>` key
-exists to keep out of it (`specs/bricks/data/module-location.md` BR-6). Their absence is the
+exists to keep out of it ([`module-location`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/module-location.md)). Their absence is the
 correct state of a fresh clone: a module declared `shared:` then reports as a declared
 absence, every register renders without it, and nothing fails.
 
@@ -248,6 +248,8 @@ The kernel does not know the modules' needs. For each plugged module, invoke its
 | `scrumia-teams` | `scrumia-team-setup` | Active roles, their models, escalation |
 
 A module without a setup skill has nothing to create — a module loaded when coding configures nothing. Never create in a module's place: the kernel must not know the specs format or the column names.
+
+What a setup skill hands back wins over the examples in this file. The specs one says which format the project has, new or former, the line for the table in Step 5, and the block to copy there.
 
 ## Step 5 — Write the composition into `CLAUDE.md`
 
@@ -354,9 +356,9 @@ remote: claude-design
 
 Write only the lines of modules actually plugged in. A table naming an absent module sends agents to a skill that doesn't exist.
 
-**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `specs/bricks/mechanism/claude-md-claims.md`'s AC-7. Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
+**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `the-key-states-the-source`, in [`claude-md-claims`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/claude-md-claims.md). Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
 
-**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, or the one its setup skill named in Step 4 when the module has several formats, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in `docs/adr/0012-specs-contract.md`: consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
+**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, or the one its setup skill named in Step 4 when the module has several formats, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in [ADR-0012](https://github.com/tibs245/scrumia/blob/main/docs/adr/0012-specs-contract.md): consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
 
 **The `## Design contract` block follows the same rule**, copied from the plugged design module's `## Composition block` (`scrumia-design`: `skills/scrumia-design-system/SKILL.md`). Same reason, same discipline — and same omission when the slot is empty.
 

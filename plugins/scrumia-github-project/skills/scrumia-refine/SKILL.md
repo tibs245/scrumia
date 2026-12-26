@@ -43,11 +43,11 @@ remembered. An empty table means the criteria below are the whole definition.
 
 ## Step 3 — Check against the specs
 
-**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s own file names directly: a different module can occupy the `specs` slot with a different layout.
+**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s own file names directly: a different module can occupy the `specs` slot with a different layout.
 
 **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and skip to Step 4.
 
-Through the plugged-in specs module: does the relevant feature exist? Does what the ticket asks contradict a rule already written? Is a rule missing to settle the question?
+Through the plugged-in specs module: does the relevant feature exist? Does what the ticket asks contradict a rule already written? Is a rule missing to settle the question? Search the specs before answering: the rule may be written in another feature, or in a spec several of them include.
 
 Three possible outcomes:
 
@@ -126,12 +126,12 @@ If the ticket carries no risk label, execution assumes `execution.unrated_risk` 
 
 The footprint replaces the free-text scope: four entries under *Additional information*, under a `Footprint` heading, one bullet each, items separated by `;`:
 
-- **Reuses** — every rule, port, decision or symbol the ticket builds on, cited where it is written: a spec section in the specs module's vocabulary, or a symbol of the code. **Search before you write it**: the decision the ticket needs is often already written in a `tech.md` nobody cited — this entry is what makes it findable, and the sprint's design reads it.
+- **Reuses** — every rule, port, decision or symbol the ticket builds on, cited where it is written: a rule, a criterion or a section of the specs, named the way the specs module names it (`constraint/prices-with-vat.rounded-once` in composed specs), or a symbol of the code. **Search before you write it**: the decision the ticket needs is often already written in a technical spec nobody cited — this entry is what makes it findable, and the sprint's design reads it.
 - **Creates** — what the ticket adds that others will reuse, and for whom, by ticket number when known.
 - **Retires** — what it removes or renames. This is what the sprint design and the global review grep for.
 - **Surfaces** — apps, directories, files, spec files it touches. Paths as they exist today.
 
-Then check that every citation under *reuses* resolves — the section exists under the specs root, the symbol is in the code. One that does not is a blocker of the same weight as an open question: the ticket stays in `Backlog` and the report names the entry. An empty entry is written as empty, never omitted.
+Then check that every citation under *reuses* resolves — the rule, criterion or section exists under the specs root, the symbol is in the code. One that does not is a blocker of the same weight as an open question: the ticket stays in `Backlog` and the report names the entry. An empty entry is written as empty, never omitted.
 
 ## Step 7 — Decide whether the human must validate
 
@@ -148,7 +148,7 @@ Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy 
 
 On the issue: what was clarified, the specs updated, the sub-issues created, the scope chosen and why, the footprint and what it resolved against, the questions left open.
 
-**The report names the roles consulted, their answers, and where the answer is recorded — or states that no role was needed and which condition of the rule did not apply.** A silent report has not consulted, regardless of whether one was reached (AC-18).
+**The report names the roles consulted, their answers, and where the answer is recorded — or states that no role was needed and which condition of the rule did not apply.** A silent report has not consulted, regardless of whether one was reached.
 
 Then move the card to the `ready` step — or leave it in `Backlog` and say what's missing:
 

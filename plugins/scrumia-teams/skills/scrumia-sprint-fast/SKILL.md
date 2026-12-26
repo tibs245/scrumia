@@ -38,8 +38,9 @@ apply unchanged:
 not by `scrumia-ticket`, because the orchestrator is the one that decided this
 is a sprint-fast sprint. The label is what tells the gather and the
 retrospective where to find the gate-2 record (the sprint PR, not each
-ticket's issue), and the absence of it is the failure `specs/bricks/data/github-role-verdict.md`
-AC-42 names by name. Add the label here, before any ticket worktree is cut.
+ticket's issue), and the absence of it is the failure
+[`sprint-fast-missed-label`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/github-role-verdict.md)
+names. Add the label here, before any ticket worktree is cut.
 
 Once the human has launched, the cards of the batch move to `selected`, as the start of
 Step 4 of `scrumia-sprint` says.
@@ -87,7 +88,7 @@ It is said in words: `scrumia-ticket` takes a ticket number and no option. The e
 records the result in the gate-2 trace, but does not spawn the role review;
 the trace's `not_run` cause is "sprint-fast review skipped, verdict on sprint
 PR". The trace is internal — the issue carries no verdict comment, and the
-gate-2 completeness check (`specs/bricks/mechanism/role-review.md` AC-18) reads the
+gate-2 completeness check ([`outcome-is-recorded`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) reads the
 sprint PR for the carrier instead.
 
 ## Step 6 — Wait for every ticket to merge into the sprint branch
@@ -258,12 +259,12 @@ restated.
 The gather at the sprint's PR reads one role-signed verdict and reports every
 ticket of the sprint as `run` at gate 2; an absent verdict reports every
 ticket as `not_run` with the cause "no role-signed comment on the sprint PR".
-The dev-flow `AC-18` gate-2 completeness scenario applies to the whole batch
+The gate-2 completeness check ([`signed-verdict-completes`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) applies to the whole batch
 from one read.
 
 Gate 3 stays human on the sprint's PR. `sprint-fast` is not a category that
 opens it unattended — `settings.autonomy.auto_merge` does not list it, and
-`specs/bricks/mechanism/sprint-fast.md` AC-46 says so in the spec. The human at gate 3
+[`human-at-gate-3`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md) says so in the spec. The human at gate 3
 decides; the skill stops.
 
 ## What this skill does not do

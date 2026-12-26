@@ -189,7 +189,8 @@ free. The project declares which one it comes from, keyed `<source>:<module>`, a
 `scrumia-extends --modules` reports where each declaration actually resolved from.
 
 Writing the extension locally first is therefore the cheap path, not a draft of the real
-thing. The rules are `specs/bricks/feature/local-extension.md`'s.
+thing. The rules are
+[`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)'s.
 
 ## One fragment, several registers
 

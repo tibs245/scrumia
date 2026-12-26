@@ -10,7 +10,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 
 ### Changed
-- The business role finds the specs through the contract alone, whatever their format.
+- The business and tech roles find the specs through the contract alone, whatever their format,
+  read the shared specs a feature includes, and cite a rule by the identifier the project uses.
+- `scrumia-sprint` asks for a changelog entry in the specs only where the contract names one.
 - `scrumia-sprint` and `scrumia-sprint-fast` — once the human has launched, each ticket of the
   batch moves to the `selected` step (`To dev`), and the board shows what is in the sprint.
 - `scrumia-sprint` — a ticket's gate 1 runs the unit tests of the app it touches, not of all.
@@ -19,6 +21,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   spec; a business impact always draws one, and so does a doubt.
 
 ### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
 - `scrumia-sprint-fast` says in words that the role review waits for the sprint's PR. It called
   `scrumia-ticket` with an option that does not exist.
 - `scrumia-pick-model` — a `yaml.py` or a `json.py` at the root of a project is no longer run

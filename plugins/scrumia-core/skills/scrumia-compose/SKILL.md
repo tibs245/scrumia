@@ -26,7 +26,7 @@ A module lives in one of three places, and the composition names which by the so
 of its key: `<owner>/<repo>` for a marketplace, `shared` for a directory of checkouts a
 person shares between their projects, `local` for `.scrumia/modules/<module>/` inside the
 project. The same artefact, the same anatomy standard, in all three — the rules are
-`specs/bricks/feature/local-extension.md`'s.
+[`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)'s.
 
 What the config says is a declaration. What resolution found is a fact, and they are not
 the same question:
@@ -82,7 +82,7 @@ exists by naming it.
 Run it on a clone, not only where the composition was written: on the authoring machine
 everything resolves and the answer is vacuous. That asymmetry is the criterion, not a
 limitation of the command — the rule is
-`specs/bricks/mechanism/claude-md-claims.md`'s AC-7.
+`the-key-states-the-source`, in [`claude-md-claims`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/claude-md-claims.md).
 
 ## Plug in or replace a module
 

@@ -22,7 +22,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   those again.
 - `scrumia-init` seeds `auto_merge: []` instead of `none`.
 - `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
+- `scrumia-init` looks for specs a project already has before it writes where they live, and
+  takes the table's line from the specs module's setup, whichever format that is.
+- `scrumia-place` stops at the feature a rule belongs to, whether specs are bricks or one
+  directory per feature: which file, section or shared part receives it is the specs module's.
+- The skills cite a rule of the standard by its name and by a link that opens from any
+  project. The identifiers `scrumia-module check` prints do not change.
 ### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
 - `scrumia-extends`, `compose-status.sh` — a `yaml.py` or a `json.py` at the root of a project is no longer run
   in place of Python's own when a tool reads the configuration.
 

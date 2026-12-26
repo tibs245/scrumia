@@ -76,7 +76,7 @@ Open these to argue with the rule, never to apply it — what runs is the text a
 | The condition, the four subsections, and the rationale | `specs/bricks/mechanism/consult-a-role.md` |
 | Why a role is asked by domain, not by invitation | `specs/bricks/feature/agent-team.md` |
 | How a missing role degrades — measured on a single sprint | `specs/bricks/mechanism/convene-a-role.md` |
-| Acceptance criteria that close the rule | `specs/bricks/mechanism/consult-a-role.md` AC-17 to AC-21 |
+| Acceptance criteria that close the rule | `specs/bricks/mechanism/consult-a-role.md`, section Criteria |
 
 Those paths name files in the ScrumIA repository, which is not installed beside
 this module. They are provenance: if one of them cannot be reached, nothing above

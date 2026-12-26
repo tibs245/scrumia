@@ -27,10 +27,11 @@ skips the check is how a module that passed once stops passing without anyone no
 which is the failure the check exists to catch, arriving through the one door left open.
 
 What a change owes on top of that — the module's own findings read before anything is
-touched, and the type and scope its commit will carry — is `module-authoring`'s BR-4 and
-BR-5, and it is Step 0's. A move owes the same reading and the same commit line: it is a
-change to a module that already exists, and the only thing distinguishing it is that it
-must leave every file byte-identical.
+touched, and the type and scope its commit will carry — is stated by `module-authoring`'s
+rules `editing-is-the-same-pass` and `names-the-commit-signal`, and it is Step 0's. A move
+owes the same reading and the same commit line: it is a change to a module that already
+exists, and the only thing distinguishing it is that it must leave every file
+byte-identical.
 
 ## This file carries the pass, not the standard
 
@@ -104,16 +105,16 @@ collides with:
 - the **source it is registered under**, so a same-named module from a different
   source is named rather than implied;
 - the `bin/` names each module declares under
-  [`modular-composition`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/composition-check.md)
-  BR-11 that would resolve to the shadow rather than to the existing module. PATH is
-  one flat namespace, and a silent shadow lands there before the next reader runs
-  anything.
+  [`composition-check`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/composition-check.md)
+  (its rule `declares-what-it-runs`, `modular-composition/BR-11` in a finding) that would
+  resolve to the shadow rather than to the existing module. PATH is one flat namespace,
+  and a silent shadow lands there before the next reader runs anything.
 
 The two conformant paths the pass offers:
 
 - **rename first**, with the window
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md)
-  counts at lines 107–119. A published name a module renames sits inside that window;
+  [`withdraw-a-published-name`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/withdraw-a-published-name.md)
+  counts in releases. A published name a module renames sits inside that window;
   so does a whole module's name.
 - **pick a different destination.** A marketplace is one of three places; the other
   two do not collide.
@@ -299,8 +300,8 @@ In order:
    that grew without one composes, checks clean, and applies to nothing.
 4. **The extension data, for what the module actually opens, contributes and runs** — and
    for nothing else. Write a declaration and the call that reads it together, or write
-   neither: the check reports a register declared and never consulted, on
-   `modular-composition`'s BR-11. What each of the three files declares is
+   neither: the check reports a register declared and never consulted, as
+   `modular-composition/BR-11`. What each of the three files declares is
    [`scrumia-extend`](../scrumia-extend/SKILL.md)'s.
 
 Run the check as you go rather than at the end. A name under `bin/` never made executable,
@@ -337,8 +338,8 @@ The reasoning is
 [ADR-0022](https://github.com/tibs245/scrumia/blob/main/docs/adr/0022-a-skill-carries-the-doc-it-needs.md),
 the rule is
 [`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)'s
-BR-12, and neither is restated here beyond what the pass needs to apply it — which is this
-rule's own second case, marked as such. **The check does not
+`carries-the-docs-it-needs`, and neither is restated here beyond what the pass needs to
+apply it — which is this rule's own second case, marked as such. **The check does not
 catch this one**: a reference in prose is not a path it resolves, so this is read, not
 computed — which is why it is written here rather than left to Step 5.
 
