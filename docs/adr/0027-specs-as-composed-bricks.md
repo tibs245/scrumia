@@ -37,7 +37,7 @@ In a trial on another project's specs, two agents, one reading as a product pers
 - A compiled tool to install, where the rest of ScrumIA is Markdown and shell. Without it the bricks remain readable files, but nobody assembles them.
 - A mistake in a shared brick is wrong in every feature at once. The conversions made exactly that one several times, and only the outside comparison found it.
 - Contradictions in meaning between two sentences are not detected: only a reader sees them.
-- The skills of the other modules still read the per-feature contract. They reach composed specs through `scrumia-specs-find`.
+- The other modules read the specs contract in `CLAUDE.md`, which has one form per format: a skill that names a file of one format is wrong in the other.
 
 ## Rejected alternatives
 

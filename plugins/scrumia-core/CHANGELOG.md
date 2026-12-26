@@ -16,6 +16,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   last fetched it, is `withdrawn` and no longer `absent`: `--check` fails on it and names the
   module, its source and what to do. With no listing to read, nothing is claimed.
 ### Changed
+- `scrumia-init` writes the specs contract of the format the specs module set up: composed specs
+  in a new project, unchanged in one that has a directory per feature.
 - `scrumia-extend` and `scrumia-compose` say how a module brings others, and not to declare
   those again.
 - `scrumia-init` seeds `auto_merge: []` instead of `none`.

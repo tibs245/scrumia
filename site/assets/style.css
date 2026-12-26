@@ -1342,3 +1342,8 @@ footer a:hover { color: var(--accent); }
   .hero { padding-top: var(--space-10); }
   .hero .lead { font-size: var(--text-lg); }
 }
+
+/* A screen of the studio, shown at its own proportions. */
+.shot { margin: var(--space-6) 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.shot figcaption { margin-top: var(--space-2); color: var(--text-soft); font-size: var(--text-sm); }

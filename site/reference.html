@@ -61,6 +61,7 @@
     <nav aria-label="Main">
       <a href="index.html">Overview</a>
       <a href="index.html#composer">Compose</a>
+      <a href="studio.html">Studio</a>
       <a href="workflow.html">Workflow</a>
       <a href="reference.html" aria-current="page">Reference</a>
       <a href="about.html">About</a>
@@ -216,7 +217,7 @@
   </div>
 
   <h3><a href="modules/scrumia-tdd.html"><code>scrumia-tdd</code></a> — no slot</h3>
-  <p>Refines one point of the implementation contract: <strong>how we test</strong>. The cycle operationalized for an agent, the mock boundary, AC-to-test mapping.</p>
+  <p>Refines one point of the implementation contract: <strong>how we test</strong>. The cycle operationalized for an agent, the mock boundary, one test per criterion.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
@@ -478,7 +479,7 @@ settings:
   <h3>The contract</h3>
   <p>A skill the agent loads <strong>before writing code</strong> in that app, covering four things:</p>
   <ol>
-    <li><strong>How you test</strong> — which level for which change, what gets stubbed and what doesn't, how an <code>AC-n</code> becomes a test</li>
+    <li><strong>How you test</strong> — which level for which change, what gets stubbed and what doesn't, how a criterion becomes a test</li>
     <li><strong>Which design principles</strong> — named <em>and situated</em>. "We apply SOLID" guides nobody; a principle without a boundary becomes a reflex, and reflexes produce needless abstraction</li>
     <li><strong>How code is laid out</strong> — precise enough that an agent places a new file without hesitating</li>
     <li><strong>What is refused</strong> — the most useful part, and the most often skipped. An agent that knows what's rejected self-corrects</li>

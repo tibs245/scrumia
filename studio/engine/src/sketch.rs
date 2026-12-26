@@ -37,9 +37,12 @@ pub fn resolve(p: &Project, brick: &str, name: &str) -> Option<String> {
 const ALONE: &str =
     "<meta http-equiv=Content-Security-Policy content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\">";
 
+/// The pencil of a project that has none of its own.
+const PENCIL: &str = include_str!("../../../specs/sketches/pencil.css");
+
 /// A drawing with the pencil's style, ready for a frame.
 pub fn page(p: &Project, html: &str) -> String {
-    let style = p.sketches.get("sketches/pencil.css").map(String::as_str).unwrap_or("");
+    let style = p.sketches.get("sketches/pencil.css").map_or(PENCIL, String::as_str);
     format!("<!doctype html><meta charset=utf-8>{ALONE}<style>{style}</style>{html}")
 }
 

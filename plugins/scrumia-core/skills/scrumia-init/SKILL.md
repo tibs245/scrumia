@@ -82,8 +82,7 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "features"
-      strates: [business, app]
+      root: "specs/bricks"
 
   "tibs245/scrumia:scrumia-github-project":
     params:
@@ -268,7 +267,7 @@ it comes from, and a module named without one is not declared at all.
 
 | Module | What to know |
 |---|---|
-| `tibs245/scrumia:scrumia-specs` | Specs live in `features/`, per feature, as targeted files. |
+| `tibs245/scrumia:scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. Read them with `scrumia-spec find` and `show`. |
 | `tibs245/scrumia:scrumia-github-project` | Tickets, columns and PRs on GitHub. Nothing in the repo. |
 | `tibs245/scrumia:scrumia-teams` | Standing roles: manager, business, tech. |
 | `tibs245/scrumia:scrumia-discovery` | An idea goes through scoping before becoming a ticket. |
@@ -312,17 +311,17 @@ module changes it with nothing to rebuild.
 
 `scrumia-specs` — this project's specs module — describes itself with the block below.
 Read the file named by `acceptance_file` for its acceptance criteria, identifiers in
-`ac_id_format`; the file named by `global_index` at the root of `specs_root` lists every
-feature; the other per-feature files it may carry are listed under `catalog`.
+`ac_id_format`; `global_index` says how every feature is listed; what else a feature may
+carry is under `catalog`.
 
 ```
-specs_root: features/
-feature_index: index.md
-global_index: index.md
-acceptance_file: qa.md
-ac_id_format: AC-<n>
-changelog: CHANGELOG.md
-catalog: business.md, legal.md, archi.md, api-contract.md, tech.md, ux.md, security.md, devx.md
+specs_root: specs/bricks/
+feature_index: feature/<name>.md
+global_index: none, computed by `scrumia-spec list`
+acceptance_file: feature/<name>.md, section Criteria
+ac_id_format: <brick>.<criterion-name>
+changelog: none, git holds it
+catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
 
 ### Design contract
@@ -357,7 +356,7 @@ Write only the lines of modules actually plugged in. A table naming an absent mo
 
 **A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `specs/bricks/mechanism/claude-md-claims.md`'s AC-7. Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
 
-**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in `docs/adr/0012-specs-contract.md`: consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
+**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, or the one its setup skill named in Step 4 when the module has several formats, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in `docs/adr/0012-specs-contract.md`: consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
 
 **The `## Design contract` block follows the same rule**, copied from the plugged design module's `## Composition block` (`scrumia-design`: `skills/scrumia-design-system/SKILL.md`). Same reason, same discipline — and same omission when the slot is empty.
 

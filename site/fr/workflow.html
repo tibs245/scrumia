@@ -61,6 +61,7 @@
     <nav aria-label="Navigation principale">
       <a href="index.html">Aperçu</a>
       <a href="index.html#composer">Composer</a>
+      <a href="studio.html">Studio</a>
       <a href="workflow.html" aria-current="page">Déroulé</a>
       <a href="reference.html">Référence</a>
       <a href="about.html">À propos</a>
@@ -136,7 +137,7 @@ Human     │ revue PR, test → Done</code></pre>
         <p>Quatre conditions, toutes vérifiables :</p>
         <ul>
           <li>Une feature de rattachement existe et est à jour</li>
-          <li>Les critères d'acceptation sont écrits, identifiés <code>AC-n</code>, et peuvent échouer</li>
+          <li>Les critères d'acceptation sont écrits, chacun avec son identifiant, et peuvent échouer</li>
           <li>Le périmètre d'impact est connu : quelles apps, quels fichiers</li>
           <li>Aucune question ouverte ne bloque le début</li>
         </ul>
@@ -170,7 +171,7 @@ Human     │ revue PR, test → Done</code></pre>
           <li>Charger le contexte par le module de specs</li>
           <li><strong>Mettre à jour la spec avant le code</strong>, si le comportement change</li>
           <li>Implémenter <strong>en suivant le module d'implémentation de l'app et les modules branchés à côté</strong> — spécifique bat générique</li>
-          <li>Couvrir chaque <code>AC-n</code> avec un test qui peut échouer, au niveau le plus bas où il le pourrait</li>
+          <li>Couvrir chaque critère avec un test qui peut échouer, au niveau le plus bas où il le pourrait</li>
           <li>Autorevue, puis revue par les rôles selon le périmètre d'impact</li>
           <li>Ouvrir la PR</li>
         </ol>

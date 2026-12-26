@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — ScrumIA</title>
+<meta name="description" content="ScrumIA Studio : lire ce que fait un produit, répondre aux questions en attente, envoyer son travail. Et comment passer de la 0.6 à la 1.0.">
+<link rel="canonical" href="https://tibs245.github.io/scrumia/fr/studio.html">
+<link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/studio.html">
+<link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/studio.html">
+<link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScrumIA Studio">
+<meta property="og:description" content="ScrumIA Studio : lire ce que fait un produit, répondre aux questions en attente, envoyer son travail. Et comment passer de la 0.6 à la 1.0.">
+<meta property="og:url" content="https://tibs245.github.io/scrumia/fr/studio.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F5F0" media="(prefers-color-scheme: light)">
+<link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+/* Inline, and it has to stay that way: both decisions below are made before the
+   first paint, and an external file is a round trip the paint waits on.
+   1. The saved theme, or the reader watches one theme be replaced by the other.
+   2. The two gates the stylesheet reads. `.has-js` means a script is running, and
+      is what a capability may be gated on. `.js` means that *and* the reader wants
+      motion — so it may only hide pixels, never a control: a motion preference
+      that deletes a feature is an accessibility setting causing a functional loss. */
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem('scrumia-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  root.classList.add('has-js');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) root.classList.add('js');
+})();
+</script>
+<script defer src="../assets/theme.js"></script>
+<script defer src="../assets/motion.js"></script>
+<script defer src="../assets/header.js"></script>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- The light the whole page is lit by. Fixed and inert: the page scrolls past
+     it rather than carrying it along. -->
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="../assets/mark.svg" alt="" width="22" height="22">
+      Scrum<span>IA</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Aperçu</a>
+      <a href="index.html#composer">Composer</a>
+      <a href="studio.html" aria-current="page">Studio</a>
+      <a href="workflow.html">Déroulé</a>
+      <a href="reference.html">Référence</a>
+      <a href="about.html">À propos</a>
+      <a href="https://github.com/tibs245/scrumia">GitHub</a>
+      <span class="nav-rail" aria-hidden="true"></span>
+      <span class="lang">
+        <a href="../studio.html" lang="en">EN</a>
+        <a href="studio.html" aria-current="true" lang="fr">FR</a>
+      </span>
+      <button class="theme-btn" id="theme" title="Basculer le thème sombre" aria-label="Basculer le thème sombre" aria-pressed="false">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">nouveau dans la 1.0</p>
+  <h1>Voyez ce que fait votre produit</h1>
+  <p class="lead">ScrumIA Studio est une fenêtre sur les specs d'un projet, pour les personnes qui ne les lisent pas dans un éditeur. Il tourne sur votre machine, sur les fichiers de votre dépôt. Pas de serveur, pas de compte.</p>
+</header>
+
+<section id="overview">
+  <figure class="shot">
+    <picture>
+      <source srcset="../assets/studio/features-fr-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="../assets/studio/features-fr-light.jpg" alt="Le premier écran du studio : les fonctionnalités rangées par domaine, avec une recherche et un menu." width="1440" height="900" loading="lazy">
+    </picture>
+    <figcaption>Il s'ouvre sur les fonctionnalités. Ici, celles de ScrumIA lui-même.</figcaption>
+  </figure>
+</section>
+
+<section id="uses">
+  <h2>Ce que vous en faites</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Vous voulez</th><th>Dans le studio</th></tr></thead>
+      <tbody>
+        <tr><td>Savoir ce que fait le produit</td><td>L'arbre des fonctionnalités, ou la recherche rapide</td></tr>
+        <tr><td>Lire une fonctionnalité</td><td>Un dessin de son écran, puis ses règles, d'abord en mots simples</td></tr>
+        <tr><td>Voir ce qu'un changement touche</td><td>Les relations, et la carte de l'ensemble</td></tr>
+        <tr><td>Répondre à ce que demandent les agents</td><td>Une question à la fois : la situation, la réponse conseillée, les raisons</td></tr>
+        <tr><td>Décider d'une idée</td><td>La feuille de route : maintenant, ensuite, plus tard, refusée, chacune avec sa raison</td></tr>
+        <tr><td>Savoir ce qui est lourd, non testé ou répété</td><td>L'analyse</td></tr>
+        <tr><td>Envoyer votre travail sans connaître git</td><td>Partager : il enregistre, envoie et demande une relecture</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="journeys">
+  <h2>Tous les chemins sur un écran</h2>
+  <p>Ce qu'une personne traverse pour obtenir ce qu'elle est venue chercher : le bon chemin, ceux qui tournent mal, et les détours. Chacun a sa couleur et son trait. Un clic ouvre le détail d'un écran.</p>
+  <figure class="shot">
+    <picture>
+      <source srcset="../assets/studio/journeys-fr-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="../assets/studio/journeys-fr-light.jpg" alt="Les parcours : des écrans en cartes, reliés par des traits de couleur et des pointillés." width="1440" height="900" loading="lazy">
+    </picture>
+    <figcaption>Les parcours du studio, dans le studio.</figcaption>
+  </figure>
+</section>
+
+<section id="format">
+  <h2>De petits fichiers qui s'incluent</h2>
+  <p>Derrière la fenêtre, une spec est un ensemble de petits fichiers. Une règle suivie par plusieurs fonctionnalités est écrite une seule fois, et chaque fonctionnalité l'inclut par son nom.</p>
+<pre><code># The questions inbox
+
+- uses: constraint/one-write-queue
+
+## Rules
+
+- `can-wait`: A question that can wait never stops the work.
+
+## Criteria
+
+- `answer-comes-back` (nominal): Given a parked question, when the person answers, then the agent gets the answer.</code></pre>
+  <p>Corriger la règle partagée la corrige partout, et dit quelles fonctionnalités elle touche. Un agent pose une question et reçoit les quelques phrases qui y répondent, au lieu de lire tout un dossier.</p>
+</section>
+
+<section id="install">
+  <h2>L'installer</h2>
+  <p>Deux programmes, construits sur votre machine. Les deux demandent Rust, et Node 22 ou plus récent. D'abord la commande, dont les agents se servent :</p>
+<pre><code>cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec</code></pre>
+  <p>Ensuite la fenêtre. Seul Linux a été essayé pour l'instant.</p>
+<pre><code>git clone --branch scrumia-2027 https://github.com/tibs245/scrumia
+cargo run --release --manifest-path scrumia/studio/Cargo.toml -p scrumia-studio -- &lt;votre-projet&gt;</code></pre>
+</section>
+
+<section id="migrate">
+  <h2>Vous venez de la 0.6</h2>
+  <p>La plupart des projets n'ont rien à faire tout de suite. Cherchez votre ligne :</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Votre projet</th><th>Quoi faire</th></tr></thead>
+      <tbody>
+        <tr><td>A ses specs dans <code>features/</code></td><td>Rien tout de suite : elles continuent de marcher. Déplacez-les une à une, quand vous voulez</td></tr>
+        <tr><td>A des fichiers dans <code>.scrumia/impl/</code> ou <code>.scrumia/practices/</code></td><td>Déplacez-les dans <code>.scrumia/overrides/</code></td></tr>
+        <tr><td>Nomme un module <code>scrumia-practice-…</code></td><td>Donnez-lui son nouveau nom</td></tr>
+        <tr><td>Laisse tout, ou la documentation, se fusionner tout seul</td><td>Listez ce qui peut se fusionner : il n'y a plus de mot pour « tout »</td></tr>
+        <tr><td>Rien de tout cela</td><td>Mettez à jour</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Pas encore prêt ? Restez en 0.6</h3>
+  <p>L'ancienne version garde sa propre branche pendant que les projets migrent. Nommez-la dans <code>.claude/settings.json</code>, et retirez <code>ref</code> le jour où vous passez.</p>
+<pre><code>"source": { "source": "github", "repo": "tibs245/scrumia", "ref": "v0.6" }</code></pre>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md">Le guide complet</a>
+    <a class="btn btn-ghost" href="modules/scrumia-specs.html">Le module des specs</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>ScrumIA — une composition parmi d'autres. Pas encore éprouvé sur un projet réel ; un pilote est la prochaine étape.</span>
+    <span><a href="about.html">À propos</a> · <a href="https://github.com/tibs245/scrumia">Dépôt</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Décisions</a></span>
+    <span>ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.</span>
+  </div>
+</footer>
+
+</body>
+</html>

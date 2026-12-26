@@ -61,6 +61,7 @@
     <nav aria-label="Navigation principale">
       <a href="index.html" aria-current="page">Aperçu</a>
       <a href="index.html#composer">Composer</a>
+      <a href="studio.html">Studio</a>
       <a href="workflow.html">Déroulé</a>
       <a href="reference.html">Référence</a>
       <a href="about.html">À propos</a>
@@ -216,7 +217,7 @@
           <span class="slot-fill">scrumia-specs</span>
         </h3>
       </summary>
-      <p class="slot-answer">Un répertoire par feature, des fichiers créés seulement quand ils ont quelque chose à dire, des critères d'acceptation écrits d'abord puis transformés en tests.</p>
+      <p class="slot-answer">De petits fichiers qui s'incluent : une règle suivie par plusieurs fonctionnalités est écrite une seule fois. Les critères d'acceptation viennent d'abord et deviennent des tests. On les lit dans <a href="studio.html">le studio</a>.</p>
     </details>
 
     <details class="slot" name="slot">
@@ -329,7 +330,7 @@
         <div class="shelf" role="group" aria-labelledby="cq-specs">
           <label class="opt opt-1">
             <input type="radio" name="c-specs" value="scrumia-specs" checked>
-            <b>scrumia-specs</b><span>Un dossier par feature, des fichiers créés seulement quand ils ont quelque chose à dire, des critères d'acceptation écrits avant le code.</span>
+            <b>scrumia-specs</b><span>De petits fichiers qui s'incluent, pour qu'une règle partagée soit écrite une seule fois. Des critères d'acceptation écrits avant le code, et un studio pour tout lire.</span>
           </label>
           <label class="opt opt-2 opt-empty">
             <input type="radio" name="c-specs" value="" data-note="# pas de contrat de specs — les agents partent du texte du ticket">
@@ -737,7 +738,7 @@ apps:
 
 <section id="modules">
   <h2>Modules</h2>
-  <p class="section-intro">Douze livrés. Chacun est un plugin Claude Code standard — installez ce dont vous avez besoin.</p>
+  <p class="section-intro">Vingt-huit livrés. Chacun est un plugin Claude Code standard — installez ce dont vous avez besoin.</p>
 
   <div class="modules">
 
@@ -775,7 +776,7 @@ apps:
           <span class="mod-slot">specs</span>
         </span>
       </div>
-      <p class="mod-desc">Specs par feature, orientées TDD. Un catalogue de fichiers au lieu d'un seul document.</p>
+      <p class="mod-desc">Des specs en petits fichiers qui s'incluent, avec une commande pour les agents et un studio pour les personnes. Les décisions et les idées sont gardées à côté.</p>
       <div class="mod-foot"><span class="pill pill-ok">disponible</span><span class="pill">3 compétences</span></div>
       <code class="mod-cmd">/plugin install scrumia-specs@scrumia</code>
     </div>
@@ -866,7 +867,7 @@ apps:
           <span class="mod-slot">aucun slot</span>
         </span>
       </div>
-      <p class="mod-desc">Le cycle opérationnalisé pour un agent, la limite des mocks, la correspondance AC → test. Référence, audit, refactorisation.</p>
+      <p class="mod-desc">Le cycle rendu praticable pour un agent, la limite des mocks, un test par critère. Référence, audit, refactor.</p>
       <div class="mod-foot"><span class="pill pill-ok">disponible</span><span class="pill">3 compétences</span></div>
       <code class="mod-cmd">/plugin install scrumia-tdd@scrumia</code>
     </div>

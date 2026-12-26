@@ -835,6 +835,14 @@ fn a_criterion_counts_as_tested_only_when_it_names_an_automated_test() {
 }
 
 #[test]
+fn a_new_project_starts_sound_and_draws_with_our_pencil() {
+    let areas = "# The areas of the product\n\n- inbox Orders (violet): From a basket to a parcel.\n";
+    let empty = project(&[("specs/areas.md", areas), ("specs/languages.md", "# The languages of the project\n\n- en English (main)\n")]);
+    assert!(errors(&empty).is_empty());
+    assert!(sketch::page(&empty, "").contains("[data-n]"));
+}
+
+#[test]
 fn a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones() {
     let brick = INBOX.replace("\n\n## Why", "\n- sketch: sketches/x.html\n\n## Why");
     let draw = |html: &str| project(&[("specs/bricks/feature/inbox.md", brick.as_str()), ("specs/sketches/x.html", html)]);

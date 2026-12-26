@@ -61,6 +61,7 @@
     <nav aria-label="Main">
       <a href="index.html" aria-current="page">Overview</a>
       <a href="index.html#composer">Compose</a>
+      <a href="studio.html">Studio</a>
       <a href="workflow.html">Workflow</a>
       <a href="reference.html">Reference</a>
       <a href="about.html">About</a>
@@ -216,7 +217,7 @@
           <span class="slot-fill">scrumia-specs</span>
         </h3>
       </summary>
-      <p class="slot-answer">One directory per feature, files created only when they have something to say, acceptance criteria written first and turned into tests.</p>
+      <p class="slot-answer">Small files that include each other: a rule several features follow is written once. Acceptance criteria come first and are turned into tests. People read them in <a href="studio.html">the studio</a>.</p>
     </details>
 
     <details class="slot" name="slot">
@@ -329,7 +330,7 @@
         <div class="shelf" role="group" aria-labelledby="cq-specs">
           <label class="opt opt-1">
             <input type="radio" name="c-specs" value="scrumia-specs" checked>
-            <b>scrumia-specs</b><span>One directory per feature, files created only when they have something to say, acceptance criteria written before the code.</span>
+            <b>scrumia-specs</b><span>Small files that include each other, so a shared rule is written once. Acceptance criteria written before the code, and a studio to read it all.</span>
           </label>
           <label class="opt opt-2 opt-empty">
             <input type="radio" name="c-specs" value="" data-note="# no specs contract — agents work from the ticket text">
@@ -737,7 +738,7 @@ apps:
 
 <section id="modules">
   <h2>Modules</h2>
-  <p class="section-intro">Twelve shipped. Each is a standard Claude Code plugin — install what you need.</p>
+  <p class="section-intro">Twenty-eight shipped. Each is a standard Claude Code plugin — install what you need.</p>
 
   <div class="modules">
 
@@ -775,7 +776,7 @@ apps:
           <span class="mod-slot">specs</span>
         </span>
       </div>
-      <p class="mod-desc">Per-feature specs, TDD-oriented. A file catalog instead of one document.</p>
+      <p class="mod-desc">Specs as small files that include each other, with a command for the agents and a studio for people. Decisions and ideas are kept beside them.</p>
       <div class="mod-foot"><span class="pill pill-ok">available</span><span class="pill">3 skills</span></div>
       <code class="mod-cmd">/plugin install scrumia-specs@scrumia</code>
     </div>
@@ -866,7 +867,7 @@ apps:
           <span class="mod-slot">no slot</span>
         </span>
       </div>
-      <p class="mod-desc">The cycle operationalized for an agent, the mock boundary, AC-to-test mapping. Reference, audit, refactor.</p>
+      <p class="mod-desc">The cycle operationalized for an agent, the mock boundary, one test per criterion. Reference, audit, refactor.</p>
       <div class="mod-foot"><span class="pill pill-ok">available</span><span class="pill">3 skills</span></div>
       <code class="mod-cmd">/plugin install scrumia-tdd@scrumia</code>
     </div>

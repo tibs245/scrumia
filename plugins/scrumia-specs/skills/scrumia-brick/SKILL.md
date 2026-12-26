@@ -7,7 +7,7 @@ description: Writes, changes or converts a spec made of composed bricks (specs/b
 
 A **brick** is one file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`. A brick includes others by name, so a rule several features follow is written once.
 
-Experimental: a project uses this beside the per-feature format, and converts one feature at a time. A feature exists in one format only.
+This is the format a new project starts with. One that has features in the per-feature format keeps them, and converts them one at a time when it wants to. A feature exists in one format only.
 
 ## The format
 
@@ -82,7 +82,7 @@ A shared rule that does not suit one feature is not rewritten for everyone, and 
 
 ## The sketch
 
-A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. It shows what is on the screen and in what order, never a finished design.
+A fragment of HTML in `specs/sketches/`, drawn with the studio's pencil, or the project's own when it has a `specs/sketches/pencil.css`. Its classes: `box` a frame, `row` side by side with room between, `cols` columns, `btn` a button, `on` the chosen one, `dim` secondary. It shows what is on the screen and in what order, never a finished design.
 
 - An element that draws a rule names it: `<p data-rule="nothing-lost">…</p>`, or `data-rule="kind/name.fact"` for a rule it includes. The studio numbers it and puts the sentence beside it.
 - Name the rule on the whole place it concerns, never on its first word: the studio fills that place and frames it by its level. On a `.box`, or on what holds others, it reads as a card; on a line or a paragraph, as a section; on a `<span>`, as a detail.
@@ -168,3 +168,19 @@ scrumia-spec weigh <brick>
 `weigh` counts the words once everything it includes is brought in. A part that is large and included by one feature only gains nothing from being apart.
 
 Before merging beside other branches, `scrumia-spec cross <branch> <other>` reports contradictions git merges without a word.
+
+## Composition block
+
+This module's contract with the rest of ScrumIA, for a project whose specs are composed. `scrumia-init` copies it verbatim into `CLAUDE.md`, under `## Specs contract`, and the other modules read it there.
+
+```
+specs_root: specs/bricks/
+feature_index: feature/<name>.md
+global_index: none, computed by `scrumia-spec list`
+acceptance_file: feature/<name>.md, section Criteria
+ac_id_format: <brick>.<criterion-name>
+changelog: none, git holds it
+catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
+```
+
+The criteria of a feature are its own and those of what it includes: `scrumia-spec show <feature> --view test` gives both.

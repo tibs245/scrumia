@@ -1,6 +1,6 @@
 ---
 name: scrumia-specs-setup
-description: Installs the specs tree in a project — features/business and features/app per application. Invoked by scrumia-init when this module occupies the specs slot, or by hand to check the installation.
+description: Installs the specs tree in a project — composed bricks under specs/, or the former per-feature directories where a project already has them. Invoked by scrumia-init when this module occupies the specs slot, or by hand to check the installation.
 ---
 
 # Installing the specs
@@ -13,22 +13,47 @@ One thing only: the specs live **in the repository, next to the code**. No separ
 
 That's a choice, not a given. It costs: the repository grows, and the specs follow the code's lifecycle. It pays: no synchronization between two repositories, and the agent that implements reads the spec in the same place as the code.
 
-## Step 1 — Read the configuration
+## Step 1 — Which format
 
-In `.scrumia/config.yaml`:
+| What the project has | Format |
+|---|---|
+| `specs/bricks/` | **Composed.** Check the tree, change nothing |
+| Features written as directories holding an `index.md` | **Per-feature.** They keep working as they are, and nothing is created. Say that composed specs exist. The person wants to move to them: create the composed tree beside, and convert nothing here |
+| Both | A conversion under way. The contract is the composed one, and the per-feature directories stay until each is converted |
+| Neither | **Composed**, unless the person asks for the other |
 
-```yaml
-settings:
-  specs:
-    root: "features"        # where the specs live
-    strates: [business, app]  # the chosen splitting
-```
-
-If `settings.specs` is absent, propose these defaults and write them. An implicit setting is a setting you cannot change.
-
-**`settings.specs.root` is this module's own setup-time choice — not what consumers read.** The authoritative value other modules act on is the `## Specs contract` block `scrumia-init` copies into `CLAUDE.md` from this module's `## Composition block` (`skills/scrumia-feature/SKILL.md`, `docs/adr/0012-specs-contract.md`). If this step sets `root` to something other than that block's `specs_root`, update the `## Composition block` to match, or tell the user to re-run `scrumia-init` so `CLAUDE.md` catches up. `settings.specs.root` alone is read by nobody else, by design.
+Composed specs are read and checked by an engine that is installed apart, `scrumia-spec`. Run `scrumia-spec check`: when the engine is missing, the command says how to install it. Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
 
 ## Step 2 — Create the tree
+
+Composed:
+
+```
+specs/
+├── bricks/
+│   ├── feature/      # what a person gets from the product, one file each
+│   ├── constraint/   # what several features must respect
+│   ├── mechanism/    # how something several features share works
+│   └── data/         # what is written down, and in what shape
+├── areas.md          # the groups features are sorted under
+└── languages.md      # the languages summaries are written in
+```
+
+A `.gitkeep` in each empty directory. Ask for the two files' content rather than inventing it: three to six areas of the product, and the main language, with any other one people read in.
+
+```markdown
+# The areas of the product
+
+- inbox Orders (violet): From a basket to a parcel.
+```
+
+```markdown
+# The languages of the project
+
+- en English (main)
+```
+
+Per-feature, only when Step 1 says so:
 
 ```
 <root>/
@@ -37,24 +62,23 @@ If `settings.specs` is absent, propose these defaults and write them. An implici
     └── <app>/         # the "how" — one directory per declared app
 ```
 
-A `.gitkeep` in each empty directory.
+`<root>` is `root` under this module's `params:` in `.scrumia/config.yaml`, `features` when absent, and the apps come from `apps:`. An app not listed there has no specs directory — that's consistent, not an oversight. The global index at its root, named by the contract's `global_index` key, lists every feature: write it, and correct it when a feature is added.
 
-The apps come from `apps:` in the configuration. An app not listed there has no specs directory — that's consistent, not an oversight.
-
-**No example feature.** An example never deleted becomes a reference by accident, and it's then harder to fix than to write.
-
-Seed the global index too — run `python3 tools/build_features_index.py` from the repo root to write `<root>/index.md` (the file named by the contract's `global_index` key). Re-run it whenever the tree changes and the index would otherwise drift; the tool ships with this repo's own layout, so a project that vendors this module without its `tools/` directory regenerates the file some other way.
+**No example feature, in either format.** An example never deleted becomes a reference by accident, and it's then harder to fix than to write.
 
 ## Step 3 — Provide its composition line
 
-This module describes itself in `CLAUDE.md`. Return to `scrumia-init` the line to insert:
+This module describes itself in `CLAUDE.md`. Return to `scrumia-init` the line to insert, and which block to copy under `## Specs contract`:
 
-```markdown
-| Specs | `scrumia-specs` | Specs live in `features/`, one per feature, as targeted files. `index.md`, `business.md`, `qa.md` and `CHANGELOG.md` are mandatory; the rest exist only if they have content. See the `scrumia-feature` skill. |
-```
+| Format | Line | Block |
+|---|---|---|
+| Composed | `Specs live in specs/bricks/, as small files that include each other. Read them with scrumia-spec find and show.` | *Composition block* of the `scrumia-brick` skill |
+| Per-feature | `Specs live in features/, one directory per feature, as targeted files.` | *Composition block* of the `scrumia-feature` skill |
+
+That block is what every other module reads to find the specs, so `root` in `params:` and `specs_root` in the block must name the same place. Where they differ, correct the block.
 
 ## Step 4 — Report back
 
-What was created, what already existed, the apps without a specs directory.
+The format and why, what was created, what already existed, whether the engine answers.
 
-Then state what's next: `scrumia-feature` to write a first feature, or the scoping module if it's plugged in.
+Then state what's next: `scrumia-brick` to write a first feature (`scrumia-feature` in a per-feature project), or the scoping module if it's plugged in.

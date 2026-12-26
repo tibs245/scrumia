@@ -18,7 +18,7 @@ So: separate the questions, provide a replaceable answer to each one, and docume
 | `tracker` | Where does state live: tickets, columns, PRs? | `scrumia-github-project` |
 | `team` | Which standing roles, with what scope? | `scrumia-teams` |
 | `discovery` | How does an idea become scoped work? | `scrumia-discovery` |
-| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-solidjs` |
+| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-reactjs`, `scrumia-impl-solidjs`, `scrumia-kotlin` |
 | `design` | Where does the design system live? | `scrumia-design` |
 
 An empty slot is not a breakdown: it is a capability the project does not have, and the agents adapt what they propose.
@@ -37,13 +37,19 @@ A design based on declared verbs and dynamic resolution was rejected: the indire
 
 They are its author's, on his projects. Each one is a module, so each one can be replaced.
 
-### `scrumia-specs` — per-feature specs, TDD-oriented
+### `scrumia-specs` — specs composed of bricks
 
-A feature is a directory of targeted files, each the output of one **angle** — one way of interrogating the feature. The optional ones are created only if they have content, so an absence becomes an assertion: no `legal.md` means "nothing legal at stake". Four files sit outside that test because the module mandates them — `index.md`, `qa.md`, `CHANGELOG.md`, `business.md`: a feature has to stay findable, followable over time, testable, and worth building — every feature states its value.
+A spec is a set of small files that include each other by name. A rule several features follow lives in one of them, written once; a feature says what it adds, and what it includes. A reader asks a question or names a brick, gets it with the list of what it includes, and opens only what it lacks.
 
-`qa.md` is central rather than an appendix: acceptance criteria carry stable identifiers, are written before the implementation, and become the tests.
+Criteria have names, never numbers, so two branches cannot take the same one. They are written before the code, and become the tests. Nothing computed is stored: which features a rule reaches is worked out when asked. What was decided and why, and what was thought of and not approved, sit beside in `specs/decisions/` and `specs/proposals/`.
 
-Each angle ships its own activation questions, template and review checklist, so whether an optional file is owed is answered rather than felt — and a project can override any of them through `params.angles`. The price: a bit more judgment at writing time than with a fixed template. See [`format-feature.md`](../plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md) and [ADR-0004](adr/0004-feature-splitting.md).
+The price: a compiled command to install, and a mistake in a shared brick that is wrong in every feature at once. See [ADR-0027](adr/0027-specs-as-composed-bricks.md).
+
+The former format, one directory of targeted files per feature, is still written and read: a project converts one feature at a time, or never. See [`format-feature.md`](../plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md) and [ADR-0004](adr/0004-feature-splitting.md).
+
+### ScrumIA Studio — for whoever does not read specs in an editor
+
+A window on those files, on your machine: the features, the screens, the paths through them, the questions waiting for somebody. It is no module and fills no slot; a module may configure parts of it. See [`studio.md`](studio.md).
 
 ### `scrumia-github-project` — state outside the repo
 
@@ -108,9 +114,10 @@ The composition is therefore versioned with the project: it goes through a PR, i
 ```
 my-project/
 ├── apps/                    ← the code
-├── features/                ← if the specs module is plugged in
-│   ├── business/
-│   └── app/<app>/
+├── specs/                   ← if the specs module is plugged in
+│   ├── bricks/              ← feature/, constraint/, mechanism/, data/
+│   ├── decisions/           ← questions, answers, and why
+│   └── proposals/           ← thought of, not approved
 ├── docs/adr/
 ├── .scrumia/config.yaml     ← the composition and its settings
 ├── .claude/settings.json    ← the enabled modules
@@ -124,8 +131,10 @@ One repo per project. The feature lives next to the code it describes, so the ag
 - [`composition.md`](composition.md) — the slots, the config, how to write a module
 - [`modules.md`](modules.md) — the existing modules and their scope
 - [`modules-implementation.md`](modules-implementation.md) — the contract of an implementation module
+- [`studio.md`](studio.md) — the window on the specs, and the command agents use
+- [`migrating-to-1.0.md`](migrating-to-1.0.md) — what a project on 0.6 must do
 - [`agents.md`](agents.md) — the three roles
-- [`format-feature.md`](../plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md) — the chosen spec format, shipped beside `scrumia-feature`
+- [`format-feature.md`](../plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md) — the former spec format, still supported
 - [`format-changelog.md`](format-changelog.md) — what a changelog owes its reader
 - [`dev-flow.md`](dev-flow.md) — the end-to-end flow
 - [`roadmap.md`](roadmap.md) — the current progress

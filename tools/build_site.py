@@ -44,7 +44,7 @@ TOKENS_SRC = ROOT / "design" / "tokens.css"
 TOKENS_OUT = SITE / "assets" / "tokens.css"
 REPO_URL = "https://github.com/tibs245/scrumia"
 SITE_URL = "https://tibs245.github.io/scrumia/"
-PAGES = ["index", "workflow", "reference", "about"]
+PAGES = ["index", "studio", "workflow", "reference", "about"]
 # The two registers #extends draws (#296) — named rather than auto-picked, re-checked
 # against the live composition by extends_map_specials on every build.
 EXTENDS_FIGURE = {"populated": "implement", "empty": "sprint"}

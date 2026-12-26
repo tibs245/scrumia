@@ -30,5 +30,6 @@
   "conn_dir_opens": "ouvre",
   "conn_dir_contributes": "contribue",
   "conn_no_contribution": "aucune contribution",
-  "footer_non_affiliation": "ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic."
+  "footer_non_affiliation": "ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.",
+  "nav_studio": "Studio"
 }

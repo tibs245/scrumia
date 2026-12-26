@@ -5,6 +5,8 @@ description: Creates, updates or audits a ScrumIA feature in features/. Applies 
 
 # Writing a ScrumIA feature
 
+**Is this the project's format?** Where `CLAUDE.md`'s `## Specs contract` gives `specs_root: specs/bricks/`, the specs are composed: leave this skill and use `scrumia-brick`. This one serves the projects whose features are directories.
+
 A feature is not a document, it's a **directory of targeted files**. Each file is the
 output of one **angle** — one way of interrogating the feature — and each angle ships
 its own questions, template and review guard-rails in

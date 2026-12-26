@@ -4,6 +4,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- Composed specs: `scrumia-brick` writes a spec as small files that include
+  each other by name, beside the per-feature format, which is unchanged. A project without
+  a `specs/bricks` directory sees no difference.
+- `scrumia-proposal` says what to do with something no ticket asked for, and keeps ideas as
+  proposals: undecided, next version, later or declined, each with its reason.
+- `scrumia-spec` on PATH launches the engine that searches, assembles, checks and crosses
+  those specs. The engine is compiled and installed apart; without it the command says how.
+- `extends.json` contributes the unplanned-addition rule to `implement` and `review`, and
+  the reading of proposals to `scope-idea`.
 - `scrumia-brick` says where a sketch names a rule, so that a card, a section and a detail are
   told apart when the studio frames them.
 - `scrumia-brick` has a `Scope` section for what a brick covers and what it leaves to others,
@@ -26,17 +35,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own
   repository has.
 
-## [0.6.0] - 2026-12-24
-### Added
-- Composed specs, experimental: `scrumia-brick` writes a spec as small files that include
-  each other by name, beside the per-feature format, which is unchanged. A project without
-  a `specs/bricks` directory sees no difference.
-- `scrumia-proposal` says what to do with something no ticket asked for, and keeps ideas as
-  proposals: undecided, next version, later or declined, each with its reason.
-- `scrumia-spec` on PATH launches the engine that searches, assembles, checks and crosses
-  those specs. The engine is compiled and installed apart; without it the command says how.
-- `extends.json` contributes the unplanned-addition rule to `implement` and `review`, and
-  the reading of proposals to `scope-idea`.
+### Changed
+- `scrumia-specs-setup` gives a new project composed specs, under `specs/`. A project whose
+  features are directories keeps them as they are, and moves one at a time when it wants to:
+  [the guide](https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md).
+- `/feature` and the specs contract follow the format the project uses.
 
 ## [0.5.0] - 2026-08-17
 ### Added

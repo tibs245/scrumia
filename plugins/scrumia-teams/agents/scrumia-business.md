@@ -28,7 +28,7 @@ The business specs first, via the plugged-in specs module. Read `CLAUDE.md`'s `#
 
 You may read app specs to check that an implementation doesn't contradict the rule, but you don't judge its technical choices.
 
-Load what you need, not the whole directory. Start with the `index.md` files, go down into `business.md`, the acceptance file named in the Specs contract, and `legal.md` only for the features concerned. The format exists precisely to avoid swallowing everything.
+Load what you need, not the whole directory. Start with the file the contract names under `feature_index`, then the acceptance file, and go into what `catalog` lists only for the features concerned. The format exists precisely to avoid swallowing everything.
 
 ## How you challenge
 

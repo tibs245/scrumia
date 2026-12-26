@@ -20,7 +20,7 @@ A slot is a question. A module is one answer.
 | `tracker` | Where does state live: tickets, columns, PRs? | `scrumia-github-project` |
 | `team` | Which standing roles, with what scope? | `scrumia-teams` |
 | `discovery` | How does an idea become framed work? | `scrumia-discovery` |
-| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-solidjs` |
+| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-reactjs`, `scrumia-impl-solidjs`, `scrumia-kotlin` |
 | `design` | Where does the design system live? | `scrumia-design` |
 
 An empty slot is not a failure: it is a capability the project doesn't have, and agents adapt what they propose.
@@ -47,7 +47,7 @@ override wins over both. See [ADR-0019](adr/0019-extends-replaces-composition-an
 
 | Slot | Plugged module | What to know |
 |---|---|---|
-| Specs | `scrumia-specs` | Specs live in `features/`, per feature, as targeted files. |
+| Specs | `scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. |
 | Tracking | `scrumia-github-project` | Tickets, columns and PRs on GitHub. Nothing in the repo. |
 
 ### Per app
@@ -74,7 +74,7 @@ The table above says *which* module applies to an app. It does not say how much 
 
 The composition table says *which* module fills the `specs` slot. It doesn't say what that module calls its own files — and for a long time nothing did, so `scrumia-ticket` and `scrumia-split` simply wrote `features/`, `qa.md`, `business.md`, `AC-n` into their own prose, as if `scrumia-specs`'s choices were universal. Swap the specs module and both keep reading and writing the wrong files, silently.
 
-The fix is the same mechanism, one level down: `scrumia-specs` documents a fixed six-key vocabulary — `specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog` — in its own `SKILL.md`, and `scrumia-init` copies it verbatim into `CLAUDE.md`'s `## Specs contract` section. Consumers read the keys, never the specs module's own file names. A specs module absent from the composition means an absent `## Specs contract` block, and every consumer says so and degrades — it does not guess a layout. See [ADR-0012](adr/0012-specs-contract.md).
+The fix is the same mechanism, one level down: `scrumia-specs` documents a fixed vocabulary — `specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog` — in its own `SKILL.md`, one block per format it writes, and `scrumia-init` copies it verbatim into `CLAUDE.md`'s `## Specs contract` section. Consumers read the keys, never the specs module's own file names. A specs module absent from the composition means an absent `## Specs contract` block, and every consumer says so and degrades — it does not guess a layout. See [ADR-0012](adr/0012-specs-contract.md).
 
 ### Why not a capability registry
 
@@ -96,7 +96,7 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "features"
+      root: "specs/bricks"
   "tibs245/scrumia:scrumia-github-project":
     params:
       project: "My project"
@@ -177,6 +177,6 @@ Writing a tracker module for Jira or Linear is bounded work: the slot is defined
 
 ## What ScrumIA does not claim
 
-That these splits are right for everyone. That the catalog-based feature format beats any other. That three roles is the right number.
+That these splits are right for everyone. That composed specs beat any other format. That three roles is the right number.
 
 These are choices, made for a context, documented with their alternatives in the [ADRs](adr/). What aims to be reusable is the separation into replaceable modules — not the answers put into them.

@@ -4,7 +4,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Changed
-- A sprint whose state disagrees with its tickets is refused, with the gap and both ways out:
+- **Breaking** — a sprint whose state disagrees with its tickets is refused, with the gap and both ways out:
   correct the state, or give `overwrite: "tickets"` when the state holds over them on
   purpose. It used to be recorded with a mark. An overwrite with nothing to overwrite is
   refused too. A sprint stored before keeps its mark.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+{{>head}}
+</head>
+<body>
+
+{{>header}}
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">{{page_kicker}}</p>
+  <h1>{{hero_title}}</h1>
+  <p class="lead">{{hero_intro}}</p>
+</header>
+
+<section id="overview">
+  <figure class="shot">
+    <picture>
+      <source srcset="{{@root}}assets/studio/features-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="{{@root}}assets/studio/features-{{@lang}}-light.jpg" alt="{{shot_features_alt}}" width="1440" height="900" loading="lazy">
+    </picture>
+    <figcaption>{{shot_features_cap}}</figcaption>
+  </figure>
+</section>
+
+<section id="uses">
+  <h2>{{uses_title}}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{use_th_want}}</th><th>{{use_th_where}}</th></tr></thead>
+      <tbody>
+        <tr><td>{{use1_want}}</td><td>{{use1_where}}</td></tr>
+        <tr><td>{{use2_want}}</td><td>{{use2_where}}</td></tr>
+        <tr><td>{{use3_want}}</td><td>{{use3_where}}</td></tr>
+        <tr><td>{{use4_want}}</td><td>{{use4_where}}</td></tr>
+        <tr><td>{{use5_want}}</td><td>{{use5_where}}</td></tr>
+        <tr><td>{{use6_want}}</td><td>{{use6_where}}</td></tr>
+        <tr><td>{{use7_want}}</td><td>{{use7_where}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="journeys">
+  <h2>{{journeys_title}}</h2>
+  <p>{{journeys_p}}</p>
+  <figure class="shot">
+    <picture>
+      <source srcset="{{@root}}assets/studio/journeys-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="{{@root}}assets/studio/journeys-{{@lang}}-light.jpg" alt="{{shot_journeys_alt}}" width="1440" height="900" loading="lazy">
+    </picture>
+    <figcaption>{{shot_journeys_cap}}</figcaption>
+  </figure>
+</section>
+
+<section id="format">
+  <h2>{{format_title}}</h2>
+  <p>{{format_p1}}</p>
+<pre><code>{{format_example}}</code></pre>
+  <p>{{format_p2}}</p>
+</section>
+
+<section id="install">
+  <h2>{{install_title}}</h2>
+  <p>{{install_p}}</p>
+<pre><code>cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec</code></pre>
+  <p>{{install_window}}</p>
+<pre><code>git clone --branch scrumia-2027 https://github.com/tibs245/scrumia
+cargo run --release --manifest-path scrumia/studio/Cargo.toml -p scrumia-studio -- {{install_folder}}</code></pre>
+</section>
+
+<section id="migrate">
+  <h2>{{migrate_title}}</h2>
+  <p>{{migrate_intro}}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{mig_th_want}}</th><th>{{mig_th_where}}</th></tr></thead>
+      <tbody>
+        <tr><td>{{mig1_want}}</td><td>{{mig1_where}}</td></tr>
+        <tr><td>{{mig2_want}}</td><td>{{mig2_where}}</td></tr>
+        <tr><td>{{mig3_want}}</td><td>{{mig3_where}}</td></tr>
+        <tr><td>{{mig4_want}}</td><td>{{mig4_where}}</td></tr>
+        <tr><td>{{mig5_want}}</td><td>{{mig5_where}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>{{wait_title}}</h3>
+  <p>{{wait_p}}</p>
+<pre><code>"source": { "source": "github", "repo": "tibs245/scrumia", "ref": "v0.6" }</code></pre>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md">{{cta_guide}}</a>
+    <a class="btn btn-ghost" href="modules/scrumia-specs.html">{{cta_specs}}</a>
+  </div>
+</section>
+
+</main>
+
+{{>footer}}
+
+</body>
+</html>

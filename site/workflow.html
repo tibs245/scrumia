@@ -61,6 +61,7 @@
     <nav aria-label="Main">
       <a href="index.html">Overview</a>
       <a href="index.html#composer">Compose</a>
+      <a href="studio.html">Studio</a>
       <a href="workflow.html" aria-current="page">Workflow</a>
       <a href="reference.html">Reference</a>
       <a href="about.html">About</a>
@@ -136,7 +137,7 @@ Human     │ review PR, test → Done</code></pre>
         <p>Four conditions, all checkable:</p>
         <ul>
           <li>A feature it belongs to exists and is current</li>
-          <li>Acceptance criteria are written, identified <code>AC-n</code>, and can fail</li>
+          <li>Acceptance criteria are written, each with its identifier, and can fail</li>
           <li>The blast radius is known: which apps, which files</li>
           <li>No open question blocks the start</li>
         </ul>
@@ -170,7 +171,7 @@ Human     │ review PR, test → Done</code></pre>
           <li>Load context through the specs module</li>
           <li><strong>Update the spec before the code</strong>, if behaviour changes</li>
           <li>Implement <strong>following the app's implementation module and the modules plugged in beside it</strong> — specific beats generic</li>
-          <li>Cover each <code>AC-n</code> with a test that can fail, at the lowest level where it could</li>
+          <li>Cover each criterion with a test that can fail, at the lowest level where it could</li>
           <li>Self-review, then role review based on blast radius</li>
           <li>Open the PR</li>
         </ol>

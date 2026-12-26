@@ -10,6 +10,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 
 ### Changed
+- The business role finds the specs through the contract alone, whatever their format.
 - `scrumia-sprint` and `scrumia-sprint-fast` — once the human has launched, each ticket of the
   batch moves to the `selected` step (`To dev`), and the board shows what is in the sprint.
 - `scrumia-sprint` — a ticket's gate 1 runs the unit tests of the app it touches, not of all.

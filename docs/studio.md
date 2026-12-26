@@ -1,0 +1,44 @@
+# ScrumIA Studio
+
+A window on a project's specs, for the people who do not read them in an editor. It shows what the product does, what was decided and why, and what waits for an answer. The agents read the same files through one command, `scrumia-spec`, whether the window is open or not.
+
+It works on files in the repository. No server, no account, nothing leaves the machine unless you send it.
+
+## What you do with it
+
+| You want to | Where |
+|---|---|
+| Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
+| Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
+| See what a change reaches | **Relations** and the map |
+| Follow what a person goes through | **Journeys**: every path on one screen, the good one, the ones that go wrong and the detours |
+| Answer what the agents ask | **To do**, then the question: the situation, the answer advised, the reasons |
+| Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
+| Know what is heavy, untested or repeated | **Analysis** |
+| Send your work without knowing git | **Share**: a line of work, a record, a proposal to review |
+
+A drawing can be seen as a phone, half a screen or a whole one, and alone over the whole window.
+
+Reading takes the language, the letters (OpenDyslexic among them), the size and the colours you choose. Those choices are yours: they stay on your machine.
+
+## Installing it
+
+Two programs, built from this repository. Both need Rust, and Node 22 or newer with npm.
+
+The command, which agents and checks need:
+
+```bash
+cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec
+```
+
+The window, from a clone. Only Linux has been tried; [what each system needs](../studio/README.md#window) is in the studio's own README.
+
+```bash
+cargo run --release --manifest-path studio/Cargo.toml -p scrumia-studio -- <folder of the project>
+```
+
+Without the window, `scrumia-spec export studio.html` writes the same screens in one read-only page to send to somebody.
+
+## Its specs
+
+What the studio must do is written in its own format: the `studio-*` files of [`specs/bricks/feature/`](../specs/bricks/feature/). How its code is laid out is in [`studio/README.md`](../studio/README.md).

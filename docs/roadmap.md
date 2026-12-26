@@ -17,6 +17,18 @@
 - [x] Validation: 11 plugins and the marketplace pass, 29 skills and 3 agents load
 - [x] Repo fully in English
 
+## Version 1.0
+
+Specs composed of bricks, ScrumIA Studio, decisions and proposals beside the specs. It is written on the `scrumia-2027` branch; `v0.6` keeps the former version.
+
+Done when the person who maintains the project says so. Then, in this order:
+
+- [ ] Set ADR-0027 and ADR-0028 to accepted
+- [ ] Give each module its number, from its `Unreleased` section and [ADR-0017](adr/0017-version-bump-and-commit-signal.md), and date that section
+- [ ] Give the marketplace and the studio the number `1.0.0`
+- [ ] Take `--branch scrumia-2027` out of the install command: `docs/studio.md`, the site, and `plugins/scrumia-specs/bin/scrumia-spec`
+- [ ] Merge into `main`, then tag `v1.0.0`
+
 ## Next milestone — validate on a pilot project
 
 The only step that can invalidate the design.
@@ -50,7 +62,7 @@ What the pilot must settle:
 
 ## Later — extend
 
-- [ ] **`scrumia-design`** — build on `DesignSync` and the `/design-sync` skill
+- [x] **`scrumia-design`** — build on `DesignSync` and the `/design-sync` skill
 - [x] **`scrumia-ceremonies`** — not built. The retrospective and the debt audit are specified in `specs/bricks/feature/ceremonies.md` and enacted through the plugged-in modules; the refactor session is dropped, its only artefact being the PR a ticket already produces
 - [ ] **`scrumia-tracker-local`** — a file-based tracker, to prove that the `tracker` slot is actually replaceable
 - [ ] **`scrumia-hexagonal`** — ports-and-adapters, once the first two survive the pilot
