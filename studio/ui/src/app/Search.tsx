@@ -145,7 +145,7 @@ function withHits(m: Model, groups: Found[], hits: Hit[], text: string): Found[]
       note: m.data.pages.find((p) => p.id === x.at)?.source,
       sign: <Icon name="book-open" />,
     }));
-  const all = hits.filter((x) => x.source === "brick" || x.source === "feature");
+  const all = hits.filter((x) => x.source === "brick" || x.source === "legacy");
   const rules: Option[] = all
     .slice(0, 5)
     .map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: `${opens(m, x)}?${x.at}`, note: x.title, sign: signOf(m, x) }));

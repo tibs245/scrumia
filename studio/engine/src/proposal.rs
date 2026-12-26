@@ -212,12 +212,23 @@ pub fn render(p: &Proposal) -> String {
 
 /// Records which wording each change was written against.
 pub fn stamp(project: &Project, p: &Proposal) -> Result<Proposal, String> {
+    stamped(project, p, true)
+}
+
+/// The same for the changes that do not say it yet.
+pub fn stamp_new(project: &Project, p: &Proposal) -> Result<Proposal, String> {
+    stamped(project, p, false)
+}
+
+fn stamped(project: &Project, p: &Proposal, again: bool) -> Result<Proposal, String> {
     let mut p = p.clone();
     for c in &mut p.changes {
         let target = c.target();
         if let Change::Change { brick, name, seen, .. } | Change::Remove { brick, name, seen } = c {
-            let fact = project.bricks.get(brick).and_then(|b| b.fact(name)).ok_or(format!("{target} does not exist"))?;
-            *seen = Some(fingerprint(&fact.text));
+            if again || seen.is_none() {
+                let fact = project.bricks.get(brick).and_then(|b| b.fact(name)).ok_or(format!("{target} does not exist"))?;
+                *seen = Some(fingerprint(&fact.text));
+            }
         }
     }
     Ok(p)
@@ -313,7 +324,12 @@ pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
     let mut groups: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for brick in p.bricks() {
         let mut owner = brick.clone();
+        let mut met = BTreeSet::from([owner.clone()]);
         while let ([only], false) = (&next.direct_dependents(&owner)[..], owner.starts_with("feature/")) {
+            // A circle has no top: `check` refuses it, and nothing here may turn in it.
+            if !met.insert(only.to_string()) {
+                break;
+            }
             owner = only.to_string();
         }
         groups.entry(owner).or_default().insert(brick);
@@ -438,9 +454,23 @@ pub fn edits(p: &Proposal) -> Edits {
     Edits::one(path(&p.id), render(p))
 }
 
+/// Says which text of it was read.
+pub fn mark(p: &Proposal) -> String {
+    fingerprint(&render(p))
+}
+
+/// What a person approves is what was on their screen: an agent may have rewritten it since.
+pub(crate) fn as_seen(seen: Option<&str>, now: &str) -> Result<(), String> {
+    if seen.is_some_and(|s| s != now) {
+        return Err("This text changed since you read it. It is shown again: read it, then decide.".into());
+    }
+    Ok(())
+}
+
 /// The tickets it opens, and the bricks as they read once it is taken. The proposal goes away.
-pub fn approved(project: &Project, id: &str) -> Result<(Vec<Ticket>, Edits), String> {
+pub fn approved(project: &Project, id: &str, seen: Option<&str>) -> Result<(Vec<Ticket>, Edits), String> {
     let p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?;
+    as_seen(seen, &mark(p))?;
     let blockers = blockers(project, p);
     if !blockers.is_empty() {
         return Err(blockers.join("\n"));

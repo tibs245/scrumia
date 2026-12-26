@@ -36,6 +36,12 @@ pub fn all(project: &Project) -> Vec<Finding> {
     out.extend(proposals(project));
     out.extend(decisions(project));
     out.extend(moves(project));
+    if project.languages.len() > 1 {
+        let twice = crate::summary::shared_addresses(project).into_iter();
+        out.extend(twice.map(|at| {
+            warning("specs/journeys", format!("two sentences are both `{at}`, and a translation could follow only one: name a rule on one of the steps, or say it once"))
+        }));
+    }
     out.extend(crate::summary::findings(project).into_iter().map(|(wrong, about, message)| Finding { error: wrong, about, message }));
     out
 }
@@ -260,7 +266,7 @@ fn both_formats(project: &Project) -> Vec<Finding> {
 
 /// What a change to the rules can break: the bricks, and the decisions and journeys that speak of them.
 pub fn rules(project: &Project) -> Vec<Finding> {
-    bricks(project).into_iter().chain(decisions(project)).chain(moves(project)).collect()
+    bricks(project).into_iter().chain(both_formats(project)).chain(decisions(project)).chain(moves(project)).collect()
 }
 
 fn decisions(project: &Project) -> Vec<Finding> {
@@ -324,5 +330,9 @@ fn placeholders(text: &str) -> Vec<String> {
 }
 
 fn cites_ticket(text: &str) -> bool {
-    text.split('#').skip(1).any(|r| r.starts_with(|c: char| ('1'..='9').contains(&c)))
+    text.split('#').skip(1).any(|r| {
+        let word = r.split(|c: char| !c.is_ascii_alphanumeric()).next().unwrap_or_default();
+        // Six digits are a colour, and so is a word that mixes letters in.
+        !word.starts_with('0') && (1..6).contains(&word.len()) && word.bytes().all(|b| b.is_ascii_digit())
+    })
 }

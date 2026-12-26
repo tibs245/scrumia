@@ -1,3 +1,42 @@
+import type { Board, Branch, BranchView, Doubt, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+
+export type Kept = { path: string | null; chosen: Record<string, string> };
+export type Opened = { title: string; body: string }[];
+/** What the window answers, as `studio/app/src/main.rs` names it. */
+type Commands = {
+  studio: () => Studio;
+  projects: () => KnownProject[];
+  waiting: () => Doubt | null;
+  leave_closed: () => void;
+  open: (x: { path: string; sure: boolean }) => boolean;
+  forget: (x: { root: string }) => void;
+  workspace: () => Workspace;
+  branches: () => Branch[];
+  branch: (x: { name: string }) => BranchView;
+  pull_request: () => PullRequest | null;
+  tickets: (x: { finished: boolean }) => Board;
+  page: (x: { id: string }) => string;
+  find: (x: { query: string }) => Hit[];
+  share: (x: { at: string }) => string;
+  follow: (x: { link: string }) => Followed;
+  preferences: () => Kept;
+  prefer: (x: { changes: Record<string, string> }) => void;
+  settle: (x: { id: string; option: string; own: string; said: string; mark: string }) => void;
+  decide: (x: { id: string; to: string; reason: string; mark: string }) => void;
+  approve: (x: { id: string; mark: string }) => Opened;
+  give_icon: (x: { id: string; icon: string }) => void;
+  translate: (x: { to: string; texts: string[] }) => (string | null)[];
+  changes: () => string;
+  start_branch: (x: { title: string }) => string;
+  switch_branch: (x: { name: string }) => string;
+  record: (x: { message: string; paths: string[] }) => string;
+  send: () => string;
+  receive: () => string;
+  catch_up: () => string;
+  propose: (x: { title: string; body: string }) => string;
+  browse: (x: { address: string }) => void;
+};
+
 /** The window answers through Tauri; the page exported to a file has a snapshot instead, and changes nothing. */
 declare global {
   interface Window {
@@ -8,6 +47,6 @@ declare global {
 }
 const invoke = window.__TAURI__?.core.invoke;
 export const live = Boolean(invoke);
-export const ask = <T>(name: string, args?: object): Promise<T> =>
-  invoke ? (invoke(name, args) as Promise<T>) : Promise.reject(new Error("read only"));
+export const ask = <K extends keyof Commands>(name: K, ...[args]: Parameters<Commands[K]>): Promise<ReturnType<Commands[K]>> =>
+  invoke ? (invoke(name, args) as Promise<ReturnType<Commands[K]>>) : Promise.reject(new Error("read only"));
 export const ICONS = window.ICONS;

@@ -103,7 +103,9 @@ fn lines<T: Clone + PartialEq>(before: &[T], mine: &mut Vec<T>, theirs: &[T]) {
 /// which has already been reported.
 fn merge(base: &Project, a: &Project, b: &Project) -> Project {
     let mut out = a.clone();
-    out.sketches.extend(b.sketches.clone());
+    files(&base.sketches, &mut out.sketches, &b.sketches);
+    lines(&base.areas, &mut out.areas, &b.areas);
+    lines(&base.legacy, &mut out.legacy, &b.legacy);
     files(&base.decisions, &mut out.decisions, &b.decisions);
     files(&base.journeys, &mut out.journeys, &b.journeys);
     for (id, theirs) in &b.bricks {
@@ -128,8 +130,17 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                 lines(before.map_or(&[], |o| &o.uses), &mut mine.uses, &theirs.uses);
                 lines(before.map_or(&[], |o| &o.overwrites), &mut mine.overwrites, &theirs.overwrites);
                 lines(before.map_or(&[], |o| &o.leads), &mut mine.leads, &theirs.leads);
-                if before.is_some_and(|o| o.reached == mine.reached) {
-                    mine.reached = theirs.reached.clone();
+                // One line each: whoever changed it is heard.
+                if let Some(old) = before {
+                    for (was, mine, theirs) in [
+                        (&old.reached, &mut mine.reached, &theirs.reached),
+                        (&old.area, &mut mine.area, &theirs.area),
+                        (&old.sketch, &mut mine.sketch, &theirs.sketch),
+                    ] {
+                        if was == mine {
+                            mine.clone_from(theirs);
+                        }
+                    }
                 }
                 if before.is_none_or(|o| o.params != theirs.params) {
                     mine.params = theirs.params.clone();

@@ -31,6 +31,7 @@ pub fn settle(c: &Call) -> Done {
         c.a.words.get(2).map(String::as_str).unwrap_or(""),
         c.a.option("--own"),
         c.a.option("--said").unwrap_or(""),
+        None,
     )?;
     say!("{}\nWrite what it changes into the bricks it names: {}", d.brief(), d.about.join(", "));
     Ok(())
@@ -42,7 +43,7 @@ pub fn stamp(c: &Call) -> Done {
 }
 
 pub fn decide(c: &Call) -> Done {
-    let p = act::decide(&c.root, c.a.word(1, "a proposal")?, c.a.word(2, "a state")?, &c.a.words[3..].join(" "))?;
+    let p = act::decide(&c.root, c.a.word(1, "a proposal")?, c.a.word(2, "a state")?, &c.a.words[3..].join(" "), None)?;
     say!("{} is now {}.", p.id, p.state);
     Ok(())
 }
@@ -53,7 +54,7 @@ pub fn tickets(c: &Call) -> Done {
 }
 
 pub fn approve(c: &Call) -> Done {
-    print_tickets(&act::approve(&c.root, c.a.word(1, "a proposal")?)?, c.a.json)
+    print_tickets(&act::approve(&c.root, c.a.word(1, "a proposal")?, None)?, c.a.json)
 }
 
 fn print_tickets(tickets: &[proposal::Ticket], as_json: bool) -> Result<(), String> {

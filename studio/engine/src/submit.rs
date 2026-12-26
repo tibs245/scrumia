@@ -102,8 +102,15 @@ pub fn taken_in(mut p: Project, kind: &str, id: &str, text: &str, looked_at: &[&
             rendered = decision::render(&d);
         }
         "proposal" => {
-            let (x, wrong) = proposal::parse(id, text);
+            let (mut x, wrong) = proposal::parse(id, text);
             problems = wrong;
+            // Written just now: against the wording of now, unless it says which.
+            if problems.is_empty() {
+                match proposal::stamp_new(&p, &x) {
+                    Ok(stamped) => x = stamped,
+                    Err(e) => problems.push(e),
+                }
+            }
             if problems.is_empty() {
                 p.proposals.insert(id.into(), x.clone());
                 problems.extend(proposal::apply(&p, &x).err());

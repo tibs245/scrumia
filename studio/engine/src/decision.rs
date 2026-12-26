@@ -315,6 +315,11 @@ pub fn drawing(p: &Project, d: &Decision) -> Option<String> {
     d.drawing.as_ref().and_then(|s| p.sketches.get(s)).map(|html| sketch::page(p, html))
 }
 
+/// Says which text of it was read.
+pub fn mark(d: &Decision) -> String {
+    crate::brick::fingerprint(&render(d))
+}
+
 /// A person settles it. With `own`, they answer with none of the options offered.
 pub fn settled(project: &Project, id: &str, option: &str, own: Option<&str>, said: &str, today: &str) -> Result<Decision, String> {
     let mut d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?.clone();

@@ -62,6 +62,8 @@ export const TOLD: Record<string, string> = {
   "`{on}` was never sent, so nobody can have added to it: there is nothing to receive.":
     "`{on}` n'a jamais été envoyée\u00a0: personne n'a pu y ajouter quoi que ce soit, il n'y a rien à recevoir.",
   "`origin` has no main branch to catch up with.": "`origin` n'a pas de branche principale à rattraper.",
+  "This text changed since you read it. It is shown again: read it, then decide.":
+    "Ce texte a changé depuis que vous l'avez lu. Le voici de nouveau\u00a0: lisez-le, puis décidez.",
   "Give the proposal a title.": "Donnez un titre à la proposition.",
   "Nothing is recorded yet, so there is nothing to propose.": "Rien n'est encore enregistré\u00a0: il n'y a rien à proposer.",
   "`{on}` has nothing more than `{main}`: record something first.":

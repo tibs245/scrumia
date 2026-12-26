@@ -7,14 +7,22 @@ use crate::submit::{self, Refused};
 use crate::{icon, summary, Project};
 use std::path::Path;
 
-pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str) -> Result<Decision, String> {
-    let d = decision::settled(&Project::open(root)?, id, option, own, said, &today())?;
+pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str, seen: Option<&str>) -> Result<Decision, String> {
+    let project = Project::open(root)?;
+    if let Some(d) = project.decisions.get(id) {
+        proposal::as_seen(seen, &decision::mark(d))?;
+    }
+    let d = decision::settled(&project, id, option, own, said, &today())?;
     decision::edits(&d).save(root)?;
     Ok(d)
 }
 
-pub fn decide(root: &Path, id: &str, state: &str, reason: &str) -> Result<Proposal, String> {
-    let p = proposal::decided(&Project::open(root)?, id, state, reason)?;
+pub fn decide(root: &Path, id: &str, state: &str, reason: &str, seen: Option<&str>) -> Result<Proposal, String> {
+    let project = Project::open(root)?;
+    if let Some(p) = project.proposals.get(id) {
+        proposal::as_seen(seen, &proposal::mark(p))?;
+    }
+    let p = proposal::decided(&project, id, state, reason)?;
     proposal::edits(&p).save(root)?;
     Ok(p)
 }
@@ -29,8 +37,8 @@ pub fn stamp(root: &Path, id: &str) -> Result<Proposal, String> {
 
 /// Writes the changes into the bricks, deletes the proposal, returns the tickets. Every
 /// check runs before the first write.
-pub fn approve(root: &Path, id: &str) -> Result<Vec<Ticket>, String> {
-    let (tickets, edits) = proposal::approved(&Project::open(root)?, id)?;
+pub fn approve(root: &Path, id: &str, seen: Option<&str>) -> Result<Vec<Ticket>, String> {
+    let (tickets, edits) = proposal::approved(&Project::open(root)?, id, seen)?;
     edits.save(root)?;
     Ok(tickets)
 }

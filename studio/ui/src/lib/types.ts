@@ -39,6 +39,8 @@ export type Brick = {
 };
 export type DecisionState = "open" | "settled-by-agent" | "settled-by-person";
 export type Decision = {
+  /** Says which text of it is on screen: only that one can be decided on. */
+  mark: string;
   id: string;
   title: string;
   situation: string;
@@ -58,6 +60,7 @@ export type Decision = {
 };
 export type ProposalState = "next" | "later" | "undecided" | "declined";
 export type Proposal = {
+  mark: string;
   id: string;
   title: string;
   state: ProposalState;
@@ -135,7 +138,7 @@ export type Board = {
   read: number;
   total: number;
 };
-export type Hit = { at: string; title: string; text: string; source: "brick" | "page" | "decision" | "proposal" | "journey" | "feature" };
+export type Hit = { at: string; title: string; text: string; source: "brick" | "page" | "decision" | "proposal" | "journey" | "legacy" };
 
 /** A folder that names commands of its own, asked about before it is opened. */
 export type Doubt = { root: string; commands: string[] };

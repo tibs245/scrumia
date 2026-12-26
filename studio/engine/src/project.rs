@@ -189,15 +189,17 @@ impl Project {
     /// The brick then everything it includes, each once per set of parameters.
     pub fn assemble(&self, id: &str) -> Vec<Included> {
         let mut out: Vec<Included> = vec![];
-        let mut stack = vec![Included { id: id.into(), args: Args::new() }];
-        while let Some(next) = stack.pop() {
+        let mut stack = vec![(Included { id: id.into(), args: Args::new() }, vec![])];
+        while let Some((next, through)) = stack.pop() {
             let Some(b) = self.bricks.get(&next.id) else { continue };
             if out.contains(&next) {
                 continue;
             }
-            for u in b.uses.iter().rev() {
+            let through = [through, vec![next.id.clone()]].concat();
+            // One that includes itself is an error said elsewhere; its parameters could grow at each turn.
+            for u in b.uses.iter().rev().filter(|u| !through.contains(&u.id)) {
                 let args = u.args.iter().map(|(k, v)| (k.clone(), substitute(v, &next.args))).collect();
-                stack.push(Included { id: u.id.clone(), args });
+                stack.push((Included { id: u.id.clone(), args }, through.clone()));
             }
             out.push(next);
         }

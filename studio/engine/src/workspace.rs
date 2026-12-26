@@ -25,11 +25,13 @@ pub struct Workspace {
     pub changed: Vec<Changed>,
 }
 
+crate::word::words!(What { Added = "added", Reworded = "changed", Removed = "removed" });
+
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Changed {
     /// From the top of the repository.
     pub path: String,
-    pub what: &'static str,
+    pub what: What,
     pub specs: bool,
 }
 
@@ -78,6 +80,8 @@ pub(crate) struct Repo {
     origin: BTreeMap<String, Tip>,
 }
 
+/// Every branch of the server, whatever a clone of only one was told to ask for.
+const ALL: &str = "+refs/heads/*:refs/remotes/origin/*";
 const MERGING: &str = "Two versions are being put together by another tool, and that is not finished: finish it there first.";
 
 /// The branch a folder is on, without reading anything else.
@@ -210,9 +214,9 @@ impl Repo {
         }
         let specs = format!("{}specs/", self.prefix);
         let what = |state| match state {
-            (true, true) => Some("changed"),
-            (false, true) => Some("added"),
-            (true, false) => Some("removed"),
+            (true, true) => Some(What::Reworded),
+            (false, true) => Some(What::Added),
+            (true, false) => Some(What::Removed),
             (false, false) => None,
         };
         Ok(found
@@ -261,7 +265,7 @@ impl Repo {
     }
 
     pub(crate) fn fetch(&self) -> Result<(), String> {
-        self.act(&["fetch", "--quiet", "origin"], None, "Nothing was received.").map(|_| ())
+        self.act(&["fetch", "--quiet", "--prune", "origin", ALL], None, "Nothing was received.").map(|_| ())
     }
 
     /// Brings `theirs` into the current branch, or changes nothing.
@@ -319,7 +323,7 @@ impl Repo {
     fn push(&self, on: &str) -> Result<(), String> {
         let branch = format!("refs/heads/{on}:refs/heads/{on}");
         // A clone of one branch would otherwise not remember that this one was sent.
-        let kept = "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*";
+        let kept = &format!("remote.origin.fetch={ALL}");
         let sent = self.act(&["-c", kept, "push", "--quiet", "--set-upstream", "origin", &branch], None, "Nothing was sent.");
         sent.map(|_| ()).map_err(|e| {
             // Asked of the facts, not read in git's words: did someone send before us?
@@ -446,7 +450,7 @@ pub fn record(root: &Path, message: &str, paths: &[String]) -> Result<String, St
     let known: std::collections::BTreeSet<&[u8]> = known.split(|b| *b == 0).collect();
     let new: Vec<&str> = changed
         .iter()
-        .filter(|c| c.what == "added" && all.contains(&c.path.as_str()) && !known.contains(c.path.as_bytes()))
+        .filter(|c| c.what == What::Added && all.contains(&c.path.as_str()) && !known.contains(c.path.as_bytes()))
         .map(|c| c.path.as_str())
         .collect();
     let failed = "Nothing was recorded.";
@@ -645,7 +649,12 @@ const FOLDED: [(&str, &str); 18] = [
 ];
 
 fn explain(said: &str) -> String {
-    let has = |all: &[&str]| all.iter().any(|w| said.contains(w));
+    // Only what git, ssh or gh say of themselves: a check of the project may meet the same words
+    // for a reason of its own, which the person has to read.
+    let of_git =
+        |l: &&str| ["fatal: ", "ssh: ", "error connecting to"].iter().any(|s| l.starts_with(s)) || l.contains(": Permission denied (");
+    let lines: Vec<&str> = said.lines().filter(of_git).collect();
+    let has = |all: &[&str]| lines.iter().any(|l| all.iter().any(|w| l.contains(w)));
     if has(&[
         "could not read Username",
         "could not read Password",

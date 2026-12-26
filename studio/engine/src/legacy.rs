@@ -4,7 +4,7 @@
 use crate::project::Files;
 use serde::Serialize;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Legacy {
     pub id: String,
     pub title: String,
@@ -17,7 +17,7 @@ pub struct Legacy {
     pub sections: Vec<Section>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Section {
     pub file: String,
     pub heading: String,

@@ -180,11 +180,13 @@ export function useProject() {
 /** What a person has to settle, computed from the specs. */
 export function waiting({ data }: Model) {
   const undecided = data.proposals.filter((p) => p.state === "undecided");
+  const planned = data.proposals.filter((p) => p.state === "next");
   return {
     decisions: data.decisions.filter((d) => d.state === "open"),
     alone: data.decisions.filter((d) => d.state === "settled-by-agent"),
-    questions: undecided.filter((p) => p.questions.length),
-    ready: data.proposals.filter((p) => p.state === "next" && p.changes.length && !p.blockers.length),
+    // One already meant for the next version cannot be taken while it asks something.
+    questions: [...undecided, ...planned].filter((p) => p.questions.length),
+    ready: planned.filter((p) => p.changes.length && !p.blockers.length),
     unsorted: undecided.filter((p) => !p.questions.length),
   };
 }

@@ -9,3 +9,4 @@
 - `decided-in-the-window` [05ac80a8]: Dans la fenêtre d'un projet, déplacer une proposition avec une raison inscrit la raison et le nouvel état dans son fichier.
 - `approved-in-the-window` [93ff96ee]: Une proposition sans blocage, approuvée dans la fenêtre, voit ses changements écrits dans les briques, son fichier supprimé et ses tickets affichés.
 - `blocked-in-the-window` [59a05132]: Une proposition qui a une question ouverte affiche cette question à son ouverture, et l'approbation reste fermée.
+- `decided-on-what-was-read, rewritten-meanwhile` [3ea4250c]: Vous décidez sur le texte que vous avez lu. Si un agent l'a réécrit entre-temps, rien n'est écrit et le nouveau texte s'affiche.

@@ -76,7 +76,7 @@ fn head(at: &Path) -> String {
     git(at, &["rev-parse", "HEAD"])
 }
 fn changed(at: &Path) -> Vec<(String, &'static str, bool)> {
-    workspace::workspace(at).unwrap().changed.into_iter().map(|c| (c.path, c.what, c.specs)).collect()
+    workspace::workspace(at).unwrap().changed.into_iter().map(|c| (c.path, c.what.as_str(), c.specs)).collect()
 }
 fn paths(all: &[&str]) -> Vec<String> {
     all.iter().map(|p| p.to_string()).collect()
@@ -644,6 +644,9 @@ fn a_link_finds_the_project_and_the_branch_on_another_machine() {
     workspace::send(&ana).unwrap();
     assert_eq!(link::follow(&list, Some(&bob), &shared).unwrap().behind, 1);
     assert!(!link::follow(&list, Some(&bob), "scrumia://example.org/acme/shop?branch=gone").unwrap().known);
+    // One made on the main branch says nothing of it: the person on another is told all the same.
+    let main = link::follow(&list, Some(&bob), "scrumia://example.org/acme/shop?at=brick/feature/inbox").unwrap();
+    assert_eq!((main.branch.as_deref(), main.on.as_deref()), (Some("main"), Some("louder-bell")));
     // The folder beside is not an address to give.
     git(&ana, &["config", "remote.origin.url", "../origin.git"]);
     assert!(link::share(&ana, "").unwrap_err().contains("not an address others can reach"));
@@ -730,4 +733,35 @@ fn a_file_is_replaced_whole_and_leaves_nothing_beside() {
     edit::Edits::one(RULE.into(), "new\n".into()).save(&ana).unwrap();
     assert_eq!(fs::read_to_string(ana.join(RULE)).unwrap(), "new\n");
     assert_eq!(fs::read_dir(ana.join("specs/bricks/constraint")).unwrap().count(), 1);
+}
+
+#[test]
+fn a_clone_of_one_branch_still_hears_of_the_others_and_forgets_those_that_went() {
+    let p = Place::new();
+    let ana = p.ana();
+    workspace::start_branch(&ana, "Ring twice").unwrap();
+    write(&ana, RULE, "# One queue\n\n## Rules\n\n- `one`: Changed.\n");
+    workspace::record(&ana, "Ring", &paths(&[RULE])).unwrap();
+    workspace::send(&ana).unwrap();
+    git(&p.0, &["clone", "-q", "--single-branch", "-b", "main", "origin.git", "bob"]);
+    let bob = p.0.join("bob");
+    workspace::receive(&bob).unwrap();
+    let names = || workspace::branches(&bob).unwrap().into_iter().map(|b| b.name).collect::<Vec<_>>();
+    assert!(names().contains(&"ring-twice".into()), "{:?}", names());
+    git(&ana, &["push", "-q", "origin", "--delete", "ring-twice"]);
+    workspace::receive(&bob).unwrap();
+    assert!(!names().contains(&"ring-twice".into()), "a branch deleted by the others is still shown");
+}
+
+#[cfg(unix)]
+#[test]
+fn what_a_check_of_the_project_says_is_not_taken_for_the_network() {
+    let p = Place::new();
+    let ana = p.ana();
+    write(&ana, ".git/hooks/pre-commit", "#!/bin/sh\necho 'the tests need a server: Connection refused' >&2\nexit 1\n");
+    use std::os::unix::fs::PermissionsExt;
+    fs::set_permissions(ana.join(".git/hooks/pre-commit"), fs::Permissions::from_mode(0o755)).unwrap();
+    workspace::start_branch(&ana, "Ring").unwrap();
+    write(&ana, RULE, "changed");
+    refused(workspace::record(&ana, "Ring", &paths(&[RULE])), "the tests need a server");
 }

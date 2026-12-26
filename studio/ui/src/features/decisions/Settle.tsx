@@ -28,7 +28,13 @@ export function Settle({ d }: { d: Decision }) {
     onSubmit: ({ value: { option, own, said } }) => {
       if (!option || (option === OWN && !own.trim())) return say(t("Write your answer, or choose one of the others."));
       const text = option === OWN ? own : d.options.find((o) => o.name === option)?.text;
-      settle.mutate({ id: d.id, option, own: option === OWN ? own : "", said: said.trim() || `Chosen in the studio: ${text}` });
+      settle.mutate({
+        id: d.id,
+        mark: d.mark,
+        option,
+        own: option === OWN ? own : "",
+        said: said.trim() || `Chosen in the studio: ${text}`,
+      });
     },
   });
   const body = (

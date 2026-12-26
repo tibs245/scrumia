@@ -129,7 +129,12 @@ function Record({ w }: { w: Workspace }) {
       <form.Field name="message">
         {(f) => <Input id="message" required value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />}
       </form.Field>
-      <form.Subscribe selector={(s) => specs.length - s.values.left.length + s.values.taken.length}>
+      <form.Subscribe
+        selector={({ values }) =>
+          // The files move while one writes: only those still there count.
+          specs.filter((c) => !values.left.includes(c.path)).length + others.filter((c) => values.taken.includes(c.path)).length
+        }
+      >
         {(n) => (
           <div>
             <Button type="submit" look="go" disabled={record.isPending || !n}>
@@ -273,7 +278,7 @@ export function Moves({ w, mine }: { w: Workspace; mine?: Branch }) {
                 {t("Start a branch first, below")}
               </Tag>
             ) : (
-              <Record key={w.changed.map((c) => c.path).join()} w={w} />
+              <Record w={w} />
             ))}
         </Move>
         {!everyones && w.branch && (

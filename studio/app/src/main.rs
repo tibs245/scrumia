@@ -55,9 +55,13 @@ impl Seen {
 
 impl Asked {
     fn get(&self, root: &Path) -> Result<Answer, String> {
+        // What Claude Code installed is written there: a module added or updated is seen at once.
+        let own = std::env::var_os("CLAUDE_CONFIG_DIR").map(PathBuf::from);
+        let own = own.or_else(|| std::env::home_dir().map(|h| h.join(".claude"))).unwrap_or_default().join("plugins");
         let stamp: Stamp = [module::CONFIG, ".scrumia/config.local.yaml", ".scrumia/.env.local"]
             .map(|f| root.join(f))
             .into_iter()
+            .chain(["installed_plugins.json", "known_marketplaces.json"].map(|f| own.join(f)))
             .map(|f| (f.clone(), std::fs::metadata(f).and_then(|m| m.modified()).ok()))
             .collect();
         let mut kept = self.0.lock().map_err(|e| e.to_string())?;
@@ -287,19 +291,19 @@ fn follow(root: State<Root>, seen: State<Seen>, link: String) -> Result<link::Fo
 }
 
 #[tauri::command]
-fn decide(root: State<Root>, id: String, to: String, reason: String) -> Result<(), String> {
-    act::decide(&root.get()?, &id, &to, &reason).map(|_| ())
+fn decide(root: State<Root>, id: String, to: String, reason: String, mark: String) -> Result<(), String> {
+    act::decide(&root.get()?, &id, &to, &reason, Some(&mark)).map(|_| ())
 }
 
 #[tauri::command]
-fn approve(root: State<Root>, id: String) -> Result<Vec<Text>, String> {
-    let tickets = act::approve(&root.get()?, &id)?;
+fn approve(root: State<Root>, id: String, mark: String) -> Result<Vec<Text>, String> {
+    let tickets = act::approve(&root.get()?, &id, Some(&mark))?;
     Ok(tickets.iter().map(|t| Text { title: t.title.clone(), body: proposal::ticket_body(t) }).collect())
 }
 
 #[tauri::command]
-fn settle(root: State<Root>, id: String, option: String, own: String, said: String) -> Result<(), String> {
-    act::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
+fn settle(root: State<Root>, id: String, option: String, own: String, said: String, mark: String) -> Result<(), String> {
+    act::settle(&root.get()?, &id, &option, Some(&own), &said, Some(&mark)).map(|_| ())
 }
 
 /// Reaches the network through the person's own Claude Code, only when they ask.
@@ -327,8 +331,8 @@ fn preferences() -> Result<serde_json::Value, String> {
 }
 
 #[tauri::command]
-fn prefer(name: String, value: String) -> Result<(), String> {
-    preferences::choose(&preferences::path()?, &name, &value).map(|_| ())
+fn prefer(changes: std::collections::BTreeMap<String, String>) -> Result<(), String> {
+    preferences::choose_all(&preferences::path()?, &changes.into_iter().collect::<Vec<_>>()).map(|_| ())
 }
 
 // 2026-12-26: without its window there is nothing left to run, and nobody to answer to.

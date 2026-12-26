@@ -18,7 +18,7 @@
 ## Rules
 
 - `nothing-is-sent-by-sharing` (essential): Sharing only gives an address: it records and sends nothing. When what is on screen is not entirely sent, that is said before the link is copied.
-- `the-project-by-its-repository`: A link names the project by the address of its repository, which is the same for everyone, then the branch and the page. What the address holds to sign in is left out. On the main branch, no branch is named.
+- `the-project-by-its-repository`: A link names the project by the address of its repository, which is the same for everyone, then the branch and the page. What the address holds to sign in is left out. A link that names no branch was made on the main one.
 - `followed-without-moving-anything`: Following a link asks the server what is new and changes nothing here. Another project or another branch opens only when the person asks for it.
 
 ## Screen

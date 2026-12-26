@@ -3,10 +3,10 @@ import { Fragment, type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
-import { type Opened, useApprove, useMoveProposal } from "~/lib/queries";
+import { useApprove, useMoveProposal } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { Proposal } from "~/lib/types";
-import { live } from "~/lib/window";
+import { live, type Opened } from "~/lib/window";
 import { Button, decideBox, Textarea } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { measure, Panel, Part, Row, Stack } from "~/ui/layout";
@@ -141,7 +141,7 @@ function Sorting({ p, onApproved }: { p: Proposal; onApproved: (tickets: Opened)
   const form = useForm({
     defaultValues: { reason: p.reason },
     onSubmitMeta: { to: "" },
-    onSubmit: ({ value, meta }) => move.mutate({ id: p.id, to: meta.to, reason: value.reason }),
+    onSubmit: ({ value, meta }) => move.mutate({ id: p.id, mark: p.mark, to: meta.to, reason: value.reason }),
   });
   return (
     <form className={decideBox} onSubmit={(e) => e.preventDefault()}>
@@ -158,7 +158,7 @@ function Sorting({ p, onApproved }: { p: Proposal; onApproved: (tickets: Opened)
           look="decide"
           icon="check"
           disabled={p.blockers.length > 0 || approve.isPending}
-          onClick={() => approve.mutate({ id: p.id })}
+          onClick={() => approve.mutate({ id: p.id, mark: p.mark })}
         >
           {t("Approve and write into the specs")}
         </Button>

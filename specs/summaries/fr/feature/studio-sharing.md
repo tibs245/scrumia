@@ -3,7 +3,7 @@
 - `value` [3811709a]: Donnez une adresse pour montrer quelque chose, au lieu d'expliquer où cliquer.
 - `measure` [9144892e]: Rien ne le mesure aujourd'hui : on demande si les gens décrivent encore le chemin.
 - `nothing-is-sent-by-sharing` [7847e71c]: Partager n'envoie rien : cela donne une adresse, et prévient si les autres ne verraient pas tout.
-- `the-project-by-its-repository` [5a81e138]: Le lien contient l'adresse du dépôt, la branche et la page, jamais un mot de passe.
+- `the-project-by-its-repository` [99d26def]: Le lien contient l'adresse du dépôt, la branche et la page, jamais un mot de passe.
 - `followed-without-moving-anything` [f95fee9a]: Suivre un lien ne change rien tout seul : c'est vous qui changez de projet ou de branche.
 - `share-button` [631d8c0c]: Un bouton en haut de chaque page montre le lien et le copie.
 - `pasted-in-the-search` [c4013ed7]: Collez le lien dans la recherche, puis appuyez sur Entrée.

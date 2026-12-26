@@ -265,6 +265,20 @@ pub fn states(p: &Project) -> Vec<State> {
         .collect()
 }
 
+/// Sentences written differently at the same address: a translation could follow only one of them.
+pub fn shared_addresses(p: &Project) -> Vec<String> {
+    let mut first: BTreeMap<String, &str> = BTreeMap::new();
+    let mut out = vec![];
+    for (at, text) in phrases(p) {
+        match first.get(&at) {
+            Some(said) if *said != text && !out.contains(&at) => out.push(at),
+            Some(_) => {}
+            None => drop(first.insert(at, text)),
+        }
+    }
+    out
+}
+
 /// What a translation of the navigation lacks, and what changed since it was compared.
 fn navigation_late(p: &Project, lang: &str) -> (Vec<String>, Vec<String>) {
     let written = p.phrases.get(lang).map(Vec::as_slice).unwrap_or_default();

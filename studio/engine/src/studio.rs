@@ -77,12 +77,14 @@ pub struct BrickView<'a> {
 pub struct DecisionView<'a> {
     #[serde(flatten)]
     pub decision: &'a Decision,
+    pub mark: String,
     pub drawn: Option<String>,
     pub reach: Vec<String>,
 }
 
 #[derive(Serialize)]
 pub struct ProposalView<'a> {
+    pub mark: String,
     pub id: &'a str,
     pub title: &'a str,
     pub state: crate::proposal::State,
@@ -153,12 +155,18 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
             .collect(),
         decisions: decision::by_priority(p)
             .into_iter()
-            .map(|d| DecisionView { decision: d, drawn: decision::drawing(p, d), reach: decision::reach(p, d).into_iter().collect() })
+            .map(|d| DecisionView {
+                decision: d,
+                mark: decision::mark(d),
+                drawn: decision::drawing(p, d),
+                reach: decision::reach(p, d).into_iter().collect(),
+            })
             .collect(),
         proposals: p
             .proposals
             .values()
             .map(|x| ProposalView {
+                mark: proposal::mark(x),
                 id: &x.id,
                 title: &x.title,
                 state: x.state,

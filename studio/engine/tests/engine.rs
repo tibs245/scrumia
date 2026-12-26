@@ -353,7 +353,7 @@ fn a_proposal_without_reason_or_with_an_unknown_state_is_an_error() {
 #[test]
 fn approving_writes_the_specs_and_deletes_the_proposal() {
     let t = Tree::new(&[(LOCK, &good())]);
-    let tickets = act::approve(&t.0, "lock").unwrap();
+    let tickets = act::approve(&t.0, "lock", None).unwrap();
     assert!(t.read("specs/bricks/constraint/queue.md").contains("A lock protects two processes."));
     assert!(!t.0.join(LOCK).exists());
     assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
@@ -384,11 +384,11 @@ fn what_blocks_an_approval_is_said_and_nothing_is_written() {
     let removal =
         good() + &format!("- remove `constraint/queue.kept` @{}\n", brick::fingerprint("Writes to {store} go through one queue."));
     let t = Tree::new(&[(LOCK, &removal), (BELL, &silent().replace("feature/inbox.value", "constraint/queue.kept"))]);
-    let e = act::approve(&t.0, "lock").unwrap_err();
+    let e = act::approve(&t.0, "lock", None).unwrap_err();
     assert!(e.contains("decision bell is about constraint/queue.kept"), "{e}");
     for (text, why) in cases {
         let t = Tree::new(&[(LOCK, &text)]);
-        let e = act::approve(&t.0, "lock").unwrap_err();
+        let e = act::approve(&t.0, "lock", None).unwrap_err();
         assert!(e.contains(why), "expected {why}, got {e}");
         assert_eq!(t.read("specs/bricks/constraint/queue.md"), QUEUE);
         assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
@@ -402,8 +402,8 @@ fn two_proposals_on_one_fact_compete_and_the_first_makes_the_second_stale() {
     let t = Tree::new(&[(LOCK, &good()), ("specs/proposals/other.md", &other)]);
     let p = Project::open(&t.0).unwrap();
     assert_eq!(proposal::competing(&p), [("lock".into(), "other".into(), "constraint/queue.two".into())]);
-    act::approve(&t.0, "lock").unwrap();
-    assert!(act::approve(&t.0, "other").unwrap_err().contains("was reworded"));
+    act::approve(&t.0, "lock", None).unwrap();
+    assert!(act::approve(&t.0, "other", None).unwrap_err().contains("was reworded"));
 }
 
 #[test]
@@ -418,10 +418,10 @@ fn stamping_records_todays_wording() {
 #[test]
 fn deciding_needs_a_reason_and_keeps_the_changes() {
     let t = Tree::new(&[(LOCK, &good())]);
-    assert!(act::decide(&t.0, "lock", "declined", "  ").is_err());
-    assert!(act::decide(&t.0, "lock", "never", "x").is_err());
+    assert!(act::decide(&t.0, "lock", "declined", "  ", None).is_err());
+    assert!(act::decide(&t.0, "lock", "never", "x", None).is_err());
     let before = Project::open(&t.0).unwrap().proposals["lock"].changes.clone();
-    act::decide(&t.0, "lock", "declined", "One\nprocess is enough.").unwrap();
+    act::decide(&t.0, "lock", "declined", "One\nprocess is enough.", None).unwrap();
     let after = Project::open(&t.0).unwrap().proposals["lock"].clone();
     assert_eq!((after.state.as_str(), after.reason.as_str()), ("declined", "One process is enough."));
     assert_eq!(after.changes, before);
@@ -431,8 +431,8 @@ fn deciding_needs_a_reason_and_keeps_the_changes() {
 fn a_file_only_half_understood_is_never_rewritten() {
     let text = good() + "A note the format does not know.\n";
     let t = Tree::new(&[(LOCK, &text)]);
-    assert!(act::decide(&t.0, "lock", "later", "x").is_err());
-    assert!(act::approve(&t.0, "lock").is_err());
+    assert!(act::decide(&t.0, "lock", "later", "x", None).is_err());
+    assert!(act::approve(&t.0, "lock", None).is_err());
     assert_eq!(t.read(LOCK), text);
 }
 
@@ -725,6 +725,64 @@ fn preferences_live_in_the_persons_own_folder() {
 }
 
 #[test]
+fn a_brick_that_includes_itself_ends_even_when_its_parameters_grow() {
+    let p = project(&[
+        ("specs/bricks/mechanism/a.md", "# A\n\n- params: x\n- uses: mechanism/b (x = \"{x}{x}\")\n\n## Rules\n\n- `a`: {x}.\n"),
+        ("specs/bricks/mechanism/b.md", "# B\n\n- params: x\n- uses: mechanism/a (x = \"{x}{x}\")\n\n## Rules\n\n- `b`: {x}.\n"),
+    ]);
+    assert_eq!(p.assemble("mechanism/a").len(), 2);
+    assert!(!errors(&p).is_empty());
+    let circle =
+        "- create `mechanism/c`: C\n- create `mechanism/d`: D\n- use `mechanism/c` -> mechanism/d\n- use `mechanism/d` -> mechanism/c\n";
+    let p = project(&[(LOCK, &proposal_file("next", "", circle))]);
+    let _ = proposal::tickets(&p, &p.proposals["lock"]);
+}
+
+#[test]
+fn only_the_text_that_was_read_can_be_decided_on() {
+    let t = Tree::new(&[(LOCK, &good())]);
+    let mark = proposal::mark(&Project::open(&t.0).unwrap().proposals["lock"]);
+    fs::write(t.0.join(LOCK), good().replace("Seen in use.", "Rewritten meanwhile.")).unwrap();
+    for refused in
+        [act::approve(&t.0, "lock", Some(&mark)).unwrap_err(), act::decide(&t.0, "lock", "declined", "No.", Some(&mark)).unwrap_err()]
+    {
+        assert!(refused.contains("changed since you read it"), "{refused}");
+    }
+    let mark = proposal::mark(&Project::open(&t.0).unwrap().proposals["lock"]);
+    act::approve(&t.0, "lock", Some(&mark)).unwrap();
+}
+
+#[test]
+fn a_merge_keeps_the_areas_of_both_sides_and_the_latest_drawing() {
+    let area = |names: &[&str]| names.iter().map(|n| format!("- inbox {n} (teal): What {n} is.\n")).collect::<String>();
+    let with = |area_of: &str, areas: String, drawing: &str| {
+        let brick = INBOX.replace("\n\n## Why", &format!("\n- area: {area_of}\n- sketch: sketches/x.html\n\n## Why"));
+        project(&[
+            ("specs/bricks/feature/inbox.md", brick.as_str()),
+            ("specs/areas.md", &format!("# Areas\n\n{areas}")),
+            ("specs/sketches/x.html", drawing),
+        ])
+    };
+    let base = with("One", area(&["One"]), "<p data-rule=\"gone\">a</p>");
+    let first = with("One", area(&["One"]), "<p data-rule=\"value\">a</p>");
+    let second = with("Two", area(&["One", "Two"]), "<p data-rule=\"gone\">a</p>");
+    let found = cross::cross(&base, &first, &second);
+    assert!(found.iter().all(|c| !c.message.contains("draws") && !c.message.contains("area")), "{found:?}");
+}
+
+#[test]
+fn a_colour_is_not_a_ticket_and_none_is_not_a_test() {
+    let p = |text: &str| project(&[("specs/bricks/data/x.md", &format!("# X\n\n## Data\n\n- `a`: {text}\n"))]);
+    let cites = |text: &str| errors(&p(text)).iter().any(|e| e.contains("cites a ticket"));
+    assert!(cites("See #12.") && cites("(#4521)"));
+    assert!(!cites("Drawn in #1b2a3c.") && !cites("Drawn in #112233."));
+    let fact = |text: &str| brick::Fact { text: text.into(), ..p("x").bricks["data/x"].facts[0].clone() };
+    assert!(scrumia_spec::weight::names_a_test(&fact("It holds. Test: `nonexistent_order`.")));
+    assert!(scrumia_spec::weight::names_a_test(&fact("It holds. Test: nonelike.")));
+    assert!(!scrumia_spec::weight::names_a_test(&fact("It holds. Test: none, seen by eye.")));
+}
+
+#[test]
 fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read() {
     let dir = std::env::temp_dir().join(format!("scrumia-preferences-{}", std::process::id()));
     let file = dir.join("scrumia/preferences.json");
@@ -744,6 +802,12 @@ fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read
     assert_eq!(preferences::choose(&file, "module:net:icon", "anchor").unwrap()["module:net:colour"], "gold");
     assert!(preferences::choose(&file, "module:net:colour", "beige").is_err());
     assert!(preferences::choose(&file, "module:net:icon", "no-such-picture").is_err());
+    // All of them or none.
+    let before = preferences::read(&file).unwrap();
+    let both = [("motion".to_string(), "off".to_string()), ("size".to_string(), "big".to_string())];
+    assert!(preferences::choose_all(&file, &both).is_err());
+    assert_eq!(preferences::read(&file).unwrap(), before);
+    assert_eq!(preferences::choose_all(&file, &both[..1]).unwrap()["motion"], "off");
     fs::write(&file, "{ half").unwrap();
     assert!(preferences::choose(&file, "theme", "light").unwrap_err().contains("not a JSON object"));
     assert_eq!(fs::read_to_string(&file).unwrap(), "{ half");
@@ -1054,21 +1118,25 @@ fn an_idea_that_resembles_nothing_goes_through() {
     act::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
     assert!(matches!(act::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
     assert_eq!(t.read("specs/proposals/calendar.md"), idea);
+    // A change written today is against today's wording: nothing else to run.
+    let change = proposal_file("undecided", "", "- change `constraint/queue.two`: Two processes wait their turn.\n");
+    act::submit(&t.0, "proposal", "turns", &change, &["bell", "calendar"]).unwrap();
+    assert!(t.read("specs/proposals/turns.md").contains(&format!("@{}", brick::fingerprint("Two processes are not protected."))));
 }
 
 #[test]
 fn a_person_confirms_or_answers_otherwise() {
     let t = Tree::new(&[(BELL, &silent())]);
-    assert!(act::settle(&t.0, "bell", "silent", None, " ").is_err());
-    assert!(act::settle(&t.0, "bell", "loud", None, "x").is_err());
-    let d = act::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.").unwrap();
+    assert!(act::settle(&t.0, "bell", "silent", None, " ", None).is_err());
+    assert!(act::settle(&t.0, "bell", "loud", None, "x", None).is_err());
+    let d = act::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.", None).unwrap();
     assert_eq!((d.state, d.why.len()), (decision::State::ByPerson, 1));
     assert!(d.why[0].contains("interrupts"));
-    let d = act::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.").unwrap();
+    let d = act::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.", None).unwrap();
     assert_eq!(d.chosen().unwrap().text, "A light blinks.");
     assert!(!d.why[0].contains("interrupts"));
     // Another answer of their own leaves the reasons of the first one behind too.
-    let d = act::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.").unwrap();
+    let d = act::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.", None).unwrap();
     assert!(d.why.len() == 1 && d.why[0].contains("Seen from afar"), "{:?}", d.why);
     assert_eq!(errors(&Project::open(&t.0).unwrap()), Vec::<String>::new());
 }

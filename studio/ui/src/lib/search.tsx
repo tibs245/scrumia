@@ -68,7 +68,7 @@ export function opens(m: Model, hit: Hit) {
       return pageAt(hit.at);
     case "brick":
       return m.href(brickOf(hit));
-    case "feature":
+    case "legacy":
       return `#/old/${hit.at.split(" § ")[0]!.replace(/\/[^/]+$/, "")}`;
     default:
       return `#/${hit.source}/${fileName(hit)}`;

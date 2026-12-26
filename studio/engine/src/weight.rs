@@ -34,7 +34,10 @@ pub struct Check {
 }
 
 pub fn names_a_test(f: &Fact) -> bool {
-    f.text.split_once("Test:").is_some_and(|(_, t)| !t.trim().is_empty() && !t.trim_start().starts_with("none"))
+    f.text.split_once("Test:").is_some_and(|(_, t)| {
+        let first = t.split_whitespace().next().unwrap_or_default().trim_end_matches(['.', ',', ':', ';']);
+        !first.is_empty() && first != "none"
+    })
 }
 
 pub fn weigh(p: &Project, id: &str) -> Weight {

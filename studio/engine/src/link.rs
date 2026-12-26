@@ -95,7 +95,9 @@ pub fn follow(list: &Path, open: Option<&Path>, text: &str) -> Result<Followed, 
     if out.open {
         out.offline = Repo::open(&root)?.fetch().err();
         let now = workspace::workspace(&root)?;
-        let same = out.branch.as_ref().or(now.main.as_ref()) == now.branch.as_ref();
+        // A link that names no branch was made on the main one.
+        out.branch = out.branch.or_else(|| now.main.clone());
+        let same = out.branch == now.branch;
         out.behind = if same { now.behind } else { 0 };
         out.known = match &out.branch {
             Some(b) => Repo::open(&root)?.has(b),

@@ -9,10 +9,11 @@ use std::path::{Path, PathBuf};
 pub const COLOURS: &[&str] = &["teal", "red", "blue", "ink", "violet", "gold", "pink", "green", "slate"];
 
 /// The first value of each is what holds before anything is chosen, but for the colours.
-pub const CHOICES: [(&str, &[&str]); 13] = [
+pub const CHOICES: [(&str, &[&str]); 14] = [
     ("language", &["system", "en", "fr"]),
     ("font", &["standard", "mono", "opendyslexic", "system"]),
     ("theme", &["system", "light", "dark"]),
+    ("motion", &["system", "off"]),
     ("feature-colour", COLOURS),
     ("constraint-colour", COLOURS),
     ("data-colour", COLOURS),
@@ -52,6 +53,22 @@ pub fn read(path: &Path) -> Result<Map<String, Value>, String> {
 
 /// Changes one choice and keeps every other key, those of another version included.
 pub fn choose(path: &Path, name: &str, value: &str) -> Result<Map<String, Value>, String> {
+    choose_all(path, &[(name.into(), value.into())])
+}
+
+/// All of them, or none when one cannot be.
+pub fn choose_all(path: &Path, changes: &[(String, String)]) -> Result<Map<String, Value>, String> {
+    let mut all = read(path)?;
+    for (name, value) in changes {
+        allowed(name, value)?;
+        all.insert(name.clone(), value.as_str().into());
+    }
+    let text = serde_json::to_string_pretty(&all).map_err(|e| e.to_string())? + "\n";
+    crate::edit::write(path, &text)?;
+    Ok(all)
+}
+
+fn allowed(name: &str, value: &str) -> Result<(), String> {
     // The modules differ from one project to the next: any of them may be given another look.
     if name.starts_with("module:") && name.ends_with(":icon") {
         if !crate::icon::family().contains_key(value) {
@@ -70,9 +87,5 @@ pub fn choose(path: &Path, name: &str, value: &str) -> Result<Map<String, Value>
             return Err(format!("`{name}` is one of {}, not `{value}`", allowed.join(", ")));
         }
     }
-    let mut all = read(path)?;
-    all.insert(name.into(), value.into());
-    let text = serde_json::to_string_pretty(&all).map_err(|e| e.to_string())? + "\n";
-    crate::edit::write(path, &text)?;
-    Ok(all)
+    Ok(())
 }

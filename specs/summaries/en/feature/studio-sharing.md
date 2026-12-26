@@ -1,7 +1,7 @@
 - `value` [be752d9f]: Give one address to show something, instead of explaining where to click.
 - `measure` [cdcbe98c]: Nothing measures it today: ask whether people still describe the way.
 - `nothing-is-sent-by-sharing` [92af0678]: Sharing sends nothing: it gives an address, and warns when the others would not see everything.
-- `the-project-by-its-repository` [5d7aed3a]: The link holds the address of the repository, the branch and the page, never a password.
+- `the-project-by-its-repository` [9962cbe7]: The link holds the address of the repository, the branch and the page, never a password.
 - `followed-without-moving-anything` [cb741f97]: Following a link changes nothing by itself: you choose to change project or branch.
 - `share-button` [0dd78495]: A button at the top of each page shows the link and copies it.
 - `pasted-in-the-search` [bb62ee11]: Paste the link in the search, then press Enter.

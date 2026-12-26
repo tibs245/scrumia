@@ -14,7 +14,6 @@ import { WhichProject } from "./features/project/ProjectsScreen";
 import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
-import { applyPreferences } from "./lib/preferences";
 import { preferenceQueries, studioQueries } from "./lib/queries";
 import { say, status } from "./lib/say";
 import { useStore } from "./lib/store";
@@ -126,7 +125,9 @@ function useKeys() {
 }
 
 export function App() {
-  const route = routeOf(useHash());
+  const hash = useHash();
+  // The same one until the address changes: what opened there would otherwise fold at each drawing.
+  const route = useMemo(() => routeOf(hash), [hash]);
   const preferences = useQuery(preferenceQueries.all());
   const studio = useQuery(studioQueries.all());
   const chosen = preferences.data?.chosen;
@@ -134,13 +135,8 @@ export function App() {
   useEffect(() => {
     if (preferences.error) say(`${t("Your preferences could not be read.")} ${reason(preferences.error)}`);
   }, [preferences.error]);
-  // Before anything is drawn below: the colours, the symbols and the language are read from there.
-  const wanted = useMemo(() => {
-    applyPreferences(chosen ?? {});
-    return chosen;
-  }, [chosen]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: another language is another project on screen, though nothing here names it
-  const m = useMemo(() => studio.data && modelOf(studio.data), [studio.data, wanted]);
+  const m = useMemo(() => studio.data && modelOf(studio.data), [studio.data, chosen]);
   if (preferences.isLoading) return null;
   return (
     <MotionConfig reducedMotion={chosen?.motion === "off" ? "always" : "user"}>
