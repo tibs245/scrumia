@@ -376,7 +376,7 @@ function screenTodo() {
   const problems = (all) => h("ul", { class: "list measure" }, all.map((f) => h("li", {}, spec("span", {}, prose(f.message)), bricks.has(f.about) ? [" ", h("a", { href: link(f.about) }, t("Open"))] : "")));
   const choices = (all) => h("div", { class: "cards" }, all.map(decisionCard));
   const nothing = !decisions.length && !alone.length && !questions.length && !ready.length && !unsorted.length && !data.findings.length;
-  show(h("h1", {}, nothing ? t("Nothing waits for you") : t("What waits for you")),
+  show(h("h1", {}, nothing ? t("Nothing waits for you") : t("What waits for you")), translator(toChoose().flatMap(briefly)),
     some("scale", "To decide", "The most pressing first. Each has a suggested answer.", decisions, choices),
     some("bot", "Chosen without you", "An agent settled them while working. Confirm them, or choose otherwise.", alone, choices),
     some("triangle-alert", "To repair", null, data.findings.filter((f) => f.error), problems),
@@ -915,12 +915,56 @@ function sorting(p) {
 }
 
 /* ---------- Decisions ---------- */
+/** Translations live here until the window closes: they help to read, and nothing keeps them. */
+const heard = new Map();
+let original = false;
+const target = () => { const own = mine.chosen["reading-language"]; return own && own !== "interface" ? own : language; };
+const heardKey = (text) => `${target()} ${text}`;
+const inWords = (text) => (!original && heard.get(heardKey(text))) || text;
+/** A person's own words are never translated: neither what they said, nor the answer they wrote. */
+const offered = (d) => d.options.filter((o) => o.name !== "own-answer");
+const briefly = (d) => [d.title, d.situation, ...offered(d).filter((o) => o.name === d.answer).map((o) => o.text)];
+const wholly = (d) => [d.title, d.situation, ...d.why.filter((w) => !d.said || !w.includes(d.said)), ...d.context, ...offered(d).flatMap((o) => [o.text, ...o.gains, ...o.costs])];
+
+/** Draws the screen again without losing what the person was writing in it. */
+async function redraw() {
+  const typed = ["own", "said"].map((id) => [id, document.getElementById(id)?.value]);
+  const picked = document.querySelector("input[name=option]:checked")?.value;
+  await route();
+  for (const [id, value] of typed) if (value != null && document.getElementById(id)) document.getElementById(id).value = value;
+  for (const x of document.querySelectorAll("input[name=option]")) x.checked = x.value === picked;
+}
+const toChoose = () => data.decisions.filter((d) => d.state !== "settled-by-person");
+function translator(texts) {
+  const main = data.languages.find((l) => l.main)?.code;
+  const all = [...new Set(texts)];
+  if (!invoke || !main || main === target() || !all.length) return null;
+  const left = all.filter((x) => !heard.has(heardKey(x)));
+  const name = new Intl.DisplayNames([language], { type: "language" }).of(target());
+  const ask = async (e) => {
+    const [button, to] = [e.currentTarget, target()];
+    button.disabled = true;
+    button.lastChild.textContent = t("Translating…");
+    try {
+      const said = await invoke("translate", { to, texts: left });
+      left.forEach((x, i) => heard.set(`${to} ${x}`, said[i] ?? x));
+      original = false;
+      if (button.isConnected) await redraw();
+    } catch (x) { say(String(x)); button.disabled = false; button.lastChild.textContent = t("Translate into {language}", { language: name }); }
+  };
+  return h("div", { class: "translator" },
+    left.length < all.length && h("p", {}, h("b", {}, t("Automatic translation.")), " ", t("It may be wrong: the original is what counts.")),
+    left.length > 0 && h("button", { type: "button", id: "translate", onclick: ask }, icon("languages"), h("span", {}, t("Translate into {language}", { language: name }))),
+    left.length < all.length && h("button", { type: "button", id: "original", "aria-pressed": String(original), onclick: () => { original = !original; redraw(); } }, icon("eye"), t("Show the original")),
+    left.length === all.length && soft(t("Only to read it here. Nothing is written in the project.")));
+}
+
 const chosenAnswer = (d) => d.options.find((o) => o.name === d.answer);
 const about = (d) => h("div", { class: "row" }, h("span", { class: "tag" }, DOMAIN[d.domain] && icon(DOMAIN[d.domain][1]), t(DOMAIN[d.domain]?.[0] ?? d.domain)), h("span", { class: `tag impact ${d.impact}` }, t(IMPACT[d.impact] ?? d.impact)), d.blocks && h("span", { class: "tag waits" }, icon("octagon-alert"), t("Blocks work")));
 
 function decisionCard(d) {
-  return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, spec("h3", {}, prose(d.title)), d.state !== "settled-by-person" && spec("p", { class: "soft" }, prose(d.situation)),
-    chosenAnswer(d) && h("p", {}, h("small", {}, rich("{state}: ", { state: t(ANSWERED[d.state]) })), spec("span", {}, prose(chosenAnswer(d).text))), about(d));
+  return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, spec("h3", {}, prose(inWords(d.title))), d.state !== "settled-by-person" && spec("p", { class: "soft" }, prose(inWords(d.situation))),
+    chosenAnswer(d) && h("p", {}, h("small", {}, rich("{state}: ", { state: t(ANSWERED[d.state]) })), spec("span", {}, prose(inWords(chosenAnswer(d).text)))), about(d));
 }
 
 const narrowed = { state: "", domain: "", impact: "" };
@@ -938,7 +982,7 @@ function screenDecisions() {
   draw();
   show(titled(t("What was decided, and what is open"), found,
     h("div", { class: "filters" }, pick("state", t("State"), Object.entries(SETTLED)), pick("domain", t("Domain"), Object.entries(DOMAIN).map(([k, [name]]) => [k, name])), pick("impact", t("Impact"), Object.entries(IMPACT)))),
-    cards,
+    translator(toChoose().flatMap(briefly)), cards,
     invoke && part("send", t("Tell the agents at work"), null, soft(t("What changed since the last commit, by name only. Each agent opens what concerns it.")),
       h("div", {}, h("button", { type: "button", id: "changes", onclick: async () => { try { text.textContent = await invoke("changes"); text.hidden = false; text.focus(); } catch (e) { say(String(e)); } } }, icon("pencil"), t("Write the message"))), text));
 }
@@ -948,18 +992,18 @@ function screenDecision(id) {
   const d = data.decisions.find((x) => x.id === id);
   if (!d) return missing(id);
   const answer = chosenAnswer(d);
-  const lines = (all, sign) => all.map((x) => h("li", { class: sign }, icon(sign), h("span", {}, h("span", { class: "unseen" }, `${sign === "plus" ? t("For") : t("Against")}: `), spec("span", {}, prose(x)))));
-  const target = (a) => a.split(".")[0];
+  const lines = (all, sign) => all.map((x) => h("li", { class: sign }, icon(sign), h("span", {}, h("span", { class: "unseen" }, `${sign === "plus" ? t("For") : t("Against")}: `), spec("span", {}, prose(inWords(x))))));
+  const brickOf = (a) => a.split(".")[0];
   show(
-    h("div", { class: "stack measure" }, spec("h1", {}, prose(d.title)), spec("p", { class: "situation" }, prose(d.situation)), about(d)),
+    h("div", { class: "stack measure" }, spec("h1", {}, prose(inWords(d.title))), spec("p", { class: "situation" }, prose(inWords(d.situation))), about(d), translator(wholly(d))),
     h("section", { class: `answer ${d.state}` }, h("p", { class: "soft" }, t(ANSWERED[d.state]), d.settled && `, ${d.settled}`),
-      answer ? spec("p", { class: "decided" }, prose(answer.text)) : h("p", { class: "decided" }, t("No answer suggested yet.")),
-      d.why.length > 0 && spec("ul", { class: "reasons" }, d.why.map((w) => h("li", {}, prose(w)))), d.said && !d.why.some((w) => w.includes(d.said)) && spec("p", { class: "soft" }, `“${d.said}”`)),
+      answer ? spec("p", { class: "decided" }, prose(inWords(answer.text))) : h("p", { class: "decided" }, t("No answer suggested yet.")),
+      d.why.length > 0 && spec("ul", { class: "reasons" }, d.why.map((w) => h("li", {}, prose(inWords(w))))), d.said && !d.why.some((w) => w.includes(d.said)) && spec("p", { class: "soft" }, `“${d.said}”`)),
     d.drawn && drawingFrame(d.drawn, t("Drawing for: {name}", { name: d.title })),
-    part("scale", t("The choices"), null, h("div", { class: "options" }, d.options.map((o) => h("div", { class: "card" + (o.name === d.answer ? " picked" : "") }, spec("h3", {}, prose(o.text)),
+    part("scale", t("The choices"), null, h("div", { class: "options" }, d.options.map((o) => h("div", { class: "card" + (o.name === d.answer ? " picked" : "") }, spec("h3", {}, prose(inWords(o.text))),
       o.name === d.answer && h("small", {}, d.state === "open" ? t("Suggested") : t("Chosen")), h("ul", { class: "trade" }, lines(o.gains, "plus"), lines(o.costs, "minus")))))),
-    part("book-open", t("Where it comes from"), null, spec("ul", { class: "reasons" }, d.context.map((c) => h("li", {}, prose(c)))),
-      h("div", { class: "row" }, h("b", {}, t("It concerns")), [...new Set(d.about.map(target))].map(brickLink)),
+    part("book-open", t("Where it comes from"), null, spec("ul", { class: "reasons" }, d.context.map((c) => h("li", {}, prose(inWords(c))))),
+      h("div", { class: "row" }, h("b", {}, t("It concerns")), [...new Set(d.about.map(brickOf))].map(brickLink)),
       d.reach.length > 0 && h("details", { class: "swap" }, h("summary", {}, icon("chevron-right"), t("Another answer would reach {features}", { features: plural(d.reach.length, "feature") })), h("ul", { class: "links body" }, d.reach.map(nameOf)))),
     invoke ? settling(d) : h("p", { class: "soft" }, t("This is a read-only copy. Decide from the application, or tell your agent.")));
 }
@@ -973,9 +1017,9 @@ function settling(d) {
     const mine = option === "own-answer";
     if (mine && !own.value.trim()) { own.focus(); return say(t("Write your answer, or choose one of the others.")); }
     const text = mine ? own.value : d.options.find((o) => o.name === option)?.text;
-    try { await invoke("settle", { id: d.id, option, own: mine ? own.value : "", said: said.value.trim() || `Chosen in the studio: ${text}` }); await reload(); scrollTo(0, 0); say(t("Decided. The bricks it concerns may need rewording.")); } catch (x) { say(String(x)); }
+    try { await invoke("settle", { id: d.id, option, own: mine ? own.value : "", said: said.value.trim() || `Chosen in the studio: ${text}` }); wholly(d).forEach((x) => heard.delete(heardKey(x))); await reload(); scrollTo(0, 0); say(t("Decided. The bricks it concerns may need rewording.")); } catch (x) { say(String(x)); }
   } }, h("h2", {}, t({ open: "Your decision", "settled-by-agent": "Confirm it, or choose otherwise" }[d.state] ?? "Change your mind")),
-    h("div", { class: "list", role: "radiogroup", "aria-label": t("Answer") }, d.options.filter((o) => o.name !== "own-answer").map((o) => h("label", { class: "answered" }, h("input", { type: "radio", name: "option", value: o.name, checked: o.name === d.answer, required: true }), spec("span", {}, prose(o.text)))),
+    h("div", { class: "list", role: "radiogroup", "aria-label": t("Answer") }, d.options.filter((o) => o.name !== "own-answer").map((o) => h("label", { class: "answered" }, h("input", { type: "radio", name: "option", value: o.name, checked: o.name === d.answer, required: true }), spec("span", {}, prose(inWords(o.text)), inWords(o.text) !== o.text && h("small", { class: "written" }, prose(o.text))))),
       h("div", { class: "answered" }, h("input", { type: "radio", name: "option", value: "own-answer", "aria-label": t("Another answer, written beside"), checked: d.answer === "own-answer" }), own)),
     h("label", { for: "said" }, t("Why this answer")), said, h("div", {}, h("button", { class: "primary" }, t("Decide"))));
   if (d.answer === "own-answer") own.value = chosenAnswer(d).text;
@@ -1003,14 +1047,14 @@ async function ruled(query) {
     .map((f) => ({ at: `${b.id}.${f.name}`, title: b.title, text: f.text, source: "brick" }))).slice(0, 12).concat(data.pages.filter((p) => asked.every((w) => `${p.title} ${p.text}`.toLowerCase().includes(w))).slice(0, 5)
     .map((p) => ({ at: p.id, title: p.title, text: passage(p.text, asked), source: "page" })));
 }
-const target = (hit) => hit.source === "page" ? pageAt(hit.at) : hit.source === "decision" ? `#/decision/${hit.at.split("/").pop().replace(".md", "")}` : hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
+const opens = (hit) => hit.source === "page" ? pageAt(hit.at) : hit.source === "decision" ? `#/decision/${hit.at.split("/").pop().replace(".md", "")}` : hit.source === "brick" ? link(hit.at.split(".")[0]) : hit.source === "proposal" ? `#/proposal/${hit.at.split("/").pop().replace(".md", "")}` : `#/old/${hit.at.split(" § ")[0].replace(/\/[^/]+$/, "")}`;
 const short = (text, max) => (text.length > max ? text.slice(0, max) + "…" : text);
 const signOf = (hit) => (hit.source === "brick" && bricks.has(hit.at.split(".")[0]) ? mark(bricks.get(hit.at.split(".")[0])) : icon({ page: "book-open", decision: "scale", proposal: "lightbulb" }[hit.source] ?? "archive"));
 
 async function screenFind(query) {
   const hits = await answersTo(query);
   show(h("h1", {}, hits.length ? t("Closest to “{words}”", { words: query }) : t("Nothing for “{words}”", { words: query })),
-    h("div", { class: "cards" }, hits.map((x) => spec("a", { class: "card", href: target(x) }, h("h3", { class: "row" }, signOf(x), x.title), h("p", {}, prose(short(x.text, 420))), h("span", { class: "id" }, x.at)))));
+    h("div", { class: "cards" }, hits.map((x) => spec("a", { class: "card", href: opens(x) }, h("h3", { class: "row" }, signOf(x), x.title), h("p", {}, prose(short(x.text, 420))), h("span", { class: "id" }, x.at)))));
 }
 
 const palette = document.getElementById("palette");
@@ -1081,9 +1125,9 @@ async function narrow() {
   await new Promise((go) => setTimeout(go, 120));
   const hits = mine === asked ? await answersTo(text).catch(() => []) : [];
   if (mine !== asked) return;
-  const pages = hits.filter((x) => x.source === "page").map((x) => ({ name: x.title, href: target(x), note: data.pages.find((p) => p.id === x.at)?.source, sign: icon("book-open") }));
+  const pages = hits.filter((x) => x.source === "page").map((x) => ({ name: x.title, href: opens(x), note: data.pages.find((p) => p.id === x.at)?.source, sign: icon("book-open") }));
   const all = hits.filter((x) => x.source !== "page");
-  const rules = all.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: target(x), note: x.title, sign: signOf(x) }));
+  const rules = all.slice(0, 5).map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: opens(x), note: x.title, sign: signOf(x) }));
   if (all.length > rules.length) rules.push({ name: t("Every rule close to “{words}”", { words: text }), href: `#/find/${encodeURIComponent(text)}`, sign: icon("search") });
   point(offer([...groups, ["Rules", rules], ["Documentation", pages]], t("Nothing for “{words}”.", { words: text })) ?? answers.querySelector("[role=option]"));
 }

@@ -18,6 +18,8 @@
 - `confirm-or-choose-otherwise`: A person may confirm what an agent settled alone, choose another option, or give an answer of their own. The reasons argued for the former answer go with it.
 - `the-rule-goes-in-the-spec`: Once settled, what the product does is written in the brick; the decision keeps the why and what was set aside. A choice of structure for the whole project remains an ADR.
 - `shown-with-the-feature`: Reading a feature lists, in short form, the decisions about it and about what it includes.
+- `translation-only-helps-reading`: A decision is written in the language of the project alone. A translation is made for the person who asks, by the `claude` command of their machine, and forgotten once they decide or the window closes. No file holds it, and what is recorded is the original or the person's own words.
+- `doubtful-translation-refused`: A sentence whose numbers or names in backticks changed stays in the original. When the sentences do not match one for one, the whole translation is refused.
 
 ## Screen
 
@@ -25,6 +27,7 @@
 - `answer-first`: A decision opens on the question, the situation it arises in and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
 - `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
+- `translate-on-request`: When the person reads in another language than the project's, one action translates the decisions that wait, or the one that is open. The translation is said to be automatic, the original is one action away, and each option to choose keeps its original sentence under it. The person's own words are never translated.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
 
 ## Criteria
@@ -33,3 +36,5 @@
 - `own-answer` (nominal): Given a person who picks none of the options, when they write their own and decide, then the file holds it as the answer, with their words, as settled by a person. Test: `studio/tests/window.js`, `a_person_confirms_or_answers_otherwise`.
 - `reads-answer-first` (nominal): Given any decision, when it is opened, then the question, the situation, the answer, the options and the context come in that order. Test: `studio/tests/page.js`.
 - `narrowed-by-state` (nominal): Given decisions in several states, when one state is chosen, then only those remain. Test: `studio/tests/page.js`.
+- `translated-for-reading` (nominal): Given a decision that waits, when the person has it translated, then it is read in their language, the original stays under each option, and once they decide the file holds the original sentence and no word of the translation. Test: `studio/tests/window.js`.
+- `changed-number-refused` (limit): Given a translation that changes a number, drops a name in backticks or misses a sentence, when it arrives, then it is not shown. Test: `a_translation_that_cannot_be_trusted_is_not_shown`.

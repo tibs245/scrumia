@@ -39,6 +39,8 @@ const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items
 cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
 put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN" }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
 put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
+// A translator that marks each sentence, and says what it was given.
+put("bin/claude", `#!/bin/sh\n[ "$1" = "-p" ] || exit 1\ntee "${project}/translated" | sed -e 's/^\\["/["FR /' -e 's/","/","FR /g'\n`, 0o755);
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
@@ -204,6 +206,25 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("Mon affichage");
   for (const [at, said] of [["#/tickets", "Rien ne se change d'ici."], ["#/decision/how-agents-learn-what-changed", "Changer d'avis"], ["#/proposal/window-test", "Votre décision"], ["#/decisions", "Prévenir les agents au travail"]]) { await go(at); await shows(said); }
   assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
+  // Read in French, decided in the original: the translation leaves no trace.
+  const waits = JSON.parse(execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["decisions", "--json", "--root", project], { encoding: "utf8" })).find((d) => d.state === "settled-by-agent" && d.id !== "how-agents-learn-what-changed");
+  const first = waits.options.find((o) => o.name === waits.answer).text;
+  await go(`#/decision/${waits.id}`);
+  await shows("Traduire en français");
+  await click("#translate");
+  await shows("Traduction automatique.");
+  await until("the title is translated", () => js("return document.querySelector('h1').textContent.startsWith('FR ')"));
+  assert.equal(await js("return document.querySelector('.answered:has(:checked) .written').textContent"), first.replaceAll("`", ""));
+  await js("document.getElementById('said').value = 'Je confirme.'");
+  await click("#original");
+  await until("the original is back, and what was typed stays", () => js("return !document.querySelector('h1').textContent.startsWith('FR ') && document.getElementById('said').value === 'Je confirme.'"));
+  await click("#original");
+  await js("document.getElementById('said').value = ''");
+  await shot("translated");
+  await click(".decide .primary");
+  await shows("C'est décidé.");
+  const recorded = fs.readFileSync(file(`decisions/${waits.id}.md`), "utf8");
+  assert.ok(recorded.includes(`- said: Chosen in the studio: ${first}`) && recorded.includes("- state: settled-by-person") && !recorded.includes("FR "));
   await go("#/preferences");
   await click("input[name=language][value=en]");
   await shows("My display");

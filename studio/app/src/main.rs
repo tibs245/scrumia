@@ -3,7 +3,7 @@
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::board::{self, Board};
-use scrumia_spec::{decision, documentation, icon, news, preferences, proposal, search, studio, Project};
+use scrumia_spec::{decision, documentation, icon, news, preferences, proposal, search, studio, translate, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -141,6 +141,12 @@ fn settle(root: State<Root>, id: String, option: String, own: String, said: Stri
     decision::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
 }
 
+/// Reaches the network through the person's own Claude Code, only when they ask.
+#[tauri::command(async)]
+fn translate(to: String, texts: Vec<String>) -> Result<Vec<Option<String>>, String> {
+    translate::into(&to, &texts)
+}
+
 /// Written in the brick's own file: the picture is the same for everyone.
 #[tauri::command]
 fn give_icon(root: State<Root>, id: String, icon: String) -> Result<(), String> {
@@ -171,7 +177,7 @@ fn main() {
         .manage(Root(Mutex::new(root)))
         .manage(Asked(Mutex::new(None)))
         .manage(Seen(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon])
+        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon, translate])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

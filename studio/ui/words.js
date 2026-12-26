@@ -138,6 +138,8 @@ const FR = {
   "Your reason, if you want to leave one": "Votre raison, si vous voulez en laisser une", "Another answer": "Une autre réponse", "Another answer, written beside": "Une autre réponse, écrite à côté",
   "Write your answer, or choose one of the others.": "Écrivez votre réponse, ou choisissez-en une autre.", "Decided. The bricks it concerns may need rewording.": "C'est décidé. Les briques concernées sont peut-être à reformuler.",
   "Confirm it, or choose otherwise": "Confirmez, ou choisissez autrement", "Change your mind": "Changer d'avis", "Answer": "Réponse", "Why this answer": "Pourquoi cette réponse", "Decide": "Décider",
+  "Translate into {language}": "Traduire en {language}", "Translating…": "Traduction en cours…", "Only to read it here. Nothing is written in the project.": "Seulement pour lire ici. Rien n'est écrit dans le projet.",
+  "Automatic translation.": "Traduction automatique.", "It may be wrong: the original is what counts.": "Elle peut se tromper : c'est l'original qui compte.", "Show the original": "Afficher l'original",
 
   // Search
   "Search or go to": "Rechercher ou aller à", "A feature, a rule, a view": "Une fonctionnalité, une règle, un écran", "Answers": "Réponses", "Go to": "Aller à", "Shared bricks": "Briques partagées",

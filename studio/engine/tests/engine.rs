@@ -2,7 +2,7 @@ use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, weight, Project};
+use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, translate, weight, Project};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -473,6 +473,19 @@ fn agents_are_never_given_a_summary() {
         let said = String::from_utf8(out.stdout).unwrap();
         assert!(out.status.success() && !said.is_empty() && !said.contains("étrang"), "{asked:?}: {said}");
     }
+}
+
+#[test]
+fn a_translation_that_cannot_be_trusted_is_not_shown() {
+    let texts = ["Wait 10 seconds.", "Read `queue` first.", "Nothing is lost."].map(String::from);
+    let read = |said: &str| translate::read(said, &texts);
+    let good = read("```json\n[\"Attendre 10 secondes.\", \"Lire `queue` en premier.\", \"Rien n'est perdu.\"]\n```").unwrap();
+    assert!(good.iter().all(Option::is_some));
+    let bad = read(r#"["Attendre 100 secondes.", "Lire `file` en premier.", "Rien n'est perdu."]"#).unwrap();
+    assert_eq!(bad, [None, None, Some("Rien n'est perdu.".into())]);
+    assert!(read(r#"["Attendre 10 secondes.", "Rien n'est perdu."]"#).unwrap_err().contains("sentence by sentence"));
+    assert!(read("Sorry, no.").is_err());
+    assert!(translate::into("French", &texts).is_err());
 }
 
 // Preferences

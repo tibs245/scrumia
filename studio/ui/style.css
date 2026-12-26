@@ -330,6 +330,9 @@ select { max-width: 100%; min-width: 0; min-height: var(--space-10); font: inher
 .trade .icon { margin-top: .15em; }
 .trade .plus .icon { color: var(--ok); }
 .trade .minus .icon { color: var(--text-soft); }
+.translator { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.translator p { margin: 0; }
+.written { display: block; color: var(--text-soft); }
 .answered { display: flex; align-items: center; gap: var(--space-3); }
 .answered input[type=radio] { flex: none; width: auto; accent-color: var(--human); }
 
