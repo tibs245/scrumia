@@ -14,6 +14,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
 - `extends.json` — the three refusals (`form-has-resolver`,

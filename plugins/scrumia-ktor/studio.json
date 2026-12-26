@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "server",
+    "colour": "ink"
+  },
   "links": {
     "Ktor documentation": "https://ktor.io/docs/welcome.html"
   },

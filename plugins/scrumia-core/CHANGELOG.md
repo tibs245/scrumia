@@ -6,7 +6,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `scrumia-extend` — a module may ship `studio.json`, the parts of ScrumIA Studio it
   configures (`links` and `documentation`), and `bricks/`, spec bricks a project includes by
-  name.
+  name. Its `look` gives the module an icon and a colour of its own there.
 - `scrumia-module check` — a `studio.json` that is not a JSON object, or a file under
   `bricks/` that is not `<constraint|data|mechanism>/<name>.md`, is a finding.
 - `scrumia-extends` — declaring a module declares the ones its manifest names in

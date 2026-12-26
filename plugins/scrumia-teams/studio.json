@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "users",
+    "colour": "gold"
+  },
   "documentation": {
     "Working with roles": "rules"
   }

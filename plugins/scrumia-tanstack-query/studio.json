@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "database",
+    "colour": "red"
+  },
   "links": {
     "TanStack Query documentation": "https://tanstack.com/query"
   },

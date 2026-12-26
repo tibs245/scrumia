@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
 - `extends.json` — the six guides and four refusals are contributed to the `implement`,
   `review` and `audit` registers, so a skill applies them without naming this module.
 

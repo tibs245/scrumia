@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "shield-check",
+    "colour": "blue"
+  },
   "links": {
     "Zod documentation": "https://zod.dev"
   },

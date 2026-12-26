@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "chart-line",
+    "colour": "green"
+  },
   "documentation": {
     "Audience measurement rules": "rules"
   }

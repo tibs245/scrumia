@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "cog",
+    "colour": "red"
+  },
   "documentation": {
     "Rust guides": "skills/scrumia-rust/guides",
     "Rust decisions": "skills/scrumia-rust/decisions"

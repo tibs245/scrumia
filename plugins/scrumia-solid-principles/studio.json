@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "landmark",
+    "colour": "gold"
+  },
   "documentation": {
     "SOLID guides": "skills/scrumia-solid-principles/guides",
     "SOLID decisions": "skills/scrumia-solid-principles/decisions"

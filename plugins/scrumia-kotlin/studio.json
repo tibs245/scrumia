@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "code",
+    "colour": "violet"
+  },
   "links": {
     "Kotlin documentation": "https://kotlinlang.org/docs/"
   },

@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "ticket",
+    "colour": "slate"
+  },
   "tickets": {
     "from": "github",
     "shown": "board"

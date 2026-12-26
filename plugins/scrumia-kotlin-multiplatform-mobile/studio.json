@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "phone",
+    "colour": "violet"
+  },
   "documentation": {
     "Kotlin Multiplatform rules": "rules"
   }

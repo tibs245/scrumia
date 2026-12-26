@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "notebook-pen",
+    "colour": "teal"
+  },
   "documentation": {
     "Catalog of feature files": "skills/scrumia-feature/references/catalog.md"
   }

@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "palette",
+    "colour": "pink"
+  },
   "documentation": {
     "Design system decisions": "skills/scrumia-design-system/decisions"
   }

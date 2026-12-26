@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "blocks",
+    "colour": "violet"
+  },
   "links": {
     "Compound components": "https://www.patterns.dev/react/compound-pattern/"
   },

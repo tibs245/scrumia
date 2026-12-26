@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "refresh-cw",
+    "colour": "ink"
+  },
   "links": {
     "Effect documentation": "https://effect.website/docs"
   },

@@ -6,6 +6,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read
   only, and this module's own guides in its documentation and its search.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
 - `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
   its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text.
 

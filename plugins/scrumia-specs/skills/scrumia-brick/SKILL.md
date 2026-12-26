@@ -42,6 +42,19 @@ A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. 
 - An element that draws a rule names it: `<p data-rule="nothing-lost">…</p>`, or `data-rule="kind/name.fact"` for a rule it includes. The studio numbers it and puts the sentence beside it.
 - What the person already has without the feature takes `class="around"`: it shows grey, so what the feature brings stands out.
 
+## The summary
+
+People read a brick through its summary first: `specs/summaries/<en|fr>/<kind>/<name>.md`, one line for one rule, or for several that say one thing.
+
+```markdown
+- `nothing-lost`: What is written at the same moment is kept.
+```
+
+- Plain, short sentences. Say the limits too. The summary of a shared brick speaks of no feature in particular.
+- After writing or correcting them, compare each line with its rules, then `scrumia-spec reread <brick>`. Never run it to silence the check: it says somebody compared them.
+- When you change a rule, correct its summary in every language it exists in.
+- Mark a rule `(essential)` after its name when, without it, the person loses something, is misled, or the feature is of no use. A few per feature.
+
 ## Before writing
 
 1. `scrumia-spec find <words>`: the rule may exist already.

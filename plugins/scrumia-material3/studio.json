@@ -1,4 +1,8 @@
 {
+  "look": {
+    "icon": "layers",
+    "colour": "teal"
+  },
   "links": {
     "Material 3 guidelines": "https://m3.material.io",
     "Jetpack Compose documentation": "https://developer.android.com/develop/ui/compose"
