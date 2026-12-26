@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { ofIdea, Translator, useInWords } from "~/features/decisions/translation";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { CardLink } from "~/ui/Card";
@@ -8,6 +9,7 @@ import { H3, Prose, Soft } from "~/ui/text";
 
 export function RoadmapScreen() {
   const { data } = useProject();
+  const inWords = useInWords();
   return (
     <>
       <Titled title={t("The roadmap")}>
@@ -16,11 +18,13 @@ export function RoadmapScreen() {
             "Nothing here is built, and nobody should build it: a proposal enters the specs only when it is approved. Declined ones stay, so the same idea is not studied twice.",
           )}
         </Lead>
+        <Translator texts={data.proposals.flatMap(ofIdea)} />
       </Titled>
       <div
         className={css({
           display: "grid",
           gridTemplateColumns: { base: "minmax(0, 1fr)", md: "repeat(2, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
+          _dyslexic: { gridTemplateColumns: { base: "minmax(0, 1fr)", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(4, minmax(0, 1fr))" } },
           gap: "6",
         })}
       >
@@ -31,9 +35,9 @@ export function RoadmapScreen() {
               {all.length ? (
                 all.map((p) => (
                   <CardLink key={p.id} href={`#/proposal/${p.id}`}>
-                    <H3 lang="">{p.title}</H3>
+                    <H3 lang="">{inWords(p.title)}</H3>
                     <Soft lang="">
-                      <Prose>{p.reason}</Prose>
+                      <Prose>{inWords(p.reason)}</Prose>
                     </Soft>
                     {state !== "declined" && (
                       <small>

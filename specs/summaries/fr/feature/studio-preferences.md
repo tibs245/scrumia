@@ -4,7 +4,7 @@
 - `measure` [36b5f318]: Rien ne le mesure aujourd'hui : on demande aux personnes qui utilisent le studio si elles l'ont changé.
 - `personal, applied-at-once` [fd5c6478]: Un réglage vaut pour tous vos projets : il vit dans votre dossier de configuration, jamais dans le dépôt, et s'applique dès son choix.
 - `unreadable-is-said` [d5179e61]: Un fichier de réglages illisible est signalé et laissé tel quel, jamais remplacé par les valeurs par défaut.
-- `typeface` [170561e7]: Vous choisissez entre la police standard, à chasse fixe, OpenDyslexic ou celle du système, chacune s'affiche dans sa police.
+- `typeface` [341f6b1e]: Vous choisissez entre la police standard, à chasse fixe, OpenDyslexic ou celle du système, chacune s'affiche dans sa police.
 - `theme` [4212dea8]: Le thème suit celui du système, ou vous le choisissez clair ou sombre. Chacun a ses couleurs : les bandeaux sont pleins le jour, sombres avec un trait de couleur la nuit. Les croquis s'assombrissent aussi.
 - `movement` [2a389579]: Les mouvements suivent le système, ou sont coupés.
 - `language` [4119f30c]: Le studio parle anglais ou français, comme le système sauf si vous choisissez. Ce que l'outil dit d'un fichier reste en anglais.
@@ -19,3 +19,4 @@
 - `colours-swap` [5b5176c4]: Quand un type prend la couleur d'un autre, cet autre reprend son ancienne couleur.
 - `read-in-another-language` [729b8def]: Changer la langue des textes ne change pas l'interface, et la recherche trouve les mots de cette langue.
 - `night-colours-are-their-own` [bc6e5b74]: La nuit, les bandeaux et les croquis ne gardent pas leurs couleurs du jour.
+- `no-word-cut` [0ffae020]: Avec OpenDyslexic, aucun mot n'est coupé en deux, quelle que soit la largeur.

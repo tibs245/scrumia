@@ -13,7 +13,7 @@
 - `settled-alone-stands-out` [dca0f444]: Ce qu'un agent a tranché seul est signalé partout où il apparaît, de la couleur de ce qui attend une personne, et compté dans ce qui attend.
 - `settled-stands-out` [7603d92c]: Ce qu'une personne a décidé est en vert, avec une coche et la date. L'option choisie est encadrée et les autres s'effacent. Ce qu'un agent a choisi seul n'a pas cet aspect.
 - `decide-there` [65812f8e]: Vous choisissez une option ou écrivez votre réponse, donnez vos raisons si vous le voulez, et décidez à cet endroit.
-- `translate-on-request` [778589eb]: Un bouton traduit les décisions en attente, ou celle qui est ouverte. L'original est à un clic, et reste écrit sous chaque option. Vos propres mots ne sont jamais traduits.
+- `translate-on-request` [e205a396]: Un bouton traduit les décisions en attente, ou celle qui est ouverte. L'original est à un clic, et reste écrit sous chaque option. Vos propres mots ne sont jamais traduits.
 - `message-for-agents` [03bac189]: Depuis la liste, une seule action rédige le message qui prévient les agents au travail de ce qui a changé.
 - `waits-until-confirmed` [55c2220a]: Une décision tranchée seule par un agent figure parmi ce qui attend la personne, jusqu'à ce qu'elle la confirme ou choisisse autre chose.
 - `own-answer` [e35935d7]: Une réponse que la personne écrit, sans retenir d'option, est gardée avec ses mots, comme tranchée par elle.

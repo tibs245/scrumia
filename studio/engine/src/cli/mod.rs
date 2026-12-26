@@ -113,6 +113,14 @@ impl Call {
     pub fn project(&self) -> Result<Project, String> {
         Project::open(&self.root)
     }
+    /// To read one brick. Named in full and written here, it does not wait for the list of modules.
+    pub fn around(&self, word: &str) -> Result<Project, String> {
+        let project = self.project()?;
+        if project.bricks.get(word).is_some_and(|b| b.module().is_none()) {
+            return Ok(project);
+        }
+        self.offered()
+    }
     /// What a reader may choose from: these also name the bricks nobody includes yet.
     pub fn offered(&self) -> Result<Project, String> {
         Project::open_with(&self.root, &module::compose(&self.root))

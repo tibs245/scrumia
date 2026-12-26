@@ -41,3 +41,6 @@ export function linesOf(
     }));
   });
 }
+
+/** How many things these lines say: one that sums up several counts for each of them. */
+export const told = (lines: Line[]) => lines.reduce((n, l) => n + l.facts.length, 0);

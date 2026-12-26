@@ -22,13 +22,14 @@
 ## Screen
 
 - `map`: Shared bricks on one side, features on the other, a line for each inclusion. Pointing at a brick, or reaching it with the keyboard, lights up everything tied to it, directly or not.
-- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its criteria, its bricks, names the features it works with, and lists the decisions and the ideas about it. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
+- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its constraints, its contract and its criteria, names the features it works with, and lists the decisions and the ideas about it. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
+- `counts-agree`: The figures of the card, of the choices and of the heads of the lists are the same, under the same names. A line that sums up several rules says how many.
 - `every-rule`: All the rules that hold for the feature are on its page, those of the bricks it includes too, read with this feature's values. Each line of a list carries the picture of its brick; opened, it names that brick and how many features a change would reach.
 - `why-a-shared-brick`: A constraint opens on what it protects, a mechanism or a kind of data on what it serves, each with where it comes from, before what it asks for. The drawer says it first, and so does one of its rules when it is opened from a feature. An origin nobody wrote down is said to be missing.
 - `replaced-rules-are-hidden`: A rule that another one replaces for this feature is left out, and not counted. One choice, off until asked for, shows them crossed out in their place, each with the rule that replaces it. The rule that replaces says so, and the shared one says where it gives way.
 - `lists-in-order`: They are read as lists, one per type, always in this order: rules, constraints, contract and data, acceptance criteria, technical, scope. The scope is folded: agents always read it, people seldom need it. The screen comes before them, drawn or listed. In each, the essential comes first. A rule the drawing shows is read beside it.
-- `types-stand-out`: Each type wears its own colour, frame and picture across the whole head of its list, with its name, a line that says what it answers, and the number of lines. The drawing of a screen has a plain head: it is looked at, not read as a list.
-- `origin`: Each line ends with where its rule comes from: this project, or the module that ships it, with that module's colour and picture.
+- `types-stand-out`: Each type wears its own colour, frame and picture across the whole head of its list, with its name, a line that says what it answers, and the number of rules. The drawing of a screen has a plain head: it is looked at, not read as a list.
+- `origin`: A line whose rule comes from a module names it, with its colour and picture. A line that names none is a rule of this project.
 - `show-and-hide`: Each type of information can be hidden and shown again, and so can each origin when there are several. What is hidden stays so from one brick to the next.
 - `length`: Three lengths. Summaries say in plain words, in the person's language, what the rules say, and open on the rules word for word. Titles name the rules. In full shows them all. A rule nobody summed up shows its title.
 - `old-summary-is-said`: A summary whose rules changed since is marked to be read again, and still shows.
@@ -40,7 +41,7 @@
 
 ## Technical
 
-- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person asks for it: they open the tickets of a project, or of a feature, that has a tracker, or they have a decision translated.
+- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, and when the person comes back to it, even from a window beside it, because an agent may be writing them, and it reaches the network only when the person asks for it: they open the tickets of a project, or of a feature, that has a tracker, or they have a decision translated.
 - `copy`: The same interface can be written as one file that opens in a browser, read only. It asks nothing of any address, whatever the project writes in its drawings.
 
 ## Criteria
@@ -54,7 +55,9 @@
 - `shared-brick-tells-its-reason` (nominal): Given a shared brick, when its page, its drawer, or one of its rules on a feature is opened, then what it protects or serves is there; an origin nobody wrote down is said to be missing. Test: `studio/tests/page.js`.
 - `replaced-rule-crossed-out` (nominal): Given a feature that overwrites a shared rule, when its page is opened, then that rule is not there; when the replaced rules are asked for, then it is crossed out, and opened, it names the one that takes its place. Test: `studio/tests/page.js`.
 - `scope-is-folded` (nominal): Given a brick with a scope, when its page is opened, then the scope is there, folded, with how many lines it has. Test: `studio/tests/page.js`.
-- `ordered-lists` (nominal): Given a feature, when its page is opened, then the types come in their order, the essential first in each, and every line names its origin. Test: `studio/tests/page.js`.
+- `read-again-on-return` (limit): Given the window beside another, never hidden, when the person comes back to it, then the project is read again, once. Test: `studio/ui/tests/return.test.ts`.
+- `same-figures` (nominal): Given a feature, when its card and its lists are read, then each figure of the card is the one at the head of the list of that name. Test: `studio/tests/page.js`.
+- `ordered-lists` (nominal): Given a feature, when its page is opened, then the types come in their order, the essential first in each, and a line names its origin when a module brings it. Test: `studio/tests/page.js`.
 - `origin-hidden` (nominal): Given rules from the project and from a module, when the module is hidden, then only the project's rules are left. Test: `studio/tests/page.js`.
 - `summary-opens-on-its-rules` (nominal): Given a summary, when it is opened, then the rules it sums up are there word for word. Test: `studio/tests/page.js`.
 - `hidden-until-asked` (nominal): Given a type of information hidden on one brick, when another brick is opened, then it is hidden there too, and one control brings it back. Test: `studio/tests/page.js`.

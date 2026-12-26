@@ -97,7 +97,14 @@ export function ScreensMap() {
               {plural(some.length, "screen")}. {says}
             </small>
           </H3>
-          <div className={css({ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(200px, 100%), 1fr))", gap: "3" })}>
+          <div
+            className={css({
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(200px, 100%), 1fr))",
+              gap: "3",
+              _dyslexic: { gridTemplateColumns: "repeat(auto-fill, minmax(min(250px, 100%), 1fr))" },
+            })}
+          >
             {some.map((s) => (
               <ScreenBox
                 key={s.id}

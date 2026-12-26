@@ -1,6 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { Fragment, type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
+import { ofIdea, Translator, useInWords } from "~/features/decisions/translation";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { useApprove, useMoveProposal } from "~/lib/queries";
@@ -38,6 +39,7 @@ const Aside = ({ title, items }: { title: string; items: ReactNode[] }) =>
 
 export function ProposalScreen({ id }: { id: string }) {
   const m = useProject();
+  const inWords = useInWords();
   // Once approved, the proposal is gone from the project: what it opened is shown in its place.
   const [approved, setApproved] = useState<{ title: string; tickets: Opened } | null>(null);
   const p = m.data.proposals.find((x) => x.id === id);
@@ -50,10 +52,11 @@ export function ProposalScreen({ id }: { id: string }) {
           <Icon name={STATE_ICON[p.state]} />
           {t(STATE[p.state])}
         </Row>
-        <H1 lang="">{p.title}</H1>
+        <H1 lang="">{inWords(p.title)}</H1>
         <p lang="">
-          <Prose>{p.reason}</Prose>
+          <Prose>{inWords(p.reason)}</Prose>
         </p>
+        <Translator texts={ofIdea(p)} />
       </Stack>
       <div
         className={css({
@@ -98,7 +101,7 @@ export function ProposalScreen({ id }: { id: string }) {
             title={t("To settle first")}
             items={p.blockers.map((b) => (
               <span key={b} lang="">
-                <Prose>{b}</Prose>
+                <Prose>{inWords(b)}</Prose>
               </span>
             ))}
           />

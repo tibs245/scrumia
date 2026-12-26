@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { crossing } from "~/features/journeys/ways";
 import { number, plural, t } from "~/lib/language";
-import { type Included, once, useProject } from "~/lib/model";
-import { KINDS } from "~/lib/preferences";
-import type { Brick, View } from "~/lib/types";
-import { Panel, Row } from "~/ui/layout";
+import { type Included, type ListName, once, useProject } from "~/lib/model";
+import type { Brick } from "~/lib/types";
+import { Panel } from "~/ui/layout";
 import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
-import { KindSymbol, kindWord } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
+import { LISTS } from "~/ui/states";
 import { Big, H2, Soft, Spec } from "~/ui/text";
+import { ListMark } from "./Lines";
 
 const Told = ({ title, some, children }: { title: string; some: boolean; children: ReactNode }) =>
   some && (
@@ -19,51 +19,57 @@ const Told = ({ title, some, children }: { title: string; some: boolean; childre
     </div>
   );
 
-export function Glance({ b, included, wide }: { b: Brick; included: Included[]; wide: boolean }) {
+/** The figures of a page are those of its lists, under the same names. */
+const COUNTED: ListName[] = ["Rules", "Constraints", "Contract", "Criteria"];
+
+export function Glance({
+  b,
+  included,
+  wide,
+  howMany,
+}: {
+  b: Brick;
+  included: Included[];
+  wide: boolean;
+  howMany: (l: ListName) => number;
+}) {
   const m = useProject();
-  const gone = m.overwritten(b);
-  const held = (x: Brick, v: View) => x.facts.filter((f) => f.view === v && !gone.has(`${x.id}.${f.name}`)).length;
-  const own = (v: View) => held(b, v);
-  const all = (v: View) => own(v) + included.reduce((n, x) => n + held(x.b, v), 0);
   const isFeature = b.kind === "feature";
   const shares = [...m.sharing(b)];
   const others = isFeature ? shares.filter(([, by]) => !m.onlyConstraints(by)).map(([f]) => f) : m.reached(b);
   const loose = isFeature ? shares.length - others.length : 0;
-  const kinds = KINDS.map((k) => [k, once(included).filter((x) => x.b.kind === k).length] as const).filter(([, n]) => n);
+  const parts = once(included).length;
   const screen = m.screens.get(b.id);
   const journeys = crossing(m.journeys, b.id);
   return (
     <Panel>
       <H2>{t("At a glance")}</H2>
-      <p>
-        <Big>{number(all("Rules"))}</Big> {t("rules")}
-        {included.length > 0 && (
-          <span className={css({ color: "text-soft" })}>
-            , {t("{own} its own, {brought} brought by shared bricks", { own: own("Rules"), brought: all("Rules") - own("Rules") })}
-          </span>
-        )}
-      </p>
-      <p>
-        <Big>{number(b.weight.criteria)}</Big> <KindSymbol kind="criterion" /> {t("criteria")}
-        <span className={css({ color: "text-soft" })}>, {t("{n} name an automated test", { n: b.weight.tested })}</span>
-      </p>
-      {kinds.length > 0 && (
-        <Row>
-          {kinds.map(([k, n]) => (
-            <span key={k} className={css({ display: "inline-flex", alignItems: "center", gap: "2", fontSize: "sm" })}>
-              <KindSymbol kind={k} />
-              <b>{n}</b>
-              {kindWord(k, n).toLowerCase()}
+      <ul className={css({ display: "grid", gap: "2" })}>
+        {COUNTED.filter((l) => howMany(l)).map((l) => (
+          <li key={l} className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: "3" })} data-counted={l}>
+            <span className={css({ width: "1.85rem", display: "grid", placeItems: "center" })}>
+              <ListMark list={l} />
             </span>
-          ))}
-        </Row>
+            <Big>{number(howMany(l))}</Big> {t(LISTS[l][0])}
+            {l === "Criteria" && (
+              <Soft className={css({ flexBasis: "full", pl: "calc(1.85rem + var(--space-3))" })}>
+                {t("{n} name an automated test", { n: b.weight.tested })}
+              </Soft>
+            )}
+          </li>
+        ))}
+      </ul>
+      {parts > 0 && (
+        <p>
+          <a href={`#/relations/${b.id}`}>{t("Assembled from {bricks}", { bricks: plural(parts, "shared brick") })}</a>
+        </p>
       )}
       <Told title={t("From here one goes to")} some={Boolean(screen?.to.length)}>
         <Links wide={wide}>
           {screen?.to.map((x, i) => (
             <li key={i}>
-              <BrickLink id={x.id} />{" "}
-              <span lang="" className={css({ color: "text-soft", fontSize: "sm" })}>
+              <BrickLink id={x.id} />
+              <span lang="" className={css({ display: "block", ml: "calc(1.85rem + var(--space-2))", color: "text-soft", fontSize: "sm" })}>
                 {x.by}
               </span>
             </li>

@@ -7,8 +7,8 @@ export const TAGS: Record<string, Mark> = {
   screen: { name: "Screen", icon: "monitor", has: (_, b) => b.facts.some((f) => f.view === "Screen") },
   access: { name: "Accessibility", icon: "accessibility", has: (_, b) => b.facts.some((f) => f.case === "a11y") },
   contract: { name: "Contract", icon: "braces", has: (_, b) => b.facts.some((f) => f.view === "Contract") },
-  data: { name: "Data", icon: "table", has: (_, b) => b.facts.some((f) => f.view === "Data") },
-  untested: { name: "No automated test", icon: "triangle-alert", has: (_, b) => !b.weight.tested },
+  data: { name: "Data", icon: "database", has: (_, b) => b.facts.some((f) => f.view === "Data") },
+  untested: { name: "No automated test", icon: "flask-conical", has: (_, b) => !b.weight.tested },
   idea: { name: "Ideas waiting", icon: "lightbulb", waits: true, has: (m, b) => m.ideas(b).length > 0 },
   ask: { name: "Decisions waiting", icon: "circle-question-mark", waits: true, has: (m, b) => m.pending(b).length > 0 },
 };

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { DecisionCard } from "~/features/decisions/DecisionCard";
-import { briefly, Translator } from "~/features/decisions/translation";
+import { briefly, ofIdea, Translator, useInWords } from "~/features/decisions/translation";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { useProject, waiting, waitingCount } from "~/lib/model";
@@ -25,16 +25,19 @@ const Choices = ({ all }: { all: Decision[] }) => (
     ))}
   </Cards>
 );
-const Ideas = ({ all, inside }: { all: Proposal[]; inside: (p: Proposal) => ReactNode }) => (
-  <Cards>
-    {all.map((p) => (
-      <CardLink key={p.id} lang="" href={`#/proposal/${p.id}`}>
-        <H3>{p.title}</H3>
-        {inside(p)}
-      </CardLink>
-    ))}
-  </Cards>
-);
+const Ideas = ({ all, inside }: { all: Proposal[]; inside: (p: Proposal) => ReactNode }) => {
+  const inWords = useInWords();
+  return (
+    <Cards>
+      {all.map((p) => (
+        <CardLink key={p.id} lang="" href={`#/proposal/${p.id}`}>
+          <H3>{inWords(p.title)}</H3>
+          {inside(p)}
+        </CardLink>
+      ))}
+    </Cards>
+  );
+};
 export function Problems({ all }: { all: Finding[] }) {
   const m = useProject();
   return (
@@ -60,15 +63,16 @@ export function TodoScreen() {
   const m = useProject();
   const { decisions, alone, questions, ready, unsorted } = waiting(m);
   const [errors, looks] = [m.data.findings.filter((f) => f.error), m.data.findings.filter((f) => !f.error)];
+  const inWords = useInWords();
   const reason = (p: Proposal) => (
     <Soft>
-      <Prose>{p.reason}</Prose>
+      <Prose>{inWords(p.reason)}</Prose>
     </Soft>
   );
   return (
     <>
       <H1>{waitingCount(m) ? t("What waits for you") : t("Nothing waits for you")}</H1>
-      <Translator texts={[...decisions, ...alone].flatMap(briefly)} />
+      <Translator texts={[...[...decisions, ...alone].flatMap(briefly), ...[...questions, ...ready, ...unsorted].flatMap(ofIdea)]} />
       <Some sign="triangle-alert" title={t("To repair")} n={errors.length}>
         <Problems all={errors} />
       </Some>
@@ -98,7 +102,7 @@ export function TodoScreen() {
             <ul className={css({ display: "grid", gap: "2" })}>
               {p.questions.map((q) => (
                 <li key={q} className={css({ pl: "3", borderLeft: "2px solid", borderLeftColor: "human" })}>
-                  <Prose>{q}</Prose>
+                  <Prose>{inWords(q)}</Prose>
                 </li>
               ))}
             </ul>

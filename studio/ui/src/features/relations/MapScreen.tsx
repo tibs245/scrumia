@@ -4,7 +4,7 @@ import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import type { Kind } from "~/lib/types";
-import { Lead, Row, Titled } from "~/ui/layout";
+import { Lead, Titled } from "~/ui/layout";
 import { KindSymbol, kindWord, Mark, SaidKind } from "~/ui/Marks";
 import { H2, Prose, Spec } from "~/ui/text";
 import { column, type Edge, Linked, node } from "./Linked";
@@ -51,7 +51,7 @@ export function MapScreen() {
       <Titled title={t("What the specs are made of")}>
         <Lead>
           {t(
-            "Each feature on the right is assembled from the bricks before it. Point at one to see everything it is tied to, open it to read it.",
+            "Each feature is assembled from shared bricks: constraints, data and mechanisms. Point at one to see everything it is tied to, open it to read it.",
           )}
         </Lead>
         <RelationTabs here="map" />
@@ -68,41 +68,36 @@ export function MapScreen() {
         {(bind) =>
           columns.map((ids, i) => (
             <section key={i} className={cx(column, css({ gap: "2" }))}>
-              <H2
-                className={css({
-                  display: "flex",
-                  flexWrap: "wrap",
-                  rowGap: "2",
-                  columnGap: "5",
-                  fontSize: "md",
-                  "& small": { color: "text-soft" },
-                })}
-              >
-                {COLUMNS[i]!.map((k) => (
-                  <Row key={k}>
+              {COLUMNS[i]!.map((k) => (
+                <div key={k} className={css({ display: "grid", gap: "2", "& + &": { mt: "5" } })}>
+                  <H2
+                    className={css({ display: "flex", alignItems: "center", gap: "2", fontSize: "md", "& small": { color: "text-soft" } })}
+                  >
                     <KindSymbol kind={k} />
                     {kindWord(k, 2)}
                     <small>{m.data.bricks.filter((b) => b.kind === k).length}</small>
-                  </Row>
-                ))}
-              </H2>
-              {ids.map((id) => {
-                const b = m.bricks.get(id)!;
-                return (
-                  <a
-                    key={id}
-                    className={cx(node, css({ minHeight: "10", py: "1", pl: "2", borderColor: "border" }))}
-                    href={m.href(id)}
-                    {...bind(id)}
-                  >
-                    <Mark b={b} />
-                    <SaidKind kind={b.kind} />
-                    <Spec>
-                      <Prose>{m.title(id)}</Prose>
-                    </Spec>
-                  </a>
-                );
-              })}
+                  </H2>
+                  {ids
+                    .filter((id) => m.bricks.get(id)?.kind === k)
+                    .map((id) => {
+                      const b = m.bricks.get(id)!;
+                      return (
+                        <a
+                          key={id}
+                          className={cx(node, css({ minHeight: "10", py: "1", pl: "2", borderColor: "border" }))}
+                          href={m.href(id)}
+                          {...bind(id)}
+                        >
+                          <Mark b={b} />
+                          <SaidKind kind={b.kind} />
+                          <Spec>
+                            <Prose>{m.title(id)}</Prose>
+                          </Spec>
+                        </a>
+                      );
+                    })}
+                </div>
+              ))}
             </section>
           ))
         }

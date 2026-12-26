@@ -82,6 +82,7 @@ async function soon(read, expected, says) {
       await page.evaluate(() => (location.hash = "#/analysis"));
       const [first] = [...data.bricks].filter((b) => b.kind === "feature").sort((x, y) => y.weight.total - x.weight.total);
       assert.equal(await page.locator("[data-weighed]").first().getAttribute("data-weighed"), first.id);
+      await page.locator("[data-weighed] [data-bar]").first().scrollIntoViewIfNeeded();
       const row0 = await page.locator("[data-weighed] [data-bar] svg.ts-chart").first().boundingBox();
       await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished)));
       await page.mouse.move(row0.x + 8, row0.y + row0.height / 2);
@@ -297,7 +298,11 @@ async function soon(read, expected, says) {
       const inboxRules = page.locator("main [data-sorted]").first().locator("[data-fact]");
       const essential = data.bricks.find((b) => b.id === "feature/questions-inbox").facts.filter((f) => f.case === "essential").length;
       assert.deepEqual((await inboxRules.evaluateAll((all) => all.map((x) => x.querySelector("[data-notes]").textContent.startsWith("Essential")))).lastIndexOf(true), essential - 1);
-      await soon(() => page.locator("[data-sorted] [data-fact] [data-origin]", { hasText: "This project" }).count(), await page.locator("[data-sorted] [data-fact]").count());
+      // A line says where it comes from only when it is not from here.
+      await soon(() => page.locator("[data-sorted] [data-fact] [data-origin]", { hasText: "This project" }).count(), 0);
+      const figures = await page.locator("[data-counted]").evaluateAll((all) => all.map((x) => [x.querySelector("b").textContent, x.dataset.counted]));
+      const heads = await page.locator("main [data-sorted] [data-band]").evaluateAll((all) => all.map((x) => x.innerText.split("\n")).map((x) => [x.find((y) => /^\d+$/.test(y)), x[0].replace(/^\d+\. (\w+).*/, "$1").replace("Acceptance", "Criteria")]));
+      for (const [n, list] of figures) assert.ok(heads.some((h) => h[0] === n && h[1] === list), `${list}: ${n} in the card, ${JSON.stringify(heads)} in the lists`);
       // A summary opens on the rules it sums up, word for word.
       await inboxRules.first().locator("summary").click();
       await inboxRules.first().getByText("The model parks a question that belongs to the person").waitFor();
@@ -366,7 +371,7 @@ async function soon(read, expected, says) {
     assert.deepEqual(await page.evaluate(() => [...window.UNTRANSLATED]), [], "left in English");
     await page.reload();
     assert.equal(await page.evaluate(() => document.documentElement.lang), "fr");
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.font), "opendyslexic");
+    await soon(() => page.evaluate(() => document.documentElement.dataset.font), "opendyslexic");
     await page.evaluate(() => localStorage.clear());
     await page.close();
   })));
@@ -445,6 +450,50 @@ async function soon(read, expected, says) {
   assert.equal(await other.locator("[data-perimeter] [data-fact]").first().isVisible(), false);
   await other.locator("[data-perimeter] > summary").click();
   await other.locator("[data-perimeter] [data-fact]").first().waitFor();
+
+  // Over the page, the drawer takes the keyboard, and gives it back.
+  const reader = await (await browser.newContext({ viewport: { width: 720, height: 900 }, locale: "fr-FR" })).newPage();
+  reader.setDefaultTimeout(8000);
+  reader.on("pageerror", (e) => errors.push(String(e)));
+  await reader.goto(`file://${page_}#/journeys`);
+  for (const width of [720, 1280]) {
+    await reader.setViewportSize({ width, height: 900 });
+    await reader.waitForTimeout(150);
+    await reader.locator("main [data-screen] button").first().focus();
+    await reader.keyboard.press("Enter");
+    await soon(() => reader.evaluate(() => Boolean(document.activeElement.closest("[role=dialog]"))), true);
+    await reader.keyboard.press("Escape");
+    await soon(() => reader.evaluate(() => Boolean(document.activeElement.closest("main [data-screen]"))), true);
+  }
+  // The widest letters, at every width: no word broken in two, and the drawings are lettered alike.
+  await reader.evaluate(() => (location.hash = "#/preferences"));
+  await reader.locator("[data-sample=opendyslexic]").first().click();
+  const broken = () => {
+    const out = new Set();
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = texts.nextNode()); ) {
+      if (n.parentElement.closest("code, kbd, script, style, [data-id-text]")) continue;
+      for (const word of n.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+        const range = document.createRange();
+        range.setStart(n, word.index);
+        range.setEnd(n, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1) out.add(word[0]);
+      }
+    }
+    return [...out];
+  };
+  await Promise.all([1280, 1110, 900, 720, 390].map(async (width) => {
+    const page = await reader.context().newPage();
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`file://${page_}#/preferences`);
+    await page.locator("[data-sample=opendyslexic]").first().click();
+    for (const route of ["", "brick/feature/questions-inbox", "analysis", "analysis/feature/questions-inbox", "map", "relations/feature/questions-inbox", "todo", "decisions", "proposals", "journeys"]) {
+      await page.evaluate((r) => (location.hash = `#/${r}`), route);
+      await soon(async () => (await page.waitForTimeout(60), page.evaluate(broken)), [], `${route} at ${width}`);
+    }
+  }));
+  await reader.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+  await soon(() => reader.evaluate(() => { const page = document.querySelector("iframe")?.contentDocument; return Boolean(page?.fonts.size) && /OpenDyslexic/.test(getComputedStyle(page.body).fontFamily); }), true);
 
   // A drawing that names an address outside gets nothing from it, in the page or in the drawing itself.
   const asked = [];

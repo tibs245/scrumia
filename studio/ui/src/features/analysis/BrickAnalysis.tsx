@@ -83,7 +83,7 @@ function Weighed({ b }: { b: Brick }) {
       <Part sign="chart-column" title={t("{words} once everything is brought in", { words: plural(w.total, "word") })}>
         {isFeature && times > 0 && (
           <Soft measure>
-            {t("{times} times the middle feature of this project ({words}).", {
+            {t("{times} times what is usual in this project ({words}).", {
               times: times.toLocaleString(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
               words: plural(m.data.middle, "word"),
             })}

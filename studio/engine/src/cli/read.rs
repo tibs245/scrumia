@@ -34,7 +34,8 @@ pub fn list(c: &Call) -> Done {
 /// What is included is listed, not poured in: a reader who knows a brick already should
 /// not pay for it again.
 pub fn show(c: &Call) -> Done {
-    let (project, a) = (&c.offered()?, &c.a);
+    let a = &c.a;
+    let project = &c.around(a.word(1, "a brick")?)?;
     let id = one(project, a.word(1, "a brick")?)?;
     let views = views(a.option("--view"))?;
     let all = project.assemble(&id);

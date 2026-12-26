@@ -10,7 +10,7 @@
 - `every-part-explains-itself` [02bea65e]: Pointez une part : elle dit ce qu'elle est, ce qu'elle pèse et qui un changement toucherait.
 - `parts` [6aed218d]: Sous la barre, chaque morceau se déplie sur son texte, avec ses mots, sa part et le nombre d'autres fonctionnalités qui l'incluent.
 - `counted-checks` [9e3c58c7]: Chaque point est oui ou non, jamais à la couleur seule : raison d'être, critères, test nommé pour chacun, cas limite, écran dessiné.
-- `all-features` [58d557b4]: Toutes les fonctionnalités se comparent sur la même échelle, la plus lourde en premier. Ce qui ressort est dit avant le tableau.
+- `all-features` [b766b149]: Toutes les fonctionnalités se comparent sur la même échelle, la plus lourde en premier. Ce qui ressort est dit avant le tableau, et ce qui manque à chacune est écrit dessous.
 - `weighed-with-its-values` [7f2e66a6]: Une fonctionnalité qui inclut une brique à paramètre se pèse avec les mots de son texte, la valeur en place.
 - `manual-check-is-not-a-test` [69c72055]: Quand un critère nomme un test et qu'un autre dit qu'aucun n'est automatisé, seul le premier compte.
 - `pointing-names-the-part` [46aed167]: Pointer une part d'une barre donne son nom, ses mots, sa part et ce qu'elle représente.

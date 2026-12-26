@@ -68,7 +68,12 @@ impl Asked {
         if let Some((_, answer)) = kept.as_ref().filter(|(s, _)| *s == stamp) {
             return Ok(answer.clone());
         }
-        let answer = (module::compose(root), module::project_settings(root, true));
+        // Each takes half a second: they are asked together.
+        let answer = std::thread::scope(|s| {
+            let settings = s.spawn(|| module::project_settings(root, true));
+            let composition = module::compose(root);
+            (composition, settings.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into())))
+        });
         *kept = Some((stamp, answer.clone()));
         Ok(answer)
     }
@@ -161,7 +166,7 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
 }
 
 /// False when the person is asked first.
-#[tauri::command]
+#[tauri::command(async)]
 fn open(
     root: State<Root>,
     asked: State<Asked>,
@@ -290,18 +295,18 @@ fn follow(root: State<Root>, seen: State<Seen>, link: String) -> Result<link::Fo
     Ok(found)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn decide(root: State<Root>, id: String, to: String, reason: String, mark: String) -> Result<(), String> {
     act::decide(&root.get()?, &id, &to, &reason, Some(&mark)).map(|_| ())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn approve(root: State<Root>, id: String, mark: String) -> Result<Vec<Text>, String> {
     let tickets = act::approve(&root.get()?, &id, Some(&mark))?;
     Ok(tickets.iter().map(|t| Text { title: t.title.clone(), body: proposal::ticket_body(t) }).collect())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn settle(root: State<Root>, id: String, option: String, own: String, said: String, mark: String) -> Result<(), String> {
     act::settle(&root.get()?, &id, &option, Some(&own), &said, Some(&mark)).map(|_| ())
 }
@@ -313,12 +318,12 @@ fn translate(to: String, texts: Vec<String>) -> Result<Vec<Option<String>>, Stri
 }
 
 /// Written in the brick's own file: the picture is the same for everyone.
-#[tauri::command]
+#[tauri::command(async)]
 fn give_icon(root: State<Root>, id: String, icon: String) -> Result<(), String> {
     act::give_icon(&root.get()?, &id, &icon)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn changes(root: State<Root>) -> Result<String, String> {
     let root = root.get()?;
     Ok(news::brief(&news::between(&Project::at_revision(&root, "HEAD")?, &Project::open(&root)?, None), "the last commit"))

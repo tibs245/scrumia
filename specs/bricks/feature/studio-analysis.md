@@ -27,7 +27,7 @@
 - `every-part-explains-itself`: Pointing at a part of any bar, or reaching it with the keyboard, says what it is, how many words and which share, what that kind of brick means and whom a change to it would reach. A legend says the same without pointing.
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
 - `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The longest sentence to read is given beside them.
-- `all-features`: The table of all features compares them on the same scale, the heaviest first, each with its own bar. Before it, what stands out is said in a sentence: those that weigh more than twice the middle one, and those no automated test covers.
+- `all-features`: The table of all features compares them on the same scale, the heaviest first, each with its own bar. Before it, what stands out is said in a sentence: those that weigh more than twice the middle one, and those no automated test covers, each named. Under a feature, what it does not have yet is written out.
 
 ## Criteria
 

@@ -1,4 +1,4 @@
-import { type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { applyPreferences } from "./preferences";
 import type { Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
@@ -20,6 +20,24 @@ const keys = {
   answers: { all: ["answers"] as const, search: (words: string) => ["answers", words] as const },
 };
 const minutes = (n: number) => n * 60_000;
+
+/** Coming back from a window beside this one counts too: it was never hidden, so nothing else tells. */
+export function readAgainOnReturn() {
+  focusManager.setEventListener((back) => {
+    let last = 0;
+    const tell = () => {
+      if (document.visibilityState === "hidden" || Date.now() - last < 1000) return;
+      last = Date.now();
+      back();
+    };
+    window.addEventListener("focus", tell);
+    document.addEventListener("visibilitychange", tell);
+    return () => {
+      window.removeEventListener("focus", tell);
+      document.removeEventListener("visibilitychange", tell);
+    };
+  });
+}
 
 /** An agent may be writing the same files: what comes from them is read again when the person comes back. */
 export const studioQueries = {
@@ -72,7 +90,12 @@ export const answerQueries = {
   search: (words: string) =>
     queryOptions({
       queryKey: keys.answers.search(words),
-      queryFn: () => ask("find", { query: words }),
+      // Each answer reads the whole project: a letter followed by another is not worth one.
+      queryFn: async ({ signal }) => {
+        await new Promise((done) => setTimeout(done, 120));
+        signal.throwIfAborted();
+        return ask("find", { query: words });
+      },
       enabled: live && words !== "",
       staleTime: minutes(1),
     }),

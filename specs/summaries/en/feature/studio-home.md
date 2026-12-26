@@ -22,3 +22,4 @@
 - `shortcut-to-a-feature, shortcut-to-a-view` [d6a30d56]: Without a mouse, the shortcut opens a feature from part of its name typed, and offers every screen while nothing is typed.
 - `no-answer-is-said` [9bc2a6cc]: Words that match nothing get a message saying so, and Enter leads nowhere.
 - `escape-gives-the-focus-back` [277ecb39]: Escape closes the search and gives the focus back to the link that opened it.
+- `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.

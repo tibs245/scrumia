@@ -3,14 +3,14 @@
 - `value` [bd0f2119]: Pour la personne qui conçoit le produit : elle voit de quoi sont faites les fonctionnalités, ce qu'une modification touche et ce qui tient mal ensemble, sans ouvrir les fichiers un par un.
 - `measure` [220f533a]: Aujourd'hui rien ne le mesure : on le juge à l'usage, sur une vraie session de conception.
 - `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
-- `brick` [0a12f9f9]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
+- `brick` [e6d712dc]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
 - `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
 - `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
 - `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
-- `types-stand-out` [313973e9]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
-- `origin` [39850fa8]: Chaque ligne indique d'où vient sa règle : ce projet, ou le module qui la fournit, avec sa couleur et son image.
+- `types-stand-out` [1fde74cd]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
+- `origin` [05b0b278]: Une règle apportée par un module le nomme, avec sa couleur et son image. Les autres sont de ce projet.
 - `show-and-hide` [b62a858c]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Ce qui est caché le reste d'une brique à l'autre.
 - `length` [7bf634d1]: Le résumé en mots simples s'ouvre sur les règles mot pour mot. Le titre les nomme, la vue complète les montre toutes, et une règle sans résumé montre son titre.
 - `old-summary-is-said` [507fcad1]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
@@ -19,7 +19,7 @@
 - `relations` [308abca6]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent. Une phrase dit combien de fonctionnalités une modification peut toucher.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
 - `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
-- `local` [d22b0c48]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.
+- `local` [4d2d4f6f]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.
 - `copy` [b0feb9eb]: La même interface peut être écrite en un seul fichier, qui s'ouvre dans un navigateur, en lecture seule, et n'interroge aucune adresse.
 - `every-brick-is-on-the-map` [82d2fca9]: Sur un dossier de spécifications en briques, la carte montre chaque brique.
 - `markup-stays-text` [2300a086]: Un fait contenant du balisage s'affiche comme texte dans la copie en un fichier, sans pouvoir casser la page.
@@ -27,10 +27,12 @@
 - `keyboard-lights-the-map` [85366121]: Sur la carte, une brique atteinte au clavier allume ce qui s'y rattache, même si la page défile sous une souris immobile.
 - `brought-rules-are-shown` [4ce25503]: Une fonctionnalité qui inclut des briques partagées montre chaque règle qui la concerne, une seule fois.
 - `shared-brick-tells-its-reason` [fb629e8d]: Sa raison se lit sur sa page, dans le panneau et sous chacune de ses règles.
-- `ordered-lists` [1ef714a3]: Sur la page d'une fonctionnalité, les types suivent leur ordre, l'essentiel en tête de chacun, et chaque ligne nomme son origine.
+- `ordered-lists` [7fa1f07c]: Sur la page d'une fonctionnalité, les types gardent leur ordre, l'essentiel en tête. Une ligne nomme son origine quand un module l'apporte.
 - `origin-hidden` [2edb8392]: Quand un module est caché, il ne reste que les règles du projet.
 - `summary-opens-on-its-rules` [6ba133a3]: Un résumé ouvert affiche les règles qu'il résume, mot pour mot.
 - `hidden-until-asked` [271cea5a]: Un type caché sur une brique reste caché sur la suivante, et un seul bouton le rend visible.
 - `relations-both-ways` [dd9d9359]: Les relations d'une fonctionnalité dessinent ce qu'elle inclut et les fonctionnalités qui le partagent, reliées par des traits.
 - `constraint-is-a-loose-tie` [d4a445db]: Une fonctionnalité qui suit seulement la même contrainte est listée à part, avec le nom de cette contrainte.
 - `the-copy-asks-nobody` [3bfeb440]: Un dessin qui nomme une adresse extérieure n'obtient rien d'elle.
+- `counts-agree, same-figures` [72e28677]: La fiche et les têtes de liste montrent les mêmes chiffres, sous les mêmes noms.
+- `read-again-on-return` [14005963]: Revenir sur la fenêtre relit le projet, même si elle était seulement à côté d'une autre.

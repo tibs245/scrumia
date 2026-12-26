@@ -58,7 +58,8 @@ PAIRS = [
 # identity.md decision 4: the human blue lives a hue category off the accent
 # cyan, or the human mark starts reading as the thing that points. Contrast is a
 # luminance ratio and cannot see this, which is how it would ship unnoticed.
-HUE_FLOORS = [("human", "accent", 35.0, 8.0)]
+# The blue of data is a kind, never a decision to take: nearer than the accent, still another blue.
+HUE_FLOORS = [("human", "accent", 35.0, 8.0), ("human", "kind-blue", 10.0, 8.0)]
 
 
 def parse(text: str) -> dict[str, tuple[str, str]]:

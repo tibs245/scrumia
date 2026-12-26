@@ -17,7 +17,7 @@ import { Hide, ListMark, SortedList } from "./Lines";
 import { Reasons, reasonsOf } from "./Reasons";
 import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
-import { linesOf } from "./sorting";
+import { linesOf, told } from "./sorting";
 
 /** What each reader sets aside. */
 const READINGS: Record<string, ListName[]> = {
@@ -102,7 +102,7 @@ export function BrickScreen({ id }: { id: string }) {
   );
   const present = LIST_NAMES.filter((l) => (l === "Why" ? why.length : (l === "Screen" && b.sketch) || facts.some((x) => x.list === l)));
   const howMany = (l: ListName) =>
-    l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : lines.filter((x) => x.list === l).length;
+    l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : told(lines.filter((x) => x.list === l));
   const same = Object.keys(READINGS).find((r) => READINGS[r]!.length === hidden.size && READINGS[r]!.every((v) => hidden.has(v)));
   const origins = [...new Set(all.map(originOf))].sort();
   const summed = all.some((x) => m.summary(x).length);
@@ -116,17 +116,18 @@ export function BrickScreen({ id }: { id: string }) {
       <Heading b={b} here="Read" />
       <div
         className={cx(
-          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5" }),
+          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignItems: "start" }),
           reason && css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }),
         )}
       >
         {reason && <Why b={b} />}
-        <Glance b={b} included={included} wide={!reason} />
+        <Glance b={b} included={included} wide={!reason} howMany={howMany} />
       </div>
       <div
         className={css({
           display: "grid",
           gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "236px minmax(0, 1fr)" },
+          _dyslexic: { gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "308px minmax(0, 1fr)" } },
           gap: "6",
           alignItems: "start",
         })}

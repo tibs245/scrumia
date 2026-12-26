@@ -3,6 +3,7 @@ import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
+import { chose } from "~/lib/preferences";
 import type { Detour, Journey } from "~/lib/types";
 import { Icon } from "~/ui/Icon";
 import { Spec } from "~/ui/text";
@@ -84,6 +85,8 @@ function route(l: Line, a: Box, b: Box): [number, number][] {
 }
 
 const COLUMN = 132;
+/** OpenDyslexic is wider: no word is cut in two for want of room. */
+const WIDE = 160;
 /** Under this width, the name of a screen goes below its picture. */
 const ROOMY = 190;
 const GAP = 34;
@@ -211,16 +214,18 @@ export function Diagram({ j }: { j: Journey }) {
   const id = useId();
   const plan = useMemo(() => laid(j), [j]);
   const { width, at } = usePlaces(ref, plan);
-  const spread = width >= plan.cols * COLUMN + (plan.cols - 1) * GAP;
+  const wide = chose("font") === "opendyslexic";
+  const column = wide ? WIDE : COLUMN;
+  const spread = width >= plan.cols * column + (plan.cols - 1) * GAP;
   return (
     <div
       ref={ref}
       role="group"
       aria-label={t("The ways of “{name}”", { name: j.title })}
-      data-tight={(spread && (width + GAP) / plan.cols - GAP < ROOMY) || undefined}
+      data-tight={(spread && (wide || (width + GAP) / plan.cols - GAP < ROOMY)) || undefined}
       data-diagram={spread ? "spread" : "down"}
       className={css({ position: "relative", minWidth: "0", "&[data-diagram=spread]": { display: "grid", rowGap: "2", pb: "4" } })}
-      style={spread ? { gridTemplateColumns: `repeat(${plan.cols}, minmax(${COLUMN}px, 220px))`, columnGap: GAP } : undefined}
+      style={spread ? { gridTemplateColumns: `repeat(${plan.cols}, minmax(${column}px, 220px))`, columnGap: GAP } : undefined}
     >
       {spread ? <Spread j={plan} id={id} at={at} /> : <Down j={plan} />}
     </div>

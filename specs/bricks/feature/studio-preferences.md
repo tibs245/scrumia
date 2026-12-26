@@ -19,7 +19,7 @@
 
 ## Screen
 
-- `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
+- `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface. The drawings of the screens keep their hand, except for who chose OpenDyslexic: they are lettered in it too.
 - `theme`: The system's, light or dark. Each has its own colours: by day a head is filled with the hue of its kind; by night it is dark, only tinted, with the hue on its mark and under it, and a drawing becomes light pencil on a dark page.
 - `movement`: As the system asks, or none.
 - `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the tool says of a file stays in English.
@@ -37,6 +37,7 @@
 - `one-folder-for-all-projects` (nominal): Given a person's environment, when the path of their preferences is asked for, then it is in their configuration folder and does not depend on the project. Test: `preferences_live_in_the_persons_own_folder`.
 - `unreadable-file-left-alone` (limit): Given a preference file that is not valid, when a choice is made, then the choice is refused with the reason and the file is unchanged. Test: `choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read`.
 - `widest-typeface-fits` (a11y): Given OpenDyslexic on a screen 390 pixels wide, when the main screens are opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.
+- `no-word-cut` (a11y): Given OpenDyslexic, when the main screens are opened at any width, then no word is cut in two. Test: `studio/tests/page.js`.
 - `both-languages-whole` (limit): Given the interface in French, when every screen is opened, then no sentence of the studio is left in English. Test: `studio/tests/words.js`, `studio/tests/page.js`.
 - `colours-swap` (nominal): Given two kinds, when one takes the colour of the other, then the other takes its former one. Test: `studio/tests/page.js`.
 - `read-in-another-language` (nominal): Given a project in two languages, when the second is chosen for its texts, then titles, areas and summaries are in it, the interface stays as it was, and the search finds their words. Test: `studio/tests/page.js`.

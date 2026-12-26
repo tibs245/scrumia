@@ -55,6 +55,7 @@ export function ScreenBox({ id, className, children, ...p }: ComponentProps<"div
           color: "text",
           textAlign: "left",
           fontSize: "sm",
+          _dyslexic: { fontSize: "xs" },
           fontWeight: "medium",
           lineHeight: "snug",
           cursor: "pointer",

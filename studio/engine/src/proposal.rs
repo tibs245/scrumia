@@ -283,8 +283,18 @@ pub fn apply(project: &Project, p: &Proposal) -> Result<Project, String> {
     Ok(next)
 }
 
+/// What the specs are refused for already: no proposal is to blame for it.
+pub fn already_wrong(project: &Project) -> BTreeSet<String> {
+    crate::check::rules(project).into_iter().filter(|f| f.error).map(|f| f.message).collect()
+}
+
 /// Every reason the proposal cannot be approved today, in words.
 pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
+    blockers_beside(project, p, &already_wrong(project))
+}
+
+/// The same, for whoever asks it of every proposal: the project as it stands is checked once.
+pub fn blockers_beside(project: &Project, p: &Proposal, known: &BTreeSet<String>) -> Vec<String> {
     let mut out = vec![];
     if p.state == State::Declined {
         out.push("It was declined: decide again first.".to_string());
@@ -302,10 +312,12 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     }) {
         out.push("No criterion: nothing would say that it is done.".into());
     }
+    if p.changes.is_empty() {
+        return out;
+    }
     match apply(project, p) {
         Err(e) => out.push(format!("{e}.")),
         Ok(next) => {
-            let known: BTreeSet<_> = crate::check::rules(project).into_iter().filter(|f| f.error).map(|f| f.message).collect();
             out.extend(
                 crate::check::rules(&next)
                     .into_iter()
@@ -320,6 +332,9 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
 /// A brick that two others use has its own ticket, because each of them waits for it. A
 /// brick used by one other rides in that one's ticket.
 pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
+    if p.changes.is_empty() {
+        return Ok(vec![]);
+    }
     let next = apply(project, p)?;
     let mut groups: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for brick in p.bricks() {

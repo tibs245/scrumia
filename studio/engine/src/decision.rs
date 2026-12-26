@@ -307,8 +307,13 @@ pub fn reach(p: &Project, d: &Decision) -> BTreeSet<String> {
 
 /// Decisions about a brick or about anything it includes.
 pub fn of<'a>(p: &'a Project, brick: &str) -> Vec<&'a Decision> {
+    among(p, brick, &by_priority(p))
+}
+
+/// The same, for whoever asks it of every brick and has sorted the decisions once.
+pub fn among<'a>(p: &Project, brick: &str, sorted: &[&'a Decision]) -> Vec<&'a Decision> {
     let scope: BTreeSet<String> = p.assemble(brick).into_iter().map(|i| i.id).collect();
-    by_priority(p).into_iter().filter(|d| d.bricks().iter().any(|b| scope.contains(*b))).collect()
+    sorted.iter().copied().filter(|d| d.bricks().iter().any(|b| scope.contains(*b))).collect()
 }
 
 pub fn drawing(p: &Project, d: &Decision) -> Option<String> {

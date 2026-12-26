@@ -28,7 +28,7 @@ export const SAYS: Record<Marked, string> = {
 /** For a brick that carries no picture of its own. */
 export const PLAIN: Record<Marked, string> = {
   feature: "flag",
-  constraint: "octagon-alert",
+  constraint: "octagon-minus",
   data: "database",
   mechanism: "cog",
   criterion: "clipboard-check",

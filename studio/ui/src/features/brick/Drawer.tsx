@@ -1,5 +1,5 @@
 import { Dialog } from "@ark-ui/react/dialog";
-import { type ReactNode, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { css, cva } from "styled-system/css";
 import { allSteps, crossing } from "~/features/journeys/ways";
 import { PromptButton } from "~/features/prompt/Prompt";
@@ -16,7 +16,7 @@ import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
 import { H2, H3, Prose, Spec } from "~/ui/text";
-import { closeDrawer, drawn } from "./drawn";
+import { closeDrawer, DRAWER, drawn } from "./drawn";
 import { IconPicker } from "./IconPicker";
 import { Reasons, reasonsOf } from "./Reasons";
 import { ToRead } from "./Rule";
@@ -67,7 +67,7 @@ export function Drawer() {
         />
       )}
       <Dialog.Positioner className={place({ beside })}>
-        <Dialog.Content id="drawer" className={cx(sheet, !beside && css({ boxShadow: "2" }))}>
+        <Dialog.Content id={DRAWER} className={cx(sheet, !beside && css({ boxShadow: "2" }))}>
           {b && <Inside key={b.id} b={b} />}
         </Dialog.Content>
       </Dialog.Positioner>
@@ -107,6 +107,8 @@ function Asked({ b }: { b: Brick }) {
 /** Enough to know whether this is the one, without leaving the screen. */
 function Inside({ b }: { b: Brick }) {
   const m = useProject();
+  // The library leaves the keyboard on the page behind.
+  useEffect(() => document.getElementById(DRAWER)?.focus(), []);
   const w = b.weight;
   const journeys = crossing(m.journeys, b.id);
   const parts = once(m.included(b)).map((x) => x.b.id);

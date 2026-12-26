@@ -38,6 +38,7 @@
 
 - `opens-on-the-tree` (nominal): Given a folder with composed specs and one feature in the older format, when the window opens on it, then every feature shows in the tree and the older one is listed as not converted. Test: `studio/tests/window.js`.
 - `unfolds-on-its-bricks` (nominal): Given the tree, when a feature is unfolded, then the bricks it includes show under it, and unfold in turn. Test: `studio/tests/page.js`.
+- `drawer-over-the-page` (a11y): Given a window too narrow for both, when a drawer opens over the page, then the keyboard is in it, and closing it gives the keyboard back to what opened it. Test: `studio/tests/page.js`.
 - `drawer-without-leaving` (a11y): Given the tree, when a feature is chosen with the keyboard and the drawer closed with Escape, then the drawer showed its whole purpose and the focus is back on the feature. Test: `studio/tests/page.js`.
 - `picture-for-everyone` (nominal): Given a brick in the window, when another picture is chosen for it, then its file holds the new one and nothing else changed. Test: `studio/tests/window.js`.
 - `picture-already-taken` (limit): Given a picture another brick carries, when it is asked for, then it is refused and that brick is named. Test: `a_picture_is_given_once_and_written_with_the_brick`.

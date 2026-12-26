@@ -32,7 +32,7 @@
 - `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
 - `settled-stands-out`: What a person settled is green wherever it shows, with a check and the day. On its page the answer and the option chosen are framed in it, the others step back, and changing one's mind is folded away. A choice made by an agent alone never looks like this.
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
-- `translate-on-request`: When the person reads in another language than the project's, one action translates the decisions that wait, or the one that is open. The translation is said to be automatic, the original is one action away, and each option to choose keeps its original sentence under it. The person's own words are never translated.
+- `translate-on-request`: When the person reads in another language than the project's, the page says which language the project writes in, and one action translates what waits, decisions and ideas, or the one that is open. The translation is said to be automatic, the original is one action away, and each option to choose keeps its original sentence under it. The person's own words are never translated.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
 
 ## Criteria

@@ -24,3 +24,4 @@
 - `shortcut-to-a-feature, shortcut-to-a-view` [eb60bbe3]: Sans souris, le raccourci ouvre une fonctionnalité à partir d'un bout de son nom tapé, et propose tous les écrans tant que rien n'est tapé.
 - `no-answer-is-said` [f36baadd]: Des mots qui ne correspondent à rien donnent un message qui le dit, et Entrée ne mène nulle part.
 - `escape-gives-the-focus-back` [2b2c5482]: Échap ferme la recherche et rend le focus au lien qui l'avait ouverte.
+- `drawer-over-the-page` [af374464]: Quand le volet couvre la page, le clavier y entre, puis revient à sa place quand il se ferme.

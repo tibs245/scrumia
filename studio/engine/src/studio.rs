@@ -103,6 +103,7 @@ fn said(w: &AreaWords) -> (&str, [&str; 2]) {
 }
 
 pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
+    let (wrong, sorted) = (proposal::already_wrong(p), decision::by_priority(p));
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
         kinds: KINDS,
@@ -150,11 +151,12 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                     .filter(|x| x.bricks().contains(&b.id) || x.touches.contains(&b.id))
                     .map(|x| x.id.as_str())
                     .collect(),
-                decisions: decision::of(p, &b.id).into_iter().map(|d| d.id.as_str()).collect(),
+                decisions: decision::among(p, &b.id, &sorted).into_iter().map(|d| d.id.as_str()).collect(),
             })
             .collect(),
-        decisions: decision::by_priority(p)
-            .into_iter()
+        decisions: sorted
+            .iter()
+            .copied()
             .map(|d| DecisionView {
                 decision: d,
                 mark: decision::mark(d),
@@ -175,7 +177,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 touches: &x.touches,
                 bricks: x.bricks().into_iter().collect(),
                 changes: x.changes.iter().map(|c| proposal::written(p, c)).collect(),
-                blockers: proposal::blockers(p, x),
+                blockers: proposal::blockers_beside(p, x, &wrong),
                 recheck: p.dependent_features(&x.bricks()).into_iter().collect(),
                 tickets: proposal::tickets(p, x).unwrap_or_default(),
             })

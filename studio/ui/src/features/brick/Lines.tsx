@@ -16,6 +16,7 @@ import { Tag } from "~/ui/Tag";
 import { Count, H2, Id, Prose, Soft } from "~/ui/text";
 import { Reasons, reasonsOf } from "./Reasons";
 import { RuleId, Sentence, ToRead } from "./Rule";
+import { told } from "./sorting";
 
 export const fact = css({ borderTop: "1px solid", borderTopColor: "border", "[data-band] + &": { borderTop: "0" } });
 export const said = css({ flex: "1", minWidth: "0" });
@@ -33,7 +34,7 @@ const line = css({
   lineHeight: "1.5",
   _hover: { bg: "surface-sunken" },
 });
-const told = css({ display: "grid", gap: "1", maxWidth: "78ch" });
+const words = css({ display: "grid", gap: "1", maxWidth: "78ch" });
 /** By a narrow window what is known of a line goes under its text, not beside it. */
 const notes = css({
   display: "flex",
@@ -89,17 +90,17 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
           {replaces.length > 0 && <Tag icon="replace">{t("Replaces a rule")}</Tag>}
           {key && !by && <Tag tone="key">{t("Essential")}</Tag>}
           <ToRead old={old} />
-          {text && checks && <small>{plural(facts.length, "criterion", "criteria")}</small>}
+          {facts.length > 1 && <small>{checks ? plural(facts.length, "criterion", "criteria") : plural(facts.length, "rule")}</small>}
           {checks && facts.every((f) => /Test: none/.test(f.text)) && <Tag>{t("no automated test")}</Tag>}
           {(!text || first.view === "Scope") && first.case && CASE[first.case] && <Tag>{t(CASE[first.case]!)}</Tag>}
         </span>
-        <OriginTag module={b.module} className={origin} />
+        {b.module && <OriginTag module={b.module} className={origin} />}
       </summary>
       <div
         className={css({ display: "grid", gap: "3", pb: "4", pr: "4", pl: { base: "4", md: "calc(var(--space-10) + var(--space-8))" } })}
       >
         {facts.map((f) => (
-          <div key={f.name} className={told}>
+          <div key={f.name} className={words}>
             {text && <b lang="">{worded(f.name)}</b>}
             {same(f, args).map((a, i) => (
               <Sentence key={i} f={f} args={a} />
@@ -190,11 +191,11 @@ export function SortedList({
     <section className={lot} data-sorted="">
       <header className={cx(band({ size: "list" }), css({ flexWrap: "wrap" }))} data-hue={hueOf(kind)} data-band="">
         <ListMark list={list} size="big" />
-        <div className={grow}>
+        <div className={cx(grow, css({ _dyslexic: { minWidth: "min(13rem, 100%)" } }))}>
           <H2>{rank ? `${rank}. ${t(name)}` : t(name)}</H2>
           <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{t(says)}</p>
         </div>
-        <Count>{lines.length}</Count>
+        <Count>{told(lines)}</Count>
         <Hide name={t(name)} onHide={onHide} />
       </header>
       {/* Agents always read where a brick stops. A person mostly does not need it: it is one step away. */}

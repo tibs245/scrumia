@@ -55,8 +55,9 @@ function lessons(m: Model, all: Brick[]): { icon: string; text: ReactNode }[] {
             icon: "weight",
             text: (
               <>
-                {rich("{features} weigh more than twice the middle one. The heaviest is {name}.", {
+                {rich("{features} weigh more than twice what is usual here ({words}). The heaviest is {name}.", {
                   features: <Big>{plural(heavy.length, "feature")}</Big>,
+                  words: plural(middle, "word"),
                   name: <BrickLink id={heavy[0]!.id} href={`#/analysis/${heavy[0]!.id}`} />,
                 })}
               </>
@@ -78,7 +79,18 @@ function lessons(m: Model, all: Brick[]): { icon: string; text: ReactNode }[] {
     {
       icon: "clipboard-check",
       text: untested.length
-        ? rich("{features} have criteria and no automated test.", { features: <Big>{plural(untested.length, "feature")}</Big> })
+        ? rich("{features} have criteria and no automated test: {names}", {
+            features: <Big>{plural(untested.length, "feature")}</Big>,
+            names: (
+              <ul className={css({ display: "flex", flexWrap: "wrap", columnGap: "5", rowGap: "2", mt: "2" })}>
+                {untested.map((b) => (
+                  <li key={b.id}>
+                    <BrickLink id={b.id} />
+                  </li>
+                ))}
+              </ul>
+            ),
+          })
         : t("Every feature that has criteria names an automated test."),
     },
   ];
@@ -87,6 +99,13 @@ function lessons(m: Model, all: Brick[]): { icon: string; text: ReactNode }[] {
 const row = css({
   display: "grid",
   gridTemplateColumns: { base: "minmax(0, 1fr) auto", md: "minmax(180px, 1.1fr) minmax(0, 2fr) 5rem 5.5rem 4.5rem" },
+  _dyslexic: {
+    gridTemplateColumns: {
+      base: "minmax(0, 1fr) auto",
+      md: "minmax(0, 1fr) auto",
+      lg: "minmax(220px, 1.1fr) minmax(0, 1.4fr) 5.5rem 7rem 7rem",
+    },
+  },
   alignItems: "center",
   rowGap: "1",
   columnGap: "4",
@@ -95,23 +114,45 @@ const row = css({
   borderTopColor: "border",
   _hover: { bg: "surface-sunken" },
 });
-const figure = css({ textAlign: "right", fontVariantNumeric: "tabular-nums" });
-const later = css({ display: { base: "none", md: "block" } });
+const figure = css({
+  textAlign: "right",
+  whiteSpace: "nowrap",
+  "[aria-hidden] > &": { whiteSpace: "normal" },
+  fontVariantNumeric: "tabular-nums",
+});
+const later = css({ display: { base: "none", md: "block" }, _dyslexic: { display: { base: "none", lg: "block" } } });
+const bar = css({
+  gridColumn: { base: "1 / -1", md: "auto" },
+  gridRow: { base: "2", md: "auto" },
+  _dyslexic: { gridColumn: { base: "1 / -1", lg: "auto" }, gridRow: { base: "2", lg: "auto" } },
+});
 
 function Weighed({ b, scale }: { b: Brick; scale: number }) {
   const m = useProject();
   const segments = useMemo(() => byOrigin(m, b), [m, b]);
   const w = b.weight;
+  const missed = w.checks.filter((c) => !c.met);
   const of = (n: number, all: number) => t("{n} of {all}", { n, all });
   return (
     <li className={row} data-weighed={b.id}>
       <BrickLink id={b.id} href={`#/analysis/${b.id}`} />
-      <div className={css({ gridColumn: { base: "1 / -1", md: "auto" }, gridRow: { base: "2", md: "auto" } })}>
+      <div className={bar}>
         <WeightBar segments={segments} scale={scale} height={28} quiet onPick={() => go(`#/analysis/${b.id}`)} />
       </div>
       <span className={figure}>{number(w.total)}</span>
       <span className={cx(figure, later)}>{of(w.tested, w.criteria)}</span>
-      <span className={cx(figure, later)}>{of(w.checks.filter((c) => c.met).length, w.checks.length)}</span>
+      <span className={cx(figure, later)}>{of(w.checks.length - missed.length, w.checks.length)}</span>
+      {missed.length > 0 && (
+        <p className={css({ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", columnGap: "4", color: "text-soft", fontSize: "sm" })}>
+          {missed.map((c) => (
+            <span key={c.what} className={css({ display: "inline-flex", alignItems: "center", gap: "1" })}>
+              <Icon name="x" />
+              {t("Not yet: {check}", { check: t(c.what) })}
+              {c.of && ` (${of(...c.of)})`}
+            </span>
+          ))}
+        </p>
+      )}
     </li>
   );
 }
@@ -148,7 +189,7 @@ export function AnalysisScreen() {
         <Legend explained />
         <Soft measure>
           {t(
-            "Point at a section to know what it is, choose it to open the feature. The middle feature of this project holds {words}; {share} of all that is read is written in the features themselves.",
+            "Point at a section to know what it is, choose it to open the feature. Half of the features of this project hold less than {words}, the other half more; {share} of all that is read is written in the features themselves.",
             {
               words: plural(m.data.middle, "word"),
               share: share(

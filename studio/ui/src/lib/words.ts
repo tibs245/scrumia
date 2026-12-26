@@ -142,7 +142,12 @@ export const FR: Record<string, string> = {
   Show: "Afficher",
   Marks: "Repères",
   "Included bricks": "Briques incluses",
-  "No feature has all these marks.": "Aucune fonctionnalité n'a tous ces repères.",
+  "Back to the features": "Revenir aux fonctionnalités",
+  "Search something else": "Chercher autre chose",
+  "Clear the filters": "Effacer les filtres",
+  "Not yet: {check}": "Pas encore : {check}",
+  "This project writes its decisions and its ideas in {language}.": "Ce projet écrit ses décisions et ses idées en {language}.",
+  "No feature has all these marks.": "Aucune fonctionnalité n'a toutes ces marques.",
   "What {name} includes": "Ce qu'inclut {name}",
   "Without an area": "Sans domaine",
   "Not converted yet": "Pas encore converties",
@@ -181,8 +186,8 @@ export const FR: Record<string, string> = {
 
   // Map and relations
   "What the specs are made of": "De quoi les specs sont faites",
-  "Each feature on the right is assembled from the bricks before it. Point at one to see everything it is tied to, open it to read it.":
-    "Chaque fonctionnalité, à droite, est assemblée à partir des briques qui la précèdent. Passez sur l'une pour voir tous ses liens, ouvrez-la pour la lire.",
+  "Each feature is assembled from shared bricks: constraints, data and mechanisms. Point at one to see everything it is tied to, open it to read it.":
+    "Chaque fonctionnalité est assemblée à partir de briques partagées : contraintes, données et mécanismes. Survolez-en une pour voir tout ce qui lui est lié, ouvrez-la pour la lire.",
   "Brought by {name}": "Venue avec {name}",
   "Also in {features}": "Aussi dans {features}",
   "Only here": "Seulement ici",
@@ -220,9 +225,8 @@ export const FR: Record<string, string> = {
   "What the drawing shows": "Ce que montre le dessin",
   "The rest of the screen": "Le reste de l'écran",
   "At a glance": "En un coup d'œil",
-  rules: "règles",
   criteria: "critères",
-  "{own} its own, {brought} brought by shared bricks": "{own} à elle, {brought} apportées par des briques partagées",
+  "Assembled from {bricks}": "Assemblée à partir de {bricks}",
   "{n} name an automated test": "{n} nomment un test automatique",
   "Decisions behind it": "Décisions liées",
   "Thought of, not approved": "Envisagé, pas approuvé",
@@ -253,7 +257,7 @@ export const FR: Record<string, string> = {
   "only here": "seulement ici",
   "Open this brick": "Ouvrir cette brique",
   "{words} once everything is brought in": "{words} une fois tout réuni",
-  "{times} times the middle feature of this project ({words}).": "{times} fois la fonctionnalité du milieu de ce projet ({words}).",
+  "{times} times what is usual in this project ({words}).": "{times} fois le poids habituel dans ce projet ({words}).",
   "What can be checked by counting": "Ce qui se vérifie en comptant",
   Yes: "Oui",
   No: "Non",
@@ -438,18 +442,18 @@ export const FR: Record<string, string> = {
   None: "Aucune",
 
   // Analysis
-  "{features} weigh more than twice the middle one. The heaviest is {name}.":
-    "{features} pèsent plus du double de celle du milieu. La plus lourde\u00a0: {name}.",
+  "{features} weigh more than twice what is usual here ({words}). The heaviest is {name}.":
+    "{features} pèsent plus du double du poids habituel ici ({words}). La plus lourde est {name}.",
   "{name} is the shared brick that weighs the most: {features} bring it in. Shortening it lightens them all.":
     "{name} est la brique partagée qui pèse le plus\u00a0: {features} l'incluent. La raccourcir les allège toutes.",
-  "{features} have criteria and no automated test.": "{features} avec des critères, mais sans test automatique.",
+  "{features} have criteria and no automated test: {names}": "{features} avec des critères, mais sans test automatique : {names}",
   "Every feature that has criteria names an automated test.": "Chaque fonctionnalité qui a des critères nomme un test automatique.",
   "A feature weighs what has to be read to work on it: its own words, and those of all it includes. The longer it is, the more an agent spends and the more it can miss.":
     "Une fonctionnalité pèse ce qu'il faut lire pour travailler dessus\u00a0: ses propres mots, et ceux de tout ce qu'elle inclut. Plus c'est long, plus un agent coûte et plus il peut passer à côté d'une règle.",
   "What stands out": "Ce qui ressort",
   "From the heaviest to the lightest": "De la plus lourde à la plus légère",
-  "Point at a section to know what it is, choose it to open the feature. The middle feature of this project holds {words}; {share} of all that is read is written in the features themselves.":
-    "Passez sur une section pour savoir ce que c'est, cliquez pour ouvrir la fonctionnalité. Celle du milieu contient {words}\u00a0; {share} de tout ce qui se lit est écrit dans les fonctionnalités elles-mêmes.",
+  "Point at a section to know what it is, choose it to open the feature. Half of the features of this project hold less than {words}, the other half more; {share} of all that is read is written in the features themselves.":
+    "Survolez un morceau pour savoir ce que c'est, choisissez-le pour ouvrir la fonctionnalité. La moitié des fonctionnalités de ce projet font moins de {words}, l'autre moitié plus ; {share} de tout ce qui se lit est écrit dans les fonctionnalités elles-mêmes.",
   "Where its words come from": "D'où viennent ses mots",
   "Each section is one brick. Point at it to know which, choose it to read it below.":
     "Chaque section est une brique. Passez dessus pour savoir laquelle, cliquez pour la lire en dessous.",

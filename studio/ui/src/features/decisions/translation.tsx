@@ -6,7 +6,7 @@ import { chose } from "~/lib/preferences";
 import { useTranslate } from "~/lib/queries";
 import { failed } from "~/lib/say";
 import { createStore, useStore } from "~/lib/store";
-import type { Decision } from "~/lib/types";
+import type { Decision, Proposal } from "~/lib/types";
 import { live } from "~/lib/window";
 import { Button } from "~/ui/controls";
 import { Row } from "~/ui/layout";
@@ -39,6 +39,7 @@ export const briefly = (d: Decision) => [
     .filter((o) => o.name === d.answer)
     .map((o) => o.text),
 ];
+export const ofIdea = (p: Proposal) => [p.title, p.reason, ...p.questions, ...p.blockers];
 export const wholly = (d: Decision) => [
   d.title,
   d.situation,
@@ -61,7 +62,7 @@ export function Translator({ texts }: { texts: string[] }) {
     onSettled: () => setAsked(null),
   });
   const all = [...new Set(texts)];
-  if (!live || !main || main === target() || !all.length) return null;
+  if (!main || main === target() || !all.length) return null;
   const left = all.filter((x) => !words.has(key(x)));
   const ask = () => {
     const next = { to: target(), texts: left };
@@ -75,7 +76,10 @@ export function Translator({ texts }: { texts: string[] }) {
           <b>{t("Automatic translation.")}</b> {t("It may be wrong: the original is what counts.")}
         </p>
       )}
-      {left.length > 0 && (
+      {left.length === all.length && (
+        <Soft>{t("This project writes its decisions and its ideas in {language}.", { language: languageName(main) })}</Soft>
+      )}
+      {live && left.length > 0 && (
         <Button id="translate" icon="languages" disabled={asked != null} onClick={ask}>
           {asked ? t("Translating…") : t("Translate into {language}", { language: languageName(target()) })}
         </Button>
@@ -85,7 +89,7 @@ export function Translator({ texts }: { texts: string[] }) {
           {t("Show the original")}
         </Button>
       )}
-      {left.length === all.length && <Soft measure>{t("Only to read it here. Nothing is written in the project.")}</Soft>}
+      {live && left.length === all.length && <Soft measure>{t("Only to read it here. Nothing is written in the project.")}</Soft>}
     </Row>
   );
 }

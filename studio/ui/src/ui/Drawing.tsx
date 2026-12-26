@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { css } from "styled-system/css";
 import { t } from "~/lib/language";
+import { chose } from "~/lib/preferences";
 import { createStore, useStore } from "~/lib/store";
 import type { Size } from "~/lib/types";
 import { Button, Group } from "./controls";
@@ -21,10 +22,24 @@ export function useSize(sizes: Size[]) {
   return sizes.includes(size) ? size : (sizes.at(-1) ?? "computer");
 }
 
+/** A drawing keeps its hand, unless the person asked for letters they read more easily. */
+function inTheirLetters(html: string, letters?: string) {
+  if (letters !== "opendyslexic") return html;
+  const faces = [...document.styleSheets]
+    .flatMap((s) => [...s.cssRules])
+    .filter((r) => r instanceof CSSFontFaceRule && /dyslexic/i.test(r.cssText))
+    .map((r) => r.cssText);
+  return html.replace(
+    /<\/head>|$/,
+    (end) => `<style>${faces.join("")} * { font-family: OpenDyslexic, sans-serif !important; }</style>${end}`,
+  );
+}
+
 /** A drawing written as a page. No script runs in there: the studio only reads how tall it is.
  * With a width, it is laid out at that width, then shrunk to the room there is. */
 export function Drawing({ html, title, width }: { html: string; title: string; width?: number }) {
-  const key = `${width ?? ""} ${html}`;
+  const letters = chose("font");
+  const key = `${width ?? ""} ${letters} ${html}`;
   const [height, setHeight] = useState(heights.get(key));
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [room, setRoom] = useState(0);
@@ -57,7 +72,7 @@ export function Drawing({ html, title, width }: { html: string; title: string; w
     >
       <iframe
         sandbox="allow-same-origin"
-        srcDoc={html}
+        srcDoc={inTheirLetters(html, letters)}
         title={title}
         style={{ width: width ?? "100%", height, scale, marginInline: width && width * scale < room ? "auto" : undefined }}
         onLoad={(e) => setFrame(e.currentTarget)}

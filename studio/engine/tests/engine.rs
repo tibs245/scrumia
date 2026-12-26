@@ -1431,3 +1431,17 @@ fn a_ticket_belongs_to_the_bricks_it_names_as_its_work() {
     );
     assert_eq!(board::named("The feature/ folder, a feature or/and data / x, https://example.org/data/Report"), Vec::<String>::new());
 }
+
+#[test]
+fn what_one_proposal_waits_for_is_the_same_asked_alone_or_beside_the_others() {
+    let p = Project::open(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")).unwrap();
+    let (wrong, sorted) = (proposal::already_wrong(&p), decision::by_priority(&p));
+    for x in p.proposals.values() {
+        assert_eq!(proposal::blockers(&p, x), proposal::blockers_beside(&p, x, &wrong), "{}", x.id);
+    }
+    for id in p.bricks.keys() {
+        let alone: Vec<_> = decision::of(&p, id).iter().map(|d| &d.id).collect();
+        let beside: Vec<_> = decision::among(&p, id, &sorted).iter().map(|d| &d.id).collect();
+        assert_eq!(alone, beside, "{id}");
+    }
+}

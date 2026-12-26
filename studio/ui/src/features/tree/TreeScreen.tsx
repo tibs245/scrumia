@@ -273,7 +273,12 @@ export function TreeScreen({ only }: { only?: string }) {
           )}
         </div>
       ) : (
-        <None>{t("No feature has all these marks.")}</None>
+        <None>
+          {t("No feature has all these marks.")}{" "}
+          <Button icon="x" onClick={() => read({ tags: new Set() })}>
+            {t("Clear the filters")}
+          </Button>
+        </None>
       )}
     </>
   );

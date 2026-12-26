@@ -11,7 +11,7 @@
 - `settled-alone-stands-out` [12f29334]: What an agent settled alone is marked wherever it shows, in the colour of what waits for a person, and counted among what waits.
 - `settled-stands-out` [8d833a2f]: What a person settled is green, with a check and the date. The chosen option is framed and the others step back. What an agent chose alone does not look like this.
 - `decide-there` [f4dd8a64]: You pick an option or write your own answer, give your reasons if you wish, and decide right there.
-- `translate-on-request` [d5b53720]: One button translates the decisions that wait, or the open one. The original is one click away, and stays written under each option. Your own words are never translated.
+- `translate-on-request` [12339f19]: One button translates the decisions that wait, or the open one. The original is one click away, and stays written under each option. Your own words are never translated.
 - `message-for-agents` [8decc18b]: From the list, one action writes the message that tells agents at work what changed.
 - `waits-until-confirmed` [867f19d3]: A decision an agent settled alone is among what waits for the person, until they confirm it or choose otherwise.
 - `own-answer` [81af1d85]: An answer the person writes without picking an option is kept in their words, as settled by them.
