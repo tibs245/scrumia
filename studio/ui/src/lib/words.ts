@@ -136,7 +136,7 @@ export const FR: Record<string, string> = {
   "State": "État", "Domain": "Sujet", "Impact": "Impact", "{state}: ": "{state}\u00a0: ",
   "Tell the agents at work": "Prévenir les agents au travail", "What changed since the last commit, by name only. Each agent opens what concerns it.": "Ce qui a changé depuis le dernier commit, par nom seulement. Chaque agent ouvre ce qui le concerne.", "Write the message": "Écrire le message",
   "For": "Pour", "Against": "Contre", "No answer suggested yet.": "Pas encore de réponse conseillée.", "Drawing for: {name}": "Dessin pour\u00a0: {name}",
-  "The choices": "Les choix", "Suggested": "Conseillé", "Chosen": "Choisi", "Chosen by an agent": "Choisi par un agent", "Where it comes from": "D'où elle vient", "It concerns": "Elle concerne", "Another answer would reach {features}": "Une autre réponse toucherait {features}",
+  "The choices": "Les choix", "Suggested": "Conseillé", "Chosen": "Choisi", "Chosen by an agent": "Choisi par un agent", "Where it comes from": "D'où cela vient", "It concerns": "Elle concerne", "Another answer would reach {features}": "Une autre réponse toucherait {features}",
   "Your reason, if you want to leave one": "Votre raison, si vous voulez en laisser une", "Another answer": "Une autre réponse", "Another answer, written beside": "Une autre réponse, écrite à côté",
   "Write your answer, or choose one of the others.": "Écrivez votre réponse, ou choisissez-en une autre.", "Decided. The bricks it concerns may need rewording.": "C'est décidé. Les briques concernées sont peut-être à reformuler.",
   "Confirm it, or choose otherwise": "Confirmez, ou choisissez autrement", "Change your mind": "Changer d'avis", "Answer": "Réponse", "Why this answer": "Pourquoi cette réponse", "Decide": "Décider",
@@ -272,8 +272,8 @@ export const FR: Record<string, string> = {
   "This branch is not to be found": "Cette branche est introuvable", "{branch} was not sent, or was taken away once accepted.": "{branch} n'a pas été envoyée, ou a été retirée une fois acceptée.",
 
   // Why a shared brick exists
-  "Why it exists": "Pourquoi elle existe", "What it protects": "Ce qu'elle protège", "What it asks for": "Ce qu'elle demande",
-  "Nobody has written down why it exists.": "Personne n'a encore écrit pourquoi elle existe.", "Nobody has written it down.": "Personne ne l'a noté.",
+  "Why it exists": "Pourquoi cela existe", "What it protects": "Ce qu'elle protège", "What it is for": "À quoi cela sert", "What it asks for": "Ce qu'elle demande",
+  "Nobody has written down why it exists.": "Personne n'a encore écrit pourquoi cela existe.", "Nobody has written it down.": "Personne ne l'a noté.",
 
   // Counted
   "{n} rule": "{n} règle", "{n} rules": "{n} règles", "{n} decision to take": "{n} décision à prendre", "{n} decisions to take": "{n} décisions à prendre",

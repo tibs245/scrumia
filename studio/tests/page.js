@@ -122,6 +122,16 @@ async function soon(read, expected, says) {
       await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
       await page.locator('[data-node="constraint/one-write-queue"]').click();
       await page.locator("#drawer [data-reason=protects]", { hasText: reason }).waitFor();
+      // A mechanism and a kind of data say what they serve, and never leave an unknown origin unsaid.
+      for (const id of ["mechanism/settings-cascade", "data/question"]) {
+        await page.evaluate((r) => (location.hash = `#/brick/${r}`), id);
+        const serves = data.bricks.find((b) => b.id === id).summaries.en.find((l) => l.facts.includes("serves")).text;
+        await page.locator("main [data-reason=serves]", { hasText: serves }).waitFor();
+        await page.locator("main [data-reason=origin]").first().waitFor();
+      }
+      await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
+      await page.locator('[data-node="constraint/one-write-queue"]').click();
+      await page.locator("#drawer [data-reason=protects]").waitFor();
       await page.locator("#drawer [aria-label=Close]").click();
       await page.locator("[data-map]").waitFor();
       const inbox = data.bricks.find((b) => b.id === "feature/questions-inbox");
@@ -204,10 +214,10 @@ async function soon(read, expected, says) {
       const row = page.locator('[data-tree] li[data-id="feature/questions-inbox"]');
       await row.locator("button[data-fold]").first().click();
       const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
-      assert.deepEqual(await row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id).sort()), uses.sort());
+      await soon(() => row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id).sort()), uses.sort());
       const nested = row.locator(":scope > ul > li:has(button[data-fold])").first();
       await nested.locator("button[data-fold]").first().click();
-      assert.ok(await nested.locator(":scope > ul > li").count());
+      await nested.locator(":scope > ul > li").first().waitFor();
 
       const box = page.getByRole("combobox");
       const options = page.getByRole("option");

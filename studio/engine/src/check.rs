@@ -120,8 +120,9 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         } else if project.direct_dependents(&b.id).is_empty() {
             out.push(warning(&b.id, format!("{} is used by nothing", b.id)));
         }
-        if b.kind() == "constraint" && b.module().is_none() && !b.facts.iter().any(|f| f.view == "Why") {
-            out.push(warning(&b.id, format!("{} does not say why it exists: add a Why that names what it `protects`, and its `origin` when it is known", b.id)));
+        if b.kind() != "feature" && b.module().is_none() && !b.facts.iter().any(|f| f.view == "Why") {
+            let says = if b.kind() == "constraint" { "what it `protects`" } else { "what it `serves`" };
+            out.push(warning(&b.id, format!("{} does not say why it exists: add a Why that names {says}, and its `origin` when it is known", b.id)));
         }
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);

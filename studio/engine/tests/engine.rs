@@ -211,6 +211,17 @@ fn a_constraint_says_what_it_protects() {
     assert!(!told("## Why\n\n- `protects`: No question is lost.\n\n"));
 }
 
+#[test]
+fn a_shared_brick_says_what_it_serves() {
+    let told = |why: &str| {
+        let p = project(&[("specs/bricks/mechanism/sweep.md", &format!("# A sweep\n\n{why}## Rules\n\n- `daily`: The store is swept once a day.\n"))]);
+        assert!(errors(&p).is_empty());
+        scrumia_spec::check::bricks(&p).iter().any(|f| f.message.contains("mechanism/sweep does not say why it exists: add a Why that names what it `serves`"))
+    };
+    assert!(told(""));
+    assert!(!told("## Why\n\n- `serves`: The person finds only what still waits.\n\n"));
+}
+
 /// A constraint asks one thing, a feature that includes it needs another.
 fn exception(line: &str) -> Project {
     project(&[
