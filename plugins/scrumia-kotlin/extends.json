@@ -34,7 +34,7 @@
   "find-spec": [
     { "name": "Where a Kotlin-language rule lives",
       "type": "method", "when": "optional",
-      "summary": "A reviewer tracing a Kotlin rule to its source reads the six rules in plugins/scrumia-kotlin/rules/ and the upstream Kotlin documentation each one cites",
+      "summary": "A reviewer tracing a Kotlin rule to its source reads the six rule families of this module, one file each, and the upstream Kotlin documentation each one cites",
       "read": "rules/01-data-modelling.md" }
   ]
 }

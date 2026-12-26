@@ -70,7 +70,7 @@ any of them.
 Two: why the pivot is compose-only and not a stack-membership module, and why the
 satellites are dissociable — each has always been total on its own, and the pivot is the
 way to get the seven together rather than the way any one of them depends on another.
-Both are stated in `specs/bricks/feature/modular-composition.md`.
+Both are stated in [this module's own spec](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/composition-preset.md).
 
 ## Not shipped yet
 

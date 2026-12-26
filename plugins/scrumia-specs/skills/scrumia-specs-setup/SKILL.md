@@ -20,7 +20,7 @@ That's a choice, not a given. It costs: the repository grows, and the specs foll
 | `specs/bricks/` | **Composed.** Check the tree, change nothing |
 | Features written as directories holding an `index.md` | **Per-feature.** They keep working as they are, and nothing is created. Say that composed specs exist. The person wants to move to them: create the composed tree beside, and convert nothing here |
 | Both | A conversion under way. The contract is the composed one, and the per-feature directories stay until each is converted |
-| Neither | **Composed**, unless the person asks for the other |
+| Neither, or a `features/` tree with no feature in it | **Composed**, unless the person asks for the other |
 
 Composed specs are read and checked by an engine that is installed apart, `scrumia-spec`. Run `scrumia-spec check`: when the engine is missing, the command says how to install it. Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
 
@@ -38,6 +38,8 @@ specs/
 ├── areas.md          # the groups features are sorted under
 └── languages.md      # the languages summaries are written in
 ```
+
+Its place is fixed. Once the contract is the composed one, `root`, under this module's `params:` in `.scrumia/config.yaml`, says `specs/bricks`; correct it when it says otherwise.
 
 A `.gitkeep` in each empty directory. Ask for the two files' content rather than inventing it: three to six areas of the product, and the main language, with any other one people read in.
 

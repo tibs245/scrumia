@@ -47,7 +47,7 @@ Each rule is a short file under `rules/`; each contributes to the `implement` an
 `review` registers through `extends.json`, so the same rule applies while code is
 written and again while it is reviewed.
 
-## Dissociation boundary with `scrumia-design` (BR-7 + AC-23)
+## Dissociation boundary with `scrumia-design`
 
 Restated inline so this skill can be applied without resolving any link: `scrumia-design`
 owns the **web** design slot (`tokens.css`, `identity.md`, `components/<name>/`,
@@ -59,10 +59,9 @@ here. Reaching for one in the other's lane is a refusal on both sides.
 
 Provenance pointer: this dissociation is stated in the home-repo's
 [`specs/bricks/constraint/module-lanes.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/module-lanes.md). The inline statement above
-is what an agent applies; the URL is where the rule is owned in source. This restate
-is required by the home-repo's BR-7 and AC-23 because this plugin owns its source
-file but not the consumer's `features/` tree — a consumer's `scrumia-specs` instance
-ships its own `features/` with the same path shape and content that may differ.
+is what an agent applies; the URL is where the rule is owned in source. It is restated
+because the project this module runs in has its own specs, and a file of the same path
+there would say something else.
 
 ## Dissociation from sibling modules
 
@@ -110,8 +109,8 @@ than 48dp — without forking the module.
 
 ## Standing role — open question
 
-The home-repo's `specs/bricks/feature/agent-team.md` AC-16 says a module ships the
-standing role that guards its capability. `scrumia-design` ships `designer` for the
+A module may ship the standing role that guards its capability
+([`role-ships-with-its-capability`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/modular-composition.md)). `scrumia-design` ships `designer` for the
 web lane; whether `scrumia-material3` ships its own `material3-guardian` for the
 Android lane, or relies on `scrumia-design`'s `designer` for both lanes, is a
 human call surfaced on the implementing ticket (#454). Until that call lands, this

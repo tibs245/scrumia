@@ -4,6 +4,8 @@
     "colour": "teal"
   },
   "documentation": {
-    "Catalog of feature files": "skills/scrumia-feature/references/catalog.md"
+    "Writing composed specs": "skills/scrumia-brick/SKILL.md",
+    "Criteria, specs and code": "rules",
+    "One directory per feature: its files": "skills/scrumia-feature/references/catalog.md"
   }
 }

@@ -43,7 +43,7 @@ the file and the rule; the reference skill states what the rule *is* and why.
 | Skill | Role |
 |---|---|
 | `scrumia-gradle` | The reference — eight guides (build script format, version catalog, convention plugin shape, task configuration, caches, composite builds, pluginManagement, documentation tasks) and one decision record. Read before writing a Gradle build. |
-| `scrumia-gradle-audit` | Audits an existing Gradle project against the eight rules. Reports findings with file, line and rule identifier; rewrites nothing without agreement. |
+| `scrumia-gradle-audit` | Audits an existing Gradle project against the eight rules. Reports findings with file, line and rule; rewrites nothing without agreement. |
 
 ## Settings it reads
 

@@ -8,7 +8,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   files were touched, a reading ADR-0015 replaced.
 
 ### Changed
-- `scrumia-split` writes features in the format the project uses.
+- `scrumia-split` splits for composed specs too: one file per feature, a rule several features
+  follow written once and included, and the apps told apart by the tickets. Projects with one
+  directory per feature keep their business and app features.
+- `scrumia-split` searches the existing specs before writing a rule.
 
 ## [0.4.1] - 2026-09-10
 - `scrumia-split` step 4 — a ticket is created with the footprint at the grain a split can

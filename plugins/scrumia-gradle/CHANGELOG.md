@@ -11,6 +11,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
 
+### Fixed
+- `scrumia-gradle-audit` names a broken rule by its guide, no longer by a number that no spec holds.
+- The `find-spec` entry names no path of the home repository, which an installed module lacks.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - The Gradle-the-tool capability: eight rules contributed to the `implement` and `review` registers — Kotlin DSL over Groovy, version catalog as the one place versions live, the shape of a convention plugin (precompiled script plugin in a `build-logic` composite), lazy task configuration, the build and configuration caches, composite builds for local siblings, `pluginManagement`, and documentation tasks wired into the lifecycle.

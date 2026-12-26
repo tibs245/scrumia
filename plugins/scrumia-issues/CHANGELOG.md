@@ -6,6 +6,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - The README drops a known limit: `scrumia-questions` no longer writes its numbers like
   tickets.
+- The README cites its criterion by name.
 
 ## [0.1.2] - 2026-10-10
 ### Fixed

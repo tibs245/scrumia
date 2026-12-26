@@ -1,5 +1,7 @@
 # Catalog of feature angles
 
+> The format of a project whose features are directories. A new project writes composed bricks instead: `scrumia-brick`.
+
 An **angle** is one way of interrogating a feature. Each angle owns one file, and
 ships three things in `angles/<angle>/`:
 

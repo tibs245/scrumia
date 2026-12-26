@@ -1,6 +1,6 @@
 {
   "write-spec": {
-    "skill": "scrumia-feature",
+    "skill": "scrumia-brick",
     "purpose": "Write or update a feature's specification before any code exists"
   },
   "find-spec": {

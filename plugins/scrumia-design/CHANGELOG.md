@@ -15,6 +15,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - `README.md` — addressed to whoever is deciding whether to run this module, not to the
   agent that already does: what it answers, what it refuses, what it ships.
+- The designer reads what the specs say of a screen in either format: the `Screen` section of a
+  composed feature, or its `ux.md`.
 
 ## [0.4.0] - 2026-08-10
 ### Added

@@ -20,6 +20,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   A project with an override file must move it; left where it is, it is not read.
 
 ### Fixed
+- The example test cites a criterion by its name, `feature/checkout.empty-cart`, and the guide says
+  the form is the one the project's specs give.
 - A criterion is cited by its identifier, whatever form the specs module gives it, no longer by
   `AC-n` alone.
 - The form and data rules give way to a module that refines them, for a form library or a

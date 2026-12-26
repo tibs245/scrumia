@@ -15,6 +15,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `guides/02-mock-boundary.md` says that a file whose only work is to reach the outside is a port,
   which the implementation modules already assumed.
 
+### Changed
+- `guides/03-ac-mapping.md` shows how a criterion is cited in both spec formats, counts the criteria
+  a feature includes, and accepts a link the spec writes itself by naming the test. The audit
+  follows.
+
 ## [0.5.0] - 2026-09-14
 ### Added
 - `guides/06-test-levels.md` — unit, integration and end-to-end defined by what a test

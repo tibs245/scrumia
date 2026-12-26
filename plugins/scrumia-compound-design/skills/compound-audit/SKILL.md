@@ -19,7 +19,7 @@ When a component library exists and the question is "is this composed correctly?
 
 ## What to refuse
 
-For each rule, one finding or zero. Findings name the file, the rule (`compound-components/BR-N`), and one line of what was not met.
+For each rule, one finding or zero. Findings name the file, the rule by its name (`sub-components-co-located`, the name of its file under `rules/`), and one line of what was not met.
 
 ### Rule 1 — children-reach-parent-through-context
 
@@ -47,7 +47,7 @@ A finding carries the file, the rule, and one line of what was not met. The shap
   "findings": [
     { "module": "scrumia-compound-design",
       "file": "components/Tabs.tsx",
-      "rule": "compound-components/BR-2",
+      "rule": "sub-components-co-located",
       "message": "Tab exported alongside Tabs — the parts should travel with the parent" }
   ]
 }

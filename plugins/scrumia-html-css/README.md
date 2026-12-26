@@ -46,4 +46,4 @@ An app that extends this module; within it, the JSX/TSX files are what the rules
 
 ## Decisions
 
-Three, `BR-1` through `BR-3` — one per refusal above, for a reviewer who wants the reasoning rather than just the rule. They live in `specs/bricks/feature/html-css-and-accessibility.md`, not in the plugin.
+One per refusal above: `semantic-over-aria`, `element-follows-purpose` and `tests-query-by-role`, each the name of its file under `rules/`. The reasoning behind them is in [this module's own spec](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/html-css-and-accessibility.md), for a reviewer who wants more than the rule.

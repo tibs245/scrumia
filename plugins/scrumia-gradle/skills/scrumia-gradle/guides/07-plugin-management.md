@@ -34,7 +34,7 @@ rule names:
 ```kotlin
 // build.gradle.kts — the finding: a version literal in the plugins block
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.1.20"   // AC-12: this is the finding
+    id("org.jetbrains.kotlin.jvm") version "2.1.20"   // this is the finding
 }
 ```
 

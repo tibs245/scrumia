@@ -16,12 +16,13 @@
 React Testing Library plus Vitest: render, interact through roles and labels, assert on
 the rendered result. A test that reads a `useState` cell directly is coupled to an
 implementation detail the next refactor will break. If the project writes acceptance
-criteria, its identifier appears in the test name or an adjacent comment.
+criteria, the criterion's identifier, in the form the project's specs give it, appears in
+the test name or an adjacent comment.
 
 #### Correct
 
 ```tsx
-test('disables checkout while the cart is empty', async () => { // AC-2
+test('disables checkout while the cart is empty', async () => { // feature/checkout.empty-cart
   render(<Checkout cartId="c1" />)
   expect(await screen.findByRole('button', { name: /pay/i })).toBeDisabled()
 })

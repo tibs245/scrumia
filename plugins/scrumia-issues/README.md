@@ -74,7 +74,7 @@ The table belongs to the session id (`$.session.id()`).
 | Another session | Never the tickets of this one. |
 
 Tests change the id the mocked session answers to; whether a real resume keeps its id is
-not provable with the kit and is to be tried by a person (AC-47 of the feature).
+not provable with the kit and is to be tried by a person (`feature/issues-table.tried-by-a-person`).
 
 ## What it ships
 

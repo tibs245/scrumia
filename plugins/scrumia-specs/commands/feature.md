@@ -3,7 +3,7 @@ description: Create, update or audit a feature in the specs root, in the format 
 argument-hint: <feature name or what to specify>
 ---
 
-Read `specs_root` in `CLAUDE.md`'s `## Specs contract`. When it is `specs/bricks/`, load the `scrumia-brick` skill and follow it; otherwise load `scrumia-feature`.
+Read `specs_root` in `CLAUDE.md`'s `## Specs contract`. When it is `specs/bricks/`, load the `scrumia-brick` skill and follow it; otherwise load `scrumia-feature`. One exception, in a project that is converting: a feature that still is a directory is updated or audited with `scrumia-feature`, unless converting it is what was asked.
 
 $ARGUMENTS
 

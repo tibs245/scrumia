@@ -10,18 +10,18 @@
 
 ### Rule 1: One test per invariant, not per function
 
-The test name states the invariant: `rejects_an_expired_token`, not `test_verify_token`. If the project writes acceptance criteria, its identifier appears in the name or in an adjacent comment.
+The test name states the invariant: `rejects_an_expired_token`, not `test_verify_token`. If the project writes acceptance criteria, the criterion's identifier, in the form the project's specs give it, appears in the name or in an adjacent comment.
 
 #### Correct
 
 ```rust
-// In the module: the named invariant, the AC cited if the project writes them
+// In the module: the named invariant, the criterion cited if the project writes them
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn rejects_an_expired_token() { // AC-3
+    fn rejects_an_expired_token() { // feature/sign-in.expired-token
         let token = Token::expired_for(Duration::from_secs(1));
         assert!(matches!(verify(&token), Err(AuthError::Expired)));
     }

@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its links and its quick search.
 
 ### Fixed
+- `compound-audit` names a broken rule by its own name, no longer by a number of this module's spec
+  that the reader does not have.
 - The recommended examples toggle with a `<button>`, no longer with a clickable `<div>` that no
   keyboard reaches.
 - `README.md` no longer names two implementation modules that do not exist.

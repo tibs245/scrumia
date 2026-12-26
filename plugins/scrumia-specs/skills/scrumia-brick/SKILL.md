@@ -1,6 +1,6 @@
 ---
 name: scrumia-brick
-description: Writes, changes or converts a spec made of composed bricks (specs/bricks/) — one rule in one place, included by name. Use it when a project has a specs/bricks directory, or to move a feature out of the per-feature format.
+description: Writes, changes or converts a spec made of composed bricks (specs/bricks/) — one rule in one place, included by name. Use it whenever a spec needs to be written, modified or checked, except in a project whose features are directories, and to move such a feature to bricks.
 ---
 
 # Writing composed specs
@@ -8,6 +8,8 @@ description: Writes, changes or converts a spec made of composed bricks (specs/b
 A **brick** is one file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`. A brick includes others by name, so a rule several features follow is written once.
 
 This is the format a new project starts with. One that has features in the per-feature format keeps them, and converts them one at a time when it wants to. A feature exists in one format only.
+
+**Is this the project's format?** Where `CLAUDE.md`'s `## Specs contract` gives another `specs_root` than `specs/bricks/`, or for a feature that still is a directory, use `scrumia-feature`, unless you were asked to convert. No contract and no specs at all: `scrumia-specs-setup` first.
 
 ## The format
 
@@ -34,7 +36,12 @@ This is the format a new project starts with. One that has features in the per-f
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
-- Nothing else is allowed in the file. No ticket number.
+- A rule or a criterion is cited by its name, in a ticket, a test or another brick: `feature/inbox.parallel-writes`. Renaming one means correcting what cites it.
+- Nothing else is allowed in the file. No ticket number, and nothing on what the rule used to be: git holds it.
+
+## The criteria
+
+They are written before the code, and become the tests. Each ends with `Test:` and the test that proves it; until one exists, `none automated` and how it is checked. What makes a criterion, and which cases to look for: [one test per criterion](../../rules/criteria-become-tests.md).
 
 ## Why a shared brick exists
 
@@ -144,6 +151,8 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 1. `scrumia-spec find <words>`: the rule may exist already.
 2. `scrumia-spec show <brick> --view dev`: what it says, what it includes, and what was thought of and **not** approved.
 3. `scrumia-spec dependents <brick>`: what your change reaches. Read those features before changing a shared brick.
+4. `scrumia-extends write-spec`: what the project's other modules ask of a spec. An empty table means nothing more.
+5. Personal data, payment, a permission, or something that comes from outside? What it obliges or refuses is a rule, and a constraint when several features owe it. The questions to ask are those of [legal](../scrumia-feature/references/angles/legal/context.md) and [security](../scrumia-feature/references/angles/security/context.md); the files these pages describe belong to the other format. An obligation nobody checked is a question for the person, never a rule.
 
 ## When to make a brick
 
@@ -153,10 +162,23 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 
 ## Converting a feature
 
-1. Copy every rule and criterion, keeping its old identifier in square brackets: `` - `parked-in-order` (nominal) [AC-1, BR-q3]: … ``.
-2. Move out what other bricks already say, or what two features now share.
-3. Have someone who did not write it compare both versions, rule by rule, looking for what was lost, weakened, invented or shared too far. Do not skip this: it finds something every time.
-4. Delete the older directory and repoint what cited it.
+1. Each file has its place:
+
+| In the directory | In the brick |
+|---|---|
+| `index.md` | The title, `Why`, `uses`; its boundaries go under `Scope` |
+| `business.md` | `Why`, `Rules` |
+| `ux.md` | `Screen`, and `leads` |
+| `api-contract.md` | `Contract`, `Data` |
+| `tech.md`, `archi.md`, `devx.md` | `Technical` |
+| `legal.md`, `security.md` | `Rules`, or a constraint several features include |
+| `qa.md` | `Criteria`; what is out of scope goes under `Scope` |
+| `CHANGELOG.md` | Nowhere: git holds it |
+
+2. Copy every rule and criterion, keeping its old identifier in square brackets: `` - `parked-in-order` (nominal) [AC-1, BR-q3]: … ``.
+3. Move out what other bricks already say, or what two features now share.
+4. Have someone who did not write it compare both versions, rule by rule, looking for what was lost, weakened, invented or shared too far. Do not skip this: it finds something every time.
+5. Delete the older directory and repoint what cited it.
 
 ## After writing
 

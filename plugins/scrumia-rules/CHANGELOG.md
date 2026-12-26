@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   into "What it answers"; the ASCII directory tree under "Format at a glance" is dropped —
   the format reference (`scrumia-rules`'s own `SKILL.md`) is where that belongs, not a
   README addressed to someone who hasn't adopted the module yet.
+- `scrumia-rules-update` no longer compares a section's changelog with a spec's: composed
+  specs have none.
 
 ## [0.4.0] - 2026-08-10
 ### Added

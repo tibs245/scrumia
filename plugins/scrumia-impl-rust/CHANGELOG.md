@@ -4,6 +4,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Fixed
+- The example test cites a criterion by its name, as composed specs do, no longer by `AC-n`.
 - A criterion is cited by its identifier, whatever form the specs module gives it, no longer by
   `AC-n` alone.
 - The opening paragraph is gone. It narrated how this module is composed — an action name

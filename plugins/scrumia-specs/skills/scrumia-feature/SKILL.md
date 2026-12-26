@@ -1,11 +1,11 @@
 ---
 name: scrumia-feature
-description: Creates, updates or audits a ScrumIA feature in features/. Applies the contextual angle catalog (index, business, qa, changelog, ux, tech, api-contract, archi, legal, security, devx) instead of a fixed template. Use it whenever a spec needs to be written, modified or checked.
+description: Creates, updates or audits a feature in a project whose features are directories (features/<stratum>/<name>/index.md). Applies the contextual angle catalog (index, business, qa, changelog, ux, tech, api-contract, archi, legal, security, devx) instead of a fixed template. Projects whose specs are composed bricks, new ones included, use scrumia-brick instead.
 ---
 
 # Writing a ScrumIA feature
 
-**Is this the project's format?** Where `CLAUDE.md`'s `## Specs contract` gives `specs_root: specs/bricks/`, the specs are composed: leave this skill and use `scrumia-brick`. This one serves the projects whose features are directories.
+**Is this the project's format?** Where `CLAUDE.md`'s `## Specs contract` gives `specs_root: specs/bricks/`, the specs are composed: leave this skill and use `scrumia-brick`, for every new feature first of all. What stays here is a feature not converted yet, updated where it is. This skill serves the projects whose features are directories; a project with no specs yet starts with bricks.
 
 A feature is not a document, it's a **directory of targeted files**. Each file is the
 output of one **angle** — one way of interrogating the feature — and each angle ships

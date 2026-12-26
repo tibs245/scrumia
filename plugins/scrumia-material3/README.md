@@ -63,7 +63,7 @@ call on whether this module ships its own role or relies on `scrumia-design`'s
 
 - **`scrumia-design`** — web design slot, owned by `scrumia-design`. The boundary
   is restated inline in [`SKILL.md`](SKILL.md) and in
-  `specs/bricks/constraint/module-lanes.md`'s — Material 3 is
+  [the spec that owns it](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/module-lanes.md) — Material 3 is
   Android / Kotlin Multiplatform Mobile; the web style is `scrumia-design`.
 - **`scrumia-kotlin-multiplatform-mobile`** — iOS-native UI (SwiftUI, UIKit)
   belongs to that module. Material 3 is the Android side of the same project.

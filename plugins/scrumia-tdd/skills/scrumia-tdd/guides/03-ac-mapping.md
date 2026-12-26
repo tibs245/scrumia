@@ -13,6 +13,13 @@
 
 If the project writes acceptance criteria — whatever specs module carries them — each criterion in scope becomes at least one test, and the link stays visible: its identifier, in the form the specs contract gives as `ac_id_format`, in the test name or in an adjacent comment.
 
+```
+// feature/checkout.empty-cart    specs made of bricks: the criterion has a name
+// AC-3                           one directory per feature: it has a number
+```
+
+A criterion the feature takes from a shared file it includes is in scope like its own. A spec that names the test beside the criterion makes the same link from the other end: that criterion is covered, as long as the test exists.
+
 ### Rule 2: Without formal criteria, draw invariants from the request itself
 
 Write them at the top of the suite. A ticket with no verifiable invariant does not get coded in TDD — it gets sent back to scoping.

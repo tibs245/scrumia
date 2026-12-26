@@ -9,7 +9,7 @@ Projects that began with one directory per feature keep that format, which this 
 still writes and reads. They move one feature at a time, when they want to:
 [the guide](https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md).
 
-Whichever format, the module's contract is written into the project's `CLAUDE.md` by
+A project with no specs yet starts with bricks. Whichever format, the module's contract is written into the project's `CLAUDE.md` by
 `scrumia-init`, so every other skill reads it there rather than this module's file names.
 
 ## What it answers
@@ -22,35 +22,39 @@ minimum context it needs.
 
 - No rule written twice. A second feature needs it: it becomes a brick both include.
 - No number for a rule or a criterion in composed specs: two branches would take the same one.
-- No fixed template. In the per-feature format, a feature carries only the files its activated angles demand —
+- No empty section to fill. A spec carries only what it has something to say about.
+- No history inside a spec. A spec states current truth; what it used to say lives in git,
+  never narrated in the file itself.
+- No loading the whole specs tree to answer one question. `scrumia-specs-find`
+  exists so a ticket or a review reads the minimum instead.
+
+And where each feature has its directory:
+
+- No fixed template. A feature carries only the files its activated angles demand —
   `index.md`, `qa.md`, `CHANGELOG.md` and `business.md` are the only mandatory four.
 - No judgment left implicit. Whether a content-tested angle applies is decided by that
   angle's closed questions, each with the answer to take when unsure — and what was
   declined is reported, because an absence nobody can see was considered asserts nothing.
 - No invented link vocabulary. An index's `Links` section uses nine fixed keys; four of
   them are structural and validated on both sides.
-- No history inside a spec. A spec states current truth; what it used to say lives in git
-  and the changelog, never narrated in the file itself.
-- No loading the whole specs tree to answer one question. `scrumia-specs-find`
-  exists so a ticket or a review reads the minimum instead.
 
 ## What it ships
 
 | Skill | Role |
 |---|---|
-| `scrumia-brick` | Writes, changes or converts a spec made of bricks under `specs/bricks/`: one rule in one place, included by name. Also the moves between screens and the journeys people take. |
+| `scrumia-brick` | The format a new project starts with. Writes, changes or converts a spec made of bricks under `specs/bricks/`: one rule in one place, included by name. Also the moves between screens and the journeys people take. |
 | `scrumia-feature` | For the per-feature format. Creates, updates or audits one feature — the angle catalog, not a fixed template. Ships eleven angles, each with its questions, template and checklist. |
 | `scrumia-specs-find` | Finds the feature that owns a rule, traces dependencies between features, or loads the minimal context a ticket needs. |
 | `scrumia-specs-setup` | Installs the specs tree, in the format the project has or will have, and hands `scrumia-init` this module's composition line. |
 | `scrumia-proposal` | Decides what to do with something no ticket asked for, and keeps ideas tied to the specs, declined ones included. |
 | `scrumia-decision` | Records a question and its answer, answer first, finds what was already settled, and tells agents at work what changed. |
-| `scrumia-spec` | On PATH: launches the engine behind those three. It is installed apart, with `cargo install`; without it the command says how. |
+| `scrumia-spec` | On PATH: launches the engine that reads, checks and changes composed specs. It is installed apart, with `cargo install`; without it the command says how. |
 | `/feature` | Slash command — loads the skill of the project's format and passes its argument through. |
 
 ## Settings it reads
 
 Under this module's own `params:` in `.scrumia/config.yaml`: `root`, where the specs live,
-read by `scrumia-specs-setup` at install time — no other skill in this module reads it back.
+`specs/bricks` for composed specs, read by `scrumia-specs-setup` at install time — no other skill in this module reads it back.
 
 For the per-feature format, `params.angles`: one key per content-tested angle, valued
 `always`, `context` (the default) or `never`. It overrides that angle's activation

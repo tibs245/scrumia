@@ -13,6 +13,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   those specs. The engine is compiled and installed apart; without it the command says how.
 - `extends.json` contributes the unplanned-addition rule to `implement` and `review`, and
   the reading of proposals to `scope-idea`.
+- `specs/deciders.md` says who decides on what, by GitHub account; `scrumia-spec deciders` reads it,
+  and an open question names those it is for. A decision can be archived.
+- `specs/summaries/<language>/words.md` translates the sentences of the drawings and the titles of
+  decisions and ideas; `scrumia-spec languages` lists what it lacks.
 - `scrumia-brick` says where a sketch names a rule, so that a card, a section and a detail are
   told apart when the studio frames them.
 - `scrumia-brick` has a `Scope` section for what a brick covers and what it leaves to others,
@@ -39,7 +43,16 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-specs-setup` gives a new project composed specs, under `specs/`. A project whose
   features are directories keeps them as they are, and moves one at a time when it wants to:
   [the guide](https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md).
-- `/feature` and the specs contract follow the format the project uses.
+- `/feature` and the specs contract follow the format the project uses. In a project that is
+  converting, a feature that still is a directory is updated where it is.
+- The `write-spec` register names `scrumia-brick`, which sends a project whose features are
+  directories to `scrumia-feature`.
+- What this module gives `implement` and `review` about criteria and about spec and code opens
+  two short pages that hold for both formats, instead of the catalog of the former one.
+- `scrumia-specs-find` finds the owner of a rule, the context of a ticket and what depends on a
+  brick in composed specs, not only in directories.
+- `scrumia-brick` says how a criterion is cited and tested, and where each file of a directory
+  goes when a feature is converted.
 
 ## [0.5.0] - 2026-08-17
 ### Added

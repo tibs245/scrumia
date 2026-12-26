@@ -86,7 +86,9 @@ It is refused with what is missing, or with what resembles it. Look at those as 
 
 ## The person answers
 
-- `scrumia-spec settle <name> <option> --said "<their words>"`; with an answer of their own, `--own "<it>"`. Only words they wrote: never settle for them, never read silence as a yes.
+- `scrumia-spec deciders` says who decides on what: name them when you put a question to the person. It locks nothing.
+- `scrumia-spec archive <name>` puts away a decision that serves no more, when the person asks for it. It keeps its reasons.
+- `scrumia-spec settle <name> <option> --said "<their words>"`, with `--by <GitHub account>` when they gave theirs; with an answer of their own, `--own "<it>"`. Only words they wrote: never settle for them, never read silence as a yes.
 - They can also decide in the studio.
 - Then write what it changes into the bricks named by `about`, and run `scrumia-spec check`.
 

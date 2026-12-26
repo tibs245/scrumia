@@ -32,7 +32,7 @@ Then a targeted pass over what those three designated, and a check that the cond
 Each finding names:
 
 - the file and line,
-- the rule and its identifier (`html-css-and-accessibility/BR-1`, `BR-2`, `BR-3`),
+- the rule by its name (`semantic-over-aria`, `element-follows-purpose`, `tests-query-by-role`),
 - one line of what was not met,
 - the source URL the rule cites, with its licence line.
 

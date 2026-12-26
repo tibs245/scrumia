@@ -13,6 +13,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   keeps working, and its own declarations win.
 
 ### Fixed
+- `README.md` links to the spec that states its two decisions, by an address that works once installed.
 - The shape of a convention plugin is left to `scrumia-gradle`, whose rule the example
   contradicted, and the examples write no version in a build script.
 

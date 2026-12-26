@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 
 ### Fixed
+- The README and the vocabulary check say each rule in words, no longer by a number of this module's
+  spec that the reader does not have.
 - `total-functions` tells a broken program from an input without an answer: `scrumia-effect`
   asks to stop on the first, and this module read as forbidding it.
 - `immutability` leaves a variable that only its own function reads to the language's module.
