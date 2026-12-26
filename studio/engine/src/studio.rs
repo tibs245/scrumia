@@ -3,13 +3,14 @@
 
 use crate::area::Area;
 use crate::board::Tickets;
-use crate::brick::{Fact, Use, KINDS, VIEWS};
+use crate::brick::{Fact, Move, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
 use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
+use crate::navigation::{self, JourneyView, Screen};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
 use crate::sketch::{self, Sketch};
@@ -33,6 +34,8 @@ pub struct Studio<'a> {
     /// The most pressing first.
     pub decisions: Vec<DecisionView<'a>>,
     pub proposals: Vec<ProposalView<'a>>,
+    pub journeys: Vec<JourneyView<'a>>,
+    pub screens: Vec<Screen<'a>>,
     pub findings: Vec<Finding>,
     pub links: &'a [Link],
     /// Where tickets are read from. They are never in here: reading them reaches the network.
@@ -52,6 +55,8 @@ pub struct BrickView<'a> {
     pub area: Option<&'a str>,
     pub params: &'a [String],
     pub uses: &'a [Use],
+    pub leads: &'a [Move],
+    pub reached: Option<&'a str>,
     pub facts: &'a [Fact],
     /// By language, as the summaries: none in the one it is written in.
     pub titles: BTreeMap<&'a str, &'a str>,
@@ -102,6 +107,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         languages: summary::languages(p),
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),
+        journeys: navigation::journeys(p),
+        screens: navigation::screens(p),
         links: &parts.links,
         tickets: parts.tickets.as_ref(),
         pages: &parts.pages,
@@ -119,6 +126,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 area: b.area.as_deref(),
                 params: &b.params,
                 uses: &b.uses,
+                leads: &b.leads,
+                reached: b.reached.as_deref(),
                 facts: &b.facts,
                 titles: summary::titles(p, b),
                 summaries: summary::of(p, b),

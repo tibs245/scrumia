@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, icon, language, module, news, proposal, search, studio, summary, weight, Project};
+use scrumia_spec::{check, cross, decision, icon, language, module, navigation, news, proposal, search, studio, summary, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -25,6 +25,10 @@ Read
   list                           every brick, one line each
   weigh [<brick>]                words once everything it includes is brought in
   dependents <brick>             what a change to it reaches, and through what
+
+Find one's way
+  journeys [<name>]              who goes through the screens, and what for; with a name, step by step
+  sitemap                        the screens from where people arrive, then what nothing leads to
 
 Propose
   proposals [<state>]            what was thought of: undecided, next, later, declined
@@ -252,6 +256,12 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             let d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?;
             if a.json { json(d)? } else { put!("{}", decision::render(d)) }
         }
+        "journeys" => journeys(&project, a)?,
+        "sitemap" if a.json => json(&navigation::screens(&project))?,
+        "sitemap" => {
+            let map = navigation::sitemap(&project);
+            put!("{}", if map.is_empty() { "No feature has a screen.\n" } else { &map });
+        }
         "submit" => return take_in(&root, a),
         "settle" => {
             let d = decision::settle(&root, a.word(1, "a decision")?, a.words.get(2).map(String::as_str).unwrap_or(""), a.option("--own"), a.option("--said").unwrap_or(""))?;
@@ -301,6 +311,36 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         other => return Err(format!("unknown command `{other}`\n\n{HELP}")),
     }
     Ok(ExitCode::SUCCESS)
+}
+
+fn journeys(project: &Project, a: &Args) -> Result<(), String> {
+    let Some(id) = a.words.get(1) else {
+        let all = navigation::journeys(project);
+        if a.json {
+            return json(&all);
+        }
+        if all.is_empty() {
+            say!("No journey is written: one file each in specs/journeys/.");
+        }
+        for j in all {
+            say!("{}: {} ({} steps)\n  {}: {}", j.id, j.title, j.steps.len(), j.who, j.goal);
+        }
+        return Ok(());
+    };
+    let j = navigation::walk(project, project.journeys.get(id).ok_or(format!("no journey `{id}`"))?);
+    if a.json {
+        return json(&j);
+    }
+    say!("{}\n  who: {}\n  goal: {}\n", j.title, j.who, j.goal);
+    for (n, s) in j.steps.iter().enumerate() {
+        match &s.by {
+            Some(by) => say!("   ({by})"),
+            None if !s.offered => say!("   (nothing says how one goes there)"),
+            None => {}
+        }
+        say!("{}. {}: {}", n + 1, s.step.name(), s.step.text);
+    }
+    Ok(())
 }
 
 fn print_near(near: &[submit::Near]) {
@@ -437,15 +477,27 @@ fn print_brick(project: &Project, i: &Included, views: &[&str]) {
     say!("[{}] {}", b.id, b.title);
     for v in views {
         let facts: Vec<_> = b.facts.iter().filter(|f| f.view == *v).collect();
-        if !facts.is_empty() {
+        let moves = if *v == "Screen" { moves(project, b) } else { vec![] };
+        if !facts.is_empty() || !moves.is_empty() {
             say!("{v}");
         }
         for f in facts {
             let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
             say!("- {}{case}: {}", f.name, fill(&f.text, &i.args));
         }
+        for m in moves {
+            say!("- {m}");
+        }
     }
     say!();
+}
+
+/// Where a screen leads, how it is reached, and who goes through it.
+fn moves(project: &Project, b: &brick::Brick) -> Vec<String> {
+    let reached = b.reached.iter().map(|r| if r == brick::START { "where people arrive".into() } else { "reached from every screen".into() });
+    let leads = b.leads.iter().map(|m| format!("leads to {}: {}", m.id, m.by));
+    let crossed = navigation::crossing(project, &b.id).map(|j| format!("on the journey {}: {}", j.id, j.title));
+    reached.chain(leads).chain(crossed).collect()
 }
 
 fn print_tickets(tickets: &[proposal::Ticket], as_json: bool) -> Result<(), String> {

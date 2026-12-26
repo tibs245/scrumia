@@ -41,6 +41,18 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
         };
         out.push(Clash { contradiction: true, message });
     }
+    for id in a.journeys.keys().chain(b.journeys.keys()).collect::<BTreeSet<_>>() {
+        let (before, in_a, in_b) = (base.journeys.get(id), a.journeys.get(id), b.journeys.get(id));
+        if in_a == in_b || in_a == before || in_b == before {
+            continue;
+        }
+        let message = match (before, in_a, in_b) {
+            (None, _, _) => format!("both sides add the journey `{id}` with different texts"),
+            (_, Some(_), Some(_)) => format!("both sides reword the journey `{id}` differently"),
+            _ => format!("one side removes the journey `{id}`, the other rewords it"),
+        };
+        out.push(Clash { contradiction: true, message });
+    }
     let bricks = |c: &BTreeMap<String, Option<&str>>| -> BTreeSet<String> {
         c.keys().filter_map(|k| k.split('.').next().map(Into::into)).collect()
     };
@@ -71,15 +83,29 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
     out
 }
 
+fn files<T: Clone + PartialEq>(before: &BTreeMap<String, T>, mine: &mut BTreeMap<String, T>, theirs: &BTreeMap<String, T>) {
+    for (id, x) in theirs.iter().filter(|(id, x)| before.get(*id) != Some(*x)) {
+        mine.insert(id.clone(), x.clone());
+    }
+    mine.retain(|id, x| theirs.contains_key(id) || before.get(id) != Some(x));
+}
+
+fn lines<T: Clone + PartialEq>(before: &[T], mine: &mut Vec<T>, theirs: &[T]) {
+    mine.retain(|x| !before.contains(x) || theirs.contains(x));
+    for x in theirs.iter().filter(|x| !before.contains(x)) {
+        if !mine.contains(x) {
+            mine.push(x.clone());
+        }
+    }
+}
+
 /// Three-way merge at the level of bricks, facts and uses; the first side wins a conflict,
 /// which has already been reported.
 fn merge(base: &Project, a: &Project, b: &Project) -> Project {
     let mut out = a.clone();
     out.sketches.extend(b.sketches.clone());
-    for (id, theirs) in b.decisions.iter().filter(|(id, d)| base.decisions.get(*id) != Some(*d)) {
-        out.decisions.insert(id.clone(), theirs.clone());
-    }
-    out.decisions.retain(|id, d| b.decisions.contains_key(id) || base.decisions.get(id) != Some(d));
+    files(&base.decisions, &mut out.decisions, &b.decisions);
+    files(&base.journeys, &mut out.journeys, &b.journeys);
     for (id, theirs) in &b.bricks {
         let before = base.bricks.get(id);
         match (before, out.bricks.get_mut(id)) {
@@ -99,12 +125,10 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                     }
                 }
                 mine.facts.retain(|m| !(same(m) && theirs.fact(&m.name).is_none()));
-                let had = |u: &crate::brick::Use| before.is_some_and(|o| o.uses.contains(u));
-                mine.uses.retain(|u| !(had(u) && !theirs.uses.contains(u)));
-                for u in theirs.uses.iter().filter(|u| !had(u)) {
-                    if !mine.uses.contains(u) {
-                        mine.uses.push(u.clone());
-                    }
+                lines(before.map_or(&[], |o| &o.uses), &mut mine.uses, &theirs.uses);
+                lines(before.map_or(&[], |o| &o.leads), &mut mine.leads, &theirs.leads);
+                if before.is_some_and(|o| o.reached == mine.reached) {
+                    mine.reached = theirs.reached.clone();
                 }
                 if before.is_none_or(|o| o.params != theirs.params) {
                     mine.params = theirs.params.clone();

@@ -7,12 +7,24 @@ use std::collections::BTreeMap;
 pub const KINDS: [&str; 4] = ["constraint", "data", "mechanism", "feature"];
 pub const VIEWS: [&str; 7] = ["Why", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"];
 
+/// How a screen is reached without another one leading to it: where people arrive, or from
+/// everywhere, as with a menu.
+pub const START: &str = "start";
+pub const ANYWHERE: &str = "anywhere";
+
 pub type Args = BTreeMap<String, String>;
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Use {
     pub id: String,
     pub args: Args,
+}
+
+/// From this screen one can go to that one, by doing this. It includes nothing.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Move {
+    pub id: String,
+    pub by: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -35,6 +47,8 @@ pub struct Brick {
     pub area: Option<String>,
     pub params: Vec<String>,
     pub uses: Vec<Use>,
+    pub leads: Vec<Move>,
+    pub reached: Option<String>,
     pub sketch: Option<String>,
     pub facts: Vec<Fact>,
 }
@@ -65,6 +79,12 @@ pub fn is_name(s: &str) -> bool {
 /// `kind/name`, both well formed.
 pub fn is_id(s: &str) -> bool {
     s.split_once('/').is_some_and(|(k, n)| KINDS.contains(&k) && is_name(n))
+}
+
+/// A feature of the project, or of a module when prefixed by its name.
+pub fn is_feature(s: &str) -> bool {
+    let own = crate::module::split(s).map_or(s, |(_, own)| own);
+    is_id(own) && own.starts_with("feature/")
 }
 
 /// Short fingerprint of a text, so a proposal knows which wording it was written against.
@@ -126,6 +146,17 @@ pub(crate) fn render_use(u: &Use) -> String {
     format!("{} ({})", u.id, args.join(", "))
 }
 
+/// `feature/name (what one does to go there)`.
+fn parse_move(s: &str) -> Result<Move, String> {
+    let (id, rest) = s.trim().split_once(' ').unwrap_or((s.trim(), ""));
+    if !is_feature(id) {
+        return Err(format!("`{id}` is not a feature: a screen leads to feature/<name>"));
+    }
+    let by = rest.trim().strip_prefix('(').and_then(|r| r.strip_suffix(')')).map(str::trim).filter(|b| !b.is_empty());
+    let by = by.ok_or_else(|| format!("say between parentheses what one does to go there: `- leads: {id} (…)`"))?;
+    Ok(Move { id: id.into(), by: by.into() })
+}
+
 /// Nothing outside the format is accepted: a sentence the tool cannot place would be a
 /// sentence nobody is served, and it would be lost when an approval rewrites the file.
 pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
@@ -178,6 +209,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "icon" => brick.icon.is_some(),
         "area" => brick.area.is_some(),
         "params" => !brick.params.is_empty(),
+        "reached" => brick.reached.is_some(),
         "sketch" => brick.sketch.is_some(),
         _ => false,
     };
@@ -191,8 +223,17 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "area" => brick.area = Some(value.trim().to_string()),
         "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
         "uses" => brick.uses.push(parse_use(value)?),
+        "leads" => {
+            let to = parse_move(value)?;
+            if brick.leads.contains(&to) {
+                return Err(format!("the same move is written twice: {} ({})", to.id, to.by));
+            }
+            brick.leads.push(to);
+        }
+        "reached" if ![START, ANYWHERE].contains(&value.trim()) => return Err(format!("`reached` is `{START}` or `{ANYWHERE}`")),
+        "reached" => brick.reached = Some(value.trim().to_string()),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
-        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses or sketch")),
+        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses, leads, reached or sketch")),
     }
     Ok(())
 }
@@ -230,6 +271,10 @@ pub fn render(brick: &Brick) -> String {
     for u in &brick.uses {
         head += &format!("- uses: {}\n", render_use(u));
     }
+    for m in &brick.leads {
+        head += &format!("- leads: {} ({})\n", m.id, m.by);
+    }
+    head += &line("reached", &brick.reached);
     head += &line("sketch", &brick.sketch);
     if !head.is_empty() {
         out += &format!("\n{head}");

@@ -1,6 +1,7 @@
 //! What changed between two moments of the specs, told to agents already at work: which
 //! answers and which rules, by name. They open what concerns them; nothing is poured in.
 
+use crate::brick::Brick;
 use crate::project::Project;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -8,6 +9,8 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Default, PartialEq, Serialize)]
 pub struct News {
     pub decisions: Vec<(String, String)>,
+    /// By name, with its title and whether it is new, changed or gone.
+    pub journeys: Vec<(String, String)>,
     /// Per brick, the facts added, reworded or removed.
     pub rules: BTreeMap<String, Vec<String>>,
     pub proposals: Vec<String>,
@@ -26,6 +29,14 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
     for (id, d) in &before.decisions {
         if !now.decisions.contains_key(id) && d.bricks().iter().any(|b| mine(b)) {
             news.decisions.push((id.clone(), format!("{} -> withdrawn", d.title)));
+        }
+    }
+    for id in before.journeys.keys().chain(now.journeys.keys()).collect::<BTreeSet<_>>() {
+        let (old, new) = (before.journeys.get(id), now.journeys.get(id));
+        let how = match (old, new) { (None, _) => "new", (_, None) => "removed", _ => "changed" };
+        let known: Vec<_> = [new, old].into_iter().flatten().collect();
+        if old != new && known.iter().any(|j| j.steps.iter().any(|s| mine(&s.at))) {
+            news.journeys.push((id.clone(), format!("{} [{how}]", known[0].title)));
         }
     }
     let ids: BTreeSet<&String> = before.bricks.keys().chain(now.bricks.keys()).filter(|b| mine(b) && crate::module::split(b).is_none()).collect();
@@ -53,6 +64,7 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
             (_, false) => format!("no longer includes {u}"),
             _ => format!("includes {u} with other values"),
         }));
+        changed.extend(moves(before.bricks.get(id), now.bricks.get(id)));
         if !changed.is_empty() {
             news.rules.insert(id.clone(), changed);
         }
@@ -69,6 +81,30 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
     news
 }
 
+fn moves(before: Option<&Brick>, now: Option<&Brick>) -> Vec<String> {
+    let leads = |b: Option<&Brick>| -> BTreeMap<String, BTreeSet<String>> {
+        let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        for m in b.iter().flat_map(|b| &b.leads) {
+            out.entry(m.id.clone()).or_default().insert(m.by.clone());
+        }
+        out
+    };
+    let (old, new) = (leads(before), leads(now));
+    let ids: BTreeSet<&String> = old.keys().chain(new.keys()).collect();
+    let mut out: Vec<String> = ids.into_iter().filter(|i| old.get(*i) != new.get(*i)).map(|i| match (old.contains_key(i), new.contains_key(i)) {
+        (false, _) => format!("now leads to {i}"),
+        (_, false) => format!("no longer leads to {i}"),
+        _ => format!("leads to {i} by doing something else"),
+    }).collect();
+    let reached = |b: Option<&Brick>| b.and_then(|b| b.reached.clone());
+    match (reached(before), reached(now)) {
+        (old, Some(new)) if old.as_ref() != Some(&new) => out.push(format!("now reached: {new}")),
+        (Some(old), None) => out.push(format!("no longer reached: {old}")),
+        _ => {}
+    }
+    out
+}
+
 pub fn brief(n: &News, since: &str) -> String {
     if *n == News::default() {
         return format!("Nothing changed in the specs since {since}.\n");
@@ -81,6 +117,10 @@ pub fn brief(n: &News, since: &str) -> String {
     if !n.rules.is_empty() {
         out += "\nRules (`scrumia-spec show <brick>` for the text)\n";
         out.extend(n.rules.iter().map(|(b, f)| format!("- {b}: {}\n", f.join(", "))));
+    }
+    if !n.journeys.is_empty() {
+        out += "\nJourneys (`scrumia-spec journeys <name>` for the steps)\n";
+        out.extend(n.journeys.iter().map(|(id, t)| format!("- {id}: {t}\n")));
     }
     if !n.proposals.is_empty() {
         out += "\nIdeas, not to be built\n";

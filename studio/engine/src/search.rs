@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Hit {
-    /// `brick.fact`, a proposal file, or a file and its heading in the per-feature format.
+    /// `brick.fact`, the file of a proposal, a decision or a journey, or a file and its heading in the per-feature format.
     pub at: String,
     pub title: String,
     pub text: String,
@@ -46,6 +46,15 @@ pub fn find(project: &Project, query: &str, limit: usize) -> Vec<Hit> {
             title: format!("{} [{}]", d.title, d.state),
             text: format!("{} {} {}", d.chosen().map(|c| c.text.as_str()).unwrap_or(""), d.why.join(" "), d.context.join(" ")),
             source: "decision",
+        });
+    }
+    for j in project.journeys.values() {
+        let steps: Vec<&str> = j.steps.iter().map(|s| s.text.as_str()).collect();
+        docs.push(Hit {
+            at: crate::journey::path(&j.id),
+            title: j.title.clone(),
+            text: format!("{}: {} {}", j.who, j.goal, steps.join(" ")),
+            source: "journey",
         });
     }
     for l in &project.legacy {

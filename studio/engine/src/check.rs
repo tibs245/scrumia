@@ -1,6 +1,8 @@
 //! What is wrong with the specs as they stand. An error stops CI; a warning is a question
 //! for whoever wrote the brick.
 
+use crate::brick::START;
+use crate::navigation;
 use crate::project::Project;
 use crate::proposal;
 use crate::sketch;
@@ -29,6 +31,7 @@ pub fn all(project: &Project) -> Vec<Finding> {
     out.extend(both_formats(project));
     out.extend(proposals(project));
     out.extend(decisions(project));
+    out.extend(moves(project));
     out.extend(crate::summary::findings(project).into_iter().map(|(wrong, about, message)| Finding { error: wrong, about, message }));
     out
 }
@@ -39,10 +42,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
     for b in project.bricks.values().filter(|b| project.is_reached(&b.id)) {
         for u in &b.uses {
             let Some(target) = project.bricks.get(&u.id) else {
-                out.push(error(&b.id, match crate::module::split(&u.id) {
-                    Some((m, own)) => format!("{} uses {own} from the module {m}, which does not ship it or is not installed here", b.id),
-                    None => format!("{} uses {}, which does not exist", b.id, u.id),
-                }));
+                out.push(error(&b.id, missing(&format!("{} uses", b.id), &u.id)));
                 continue;
             };
             for p in target.params.iter().filter(|p| !u.args.contains_key(*p)) {
@@ -85,6 +85,9 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         if b.area.is_some() && b.kind() != "feature" {
             out.push(error(&b.id, format!("{} has an area: only a feature hangs from the tree", b.id)));
         }
+        if b.kind() != "feature" && (!b.leads.is_empty() || b.reached.is_some()) {
+            out.push(error(&b.id, format!("{} says how one goes from a screen to another: only a feature is a screen", b.id)));
+        }
         if let Some(a) = b.area.as_ref().filter(|a| !project.areas.is_empty() && !project.areas.iter().any(|x| x.name == **a)) {
             out.push(error(&b.id, format!("{} is in the area `{a}`, which {} does not list", b.id, crate::area::PATH)));
         }
@@ -119,6 +122,49 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
     out
 }
 
+fn missing(who: &str, what: &str) -> String {
+    match crate::module::split(what) {
+        Some((m, own)) => format!("{who} {own} from the module {m}, which does not ship it or is not installed here"),
+        None => format!("{who} {what}, which does not exist"),
+    }
+}
+
+/// A project that writes no move and no journey is asked nothing.
+fn moves(project: &Project) -> Vec<Finding> {
+    if !navigation::is_used(project) {
+        return vec![];
+    }
+    let mut out = vec![];
+    for b in navigation::features(project) {
+        for m in b.leads.iter().filter(|m| !project.bricks.contains_key(&m.id)) {
+            out.push(error(&b.id, missing(&format!("{} leads to", b.id), &m.id)));
+        }
+    }
+    for j in navigation::journeys(project) {
+        let about = crate::journey::path(j.id);
+        let exists = |at: &str| project.bricks.contains_key(at);
+        for (n, s) in j.steps.iter().enumerate() {
+            let here = format!("journey {}, step {}", j.id, n + 1);
+            let real = project.bricks.get(&s.step.at).is_some_and(|b| s.step.rule.as_ref().is_none_or(|r| b.fact(r).is_some()));
+            if !real {
+                out.push(error(&about, missing(&format!("{here} names"), &s.step.name())));
+            }
+            if !s.offered && exists(&s.step.at) && exists(&j.steps[n - 1].step.at) {
+                out.push(warning(&about, format!("{here}: nothing says how one goes from {} to {}", j.steps[n - 1].step.at, s.step.at)));
+            }
+        }
+    }
+    let reached = |id: &str| project.bricks[id].reached.as_deref();
+    let screens = navigation::screens(project);
+    for s in screens.iter().filter(|s| reached(s.id).is_none() && s.from.iter().all(|f| *f == s.id)) {
+        out.push(warning(s.id, format!("nothing leads to {}: write `leads` on the screen one comes from, or how it is `reached`", s.id)));
+    }
+    if !screens.iter().any(|s| reached(s.id) == Some(START)) {
+        out.push(warning("specs/bricks/feature", format!("no screen is where people arrive: write `- reached: {START}` on it")));
+    }
+    out
+}
+
 /// A feature still written in the older format too would be read in two versions.
 fn both_formats(project: &Project) -> Vec<Finding> {
     let name = |id: &str| id.rsplit('/').next().unwrap_or(id).to_string();
@@ -130,9 +176,9 @@ fn both_formats(project: &Project) -> Vec<Finding> {
         .collect()
 }
 
-/// What a change to the rules can break: the bricks, and the decisions that speak of them.
+/// What a change to the rules can break: the bricks, and the decisions and journeys that speak of them.
 pub fn rules(project: &Project) -> Vec<Finding> {
-    bricks(project).into_iter().chain(decisions(project)).collect()
+    bricks(project).into_iter().chain(decisions(project)).chain(moves(project)).collect()
 }
 
 fn decisions(project: &Project) -> Vec<Finding> {

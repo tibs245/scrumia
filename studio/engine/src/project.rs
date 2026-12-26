@@ -4,6 +4,7 @@
 use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
 use crate::decision::{self, Decision};
+use crate::journey::{self, Journey};
 use crate::language::{self, Language};
 use crate::legacy::{self, Legacy};
 use crate::module::{self, Composition};
@@ -20,6 +21,7 @@ pub struct Project {
     pub bricks: BTreeMap<String, Brick>,
     pub proposals: BTreeMap<String, Proposal>,
     pub decisions: BTreeMap<String, Decision>,
+    pub journeys: BTreeMap<String, Journey>,
     pub legacy: Vec<Legacy>,
     pub areas: Vec<Area>,
     pub sketches: Files,
@@ -66,6 +68,10 @@ impl Project {
                 let (d, problems) = decision::parse(id, text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
                 p.decisions.insert(id.into(), d);
+            } else if let Some(id) = path.strip_prefix("specs/journeys/").and_then(|r| r.strip_suffix(".md")) {
+                let (j, problems) = journey::parse(id, text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.journeys.insert(id.into(), j);
             } else if path.starts_with(summary::FOLDER) {
                 p.take_summary(None, path, text);
             } else if let Some(name) = path.strip_prefix("specs/sketches/") {
