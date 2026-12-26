@@ -52,7 +52,7 @@ pub fn reread(root: &Path, id: &str, only: Option<&str>) -> Result<Vec<String>, 
 pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str]) -> Result<String, Refused> {
     let invalid = |m: String| Refused::Invalid(vec![m]);
     let (file, text) = submit::taken_in(Project::open(root).map_err(invalid)?, kind, id, text, looked_at)?;
-    crate::edit::write(&root.join(&file), &text).map_err(invalid)?;
+    crate::edit::Edits::one(file.clone(), text).save(root).map_err(invalid)?;
     Ok(file)
 }
 

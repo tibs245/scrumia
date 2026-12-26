@@ -10,3 +10,6 @@
 - `last-one-first` [d218b062]: The last project opened is first, and each is there once.
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
 - `not-a-project-is-said` [ba2a774f]: A folder that is not a project is said, and the window stays where it was.
+- `a-folder-made-by-another-is-asked-about, asked-once` [586f4f5b]: A folder may bring commands git would run on your machine. The window names them and asks once whether you trust who made it.
+- `reading-runs-nothing, nothing-ran` [b5241888]: Reading a project never runs what it holds.
+- `inside-its-folder, links-stay-inside` [a33b21d9]: A link that leads out of the project is neither read nor written through.

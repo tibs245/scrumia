@@ -808,6 +808,17 @@ fn the_sizes_of_a_screen_are_known_and_go_with_a_drawing() {
     }
 }
 
+#[test]
+fn an_exported_page_speaks_to_nobody_and_keeps_the_marks_a_project_writes() {
+    let brick = INBOX.replace("\n\n## Why", "\n- sketch: sketches/x.html\n\n## Why");
+    let p = project(&[("specs/bricks/feature/inbox.md", brick.as_str()), ("specs/sketches/x.html", "<p>/*SCRIPT*/ and /*ICONS*/null</p>")]);
+    assert!(sketch::sketch(&p, "feature/inbox").unwrap().html.contains("default-src 'none'"));
+    let page = studio::page(Some(&studio::view(&p, &scrumia_spec::module::Parts::default()))).unwrap();
+    assert!(page.contains("/*SCRIPT*/ and /*ICONS*/null"), "a mark written by a project is only text");
+    assert!(page.contains("http-equiv=\"Content-Security-Policy\""));
+    assert!(!studio::page(None).unwrap().contains("<!--ALONE-->"));
+}
+
 // Search
 
 #[test]

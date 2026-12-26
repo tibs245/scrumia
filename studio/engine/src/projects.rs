@@ -38,6 +38,22 @@ pub fn opened(list: &Path, root: &Path) -> Result<(), String> {
     write(list, &all)
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Doubt {
+    pub root: PathBuf,
+    pub commands: Vec<String>,
+}
+
+/// What to ask before a folder is opened for the first time: whoever made it may have had git run
+/// commands of theirs. One already on the list was answered for.
+pub fn doubt(list: &Path, root: &Path) -> Option<Doubt> {
+    if read(list).is_ok_and(|all| all.iter().any(|r| same(r, root))) {
+        return None;
+    }
+    let commands = crate::git::commands(root);
+    (!commands.is_empty()).then(|| Doubt { root: root.into(), commands })
+}
+
 /// Only takes it off the list: the folder is not touched.
 pub fn forget(list: &Path, root: &Path) -> Result<(), String> {
     let mut all = read(list)?;
@@ -59,15 +75,9 @@ fn read(list: &Path) -> Result<Vec<PathBuf>, String> {
     }
 }
 
-/// Written aside then put in place, so that a stop halfway never leaves half a list.
 fn write(list: &Path, all: &[PathBuf]) -> Result<(), String> {
     let text = serde_json::to_string_pretty(all).map_err(|e| e.to_string())? + "\n";
-    let aside = list.with_extension(format!("{}.tmp", std::process::id()));
-    crate::edit::write(&aside, &text)?;
-    std::fs::rename(&aside, list).map_err(|e| {
-        let _ = std::fs::remove_file(&aside);
-        format!("{}: {e}", list.display())
-    })
+    crate::edit::write(list, &text)
 }
 
 /// What the project calls itself, or else its folder.

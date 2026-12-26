@@ -33,10 +33,14 @@ pub fn resolve(p: &Project, brick: &str, name: &str) -> Option<String> {
     there.then(|| format!("{id}.{fact}"))
 }
 
+/// A drawing shows what it holds and asks nothing of anybody: no script, no address outside.
+const ALONE: &str =
+    "<meta http-equiv=Content-Security-Policy content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:\">";
+
 /// A drawing with the pencil's style, ready for a frame.
 pub fn page(p: &Project, html: &str) -> String {
     let style = p.sketches.get("sketches/pencil.css").map(String::as_str).unwrap_or("");
-    format!("<!doctype html><meta charset=utf-8><style>{style}</style>{html}")
+    format!("<!doctype html><meta charset=utf-8>{ALONE}<style>{style}</style>{html}")
 }
 
 pub fn sketch(p: &Project, brick: &str) -> Option<Sketch> {

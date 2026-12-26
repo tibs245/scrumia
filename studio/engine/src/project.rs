@@ -282,8 +282,20 @@ pub(crate) fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), Str
     if !dir.is_dir() {
         return Ok(());
     }
+    let inside = |path: &Path| match (path.canonicalize(), root.canonicalize()) {
+        (Ok(at), Ok(root)) => at.starts_with(root),
+        _ => false,
+    };
+    let left = |path: &Path| Err(format!("{}: a link to a folder, out of the project or to nothing is not read.", path.display()));
+    if !inside(dir) {
+        return left(dir);
+    }
     for entry in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
         let path = entry.map_err(|e| e.to_string())?.path();
+        if path.is_symlink() && (!inside(&path) || path.is_dir()) {
+            // A linked folder could also loop.
+            return left(&path);
+        }
         if path.is_dir() {
             walk(root, &path, files)?;
         } else if is_text(&path.to_string_lossy()) {

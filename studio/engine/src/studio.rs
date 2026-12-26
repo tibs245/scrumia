@@ -213,6 +213,8 @@ fn base64(bytes: &[u8]) -> String {
     out
 }
 
+const ALONE: &str = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'self' about:; base-uri 'none'; form-action 'none'\">";
+
 /// The interface as one page. With a snapshot it opens anywhere, read only; without, it
 /// waits for the window to answer.
 pub fn page(snapshot: Option<&Studio>) -> Result<String, String> {
@@ -221,14 +223,29 @@ pub fn page(snapshot: Option<&Studio>) -> Result<String, String> {
         Some(s) => serde_json::to_string(s).map_err(|e| e.to_string())?.replace('<', "\\u003c"),
         None => "null".into(),
     };
-    Ok(INDEX
-        .replace("/*FONTS*/", &fonts())
-        .replace("/*TOKENS*/", TOKENS)
-        .replace("/*STYLE*/", STYLE)
-        .replace("/*ICONS*/null", &crate::icon::FAMILY.replace('<', "\\u003c"))
-        .replace("/*SNAPSHOT*/null", &data)
-        // Last, and unable to close the element it sits in: a library may well name it.
-        .replace("/*SCRIPT*/", &SCRIPT.replace("</script", "<\\/script")))
+    // The window has its own rule; a file is opened anywhere, and still speaks to nobody.
+    let alone = if snapshot.is_some() { ALONE } else { "" };
+    let (icons, script) = (crate::icon::FAMILY.replace('<', "\\u003c"), SCRIPT.replace("</script", "<\\/script"));
+    let fonts = fonts();
+    let parts = [
+        ("<!--ALONE-->", alone),
+        ("/*FONTS*/", &fonts),
+        ("/*TOKENS*/", TOKENS),
+        ("/*STYLE*/", STYLE),
+        ("/*SNAPSHOT*/null", &data),
+        ("/*ICONS*/null", &icons),
+        // Unable to close the element it sits in: a library may well name it.
+        ("/*SCRIPT*/", &script),
+    ];
+    // Cut at each mark in turn, never searched twice: a project may write one of these marks.
+    let (mut out, mut rest) = (String::new(), INDEX);
+    for (mark, text) in parts {
+        let (before, after) = rest.split_once(mark).ok_or_else(|| format!("the page has no {mark}"))?;
+        out.push_str(before);
+        out.push_str(text);
+        rest = after;
+    }
+    Ok(out + rest)
 }
 
 #[cfg(test)]

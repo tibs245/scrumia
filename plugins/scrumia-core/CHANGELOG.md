@@ -20,6 +20,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   those again.
 - `scrumia-init` seeds `auto_merge: []` instead of `none`.
 - `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
+### Fixed
+- `scrumia-extends`, `compose-status.sh` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
 
 ## [0.4.2] - 2026-10-10
 ### Changed

@@ -73,7 +73,6 @@ pub fn choose(path: &Path, name: &str, value: &str) -> Result<Map<String, Value>
     let mut all = read(path)?;
     all.insert(name.into(), value.into());
     let text = serde_json::to_string_pretty(&all).map_err(|e| e.to_string())? + "\n";
-    let written = path.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::write(path, text));
-    written.map_err(|e| format!("{}: {e}", path.display()))?;
+    crate::edit::write(path, &text)?;
     Ok(all)
 }

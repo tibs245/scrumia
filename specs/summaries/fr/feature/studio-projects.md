@@ -12,3 +12,6 @@
 - `last-one-first` [048b4a5a]: Le dernier projet ouvert est en tête, et chacun n'y est qu'une fois.
 - `passes-from-one-to-the-other` [901067b4]: Ouvrir un projet puis l'autre montre les fonctionnalités de chacun.
 - `not-a-project-is-said` [d19f2a8e]: Un dossier qui n'est pas un projet est signalé, et la fenêtre reste où elle était.
+- `a-folder-made-by-another-is-asked-about, asked-once` [e122d2d1]: Un dossier peut apporter des commandes que git lancerait sur votre machine. La fenêtre les nomme et demande, une seule fois, si vous faites confiance à qui l'a fait.
+- `reading-runs-nothing, nothing-ran` [e9d35459]: Lire un projet ne lance jamais rien de ce qu'il contient.
+- `inside-its-folder, links-stay-inside` [11486fb1]: Un lien qui sort du projet n'est ni lu, ni utilisé pour écrire.

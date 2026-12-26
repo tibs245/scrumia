@@ -53,8 +53,8 @@ load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
   if command -v yq >/dev/null 2>&1; then
     CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null)
-  elif python3 -c 'import yaml' >/dev/null 2>&1; then
-    CFG=$(python3 -c 'import sys,yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
+  elif python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1; then
+    CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
   else
     die "need yq or python3+PyYAML to read $CONFIG"
   fi
@@ -236,7 +236,7 @@ cmd_find() {
           projectItems(first:20){ nodes{ id project{ id number title } } }
         }
       }
-    }' -F owner="$REPO_OWNER" -F repo="$REPO_NAME" -F number="$issue" 2>&1) \
+    }' -f owner="$REPO_OWNER" -f repo="$REPO_NAME" -F number="$issue" 2>&1) \
     || die "graphql lookup failed for issue #$issue: $out"
 
   jq -e '.data.repository.issue' >/dev/null 2>&1 <<<"$out" \
@@ -375,7 +375,7 @@ cmd_read() {
     done <<<"$numbers"
     local states_out
     states_out=$(gh api graphql -f query="query(\$owner:String!,\$repo:String!){ repository(owner:\$owner,name:\$repo){ $fields } }" \
-                   -F owner="$REPO_OWNER" -F repo="$REPO_NAME" 2>/dev/null)
+                   -f owner="$REPO_OWNER" -f repo="$REPO_NAME" 2>/dev/null)
     if jq -e '.data.repository' >/dev/null 2>&1 <<<"$states_out"; then
       states=$(jq '[.data.repository[] | select(. != null) | {number, state}]' <<<"$states_out")
       colours=$(jq '[.data.repository[]?.labels?.nodes[]? | {(.name): .color}] | add // {}' <<<"$states_out")
@@ -451,7 +451,7 @@ cmd_epic() {
           subIssues(first:100){ nodes{ number title state labels(first:20){nodes{name}} } }
         }
       }
-    }' -F owner="$REPO_OWNER" -F repo="$REPO_NAME" -F number="$issue" 2>/dev/null \
+    }' -f owner="$REPO_OWNER" -f repo="$REPO_NAME" -F number="$issue" 2>/dev/null \
     | jq '[.data.repository.issue.subIssues.nodes[]? | {number, title, state, labels: [.labels.nodes[].name]}]' 2>/dev/null) \
     || kids="[]"
   jq --argjson kids "${kids:-[]}" '
@@ -485,7 +485,9 @@ cmd_overlap() {
     all=$(jq -s 'add' <(printf '%s' "$all") <(printf '%s' "$out"))
   done
   printf '%s' "$all" | python3 -c '
-import json, os, re, sys, itertools
+import sys
+sys.path[:] = filter(None, sys.path)
+import json, os, re, itertools
 issues = json.load(sys.stdin)
 KEYS = {"reuses": ("reuses", "réutilise", "reutilise"), "creates": ("creates", "crée", "cree"),
         "retires": ("retires", "retire"), "surfaces": ("surfaces", "surface")}

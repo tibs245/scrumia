@@ -400,6 +400,26 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await type("#folder", other);
   await click("form [type=submit]");
   await until("the other project is on screen", () => js("return document.querySelector('#project')?.textContent.startsWith('other')"));
+  // A folder that would have this machine run its own commands is asked about, once.
+  const theirs = path.join(project, "theirs");
+  fs.cpSync(path.join(other, "specs"), path.join(theirs, "specs"), { recursive: true });
+  git(theirs, "init", "-b", "main");
+  git(theirs, "config", "filter.theirs.clean", "anything");
+  const shown = (name) => until(`${name} is on screen`, () => js("return document.querySelector('#project')?.textContent.startsWith(arguments[0])", name));
+  for (const [answer, then] of [["[data-stay]", "other"], ["[data-trust]", "theirs"]]) {
+    await go("#/projects");
+    await type("#folder", theirs);
+    await click("form [type=submit]");
+    await shows("filter.theirs.clean");
+    if (then === "other") await shot("trust");
+    await click(answer);
+    await until("the question is gone", () => js("return !document.querySelector('[role=alertdialog]')"));
+    await shown(then);
+  }
+  await go("#/projects");
+  await type("#folder", other);
+  await click("form [type=submit]");
+  await shown("other");
   await go("#/projects");
   await shows(path.basename(project));
   await shot("projects");

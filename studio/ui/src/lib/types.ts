@@ -137,6 +137,8 @@ export type Board = {
 };
 export type Hit = { at: string; title: string; text: string; source: "brick" | "page" | "decision" | "proposal" | "journey" | "feature" };
 
+/** A folder that names commands of its own, asked about before it is opened. */
+export type Doubt = { root: string; commands: string[] };
 export type KnownProject = { root: string; name: string; branch: string | null; here: boolean; open: boolean };
 export type Changed = { path: string; what: What; specs: boolean };
 export type What = "added" | "changed" | "removed";

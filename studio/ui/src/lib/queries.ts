@@ -1,11 +1,11 @@
 import { type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Board, Branch, BranchView, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+import type { Board, Branch, BranchView, Doubt, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
 import { ask, live } from "./window";
 
 const keys = {
   studio: { all: ["studio"] as const },
   preferences: { all: ["preferences"] as const },
-  projects: { all: ["projects"] as const },
+  projects: { all: ["projects"] as const, waiting: ["projects", "waiting"] as const },
   workspace: { all: ["workspace"] as const },
   branches: { all: ["branches"] as const, detail: (name: string) => ["branches", name] as const },
   pullRequest: { all: ["pull-request"] as const },
@@ -33,6 +33,7 @@ export const studioQueries = {
 };
 export const projectQueries = {
   all: () => queryOptions({ queryKey: keys.projects.all, queryFn: () => ask<KnownProject[]>("projects"), enabled: live }),
+  waiting: () => queryOptions({ queryKey: keys.projects.waiting, queryFn: () => ask<Doubt | null>("waiting"), enabled: live }),
 };
 export const workspaceQueries = {
   all: () => queryOptions({ queryKey: keys.workspace.all, queryFn: () => ask<Workspace>("workspace"), staleTime: 0, enabled: live }),
@@ -149,14 +150,18 @@ export const useTranslate = (o?: Options<(string | null)[], { to: string; texts:
 export const useNews = (o?: Options<string, void>) => useWrite(() => ask<string>("changes"), [], o);
 export const useForgetProject = (o?: Options<void, { root: string }>) => useWrite((x) => ask<void>("forget", x), ["projects"], o);
 
-/** Nothing of the former project may stay on screen, not even while the next one is read. */
-export function useOpenProject(o: Options<void, { path: string }> = {}) {
+export const useLeaveClosed = (o?: Options<void, void>) => useWrite(() => ask<void>("leave_closed"), ["projects"], o);
+
+/** Nothing of the former project may stay on screen, not even while the next one is read.
+ * One that has a question to answer first is not open yet: `Trust` asks it. */
+export function useOpenProject(o: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) {
   const client = useQueryClient();
-  return useWrite((x: { path: string }) => ask<void>("open", x), [], {
-    ...o,
-    onSuccess: async (...said) => {
+  return useWrite((x: { path: string; sure?: boolean }) => ask<boolean>("open", { sure: false, ...x }), ["projects"], {
+    onError: o.onError,
+    onSuccess: async (opened) => {
+      if (!opened) return;
       await forgetProject(client);
-      return o.onSuccess?.(...said);
+      o.onSuccess?.();
     },
   });
 }

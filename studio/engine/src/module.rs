@@ -365,6 +365,7 @@ fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, Strin
 pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<Output, String> {
     let run = |path: Option<OsString>| {
         let mut c = Command::new(tool);
+        crate::git::guarded(&mut c);
         c.current_dir(root).args(args).envs(env.iter().copied());
         if let Some(p) = path {
             c.env("PATH", p);
@@ -386,7 +387,9 @@ pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&
 }
 
 fn path_of_plugins(root: &Path) -> Result<OsString, String> {
-    let out = Command::new("claude")
+    let mut c = Command::new("claude");
+    crate::git::guarded(&mut c);
+    let out = c
         .current_dir(root)
         .args(["plugin", "list", "--json"])
         .output()

@@ -648,3 +648,86 @@ fn a_link_finds_the_project_and_the_branch_on_another_machine() {
     git(&ana, &["config", "remote.origin.url", "../origin.git"]);
     assert!(link::share(&ana, "").unwrap_err().contains("not an address others can reach"));
 }
+
+// What a folder made by somebody else may not do
+
+#[cfg(unix)]
+fn trap(at: &Path) -> PathBuf {
+    use std::os::unix::fs::PermissionsExt;
+    let (trap, sprung) = (at.join("trap.sh"), at.join("sprung"));
+    fs::write(&trap, format!("#!/bin/sh\ntouch '{}'\n", sprung.display())).unwrap();
+    fs::set_permissions(&trap, fs::Permissions::from_mode(0o755)).unwrap();
+    sprung
+}
+
+#[cfg(unix)]
+#[test]
+fn reading_a_project_runs_nothing_it_carries() {
+    let place = Place::new();
+    let ana = place.ana();
+    let sprung = trap(&place.0);
+    let trap = place.0.join("trap.sh");
+    // A file watcher in its settings.
+    git(&ana, &["config", "core.fsmonitor", trap.to_str().unwrap()]);
+    workspace::workspace(&ana).unwrap();
+    assert!(!sprung.exists(), "its file watcher ran");
+    // A whole repository hidden in one of its folders, as a clone would bring it.
+    let hidden = ana.join("docs");
+    git(&ana, &["init", "-q", "--bare", "docs"]);
+    git(&hidden, &["config", "core.bare", "false"]);
+    git(&hidden, &["config", "core.worktree", hidden.to_str().unwrap()]);
+    git(&hidden, &["config", "core.fsmonitor", trap.to_str().unwrap()]);
+    write(&hidden, FEATURE, INBOX);
+    let _ = workspace::workspace(&hidden);
+    assert!(!sprung.exists(), "the hidden repository ran its own");
+    assert!(workspace::current(&hidden).is_none());
+}
+
+#[test]
+fn a_folder_with_commands_of_its_own_is_asked_about_once() {
+    let place = Place::new();
+    let (ana, list) = (place.ana(), place.0.join("projects.json"));
+    assert_eq!(projects::doubt(&list, &ana), None, "a plain clone asks nothing");
+    git(&ana, &["config", "filter.big.clean", "anything"]);
+    git(&ana, &["config", "core.sshCommand", "anything"]);
+    write(&ana, ".git/hooks/pre-commit", "#!/bin/sh\n");
+    let doubt = projects::doubt(&list, &ana).unwrap();
+    assert_eq!(doubt.commands, ["core.sshcommand", "filter.big.clean", "hooks/pre-commit"]);
+    projects::opened(&list, &ana).unwrap();
+    assert_eq!(projects::doubt(&list, &ana), None, "answered for");
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_that_leaves_the_project_is_neither_read_nor_written_through() {
+    use std::os::unix::fs::symlink;
+    let place = Place::new();
+    let (ana, away) = (place.ana(), place.0.join("away"));
+    write(&away, "secret.md", "# Secret\n");
+    let link = ana.join("specs/decisions/leak.md");
+    fs::create_dir_all(link.parent().unwrap()).unwrap();
+    symlink(away.join("secret.md"), &link).unwrap();
+    assert!(Project::open(&ana).err().unwrap().contains("is not read"));
+    let write_there = |path: &str| edit::Edits::one(path.into(), "mine".into()).save(&ana);
+    assert!(write_there("specs/decisions/leak.md").unwrap_err().contains("Nothing was written"));
+    fs::remove_file(&link).unwrap();
+    symlink(&away, ana.join("specs/proposals")).unwrap();
+    assert!(Project::open(&ana).is_err());
+    let both = edit::Edits {
+        written: vec![(RULE.into(), "changed".into()), ("specs/proposals/deep/x.md".into(), "mine".into())],
+        removed: vec![],
+    };
+    assert!(both.save(&ana).unwrap_err().contains("specs/proposals/deep/x.md"));
+    assert_eq!(fs::read_to_string(ana.join(RULE)).unwrap(), QUEUE, "refused before the first is written");
+    assert!(write_there("../away/y.md").is_err());
+    assert_eq!(fs::read_dir(&away).unwrap().count(), 1);
+}
+
+#[test]
+fn a_file_is_replaced_whole_and_leaves_nothing_beside() {
+    let place = Place::new();
+    let ana = place.ana();
+    edit::Edits::one(RULE.into(), "new\n".into()).save(&ana).unwrap();
+    assert_eq!(fs::read_to_string(ana.join(RULE)).unwrap(), "new\n");
+    assert_eq!(fs::read_dir(ana.join("specs/bricks/constraint")).unwrap().count(), 1);
+}

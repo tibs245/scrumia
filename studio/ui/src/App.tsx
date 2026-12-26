@@ -11,6 +11,7 @@ import { reachable, screenOf } from "./app/screens";
 import { Drawer, useBeside } from "./features/brick/Drawer";
 import { closeDrawer, drawn } from "./features/brick/drawn";
 import { WhichProject } from "./features/project/ProjectsScreen";
+import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
 import { applyPreferences } from "./lib/preferences";
@@ -152,6 +153,7 @@ export function App() {
       ) : (
         <p className={css({ p: "6", color: "text-soft" })}>{t("Reading the project…")}</p>
       )}
+      <Trust />
       <Status />
     </MotionConfig>
   );

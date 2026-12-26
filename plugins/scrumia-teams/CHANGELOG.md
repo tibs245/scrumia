@@ -20,6 +20,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Fixed
 - `scrumia-sprint-fast` says in words that the role review waits for the sprint's PR. It called
   `scrumia-ticket` with an option that does not exist.
+- `scrumia-pick-model` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
 
 ## [0.6.1] - 2026-09-14
 ### Changed

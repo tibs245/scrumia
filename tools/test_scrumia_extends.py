@@ -1255,6 +1255,35 @@ modules:
     shutil.rmtree(project)
 
 
+
+def test_a_file_named_like_a_library_is_not_run():
+    """Reading a project must not run a `yaml.py` or a `json.py` it carries at its root."""
+    print("a project carrying a file named like a library")
+    with tempfile.TemporaryDirectory() as made:
+        project, tools = Path(made, "project"), Path(made, "bin")
+        (project / ".scrumia").mkdir(parents=True)
+        (project / ".scrumia" / "config.yaml").write_text("modules: {}\n", encoding="utf-8")
+        for name in ("yaml", "json"):
+            (project / f"{name}.py").write_text("open('sprung', 'w').close()\n", encoding="utf-8")
+        # Without `yq`, so that Python is the reader.
+        tools.mkdir()
+        for folder in os.environ["PATH"].split(os.pathsep):
+            for tool in Path(folder).glob("*") if Path(folder).is_dir() else []:
+                if tool.is_file() and tool.name != "yq" and not os.path.lexists(tools / tool.name):
+                    (tools / tool.name).symlink_to(tool)
+        readers = {
+            "scrumia-extends": [TOOL, "--list"],
+            "compose-status.sh": [STATUS_TOOL],
+            "scrumia-pick-model": [ROOT / "plugins/scrumia-teams/bin/scrumia-pick-model", "1"],
+            "scrumia-board": [ROOT / "plugins/scrumia-github-project/bin/scrumia-board", "list"],
+        }
+        for name, command in readers.items():
+            subprocess.run(["bash", *map(str, command)], cwd=project, env={**os.environ, "PATH": str(tools), "GH_TOKEN": ""},
+                           capture_output=True, timeout=60)
+            check(f"{name} does not run it", not (project / "sprung").exists())
+            (project / "sprung").unlink(missing_ok=True)
+
+
 def main() -> int:
     if not os.access(TOOL, os.X_OK):
         print(f"error: {TOOL.relative_to(ROOT)} is not executable")
@@ -1282,6 +1311,7 @@ def main() -> int:
     test_claims_refuses_to_answer_when_it_could_not_read()
     test_ac14_per_app_stub_is_reconciled_against_its_own_scope()
     test_ac8_local_material_without_a_module_is_not_a_malformed_module()
+    test_a_file_named_like_a_library_is_not_run()
     print(f"\n{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 

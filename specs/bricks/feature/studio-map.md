@@ -41,11 +41,12 @@
 ## Technical
 
 - `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person asks for it: they open the tickets of a project, or of a feature, that has a tracker, or they have a decision translated.
-- `copy`: The same interface can be written as one file that opens in a browser, read only.
+- `copy`: The same interface can be written as one file that opens in a browser, read only. It asks nothing of any address, whatever the project writes in its drawings.
 
 ## Criteria
 
 - `every-brick-is-on-the-map` (nominal): Given a folder with composed specs, when the map is opened, then it shows every brick. Test: `studio/tests/window.js`.
+- `the-copy-asks-nobody` (limit): Given a drawing that names an address outside, when the copy is read, then nothing is asked of it. Test: `studio/tests/page.js`.
 - `markup-stays-text` (limit): Given a fact holding markup, when the copy is written, then it shows as text and closes nothing. Test: `the_exported_page_carries_its_data_and_cannot_be_broken_by_it`.
 - `narrow-screen-fits` (a11y): Given a screen 390 pixels wide, when each screen is opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.
 - `keyboard-lights-the-map` (a11y): Given the map, when a brick receives the keyboard focus, then what it is tied to is lit, even when the page scrolls under a mouse that does not move. Test: `studio/tests/page.js`.

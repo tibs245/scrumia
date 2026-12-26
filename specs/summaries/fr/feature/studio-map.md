@@ -20,7 +20,7 @@
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
 - `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
 - `local` [d22b0c48]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.
-- `copy` [0c4ad5c5]: La même interface peut être écrite en un seul fichier, qui s'ouvre dans un navigateur, en lecture seule.
+- `copy` [b0feb9eb]: La même interface peut être écrite en un seul fichier, qui s'ouvre dans un navigateur, en lecture seule, et n'interroge aucune adresse.
 - `every-brick-is-on-the-map` [82d2fca9]: Sur un dossier de spécifications en briques, la carte montre chaque brique.
 - `markup-stays-text` [2300a086]: Un fait contenant du balisage s'affiche comme texte dans la copie en un fichier, sans pouvoir casser la page.
 - `narrow-screen-fits` [7eb0ddca]: Sur un écran de 390 pixels, aucun écran ne défile latéralement.
@@ -33,3 +33,4 @@
 - `hidden-until-asked` [271cea5a]: Un type caché sur une brique reste caché sur la suivante, et un seul bouton le rend visible.
 - `relations-both-ways` [dd9d9359]: Les relations d'une fonctionnalité dessinent ce qu'elle inclut et les fonctionnalités qui le partagent, reliées par des traits.
 - `constraint-is-a-loose-tie` [d4a445db]: Une fonctionnalité qui suit seulement la même contrainte est listée à part, avec le nom de cette contrainte.
+- `the-copy-asks-nobody` [3bfeb440]: Un dessin qui nomme une adresse extérieure n'obtient rien d'elle.

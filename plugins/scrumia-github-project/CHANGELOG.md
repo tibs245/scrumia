@@ -27,6 +27,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   `sprint-fast` sprint's verdict is, and no longer stops at the first 30 results.
 - `scrumia-review` no longer asks every project for two checks that only concern ScrumIA's own
   repository. They are now in that repository's `CLAUDE.md`.
+- `scrumia-board` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
 
 ## [0.6.1] - 2026-09-14
 ### Changed

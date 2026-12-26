@@ -17,6 +17,9 @@
 - `the-list-is-personal`: The projects opened are kept in the person's own folder, the last one first. No project holds the list, and taking one off it leaves its folder as it is.
 - `two-kinds-of-settings`: What the team shares and what one person chooses are never on the same screen. The settings of the project are its files, read and reviewed like the others; what follows the person is under a heading that says so.
 - `nothing-of-the-former-one`: When another project opens, nothing of the former stays on screen, not even while the new one is read.
+- `a-folder-made-by-another-is-asked-about`: Git runs the commands a folder carries in its settings and its hooks. One that has some is opened for the first time only once the person has read them and said they trust who made it. A plain clone carries none, and asks nothing.
+- `reading-runs-nothing`: Reading a project never runs what it holds: neither a repository hidden in one of its folders, nor a file named like a library of the tools.
+- `inside-its-folder`: A link that leads out of the project is neither read nor written through.
 
 ## Screen
 
@@ -33,3 +36,6 @@
 - `last-one-first` (nominal): Given two projects opened one after the other, when the list is read, then the last is first and each is there once. Test: `the_projects_opened_are_listed_the_last_one_first`.
 - `passes-from-one-to-the-other` (nominal): Given two projects, when the second is opened and then the first again, then the window shows the features of each in turn. Test: `studio/tests/window.js`.
 - `not-a-project-is-said` (limit): Given a folder without specs, when it is asked for, then the window says so and stays where it was. Test: `studio/tests/window.js`.
+- `asked-once` (limit): Given a folder whose git settings name commands, when it is opened for the first time, then the window names them and opens it only on a yes, and does not ask again. Test: `studio/tests/window.js`.
+- `nothing-ran` (limit): Given a project with a file watcher of its own and a repository hidden in a folder, when it is read, then neither ran anything. Test: `reading_a_project_runs_nothing_it_carries`.
+- `links-stay-inside` (limit): Given a link to a file or a folder outside, when the project is read or written, then it is refused, and nothing was written. Test: `a_link_that_leaves_the_project_is_neither_read_nor_written_through`.

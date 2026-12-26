@@ -20,6 +20,8 @@ async function soon(read, expected, says) {
     const page = await browser.newPage({ viewport, colorScheme });
     page.setDefaultTimeout(8000);
     page.on("pageerror", (e) => errors.push(String(e)));
+    // Whatever a project writes, reading its page tells nobody.
+    page.on("request", (r) => /^(file|data|blob|about):/.test(r.url()) || errors.push(`asked for ${r.url()}`));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
     assert.ok(data.links.length, "export with scrumia-extends on PATH, or the links are not tried");
@@ -443,6 +445,21 @@ async function soon(read, expected, says) {
   assert.equal(await other.locator("[data-perimeter] [data-fact]").first().isVisible(), false);
   await other.locator("[data-perimeter] > summary").click();
   await other.locator("[data-perimeter] [data-fact]").first().waitFor();
+
+  // A drawing that names an address outside gets nothing from it, in the page or in the drawing itself.
+  const asked = [];
+  // What the policy stops never gets as far as this.
+  await other.route(/^https?:/, (r) => { asked.push(r.request().url()); return r.abort(); });
+  await other.evaluate(() => {
+    const [policy, img] = [document.querySelector("meta[http-equiv]"), '<img src="https://spy.example.org/a.png"><style>@import "https://spy.example.org/b.css";</style>'];
+    if (!policy) throw new Error("the page has no policy");
+    const frame = document.createElement("iframe");
+    frame.srcdoc = img;
+    document.body.append(frame);
+    document.body.insertAdjacentHTML("beforeend", img);
+  });
+  await other.waitForTimeout(300);
+  assert.deepEqual(asked, [], "the page asks for an address outside");
 
   assert.deepEqual(errors, []);
   await browser.close();

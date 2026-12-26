@@ -34,10 +34,52 @@ pub fn git(root: &Path, args: &[&str]) -> Result<String, String> {
 
 /// A window has no terminal, and on Windows each command would flash one.
 pub(crate) fn quiet(mut c: Command) -> Command {
+    guarded(&mut c);
     #[cfg(windows)]
     std::os::windows::process::CommandExt::creation_flags(&mut c, 0x0800_0000);
     c.stdin(Stdio::null());
     c
+}
+
+/// Reading a project must not run what it carries: a repository hidden in one of its folders, or
+/// a file watcher named in its settings. Said through the environment, so that git obeys it
+/// under every command called from here, the modules' and `gh` included.
+pub(crate) fn guarded(c: &mut Command) {
+    let already: usize = std::env::var("GIT_CONFIG_COUNT").ok().and_then(|n| n.parse().ok()).unwrap_or(0);
+    let ours = [("safe.bareRepository", "explicit"), ("core.fsmonitor", "false")];
+    for (n, (key, value)) in ours.iter().enumerate() {
+        c.env(format!("GIT_CONFIG_KEY_{}", already + n), key).env(format!("GIT_CONFIG_VALUE_{}", already + n), value);
+    }
+    c.env("GIT_CONFIG_COUNT", (already + ours.len()).to_string());
+}
+
+/// The commands the settings of this one repository would have git run. A clone brings none: they
+/// are the person's own, or they came with a folder somebody else made.
+pub fn commands(root: &Path) -> Vec<String> {
+    let runs = |key: &str| {
+        let part: Vec<&str> = key.split('.').collect();
+        matches!(
+            (part[0], part[part.len() - 1]),
+            ("core", "sshcommand" | "hookspath" | "gitproxy" | "askpass")
+                | ("filter", "clean" | "smudge" | "process")
+                | ("diff", "external" | "command" | "textconv")
+                | ("merge", "driver")
+                | ("gpg", "program")
+                | ("credential", "helper")
+                | ("remote", "uploadpack" | "receivepack" | "vcs")
+                | ("protocol", "allow")
+        )
+    };
+    let named = git(root, &["config", "--local", "--includes", "--name-only", "-z", "--list"]).unwrap_or_default();
+    let mut out: Vec<String> = named.split('\0').filter(|k| runs(&k.to_lowercase())).map(String::from).collect();
+    let hooks = git(root, &["rev-parse", "--git-path", "hooks"]).unwrap_or_default();
+    let hooks = std::fs::read_dir(root.join(hooks.trim())).into_iter().flatten().flatten();
+    out.extend(
+        hooks.map(|h| h.file_name().to_string_lossy().into_owned()).filter(|n| !n.ends_with(".sample")).map(|n| format!("hooks/{n}")),
+    );
+    out.sort();
+    out.dedup();
+    out
 }
 
 fn answer(c: &mut Command, input: Option<&[u8]>) -> std::io::Result<Output> {

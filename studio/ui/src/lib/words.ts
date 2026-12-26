@@ -577,6 +577,11 @@ export const FR: Record<string, string> = {
   "The paths people take to reach a goal. Choose a screen to know more, its corner to open its page.":
     "Les chemins que l'on prend pour atteindre un but. Choisissez un écran pour en savoir plus, son coin pour ouvrir sa page.",
   Phone: "Téléphone",
+  "Do you know who made this folder?": "Savez-vous qui a fait ce dossier ?",
+  "It brings commands of its own, which git would run on your machine. Open it if they are yours, or if you trust who made it.":
+    "Il apporte ses propres commandes, que git lancerait sur votre machine. Ouvrez-le si elles sont à vous, ou si vous faites confiance à qui l'a fait.",
+  "Leave it closed": "Le laisser fermé",
+  "I trust it, open it": "J'ai confiance, l'ouvrir",
   "Half screen": "Demi-écran",
   "Whole screen": "Plein écran",
   "Size of the screen": "Taille de l'écran",

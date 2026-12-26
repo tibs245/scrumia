@@ -18,7 +18,7 @@
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.
 - `narrow-screen` [b866a5b4]: On a narrow screen, lines disappear and columns stack. Everything stays reachable.
 - `local` [839c7b71]: It rereads a local folder at each reload, since an agent may write to it. The network serves only when asked: to read the tickets, or to translate a decision.
-- `copy` [be1f8061]: The same interface can be written as one file that opens in a browser, read only.
+- `copy` [1962ab56]: The same interface can be written as one file that opens in a browser, read only, and asks nothing of any address.
 - `every-brick-is-on-the-map` [eaa7a127]: On a folder of composed specs, the map shows every brick.
 - `markup-stays-text` [9da465a6]: A fact holding markup shows as plain text in the one-file copy, and cannot break the page.
 - `narrow-screen-fits` [36544fd1]: On a 390-pixel screen, no screen scrolls sideways.
@@ -31,3 +31,4 @@
 - `hidden-until-asked` [e0403783]: A type hidden on one brick stays hidden on the next, and one control shows it again.
 - `relations-both-ways` [87aba35f]: A feature's relations draw what it includes and the features sharing it, tied by lines.
 - `constraint-is-a-loose-tie` [f1225169]: A feature that only follows the same constraint is listed apart, with the constraint's name.
+- `the-copy-asks-nobody` [315726e9]: A drawing that names an address outside gets nothing from it.

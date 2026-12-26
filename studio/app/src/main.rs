@@ -17,6 +17,9 @@ use tauri::State;
 /// be writing them at the same moment.
 struct Root(Mutex<Option<PathBuf>>);
 
+/// A folder that waits for a yes: opening it may run what whoever made it wrote.
+struct Waiting(Mutex<Option<projects::Doubt>>);
+
 /// The one thing remembered: which modules the project runs, and what it asks of the
 /// studio. Asking takes a second, so it is asked again only when the configuration moved.
 struct Asked(Mutex<Option<(Stamp, Answer)>>);
@@ -153,14 +156,44 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
     }
 }
 
+/// False when the person is asked first.
 #[tauri::command]
-fn open(root: State<Root>, asked: State<Asked>, seen: State<Seen>, path: String) -> Result<(), String> {
+fn open(
+    root: State<Root>,
+    asked: State<Asked>,
+    seen: State<Seen>,
+    waiting: State<Waiting>,
+    path: String,
+    sure: bool,
+) -> Result<bool, String> {
     let path = std::path::absolute(path.trim()).map_err(|e| e.to_string())?;
     let found = find_root(&path).ok_or("There is no specs/bricks in this folder.")?;
+    let doubt = if sure { None } else { doubt(&found) };
+    let asks = doubt.is_some();
+    *waiting.0.lock().map_err(|e| e.to_string())? = doubt;
+    if asks {
+        return Ok(false);
+    }
     remember(&found);
     *root.0.lock().map_err(|e| e.to_string())? = Some(found);
     *asked.0.lock().map_err(|e| e.to_string())? = None;
-    seen.forget()
+    seen.forget()?;
+    Ok(true)
+}
+
+fn doubt(root: &Path) -> Option<projects::Doubt> {
+    projects::path().ok().and_then(|list| projects::doubt(&list, root))
+}
+
+#[tauri::command]
+fn waiting(waiting: State<Waiting>) -> Result<Option<projects::Doubt>, String> {
+    Ok(waiting.0.lock().map_err(|e| e.to_string())?.clone())
+}
+
+#[tauri::command]
+fn leave_closed(waiting: State<Waiting>) -> Result<(), String> {
+    *waiting.0.lock().map_err(|e| e.to_string())? = None;
+    Ok(())
 }
 
 /// A list that cannot be written never keeps a project from opening: `projects` says why.
@@ -303,11 +336,14 @@ fn prefer(name: String, value: String) -> Result<(), String> {
 fn main() {
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
+    let doubt = root.as_deref().and_then(doubt);
+    let root = root.filter(|_| doubt.is_none());
     if let Some(root) = &root {
         remember(root);
     }
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
+        .manage(Waiting(Mutex::new(doubt)))
         .manage(Asked(Mutex::new(None)))
         .manage(Seen::default())
         .invoke_handler(tauri::generate_handler![
@@ -317,6 +353,8 @@ fn main() {
             tickets,
             page,
             open,
+            waiting,
+            leave_closed,
             decide,
             approve,
             preferences,
