@@ -57,7 +57,7 @@ JSON
 cat > "$WORKDIR/states.json" <<'JSON'
 {"data": {"repository": {
   "n201": {"number": 201, "state": "CLOSED"},
-  "n202": {"number": 202, "state": "OPEN"},
+  "n202": {"number": 202, "state": "OPEN", "labels": {"nodes": [{"name": "scope/S", "color": "c2e0c6"}]}},
   "n203": {"number": 203, "state": "CLOSED"}
 }}}
 JSON
@@ -99,6 +99,9 @@ check "a text comes only when asked for" \
 WITH=$(PATH="$WORKDIR:$PATH" SCRUMIA_CONFIG="$WORKDIR/.scrumia/config.yaml" "$BOARD_SH" read --all --bodies 2>/dev/null)
 check "with --bodies each ticket carries its text" \
   "$([ "$(jq -r '.columns[].items[] | select(.number==202) | .body' <<<"$WITH")" = 'Brick: `feature/pay`' ] && echo true || echo false)"
+
+check "with --bodies the labels carry the colours of GitHub, and otherwise not" \
+  "$([ "$(jq -c '.label_colours' <<<"$WITH")$(jq -c '.label_colours' <<<"$OUT")" = '{"scope/S":"c2e0c6"}null' ] && echo true || echo false)" "got: $(jq -c '.label_colours' <<<"$WITH")"
 
 # --- AC-4: a filtered, non-empty read confirms before it's trusted ---
 WORKDIR2=$(mktemp -d)

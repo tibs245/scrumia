@@ -9,7 +9,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
 - `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
-  its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text.
+  its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text and
+  `label_colours`, the colour GitHub gives each label.
 
 ### Changed
 - `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means

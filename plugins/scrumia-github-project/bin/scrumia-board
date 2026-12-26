@@ -37,7 +37,7 @@ scrumia-board <command> [args]
   issues --search <terms> [--limit N]
                                 Search issues in every state — not the board
 
-`read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text too.
+`read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text and the labels' colours too.
 `overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
 `issues` searches issues, never the board: a board read is scoped to live work, which is
 why it takes no --state flag and always covers open and closed alike. --limit defaults to
@@ -357,19 +357,22 @@ cmd_read() {
 
   # Status survives a close (index.md); only the issue's own state tells live
   # from abandoned (qa.md AC-8) — one batched query, not one round-trip per item.
-  local states="[]"
+  local states="[]" colours="{}" painted=""
+  # Asked in the same request, and only by a reader that draws them.
+  $bodies && painted="labels(first:20){ nodes { name color } }"
   local numbers
   numbers=$(jq -r '[.items[] | select(.content.type == "Issue" or .content.type == "PullRequest") | .content.number] | unique | .[]' <<<"$out")
   if [ -n "$numbers" ]; then
     local fields="" n
     while IFS= read -r n; do
-      fields="$fields n$n: issueOrPullRequest(number:$n){ ... on Issue { number state } ... on PullRequest { number state } }"
+      fields="$fields n$n: issueOrPullRequest(number:$n){ ... on Issue { number state $painted } ... on PullRequest { number state $painted } }"
     done <<<"$numbers"
     local states_out
     states_out=$(gh api graphql -f query="query(\$owner:String!,\$repo:String!){ repository(owner:\$owner,name:\$repo){ $fields } }" \
                    -F owner="$REPO_OWNER" -F repo="$REPO_NAME" 2>/dev/null)
     if jq -e '.data.repository' >/dev/null 2>&1 <<<"$states_out"; then
       states=$(jq '[.data.repository[] | select(. != null) | {number, state}]' <<<"$states_out")
+      colours=$(jq '[.data.repository[]?.labels?.nodes[]? | {(.name): .color}] | add // {}' <<<"$states_out")
     else
       warn "issue state lookup failed — items will report state:null, closed tickets may read as live"
     fi
@@ -381,7 +384,7 @@ cmd_read() {
   jq --arg q "$query" --argjson bodies "$bodies" --argjson trunc "$truncated" --argjson suspect "$suspect" \
      --argjson explicit "$explicit_query" --argjson matching "$matching" \
      --argjson order "$(jq -c '.columns // (.board.options // {} | keys_unsorted)' <<<"$TRACKER")" \
-     --argjson states "$states" --arg done_col "$done_column" --arg disc "$DISCUSSION_LABEL" '
+     --argjson states "$states" --argjson colours "$colours" --arg done_col "$done_column" --arg disc "$DISCUSSION_LABEL" '
     (reduce $states[] as $s ({}; .[$s.number|tostring] = $s.state)) as $by_number
     | (.items | map(. + {state: ($by_number[(.content.number|tostring)] // null)})) as $items
     # The label partitions first: a settled discussion is normally closed and never had a
@@ -409,7 +412,8 @@ cmd_read() {
          items: map(item)
        })),
        discussions: ($discussions | map(item + {status: (.status // "(no status)")})),
-       closed_without_pr: ($stale | map(item + {status: (.status // "(no status)")}))}' <<<"$out"
+       closed_without_pr: ($stale | map(item + {status: (.status // "(no status)")}))}
+      + (if $bodies then {label_colours: $colours} else {} end)' <<<"$out"
 }
 
 cmd_ready() {
