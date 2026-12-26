@@ -28,8 +28,10 @@ tibs245/scrumia
     modules: none
   studio (studio)
     modules: tibs245/scrumia:scrumia-compound-design,
+    tibs245/scrumia:scrumia-functional-programming,
     tibs245/scrumia:scrumia-html-css, tibs245/scrumia:scrumia-impl-reactjs,
-    tibs245/scrumia:scrumia-impl-rust, tibs245/scrumia:scrumia-tanstack-query
+    tibs245/scrumia:scrumia-impl-rust, tibs245/scrumia:scrumia-solid-principles,
+    tibs245/scrumia:scrumia-tanstack-query, tibs245/scrumia:scrumia-tdd
 
   What each module contributes, and to which register: scrumia-extends --list.
   Change any of this with /scrumia-core:scrumia-compose.

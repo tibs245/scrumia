@@ -84,6 +84,9 @@ apps:
       "tibs245/scrumia:scrumia-compound-design": {}
       "tibs245/scrumia:scrumia-html-css": {}
       "tibs245/scrumia:scrumia-impl-rust": {}
+      "tibs245/scrumia:scrumia-tdd": {}
+      "tibs245/scrumia:scrumia-solid-principles": {}
+      "tibs245/scrumia:scrumia-functional-programming": {}
 
 settings:
   # What the studio shows for this project: feature/studio-links, feature/studio-documentation.

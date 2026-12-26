@@ -33,7 +33,7 @@ them per-machine.
 |---|---|---|
 | `site` | `site` | none |
 | `tools` | `tools` | none |
-| `studio` | `studio` | `scrumia-impl-reactjs`, `scrumia-tanstack-query`, `scrumia-compound-design` and `scrumia-html-css` for `ui/`, `scrumia-impl-rust` for the rest |
+| `studio` | `studio` | `scrumia-impl-reactjs`, `scrumia-tanstack-query`, `scrumia-compound-design` and `scrumia-html-css` for `ui/`, `scrumia-impl-rust` for the rest; `scrumia-tdd`, `scrumia-solid-principles` and `scrumia-functional-programming` for both |
 
 `site` and `tools` declare no module of their own, so follow the conventions of the
 neighbouring code there. No module covers Panda CSS, TanStack Form and Charts, or Motion:
