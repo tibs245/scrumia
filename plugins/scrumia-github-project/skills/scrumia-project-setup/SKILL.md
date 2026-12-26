@@ -161,12 +161,13 @@ settings:
         Done: "xxxxxxx"
       flow:                         # which column plays which role — skills name the step, not the column
         ready: "Ready for dev"
+        selected: "To dev"
         in_progress: "In progress"
         in_review: "In review"
         done: "Done"
 ```
 
-`flow` is what lets ScrumIA adopt a board instead of imposing one. Skills ask to move a card to `in_progress`; the board may call that column `IN PROGRESS`, `Doing`, or anything else, and only this mapping has to know. On a board created by this skill the two sides look redundant — on an existing board they are not, and the redundancy costs four lines.
+`flow` is what lets ScrumIA adopt a board instead of imposing one. Skills ask to move a card to `in_progress`; the board may call that column `IN PROGRESS`, `Doing`, or anything else, and only this mapping has to know. On a board created by this skill the two sides look redundant — on an existing board they are not, and the redundancy costs five lines. A board with no column for a ticket picked for a sprint leaves `selected` out: picking one then moves no card.
 
 These IDs are stable once the board exists. Re-running this step compares them against a fresh `field-list` and reports drift instead of silently overwriting — same discipline as every other value this skill writes.
 

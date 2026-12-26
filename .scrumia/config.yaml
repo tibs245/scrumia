@@ -32,6 +32,7 @@ modules:
           Done: "4daf8741"
         flow:
           ready: "Ready for dev"
+          selected: "To dev"
           in_progress: "In progress"
           in_review: "In review"
           done: "Done"

@@ -290,6 +290,45 @@ check "an unfiltered issue list is refused rather than answered as a search" \
   "$([ "$no_terms" = "false" ] && echo true || echo false)" "got: ok=$no_terms"
 
 echo
+
+# --- cmd_move: the step a sprint's selection takes ---
+MOVES="$WORKDIR/moves"; mkdir -p "$MOVES/.scrumia"
+cat > "$MOVES/gh" <<'STUB'
+#!/usr/bin/env bash
+case "$1 $2" in
+  "api graphql") echo '{"data":{"repository":{"issue":{"title":"T","projectItems":{"nodes":[{"id":"ITEM","project":{"id":"PROJ","number":1,"title":"B"}}]}}}}}' ;;
+  "project item-edit") printf '%s\n' "$*" >> "$MOVES_LOG" ;;
+  *) echo "unstubbed gh call: $*" >&2; exit 1 ;;
+esac
+STUB
+chmod +x "$MOVES/gh"
+export MOVES_LOG="$MOVES/log"
+selected() {
+  cat > "$MOVES/.scrumia/config.yaml" <<YAML
+project:
+  repo: "acme/widgets"
+modules:
+  "acme/widgets:scrumia-github-project":
+    params:
+      project_number: 1
+      board:
+        field_id: "FIELD"
+        options: { $1 }
+        flow: { $2 }
+YAML
+  : > "$MOVES_LOG"
+  PATH="$MOVES:$PATH" SCRUMIA_CONFIG="$MOVES/.scrumia/config.yaml" "$BOARD_SH" move 7 selected 2>/dev/null
+}
+OUT=$(selected 'TODO: "t", Doing: "d"' 'selected: "TODO"')
+check "selected moves the card to the column the board names" \
+  "$([ "$(jq -r .moved_to <<<"$OUT")" = "TODO" ] && grep -q -- '--single-select-option-id t' "$MOVES_LOG" && echo true || echo false)" "got: $OUT"
+OUT=$(selected 'Ready for dev: "r", To dev: "t"' 'ready: "Ready for dev"')
+check "selected falls back on To dev where the board has it and names no step" \
+  "$([ "$(jq -r .moved_to <<<"$OUT")" = "To dev" ] && echo true || echo false)" "got: $OUT"
+OUT=$(selected 'Backlog: "b", Doing: "d"' 'in_progress: "Doing"')
+check "selected on a board without such a column is refused and moves nothing" \
+  "$(jq -r .error <<<"$OUT" | grep -q "known: Backlog, Doing" && [ ! -s "$MOVES_LOG" ] && echo true || echo false)" "got: $OUT"
+
 if [ "$FAILURES" -eq 0 ]; then
   echo "All checks passed."
   exit 0

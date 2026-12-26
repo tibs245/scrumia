@@ -40,8 +40,13 @@ One ticket: `gh issue view <n> --json comments`, the same read a deviation
 record uses. Across the project — which is what the gather needs:
 
 ```bash
-gh search issues --repo <owner>/<repo> --match comments 'Verdict:' 'by scrumia-*'
+gh search issues --repo <owner>/<repo> --limit 1000 --match comments 'Verdict:' 'by scrumia-*'
+gh search prs    --repo <owner>/<repo> --limit 1000 --match comments 'Verdict:' 'by scrumia-*'
 ```
+
+Both are needed: the first never returns a pull request, and a `sprint-fast` sprint's
+verdict is on the sprint's own. Without `--limit`, each stops at 30 results and says
+nothing.
 
 The two terms are ANDed, and the `by scrumia-*` token is what discriminates a
 role verdict from a comment that happens to match the prefix; without it, a

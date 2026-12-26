@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-board move <n> selected` — the step of a ticket picked for a sprint. It goes to the
+  column `board.flow.selected` names, else to `To dev` where the board has it.
 - `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read
   only, and this module's own guides in its documentation and its search.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
@@ -21,6 +23,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   spec; a business impact always draws one, and so does a doubt.
 
 ### Fixed
+- Reading role verdicts back across the project also searches pull requests, where a
+  `sprint-fast` sprint's verdict is, and no longer stops at the first 30 results.
 - `scrumia-review` no longer asks every project for two checks that only concern ScrumIA's own
   repository. They are now in that repository's `CLAUDE.md`.
 

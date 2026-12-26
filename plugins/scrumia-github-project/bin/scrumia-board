@@ -28,7 +28,8 @@ scrumia-board <command> [args]
   doctor                        Check config, auth and board reachability
   columns                       Status field id and its option ids
   find <issue>                  Resolve a card's item-id
-  move <issue> <column>         Move a card to a column
+  move <issue> <step|column>    Move a card: ready, selected, in_progress, in_review, done,
+                                or a column by its name
   read [--query Q] [--limit N]  Read the board, grouped by status
   ready [--milestone M]         Tickets ready for dev, optionally one sprint
   overlap --milestone M [--milestone M2]
@@ -152,7 +153,12 @@ need_project() {
 resolve_column() {
   local key="$1" mapped
   mapped=$(jq -r --arg k "$key" '.board.flow[$k] // empty' <<<"$TRACKER")
-  echo "${mapped:-$key}"
+  # A board set up before a step existed has the column and not the mapping.
+  case "${mapped:-$key}" in
+    ready) echo "Ready for dev" ;;
+    selected) echo "To dev" ;;
+    *) echo "${mapped:-$key}" ;;
+  esac
 }
 
 option_id() {
@@ -426,7 +432,6 @@ cmd_ready() {
     esac
   done
   local column; column=$(resolve_column "ready")
-  [ "$column" = "ready" ] && column="Ready for dev"
   local q="status:\"$column\""
   [ -n "$milestone" ] && q="$q milestone:\"$milestone\""
   cmd_read --query "$q"
