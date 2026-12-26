@@ -60,7 +60,7 @@ const PLACES = [
 const MENU = [["#/", "#/relations", "#/map"], ["#/todo", "#/decisions", "#/proposals", "#/tickets"], ["#/analysis", "#/documentation", "#/links"]];
 const SETTLED = { open: "To decide", "settled-by-agent": "Chosen by an agent alone", "settled-by-person": "Decided by a person" };
 const ANSWERED = { open: "Suggested answer", "settled-by-agent": "An agent chose, nobody has confirmed", "settled-by-person": "Decided" };
-const DOMAIN = { product: ["Product", "target"], ux: ["UX", "eye"], security: ["Security", "lock"], technical: ["Technical", "code"], data: ["Data", "table"], legal: ["Legal", "landmark"], process: ["Process", "refresh-cw"] };
+const DOMAIN = { product: ["Product", "target", "teal"], ux: ["UX", "eye", "pink"], security: ["Security", "lock", "red"], technical: ["Technical", "code", "violet"], data: ["Data", "table", "blue"], legal: ["Legal", "landmark", "ink"], process: ["Process", "refresh-cw", "green"] };
 const IMPACT = { high: "High impact", medium: "Medium impact", low: "Low impact" };
 /** Read from the specs, never written in them: a tag cannot be out of date. */
 const TAG = {
@@ -960,11 +960,14 @@ function translator(texts) {
 }
 
 const chosenAnswer = (d) => d.options.find((o) => o.name === d.answer);
-const about = (d) => h("div", { class: "row" }, h("span", { class: "tag" }, DOMAIN[d.domain] && icon(DOMAIN[d.domain][1]), t(DOMAIN[d.domain]?.[0] ?? d.domain)), h("span", { class: `tag impact ${d.impact}` }, t(IMPACT[d.impact] ?? d.impact)), d.blocks && h("span", { class: "tag waits" }, icon("octagon-alert"), t("Blocks work")));
+/** The impact is a scale: how full the tag and its bars are says how much, the hue only repeats it. */
+const LEVEL = { high: [3, "red"], medium: [2, "gold"], low: [1, "slate"] };
+const bars = (n) => h("span", { class: "bars", "aria-hidden": "true" }, [1, 2, 3].map((i) => h("span", { class: i <= n ? "full" : null })));
+const about = (d) => h("div", { class: "row" }, h("span", { class: "tag hued", "data-hue": DOMAIN[d.domain]?.[2] ?? "slate" }, DOMAIN[d.domain] && icon(DOMAIN[d.domain][1]), t(DOMAIN[d.domain]?.[0] ?? d.domain)), h("span", { class: `tag hued impact ${d.impact}`, "data-hue": LEVEL[d.impact]?.[1] ?? "slate" }, LEVEL[d.impact] && bars(LEVEL[d.impact][0]), t(IMPACT[d.impact] ?? d.impact)), d.blocks && h("span", { class: "tag waits" }, icon("octagon-alert"), t("Blocks work")));
 
 function decisionCard(d) {
   return h("a", { class: `card asks ${d.state}`, href: `#/decision/${d.id}` }, spec("h3", {}, prose(inWords(d.title))), d.state !== "settled-by-person" && spec("p", { class: "soft" }, prose(inWords(d.situation))),
-    chosenAnswer(d) && h("p", {}, h("small", {}, rich("{state}: ", { state: t(ANSWERED[d.state]) })), spec("span", {}, prose(inWords(chosenAnswer(d).text)))), about(d));
+    chosenAnswer(d) && h("p", { class: "outcome" }, h("small", {}, d.state === "settled-by-person" && icon("circle-check"), rich("{state}: ", { state: t(ANSWERED[d.state]) })), spec("span", {}, prose(inWords(chosenAnswer(d).text)))), about(d));
 }
 
 const narrowed = { state: "", domain: "", impact: "" };
@@ -987,6 +990,7 @@ function screenDecisions() {
       h("div", {}, h("button", { type: "button", id: "changes", onclick: async () => { try { text.textContent = await invoke("changes"); text.hidden = false; text.focus(); } catch (e) { say(String(e)); } } }, icon("pencil"), t("Write the message"))), text));
 }
 
+const dayOf = (day) => { const at = new Date(`${day}T00:00:00Z`); return isNaN(at) ? day : at.toLocaleDateString(language, { dateStyle: "long", timeZone: "UTC" }); };
 /** Answer first, then why, then the choices side by side, then where the question comes from. */
 function screenDecision(id) {
   const d = data.decisions.find((x) => x.id === id);
@@ -996,12 +1000,12 @@ function screenDecision(id) {
   const brickOf = (a) => a.split(".")[0];
   show(
     h("div", { class: "stack measure" }, spec("h1", {}, prose(inWords(d.title))), spec("p", { class: "situation" }, prose(inWords(d.situation))), about(d), translator(wholly(d))),
-    h("section", { class: `answer ${d.state}` }, h("p", { class: "soft" }, t(ANSWERED[d.state]), d.settled && `, ${d.settled}`),
+    h("section", { class: `answer ${d.state}` }, h("p", { class: "verdict" }, icon({ open: "circle-question-mark", "settled-by-agent": "bot" }[d.state] ?? "circle-check"), h("b", {}, t(ANSWERED[d.state])), d.settled && h("span", {}, dayOf(d.settled))),
       answer ? spec("p", { class: "decided" }, prose(inWords(answer.text))) : h("p", { class: "decided" }, t("No answer suggested yet.")),
       d.why.length > 0 && spec("ul", { class: "reasons" }, d.why.map((w) => h("li", {}, prose(inWords(w))))), d.said && !d.why.some((w) => w.includes(d.said)) && spec("p", { class: "soft" }, `“${d.said}”`)),
     d.drawn && drawingFrame(d.drawn, t("Drawing for: {name}", { name: d.title })),
-    part("scale", t("The choices"), null, h("div", { class: "options" }, d.options.map((o) => h("div", { class: "card" + (o.name === d.answer ? " picked" : "") }, spec("h3", {}, prose(inWords(o.text))),
-      o.name === d.answer && h("small", {}, d.state === "open" ? t("Suggested") : t("Chosen")), h("ul", { class: "trade" }, lines(o.gains, "plus"), lines(o.costs, "minus")))))),
+    part("scale", t("The choices"), null, h("div", { class: "options" }, d.options.map((o) => h("div", { class: `card ${o.name === d.answer ? "picked" : "aside"} ${d.state}` }, o.name === d.answer && h("p", { class: "verdict" }, icon(d.state === "settled-by-person" ? "circle-check" : d.state === "open" ? "circle-question-mark" : "bot"), h("b", {}, t(d.state === "open" ? "Suggested" : d.state === "settled-by-person" ? "Chosen" : "Chosen by an agent"))), spec("h3", {}, prose(inWords(o.text))),
+      h("ul", { class: "trade" }, lines(o.gains, "plus"), lines(o.costs, "minus")))))),
     part("book-open", t("Where it comes from"), null, spec("ul", { class: "reasons" }, d.context.map((c) => h("li", {}, prose(inWords(c))))),
       h("div", { class: "row" }, h("b", {}, t("It concerns")), [...new Set(d.about.map(brickOf))].map(brickLink)),
       d.reach.length > 0 && h("details", { class: "swap" }, h("summary", {}, icon("chevron-right"), t("Another answer would reach {features}", { features: plural(d.reach.length, "feature") })), h("ul", { class: "links body" }, d.reach.map(nameOf)))),
@@ -1018,12 +1022,13 @@ function settling(d) {
     if (mine && !own.value.trim()) { own.focus(); return say(t("Write your answer, or choose one of the others.")); }
     const text = mine ? own.value : d.options.find((o) => o.name === option)?.text;
     try { await invoke("settle", { id: d.id, option, own: mine ? own.value : "", said: said.value.trim() || `Chosen in the studio: ${text}` }); wholly(d).forEach((x) => heard.delete(heardKey(x))); await reload(); scrollTo(0, 0); say(t("Decided. The bricks it concerns may need rewording.")); } catch (x) { say(String(x)); }
-  } }, h("h2", {}, t({ open: "Your decision", "settled-by-agent": "Confirm it, or choose otherwise" }[d.state] ?? "Change your mind")),
+  } }, d.state !== "settled-by-person" && h("h2", {}, t(d.state === "open" ? "Your decision" : "Confirm it, or choose otherwise")),
     h("div", { class: "list", role: "radiogroup", "aria-label": t("Answer") }, d.options.filter((o) => o.name !== "own-answer").map((o) => h("label", { class: "answered" }, h("input", { type: "radio", name: "option", value: o.name, checked: o.name === d.answer, required: true }), spec("span", {}, prose(inWords(o.text)), inWords(o.text) !== o.text && h("small", { class: "written" }, prose(o.text))))),
       h("div", { class: "answered" }, h("input", { type: "radio", name: "option", value: "own-answer", "aria-label": t("Another answer, written beside"), checked: d.answer === "own-answer" }), own)),
     h("label", { for: "said" }, t("Why this answer")), said, h("div", {}, h("button", { class: "primary" }, t("Decide"))));
   if (d.answer === "own-answer") own.value = chosenAnswer(d).text;
-  return form;
+  // Once decided, the choice is what the page shows: changing it is one step away.
+  return d.state === "settled-by-person" ? h("details", { class: "swap" }, h("summary", {}, icon("chevron-right"), t("Change your mind")), form) : form;
 }
 
 /* ---------- Search ---------- */

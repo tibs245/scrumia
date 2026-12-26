@@ -41,6 +41,7 @@ PAIRS = [
     ("accent", "accent-surface", 4.5, ".note title on its wash"),
     ("accent-ink", "accent", 4.5, "text laid on the solid accent"),
     ("ok", "ground", 4.5, "the available pill"),
+    ("ok", "surface", 4.5, "the studio: a decision settled by a person, and the words laid on it"),
     ("border-strong", "ground", 3.0, "control outlines — the 3:1 UI minimum"),
     ("border-strong", "surface", 3.0, "control outlines on a surface"),
     ("text", "surface-sunken", 4.5, ".key-entry-field — a key typed into the field"),

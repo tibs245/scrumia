@@ -18,7 +18,7 @@
 ## Screen
 
 - `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
-- `theme`: The system's, light or dark.
+- `theme`: The system's, light or dark. Each has its own colours: by day a head is filled with the hue of its kind; by night it is dark, only tinted, with the hue on its mark and under it, and a drawing becomes light pencil on a dark page.
 - `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the tool says of a file stays in English.
 - `reading-language`: When the project lists several languages, titles, areas and summaries are read in the one chosen, the interface's at first. What is missing in it is read in the main one. The rules stay as the project wrote them.
 - `own-marks`: For each kind of brick and for the acceptance criteria, a colour and a symbol among those offered, emoji included. Two of them never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the type is always readable. For each module of the project, a colour and a picture. One button goes back to the first settings.
@@ -37,3 +37,4 @@
 - `both-languages-whole` (limit): Given the interface in French, when every screen is opened, then no sentence of the studio is left in English. Test: `studio/tests/words.js`.
 - `colours-swap` (nominal): Given two kinds, when one takes the colour of the other, then the other takes its former one. Test: `studio/tests/page.js`.
 - `read-in-another-language` (nominal): Given a project in two languages, when the second is chosen for its texts, then titles, areas and summaries are in it, the interface stays as it was, and the search finds their words. Test: `studio/tests/page.js`.
+- `night-colours-are-their-own` (nominal): Given the same page by day and by night, when its head and its drawing are looked at, then neither keeps the colours of the day. Test: `studio/tests/page.js`.

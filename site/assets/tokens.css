@@ -68,8 +68,9 @@
   --area-green: light-dark(#3C5F00, #768B09);
   --area-slate: light-dark(#56616E, #94A3B3);
 
-  /* Kinds of brick, in the studio. The strongest colour of a page: whole heads are laid
-   * on it in white, always with the light value, so each clears body text on --surface.
+  /* Kinds of brick, in the studio. The strongest colour of a page: by day whole heads
+   * are laid on it in white, by night the head is only tinted with it, and its mark wears it
+   * whole. Each clears body text on --surface.
    * None is an area's. Never alone: the shape of the frame and the word say it too, which
    * is what tells teal from blue for a reader who sees neither. */
   --kind-teal: light-dark(#0B7A6F, #3FD0BC);

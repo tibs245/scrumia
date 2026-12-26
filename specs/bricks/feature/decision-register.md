@@ -24,8 +24,10 @@
 ## Screen
 
 - `one-list`: One view lists every question with its answer, the most pressing first, narrowed by state, domain or impact.
+- `sorted-by-colour`: The domain of a decision is a tag with its own colour, picture and word. Its impact is a scale: one, two or three bars, and only the highest fills the tag.
 - `answer-first`: A decision opens on the question, the situation it arises in and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
 - `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
+- `settled-stands-out`: What a person settled is green wherever it shows, with a check and the day. On its page the answer and the option chosen are framed in it, the others step back, and changing one's mind is folded away. A choice made by an agent alone never looks like this.
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
 - `translate-on-request`: When the person reads in another language than the project's, one action translates the decisions that wait, or the one that is open. The translation is said to be automatic, the original is one action away, and each option to choose keeps its original sentence under it. The person's own words are never translated.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
@@ -35,6 +37,7 @@
 - `waits-until-confirmed` (nominal): Given a decision an agent settled alone, when the studio opens, then it is among what waits for the person, until they confirm it or choose otherwise. Test: `studio/tests/window.js`.
 - `own-answer` (nominal): Given a person who picks none of the options, when they write their own and decide, then the file holds it as the answer, with their words, as settled by a person. Test: `studio/tests/window.js`, `a_person_confirms_or_answers_otherwise`.
 - `reads-answer-first` (nominal): Given any decision, when it is opened, then the question, the situation, the answer, the options and the context come in that order. Test: `studio/tests/page.js`.
+- `person-and-agent-look-different` (nominal): Given a decision a person settled and one an agent settled alone, when each is opened, then only the first is framed as settled, and its form to choose is folded. Test: `studio/tests/page.js`, `studio/tests/window.js`.
 - `narrowed-by-state` (nominal): Given decisions in several states, when one state is chosen, then only those remain. Test: `studio/tests/page.js`.
 - `translated-for-reading` (nominal): Given a decision that waits, when the person has it translated, then it is read in their language, the original stays under each option, and once they decide the file holds the original sentence and no word of the translation. Test: `studio/tests/window.js`.
 - `changed-number-refused` (limit): Given a translation that changes a number, drops a name in backticks or misses a sentence, when it arrives, then it is not shown. Test: `a_translation_that_cannot_be_trusted_is_not_shown`.

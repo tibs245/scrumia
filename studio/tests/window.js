@@ -200,6 +200,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   const settled = fs.readFileSync(file("decisions/how-agents-learn-what-changed.md"), "utf8");
   assert.match(settled, /- state: settled-by-person\n- answer: own-answer\n/);
   assert.match(settled, /- said: I want to hear it\.\n/);
+  assert.ok(await js("return document.querySelector('.answer.settled-by-person') && !document.querySelector('details:has(> .decide)').open"), "changing one's mind is folded");
   await shot("decided");
   await go("#/preferences");
   await click("input[name=language][value=fr]");

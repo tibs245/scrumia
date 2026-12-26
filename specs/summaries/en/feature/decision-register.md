@@ -6,14 +6,17 @@
 - `translation-only-helps-reading` [a443bb72]: Decisions are kept in the project's language. A translation is made for you when you ask, then forgotten. What is recorded is the original, or your own words.
 - `doubtful-translation-refused` [e4a61a6d]: If a number or a technical name changed in the translation, the original sentence is shown instead. If sentences are missing, the translation is refused.
 - `one-list` [a31849f8]: One view lists every question with its answer, the most urgent first, filterable by state, domain or impact.
+- `sorted-by-colour` [23a36005]: Each domain has its colour, its picture and its word. The impact is read by its bars: one, two or three.
 - `answer-first` [cd89291d]: A decision opens on the question, the situation and the answer, then the why and the options side by side, with what each gains and costs.
 - `settled-alone-stands-out` [12f29334]: What an agent settled alone is marked wherever it shows, in the colour of what waits for a person, and counted among what waits.
+- `settled-stands-out` [8d833a2f]: What a person settled is green, with a check and the date. The chosen option is framed and the others step back. What an agent chose alone does not look like this.
 - `decide-there` [f4dd8a64]: You pick an option or write your own answer, give your reasons if you wish, and decide right there.
 - `translate-on-request` [d5b53720]: One button translates the decisions that wait, or the open one. The original is one click away, and stays written under each option. Your own words are never translated.
 - `message-for-agents` [8decc18b]: From the list, one action writes the message that tells agents at work what changed.
 - `waits-until-confirmed` [867f19d3]: A decision an agent settled alone is among what waits for the person, until they confirm it or choose otherwise.
 - `own-answer` [81af1d85]: An answer the person writes without picking an option is kept in their words, as settled by them.
 - `reads-answer-first` [12b80037]: A decision presents, in that order, the question, the situation, the answer, the options and the context.
+- `person-and-agent-look-different` [9f731d8d]: A decision settled by a person and one chosen by an agent do not look the same.
 - `narrowed-by-state` [ea80d8d8]: Choosing one state leaves only the decisions in that state.
 - `translated-for-reading` [94ab09f1]: Once you decide on a translated decision, the file keeps the original sentence, not the translation.
 - `changed-number-refused` [92aaae2e]: A translation that changes a number, loses a technical name or misses a sentence is not shown.

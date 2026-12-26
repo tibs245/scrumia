@@ -134,7 +134,7 @@ const FR = {
   "State": "État", "Domain": "Sujet", "Impact": "Impact", "{state}: ": "{state}\u00a0: ",
   "Tell the agents at work": "Prévenir les agents au travail", "What changed since the last commit, by name only. Each agent opens what concerns it.": "Ce qui a changé depuis le dernier commit, par nom seulement. Chaque agent ouvre ce qui le concerne.", "Write the message": "Écrire le message",
   "For": "Pour", "Against": "Contre", "No answer suggested yet.": "Pas encore de réponse conseillée.", "Drawing for: {name}": "Dessin pour\u00a0: {name}",
-  "The choices": "Les choix", "Suggested": "Conseillé", "Chosen": "Choisi", "Where it comes from": "D'où elle vient", "It concerns": "Elle concerne", "Another answer would reach {features}": "Une autre réponse toucherait {features}",
+  "The choices": "Les choix", "Suggested": "Conseillé", "Chosen": "Choisi", "Chosen by an agent": "Choisi par un agent", "Where it comes from": "D'où elle vient", "It concerns": "Elle concerne", "Another answer would reach {features}": "Une autre réponse toucherait {features}",
   "Your reason, if you want to leave one": "Votre raison, si vous voulez en laisser une", "Another answer": "Une autre réponse", "Another answer, written beside": "Une autre réponse, écrite à côté",
   "Write your answer, or choose one of the others.": "Écrivez votre réponse, ou choisissez-en une autre.", "Decided. The bricks it concerns may need rewording.": "C'est décidé. Les briques concernées sont peut-être à reformuler.",
   "Confirm it, or choose otherwise": "Confirmez, ou choisissez autrement", "Change your mind": "Changer d'avis", "Answer": "Réponse", "Why this answer": "Pourquoi cette réponse", "Decide": "Décider",

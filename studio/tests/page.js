@@ -118,6 +118,23 @@ const [page_, shots] = process.argv.slice(2);
       const order = [data.decisions[0].title, data.decisions[0].situation, answered[data.decisions[0].state], "the choices", "where it comes from"].map((t) => read.indexOf(t.toLowerCase()));
       assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), `not answer first: ${order}`);
       assert.equal(await page.getByRole("button", { name: "Decide" }).count(), 0);
+      const look = async (state) => {
+        await page.evaluate((id) => (location.hash = `#/decision/${id}`), data.decisions.find((d) => d.state === state).id);
+        await page.locator(`.answer.${state}`).waitFor();
+        return page.evaluate(() => [".answer", ".picked"].map((c) => getComputedStyle(document.querySelector(c)).borderTopColor));
+      };
+      const [person, agent] = [await look("settled-by-person"), await look("settled-by-agent")];
+      assert.equal(person[0], person[1], "the answer and the option chosen are framed alike");
+      assert.ok(!agent.includes(person[0]), "an agent's choice does not look settled");
+      const colours = async (colorScheme) => {
+        await page.emulateMedia({ colorScheme });
+        await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+        await page.locator("iframe").first().waitFor();
+        return page.evaluate(() => [getComputedStyle(document.querySelector(".band.top")).backgroundColor, getComputedStyle(document.querySelector("iframe")).filter]);
+      };
+      const [day, night] = [await colours("light"), await colours("dark")];
+      assert.ok(day.every((c, i) => c !== night[i]), `the same by day and by night: ${day}`);
+      await page.emulateMedia({ colorScheme: null });
       await page.evaluate(() => (location.hash = "#/"));
 
       const row = page.locator('.tree li[data-id="feature/questions-inbox"]');

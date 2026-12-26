@@ -51,7 +51,8 @@ The old site already split its flow into human steps and AI steps and coloured t
 5. **In the studio, colour says the kind; the picture says which one.** A feature, a
    constraint, a piece of data and a mechanism each wear one strong colour out of
    `--kind-*`, on whole heads and on solid frames, always with a frame of their own shape
-   and their name. Inside the frame, a line picture out of one family says what this brick
+   and their name. By night a head is only tinted: the light theme's ground, kept as it is,
+   glares on navy. Inside the frame, a line picture out of one family says what this brick
    is about, and no two bricks share one: fifteen constraints under the same sign could not
    be told apart. An area keeps one hue out of `--area-*`, only ever pale, on a tag that
    holds its picture and its name. A person may choose another colour for a kind; the shape

@@ -5,7 +5,7 @@
 - `tree` [bca0536c]: La fenêtre s'ouvre sur toutes les fonctionnalités, une carte par domaine, dans l'ordre du projet. Une fonctionnalité se déplie sur ses briques, et celles-ci sur leurs propres briques.
 - `no-area` [b969587a]: Les fonctionnalités sans domaine ont chacune une carte à part, en fin de liste. Celles encore au format ancien suivent, signalées comme non converties.
 - `tags` [47d05a96]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
-- `marks-of-a-brick` [ce6bd627]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
+- `marks-of-a-brick` [9d347376]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
 - `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
 - `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
 - `drawer` [f0f32827]: Choisir une brique ouvre un tiroir : son but, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.

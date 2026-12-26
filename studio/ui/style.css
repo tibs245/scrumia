@@ -78,9 +78,10 @@ main, main > * { min-width: 0; }
 .m.data { border-radius: 50%; }
 .m.mechanism { border-radius: 0; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
 
-/* A whole head in the colour of the kind. Always the light theme's: its strong hue under white reads at night too. */
-.band { color-scheme: light; display: flex; align-items: center; gap: var(--space-3); background: var(--kind); color: var(--surface); }
-.band .m { background: var(--surface); color: var(--kind); }
+/* A whole head in the colour of the kind. By day the hue is the ground; by night it would glare,
+   so the ground is only tinted, and the hue goes to the mark and to a line under the head. */
+.band { display: flex; align-items: center; gap: var(--space-3); background: light-dark(var(--kind), color-mix(in oklab, var(--kind) 26%, var(--surface))); color: light-dark(var(--surface), var(--text)); box-shadow: inset 0 -3px light-dark(transparent, var(--kind)); }
+.band .m { background: light-dark(var(--surface), var(--kind)); color: light-dark(var(--kind), var(--surface)); }
 .band .count, .band code { color: inherit; }
 .band a { text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); text-underline-offset: 3px; }
 .band :focus-visible { outline-color: currentColor; }
@@ -102,7 +103,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .label { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
 .tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-tight) var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); font: var(--weight-medium) var(--text-sm)/1.4 var(--font-body); color: var(--text); }
 .tag.waits { color: var(--human); }
-.impact.high { font-weight: var(--weight-strong); border-width: 2px; }
+.tag.hued { border-color: transparent; background: light-dark(color-mix(in oklab, var(--kind) 14%, var(--surface)), color-mix(in oklab, var(--kind) 20%, var(--surface))); color: color-mix(in oklab, var(--kind) 80%, var(--text)); font-weight: var(--weight-strong); }
+.tag.impact.high { background: var(--kind); color: var(--surface); }
+.bars { display: inline-flex; align-items: end; gap: 2px; height: .8em; }
+.bars > span { width: 3px; height: 40%; border-radius: 1px; background: currentColor; opacity: .3; }
+.bars > :nth-child(2) { height: 70%; }
+.bars > :nth-child(3) { height: 100%; }
+.bars > .full { opacity: 1; }
 .toggle { justify-content: flex-start; width: 100%; min-height: 36px; padding: var(--space-1) var(--space-2); border-color: transparent; background: none; text-align: left; font-weight: var(--weight-body); }
 .toggle:hover { background: var(--surface-sunken); }
 .toggle .eye { color: var(--accent); }
@@ -114,6 +121,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .pick button { width: var(--space-10); padding: 0; font-size: var(--text-lg); }
 .pick button[aria-pressed=true] { border-width: 3px; }
 .swap .pick { max-height: 260px; margin-top: var(--space-2); overflow-y: auto; }
+.swap[open] > .decide { margin-top: var(--space-2); }
 .swap > summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--space-10); font-weight: var(--weight-medium); }
 summary:hover { color: var(--accent); }
 summary > .icon:first-child { transition: transform var(--dur-1) var(--ease-move); }
@@ -267,6 +275,9 @@ i.stroke.far { border-top-style: dashed; }
 .number { flex: none; width: var(--space-6); height: var(--space-6); display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font: var(--weight-strong) var(--text-sm)/1 var(--font-body); }
 .drawn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 iframe { width: 100%; min-height: 200px; display: block; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+/* A drawing is dark pencil on white paper, whoever drew it: by night, light pencil on the page itself, hues kept. */
+:root[data-theme=dark] iframe { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) iframe { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; } }
 .list { display: grid; gap: var(--space-2); }
 
 /* Analysis: the accent is the feature's own text, the neutral is what it brings in. */
@@ -311,20 +322,34 @@ fieldset input { width: auto; accent-color: var(--accent); }
 .kinds .inside { gap: var(--space-2); }
 .swatch::before { content: ""; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-pill); background: var(--kind); }
 
-/* Decisions: blue is what waits for a person. */
+/* Decisions: blue is what waits for a person, green is what a person settled. */
+:root { --done: color-mix(in oklab, var(--ok) 12%, var(--surface)); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .filters label { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--space-2); color: var(--text-soft); }
 select { max-width: 100%; min-width: 0; min-height: var(--space-10); font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3); }
 .card.asks { border-left: 4px solid var(--human); }
-.card.asks.settled-by-person { border-left-color: var(--border-strong); }
+.card.asks.settled-by-person { border-left-color: var(--ok); }
+.settled-by-person .outcome { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--done); font-weight: var(--weight-medium); }
+.settled-by-person .outcome small { display: flex; align-items: center; gap: var(--space-1); color: var(--ok); font-weight: var(--weight-strong); }
 .answer { display: grid; gap: var(--space-3); padding: var(--space-6); border-left: 4px solid var(--human); border-radius: var(--radius-md); background: var(--human-surface); }
-.answer.settled-by-person { border-left-color: var(--ok); background: var(--surface); }
+.answer { overflow: hidden; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); color: var(--human); }
+.verdict .icon { font-size: var(--text-lg); }
+.settled-by-person > .verdict { background: light-dark(var(--ok), color-mix(in oklab, var(--ok) 42%, var(--surface))); color: light-dark(var(--surface), var(--text)); }
+.answer.settled-by-person { border: 2px solid var(--ok); background: var(--done); }
+.answer.settled-by-person > .verdict { margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-2); padding: var(--space-3) var(--space-6); font-size: var(--text-md); }
+.answer.settled-by-person > .decided { font-size: var(--text-xl); }
 .situation { font-size: var(--text-md); }
 .decided { max-width: 60ch; font: var(--weight-strong) var(--text-lg)/var(--leading-snug) var(--font-display); }
 .reasons { display: grid; gap: var(--space-2); max-width: 76ch; padding-left: var(--space-5); list-style: disc; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
 .options .card:hover { border-color: var(--border); }
 .options .picked, .options .picked:hover { border: 2px solid var(--human); }
+.options .picked.settled-by-person, .options .picked.settled-by-person:hover { border-color: var(--ok); background: var(--done); overflow: hidden; }
+.options .picked.settled-by-person > .verdict { margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-1); padding: var(--space-2) var(--space-4); }
+/* Set aside: still read in full, but on the page rather than on a card. */
+.options .aside.settled-by-person { border-style: dashed; background: none; }
+.options .aside.settled-by-person h3 { color: var(--text-soft); font-weight: var(--weight-medium); }
 .trade { display: grid; gap: var(--space-2); }
 .trade li { display: flex; gap: var(--space-2); }
 .trade .icon { margin-top: .15em; }

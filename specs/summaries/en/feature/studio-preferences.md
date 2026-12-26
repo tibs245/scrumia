@@ -3,7 +3,7 @@
 - `personal, applied-at-once` [1d09b7b0]: A choice holds for all your projects: it lives in your configuration folder, never in the repository, and applies at once.
 - `unreadable-is-said` [1b9f0758]: An unreadable settings file is reported and left as it is, never replaced by the defaults.
 - `typeface` [41512c7a]: You choose the standard, monospace, OpenDyslexic or system typeface, each shown in its own typeface.
-- `theme` [6226e178]: The theme follows the system's, or you choose light or dark.
+- `theme` [ed9bd64a]: The theme follows the system's, or you choose light or dark. Each has its own colours: heads are filled by day, and dark with a coloured line by night. Drawings turn dark too.
 - `language` [76163058]: The studio speaks English or French, as the system does unless you choose. What the tool says of a file stays in English.
 - `reading-language` [811b945f]: Titles and summaries may be read in another language of the project. What is missing is read in the main one. The rules do not change.
 - `own-marks` [07c17e43]: Each kind of brick, criterion and module has its own colour and symbol. Choosing a colour already taken swaps the two.
@@ -15,3 +15,4 @@
 - `both-languages-whole` [22de5f23]: With the interface in French, no sentence of the studio stays in English on any screen.
 - `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.
 - `read-in-another-language` [1c228021]: Changing the language of the texts does not change the interface, and the search finds the words of that language.
+- `night-colours-are-their-own` [e898efe6]: The heads and the drawings do not keep their day colours at night.
