@@ -91,13 +91,20 @@ function Answers({ leads }: { leads: string | null }) {
     else if (live) browse(x.href).catch(failed);
     else window.open(x.href, "_blank", "noopener");
   };
-  // Someone who types fast presses Enter before the first answer is lit: it is still the one they mean.
-  const lit = useRef<string | null>(null);
-  const first = () => { const words = text.trim(); if (words && !lit.current) follow(named(m, words, leads).flatMap(([, all]) => all)[0]); };
+  // Someone who types fast presses Enter while the answers to the letters before are still lit: until they
+  // choose with the arrows or the mouse, Enter opens the first answer to what is written now.
+  const chose = useRef(false);
+  const enter = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key.startsWith("Arrow")) chose.current = true;
+    const words = e.currentTarget.value.trim();
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || !words || chose.current) return;
+    e.preventDefault();
+    follow(named(m, words, leads).flatMap(([, all]) => all)[0] ?? (asked === words ? groups[0]?.[1][0] : undefined));
+  };
   return (
-    <Combobox.Root onHighlightChange={(e) => { lit.current = e.highlightedValue; }} open collection={collection} inputBehavior="autohighlight" selectionBehavior="preserve" value={[]} inputValue={text} onInputValueChange={(e) => setText(e.inputValue)} onValueChange={(e) => follow(e.items[0])} closeOnSelect={false} loopFocus className={css({ display: "flex", flexDirection: "column", minHeight: "0" })}>
-      <Combobox.Control><Combobox.Input id="query" autoFocus onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) first(); }} placeholder={t("A feature, a rule, a view")} aria-label={t("Search or go to")} spellCheck={false} className={css({ width: "full", p: "4", border: "0", borderBottom: "1px solid", borderBottomColor: "border", bg: "transparent", fontSize: "md", outline: "none" })} /></Combobox.Control>
-      <Combobox.Content id="answers" className={css({ overflowY: "auto", p: "2", outline: "none" })}>
+    <Combobox.Root open collection={collection} inputBehavior="autohighlight" selectionBehavior="preserve" value={[]} inputValue={text} onInputValueChange={(e) => { chose.current = false; setText(e.inputValue); }} onValueChange={(e) => follow(e.items[0])} closeOnSelect={false} loopFocus className={css({ display: "flex", flexDirection: "column", minHeight: "0" })}>
+      <Combobox.Control><Combobox.Input id="query" autoFocus onKeyDown={enter} placeholder={t("A feature, a rule, a view")} aria-label={t("Search or go to")} spellCheck={false} className={css({ width: "full", p: "4", border: "0", borderBottom: "1px solid", borderBottomColor: "border", bg: "transparent", fontSize: "md", outline: "none" })} /></Combobox.Control>
+      <Combobox.Content id="answers" onPointerMove={() => { chose.current = true; }} className={css({ overflowY: "auto", p: "2", outline: "none" })}>
         {groups.map(([title, all]) => (
           <Combobox.ItemGroup key={title} aria-label={t(title)}>
             <Combobox.ItemGroupLabel className={hint}>{t(title)}</Combobox.ItemGroupLabel>

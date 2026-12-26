@@ -18,7 +18,9 @@ fn main() {
     if !newer(&installed, &ui.join("package-lock.json")) {
         npm(&["ci", "--no-audit", "--no-fund"]);
     }
-    npm(&["run", "--silent", "build"]);
+    // In Cargo's own folder: two commands at once each have theirs, and none empties the other's.
+    let out = std::env::var("OUT_DIR").expect("Cargo gives a build script its folder");
+    npm(&["run", "--silent", "build", "--", "--emptyOutDir", "--outDir", &format!("{out}/ui")]);
 }
 
 fn newer(a: &Path, b: &Path) -> bool {

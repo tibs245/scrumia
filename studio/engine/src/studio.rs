@@ -164,8 +164,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
 
 const INDEX: &str = include_str!("../../ui/index.html");
 /// Both are written by `build.rs`.
-const STYLE: &str = include_str!("../../ui/dist/studio.css");
-const SCRIPT: &str = include_str!("../../ui/dist/studio.js");
+const STYLE: &str = include_str!(concat!(env!("OUT_DIR"), "/ui/studio.css"));
+const SCRIPT: &str = include_str!(concat!(env!("OUT_DIR"), "/ui/studio.js"));
 const TOKENS: &str = include_str!("../../../design/tokens.css");
 
 const FONTS: [(&str, &str, &[u8]); 5] = [

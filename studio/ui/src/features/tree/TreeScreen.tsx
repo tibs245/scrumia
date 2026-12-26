@@ -45,7 +45,7 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
 const inked = css({ color: "color-mix(in oklab, var(--hue) 80%, var(--text))" });
 function AreaCard({ area, title, text, href, items, children }: { area: Pick<Area, "colour" | "icon">; title: string; text: string; href?: string; items: number; children: React.ReactNode }) {
   return (
-    <motion.section layout="position" transition={{ duration: 0.2 }} className={cx(lot, css({ mb: "5", boxShadow: "1" }))} data-area="" data-hue={area.colour}>
+    <motion.section layout="position" transition={{ duration: 0.2 }} className={cx(lot, css({ display: "inline-block", width: "full", verticalAlign: "top", mb: "5", boxShadow: "1" }))} data-area="" data-hue={area.colour}>
       <header className={css({ display: "flex", alignItems: "start", gap: "3", p: "4", bg: "color-mix(in oklab, var(--hue) 16%, var(--surface))" })}>
         <span className={cx(inked, css({ fontSize: "xl", lineHeight: "1" }))}>{ICONS[area.icon] ? <Icon name={area.icon} /> : <Sign text={area.icon} />}</span>
         <div className={css({ flex: "1", minWidth: "0" })} lang=""><H2 className={inked}>{href ? <a href={href} className={css({ textDecoration: "none", _hover: { textDecoration: "underline" } })}>{title}</a> : title}</H2>{text && <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{text}</p>}</div>

@@ -3,7 +3,6 @@ fn main() {
     std::fs::create_dir_all("dist").expect("dist can be created");
     std::fs::write("dist/index.html", scrumia_spec::studio::page(None).expect("the page assembles")).expect("dist can be written");
     println!("cargo:rerun-if-changed=../ui/index.html");
-    println!("cargo:rerun-if-changed=../ui/dist");
     println!("cargo:rerun-if-changed=../../design/tokens.css");
     tauri_build::build();
 }

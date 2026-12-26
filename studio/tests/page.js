@@ -72,7 +72,8 @@ async function soon(read, expected, says) {
       await point(sprint);
       const tip = page.locator("[data-tip]");
       await tip.filter({ hasText: "A sprint of the roadmap" }).waitFor();
-      assert.match(await tip.innerText(), /^A sprint of the roadmap\s+\d+ words \d+ % of the whole\s+Data, what is kept, and its shape\. .+\.$/);
+      assert.notEqual(await tip.evaluate((x) => getComputedStyle(x).backgroundColor), "rgba(0, 0, 0, 0)", "what is under shows through");
+      assert.match(await tip.innerText(), /^A sprint of the roadmap\s+\d+ words \d+ % of the whole\s+Data, what is kept, and its shape · .+\.$/);
       assert.equal(await page.locator("details[data-row][data-on]").getAttribute("data-row"), String(sprint));
       await point(0);
       await tip.filter({ hasText: "Its own text" }).waitFor();

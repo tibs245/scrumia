@@ -7,8 +7,8 @@ import { Button, Input } from "~/ui/controls";
 import { Soft } from "~/ui/text";
 
 export function StartBranch() {
-  const start = useStartBranch({ onSuccess: say, onError: failed });
-  const form = useForm({ defaultValues: { title: "" }, onSubmit: ({ value }) => start.mutate(value, { onSuccess: () => form.reset() }) });
+  const start = useStartBranch({ onSuccess: (said) => { say(said); form.reset(); }, onError: failed });
+  const form = useForm({ defaultValues: { title: "" }, onSubmit: ({ value }) => start.mutate(value) });
   return (
     <form className={css({ display: "grid", gap: "3", maxWidth: "76ch" })} onSubmit={(e) => { e.preventDefault(); void form.handleSubmit(); }}>
       <label htmlFor="branch-title"><b>{t("What are you going to work on?")}</b></label>

@@ -9,7 +9,7 @@ import { Icon } from "./Icon";
 
 export const Choices = ({ label, children }: { label: string; children: ReactNode }) => <div role="group" aria-label={label} className={css({ display: "flex", flexWrap: "wrap", gap: "1" })}>{children}</div>;
 export const Hues = ({ label, now, onPick }: { label: string; now: string; onPick: (hue: string) => void }) => (
-  <Choices label={label}>{Object.entries(HUES).map(([hue, name]) => <Button key={hue} look="square" on={now === hue} data-hue={hue} title={t(name)} aria-label={t(name)} onClick={() => onPick(hue)}><span className={css({ width: "6", height: "6", borderRadius: "pill", bg: "var(--hue)" })} /></Button>)}</Choices>
+  <Choices label={label}>{Object.entries(HUES).map(([hue, name]) => <Button key={hue} look="square" on={now === hue} data-hue={hue} title={t(name)} aria-label={t(name)} onClick={() => onPick(hue)}><span className={css({ flex: "none", width: "6", height: "6", borderRadius: "pill", bg: "var(--hue)" })} /></Button>)}</Choices>
 );
 /** Four hundred pictures: drawn only once someone wants them. */
 export function Pictures({ title, now, without, note, onPick }: { title: string; now: string | null; without?: Set<string | null>; note?: ReactNode; onPick: (icon: string) => void }) {

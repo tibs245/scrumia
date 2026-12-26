@@ -5,11 +5,13 @@ Experimental. Reads the specs written as composed bricks in `specs/`, and, in a 
 | Directory | What it is |
 |---|---|
 | `engine/` | The `scrumia-spec` library and command line. No system dependency. |
-| `ui/` | The interface: one HTML file, one style sheet, one script, its words in French, and a family of icons ([Lucide](https://lucide.dev), [ISC licence](ui/icons-LICENSE.txt)). No build step. |
+| `ui/` | The interface, in React: [Panda CSS](https://panda-css.com) for its styles, on the values of `design/tokens.css`; [Ark UI](https://ark-ui.com) for what needs a keyboard and a focus; [TanStack](https://tanstack.com) Query, Form and Charts; [Motion](https://motion.dev). Its words in French are in `src/lib/`, its icons come from [Lucide](https://lucide.dev) ([ISC licence](ui/icons-LICENSE.txt)). |
 | `app/` | The window (Tauri 2) on that interface. |
 | `tests/` | What drives the exported page and the real window. |
 
 ## Command line
+
+Needs Rust, and Node 22 or newer with npm: Cargo builds the interface first, and fetches what it needs when that changed.
 
 ```bash
 cargo build --manifest-path studio/Cargo.toml
@@ -28,6 +30,10 @@ cargo run --manifest-path studio/Cargo.toml -p scrumia-studio
 ```
 
 It opens the project it is started in, or the folder given as its argument.
+
+It remembers the projects it opened, so one window serves them all, and it starts, records, sends, receives and proposes branches with the `git` of the machine (2.38 or newer), and `gh` signed in for proposals.
+
+Its interface is compiled in: `cargo run` builds it again when one of its files changed.
 
 Translating a decision on request uses the `claude` command of the machine, signed in to your own account.
 

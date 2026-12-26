@@ -17,10 +17,11 @@ export const share = (n: number, total: number) => {
   const percent = (100 * n) / Math.max(1, total);
   return percent > 0 && percent < 1 ? t("under 1 %") : `${Math.round(percent)} %`;
 };
-const card = css({ maxWidth: "min(360px, 80vw)", py: "3", px: "4", bg: "surface-raised", color: "text", border: "1px solid", borderColor: "border-strong", borderRadius: "md", boxShadow: "2", zIndex: 5, pointerEvents: "none", fontFamily: "body", fontSize: "base", lineHeight: "snug" });
+/** Worn by the content: the chart leaves its own box bare as soon as it is given one. */
+const card = css({ display: "grid", gap: "2", maxWidth: "min(360px, 80vw)", py: "3", px: "4", bg: "surface-raised", color: "text", border: "1px solid", borderColor: "border-strong", borderRadius: "md", boxShadow: "2", fontFamily: "body", fontSize: "base", lineHeight: "snug" });
 
 const About = ({ s, total }: { s: Segment; total: number }) => (
-  <div className={css({ display: "grid", gap: "2" })} data-tip="">
+  <div className={card} data-tip="">
     <b className={css({ display: "flex", alignItems: "center", gap: "2" })}>{s.icon}<span>{s.name}</span></b>
     <span className={css({ fontFamily: "display", fontWeight: "strong", fontSize: "lg", lineHeight: "1.2" })}>{plural(s.words, "word")} <small className={css({ fontFamily: "body", fontWeight: "body", color: "text-soft" })}>{t("{share} of the whole", { share: share(s.words, total) })}</small></span>
     <span className={css({ color: "text-soft", fontSize: "sm" })}>{s.says}</span>
@@ -37,7 +38,7 @@ export function WeightBar({ segments, scale, height, on, onPoint, onPick, quiet 
       marks: [barX(placed, { x1: (s) => s.from, x2: (s) => s.to, y: () => "words", key: (s) => s.key, fill: (s) => s.colour, stroke: () => "var(--surface)", strokeWidth: 2, radius: 3 })],
       scales: { x: { scale: scaleLinear().domain([0, Math.max(1, scale)]) }, y: { scale: () => scaleBand() } },
       guides: false, margin: 0, svgAnimation: true,
-      tooltip: { use: tooltip, className: card, portal, placement: ["top", "bottom"], offset: 10 },
+      tooltip: { use: tooltip, portal, placement: ["top", "bottom"], offset: 10 },
     });
   }, [segments, scale]);
   const keyOf = (p: ChartPoint<Placed> | null) => p?.datum.key ?? null;

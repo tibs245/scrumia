@@ -149,7 +149,7 @@ export const FR: Record<string, string> = {
   "Looking in the rules…": "Recherche dans les règles…", "Type part of a name.": "Tapez une partie du nom.", "Every rule close to “{words}”": "Toutes les règles proches de «\u00a0{words}\u00a0»",
 
   // My display
-  "Language of the interface": "Langue de l'interface", "Same as the system": "Celle du système", "Typeface": "Police", "Your system's": "Celle de votre système", "Theme": "Thème", "Light": "Clair", "Dark": "Sombre",
+  "Language of the interface": "Langue de l'interface", "Same as the system": "Comme le système", "Typeface": "Police", "Your system's": "Celle de votre système", "Theme": "Thème", "Light": "Clair", "Dark": "Sombre",
   "Yours alone: it follows you in every project, and no repository holds it.": "Pour vous seul\u00a0: ces choix vous suivent dans tous les projets, et aucun dépôt ne les garde.",
   "Titles and summaries are read in the language chosen. The rules stay in the one the project is written in.": "Les titres et les résumés se lisent dans la langue choisie. Les règles restent dans la langue du projet.", "Language of the project's texts": "Langue des textes du projet", "Same as the interface": "Comme l'interface",
   "My marks for each type of information": "Mes repères pour chaque type d'information", "My marks for each module": "Mes repères pour chaque module", "Each module comes with its own. They tell where a rule, a guide or a link comes from.": "Chaque module arrive avec les siens. Ils disent d'où vient une règle, un guide ou un lien.", "Another icon": "Une autre icône", "Tick": "Coche", "Target": "Cible", "Medal": "Médaille", "Colour, frame and name say the kind. The picture inside says which brick it is.": "La couleur, le cadre et le nom disent la sorte. Le dessin à l'intérieur dit de quelle brique il s'agit.",
@@ -177,7 +177,7 @@ export const FR: Record<string, string> = {
   "Point at a section to know what it is, choose it to open the feature. The middle feature of this project holds {words}; {share} of all that is read is written in the features themselves.": "Passez sur une section pour savoir ce que c'est, cliquez pour ouvrir la fonctionnalité. Celle du milieu contient {words}\u00a0; {share} de tout ce qui se lit est écrit dans les fonctionnalités elles-mêmes.",
   "Where its words come from": "D'où viennent ses mots",
   "Each section is one brick. Point at it to know which, choose it to read it below.": "Chaque section est une brique. Passez dessus pour savoir laquelle, cliquez pour la lire en dessous.",
-  "{share} of the whole": "{share} du total", "{kind} it includes": "{kind} incluses",
+  "{share} of the whole": "{share} du total", "{kind} it includes": "{kind} qu'elle inclut",
   "Written in this feature alone: changing it concerns nobody else.": "Écrit dans cette fonctionnalité seulement\u00a0: le changer ne touche rien d'autre.",
   "What must always hold. Shared: other features follow the same ones.": "Ce qui doit toujours être vrai. Partagé\u00a0: d'autres fonctionnalités suivent les mêmes.",
   "What is kept, and its shape. Shared with the features that read or write it.": "Ce qui est gardé, et sa forme. Partagé avec les fonctionnalités qui le lisent ou l'écrivent.",

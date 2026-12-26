@@ -5,7 +5,7 @@ import { Icon } from "~/ui/Icon";
 import { type Route } from "./router";
 import { trail } from "./trail";
 
-const line = css({ display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: "tight", columnGap: "1", fontSize: "sm", color: "text-soft" });
+const line = css({ ml: "-1", display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: "tight", columnGap: "1", fontSize: "sm", color: "text-soft" });
 const crumb = css({ display: "inline-flex", alignItems: "center", minHeight: "6", px: "1", borderRadius: "sm", textDecoration: "none", _hover: { color: "accent", textDecoration: "underline" }, _current: { color: "text", fontWeight: "strong" } });
 
 export function Breadcrumb({ route }: { route: Route }) {

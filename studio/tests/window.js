@@ -303,6 +303,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await press("Start this branch");
   await shows("You are now on the new branch une-boite-plus-claire");
   await shows("Everything recorded is sent.");
+  await until("the title is ready for another branch", () => js("return document.getElementById('branch-title').value === ''"));
   await shot("branches");
   await type("#message", "Say what the test wrote");
   await until("the files to record are counted", () => js("const b = [...document.querySelectorAll('button')].find((b) => /^Record \\d+ files$/.test(b.textContent)); b?.click(); return !!b"));

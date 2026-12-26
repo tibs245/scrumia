@@ -26,7 +26,7 @@ function byBrick(m: Model, b: Brick): Segment[] {
   return b.weight.parts.map((p, i) => {
     const x = m.bricks.get(p.id)!;
     const title = i ? m.title(p.id) : t("Its own text");
-    return { key: String(i), label: title, name: i ? <Spec><Prose>{title}</Prose></Spec> : title, words: p.words, colour: colourOf(i ? x.kind : "feature"), icon: <KindSymbol kind={i ? x.kind : "feature"} />, says: i ? <>{kindWord(x.kind)}, {t(SAYS[x.kind])}. {shared(othersWith(m, p.id, b.id))}.</> : originSays("feature") };
+    return { key: String(i), label: title, name: i ? <Spec><Prose>{title}</Prose></Spec> : title, words: p.words, colour: colourOf(i ? x.kind : "feature"), icon: <KindSymbol kind={i ? x.kind : "feature"} />, says: i ? <>{kindWord(x.kind)}, {t(SAYS[x.kind])} · {shared(othersWith(m, p.id, b.id))}.</> : originSays("feature") };
   });
 }
 
