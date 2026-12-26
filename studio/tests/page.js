@@ -175,8 +175,12 @@ async function soon(read, expected, says) {
       const widths = await page.locator("[data-map] [data-node]").evaluateAll((all) => all.map((n) => n.clientWidth));
       assert.ok(Math.min(...widths) >= 200, `names squeezed in ${Math.min(...widths)}px beside the drawer`);
       await page.getByRole("button", { name: "Close" }).click();
+      await soon(() => page.locator("#drawer").count(), 0);
 
+      // A new screen takes the focus: what follows is about someone who then moves it.
       await page.evaluate(() => (location.hash = "#/"));
+      await page.locator("[data-tree]").waitFor();
+      await soon(() => page.evaluate(() => document.activeElement.tagName), "MAIN");
       await page.getByRole("button", { name: /^Contract/ }).focus();
       await page.keyboard.press("Enter");
       await soon(() => page.evaluate(() => /^Contract/.test(document.activeElement.textContent)), true, "a control that redraws its screen loses the focus");
