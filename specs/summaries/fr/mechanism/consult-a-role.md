@@ -1,10 +1,12 @@
-- `when-a-role-is-consulted` [fc699349]: Un rôle permanent est consulté dans quatre cas seulement : règle floue, absente ou contredite, changement qui déborde, contrat d'interface en cause, question bloquant plusieurs tickets.
-- `a-condition-not-an-invitation, every-entry-point` [5abe72ae]: La même condition vaut pour l'affinage, l'exécution et la relecture, et les règles la citent, jamais comme « quand c'est utile ».
-- `the-report-says-who-was-asked` [f1fffaa1]: Chaque rapport dit qui a été consulté et où la réponse est notée, ou pourquoi personne n'était requis. Un rapport muet n'est pas conforme.
-- `unreachable-is-reported` [54a8729a]: Un rôle injoignable est signalé en nommant le manque, sans être remplacé en silence par un agent général.
-- `asked-once` [2e6b6048]: Une question qui bloque plusieurs tickets n'est posée qu'une fois. Les tickets suivants citent la réponse, sans la redemander.
-- `refinement-asks-the-owner` [6d3068a7]: Quand un affinage est bloqué par une question d'un rôle, la réponse est sur le ticket, ou le rapport nomme le rôle injoignable.
-- `none-consulted-says-why` [deeb7407]: Un affinage sans consultation nomme les rôles qu'il aurait pu consulter et la condition qui ne s'appliquait pas.
-- `execution-reuses-the-answer` [df080ecf]: Une exécution réutilise la réponse déjà notée sur le ticket, sans la redemander, ou dit pourquoi elle ne tient plus.
-- `review-names-what-ran` [b7cd0f4b]: Si un rôle est injoignable pour la relecture, la pull request le dit et nomme le remplaçant, jamais présenté comme le rôle.
-- `one-consultation-per-pass` [24d57297]: Deux tickets d'un même passage bloqués par un même domaine ne consultent le rôle qu'une fois, le second citant la réponse.
+# Consulter un rôle [d2a8042a]
+
+- `when-a-role-is-consulted` [0e74a9cd]: Un rôle permanent est consulté dans quatre cas seulement : règle floue, absente ou contredite, changement qui déborde, contrat d'interface en cause, question bloquant plusieurs tickets.
+- `a-condition-not-an-invitation, every-entry-point` [9f80ff12]: La même condition vaut pour l'affinage, l'exécution et la relecture, et les règles la citent, jamais comme « quand c'est utile ».
+- `the-report-says-who-was-asked` [60b6315d]: Chaque rapport dit qui a été consulté et où la réponse est notée, ou pourquoi personne n'était requis. Un rapport muet n'est pas conforme.
+- `unreachable-is-reported` [3bad1fde]: Un rôle injoignable est signalé en nommant le manque, sans être remplacé en silence par un agent général.
+- `asked-once` [6244e613]: Une question qui bloque plusieurs tickets n'est posée qu'une fois. Les tickets suivants citent la réponse, sans la redemander.
+- `refinement-asks-the-owner` [5137fc97]: Quand un affinage est bloqué par une question d'un rôle, la réponse est sur le ticket, ou le rapport nomme le rôle injoignable.
+- `none-consulted-says-why` [ef632b0a]: Un affinage sans consultation nomme les rôles qu'il aurait pu consulter et la condition qui ne s'appliquait pas.
+- `execution-reuses-the-answer` [8ced34e7]: Une exécution réutilise la réponse déjà notée sur le ticket, sans la redemander, ou dit pourquoi elle ne tient plus.
+- `review-names-what-ran` [7b1a32b5]: Si un rôle est injoignable pour la relecture, la pull request le dit et nomme le remplaçant, jamais présenté comme le rôle.
+- `one-consultation-per-pass` [f9e9b358]: Deux tickets d'un même passage bloqués par un même domaine ne consultent le rôle qu'une fois, le second citant la réponse.

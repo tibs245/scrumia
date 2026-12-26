@@ -1,38 +1,40 @@
-- `value` [5fc54753]: Ce module compte les visites d'une application web publique sans bandeau de consentement, grâce à des interdictions et une liste de contrôle. Un seul ajout fait perdre la dispense en silence, sans que la politique le dise.
-- `measure` [96bc1672]: Aujourd'hui, rien ne compte les applications mesurées qui remplissent toutes les conditions.
-- `generic` [1c8e08bf]: Le module reste général : l'outil choisi n'est qu'un exemple, et aucune règle ne demande un réglage propre à lui.
-- `closed-catalogue` [43a15bcc]: Seuls les événements listés dans la spécification sont mesurés. Un événement du code absent de cette liste est un écart.
-- `one-module-owns-the-tracker` [8f38ab71]: Un seul module gère le traqueur. Les pages déclarent leurs événements par attribut, et rien d'autre ne touche à sa file d'attente.
-- `cleaned-addresses` [eea6be7c]: L'adresse envoyée est le modèle du chemin, sans requête ni fragment. Le référent est réduit à son origine.
-- `production-only, browser-signals` [b2e00611]: Rien n'est mesuré hors production. Le traqueur ne se charge pas si le navigateur demande de ne pas être suivi.
-- `objection-that-lasts` [a9cb1827]: Le refus se fait depuis la politique, dans les cas prévus, et dure plus longtemps que la mesure. Sans marqueur lisible, rien n'est envoyé.
-- `control-accessibility-elsewhere` [a2d9bd5a]: Hors champ : l'accessibilité de la commande de refus relève d'une autre fonctionnalité, sauf sa zone d'état et ses trois états.
-- `checklist-of-closed-questions` [ddd64197]: Les conditions de la dispense forment une liste de questions fermées. Suivre les campagnes est hors dispense et s'écrit comme une interdiction.
-- `which-regulator` [39d9adad]: Le module nomme l'autorité française de protection des données dont il s'inspire. Un projet sous une autre autorité remplace la liste et garde la structure.
-- `sent-directly` [d54df5d8]: Le module envoie lui-même ses données sur le domaine du site, avec les seules clés prévues, sans charger le script de l'outil.
-- `proxy-opens-one-route` [0223ca27]: Le proxy ne relaie que la route de collecte, sous conditions. Il écrit lui-même l'adresse du visiteur et ne journalise pas cette route.
-- `after-the-page` [d58f9e23]: La mesure démarre quand la page est chargée et au repos. Aucune de ses pannes n'atteint la page, et un test le prouve.
-- `tool-and-database-apart` [7c219393]: L'outil a sa propre base, lue par aucun rôle de l'application, et n'appelle rien à l'extérieur. Son administration reste hors d'Internet.
-- `no-cookie-is-not-no-tracker` [0e272f58]: « Pas de cookie » ne vaut pas « pas de traceur » : les données stockées avec un identifiant calculé sont pseudonymes, jamais anonymes.
-- `sources, regulator-prevails` [2161970f]: Les règles reprennent les textes de l'autorité et la documentation de l'outil. En cas d'écart, le texte actuel de l'autorité prime.
-- `legal-file-is-the-projects` [a87df6d7]: Le module n'a pas de texte juridique à lui. Chaque projet qui l'adopte écrit ses règles juridiques dans sa propre spécification.
-- `exemption` [a6d582e1]: La dispense de l'autorité permet de mesurer sans consentement, si ses conditions sont réunies.
-- `catalogue, template` [a4fe88fa]: La liste fermée des événements et de leurs valeurs, et l'adresse dont la partie variable est remplacée par un repère.
-- `implement-entries, review-entries` [30cfd3b7]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
-- `detector-command` [06248fc6]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
-- `layout` [6d4c8496]: Le module garde tout dans son dossier : règles, script, audit, documentation et journal des changements.
-- `detector-limit` [028fbb09]: Le détecteur lit du texte seulement : un appel passé par un alias lui échappe, et l'audit le signale.
-- `dated-by-the-audit` [f6bec133]: L'audit demande quand les textes de l'autorité ont été relus pour la dernière fois. Sans réponse, le projet les relit avant que ses réponses comptent.
-- `event-outside-the-catalogue` [690c88ef]: Un événement du code absent de la liste est signalé avec son fichier et sa règle.
-- `call-outside-the-module` [b48c68c1]: Le script signale chaque page hors du module qui appelle la file, et sort avec le code 3.
-- `raw-address` [0313182f]: Une adresse envoyée avec sa requête, son fragment ou sa partie variable, ou lue par le traqueur, est signalée.
-- `literal-identifier-or-ignored-signal` [ef75e35f]: Un identifiant écrit en dur, ou un traceur chargé malgré le signal du navigateur, est signalé. Un identifiant vide ne l'est pas.
-- `opt-out-too-short` [287cb632]: Un refus plus court que la mesure, un envoi malgré un marqueur illisible, ou un contrôle absent de la politique, est signalé.
-- `marker-without-expiry-passes` [b4d32fa9]: Un marqueur sans échéance, qui dure jusqu'à effacement, n'est pas signalé.
-- `question-by-question` [ea8f5291]: Chacune des quinze questions reçoit oui, non ou non vérifiable, avec sa source. Un marqueur de campagne est signalé comme hors dispense.
-- `vendor-script-or-loose-body` [8a55b8c3]: Une page qui charge le script de l'outil, un envoi vers un autre domaine, ou une clé non prévue est signalée avec son fichier.
-- `proxy-relays-too-much` [9f227948]: Un proxy qui relaie tout un chemin, journalise la route ou laisse le visiteur fournir l'adresse du client est signalé.
-- `no-proxy-configuration` [1cb09129]: Sans configuration de proxy dans le dépôt, la réponse reste non vérifiable, jamais oui.
-- `failure-reaches-the-page` [7fa54670]: Un module sans les trois tests d'échec de l'envoi est signalé. Un module qui démarre après le chargement et les passe ne l'est pas.
-- `shared-database` [40c46d2c]: Un outil logé dans la base de l'application, lu par un de ses rôles, ou sans conservation ni purge, est signalé.
-- `generic-and-passes-the-gate` [cfd039e7]: Les deux contrôles passent, aucun fichier ne nomme un projet ou un ticket, et les outils cités ne sont que des exemples.
+# Mesurer l'audience d'un site [b97771c1]
+
+- `value` [b7c0bbae]: Ce module compte les visites d'une application web publique sans bandeau de consentement, grâce à des interdictions et une liste de contrôle. Un seul ajout fait perdre la dispense en silence, sans que la politique le dise.
+- `measure` [cc008655]: Aujourd'hui, rien ne compte les applications mesurées qui remplissent toutes les conditions.
+- `generic` [ba0ae577]: Le module reste général : l'outil choisi n'est qu'un exemple, et aucune règle ne demande un réglage propre à lui.
+- `closed-catalogue` [6e26dbe5]: Seuls les événements listés dans la spécification sont mesurés. Un événement du code absent de cette liste est un écart.
+- `one-module-owns-the-tracker` [a0107fc4]: Un seul module gère le traqueur. Les pages déclarent leurs événements par attribut, et rien d'autre ne touche à sa file d'attente.
+- `cleaned-addresses` [d46a6b9c]: L'adresse envoyée est le modèle du chemin, sans requête ni fragment. Le référent est réduit à son origine.
+- `production-only, browser-signals` [03ec42b7]: Rien n'est mesuré hors production. Le traqueur ne se charge pas si le navigateur demande de ne pas être suivi.
+- `objection-that-lasts` [f6182d17]: Le refus se fait depuis la politique, dans les cas prévus, et dure plus longtemps que la mesure. Sans marqueur lisible, rien n'est envoyé.
+- `control-accessibility-elsewhere` [11b952ee]: Hors champ : l'accessibilité de la commande de refus relève d'une autre fonctionnalité, sauf sa zone d'état et ses trois états.
+- `checklist-of-closed-questions` [1e1499f4]: Les conditions de la dispense forment une liste de questions fermées. Suivre les campagnes est hors dispense et s'écrit comme une interdiction.
+- `which-regulator` [1690b402]: Le module nomme l'autorité française de protection des données dont il s'inspire. Un projet sous une autre autorité remplace la liste et garde la structure.
+- `sent-directly` [01b330fe]: Le module envoie lui-même ses données sur le domaine du site, avec les seules clés prévues, sans charger le script de l'outil.
+- `proxy-opens-one-route` [8bdc9565]: Le proxy ne relaie que la route de collecte, sous conditions. Il écrit lui-même l'adresse du visiteur et ne journalise pas cette route.
+- `after-the-page` [31b3befb]: La mesure démarre quand la page est chargée et au repos. Aucune de ses pannes n'atteint la page, et un test le prouve.
+- `tool-and-database-apart` [ff061794]: L'outil a sa propre base, lue par aucun rôle de l'application, et n'appelle rien à l'extérieur. Son administration reste hors d'Internet.
+- `no-cookie-is-not-no-tracker` [3378c931]: « Pas de cookie » ne vaut pas « pas de traceur » : les données stockées avec un identifiant calculé sont pseudonymes, jamais anonymes.
+- `sources, regulator-prevails` [d90a8e6c]: Les règles reprennent les textes de l'autorité et la documentation de l'outil. En cas d'écart, le texte actuel de l'autorité prime.
+- `legal-file-is-the-projects` [8a8061ed]: Le module n'a pas de texte juridique à lui. Chaque projet qui l'adopte écrit ses règles juridiques dans sa propre spécification.
+- `exemption` [d447b829]: La dispense de l'autorité permet de mesurer sans consentement, si ses conditions sont réunies.
+- `catalogue, template` [427043e2]: La liste fermée des événements et de leurs valeurs, et l'adresse dont la partie variable est remplacée par un repère.
+- `implement-entries, review-entries` [6ea266be]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
+- `detector-command` [751e653c]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
+- `layout` [bc33cac1]: Le module garde tout dans son dossier : règles, script, audit, documentation et journal des changements.
+- `detector-limit` [7f67ccc9]: Le détecteur lit du texte seulement : un appel passé par un alias lui échappe, et l'audit le signale.
+- `dated-by-the-audit` [4f53c452]: L'audit demande quand les textes de l'autorité ont été relus pour la dernière fois. Sans réponse, le projet les relit avant que ses réponses comptent.
+- `event-outside-the-catalogue` [b531964e]: Un événement du code absent de la liste est signalé avec son fichier et sa règle.
+- `call-outside-the-module` [58c5498e]: Le script signale chaque page hors du module qui appelle la file, et sort avec le code 3.
+- `raw-address` [984fadd8]: Une adresse envoyée avec sa requête, son fragment ou sa partie variable, ou lue par le traqueur, est signalée.
+- `literal-identifier-or-ignored-signal` [1225e18f]: Un identifiant écrit en dur, ou un traceur chargé malgré le signal du navigateur, est signalé. Un identifiant vide ne l'est pas.
+- `opt-out-too-short` [bd52cf69]: Un refus plus court que la mesure, un envoi malgré un marqueur illisible, ou un contrôle absent de la politique, est signalé.
+- `marker-without-expiry-passes` [a8c964e9]: Un marqueur sans échéance, qui dure jusqu'à effacement, n'est pas signalé.
+- `question-by-question` [8664aa04]: Chacune des quinze questions reçoit oui, non ou non vérifiable, avec sa source. Un marqueur de campagne est signalé comme hors dispense.
+- `vendor-script-or-loose-body` [751afe64]: Une page qui charge le script de l'outil, un envoi vers un autre domaine, ou une clé non prévue est signalée avec son fichier.
+- `proxy-relays-too-much` [e93f5863]: Un proxy qui relaie tout un chemin, journalise la route ou laisse le visiteur fournir l'adresse du client est signalé.
+- `no-proxy-configuration` [fc5723f7]: Sans configuration de proxy dans le dépôt, la réponse reste non vérifiable, jamais oui.
+- `failure-reaches-the-page` [7a604e01]: Un module sans les trois tests d'échec de l'envoi est signalé. Un module qui démarre après le chargement et les passe ne l'est pas.
+- `shared-database` [78afb30d]: Un outil logé dans la base de l'application, lu par un de ses rôles, ou sans conservation ni purge, est signalé.
+- `generic-and-passes-the-gate` [0caaf0b6]: Les deux contrôles passent, aucun fichier ne nomme un projet ou un ticket, et les outils cités ne sont que des exemples.

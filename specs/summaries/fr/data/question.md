@@ -1,7 +1,9 @@
-- `context, question, impact, blocks, suggested-answers` [f0cd2c3a]: Obligatoire : contexte, question, impact, bloquante ou non, et une à six réponses proposées.
-- `linked-ticket` [bd9b4569]: En option : le ticket lié.
-- `number` [8d8e1661]: Les questions sont numérotées dans l'ordre. Un numéro ne sert qu'une fois.
-- `single-lines` [bf6c5ace]: La question et ses réponses tiennent chacune sur une ligne, pour ne pas passer pour les vôtres.
-- `several-lines` [5249279e]: Le contexte et l'impact peuvent prendre plusieurs lignes.
-- `older-shape` [d4fbb153]: Une question d'un ancien format s'affiche encore.
-- `parked-in-order, malformed-refused, older-shape-shows, line-break-refused, long-context-accepted` [368f3bca]: Une question mal remplie est refusée. Une ancienne ou une longue s'affiche bien.
+# Une question mise de côté [92b46333]
+
+- `context, question, impact, blocks, suggested-answers` [ffaa4073]: Obligatoire : contexte, question, impact, bloquante ou non, et une à six réponses proposées.
+- `linked-ticket` [0d9682a9]: En option : le ticket lié.
+- `number` [a32f9151]: Les questions sont numérotées dans l'ordre. Un numéro ne sert qu'une fois.
+- `single-lines` [516e91a7]: La question et ses réponses tiennent chacune sur une ligne, pour ne pas passer pour les vôtres.
+- `several-lines` [84fc228b]: Le contexte et l'impact peuvent prendre plusieurs lignes.
+- `older-shape` [9b6b02d1]: Une question d'un ancien format s'affiche encore.
+- `parked-in-order, malformed-refused, older-shape-shows, line-break-refused, long-context-accepted` [0a74f28a]: Une question mal remplie est refusée. Une ancienne ou une longue s'affiche bien.

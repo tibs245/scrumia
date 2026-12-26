@@ -1,13 +1,15 @@
-- `scope-label` [f98ebcf6]: Le manager pose l'étiquette `scope/*` à l'affinage, de S à XL, selon trois questions vérifiables.
-- `blast-radius` [9f2afca1]: La portée d'une règle, c'est jusqu'où d'autres fonctionnalités ou applications la consomment.
-- `reach-not-medium` [58278fba]: La deuxième question regarde la portée d'une règle, jamais l'endroit du fichier modifié.
-- `a-spec-file-moved-is-not-reach` [e2e2d50b]: Modifier des fichiers de spécification ne suffit pas à passer en L, si aucune règle consommée ailleurs ne change.
-- `one-test-for-every-reader` [39de0721]: Le test appartient à l'axe : deux lecteurs s'en servent, et la relecture finale suit le diff, pas l'étiquette.
-- `stated-here-adopted-by-the-adr` [0bdbe8c7]: Le test est écrit ici, et la décision le reprend sans le reformuler. Le modifier serait lui-même un changement L.
-- `surfaces-point-to-the-owner` [b7494d94]: Chaque endroit qui décrit une taille applique ce test, nomme la fonctionnalité qui le définit, sans le reformuler.
-- `surfaces-let-the-labeller-decide` [927f6a35]: Une surface doit permettre de décider sans ouvrir le renvoi : la clause exacte, ou les conditions, jamais une variante.
-- `narrowest-surface-sets-the-wording` [7c34c5af]: La surface la plus étroite, une étiquette GitHub de cent caractères, impose la forme courte. On retire des mots, jamais une condition ni le renvoi.
-- `unconsumed-spec-change-stays-below-l` [b9807b0d]: Un ticket qui ne change qu'une spécification, sans règle consommée ailleurs, n'est pas mis en L pour cette seule raison.
-- `consumed-rule-reaches-l` [29e90603]: Un ticket qui change une règle consommée ailleurs passe en L, quel que soit le nombre de lignes.
-- `both-readers-same-reading` [95c0fdd1]: Les deux lecteurs de l'étiquette lisent le test de la même façon, sans le reformuler.
-- `every-surface-applies-the-test` [400c85cd]: Chaque surface qui explique une taille reprend le test mot pour mot, avec le renvoi à son propriétaire.
+# L'étiquette de taille [c7f2a18e]
+
+- `scope-label` [c79aeef8]: Le manager pose l'étiquette `scope/*` à l'affinage, de S à XL, selon trois questions vérifiables.
+- `blast-radius` [0d51d3f0]: La portée d'une règle, c'est jusqu'où d'autres fonctionnalités ou applications la consomment.
+- `reach-not-medium` [98503b02]: La deuxième question regarde la portée d'une règle, jamais l'endroit du fichier modifié.
+- `a-spec-file-moved-is-not-reach` [697ad5b5]: Modifier des fichiers de spécification ne suffit pas à passer en L, si aucune règle consommée ailleurs ne change.
+- `one-test-for-every-reader` [133dd0b5]: Le test appartient à l'axe : deux lecteurs s'en servent, et la relecture finale suit le diff, pas l'étiquette.
+- `stated-here-adopted-by-the-adr` [3e843348]: Le test est écrit ici, et la décision le reprend sans le reformuler. Le modifier serait lui-même un changement L.
+- `surfaces-point-to-the-owner` [78ec3f6b]: Chaque endroit qui décrit une taille applique ce test, nomme la fonctionnalité qui le définit, sans le reformuler.
+- `surfaces-let-the-labeller-decide` [7e77e942]: Une surface doit permettre de décider sans ouvrir le renvoi : la clause exacte, ou les conditions, jamais une variante.
+- `narrowest-surface-sets-the-wording` [11f7ecb6]: La surface la plus étroite, une étiquette GitHub de cent caractères, impose la forme courte. On retire des mots, jamais une condition ni le renvoi.
+- `unconsumed-spec-change-stays-below-l` [45eec905]: Un ticket qui ne change qu'une spécification, sans règle consommée ailleurs, n'est pas mis en L pour cette seule raison.
+- `consumed-rule-reaches-l` [ba1abb4a]: Un ticket qui change une règle consommée ailleurs passe en L, quel que soit le nombre de lignes.
+- `both-readers-same-reading` [3a129fe9]: Les deux lecteurs de l'étiquette lisent le test de la même façon, sans le reformuler.
+- `every-surface-applies-the-test` [7d377e34]: Chaque surface qui explique une taille reprend le test mot pour mot, avec le renvoi à son propriétaire.

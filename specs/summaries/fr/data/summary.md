@@ -1,9 +1,20 @@
-- `file` [e5870c54]: Un fichier Markdown par langue, à côté des briques et non dedans : les agents travaillent sur les règles, sans jamais charger les résumés.
-- `line` [791db208]: Une ligne résume une règle, ou plusieurs du même type qui disent une seule chose. L'ordre des lignes est celui de la lecture.
-- `fingerprint` [29e4778e]: Une empreinte est calculée sur le texte des règles. Elle est écrite dans chaque langue, une fois le résumé relu face à ses règles.
-- `the-rule-wins` [af1d9135]: Un résumé ne décide rien : en cas d'écart avec sa règle, c'est la règle qui a raison.
-- `plain-words` [2f958e26]: Un résumé tient en une ou deux phrases courtes, sans terme de métier qu'un lecteur extérieur au projet devrait chercher.
-- `true-for-all` [d0fc4b3c]: Le résumé d'une brique partagée est lu sur la page de chaque fonctionnalité qui l'inclut, donc il ne nomme aucune d'elles.
-- `limits-are-kept` [b7fb4452]: Ce que la règle ne couvre pas est dit aussi dans le résumé, sinon il promettrait plus qu'elle.
-- `changed-rule-is-said` [08a54851]: Quand une règle est reformulée ou supprimée, la vérification demande de relire sa ligne, sans faire échouer quoi que ce soit.
-- `out-of-place-refused` [0b1b3c10]: Un résumé d'une brique inexistante, dans une langue non prise en charge, ou qui résume une règle deux fois, est une erreur à la vérification.
+# Le résumé d'une brique [64391ba7]
+
+- `languages` [48fd2f40]: Le projet liste les langues dans lesquelles on le lit, et marque celle de ses spécifications. Une ligne de plus ajoute une langue.
+- `file` [65a61e31]: Chaque brique a un fichier de résumé par langue.
+- `line` [754a8e20]: Une ligne résume une règle, ou plusieurs qui disent la même chose. L'ordre des lignes est l'ordre de lecture.
+- `translated-title` [578e2051]: Une traduction donne aussi le titre de la brique.
+- `areas-translated` [967faffd]: Les noms des domaines, et ce qu'ils couvrent, sont traduits aussi.
+- `fingerprint` [738f8434]: Chaque ligne garde une trace du texte auquel elle a été comparée. C'est ainsi qu'un changement se voit.
+- `where-each-stands` [bd2d233f]: Une commande dit, pour chaque langue, ce qui est à jour, en retard ou manquant.
+- `the-rule-wins` [5a3b226d]: Un résumé ne décide de rien. S'il diffère de sa règle, c'est la règle qui a raison.
+- `plain-words` [89b5cd6b]: Une ou deux phrases courtes, avec des mots que tout le monde connaît.
+- `true-for-all` [b7f0d218]: Le résumé d'une brique partagée reste général, car plusieurs fonctionnalités l'affichent.
+- `limits-are-kept` [d54b930c]: Le résumé dit aussi ce que la règle ne couvre pas.
+- `never-in-the-prompt` [9b7d9f0c]: Les agents ne lisent que les règles. Ajouter une langue n'allonge jamais leur texte.
+- `late-is-said` [e951a8d1]: Une traduction en retard ou manquante est signalée, et ne bloque rien.
+- `changed-rule-is-said` [e7fac705]: Quand une règle change, son résumé est marqué à relire.
+- `translation-follows` [7977764d]: Quand la phrase principale ou le titre change, la traduction est marquée aussi, jusqu'à ce que quelqu'un la relise.
+- `new-language-in-one-line` [3a53f26e]: Ce qui manque à une nouvelle langue est dit en une ligne, pas en centaines.
+- `summaries-stay-out-of-the-prompt` [b367c294]: Les commandes avec lesquelles les agents lisent les briques n'affichent aucun résumé.
+- `out-of-place-refused` [93ee675c]: Un résumé est refusé si sa brique n'existe pas, si sa langue n'est pas listée ou s'il résume deux fois une règle.

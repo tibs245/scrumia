@@ -1,51 +1,53 @@
-- `value` [7e3cd3f7]: Quiconque écrit ou lit une spécification a besoin de fichiers ciblés, aux limites déclarées : on ne charge que ce qui sert la tâche, et une absence veut dire quelque chose. Sans cela, chaque ticket devient une enquête.
-- `measure` [9e36f222]: Mesuré par le nombre d'anomalies que relève le contrôle de validation sur les spécifications, que l'intégration continue maintient à zéro.
-- `targeted-files` [3f3f24a6]: Une fonctionnalité est un dossier de fichiers ciblés, chacun pour un seul angle et un lecteur défini. Ce n'est pas un document unique qui grossit sans fin.
-- `business-stratum` [15bdba82]: Le niveau métier dit quoi et pourquoi, sans écran, API ni choix technique. Il sert de référence à l'autre niveau.
-- `app-stratum, app-to-app-stays-in-its-app` [512f2c6d]: Le niveau application dit comment une seule application réalise sa part du métier, jamais deux. Une fonctionnalité peut citer une autre application sans la couvrir.
-- `app-without-a-parent` [3cd49c1a]: Sans parent métier, une fonctionnalité d'application n'est admise que si elle est purement technique, et son index doit le dire. Sinon, écrivez d'abord le métier.
-- `references-go-up-or-across` [06b5cc45]: Les renvois vont de l'application vers le métier, ou vers une autre application. Un index métier peut pointer vers sa réalisation, sans que ses règles en dépendent.
-- `referenced-never-copied, value-of-the-share` [5f62e161]: Chaque règle n'existe qu'à un endroit, dans la fonctionnalité métier qui la possède. L'application y renvoie, ne garde que son propre cas et sa valeur, sans copie.
-- `what-licenses-nesting` [7346f1b5]: Imbriquer exige que le parent fixe ce que doit tenir toute réponse, l'enfant en étant une. Une dépendance ou une mention reste côte à côte, reliée.
-- `a-parent-is-a-full-feature` [e445bdbf]: Un parent porte tous ses fichiers obligatoires, avec un contenu propre. Aucun dossier qui ne sert qu'à contenir des enfants n'est admis, à quelque profondeur que ce soit.
-- `depth-bounded-by-structure` [d760a222]: La profondeur tient à la structure, pas à un chiffre : un enfant d'enfant est légitime si chaque niveau a son contenu et une contrainte que le parent n'énonce pas.
-- `nesting-declared-on-both-sides` [0c915d28]: Parent et enfant se déclarent tous deux, et l'enfant prend le niveau de son parent.
-- `closed-link-keys` [0b0dbf1c]: Les liens d'un index utilisent des clés fixées : quatre structurelles, déclarées des deux côtés, les autres de simple renvoi. « Cité par » marque le lieu d'un constat.
-- `three-part-boundary` [b5fc2d7e]: Chaque fichier dit ce qu'il tient, ce qu'il peut tenir et ce qu'il exclut, en nommant le fichier de chaque exclusion. Un seul test d'appartenance tranche les conflits.
-- `business-or-ux, business-or-tech` [baf54bd0]: Un parcours sans écran va au métier, sinon au fichier UX. Une règle de promesse reste au métier, sa mise en œuvre va au technique.
-- `tech-or-archi` [eb61dd9b]: Un flux qui reste dans l'application va au fichier technique. Un flux qui traverse plusieurs applications, lié à un grand chantier, va à `archi.md`.
-- `ux-or-qa` [3afe76b6]: Une propriété d'accessibilité en prose va au fichier UX. Un contrôle testable devient un critère d'acceptation étiqueté. Une règle du système de design se cite, sans jamais être recopiée.
-- `the-index-indexes, index-sections-declared-once` [bf30cd56]: L'index ne porte que le brief, les liens et la table des fichiers, aux sections fixées par le gabarit. Une règle ou une justification qui s'y glisse est un défaut.
-- `no-ticket-in-a-spec` [8d28bbb4]: Une spécification ne cite ni ticket ni pull request. Seul le journal des changements renvoie à des tickets. Ailleurs, écrivez le fait et cherchez le suivi dans les tickets.
-- `value-stated-first` [5a3c66d4]: Le fichier métier répond à quatre questions : pour qui, quel apport, pourquoi, mesuré ou non. Une valeur impossible à dire rend candidat à scission ou suppression.
-- `global-index` [58b51231]: La racine des spécifications porte un index global, une ligne par fonctionnalité. Un outil le génère, personne ne le corrige à la main, et le contrôle échoue à tout écart.
-- `absence-is-information` [c4d10875]: Un fichier optionnel n'est créé que s'il a du contenu, jamais rempli de « sans objet ». Son absence dit qu'il n'y a rien à en dire.
-- `mandatory-files-escape-the-content-test, the-specs-module-declares-the-mandatory-set` [c377c048]: Les fichiers obligatoires échappent au test du contenu : leur absence n'est qu'une lacune. Le module de spécifications déclare cet ensemble, qu'un autre module peut fixer autrement.
-- `a-consumer-delegates` [aae4be43]: Un consommateur confie l'écriture au savoir-faire du module, sans toucher à ses fichiers ni déduire l'ensemble de CLAUDE.md. Tant que le contrat ne le porte pas, il reste inconnu.
-- `four-mandatory-files` [b81bbe97]: Le module scrumia-specs déclare ses deux catégories ensemble, dans son catalogue. Quatre fichiers sont obligatoires partout : index.md, qa.md, CHANGELOG.md, business.md. Les autres sont testés sur leur contenu.
-- `closed-questions, declined-subjects-reported` [a7f41239]: Chaque sujet optionnel porte des questions fermées, avec une réponse par défaut. L'auteur signale les sujets écartés et la réponse qui les écarte.
-- `project-may-fix-a-subject` [234070cd]: Un projet aux obligations stables peut régler chaque sujet : toujours requis, selon le contexte ou désactivé. Un sujet requis mais vide le dit, avec une date.
-- `no-inline-history` [818ffd69]: Une spécification ne garde que sa version actuelle : ni « auparavant », ni section barrée.
-- `archi-only-in-a-cross-app-epic` [4d1ab597]: `archi.md` n'existe que dans un grand chantier touchant deux applications ou plus, et décrit leurs échanges. Ni dans une application, ni hors des fonctionnalités.
-- `archi-dies-with-its-epic` [886a786f]: `archi.md` est supprimé à la clôture du grand chantier, pas seulement délaissé. Ce qui doit lui survivre devient une décision d'architecture du projet.
-- `splitting-is-elsewhere, enforcement-is-tooling` [77566da6]: Hors champ : quand scinder une fonctionnalité, avec ses repères chiffrés, et les contrôles automatiques. Ceux-ci relèvent de la fonctionnalité qui les réalise, sans garantie ici.
-- `no-surface-of-its-own` [77333d80]: Le format est une convention documentaire : aucune donnée personnelle, paiement ni contenu réglementé, aucun risque de sécurité, aucune interface ni bibliothèque, et jamais deux applications touchées.
-- `enacted-by` [0334960e]: Aucune fonctionnalité d'application ne l'applique : le module scrumia-specs s'en charge, avec un outil pour créer et un autre pour parcourir.
-- `the-operational-catalogue` [82360775]: Le catalogue opérationnel du module tient les angles, les catégories, les tests d'appartenance et la règle de décision. Chaque angle garde ses limites et sa liste de relecture à côté.
-- `created-because-it-has-content, no-file-saying-nothing` [33974066]: Un fichier optionnel existe seulement s'il porte un contenu concret. Sans sujet, aucun fichier, pas même un « sans objet ».
-- `mandatory-files-whatever-the-subject` [fa7d28a2]: Quel que soit le sujet, les quatre fichiers obligatoires existent aux deux niveaux. Un audit signale tout manque comme défaut. Les deux catégories sont déclarées ensemble dans le catalogue.
-- `parent-referenced, one-app-each` [9f8cf534]: La fiche métier d'une application renvoie au parent et ne garde que son propre cas, sans copie. Chaque application a un dossier, aucun ne couvre deux applications.
-- `archi-in-the-epic` [94909c84]: Un grand chantier touchant deux applications ou plus a son `archi.md` dans sa fonctionnalité métier, et non ailleurs. Ce qui doit survivre devient une décision du projet.
-- `archi-deleted-at-close` [3258c3e5]: Un grand chantier clos, livré ou abandonné, voit son `archi.md` supprimé. Un `archi.md` resté dans une fonctionnalité close est un défaut.
-- `mandatory-set-never-assumed` [2d271a81]: Un consommateur confie l'écriture des fichiers obligatoires au savoir-faire du module, sans décider l'ensemble ni le déduire de CLAUDE.md.
-- `entry-states-its-boundary` [349e2de6]: Chaque entrée dit ce que le fichier tient, peut tenir, exclut, et où va chaque exclusion. Une entrée qui ne décrit que son sujet est un défaut.
-- `rule-hidden-in-an-index` [f9adca8e]: Une règle, décision ou justification dans un index est un défaut, à déplacer vers son fichier. Elle ne disparaît que si elle vit déjà ailleurs, citée.
-- `stray-section-detected, global-index-cannot-drift` [0257e48a]: La validation échoue sur une section d'index hors du gabarit, ou sur un index global non régénéré après un changement, et nomme le fautif.
-- `one-risk-scale` [bd371cdd]: Deux fonctionnalités notant un même axe de risque utilisent l'échelle unique du catalogue. Un risque accepté porte sa note, sa raison, un accepteur nommé et une condition de révision.
-- `ticket-reference-refused` [aca625cb]: Une référence à un ticket ou à une pull request, hors journal des changements, fait échouer la validation. Le fait est alors écrit en mots.
-- `value-is-readable` [6a008e05]: Chaque fichier métier dit pour qui, quel apport, pourquoi, et si c'est mesuré. Une valeur impossible à dire rend la fonctionnalité candidate à scinder ou à supprimer.
-- `dependency-is-not-nesting` [317a9709]: Une simple dépendance laisse deux fonctionnalités côte à côte, reliées. On n'imbrique que si le parent fixe ce que toute réponse doit tenir.
-- `nested-on-both-sides` [67ae739a]: Une fonctionnalité imbriquée est déclarée par son parent comme par elle-même. Le parent porte tous ses fichiers obligatoires, avec un contenu propre.
-- `unknown-link-key` [4cff2f93]: Un index dont un lien utilise une clé hors de l'ensemble fixé est signalé, comme un lien structurel déclaré d'un seul côté.
-- `declined-subject-named` [79c8dd2e]: Le compte rendu nomme chaque sujet écarté avec la réponse qui l'a écarté. Un sujet absent du compte rendu se confond avec un sujet jamais examiné.
-- `no-error-on-depth-alone` [e772fcca]: La profondeur seule ne produit aucune erreur. Une erreur survient pour un dossier qui porte un enfant sans contenu propre, ou pour un lien structurel d'un seul côté.
+# Le format d'une fonctionnalité [5b1b4c30]
+
+- `value` [b097d1dc]: Quiconque écrit ou lit une spécification a besoin de fichiers ciblés, aux limites déclarées : on ne charge que ce qui sert la tâche, et une absence veut dire quelque chose. Sans cela, chaque ticket devient une enquête.
+- `measure` [4edc1954]: Mesuré par le nombre d'anomalies que relève le contrôle de validation sur les spécifications, que l'intégration continue maintient à zéro.
+- `targeted-files` [622c68a8]: Une fonctionnalité est un dossier de fichiers ciblés, chacun pour un seul angle et un lecteur défini. Ce n'est pas un document unique qui grossit sans fin.
+- `business-stratum` [177272c8]: Le niveau métier dit quoi et pourquoi, sans écran, API ni choix technique. Il sert de référence à l'autre niveau.
+- `app-stratum, app-to-app-stays-in-its-app` [ef391d98]: Le niveau application dit comment une seule application réalise sa part du métier, jamais deux. Une fonctionnalité peut citer une autre application sans la couvrir.
+- `app-without-a-parent` [e4fee39d]: Sans parent métier, une fonctionnalité d'application n'est admise que si elle est purement technique, et son index doit le dire. Sinon, écrivez d'abord le métier.
+- `references-go-up-or-across` [5f6bed3b]: Les renvois vont de l'application vers le métier, ou vers une autre application. Un index métier peut pointer vers sa réalisation, sans que ses règles en dépendent.
+- `referenced-never-copied, value-of-the-share` [9c511773]: Chaque règle n'existe qu'à un endroit, dans la fonctionnalité métier qui la possède. L'application y renvoie, ne garde que son propre cas et sa valeur, sans copie.
+- `what-licenses-nesting` [988ceb99]: Imbriquer exige que le parent fixe ce que doit tenir toute réponse, l'enfant en étant une. Une dépendance ou une mention reste côte à côte, reliée.
+- `a-parent-is-a-full-feature` [2ea08bef]: Un parent porte tous ses fichiers obligatoires, avec un contenu propre. Aucun dossier qui ne sert qu'à contenir des enfants n'est admis, à quelque profondeur que ce soit.
+- `depth-bounded-by-structure` [ccb2fb40]: La profondeur tient à la structure, pas à un chiffre : un enfant d'enfant est légitime si chaque niveau a son contenu et une contrainte que le parent n'énonce pas.
+- `nesting-declared-on-both-sides` [eb88fcc5]: Parent et enfant se déclarent tous deux, et l'enfant prend le niveau de son parent.
+- `closed-link-keys` [4128b002]: Les liens d'un index utilisent des clés fixées : quatre structurelles, déclarées des deux côtés, les autres de simple renvoi. « Cité par » marque le lieu d'un constat.
+- `three-part-boundary` [fa0f6b14]: Chaque fichier dit ce qu'il tient, ce qu'il peut tenir et ce qu'il exclut, en nommant le fichier de chaque exclusion. Un seul test d'appartenance tranche les conflits.
+- `business-or-ux, business-or-tech` [164ad206]: Un parcours sans écran va au métier, sinon au fichier UX. Une règle de promesse reste au métier, sa mise en œuvre va au technique.
+- `tech-or-archi` [4a62042e]: Un flux qui reste dans l'application va au fichier technique. Un flux qui traverse plusieurs applications, lié à un grand chantier, va à `archi.md`.
+- `ux-or-qa` [201bed79]: Une propriété d'accessibilité en prose va au fichier UX. Un contrôle testable devient un critère d'acceptation étiqueté. Une règle du système de design se cite, sans jamais être recopiée.
+- `the-index-indexes, index-sections-declared-once` [7d5446f4]: L'index ne porte que le brief, les liens et la table des fichiers, aux sections fixées par le gabarit. Une règle ou une justification qui s'y glisse est un défaut.
+- `no-ticket-in-a-spec` [355ce093]: Une spécification ne cite ni ticket ni pull request. Seul le journal des changements renvoie à des tickets. Ailleurs, écrivez le fait et cherchez le suivi dans les tickets.
+- `value-stated-first` [fdeded86]: Le fichier métier répond à quatre questions : pour qui, quel apport, pourquoi, mesuré ou non. Une valeur impossible à dire rend candidat à scission ou suppression.
+- `global-index` [f8b26a2d]: La racine des spécifications porte un index global, une ligne par fonctionnalité. Un outil le génère, personne ne le corrige à la main, et le contrôle échoue à tout écart.
+- `absence-is-information` [4530ad14]: Un fichier optionnel n'est créé que s'il a du contenu, jamais rempli de « sans objet ». Son absence dit qu'il n'y a rien à en dire.
+- `mandatory-files-escape-the-content-test, the-specs-module-declares-the-mandatory-set` [e9402ce9]: Les fichiers obligatoires échappent au test du contenu : leur absence n'est qu'une lacune. Le module de spécifications déclare cet ensemble, qu'un autre module peut fixer autrement.
+- `a-consumer-delegates` [145864a1]: Un consommateur confie l'écriture au savoir-faire du module, sans toucher à ses fichiers ni déduire l'ensemble de CLAUDE.md. Tant que le contrat ne le porte pas, il reste inconnu.
+- `four-mandatory-files` [64da7357]: Le module scrumia-specs déclare ses deux catégories ensemble, dans son catalogue. Quatre fichiers sont obligatoires partout : index.md, qa.md, CHANGELOG.md, business.md. Les autres sont testés sur leur contenu.
+- `closed-questions, declined-subjects-reported` [2309d99b]: Chaque sujet optionnel porte des questions fermées, avec une réponse par défaut. L'auteur signale les sujets écartés et la réponse qui les écarte.
+- `project-may-fix-a-subject` [af7e3dbd]: Un projet aux obligations stables peut régler chaque sujet : toujours requis, selon le contexte ou désactivé. Un sujet requis mais vide le dit, avec une date.
+- `no-inline-history` [739d7aab]: Une spécification ne garde que sa version actuelle : ni « auparavant », ni section barrée.
+- `archi-only-in-a-cross-app-epic` [7ec75883]: `archi.md` n'existe que dans un grand chantier touchant deux applications ou plus, et décrit leurs échanges. Ni dans une application, ni hors des fonctionnalités.
+- `archi-dies-with-its-epic` [1a5b67a0]: `archi.md` est supprimé à la clôture du grand chantier, pas seulement délaissé. Ce qui doit lui survivre devient une décision d'architecture du projet.
+- `splitting-is-elsewhere, enforcement-is-tooling` [a4994634]: Hors champ : quand scinder une fonctionnalité, avec ses repères chiffrés, et les contrôles automatiques. Ceux-ci relèvent de la fonctionnalité qui les réalise, sans garantie ici.
+- `no-surface-of-its-own` [87e31795]: Le format est une convention documentaire : aucune donnée personnelle, paiement ni contenu réglementé, aucun risque de sécurité, aucune interface ni bibliothèque, et jamais deux applications touchées.
+- `enacted-by` [934cf346]: Aucune fonctionnalité d'application ne l'applique : le module scrumia-specs s'en charge, avec un outil pour créer et un autre pour parcourir.
+- `the-operational-catalogue` [ea9c212d]: Le catalogue opérationnel du module tient les angles, les catégories, les tests d'appartenance et la règle de décision. Chaque angle garde ses limites et sa liste de relecture à côté.
+- `created-because-it-has-content, no-file-saying-nothing` [285b00c3]: Un fichier optionnel existe seulement s'il porte un contenu concret. Sans sujet, aucun fichier, pas même un « sans objet ».
+- `mandatory-files-whatever-the-subject` [b7d28adb]: Quel que soit le sujet, les quatre fichiers obligatoires existent aux deux niveaux. Un audit signale tout manque comme défaut. Les deux catégories sont déclarées ensemble dans le catalogue.
+- `parent-referenced, one-app-each` [fd32af6b]: La fiche métier d'une application renvoie au parent et ne garde que son propre cas, sans copie. Chaque application a un dossier, aucun ne couvre deux applications.
+- `archi-in-the-epic` [b8f80573]: Un grand chantier touchant deux applications ou plus a son `archi.md` dans sa fonctionnalité métier, et non ailleurs. Ce qui doit survivre devient une décision du projet.
+- `archi-deleted-at-close` [603d43c6]: Un grand chantier clos, livré ou abandonné, voit son `archi.md` supprimé. Un `archi.md` resté dans une fonctionnalité close est un défaut.
+- `mandatory-set-never-assumed` [574161db]: Un consommateur confie l'écriture des fichiers obligatoires au savoir-faire du module, sans décider l'ensemble ni le déduire de CLAUDE.md.
+- `entry-states-its-boundary` [52398771]: Chaque entrée dit ce que le fichier tient, peut tenir, exclut, et où va chaque exclusion. Une entrée qui ne décrit que son sujet est un défaut.
+- `rule-hidden-in-an-index` [83436201]: Une règle, décision ou justification dans un index est un défaut, à déplacer vers son fichier. Elle ne disparaît que si elle vit déjà ailleurs, citée.
+- `stray-section-detected, global-index-cannot-drift` [31176b0c]: La validation échoue sur une section d'index hors du gabarit, ou sur un index global non régénéré après un changement, et nomme le fautif.
+- `one-risk-scale` [b124fa21]: Deux fonctionnalités notant un même axe de risque utilisent l'échelle unique du catalogue. Un risque accepté porte sa note, sa raison, un accepteur nommé et une condition de révision.
+- `ticket-reference-refused` [ecbe1b2d]: Une référence à un ticket ou à une pull request, hors journal des changements, fait échouer la validation. Le fait est alors écrit en mots.
+- `value-is-readable` [32489e18]: Chaque fichier métier dit pour qui, quel apport, pourquoi, et si c'est mesuré. Une valeur impossible à dire rend la fonctionnalité candidate à scinder ou à supprimer.
+- `dependency-is-not-nesting` [616ea758]: Une simple dépendance laisse deux fonctionnalités côte à côte, reliées. On n'imbrique que si le parent fixe ce que toute réponse doit tenir.
+- `nested-on-both-sides` [6dfc246a]: Une fonctionnalité imbriquée est déclarée par son parent comme par elle-même. Le parent porte tous ses fichiers obligatoires, avec un contenu propre.
+- `unknown-link-key` [41243a00]: Un index dont un lien utilise une clé hors de l'ensemble fixé est signalé, comme un lien structurel déclaré d'un seul côté.
+- `declined-subject-named` [99ec2eda]: Le compte rendu nomme chaque sujet écarté avec la réponse qui l'a écarté. Un sujet absent du compte rendu se confond avec un sujet jamais examiné.
+- `no-error-on-depth-alone` [55536f15]: La profondeur seule ne produit aucune erreur. Une erreur survient pour un dossier qui porte un enfant sans contenu propre, ou pour un lien structurel d'un seul côté.

@@ -1,27 +1,29 @@
-- `decides-from-the-tree` [e17e2c0a]: Le contrôle ne juge que ce qu'un programme peut trancher seul : fichiers présents, données lisibles, liens valides, rien hors du module.
-- `reads-nothing-else, what-it-cannot-see` [1ab465af]: Il ne lit que l'arbre du module, jamais les modules choisis par le projet. Une règle sur les spécifications ou entre deux modules lui échappe.
-- `what-is-a-module` [27c428fd]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.
-- `not-a-linter-nor-the-gate, not-the-compositions-question` [867f3722]: Hors champ : le contrôle n'est ni un linter, ni la porte du marché, et ne dit pas si un module doit être choisi.
-- `reported-with-the-rule-and-its-url` [2b881394]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
-- `the-command` [7053b4ee]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme.
-- `reached-by-name` [43b683f5]: Un appelant utilise le nom publié sur PATH, jamais un chemin vers le module. Il suffit que le module soit installé.
-- `exit-0, exit-3` [6ec0d719]: Le code 0 veut dire module conforme, le code 3 module lu en entier avec des constats.
-- `exit-1, exit-2, codes-not-free-to-reassign` [e419175a]: Le code 1 signifie échec de l'outil, le code 2 un mauvais appel, comme partout ailleurs. Ces codes ne sont jamais réaffectés.
-- `exit-4` [fb710764]: Le code 4 signifie que la cible n'a pas de fiche de module. Elle ne doit jamais passer pour propre ni pour un constat.
-- `non-zero-is-not-a-finding` [5ee660bd]: Un code non nul n'est pas un constat : un outil manquant et un module fautif ont des sens opposés.
-- `the-envelope` [043327cb]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.
-- `state-is-authoritative` [4ad3694d]: Seul `state` donne le résultat : un appelant ne le déduit jamais de l'absence de constats.
-- `only-the-process-boundary` [25ba6418]: Le contrôle ne s'utilise que par son code de sortie et son JSON, jamais comme bibliothèque.
-- `reached-in-ci` [d060ddc7]: En CI, la porte du marché atteint le contrôle par la variable `SCRUMIA_MODULE_DIR`, jamais par un nom sur PATH.
-- `one-module-per-run` [5cedc7be]: Le contrôle tourne sur un module à la fois, la boucle est chez l'appelant, et un code 4 ou 1 n'est jamais compté comme constat.
-- `five-outcomes` [e0c3aa7b]: Le contrôle distingue cinq issues : conforme, fautif, pas un module, mauvais appel et échec, et le JSON les nomme.
-- `finds-something-on-malformed-modules` [9ed1d587]: Sur les modules livrés non conformes, le contrôle trouve des constats, et chacun nomme un module et un fichier qui existent.
-- `the-owner-is-checked` [c78a5ad4]: Le module qui porte le contrôle est vérifié comme les autres, avec un constat de même forme et sans exemption.
-- `a-path-leaving-the-module` [f1889d81]: Un chemin relatif qui sort du module donne un constat nommant le fichier, la référence et la règle de composition.
-- `permitted-references` [ec5855ad]: Un appel par nom publié et une citation par adresse absolue ne donnent aucun constat.
-- `missing-link-and-script` [29e21915]: Un lien relatif ou un script absent du module donne un constat distinct pour chacun, nommant le fichier qui le cite.
-- `published-name-that-cannot-run, dangling-name-said-as-such` [ac9610aa]: Un nom publié inutilisable donne un constat, et un lien cassé est dit ne résoudre nulle part, distinct de « non exécutable ».
-- `no-extension-data` [dd81c1f2]: Un module sans données d'extension et sans consigne ne reçoit aucun constat de déclaration manquante.
-- `malformed-extension-data, unknown-source-not-judged` [e87d4964]: Une donnée d'extension mal formée, ou nommant un registre inutilisé ou un nom sans source, donne un constat. Une source n'est jamais jugée.
-- `not-a-module-refused` [f167663e]: Un dossier sans fiche de module sort avec le code 4, sans aucun constat.
-- `invented-key, omitted-conditional-field` [d4110d0d]: Une clé que le schéma ne définit pas donne un constat. Un champ facultatif absent n'en donne aucun. Les trois champs requis doivent être là.
+# Le contrôle automatique d'un module [0cbfe635]
+
+- `decides-from-the-tree` [2a5ead5a]: Le contrôle ne juge que ce qu'un programme peut trancher seul : fichiers présents, données lisibles, liens valides, rien hors du module.
+- `reads-nothing-else, what-it-cannot-see` [286ef556]: Il ne lit que l'arbre du module, jamais les modules choisis par le projet. Une règle sur les spécifications ou entre deux modules lui échappe.
+- `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.
+- `not-a-linter-nor-the-gate, not-the-compositions-question` [780dfc83]: Hors champ : le contrôle n'est ni un linter, ni la porte du marché, et ne dit pas si un module doit être choisi.
+- `reported-with-the-rule-and-its-url` [b3389091]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
+- `the-command` [2e2267a9]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme.
+- `reached-by-name` [21a3d0a4]: Un appelant utilise le nom publié sur PATH, jamais un chemin vers le module. Il suffit que le module soit installé.
+- `exit-0, exit-3` [23a07e34]: Le code 0 veut dire module conforme, le code 3 module lu en entier avec des constats.
+- `exit-1, exit-2, codes-not-free-to-reassign` [469818c4]: Le code 1 signifie échec de l'outil, le code 2 un mauvais appel, comme partout ailleurs. Ces codes ne sont jamais réaffectés.
+- `exit-4` [91f2826f]: Le code 4 signifie que la cible n'a pas de fiche de module. Elle ne doit jamais passer pour propre ni pour un constat.
+- `non-zero-is-not-a-finding` [72c8174d]: Un code non nul n'est pas un constat : un outil manquant et un module fautif ont des sens opposés.
+- `the-envelope` [00d02c34]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.
+- `state-is-authoritative` [7f39aab1]: Seul `state` donne le résultat : un appelant ne le déduit jamais de l'absence de constats.
+- `only-the-process-boundary` [32a35449]: Le contrôle ne s'utilise que par son code de sortie et son JSON, jamais comme bibliothèque.
+- `reached-in-ci` [64a4b6af]: En CI, la porte du marché atteint le contrôle par la variable `SCRUMIA_MODULE_DIR`, jamais par un nom sur PATH.
+- `one-module-per-run` [83638ba2]: Le contrôle tourne sur un module à la fois, la boucle est chez l'appelant, et un code 4 ou 1 n'est jamais compté comme constat.
+- `five-outcomes` [70172245]: Le contrôle distingue cinq issues : conforme, fautif, pas un module, mauvais appel et échec, et le JSON les nomme.
+- `finds-something-on-malformed-modules` [aa54c594]: Sur les modules livrés non conformes, le contrôle trouve des constats, et chacun nomme un module et un fichier qui existent.
+- `the-owner-is-checked` [4d733dea]: Le module qui porte le contrôle est vérifié comme les autres, avec un constat de même forme et sans exemption.
+- `a-path-leaving-the-module` [caf5501f]: Un chemin relatif qui sort du module donne un constat nommant le fichier, la référence et la règle de composition.
+- `permitted-references` [c0bbb048]: Un appel par nom publié et une citation par adresse absolue ne donnent aucun constat.
+- `missing-link-and-script` [470fb10c]: Un lien relatif ou un script absent du module donne un constat distinct pour chacun, nommant le fichier qui le cite.
+- `published-name-that-cannot-run, dangling-name-said-as-such` [ca55655b]: Un nom publié inutilisable donne un constat, et un lien cassé est dit ne résoudre nulle part, distinct de « non exécutable ».
+- `no-extension-data` [f8e3fe04]: Un module sans données d'extension et sans consigne ne reçoit aucun constat de déclaration manquante.
+- `malformed-extension-data, unknown-source-not-judged` [99029289]: Une donnée d'extension mal formée, ou nommant un registre inutilisé ou un nom sans source, donne un constat. Une source n'est jamais jugée.
+- `not-a-module-refused` [1b775ce1]: Un dossier sans fiche de module sort avec le code 4, sans aucun constat.
+- `invented-key, omitted-conditional-field` [3b133ed3]: Une clé que le schéma ne définit pas donne un constat. Un champ facultatif absent n'en donne aucun. Les trois champs requis doivent être là.

@@ -1,43 +1,45 @@
-- `one-pass-three-tiers, a-stated-place-never-a-search` [1f4027f0]: Les trois lieux sont lus en une passe, et aucun ne remplace un autre. Chaque lieu ne lit qu'un dossier par entrée, sans fouiller.
-- `location-in-the-key, no-path-outside-the-project` [79efa536]: La clé porte le module et sa source, sans autre champ à contredire. Aucun fichier versionné ne nomme de chemin hors du projet, ni n'omet le lieu.
-- `the-machines-half` [5b7ad8b5]: Le lieu `shared` est donné par la variable `SCRUMIA_SHARED_DIR` du fichier local, jamais versionné. Un clone sans lui signale des absences, et c'est le bon départ.
-- `a-path-not-a-setting` [b7e8c20f]: Les chemins et valeurs de cette machine vivent dans deux fichiers locaux, exclus de Git. La variable de dossier partagé n'est pas un réglage.
-- `the-environment-wins, whoever-resolves-loads-it` [ba50664b]: Une variable déjà posée dans l'environnement l'emporte sur le fichier. Tout lecteur qui transforme une déclaration en lieu charge ce fichier.
-- `an-empty-file-is-reported` [261d24c0]: Un fichier local qui ne pose rien, ou qui nomme un dossier absent, est signalé et non ignoré.
-- `declares-not-runs` [3a05042a]: Un affichage qui ne fait que répéter les déclarations ne prouve aucune présence : son titre dit « déclarés », jamais « en marche ».
-- `one-module-two-routes, the-declaration-already-chose` [fbaeeac4]: Deux chemins vers les mêmes fichiers forment un seul module, et une copie dans un lieu non déclaré n'est pas un rival.
-- `location-is-reported` [f23963b9]: Chaque module signale d'où il vient, pour qu'une copie locale divergente ne tourne pas en silence.
-- `brought-modules` [ae5a9d4a]: Un module apporte ses dépendances, à même source et portée. La déclaration du projet l'emporte, et une dépendance vers un autre marché n'apporte aucune déclaration.
-- `shadow` [bfe8995c]: Une déclaration sans lieu, répondue par plusieurs lieux, prend le lieu le plus étroit, et le rapport le dit à chaque fois, avec la correction.
-- `conflict, a-conflict-blocks-one-module` [5ee63ae4]: Deux modules pour une même clé forment un conflit : aucun n'est utilisé, et seule cette déclaration est bloquée. Seule la vérification des dépendances échoue alors.
-- `withdrawn-declaration` [aab54041]: Une déclaration dont le module a quitté sa source est retirée, et la vérification des dépendances échoue.
-- `an-unreadable-configuration-stops` [29afe20f]: Une configuration illisible est une erreur sur toutes les sorties. Une composition vide, elle, est légitime.
-- `modules-surface` [5185aba9]: La liste des modules montre le lieu de chaque module résolu, le lieu attendu d'un absent, et toutes les racines d'un conflit ou d'une `shadow`.
-- `brought-is-shown` [6fb5d2bd]: Un module apporté par un autre est montré avec la clé qui l'apporte, et compté à part.
-- `register-table` [0609e283]: Un tableau de registre montre les modules résolus et les `shadow`, sans les absents ni les conflits, et ne fait jamais échouer.
-- `check-surface` [f95b60e8]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
-- `location-in-json` [53285d34]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
-- `modules-in-json, no-outside-consumer-yet` [9b5d8e80]: Le JSON n'est pas un contrat d'API, car aucun outil extérieur ne le lit encore. Il donne un objet par déclaration, avec la liste de ses racines.
-- `marketplace-tier, module-dir-override` [1b967530]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, et `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
-- `shared-tier` [2059acc5]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
-- `local-tier` [06a28cda]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.
-- `reading-the-env-file` [2b1d214d]: Le fichier local se lit ligne à ligne, en `CLÉ=valeur`. Rien n'est développé ni interprété, et seule `SCRUMIA_SHARED_DIR` est lue.
-- `binding` [c8a5e120]: Une déclaration lie une racine dont le nom et le lieu concordent. Une clé `local:` ne lie jamais un module publié.
-- `rank-is-written` [79e516f7]: La priorité `local`, `shared`, `marketplace` est écrite dans le code, non dans l'ordre de découverte.
-- `four-outcomes` [53d0c112]: Chaque déclaration a un seul état : `resolved`, `absent`, `shadow` ou `conflict`, selon le nombre et le lieu des racines trouvées.
-- `three-sets-of-roots` [5f2c424e]: La plupart des lectures suivent les racines liées. Les contrôles d'identité en lisent un ensemble réduit par nom, en préférant la racine liée.
-- `no-new-dependency` [9c1214bb]: Aucun outil nouveau n'est requis : bash, jq et un lecteur YAML déjà présents suffisent.
-- `limit-ci` [00c9743c]: Limite connue : la CI n'exerce que le dossier de modules forcé, jamais le PATH. Les lieux partagé et local, eux, sont testés.
-- `limit-two-keys-one-root` [13f852e5]: Limite connue : deux clés vers un même dossier doublent des consignes sans le dire.
-- `limit-no-command-outside-a-marketplace` [72c03295]: Limite connue : un module lié hors marché ne peut publier de commande, et la vérification l'accepte quand même.
-- `shared-checkout-reaches-the-table` [b0e32718]: Un module placé dans le dossier partagé apporte sa consigne après deux gestes, sans chemin versionné. Un module publié non déclaré ne change rien.
-- `in-project-module-reaches-the-table` [de1ebc26]: Un module propre au projet, déclaré `local:`, apporte la même consigne, et seul le lieu affiché diffère.
-- `every-module-shows-its-location` [84ba3267]: La liste montre pour chaque module son lieu et son dossier. Un module absent est une absence déclarée, jamais une case vide.
-- `brought-once-and-overridden` [a13b3b84]: Un module apporté par d'autres n'apparaît qu'une fois, et c'est la déclaration du projet qui s'affiche.
-- `same-verdict-from-two-locations` [abcc7cd5]: Un module local qui produirait des constats publié reçoit les mêmes verdicts, quel que soit le lieu d'où on le vérifie.
-- `two-modules-one-key` [914f0c65]: Un conflit nomme les deux dossiers, n'en utilise aucun, bloque ses seules consignes, et la vérification échoue une seule fois. Les autres déclarations restent résolues.
-- `one-directory-two-paths` [42ece055]: Un module atteint par deux chemins vers un même dossier est un seul module, utilisé, dont le lieu n'est signalé qu'une fois.
-- `checkout-beside-its-published-copy` [86c56264]: Une copie partagée déclarée est utilisée, sans conflit. Le module publié installé à côté n'est pas exécuté.
-- `bare-name-shadowed` [757ca8ab]: Un nom nu répondu par un module publié et une copie prend le lieu le plus étroit, nomme tous les lieux et la correction, sans échec.
-- `no-outside-path-versioned` [d2f858f8]: Un module partagé est déclaré par sa clé `shared:`, aucun chemin hors du projet n'apparaît dans les fichiers versionnés, et le fichier local est exclu de Git.
-- `env-file-as-people-write-it` [60e6b30a]: Un fichier local mal écrit, avec `export`, espaces, guillemets ou commentaire, donne quand même le dossier partagé. Vide, ou nommant un dossier absent, il est signalé.
+# De la déclaration d'un module à son dossier [9fd35b0f]
+
+- `one-pass-three-tiers, a-stated-place-never-a-search` [8dacef8c]: Les trois lieux sont lus en une passe, et aucun ne remplace un autre. Chaque lieu ne lit qu'un dossier par entrée, sans fouiller.
+- `location-in-the-key, no-path-outside-the-project` [10788358]: La clé porte le module et sa source, sans autre champ à contredire. Aucun fichier versionné ne nomme de chemin hors du projet, ni n'omet le lieu.
+- `the-machines-half` [03517632]: Le lieu `shared` est donné par la variable `SCRUMIA_SHARED_DIR` du fichier local, jamais versionné. Un clone sans lui signale des absences, et c'est le bon départ.
+- `a-path-not-a-setting` [44f38ff6]: Les chemins et valeurs de cette machine vivent dans deux fichiers locaux, exclus de Git. La variable de dossier partagé n'est pas un réglage.
+- `the-environment-wins, whoever-resolves-loads-it` [fc85a0f5]: Une variable déjà posée dans l'environnement l'emporte sur le fichier. Tout lecteur qui transforme une déclaration en lieu charge ce fichier.
+- `an-empty-file-is-reported` [8f7b78e9]: Un fichier local qui ne pose rien, ou qui nomme un dossier absent, est signalé et non ignoré.
+- `declares-not-runs` [26633c11]: Un affichage qui ne fait que répéter les déclarations ne prouve aucune présence : son titre dit « déclarés », jamais « en marche ».
+- `one-module-two-routes, the-declaration-already-chose` [a3a8c0ca]: Deux chemins vers les mêmes fichiers forment un seul module, et une copie dans un lieu non déclaré n'est pas un rival.
+- `location-is-reported` [71e89a53]: Chaque module signale d'où il vient, pour qu'une copie locale divergente ne tourne pas en silence.
+- `brought-modules` [a38e6e5f]: Un module apporte ses dépendances, à même source et portée. La déclaration du projet l'emporte, et une dépendance vers un autre marché n'apporte aucune déclaration.
+- `shadow` [2580cad4]: Une déclaration sans lieu, répondue par plusieurs lieux, prend le lieu le plus étroit, et le rapport le dit à chaque fois, avec la correction.
+- `conflict, a-conflict-blocks-one-module` [e89fe452]: Deux modules pour une même clé forment un conflit : aucun n'est utilisé, et seule cette déclaration est bloquée. Seule la vérification des dépendances échoue alors.
+- `withdrawn-declaration` [e04498dc]: Une déclaration dont le module a quitté sa source est retirée, et la vérification des dépendances échoue.
+- `an-unreadable-configuration-stops` [d84c2d23]: Une configuration illisible est une erreur sur toutes les sorties. Une composition vide, elle, est légitime.
+- `modules-surface` [a74138f8]: La liste des modules montre le lieu de chaque module résolu, le lieu attendu d'un absent, et toutes les racines d'un conflit ou d'une `shadow`.
+- `brought-is-shown` [b335eaf1]: Un module apporté par un autre est montré avec la clé qui l'apporte, et compté à part.
+- `register-table` [0aac94fd]: Un tableau de registre montre les modules résolus et les `shadow`, sans les absents ni les conflits, et ne fait jamais échouer.
+- `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
+- `location-in-json` [79d63268]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
+- `modules-in-json, no-outside-consumer-yet` [f336fa4d]: Le JSON n'est pas un contrat d'API, car aucun outil extérieur ne le lit encore. Il donne un objet par déclaration, avec la liste de ses racines.
+- `marketplace-tier, module-dir-override` [4aa11a0f]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, et `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
+- `shared-tier` [a43bd102]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
+- `local-tier` [646caa99]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.
+- `reading-the-env-file` [11ebdc5f]: Le fichier local se lit ligne à ligne, en `CLÉ=valeur`. Rien n'est développé ni interprété, et seule `SCRUMIA_SHARED_DIR` est lue.
+- `binding` [64bf0e73]: Une déclaration lie une racine dont le nom et le lieu concordent. Une clé `local:` ne lie jamais un module publié.
+- `rank-is-written` [f57779dd]: La priorité `local`, `shared`, `marketplace` est écrite dans le code, non dans l'ordre de découverte.
+- `four-outcomes` [012100e7]: Chaque déclaration a un seul état : `resolved`, `absent`, `shadow` ou `conflict`, selon le nombre et le lieu des racines trouvées.
+- `three-sets-of-roots` [bbe0adae]: La plupart des lectures suivent les racines liées. Les contrôles d'identité en lisent un ensemble réduit par nom, en préférant la racine liée.
+- `no-new-dependency` [2efd82d7]: Aucun outil nouveau n'est requis : bash, jq et un lecteur YAML déjà présents suffisent.
+- `limit-ci` [e44dc3c5]: Limite connue : la CI n'exerce que le dossier de modules forcé, jamais le PATH. Les lieux partagé et local, eux, sont testés.
+- `limit-two-keys-one-root` [f8294418]: Limite connue : deux clés vers un même dossier doublent des consignes sans le dire.
+- `limit-no-command-outside-a-marketplace` [2ccbb2c7]: Limite connue : un module lié hors marché ne peut publier de commande, et la vérification l'accepte quand même.
+- `shared-checkout-reaches-the-table` [214b1005]: Un module placé dans le dossier partagé apporte sa consigne après deux gestes, sans chemin versionné. Un module publié non déclaré ne change rien.
+- `in-project-module-reaches-the-table` [bfa3bd64]: Un module propre au projet, déclaré `local:`, apporte la même consigne, et seul le lieu affiché diffère.
+- `every-module-shows-its-location` [fb5f698c]: La liste montre pour chaque module son lieu et son dossier. Un module absent est une absence déclarée, jamais une case vide.
+- `brought-once-and-overridden` [56ae6509]: Un module apporté par d'autres n'apparaît qu'une fois, et c'est la déclaration du projet qui s'affiche.
+- `same-verdict-from-two-locations` [d050d2f9]: Un module local qui produirait des constats publié reçoit les mêmes verdicts, quel que soit le lieu d'où on le vérifie.
+- `two-modules-one-key` [bf50dcf3]: Un conflit nomme les deux dossiers, n'en utilise aucun, bloque ses seules consignes, et la vérification échoue une seule fois. Les autres déclarations restent résolues.
+- `one-directory-two-paths` [817bae04]: Un module atteint par deux chemins vers un même dossier est un seul module, utilisé, dont le lieu n'est signalé qu'une fois.
+- `checkout-beside-its-published-copy` [8aca4410]: Une copie partagée déclarée est utilisée, sans conflit. Le module publié installé à côté n'est pas exécuté.
+- `bare-name-shadowed` [98c14274]: Un nom nu répondu par un module publié et une copie prend le lieu le plus étroit, nomme tous les lieux et la correction, sans échec.
+- `no-outside-path-versioned` [ef2bfc99]: Un module partagé est déclaré par sa clé `shared:`, aucun chemin hors du projet n'apparaît dans les fichiers versionnés, et le fichier local est exclu de Git.
+- `env-file-as-people-write-it` [3316d796]: Un fichier local mal écrit, avec `export`, espaces, guillemets ou commentaire, donne quand même le dossier partagé. Vide, ou nommant un dossier absent, il est signalé.

@@ -1,10 +1,12 @@
-- `ticket` [b6dd1c8e]: Le numéro du ticket, un entier à partir de un, tel que la personne ou l'agent le cite.
-- `in-session` [87b67f5c]: Oui si la session a traité le ticket, non s'il n'était que nommé. Le module seul écrit « ? » pour un ticket non évalué.
-- `status` [9e73f997]: Une colonne du suivi, ou `Unknown`.
-- `remaining` [0117fceb]: Ce qui reste à faire, en une phrase qui permet de voir l'état, ou « rien ». Jamais vide.
-- `title` [1ad98ed4]: Un court titre, facultatif.
-- `mandatory-parts` [8631cb76]: Dans chaque appel, le numéro, la prise en compte, le statut et ce qui reste sont obligatoires. Le titre ne l'est pas.
-- `one-row-per-ticket` [cbc0302e]: Enregistrer un ticket déjà présent met à jour sa ligne. Un ticket n'apparaît jamais deux fois.
-- `not-assessed` [46b33efc]: Un ticket que personne n'a évalué affiche « ? », le statut `Unknown` et « Pas encore évalué ». Il reste dans la table jusqu'à ce que l'agent l'enregistre.
-- `updated-in-place` [1e85417e]: Un ticket enregistré à nouveau met sa ligne à jour, sans doublon. Sans reste à faire, il n'est plus ouvert.
-- `malformed-refused` [99f66ca6]: Un appel incomplet ou mal typé est refusé avec sa raison, et rien n'entre dans la table.
+# Une ligne du tableau des tickets [df3eb166]
+
+- `ticket` [098d9ad9]: Le numéro du ticket, un entier à partir de un, tel que la personne ou l'agent le cite.
+- `in-session` [d9710689]: Oui si la session a traité le ticket, non s'il n'était que nommé. Le module seul écrit « ? » pour un ticket non évalué.
+- `status` [ba9513d9]: Une colonne du suivi, ou `Unknown`.
+- `remaining` [335fbb6f]: Ce qui reste à faire, en une phrase qui permet de voir l'état, ou « rien ». Jamais vide.
+- `title` [7e5f4ae9]: Un court titre, facultatif.
+- `mandatory-parts` [e75c7a20]: Dans chaque appel, le numéro, la prise en compte, le statut et ce qui reste sont obligatoires. Le titre ne l'est pas.
+- `one-row-per-ticket` [b1676aca]: Enregistrer un ticket déjà présent met à jour sa ligne. Un ticket n'apparaît jamais deux fois.
+- `not-assessed` [1754cad9]: Un ticket que personne n'a évalué affiche « ? », le statut `Unknown` et « Pas encore évalué ». Il reste dans la table jusqu'à ce que l'agent l'enregistre.
+- `updated-in-place` [647afd4f]: Un ticket enregistré à nouveau met sa ligne à jour, sans doublon. Sans reste à faire, il n'est plus ouvert.
+- `malformed-refused` [58ea5b0e]: Un appel incomplet ou mal typé est refusé avec sa raison, et rien n'entre dans la table.

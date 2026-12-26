@@ -1,32 +1,34 @@
-- `routed-by-the-diff` [cfa00ff3]: Le contrôle 2 se règle sur ce que le changement fait réellement, pas sur l'étiquette seule. Un écart entre les deux ne signale rien à lui seul.
-- `small-and-obvious-needs-none` [4c48bc1f]: Pas de relecture si le ticket est de taille S, à risque faible ou moyen, sans impact métier, et qu'une règle ou un usage répond déjà.
-- `business-impact-is-reviewed` [e244f025]: Tout changement métier, règle, vocabulaire, montant ou engagement légal, est relu par le métier avec le tech, même petit.
-- `in-doubt-it-is-reviewed` [0522d249]: Au moindre doute sur une des trois conditions, la relecture a lieu. L'exécutant peut la demander, mais jamais s'en passer seul.
-- `when-the-gap-is-a-signal` [edcc3973]: Un écart devient un signal de cadrage si les questions de portée, posées à ce qui a été touché, donneraient une taille plus haute que l'étiquette.
-- `signal-goes-to-the-manager` [5e112e71]: Le signal est adressé au manager, qui a posé l'étiquette et s'appuie dessus pour router.
-- `signal-is-recorded` [8bf7f89c]: Le signal est consigné sur le travail, pas seulement mentionné, car la rétrospective lit des traces et non des conversations.
-- `nothing-owed-on-receipt` [6b1133bb]: Ce que le manager doit faire à la réception n'est écrit nulle part, volontairement, et ne se déduit pas de la réception.
-- `signal-venue-is-the-trackers` [07b91942]: L'endroit où le signal est consigné relève de l'outil de suivi. Sans outil, l'obligation reste entière.
-- `outcome-is-recorded` [8ced4073]: Un ticket n'est complet au contrôle 2 que si le résultat de sa relecture est noté, en trois états : exécutée, non requise, non exécutée.
-- `state-run` [788c9439]: « Exécutée » : la relecture a eu lieu par le rôle, avec un verdict joint. Le moyen d'atteindre le rôle ne compte pas.
-- `state-not-required` [15911fd1]: « Non requise » : le changement est petit et évident. Le bilan le déduit des étiquettes et du diff, jamais l'exécutant.
-- `state-not-run` [90d32b56]: « Non exécutée » : une relecture requise n'a pas eu lieu par son rôle. Sa cause est obligatoire, c'est le seul état d'échec.
-- `skip-is-a-cause` [f7861faf]: « Sautée » et « injoignable » sont des causes de « non exécutée », et non des états.
-- `self-review-is-not-run` [d1d36db6]: Une relecture faite par l'exécutant lui-même ne compte pas comme relecture de rôle, et reste « non exécutée ».
-- `same-decision-whatever-the-cause` [a14b562b]: Devant une relecture requise et absente, l'humain prend à la fusion la même décision, quelle qu'en soit la cause.
-- `the-role-records-it` [f3ed15cb]: Le verdict est écrit par l'agent du rôle, sur le ticket, jamais par l'exécutant, car une trace écrite par la même exécution disparaît avec elle.
-- `attributable-or-absent` [099fd144]: Un verdict qui ne nomme pas son rôle compte comme absent, donc « non exécutée ». Le rapport de l'exécutant n'est pas une trace.
-- `orchestrator-net` [62896407]: Si le verdict d'un rôle manque au contrôle 3, l'orchestrateur lance lui-même la relecture, sur une absence vérifiable.
-- `who-says-the-rest` [6f9eb9d7]: Les mots du verdict, sa ligne et son support sont définis ailleurs. Sans outil de suivi, l'obligation reste, et une absence vaut « non exécutée ».
-- `small-label-business-diff` [34ba0273]: Un ticket de taille S dont le diff change quelque chose pour le métier est relu par le métier, avec le tech, quelle que soit l'étiquette.
-- `obvious-spec-edit-needs-none` [5427ac2c]: Un ticket S à risque faible qui ajoute un libellé exigé par les règles d'accessibilité n'est relu par aucun rôle.
-- `small-but-risky-is-reviewed` [ff3ed3b1]: Un ticket S à risque élevé, comme une modification de la connexion, est relu, même s'il paraît évident.
-- `understated-label-is-signalled` [e90f7763]: Un ticket S qui change une règle utilisée ailleurs aurait dû être plus grand : l'écart est signalé au manager et consigné sur le travail.
-- `signal-only-in-the-run-fails` [247051ac]: Un signal qui n'existe que dans l'exécution, sans trace après elle, fait échouer ce critère : un écart que personne ne peut lire n'est pas signalé.
-- `correct-label-no-signal` [70d9a89c]: Un ticket M qui touche les spécifications métier, mais dont la règle ne sert qu'à sa fonctionnalité, est relu sans signal : l'étiquette était juste.
-- `signed-verdict-completes` [d93cdf04]: Un verdict signé par le rôle, posté sur le ticket, rend le ticket complet, avec le rôle et le verdict cités.
-- `not-run-is-said-with-its-cause` [8cc7a9fa]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.
-- `small-scope-needs-none` [ceec93d0]: Un petit changement évident est déclaré « non requis » par le bilan, qui dit ce qui le rend évident.
-- `asserted-not-required-refused` [cc1927b8]: Un ticket où l'exécutant déclare « non requis » alors que les étiquettes, le diff ou un doute exigent une relecture est non conforme.
-- `unsigned-verdict-is-absent` [37ba7802]: Un verdict sur le ticket qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
-- `net-returns-blocked` [017ca983]: Un verdict bloquant posté sur la pull request la laisse ouverte, renvoie la carte en cours et fait signaler le ticket par le bilan.
+# La relecture par les rôles, contrôle 2 [acb647e2]
+
+- `routed-by-the-diff` [f84b017a]: Le contrôle 2 se règle sur ce que le changement fait réellement, pas sur l'étiquette seule. Un écart entre les deux ne signale rien à lui seul.
+- `small-and-obvious-needs-none` [6a058812]: Pas de relecture si le ticket est de taille S, à risque faible ou moyen, sans impact métier, et qu'une règle ou un usage répond déjà.
+- `business-impact-is-reviewed` [2e5d00d7]: Tout changement métier, règle, vocabulaire, montant ou engagement légal, est relu par le métier avec le tech, même petit.
+- `in-doubt-it-is-reviewed` [3a1f66a0]: Au moindre doute sur une des trois conditions, la relecture a lieu. L'exécutant peut la demander, mais jamais s'en passer seul.
+- `when-the-gap-is-a-signal` [b33dfac0]: Un écart devient un signal de cadrage si les questions de portée, posées à ce qui a été touché, donneraient une taille plus haute que l'étiquette.
+- `signal-goes-to-the-manager` [bf14bf2b]: Le signal est adressé au manager, qui a posé l'étiquette et s'appuie dessus pour router.
+- `signal-is-recorded` [43a61576]: Le signal est consigné sur le travail, pas seulement mentionné, car la rétrospective lit des traces et non des conversations.
+- `nothing-owed-on-receipt` [b9e92095]: Ce que le manager doit faire à la réception n'est écrit nulle part, volontairement, et ne se déduit pas de la réception.
+- `signal-venue-is-the-trackers` [1b936168]: L'endroit où le signal est consigné relève de l'outil de suivi. Sans outil, l'obligation reste entière.
+- `outcome-is-recorded` [843ea697]: Un ticket n'est complet au contrôle 2 que si le résultat de sa relecture est noté, en trois états : exécutée, non requise, non exécutée.
+- `state-run` [6ea052ca]: « Exécutée » : la relecture a eu lieu par le rôle, avec un verdict joint. Le moyen d'atteindre le rôle ne compte pas.
+- `state-not-required` [ecfa416d]: « Non requise » : le changement est petit et évident. Le bilan le déduit des étiquettes et du diff, jamais l'exécutant.
+- `state-not-run` [720376e6]: « Non exécutée » : une relecture requise n'a pas eu lieu par son rôle. Sa cause est obligatoire, c'est le seul état d'échec.
+- `skip-is-a-cause` [12233616]: « Sautée » et « injoignable » sont des causes de « non exécutée », et non des états.
+- `self-review-is-not-run` [0b15ea6a]: Une relecture faite par l'exécutant lui-même ne compte pas comme relecture de rôle, et reste « non exécutée ».
+- `same-decision-whatever-the-cause` [e5012c0d]: Devant une relecture requise et absente, l'humain prend à la fusion la même décision, quelle qu'en soit la cause.
+- `the-role-records-it` [a4c345c8]: Le verdict est écrit par l'agent du rôle, sur le ticket, jamais par l'exécutant, car une trace écrite par la même exécution disparaît avec elle.
+- `attributable-or-absent` [6e05faee]: Un verdict qui ne nomme pas son rôle compte comme absent, donc « non exécutée ». Le rapport de l'exécutant n'est pas une trace.
+- `orchestrator-net` [5a213e45]: Si le verdict d'un rôle manque au contrôle 3, l'orchestrateur lance lui-même la relecture, sur une absence vérifiable.
+- `who-says-the-rest` [faf6a88e]: Les mots du verdict, sa ligne et son support sont définis ailleurs. Sans outil de suivi, l'obligation reste, et une absence vaut « non exécutée ».
+- `small-label-business-diff` [27921106]: Un ticket de taille S dont le diff change quelque chose pour le métier est relu par le métier, avec le tech, quelle que soit l'étiquette.
+- `obvious-spec-edit-needs-none` [a2f6c370]: Un ticket S à risque faible qui ajoute un libellé exigé par les règles d'accessibilité n'est relu par aucun rôle.
+- `small-but-risky-is-reviewed` [0e8af010]: Un ticket S à risque élevé, comme une modification de la connexion, est relu, même s'il paraît évident.
+- `understated-label-is-signalled` [8665eb55]: Un ticket S qui change une règle utilisée ailleurs aurait dû être plus grand : l'écart est signalé au manager et consigné sur le travail.
+- `signal-only-in-the-run-fails` [3f7c2b0d]: Un signal qui n'existe que dans l'exécution, sans trace après elle, fait échouer ce critère : un écart que personne ne peut lire n'est pas signalé.
+- `correct-label-no-signal` [c41a8990]: Un ticket M qui touche les spécifications métier, mais dont la règle ne sert qu'à sa fonctionnalité, est relu sans signal : l'étiquette était juste.
+- `signed-verdict-completes` [2eebabfc]: Un verdict signé par le rôle, posté sur le ticket, rend le ticket complet, avec le rôle et le verdict cités.
+- `not-run-is-said-with-its-cause` [85a48393]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.
+- `small-scope-needs-none` [55ccd7c1]: Un petit changement évident est déclaré « non requis » par le bilan, qui dit ce qui le rend évident.
+- `asserted-not-required-refused` [3bdf5245]: Un ticket où l'exécutant déclare « non requis » alors que les étiquettes, le diff ou un doute exigent une relecture est non conforme.
+- `unsigned-verdict-is-absent` [c065b2e9]: Un verdict sur le ticket qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
+- `net-returns-blocked` [a9a4cea1]: Un verdict bloquant posté sur la pull request la laisse ouverte, renvoie la carte en cours et fait signaler le ticket par le bilan.

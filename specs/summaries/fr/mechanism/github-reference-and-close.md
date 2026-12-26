@@ -1,8 +1,10 @@
-- `reference-on-every-commit` [0307da9d]: Chaque commit de la branche porte une ligne `Refs:` vers son ticket : elle ne ferme rien et sert à retrouver les commits.
-- `one-close-in-the-body, github-closes-not-a-skill` [703eccfd]: La pull request qui livre le changement porte un seul `Closes` : GitHub ferme le ticket à la fusion, et aucun savoir-faire ne le ferme lui-même.
-- `no-keyword-in-a-commit` [66476756]: Aucun commit ne porte de mot de fermeture, qui agit même depuis la branche principale : répété, il brouille qui a fermé le ticket.
-- `subject-line-trap` [4c9ddf22]: Dans un titre, un mot de fermeture suivi d'un numéro ferme ce ticket, même par erreur, `fix` compris. Un autre ticket se cite dans `Refs:`.
-- `closing-keywords` [cae18eef]: Les mots de fermeture sont `close`, `fix` et `resolve`, avec leurs formes comme `closes` ou `closed`.
-- `closed-by-the-merge` [884ea3e8]: À la fusion, GitHub ferme le ticket grâce au `Closes` unique. Aucun savoir-faire ne l'appelle, et les lignes `Refs:` ne ferment rien.
-- `keyword-in-commits-refused` [a100b35f]: Une branche dont chaque commit répète le mot de fermeture n'est pas conforme, car plusieurs artefacts revendiquent la fermeture.
-- `every-commit-found` [0ec3e40f]: Chercher les commits d'un ticket fusionné doit les renvoyer tous. Un résultat partiel est un échec.
+# Les commits citent le ticket, une seule pull request le ferme [e09447b3]
+
+- `reference-on-every-commit` [e75e075b]: Chaque commit de la branche porte une ligne `Refs:` vers son ticket : elle ne ferme rien et sert à retrouver les commits.
+- `one-close-in-the-body, github-closes-not-a-skill` [2315697a]: La pull request qui livre le changement porte un seul `Closes` : GitHub ferme le ticket à la fusion, et aucun savoir-faire ne le ferme lui-même.
+- `no-keyword-in-a-commit` [68577b4b]: Aucun commit ne porte de mot de fermeture, qui agit même depuis la branche principale : répété, il brouille qui a fermé le ticket.
+- `subject-line-trap` [fc4d4ec6]: Dans un titre, un mot de fermeture suivi d'un numéro ferme ce ticket, même par erreur, `fix` compris. Un autre ticket se cite dans `Refs:`.
+- `closing-keywords` [7637ffe2]: Les mots de fermeture sont `close`, `fix` et `resolve`, avec leurs formes comme `closes` ou `closed`.
+- `closed-by-the-merge` [10f4c2c4]: À la fusion, GitHub ferme le ticket grâce au `Closes` unique. Aucun savoir-faire ne l'appelle, et les lignes `Refs:` ne ferment rien.
+- `keyword-in-commits-refused` [37de7acf]: Une branche dont chaque commit répète le mot de fermeture n'est pas conforme, car plusieurs artefacts revendiquent la fermeture.
+- `every-commit-found` [98a816ad]: Chercher les commits d'un ticket fusionné doit les renvoyer tous. Un résultat partiel est un échec.

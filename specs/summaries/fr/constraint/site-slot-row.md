@@ -1,5 +1,7 @@
-- `one-drawing` [8d808f02]: Un seul composant dessine un slot. Il refuse les cartes voisines, « bientôt disponible », les décomptes, les signaux faits des seuls tirets et tout script pour ouvrir ou fermer.
-- `anatomy` [5c5f1853]: Une ligne montre un signe, un nom, une question, un trait pointillé et une réponse qui dit ce qui répond. Il y a une ligne par slot : six.
-- `empty-row` [a8359a83]: Une ligne vide a un nom estompé et un trait pointillé à côté de ses mots.
-- `native-accordion` [5960a20d]: Les lignes se replient seules : en ouvrir une ferme celle qui était ouverte dans son groupe, sans aucun script.
-- `what-a-slot-is-lives-elsewhere` [3232480a]: Le site ne fait que dessiner les slots : ce qu'ils sont et ce qu'une absence signifie sont définis ailleurs.
+# Sur le site, un slot se dessine d'une seule façon [99d206f2]
+
+- `one-drawing` [dbb1632e]: Un seul composant dessine un slot. Il refuse les cartes voisines, « bientôt disponible », les décomptes, les signaux faits des seuls tirets et tout script pour ouvrir ou fermer.
+- `anatomy` [c6cb5d9b]: Une ligne montre un signe, un nom, une question, un trait pointillé et une réponse qui dit ce qui répond. Il y a une ligne par slot : six.
+- `empty-row` [2321ee99]: Une ligne vide a un nom estompé et un trait pointillé à côté de ses mots.
+- `native-accordion` [182b7a83]: Les lignes se replient seules : en ouvrir une ferme celle qui était ouverte dans son groupe, sans aucun script.
+- `what-a-slot-is-lives-elsewhere` [4f45e16e]: Le site ne fait que dessiner les slots : ce qu'ils sont et ce qu'une absence signifie sont définis ailleurs.

@@ -1,3 +1,5 @@
-- `cited-or-not-shipped, never-a-source` [d2e391e7]: Une règle sans source reconnue n'est pas livrée, et jamais un article d'opinion ou un avis de forum ne fait source.
-- `removed-when-no-longer-stated` [f7417b76]: Une règle que la source ne dit plus est supprimée, jamais reformulée.
-- `one-file-per-behaviour` [f8d59dd6]: Cette spécification décrit ce que fait le module, pas des bonnes pratiques : celles-ci vont dans les règles du module, une par fichier, chacune citée.
+# Chaque règle du module cite sa source [8b5c48af]
+
+- `cited-or-not-shipped, never-a-source` [9a4556d5]: Une règle sans source reconnue n'est pas livrée, et jamais un article d'opinion ou un avis de forum ne fait source.
+- `removed-when-no-longer-stated` [0fe9ac59]: Une règle que la source ne dit plus est supprimée, jamais reformulée.
+- `one-file-per-behaviour` [8473d5e0]: Cette spécification décrit ce que fait le module, pas des bonnes pratiques : celles-ci vont dans les règles du module, une par fichier, chacune citée.

@@ -1,9 +1,18 @@
-- `file` [e5870c54]: One Markdown file per language, beside the bricks and not in them: agents work from rules and never load the summaries.
-- `line` [791db208]: A line sums up one rule, or several of one type that say one thing. Lines are read in their order.
-- `fingerprint` [29e4778e]: A fingerprint is computed from the rules' text. It is written in every language once the summary has been checked against its rules.
-- `the-rule-wins` [af1d9135]: A summary decides nothing. If it differs from its rule, the rule is right.
-- `plain-words` [2f958e26]: A summary takes one or two short sentences, with no trade word an outsider would have to look up.
-- `true-for-all` [d0fc4b3c]: A shared brick's summary is read on every feature page that includes it, so it names none of them.
-- `limits-are-kept` [b7fb4452]: What a rule does not cover is also said in its summary, or the summary promises more than the rule.
-- `changed-rule-is-said` [08a54851]: When a rule is reworded or removed, the check asks for its line to be read again, and nothing fails.
-- `out-of-place-refused` [0b1b3c10]: A summary of an unknown brick, in an unsupported language, or summing up one rule twice, is an error at check time.
+- `languages` [ff8a50f5]: The project lists the languages it is read in, and marks the one its specs are written in. One more line adds a language.
+- `file` [8a393ff2]: Each brick has one summary file per language.
+- `line` [791db208]: One line sums up one rule, or several that say the same thing. The order of the lines is the reading order.
+- `translated-title` [fc14d8e8]: A translation also gives the title of the brick.
+- `areas-translated` [b7b09710]: The names of the areas, and what they cover, are translated too.
+- `fingerprint` [e88ceb65]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
+- `where-each-stands` [127d783b]: One command says, for each language, what is up to date, late or missing.
+- `the-rule-wins` [af1d9135]: A summary decides nothing. When it differs from its rule, the rule is right.
+- `plain-words` [2f958e26]: One or two short sentences, in words anybody knows.
+- `true-for-all` [d0fc4b3c]: The summary of a shared brick stays general, since several features show it.
+- `limits-are-kept` [b7fb4452]: The summary also says what the rule does not cover.
+- `never-in-the-prompt` [a1b8ce2b]: Agents read the rules only. Adding a language never makes their text longer.
+- `late-is-said` [94ea779f]: A late or missing translation is said, and blocks nothing.
+- `changed-rule-is-said` [08a54851]: When a rule changes, its summary is marked to be read again.
+- `translation-follows` [36096cf9]: When the main sentence or the title changes, the translation is marked too, until somebody reads it.
+- `new-language-in-one-line` [745fb156]: What a new language lacks is said in one line, not in hundreds.
+- `summaries-stay-out-of-the-prompt` [8265a637]: The commands agents read bricks with print no summary.
+- `out-of-place-refused` [f15e4014]: A summary of an unknown brick, in an unlisted language, or that sums up a rule twice, is refused.

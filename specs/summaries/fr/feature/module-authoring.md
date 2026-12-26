@@ -1,32 +1,34 @@
-- `value` [faeb8b80]: Une procédure utile à plusieurs endroits devient un module conforme, fait en une seule passe guidée. Sans elle, le module serait improvisé, donc jamais contrôlé.
-- `measure` [91eb6d7f]: Un module produit par la passe doit sortir sans défaut au contrôle, et une promotion ne réécrit aucun fichier.
-- `the-pass, clean-on-the-first-check` [7c56a49c]: La passe pose des questions, refuse, et peut ne rien créer. Son résultat passe le contrôle du premier coup, sinon elle n'est pas finie.
-- `states-none-of-the-standard` [b9633a1f]: La passe applique les règles de structure décrites ailleurs, sans jamais les recopier.
-- `created-where-first-used` [26f100c3]: Un module se crée à l'endroit le plus étroit qui couvre son besoin, et se déplace si ce besoin apparaît ailleurs.
-- `not-the-marketplace-first` [04d25f9a]: Publier avant un second usage coûte une version et un délai à chaque correction. Commencer dans le projet ne coûte rien.
-- `promotion-moves-never-reshapes` [82bd9d17]: La promotion déplace le module et ses déclarations, sans réécrire ses fichiers. Ce n'est ni une publication ni une hausse de version, mais l'une ou l'autre peut suivre.
-- `the-manifest-does-not-move` [e4e3ee02]: La fiche du module reste identique lors d'une promotion, version comprise. La fiche de la marketplace en découle, jamais l'inverse.
-- `honest-from-creation` [26cc7042]: Créé dans un projet, un module garde la fiche qu'il aurait partout, sans les seuls champs faux ici. La promotion n'ajoute rien au passage.
-- `demotion` [fe7eaef7]: Un module servant à un seul projet y revient. Les adoptants sont prévenus par la règle de versions, ou le vide est signalé.
-- `editing-is-the-same-pass, names-the-commit-signal` [97b2358f]: Modifier suit la même passe et le même contrôle, sans raccourci. La passe nomme le type et la portée du commit, sans annoncer de niveau.
-- `below-the-threshold, enumerates-no-destination` [a30cd36a]: Une règle permanente, ou moins d'environ trois préoccupations distinctes, ne fait pas de module. La passe renvoie vers l'arbre de placement, sans le recopier.
-- `no-slot-for-a-module` [dbcb640f]: Pas d'emplacement nouveau sauf si un vrai projet le remplirait autrement. Sinon, une capacité en plus, ou un module sans emplacement.
-- `refusals-not-guidance` [0ed191f5]: Ces règles sont écrites comme des refus, car un agent à qui l'on demande un module en créera un.
-- `writes-nothing-for-nothing` [7c2b0b7c]: Quand il n'y a rien à écrire, la passe n'écrit rien. Un espace réservé compte comme un défaut.
-- `who-checks-the-manifest` [3c93a61e]: Le contrôle impose les champs du schéma de la fiche. L'audit vérifie qu'une publication nommée existe.
-- `no-promotion-onto-a-name-in-use` [a7845a48]: Une promotion sur un nom déjà occupé est refusée avant tout déplacement, en nommant le module en place, sa source et les noms qu'il capturerait.
-- `two-ways-out, carried-at-the-moment-of-the-move` [c6f5ead5]: Deux voies restent : renommer avec le délai de versions, ou changer de destination. Seul un nom encore porté au moment du déplacement compte.
-- `no-mechanics-here` [e905c441]: Aucun mécanisme ici : le contrôle et la recherche hors marketplace sont décrits ailleurs, la passe est un savoir-faire de l'agent.
-- `first-run-clean` [ad7a64b5]: Si le besoin a au moins trois sujets distincts et qu'aucun module n'y répond, une passe complète donne un module accepté sans retouche.
-- `this-projects-need` [42be7c72]: Un besoin propre au projet donne un module dans le projet, et la portée déduite est annoncée pour être contredite.
-- `one-persons-need` [137c0477]: Le besoin d'une personne sur ses projets donne un module dans le dossier partagé, atteint par la résolution prévue, sans chemin propre à la passe.
-- `anyones-need` [92c2b919]: Un besoin de tous les utilisateurs de ScrumIA vise la marketplace, et deux obligations, versions et délai de retrait, sont énoncées avant toute création.
-- `promotion-is-byte-identical` [b600bbe0]: Une promotion ne change que l'emplacement et les déclarations. Chaque fichier reste identique, fiche comprise sans champ ajouté, et le verdict du contrôle aussi.
-- `demotion-invents-nothing` [44f20539]: Un retour dans un projet ne réécrit aucun fichier. Les adoptants sont prévenus par la règle de versions, rien d'autre.
-- `edit-introducing-a-finding, findings-already-there` [1c09a92b]: Une modification qui crée un défaut est signalée avant le succès, et les défauts déjà présents sont montrés à part.
-- `type-and-scope-no-level` [6c53e68e]: Changer ce qu'un savoir-faire demande à l'agent nomme le type et la portée du commit, renvoie à la règle de versions, et n'annonce aucun niveau.
-- `one-rule-is-not-a-module, two-concerns-are-not-a-module` [31f61a7b]: Une seule règle, deux préoccupations ou une procédure sans registre ne donnent aucun module, et l'arbre indique la destination.
-- `slot-refused` [09931f16]: Un créneau réclamé sans projet réel pour le remplir est refusé, et la passe propose une capacité ou un module sans créneau.
-- `three-absences` [824f1c4a]: Un module sans registre, réglage ni nom publié n'a ni fichier de registre, ni section de réglages, ni titre vide. Un fichier de dépendances reste permis.
-- `created-nothing-is-a-result` [77de59d3]: Si la passe conclut qu'aucun module n'est justifié, elle le dit avec sa raison, sans rien modifier, et c'est un succès.
-- `shadowing-move-refused, swap-refused` [88f3ddc0]: Une promotion sur un nom déjà porté est refusée avant tout déplacement, et un échange l'est tant que le nouveau nom n'est pas publié à destination.
+# Créer un module [5fab3790]
+
+- `value` [f1cc9363]: Une procédure utile à plusieurs endroits devient un module conforme, fait en une seule passe guidée. Sans elle, le module serait improvisé, donc jamais contrôlé.
+- `measure` [cc83430e]: Un module produit par la passe doit sortir sans défaut au contrôle, et une promotion ne réécrit aucun fichier.
+- `the-pass, clean-on-the-first-check` [3a838dc3]: La passe pose des questions, refuse, et peut ne rien créer. Son résultat passe le contrôle du premier coup, sinon elle n'est pas finie.
+- `states-none-of-the-standard` [586f9f63]: La passe applique les règles de structure décrites ailleurs, sans jamais les recopier.
+- `created-where-first-used` [86c05c48]: Un module se crée à l'endroit le plus étroit qui couvre son besoin, et se déplace si ce besoin apparaît ailleurs.
+- `not-the-marketplace-first` [c9bdcf00]: Publier avant un second usage coûte une version et un délai à chaque correction. Commencer dans le projet ne coûte rien.
+- `promotion-moves-never-reshapes` [7f2d961c]: La promotion déplace le module et ses déclarations, sans réécrire ses fichiers. Ce n'est ni une publication ni une hausse de version, mais l'une ou l'autre peut suivre.
+- `the-manifest-does-not-move` [87814dc2]: La fiche du module reste identique lors d'une promotion, version comprise. La fiche de la marketplace en découle, jamais l'inverse.
+- `honest-from-creation` [384274f1]: Créé dans un projet, un module garde la fiche qu'il aurait partout, sans les seuls champs faux ici. La promotion n'ajoute rien au passage.
+- `demotion` [5094fa89]: Un module servant à un seul projet y revient. Les adoptants sont prévenus par la règle de versions, ou le vide est signalé.
+- `editing-is-the-same-pass, names-the-commit-signal` [49ccdfe3]: Modifier suit la même passe et le même contrôle, sans raccourci. La passe nomme le type et la portée du commit, sans annoncer de niveau.
+- `below-the-threshold, enumerates-no-destination` [b6d5199a]: Une règle permanente, ou moins d'environ trois préoccupations distinctes, ne fait pas de module. La passe renvoie vers l'arbre de placement, sans le recopier.
+- `no-slot-for-a-module` [d922bd7e]: Pas d'emplacement nouveau sauf si un vrai projet le remplirait autrement. Sinon, une capacité en plus, ou un module sans emplacement.
+- `refusals-not-guidance` [b9874053]: Ces règles sont écrites comme des refus, car un agent à qui l'on demande un module en créera un.
+- `writes-nothing-for-nothing` [05ab551a]: Quand il n'y a rien à écrire, la passe n'écrit rien. Un espace réservé compte comme un défaut.
+- `who-checks-the-manifest` [3f69ae7e]: Le contrôle impose les champs du schéma de la fiche. L'audit vérifie qu'une publication nommée existe.
+- `no-promotion-onto-a-name-in-use` [3633e996]: Une promotion sur un nom déjà occupé est refusée avant tout déplacement, en nommant le module en place, sa source et les noms qu'il capturerait.
+- `two-ways-out, carried-at-the-moment-of-the-move` [00d28268]: Deux voies restent : renommer avec le délai de versions, ou changer de destination. Seul un nom encore porté au moment du déplacement compte.
+- `no-mechanics-here` [3dae802e]: Aucun mécanisme ici : le contrôle et la recherche hors marketplace sont décrits ailleurs, la passe est un savoir-faire de l'agent.
+- `first-run-clean` [5485d606]: Si le besoin a au moins trois sujets distincts et qu'aucun module n'y répond, une passe complète donne un module accepté sans retouche.
+- `this-projects-need` [e445432a]: Un besoin propre au projet donne un module dans le projet, et la portée déduite est annoncée pour être contredite.
+- `one-persons-need` [da147667]: Le besoin d'une personne sur ses projets donne un module dans le dossier partagé, atteint par la résolution prévue, sans chemin propre à la passe.
+- `anyones-need` [4fa2c700]: Un besoin de tous les utilisateurs de ScrumIA vise la marketplace, et deux obligations, versions et délai de retrait, sont énoncées avant toute création.
+- `promotion-is-byte-identical` [742d3bb3]: Une promotion ne change que l'emplacement et les déclarations. Chaque fichier reste identique, fiche comprise sans champ ajouté, et le verdict du contrôle aussi.
+- `demotion-invents-nothing` [45987f37]: Un retour dans un projet ne réécrit aucun fichier. Les adoptants sont prévenus par la règle de versions, rien d'autre.
+- `edit-introducing-a-finding, findings-already-there` [ec11bcf2]: Une modification qui crée un défaut est signalée avant le succès, et les défauts déjà présents sont montrés à part.
+- `type-and-scope-no-level` [333d6fb4]: Changer ce qu'un savoir-faire demande à l'agent nomme le type et la portée du commit, renvoie à la règle de versions, et n'annonce aucun niveau.
+- `one-rule-is-not-a-module, two-concerns-are-not-a-module` [14587b35]: Une seule règle, deux préoccupations ou une procédure sans registre ne donnent aucun module, et l'arbre indique la destination.
+- `slot-refused` [1248a3a7]: Un créneau réclamé sans projet réel pour le remplir est refusé, et la passe propose une capacité ou un module sans créneau.
+- `three-absences` [22191ad2]: Un module sans registre, réglage ni nom publié n'a ni fichier de registre, ni section de réglages, ni titre vide. Un fichier de dépendances reste permis.
+- `created-nothing-is-a-result` [3746797a]: Si la passe conclut qu'aucun module n'est justifié, elle le dit avec sa raison, sans rien modifier, et c'est un succès.
+- `shadowing-move-refused, swap-refused` [ace97b5a]: Une promotion sur un nom déjà porté est refusée avant tout déplacement, et un échange l'est tant que le nouveau nom n'est pas publié à destination.

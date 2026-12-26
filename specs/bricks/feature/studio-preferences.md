@@ -19,13 +19,14 @@
 
 - `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
 - `theme`: The system's, light or dark.
-- `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the project wrote stays in its own language, and so does what the tool says of a file.
+- `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the tool says of a file stays in English.
+- `reading-language`: When the project lists several languages, titles, areas and summaries are read in the one chosen, the interface's at first. What is missing in it is read in the main one. The rules stay as the project wrote them.
 - `own-marks`: For each kind of brick and for the acceptance criteria, a colour and a symbol among those offered, emoji included. Two of them never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the type is always readable. For each module of the project, a colour and a picture. One button goes back to the first settings.
 - `where-it-is-kept`: The page says which file holds the choices. The copy that opens in a browser keeps them there.
 
 ## Data
 
-- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `font`, `theme`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
 
 ## Criteria
 
@@ -35,3 +36,4 @@
 - `widest-typeface-fits` (a11y): Given OpenDyslexic on a screen 390 pixels wide, when the main screens are opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.
 - `both-languages-whole` (limit): Given the interface in French, when every screen is opened, then no sentence of the studio is left in English. Test: `studio/tests/words.js`.
 - `colours-swap` (nominal): Given two kinds, when one takes the colour of the other, then the other takes its former one. Test: `studio/tests/page.js`.
+- `read-in-another-language` (nominal): Given a project in two languages, when the second is chosen for its texts, then titles, areas and summaries are in it, the interface stays as it was, and the search finds their words. Test: `studio/tests/page.js`.

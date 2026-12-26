@@ -1,19 +1,21 @@
-- `value` [48940fd9]: Un projet déclare dans une liste unique les modules qu'il fait tourner, et ne prend que ce dont il a besoin plutôt que toute la méthode. Les réponses de référence peuvent changer sans casser ses propres choix.
-- `measure` [7b161a2d]: Rien ne compte combien de projets font tourner quels modules : les modules choisis se lisent projet par projet, sans être additionnés.
-- `routing-first` [9a532c71]: Avant tout, les modules choisis orientent l'agent vers l'essentiel de sa tâche, pour qu'il lise peu. Adapter un module en découle, sans en être le but.
-- `documentation-and-data, no-capability-registry` [d27046e2]: Les modules se relient par la documentation et les données, jamais par une recherche cachée, comme un registre de capacités.
-- `claude-md-table, directive-table-later` [a9a8ad0d]: Le tableau de `CLAUDE.md` liste les modules branchés, écrit une seule fois. Le tableau des consignes se calcule à la demande, une fois la tâche connue.
-- `declared-not-copied, native-marketplace` [2d4d463e]: Un projet adopte un module en le déclarant dans ses réglages, jamais en le copiant. La distribution passe par la marketplace de Claude Code, sans installeur maison.
-- `one-repo-one-marketplace, external-sources` [aff1681c]: Les modules de ScrumIA viennent d'un dépôt unique, qui sert aussi de marketplace : un changement, une pull request. Un module tiers peut déclarer sa propre source.
-- `role-ships-with-its-capability` [c8d1959b]: Un module peut fournir le rôle permanent qui veille sur sa capacité, et ce rôle rejoint la liste unique des rôles.
-- `versioning-elsewhere, module-contracts-elsewhere` [21d4c335]: Hors champ : les versions, la migration et les réglages propres à chaque module. Cette fonctionnalité établit seulement qu'un module peut être branché dans un projet.
-- `summary-accuracy-unchecked` [0453c26f]: Hors champ : rien ne peut dire si le résumé d'une consigne correspond encore à son fragment, et aucun contrôle n'est prévu.
-- `no-interface` [882bd5a2]: Cette fonctionnalité n'a pas d'écran propre : les pages du site présentent les modules choisis, sans les mettre en œuvre.
-- `schema-ships-with-the-skill` [f11ecf2c]: La référence champ par champ des fichiers de données est livrée avec l'outil installé, et non ici, pour rester fidèle à sa version.
-- `slot` [61d01317]: Un emplacement est une question que le projet tranche une à une, et non une unité du mécanisme.
-- `register` [08c3ca7a]: Un registre est un point d'extension qui reçoit autant de réponses que le projet en a, et non un déclencheur.
-- `directive, fragment` [48e4d241]: Une consigne est une ligne du tableau, et son fragment est le fichier qu'elle désigne, d'une seule portée et d'un seul but.
-- `extension-is-not-coverage, no-area` [2b8df37d]: « Extension » ne veut pas dire couverture : déclarer suffit. « Zone » sonne comme un titre de section et perd la question.
-- `lives-in-the-kernel` [4edff3ab]: Le mécanisme vit dans le module noyau. Chaque module déclare ses ouvertures et ses apports dans ses propres fichiers.
-- `third-party-plugs-in` [1f27295b]: Un module tiers se livre depuis son propre dépôt et ne suppose aucun autre module. Il peut aussi ouvrir un registre qu'aucun module n'avait.
-- `role-found-through-one-list` [ad0a6ef5]: Le rôle permanent d'un module figure dans la liste unique des rôles, avec le module qui le fournit.
+# Des modules à assembler [06f4658b]
+
+- `value` [df77fc41]: Un projet déclare dans une liste unique les modules qu'il fait tourner, et ne prend que ce dont il a besoin plutôt que toute la méthode. Les réponses de référence peuvent changer sans casser ses propres choix.
+- `measure` [63e41983]: Rien ne compte combien de projets font tourner quels modules : les modules choisis se lisent projet par projet, sans être additionnés.
+- `routing-first` [95e7e1a0]: Avant tout, les modules choisis orientent l'agent vers l'essentiel de sa tâche, pour qu'il lise peu. Adapter un module en découle, sans en être le but.
+- `documentation-and-data, no-capability-registry` [5f43e271]: Les modules se relient par la documentation et les données, jamais par une recherche cachée, comme un registre de capacités.
+- `claude-md-table, directive-table-later` [eddeec03]: Le tableau de `CLAUDE.md` liste les modules branchés, écrit une seule fois. Le tableau des consignes se calcule à la demande, une fois la tâche connue.
+- `declared-not-copied, native-marketplace` [15aced86]: Un projet adopte un module en le déclarant dans ses réglages, jamais en le copiant. La distribution passe par la marketplace de Claude Code, sans installeur maison.
+- `one-repo-one-marketplace, external-sources` [fba4b0f6]: Les modules de ScrumIA viennent d'un dépôt unique, qui sert aussi de marketplace : un changement, une pull request. Un module tiers peut déclarer sa propre source.
+- `role-ships-with-its-capability` [255f1ad1]: Un module peut fournir le rôle permanent qui veille sur sa capacité, et ce rôle rejoint la liste unique des rôles.
+- `versioning-elsewhere, module-contracts-elsewhere` [5d601599]: Hors champ : les versions, la migration et les réglages propres à chaque module. Cette fonctionnalité établit seulement qu'un module peut être branché dans un projet.
+- `summary-accuracy-unchecked` [18af83ec]: Hors champ : rien ne peut dire si le résumé d'une consigne correspond encore à son fragment, et aucun contrôle n'est prévu.
+- `no-interface` [abf3660f]: Cette fonctionnalité n'a pas d'écran propre : les pages du site présentent les modules choisis, sans les mettre en œuvre.
+- `schema-ships-with-the-skill` [ca53b8b4]: La référence champ par champ des fichiers de données est livrée avec l'outil installé, et non ici, pour rester fidèle à sa version.
+- `slot` [8ce8dce8]: Un emplacement est une question que le projet tranche une à une, et non une unité du mécanisme.
+- `register` [9e1df10c]: Un registre est un point d'extension qui reçoit autant de réponses que le projet en a, et non un déclencheur.
+- `directive, fragment` [31c8c705]: Une consigne est une ligne du tableau, et son fragment est le fichier qu'elle désigne, d'une seule portée et d'un seul but.
+- `extension-is-not-coverage, no-area` [e445fbff]: « Extension » ne veut pas dire couverture : déclarer suffit. « Zone » sonne comme un titre de section et perd la question.
+- `lives-in-the-kernel` [526decc0]: Le mécanisme vit dans le module noyau. Chaque module déclare ses ouvertures et ses apports dans ses propres fichiers.
+- `third-party-plugs-in` [3147b942]: Un module tiers se livre depuis son propre dépôt et ne suppose aucun autre module. Il peut aussi ouvrir un registre qu'aucun module n'avait.
+- `role-found-through-one-list` [caa1b111]: Le rôle permanent d'un module figure dans la liste unique des rôles, avec le module qui le fournit.

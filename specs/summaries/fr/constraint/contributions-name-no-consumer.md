@@ -1,2 +1,4 @@
-- `keyed-by-register, no-consumer-named` [7b9037d2]: Une contribution se range par son registre et ne nomme ni savoir-faire, ni module, ni application.
-- `five-fields` [1f91acaf]: Chaque contribution indique un nom, un type, un champ « quand », un résumé d'une ligne et l'emplacement de sa règle.
+# Une contribution ne nomme pas qui l'utilise [6ea43a43]
+
+- `keyed-by-register, no-consumer-named` [f9025d98]: Une contribution se range par son registre et ne nomme ni savoir-faire, ni module, ni application.
+- `five-fields` [7fc2fc66]: Chaque contribution indique un nom, un type, un champ « quand », un résumé d'une ligne et l'emplacement de sa règle.

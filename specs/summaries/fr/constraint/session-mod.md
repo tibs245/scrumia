@@ -1,3 +1,5 @@
-- `function-hooks` [43e1c577]: Le module agit pendant la session : un outil, un bandeau, une commande ou un panneau.
-- `a-plugin-of-its-own, a-technique-not-a-need, a-plugin-like-any-other` [0299ec48]: C'est un module à part, qu'un projet peut ne pas installer.
-- `frozen-names` [41071650]: Son nom ne change pas sans être annoncé.
+# Ce qu'est un module qui agit pendant la session [36dd1a3c]
+
+- `function-hooks` [b711491a]: Le module agit pendant la session : un outil, un bandeau, une commande ou un panneau.
+- `a-plugin-of-its-own, a-technique-not-a-need, a-plugin-like-any-other` [1e316fd4]: C'est un module à part, qu'un projet peut ne pas installer.
+- `frozen-names` [4109dda5]: Son nom ne change pas sans être annoncé.

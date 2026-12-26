@@ -1,28 +1,30 @@
-- `value` [e0c74f20]: Pour qui pilote une longue session : une table de chaque ticket nommé, pour voir où chacun en est sans relire.
-- `measure` [33bad05f]: Pas encore mesuré : la valeur se vérifie en essayant la table dans une session.
-- `one-tool` [3fcfdfa4]: L'agent enregistre chaque ticket avec un seul outil : numéro, prise en compte, statut et ce qui reste.
-- `reported-not-read, told-to-read-the-board` [5df1ba8d]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.
-- `tied-to-the-session-id` [84a594a6]: La table suit l'identifiant de la session. Après `/clear` ou une reprise sous un nouvel identifiant, elle repart vide.
-- `thirty-sessions` [e5055e63]: Les trente sessions touchées le plus récemment gardent leur table. Les plus anciennes sont effacées.
-- `what-it-is-not` [ee5c1c36]: Ce n'est pas le module de suivi : la table ne déplace aucun ticket sur le tableau. Des autres modules, elle ne lit que les colonnes.
-- `the-pane` [8fd3873f]: `/issues` ouvre un volet qui montre la table, dans le terminal et dans l'application de bureau. Quand aucun ticket n'est nommé, le volet le dit.
-- `where-statuses-come-from` [c940a2ec]: Le volet indique toujours d'où viennent les statuts : les colonnes du suivi, ou les valeurs par défaut, et pourquoi elles servent.
-- `open-first` [69bfdeaf]: Les tickets ouverts passent avant ceux de la colonne terminée, chacun dans l'ordre des numéros, sous une ligne de résumé.
-- `names` [165bd4c6]: Le module s'appelle `scrumia-issues`, et son outil `mcp__scrumia-issues__track_issue`.
-- `tests` [371ce87f]: Chaque critère, y compris ceux des briques incluses, nomme le test qui le prouve.
-- `recorded` [fcfabce9]: Un ticket enregistré avec son statut et ce qui reste est accepté et compté ouvert.
-- `any-case` [d3d7ddca]: La casse n'importe pas, le statut garde l'écriture du tableau, et `Unknown` est toujours accepté.
-- `parallel-tickets` [5e341074]: Des tickets enregistrés en même temps restent tous dans la table, même ceux qu'un message nomme au même moment.
-- `own-columns, last-column-closes` [10eb4d30]: Seules les colonnes du suivi, lues au démarrage, sont acceptées, et un ticket dans la dernière colonne n'est plus ouvert.
-- `read-on-first-call` [03dfe0e4]: Sans démarrage préalable, les colonnes sont lues au premier appel, et le ticket est accepté.
-- `unreadable-tracker` [dfe90878]: Si le suivi est illisible, les six colonnes par défaut servent, et le volet dit pourquoi.
-- `told-to-read-the-board-first` [b71e7ee3]: Le module ne lance que les deux lectures des colonnes, et la description de l'outil demande de lire le tableau d'abord.
-- `same-id-same-table, clear-starts-empty` [f97d4205]: Une reprise sous le même identifiant retrouve la table. Après `/clear`, la nouvelle table est vide et l'ancienne reste à part.
-- `one-session-only` [7621b064]: Une autre session ne voit pas les tickets de celle-ci, et elle reçoit le rappel du ticket comme d'un ticket nouveau.
-- `least-recent-dropped` [69cd361c]: Seules les trente sessions les plus récemment touchées gardent leur table, et la moins touchée part en premier.
-- `pane-lists-both` [ad95499c]: Le volet montre un ticket nommé et un ticket enregistré avec ce qui reste, dans le terminal et dans l'application de bureau.
-- `pane-with-nothing` [b73c13c5]: Quand aucun ticket n'est nommé, le volet le dit.
-- `tried-by-a-person` [48c236cb]: Pas de test automatique : une personne essaie le module dans le terminal et dans l'application de bureau, puis note le résultat.
-- `failed-read-retried` [f005fa80]: Une lecture échouée n'est pas gardée : la lecture suivante relit les colonnes, et le volet les nomme.
-- `named-done-column` [c6fb6724]: Un ticket dans la colonne que `board.flow.done` désigne n'est plus ouvert. Sans colonnes, ce sont les clés de `board.options`, la dernière étant terminée.
-- `open-tickets-first` [621283e8]: Dans le volet, les tickets ouverts passent avant les autres, chaque groupe par numéro, sous la ligne de résumé.
+# Le tableau des tickets [e571ac48]
+
+- `value` [f7e65d59]: Pour qui pilote une longue session : une table de chaque ticket nommé, pour voir où chacun en est sans relire.
+- `measure` [0ec21ea6]: Pas encore mesuré : la valeur se vérifie en essayant la table dans une session.
+- `one-tool` [91415109]: L'agent enregistre chaque ticket avec un seul outil : numéro, prise en compte, statut et ce qui reste.
+- `reported-not-read, told-to-read-the-board` [d368ce5e]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.
+- `tied-to-the-session-id` [a8c934b7]: La table suit l'identifiant de la session. Après `/clear` ou une reprise sous un nouvel identifiant, elle repart vide.
+- `thirty-sessions` [4d3258ac]: Les trente sessions touchées le plus récemment gardent leur table. Les plus anciennes sont effacées.
+- `what-it-is-not` [91d5a073]: Ce n'est pas le module de suivi : la table ne déplace aucun ticket sur le tableau. Des autres modules, elle ne lit que les colonnes.
+- `the-pane` [6356fd5e]: `/issues` ouvre un volet qui montre la table, dans le terminal et dans l'application de bureau. Quand aucun ticket n'est nommé, le volet le dit.
+- `where-statuses-come-from` [55455add]: Le volet indique toujours d'où viennent les statuts : les colonnes du suivi, ou les valeurs par défaut, et pourquoi elles servent.
+- `open-first` [b0e7e159]: Les tickets ouverts passent avant ceux de la colonne terminée, chacun dans l'ordre des numéros, sous une ligne de résumé.
+- `names` [6c995086]: Le module s'appelle `scrumia-issues`, et son outil `mcp__scrumia-issues__track_issue`.
+- `tests` [5fdef863]: Chaque critère, y compris ceux des briques incluses, nomme le test qui le prouve.
+- `recorded` [cd068650]: Un ticket enregistré avec son statut et ce qui reste est accepté et compté ouvert.
+- `any-case` [dc03062c]: La casse n'importe pas, le statut garde l'écriture du tableau, et `Unknown` est toujours accepté.
+- `parallel-tickets` [11b1e7fd]: Des tickets enregistrés en même temps restent tous dans la table, même ceux qu'un message nomme au même moment.
+- `own-columns, last-column-closes` [b0fd451a]: Seules les colonnes du suivi, lues au démarrage, sont acceptées, et un ticket dans la dernière colonne n'est plus ouvert.
+- `read-on-first-call` [3459128e]: Sans démarrage préalable, les colonnes sont lues au premier appel, et le ticket est accepté.
+- `unreadable-tracker` [8f91ce17]: Si le suivi est illisible, les six colonnes par défaut servent, et le volet dit pourquoi.
+- `told-to-read-the-board-first` [000edb36]: Le module ne lance que les deux lectures des colonnes, et la description de l'outil demande de lire le tableau d'abord.
+- `same-id-same-table, clear-starts-empty` [f4ad091e]: Une reprise sous le même identifiant retrouve la table. Après `/clear`, la nouvelle table est vide et l'ancienne reste à part.
+- `one-session-only` [049eeee5]: Une autre session ne voit pas les tickets de celle-ci, et elle reçoit le rappel du ticket comme d'un ticket nouveau.
+- `least-recent-dropped` [58585bff]: Seules les trente sessions les plus récemment touchées gardent leur table, et la moins touchée part en premier.
+- `pane-lists-both` [04919675]: Le volet montre un ticket nommé et un ticket enregistré avec ce qui reste, dans le terminal et dans l'application de bureau.
+- `pane-with-nothing` [bb1a54be]: Quand aucun ticket n'est nommé, le volet le dit.
+- `tried-by-a-person` [bd0c8650]: Pas de test automatique : une personne essaie le module dans le terminal et dans l'application de bureau, puis note le résultat.
+- `failed-read-retried` [69da4a68]: Une lecture échouée n'est pas gardée : la lecture suivante relit les colonnes, et le volet les nomme.
+- `named-done-column` [b85405e3]: Un ticket dans la colonne que `board.flow.done` désigne n'est plus ouvert. Sans colonnes, ce sont les clés de `board.options`, la dernière étant terminée.
+- `open-tickets-first` [4cafbccb]: Dans le volet, les tickets ouverts passent avant les autres, chaque groupe par numéro, sous la ligne de résumé.

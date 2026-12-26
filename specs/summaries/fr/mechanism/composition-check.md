@@ -1,20 +1,22 @@
-- `declares-what-it-runs` [7738dfd2]: Chaque nom lancé porte la source qui le publie, et un nom que personne ne publie, ou publié ailleurs, est signalé.
-- `absent-is-not-silent` [51e96fe2]: Un nom absent n'est jamais lu comme « ce module n'apporte rien » : sinon un module qui attend un redémarrage passe pour sans règles.
-- `opening-is-the-promise` [6d73de5a]: Ouvrir un registre, c'est promettre de le consulter : ouvert et jamais demandé, il est signalé. Le consulter sans l'ouvrir ne demande aucune déclaration.
-- `source-is-a-claim` [c2eafc16]: Un nom partagé entre plusieurs sources est signalé : la source déclarée sert à le vérifier, jamais à choisir la commande lancée.
-- `register-names-carry-no-source` [d78e7272]: Un registre n'a pas de source : c'est un concept propre aux modules choisis par le projet, pas un nom partagé par tout le système.
-- `strict-where-authored` [f4504169]: Sévère chez l'auteur, tolérant chez l'utilisateur : le laxisme d'un tiers ne bloque jamais un projet, et ce dépôt n'en livre aucun.
-- `reporting-never-fails` [f6c595d1]: Présenter l'ensemble des modules choisis ne fait jamais échouer : un registre que personne n'étend donne un tableau, et c'est une réussite.
-- `limit-check-not-automatic` [5b4bd18d]: Limite connue : le contrôle ne tourne pas seul chez un projet consommateur, si bien qu'un module activé sans redémarrage n'apporte rien, en silence.
-- `limit-grep-matches-a-string` [a1884526]: Limite connue : la recherche qui vérifie un appel repère un texte, et renommer l'outil ou passer par une variable la déjoue.
-- `error-in-both` [4d22e938]: Le contrôle du projet et le validateur signalent tous deux en erreur un nom que rien ne publie, ou publié par une autre source.
-- `error-in-the-project-check` [dbf5aec6]: Seul le contrôle du projet signale en erreur une contribution à un registre que personne n'ouvre, ou deux modules ouvrant le même registre.
-- `error-in-the-validator` [95a9da50]: Seul le validateur signale en erreur les défauts propres à un module : chemin hors de lui, fichier absent, registre mal relié.
-- `softer-in-the-project` [d012022e]: Le contrôle du projet signale sans bloquer un nom sans source ou un éditeur sans dépôt, que le validateur juge plus sévèrement.
-- `nothing-for-an-empty-register` [2a003d40]: Un registre que rien n'alimente ne signale rien : un tableau vide est une réponse.
-- `orphan-contribution-is-an-error` [d3f67821]: Contribuer à un registre que personne n'ouvre est une erreur : une faute de frappe rendrait la contribution invisible.
-- `publisher-on-check-only` [a57eb2d2]: Le module qui publie une commande se lit dans ses exécutables, et seulement au contrôle.
-- `opened-and-never-asked, no-second-list` [65dfe390]: Un registre ouvert doit être demandé par un savoir-faire du module, et une seule liste de registres fait foi.
-- `unsatisfied-edge-named` [9277f4d4]: Le contrôle échoue et nomme chaque cas à part : nom non fourni, contribution sans registre ouvert, registre jamais demandé.
-- `same-name-other-source` [7c68f744]: Un nom publié par deux sources est vérifié auprès du vrai éditeur. Une source qui ne correspond pas est signalée comme autre commande.
-- `sourceless-publisher-unverifiable, unqualified-refused-here-reported-there` [63968660]: Un nom sans source est refusé dans ce dépôt, seulement signalé dans un projet consommateur. Un éditeur sans source est invérifiable, jamais satisfait.
+# Ce qui échoue dans un assemblage de modules, et qui le dit [4576dfbb]
+
+- `declares-what-it-runs` [a5f701c8]: Chaque nom lancé porte la source qui le publie, et un nom que personne ne publie, ou publié ailleurs, est signalé.
+- `absent-is-not-silent` [b4df2dd2]: Un nom absent n'est jamais lu comme « ce module n'apporte rien » : sinon un module qui attend un redémarrage passe pour sans règles.
+- `opening-is-the-promise` [dc88f229]: Ouvrir un registre, c'est promettre de le consulter : ouvert et jamais demandé, il est signalé. Le consulter sans l'ouvrir ne demande aucune déclaration.
+- `source-is-a-claim` [ed856199]: Un nom partagé entre plusieurs sources est signalé : la source déclarée sert à le vérifier, jamais à choisir la commande lancée.
+- `register-names-carry-no-source` [fc77f72c]: Un registre n'a pas de source : c'est un concept propre aux modules choisis par le projet, pas un nom partagé par tout le système.
+- `strict-where-authored` [ecdc7df9]: Sévère chez l'auteur, tolérant chez l'utilisateur : le laxisme d'un tiers ne bloque jamais un projet, et ce dépôt n'en livre aucun.
+- `reporting-never-fails` [6ccb98bb]: Présenter l'ensemble des modules choisis ne fait jamais échouer : un registre que personne n'étend donne un tableau, et c'est une réussite.
+- `limit-check-not-automatic` [028e4d2a]: Limite connue : le contrôle ne tourne pas seul chez un projet consommateur, si bien qu'un module activé sans redémarrage n'apporte rien, en silence.
+- `limit-grep-matches-a-string` [32b68340]: Limite connue : la recherche qui vérifie un appel repère un texte, et renommer l'outil ou passer par une variable la déjoue.
+- `error-in-both` [52cef674]: Le contrôle du projet et le validateur signalent tous deux en erreur un nom que rien ne publie, ou publié par une autre source.
+- `error-in-the-project-check` [b1d02235]: Seul le contrôle du projet signale en erreur une contribution à un registre que personne n'ouvre, ou deux modules ouvrant le même registre.
+- `error-in-the-validator` [34c8be51]: Seul le validateur signale en erreur les défauts propres à un module : chemin hors de lui, fichier absent, registre mal relié.
+- `softer-in-the-project` [d2840890]: Le contrôle du projet signale sans bloquer un nom sans source ou un éditeur sans dépôt, que le validateur juge plus sévèrement.
+- `nothing-for-an-empty-register` [98bc06cf]: Un registre que rien n'alimente ne signale rien : un tableau vide est une réponse.
+- `orphan-contribution-is-an-error` [fe35958c]: Contribuer à un registre que personne n'ouvre est une erreur : une faute de frappe rendrait la contribution invisible.
+- `publisher-on-check-only` [acec67d4]: Le module qui publie une commande se lit dans ses exécutables, et seulement au contrôle.
+- `opened-and-never-asked, no-second-list` [f515197b]: Un registre ouvert doit être demandé par un savoir-faire du module, et une seule liste de registres fait foi.
+- `unsatisfied-edge-named` [794f37c2]: Le contrôle échoue et nomme chaque cas à part : nom non fourni, contribution sans registre ouvert, registre jamais demandé.
+- `same-name-other-source` [a7a354a1]: Un nom publié par deux sources est vérifié auprès du vrai éditeur. Une source qui ne correspond pas est signalée comme autre commande.
+- `sourceless-publisher-unverifiable, unqualified-refused-here-reported-there` [986dfb3c]: Un nom sans source est refusé dans ce dépôt, seulement signalé dans un projet consommateur. Un éditeur sans source est invérifiable, jamais satisfait.

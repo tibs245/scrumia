@@ -1,44 +1,46 @@
-- `value` [f035a58b]: Le modèle vient de deux étiquettes posées à l'affinage, pas d'un choix improvisé au départ. Ainsi un désaccord avec la grille peut être compté.
-- `measure` [e7a1b22e]: Un relevé des écarts se consulte par case : combien de fois une personne a choisi autrement, ou une découpe a été refusée, et dans quel sens. Qui lit ce compte, et à quel rythme, reste à trancher.
-- `risk, cell` [149da316]: Le risque, porté par une étiquette `risk/*`, dit ce que coûte une erreur. La case est le point où la taille et le risque se croisent.
-- `decision, grid` [2fff33af]: La décision donne un modèle à utiliser, ou une découpe avec sa solution de repli. La grille a une case par couple taille et risque, déclarée par le projet.
-- `deviation, deviation-kind` [f07e2275]: Un écart est un ticket qui n'a pas tourné comme la politique le préférait. Deux événements le font : un choix humain contraire, ou une découpe refusée.
-- `deviation-chosen, deviation-ran, deviation-reason, deviation-cell` [d9023d77]: Un écart note le modèle choisi, celui qui a tourné, sa raison et la case de la grille, où l'on compte les répétitions.
-- `deviation-who-decided` [0d71e06b]: Un choix contraire a un auteur, et une solution de repli prise par l'exécutant n'est pas le même événement.
-- `two-independent-axes, set-at-refinement` [82b78ed5]: La taille et le risque sont deux questions, jamais fondues en un chiffre. Le manager les pose à l'affinage, sur des points vérifiables.
-- `the-grid-is-the-projects` [468c3897]: La grille est le choix du projet. La spécification ne la recopie pas, pour qu'elle ne vieillisse pas.
-- `the-order-is-declared, no-order-is-reported` [e69befc4]: L'ordre de capacité est déclaré par le projet, jamais deviné d'après les noms. Sans lui, la grille ne se vérifie pas, et on le signale.
-- `climbing-never-descends, fallbacks-climb-too` [926056ee]: Monter en taille ou en risque ne fait jamais descendre l'ordre, solutions de repli comprises.
-- `like-compared-with-like` [3c528d8e]: `split_or_<model>` désigne le modèle pris si la découpe est refusée. C'est une solution de repli, pas une place dans l'ordre.
-- `ceiling, above-the-ceiling-by-hand` [6ad0b50b]: Aucune case ne nomme un modèle au-dessus du plafond, ni directement ni en solution de repli. Seule une personne y va, ticket par ticket, et le note comme écart.
-- `one-reader` [bfa306fd]: Un appelant demande la réponse et exécute la consigne reçue. Il n'ouvre pas la grille et ne déduit pas seul la décision des étiquettes.
-- `oversized-prefers-a-split` [256472c6]: Une case peut juger le ticket trop gros : c'est une préférence, pas un refus. On découpe d'abord, en tickets livrables seuls, jamais en morceaux liés.
-- `indivisible-takes-the-fallback` [dab4af32]: Seul un travail vraiment indivisible prend la solution de repli, et son refus de découpe est noté.
-- `outright-refusal` [16e08912]: Une case peut refuser net : le ticket revient à l'affinage, et aucun appelant n'y met de solution de repli.
-- `no-scope-label, no-cell` [d9e1d4ba]: Sans étiquette de taille, ou sans case pour le couple, la valeur par défaut tourne et le manque est signalé.
-- `no-risk-label` [6a0fd388]: Sans étiquette de risque, la valeur par défaut tourne, et la réponse nomme le risque supposé.
-- `a-project-keeps-its-words, aliases-add-no-level` [2ba5c5c8]: Un projet ne renomme pas son backlog. Il règle un préfixe et des alias par axe, sans ajouter de niveau.
-- `out-of-scope` [5d5afd54]: Hors champ : qui lit les écarts, les cases, l'ordre et le plafond, le script qui applique la politique, le lieu du relevé et le modèle d'un rôle.
-- `a-wrong-routing-costs-a-rerun` [7902b9fc]: Aucune donnée personnelle, aucun paiement ni contenu d'utilisateur n'est traité. Une mauvaise route coûte une relance, pas une perte.
-- `no-reason-non-compliant, stated-at-decision-time` [e9788b70]: Un écart noté sans raison n'est pas conforme, et ne se complète pas plus tard. La raison se donne dans le message qui annonce l'écart.
-- `one-venue-for-both-kinds, venue-is-the-trackers` [44fe32bf]: Le relevé tient en un seul lieu pour les deux sortes d'écarts, choisi par l'outil de suivi. Ce lieu doit se consulter par case.
-- `written-before-the-work-starts` [34d02d1a]: Celui qui exécute le ticket écrit le relevé une fois l'exécution lancée, avant le travail. Pas plus tôt, ni plus tard : une trace tardive meurt avec un échec.
-- `override-is-a-humans` [664b18a1]: Un choix contraire est celui d'une personne. Un agent sur un modèle non choisi n'a rien écarté : il n'a pas suivi la politique.
-- `attribution-unchecked` [b932b938]: Rien ne vérifie l'attribution : un agent peut écrire le nom d'une personne sur sa propre décision. Le faire vérifier par une machine reste à faire.
-- `fielded-not-prose, counting-is-a-humans` [470975cb]: Le relevé se compte par requête, pas par lecture, et seule une personne pose la question : rien ne le surveille.
-- `silent-cell-is-not-a-right-cell, never-read-back` [ad6ae235]: Une case sans écart noté n'est pas une case juste. Un écart passé ne change jamais la réponse : il sert à corriger la grille.
-- `who-enacts-it` [cdf7afb3]: La commande `scrumia-pick-model`, fournie par le module qui tient ce rôle, applique la politique. Le sprint et la première étape du ticket la consultent.
-- `small-but-critical` [ee18b704]: Un petit changement de règle de paiement, taille S et risque critique, suit sa propre case, sans que le risque soit déduit de la taille.
-- `caller-follows-the-instruction` [b4b0c8d3]: L'appelant demande la politique et suit sa réponse, sans lire la grille ni déduire le modèle des étiquettes.
-- `indivisible-runs-on-the-fallback, divisible-is-split` [062698a8]: Un travail vraiment indivisible prend la solution de repli, avec son refus noté. Un travail divisible se découpe et ne prend jamais ce repli.
-- `missing-scope-is-said, assumed-risk-is-named` [16daae01]: Sans étiquette de taille, la réponse dit qu'elle manque. Sans étiquette de risque, elle nomme le risque supposé.
-- `hole-is-reported` [0c403b81]: Un couple taille et risque sans case reçoit la valeur par défaut, le manque est signalé, et aucune case voisine n'est choisie.
-- `own-labels-resolve` [6d6ea90e]: Avec préfixes et alias réglés, des étiquettes `size:S` et `risk:red` se lisent normalement. Aucun cinquième niveau n'entre par un synonyme.
-- `inverted-grid-not-executed, split-cell-is-no-descent, inverted-fallbacks-reported` [7b81db14]: Une grille qui descend quand le risque monte est signalée et non exécutée, solutions de repli comprises. Une case à découpe n'est pas un recul.
-- `missing-order-reported` [dd983b17]: Une grille sans ordre déclaré est signalée, et n'est pas supposée saine.
-- `above-the-ceiling-not-executed` [e4f0458c]: Une case au-dessus du plafond, directe ou de repli, est signalée et non exécutée. Seule une décision humaine, notée comme écart, y mène.
-- `no-grid-no-model, built-in-values-are-named` [a5947b08]: Sans grille lisible, la politique ne donne aucun modèle et dit quoi corriger. Une valeur intégrée prise à la place d'un réglage absent est nommée.
-- `reason-missing-is-reported` [053614a7]: Un écart noté sans raison est signalé comme non conforme, même si le choix et le modèle sont donnés.
-- `both-kinds-one-record, countable-by-query` [fc7ea30c]: Les deux sortes d'écarts sont au même endroit, chacune nommée, et une requête par case les regroupe.
-- `history-changes-no-answer` [d5f8e962]: Une case dont les écarts vont tous dans le même sens répond toujours ce qu'elle dit. Consulter l'historique serait une seconde politique.
-- `departure-is-not-an-override` [d18ed375]: Une exécution sur un modèle que personne n'a choisi n'est ni notée comme choix humain, ni comptée parmi les écarts.
+# Le choix du modèle pour chaque ticket [d5bfc238]
+
+- `value` [8967bd5b]: Le modèle vient de deux étiquettes posées à l'affinage, pas d'un choix improvisé au départ. Ainsi un désaccord avec la grille peut être compté.
+- `measure` [ca3d62d2]: Un relevé des écarts se consulte par case : combien de fois une personne a choisi autrement, ou une découpe a été refusée, et dans quel sens. Qui lit ce compte, et à quel rythme, reste à trancher.
+- `risk, cell` [6cf44e52]: Le risque, porté par une étiquette `risk/*`, dit ce que coûte une erreur. La case est le point où la taille et le risque se croisent.
+- `decision, grid` [5eb4e341]: La décision donne un modèle à utiliser, ou une découpe avec sa solution de repli. La grille a une case par couple taille et risque, déclarée par le projet.
+- `deviation, deviation-kind` [36edf1d8]: Un écart est un ticket qui n'a pas tourné comme la politique le préférait. Deux événements le font : un choix humain contraire, ou une découpe refusée.
+- `deviation-chosen, deviation-ran, deviation-reason, deviation-cell` [4f4338f8]: Un écart note le modèle choisi, celui qui a tourné, sa raison et la case de la grille, où l'on compte les répétitions.
+- `deviation-who-decided` [866b692f]: Un choix contraire a un auteur, et une solution de repli prise par l'exécutant n'est pas le même événement.
+- `two-independent-axes, set-at-refinement` [f371c40a]: La taille et le risque sont deux questions, jamais fondues en un chiffre. Le manager les pose à l'affinage, sur des points vérifiables.
+- `the-grid-is-the-projects` [0c626582]: La grille est le choix du projet. La spécification ne la recopie pas, pour qu'elle ne vieillisse pas.
+- `the-order-is-declared, no-order-is-reported` [3f268ab0]: L'ordre de capacité est déclaré par le projet, jamais deviné d'après les noms. Sans lui, la grille ne se vérifie pas, et on le signale.
+- `climbing-never-descends, fallbacks-climb-too` [95c7b024]: Monter en taille ou en risque ne fait jamais descendre l'ordre, solutions de repli comprises.
+- `like-compared-with-like` [ce19153c]: `split_or_<model>` désigne le modèle pris si la découpe est refusée. C'est une solution de repli, pas une place dans l'ordre.
+- `ceiling, above-the-ceiling-by-hand` [f8712a27]: Aucune case ne nomme un modèle au-dessus du plafond, ni directement ni en solution de repli. Seule une personne y va, ticket par ticket, et le note comme écart.
+- `one-reader` [209902db]: Un appelant demande la réponse et exécute la consigne reçue. Il n'ouvre pas la grille et ne déduit pas seul la décision des étiquettes.
+- `oversized-prefers-a-split` [2d812109]: Une case peut juger le ticket trop gros : c'est une préférence, pas un refus. On découpe d'abord, en tickets livrables seuls, jamais en morceaux liés.
+- `indivisible-takes-the-fallback` [8196bb72]: Seul un travail vraiment indivisible prend la solution de repli, et son refus de découpe est noté.
+- `outright-refusal` [19c86970]: Une case peut refuser net : le ticket revient à l'affinage, et aucun appelant n'y met de solution de repli.
+- `no-scope-label, no-cell` [66a2d5f5]: Sans étiquette de taille, ou sans case pour le couple, la valeur par défaut tourne et le manque est signalé.
+- `no-risk-label` [7cf5bedf]: Sans étiquette de risque, la valeur par défaut tourne, et la réponse nomme le risque supposé.
+- `a-project-keeps-its-words, aliases-add-no-level` [6a3cffa1]: Un projet ne renomme pas son backlog. Il règle un préfixe et des alias par axe, sans ajouter de niveau.
+- `out-of-scope` [928bbed2]: Hors champ : qui lit les écarts, les cases, l'ordre et le plafond, le script qui applique la politique, le lieu du relevé et le modèle d'un rôle.
+- `a-wrong-routing-costs-a-rerun` [a7dc4361]: Aucune donnée personnelle, aucun paiement ni contenu d'utilisateur n'est traité. Une mauvaise route coûte une relance, pas une perte.
+- `no-reason-non-compliant, stated-at-decision-time` [e8a44686]: Un écart noté sans raison n'est pas conforme, et ne se complète pas plus tard. La raison se donne dans le message qui annonce l'écart.
+- `one-venue-for-both-kinds, venue-is-the-trackers` [ae0a46f3]: Le relevé tient en un seul lieu pour les deux sortes d'écarts, choisi par l'outil de suivi. Ce lieu doit se consulter par case.
+- `written-before-the-work-starts` [e1a254c7]: Celui qui exécute le ticket écrit le relevé une fois l'exécution lancée, avant le travail. Pas plus tôt, ni plus tard : une trace tardive meurt avec un échec.
+- `override-is-a-humans` [6ec99039]: Un choix contraire est celui d'une personne. Un agent sur un modèle non choisi n'a rien écarté : il n'a pas suivi la politique.
+- `attribution-unchecked` [6805df80]: Rien ne vérifie l'attribution : un agent peut écrire le nom d'une personne sur sa propre décision. Le faire vérifier par une machine reste à faire.
+- `fielded-not-prose, counting-is-a-humans` [aec293ef]: Le relevé se compte par requête, pas par lecture, et seule une personne pose la question : rien ne le surveille.
+- `silent-cell-is-not-a-right-cell, never-read-back` [f016596e]: Une case sans écart noté n'est pas une case juste. Un écart passé ne change jamais la réponse : il sert à corriger la grille.
+- `who-enacts-it` [9105f043]: La commande `scrumia-pick-model`, fournie par le module qui tient ce rôle, applique la politique. Le sprint et la première étape du ticket la consultent.
+- `small-but-critical` [ed67e58d]: Un petit changement de règle de paiement, taille S et risque critique, suit sa propre case, sans que le risque soit déduit de la taille.
+- `caller-follows-the-instruction` [c0bf756b]: L'appelant demande la politique et suit sa réponse, sans lire la grille ni déduire le modèle des étiquettes.
+- `indivisible-runs-on-the-fallback, divisible-is-split` [d38d21ba]: Un travail vraiment indivisible prend la solution de repli, avec son refus noté. Un travail divisible se découpe et ne prend jamais ce repli.
+- `missing-scope-is-said, assumed-risk-is-named` [2663b541]: Sans étiquette de taille, la réponse dit qu'elle manque. Sans étiquette de risque, elle nomme le risque supposé.
+- `hole-is-reported` [dbfaa464]: Un couple taille et risque sans case reçoit la valeur par défaut, le manque est signalé, et aucune case voisine n'est choisie.
+- `own-labels-resolve` [7d4b9c2a]: Avec préfixes et alias réglés, des étiquettes `size:S` et `risk:red` se lisent normalement. Aucun cinquième niveau n'entre par un synonyme.
+- `inverted-grid-not-executed, split-cell-is-no-descent, inverted-fallbacks-reported` [7246345a]: Une grille qui descend quand le risque monte est signalée et non exécutée, solutions de repli comprises. Une case à découpe n'est pas un recul.
+- `missing-order-reported` [f9ac73f5]: Une grille sans ordre déclaré est signalée, et n'est pas supposée saine.
+- `above-the-ceiling-not-executed` [670dc846]: Une case au-dessus du plafond, directe ou de repli, est signalée et non exécutée. Seule une décision humaine, notée comme écart, y mène.
+- `no-grid-no-model, built-in-values-are-named` [183aab8f]: Sans grille lisible, la politique ne donne aucun modèle et dit quoi corriger. Une valeur intégrée prise à la place d'un réglage absent est nommée.
+- `reason-missing-is-reported` [5b67c1bb]: Un écart noté sans raison est signalé comme non conforme, même si le choix et le modèle sont donnés.
+- `both-kinds-one-record, countable-by-query` [2a92f5f2]: Les deux sortes d'écarts sont au même endroit, chacune nommée, et une requête par case les regroupe.
+- `history-changes-no-answer` [3837a135]: Une case dont les écarts vont tous dans le même sens répond toujours ce qu'elle dit. Consulter l'historique serait une seconde politique.
+- `departure-is-not-an-override` [f009cc6b]: Une exécution sur un modèle que personne n'a choisi n'est ni notée comme choix humain, ni comptée parmi les écarts.

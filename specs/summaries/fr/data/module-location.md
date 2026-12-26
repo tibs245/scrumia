@@ -1,6 +1,8 @@
-- `marketplace` [61dac96f]: Pour un besoin de tous les utilisateurs de ScrumIA, le module vit sur la marketplace, que chacun peut déclarer. Sa source est son propriétaire et son dépôt.
-- `shared-checkout` [e7da11fc]: Pour le besoin d'une personne sur tous ses projets, le module vit dans un dossier partagé que chaque machine désigne pour elle-même. Sa source est partagée.
-- `inside-the-project` [88beaa46]: Pour un besoin de ce seul projet, le module vit dans un dossier modules à côté de la configuration. Sa source est locale.
-- `exactly-one, location-is-not-a-slot` [86db75cb]: Un module vit dans un seul de ces trois lieux, qui n'est ni un créneau ni une source. Il occupe au plus un créneau.
-- `narrowest-first` [646a8327]: Du plus étroit au plus large : le projet, un dossier partagé, puis la marketplace.
-- `declared-outside-its-tree` [8319d0e7]: Sa provenance vient de la configuration de chaque projet, ou pour la marketplace de sa propre fiche, jamais du module lui-même.
+# Où se trouve un module [aea71eae]
+
+- `marketplace` [d5858083]: Pour un besoin de tous les utilisateurs de ScrumIA, le module vit sur la marketplace, que chacun peut déclarer. Sa source est son propriétaire et son dépôt.
+- `shared-checkout` [7f1bc5d1]: Pour le besoin d'une personne sur tous ses projets, le module vit dans un dossier partagé que chaque machine désigne pour elle-même. Sa source est partagée.
+- `inside-the-project` [ebea77ad]: Pour un besoin de ce seul projet, le module vit dans un dossier modules à côté de la configuration. Sa source est locale.
+- `exactly-one, location-is-not-a-slot` [4dafe3bb]: Un module vit dans un seul de ces trois lieux, qui n'est ni un créneau ni une source. Il occupe au plus un créneau.
+- `narrowest-first` [cf01d604]: Du plus étroit au plus large : le projet, un dossier partagé, puis la marketplace.
+- `declared-outside-its-tree` [16feb999]: Sa provenance vient de la configuration de chaque projet, ou pour la marketplace de sa propre fiche, jamais du module lui-même.

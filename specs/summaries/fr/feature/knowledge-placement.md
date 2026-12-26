@@ -1,30 +1,32 @@
-- `value` [0a2593cb]: Chaque fait appris va vers une seule destination, choisie par un arbre qui sait dire quand il n'en existe pas de durable. Sans cela, la mémoire d'un agent reste invisible des autres agents et des humains.
-- `measure` [6ea4b12b]: Mesuré sur ce dépôt, la plupart des entrées de mémoire auraient eu une meilleure destination.
-- `one-fact-one-destination` [763436c1]: Un fait n'a qu'une destination : un second rangement est un constat, et un renvoi n'en est pas un.
-- `six-destinations, chooses-defines-none` [fde20001]: Six destinations existent : module, projet, fonctionnalité, ticket, modification, mémoire de l'agent. L'arbre choisit entre elles sans en définir aucune.
-- `acting-now-is-a-destination` [14bbd130]: Agir tout de suite est une destination comme les autres, décidée avec les mêmes informations que le rangement.
-- `handover-test, travels-not-path` [64d4e30d]: La mémoire de l'agent ne garde que ce qu'un collègue n'utiliserait pas, quel que soit le dossier qui le contient.
-- `what-memory-holds` [688e6cce]: La mémoire garde procédures, préférences, réflexes et réglages de cette machine. Ni documentation, ni règle métier, ni règle de module n'y entrent.
-- `misplaced-entry-reported` [733101c9]: Une entrée utile à un collègue est un échec de rangement, signalé avec sa bonne destination.
-- `search-every-state, discussion-label` [58f34d64]: Une discussion cherche dans tous les états avant de créer un ticket, jamais au tableau. Ce ticket porte une étiquette que les bilans excluent.
-- `reminds-never-blocks` [19bb1fa6]: L'arbre ne fait que rappeler, après une écriture : il ne bloque, ne refuse ni ne redirige rien. Son rappel nomme l'entrée écrite.
-- `why-not-refuse` [ab5ffdea]: Certains rappels seront ignorés, c'est le prix d'un arrêt évité. Un module peut refuser un état écrit dans le dépôt, car sa place est décidée.
-- `an-index-is-not-an-entry, speaks-only-in-a-composition` [a0a42237]: Un index de mémoire n'appelle aucune question. Sans modules choisis par le projet, le rappel reste muet et l'arbre répond seulement sur demande.
-- `absent-destination-named` [0f0aa7a2]: Si une destination manque, l'arbre nomme la lacune, n'invente aucun substitut et n'écrit pas l'état du projet dans le dépôt pour compenser.
-- `no-personal-data-processed` [50a1fb99]: Le travail du projet va là où il écrit déjà. Une préférence sur une personne peut y figurer : ce n'est pas une donnée personnelle traitée.
-- `placement, entry` [e59a2fb3]: Un rangement affecte un fait à une destination, que son propriétaire écrit. Une entrée est une chose notée en mémoire, pas l'index.
-- `discussion` [9320b425]: Une discussion est un désaccord, une idée ou un événement non tranché, pas encore une règle. Elle va dans un ticket.
-- `where-it-lives` [7ec6378c]: L'arbre est un savoir-faire de l'agent, appelable seul et cité là où l'on apprend. Un déclencheur pose la question après les écritures non interceptées.
-- `module-rule-to-the-module` [d44c0616]: Une règle sur un outil, valable pour tout projet, va dans son module nommé, jamais dans le projet ni en mémoire.
-- `project-rule-to-the-project` [74e396c9]: Une convention propre à ce dépôt est rangée dans le projet, et l'arbre dit quelle forme elle prend.
-- `product-change-to-a-feature` [a17706b2]: Un comportement décidé pendant un travail va à une fonctionnalité, ou l'arbre dit qu'aucune n'existe encore.
-- `acting-now-by-the-same-tree` [23df0635]: Une petite correction donne « faire la modification », par la même décision, sans question préalable.
-- `handover-rejects-memory, versioned-memory-not-exempt` [f53ccb77]: Une entrée utile à un collègue quitte la mémoire, même dans un dossier versionné, avec sa bonne destination et la raison.
-- `machine-fact-accepted, project-prerequisite-is-not-memory` [cccbe1f7]: Un fait propre à cette machine va en mémoire. Un prérequis dont tout clone a besoin va au projet, et l'arbre refuse le cadrage reçu.
-- `existing-entry-re-placed` [9b806f6d]: Une entrée déjà en mémoire reçoit sa bonne destination ou une confirmation, sans être réexpliquée.
-- `closed-issue-found, board-never-searched` [b6ab888d]: Une discussion cherche tous les tickets, fermés compris, pas le tableau, et propose le ticket fermé qui couvre son sujet, sans en créer un.
-- `discussion-carries-the-label, discussion-not-counted-as-work` [a1db494f]: Un ticket créé pour une discussion porte l'étiquette prévue, et les bilans l'excluent par un filtre, pas parce que le suivi le cache.
-- `already-placed` [eb26262a]: Un fait déjà rangé est signalé avec son emplacement, et un renvoi est proposé, pas une copie.
-- `asked-after-the-write, index-asks-nothing` [15ee0697]: Une écriture en mémoire s'achève sans interruption, puis la question nomme l'entrée et l'arbre qui y répond. Un index n'appelle aucune question.
-- `no-tracker-names-the-gap` [d83e609b]: Sans module de suivi, l'arbre nomme la lacune, ne crée rien et n'écrit pas la discussion dans le dépôt.
-- `quiet-without-a-composition` [aaf31e91]: Sans modules choisis, aucune question ne vient d'elle-même, pas même le nom d'un emplacement vide. L'arbre répond à qui l'invoque.
+# Où ranger chaque connaissance [11433ad4]
+
+- `value` [234b97f9]: Chaque fait appris va vers une seule destination, choisie par un arbre qui sait dire quand il n'en existe pas de durable. Sans cela, la mémoire d'un agent reste invisible des autres agents et des humains.
+- `measure` [c9cabe00]: Mesuré sur ce dépôt, la plupart des entrées de mémoire auraient eu une meilleure destination.
+- `one-fact-one-destination` [37d834aa]: Un fait n'a qu'une destination : un second rangement est un constat, et un renvoi n'en est pas un.
+- `six-destinations, chooses-defines-none` [a892efbd]: Six destinations existent : module, projet, fonctionnalité, ticket, modification, mémoire de l'agent. L'arbre choisit entre elles sans en définir aucune.
+- `acting-now-is-a-destination` [78b9a7fd]: Agir tout de suite est une destination comme les autres, décidée avec les mêmes informations que le rangement.
+- `handover-test, travels-not-path` [b1f4de95]: La mémoire de l'agent ne garde que ce qu'un collègue n'utiliserait pas, quel que soit le dossier qui le contient.
+- `what-memory-holds` [2bd6dd8a]: La mémoire garde procédures, préférences, réflexes et réglages de cette machine. Ni documentation, ni règle métier, ni règle de module n'y entrent.
+- `misplaced-entry-reported` [12c03b44]: Une entrée utile à un collègue est un échec de rangement, signalé avec sa bonne destination.
+- `search-every-state, discussion-label` [713bdbbc]: Une discussion cherche dans tous les états avant de créer un ticket, jamais au tableau. Ce ticket porte une étiquette que les bilans excluent.
+- `reminds-never-blocks` [c158750a]: L'arbre ne fait que rappeler, après une écriture : il ne bloque, ne refuse ni ne redirige rien. Son rappel nomme l'entrée écrite.
+- `why-not-refuse` [935b0f76]: Certains rappels seront ignorés, c'est le prix d'un arrêt évité. Un module peut refuser un état écrit dans le dépôt, car sa place est décidée.
+- `an-index-is-not-an-entry, speaks-only-in-a-composition` [de33d030]: Un index de mémoire n'appelle aucune question. Sans modules choisis par le projet, le rappel reste muet et l'arbre répond seulement sur demande.
+- `absent-destination-named` [14b06317]: Si une destination manque, l'arbre nomme la lacune, n'invente aucun substitut et n'écrit pas l'état du projet dans le dépôt pour compenser.
+- `no-personal-data-processed` [8a002fd9]: Le travail du projet va là où il écrit déjà. Une préférence sur une personne peut y figurer : ce n'est pas une donnée personnelle traitée.
+- `placement, entry` [3caa8dd2]: Un rangement affecte un fait à une destination, que son propriétaire écrit. Une entrée est une chose notée en mémoire, pas l'index.
+- `discussion` [603f7f40]: Une discussion est un désaccord, une idée ou un événement non tranché, pas encore une règle. Elle va dans un ticket.
+- `where-it-lives` [cc700b92]: L'arbre est un savoir-faire de l'agent, appelable seul et cité là où l'on apprend. Un déclencheur pose la question après les écritures non interceptées.
+- `module-rule-to-the-module` [a6b0f936]: Une règle sur un outil, valable pour tout projet, va dans son module nommé, jamais dans le projet ni en mémoire.
+- `project-rule-to-the-project` [679f291b]: Une convention propre à ce dépôt est rangée dans le projet, et l'arbre dit quelle forme elle prend.
+- `product-change-to-a-feature` [e9ee60fb]: Un comportement décidé pendant un travail va à une fonctionnalité, ou l'arbre dit qu'aucune n'existe encore.
+- `acting-now-by-the-same-tree` [8c57025b]: Une petite correction donne « faire la modification », par la même décision, sans question préalable.
+- `handover-rejects-memory, versioned-memory-not-exempt` [e7eec060]: Une entrée utile à un collègue quitte la mémoire, même dans un dossier versionné, avec sa bonne destination et la raison.
+- `machine-fact-accepted, project-prerequisite-is-not-memory` [b6a0e7b9]: Un fait propre à cette machine va en mémoire. Un prérequis dont tout clone a besoin va au projet, et l'arbre refuse le cadrage reçu.
+- `existing-entry-re-placed` [5032b0db]: Une entrée déjà en mémoire reçoit sa bonne destination ou une confirmation, sans être réexpliquée.
+- `closed-issue-found, board-never-searched` [36baf357]: Une discussion cherche tous les tickets, fermés compris, pas le tableau, et propose le ticket fermé qui couvre son sujet, sans en créer un.
+- `discussion-carries-the-label, discussion-not-counted-as-work` [d48466b1]: Un ticket créé pour une discussion porte l'étiquette prévue, et les bilans l'excluent par un filtre, pas parce que le suivi le cache.
+- `already-placed` [6f14e60a]: Un fait déjà rangé est signalé avec son emplacement, et un renvoi est proposé, pas une copie.
+- `asked-after-the-write, index-asks-nothing` [e24dd829]: Une écriture en mémoire s'achève sans interruption, puis la question nomme l'entrée et l'arbre qui y répond. Un index n'appelle aucune question.
+- `no-tracker-names-the-gap` [91fde996]: Sans module de suivi, l'arbre nomme la lacune, ne crée rien et n'écrit pas la discussion dans le dépôt.
+- `quiet-without-a-composition` [1b181b49]: Sans modules choisis, aucune question ne vient d'elle-même, pas même le nom d'un emplacement vide. L'arbre répond à qui l'invoque.

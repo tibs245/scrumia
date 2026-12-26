@@ -4,12 +4,14 @@
 - `unreadable-is-said` [1b9f0758]: An unreadable settings file is reported and left as it is, never replaced by the defaults.
 - `typeface` [41512c7a]: You choose the standard, monospace, OpenDyslexic or system typeface, each shown in its own typeface.
 - `theme` [6226e178]: The theme follows the system's, or you choose light or dark.
-- `language` [c639d1ed]: The studio's words follow the system, in English or French, unless you choose. The project and its files keep their language.
+- `language` [76163058]: The studio speaks English or French, as the system does unless you choose. What the tool says of a file stays in English.
+- `reading-language` [811b945f]: Titles and summaries may be read in another language of the project. What is missing is read in the main one. The rules do not change.
 - `own-marks` [07c17e43]: Each kind of brick, criterion and module has its own colour and symbol. Choosing a colour already taken swaps the two.
 - `where-it-is-kept` [ce1f3c5d]: The page says which file holds your choices. The copy opened in a browser keeps them in that same place.
-- `file` [0bcb2cb9]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
+- `file` [c65b7156]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
 - `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
 - `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
 - `widest-typeface-fits` [a0dd30d5]: With OpenDyslexic on a 390-pixel screen, the main screens never scroll sideways.
 - `both-languages-whole` [22de5f23]: With the interface in French, no sentence of the studio stays in English on any screen.
 - `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.
+- `read-in-another-language` [1c228021]: Changing the language of the texts does not change the interface, and the search finds the words of that language.

@@ -1,26 +1,28 @@
-- `value` [2b524d08]: Le numéro dit seul si une mise à jour oblige à agir, et combien de temps un nom renommé reste utilisable. Sans lui, il faut lire chaque changement ou découvrir la panne à l'usage.
-- `measure` [39e33f14]: Rien ne calcule les numéros depuis l'historique, ne vérifie les commits, ni ne compte les modules qui publient un changement sans changer de numéro. Ce constat se fait à la main, dans le journal et la fiche du module.
-- `the-module-is-the-unit, no-module-no-bump, every-named-module-and-no-other` [c295bcb6]: Seuls les modules nommés dans un commit bougent, au même niveau : ni le dépôt, ni une application, ni une spécification, ni un module voisin.
-- `what-a-release-is` [58633019]: Une version publiée est un numéro bougé sur la marketplace, et non un commit ni une fusion. Plusieurs fusions passent entre deux versions.
-- `under-stated-is-a-defect` [16845b21]: Un projet qui prend une correction ou une mineure, puis casse, a trouvé un défaut du module, non une conséquence à prévoir.
-- `shifted-below-one` [d9124330]: Avant 1.0.0, une majeure bouge la mineure et une mineure le correctif. Une mineure oblige alors à agir, un correctif peut cacher une nouveauté.
-- `reaching-one-lifts-the-shift` [033784b4]: Avant 1.0.0, le numéro ne sépare pas nouveauté et correctif : lisez le journal. Le décalage cesse à 1.0.0, décidé module par module.
-- `read-off-the-commit` [9e1cb455]: Le numéro se lit sur le commit, il ne se choisit pas : son type et le module nommé le décident.
-- `one-definition-of-the-types` [c97e5f81]: Le niveau de chaque type se lit dans la décision sur les versions, seule définition du vocabulaire. La catégorie du journal n'est qu'une proposition.
-- `type-against-the-surface` [8e418db9]: Le type suit ce que le module publie, non les fichiers touchés. Modifier une consigne d'agent n'est jamais neutre.
-- `breaking-signal-is-owed` [857ed4d4]: Un changement qui oblige à agir porte le signal de rupture, quel que soit son type : c'est une obligation, non une option.
-- `act-means-to-keep-working` [3d52fe71]: Obliger à agir veut dire casser un ancien projet, même si ses commits restent valides et ses réglages intacts.
-- `the-commit-is-authoritative` [cccd1e8c]: Le signal du commit fait foi, car le numéro en découle. Un journal de spécifications qui le contredit doit être réconcilié.
-- `enforced-by-nothing` [4209d827]: Rien ne contrôle encore les commits : le respect tient à l'habitude, et qui modifie la fiche fixe le numéro.
-- `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [5dd71807]: Hors champ : l'étape de publication automatique, laissée ouverte, et le contenu des commits ou le format du journal, traités ailleurs.
-- `no-surface-of-its-own` [64073781]: Un numéro de version ne contient ni donnée personnelle, ni risque, ni interface.
-- `published-surface` [188699f5]: Ce qu'un module publie : ses réglages, son bloc de contrat, les noms de ses savoir-faire, ses scripts appelés et ses consignes.
-- `patch` [782e38b0]: Un correctif ne bouge rien de publié : le projet n'a rien à faire et rien à lire.
-- `minor` [138369d0]: Une mineure ajoute ou change ce qui se voit sans rien arrêter : le projet ne doit rien, mais lit le journal.
-- `major` [f5f29e6c]: Une majeure dit qu'une chose dont dépend le projet a changé de forme : il doit agir, et le journal nomme le remplacement.
-- `instruction-typed-as-prose` [a784b3e4]: Un commit typé comme neutre, qui change une consigne d'agent, est mal typé et non conforme.
-- `module-at-fault` [25f51ffd]: Quand un projet casse après avoir pris une version annoncée sans obligation, c'est le module qui est en faute.
-- `scope-without-a-module, two-modules-named` [4356a1f8]: Seuls les modules nommés bougent, au même niveau. Un commit sur une application ou une fonctionnalité ne bouge aucun numéro, et c'est voulu.
-- `breaking-below-one, minor-below-one-obliges` [60d6cfa1]: Avant 1.0.0, un signal de rupture monte la mineure sans passer à 1.0.0, et cette mineure oblige à agir comme une majeure.
-- `commit-decides-breakage` [640b38f6]: En cas de contradiction avec le journal des spécifications, le commit décide, et la relecture réconcilie les deux sans préférer le dernier écrit.
-- `signal-withheld, future-runs-only-owe-no-signal` [b0a74c50]: Sans signal de rupture, renommer, retirer ou changer une consigne suivie est non conforme. Un effet limité aux exécutions futures en dispense.
+# Les versions et ce qu'elles promettent [98ac700a]
+
+- `value` [77386982]: Le numéro dit seul si une mise à jour oblige à agir, et combien de temps un nom renommé reste utilisable. Sans lui, il faut lire chaque changement ou découvrir la panne à l'usage.
+- `measure` [d4f96ca6]: Rien ne calcule les numéros depuis l'historique, ne vérifie les commits, ni ne compte les modules qui publient un changement sans changer de numéro. Ce constat se fait à la main, dans le journal et la fiche du module.
+- `the-module-is-the-unit, no-module-no-bump, every-named-module-and-no-other` [54e8996f]: Seuls les modules nommés dans un commit bougent, au même niveau : ni le dépôt, ni une application, ni une spécification, ni un module voisin.
+- `what-a-release-is` [5f842c8c]: Une version publiée est un numéro bougé sur la marketplace, et non un commit ni une fusion. Plusieurs fusions passent entre deux versions.
+- `under-stated-is-a-defect` [691f7932]: Un projet qui prend une correction ou une mineure, puis casse, a trouvé un défaut du module, non une conséquence à prévoir.
+- `shifted-below-one` [8139c0e5]: Avant 1.0.0, une majeure bouge la mineure et une mineure le correctif. Une mineure oblige alors à agir, un correctif peut cacher une nouveauté.
+- `reaching-one-lifts-the-shift` [a9416840]: Avant 1.0.0, le numéro ne sépare pas nouveauté et correctif : lisez le journal. Le décalage cesse à 1.0.0, décidé module par module.
+- `read-off-the-commit` [b372c2d0]: Le numéro se lit sur le commit, il ne se choisit pas : son type et le module nommé le décident.
+- `one-definition-of-the-types` [a208c7c0]: Le niveau de chaque type se lit dans la décision sur les versions, seule définition du vocabulaire. La catégorie du journal n'est qu'une proposition.
+- `type-against-the-surface` [52aafe54]: Le type suit ce que le module publie, non les fichiers touchés. Modifier une consigne d'agent n'est jamais neutre.
+- `breaking-signal-is-owed` [771be0c9]: Un changement qui oblige à agir porte le signal de rupture, quel que soit son type : c'est une obligation, non une option.
+- `act-means-to-keep-working` [5702ac61]: Obliger à agir veut dire casser un ancien projet, même si ses commits restent valides et ses réglages intacts.
+- `the-commit-is-authoritative` [0c374902]: Le signal du commit fait foi, car le numéro en découle. Un journal de spécifications qui le contredit doit être réconcilié.
+- `enforced-by-nothing` [6c0e6a65]: Rien ne contrôle encore les commits : le respect tient à l'habitude, et qui modifie la fiche fixe le numéro.
+- `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [82e7df2d]: Hors champ : l'étape de publication automatique, laissée ouverte, et le contenu des commits ou le format du journal, traités ailleurs.
+- `no-surface-of-its-own` [0df1be6f]: Un numéro de version ne contient ni donnée personnelle, ni risque, ni interface.
+- `published-surface` [532e4fa6]: Ce qu'un module publie : ses réglages, son bloc de contrat, les noms de ses savoir-faire, ses scripts appelés et ses consignes.
+- `patch` [eb1448d8]: Un correctif ne bouge rien de publié : le projet n'a rien à faire et rien à lire.
+- `minor` [717c9a4f]: Une mineure ajoute ou change ce qui se voit sans rien arrêter : le projet ne doit rien, mais lit le journal.
+- `major` [20e6ca39]: Une majeure dit qu'une chose dont dépend le projet a changé de forme : il doit agir, et le journal nomme le remplacement.
+- `instruction-typed-as-prose` [5b820504]: Un commit typé comme neutre, qui change une consigne d'agent, est mal typé et non conforme.
+- `module-at-fault` [9e8142bc]: Quand un projet casse après avoir pris une version annoncée sans obligation, c'est le module qui est en faute.
+- `scope-without-a-module, two-modules-named` [38ff6f88]: Seuls les modules nommés bougent, au même niveau. Un commit sur une application ou une fonctionnalité ne bouge aucun numéro, et c'est voulu.
+- `breaking-below-one, minor-below-one-obliges` [7c7b025d]: Avant 1.0.0, un signal de rupture monte la mineure sans passer à 1.0.0, et cette mineure oblige à agir comme une majeure.
+- `commit-decides-breakage` [c2c6866c]: En cas de contradiction avec le journal des spécifications, le commit décide, et la relecture réconcilie les deux sans préférer le dernier écrit.
+- `signal-withheld, future-runs-only-owe-no-signal` [d8a40400]: Sans signal de rupture, renommer, retirer ou changer une consigne suivie est non conforme. Un effet limité aux exécutions futures en dispense.

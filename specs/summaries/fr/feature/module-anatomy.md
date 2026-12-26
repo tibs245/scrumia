@@ -1,22 +1,24 @@
-- `value` [7d78186a]: Qui écrit, audite ou modifie un module a besoin d'une forme énoncée, jugée par un verdict qui ne dépend pas d'un relecteur attentif.
-- `measure` [145d1618]: On mesure le nombre de constats sur les modules du dépôt, et combien de contrôles du validateur sont déjà couverts ailleurs.
-- `slow-not-silent` [3fb59166]: La panne est lente, pas bruyante : un agent charge toute une compétence pour une phrase, et un défaut part faute de relecteur. Un module peut échouer à toutes les règles et pourtant se composer, d'où le besoin d'un contrôle.
-- `the-one-test` [9bdb1c7a]: Un module est bien fait si un agent trouve la bonne ligne sans charger le reste, et si un défaut ne passe pas faute de relecteur.
-- `not-pluggability, not-what-a-change-costs` [a43761ca]: Hors champ : ce qu'un module doit pour être branchable, et ce que coûte un changement, relèvent d'autres fonctionnalités.
-- `one-concern-per-file, three-concerns-before-splitting` [7a2d4b6a]: Un fichier répond à une seule question. On ne le découpe qu'à partir d'environ trois sujets distincts, jamais au nombre de lignes.
-- `an-index-routes` [cc8a24d4]: Un index dit ce qui existe et quand ouvrir chaque partie, et rien d'autre.
-- `carries-the-docs-it-needs, the-modules-copy-runs` [bca4d6fa]: Un document dont une compétence a besoin est livré dans le module, et c'est la copie du module qui tourne.
-- `lost-when-unreachable, the-act-not-the-form` [a7e44008]: Un document portant une règle ou une méthode est livré avec le module, sauf une source externe non copiable, citée avec sa licence.
-- `one-authority-two-surfaces, both-may-reach-one-rule` [0f252670]: Un programme tranche ce qu'il peut décider sans lire le sens, et l'audit lit le reste. Une règle peut être partagée, jamais posée deux fois.
-- `who-judges-an-outward-reference` [a4bc4976]: L'audit juge si une référence sortante est utile ou seulement d'origine. Le contrôle devrait la repérer, mais cette part reste une dette.
-- `a-consumer-adds-only-its-own` [a6652fd0]: Un appelant n'ajoute que ce que les contrôles ne couvrent pas, et ne refait rien de ce qu'ils couvrent.
-- `kept-until-taken` [89c1a857]: Une règle qu'un contrôle pourrait trancher reste chez l'appelant, nommée comme telle, jusqu'à ce qu'il la prenne.
-- `nothing-is-written` [eed8700d]: Les contrôles n'écrivent rien : ni réparation, ni fichier créé. La création de module le fait, avec un humain devant.
-- `nothing-is-ranked, a-finding` [1469b221]: Un constat nomme le module, le fichier et la règle, sans gravité. Il ne signifie pas que le contrôle a échoué.
-- `absences-are-rules-too, never-inside-a-module` [c04b3177]: Une absence se vérifie comme une présence : pas de doublon, de lien cassé, de script manquant ni de nom publié qui ne tourne pas.
-- `shipped-data-is-checked` [247d9005]: Les fichiers de données sont facultatifs. Ceux qui sont livrés se lisent, ne déclarent que ce qui existe et ne contiennent que des briques permises.
-- `a-role-ships-its-agent` [2d812c89]: Un module qui déclare un rôle permanent livre l'agent de ce rôle. Un rôle activé sans cet agent est un constat.
-- `no-screen-no-privilege` [510c0df6]: Il n'y a ni interface, ni donnée personnelle, ni accès privilégié. Le contrôle ne lit que le module et n'écrit rien.
-- `four-runs-write-nothing` [f4bf75b5]: Quatre passages sur un module fautif ne créent, ne réparent ni ne reformatent rien, et chaque second passage redit le premier.
-- `the-gate-delegates, what-the-gate-keeps` [d9a59d12]: La porte du marché reprend chaque règle commune à un contrôle sans la vérifier deux fois, et garde seulement ce que personne d'autre n'applique.
-- `one-shape-for-both` [2ab2396a]: Les constats du contrôle et de l'audit ont la même forme : module, fichier, règle et une ligne, sans trace de leur origine.
+# L'anatomie d'un module [9e0c6cf4]
+
+- `value` [36089792]: Qui écrit, audite ou modifie un module a besoin d'une forme énoncée, jugée par un verdict qui ne dépend pas d'un relecteur attentif.
+- `measure` [f23fd607]: On mesure le nombre de constats sur les modules du dépôt, et combien de contrôles du validateur sont déjà couverts ailleurs.
+- `slow-not-silent` [34b915b3]: La panne est lente, pas bruyante : un agent charge toute une compétence pour une phrase, et un défaut part faute de relecteur. Un module peut échouer à toutes les règles et pourtant se composer, d'où le besoin d'un contrôle.
+- `the-one-test` [88426423]: Un module est bien fait si un agent trouve la bonne ligne sans charger le reste, et si un défaut ne passe pas faute de relecteur.
+- `not-pluggability, not-what-a-change-costs` [9f0bcc9a]: Hors champ : ce qu'un module doit pour être branchable, et ce que coûte un changement, relèvent d'autres fonctionnalités.
+- `one-concern-per-file, three-concerns-before-splitting` [956c7f00]: Un fichier répond à une seule question. On ne le découpe qu'à partir d'environ trois sujets distincts, jamais au nombre de lignes.
+- `an-index-routes` [9f0a4a66]: Un index dit ce qui existe et quand ouvrir chaque partie, et rien d'autre.
+- `carries-the-docs-it-needs, the-modules-copy-runs` [880b610a]: Un document dont une compétence a besoin est livré dans le module, et c'est la copie du module qui tourne.
+- `lost-when-unreachable, the-act-not-the-form` [126d27c9]: Un document portant une règle ou une méthode est livré avec le module, sauf une source externe non copiable, citée avec sa licence.
+- `one-authority-two-surfaces, both-may-reach-one-rule` [d82cea67]: Un programme tranche ce qu'il peut décider sans lire le sens, et l'audit lit le reste. Une règle peut être partagée, jamais posée deux fois.
+- `who-judges-an-outward-reference` [f6f75935]: L'audit juge si une référence sortante est utile ou seulement d'origine. Le contrôle devrait la repérer, mais cette part reste une dette.
+- `a-consumer-adds-only-its-own` [2c6d866c]: Un appelant n'ajoute que ce que les contrôles ne couvrent pas, et ne refait rien de ce qu'ils couvrent.
+- `kept-until-taken` [e62c8eb1]: Une règle qu'un contrôle pourrait trancher reste chez l'appelant, nommée comme telle, jusqu'à ce qu'il la prenne.
+- `nothing-is-written` [39bd8663]: Les contrôles n'écrivent rien : ni réparation, ni fichier créé. La création de module le fait, avec un humain devant.
+- `nothing-is-ranked, a-finding` [578beae2]: Un constat nomme le module, le fichier et la règle, sans gravité. Il ne signifie pas que le contrôle a échoué.
+- `absences-are-rules-too, never-inside-a-module` [06514946]: Une absence se vérifie comme une présence : pas de doublon, de lien cassé, de script manquant ni de nom publié qui ne tourne pas.
+- `shipped-data-is-checked` [00af96d7]: Les fichiers de données sont facultatifs. Ceux qui sont livrés se lisent, ne déclarent que ce qui existe et ne contiennent que des briques permises.
+- `a-role-ships-its-agent` [9ee777d0]: Un module qui déclare un rôle permanent livre l'agent de ce rôle. Un rôle activé sans cet agent est un constat.
+- `no-screen-no-privilege` [c7e0eea2]: Il n'y a ni interface, ni donnée personnelle, ni accès privilégié. Le contrôle ne lit que le module et n'écrit rien.
+- `four-runs-write-nothing` [d0fbc6c0]: Quatre passages sur un module fautif ne créent, ne réparent ni ne reformatent rien, et chaque second passage redit le premier.
+- `the-gate-delegates, what-the-gate-keeps` [9d0bd254]: La porte du marché reprend chaque règle commune à un contrôle sans la vérifier deux fois, et garde seulement ce que personne d'autre n'applique.
+- `one-shape-for-both` [41831126]: Les constats du contrôle et de l'audit ont la même forme : module, fichier, règle et une ligne, sans trace de leur origine.

@@ -1,27 +1,29 @@
-- `three-layers` [bcd1e31c]: Trois couches se superposent, la dernière gagnant : réglages communs, paramètres du module, puis réglages locaux, jamais versionnés.
-- `order-decides` [c720011f]: L'ordre des couches décide, et rien dans l'écriture d'une valeur ne le change. Il est écrit là où sont les couches, donc vérifiable.
-- `own-key-in-params` [eb1f0ba4]: Une clé lue par un seul module va dans ses paramètres. Les réglages communs ne portent que ce qui n'appartient à aucun module.
-- `per-machine-layer` [18106cdf]: La couche locale laisse une machine garder sa propre valeur. Deux machines peuvent donc lire des valeurs différentes, pour les mêmes modules : interrogez l'outil.
-- `value-never-absence, what-a-higher-layer-keeps` [5200f75c]: Une clé écrite sans valeur ne compte pas, et la couche dessous répond. Un bloc vide garde tout ce qui est dessous, une liste vide le remplace.
-- `no-other-subtraction` [36301e63]: Aucune autre couche ne retire ce qui est dessous : une clé vraiment absente doit être supprimée dans la couche qui la porte.
-- `read-through-the-cascade` [94aa4fe3]: Un module lit ses réglages par la cascade, jamais directement dans le fichier, ce qui ignorerait les couches locales.
-- `names-its-retired-nest` [82afc6b3]: Un module qui lit encore une ancienne rubrique la signale au résolveur, qui ne réconcilie que ce qui lui a été signalé.
-- `unresolved-stops` [2e41f10c]: Un module qui ne peut résoudre ses réglages nomme ce qui manque, suggère une solution, et s'arrête, sans jamais recourir aux défauts.
-- `defaults-said-out-loud` [0090b4b3]: Un module peut avoir un défaut pour un réglage accessoire, et le dit quand il s'applique. Jamais pour ce qu'il sert à résoudre.
-- `unresolvable-is-never-cleared` [03c158f7]: Une configuration devient irrésoluble seulement si aucune couche ne porte son bloc, jamais parce qu'on l'a vidé.
-- `provenance-names-what-answered` [5c43777e]: Une couche qui ne porte plus que des clés nues n'est pas citée parmi celles qui ont répondu.
-- `normalised-before-merging` [11a2fd37]: Chaque couche est ramenée à la forme actuelle avant la combinaison, car l'ancienne et la nouvelle forme coexistent pendant la migration.
-- `shape-within-a-layer` [5c762ff2]: Dans une couche, la forme actuelle l'emporte clé par clé. Entre couches, la plus haute l'emporte, quelle que soit sa forme.
-- `merged-per-key` [59afdbdc]: Les couches se fusionnent clé par clé, jamais en choisissant un bloc entier, sinon des réglages écrits dans l'autre bloc seraient perdus.
-- `nulls-dropped-first, absent-nest-is-clean` [df11dccd]: Les valeurs nulles sont retirées avant la combinaison. Une ancienne rubrique que nulle couche ne porte se résout vide, sans erreur.
-- `nest-closes-consumers-first` [b56f94e1]: Une ancienne rubrique se ferme d'abord chez les modules qui la lisent, puis chez le résolveur, selon les règles de version.
-- `later-layer-wins` [c58e8b93]: La couche locale l'emporte, puis les paramètres du module, puis les réglages communs. Cet ordre est écrit là où sont les couches.
-- `shared-key-stays-in-the-base` [a56c5b3b]: Une clé que plusieurs modules lisent reste dans les réglages communs, et tous la voient sans qu'il faille la déplacer.
-- `raw-read-misses-overrides` [0a3d138f]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
-- `unresolved-says-so` [df586167]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
-- `diagnostic-still-runs` [5bcbd839]: Une commande de diagnostic tourne même si les réglages ne se résolvent pas, et range cet échec parmi ses vérifications.
-- `shape-never-outranks-layer` [3aa0ce8b]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
-- `both-shapes-in-one-layer` [095b3f11]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.
-- `finished-migration-resolves` [695a12d3]: Un module qui nomme une ancienne rubrique, que nulle couche ne porte, se résout quand même, sans rien en tirer.
-- `bare-key-defers, all-bare-layer-not-named` [dcb116c7]: Une clé nue n'est pas une valeur : la couche dessous répond. Une couche de clés nues seules n'est pas citée parmi celles qui ont répondu.
-- `bare-cell-defers` [d30f4e5d]: Une cellule nue d'un tableau laisse répondre la couche dessous, alors qu'une cellule écrite vide, elle, répond.
+# Comment se calculent les réglages d'un module [3d3c42bd]
+
+- `three-layers` [4de1e42f]: Trois couches se superposent, la dernière gagnant : réglages communs, paramètres du module, puis réglages locaux, jamais versionnés.
+- `order-decides` [c62fa470]: L'ordre des couches décide, et rien dans l'écriture d'une valeur ne le change. Il est écrit là où sont les couches, donc vérifiable.
+- `own-key-in-params` [a1d698ed]: Une clé lue par un seul module va dans ses paramètres. Les réglages communs ne portent que ce qui n'appartient à aucun module.
+- `per-machine-layer` [c93dce4f]: La couche locale laisse une machine garder sa propre valeur. Deux machines peuvent donc lire des valeurs différentes, pour les mêmes modules : interrogez l'outil.
+- `value-never-absence, what-a-higher-layer-keeps` [b25d5b1e]: Une clé écrite sans valeur ne compte pas, et la couche dessous répond. Un bloc vide garde tout ce qui est dessous, une liste vide le remplace.
+- `no-other-subtraction` [8d83d769]: Aucune autre couche ne retire ce qui est dessous : une clé vraiment absente doit être supprimée dans la couche qui la porte.
+- `read-through-the-cascade` [8b1eb4b3]: Un module lit ses réglages par la cascade, jamais directement dans le fichier, ce qui ignorerait les couches locales.
+- `names-its-retired-nest` [f4f5d159]: Un module qui lit encore une ancienne rubrique la signale au résolveur, qui ne réconcilie que ce qui lui a été signalé.
+- `unresolved-stops` [08e2bcc1]: Un module qui ne peut résoudre ses réglages nomme ce qui manque, suggère une solution, et s'arrête, sans jamais recourir aux défauts.
+- `defaults-said-out-loud` [98a47158]: Un module peut avoir un défaut pour un réglage accessoire, et le dit quand il s'applique. Jamais pour ce qu'il sert à résoudre.
+- `unresolvable-is-never-cleared` [cfec48bf]: Une configuration devient irrésoluble seulement si aucune couche ne porte son bloc, jamais parce qu'on l'a vidé.
+- `provenance-names-what-answered` [d9d202c8]: Une couche qui ne porte plus que des clés nues n'est pas citée parmi celles qui ont répondu.
+- `normalised-before-merging` [4aa94d4c]: Chaque couche est ramenée à la forme actuelle avant la combinaison, car l'ancienne et la nouvelle forme coexistent pendant la migration.
+- `shape-within-a-layer` [ef669d59]: Dans une couche, la forme actuelle l'emporte clé par clé. Entre couches, la plus haute l'emporte, quelle que soit sa forme.
+- `merged-per-key` [7c523b04]: Les couches se fusionnent clé par clé, jamais en choisissant un bloc entier, sinon des réglages écrits dans l'autre bloc seraient perdus.
+- `nulls-dropped-first, absent-nest-is-clean` [1972f94c]: Les valeurs nulles sont retirées avant la combinaison. Une ancienne rubrique que nulle couche ne porte se résout vide, sans erreur.
+- `nest-closes-consumers-first` [049b74f7]: Une ancienne rubrique se ferme d'abord chez les modules qui la lisent, puis chez le résolveur, selon les règles de version.
+- `later-layer-wins` [a18b4d6b]: La couche locale l'emporte, puis les paramètres du module, puis les réglages communs. Cet ordre est écrit là où sont les couches.
+- `shared-key-stays-in-the-base` [436ac409]: Une clé que plusieurs modules lisent reste dans les réglages communs, et tous la voient sans qu'il faille la déplacer.
+- `raw-read-misses-overrides` [a1e7e813]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
+- `unresolved-says-so` [6f0b1708]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
+- `diagnostic-still-runs` [909b658d]: Une commande de diagnostic tourne même si les réglages ne se résolvent pas, et range cet échec parmi ses vérifications.
+- `shape-never-outranks-layer` [465c4739]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
+- `both-shapes-in-one-layer` [383c3c01]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.
+- `finished-migration-resolves` [3050881d]: Un module qui nomme une ancienne rubrique, que nulle couche ne porte, se résout quand même, sans rien en tirer.
+- `bare-key-defers, all-bare-layer-not-named` [aa300e79]: Une clé nue n'est pas une valeur : la couche dessous répond. Une couche de clés nues seules n'est pas citée parmi celles qui ont répondu.
+- `bare-cell-defers` [65ce6754]: Une cellule nue d'un tableau laisse répondre la couche dessous, alors qu'une cellule écrite vide, elle, répond.

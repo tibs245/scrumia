@@ -75,8 +75,10 @@ catalog: sections Why, Rules, Screen, Contract, Data, Technical
 ```
 
 - Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
-- `specs/summaries/<en|fr>/` holds what people read first, in plain words. When you change a
-  rule, correct its summary, then `scrumia-spec reread <brick>`. The rule is what holds.
+- `specs/summaries/<language>/` holds what people read first, in plain words, in the languages
+  of `specs/languages.md`: English, then French. Work from the rules, never from there. When you
+  change a rule, correct its summary in each, then `scrumia-spec reread <brick>`;
+  `scrumia-spec languages` says what is late.
 - `specs/decisions/` holds questions and why they were answered so: `scrumia-spec decisions <words>` before proposing another way.
 - `specs/proposals/` holds what was thought of and not approved. Nothing there is to be built.
 - `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
