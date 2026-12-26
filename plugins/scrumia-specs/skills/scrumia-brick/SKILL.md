@@ -28,8 +28,8 @@ Experimental: a project uses this beside the per-feature format, and converts on
 - `parallel-writes` (limit): Given two writes at the same moment, when both resolve, then both are there. Test: `two_writes_are_kept`.
 ```
 
-- One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`), then the text.
-- Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion, a constraint needs a `Why`.
+- One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`; `in` or `out` under `Scope`), then the text.
+- Sections, all optional: `Why`, `Scope`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion, a constraint needs a `Why`.
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
@@ -49,6 +49,35 @@ A constraint asks for something and gives nothing back on its own, so whoever me
 
 - `protects`, always: what is lost, broken or misled the day it is not followed, and for whom. True for every feature that includes it, and never the rule said again.
 - `origin`, when it is written somewhere: the event, the decision, the law or the outside source, with the document that says it. Ask the person when they state the rule: it is the one moment somebody knows. Not found: leave the line out, the studio says it is missing. Never deduce it.
+
+## Where a brick stops
+
+What a brick does not do goes under `Scope`, never among its rules: a rule asks for something, and this asks for nothing. Agents always read it; people find it folded.
+
+```markdown
+## Scope
+
+- `not-the-board` (out): The board and its columns belong to `feature/github-tracking`.
+- `every-page` (in): The header and the footer count as part of it, on every page of the site.
+```
+
+Write one only where somebody would plausibly go wrong: two things share a name, a neighbour does the next step, an agent has already added it. Name who owns what is left out. A list of all it is not teaches nothing and costs every reader.
+
+## When one rule has to give way
+
+A shared rule that does not suit one feature is not rewritten for everyone, and the feature does not quietly contradict it. The feature writes its own rule, and says in its heading which one it replaces:
+
+```markdown
+- uses: constraint/one-write-queue (store = "the inbox", things = "questions")
+- overwrite: constraint/one-write-queue.nothing-lost (last-one-wins)
+```
+
+- `last-one-wins` is a rule of this file. The one it replaces stays true wherever else the brick is included.
+- `scrumia-spec show` no longer gives the replaced rule to whoever reads this feature. Replace its criterion too when it tested it.
+- In the summaries, give the replaced rule a line of its own: a sentence that sums it up with others would still tell it.
+- Two bricks read together that replace the same rule are an error: let one overwrite the other.
+- Two rules that contradict each other without this line are a mistake to report, not a choice to guess.
+- A replacement three features need is no exception: split the shared brick, or give it a parameter.
 
 ## The sketch
 

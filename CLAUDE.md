@@ -72,7 +72,7 @@ global_index: none, computed by `scrumia-spec list`
 acceptance_file: feature/<name>.md, section Criteria
 ac_id_format: <brick>.<criterion-name>
 changelog: none, git holds it
-catalog: sections Why, Rules, Screen, Contract, Data, Technical
+catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
 
 - Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
