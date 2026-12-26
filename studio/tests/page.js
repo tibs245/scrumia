@@ -236,6 +236,13 @@ async function soon(read, expected, says) {
       await page.keyboard.press("Control+k");
       await page.keyboard.type("zzqx");
       await page.getByText("Nothing for “zzqx”").waitFor();
+      // A page that arrives under an open search leaves it the keyboard, and the words typed so far.
+      await page.evaluate(() => (location.hash = "#/links"));
+      await page.locator("h1", { hasText: "Links" }).waitFor();
+      await page.keyboard.type("y");
+      assert.equal(await page.locator("#query").inputValue(), "zzqxy");
+      await page.keyboard.press("Backspace");
+      await page.getByText("Nothing for “zzqx”").waitFor();
       const before = page.url();
       await page.keyboard.press("Enter");
       assert.equal(page.url(), before);

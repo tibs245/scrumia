@@ -32,6 +32,8 @@ export const toggleSearch = () => {
   if (!search.get().open) remember();
   search.set((s) => ({ open: !s.open, leads: null }));
 };
+/** The dialog asks a moment after it closed: opened again meanwhile, the search keeps the keyboard. */
+const focusAfter = () => (search.get().open ? document.getElementById("query") : from);
 const close = () => search.set((s) => ({ ...s, open: false }));
 
 const RECORD_KINDS = Object.keys(RECORDS) as RecordKind[];
@@ -278,7 +280,7 @@ function Answers({ leads }: { leads: string | null }) {
 export function Search() {
   const { open, leads } = useStore(search);
   return (
-    <Dialog.Root open={open} onOpenChange={(e) => !e.open && close()} finalFocusEl={() => from} lazyMount unmountOnExit>
+    <Dialog.Root open={open} onOpenChange={(e) => !e.open && close()} finalFocusEl={focusAfter} lazyMount unmountOnExit>
       <Portal>
         <Dialog.Backdrop
           className={css({ position: "fixed", inset: "0", zIndex: 8, bg: "color-mix(in oklab, var(--ground) 75%, transparent)" })}

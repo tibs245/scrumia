@@ -57,7 +57,8 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
     status.set("");
     closeDrawer();
     scrollTo(0, 0);
-    at.current?.focus({ preventScroll: true });
+    // Not under a search opened meanwhile: it would take the keyboard back with its words selected, and the next letter would erase them.
+    if (!document.querySelector("[role=dialog][aria-modal=true]")) at.current?.focus({ preventScroll: true });
   }, [key]);
   return (
     <ProjectContext value={m}>
