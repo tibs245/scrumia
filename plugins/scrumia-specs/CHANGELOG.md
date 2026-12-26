@@ -12,6 +12,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   a glance in the studio.
 - `scrumia-brick` says how to sum a brick up in plain words, in each language the project
   lists, how to keep the translations up to date, and which rules to mark as essential.
+- `scrumia-brick` says how to write where a screen leads (`leads`, `reached`) and the
+  journeys people take through the screens (`specs/journeys/`), and to correct them when the
+  navigation changes.
 
 ### Fixed
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own

@@ -33,6 +33,7 @@ Experimental: a project uses this beside the per-feature format, and converts on
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
+- A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - Nothing else is allowed in the file. No ticket number.
 
 ## The sketch
@@ -41,6 +42,41 @@ A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. 
 
 - An element that draws a rule names it: `<p data-rule="nothing-lost">…</p>`, or `data-rule="kind/name.fact"` for a rule it includes. The studio numbers it and puts the sentence beside it.
 - What the person already has without the feature takes `class="around"`: it shows grey, so what the feature brings stands out.
+
+## The moves between screens
+
+Two lines of the head, for a feature only, between `uses` and `sketch`. They include nothing: a move adds neither weight nor dependents.
+
+```markdown
+- leads: feature/ticket-page (a ticket is clicked)
+- reached: start
+```
+
+- `leads`, as many as needed: from this screen one can go to that one, by doing what the parentheses say. Two ways to the same screen are two lines.
+- `reached`, once: `start` where people arrive, `anywhere` when every screen offers it, as a menu does. Never write in `leads` what a menu already gives.
+- You add, move or remove a link, a button or a menu entry that opens another screen: correct `leads` in the same change. A new screen needs one that leads to it.
+- `scrumia-spec sitemap` prints the screens from where people arrive, then those nothing leads to.
+
+## The journeys
+
+A journey is what one person goes through to get what they came for: `specs/journeys/<name>.md`.
+
+```markdown
+# Someone new finds the rules of a feature
+
+- who: A developer who joined this week
+- goal: Know what the inbox must do before touching it
+
+## Steps
+
+- `feature/home`: Unfolds the area and recognises the name.
+- `feature/map.brick`: Reads the rules in order.
+```
+
+- Two steps at least, in order. A step names a feature, or one rule of that same feature, and says what the person does there, not what the screen shows.
+- Write one when a goal takes several screens and losing the way would cost the person something. Not one per feature, nor one per path: a few that matter.
+- `scrumia-spec journeys` lists them, `scrumia-spec journeys <name>` reads one with the move that leads to each step. Before changing where a screen leads, `scrumia-spec show <feature>` names the journeys that cross it.
+- The check warns when no written move offers a step. Either a `leads` is missing, or the product has a hole there: tell the person, do not write a move the screen does not have.
 
 ## The summary
 
