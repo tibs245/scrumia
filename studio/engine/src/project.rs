@@ -10,7 +10,7 @@ use crate::language::{self, Language};
 use crate::legacy::{self, Legacy};
 use crate::module::{self, Composition};
 use crate::proposal::{self, Change, Proposal};
-use crate::summary::{self, AreaWords, Summaries};
+use crate::summary::{self, AreaWords, Phrase, Summaries};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 
@@ -35,6 +35,8 @@ pub struct Project {
     pub summaries: Summaries,
     /// What the areas are called, by language.
     pub area_words: BTreeMap<String, Vec<AreaWords>>,
+    /// The words of the journeys and of the moves between screens, by language.
+    pub phrases: BTreeMap<String, Vec<Phrase>>,
     /// What could not be read, as (file, message).
     pub unreadable: Vec<(String, String)>,
 }
@@ -94,6 +96,12 @@ impl Project {
             let (words, problems) = summary::parse_areas(text);
             self.unreadable.extend(problems.into_iter().map(|m| (path.to_string(), m)));
             self.area_words.insert(lang.into(), words);
+            return;
+        }
+        if let Some((lang, summary::NAVIGATION)) = place.filter(|_| module.is_none()) {
+            let (words, problems) = summary::parse_phrases(text);
+            self.unreadable.extend(problems.into_iter().map(|m| (path.to_string(), m)));
+            self.phrases.insert(lang.into(), words);
             return;
         }
         let Some((lang, own)) = place.filter(|(_, i)| brick::is_id(i)) else {

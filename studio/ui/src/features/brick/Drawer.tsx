@@ -22,7 +22,10 @@ import { ToRead } from "./Rule";
 import { tagsOf } from "./tags";
 
 const room = matchMedia("(min-width: 1240px)");
-const watch = (tell: () => void) => (room.addEventListener("change", tell), () => room.removeEventListener("change", tell));
+const watch = (tell: () => void) => {
+  room.addEventListener("change", tell);
+  return () => room.removeEventListener("change", tell);
+};
 /** Beside the page when there is room for both, over it otherwise. */
 export const useBeside = () => useSyncExternalStore(watch, () => room.matches);
 
@@ -46,6 +49,15 @@ export function Drawer() {
 
 const Listed = ({ title, some, children }: { title: string; some: boolean; children: ReactNode }) => some && <Stack><H3>{title}</H3>{children}</Stack>;
 
+/** What it asks for, in the sentences of its summary; a rule nobody summed up comes under its name. */
+function Asked({ b }: { b: Brick }) {
+  const m = useProject();
+  const asked = b.facts.filter((f) => !["Criteria", "Why", "Scope"].includes(f.view));
+  const lines = new Map<string, { name?: string; old?: boolean }>();
+  for (const f of asked) { const short = m.summed(b, f); lines.set(short?.text ?? f.text, short ? { old: short.old } : { name: f.name }); }
+  return <ul className={css({ display: "grid", gap: "2" })}>{[...lines].map(([text, { name, old }]) => <li key={text} lang="">{name && <b>{worded(name)} </b>}<Prose>{text}</Prose> <ToRead old={old} /></li>)}</ul>;
+}
+
 /** Enough to know whether this is the one, without leaving the screen. */
 function Inside({ b }: { b: Brick }) {
   const m = useProject();
@@ -65,7 +77,7 @@ function Inside({ b }: { b: Brick }) {
       <div className={css({ p: "5", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignContent: "start" })}>
         <Row><LinkButton look="go" href={m.href(b.id)}>{t("Read it")}</LinkButton><LinkButton icon="share-2" href={`#/relations/${b.id}`}>{t("See its relations")}</LinkButton><PromptButton about={{ of: "brick", b }} /></Row>
         <IconPicker b={b} />
-        {why ? <p lang="" data-why="">{told(why)}</p> : <>{(b.kind !== "feature" || reasonsOf(b).length > 0) && <Listed title={t("Why it exists")} some><Reasons b={b} /></Listed>}<Listed title={t("What it asks for")} some>{b.facts.filter((f) => !["Criteria", "Why", "Scope"].includes(f.view)).map((f) => <div key={f.name} lang=""><b>{worded(f.name)}</b><p className={css({ color: "text-soft" })}>{told(f)}</p></div>)}</Listed></>}
+        {why ? <p lang="" data-why="">{told(why)}</p> : <>{(b.kind !== "feature" || reasonsOf(b).length > 0) && <Listed title={t("Why it exists")} some><Reasons b={b} /></Listed>}<Listed title={t("What it asks for")} some><Asked b={b} /></Listed></>}
         {b.kind === "feature" && <Row>{tagsOf(m, b).map(([k, x]) => <span key={k} className={cx(css({ display: "inline-flex", alignItems: "center", gap: "2", fontSize: "sm" }), x.waits && css({ color: "human" }))}><Icon name={x.icon} />{t(x.name)}</span>)}</Row>}
         <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "4" })}>{figures.map(([n, what]) => <div key={what} className={css({ display: "flex", flexDirection: "column-reverse", justifyContent: "flex-end" })}><dt className={css({ color: "text-soft", fontSize: "sm", lineHeight: "snug" })}>{what}</dt><dd className={css({ fontFamily: "display", fontWeight: "strong", fontSize: "lg", lineHeight: "snug" })}>{n}</dd></div>)}</dl>
         <Listed title={t("Leads to")} some={Boolean(b.leads?.length)}><BrickLinks ids={[...new Set(b.leads?.map((x) => x.id))]} /></Listed>

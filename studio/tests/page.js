@@ -346,6 +346,26 @@ async function soon(read, expected, says) {
     await page.evaluate(() => localStorage.clear());
     await page.close();
   })));
+  // A project summed up whole in French is read in French: no rule, journey or move is left in the words of the specs.
+  await Promise.all([0, 1, 2, 3].map(async (part) => {
+    const page = await browser.newPage({ locale: "fr-FR" });
+    const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
+    const plain = (text) => text.replaceAll("`", "").replace(/\{.*/s, "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const facts = data.bricks.flatMap((b) => b.facts.filter((f) => b.summaries.fr?.some((l) => l.facts.includes(f.name))).map((f) => f.text));
+    const ways = [...data.journeys.flatMap((j) => [j.title, j.who, j.goal, ...j.steps.map((s) => s.text)]), ...data.screens.flatMap((s) => s.to.map((x) => x.by))];
+    // A sentence too short, or the same in both languages, would prove nothing.
+    const english = [...new Set([...facts, ...ways].map(plain))].filter((x) => x.length > 12);
+    assert.ok(facts.length > 1000 && ways.length > 40, "the sentences are not found any more: this test reads the wrong thing");
+    const routes = ["journeys", ...data.journeys.map((j) => `journey/${j.id}`), ...data.bricks.map((b) => `brick/${b.id}`)];
+    for (const route of routes.filter((_, i) => i % 4 === part)) {
+      await page.evaluate((r) => (location.hash = `#/${encodeURI(r)}`), route);
+      const seen = () => page.evaluate((all) => { const text = document.querySelector("main").innerText.replace(/\s+/g, " "); return all.filter((x) => text.includes(x)); }, english);
+      await page.locator("h1").first().waitFor();
+      await page.waitForTimeout(20);
+      await soon(seen, [], `${route} is left in English`);
+    }
+    await page.close();
+  }));
   // As if a module shipped one of its constraints: it can be told apart and set aside.
   const page = await browser.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));

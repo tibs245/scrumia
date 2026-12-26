@@ -27,8 +27,6 @@ export function modelOf(data: Studio) {
   const bricks = new Map(data.bricks.map((b) => [b.id, b]));
   const main = data.languages.find((l) => l.main)?.code;
   const features = data.bricks.filter((b) => b.kind === "feature");
-  const journeys: Journey[] = data.journeys ?? [];
-  const screens = new Map((data.screens ?? []).map((s) => [s.id, s]));
 
   /** The language the project is read in: the one chosen, else the interface's, else the one it is written in. */
   const reader = () => {
@@ -41,8 +39,17 @@ export function modelOf(data: Studio) {
   };
   /** A summary missing in the language asked for is read in the main one, else in whichever was written. */
   const summary = (b: Brick): SummaryLine[] => b.summaries[reader()] ?? (main ? b.summaries[main] : undefined) ?? Object.values(b.summaries)[0] ?? [];
-  /** What its summary says of one rule, when that is all the summary speaks of. */
-  const summed = (b: Brick, f: Fact) => summary(b).find((l) => l.facts.length === 1 && l.facts[0] === f.name);
+  /** What its summary says of one rule: alone when it can, else with those told in the same sentence. */
+  const summed = (b: Brick, f: Fact) => {
+    const about = summary(b).filter((l) => l.facts.includes(f.name));
+    return about.find((l) => l.facts.length === 1) ?? about[0];
+  };
+  /** A sentence of a journey or of a move, in the language read; as it is written while nobody translated it. */
+  const worded = (text: string) => data.navigation_words[reader()]?.[text] ?? text;
+  const way = <T extends { by: string | null }>(x: T): T => ({ ...x, by: x.by && worded(x.by) });
+  /** Asked once per screen drawn, so that they follow the language chosen meanwhile. */
+  const journeys = (): Journey[] => (data.journeys ?? []).map((j) => ({ ...j, title: worded(j.title), who: worded(j.who), goal: worded(j.goal), steps: j.steps.map((s) => ({ ...way(s), text: worded(s.text) })) }));
+  const screens = () => new Map((data.screens ?? []).map((s) => [s.id, { ...s, to: s.to.map(way) }]));
   const uses = (b: Brick) => byKind([...new Set(b.uses.map((u) => u.id))].flatMap((id) => bricks.get(id) ?? []), (x) => x.kind);
   const reached = (b: Brick) => b.reaches.filter((id) => bricks.get(id)?.kind === "feature");
   /** All a brick brings in, with the values given on the way, and through what when it is not direct. */
@@ -73,7 +80,9 @@ export function modelOf(data: Studio) {
   const area = (name: string | null | undefined): Area | null => data.areas.find((a) => a.name === name) ?? (name ? { icon: "folder", name, colour: "slate", text: "" } : null);
 
   return {
-    data, bricks, features, journeys, screens, main, reader, title, summary, summed, uses, reached, included, overwritten, exceptions, rule, sharing, decisions, proposals, area,
+    data, bricks, features, main, reader, title, summary, summed, uses, reached, included, overwritten, exceptions, rule, sharing, decisions, proposals, area,
+    get journeys() { return journeys(); },
+    get screens() { return screens(); },
     ideas: (b: Brick) => proposals(b).filter((p) => p.state !== "declined"),
     pending: (b: Brick) => decisions(b).filter((d) => d.state !== "settled-by-person"),
     /** Its name and what it covers, as the reader calls them. */

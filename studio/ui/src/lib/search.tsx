@@ -28,9 +28,14 @@ export function useAnswers(text: string) {
   if (!asked.length) return { hits: [], looking: false };
   const [short, found] = [summedUp(m, asked).slice(0, 8), live ? (rules.data ?? []) : ruled(m, asked)];
   const seen = new Set(short.map((x) => x.at));
-  return { hits: [...short, ...found.filter((x) => !seen.has(x.at)).map((x) => ({ ...x, title: x.source === "brick" ? m.title(brickOf(x)) : x.title }))], looking: rules.isFetching };
+  return { hits: [...short, ...found.filter((x) => !seen.has(x.at)).map((x) => said(m, x))], looking: rules.isFetching };
 }
 
+/** Read in another language than the specs, a rule found is told by its summary; else by the words that were typed. */
+function said(m: Model, hit: Hit): Hit {
+  const rule = hit.source === "brick" ? m.rule(hit.at) : undefined;
+  return rule ? { ...hit, title: m.title(rule.b.id), text: (m.reader() === m.main ? undefined : m.summed(rule.b, rule.f)?.text) ?? hit.text } : hit;
+}
 const brickOf = (hit: Hit) => hit.at.split(".")[0]!;
 const fileName = (hit: Hit) => hit.at.split("/").pop()!.replace(".md", "");
 export function opens(m: Model, hit: Hit) {

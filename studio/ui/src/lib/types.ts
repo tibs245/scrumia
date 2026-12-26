@@ -32,7 +32,7 @@ export type Finding = { error: boolean; about: string; message: string };
 export type Journey = { id: string; title: string; who: string; goal: string; steps: { at: string; rule: string | null; text: string; offered: boolean; by: string | null }[] };
 export type Screen = { id: string; depth: number | null; to: Move[]; from: string[]; journeys: string[] };
 export type Studio = {
-  views: View[]; bricks: Brick[]; middle: number; areas: Area[]; area_words: Record<string, Record<string, [string, string]>>;
+  views: View[]; bricks: Brick[]; middle: number; areas: Area[]; area_words: Record<string, Record<string, [string, string]>>; navigation_words: Record<string, Record<string, string>>;
   languages: { code: string; name: string; main?: boolean }[]; legacy: { id: string; title: string; brief: string; words: number; status: string; links: string[] }[];
   decisions: Decision[]; proposals: Proposal[]; findings: Finding[]; links: Link[]; tickets: { shown: "board" | "sprints" } | null; pages: Page[]; looks: Look[]; modules: string[];
   journeys?: Journey[]; screens?: Screen[];

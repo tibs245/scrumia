@@ -15,6 +15,8 @@ use std::path::Path;
 pub const FOLDER: &str = "specs/summaries/";
 /// What the names of the areas are kept under, beside the bricks.
 pub const AREAS: &str = "areas";
+/// What the journeys and the moves between screens are translated under, beside the bricks.
+pub const NAVIGATION: &str = "navigation";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Line {
@@ -35,6 +37,14 @@ pub struct AreaWords {
     pub area: String,
     pub read: Option<String>,
     pub name: String,
+    pub text: String,
+}
+
+/// One sentence of a journey, or of a move from a screen to another, in a translation.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Phrase {
+    pub at: String,
+    pub read: Option<String>,
     pub text: String,
 }
 
@@ -116,6 +126,34 @@ pub fn parse_areas(source: &str) -> (Vec<AreaWords>, Vec<String>) {
     (out, problems)
 }
 
+pub fn parse_phrases(source: &str) -> (Vec<Phrase>, Vec<String>) {
+    let (mut out, mut problems): (Vec<Phrase>, _) = (vec![], vec![]);
+    for (n, line) in source.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
+        match entry(line) {
+            Some((at, ..)) if out.iter().any(|x| x.at == at) => problems.push(format!("line {}: `{at}` is written twice", n + 1)),
+            Some((at, read, text)) => out.push(Phrase { at: at.into(), read, text: text.into() }),
+            None => problems.push(format!("line {}: expected ``- `<journey>.title`: <its words>`` or ``- `<feature> > <feature>`: <the move>``", n + 1)),
+        }
+    }
+    (out, problems)
+}
+
+/// Every sentence of the project's navigation, and where it is written.
+pub fn phrases(p: &Project) -> Vec<(String, &str)> {
+    let journeys = p.journeys.values().flat_map(|j| {
+        let own = [("title", &j.title), ("who", &j.who), ("goal", &j.goal)].map(|(k, text)| (format!("{}.{k}", j.id), text.as_str()));
+        own.into_iter().chain(j.steps.iter().map(|s| (format!("{} {}", j.id, s.name()), s.text.as_str())))
+    });
+    let moves = p.bricks.values().filter(|b| b.module().is_none()).flat_map(|b| b.leads.iter().map(|m| (format!("{} > {}", b.id, m.id), m.by.as_str())));
+    journeys.chain(moves).collect()
+}
+
+/// The words of a language, by the sentence they translate: the same one is said the same way everywhere.
+pub fn said_of_navigation<'a>(p: &'a Project, lang: &str) -> BTreeMap<&'a str, &'a str> {
+    let written = p.phrases.get(lang).map(Vec::as_slice).unwrap_or_default();
+    phrases(p).into_iter().filter_map(|(at, source)| Some((source, written.iter().find(|x| x.at == at)?.text.as_str()))).collect()
+}
+
 fn mark(read: &Option<String>) -> String {
     read.as_ref().map(|r| format!(" [{r}]")).unwrap_or_default()
 }
@@ -182,7 +220,7 @@ pub fn states(p: &Project) -> Vec<State> {
                 (false, _) => s.missing.push(id.into()),
                 (_, true) => s.again.push(id.into()),
                 // The count is one of bricks: the areas only show when they need someone.
-                _ => s.done += (id != AREAS) as usize,
+                _ => s.done += (id != AREAS && id != NAVIGATION) as usize,
             };
             for b in own() {
                 let Some(found) = p.summaries.get(&b.id).and_then(|x| x.get(&language.code)) else {
@@ -197,9 +235,27 @@ pub fn states(p: &Project) -> Vec<State> {
                 let of = |a: &Area| words.iter().find(|w| w.area == a.name);
                 put(AREAS, p.areas.iter().all(|a| of(a).is_some()), p.areas.iter().any(|a| of(a).is_some_and(|w| w.read != Some(area_mark(a)))));
             }
+            if !language.main && !phrases(p).is_empty() {
+                let (missing, old) = navigation_late(p, &language.code);
+                put(NAVIGATION, missing.is_empty(), !old.is_empty());
+            }
             s
         })
         .collect()
+}
+
+/// What a translation of the navigation lacks, and what changed since it was compared.
+fn navigation_late(p: &Project, lang: &str) -> (Vec<String>, Vec<String>) {
+    let written = p.phrases.get(lang).map(Vec::as_slice).unwrap_or_default();
+    let (mut missing, mut old) = (vec![], vec![]);
+    for (at, source) in phrases(p) {
+        match written.iter().find(|x| x.at == at) {
+            None => missing.push(at),
+            Some(x) if x.read != Some(fingerprint(source)) => old.push(at),
+            Some(_) => {}
+        }
+    }
+    (missing, old)
 }
 
 /// The rules a summary says nothing of.
@@ -211,7 +267,7 @@ fn silent<'a>(b: &'a Brick, s: &Summary) -> Vec<&'a str> {
 pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
     let mut out = vec![];
     let ticks = |names: &[&str]| names.iter().map(|n| format!("`{n}`")).collect::<Vec<_>>().join(", ");
-    let used: BTreeSet<&String> = p.summaries.iter().filter(|(id, _)| crate::module::split(id).is_none()).flat_map(|(_, x)| x.keys()).chain(p.area_words.keys()).collect();
+    let used: BTreeSet<&String> = p.summaries.iter().filter(|(id, _)| crate::module::split(id).is_none()).flat_map(|(_, x)| x.keys()).chain(p.area_words.keys()).chain(p.phrases.keys()).collect();
     for lang in used.into_iter().filter(|c| !p.languages.is_empty() && !p.languages.iter().any(|l| l.code == **c)) {
         out.push((true, language::PATH.into(), format!("{FOLDER}{lang}/ is written in a language {} does not list", language::PATH)));
     }
@@ -259,9 +315,25 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
             out.push((false, crate::area::PATH.into(), format!("the {lang} words of the area `{}` have to be read again: {why}. Correct them, then `scrumia-spec reread {AREAS}`", w.area)));
         }
     }
+    let known = phrases(p);
+    for (lang, words) in &p.phrases {
+        let file = format!("{FOLDER}{lang}/{NAVIGATION}.md");
+        for w in words.iter().filter(|w| !known.iter().any(|(at, _)| *at == w.at)) {
+            out.push((true, file.clone(), format!("{file} translates `{}`, which no journey and no screen says any more", w.at)));
+        }
+        let (missing, old) = navigation_late(p, lang);
+        for at in &old {
+            out.push((false, file.clone(), format!("the {lang} words of `{at}` have to be read again: the sentence changed since, or they were never compared. Correct them, then `scrumia-spec reread {NAVIGATION}`")));
+        }
+        if !missing.is_empty() {
+            out.push((false, file.clone(), format!("{file} says nothing of {}", ticks(&missing.iter().map(String::as_str).collect::<Vec<_>>()))));
+        }
+    }
     // One line per language: a language just added lacks everything, and that is one thing to do.
     for s in states(p) {
-        let absent: Vec<&str> = s.missing.iter().map(String::as_str).filter(|id| p.bricks.get(*id).is_none_or(|b| p.summaries.get(*id).and_then(|x| x.get(&s.language.code)).is_none_or(|x| silent(b, x).is_empty()))).collect();
+        let absent: Vec<&str> = s.missing.iter().map(String::as_str).filter(|id| p.bricks.get(*id).is_none_or(|b| p.summaries.get(*id).and_then(|x| x.get(&s.language.code)).is_none_or(|x| silent(b, x).is_empty())))
+            // One that is there and lacks a sentence is already named above.
+            .filter(|id| *id != NAVIGATION || !p.phrases.contains_key(&s.language.code)).collect();
         if !absent.is_empty() {
             let more = absent.len().saturating_sub(5);
             let rest = if more > 0 { format!(" and {more} more, which `scrumia-spec languages` lists") } else { String::new() };
@@ -274,7 +346,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
 /// Says that the summaries of a brick, in every language or in one, say what its rules say
 /// today. Returns the files it marked.
 pub fn reread(root: &Path, p: &Project, id: &str, only: Option<&str>) -> Result<Vec<String>, String> {
-    if let Some(l) = only.filter(|l| !p.summaries.values().any(|x| x.contains_key(*l)) && !p.area_words.contains_key(*l)) {
+    if let Some(l) = only.filter(|l| !p.summaries.values().any(|x| x.contains_key(*l)) && !p.area_words.contains_key(*l) && !p.phrases.contains_key(*l)) {
         return Err(format!("nothing is written in `{l}`"));
     }
     let wanted = |lang: &str| only.is_none_or(|l| l == lang);
@@ -288,6 +360,14 @@ pub fn reread(root: &Path, p: &Project, id: &str, only: Option<&str>) -> Result<
             let file = format!("{FOLDER}{lang}/{AREAS}.md");
             sound(&file)?;
             let line = |w: &AreaWords| p.areas.iter().find(|a| a.name == w.area).map(|a| format!("- `{}` [{}]: {}: {}\n", w.area, area_mark(a), w.name, w.text)).ok_or_else(|| format!("{file}: no area is called `{}`", w.area));
+            out.push((file.clone(), words.iter().map(line).collect::<Result<String, _>>()?));
+        }
+    } else if id == NAVIGATION {
+        let known = phrases(p);
+        for (lang, words) in p.phrases.iter().filter(|(l, _)| wanted(l)) {
+            let file = format!("{FOLDER}{lang}/{NAVIGATION}.md");
+            sound(&file)?;
+            let line = |w: &Phrase| known.iter().find(|(at, _)| *at == w.at).map(|(at, source)| format!("- `{at}` [{}]: {}\n", fingerprint(source), w.text)).ok_or_else(|| format!("{file}: nothing is written at `{}`", w.at));
             out.push((file.clone(), words.iter().map(line).collect::<Result<String, _>>()?));
         }
     } else {

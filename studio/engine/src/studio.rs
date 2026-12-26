@@ -29,6 +29,8 @@ pub struct Studio<'a> {
     pub areas: &'a [Area],
     /// What the areas are called, by language.
     pub area_words: BTreeMap<&'a str, BTreeMap<&'a str, [&'a str; 2]>>,
+    /// By language, then by the sentence as the project writes it.
+    pub navigation_words: BTreeMap<&'a str, BTreeMap<&'a str, &'a str>>,
     pub languages: Vec<Language>,
     pub legacy: &'a [Legacy],
     /// The most pressing first.
@@ -106,6 +108,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         middle: weight::middle(p),
         areas: &p.areas,
         area_words: p.area_words.iter().map(|(l, all)| (l.as_str(), all.iter().map(said).collect())).collect(),
+        navigation_words: p.phrases.keys().map(|l| (l.as_str(), summary::said_of_navigation(p, l))).collect(),
         languages: summary::languages(p),
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),

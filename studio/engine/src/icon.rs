@@ -13,7 +13,8 @@ pub const FAMILY: &str = include_str!("../../ui/icons.json");
 
 pub fn family() -> &'static BTreeMap<String, String> {
     static READ: OnceLock<BTreeMap<String, String>> = OnceLock::new();
-    READ.get_or_init(|| serde_json::from_str(FAMILY).expect("the icon family is a JSON object of drawings"))
+    #[allow(clippy::expect_used)] // 2026-12-26: the file is compiled in, no input reaches it.
+    READ.get_or_init(|| serde_json::from_str(FAMILY).expect("invariant: the family is packed with the engine, and a test reads it"))
 }
 
 /// The project's own brick that carries this picture. A module's brick is drawn elsewhere, for

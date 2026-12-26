@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
+
 use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
@@ -575,6 +577,25 @@ fn what_a_language_lacks_is_said_in_one_line() {
 }
 
 #[test]
+fn the_navigation_is_translated_whole() {
+    let journey = "# Answer\n\n- who: The person\n- goal: Settle it\n\n## Steps\n\n- `feature/inbox`: Reads it.\n- `feature/roadmap`: Goes on.\n";
+    let words = "- `answer.title`: Répondre\n- `answer.who`: La personne\n- `answer.goal`: Trancher\n- `answer feature/inbox`: La lit.\n";
+    let told = |words: &str| {
+        let p = project(&[("specs/languages.md", "- en English (main)\n- fr Français\n"), ("specs/journeys/answer.md", journey), ("specs/summaries/fr/navigation.md", words)]);
+        (scrumia_spec::summary::findings(&p), p)
+    };
+    let says = |found: &[(bool, String, String)], error: bool, what: &str| found.iter().any(|(e, _, m)| *e == error && m.contains(what));
+    let (found, p) = told(words);
+    assert!(says(&found, false, "says nothing of `answer feature/roadmap`"), "{found:?}");
+    assert!(says(&found, false, "the fr words of `answer.title` have to be read again"));
+    assert_eq!(scrumia_spec::summary::said_of_navigation(&p, "fr").get("Reads it."), Some(&"La lit."));
+    let compared = format!("- `answer.title` [{}]: Répondre\n", scrumia_spec::brick::fingerprint("Answer"));
+    assert!(!says(&told(&compared).0, false, "`answer.title` have to be read again"));
+    assert!(says(&told("- `gone.title`: Parti\n").0, true, "translates `gone.title`, which no journey and no screen says any more"));
+    assert_eq!(told(&format!("{words}{words}")).1.unreadable.len(), 4);
+}
+
+#[test]
 fn agents_are_never_given_a_summary() {
     let t = Tree::new(&[("specs/languages.md", TWO), ("specs/summaries/fr/feature/inbox.md", "# Titre étranger\n\n- `value`: Phrase étrangère.\n")]);
     for asked in [&["show", "feature/inbox", "--full"][..], &["show", "feature/inbox", "--json"], &["find", "étrangère"], &["find", "inbox"], &["list"]] {
@@ -1035,8 +1056,8 @@ fn a_module_brings_tickets_and_the_project_chooses_how_they_show() {
     let hub = ("hub", json!({"tickets": {"from": "github", "shown": "board"}}));
     let shown = |p: &Parts| p.tickets.clone().map(|t| (t.from, t.shown, t.module));
     let brought = |how: &str| Some(("github".to_string(), how.to_string(), Some("hub".to_string())));
-    assert_eq!(shown(&asks(&t, json!({}), &[hub.clone()])), brought("board"));
-    assert_eq!(shown(&asks(&t, json!({"tickets": {"shown": "sprints"}}), &[hub.clone()])), brought("sprints"));
+    assert_eq!(shown(&asks(&t, json!({}), std::slice::from_ref(&hub))), brought("board"));
+    assert_eq!(shown(&asks(&t, json!({"tickets": {"shown": "sprints"}}), std::slice::from_ref(&hub))), brought("sprints"));
     // A choice without a tracker shows nothing: no module, no view.
     assert_eq!(shown(&asks(&t, json!({"tickets": {"shown": "sprints"}}), &[])), None);
     let odd = asks(&t, json!({}), &[("odd", json!({"tickets": {"from": "pigeons"}}))]);

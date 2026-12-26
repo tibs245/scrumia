@@ -5,12 +5,14 @@
 - `line` [791db208]: One line sums up one rule, or several that say the same thing. The order of the lines is the reading order.
 - `translated-title` [fc14d8e8]: A translation also gives the title of the brick.
 - `areas-translated` [b7b09710]: The names of the areas, and what they cover, are translated too.
+- `navigation-translated` [85ec0d33]: The journeys and the ways between screens are translated too.
 - `fingerprint` [d9951467]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
 - `where-each-stands` [127d783b]: One command says, for each language, what is up to date, late or missing.
 - `the-rule-wins` [af1d9135]: A summary decides nothing. When it differs from its rule, the rule is right.
 - `plain-words` [2f958e26]: One or two short sentences, in words anybody knows.
 - `true-for-all` [d0fc4b3c]: The summary of a shared brick stays general, since several features show it.
 - `limits-are-kept` [b7fb4452]: The summary also says what the rule does not cover.
+- `told-with-the-others` [cd56b5a8]: A rule told in the same sentence as others is shown with that sentence, never with its long wording in another language.
 - `never-in-the-prompt` [a1b8ce2b]: Agents read the rules only. Adding a language never makes their text longer.
 - `late-is-said` [94ea779f]: A late or missing translation is said, and blocks nothing.
 - `changed-rule-is-said` [08a54851]: When a rule changes, its summary is marked to be read again.
@@ -18,3 +20,5 @@
 - `new-language-in-one-line` [745fb156]: What a new language lacks is said in one line, not in hundreds.
 - `summaries-stay-out-of-the-prompt` [8265a637]: The commands agents read bricks with print no summary.
 - `out-of-place-refused` [f15e4014]: A summary of an unknown brick, in an unlisted language, or that sums up a rule twice, is refused.
+- `navigation-whole` [273e0247]: A sentence of a journey that changed, or has no translation, is named.
+- `no-rule-in-another-language` [7fab403d]: When everything is summed up in your language, you never meet another one while reading short.

@@ -44,7 +44,7 @@ Draw
 
 Sum up
   languages                      where each language of the project stands: what is missing, what to read again
-  reread <brick|areas> [--language <l>]
+  reread <brick|areas|navigation> [--language <l>]
                                  say its summaries were compared with its rules, in every language or one
 
 Decide
@@ -163,7 +163,7 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         }
         "reread" => {
             let wanted = a.word(1, "a brick")?;
-            let id = if wanted == summary::AREAS { wanted.to_string() } else { one(&project, wanted)? };
+            let id = if wanted == summary::AREAS || wanted == summary::NAVIGATION { wanted.to_string() } else { one(&project, wanted)? };
             for file in summary::reread(&root, &project, &id, a.option("--language"))? {
                 say!("{file}");
             }
