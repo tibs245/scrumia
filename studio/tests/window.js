@@ -38,9 +38,23 @@ const card = (number, title, status, { body, ...more } = {}) => ({ content: { nu
 const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items.length, items }));
 cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
 put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN", labels: { nodes: [{ name: "scope/S", color: "c2e0c6" }] } }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
-put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
+put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\ncase "$1 $2" in "pr list") cat "${project}/proposed" 2>/dev/null || echo "[]"; exit 0;; "pr create") echo '[{"number":3,"title":"A clearer inbox","url":"https://github.com/acme/shop/pull/3","isDraft":true,"state":"OPEN"}]' > "${project}/proposed"; echo "https://github.com/acme/shop/pull/3"; exit 0;; esac\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
 // A translator that marks each sentence, and says what it was given.
 put("bin/claude", `#!/bin/sh\n[ "$1" = "-p" ] || exit 1\ntee "${project}/translated" | sed -e 's/^\\["/["FR /' -e 's/","/","FR /g'\n`, 0o755);
+const other = path.join(project, "other");
+fs.cpSync(path.join(project, "specs/bricks/constraint"), path.join(other, "specs/bricks/constraint"), { recursive: true });
+// Kept in git, shared with an `origin` that is only a folder.
+const git = (at, ...args) => execFileSync("git", ["-c", "user.name=Someone else", "-c", "user.email=else@example.org", ...args], { cwd: at, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+put(".gitignore", "/*\n!/specs\n!/.gitignore\n");
+git(project, "init", "-b", "main");
+git(project, "config", "user.name", "The tester");
+git(project, "config", "user.email", "tester@example.org");
+git(project, "add", ".");
+git(project, "commit", "-m", "As it was");
+const origin_ = path.join(project, "origin.git");
+git(project, "clone", "--bare", project, origin_);
+git(project, "remote", "add", "origin", origin_);
+git(project, "fetch", "origin");
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
@@ -66,6 +80,14 @@ async function until(what, test) {
   }
   throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
 }
+/** Typed for real: a value set from outside is one React never hears of. */
+async function type(css, text) {
+  const el = Object.values(await until(css, () => call("POST", `/session/${session}/element`, { using: "css selector", value: css })))[0];
+  await call("POST", `/session/${session}/element/${el}/clear`, {}).catch(() => {});
+  await call("POST", `/session/${session}/element/${el}/value`, { text });
+}
+const press = (label) => until(`a button ${label}`, () => js("const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === arguments[0] && !b.disabled); b?.click(); return !!b", label));
+const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
 const shows = (text) => until(text, () => js("return document.body.innerText.includes(arguments[0])", text));
 const go = (hash) => js("location.hash = arguments[0]", hash);
 const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-${name}.png`), Buffer.from(await call("GET", `/session/${session}/screenshot`), "base64"));
@@ -77,32 +99,32 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
 
   await shows("What the product does");
   const features = fs.readdirSync(file("bricks/feature")).length;
-  assert.equal(await js("return document.querySelectorAll('.tree > section > ul > li').length"), features + 1);
+  assert.equal(await js("return document.querySelectorAll('[data-tree] [data-area] > ul > li').length"), features + 1);
   await shows("Not converted yet");
   await shot("tree");
   // The real engine answers the quick search here; the exported copy has its own.
-  await js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
-  await js("const q = document.getElementById('query'); q.value = 'two processes write at once'; q.dispatchEvent(new Event('input'))");
-  await until("a rule answers", () => js("return !!document.querySelector('#answers [aria-label=Rules] a')"));
+  await search();
+  await type("#query", "two processes write at once");
+  await until("a rule answers", () => js("return !!document.querySelector('#answers [aria-label=Rules] [role=option]')"));
   await shot("search");
-  await js("document.getElementById('palette').close()");
+  await search();
 
   // A picture chosen here is written with the brick, and nothing else in its file moves.
   const brick = file("bricks/constraint/one-write-queue.md");
   const before = fs.readFileSync(brick, "utf8");
   await go("#/relations/constraint/one-write-queue");
-  await click('.node[data-id="feature/roadmap"]');
+  await click('[data-node="feature/roadmap"]');
   await until("the drawer opens", () => js("return document.querySelector('#drawer h2')?.textContent === 'The roadmap'"));
-  await js("document.getElementById('drawer').close()");
+  await click("#drawer [aria-label=Close]");
   await go("#/relations/feature/roadmap");
-  await click('.node[data-id="constraint/one-write-queue"]');
-  await click("#drawer .swap summary");
-  assert.equal(await js("return document.querySelector('#drawer .pick [title=map]')"), null, "a picture already carried is offered");
+  await click('[data-node="constraint/one-write-queue"]');
+  await click("#drawer [data-pictures] summary");
+  assert.equal(await js("return document.querySelector('#drawer [data-pictures] [title=map]')"), null, "a picture already carried is offered");
   await shot("picture");
-  await click("#drawer .pick [title=anchor]");
+  await click("#drawer [data-pictures] [title=anchor]");
   await until("the picture is written", async () => fs.readFileSync(brick, "utf8") === before.replace(/^- icon: .*$/m, "- icon: anchor"));
   await shows("Its icon is changed");
-  await js("document.getElementById('drawer').close()");
+  await click("#drawer [aria-label=Close]");
 
   await go("#/preferences");
   await shows("Yours alone");
@@ -113,12 +135,12 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
   // The look a module ships reaches the window, with its summary, and a person may prefer another colour.
-  const origin = () => js("return document.querySelector('.sorted .area.source')?.dataset.hue");
+  const origin = () => js("return document.querySelector('[data-sorted] [data-origin]')?.dataset.hue");
   await go("#/brick/feature/window-test");
   await shows("Nobody waits long.");
   assert.equal(await origin(), "gold");
   await go("#/preferences");
-  await click('[data-key="net-pink"]');
+  await click('section[aria-label=net] [data-hue=pink]');
   await until("the module's colour is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8"))["module:net:colour"] === "pink");
   await go("#/brick/feature/window-test");
   await shows("Nobody waits long.");
@@ -128,11 +150,11 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
   await go("#/tickets");
   await shows("Pay in two clicks");
-  const lanes = () => js("return [...document.querySelectorAll('.lanes > section')].map((s) => s.querySelector('h2').textContent + ' ' + [...s.querySelectorAll('.ticket small')].map((t) => t.textContent).join(', '))");
+  const lanes = () => js("return [...document.querySelectorAll('[data-lanes] > div')].map((s) => s.querySelector('h2').textContent + ' ' + [...s.querySelectorAll('[data-ticket] small')].map((t) => t.textContent).join(', '))");
   assert.deepEqual(await lanes(), ["Backlog (2) #8 · Sprint 1, #10", "In progress (1) #7 · Sprint 2"]);
-  await until("the closed ones apart", () => js("return [...document.querySelectorAll('.part-of > header')].some((x) => x.textContent === 'Closed without being finished1')"));
+  await until("the closed ones apart", () => js("return [...document.querySelectorAll('main section > header')].some((x) => x.textContent === 'Closed without being finished1')"));
   await shows("Read at");
-  assert.equal(await js("document.documentElement.dataset.theme = 'light'; const c = getComputedStyle(document.querySelector('.ticket .label-of')).backgroundColor; delete document.documentElement.dataset.theme; return c"), "rgb(194, 224, 198)");
+  assert.equal(await js("document.documentElement.dataset.theme = 'light'; const c = getComputedStyle(document.querySelector('[data-ticket] [data-label]')).backgroundColor; delete document.documentElement.dataset.theme; return c"), "rgb(194, 224, 198)");
   await shot("tickets");
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'By sprint').click()");
   assert.deepEqual(await lanes(), ["Sprint 1 (1) #8 · Backlog", "Sprint 2 (1) #7 · In progress", "No sprint (1) #10 · Backlog"]);
@@ -140,9 +162,9 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await click('main a[href="https://github.com/acme/shop/issues/8"]');
   await until("the ticket opens in the person's browser", async () => fs.readFileSync(path.join(project, "opened"), "utf8").endsWith("/issues/8"));
   await go("#/brick/feature/questions-inbox");
-  await click('.tabs a[href="#/tickets/feature/questions-inbox"]');
+  await click('[data-tabs] a[href="#/tickets/feature/questions-inbox"]');
   await shows("Send the receipt");
-  assert.deepEqual(await js("return [...document.querySelectorAll('.ticket small')].map((t) => t.textContent)"), ["#8 · Backlog · Sprint 1"]);
+  assert.deepEqual(await js("return [...document.querySelectorAll('[data-ticket] small')].map((t) => t.textContent)"), ["#8 · Backlog · Sprint 1"]);
   await shot("feature-tickets");
   await go("#/tickets/feature/roadmap");
   await shows("No ticket names it.");
@@ -173,17 +195,17 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.ok(await js("return [...document.querySelectorAll('main section')].some((s) => /net/i.test(s.querySelector('h2')?.textContent ?? '') && s.querySelector('a[href=\"#/page/net%3Aguides%2Fretry.md\"]'))"), "a guide is listed away from its module");
   await click('main a[href="#/page/net%3Aguides%2Fretry.md"]');
   await shows("Trying again");
-  await until("a page is drawn as text", () => js("return document.querySelector('.reading td strong')?.textContent === 'three' && document.querySelector('.reading').textContent.includes('<img src=x') && !document.querySelector('.reading img') && !window.broken && document.querySelectorAll('.reading a').length === 1"));
+  await until("a page is drawn as text", () => js("return document.querySelector('[data-reading] td strong')?.textContent === 'three' && document.querySelector('[data-reading]').textContent.includes('<img src=x') && !document.querySelector('[data-reading] img') && !window.broken && document.querySelectorAll('[data-reading] a').length === 1"));
   await js("return new Promise((r) => setTimeout(r, 300))");
   await shot("page");
-  await click(".reading a");
+  await click("[data-reading] a");
   await shows("A zebra waits ten seconds.");
   await js("window.kept = null; window.__TAURI__.core.invoke('page', { id: 'specs/areas.md' }).catch((e) => { window.kept = String(e); })");
   await until("another file is refused", () => js("return window.kept?.includes('not one of the project')"));
-  await js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
-  await js("const q = document.getElementById('query'); q.value = 'zebra'; q.dispatchEvent(new Event('input'))");
-  await until("a page answers the search", () => js("return document.querySelector('#answers [aria-label=Documentation] a')?.textContent.includes('How long to wait')"));
-  await js("document.getElementById('palette').close()");
+  await search();
+  await type("#query", "zebra");
+  await until("a page answers the search", () => js("return document.querySelector('#answers [aria-label=Documentation] [role=option]')?.textContent.includes('How long to wait')"));
+  await search();
   await go("#/todo");
   await shows("Elsewhere: ../../specs leaves its folder");
   // A page that leaves the machine carries the project's links, never the machine's own.
@@ -200,13 +222,14 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("An agent chose, nobody has confirmed");
   // Tauri tightens the page's policy: a drawing and a bar must keep their styles all the same.
   await until("the drawing is drawn", () => js("return getComputedStyle(document.querySelector('iframe').contentDocument.querySelector('.box')).borderTopWidth === '2px'"));
-  await js("const o = document.getElementById('own'); o.value = 'A bell rings.'; o.dispatchEvent(new Event('input')); document.getElementById('said').value = 'I want to hear it.'");
-  await click(".decide .primary");
+  await type("#own", "A bell rings.");
+  await type("#said", "I want to hear it.");
+  await click("[data-decide] [type=submit]");
   await shows("Decided. The bricks it concerns");
   const settled = fs.readFileSync(file("decisions/how-agents-learn-what-changed.md"), "utf8");
   assert.match(settled, /- state: settled-by-person\n- answer: own-answer\n/);
   assert.match(settled, /- said: I want to hear it\.\n/);
-  assert.ok(await js("return document.querySelector('.answer.settled-by-person') && !document.querySelector('details:has(> .decide)').open"), "changing one's mind is folded");
+  await until("changing one's mind is folded", () => js("return document.querySelector('[data-answer=settled-by-person]') && !document.querySelector('details[data-again]').open"));
   await shot("decided");
   await go("#/todo");
   await until("once settled it waits no more", async () => !(await waiting()));
@@ -223,14 +246,14 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await click("#translate");
   await shows("Traduction automatique.");
   await until("the title is translated", () => js("return document.querySelector('h1').textContent.startsWith('FR ')"));
-  assert.equal(await js("return document.querySelector('.answered:has(:checked) .written').textContent"), first.replaceAll("`", ""));
-  await js("document.getElementById('said').value = 'Je confirme.'");
+  assert.equal(await js("return document.querySelector('[data-answered]:has(:checked) [data-written]').textContent"), first.replaceAll("`", ""));
+  await type("#said", "Je confirme.");
   await click("#original");
   await until("the original is back, and what was typed stays", () => js("return !document.querySelector('h1').textContent.startsWith('FR ') && document.getElementById('said').value === 'Je confirme.'"));
   await click("#original");
-  await js("document.getElementById('said').value = ''");
+  await type("#said", " ");
   await shot("translated");
-  await click(".decide .primary");
+  await click("[data-decide] [type=submit]");
   await shows("C'est décidé.");
   const recorded = fs.readFileSync(file(`decisions/${waits.id}.md`), "utf8");
   assert.ok(recorded.includes(`- said: Chosen in the studio: ${first}`) && recorded.includes("- state: settled-by-person") && !recorded.includes("FR "));
@@ -239,14 +262,14 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("My display");
 
   await go("#/analysis/feature/roadmap");
-  await until("the bar has its parts", () => js("const w = [...document.querySelectorAll('.part')].map((p) => p.offsetWidth); return w.length > 2 && Math.max(...w) > 2 * Math.min(...w)"));
+  await until("the bar has its parts", () => js("const w = [...document.querySelectorAll('[data-bar] svg path, [data-bar] svg rect')].map((p) => p.getBoundingClientRect().width).filter(Boolean); return w.length > 2 && Math.max(...w) > 2 * Math.min(...w)"));
   await shot("analysis");
 
   await go("#/map");
-  await shows("What the specs are made of");
+  await until("the bricks are drawn", () => js("return document.querySelectorAll('[data-node]').length > 0"));
   const bricks = fs.readdirSync(file("bricks"), { recursive: true }).filter((f) => f.endsWith(".md")).length;
   // Its own, and the one its module brings.
-  assert.equal(await js("return document.querySelectorAll('.node').length"), bricks + 1);
+  assert.equal(await js("return document.querySelectorAll('[data-node]').length"), bricks + 1);
   await shot("map");
 
   await go("#/find/two%20processes%20write%20at%20once");
@@ -256,7 +279,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await go("#/proposal/protect-two-processes");
   await shows("Has it been seen in use");
   assert.equal(await js("return document.getElementById('approve').disabled"), true);
-  await js("document.getElementById('reason').value = 'Waits for a real case.'");
+  await type("#reason", "Waits for a real case.");
   await click("[data-state=later]");
   await shows("Now: Later.");
   const moved = fs.readFileSync(file("proposals/protect-two-processes.md"), "utf8");
@@ -272,7 +295,74 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.match(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /added-by-the-test/);
   assert.doesNotMatch(fs.readFileSync(file("bricks/mechanism/ticket-detection.md"), "utf8"), /limit-colours/);
   await shot("approved");
-  console.log("window: opens on the project, finds, decides and approves");
+
+  // What was decided and approved above is not recorded yet: it goes from here to the others, one move at a time.
+  await go("#/branches");
+  await shows("Start a branch first, below");
+  await type("#branch-title", "Une boîte plus claire");
+  await press("Start this branch");
+  await shows("You are now on the new branch une-boite-plus-claire");
+  await shows("Everything recorded is sent.");
+  await shot("branches");
+  await type("#message", "Say what the test wrote");
+  await until("the files to record are counted", () => js("const b = [...document.querySelectorAll('button')].find((b) => /^Record \\d+ files$/.test(b.textContent)); b?.click(); return !!b"));
+  await shows("on this machine only until you send");
+  await shows("1 record to send");
+  assert.equal(git(project, "status", "--porcelain"), "");
+  assert.equal(git(project, "log", "-1", "--format=%s by %an"), "Say what the test wrote by The tester");
+  await press("Send");
+  await shows("is sent: others can see it");
+  assert.equal(git(origin_, "rev-parse", "une-boite-plus-claire"), git(project, "rev-parse", "HEAD"));
+  // Someone else adds to it, and it comes here.
+  const colleague = path.join(project, "colleague");
+  git(project, "clone", "-b", "une-boite-plus-claire", origin_, colleague);
+  fs.appendFileSync(path.join(colleague, "specs/areas.md"), "\n");
+  git(colleague, "commit", "-am", "From elsewhere");
+  git(colleague, "push");
+  await until("receiving is offered again", () => js("return [...document.querySelectorAll('button')].some((b) => b.textContent === 'Receive' && !b.disabled)"));
+  await press("Receive");
+  await shows("Received 1 recorded change from");
+  assert.equal(git(project, "log", "-1", "--format=%s"), "From elsewhere");
+  await js("[...document.querySelectorAll('summary')].find((x) => x.textContent === 'Propose a draft').click()");
+  await type("[data-move='pull request'] input", "A clearer inbox");
+  await press("Send and propose");
+  await shows("Proposed as a draft.");
+  await shot("proposed");
+  // What the branch changes is read in the words of the specs, with what waits for a person.
+  await click('a[href="#/branch/une-boite-plus-claire"]');
+  await shows("Specs changed");
+  await shows("Decisions taken");
+  await js("document.querySelector('[data-changed=\"feature/questions-inbox\"] summary').click()");
+  await shows("The test wrote this.");
+  await shot("branch");
+  await go("#/branches");
+  await click('[data-branch=main] button');
+  await shows("You are now on main");
+  assert.doesNotMatch(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /added-by-the-test/);
+  await go("#/preferences");
+  await click("input[name=language][value=fr]");
+  await go("#/branches");
+  await shows("Vous êtes sur main");
+  await go("#/branch/une-boite-plus-claire");
+  await shows("Spécifications modifiées");
+  for (const at of ["#/projects", "#/project", "#/journeys"]) { await go(at); await until(at, () => js("return !!document.querySelector('h1')")); }
+  assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
+  await go("#/preferences");
+  await click("input[name=language][value=en]");
+  // Another project in the same window, and back.
+  await go("#/projects");
+  await type("#folder", os.tmpdir());
+  await click("form [type=submit]");
+  await shows("There is no specs/bricks in this folder.");
+  await type("#folder", other);
+  await click("form [type=submit]");
+  await until("the other project is on screen", () => js("return document.querySelector('#project')?.textContent.startsWith('other')"));
+  await go("#/projects");
+  await shows(path.basename(project));
+  await shot("projects");
+  await click(`[data-project="shop"] button, [data-project="${path.basename(project)}"] button`);
+  await until("the first one is back", () => js("return !document.querySelector('#project')?.textContent.startsWith('other') && document.querySelectorAll('[data-tree] li').length > 10"));
+  console.log("window: opens on the project, finds, decides, approves, and shares it on a branch");
 })()
   .catch((e) => { console.error(e); process.exitCode = 1; })
   .finally(async () => {

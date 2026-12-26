@@ -1,11 +1,11 @@
-"use strict";
 /** The interface in French, by its English sentence. A name between braces is replaced when the
  * sentence is shown. What a project wrote is never in here. */
-const FR = {
+export const FR: Record<string, string> = {
+  "Added": "Ajouté", "Changed": "Modifié", "Removed": "Retiré",
   // The menu
   "Features": "Fonctionnalités", "Everything the product does, by area": "Tout ce que fait le produit, par domaine",
   "Relations": "Relations", "One brick, what it is made of and what it reaches": "Une brique, de quoi elle est faite et ce qu'elle touche",
-  "Map": "Carte", "Every brick at once, and what ties them": "Toutes les briques d'un coup, et leurs liens",
+
   "To do": "À faire", "What waits for you": "Ce qui vous attend", "wait for a person": "attendent une personne",
   "Decisions": "Décisions", "What was settled, by whom, and what is open": "Ce qui est tranché, par qui, et ce qui reste ouvert",
   "Roadmap": "Feuille de route", "What comes next, later, or not at all": "Ce qui vient ensuite, plus tard, ou pas du tout",
@@ -60,7 +60,7 @@ const FR = {
 
   // The drawer
   "Close": "Fermer", "Read it": "Lire", "See its relations": "Voir ses relations", "words, all included": "mots, tout compris", "criteria with a test": "critères avec un test", "shared bricks": "briques partagées", "features reached": "fonctionnalités touchées",
-  "Ideas waiting on it": "Idées en attente à son sujet", "Made of": "Composée de", "Included by": "Incluse par",
+  "Made of": "Composée de", "Included by": "Incluse par",
   "Change its icon": "Changer son icône", "The choice holds for the whole project. Icons other bricks carry are left out.": "Le choix vaut pour tout le projet. Les icônes déjà prises ne sont pas proposées.",
   "Its icon is changed, for everyone who opens this project.": "Son icône est changée, pour tous ceux qui ouvrent ce projet.",
 
@@ -99,8 +99,8 @@ const FR = {
   "Nothing here for this reading. Choose a type of information to show.": "Rien ici pour cette lecture. Choisissez un type d'information à afficher.",
 
   // Analysis
-  "under 1 %": "moins de 1\u00a0%", "{words}, {share} its own": "{words}, dont {share} à elle", "Its own text": "Son propre texte", "Brought in from shared bricks": "Apporté par des briques partagées",
-  "The words an agent holds in its context if it brings in the whole feature. The middle one here is {words}.": "Les mots qu'un agent garde en tête s'il prend la fonctionnalité entière. Celle du milieu, ici, fait {words}.",
+  "under 1 %": "moins de 1\u00a0%", "Its own text": "Son propre texte", 
+
   "Words": "Mots", "Criteria with a test": "Critères avec un test", "Checks met": "Contrôles réussis",
   "also in {bricks}": "aussi dans {bricks}", "only here": "seulement ici", "Open this brick": "Ouvrir cette brique",
   "{words} once everything is brought in": "{words} une fois tout réuni", "{times} times the middle feature of this project ({words}).": "{times} fois la fonctionnalité du milieu de ce projet ({words}).",
@@ -117,8 +117,7 @@ const FR = {
   "No ticket names it. One that writes {name} in its text shows here.": "Aucun ticket ne la nomme. Celui qui écrit {name} dans son texte apparaît ici.",
 
   // Links and documentation
-  "They open in your own browser.": "Ils s'ouvrent dans votre navigateur.", "This project": "Ce projet", "this project": "ce projet",
-  "What the project and its modules give to read. The search looks in it too.": "Ce que le projet et ses modules donnent à lire. La recherche y regarde aussi.",
+  "They open in your own browser.": "Ils s'ouvrent dans votre navigateur.", "This project": "Ce projet", 
 
   // Roadmap
   "The roadmap": "La feuille de route",
@@ -145,7 +144,7 @@ const FR = {
   "Automatic translation.": "Traduction automatique.", "It may be wrong: the original is what counts.": "Elle peut se tromper : c'est l'original qui compte.", "Show the original": "Afficher l'original",
 
   // Search
-  "Search or go to": "Rechercher ou aller à", "A feature, a rule, a view": "Une fonctionnalité, une règle, un écran", "Answers": "Réponses", "Go to": "Aller à", "Shared bricks": "Briques partagées",
+  "Search or go to": "Rechercher ou aller à", "A feature, a rule, a view": "Une fonctionnalité, une règle, un écran", "Go to": "Aller à", "Shared bricks": "Briques partagées",
   "Closest to “{words}”": "Le plus proche de «\u00a0{words}\u00a0»", "Nothing for “{words}”": "Rien pour «\u00a0{words}\u00a0»", "Nothing for “{words}”.": "Rien pour «\u00a0{words}\u00a0».",
   "Looking in the rules…": "Recherche dans les règles…", "Type part of a name.": "Tapez une partie du nom.", "Every rule close to “{words}”": "Toutes les règles proches de «\u00a0{words}\u00a0»",
 
@@ -159,4 +158,109 @@ const FR = {
 
   // The window
   "Not here any more": "Ce n'est plus là", "{name} is not in this project.": "{name} n'est pas dans ce projet.", "Which project?": "Quel projet\u00a0?", "Folder that holds specs/bricks": "Dossier qui contient specs/bricks",
+
+  // The application
+  "Reading the project…": "Lecture du projet…", "Where you are": "Où vous êtes", "Change project": "Changer de projet", "Open another project": "Ouvrir un autre projet",
+  "See the branches": "Voir les branches", "For all my projects": "Pour tous mes projets", "Understand": "Comprendre", "Move forward": "Avancer", "Project": "Projet",
+  "The screens, and the paths people take": "Les écrans, et les chemins que l'on prend", "Work under way, and what each branch changes": "Le travail en cours, et ce que change chaque branche",
+  "What the project asks for, shared by its whole team": "Ce que demande le projet, partagé par toute l'équipe", "Everything at once": "Tout en même temps", "Around one brick": "Autour d'une brique",
+  "Leads to": "Mène à", "Ideas around it": "Idées autour", "From here one goes to": "D'ici, on va vers", "Journeys that cross it": "Parcours qui passent par là",
+  "No decision matches.": "Aucune décision ne correspond.", "Searching…": "Recherche…", "Animations": "Animations", "None": "Aucune",
+
+  // Analysis
+  "{features} weigh more than twice the middle one. The heaviest is {name}.": "{features} pèsent plus du double de celle du milieu. La plus lourde\u00a0: {name}.",
+  "{name} is the shared brick that weighs the most: {features} bring it in. Shortening it lightens them all.": "{name} est la brique partagée qui pèse le plus\u00a0: {features} l'incluent. La raccourcir les allège toutes.",
+  "{features} have criteria and no automated test.": "{features} avec des critères, mais sans test automatique.",
+  "Every feature that has criteria names an automated test.": "Chaque fonctionnalité qui a des critères nomme un test automatique.",
+  "A feature weighs what has to be read to work on it: its own words, and those of all it includes. The longer it is, the more an agent spends and the more it can miss.": "Une fonctionnalité pèse ce qu'il faut lire pour travailler dessus\u00a0: ses propres mots, et ceux de tout ce qu'elle inclut. Plus c'est long, plus un agent coûte et plus il peut passer à côté d'une règle.",
+  "What stands out": "Ce qui ressort", "From the heaviest to the lightest": "De la plus lourde à la plus légère",
+  "Point at a section to know what it is, choose it to open the feature. The middle feature of this project holds {words}; {share} of all that is read is written in the features themselves.": "Passez sur une section pour savoir ce que c'est, cliquez pour ouvrir la fonctionnalité. Celle du milieu contient {words}\u00a0; {share} de tout ce qui se lit est écrit dans les fonctionnalités elles-mêmes.",
+  "Where its words come from": "D'où viennent ses mots",
+  "Each section is one brick. Point at it to know which, choose it to read it below.": "Chaque section est une brique. Passez dessus pour savoir laquelle, cliquez pour la lire en dessous.",
+  "{share} of the whole": "{share} du total", "{kind} it includes": "{kind} incluses",
+  "Written in this feature alone: changing it concerns nobody else.": "Écrit dans cette fonctionnalité seulement\u00a0: le changer ne touche rien d'autre.",
+  "What must always hold. Shared: other features follow the same ones.": "Ce qui doit toujours être vrai. Partagé\u00a0: d'autres fonctionnalités suivent les mêmes.",
+  "What is kept, and its shape. Shared with the features that read or write it.": "Ce qui est gardé, et sa forme. Partagé avec les fonctionnalités qui le lisent ou l'écrivent.",
+  "How something works. Shared with the features that use it.": "Comment quelque chose fonctionne. Partagé avec les fonctionnalités qui s'en servent.",
+  "The biggest: {name}.": "Le plus gros morceau\u00a0: {name}.",
+
+  // Branches
+  "Its heading": "Son en-tête", "Before": "Avant", "On this branch": "Sur cette branche", "Open this brick as it is here": "Ouvrir cette brique telle qu'elle est ici",
+  "Now includes": "Inclut maintenant", "No longer includes": "N'inclut plus", "Includes with other values": "Inclut avec d'autres valeurs",
+  "What it changes compared to {main}, whether already accepted or not.": "Ce qu'elle change par rapport à {main}, que ce soit déjà accepté ou non.",
+  "Reading what it changes…": "Lecture de ce qu'elle change…", "Changed on both sides": "Changé des deux côtés",
+  "The same rules moved here and on the other side: someone has to choose.": "Les mêmes règles ont bougé ici et de l'autre côté\u00a0: quelqu'un doit choisir.",
+  "Decisions that wait for a person": "Décisions qui attendent une personne", "Work on this branch to answer them.": "Travaillez sur cette branche pour y répondre.",
+  "Decisions taken": "Décisions prises", "Specs changed": "Spécifications modifiées", "Ideas": "Idées", "Not to be built as they are.": "À ne pas construire telles quelles.",
+  "To correct on this branch": "À corriger sur cette branche", "It changes nothing in the specs.": "Elle ne change rien dans les spécifications.", "No spec changed": "Aucune spécification modifiée",
+  "It has {changes} of its own.": "Elle a {changes} à elle.", "`{main}` has moved on by {changes}.": "`{main}` a avancé de {changes}.", "You are here": "Vous êtes ici",
+  "Everyone's branch": "La branche de tous", "On this machine only": "Sur cette machine seulement", "{who}, {day}.": "{who}, {day}.", "See what it changes": "Voir ce qu'elle change",
+  "Branches": "Branches",
+  "A branch is a copy where one can work without disturbing anyone. What it changes reaches the others only once it is proposed and accepted.": "Une branche est une copie où l'on travaille sans gêner personne. Ce qu'elle change n'arrive chez les autres qu'une fois proposé et accepté.",
+  "Reading the branches…": "Lecture des branches…", "This project is not kept in git, so it has no branch.": "Ce projet n'est pas suivi par git\u00a0: il n'a pas de branche.",
+  "All the branches": "Toutes les branches", "As last received. The most recent first.": "Telles que reçues la dernière fois. Les plus récentes d'abord.", "Start a branch": "Commencer une branche",
+  "The word git has for it": "Le mot de git pour cela", "{files} outside the specs": "{files} hors des spécifications", "What changed, in a few words": "Ce qui a changé, en quelques mots",
+  "Record {files}": "Enregistrer {files}", "Choose a file": "Choisir un fichier", "The draft is proposed.": "Le brouillon est proposé.",
+  "Shows your work to the others for reading. As a draft, nothing is merged.": "Montre votre travail aux autres pour relecture. En brouillon, rien n'est fusionné.", "Propose": "Proposer",
+  "Proposed as a draft.": "Proposé en brouillon.", "Proposed, ready to be read.": "Proposé, prêt à être relu.", "Asking GitHub…": "Question à GitHub…", "Not proposed yet.": "Pas encore proposé.",
+  "Nothing to propose yet: record something first.": "Rien à proposer pour l'instant\u00a0: enregistrez d'abord quelque chose.", "Propose a draft": "Proposer un brouillon", "Its title": "Son titre",
+  "What the reader has to know": "Ce que le relecteur doit savoir", "Send and propose": "Envoyer et proposer", "This project is on this machine only.": "Ce projet n'est que sur cette machine.",
+  "You are on {branch}": "Vous êtes sur {branch}", "You are on no branch": "Vous n'êtes sur aucune branche",
+  "It is everyone's branch: start one of your own to change something.": "C'est la branche de tous\u00a0: commencez la vôtre pour changer quelque chose.", "Receive": "Recevoir",
+  "Brings here what the others sent on this branch.": "Apporte ici ce que les autres ont envoyé sur cette branche.", "Nothing new as last heard.": "Rien de nouveau aux dernières nouvelles.",
+  "Brings here what changed on everyone's branch since this one began.": "Apporte ici ce qui a changé sur la branche de tous depuis le début de celle-ci.", "Catch up with {main}": "Rattraper {main}",
+  "Record": "Enregistrer",
+  "Keeps a step of your work, with a sentence to find it again. On this machine only.": "Garde une étape de votre travail, avec une phrase pour la retrouver. Sur cette machine seulement.",
+  "{files} changed and not recorded.": "{files} à enregistrer.", "Everything is recorded.": "Tout est enregistré.", "Start a branch first, below": "Commencez d'abord une branche, plus bas",
+  "Send": "Envoyer", "Puts what you recorded where the others can see it.": "Met ce que vous avez enregistré là où les autres peuvent le voir.",
+  "Everything recorded is sent.": "Tout ce qui est enregistré est envoyé.", "What are you going to work on?": "Sur quoi allez-vous travailler\u00a0?",
+  "Clearer sign-in screen": "Écran de connexion plus clair",
+  "The name of the branch is made from it. What you have not recorded yet comes along.": "Le nom de la branche en est tiré. Ce que vous n'avez pas encore enregistré vous suit.",
+  "Start this branch": "Commencer cette branche", "Record your changes first: they would be left behind.": "Enregistrez d'abord vos modifications\u00a0: elles resteraient derrière.",
+  "Work on this one": "Travailler sur celle-ci",
+
+  // Documentation
+
+  "The guides of the project first, then those each module brings. The search looks inside them too.": "Les guides du projet d'abord, puis ceux qu'apporte chaque module. La recherche regarde aussi dedans.",
+  "Find a guide by its name": "Trouver un guide par son nom",
+  "No guide is called so. The search in the menu looks inside the texts.": "Aucun guide ne s'appelle ainsi. La recherche du menu regarde dans les textes.",
+  "Brought by this module, the same in every project that runs it.": "Apportés par ce module, les mêmes dans tous les projets qui l'utilisent.",
+  "Written here, by the people of this project.": "Écrits ici, par les gens de ce projet.", "In this guide": "Dans ce guide", "Other guides": "Autres guides", "Reading the guide…": "Lecture du guide…",
+  "Read on": "Lire la suite",
+
+  // Journeys
+  "No screen offers this move: write it, or change the journey.": "Aucun écran n'offre ce passage\u00a0: écrivez-le, ou changez le parcours.", "Reached from anywhere": "Accessible de partout",
+  "See the screen": "Voir l'écran", "Who": "Qui", "Goal": "But", "Every move is offered by a screen.": "Chaque passage est offert par un écran.",
+  "Dead end: it leads nowhere": "Impasse\u00a0: ne mène nulle part", "Journeys": "Parcours",
+  "The paths people take to reach a goal, then every screen and where it leads. A journey that needs a move no screen offers shows it.": "Les chemins que l'on prend pour atteindre un but, puis chaque écran et où il mène. Un parcours qui demande un passage qu'aucun écran n'offre le signale.",
+  "From a goal to its last step": "D'un but à sa dernière étape",
+  "No journey is written yet. One is a goal, and the screens crossed to reach it.": "Aucun parcours n'est encore écrit. C'est un but, et les écrans traversés pour l'atteindre.",
+  "Map of the screens": "Plan des écrans",
+  "From where people arrive to the furthest. Point at a screen to light those it is joined to.": "De là où l'on arrive jusqu'au plus loin. Passez sur un écran pour éclairer ceux auxquels il est relié.",
+  "No move between these screens is written yet, so nothing says how one goes from one to the next.": "Aucun passage entre ces écrans n'est encore écrit\u00a0: rien ne dit comment on va de l'un à l'autre.",
+  "{n} steps away": "À {n} pas", "Nothing leads there": "Rien n'y mène", "The screens": "Les écrans", "Where people arrive": "Là où l'on arrive",
+  "The first screens they see.": "Les premiers écrans vus.", "One step away": "À un pas", "One move from an arrival.": "Un passage depuis une arrivée.", "Two steps away": "À deux pas",
+  "Two moves from an arrival.": "Deux passages depuis une arrivée.", "The further it is, the harder it is to find.": "Plus c'est loin, plus c'est dur à trouver.",
+
+  // Projects and settings
+  "In a file manager, copy the address of the folder and paste it here.": "Dans le gestionnaire de fichiers, copiez l'adresse du dossier et collez-la ici.", "On screen": "À l'écran",
+  "The folder is not there any more": "Le dossier n'est plus là", "The folder stays as it is: only this list forgets it.": "Le dossier reste tel quel\u00a0: seule cette liste l'oublie.",
+  "Take off this list": "Retirer de la liste", "My projects": "Mes projets",
+  "One window for all of them. This list is yours: no project holds it.": "Une seule fenêtre pour tous. Cette liste est à vous\u00a0: aucun projet ne la contient.",
+  "Set in {file}, under {line}.": "Réglé dans {file}, sous {line}.", "This project's settings": "Réglages du projet",
+  "Shared by its whole team: they are files of the project, and a change to them is reviewed like any other. What only concerns you is under “For all my projects”.": "Partagés par toute l'équipe\u00a0: ce sont des fichiers du projet, relus comme les autres quand ils changent. Ce qui ne concerne que vous est sous «\u00a0Pour tous mes projets\u00a0».",
+  "Its modules": "Ses modules", "Each one brings rules, guides and links.": "Chacun apporte des règles, des guides et des liens.",
+  "It works for the agents, and shows nothing here.": "Il sert aux agents, et ne montre rien ici.", "Its languages": "Ses langues",
+  "the one its rules are written in": "celle où sont écrites ses règles", "What the studio shows of it": "Ce que le studio en montre",
+  "Read from its tracker, {shown} first.": "Lus depuis son outil de suivi, d'abord {shown}.", "by column": "par colonne", "by sprint": "par sprint",
+  "No tracker is read here.": "Aucun outil de suivi n'est lu ici.", "It names none itself.": "Il n'en nomme aucun lui-même.",
+
+  // Counted
+  "{n} rule": "{n} règle", "{n} rules": "{n} règles", "{n} decision to take": "{n} décision à prendre", "{n} decisions to take": "{n} décisions à prendre",
+  "{n} decision changed": "{n} décision modifiée", "{n} decisions changed": "{n} décisions modifiées", "{n} contradiction": "{n} contradiction", "{n} contradictions": "{n} contradictions",
+  "{n} spec changed": "{n} spécification modifiée", "{n} specs changed": "{n} spécifications modifiées", "{n} record": "{n} enregistrement", "{n} records": "{n} enregistrements",
+  "{n} file": "{n} fichier", "{n} files": "{n} fichiers", "{n} record to receive": "{n} enregistrement à recevoir", "{n} records to receive": "{n} enregistrements à recevoir",
+  "{n} record to send": "{n} enregistrement à envoyer", "{n} records to send": "{n} enregistrements à envoyer", "{n} guide": "{n} guide", "{n} guides": "{n} guides", "{n} step": "{n} étape",
+  "{n} steps": "{n} étapes", "{n} move nobody offers": "{n} passage que rien n'offre", "{n} moves nobody offers": "{n} passages que rien n'offre", "{n} screen": "{n} écran", "{n} screens": "{n} écrans",
+  "{n} shared brick": "{n} brique partagée", "{n} shared bricks": "{n} briques partagées", "{n} link": "{n} lien", "{n} links": "{n} liens",
 };

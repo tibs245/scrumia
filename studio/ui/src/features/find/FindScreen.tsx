@@ -1,0 +1,19 @@
+import { css } from "styled-system/css";
+import { short, t } from "~/lib/language";
+import { useProject } from "~/lib/model";
+import { opens, signOf, useAnswers } from "~/lib/search";
+import { CardLink } from "~/ui/Card";
+import { Cards } from "~/ui/layout";
+import { H1, H3, Id, Prose, Soft } from "~/ui/text";
+
+export function FindScreen({ words }: { words: string }) {
+  const m = useProject();
+  const { hits, looking } = useAnswers(words);
+  if (!hits.length && looking) return <Soft>{t("Searching…")}</Soft>;
+  return (
+    <>
+      <H1>{hits.length ? t("Closest to “{words}”", { words }) : t("Nothing for “{words}”", { words })}</H1>
+      <Cards>{hits.map((x) => <CardLink key={`${x.source} ${x.at}`} lang="" href={opens(m, x)}><H3 className={css({ display: "flex", alignItems: "center", gap: "2" })}>{signOf(m, x)}{x.title}</H3><p><Prose>{short(x.text, 420)}</Prose></p><Id>{x.at}</Id></CardLink>)}</Cards>
+    </>
+  );
+}

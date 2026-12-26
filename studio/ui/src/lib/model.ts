@@ -1,0 +1,103 @@
+import { createContext, use } from "react";
+import { language } from "./language";
+import { chose, HUES, KINDS } from "./preferences";
+import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Studio, SummaryLine } from "./types";
+import { ICONS } from "./window";
+
+export type Included = { b: Brick; args: Args; via: string | null };
+export type ListName = "Why" | "Screen" | "Rules" | "Constraints" | "Contract" | "Criteria" | "Technical";
+/** A line of a list: a summary and the rules behind it, or one rule under its name. */
+export type Line = { b: Brick; args: Args[]; facts: Fact[]; text?: string; old?: boolean; list: ListName; key: boolean };
+
+/** Same rule as the engine: a sentence that starts with a parameter keeps its capital. */
+export function fill(text: string, args: Args = {}) {
+  const out = Object.entries(args).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), text);
+  return text.startsWith("{") && out !== text ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+}
+export const listOf = (b: Brick, f: Fact): ListName =>
+  f.view === "Data" ? "Contract" : f.view !== "Rules" ? f.view : b.kind === "constraint" ? "Constraints" : b.kind === "data" ? "Contract" : "Rules";
+export const originOf = (b: Brick) => b.module ?? "";
+const byKind = <T,>(all: T[], kind: (x: T) => Kind) => [...all].sort((x, y) => KINDS.indexOf(kind(x)) - KINDS.indexOf(kind(y)));
+export const once = (all: Included[]) => all.filter((x, i) => all.findIndex((y) => y.b.id === x.b.id) === i);
+
+/** The project on screen, and all that is worked out from it. Built once per answer of the engine. */
+export function modelOf(data: Studio) {
+  const bricks = new Map(data.bricks.map((b) => [b.id, b]));
+  const main = data.languages.find((l) => l.main)?.code;
+  const features = data.bricks.filter((b) => b.kind === "feature");
+  const journeys: Journey[] = data.journeys ?? [];
+  const screens = new Map((data.screens ?? []).map((s) => [s.id, s]));
+
+  /** The language the project is read in: the one chosen, else the interface's, else the one it is written in. */
+  const reader = () => {
+    const has = (code: string | undefined) => data.languages.some((l) => l.code === code);
+    return [chose("reading-language"), language(), main].find(has) ?? data.languages[0]?.code ?? "en";
+  };
+  const title = (id: string) => {
+    const b = bricks.get(id);
+    return b ? (b.titles[reader()] ?? b.title) : (data.legacy.find((l) => l.id === id)?.title ?? id);
+  };
+  /** A summary missing in the language asked for is read in the main one, else in whichever was written. */
+  const summary = (b: Brick): SummaryLine[] => b.summaries[reader()] ?? (main ? b.summaries[main] : undefined) ?? Object.values(b.summaries)[0] ?? [];
+  /** What its summary says of one rule, when that is all the summary speaks of. */
+  const summed = (b: Brick, f: Fact) => summary(b).find((l) => l.facts.length === 1 && l.facts[0] === f.name);
+  const uses = (b: Brick) => byKind([...new Set(b.uses.map((u) => u.id))].flatMap((id) => bricks.get(id) ?? []), (x) => x.kind);
+  const reached = (b: Brick) => b.reaches.filter((id) => bricks.get(id)?.kind === "feature");
+  /** All a brick brings in, with the values given on the way, and through what when it is not direct. */
+  const included = (b: Brick): Included[] => {
+    const parts = b.weight.parts.slice(1);
+    const direct = new Set(b.uses.map((u) => u.id));
+    const via = (id: string) => (direct.has(id) ? null : (parts.find((p) => bricks.get(p.id)?.uses.some((u) => u.id === id))?.id ?? null));
+    return byKind(parts.flatMap((p) => { const x = bricks.get(p.id); return x ? [{ b: x, args: p.args, via: via(p.id) }] : []; }), (x) => x.b.kind);
+  };
+  /** The other features that hold one of its shared bricks, and which. */
+  const sharing = (b: Brick) => {
+    const out = new Map<string, string[]>();
+    for (const { b: x } of once(included(b))) for (const f of reached(x)) if (f !== b.id) out.set(f, [...(out.get(f) ?? []), x.id]);
+    return out;
+  };
+  const decisions = (b: Brick) => data.decisions.filter((d) => b.decisions.includes(d.id));
+  const proposals = (b: Brick) => data.proposals.filter((p) => b.proposals.includes(p.id));
+  const area = (name: string | null | undefined): Area | null => data.areas.find((a) => a.name === name) ?? (name ? { icon: "folder", name, colour: "slate", text: "" } : null);
+
+  return {
+    data, bricks, features, journeys, screens, main, reader, title, summary, summed, uses, reached, included, sharing, decisions, proposals, area,
+    ideas: (b: Brick) => proposals(b).filter((p) => p.state !== "declined"),
+    pending: (b: Brick) => decisions(b).filter((d) => d.state !== "settled-by-person"),
+    /** Its name and what it covers, as the reader calls them. */
+    areaWords: (a: Area): [string, string] => data.area_words[reader()]?.[a.name] ?? [a.name, a.text],
+    /** Two features under the same constraint do not work together: only a mechanism or a data ties them. */
+    onlyConstraints: (ids: string[]) => ids.every((id) => bricks.get(id)?.kind === "constraint"),
+    href: (id: string) => (bricks.has(id) ? `#/brick/${id}` : `#/old/${id}`),
+    modules: [...new Set([...data.modules, ...data.looks.map((l) => l.module), ...data.bricks.map((b) => b.module), ...data.links.map((l) => l.module), ...data.pages.map((p) => p.module)])].filter((m) => m != null).sort(),
+    /** A module is told apart by its own colour and picture, unless the person chose others. */
+    look: (module: string | null) => {
+      if (!module) return { icon: "folder", colour: "slate", own: { icon: "folder", colour: "slate" } };
+      const own = data.looks.find((l) => l.module === module) ?? { icon: "toy-brick", colour: "slate" };
+      const [sign, colour] = [chose(`module:${module}:icon`), chose(`module:${module}:colour`)];
+      return { icon: sign && ICONS[sign] ? sign : own.icon, colour: colour && HUES[colour] ? colour : own.colour, own };
+    },
+  };
+}
+export type Model = ReturnType<typeof modelOf>;
+
+export const ProjectContext = createContext<Model | null>(null);
+export function useProject() {
+  const model = use(ProjectContext);
+  if (!model) throw new Error("no project is open here");
+  return model;
+}
+
+/** What a person has to settle, computed from the specs. */
+export function waiting({ data }: Model) {
+  const undecided = data.proposals.filter((p) => p.state === "undecided");
+  return {
+    decisions: data.decisions.filter((d) => d.state === "open"),
+    alone: data.decisions.filter((d) => d.state === "settled-by-agent"),
+    questions: undecided.filter((p) => p.questions.length),
+    ready: data.proposals.filter((p) => p.state === "next" && p.changes.length && !p.blockers.length),
+    unsorted: undecided.filter((p) => !p.questions.length),
+  };
+}
+export const waitingCount = (m: Model) => Object.values(waiting(m)).reduce((n, all) => n + all.length, m.data.findings.length);
+export const answerOf = (d: Decision) => d.options.find((o) => o.name === d.answer);

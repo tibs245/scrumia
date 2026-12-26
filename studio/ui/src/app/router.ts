@@ -1,0 +1,14 @@
+import { useSyncExternalStore } from "react";
+
+export type Route = { screen: string; rest: string };
+const listen = (tell: () => void) => (addEventListener("hashchange", tell), () => removeEventListener("hashchange", tell));
+/** The address after the hash: the page has no server, and must open from a file. */
+export const useHash = () => useSyncExternalStore(listen, () => location.hash);
+export function routeOf(hash: string): Route {
+  const [screen = "", ...rest] = decodeURIComponent(hash.slice(2)).split("/");
+  return { screen, rest: rest.join("/") };
+}
+export const go = (href: string) => void (location.hash = href);
+export const pageAt = (id: string) => `#/page/${encodeURIComponent(id)}`;
+export const branchAt = (name: string) => `#/branch/${encodeURIComponent(name)}`;
+export const areaAt = (name: string) => `#/area/${encodeURIComponent(name)}`;

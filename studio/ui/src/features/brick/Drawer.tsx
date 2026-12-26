@@ -1,0 +1,76 @@
+import { Dialog } from "@ark-ui/react/dialog";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { css, cva } from "styled-system/css";
+import { cx } from "~/lib/cx";
+import { number, t, worded } from "~/lib/language";
+import { once, useProject } from "~/lib/model";
+import { hueOf } from "~/lib/preferences";
+import { useStore } from "~/lib/store";
+import type { Brick, Fact } from "~/lib/types";
+import { Button, LinkButton } from "~/ui/controls";
+import { Icon } from "~/ui/Icon";
+import { band, grow, Row, Stack } from "~/ui/layout";
+import { BrickLinks } from "~/ui/links";
+import { AreaTag, kindWord, Mark } from "~/ui/Marks";
+import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
+import { H2, H3, Prose } from "~/ui/text";
+import { closeDrawer, drawn } from "./drawn";
+import { IconPicker } from "./IconPicker";
+import { ToRead } from "./Rule";
+import { tagsOf } from "./tags";
+
+const room = matchMedia("(min-width: 1240px)");
+const watch = (tell: () => void) => (room.addEventListener("change", tell), () => room.removeEventListener("change", tell));
+/** Beside the page when there is room for both, over it otherwise. */
+export const useBeside = () => useSyncExternalStore(watch, () => room.matches);
+
+const place = cva({ variants: { beside: {
+  true: { position: "sticky", top: "0", height: "100dvh", minWidth: "0" },
+  false: { position: "fixed", insetBlock: "0", right: "0", width: "min(440px, 100vw)", zIndex: 6 },
+} } });
+const sheet = css({ height: "full", overflowY: "auto", borderLeft: "1px solid", borderLeftColor: "border-strong", bg: "surface-raised", _open: { animation: "slide var(--dur-2) var(--ease-move)" } });
+
+export function Drawer() {
+  const m = useProject();
+  const beside = useBeside();
+  const b = m.bricks.get(useStore(drawn) ?? "");
+  return (
+    <Dialog.Root open={Boolean(b)} onOpenChange={(e) => !e.open && closeDrawer()} modal={!beside} trapFocus={!beside} closeOnInteractOutside={!beside} lazyMount unmountOnExit>
+      {!beside && <Dialog.Backdrop className={css({ position: "fixed", inset: "0", zIndex: 6, bg: "color-mix(in oklab, var(--ground) 75%, transparent)" })} />}
+      <Dialog.Positioner className={place({ beside })}><Dialog.Content id="drawer" className={cx(sheet, !beside && css({ boxShadow: "2" }))}>{b && <Inside key={b.id} b={b} />}</Dialog.Content></Dialog.Positioner>
+    </Dialog.Root>
+  );
+}
+
+const Listed = ({ title, some, children }: { title: string; some: boolean; children: ReactNode }) => some && <Stack><H3>{title}</H3>{children}</Stack>;
+
+/** Enough to know whether this is the one, without leaving the screen. */
+function Inside({ b }: { b: Brick }) {
+  const m = useProject();
+  const w = b.weight;
+  const parts = once(m.included(b)).map((x) => x.b.id);
+  const why = b.facts.find((f) => f.view === "Why");
+  const told = (f: Fact) => { const short = m.summed(b, f); return <><Prose>{short?.text ?? f.text}</Prose> <ToRead old={short?.old} /></>; };
+  const figures: [string, string][] = [[number(w.total), t("words, all included")], [t("{n} of {all}", { n: w.tested, all: w.criteria }), t("criteria with a test")], b.kind === "feature" ? [String(parts.length), t("shared bricks")] : [String(m.reached(b).length), t("features reached")]];
+  return (
+    <>
+      <header className={band({ size: "drawer" })} data-hue={hueOf(b.kind)}>
+        <Mark b={b} size="big" />
+        <Stack gap={1} className={grow}><Row><b>{kindWord(b.kind)}</b><AreaTag area={m.area(b.area)} /></Row><Dialog.Title asChild><H2 lang=""><Prose>{m.title(b.id)}</Prose></H2></Dialog.Title></Stack>
+        <Button look="bare" icon="x" aria-label={t("Close")} onClick={closeDrawer} />
+      </header>
+      <div className={css({ p: "5", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignContent: "start" })}>
+        <Row><LinkButton look="go" href={m.href(b.id)}>{t("Read it")}</LinkButton><LinkButton icon="share-2" href={`#/relations/${b.id}`}>{t("See its relations")}</LinkButton></Row>
+        <IconPicker b={b} />
+        {why ? <p lang="" data-why="">{told(why)}</p> : <Stack>{b.facts.filter((f) => f.view !== "Criteria").map((f) => <div key={f.name} lang=""><b>{worded(f.name)}</b><p className={css({ color: "text-soft" })}>{told(f)}</p></div>)}</Stack>}
+        {b.kind === "feature" && <Row>{tagsOf(m, b).map(([k, x]) => <span key={k} className={cx(css({ display: "inline-flex", alignItems: "center", gap: "2", fontSize: "sm" }), x.waits && css({ color: "human" }))}><Icon name={x.icon} />{t(x.name)}</span>)}</Row>}
+        <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "4" })}>{figures.map(([n, what]) => <div key={what} className={css({ display: "flex", flexDirection: "column-reverse", justifyContent: "flex-end" })}><dt className={css({ color: "text-soft", fontSize: "sm", lineHeight: "snug" })}>{what}</dt><dd className={css({ fontFamily: "display", fontWeight: "strong", fontSize: "lg", lineHeight: "snug" })}>{n}</dd></div>)}</dl>
+        <Listed title={t("Leads to")} some={Boolean(b.leads?.length)}><BrickLinks ids={[...new Set(b.leads?.map((x) => x.id))]} /></Listed>
+        <Listed title={t("Decisions")} some={m.decisions(b).length > 0}><DecisionLinks of={b} /></Listed>
+        <Listed title={t("Ideas around it")} some={m.proposals(b).length > 0}><ProposalLinks of={b} /></Listed>
+        <Listed title={t("Made of")} some={parts.length > 0}><BrickLinks ids={parts} /></Listed>
+        <Listed title={t("Included by")} some={b.used_by.length > 0}><BrickLinks ids={b.used_by} /></Listed>
+      </div>
+    </>
+  );
+}

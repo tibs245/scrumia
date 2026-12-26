@@ -31,6 +31,8 @@ pub struct Composition {
 /// What the modules and the project ask of the studio.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Parts {
+    /// The modules the project runs, by name.
+    pub modules: Vec<String>,
     pub links: Vec<Link>,
     pub tickets: Option<Tickets>,
     pub pages: Vec<Page>,
@@ -130,7 +132,7 @@ pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Val
 
 /// Everything asked of the studio, the project's own first.
 pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
-    let mut out = Parts { problems: composition.problems.clone(), ..Parts::default() };
+    let mut out = Parts { modules: composition.modules.iter().map(|m| m.name.clone()).collect(), problems: composition.problems.clone(), ..Parts::default() };
     match project {
         Ok(asked) => out.take(None, root, asked),
         // The tool that lists the modules reads the settings too: its failure is said once.

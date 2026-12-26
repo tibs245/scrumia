@@ -1,0 +1,51 @@
+import { useMemo } from "react";
+import { css } from "styled-system/css";
+import { cx } from "~/lib/cx";
+import { t } from "~/lib/language";
+import { useProject, type Model } from "~/lib/model";
+import type { Kind } from "~/lib/types";
+import { Lead, Row, Titled } from "~/ui/layout";
+import { KindSymbol, kindWord, Mark, SaidKind } from "~/ui/Marks";
+import { H2, Prose, Spec } from "~/ui/text";
+import { column, Linked, node, type Edge } from "./Linked";
+import { RelationTabs } from "./RelationsScreen";
+
+const COLUMNS: Kind[][] = [["constraint"], ["data", "mechanism"], ["feature"]];
+
+/** Moves each brick near what it is tied to, so that fewer lines cross. */
+function arranged(columns: string[][], edges: Edge[]) {
+  const place = new Map<string, number>();
+  const settle = () => columns.forEach((c) => c.forEach((id, i) => place.set(id, i / Math.max(1, c.length - 1))));
+  settle();
+  for (let round = 0; round < 8; round++) for (const column of columns) {
+    const pull = new Map(column.map((id) => {
+      const tied = edges.flatMap((e) => (e.from === id ? [e.to] : e.to === id ? [e.from] : [])).map((x) => place.get(x) ?? 0);
+      return [id, tied.length ? tied.reduce((x, y) => x + y) / tied.length : place.get(id)!];
+    }));
+    column.sort((x, y) => pull.get(x)! - pull.get(y)!);
+    settle();
+  }
+  return columns;
+}
+function wholeOf(m: Model) {
+  const edges: Edge[] = m.data.bricks.flatMap((b) => m.uses(b).map((u) => ({ from: u.id, to: b.id })));
+  return { edges, columns: arranged(COLUMNS.map((kinds) => m.data.bricks.filter((b) => kinds.includes(b.kind)).map((b) => b.id)), edges) };
+}
+
+export function MapScreen() {
+  const m = useProject();
+  const { edges, columns } = useMemo(() => wholeOf(m), [m]);
+  return (
+    <>
+      <Titled title={t("What the specs are made of")}><Lead>{t("Each feature on the right is assembled from the bricks before it. Point at one to see everything it is tied to, open it to read it.")}</Lead><RelationTabs here="map" /></Titled>
+      <Linked edges={edges} quiet className={css({ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(56px, 8vw, 150px)", "@container main (max-width: 860px)": { gridTemplateColumns: "minmax(0, 1fr)", gap: "6" } })}>
+        {(bind) => columns.map((ids, i) => (
+          <section key={i} className={cx(column, css({ gap: "2" }))}>
+            <H2 className={css({ display: "flex", flexWrap: "wrap", rowGap: "2", columnGap: "5", fontSize: "md", "& small": { color: "text-soft" } })}>{COLUMNS[i]!.map((k) => <Row key={k}><KindSymbol kind={k} />{kindWord(k, 2)}<small>{m.data.bricks.filter((b) => b.kind === k).length}</small></Row>)}</H2>
+            {ids.map((id) => { const b = m.bricks.get(id)!; return <a key={id} className={cx(node, css({ minHeight: "10", py: "1", pl: "2", borderColor: "border" }))} href={m.href(id)} {...bind(id)}><Mark b={b} /><SaidKind kind={b.kind} /><Spec><Prose>{m.title(id)}</Prose></Spec></a>; })}
+          </section>
+        ))}
+      </Linked>
+    </>
+  );
+}

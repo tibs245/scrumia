@@ -42,6 +42,7 @@ pub struct Studio<'a> {
     pub tickets: Option<&'a Tickets>,
     pub pages: &'a [Page],
     pub looks: &'a [Look],
+    pub modules: &'a [String],
 }
 
 #[derive(Serialize)]
@@ -113,6 +114,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         tickets: parts.tickets.as_ref(),
         pages: &parts.pages,
         looks: &parts.looks,
+        modules: &parts.modules,
         bricks: p
             .bricks
             .values()
@@ -161,9 +163,9 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
 }
 
 const INDEX: &str = include_str!("../../ui/index.html");
-const STYLE: &str = include_str!("../../ui/style.css");
-const SCRIPT: &str = include_str!("../../ui/app.js");
-const WORDS: &str = include_str!("../../ui/words.js");
+/// Both are written by `build.rs`.
+const STYLE: &str = include_str!("../../ui/dist/studio.css");
+const SCRIPT: &str = include_str!("../../ui/dist/studio.js");
 const TOKENS: &str = include_str!("../../../design/tokens.css");
 
 const FONTS: [(&str, &str, &[u8]); 5] = [
@@ -207,10 +209,10 @@ pub fn page(snapshot: Option<&Studio>) -> Result<String, String> {
         .replace("/*FONTS*/", &fonts())
         .replace("/*TOKENS*/", TOKENS)
         .replace("/*STYLE*/", STYLE)
-        .replace("/*WORDS*/", WORDS)
         .replace("/*ICONS*/null", &crate::icon::FAMILY.replace('<', "\\u003c"))
-        .replace("/*SCRIPT*/", SCRIPT)
-        .replace("/*SNAPSHOT*/null", &data))
+        .replace("/*SNAPSHOT*/null", &data)
+        // Last, and unable to close the element it sits in: a library may well name it.
+        .replace("/*SCRIPT*/", &SCRIPT.replace("</script", "<\\/script")))
 }
 
 #[cfg(test)]

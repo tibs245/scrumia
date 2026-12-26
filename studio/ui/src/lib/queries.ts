@@ -1,0 +1,91 @@
+import { queryOptions, useMutation, useQueryClient, type QueryClient, type UseMutationOptions } from "@tanstack/react-query";
+import { ask, live } from "./window";
+import type { Board, Branch, BranchView, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+
+const keys = {
+  studio: { all: ["studio"] as const },
+  preferences: { all: ["preferences"] as const },
+  projects: { all: ["projects"] as const },
+  workspace: { all: ["workspace"] as const },
+  branches: { all: ["branches"] as const, detail: (name: string) => ["branches", name] as const },
+  pullRequest: { all: ["pull-request"] as const },
+  tickets: { all: ["tickets"] as const, list: (finished: boolean) => ["tickets", finished] as const },
+  pages: { all: ["pages"] as const, detail: (id: string) => ["pages", id] as const },
+  answers: { all: ["answers"] as const, search: (words: string) => ["answers", words] as const },
+};
+const minutes = (n: number) => n * 60_000;
+
+/** An agent may be writing the same files: what comes from them is read again when the person comes back. */
+export const studioQueries = { all: () => queryOptions({ queryKey: keys.studio.all, queryFn: () => ask<Studio>("studio"), staleTime: 0, enabled: live, initialData: live ? undefined : (window.SNAPSHOT as Studio) }) };
+export const projectQueries = { all: () => queryOptions({ queryKey: keys.projects.all, queryFn: () => ask<KnownProject[]>("projects"), enabled: live }) };
+export const workspaceQueries = { all: () => queryOptions({ queryKey: keys.workspace.all, queryFn: () => ask<Workspace>("workspace"), staleTime: 0, enabled: live }) };
+export const branchQueries = {
+  all: () => queryOptions({ queryKey: keys.branches.all, queryFn: () => ask<Branch[]>("branches"), staleTime: 0, enabled: live }),
+  detail: (name: string) => queryOptions({ queryKey: keys.branches.detail(name), queryFn: () => ask<BranchView>("branch", { name }), staleTime: 0, enabled: live }),
+};
+/** Reach the network: asked only by a screen the person opened. */
+export const pullRequestQueries = { all: () => queryOptions({ queryKey: keys.pullRequest.all, queryFn: () => ask<PullRequest | null>("pull_request"), enabled: live, retry: false, refetchOnWindowFocus: false }) };
+export const ticketQueries = { list: (finished: boolean) => queryOptions({ queryKey: keys.tickets.list(finished), queryFn: () => ask<Board>("tickets", { finished }), staleTime: Infinity, retry: false, refetchOnWindowFocus: false }) };
+export const pageQueries = { detail: (id: string) => queryOptions({ queryKey: keys.pages.detail(id), queryFn: () => ask<string>("page", { id }), staleTime: 0 }) };
+export const answerQueries = { search: (words: string) => queryOptions({ queryKey: keys.answers.search(words), queryFn: () => ask<Hit[]>("find", { query: words }), enabled: live && words !== "", staleTime: minutes(1) }) };
+
+export type Kept = { path: string | null; chosen: Record<string, string> };
+const STORED = "scrumia-preferences";
+/** The copy keeps them in the browser; a page that may not store anything applies them until it closes. */
+const stored = (): Kept => {
+  try { return { path: null, chosen: JSON.parse(localStorage.getItem(STORED) ?? "{}") }; } catch { return { path: null, chosen: {} }; }
+};
+export const preferenceQueries = { all: () => queryOptions({ queryKey: keys.preferences.all, queryFn: () => ask<Kept>("preferences"), enabled: live, staleTime: Infinity, initialData: live ? undefined : stored }) };
+
+type Options<Out, In> = Omit<UseMutationOptions<Out, unknown, In>, "mutationFn">;
+type Key = keyof typeof keys;
+/** Every write goes through here: the engine does it, then what it may have changed is read again. */
+function useWrite<Out, In>(work: (input: In) => Promise<Out>, changes: Key[], { onSuccess, ...options }: Options<Out, In> = {}) {
+  const client = useQueryClient();
+  return useMutation({ ...options, mutationFn: work, onSuccess: async (...said) => {
+    // Told at once: the reading that follows may take its time.
+    const told = onSuccess?.(...said);
+    await Promise.all(changes.map((k) => client.invalidateQueries({ queryKey: keys[k].all })));
+    return told;
+  } });
+}
+const SPECS: Key[] = ["studio", "workspace", "branches", "answers"];
+const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "pages", "projects", "pullRequest"];
+
+export const useSettle = (o?: Options<void, { id: string; option: string; own: string; said: string }>) => useWrite((x) => ask<void>("settle", x), SPECS, o);
+export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string }>) => useWrite((x) => ask<void>("decide", x), SPECS, o);
+export type Opened = { title: string; body: string }[];
+export const useApprove = (o?: Options<Opened, { id: string }>) => useWrite((x) => ask<Opened>("approve", x), SPECS, o);
+export const useGiveIcon = (o?: Options<void, { id: string; icon: string }>) => useWrite((x) => ask<void>("give_icon", x), SPECS, o);
+export const useTranslate = (o?: Options<(string | null)[], { to: string; texts: string[] }>) => useWrite((x) => ask<(string | null)[]>("translate", x), [], o);
+export const useNews = (o?: Options<string, void>) => useWrite(() => ask<string>("changes"), [], o);
+export const useForgetProject = (o?: Options<void, { root: string }>) => useWrite((x) => ask<void>("forget", x), ["projects"], o);
+
+/** Nothing of the former project may stay on screen, not even while the next one is read. */
+export function useOpenProject(o: Options<void, { path: string }> = {}) {
+  const client = useQueryClient();
+  return useWrite((x: { path: string }) => ask<void>("open", x), [], { ...o, onSuccess: async (...said) => { await forgetProject(client); return o.onSuccess?.(...said); } });
+}
+const forgetProject = (client: QueryClient) => client.resetQueries({ predicate: (q) => q.queryKey[0] !== keys.preferences.all[0] });
+
+export const useStartBranch = (o?: Options<string, { title: string }>) => useWrite((x) => ask<string>("start_branch", x), EVERYTHING, o);
+export const useSwitchBranch = (o?: Options<string, { name: string }>) => useWrite((x) => ask<string>("switch_branch", x), EVERYTHING, o);
+export const useRecord = (o?: Options<string, { message: string; paths: string[] }>) => useWrite((x) => ask<string>("record", x), EVERYTHING, o);
+export const useSend = (o?: Options<string, void>) => useWrite(() => ask<string>("send"), EVERYTHING, o);
+export const useReceive = (o?: Options<string, void>) => useWrite(() => ask<string>("receive"), EVERYTHING, o);
+export const useCatchUp = (o?: Options<string, void>) => useWrite(() => ask<string>("catch_up"), EVERYTHING, o);
+export const usePropose = (o?: Options<string, { title: string; body: string }>) => useWrite((x) => ask<string>("propose", x), EVERYTHING, o);
+export const browse = (address: string) => ask<void>("browse", { address });
+
+export function usePrefer(o: Options<void, Record<string, string>> = {}) {
+  const client = useQueryClient();
+  return useMutation({
+    ...o,
+    mutationFn: async (changes: Record<string, string>) => {
+      if (live) for (const [name, value] of Object.entries(changes)) await ask("prefer", { name, value });
+      else localStorage.setItem(STORED, JSON.stringify({ ...stored().chosen, ...changes }));
+    },
+    // Shown at once: a colour that waits for a file to be written feels broken.
+    onMutate: (changes: Record<string, string>) => void client.setQueryData(preferenceQueries.all().queryKey, (kept) => ({ path: kept?.path ?? null, chosen: { ...kept?.chosen, ...changes } })),
+  });
+}

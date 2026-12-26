@@ -1,0 +1,27 @@
+import type { Decision, ProposalState, View } from "~/lib/types";
+import type { ListName } from "~/lib/model";
+import type { Marked } from "~/lib/types";
+
+/** The words, pictures and hues of what the specs may say, in one place: every screen shows them alike. */
+export const VIEW_ICON: Record<View, string> = { Why: "target", Screen: "monitor", Rules: "list-checks", Contract: "braces", Data: "table", Technical: "code", Criteria: "clipboard-check" };
+export const STATE: Record<ProposalState, string> = { next: "Next version", later: "Later", undecided: "To decide", declined: "Declined" };
+export const STATE_ICON: Record<ProposalState, string> = { next: "calendar-check", later: "hourglass", undecided: "circle-question-mark", declined: "ban" };
+export const PROPOSAL_STATES = Object.keys(STATE) as ProposalState[];
+export const SETTLED: Record<Decision["state"], string> = { open: "To decide", "settled-by-agent": "Chosen by an agent alone", "settled-by-person": "Decided by a person" };
+export const ANSWERED: Record<Decision["state"], string> = { open: "Suggested answer", "settled-by-agent": "An agent chose, nobody has confirmed", "settled-by-person": "Decided" };
+export const SETTLED_ICON: Record<Decision["state"], string> = { open: "circle-question-mark", "settled-by-agent": "bot", "settled-by-person": "circle-check" };
+export const DOMAIN: Record<string, [name: string, icon: string, hue: string]> = {
+  product: ["Product", "target", "teal"], ux: ["UX", "eye", "pink"], security: ["Security", "lock", "red"], technical: ["Technical", "code", "violet"], data: ["Data", "table", "blue"], legal: ["Legal", "landmark", "ink"], process: ["Process", "refresh-cw", "green"],
+};
+/** The impact is a scale: how full the tag and its bars are says how much, the hue only repeats it. */
+export const IMPACT: Record<string, [name: string, level: number, hue: string]> = { high: ["High impact", 3, "red"], medium: ["Medium impact", 2, "gold"], low: ["Low impact", 1, "slate"] };
+export const CASE: Record<string, string> = { limit: "limit case", a11y: "accessibility" };
+
+/** The lists of a page about one brick, always in this order: name, picture, what it answers, whose colour. */
+export const LISTS: Record<ListName, [name: string, icon: string, says: string, kind: Marked]> = {
+  Why: ["Why", "target", "Who it is for", "feature"], Screen: ["Screen", "monitor", "What the person sees", "feature"], Rules: ["Rules", "list-checks", "What it does", "feature"],
+  Constraints: ["Constraints", "octagon-alert", "What must always be respected", "constraint"], Contract: ["Contract and data", "database", "What is exchanged and kept", "data"],
+  Criteria: ["Acceptance criteria", "clipboard-check", "How it is checked", "criterion"], Technical: ["Technical", "code", "How it is built", "mechanism"],
+};
+export const LIST_NAMES = Object.keys(LISTS) as ListName[];
+export const CHANGED: Record<"added" | "changed" | "removed", [name: string, icon: string]> = { added: ["Added", "plus"], changed: ["Changed", "pencil"], removed: ["Removed", "minus"] };
