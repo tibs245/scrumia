@@ -15,6 +15,7 @@ import { Glance } from "./Glance";
 import { Heading } from "./Heading";
 import { linesOf } from "./sorting";
 import { Hide, ListMark, SortedList } from "./Lines";
+import { Reasons, reasonsOf } from "./Reasons";
 import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
 
@@ -28,8 +29,8 @@ function Why({ b }: { b: Brick }) {
   const { length } = useReading();
   return (
     <Panel className={css({ alignContent: "start" })}>
-      <H2 className={css({ display: "flex", alignItems: "center", gap: "3" })}><Icon name={VIEW_ICON.Why} className={css({ fontSize: "xl" })} />{t("Why")}</H2>
-      {b.facts.filter((f) => f.view === "Why").map((f, i) => {
+      <H2 className={css({ display: "flex", alignItems: "center", gap: "3" })}><Icon name={VIEW_ICON.Why} className={css({ fontSize: "xl" })} />{t(b.kind === "feature" ? "Why" : "Why it exists")}</H2>
+      {b.kind !== "feature" ? <Reasons b={b} full={length !== "short"} /> : reasonsOf(b).map((f, i) => {
         const short = length === "short" ? m.summed(b, f) : undefined;
         return <p key={f.name} lang="" className={i ? css({ color: "text-soft", maxWidth: "76ch" }) : css({ maxWidth: "64ch", fontSize: "lg", lineHeight: "1.55" })}>{i > 0 && !short && <b>{worded(f.name)}. </b>}<Prose>{short?.text ?? f.text}</Prose> <ToRead old={short?.old} />{i === 0 && <Unseen>{`${b.id}.${f.name}`}</Unseen>}</p>;
       })}
@@ -48,7 +49,7 @@ export function BrickScreen({ id }: { id: string }) {
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
   const included = m.included(b);
-  const why = b.facts.filter((f) => f.view === "Why");
+  const why = reasonsOf(b);
   // A rule the drawing shows is read beside it, not a second time in its list.
   const draws = b.sketch && !hidden.has("Screen") && !off.has(originOf(b)) ? b.sketch : null;
   const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [] });
@@ -60,7 +61,7 @@ export function BrickScreen({ id }: { id: string }) {
   const origins = [...new Set(all.map(originOf))].sort();
   const summed = all.some((x) => m.summary(x).length);
   const length = asked === "short" && !summed ? "titles" : asked;
-  const reason = why.length > 0 && !hidden.has("Why");
+  const reason = (why.length > 0 || b.kind === "constraint") && !hidden.has("Why");
   const shown = LIST_NAMES.slice(1).filter((l) => present.includes(l) && !hidden.has(l) && ((l === "Screen" && draws) || howMany(l)));
   const hide = (l: ListName) => () => read({ hidden: flipped(hidden, l) });
 

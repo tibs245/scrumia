@@ -19,6 +19,7 @@
 - `nothing-outside-the-format`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
 - `only-a-feature-has-an-area`: The area is a few words the project chooses, the same for features read together. A shared brick has none: it belongs to all that include it.
 - `a-feature-says-why`: A feature has at least one Why and one criterion.
+- `a-constraint-says-why`: A constraint says what it `protects`: what is lost, and for whom, the day it is not followed. It gives its `origin` too, the event, decision or law that made it a rule, but only when that is written somewhere: a guessed origin would be believed.
 - `a-criterion-can-fail`: A criterion describes a situation that can turn out false, and names the test that proves it after `Test:`, or says that none is automated and how it is checked.
 - `no-ticket`: A brick cites no ticket: the tracker holds those.
 
@@ -31,3 +32,4 @@
 - `unknown-area-refused` (limit): Given a project that lists its areas, when a feature names another one, then it is an error naming the area. Test: `areas_are_listed_once_with_a_known_colour`.
 - `loose-sentence-refused` (limit): Given a sentence outside a fact, when the specs are checked, then it is an error naming the line. Test: `a_line_outside_the_format_is_an_error`.
 - `incomplete-feature-refused` (limit): Given a feature with no Why or no criterion, when the specs are checked, then each is an error. Test: `a_feature_needs_a_why_and_a_criterion`.
+- `constraint-without-why-is-said` (limit): Given a constraint with no Why, when the specs are checked, then it is a warning and not an error: an older one is still followed while its reason is looked for. Test: `a_constraint_says_what_it_protects`.

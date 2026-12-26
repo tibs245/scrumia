@@ -8,6 +8,7 @@
 - `nothing-outside-the-format` [ad0916cc]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
 - `only-a-feature-has-an-area` [5c41fee2]: Only a feature has an area, a few words the project picks. A shared brick has none, since it belongs to every feature that includes it.
 - `a-feature-says-why` [003f3a98]: Every feature has at least one Why and one criterion.
+- `a-constraint-says-why` [b57259c8]: What a constraint protects is always written. Where it comes from is too, when it is known, never guessed.
 - `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
 - `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
@@ -16,3 +17,4 @@
 - `unknown-icon-refused` [232f89a1]: A picture outside the family is an error, and two bricks sharing one is a warning.
 - `unknown-area-refused` [759867e4]: A feature naming an area the project does not list is an error that names that area.
 - `loose-sentence-refused, incomplete-feature-refused` [ab3ff3e4]: A sentence outside any fact is an error naming its line, and so is a feature missing its Why or its criterion.
+- `constraint-without-why-is-said` [4c71b17e]: A constraint without its reason is a warning, not an error.

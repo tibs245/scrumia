@@ -199,6 +199,19 @@ fn a_feature_needs_a_why_and_a_criterion() {
 }
 
 #[test]
+fn a_constraint_says_what_it_protects() {
+    let told = |why: &str| {
+        let p = project(&[("specs/bricks/constraint/queue.md", &format!("# One queue\n\n- params: store\n\n{why}## Rules\n\n- `one`: One write at a time in {{store}}.\n"))]);
+        assert!(errors(&p).is_empty());
+        let feature = scrumia_spec::weight::weigh(&p, "feature/inbox");
+        assert!(feature.checks[0].met, "its own reason counts");
+        scrumia_spec::check::bricks(&p).iter().any(|f| f.message.contains("constraint/queue does not say why it exists"))
+    };
+    assert!(told(""));
+    assert!(!told("## Why\n\n- `protects`: No question is lost.\n\n"));
+}
+
+#[test]
 fn a_ticket_number_and_a_repeated_sentence_are_errors() {
     let p = project(&[
         ("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: See #412.\n- `b`: One long sentence that is certainly written in two places.\n"),

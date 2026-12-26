@@ -111,7 +111,18 @@ async function soon(read, expected, says) {
       await page.waitForTimeout(100);
       assert.ok(await page.locator('[data-node][data-on][data-node="data/brick"]').count(), "a resting mouse steals the light from the keyboard");
 
+      // A constraint says what it protects wherever one of its rules is met.
+      const reason = data.bricks.find((b) => b.id === "constraint/one-write-queue").summaries.en.find((l) => l.facts.includes("protects")).text;
+      await page.evaluate(() => (location.hash = "#/brick/constraint/one-write-queue"));
+      await page.locator("main [data-reason=protects]", { hasText: reason }).waitFor();
+      await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+      const met = page.locator("[data-fact]", { has: page.locator('[data-rule-id^="constraint/one-write-queue."]') }).first();
+      await met.locator("summary").click();
+      await met.locator("[data-reason=protects]", { hasText: reason }).waitFor();
       await page.evaluate(() => (location.hash = "#/relations/feature/questions-inbox"));
+      await page.locator('[data-node="constraint/one-write-queue"]').click();
+      await page.locator("#drawer [data-reason=protects]", { hasText: reason }).waitFor();
+      await page.locator("#drawer [aria-label=Close]").click();
       await page.locator("[data-map]").waitFor();
       const inbox = data.bricks.find((b) => b.id === "feature/questions-inbox");
       const drawn = await page.locator("[data-map] [data-node]").evaluateAll((all) => all.map((n) => n.dataset.node));

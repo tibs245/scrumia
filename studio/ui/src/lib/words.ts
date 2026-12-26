@@ -271,6 +271,10 @@ export const FR: Record<string, string> = {
   "Something new was sent here": "Du nouveau a été envoyé ici", "Receive it to see the page as it was shared with you.": "Recevez-le pour voir la page telle qu'on vous l'a partagée.",
   "This branch is not to be found": "Cette branche est introuvable", "{branch} was not sent, or was taken away once accepted.": "{branch} n'a pas été envoyée, ou a été retirée une fois acceptée.",
 
+  // Why a shared brick exists
+  "Why it exists": "Pourquoi elle existe", "What it protects": "Ce qu'elle protège", "What it asks for": "Ce qu'elle demande",
+  "Nobody has written down why it exists.": "Personne n'a encore écrit pourquoi elle existe.", "Nobody has written it down.": "Personne ne l'a noté.",
+
   // Counted
   "{n} rule": "{n} règle", "{n} rules": "{n} règles", "{n} decision to take": "{n} décision à prendre", "{n} decisions to take": "{n} décisions à prendre",
   "{n} decision changed": "{n} décision modifiée", "{n} decisions changed": "{n} décisions modifiées", "{n} contradiction": "{n} contradiction", "{n} contradictions": "{n} contradictions",

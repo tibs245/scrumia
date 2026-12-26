@@ -10,6 +10,7 @@
 - `nothing-outside-the-format` [3596ca34]: Une ligne que l'outil ne sait pas classer est une erreur : personne ne la verrait, et une approbation l'effacerait.
 - `only-a-feature-has-an-area` [c0b61a9a]: Seule une fonctionnalité a un domaine, quelques mots choisis par le projet. Une brique partagée n'en a pas, car elle appartient à toutes les fonctionnalités qui l'incluent.
 - `a-feature-says-why` [feab79f1]: Chaque fonctionnalité a au moins un bloc Why et un critère.
+- `a-constraint-says-why` [32a836ad]: Une contrainte dit toujours ce qu'elle protège. Elle dit aussi d'où elle vient, quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.
@@ -18,3 +19,4 @@
 - `unknown-icon-refused` [d9a6765f]: Une image hors de la famille est une erreur, et deux briques qui partagent la même image donnent un avertissement.
 - `unknown-area-refused` [9488e881]: Une fonctionnalité qui nomme un domaine absent de la liste du projet est une erreur, qui nomme ce domaine.
 - `loose-sentence-refused, incomplete-feature-refused` [b112ea96]: Une phrase hors de tout fait est une erreur qui nomme sa ligne, et il en va de même pour une fonctionnalité sans Why ou sans critère.
+- `constraint-without-why-is-said` [1bb06d9d]: Une contrainte sans raison écrite est signalée, sans rien bloquer.

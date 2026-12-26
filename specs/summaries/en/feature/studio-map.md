@@ -3,6 +3,7 @@
 - `map` [ec271317]: Shared bricks sit left, features right. Reaching a brick, by pointer or keyboard, lights up what is tied to it, directly or not.
 - `brick` [586b6785]: A brick opens on its subject, its card of counts and what it shares. Relations, weight and tickets have other tabs.
 - `every-rule` [eba04a2d]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
+- `why-a-constraint` [b5f53d6f]: A constraint first says what it protects and where it comes from, then what it asks for.
 - `lists-in-order` [adb8b8b0]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
 - `types-stand-out` [b8161eb6]: Each type shows its colour, frame and picture at the head of its list, with its name, what it answers and its line count.
 - `origin` [83167ac2]: Each line says where its rule comes from: this project, or the module that ships it, with its colour and picture.
@@ -21,6 +22,7 @@
 - `narrow-screen-fits` [36544fd1]: On a 390-pixel screen, no screen scrolls sideways.
 - `keyboard-lights-the-map` [5245e6c8]: On the map, a brick reached by keyboard lights what is tied to it, even as the page scrolls under a still mouse.
 - `brought-rules-are-shown` [0f5da4b3]: A feature including shared bricks shows every rule that holds for it, once.
+- `constraint-tells-its-reason` [30eee8a9]: Its reason shows on its page, in the drawer and under each of its rules.
 - `ordered-lists` [54594025]: On a feature's page, types keep their order, the essential first, and every line names its origin.
 - `origin-hidden` [336f621a]: When a module is hidden, only the project's rules remain.
 - `summary-opens-on-its-rules` [bae6eb96]: An opened summary shows the rules it sums up, word for word.

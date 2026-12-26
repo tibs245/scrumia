@@ -13,6 +13,7 @@ import { Framed, Mark, OriginTag, type Size } from "~/ui/Marks";
 import { CASE, LISTS } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Count, H2, Prose, Soft } from "~/ui/text";
+import { Reasons, reasonsOf } from "./Reasons";
 import { RuleId, Sentence, ToRead } from "./Rule";
 
 export const fact = css({ borderTop: "1px solid", borderTopColor: "border", "[data-band] + &": { borderTop: "0" } });
@@ -22,6 +23,9 @@ const told = css({ display: "grid", gap: "1", maxWidth: "78ch" });
 /** By a narrow window what is known of a line goes under its text, not beside it. */
 const notes = css({ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", gap: "2", ml: { base: "4.5rem", md: "0" }, _empty: { display: "none" }, "& small": { color: "text-soft" } });
 const origin = css({ flex: "none", minWidth: { base: "0", md: "7.5rem" }, "[data-notes]:empty + &": { ml: { base: "4.5rem", md: "0" } } });
+
+/** Set apart from the rule: it explains, and asks for nothing. */
+const why = css({ py: "3", px: "4", borderRadius: "md", bg: "surface-sunken", maxWidth: "78ch" });
 
 const same = (f: Fact, args: Args[]) => args.filter((a, i) => args.findIndex((x) => fill(f.text, x) === fill(f.text, a)) === i);
 
@@ -40,6 +44,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key }, open }: { h
       </summary>
       <div className={css({ display: "grid", gap: "3", pb: "4", pr: "4", pl: { base: "4", md: "calc(var(--space-10) + var(--space-8))" } })}>
         {facts.map((f) => <div key={f.name} className={told}>{text && <b lang="">{worded(f.name)}</b>}{same(f, args).map((a, i) => <Sentence key={i} f={f} args={a} />)}<RuleId id={b.id} f={f} /></div>)}
+        {b !== here && reasonsOf(b).length > 0 && <aside className={why} aria-label={t("Why it exists")}><Reasons b={b} /></aside>}
         {b !== here && <Soft>{rich("From {name}", { name: <a href={m.href(b.id)} lang=""><Prose>{m.title(b.id)}</Prose></a> })}{reach > 1 && <>. {t("Shared: changing it reaches {features}", { features: plural(reach, "feature") })}</>}</Soft>}
       </div>
     </details>
