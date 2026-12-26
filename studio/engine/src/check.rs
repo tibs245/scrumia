@@ -26,6 +26,7 @@ pub fn all(project: &Project) -> Vec<Finding> {
     out.extend(bricks(project));
     out.extend(proposals(project));
     out.extend(decisions(project));
+    out.extend(crate::summary::findings(project).into_iter().map(|(wrong, about, message)| Finding { error: wrong, about, message }));
     out
 }
 

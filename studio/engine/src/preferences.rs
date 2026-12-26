@@ -6,10 +6,10 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 /// Those of the areas come last: a person may want one of them for a kind all the same.
-const COLOURS: &[&str] = &["teal", "red", "blue", "ink", "violet", "gold", "pink", "green", "slate"];
+pub const COLOURS: &[&str] = &["teal", "red", "blue", "ink", "violet", "gold", "pink", "green", "slate"];
 
-/// The first value of each is what holds before anything is chosen, but for the four colours.
-pub const CHOICES: [(&str, &[&str]); 11] = [
+/// The first value of each is what holds before anything is chosen, but for the colours.
+pub const CHOICES: [(&str, &[&str]); 13] = [
     ("language", &["system", "en", "fr"]),
     ("font", &["standard", "mono", "opendyslexic", "system"]),
     ("theme", &["system", "light", "dark"]),
@@ -17,10 +17,12 @@ pub const CHOICES: [(&str, &[&str]); 11] = [
     ("constraint-colour", COLOURS),
     ("data-colour", COLOURS),
     ("mechanism-colour", COLOURS),
+    ("criterion-colour", COLOURS),
     ("feature-symbol", &["flag", "star", "window", "🎯", "✨"]),
     ("constraint-symbol", &["octagon", "lock", "shield", "⛔", "📏"]),
     ("data-symbol", &["cylinder", "grid", "sheet", "🗄️", "📦"]),
     ("mechanism-symbol", &["gear", "bolt", "play", "⚙️", "🔁"]),
+    ("criterion-symbol", &["tick", "target", "medal", "✅", "🧪"]),
 ];
 
 pub fn path() -> Result<PathBuf, String> {
@@ -50,9 +52,18 @@ pub fn read(path: &Path) -> Result<Map<String, Value>, String> {
 
 /// Changes one choice and keeps every other key, those of another version included.
 pub fn choose(path: &Path, name: &str, value: &str) -> Result<Map<String, Value>, String> {
-    let (_, allowed) = CHOICES.iter().find(|(n, _)| *n == name).ok_or_else(|| format!("no preference is called `{name}`"))?;
-    if !allowed.contains(&value) {
-        return Err(format!("`{name}` is one of {}, not `{value}`", allowed.join(", ")));
+    // The modules differ from one project to the next: any of them may be given another look.
+    if name.starts_with("module:") && name.ends_with(":icon") {
+        if !crate::icon::family().contains_key(value) {
+            return Err(format!("`{value}` is not an icon of the studio"));
+        }
+    } else {
+        let of_module = name.starts_with("module:") && name.ends_with(":colour");
+        let allowed = if of_module { Some(COLOURS) } else { CHOICES.iter().find(|(n, _)| *n == name).map(|(_, all)| *all) };
+        let allowed = allowed.ok_or_else(|| format!("no preference is called `{name}`"))?;
+        if !allowed.contains(&value) {
+            return Err(format!("`{name}` is one of {}, not `{value}`", allowed.join(", ")));
+        }
     }
     let mut all = read(path)?;
     all.insert(name.into(), value.into());

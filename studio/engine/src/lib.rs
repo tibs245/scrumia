@@ -18,6 +18,7 @@ pub mod search;
 pub mod sketch;
 pub mod studio;
 pub mod submit;
+pub mod summary;
 pub mod weight;
 
 pub use project::Project;

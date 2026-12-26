@@ -7,6 +7,7 @@ use crate::decision::{self, Decision};
 use crate::legacy::{self, Legacy};
 use crate::module::{self, Composition};
 use crate::proposal::{self, Change, Proposal};
+use crate::summary::{self, Summaries};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -21,6 +22,7 @@ pub struct Project {
     pub legacy: Vec<Legacy>,
     pub areas: Vec<Area>,
     pub sketches: Files,
+    pub summaries: Summaries,
     /// What could not be read, as (file, message).
     pub unreadable: Vec<(String, String)>,
 }
@@ -56,12 +58,26 @@ impl Project {
                 let (d, problems) = decision::parse(id, text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
                 p.decisions.insert(id.into(), d);
+            } else if path.starts_with(summary::FOLDER) {
+                p.take_summary(None, path, text);
             } else if let Some(name) = path.strip_prefix("specs/sketches/") {
                 p.sketches.insert(format!("sketches/{name}"), text.clone());
             }
         }
         p.legacy = legacy::read(files);
         p
+    }
+
+    pub(crate) fn take_summary(&mut self, module: Option<&str>, path: &str, text: &str) {
+        let Some((lang, own)) = summary::place(path).filter(|(l, i)| summary::LANGUAGES.contains(l) && brick::is_id(i)) else {
+            let expected = format!("expected {}<{}>/<kind>/<name>.md", summary::FOLDER, summary::LANGUAGES.join("|"));
+            return self.unreadable.push((path.into(), expected));
+        };
+        let (lines, problems) = summary::parse(text);
+        // A fault in what a module ships is its author's business.
+        self.unreadable.extend(problems.into_iter().filter(|_| module.is_none()).map(|m| (path.to_string(), m)));
+        let id = module.map_or(own.to_string(), |m| format!("{m}:{own}"));
+        self.summaries.entry(id).or_default().insert(lang.into(), lines);
     }
 
     /// The project's specs, and the bricks of its modules when it includes one of them:

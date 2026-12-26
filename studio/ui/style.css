@@ -54,7 +54,7 @@ main, main > * { min-width: 0; }
 .icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .solid { display: grid; place-items: center; width: 1.3em; height: 1.3em; line-height: 1; }
 .solid svg { width: 100%; height: 100%; fill: currentColor; fill-rule: evenodd; }
-.kind { flex: none; display: inline-grid; place-items: center; color: var(--kind); }
+.kind { flex: none; display: inline-grid; vertical-align: middle; place-items: center; color: var(--kind); }
 [data-hue=teal] { --kind: var(--kind-teal); }
 [data-hue=red] { --kind: var(--kind-red); }
 [data-hue=blue] { --kind: var(--kind-blue); }
@@ -228,27 +228,38 @@ i.stroke.far { border-top-style: dashed; }
 .why .soft { max-width: 76ch; }
 .why h2 .icon { font-size: var(--text-xl); }
 .page { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
-.wide { gap: var(--space-10); }
+.wide { gap: var(--space-6); }
 .rail { position: sticky; top: var(--space-4); max-height: calc(100dvh - var(--space-8)); overflow-y: auto; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
 .rail > summary { display: none; }
 .rail h3 { padding: 0 var(--space-2) var(--space-1); color: var(--text-soft); }
 .rail > * + h3 { margin-top: var(--space-4); }
 .rail summary + h3 { margin-top: 0; }
 .rail .switch button { min-height: 36px; padding: var(--space-1) var(--space-3); }
-.lots { columns: 3 370px; column-gap: var(--space-4); }
 .lot { break-inside: avoid; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
-.lots .lot { margin-bottom: var(--space-4); }
 .lot > header { padding: var(--space-3) var(--space-4); }
 .lot > header > div { flex: 1; min-width: 0; }
 .lot > header p { font-size: var(--text-sm); line-height: var(--leading-snug); }
 .lot > header h3 { flex: 1; font-size: var(--text-md); }
-.touch { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: var(--weight-medium); line-height: var(--leading-snug); }
 .fact { border-top: 1px solid var(--border); }
 .band + .fact { border-top: 0; }
 .fact > summary { display: flex; align-items: start; gap: var(--space-2); min-height: var(--space-10); padding: var(--space-2) var(--space-4); font-weight: var(--weight-medium); line-height: 1.5; }
 .fact > summary:hover { background: var(--surface-sunken); }
 .fact > summary > .icon { margin-top: .12em; color: var(--text-soft); }
 .said { flex: 1; min-width: 0; }
+/* A list about one type of information: the text, what is to know about it, then where it comes from. */
+.sorted > header { flex-wrap: wrap; }
+.sorted > header h2 { font-size: var(--text-lg); }
+.sorted > header button { border-color: currentColor; background: none; color: inherit; }
+.sorted .fact > summary { align-items: center; gap: var(--space-3); padding-left: var(--space-3); font-size: var(--text-md); font-weight: var(--weight-body); }
+.sorted .fact > summary > .icon { margin: 0; font-size: var(--text-base); }
+.sorted .fact .body { padding-left: calc(var(--space-10) + var(--space-8)); }
+.notes { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2); }
+.notes:empty { display: none; }
+.notes small { color: var(--text-soft); }
+.key { padding: var(--space-tight) var(--space-3); border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font: var(--weight-strong) var(--text-sm)/1.45 var(--font-body); }
+.area.source { --area: var(--kind); }
+.sorted .area.source { flex: none; min-width: 7.5rem; }
+.m.source { background: color-mix(in oklab, var(--kind) 14%, var(--surface)); color: var(--kind); }
 .case { padding: 0 var(--space-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--text-soft); }
 .fact .body { display: grid; gap: var(--space-2); max-width: 74ch; padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 1.75rem); }
 .steps { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-3); }
@@ -377,9 +388,15 @@ pre { margin: 0; padding: var(--space-4); background: var(--surface-sunken); bor
   #side:not(.open) .more, kbd { display: none; }
   main { padding: var(--space-5) var(--space-4) var(--space-12); }
   .band.top { flex-wrap: wrap; gap: var(--space-3); }
+  .sorted > header button span:last-child { display: none; }
+  .sorted .fact > summary { flex-wrap: wrap; gap: var(--space-2); }
+  .sorted .said { flex-basis: calc(100% - 5.5rem); }
+  .sorted .notes { margin-left: 4.5rem; }
+  .sorted .area.source { min-width: 0; }
+  .sorted .notes:empty + .area.source { margin-left: 4.5rem; }
+  .sorted .fact .body { padding-left: var(--space-4); }
   .band.top > .stack { min-width: min(100%, 200px); }
-  .tree, .lots { columns: 1; }
-  .top, .drawn, .board, .options, .sides, .map.whole { grid-template-columns: minmax(0, 1fr); }
+  .tree,   .top, .drawn, .board, .options, .sides, .map.whole { grid-template-columns: minmax(0, 1fr); }
   .map { gap: var(--space-6); }
   .wires { display: none; }
   .lanes { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); }

@@ -8,12 +8,14 @@ use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
 use crate::legacy::Legacy;
-use crate::module::{Link, Parts};
+use crate::module::{Link, Look, Parts};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
 use crate::sketch::{self, Sketch};
+use crate::summary::{self, LineView};
 use crate::weight::{self, Weight};
 use serde::Serialize;
+use std::collections::BTreeMap;
 
 #[derive(Serialize)]
 pub struct Studio<'a> {
@@ -32,6 +34,7 @@ pub struct Studio<'a> {
     /// Where tickets are read from. They are never in here: reading them reaches the network.
     pub tickets: Option<&'a Tickets>,
     pub pages: &'a [Page],
+    pub looks: &'a [Look],
 }
 
 #[derive(Serialize)]
@@ -46,6 +49,8 @@ pub struct BrickView<'a> {
     pub params: &'a [String],
     pub uses: &'a [Use],
     pub facts: &'a [Fact],
+    /// By language.
+    pub summaries: BTreeMap<&'a str, Vec<LineView<'a>>>,
     pub sketch: Option<Sketch>,
     pub weight: Weight,
     pub used_by: Vec<&'a str>,
@@ -89,6 +94,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         links: &parts.links,
         tickets: parts.tickets.as_ref(),
         pages: &parts.pages,
+        looks: &parts.looks,
         bricks: p
             .bricks
             .values()
@@ -103,6 +109,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 params: &b.params,
                 uses: &b.uses,
                 facts: &b.facts,
+                summaries: summary::of(p, b),
                 sketch: sketch::sketch(p, &b.id),
                 weight: weight::weigh(p, &b.id),
                 used_by: p.direct_dependents(&b.id),

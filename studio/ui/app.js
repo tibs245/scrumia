@@ -17,24 +17,30 @@ const number = (n) => n.toLocaleString(language);
 /** French counts nought and one as one. */
 const plural = (n, one, many = one + "s") => t((language === "fr" ? n < 2 : n === 1) ? `{n} ${one}` : `{n} ${many}`, { n: number(n) });
 
-const KIND = { feature: ["Feature", "Features"], constraint: ["Constraint", "Constraints"], data: ["Data", "Data"], mechanism: ["Mechanism", "Mechanisms"] };
-const SAYS = { feature: "what the product does", constraint: "what must always hold", data: "what is kept, and its shape", mechanism: "how it works" };
+const KIND = { feature: ["Feature", "Features"], constraint: ["Constraint", "Constraints"], data: ["Data", "Data"], mechanism: ["Mechanism", "Mechanisms"], criterion: ["Acceptance criterion", "Acceptance criteria"] };
+const SAYS = { feature: "what the product does", constraint: "what must always hold", data: "what is kept, and its shape", mechanism: "how it works", criterion: "how it is checked" };
 /** The order bricks are shown in, wherever they are gathered. */
 const ORDER = ["feature", "constraint", "data", "mechanism"];
-const FIRST = { feature: ["teal", "flag"], constraint: ["red", "octagon"], data: ["blue", "cylinder"], mechanism: ["ink", "gear"] };
+/** Those with a colour and a symbol of their own: a criterion is no brick, and is found the same way. */
+const MARKED = [...ORDER, "criterion"];
+const FIRST = { feature: ["teal", "flag"], constraint: ["red", "octagon"], data: ["blue", "cylinder"], mechanism: ["ink", "gear"], criterion: ["violet", "tick"] };
 /** For a brick that carries no picture of its own. */
-const PLAIN = { feature: "flag", constraint: "octagon-alert", data: "database", mechanism: "cog" };
+const PLAIN = { feature: "flag", constraint: "octagon-alert", data: "database", mechanism: "cog", criterion: "clipboard-check" };
 const HUES = { teal: "Teal", red: "Red", blue: "Blue", ink: "Ink", violet: "Violet", gold: "Gold", pink: "Pink", green: "Green", slate: "Slate" };
 const VIEWS = {
-  Why: ["target", "Who it is for"],
-  Screen: ["monitor", "What the person sees"],
-  Rules: ["list-checks", "What always holds"],
-  Contract: ["braces", "What others rely on"],
-  Data: ["table", "What is kept"],
-  Technical: ["code", "How it is built"],
-  Criteria: ["clipboard-check", "How it is checked"],
+  Why: ["target"], Screen: ["monitor"], Rules: ["list-checks"], Contract: ["braces"], Data: ["table"], Technical: ["code"], Criteria: ["clipboard-check"],
 };
-const READINGS = { All: [], Product: ["Contract", "Data", "Technical", "Criteria"], Developer: ["Why"], Test: ["Why", "Screen", "Rules", "Contract", "Data", "Technical"] };
+/** The lists of a page about one brick, always in this order: name, picture, what it answers, whose colour. */
+const LISTS = {
+  Why: ["Why", "target", "Who it is for"],
+  Screen: ["Screen", "monitor", "What the person sees", "feature"],
+  Rules: ["Rules", "list-checks", "What it does", "feature"],
+  Constraints: ["Constraints", "octagon-alert", "What must always be respected", "constraint"],
+  Contract: ["Contract and data", "database", "What is exchanged and kept", "data"],
+  Criteria: ["Acceptance criteria", "clipboard-check", "How it is checked", "criterion"],
+  Technical: ["Technical", "code", "How it is built", "mechanism"],
+};
+const READINGS = { All: [], Product: ["Contract", "Criteria", "Technical"], Developer: ["Why"], Test: ["Why", "Screen", "Rules", "Constraints", "Contract", "Technical"] };
 const CASE = { limit: "limit case", a11y: "accessibility" };
 const STATE = { next: "Next version", later: "Later", undecided: "To decide", declined: "Declined" };
 const STATEICON = { next: "calendar-check", later: "hourglass", undecided: "circle-question-mark", declined: "ban" };
@@ -80,14 +86,17 @@ const SOLID = {
   sheet: ["Sheet", "M4 1.500h10l6 6v15H4zM8 11v2h8v-2zM8 15.500v2h8v-2z"],
   gear: ["Gear", GEAR],
   bolt: ["Bolt", "M13.500 1L4 13.500h6.500L9 23l11-13.500h-7z"],
+  tick: ["Tick", "M3 2h18v20H3zM10.600 17.600l7-8-1.900-1.600-5.200 5.900-2.300-2.300-1.700 1.700z"],
+  target: ["Target", "M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM12 5.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
+  medal: ["Medal", "M12 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM6 15.500L4 23l4-1.500 3 2.500v-7.500zM18 15.500l2 7.500-4-1.500-3 2.500v-7.500z"],
   play: ["Play", "M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM9 7l8.500 5L9 17z"],
 };
-const SYMBOLS = { feature: ["flag", "star", "window", "🎯", "✨"], constraint: ["octagon", "lock", "shield", "⛔", "📏"], data: ["cylinder", "grid", "sheet", "🗄️", "📦"], mechanism: ["gear", "bolt", "play", "⚙️", "🔁"] };
+const SYMBOLS = { feature: ["flag", "star", "window", "🎯", "✨"], constraint: ["octagon", "lock", "shield", "⛔", "📏"], data: ["cylinder", "grid", "sheet", "🗄️", "📦"], mechanism: ["gear", "bolt", "play", "⚙️", "🔁"], criterion: ["tick", "target", "medal", "✅", "🧪"] };
 
 let data = window.SNAPSHOT;
 let bricks = new Map();
 /** What is shown and hidden while reading: it holds from one brick to the next, until the window closes. */
-const reading = { hidden: new Set(), off: new Set(), full: false, kindsOff: new Set(), tags: new Set(), marks: true, unfold: false, seen: null, rail: null };
+const reading = { hidden: new Set(), off: new Set(), length: "short", kindsOff: new Set(), tags: new Set(), marks: true, unfold: false, seen: null, rail: null };
 
 /** Text always goes in as text: a spec can hold anything, markup included. */
 function h(tag, props, ...children) {
@@ -124,12 +133,28 @@ function fill(text, args = {}) {
 }
 
 /* ---------- Marks: colour and frame say the kind, the picture says which brick, the pale tag says the area. ---------- */
-const hueOf = (kind) => (HUES[mine.chosen[`${kind}-colour`]] ? mine.chosen[`${kind}-colour`] : FIRST[kind][0]);
+const hueOf = (kind) => {
+  const asked = mine.chosen[`${kind}-colour`];
+  if (HUES[asked] || kind !== "criterion") return HUES[asked] ? asked : FIRST[kind][0];
+  // A kind may have been given this colour before the criteria had one.
+  const taken = ORDER.map(hueOf);
+  return [FIRST.criterion[0], ...Object.keys(HUES)].find((x) => !taken.includes(x));
+};
 const symbolOf = (kind) => (SYMBOLS[kind].includes(mine.chosen[`${kind}-symbol`]) ? mine.chosen[`${kind}-symbol`] : FIRST[kind][1]);
 const symbol = (name) => (SOLID[name] ? drawing(`<path d="${SOLID[name][1]}"/>`, "solid") : h("span", { class: "solid", "aria-hidden": "true" }, name));
 const kindMark = (kind) => h("span", { class: "kind", "data-hue": hueOf(kind), "aria-hidden": "true" }, symbol(symbolOf(kind)));
 const framed = (kind, name, size = "") => h("span", { class: `m ${kind} ${size}`, "data-hue": hueOf(kind), "aria-hidden": "true" }, icon(ICONS[name] ? name : PLAIN[kind]));
 const mark = (b, size) => framed(b.kind, b.icon ?? PLAIN[b.kind], size);
+const listMark = (l, size) => (LISTS[l][3] ? framed(LISTS[l][3], LISTS[l][1], size) : icon(LISTS[l][1]));
+/** A module is told apart by its own colour and picture, unless the person chose others. */
+function lookOf(module) {
+  if (!module) return { icon: "folder", colour: "slate" };
+  const own = data.looks.find((l) => l.module === module) ?? { icon: "toy-brick", colour: "slate" };
+  const [sign, colour] = [mine.chosen[`module:${module}:icon`], mine.chosen[`module:${module}:colour`]];
+  return { icon: ICONS[sign] ? sign : own.icon, colour: HUES[colour] ? colour : own.colour, own };
+}
+const originMark = (module) => { const l = lookOf(module); return h("span", { class: "m source", "data-hue": l.colour, "aria-hidden": "true" }, icon(l.icon)); };
+const originTag = (module) => { const l = lookOf(module); return h("span", { class: "area source", "data-hue": l.colour }, icon(l.icon), h("span", {}, module ?? t("This project"))); };
 const kindWord = (kind, n = 1) => t(KIND[kind][n > 1 ? 1 : 0]);
 /** For who hears the page: what the frame says to who sees it. */
 const saidKind = (b) => h("span", { class: "unseen" }, `${kindWord(b.kind)}: `);
@@ -174,8 +199,8 @@ function redraw(screen) {
 }
 const titled = (title, ...under) => h("div", { class: "stack" }, h("h1", {}, title), ...under);
 const soft = (...text) => h("p", { class: "soft measure" }, ...text);
-/** A part of a page, under the same thick line everywhere. */
-const part = (name, title, n, ...children) => h("section", { class: "part-of" }, h("header", {}, icon(name), h("h2", {}, title), n != null && h("span", { class: "count" }, number(n))), ...children);
+/** A part of a page, under the same thick line everywhere. It is announced by a picture, or by a mark already drawn. */
+const part = (name, title, n, ...children) => h("section", { class: "part-of" }, h("header", {}, typeof name === "string" ? icon(name) : name, h("h2", {}, title), n != null && h("span", { class: "count" }, number(n))), ...children);
 
 /** Draws a line per use, dashed when another brick stands between, and lights up everything tied to the node under the pointer. */
 function wire(map, edges) {
@@ -423,21 +448,43 @@ function sentence(f, args) {
   return [steps ? h("dl", { class: "steps" }, steps.map(([k, v]) => [h("dt", {}, t(k)), spec("dd", {}, prose(v))])) : spec("p", {}, prose(body)),
     rest.length > 0 && h("p", { class: "soft" }, rich("Test: {name}", { name: spec("span", {}, prose(rest.join(" Test: "))) }))];
 }
+/** What its summary says of one rule, when that is all the summary speaks of. */
+const brief = (b, f) => (reading.length === "short" ? shortOf(b).find((l) => l.facts.length === 1 && l.facts[0] === f.name) : null);
+const toRead = (l) => l?.old && h("span", { class: "tag waits" }, t("Summary to read again"));
 function fact(brick, f, args, numbered) {
-  return h("details", { class: "fact", open: reading.full || (numbered && innerWidth > 860) }, h("summary", {}, numbered ? h("span", { class: "number" }, String(numbered)) : icon("chevron-right"), spec("span", { class: "said" }, words(f.name)), CASE[f.case] && h("span", { class: "case" }, t(CASE[f.case]))),
+  const short = brief(brick, f);
+  return h("details", { class: "fact", open: reading.length === "full" || (numbered && !short && innerWidth > 860) }, h("summary", {}, numbered ? h("span", { class: "number" }, String(numbered)) : icon("chevron-right"), spec("span", { class: "said" }, short ? prose(fill(short.text, args)) : words(f.name)), toRead(short), CASE[f.case] && h("span", { class: "case" }, t(CASE[f.case]))),
     h("div", { class: "body" }, sentence(f, args), h("span", { class: "id" }, [`${brick.id}.${f.name}`, ...f.was].join("  "))));
 }
-/** The rules one brick brings, under a head that wears its kind. */
-const lot = (kind, picture, by, title, facts, reach) => h("section", { class: "lot" }, h("header", { class: "band", "data-hue": hueOf(kind) }, picture, h("div", {}, h("p", {}, by), h("h3", {}, title)), h("span", { class: "count" }, String(facts.length))),
-  reach > 1 && h("p", { class: "touch" }, icon("share-2"), t("Shared: changing it reaches {features}", { features: plural(reach, "feature") })), facts);
-
-function lots(b, inc, view, drawn) {
-  const own = b.facts.filter((f) => f.view === view && !drawn.includes(`${b.id}.${f.name}`));
-  const mine = own.length > 0 && !reading.off.has("own") && lot(b.kind, framed(b.kind, VIEWS[view][0], "big"), b.kind === "feature" ? t("Belongs to this feature") : t("Belongs to this brick"), t(view), own.map((f) => fact(b, f)));
-  return [mine, ...inc.filter((x) => !reading.off.has(x.b.kind)).map(({ b: x, args, via }) => {
-    const facts = x.facts.filter((f) => f.view === view && !drawn.includes(`${x.id}.${f.name}`));
-    return facts.length > 0 && lot(x.kind, mark(x, "big"), [kindWord(x.kind), via && [", ", rich("brought by {name}", { name: spec("span", {}, titleOf(via)) })]], h("a", { href: link(x.id) }, spec("span", {}, prose(x.title))), facts.map((f) => fact(x, f, args)), reachedBy(x).length);
-  })].filter(Boolean);
+/** The list a rule is read in, whatever brick it comes from. */
+const listOf = (b, f) => (f.view === "Data" ? "Contract" : f.view !== "Rules" ? f.view : b.kind === "constraint" ? "Constraints" : b.kind === "data" ? "Contract" : "Rules");
+const originOf = (b) => b.module ?? "";
+/** The short reading in the person's language, else in the first one written. */
+const shortOf = (b) => b.summaries[language] ?? Object.values(b.summaries)[0] ?? [];
+/** One entry per line shown: a summary and the rules behind it, or one rule under its name. */
+function linesOf(b, inc, drawn) {
+  // A brick included several times, with other values, is one line that opens on each of its readings.
+  const values = new Map();
+  for (const x of [{ b, args: {} }, ...inc]) if (!reading.off.has(originOf(x.b))) values.set(x.b, [...(values.get(x.b) ?? []), x.args]);
+  return [...values].flatMap(([x, args]) => {
+    const left = new Map(x.facts.filter((f) => f.view !== "Why" && !drawn.includes(`${x.id}.${f.name}`)).map((f) => [f.name, f]));
+    const short = reading.length !== "short" ? [] : shortOf(x).flatMap(({ facts: names, text, old }) => {
+      const facts = names.map((n) => left.get(n)).filter((f, k, all) => f && listOf(x, f) === listOf(x, all.find(Boolean)));
+      facts.forEach((f) => left.delete(f.name));
+      return facts.length ? [{ b: x, args, facts, text: fill(text, args[0]), old }] : [];
+    });
+    return [...short, ...[...left.values()].map((f) => ({ b: x, args, facts: [f] }))].map((l) => ({ ...l, list: listOf(x, l.facts[0]), key: l.facts.some((f) => f.case === "essential") }));
+  });
+}
+function lineShown(here, { b, args, facts, text, old, key }) {
+  const [first] = facts;
+  const checks = first.view === "Criteria";
+  const reach = reachedBy(b).length;
+  return h("details", { class: "fact", open: reading.length === "full" }, h("summary", {}, icon("chevron-right"), mark(b), spec("span", { class: "said" }, text ? prose(text) : words(first.name)),
+    h("span", { class: "notes" }, key && h("span", { class: "key" }, t("Essential")), toRead({ old }), text && checks && h("small", {}, plural(facts.length, "criterion", "criteria")),
+      checks && facts.every((f) => /Test: none/.test(f.text)) && h("span", { class: "tag" }, t("no automated test")), !text && CASE[first.case] && h("span", { class: "case" }, t(CASE[first.case]))), originTag(b.module)),
+  h("div", { class: "body" }, facts.map((f) => h("div", { class: "told" }, text && spec("b", {}, words(f.name)), args.filter((a, i) => args.findIndex((x) => fill(f.text, x) === fill(f.text, a)) === i).map((a) => sentence(f, a)), h("span", { class: "id" }, [`${b.id}.${f.name}`, ...f.was].join("  ")))),
+    b !== here && h("p", { class: "soft" }, rich("From {name}", { name: h("a", { href: link(b.id) }, spec("span", {}, prose(b.title))) }), reach > 1 && [". ", t("Shared: changing it reaches {features}", { features: plural(reach, "feature") })])));
 }
 
 const heights = new Map();
@@ -460,11 +507,11 @@ function screenDrawn(b, inc) {
   });
   const head = (title, n) => h("header", { class: "band", "data-hue": hueOf(b.kind) }, framed(b.kind, "monitor"), h("h3", {}, title), h("span", { class: "count" }, String(n)));
   const rest = b.facts.filter((f) => f.view === "Screen" && !rules.includes(`${b.id}.${f.name}`));
-  const brought = inc.filter((x) => !reading.off.has(x.b.kind)).map((x) => [x, x.b.facts.filter((f) => f.view === "Screen" && !rules.includes(`${x.b.id}.${f.name}`))]).filter(([, l]) => l.length);
+  const brought = inc.filter((x) => !reading.off.has(originOf(x.b))).map((x) => [x, x.b.facts.filter((f) => f.view === "Screen" && !rules.includes(`${x.b.id}.${f.name}`))]).filter(([, l]) => l.length);
   return h("div", { class: "drawn" }, h("div", { class: "stack" }, h("p", { class: "soft" }, t("Numbers mark what this feature brings. Grey is what is there without it.")), drawingFrame(html, t("Sketch of {name}", { name: b.title }))),
     h("div", { class: "stack" }, h("section", { class: "lot" }, head(t("What the drawing shows"), drawn.length), drawn),
       rest.length > 0 && h("section", { class: "lot" }, head(t("The rest of the screen"), rest.length), rest.map((f) => fact(b, f))),
-      brought.map(([{ b: x, args }, l]) => lot(x.kind, mark(x, "big"), kindWord(x.kind), h("a", { href: link(x.id) }, spec("span", {}, prose(x.title))), l.map((f) => fact(x, f, args)), reachedBy(x).length))));
+      brought.map(([{ b: x, args }, l]) => h("section", { class: "lot" }, h("header", { class: "band", "data-hue": hueOf(x.kind) }, mark(x), h("h3", {}, h("a", { href: link(x.id) }, spec("span", {}, prose(x.title)))), h("span", { class: "count" }, String(l.length))), l.map((f) => fact(x, f, args))))));
 }
 
 function tabs(b, here) {
@@ -487,7 +534,7 @@ function glance(b, inc) {
   const big = (n) => h("b", { class: "big" }, number(n));
   return h("section", { class: "panel stack" }, h("h2", {}, t("At a glance")),
     h("p", {}, big(all("Rules")), " ", t("rules"), inc.length > 0 && h("span", { class: "soft" }, ", ", t("{own} its own, {brought} brought by shared bricks", { own: own("Rules"), brought: all("Rules") - own("Rules") }))),
-    h("p", {}, big(b.weight.criteria), " ", t("criteria"), h("span", { class: "soft" }, ", ", t("{n} name an automated test", { n: b.weight.tested }))),
+    h("p", {}, big(b.weight.criteria), " ", kindMark("criterion"), " ", t("criteria"), h("span", { class: "soft" }, ", ", t("{n} name an automated test", { n: b.weight.tested }))),
     kinds.length > 0 && h("div", { class: "row" }, kinds.map(([k, n]) => h("span", { class: "label" }, kindMark(k), h("b", {}, String(n)), kindWord(k, n).toLowerCase()))),
     decided(b).length > 0 && h("div", {}, h("p", { class: "soft" }, t("Decisions behind it")), h("ul", { class: "links" }, decided(b).map((d) => h("li", { class: "split" }, spec("a", { href: `#/decision/${d.id}` }, prose(d.title)), h("small", { class: d.state === "settled-by-person" ? "soft" : "waits" }, t(SETTLED[d.state])))))),
     b.proposals.length > 0 && h("div", {}, h("p", { class: "soft" }, t("Thought of, not approved")), h("ul", { class: "links" }, data.proposals.filter((p) => b.proposals.includes(p.id)).map((p) => h("li", { class: "split" }, spec("a", { href: `#/proposal/${p.id}` }, p.title), h("small", { class: "soft" }, t(STATE[p.state])))))),
@@ -500,24 +547,35 @@ function screenBrick(id) {
   const inc = included(b);
   const again = (change) => () => { change(); redraw(() => screenBrick(id)); };
   const why = b.facts.filter((f) => f.view === "Why");
-  const count = (v) => b.facts.filter((f) => f.view === v).length + inc.reduce((n, x) => n + x.b.facts.filter((f) => f.view === v).length, 0);
-  const present = Object.keys(VIEWS).filter((v) => (v === "Why" ? why.length : count(v)));
+  // A rule the drawing shows is read beside it, not a second time in its list.
+  const draws = b.sketch && !reading.hidden.has("Screen") && !reading.off.has(originOf(b));
+  const lines = linesOf(b, inc, draws ? b.sketch.rules : []);
+  const all = [b, ...inc.map((x) => x.b)];
+  const facts = all.flatMap((x) => x.facts.filter((f) => f.view !== "Why").map((f) => [listOf(x, f), originOf(x)]));
+  const present = Object.keys(LISTS).filter((l) => (l === "Why" ? why.length : (l === "Screen" && b.sketch) || facts.some(([x]) => x === l)));
+  const howMany = (l) => (l === "Why" ? why.length : l === "Screen" ? facts.filter(([x]) => x === l).length : lines.filter((x) => x.list === l).length);
   const eye = (set, key, name, sign, n) => chosen({ class: "toggle", "data-key": `see-${key}`, onclick: again(() => set.delete(key) || set.add(key)) }, !set.has(key), icon(set.has(key) ? "eye-off" : "eye", "eye"), sign, h("span", { class: "what" }, name), h("span", { class: "n" }, String(n)));
   const same = Object.keys(READINGS).find((r) => READINGS[r].length === reading.hidden.size && READINGS[r].every((v) => reading.hidden.has(v)));
-  const from = (kind) => inc.filter((x) => x.b.kind === kind).reduce((n, x) => n + x.b.facts.filter((f) => f.view !== "Why").length, 0);
+  const origins = [...new Set(all.map(originOf))].sort();
+  const summed = all.some((x) => shortOf(x).length);
+  const length = reading.length === "short" && !summed ? "titles" : reading.length;
   const rail = h("details", { class: "rail", open: reading.rail ?? innerWidth > 1100, ontoggle: (e) => { reading.rail = e.target.open; } }, h("summary", {}, icon("eye"), t("Show and hide")),
     h("h3", {}, t("Ready-made reading")), group(t("Ready-made reading"), Object.keys(READINGS).map((r) => chosen({ "data-key": `reading-${r}`, onclick: again(() => (reading.hidden = new Set(READINGS[r]))) }, r === same, t(r)))),
-    h("h3", {}, t("Reading length")), group(t("Reading length"), [[false, "Titles"], [true, "In full"]].map(([full, name]) => chosen({ "data-key": `length-${name}`, onclick: again(() => (reading.full = full)) }, reading.full === full, t(name)))),
-    h("h3", {}, t("Types of information")), present.map((v) => eye(reading.hidden, v, t(v), icon(VIEWS[v][0]), v === "Why" ? why.length : count(v))),
-    inc.length > 0 && [h("h3", {}, t("Where the rule comes from")), eye(reading.off, "own", t("Itself"), kindMark(b.kind), b.facts.length - why.length), ORDER.filter((k) => inc.some((x) => x.b.kind === k)).map((k) => eye(reading.off, k, kindWord(k, 2), kindMark(k), from(k)))]);
-  // A rule the drawing shows is read beside it, not a second time under its own type.
-  const read = b.sketch && !reading.hidden.has("Screen") && !reading.off.has("own") ? b.sketch.rules : [];
-  const sections = present.filter((v) => v !== "Why" && !reading.hidden.has(v)).map((v) => {
-    const drawn = v === "Screen" && b.sketch;
-    const content = drawn ? !reading.off.has("own") && screenDrawn(b, inc) : lots(b, inc, v, read);
-    return content && (drawn || content.length > 0) && h("section", { class: "part-of" }, h("header", {}, icon(VIEWS[v][0]), h("h2", {}, t(v)), h("span", { class: "soft" }, t(VIEWS[v][1])), h("button", { type: "button", "aria-label": t("Hide {name}", { name: t(v) }), onclick: again(() => reading.hidden.add(v)) }, icon("eye-off"), t("Hide"))), drawn ? content : h("div", { class: "lots" }, content));
+    h("h3", {}, t("Reading length")), group(t("Reading length"), Object.entries({ ...(summed && { short: "Summaries" }), titles: "Titles", full: "In full" }).map(([k, name]) => chosen({ "data-key": `length-${k}`, onclick: again(() => (reading.length = k)) }, length === k, t(name)))),
+    h("h3", {}, t("Types of information")), present.map((l) => eye(reading.hidden, l, t(LISTS[l][0]), listMark(l), howMany(l))),
+    origins.length > 1 && [h("h3", {}, t("Origin")), origins.map((m) => eye(reading.off, m, m || t("This project"), originMark(m), facts.filter(([, x]) => x === m).length))]);
+  let place = 0;
+  const sections = Object.keys(LISTS).slice(1).map((l) => {
+    const rank = l === "Screen" ? 0 : ++place;
+    if (!present.includes(l) || reading.hidden.has(l)) return null;
+    const [name, , says, kind] = LISTS[l];
+    // The essential first: sorting keeps the order they were written in otherwise.
+    const mineOnly = lines.filter((x) => x.list === l).sort((x, y) => y.key - x.key);
+    const hide = h("button", { type: "button", "aria-label": t("Hide {name}", { name: t(name) }), onclick: again(() => reading.hidden.add(l)) }, icon("eye-off"), h("span", {}, t("Hide")));
+    if (l === "Screen" && draws) return h("section", { class: "part-of" }, h("header", {}, icon("monitor"), h("h2", {}, t(name)), h("span", { class: "soft" }, t(says)), hide), screenDrawn(b, inc));
+    return mineOnly.length > 0 && h("section", { class: "lot sorted" }, h("header", { class: "band", "data-hue": hueOf(kind) }, listMark(l, "big"), h("div", {}, h("h2", {}, rank ? `${rank}. ${t(name)}` : t(name)), h("p", {}, t(says))), h("span", { class: "count" }, String(mineOnly.length)), hide), mineOnly.map((x) => lineShown(b, x)));
   }).filter(Boolean);
-  const reason = why.length > 0 && !reading.hidden.has("Why") && h("section", { class: "panel why stack" }, h("h2", { class: "row" }, icon(VIEWS.Why[0]), t("Why")), why.map((f, i) => spec("p", { class: i ? "soft" : "lead" }, i > 0 && h("b", {}, words(f.name), ". "), prose(f.text), i === 0 && h("span", { class: "unseen id" }, `${b.id}.${f.name}`))));
+  const reason = why.length > 0 && !reading.hidden.has("Why") && h("section", { class: "panel why stack" }, h("h2", { class: "row" }, icon(VIEWS.Why[0]), t("Why")), why.map((f, i) => spec("p", { class: i ? "soft" : "lead" }, i > 0 && !brief(b, f) && h("b", {}, words(f.name), ". "), prose(brief(b, f)?.text ?? f.text), " ", toRead(brief(b, f)), i === 0 && h("span", { class: "unseen id" }, `${b.id}.${f.name}`))));
   show(heading(b, "Read"), h("div", { class: `top ${reason ? "" : "alone"}` }, reason, glance(b, inc)),
     h("div", { class: "page" }, rail, h("div", { class: "stack wide" }, sections.length ? sections : h("p", { class: "none" }, t("Nothing here for this reading. Choose a type of information to show.")))));
 }
@@ -668,7 +726,7 @@ const outside = (l) => ({ href: l.address, target: "_blank", rel: "noopener nore
 function screenLinks() {
   const from = [...new Set(data.links.map((l) => l.module))];
   show(titled(t("Links"), soft(t("They open in your own browser."))),
-    from.map((m) => part(m ? "toy-brick" : "folder", m ?? t("This project"), null, h("div", { class: "cards" }, data.links.filter((l) => l.module === m).map((l) => spec("a", { class: "card", ...outside(l) }, h("h3", { class: "row" }, icon("external-link"), l.name), h("span", { class: "id" }, l.address)))))));
+    from.map((m) => part(originMark(m), m ?? t("This project"), null, h("div", { class: "cards" }, data.links.filter((l) => l.module === m).map((l) => spec("a", { class: "card", ...outside(l) }, h("h3", { class: "row" }, icon("external-link"), l.name), h("span", { class: "id" }, l.address)))))));
 }
 
 const pageAt = (id) => `#/page/${encodeURIComponent(id)}`;
@@ -685,7 +743,7 @@ function screenDocumentation() {
     return [alone.length ? rows(alone) : null, ...named.filter(([, of]) => of.length > 1).map(([s, of]) => h("section", { class: "stack" }, spec("h3", {}, s), rows(of.map((p) => [p, p.title]))))];
   };
   show(titled(t("Documentation"), soft(t("What the project and its modules give to read. The search looks in it too."))),
-    whose.map((m) => part(m ? "toy-brick" : "folder", m ?? t("This project"), null, sources(data.pages.filter((p) => p.module === m)))));
+    whose.map((m) => part(originMark(m), m ?? t("This project"), null, sources(data.pages.filter((p) => p.module === m)))));
 }
 
 async function screenPage(id) {
@@ -1052,17 +1110,28 @@ function screenPreferences() {
   };
   const change = (changes) => prefer(changes).catch((e) => say(String(e))).finally(() => { apply(); frame(); redraw(screenPreferences); });
   // Two kinds never wear the same colour: the other one takes the colour given up.
-  const colour = (kind, hue) => { const other = ORDER.find((k) => k !== kind && hueOf(k) === hue); change({ [`${kind}-colour`]: hue, ...(other && { [`${other}-colour`]: hueOf(kind) }) }); };
+  const colour = (kind, hue) => { const other = MARKED.find((k) => k !== kind && hueOf(k) === hue); change({ [`${kind}-colour`]: hue, ...(other && { [`${other}-colour`]: hueOf(kind) }) }); };
   const example = (kind) => data.bricks.find((b) => b.kind === kind);
   const kindCard = (kind) => h("section", { class: "lot", "aria-label": kindWord(kind) }, h("header", { class: "band", "data-hue": hueOf(kind) }, framed(kind, example(kind)?.icon ?? PLAIN[kind], "big"), h("div", {}, h("h3", {}, kindWord(kind)), h("p", {}, t(SAYS[kind])))),
     h("div", { class: "inside" }, h("div", { class: "row" }, h("b", {}, t("Colour"))), h("div", { class: "pick", role: "group", "aria-label": `${t("Colour")}, ${kindWord(kind)}` }, Object.entries(HUES).map(([hue, name]) => chosen({ class: "swatch", "data-hue": hue, "data-key": `${kind}-${hue}`, title: t(name), "aria-label": t(name), onclick: () => colour(kind, hue) }, hueOf(kind) === hue))),
       h("div", { class: "row" }, h("b", {}, t("Symbol"))), h("div", { class: "pick", role: "group", "aria-label": `${t("Symbol")}, ${kindWord(kind)}` }, SYMBOLS[kind].map((s) => chosen({ "data-key": `${kind}-${s}`, title: SOLID[s] ? t(SOLID[s][0]) : s, "aria-label": SOLID[s] ? t(SOLID[s][0]) : s, onclick: () => change({ [`${kind}-symbol`]: s }) }, symbolOf(kind) === s, h("span", { class: "kind", "data-hue": hueOf(kind) }, symbol(s)))))));
-  const first = { language: "system", font: "standard", theme: "system", ...Object.fromEntries(ORDER.flatMap((k) => [[`${k}-colour`, FIRST[k][0]], [`${k}-symbol`, FIRST[k][1]]])) };
+  const modules = [...new Set([...data.looks.map((l) => l.module), ...data.bricks.map((b) => b.module), ...data.links.map((l) => l.module), ...data.pages.map((p) => p.module)])].filter(Boolean).sort();
+  const moduleCard = (m) => {
+    const look = lookOf(m);
+    const all = h("div", { class: "pick" });
+    const pictures = () => Object.keys(ICONS).map((n) => chosen({ title: n, "aria-label": n, "data-key": `${m}-${n}`, onclick: () => change({ [`module:${m}:icon`]: n }) }, look.icon === n, icon(n)));
+    return h("section", { class: "lot inside", "aria-label": m }, h("p", {}, originTag(m)),
+      h("div", { class: "pick", role: "group", "aria-label": `${t("Colour")}, ${m}` }, Object.entries(HUES).map(([hue, name]) => chosen({ class: "swatch", "data-hue": hue, "data-key": `${m}-${hue}`, title: t(name), "aria-label": t(name), onclick: () => change({ [`module:${m}:colour`]: hue }) }, look.colour === hue))),
+      h("details", { class: "swap", ontoggle: (e) => { if (e.target.open && !all.children.length) all.append(...pictures()); } }, h("summary", {}, icon("chevron-right"), t("Another icon")), all));
+  };
+  const first = { language: "system", font: "standard", theme: "system", ...Object.fromEntries(MARKED.flatMap((k) => [[`${k}-colour`, FIRST[k][0]], [`${k}-symbol`, FIRST[k][1]]])),
+    ...Object.fromEntries(modules.flatMap((m) => ["icon", "colour"].filter((k) => mine.chosen[`module:${m}:${k}`]).map((k) => [`module:${m}:${k}`, lookOf(m).own[k]]))) };
   show(titled(t("My display"), soft(t("Yours alone: it follows you in every project, and no repository holds it."))),
     h("div", { class: "fieldsets" }, Object.entries(CHOICES).map(([name, [title, all]]) => h("fieldset", {}, h("legend", {}, title), Object.entries(all).map(([value, label]) =>
       h("label", { "data-sample": name === "font" && value }, h("input", { type: "radio", name, value, "data-key": `${name}-${value}`, checked: (mine.chosen[name] ?? Object.keys(all)[0]) === value, onchange: () => change({ [name]: value }) }), label))))),
     soft(t("What the project wrote stays in its own language.")),
-    part("brush", t("My marks for each kind of brick"), null, soft(t("Colour, frame and name say the kind. The picture inside says which brick it is.")), h("div", { class: "kinds" }, ORDER.map(kindCard))),
+    part("brush", t("My marks for each type of information"), null, soft(t("Colour, frame and name say the kind. The picture inside says which brick it is.")), h("div", { class: "kinds" }, MARKED.map(kindCard))),
+    modules.length > 0 && part("toy-brick", t("My marks for each module"), null, soft(t("Each module comes with its own. They tell where a rule, a guide or a link comes from.")), h("div", { class: "kinds" }, modules.map(moduleCard))),
     h("div", { class: "row" }, h("button", { type: "button", "data-key": "first", onclick: () => change(first) }, icon("undo-2"), t("Back to the first settings"))),
     mine.path ? h("p", { class: "soft" }, t("Kept in"), " ", h("code", {}, mine.path)) : h("p", { class: "soft" }, t("This copy keeps them in the browser.")));
 }

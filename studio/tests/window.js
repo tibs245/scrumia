@@ -24,7 +24,8 @@ put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/s
 put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n    documentation:\n      Notes of this machine: notes\n");
 put("notes/mine.md", "# Kept here\n\nOnly on this machine.\n");
 put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
-put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "documentation": { "Net guides": "guides", "Elsewhere": "../../specs" }, "hologram": {} }');
+put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "documentation": { "Net guides": "guides", "Elsewhere": "../../specs" }, "look": { "icon": "anchor", "colour": "gold" }, "hologram": {} }');
+put("modules/net/summaries/en/constraint/limit.md", "- `ten`: Nobody waits long.\n");
 put("modules/net/guides/retry.md", "# Trying again\n\nSee [the limit](more/limit.md#ten), or [the site](https://elsewhere.example.org/).\n\n<img src=x onerror=\"window.broken = 1\">\n\n| Case | Tries |\n|---|---|\n| `net` | **three** |\n");
 put("modules/net/guides/more/limit.md", "# How long to wait\n\nA zebra waits ten seconds.\n");
 put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n- `ten`: Ten seconds at most.\n");
@@ -109,6 +110,17 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await js("location.reload()");
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
+  // The look a module ships reaches the window, with its summary, and a person may prefer another colour.
+  const origin = () => js("return document.querySelector('.sorted .area.source')?.dataset.hue");
+  await go("#/brick/feature/window-test");
+  await shows("Nobody waits long.");
+  assert.equal(await origin(), "gold");
+  await go("#/preferences");
+  await click('[data-key="net-pink"]');
+  await until("the module's colour is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8"))["module:net:colour"] === "pink");
+  await go("#/brick/feature/window-test");
+  await shows("Nobody waits long.");
+  assert.equal(await origin(), "pink");
 
   assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
   await go("#/tickets");

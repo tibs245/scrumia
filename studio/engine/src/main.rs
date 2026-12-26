@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, icon, module, news, proposal, search, studio, weight, Project};
+use scrumia_spec::{check, cross, decision, icon, module, news, proposal, search, studio, summary, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -37,6 +37,9 @@ Propose
 Draw
   icons [<words…>]               the pictures no brick carries yet, by name
   icon <brick> <name>            give a brick its picture, in its own file
+
+Sum up
+  reread <brick>                 say its summaries were compared with its rules, in every language
 
 Decide
   decisions [<words…>]           one line each, the most pressing first; with words, the five nearest
@@ -144,6 +147,11 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             let id = one(&project, a.word(1, "a brick")?)?;
             icon::give(&root, &id, a.word(2, "the name of an icon")?)?;
             say!("{id} carries `{}`.", a.word(2, "the name of an icon")?);
+        }
+        "reread" => {
+            for file in summary::reread(&root, &project, &one(&project, a.word(1, "a brick")?)?)? {
+                say!("{file}");
+            }
         }
         "weigh" => match a.words.get(1) {
             Some(wanted) => {

@@ -166,15 +166,35 @@ const [page_, shots] = process.argv.slice(2);
       await page.getByText("Nothing here for this reading.").waitFor();
       // What is hidden here is hidden on the next brick, and one control brings it back.
       await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
-      const rules = page.locator("main .part-of h2", { hasText: "Rules" });
-      await page.locator("main .part-of h2", { hasText: "Criteria" }).waitFor();
+      const rules = page.locator("main h2", { hasText: "Rules" });
+      await page.locator("main h2", { hasText: "Acceptance criteria" }).waitFor();
       assert.equal(await rules.count(), 0);
       await page.getByRole("button", { name: /^Rules/ }).click();
       assert.equal(await rules.count(), 1);
       await page.getByRole("button", { name: "All", exact: true }).click();
       await page.getByRole("button", { name: "Hide Rules" }).click();
       assert.equal(await rules.count(), 0);
-      assert.equal(await page.locator(".fact[open]:not(:has(.number))").count(), 0);
+      assert.equal(await page.locator(".fact[open]").count(), 0);
+      await page.getByRole("button", { name: "All", exact: true }).click();
+      // Always the same lists in the same order, the essential first, each line with its origin.
+      assert.deepEqual(await page.locator("main .sorted h2").allInnerTexts(), ["1. Rules", "2. Constraints", "3. Contract and data", "4. Acceptance criteria", "5. Technical"]);
+      const inboxRules = page.locator("main .sorted").first().locator(".fact");
+      const essential = data.bricks.find((b) => b.id === "feature/questions-inbox").facts.filter((f) => f.case === "essential").length;
+      assert.deepEqual((await inboxRules.evaluateAll((all) => all.map((x) => Boolean(x.querySelector(".key"))))).lastIndexOf(true), essential - 1);
+      assert.equal(await page.locator(".sorted .fact .area.source", { hasText: "This project" }).count(), await page.locator(".sorted .fact").count());
+      // A summary opens on the rules it sums up, word for word.
+      await inboxRules.first().locator("summary").click();
+      await inboxRules.first().getByText("The model parks a question that belongs to the person").waitFor();
+      // As if a module shipped one of its constraints: it can be told apart and set aside.
+      await page.evaluate(() => { bricks.get("constraint/one-write-queue").module = "scrumia-design"; return route(); });
+      const from = page.locator(".sorted .area.source", { hasText: "scrumia-design" });
+      assert.equal(await from.first().getAttribute("data-hue"), data.looks.find((l) => l.module === "scrumia-design").colour);
+      await page.getByRole("button", { name: /^scrumia-design/ }).click();
+      assert.equal(await from.count(), 0);
+      assert.ok(await page.locator(".sorted .fact").count());
+      await page.evaluate(() => { bricks.get("constraint/one-write-queue").module = null; reading.off.clear(); return route(); });
+      await page.getByRole("button", { name: "Titles" }).click();
+      await inboxRules.first().getByText("Park instead of block").waitFor();
       await page.getByRole("button", { name: "In full" }).click();
       assert.equal(await page.locator(".fact:not([open])").count(), 0);
       assert.equal(await page.getByRole("button", { name: /Approve/ }).count(), 0);
@@ -187,7 +207,23 @@ const [page_, shots] = process.argv.slice(2);
     const wears = (kind) => page.locator(`section[aria-label="${kind}"] .band`).getAttribute("data-hue");
     await page.getByRole("group", { name: "Colour, Feature" }).getByRole("button", { name: "Red" }).click();
     assert.deepEqual([await wears("Feature"), await wears("Constraint")], ["red", "teal"]);
+    // A brick included several times is read once, and opens on each of its readings.
+    await page.evaluate(() => { location.hash = "#/brick/feature/github-tracking"; });
+    await page.getByRole("heading", { name: "GitHub tracking" }).waitFor();
+    const echoes = page.locator(".sorted .fact", { hasText: "Comment on the issue" });
+    assert.equal(await echoes.count(), 1);
+    assert.ok(await echoes.locator(".told > p, .told > span:not(.id), .told > div").count() > 1);
+    await page.evaluate(() => { location.hash = "#/preferences"; });
+    await page.getByRole("heading", { name: "My display" }).waitFor();
+    await page.getByRole("group", { name: "Colour, Acceptance criterion" }).getByRole("button", { name: "Teal" }).click();
+    assert.deepEqual([await wears("Acceptance criterion"), await wears("Constraint")], ["teal", "violet"]);
+    const module = page.locator('section[aria-label="scrumia-specs"]');
+    await module.getByRole("button", { name: "Gold" }).click();
+    await module.getByText("Another icon").click();
+    await module.locator("[title=anchor]").click();
+    assert.equal(await module.locator(".area.source").getAttribute("data-hue"), "gold");
     await page.getByRole("button", { name: "Back to the first settings" }).click();
+    assert.equal(await module.locator(".area.source").getAttribute("data-hue"), data.looks.find((l) => l.module === "scrumia-specs").colour);
     assert.deepEqual([await wears("Feature"), await wears("Constraint")], ["teal", "red"]);
     // French is the longer of the two languages.
     await page.getByLabel("Français").check();

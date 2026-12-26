@@ -2,7 +2,7 @@ use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, weight, Project};
+use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, weight, Project};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -384,6 +384,43 @@ fn a_picture_is_given_once_and_written_with_the_brick() {
     assert!(!icon::free(&p, &[]).contains(&"map"));
 }
 
+// Summaries
+
+#[test]
+fn a_summary_is_known_to_be_old_once_its_rule_changes() {
+    let summed = "- `value`: On attend votre réponse.\n- `kept-all`: Rien ne se perd.\n";
+    let t = Tree::new(&[("specs/summaries/fr/feature/inbox.md", summed)]);
+    let old = |t: &Tree| check::all(&Project::open(&t.0).unwrap()).into_iter().filter(|f| f.message.contains("read again")).collect::<Vec<_>>();
+    assert_eq!(old(&t).len(), 2, "never compared");
+    assert!(old(&t).iter().all(|f| !f.error));
+    summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox").unwrap();
+    assert!(old(&t).is_empty());
+    t.write("specs/bricks/feature/inbox.md", &INBOX.replace("Questions wait", "Every question waits"));
+    let found = old(&t);
+    assert!(found.len() == 1 && found[0].message.contains("on `value` has to be read again: its rules changed since"), "{found:?}");
+    let p = Project::open(&t.0).unwrap();
+    let parts = Parts::default();
+    let seen = studio::view(&p, &parts);
+    let lines = &seen.bricks.iter().find(|b| b.id == "feature/inbox").unwrap().summaries["fr"];
+    assert_eq!(lines.iter().map(|l| l.old).collect::<Vec<_>>(), [true, false]);
+    t.write("specs/bricks/feature/inbox.md", &INBOX.replace("`value`", "`worth`"));
+    assert!(old(&t)[0].message.contains("has no `value` any more"));
+    assert!(summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox").unwrap_err().contains("does not have"));
+}
+
+#[test]
+fn a_summary_out_of_place_or_twice_is_refused() {
+    for (path, text, expected) in [
+        ("specs/summaries/de/feature/inbox.md", "- `value`: Ja.\n", "expected specs/summaries/<en|fr>"),
+        ("specs/summaries/fr/feature/gone.md", "- `value`: Oui.\n", "which does not exist"),
+        ("specs/summaries/fr/feature/inbox.md", "- `value`: Oui.\n- `value`: Encore.\n", "summed up twice"),
+        ("specs/summaries/fr/feature/inbox.md", "Une phrase.\n", "line 1: expected"),
+    ] {
+        let found = errors(&project(&[(path, text)]));
+        assert!(found.len() == 1 && found[0].contains(expected), "{path}: {found:?}");
+    }
+}
+
 // Preferences
 
 #[test]
@@ -407,6 +444,10 @@ fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read
     assert_eq!(preferences::read(&file).unwrap(), all);
     assert!(preferences::choose(&file, "font", "comic").unwrap_err().contains("opendyslexic"));
     assert!(preferences::choose(&file, "size", "big").is_err());
+    preferences::choose(&file, "module:net:colour", "gold").unwrap();
+    assert_eq!(preferences::choose(&file, "module:net:icon", "anchor").unwrap()["module:net:colour"], "gold");
+    assert!(preferences::choose(&file, "module:net:colour", "beige").is_err());
+    assert!(preferences::choose(&file, "module:net:icon", "no-such-picture").is_err());
     fs::write(&file, "{ half").unwrap();
     assert!(preferences::choose(&file, "theme", "light").unwrap_err().contains("not a JSON object"));
     assert_eq!(fs::read_to_string(&file).unwrap(), "{ half");
@@ -732,6 +773,24 @@ fn a_module_asks_for_parts_and_what_is_unknown_is_said() {
     for expected in ["`net` asks for `hologram`", "`net` names a link `Trap`", "`broken` asks of the studio is not valid JSON"] {
         assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
     }
+}
+
+#[test]
+fn a_module_gives_its_look() {
+    let t = Tree::new(&[
+        ("net/studio.json", r#"{"look": {"icon": "anchor", "colour": "gold"}}"#),
+        ("odd/studio.json", r#"{"look": {"icon": "no-such-picture", "colour": "gold"}}"#),
+        ("net/bricks/constraint/limit.md", "# Limit\n\n## Rules\n\n- `kept`: Holds.\n"),
+        ("net/summaries/fr/constraint/limit.md", "- `kept`: Tient.\n"),
+        ("specs/bricks/feature/inbox.md", &INBOX.replace("- uses: constraint/queue", "- uses: net:constraint/limit\n- uses: constraint/queue")),
+    ]);
+    let c = Composition { modules: ["net", "odd"].map(|n| module(&t, n)).into(), problems: vec![] };
+    let parts = module::parts(&t.0, &c, &Ok(Default::default()));
+    assert_eq!(parts.looks.iter().map(|l| (l.module.as_str(), l.icon.as_str(), l.colour.as_str())).collect::<Vec<_>>(), [("net", "anchor", "gold")]);
+    assert!(parts.problems.len() == 1 && parts.problems[0].contains("`odd` gives a `look`"), "{:?}", parts.problems);
+    let p = Project::open_with(&t.0, &c).unwrap();
+    assert_eq!(studio::view(&p, &parts).bricks.iter().find(|b| b.id == "net:constraint/limit").unwrap().summaries["fr"][0].text, "Tient.");
+    assert!(!check::all(&p).iter().any(|f| f.message.contains("read again")), "its author's business");
 }
 
 #[test]

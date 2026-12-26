@@ -5,6 +5,7 @@
 use crate::board::{Tickets, FROM, SHOWN};
 use crate::brick;
 use crate::documentation::{self, Page};
+use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -33,8 +34,17 @@ pub struct Parts {
     pub links: Vec<Link>,
     pub tickets: Option<Tickets>,
     pub pages: Vec<Page>,
+    pub looks: Vec<Look>,
     /// What could not be shown, in words for the person at the screen.
     pub problems: Vec<String>,
+}
+
+/// How a module is told apart wherever the studio names it.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Look {
+    pub module: String,
+    pub icon: String,
+    pub colour: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -196,6 +206,16 @@ impl Parts {
                         }
                     }
                 }
+                ("look", Value::Object(asked)) if module.is_some() => {
+                    let given = |key: &str| asked.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
+                    let look = Look { module: module.unwrap_or_default().into(), icon: given("icon"), colour: given("colour") };
+                    if crate::icon::family().contains_key(&look.icon) && COLOURS.contains(&look.colour.as_str()) {
+                        self.looks.push(look);
+                    } else {
+                        self.problems.push(format!("{who} gives a `look` this studio cannot draw: it needs an `icon` of the studio and a `colour` among {}.", COLOURS.join(", ")));
+                    }
+                }
+                ("look", _) if module.is_some() => self.problems.push(format!("{who} gives `look` in another form than `icon` and `colour`.")),
                 ("tickets", Value::Object(asked)) => self.take_tickets(&who, module, asked),
                 ("tickets", _) => self.problems.push(format!("{who} gives `tickets` in another form than `from` and `shown`.")),
                 ("documentation", Value::Object(all)) => documentation::read(&who, module, root, all, &mut self.pages, &mut self.problems),
@@ -222,6 +242,12 @@ pub fn bring(project: &mut Project, composition: &Composition) {
         if let Err(e) = walk(&m.root, &m.root.join("bricks"), &mut files) {
             project.unreadable.push((m.name.clone(), e));
             continue;
+        }
+        let mut short = Files::new();
+        if walk(&m.root, &m.root.join("summaries"), &mut short).is_ok() {
+            for (path, text) in &short {
+                project.take_summary(Some(&m.name), &format!("specs/{path}"), text);
+            }
         }
         for (path, text) in &files {
             let Some(own) = path.strip_prefix("bricks/").and_then(|r| r.strip_suffix(".md")).filter(|i| brick::is_id(i) && !i.starts_with("feature/")) else {
