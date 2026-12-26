@@ -1,0 +1,15 @@
+- `value` [6aaf476b]: For a web app with user input, forms should describe themselves with a schema, register their inputs and read state through one library. Mixing in direct page queries silently drops state and double-submits on fast clicks.
+- `measure` [45595dec]: Nothing counts yet how many forms a project ships through the library.
+- `react-only, documentation-is-the-single-source` [23ad8b17]: The module targets React alone and keeps only rules the library's own documentation states.
+- `solid-forms` [7f53b492]: Solid means schema-driven, declared inputs and state read through the library's own API. Answers are React-shaped, not framework-neutral.
+- `anchored-in-every-form, controlled-is-a-regression` [d66087e8]: Each form declares a resolver, registers its inputs and reads state through the library. A controlled input is a regression unless truly needed.
+- `no-dependency-on-zod, no-surface-of-its-own` [915dd8d4]: The module needs no particular validation library, and adds no interface or personal data of its own, and no privileged surface beyond validation.
+- `resolver, registered-input` [e8a2e977]: A resolver links a schema to the form library. The library owns registered inputs, and the developer owns controlled ones.
+- `two-registers, contribution-fields` [1a754473]: Refusals join the implementation and review registers, for React projects only, each with a name, a reason and a link to its rule.
+- `layout` [ee5e99df]: The plugin keeps one rule file per contribution, one audit skill, and its own manifest, description and changelog.
+- `registration-detector, third-case-by-hand` [780e19bc]: A detector sorts each input by who manages it. The genuinely controlled case is marked for manual review, not refused.
+- `why-the-pin` [4752e988]: The rules are current only for their pinned major version, because the library changes its API between majors.
+- `resolver-required, registered-not-controlled, state-through-the-library, genuine-control-passes` [5c364a13]: The audit flags a form with no resolver, a hand-managed input or state read from the page, except truly controlled inputs.
+- `source-and-version-cited` [790249d9]: The README cites the library's website with its major version beside it. A citation without the version is a finding.
+- `passes-the-gate` [afffae4f]: The repository's validation check passes, and it lists the plugin once.
+- `nothing-without-react` [31f3c455]: A project without React gets none of this plugin's directives.

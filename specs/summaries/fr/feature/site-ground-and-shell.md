@@ -1,0 +1,30 @@
+- `value` [f57f379f]: Pour chaque visiteur, dans les deux thèmes et les deux langues, le fond reste lisible et complet. Toutes les autres fonctionnalités du site s'y lisent, donc une structure cassée les touche toutes.
+- `measure` [20e983fd]: Rien ne mesure encore ni la lisibilité ni la complétude.
+- `scope` [74dea8b2]: Tout le site hors sections : fond, en-tête, pied de page et porte d'entrée. Le contenu posé dessus relève d'autres fonctionnalités.
+- `technical-only, no-personal-data` [51d57d50]: Aucune règle métier, seulement de quoi garder l'interface honnête. Aucune donnée personnelle n'est traitée.
+- `why-a-legal-risk, the-risk-is-the-stack` [471a75bb]: Le risque est celui d'une marque. Pris un à un, les éléments restent permis, mais ensemble ils peuvent sembler officiels.
+- `named-never-affiliated` [a00c696b]: Claude Code et Anthropic sont des marques tierces : on peut les nommer, sans suggérer d'affiliation.
+- `own-accent, non-affiliation-statement, no-anthropic-mark` [b3182827]: Les accents sont propres à ScrumIA. Aucune marque d'Anthropic n'apparaît, et le pied de page affirme la non-affiliation.
+- `where-the-decision-lives` [deab3e9c]: La décision au quotidien vit dans l'identité visuelle et la fiche du composant. Ce texte consigne le risque résiduel et son acceptation.
+- `residual-risk-accepted-by-the-owner, acceptance-is-conditional` [a277d281]: Le responsable du projet accepte le risque tant que le code de couleur reste hors de l'identité, et qu'aucun quatrième élément ne s'ajoute.
+- `lit-not-filled` [a762b042]: La page repose sur deux halos fixes, proche et lointain, comme une lumière froide derrière elle. Ils ne suivent pas le contenu qui défile.
+- `washes-are-mixed` [489bbaf4]: Les halos se mélangent aux couleurs du thème, jamais en aplat. Le lointain se tire de la couleur ciel, non des accents.
+- `header-rail` [dc81a48a]: Au survol, un filet sous le lien de la page courante glisse vers le lien visé, puis revient.
+- `static-underline` [adb38ba0]: Sur écran tactile ou sans script, la page courante garde un soulignement fixe de l'accent.
+- `label-register` [f1e40091]: Le petit libellé discret qui nomme les commandes voisines est un seul composant, que chaque lieu utilise sans le recopier.
+- `browser-floor, below-the-floor` [437ac4c0]: Le site vise Chrome et Edge 123, Firefox 120 et Safari 17.5. En dessous, il garde contenu et navigation, mais perd son identité.
+- `no-second-palette` [f9d45138]: Aucune palette de repli n'est écrite, elle dupliquerait les couleurs. Si le seuil tombe, un outil de génération développera les paires.
+- `theme-before-first-paint, transitions-frozen-on-toggle, style-read-is-not-dead-code` [656efe1b]: Le thème enregistré s'applique avant l'affichage. Au basculement, une lecture de style gèle les transitions : elle ne doit jamais être supprimée.
+- `no-script-executed-by-ci, parsing-is-all-that-is-checked` [8cdd1fb4]: La CI n'exécute aucun script du site. Elle vérifie seulement qu'ils se lisent, pas ce qu'ils font.
+- `no-dom-stub` [d3175de8]: Un faux DOM est refusé, et les blocs du composeur ne sont pas générés depuis son source.
+- `when-to-reopen` [f09b7e63]: Un vrai navigateur s'imposera si une seconde application embarque du JavaScript, ou si le composeur possède ce qu'un lecteur sans JavaScript ne reçoit pas.
+- `pairs-declared-with-their-use` [f611f374]: Chaque nouvelle paire de couleurs superposées s'ajoute à l'outil de contraste, dans la même demande.
+- `palette-written-once, no-literal-outside-the-vocabulary` [8b3ef12d]: La palette n'est écrite qu'une fois, et la feuille de style emploie des jetons, sauf la géométrie d'un seul contrôle.
+- `theme-asked-for-is-shown` [681cba13]: Le thème demandé s'affiche dans les quatre cas, le choix reste après rechargement, et le bouton l'emporte sur le système.
+- `complete-without-javascript` [3d773668]: Sans JavaScript, ou mouvements réduits, tout reste visible, rien n'attend un script absent, et aucun thème n'est peint puis remplacé.
+- `non-affiliation-on-every-page` [33af0822]: La mention de non-affiliation figure dans les deux langues, et le build échoue si elle manque. Chaque page la montre.
+- `every-pair-measured` [6919d10d]: Chaque paire superposée atteint son contraste minimal dans les deux thèmes. La teinte humaine reste distincte de l'accent, sinon le contrôle échoue.
+- `rail-is-the-one-accent, rail-without-travel` [2fc8e714]: Le filet glisse sous le lien visé puis revient, sans animation si les mouvements sont réduits, et jamais avec le soulignement.
+- `touch-keeps-the-underline` [d1d8ee26]: Sur écran tactile ou sans script, le filet ne s'active jamais et la page courante garde son soulignement fixe.
+- `every-script-parses` [518595ee]: La CI refuse tout script du site qui ne se lit pas, un fichier à la fois.
+- `label-register-named-once` [6a8d5119]: Le style du libellé est écrit une fois dans son composant, sauf trois endroits voulus, chacun justifié dans sa fiche.

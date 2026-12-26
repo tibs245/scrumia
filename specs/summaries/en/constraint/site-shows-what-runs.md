@@ -1,0 +1,1 @@
+- `nothing-illustrative` [81f4d4ad]: Every module, slot, register or directive shown really runs in this repository. Nothing is made up to illustrate a case.

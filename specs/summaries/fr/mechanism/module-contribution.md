@@ -1,0 +1,15 @@
+- `parts-ship-with-the-studio` [8d605029]: Le code d'une pièce fait partie du studio et ne sert que sur demande. Un module n'apporte jamais de code, et une pièce manquante s'ajoute pour tous.
+- `a-module-configures` [8647cfef]: Un module nomme les pièces qu'il veut, avec leurs réglages. Le projet les demande de la même façon, et ce qu'il demande passe en premier.
+- `bricks` [7273a50e]: Un module livre contraintes, données et mécanismes, jamais une fonctionnalité. Le projet les inclut par leur nom, préfixé du module, et lit leur texte dans la version installée.
+- `changed-at-its-source` [362949e4]: Une brique d'un module ne se modifie pas dans le projet : une proposition qui la réécrit est refusée, et sa page dit quel module l'apporte.
+- `offered-then-shown` [a356a914]: La ligne de commande propose à qui écrit toutes les briques des modules installés, et les écrans ne montrent que celles que le projet inclut.
+- `data-only` [bb70266f]: Ce qu'un module livre est lu, jamais exécuté. La confiance accordée à la place de marché couvre ce qu'il dit, pas ce qu'il pourrait faire.
+- `nothing-when-absent` [a2212519]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
+- `files` [4971006d]: Le module déclare ses pièces dans `studio.json`, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
+- `look` [8c974e2a]: Chaque module donne son icône et sa couleur, qui distinguent ses règles, guides et liens du reste. Sans elles, il apparaît en gris.
+- `same-answer-as-the-agents` [f33746ef]: Les modules et réglages sont lus par la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main lit autrement, et la relit au changement de configuration.
+- `absent-leaves-no-trace` [154b41f9]: Un projet sans module, et sans rien nommer lui-même, ne demande rien à aucun outil et n'affiche aucune pièce.
+- `unknown-part-is-said` [09c56055]: Un module qui demande une pièce absente de ce studio est nommé avec elle, et tout le reste s'affiche.
+- `not-installed-is-said` [4d1aa792]: Un module déclaré mais absent de cette machine est nommé une fois, et une fonctionnalité qui inclut une de ses briques est une erreur que le contrôle signale.
+- `included-by-name` [5da9aaa4]: Une brique livrée par un module est lue dans ce module et pesée avec la fonctionnalité qui l'inclut par son nom.
+- `look-that-cannot-be-drawn-is-said` [e1023507]: Une icône ou une couleur inconnue dans le look d'un module est signalée avec ce module, qui s'affiche en gris.

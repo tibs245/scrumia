@@ -1,0 +1,23 @@
+- `value` [8867b5a3]: A first-time visitor should understand plainly what ScrumIA is and want to learn more rather than leave. The other sections are read only if the top makes readers want to scroll down.
+- `search-result` [f3608e04]: The headline and the lead are also what a search engine shows before any visit.
+- `measure` [2ffe48bb]: Nothing measures today how often search shows the page or how long readers stay below the first screen.
+- `counts-are-computed` [d89a2334]: The three figures are counted at each build, never typed by hand. A figure that counts nothing fails the build.
+- `only-the-hero` [c4fe6939]: This feature covers only the top of the home page. What follows, and the header, belong to other features.
+- `reading-order` [6d03f556]: At the top of the home page, in both languages, the order is: small label, headline, lead, buttons, Hop, figures.
+- `copy` [a602ff38]: A small label, a headline on three large lines, then one lead sentence. All of it is plain text, with no component.
+- `authored-breaks` [0bec6207]: The headline's line breaks are written by hand in both languages, with no automatic setting. After a change of wording, check them again.
+- `no-emphasised-word` [28fc9b76]: When the three parts of the headline carry equal weight, no word is emphasised. The filled button is then the only accent.
+- `headline-agrees-with-the-page` [8a5bacba]: The headline never describes the modules in a way that a lower section contradicts. Check it against the sections that describe them.
+- `two-controls` [eabffa21]: Two buttons: a filled one leading to the composer, a quieter one leading to the workflow page. A screen has one filled button, not one per section.
+- `hop` [31dc35fe]: Hop appears here at its default size, for the first time on the site, following its design rules.
+- `ring-first` [e943cbd8]: The ring is visible from the first frame. The small label, headline and lead appear only after it, never before.
+- `hop-arrives-once` [ce8e17b0]: Hop's arrival plays once, only when scripts run, and never loops. The loop is reserved for previews.
+- `no-actor-colour` [7bc515f8]: The hero uses only the accent, the text and the surfaces, never the human or agent colours. It does not get ahead of the actor colour rule.
+- `one-state` [040bcbbe]: The hero has no empty, loading or error state: it shows as built, or not at all.
+- `renders-with-its-breaks` [ef122496]: The built home pages keep no unfilled template marker, and the headline breaks fall in the same place at every width.
+- `one-filled-control` [c5e047e6]: Only one filled button appears in the hero, and no other visible element has the solid accent colour.
+- `counts-match-the-page` [e268e10b]: The three figures equal the catalogue modules, the slot rows and the human moments shown on the page.
+- `arrival-plays-once` [a8cce3fd]: With JavaScript and without reduced motion, the ring is visible from the first frame, Hop animates once, and the text follows.
+- `assembled-without-motion` [8875e75d]: Without JavaScript or with reduced motion, Hop is already assembled with its eye lit, and nothing moves.
+- `no-actor-colour-spent` [d6475625]: No element of the hero takes the human or agent colour, or their backgrounds.
+- `headline-matches-the-sections` [dac45b1e]: The headline claims nothing that the sections below contradict.

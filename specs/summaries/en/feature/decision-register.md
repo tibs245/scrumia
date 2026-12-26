@@ -1,0 +1,14 @@
+- `value` [7f98af85]: You see in one place what waits for you and what was chosen without you, and can change it before more work relies on it. Agents see why something is done this way before proposing another way.
+- `measure` [c0e87e74]: Not measured yet. It would show in choices found in review that nobody wrote down, and in ideas argued again after being settled.
+- `an-agent-writes-its-choices, confirm-or-choose-otherwise` [8be3ea1e]: An agent settling a point alone writes it down, options set aside. You can confirm, choose otherwise or answer yourself, and confirming keeps its reasons.
+- `the-rule-goes-in-the-spec` [ada619f0]: Once settled, the rule goes into the specification. The decision keeps its why and the options set aside. A structural choice for the whole project remains an architecture decision.
+- `shown-with-the-feature` [9664b5cc]: Reading a feature briefly lists the decisions about it and about what it includes.
+- `one-list` [a31849f8]: One view lists every question with its answer, the most urgent first, filterable by state, domain or impact.
+- `answer-first` [cd89291d]: A decision opens on the question, the situation and the answer, then the why and the options side by side, with what each gains and costs.
+- `settled-alone-stands-out` [12f29334]: What an agent settled alone is marked wherever it shows, in the colour of what waits for a person, and counted among what waits.
+- `decide-there` [f4dd8a64]: You pick an option or write your own answer, give your reasons if you wish, and decide right there.
+- `message-for-agents` [8decc18b]: From the list, one action writes the message that tells agents at work what changed.
+- `waits-until-confirmed` [867f19d3]: A decision an agent settled alone is among what waits for the person, until they confirm it or choose otherwise.
+- `own-answer` [81af1d85]: An answer the person writes without picking an option is kept in their words, as settled by them.
+- `reads-answer-first` [12b80037]: A decision presents, in that order, the question, the situation, the answer, the options and the context.
+- `narrowed-by-state` [ea80d8d8]: Choosing one state leaves only the decisions in that state.

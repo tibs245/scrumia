@@ -1,0 +1,2 @@
+- `never-left-out` [6835c57d]: An absence is always shown, never omitted: a missing row says "we forgot", a stated absence says "we decided".
+- `said-in-words` [dbc307a5]: An absence reads in words. A dashed line may reinforce them, never replace them, because a line style alone is not perceived by everyone.

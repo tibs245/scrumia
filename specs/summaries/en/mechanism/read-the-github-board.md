@@ -1,0 +1,18 @@
+- `through-scrumia-board` [142926aa]: Never call `gh project` directly: by default it returns thirty items without warning. The module's command reads the board and reports any cut.
+- `filter-not-a-bigger-limit` [907a5634]: A read is narrowed by milestone, status or query. Raising the limit helps once only: the board outgrows it fast.
+- `subtract-not-drop` [d786f627]: What a read takes out of the columns arrives in its own group, named and counted. A read that silently returned fewer items than the board holds would lie.
+- `discussion-subtracted-once` [66b373a8]: Issues labelled `discussion` are removed in the board read, not in each reading, which could forget them.
+- `fallback-says-so` [68014017]: Without a reachable or configured board, the status reading falls back to a plain list without the label and says so. Only here does a reader subtract alone.
+- `label-before-state` [c9198ab3]: The `discussion` label is looked at before the state. A settled discussion closes without a pull request, and would otherwise look like abandoned work.
+- `settled-is-searched-in-issues` [f6dee821]: Settled work leaves the board reads, where a search would come back empty. The module therefore publishes a search of issues, open and closed, which names its source.
+- `closed-without-pr-group` [8e2b8207]: A ticket closed outside `Done` leaves its column for its own group, counted at the top. Closed within `Done`, it remains a normal merge.
+- `three-groups` [b33f0778]: Columns, closed-without-pull-request and discussions split the answer without overlap, and the totals do not change. Whoever reads only the columns gets the work alone.
+- `short-read-confirmed` [6137439e]: A filtered, non-empty read is repeated, with pauses, until two successive results agree, within a limit of attempts. Its output does not change.
+- `state-in-one-call` [2745dbaa]: The state of the tickets is requested in one batched call, not one call per item.
+- `empty-filtered-read-is-suspect` [cebaa587]: An empty filtered read on a non-empty board is marked suspect. "Nothing to do" is never concluded without that signal.
+- `short-read-after-a-write` [f242ea7d]: A read taken just after cards moved, and too short, is told apart from a read at rest and is not presented as complete.
+- `past-the-page-size-is-partial` [1ac25ca3]: A board larger than the page read without a filter is said to be truncated, with the count returned. No consumer presents it as the whole board.
+- `card-found-through-its-issue, right-board-of-two` [97c153ff]: A card is found through its ticket's link, without scanning the board. If that ticket sits on two boards, only the card of the configured board counts.
+- `closed-is-not-in-progress` [7ebfa4ed]: A ticket closed as "won't fix" while its card still carries the `Ready for dev` status is not counted as work in progress.
+- `discussion-is-not-waiting-work` [837819cb]: A discussion does not count as waiting work, and the status and next-step readings do not suggest refining it.
+- `discussion-still-returned` [71d04ddb]: Read directly, a discussion is returned in its own group, counted there, and the totals take it into account.

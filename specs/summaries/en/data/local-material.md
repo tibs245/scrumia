@@ -1,0 +1,6 @@
+- `a-directive` [0640eca6]: A project can add a directive to a register it does not open, with no skill, no version and no install.
+- `a-rules-section` [062b0fe7]: A topic too long for one file is split into project fragments, called by a directive. A fragment no directive calls is an ordinary document, not a defect.
+- `a-skill` [17df7bba]: A project may also ship a skill to itself, when no register asks for it.
+- `an-end-not-a-stage, only-these-three` [cbaa4679]: These three shapes are end states, not steps. Anything beyond these three shapes is a module.
+- `not-a-contracts-root` [243b566f]: A root that a module contract names is not local material. That contract alone sets its shape and how it is read.
+- `the-only-list` [acb59270]: These three shapes are listed only here, and the placement tree points to this list for the project.

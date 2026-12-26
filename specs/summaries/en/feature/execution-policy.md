@@ -1,0 +1,44 @@
+- `value` [f035a58b]: The model comes from two labels set at refinement, not from a choice improvised at the start. So a disagreement with the grid can be counted.
+- `measure` [e7a1b22e]: A record of deviations is queried by cell: how often someone chose otherwise, or a split was refused, and in which direction. Who reads that count, and how often, is still open.
+- `risk, cell` [149da316]: Risk, carried by a `risk/*` label, says what an error costs. A cell is the point in the grid where size and risk cross.
+- `decision, grid` [2fff33af]: The decision gives a model to run on, or a split with its fallback. The grid has one cell per size and risk pair, declared by the project.
+- `deviation, deviation-kind` [f07e2275]: A deviation is a ticket that did not run as the policy preferred. Two events make one: a human chose otherwise, or a split was refused.
+- `deviation-chosen, deviation-ran, deviation-reason, deviation-cell` [d9023d77]: A deviation notes the model chosen, the model that ran, the reason, and the grid cell, where repeats are counted.
+- `deviation-who-decided` [0d71e06b]: A choice against the policy has an author, and a fallback taken by the executor is not the same event.
+- `two-independent-axes, set-at-refinement` [82b78ed5]: Size and risk are two questions, never merged into one number. The manager sets both at refinement, on checkable points.
+- `the-grid-is-the-projects` [468c3897]: The grid is the project's choice. The specification does not copy it, so it cannot go stale.
+- `the-order-is-declared, no-order-is-reported` [e69befc4]: The project declares the capability order, never guessing it from model names. Without it, the grid cannot be checked, and this is reported.
+- `climbing-never-descends, fallbacks-climb-too` [926056ee]: Climbing in size or risk never descends the order, fallbacks included.
+- `like-compared-with-like` [3c528d8e]: `split_or_<model>` names the model used if the split is refused. It is a fallback, not a place in the order.
+- `ceiling, above-the-ceiling-by-hand` [6ad0b50b]: No cell names a model above the ceiling, directly or as a fallback. Only a person goes above it, ticket by ticket, recording a deviation.
+- `one-reader` [bfa306fd]: A caller asks the policy and follows the instruction it gets. It does not open the grid or derive the model from the labels itself.
+- `oversized-prefers-a-split` [256472c6]: A cell may call a ticket too big. That is a preference, not a refusal: split first, into tickets that ship alone, never into linked pieces.
+- `indivisible-takes-the-fallback` [dab4af32]: Only truly indivisible work takes the fallback, and the refused split is recorded.
+- `outright-refusal` [16e08912]: A cell may refuse outright. The ticket returns to refinement, and no caller adds a fallback on its own authority.
+- `no-scope-label, no-cell` [d9e1d4ba]: Without a size label, or with no cell for the pair, the default runs and the gap is reported.
+- `no-risk-label` [6a0fd388]: Without a risk label, the default runs, and the answer names the risk it assumed.
+- `a-project-keeps-its-words, aliases-add-no-level` [2ba5c5c8]: A project does not rename its backlog. It sets a prefix and aliases per axis, adding no level.
+- `out-of-scope` [5d5afd54]: Out of scope: who reads the deviations, the cells, order and ceiling of the grid, the script, where the record lives, and a role's model.
+- `a-wrong-routing-costs-a-rerun` [7902b9fc]: No personal data, payment or user content is handled. A wrong route costs a rerun, not a loss.
+- `no-reason-non-compliant, stated-at-decision-time` [e9788b70]: A deviation without its reason is non-compliant and is not completed later. The reason is given in the message that announces the deviation.
+- `one-venue-for-both-kinds, venue-is-the-trackers` [44fe32bf]: The record lives in one place for both kinds of deviation, chosen by the tracking tool. That place must be queryable by cell.
+- `written-before-the-work-starts` [34d02d1a]: Whoever runs the ticket writes the record once the run has started, before the work. Earlier would count a run never launched. Later, it dies with a failed run.
+- `override-is-a-humans` [664b18a1]: An override is a person's choice. An agent on a model nobody chose overrode nothing: it failed to follow the policy.
+- `attribution-unchecked` [b932b938]: Nothing checks attribution: an agent can write a person's name on its own decision. Making that machine-checkable is separate open work.
+- `fielded-not-prose, counting-is-a-humans` [470975cb]: The record is counted by query, not by reading, and only a person asks the question: nothing watches it.
+- `silent-cell-is-not-a-right-cell, never-read-back` [ad6ae235]: A cell with no deviation noted is not thereby right. A past deviation never changes the answer: it is a reason to edit the grid.
+- `who-enacts-it` [cdf7afb3]: The command `scrumia-pick-model`, supplied by the module that fills this role, applies the policy. The sprint and the first step of the ticket consult it.
+- `small-but-critical` [ee18b704]: A small change to a payment rule, size S and risk critical, follows its own cell, without inferring the risk from the size.
+- `caller-follows-the-instruction` [b4b0c8d3]: The caller asks the policy and follows its answer, without reading the grid or deriving the model from the labels.
+- `indivisible-runs-on-the-fallback, divisible-is-split` [062698a8]: Truly indivisible work takes the fallback, with its refused split recorded. Divisible work is split and never takes that fallback.
+- `missing-scope-is-said, assumed-risk-is-named` [16daae01]: Without a size label, the answer says it is missing. Without a risk label, it names the risk it assumed.
+- `hole-is-reported` [0c403b81]: A size and risk pair with no cell gets the default, the gap is reported, and no neighbouring cell is chosen.
+- `own-labels-resolve` [6d6ea90e]: With prefixes and aliases set, labels such as `size:S` and `risk:red` are read normally. No fifth level enters through a synonym.
+- `inverted-grid-not-executed, split-cell-is-no-descent, inverted-fallbacks-reported` [7b81db14]: A grid that descends as risk climbs is reported and not executed, fallbacks included. A split cell is not a descent.
+- `missing-order-reported` [dd983b17]: A grid with no declared order is reported, and is not assumed sound.
+- `above-the-ceiling-not-executed` [e4f0458c]: A cell above the ceiling, direct or as a fallback, is reported and not executed. Only a human decision, recorded as a deviation, leads there.
+- `no-grid-no-model, built-in-values-are-named` [a5947b08]: Without a readable grid, the policy gives no model and says what to fix. A built-in value used in place of a missing setting is named.
+- `reason-missing-is-reported` [053614a7]: A deviation recorded without its reason is reported as non-compliant, even when choice and model are given.
+- `both-kinds-one-record, countable-by-query` [fc7ea30c]: Both kinds of deviation sit in the same place, each named, and a query by cell gathers them.
+- `history-changes-no-answer` [d5f8e962]: A cell whose deviations all lean one way still answers what it says. Consulting the history would be a second policy.
+- `departure-is-not-an-override` [d18ed375]: A run on a model nobody chose is neither noted as a human choice nor counted among the deviations.

@@ -1,0 +1,19 @@
+- `contribution` [9f140e30]: Each module lists in its manifest the roles it offers the project, and their union forms the list.
+- `enablement` [05096250]: The project sets its roles in its settings, each enabled or not, with the module that provides it.
+- `three-states` [a0261fb8]: A role is off, on with its module, or on without it. The last case is the worst: a promised reviewer does not exist.
+- `both-lists-must-agree` [6df3bccf]: A role is convened only if it is enabled, a module provides it, and its origin module is one of them.
+- `empty-extends-is-a-finding` [d7f609cb]: A role listed with no module providing it is reported, never convened in silence.
+- `offered-not-enabled-stays-down` [ebcb44d4]: An offered role that is not enabled stays off. It is mentioned only when a question reaches its domain.
+- `enabled-not-offered-is-a-finding` [a10b57af]: An enabled role that no module provides is reported as a gap, since it has no definition to read.
+- `wrong-source-is-a-finding` [96dfb88f]: A role whose origin module is not among its providers is reported, never quietly corrected.
+- `installed-not-just-declared` [8dec1800]: Each enabled role's module must be installed, or the install command is given.
+- `convening-is-not-a-sprint` [e5b2480c]: Convening the roles starts no sprint and moves no card. Each introduces itself, then the floor returns to you.
+- `restart-after-install` [cfd29bf4]: A roles module just installed or updated needs a restart: without it, the roles stay unreachable.
+- `convened-without-a-sprint` [e0839f30]: On request, the enabled roles introduce themselves, with no sprint started and no card moved.
+- `contribution-is-listed` [b8878fd5]: Each role a module declares appears in the list, with its name, type, summary and providers.
+- `row-without-source-reported` [672b1f0a]: A role with no providing module is reported, never left out of the list in silence.
+- `enabled-without-contribution` [a27792bc]: An enabled role that no module provides is reported in the summary, never left out in silence.
+- `source-mismatch-not-convened` [ccbe5909]: If the origin module does not match, the role is not convened and the mismatch is reported.
+- `convened-when-all-three-agree` [9b072f9f]: A role is convened only if its three indications agree. Without an origin module, it is reported.
+- `module-absent-is-a-gap` [ccf72c1c]: An enabled role whose module is missing is reported as a gap, with the install command to run.
+- `restart-is-named` [3488275e]: A roles module just installed or updated needs a restart: without it, the answer says so.

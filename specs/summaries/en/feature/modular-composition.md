@@ -1,0 +1,19 @@
+- `value` [48940fd9]: A project lists in one flat declaration the modules it runs, taking only what it needs instead of the whole method. Reference answers can then change without breaking its own choices.
+- `measure` [7b161a2d]: Nothing counts today how many projects run which modules: each composition is read in its own project, never added up.
+- `routing-first` [9a532c71]: The composition is first a routing tool: it shows an agent where its task's essentials are, so it reads little. Customising a module follows from that routing, and is not the goal.
+- `documentation-and-data, no-capability-registry` [d27046e2]: Modules connect through documentation and data, never through a hidden lookup such as a registry of capabilities.
+- `claude-md-table, directive-table-later` [a9a8ad0d]: The `CLAUDE.md` table lists the plugged modules, written once. The directive table is computed on request, once the task is known.
+- `declared-not-copied, native-marketplace` [2d4d463e]: A project adopts a module by declaring it in its settings, never by copying it. Distribution goes through the Claude Code marketplace, with no custom installer.
+- `one-repo-one-marketplace, external-sources` [aff1681c]: ScrumIA's modules ship from one repository, also its marketplace: one change, one pull request. A third-party module may declare its own source instead.
+- `role-ships-with-its-capability` [c8d1959b]: A module may ship the standing role that guards its capability, and that role joins the one list of roles.
+- `versioning-elsewhere, module-contracts-elsewhere` [21d4c335]: Out of scope: versions, migration, and each module's own settings and layout. This feature only establishes that a module can be composed.
+- `summary-accuracy-unchecked` [0453c26f]: Out of scope: nothing can tell whether a directive's one-line summary still fits its fragment, and no check is planned.
+- `no-interface` [882bd5a2]: This feature has no screen of its own: the site pages present the composition and do not implement it.
+- `schema-ships-with-the-skill` [f11ecf2c]: The field-by-field reference of the data files ships with the installed tooling, not here, so it matches the installed version.
+- `slot` [61d01317]: A slot is a question the project answers when composing, one at a time, and not a unit of the mechanism.
+- `register` [08c3ca7a]: A register is an extension point with as many answers as the project runs, and not a hook.
+- `directive, fragment` [48e4d241]: A directive is one row of the table, and its fragment is the file it points to, with one scope and one purpose.
+- `extension-is-not-coverage, no-area` [2b8df37d]: Extension is not coverage: declaring is enough. Area is no synonym: it sounds like a section heading and loses the question.
+- `lives-in-the-kernel` [4edff3ab]: The mechanism lives in the core module. Each module declares its openings and contributions in its own data files.
+- `third-party-plugs-in` [1f27295b]: A third-party module ships from its own repository and assumes no other module. It may also open a register that no module had.
+- `role-found-through-one-list` [ad0a6ef5]: A module's standing role appears in the one list of roles, naming the module that provides it.

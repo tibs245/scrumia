@@ -1,0 +1,5 @@
+- `why-a-comment` [df464b49]: A comment carries the content beside the ticket, where a label carries none and a board field would move state onto the board.
+- `trust-the-token` [77cf1bbb]: Across the project, a record is recognised by its token, because its prefix alone also matches the prose that talks about it.
+- `qualifier-never-folded` [a601c888]: The comments filter is its own option, never optional: folded into the query, it returns every issue with no warning.
+- `read-one-ticket, search-the-project` [8d9761d5]: For one ticket, read its comments. Across the project, search their text for two terms that must both be present.
+- `found-without-opening-tickets` [db53f044]: A record is found by its tokens without scanning the board. A term matching nothing returns nothing. A search returning the whole repository fails.

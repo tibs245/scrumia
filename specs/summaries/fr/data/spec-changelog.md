@@ -1,0 +1,8 @@
+- `an-entry` [b750bab1]: Une entrée par changement notable, les plus récents d'abord : la date, un titre d'une ligne, le ticket qui porte le changement, sa catégorie et s'il casse l'existant.
+- `never-the-why, three-places-for-history` [aebbfffe]: Le journal ne dit jamais pourquoi, le ticket oui. Trois lieux : le journal pour quoi et quand, les commits pour qui, les tickets pour pourquoi et alternatives écartées.
+- `only-what-exists-when-written` [5912ee9c]: Une entrée ne nomme que ce qui existe à son écriture : le ticket oui, pas la pull request. Un champ vide reçoit un espace réservé qui a l'air rempli.
+- `one-change-per-entry` [7164339d]: Une entrée classe un seul changement. Un changement qui touche deux catégories fait deux entrées, sinon une étiquette serait fausse pour la moitié.
+- `categories-in-the-catalogue` [fa2c3298]: Les catégories existantes, et la raison de leur resserrement par rapport au standard Keep a Changelog, relèvent du catalogue.
+- `no-reasoning-in-an-entry` [302c9db5]: Une entrée donne la date, un titre, le ticket, la catégorie et si c'est cassant, sans aucune raison du changement.
+- `issue-yes-pr-no` [d6f0e230]: Une entrée porte le numéro du ticket, connu à l'écriture, jamais celui de la pull request, et aucun champ ne sert d'espace réservé.
+- `two-categories-two-entries` [a38b2b5c]: Un changement qui ajoute une règle et en modifie une autre produit deux entrées, chacune avec son titre propre.

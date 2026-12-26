@@ -1,0 +1,8 @@
+- `file` [5b243705]: Chaque proposition est un seul fichier Markdown, rangé dans le dossier des propositions.
+- `state, reason` [9f7420de]: Chacune a un état, parmi `undecided`, `next`, `later` ou `declined`, et une raison toujours exigée.
+- `questions` [24482394]: Chacune liste ce qu'une personne doit encore trancher.
+- `changes, touches` [56b9685e]: Les modifications sont écrites comme les spécifications se liraient, et `touches` ne nomme que ce que la proposition concerne.
+- `written-against-a-wording` [a7cd3f9a]: Une modification qui reformule ou retire un fait garde une empreinte du texte d'origine, pour qu'une reformulation ultérieure se voie et ne s'écrase pas.
+- `declined-ones-stay` [1f14a57a]: Refusées ou reportées, les propositions restent dans le dossier, avec leur raison. Gardées seulement dans git, personne ne les trouve : l'idée est étudiée à nouveau.
+- `reason-required` [1b88121e]: La vérification des spécifications signale une erreur pour toute proposition sans raison ou à l'état inconnu.
+- `decision-keeps-the-changes` [1e808e4f]: Changer l'état et la raison d'une proposition laisse ses modifications intactes.

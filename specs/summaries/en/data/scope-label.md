@@ -1,0 +1,13 @@
+- `scope-label` [f98ebcf6]: The manager sets the `scope/*` label at refinement, from S to XL, by three verifiable questions.
+- `blast-radius` [9f2afca1]: A rule's blast radius is how far other features or apps consume it.
+- `reach-not-medium` [58278fba]: The second question reads a rule's reach, never the location of the file changed.
+- `a-spec-file-moved-is-not-reach` [e2e2d50b]: Editing specification files does not reach L on its own, unless a rule consumed elsewhere changes.
+- `one-test-for-every-reader` [39de0721]: The test belongs to the axis: two readers use it, and the final review follows the diff, not the label.
+- `stated-here-adopted-by-the-adr` [0bdbe8c7]: The test is written here, and the decision adopts it unchanged. Changing it would itself be an L change.
+- `surfaces-point-to-the-owner` [b7494d94]: Every place that describes a size applies this test, names the feature that defines it, and does not reword it.
+- `surfaces-let-the-labeller-decide` [927f6a35]: A surface must let the labeller decide without opening the pointer: the exact clause, or the conditions, never a variant.
+- `narrowest-surface-sets-the-wording` [7c34c5af]: The narrowest surface, a GitHub label of one hundred characters, forces the short form. Words go, never a condition or the pointer.
+- `unconsumed-spec-change-stays-below-l` [b9807b0d]: A ticket changing only a specification, with no rule consumed elsewhere, is not set to L for that reason alone.
+- `consumed-rule-reaches-l` [29e90603]: A ticket changing a rule consumed elsewhere reaches L, however few lines change.
+- `both-readers-same-reading` [95c0fdd1]: Both readers of the label read the test the same way, without rewording it.
+- `every-surface-applies-the-test` [400c85cd]: Every surface explaining a size repeats the test word for word, with a pointer to its owner.

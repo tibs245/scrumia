@@ -1,0 +1,16 @@
+- `fired-by-recorded-facts` [fc88cdd8]: A person calls it, often at a sprint's end. It is worth it once one new fact is recorded, such as a deviation or a Blocked verdict.
+- `no-new-record-no-retrospective` [aee26aec]: With no new record, no retrospective is held unless a person asks. That silence never proves the period was clean.
+- `sprint-verdict-counts` [00a154b9]: A fast sprint has one role-signed verdict, on its pull request, and a Blocked there counts. With no verdict in either place, the period is silent.
+- `reads-what-the-tracker-holds` [bcae462a]: It reads the records as the tracker holds them, all written before it starts. Nothing is rebuilt from anyone's memory.
+- `says-how-it-read-the-gaps` [3cbeacbd]: A report on the label-diff gap says how it read it. The tracker does not yet serve that gap across a period, so the reading is partial.
+- `what-it-leaves` [743fc429]: It proposes changes to the grid, a spec, a decision or a ticket. The human decides.
+- `leaves-a-mark, the-mark-has-no-venue-yet` [5b65678b]: It leaves a queryable mark of its reading, even with no change, but where and how that mark is kept is not yet written.
+- `asynchronous` [5647ba7c]: It is asynchronous: its inputs are already written, the agent prepares and proposes, and the human decides when to act.
+- `counts-on-a-cell` [5961096f]: Repetition is counted on a grid cell, never on the person named. It looks for a cell set wrongly, not a person in error.
+- `a-venue-not-a-reader` [92a3c3aa]: It is a place where deviations are read, without saying who counts, at what threshold to correct, or whether a deviation surfaces alone.
+- `nothing-recorded-nothing-held` [4cfdf4c3]: With nothing recorded since the last retrospective, none is held alone, and nobody writes that the period was clean.
+- `no-edit-still-leaves-its-mark` [c2902d5b]: A retrospective with nothing to change makes no change, but leaves a queryable mark of its reading.
+- `no-finding-about-a-person` [c67a95bd]: No finding concerns a person: a name cited twice is not a finding, and only a grid cell may be edited.
+- `the-three-questions-stay-open` [20bbc028]: Who counts deviations, at what threshold, and whether one surfaces alone stay open: a venue is not an accountable reader.
+- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [66f1fd69]: A Blocked on a fast sprint's pull request is read as a ticket's Blocked. With no verdict anywhere, the period is silent.
+- `asked-for-on-a-silent-period` [d066adac]: If a person asks for a retrospective on a silent period, it makes no edit on the claim that the period was clean.

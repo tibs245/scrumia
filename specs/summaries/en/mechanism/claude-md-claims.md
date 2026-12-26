@@ -1,0 +1,24 @@
+- `one-file-per-scope` [4246844b]: Each declaration is checked against the `CLAUDE.md` of its scope, root or application. An application's reader is the reader of its own file.
+- `a-named-file-alone, a-named-file-must-be-there` [9e0dd05d]: A file you name is read alone. Missing or unreadable, it is an error: read as empty, it would clear every claim.
+- `the-key-states-the-source` [7a38ba05]: A bare name promises a capability. For a module out of reach, the file cites its key, or makes no claim.
+- `only-shared-can-be-claimed` [151d5945]: Only a shared folder can be an absence that is the reader's alone. A module missing for the author too is restored, not reworded.
+- `never-reads-english, matched-at-its-edges` [a260aa40]: The check looks for the name or key as whole text, anywhere in the file. It never judges the sentence around it.
+- `bound-under-another-key` [4d66d1ba]: A module bound by another declaration stays present, whatever this one does.
+- `fails-on-the-sentence-only` [ed4518de]: Only the check can fail, and it targets the file, never the absence.
+- `silent-for-its-author` [55417399]: On the author's machine nothing is flagged. The clone gets the answer, because its reader is not the author.
+- `no-file-no-claim` [5b28b576]: With no `CLAUDE.md` anywhere, nothing is claimed, and that is no failure. Once one exists, every scope is checked.
+- `honoured, unclaimed` [fe23d896]: A declaration that is `resolved` or `shadow` gives a capability that is present, whether the file names it or not.
+- `comes-with-another` [6a3b6840]: A declaration brought by another module, absent or in conflict, needs no sentence: nobody wrote it, and nothing fails.
+- `not-claimed` [91bf6671]: A declaration the project wrote, absent or in conflict, and not cited in its file, makes the check fail.
+- `unsourced` [06129180]: A declaration absent or in conflict, with no recognised source, cited only by its module. The source must go into its key.
+- `named-as-absent` [7741d9ed]: A declaration absent or in conflict whose file cites its key: the reader sees what is missing and where it would come from.
+- `reachable` [ef7455ff]: A declaration absent or in conflict, from a marketplace or the project, cited only by its module: the module is what is missing.
+- `claimed` [cc8bcc3c]: A declaration absent from a shared folder, cited only by its module: a claim to a reader who cannot reach it. It fails at the root, not for an application.
+- `limit-quoted-configuration` [ce95dd58]: Known limit: a file that copies the project's `modules:` block brings every key in reach, and the check goes silently off.
+- `limit-undeclared-module` [2b5a6dfa]: Known limit: a claim about a module the configuration no longer declares is invisible here.
+- `bare-name-on-a-clone, key-named-on-a-clone` [86e2c998]: On a clone, a bare name fails and gives the module's origin. Cited by its key, the same module passes with no failure.
+- `everything-resolves` [c92b9197]: When everything resolves, every claim holds and the check passes, on any machine.
+- `missing-for-everyone` [898c9ac6]: A name nothing finds is reported without failing the check.
+- `no-other-surface-fails` [a27dd289]: In these four cases, every register renders, and no other output fails.
+- `stub-against-its-own-scope` [a386211d]: A module of an application is checked against that application's file, without failing the root. A project-wide module is checked against the root.
+- `stated-nowhere` [21eeace7]: A module declared and cited nowhere is reported `not claimed`, and the check fails.

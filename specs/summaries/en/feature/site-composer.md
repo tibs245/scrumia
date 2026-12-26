@@ -1,0 +1,35 @@
+- `value` [ecc87c1a]: The visitor wondering whether ScrumIA suits them acts here instead of reading. They compose their choice and leave with the install commands and configuration file, so changing a module becomes something they do.
+- `measure` [56c43a64]: Nothing measures today how far a visitor gets through the six slots, or whether they copy a result.
+- `empty-is-an-offered-option, never-asked-is-never-emitted` [7fc2ca52]: Each slot offers "leave it empty" with its cost, never suggesting that agents break. A slot the visitor was not asked about is never a decided absence.
+- `additions-are-offered-not-asked` [418feb3c]: Modules that fill no slot are offered after the six. Choosing none still gives a complete setup. The kernel is not among them.
+- `honest-install-claim, unknown-module-never-installed` [e378a00b]: No command reads the generated file: the site describes the real steps. For an unknown module, it gives no command and says so.
+- `no-custom-slot` [9bf2ac5f]: No free slot exists: a visitor's own step goes in as a directive in a register, with no module.
+- `what-it-does-not-own` [dfee96f2]: Out of scope: this repository's own composition and its run are not shown here. This screen applies the rules without copying them.
+- `assembling-not-filling-a-form` [dfaa9062]: The composer is drawn as an assembly: six index rows set by choosing, not a form to fill.
+- `choosable-is-a-third-state` [d88115ac]: The composer draws no slot of its own, but adds a "choosable" state to each row.
+- `told-apart-by-colour` [84fe53b4]: Fills in the overview stay muted grey. Those in the composer, which record choices, use the human colour.
+- `consequence-said-three-times` [4c0059d3]: A declared slot left empty states its cost three times: in the option, in the row, and as a file comment, the only one that survives pasting.
+- `implementation-is-per-app` [faffcc41]: Only implementation repeats, as checkboxes per application. Other modules are offered once, with no split between filling and refining.
+- `shelf-without-a-row` [7a8e8367]: Additions look like a shelf, with no sign, leader, fill or detail, so they do not pass for a row.
+- `shelf-has-a-heading` [113409a8]: The additions shelf has a heading, so it is not read as the options of an open row.
+- `own-module-is-one-field` [bbd2c3b7]: The visitor's own module fits one field, which takes the whole key `source:module`.
+- `field-has-a-real-label` [69721add]: That field has a real label, not just placeholder text.
+- `config-shape` [01d0d341]: The file takes the expected shape: a `project` block with name and repo, a `modules` block, then one entry per chosen application.
+- `every-key-has-a-source, own-module-in-the-config-only` [7c332c17]: Every key is `source:module`, without exception, with an empty value. The visitor's own module follows the same form. A name with no source is refused.
+- `addition-is-an-ordinary-key, key-emitted-once` [a2b0950f]: A module with no slot is an ordinary entry, written once. The same key under another source is another module.
+- `absence-is-a-comment, empty-composition-still-emitted` [c713c256]: An empty slot becomes a cost comment, including in an empty application. Emptying everything leaves the modules block with its comments and no entry.
+- `no-settings-no-params` [1a3a99b8]: The composer writes no settings and no parameters: each module fills them in when set up.
+- `choosing-needs-no-script` [b3e93da1]: Choosing needs no script: native elements and the stylesheet do it. The script writes only the two results, already pre-rendered.
+- `free-entry-needs-script, presets-need-script` [684a2547]: Without script, the free field and the presets row stay hidden, rather than a control that does nothing.
+- `shelf-is-derived` [66632bcd]: The shelf is built from the module list, kernel excluded. A new module appears without touching the script.
+- `not-executed-by-ci` [4afcbc4d]: The composer does not run in continuous integration. What checks it instead is described in the site foundation feature.
+- `a-composition-assembles` [768d9ad3]: Six index rows, with no form or step numbers, and each fill reflects the composition as it stands.
+- `empty-is-a-choice-with-its-cost, no-silent-absence` [53745f61]: "Leave it empty" is offered with its cost, and a chosen absence is written as a comment, never silent.
+- `comments-start-with-a-hash, no-note-beside-a-present-module` [f6140e26]: Each absence comment starts with a hash, and an application keeping only its implementation carries none.
+- `artifacts-match-the-rows` [b5402680]: The commands and the file match the chosen rows, with no key for an empty slot, and still show without script.
+- `keyboard-and-both-languages` [415fcd23]: The composer works fully by keyboard, arrows staying within one slot, with a visible focus outline in both themes and languages.
+- `two-accordions` [3050c031]: Opening a row in one index never closes a row in the other.
+- `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [aa62f4c3]: A module of your own appears only in the file, with no install command. A tracker of your own stays a commented absence, not a refusal.
+- `fills-read-as-decisions` [53262cc1]: Fills in the overview and in the composer have different colours, in light and dark themes.
+- `extended-past-the-six` [a960e7f0]: Past the six, modules that fill no slot are offered as additions, without a row. Choosing one updates both results, and choosing none stays complete.
+- `choosing-without-javascript, free-entry-absent-without-script` [e5a1993f]: Without script, choosing an option updates the fill, and the free field does not appear. With script, it is the last option and opens only once checked.

@@ -1,0 +1,1 @@
+- `the-gap-is-said, a-stand-in-is-named` [38ebf66a]: Si une valeur manque, la réponse le dit. Une solution de repli, s'il y en a une, est nommée comme telle, jamais présentée comme la vraie.

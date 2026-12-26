@@ -1,0 +1,39 @@
+- `value` [604662d6]: These rules let a project with no tracking platform live entirely on disk.
+- `for-whom` [f044562b]: They serve the project lead, the agent writing from a worktree, and the operator who sets the store up once.
+- `measure` [ee13d8c5]: We measure the absence of any stale view between the worktrees of a sprint that share the store.
+- `outside-the-repository, a-clone-carries-no-state` [07e52222]: The store lives outside the project tree, even when git ignores it. A clone restores nothing of the tracking data.
+- `one-store-for-all-worktrees, key-from-the-main-root` [d8138542]: All worktrees of a project share one store, whose key comes from the main root, unless an override replaces it.
+- `common-dir-not-toplevel` [f75cb5bd]: The main root comes from `git rev-parse --git-common-dir`, never from `--show-toplevel`, which gives the worktree.
+- `project-name-is-not-the-key` [07b5c767]: The key does not come from the `<owner>/<repo>` name: two repositories with one name differ by their path.
+- `path-in-the-local-config, path-not-derived` [f10319a9]: The path is recorded in `.scrumia/config.local.yaml`, ignored by git, and is never derived from a name, `HOME` or a variable.
+- `never-a-second-store, first-run-on-a-machine` [605f4994]: The tool never creates a store by itself. When one is missing, it names the path and the step to take.
+- `attach-is-asked, recorded-path-without-a-directory` [37b54dd7]: A store found elsewhere is attached only with your agreement. If a recorded path has no directory, the tool reports that path and waits for your decision.
+- `lock-is-an-atomic-mkdir, lock-is-mandatory` [ad5b97de]: Every write takes the lock, an atomic `mkdir`, without exception: without it, one write erases another.
+- `log-in-the-file-needs-the-lock` [b1efc56a]: An event log inside the ticket file is allowed only while the exclusive lock is held.
+- `lock-per-record` [4aa3baa8]: Each ticket and the index have their own lock, so writes run in parallel where their records allow.
+- `one-machine-one-filesystem` [030a2226]: The lock, the atomic append and the exclusive creation need one machine and one filesystem, with no network share.
+- `cost-clone, cost-backup, cost-delete` [940d5abf]: A clone brings no state. The repository backup does not cover the store, and deleting the repository does not delete the store.
+- `cost-move, cost-same-name` [a30faacb]: Moving or renaming the project leaves the store orphaned. Two projects with one `<owner>/<repo>` share a key: the collision is reported, never silently resolved.
+- `answers-no-lock-only` [3ac84c85]: This feature answers only the missing lock: the other two mechanisms belong to the ticket file and the index.
+- `out-of-scope-records, out-of-scope-lock-timeout, out-of-scope-ticket-identity` [82a39883]: Out of scope: record fields, the lock timeout and ticket identifiers, which belong to the ticket file and the index.
+- `out-of-scope-other-machines` [2390537b]: Out of scope: sharing one store across several machines, and any replication, which belong to another feature.
+- `no-screen-no-personal-data` [da6acd2c]: The store has no interface, and its ticket files hold no personal data, only the user's own content.
+- `store, path-key` [d15982cd]: The store is the directory outside the repository that receives tracking data. One key, `tracker.store`, holds its path.
+- `config-local` [00a430b4]: `CONFIG_LOCAL` is the folder of the local file, set by `--config`, otherwise the project's `.scrumia` folder.
+- `key-derivation, hash-is-not-security` [f1a0067b]: The key is a SHA-256 digest of the canonical main root, cut to 16 characters. A collision is reported, and the tool does not pick a winner.
+- `key-override` [767ca473]: The variable `SCRUMIA_TRACKER_KEY`, when set, replaces the derived key, for a test or a deliberate share.
+- `taking-the-lock, why-mkdir` [3607ffcd]: The lock is a `mkdir` retried a bounded number of times, and removed on exit. Network drives are not supported.
+- `rejected-flock, rejected-lockfile` [965ce507]: `flock` and lock files are rejected: NFS does not hold them, and a lock file can stay empty for a moment.
+- `stale-lock-is-detected` [87b2297c]: A lock left behind is reported once it passes the `--stale-lock` delay, and recovering it stays your choice.
+- `append-under-the-lock` [18152f9f]: The ticket lock covers the whole read, the event append and the write: the atomic append comes from the lock, not the disk.
+- `id-allocator-lock` [8ada8443]: Identifiers will be taken from a counter under a store lock, the only value that cannot be rebuilt and the only serialised point.
+- `reader-takes-no-lock` [8991fad8]: A reader takes no lock and sees the old or the new version, never a mix.
+- `filesystem-requirements` [448d7de2]: One kernel, a filesystem where `mkdir` is atomic, and one user are required, since lock rights are per user.
+- `setup-step` [4d0d5cbd]: On a new machine the operator creates the folder once, its path coming from `scrumia-extends --print-tracker-key`.
+- `no-app` [f991898a]: No application implements this feature: the store stands in for it.
+- `outside-and-addressed-from-the-local-file` [b995ab42]: The spec says no tracking data is written in the repository, and that the local file alone gives the path.
+- `five-worktrees-one-store, a-write-is-seen-everywhere` [3cda70de]: Five worktrees derive the same store, and a write made in one is read by the others.
+- `absent-store-is-named, existing-store-is-offered` [6986beea]: With no store, the spec names the expected path. A store found elsewhere is attached only after your agreement, with both paths shown.
+- `writing-discipline-is-stated` [e8b5fb61]: The spec sets the lock as an atomic `mkdir`, rejects `flock` and lock files, and says lost updates are prevented.
+- `precondition-and-costs-are-stated` [40ec1bc2]: The spec states the one-machine condition and lists the costs: clone, backup, move, delete and same name.
+- `one-mechanism-answered` [c12c0a64]: The spec handles only the missing lock, names who handles the other two, and says an unanswered mechanism stops the design.

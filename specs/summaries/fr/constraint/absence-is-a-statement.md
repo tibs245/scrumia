@@ -1,0 +1,2 @@
+- `absent-not-filled` [12443021]: Un élément sans contenu reste absent, jamais rempli de « aucun » ou d'un marqueur. Son absence, précise et vraie, n'est pas un défaut.
+- `no-empty-heading` [45a02dac]: Un titre sans contenu est pire que pas de titre du tout.

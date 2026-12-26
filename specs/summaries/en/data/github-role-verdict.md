@@ -1,0 +1,14 @@
+- `the-gate-is-elsewhere` [984d3c57]: When a verdict is owed, the role review step says so. Here we only say where it sits and how it is read.
+- `fixed-format` [fcfcfcc7]: The format is fixed for every role and ticket. A verdict that does not follow it is read as absent.
+- `posted-by-the-role, reported-from-the-comment` [74d57234]: The reviewing role's agent posts the verdict at the end of its review, never the executor, and never the pull request body alone.
+- `sprint-fast-on-the-sprint-pull-request` [71ae260e]: In `sprint-fast`, the verdict is one comment on the sprint's pull request, posted by the role's agent after the global review.
+- `sprint-fast-names-the-pull-request, sprint-fast-not-copied-per-ticket` [90c8394a]: The number is the sprint's pull request number, and the verdict is copied onto no ticket.
+- `sprint-fast-read-once` [26dd927a]: The gather reads this verdict once, and its presence or absence holds for the whole sprint.
+- `sprint-fast-label` [3e9dc3c4]: Tickets of a `sprint-fast` sprint carry the `process/sprint-fast` label, set by the orchestrator. Without it, a global review looks like one never run.
+- `shape` [8e7754c4]: The line's number is the ticket's, or the sprint's pull request's in `sprint-fast`.
+- `in-the-role-format` [c2fc3281]: A review run by the role leaves a comment in the role's format: `Verdict:`, the number, then the role's signature.
+- `read-by-attribution` [eede60bf]: The gather finds the verdict by its prefix and the role's signature, not by what the executor says.
+- `absence-triggers-the-review` [46930a9a]: Outside `sprint-fast`, a ticket with no role-signed comment is sent back to review, whatever the executor says.
+- `sprint-fast-tickets-labelled, sprint-fast-missed-label` [1816e629]: Every ticket of a `sprint-fast` sprint carries the label. Without it, the ticket is read as a normal one, and its review reported not run.
+- `sprint-fast-verdict-found` [53980b68]: In `sprint-fast`, after the global review, the gather finds the verdict signed by the role on the sprint's pull request.
+- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [59385e1a]: Read as absent: a verdict only in the body, with no role signature, or with a ticket's number.

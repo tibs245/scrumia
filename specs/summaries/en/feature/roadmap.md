@@ -1,0 +1,21 @@
+- `value` [712ae258]: You ask a session to take lots of tickets into account: the agent plans them as sprints, and you read in a pane what each holds and what you can really try at its end.
+- `measure` [2fbd5237]: Nothing is measured today. The value is judged by trying the roadmap in a session.
+- `only-what-was-recorded` [a81c39e9]: The roadmap reads the tracker's columns, not ticket states: it keeps only what the agent recorded, and says so. GitHub tracking is optional.
+- `what-it-is-not` [3034c797]: It is neither the board nor a planner: no plan is computed, and a shown status is the one last recorded.
+- `progress` [66e9e469]: Progress is the number of finished tickets over the total, from the statuses the agent recorded only.
+- `possibly-stale` [fa47db10]: A sprint the agent did not record in the current session is marked possibly stale, even after a reload.
+- `state-against-tickets` [34b18d81]: A state that contradicts its tickets is not refused: a mark shows it, and the roadmap does not choose between the two.
+- `cards` [c29f0fd3]: The pane lists sprints in order, as cards with state, objective, testable items and tickets. You can filter by state.
+- `status-colours` [db2eaf44]: The done column is green, `Unknown` red, the columns after the first and before done orange, and the others dimmed.
+- `resolved-time` [af71e099]: Each sprint shows its progress and when it was last updated from its source.
+- `remove` [3cd32c0b]: You can remove a sprint from the pane: it disappears and its order number becomes free.
+- `names` [363ed1e3]: The module is `scrumia-roadmap`, and its tool is `mcp__scrumia-roadmap__plan_sprint`.
+- `tests` [d84f6a2d]: Each criterion is proved by a test, including those of included bricks. A test run on two surfaces runs on the terminal and the desktop app.
+- `card-content, drawn-in-order` [c312db36]: Each card shows the source, objective, testable items, progress and tickets with title and status. Sprints follow their order, not the recording order.
+- `narrowed-to-a-state, removed` [58c3f9ea]: Filtering by state shows only the sprints of that state, and removing a card makes it disappear.
+- `stale-mark` [e206e5f9]: A sprint recorded by an earlier session carries the possibly stale mark, which goes away at its next recording.
+- `one-project-only, parallel-sprints` [edf41b39]: A project does not show another project's sprints, and three simultaneous recordings give three sprints.
+- `done-column-counts` [8d1bbd23]: A status outside the columns is refused with the list. `Unknown` passes, and tickets in the column named as done count as done.
+- `default-columns-then-read-again` [3c0ff8be]: Without a readable tracker, six default columns serve and the pane says so. Reading is retried on each call.
+- `mismatch-marked` [a755aec0]: A state contradicting its tickets is accepted with a mark giving the gap. Without a gap, there is no mark.
+- `tried-by-a-person` [2e2dbf15]: A person tries the pane on each surface, and the result is recorded where the work is tracked, with the surface.

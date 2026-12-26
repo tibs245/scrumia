@@ -1,0 +1,15 @@
+- `value` [b906b1ad]: For whoever builds or reviews, the project's good practices are one search away, not buried in a module's folder.
+- `measure` [7152a174]: Not measured yet: people are asked whether they open their modules' guides from this section.
+- `sources` [1d3e463d]: The section gathers the guides of the modules and the files named, each page saying its source.
+- `on-the-machine-only` [ee40d8cb]: Only Markdown files on your machine are read. A path that leaves its folder, links included, is not read, and the studio says so.
+- `read-only` [c1706dbd]: Nothing is edited here, and no page runs a script: its content, markup included, shows as text.
+- `export-carries-the-pages` [d63fa7a7]: An exported page keeps the text of the documentation the project and its modules name. Settings specific to your machine stay out.
+- `grouped` [ebecf6d1]: The project's pages come first, then each module's under its name, each under the title its source gave.
+- `links-in-a-page` [38d0e7da]: A link to another page opens it here. A web address opens only if it is a link of the project, otherwise it is written out to copy.
+- `searched-too` [4f6f1356]: The quick search also answers with these pages, after the features and the rules.
+- `no-source-no-screen` [c55af5cf]: Without any page, neither the screen nor its place in the menu and the search exists.
+- `setting` [e83b8916]: Each source has a title and a path, set in the settings of the module or of the project. The path leads to a folder or to one Markdown file.
+- `module-guides-listed` [ba7c0d14]: A module's guides appear under its name and open for reading. Without that module, they do not appear.
+- `stays-in-its-folder` [bf316692]: A source or file that leads out of its folder is not read. The studio names it, and the other pages still show.
+- `markup-is-text` [894d8e3d]: An HTML element holding a script shows as text, and nothing runs.
+- `found-by-the-quick-search` [889e5a33]: The quick search offers a page for a word that only that page contains, after the rules.

@@ -1,0 +1,10 @@
+- `ticket` [b6dd1c8e]: The ticket's number, a whole number from one, as the person or the agent names it.
+- `in-session` [87b67f5c]: Yes if the session worked on the ticket, no if it was only named. The module alone writes "?" for a ticket not yet assessed.
+- `status` [9e73f997]: A column of the tracker, or `Unknown`.
+- `remaining` [0117fceb]: What is left to do, in a sentence that shows the state, or "nothing". Never empty.
+- `title` [1ad98ed4]: A short title, optional.
+- `mandatory-parts` [8631cb76]: Each call needs the number, the in-session mark, the status and what remains. The title is optional.
+- `one-row-per-ticket` [cbc0302e]: Recording a ticket already present updates its row. A ticket never appears twice.
+- `not-assessed` [46b33efc]: A ticket nobody has assessed shows "?", status `Unknown` and "Not assessed yet". It stays until the agent records it.
+- `updated-in-place` [1e85417e]: A ticket recorded again updates its row without a duplicate. With nothing remaining, it is no longer open.
+- `malformed-refused` [99f66ca6]: A malformed call is refused with its reason, and nothing enters the table.

@@ -1,0 +1,7 @@
+- `never-a-written-list` [51b81678]: Les statuts sont les colonnes configurées du tableau, plus `Unknown`. Un projet avec d'autres colonnes a les siennes.
+- `refused-with-the-list` [5d2508a4]: Un statut est reconnu sans tenir compte de la casse, et gardé tel que le tableau l'écrit. Un autre est refusé avec la liste des colonnes.
+- `done-column` [ba89eefa]: La colonne qui ferme un ticket est celle que `board.flow.done` désigne, sinon la dernière. Jamais un nom écrit dans le module.
+- `defaults` [fc0b0e85]: Sans colonnes lisibles, six colonnes par défaut, de `Backlog` à `Done`, servent et l'écran le dit. Le module ne s'arrête jamais.
+- `failure-not-kept` [4e02b201]: Seule une lecture réussie est gardée. Après un échec, les défauts servent un seul appel, et le suivant relit.
+- `source` [be4c199a]: Les colonnes viennent du module de suivi GitHub, lues dans les réglages. À défaut, les clés de ses options de tableau.
+- `when-read` [a8c16938]: Les colonnes sont lues au démarrage de la session, avant l'outil, pour que son schéma les liste.

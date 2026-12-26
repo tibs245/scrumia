@@ -1,0 +1,2 @@
+- `comment-on-the-issue, pull-request-only-echoes` [9c8d9ee3]: The record is a comment on the ticket, which survives a run aborted before the pull request. The pull request only copies it.
+- `outlives-the-run, echo-alone-is-no-record` [412201e6]: A run stopped after posting the record leaves a comment on the ticket. A record only in the pull request does not exist.

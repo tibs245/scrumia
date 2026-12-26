@@ -1,0 +1,35 @@
+- `value` [ecc87c1a]: Le visiteur qui se demande si ScrumIA lui convient agit ici au lieu de lire. Il compose son choix, repart avec les commandes et le fichier de configuration, et changer un module devient un geste qu'il fait.
+- `measure` [56c43a64]: Rien ne mesure aujourd'hui jusqu'où le visiteur va dans les six emplacements, ni s'il copie un résultat.
+- `empty-is-an-offered-option, never-asked-is-never-emitted` [7fc2ca52]: Chaque emplacement propose « laisser vide » avec son coût, sans suggérer que les agents cassent. Un emplacement non posé au visiteur n'est jamais une absence décidée.
+- `additions-are-offered-not-asked` [418feb3c]: Les modules sans emplacement sont proposés après les six. N'en choisir aucun reste complet. Le noyau n'en fait pas partie.
+- `honest-install-claim, unknown-module-never-installed` [e378a00b]: Aucune commande ne lit le fichier généré : le site décrit les vraies étapes. Pour un module inconnu, il ne donne aucune commande et le signale.
+- `no-custom-slot` [9bf2ac5f]: Aucun emplacement libre n'existe : une étape propre passe par une consigne dans un registre, sans module.
+- `what-it-does-not-own` [dfee96f2]: Hors champ : ni la composition de ce dépôt ni son parcours ne sont montrés ici. Cet écran applique les règles sans les recopier.
+- `assembling-not-filling-a-form` [dfaa9062]: Le composeur se dessine comme un assemblage : six lignes d'index qu'on règle en choisissant, et non un formulaire à remplir.
+- `choosable-is-a-third-state` [d88115ac]: Le composeur ne dessine aucun emplacement propre, mais ajoute à chaque ligne un état « choisissable ».
+- `told-apart-by-colour` [84fe53b4]: Les remplissages du sommaire restent en gris atténué. Ceux du composeur, qui notent les choix, sont en couleur humaine.
+- `consequence-said-three-times` [4c0059d3]: Un emplacement déclaré vide dit son coût trois fois : dans l'option, dans la ligne, et en commentaire du fichier, seul à survivre au collage.
+- `implementation-is-per-app` [faffcc41]: Seule l'implémentation se répète, en cases à cocher par application. Les autres modules sont proposés une fois, sans distinction entre remplir et affiner.
+- `shelf-without-a-row` [7a8e8367]: Les ajouts ont l'allure d'une étagère, sans signe, repère, remplissage ni détail, pour ne pas passer pour une ligne.
+- `shelf-has-a-heading` [113409a8]: L'étagère des ajouts porte un titre, pour ne pas être lue comme les options d'une ligne ouverte.
+- `own-module-is-one-field` [bbd2c3b7]: Le module propre du visiteur tient dans un seul champ, qui reçoit la clé complète `source:module`.
+- `field-has-a-real-label` [69721add]: Ce champ a un vrai libellé, pas seulement un texte indicatif.
+- `config-shape` [01d0d341]: Le fichier suit la forme attendue : un bloc `project` avec nom et dépôt, un bloc `modules`, puis une entrée par application choisie.
+- `every-key-has-a-source, own-module-in-the-config-only` [7c332c17]: Chaque clé est `source:module`, sans exception, avec une valeur vide. Le module propre suit la même forme. Un nom sans source est refusé.
+- `addition-is-an-ordinary-key, key-emitted-once` [a2b0950f]: Un module sans emplacement est une entrée comme les autres, écrite une seule fois. La même clé sous une autre source est un autre module.
+- `absence-is-a-comment, empty-composition-still-emitted` [c713c256]: Un emplacement vide devient un commentaire de coût, y compris dans une application vide. Tout vider laisse le bloc modules avec ses commentaires, sans entrée.
+- `no-settings-no-params` [1a3a99b8]: Le composeur n'écrit ni réglages ni paramètres : chaque module les remplit à son installation.
+- `choosing-needs-no-script` [b3e93da1]: Le choix se fait sans script, par les éléments natifs et la feuille de style. Le script n'écrit que les deux résultats, déjà préremplis.
+- `free-entry-needs-script, presets-need-script` [684a2547]: Sans script, le champ libre et la rangée de sélections toutes prêtes restent cachés, plutôt qu'un contrôle qui ne fait rien.
+- `shelf-is-derived` [66632bcd]: L'étagère est construite à partir de la liste des modules, noyau exclu. Un nouveau module y apparaît sans toucher au script.
+- `not-executed-by-ci` [4afcbc4d]: Le composeur n'est pas exécuté en intégration continue. Ce qui le vérifie à la place est décrit dans la fonctionnalité de socle.
+- `a-composition-assembles` [768d9ad3]: Six lignes d'index, sans formulaire ni numéros d'étape, et chaque remplissage reflète la composition en cours.
+- `empty-is-a-choice-with-its-cost, no-silent-absence` [53745f61]: « Laisser vide » est offert avec son coût, et une absence choisie est écrite en commentaire, jamais muette.
+- `comments-start-with-a-hash, no-note-beside-a-present-module` [f6140e26]: Chaque commentaire d'absence commence par un dièse, et une application qui ne garde que son implémentation n'en porte aucun.
+- `artifacts-match-the-rows` [b5402680]: Les commandes et le fichier correspondent aux lignes choisies, sans clé pour un emplacement vide, et restent affichés sans script.
+- `keyboard-and-both-languages` [415fcd23]: Le composeur se parcourt au clavier, les flèches restant dans un même emplacement, avec un contour visible en deux thèmes et deux langues.
+- `two-accordions` [3050c031]: Ouvrir une ligne du sommaire ou du composeur ne ferme jamais une ligne de l'autre.
+- `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [aa62f4c3]: Un module propre n'apparaît que dans le fichier, sans commande d'installation. Un outil de suivi propre reste une absence commentée, et non un refus.
+- `fills-read-as-decisions` [53262cc1]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
+- `extended-past-the-six` [a960e7f0]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
+- `choosing-without-javascript, free-entry-absent-without-script` [e5a1993f]: Sans script, choisir une option met à jour le remplissage, et le champ libre n'apparaît pas. Avec script, il est la dernière option et ne s'ouvre qu'une fois coché.

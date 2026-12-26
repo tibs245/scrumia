@@ -1,0 +1,20 @@
+- `four-conditions` [db534eeb]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
+- `condition-level` [6795b5f1]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.
+- `condition-every-path, eligible-change` [d07e55e1]: Chaque fichier modifié doit relever d'une catégorie active. Un seul fichier hors catégorie exclut tout le changement.
+- `condition-ci-green` [d4d52c33]: Les vérifications automatiques doivent être vertes. Une seule rouge bloque toujours la fusion.
+- `condition-verdict-on-record, silence-is-no-verdict` [a4f6c92f]: Un avis favorable, attribué à un relecteur, doit figurer au dossier. Un avis absent, même si un contrôle n'a pas tourné, vaut un refus.
+- `named-categories-only, no-all` [371d4f81]: Seules les catégories nommées pour tout le projet peuvent fusionner sans personne. Il n'existe ni « tout », ni règle générale, ni valeur par défaut.
+- `list-is-closed` [5d128dcb]: Une catégorie absente de la liste ne compte pas du tout. La liste est lue sur la branche principale au moment du contrôle.
+- `list-is-explicit` [6ac5b473]: Chaque catégorie énumère ses fichiers, et rien ne se déduit de l'absence d'autres fichiers.
+- `malformed-list-is-reported` [db48843c]: Une liste qui ne respecte pas ces règles est signalée, jamais réduite en silence.
+- `paths-no-category-admits, never-widens-itself, what-that-protects` [05137d63]: Aucune catégorie n'admet le produit, les spécifications, les décisions ni la configuration du projet, qui ne peut donc pas s'élargir elle-même.
+- `where-each-part-lives` [8af45a28]: Les conditions sont écrites ici, une seule fois. La liste vit dans la configuration du projet, et la trace dans le suivi.
+- `all-four-hold` [f30eb49a]: Un changement dont les quatre conditions sont réunies fusionne sans personne.
+- `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
+- `lower-level-keeps-the-human` [cc5aed2c]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
+- `empty-list-merges-nothing` [e036b4e3]: Avec une liste de catégories vide, rien ne fusionne sans personne.
+- `criteria-read-the-rule` [cd670750]: Les derniers critères se vérifient sur le texte de la règle, même si rien ne lance encore le contrôle.
+- `value-space-is-a-list, nothing-offers-all` [efe4a5bc]: Le réglage est une liste de catégories nommées, vide s'il n'y en a aucune, jamais une valeur unique. Aucune source n'offre « tout », ni de synonyme.
+- `mixed-change-not-eligible` [275e013e]: Un changement qui mêle un fichier couvert et un fichier hors catégorie ne fusionne pas sans personne.
+- `scrumia-paths-never-eligible` [eb1fac52]: Un changement qui touche à la configuration du projet ne fusionne jamais sans personne.
+- `defined-once` [7820acc9]: Les conditions sont définies une seule fois, et les autres textes renvoient ici.

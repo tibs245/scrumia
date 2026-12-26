@@ -1,0 +1,24 @@
+- `one-file-per-scope` [4246844b]: Chaque déclaration est comparée au `CLAUDE.md` de sa portée, racine ou application. Le lecteur d'une application est celui de son fichier.
+- `a-named-file-alone, a-named-file-must-be-there` [9e0dd05d]: Un fichier que vous nommez est lu seul. Manquant ou illisible, c'est une erreur : lu comme vide, il effacerait toutes les affirmations.
+- `the-key-states-the-source` [7a38ba05]: Un nom seul promet une capacité. Pour un module hors d'atteinte, le fichier cite la clé, ou ne l'affirme pas.
+- `only-shared-can-be-claimed` [151d5945]: Seul un dossier partagé peut être une absence propre au lecteur. Un module absent pour l'auteur aussi se répare, sans être corrigé dans la phrase.
+- `never-reads-english, matched-at-its-edges` [a260aa40]: La vérification cherche le nom ou la clé comme texte, en entier, n'importe où dans le fichier. Elle ne juge jamais la phrase.
+- `bound-under-another-key` [4d66d1ba]: Un module lié par une autre déclaration reste présent, quoi que fasse celle-ci.
+- `fails-on-the-sentence-only` [ed4518de]: Seule la vérification peut échouer, et elle vise le fichier, jamais l'absence.
+- `silent-for-its-author` [55417399]: Sur la machine de l'auteur, rien n'est signalé. Le clone reçoit la réponse, car son lecteur n'est pas l'auteur.
+- `no-file-no-claim` [5b28b576]: Sans `CLAUDE.md` nulle part, rien n'est affirmé, et ce n'est pas un échec. Dès qu'il en existe un, chaque portée est vérifiée.
+- `honoured, unclaimed` [fe23d896]: Une déclaration `resolved` ou `shadow` donne une capacité présente, que le fichier la cite ou non.
+- `comes-with-another` [6a3b6840]: Une déclaration apportée par un autre module, absente ou en conflit, n'exige aucune phrase : personne ne l'a écrite, et rien n'échoue.
+- `not-claimed` [91bf6671]: Une déclaration écrite par le projet, absente ou en conflit, et non citée dans son fichier, fait échouer la vérification.
+- `unsourced` [06129180]: Déclaration absente ou en conflit, sans source reconnue, citée seulement par son module. Il faut mettre la source dans la clé.
+- `named-as-absent` [7741d9ed]: Déclaration absente ou en conflit dont le fichier cite la clé : le lecteur voit ce qui manque et d'où cela viendrait.
+- `reachable` [ef7455ff]: Déclaration absente ou en conflit venant d'un marché ou du projet, citée seulement par son module : c'est le module qui manque.
+- `claimed` [cc8bcc3c]: Déclaration absente d'un dossier partagé, citée par son seul module : affirmation à un lecteur qui ne peut l'atteindre. Échec à la racine, pas pour une application.
+- `limit-quoted-configuration` [ce95dd58]: Limite connue : un fichier qui recopie les `modules:` du projet rend toutes les clés visibles, et la vérification se désarme sans bruit.
+- `limit-undeclared-module` [2b5a6dfa]: Limite connue : une affirmation sur un module que la configuration ne déclare plus est invisible ici.
+- `bare-name-on-a-clone, key-named-on-a-clone` [86e2c998]: Sur un clone, un nom nu fait échouer et donne l'origine du module. Cité par sa clé, le même module passe sans échec.
+- `everything-resolves` [c92b9197]: Quand tout se résout, chaque affirmation est tenue et la vérification réussit, sur n'importe quelle machine.
+- `missing-for-everyone` [898c9ac6]: Un nom que rien ne trouve est signalé sans faire échouer la vérification.
+- `no-other-surface-fails` [a27dd289]: Dans ces quatre cas, chaque registre s'affiche, et aucune autre sortie n'échoue.
+- `stub-against-its-own-scope` [a386211d]: Un module d'une application est tenu contre son fichier sans faire échouer la racine. Un module du projet l'est contre la racine.
+- `stated-nowhere` [21eeace7]: Un module déclaré et cité nulle part est signalé `not claimed`, et la vérification échoue.

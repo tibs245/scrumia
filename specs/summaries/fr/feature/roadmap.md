@@ -1,0 +1,21 @@
+- `value` [712ae258]: Vous demandez à une session de prendre des lots de tickets en compte : l'agent les planifie en sprints, et vous lisez dans un volet ce que chacun contient et ce que vous pourrez vraiment essayer à sa fin.
+- `measure` [2fbd5237]: Rien n'est mesuré aujourd'hui : on juge la valeur en essayant la feuille de route dans une session.
+- `only-what-was-recorded` [a81c39e9]: La feuille ne lit que les colonnes du tableau, pas l'état des tickets : elle ne garde que ce que l'agent a noté, et le dit. Le suivi GitHub est facultatif.
+- `what-it-is-not` [3034c797]: Ce n'est ni le tableau ni un planificateur : aucun plan n'est calculé, et un statut affiché est le dernier noté.
+- `progress` [66e9e469]: La progression est le nombre de tickets terminés sur le total, d'après les seuls statuts que l'agent a notés.
+- `possibly-stale` [fa47db10]: Un sprint que l'agent n'a pas noté dans la session en cours est marqué possiblement périmé, même après un rechargement.
+- `state-against-tickets` [34b18d81]: Un état qui contredit ses tickets n'est pas refusé : une mention le signale, sans que la feuille tranche entre les deux.
+- `cards` [c29f0fd3]: Le volet liste les sprints dans l'ordre, en cartes avec état, objectif, essais possibles et tickets. Vous pouvez filtrer par état.
+- `status-colours` [db2eaf44]: La colonne terminée est en vert, `Unknown` en rouge, les colonnes après la première et avant elle en orange, et les autres estompées.
+- `resolved-time` [af71e099]: Chaque sprint affiche sa progression et le moment de sa dernière mise à jour depuis sa source.
+- `remove` [3cd32c0b]: Vous pouvez retirer un sprint du volet : il disparaît et son numéro d'ordre redevient libre.
+- `names` [363ed1e3]: Le module est `scrumia-roadmap`, et son outil `mcp__scrumia-roadmap__plan_sprint`.
+- `tests` [d84f6a2d]: Chaque critère est prouvé par un test, y compris ceux des briques incluses. Un test sur deux surfaces tourne sur le terminal et sur l'application de bureau.
+- `card-content, drawn-in-order` [c312db36]: Chaque carte montre la source, l'objectif, l'essai possible, la progression et les tickets avec titre et statut. Les sprints suivent leur ordre, non celui d'enregistrement.
+- `narrowed-to-a-state, removed` [58c3f9ea]: Filtrer par état n'affiche que les sprints de cet état, et retirer une carte la fait disparaître.
+- `stale-mark` [e206e5f9]: Un sprint noté par une session précédente porte la mention possiblement périmé, qui disparaît à son prochain enregistrement.
+- `one-project-only, parallel-sprints` [edf41b39]: Un projet ne montre pas les sprints d'un autre, et trois enregistrements simultanés donnent trois sprints.
+- `done-column-counts` [8d1bbd23]: Un statut hors colonnes est refusé avec la liste. `Unknown` passe, et les tickets de la colonne désignée comme terminée comptent comme terminés.
+- `default-columns-then-read-again` [3c0ff8be]: Sans tableau lisible, six colonnes par défaut servent et le volet le dit. La lecture recommence à chaque appel.
+- `mismatch-marked` [a755aec0]: Un état qui contredit ses tickets est accepté et porte une mention qui chiffre l'écart. Sans écart, pas de mention.
+- `tried-by-a-person` [2e2dbf15]: Une personne essaie le volet sur chaque surface, et le résultat est noté là où le travail est suivi, avec la surface.

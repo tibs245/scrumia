@@ -1,0 +1,36 @@
+- `value` [2b56a729]: For those whose next move depends on the path they take, decisions are cleanly split. The code rules, one branch per ticket, a commit before handing back control, the checks, are taken as they are by any tracker.
+- `what-it-refuses` [4fbfcd09]: It refuses a ticket with no verifiable acceptance criterion, a run whose work in progress is not committed before handing back control, and a tracker that repeats the process instead of following it.
+- `measure` [323c5924]: Nothing measures this yet: a commit before handing back control is read on the ticket and the branch, not on a dashboard.
+- `two-paths` [bb4b6a92]: Two paths stay apart: brainstorming, led by the human, leads to a ticket, and execution, led by the agent, leads to a pull request that the human validates.
+- `the-ticket-is-the-boundary` [de99ebb7]: The ticket marks the boundary: it exists once it carries a verifiable criterion and names its feature.
+- `feature-to-be-created` [3e9c2a3c]: A ticket that creates its feature names it, and its criteria carry the intent. It is refused only if it names nothing, even when that name does not exist yet.
+- `human-decides-in-brainstorming` [a27cf539]: In brainstorming, the human decides whether the idea goes on, its scope, its priority and any business rule invented along the way.
+- `agent-challenges` [5b83fab1]: The agent challenges the problem, the edge cases, the assumptions and the legal risk, and never decides in the human's place.
+- `no-discovery-module` [cf8daf40]: Without a discovery module, the human scopes the idea by hand and says so, instead of improvising. It is a degraded path, not a broken one.
+- `gate-0` [5791d77b]: Before any ticket, a first check judges the idea: the agent proposes, the human decides. It blocks on a refusal, a rerouting or questions still open.
+- `five-criteria` [26fb5b32]: This check covers five points: a real problem, a suitable solution, a named feature or a stated bootstrap exception, no contradicted rule, a verifiable criterion.
+- `four-outcomes` [99cb1f82]: The check ends in four ways: refused with its reason, rerouted, pending with open questions, or ready to become tickets.
+- `agents-decide-the-implementation` [189c2809]: In execution, agents decide the implementation, within the ticket's scope.
+- `roles-decide-what-they-own` [cc53d230]: Each standing role decides within its own scope: tech on architecture and quality, business on the consistency of business rules.
+- `missing-rule-escalates` [a3ef7172]: Neither tech nor business settles a missing business rule: the run stops and escalates to the human.
+- `the-merge-is-the-humans, gate-3` [a31bcd50]: The merge always belongs to the human, except for a designated category, in autonomous mode, where every file is covered and CI and the verdict conform.
+- `gate-1` [d85978e0]: Check 1, automatic, runs CI, the linter and the tests. It blocks on a red result, at the test levels set for that moment.
+- `gate-2` [d6185c9e]: Check 2, by the roles, depends on the real scope of the diff. It blocks on a blocking verdict.
+- `autonomy-level` [22103a43]: The autonomy level sets the human's share. Guided adds a check before the start. Only autonomous may merge without them, for a named category.
+- `enacted-by-the-plugins` [cdf85392]: No application code carries this flow: the modules chosen by the project apply it directly.
+- `not-the-model` [f965b0eb]: Out of scope: the model that runs a ticket, which the execution policy sets.
+- `not-the-ceremonies` [2feeb252]: Out of scope: the ceremonies, such as the retrospective or the debt audit, and their schedule. A check stays here, since it is a decision point.
+- `not-the-artefacts` [914d5611]: Out of scope: the objects the cycle is traced through, such as the pull request, the board column or the milestone. No tracker redefines the process.
+- `not-the-version-worth` [0f41084b]: Out of scope: the worth of a commit's type and scope, meaning the version bump they give. Here a commit only carries them.
+- `not-the-roles` [8c3d02c7]: Out of scope: who the standing roles are and what each owns, the manager included.
+- `not-the-test-levels` [efe298c9]: Out of scope: the nature of the test levels, how they are written and when end-to-end testing may be postponed. Only the moment of each level is said here.
+- `agent-proposes-human-decides` [0880e678]: The agent proposes a verdict on an idea, but no agent closes or reroutes it without the human's decision.
+- `refusal-keeps-its-reason` [070ec2e1]: A refusal cites the rule contradicted, and its reason stays recorded for a later review.
+- `incomplete-idea-is-pending` [50b958a3]: An idea with no verifiable criterion, or no feature, is set pending rather than refused, and the agent says what is missing.
+- `misplaced-idea-is-routed` [b7975310]: A sound idea attached to the wrong feature is rerouted with the right one named, and the human decides.
+- `ready-idea-becomes-tickets` [f1627692]: A ready idea becomes one or more tickets, each naming its feature and carrying its criteria.
+- `no-criterion-no-execution` [d7a54fdc]: A ticket with no criterion that can fail is refused at execution, with a comment on what is missing. Nothing runs on a guessed intent.
+- `feature-it-produces-is-enough` [853014a5]: A ticket that produces the feature it names runs, even though that feature does not exist yet.
+- `missing-rule-stops-the-run` [80d8d811]: A missing or contradicted business rule stops the run, which comments on the ticket and asks the business role, without deciding alone.
+- `scoped-by-hand-and-said` [966618e1]: Without a discovery module, the human scopes the idea by hand, and that gap is stated, never improvised.
+- `guided-asks-before-execution` [e501fc49]: At the guided level, the human validates the move to execution before any agent starts.

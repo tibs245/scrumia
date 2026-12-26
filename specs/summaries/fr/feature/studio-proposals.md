@@ -1,0 +1,9 @@
+- `value` [5ae09839]: Vous qui décidez de la suite lisez chaque idée comme les phrases qu'elle changerait, voyez son coût et choisissez où la lire.
+- `measure` [f43a0dbd]: Aujourd'hui rien ne le mesure. On le jugera en s'en servant pour préparer un sprint.
+- `board` [2280c063]: Des colonnes dans l'ordre d'une feuille de route : prochaine version, plus tard, à décider, refusé. Chaque carte dit pourquoi et si une question reste à régler.
+- `one-proposal` [ffe60488]: Chaque changement montre le texte actuel et le texte proposé. Il indique ce qui bloque son approbation, les fonctionnalités à revérifier et les tickets qu'il ouvrirait.
+- `decide-here` [8ee76528]: Vous pouvez déplacer une proposition avec une raison, ou l'approuver. L'approbation reste fermée tant qu'un blocage subsiste, puis affiche les tickets.
+- `copy-is-read-only` [eeb3bce7]: L'exemplaire qui s'ouvre dans un navigateur montre la même chose et ne décide rien.
+- `decided-in-the-window` [6e3845f2]: Dans la fenêtre d'un projet, déplacer une proposition avec une raison inscrit la raison et le nouvel état dans son fichier.
+- `approved-in-the-window` [cfc5db9a]: Une proposition sans blocage, approuvée dans la fenêtre, voit ses changements écrits dans les briques, son fichier supprimé et ses tickets affichés.
+- `blocked-in-the-window` [d45d1830]: Une proposition qui a une question ouverte affiche cette question à son ouverture, et l'approbation reste fermée.

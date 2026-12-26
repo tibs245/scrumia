@@ -1,0 +1,15 @@
+- `value` [345ad856]: Pour qui lit des spécifications pendant des heures, ou que la police habituelle fatigue. Le choix se fait une fois et vaut dans chaque projet, sans s'imposer aux autres.
+- `measure` [49d0f5b4]: Rien ne le mesure aujourd'hui : on demande aux personnes qui utilisent le studio si elles l'ont changé.
+- `personal, applied-at-once` [1d09b7b0]: Un réglage vaut pour tous vos projets : il vit dans votre dossier de configuration, jamais dans le dépôt, et s'applique dès son choix.
+- `unreadable-is-said` [1b9f0758]: Un fichier de réglages illisible est signalé et laissé tel quel, jamais remplacé par les valeurs par défaut.
+- `typeface` [41512c7a]: Vous choisissez entre la police standard, à chasse fixe, OpenDyslexic ou celle du système, chacune s'affiche dans sa police.
+- `theme` [6226e178]: Le thème suit celui du système, ou vous le choisissez clair ou sombre.
+- `language` [c639d1ed]: Les mots du studio suivent le système, en anglais ou en français, sauf votre choix. Le projet et ses fichiers gardent leur langue.
+- `own-marks` [07c17e43]: Chaque type de brique, critère et module a sa couleur et son symbole. Choisir une couleur déjà prise échange les deux.
+- `where-it-is-kept` [ce1f3c5d]: La page indique le fichier qui garde vos choix. La copie qui s'ouvre dans un navigateur les garde au même endroit.
+- `file` [0bcb2cb9]: Vos réglages sont dans `preferences.json`, dans votre dossier de configuration. Une clé que cette version ne connaît pas est conservée.
+- `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: Le choix de police survit à la réouverture, dans votre dossier de configuration, et le projet n'en garde rien.
+- `unreadable-file-left-alone` [5c11ad92]: Un fichier de réglages invalide refuse tout choix, avec sa raison, et reste inchangé.
+- `widest-typeface-fits` [a0dd30d5]: Avec OpenDyslexic sur un écran de 390 pixels, les écrans principaux ne défilent jamais de côté.
+- `both-languages-whole` [22de5f23]: Avec l'interface en français, aucune phrase du studio ne reste en anglais, sur aucun écran.
+- `colours-swap` [6d8e3006]: Quand un type prend la couleur d'un autre, cet autre reprend son ancienne couleur.

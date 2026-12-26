@@ -1,0 +1,16 @@
+- `unpublished-is-free` [3b68a46a]: A module may rename or remove what it does not publish. What it publishes keeps working under the old name for a window counted in published versions, never commits.
+- `release-n-renames` [fad7597a]: At version N, both names work and the new one is preferred. The changelog files the old one under `Deprecated` and says when it goes, without a number.
+- `release-n-plus-one-keeps, release-n-plus-two-may-remove` [311c04fd]: At N+1, both names still work. The old one may go at N+2 or later, with a breaking signal.
+- `withdrawing-the-module-itself` [ad90fb99]: A withdrawn module gets one version of notice. Its last version carries the breaking signal and announces the withdrawal.
+- `told-at-update, told-at-install` [15b6fee7]: The changelog warns at marketplace update and at install, two separate steps, never continuously.
+- `told-at-first-use` [982c3baf]: A project that skipped a version and reads a name now gone fails at first use. The message names the module, the version and the replacement.
+- `withdrawal-told-by-absence` [9bfd0054]: For a withdrawn module, its absence serves as the notice, at update and at install, and the changelog is read once.
+- `never-is-not-an-answer` [a3d7ea13]: A project is always told of a major or a withdrawal. Reading the changelog is part of taking an update.
+- `withdrawal-checked-by-hand` [83524fd2]: No automatic check verifies a withdrawal: the signal, the changelog and the manifest are reviewed by hand.
+- `removed-too-early` [4d84d3b0]: An old name removed at N or N+1 is refused: the window lasts two published versions.
+- `deprecation-names-its-end` [08825ec9]: A deprecation that does not name the version that removes it is incomplete.
+- `never-updated-never-told, last-release-never-taken` [df902551]: A project that did not take the latest version gets no notice and does not break. That is intended.
+- `skipped-release-still-told` [a726d624]: A project that skips N and installs N+2 reads both entries, since the changelog is cumulative.
+- `removed-name-fails-by-name` [64d70db3]: A project still using a removed name fails at first use, naming the module, the version and the replacement.
+- `withdrawal-at-the-last-release, withdrawal-is-not-a-rename` [7f66fa42]: The last version of a withdrawn module must carry the breaking signal and announce a withdrawal, not a rename.
+- `dependency-check-says-so` [c074db32]: After a withdrawal, a project that updated its copy sees the check fail. It names the module, its source and what to do.

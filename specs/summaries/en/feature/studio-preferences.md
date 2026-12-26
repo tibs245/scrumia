@@ -1,0 +1,15 @@
+- `value` [345ad856]: For anyone who reads specs for hours, or whom the usual typeface tires, one choice holds in every project without imposing it on others.
+- `measure` [49d0f5b4]: Nothing measures it today. The people who use the studio are asked whether they changed it.
+- `personal, applied-at-once` [1d09b7b0]: A choice holds for all your projects: it lives in your configuration folder, never in the repository, and applies at once.
+- `unreadable-is-said` [1b9f0758]: An unreadable settings file is reported and left as it is, never replaced by the defaults.
+- `typeface` [41512c7a]: You choose the standard, monospace, OpenDyslexic or system typeface, each shown in its own typeface.
+- `theme` [6226e178]: The theme follows the system's, or you choose light or dark.
+- `language` [c639d1ed]: The studio's words follow the system, in English or French, unless you choose. The project and its files keep their language.
+- `own-marks` [07c17e43]: Each kind of brick, criterion and module has its own colour and symbol. Choosing a colour already taken swaps the two.
+- `where-it-is-kept` [ce1f3c5d]: The page says which file holds your choices. The copy opened in a browser keeps them in that same place.
+- `file` [0bcb2cb9]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
+- `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
+- `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
+- `widest-typeface-fits` [a0dd30d5]: With OpenDyslexic on a 390-pixel screen, the main screens never scroll sideways.
+- `both-languages-whole` [22de5f23]: With the interface in French, no sentence of the studio stays in English on any screen.
+- `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.

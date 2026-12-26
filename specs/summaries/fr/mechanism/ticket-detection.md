@@ -1,0 +1,18 @@
+- `named-in-a-prompt` [6509d307]: Dans un message tapé, chaque numéro précédé d'un dièse entre dans la table comme non évalué. Un message non tapé n'en livre jamais.
+- `reminder` [f77cf0f4]: Le message suivant porte un rappel, marqué du nom du module, demandant à l'agent de lire et d'enregistrer le statut de chaque ticket.
+- `named-by-the-agent, unfinished-turn` [af098b77]: Seul le texte final d'un tour terminé est lu : ses tickets entrent comme non évalués. Un tour interrompu ou en échec ne l'est pas.
+- `never-its-own-words` [95ec3f35]: Le module ignore ses propres lignes, marquées de son nom, même recopiées par la personne ou par l'agent.
+- `not-a-ticket` [7c19e487]: Le code, les liens, les entités et les numéros commençant par zéro ne comptent jamais comme tickets.
+- `limit-colours` [036d4155]: Limite connue : une couleur à trois chiffres sans zéro, hors code, est lue comme un ticket.
+- `limit-final-text` [2d8e45ac]: Limite connue : un ticket cité dans un texte écrit avant un outil, au même tour, est manqué.
+- `reminder-once` [ccf061c6]: Un message tapé qui nomme de nouveaux tickets demande à l'agent de les enregistrer, une seule fois.
+- `no-number-no-reminder` [5c7080a0]: Un message tapé sans numéro de ticket passe sans changement.
+- `refused-prompt-keeps-the-reminder` [a0dec79f]: Si le message est refusé plus loin, le rappel repart avec le suivant.
+- `recorded-not-reminded` [d291801e]: Un ticket enregistré par l'agent ne reçoit aucun rappel quand la personne le cite.
+- `untyped-prompt-not-read` [446936e0]: Un message que la personne n'a pas tapé n'est jamais lu, qu'il vienne d'une tâche, d'un pair, d'un déclencheur ou d'un autre module.
+- `bridge-is-read` [de82382f]: Un message venu de la passerelle à distance est lu comme tapé, et un module qui agit au nom de la personne aussi.
+- `own-note-not-read` [77eacb25]: Une note du module, collée dans un message ou citée par l'agent, ne compte pour aucun ticket.
+- `code-and-links-not-read` [62512f21]: Dans un message tapé, seul le vrai ticket compte : code, liens, entités et couleurs faites de zéros sont ignorés.
+- `agent-names-a-ticket, reminder-for-the-agents-ticket` [393c7ffc]: Un ticket cité seul par l'agent entre comme non évalué, et donne un rappel au premier message tapé seulement.
+- `unfinished-turn-not-read, known-ticket-listed-once` [05f81f5e]: Un tour interrompu ou en échec ne livre rien, et un ticket déjà connu n'est listé qu'une fois.
+- `leading-zero` [4fce71a0]: Un dièse suivi d'un numéro commençant par zéro n'est pas un ticket.

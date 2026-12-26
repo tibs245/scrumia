@@ -1,0 +1,16 @@
+- `modules-mapping` [168814a6]: Un projet liste ses modules dans une seule table, chaque clé nommant une source et un module. Chaque application peut avoir sa propre table.
+- `three-sources` [d9b907d0]: Une source est une place de marché, un dossier partagé par plusieurs projets, ou le dossier propre au projet.
+- `keyed-by-source` [878d38ba]: Un module est toujours déclaré par sa source et son nom : un nom seul ne déclare rien, et aucun autre champ ne répète l'origine.
+- `source-is-established` [643150a7]: Quiconque écrit une clé prend la source dans ce qui rend le module résolvable, jamais dans sa place de marché ni dans un module homonyme.
+- `install-marketplace-is-a-cross-check` [6a809f75]: La place de marché par laquelle un module a été installé ne sert qu'à vérifier : pour un fork, elle écrirait une clé qui ne mène à rien.
+- `ambiguous-name-not-written` [0d4f5025]: Un nom indécis, ou revendiqué par plusieurs endroits, est signalé et laissé à votre décision. Une seule exécution peut retenir le niveau le plus précis, sans l'enregistrer.
+- `not-ordered` [720c6b0d]: La table n'a pas d'ordre : le dernier inscrit ne l'emporte pas.
+- `named-nowhere-is-inert` [c2946777]: Un module installé mais nommé dans aucune table ne fait rien : seuls les noms de la table décident de ce qui tourne.
+- `key-names-who-runs` [714d61c5]: Une clé dit qui fait tourner un module, jamais ce qu'il apporte : le fichier propre au module le dit.
+- `per-app` [2e9be0be]: Les outils d'une application se déclarent dans sa propre table, et n'atteignent aucune autre application.
+- `installed-but-unnamed` [1021cf14]: Un module activé mais nommé dans aucune table, générale ou par application, n'ajoute aucune consigne et ne produit ni erreur ni avertissement.
+- `one-app-only` [ddc8f20e]: Un module déclaré par une application ne s'applique qu'à elle, et aucune entrée générale ne peut l'ajouter à une autre.
+- `sourced-keys-resolve` [ffaaa935]: Les modules venus d'une place de marché, d'un dossier partagé et du projet se chargent chacun depuis l'endroit que leur clé nomme.
+- `bare-name-refused` [1995b48e]: Un nom de module seul, sans source, est signalé comme non déclaré, et n'est jamais rapproché d'un module installé.
+- `migration-establishes-the-source` [dc10c1b3]: Quand des noms sans source sont migrés, chacun reçoit la source qui l'établit, et non sa place de marché.
+- `migration-leaves-the-unsourced-out` [81b847ad]: Un nom que rien n'établit, ou que plusieurs endroits revendiquent, est signalé et laissé de côté, tandis que tout nom dont la source est connue est écrit.

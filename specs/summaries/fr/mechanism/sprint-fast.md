@@ -1,0 +1,28 @@
+- `when-it-is-chosen` [75082849]: Un petit lot de tickets choisit le sprint rapide quand une relecture par rôle et par ticket coûte plus qu'elle ne protège.
+- `first-steps-are-the-sprints, normal-sprint-unchanged` [085d0229]: Les étapes 1 à 3 sont celles du sprint normal, qui garde sa relecture et son verdict pour chaque ticket.
+- `merged-on-ci-alone, labelled` [8b881f4a]: Chaque ticket est fusionné dès que son CI est vert, et porte une étiquette qui marque son verdict comme tenu au niveau du sprint.
+- `one-global-review, aggregate-is-read-too` [755843a6]: Une relecture globale a lieu quand tous les tickets sont fusionnés : elle réunit les relecteurs requis et lit les modifications combinées.
+- `fixes-are-fixups` [b1fe552f]: Les corrections sont des commits fixup, sur des branches de correction issues de la branche du sprint, jamais sur elle.
+- `orchestrator-autosquashes-once` [e6269919]: Seul l'orchestrateur rassemble les correctifs et regroupe les commits de la branche du sprint, une seule fois.
+- `fixup-keeps-the-scope` [53e53ee8]: Un commit fixup garde la portée du commit qu'il corrige, car le regroupement conserve le titre de celui-ci.
+- `no-autosquash-under-live-work, autosquash-is-bounded` [8a377ff2]: Le regroupement attend tant qu'un ticket a une copie de travail ouverte ou une branche active, et ne se fait qu'après l'exécution.
+- `checked-again-after-the-squash` [cb874250]: Après le regroupement, le CI et la relecture globale sont refaits en entier avant que la pull request du sprint soit marquée prête.
+- `human-at-gate-3` [c6bdaea5]: Une personne fusionne la pull request du sprint, quel que soit le niveau d'autonomie : le contrôle 3 reste humain.
+- `closes-once-per-ticket` [2adeabf8]: Une fois prête, la pull request du sprint ferme chaque ticket une seule fois, et aucune pull request de ticket ne le ferme.
+- `verdict-on-the-sprint-pr` [dec64669]: Le verdict du contrôle 2 est écrit une fois, signé par son rôle, sur la pull request du sprint. Chaque ticket le lit là.
+- `sprint-verdict-or-not-run` [c533ac54]: Un ticket est effectué au contrôle 2 seulement si la pull request du sprint porte le verdict. Sinon il n'est pas effectué, et jamais approuvé.
+- `a-stated-override` [ef30f3b8]: Un choix humain remplace le verdict par ticket du rôle métier par un verdict de sprint. Noté ici, ce n'est pas une divergence.
+- `sprint-fast-stated-once` [9b5fca2d]: Un texte copié du sprint normal vers le savoir-faire du sprint rapide est refusé, car la règle est déjà écrite ici.
+- `green-merges-without-a-verdict, red-does-not-merge` [b8356cc5]: La fusion ne demande que le CI vert : un ticket au CI vert fusionne sans verdict propre, et un ticket au CI rouge est refusé.
+- `pending-is-not-approved` [da0a94c6]: Un ticket fusionné sans relecture globale encore faite est signalé « en attente de relecture globale », jamais approuvé.
+- `union-of-reviewers` [8ec62e7e]: Chaque ticket appelle ses relecteurs, cumulés pour la relecture globale. Un ticket à impact métier appelle le rôle métier pour toute la relecture.
+- `small-ticket-adds-no-reviewer` [1d127d43]: Un ticket petit et évident n'ajoute aucun relecteur, et un relecteur requis manquant reste manquant.
+- `contradiction-between-tickets` [76a23ee4]: Deux tickets qui passent chacun seul mais se contredisent sont signalés par la relecture globale comme un constat.
+- `sprint-verdict-serves-every-ticket, no-sprint-verdict-is-not-run` [faa98a3b]: Chaque ticket est effectué au contrôle 2 si la pull request du sprint porte un verdict signé, sinon il n'est pas effectué, avec sa cause.
+- `fixup-has-its-targets-scope, wider-fix-is-its-own-commit` [b53dc4b7]: Un commit fixup porte la portée de sa cible, et une correction qui élargit cette portée est un commit à part.
+- `rerun-before-the-pr-opens` [ea6aaa5a]: La pull request du sprint ne s'ouvre qu'après un nouveau passage réussi du CI et de la relecture globale sur l'état regroupé.
+- `human-merges-the-sprint` [815f8e4e]: Une pull request de sprint qui a passé les contrôles et porte un verdict est fusionnée par une personne, quel que soit le réglage automatique.
+- `normal-sprint-untouched` [88e1fe67]: Le savoir-faire du sprint normal garde son chemin par ticket, son verdict par ticket et sa vérification du contrôle 2 tels quels.
+- `absent-sprint-verdict-blocks-gate-3, sprint-verdict-meets-condition-4` [c9f12229]: Sans verdict sur la pull request du sprint, le contrôle 3 ne s'ouvre pas sans surveillance. Avec un verdict, chaque ticket remplit la condition 4.
+- `label-on-every-ticket` [1dc77fbd]: Avant son démarrage, chaque ticket porte l'étiquette du sprint rapide.
+- `live-branch-stops-the-autosquash` [2ce0b256]: Le regroupement ne se lance pas tant qu'une copie de travail d'un ticket est ouverte ou qu'une branche de ticket est encore active.

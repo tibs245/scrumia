@@ -1,0 +1,10 @@
+- `when-a-role-is-consulted` [fc699349]: Only four cases consult a standing role: unclear, missing or contradicted rule, change beyond its scope, interface contract at stake, question blocking several tickets.
+- `a-condition-not-an-invitation, every-entry-point` [5abe72ae]: The same condition holds for refinement, execution and review, and the rules state it, never as "when useful".
+- `the-report-says-who-was-asked` [f1fffaa1]: Every report says who was consulted and where the answer is noted, or why no role was needed. A silent report does not comply.
+- `unreachable-is-reported` [54a8729a]: An unreachable role is reported, naming the gap, never silently replaced by a general agent.
+- `asked-once` [2e6b6048]: A question blocking several tickets is asked once. Later tickets cite the answer instead of asking again.
+- `refinement-asks-the-owner` [6d3068a7]: When a refinement is blocked by a role's question, the answer is on the ticket, or the report names the unreachable role.
+- `none-consulted-says-why` [deeb7407]: A refinement that consults no role names the roles it could have asked and the condition that did not apply.
+- `execution-reuses-the-answer` [df080ecf]: An execution reuses the answer already noted on the ticket, without asking again, or says why it no longer holds.
+- `review-names-what-ran` [b7cd0f4b]: If a role cannot review a pull request, the description says so and names the stand-in, never presented as the role.
+- `one-consultation-per-pass` [24d57297]: Two tickets of one pass blocked by the same lane consult the role once, the second citing the answer.

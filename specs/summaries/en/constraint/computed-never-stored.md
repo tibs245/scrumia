@@ -1,0 +1,2 @@
+- `no-derived-file` [baf2fe7f]: Dependencies, what a feature includes and what is outdated are computed on each request, never stored in a file, so nothing goes stale or conflicts.
+- `progress-stays-in-the-tracker` [f7c02221]: Progress is never written in the specs or the proposals: it stays in the tracker.

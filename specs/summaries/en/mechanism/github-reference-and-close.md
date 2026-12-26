@@ -1,0 +1,8 @@
+- `reference-on-every-commit` [0307da9d]: Every commit on the branch carries a `Refs:` line to its ticket: it closes nothing and serves to find the commits.
+- `one-close-in-the-body, github-closes-not-a-skill` [703eccfd]: The pull request that delivers the change carries one `Closes`: GitHub closes the ticket at merge, and no skill closes it itself.
+- `no-keyword-in-a-commit` [66476756]: No commit carries a closing word, which works even from the default branch: repeated, it blurs which artefact closed the ticket.
+- `subject-line-trap` [4c9ddf22]: In a subject, a closing word followed by a number closes that ticket, even by mistake, `fix` included. Another ticket is cited in `Refs:`.
+- `closing-keywords` [cae18eef]: The closing words are `close`, `fix` and `resolve`, with forms such as `closes` or `closed`.
+- `closed-by-the-merge` [884ea3e8]: At merge, GitHub closes the ticket through the single `Closes`. No skill calls for it, and the `Refs:` lines close nothing.
+- `keyword-in-commits-refused` [a100b35f]: A branch whose commits each repeat the closing word does not conform, because several artefacts then claim the close.
+- `every-commit-found` [0ec3e40f]: Searching a merged ticket's commits must return every one of them. A partial result is a failure.

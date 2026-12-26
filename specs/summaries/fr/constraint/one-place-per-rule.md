@@ -1,0 +1,4 @@
+- `include-never-copy` [ffc6d3c1]: Une règle que plusieurs fonctionnalités suivent est une brique à part, incluse par son nom. Une autre valeur passe en paramètre, sans réécrire la règle.
+- `what-is-shared-is-true-everywhere` [304a0c21]: Une brique partagée ne dit que ce qui vaut partout. Ce qui n'en concerne qu'une reste chez elle, sinon la règle se trompe.
+- `not-shared-for-one` [62ea4db6]: Une brique naît quand une deuxième fonctionnalité en a besoin, ou quand une partie se lit seule. Découper plus coûte un saut sans rien gagner.
+- `long-repeat-refused` [db16ad5e]: Deux faits de huit mots ou plus, au même texte, font échouer la vérification, qui nomme les deux.

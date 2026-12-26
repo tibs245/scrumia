@@ -1,0 +1,7 @@
+- `value` [59241024]: Chaque idée reste lisible avec sa raison, qu'elle soit retenue, reportée ou refusée. Ainsi les idées nourrissent la feuille de route au lieu d'être construites sans demande, étudiées deux fois ou perdues.
+- `measure` [e74d688d]: Rien ne le mesure aujourd'hui. Il le montrerait : des ajouts relevés en relecture qu'aucun ticket ne demandait, et des idées reproposées après un refus.
+- `not-the-specs` [9e3e0bf3]: Rien dans une proposition n'est une règle. Les spécifications décrivent le produit, la proposition seulement ce qu'elles pourraient devenir.
+- `who-reads-what` [a3fa84c7]: Qui bâtit une brique voit le titre, l'état et la raison de ses propositions, pour s'en garder. Qui cherche des idées lit toutes, refusées comprises.
+- `two-on-one-fact` [368a40f0]: Deux propositions ouvertes qui écrivent le même fait sont signalées : l'une devra être retirée.
+- `builder-is-told` [b68af198]: Montrer une fonctionnalité affiche le titre, l'état et la raison des propositions non approuvées de ses briques, avec la mention de ne pas les construire.
+- `declined-is-found` [01b8dd78]: Une question décrivant une idée déjà refusée fait trouver sa proposition, avec son état.

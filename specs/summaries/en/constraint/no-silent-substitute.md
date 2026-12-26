@@ -1,0 +1,1 @@
+- `the-gap-is-said, a-stand-in-is-named` [38ebf66a]: When a value is missing, the answer says so. Any fallback is named as one, never presented as the real thing.

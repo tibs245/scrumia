@@ -1,0 +1,38 @@
+- `value` [5fc54753]: This module counts visits to a public web app without a consent banner, using refusals and a checklist. One added event silently removes the exemption, while the privacy policy still says otherwise.
+- `measure` [96bc1672]: Today nothing counts the measured apps that meet every condition.
+- `generic` [1c8e08bf]: The module stays general: the tool chosen is only an example, and no rule asks for a setting only that tool has.
+- `closed-catalogue` [43a15bcc]: Only the events listed in the specification are measured. An event in the code but missing from that list is a gap.
+- `one-module-owns-the-tracker` [8f38ab71]: One module owns the tracker. Pages declare their events by attribute, and nothing else touches its queue.
+- `cleaned-addresses` [eea6be7c]: The address sent is the page path's template, without query or fragment. The referrer is reduced to its origin.
+- `production-only, browser-signals` [b2e00611]: Nothing is measured outside production. The tracker does not load when the browser asks not to be tracked.
+- `objection-that-lasts` [a9cb1827]: The refusal is made from the privacy policy, in the cases listed, and lasts longer than the measurement. Without a readable marker, nothing is sent.
+- `control-accessibility-elsewhere` [a2d9bd5a]: Out of scope: the accessibility of the refusal control belongs to another feature, except its status area and three states.
+- `checklist-of-closed-questions` [ddd64197]: The exemption conditions are a checklist of closed questions. Campaign tracking falls outside the exemption and is written as a prohibition.
+- `which-regulator` [39d9adad]: The module names the French data-protection authority it draws on. A project under another authority replaces the checklist and keeps the structure.
+- `sent-directly` [d54df5d8]: The module sends its own data to the site's domain, with only the listed keys, and without loading the tool's script.
+- `proxy-opens-one-route` [0223ca27]: The proxy relays only the collection route, under stated conditions. It writes the visitor's address itself and keeps no log of that route.
+- `after-the-page` [d58f9e23]: Measurement starts after the page has loaded and gone idle. No failure reaches the page, and a test proves it.
+- `tool-and-database-apart` [7c219393]: The tool has its own database, read by no application role, and makes no outside call. Its administration stays off the Internet.
+- `no-cookie-is-not-no-tracker` [0e272f58]: "No cookie" does not mean "no tracker". Data stored with a computed identifier is pseudonymous, never anonymous.
+- `sources, regulator-prevails` [2161970f]: The rules draw on the authority's texts and on the tool's documentation. If they differ, the authority's current text prevails.
+- `legal-file-is-the-projects` [a87df6d7]: The module has no legal text of its own. Each project that adopts it writes its legal rules in its own specification.
+- `exemption` [a6d582e1]: The authority's exemption allows measuring without consent, when its conditions are met.
+- `catalogue, template` [a4fe88fa]: The closed list of events and their values, and the address with its variable part replaced by a placeholder.
+- `implement-entries, review-entries` [30cfd3b7]: The module adds to `implement` nine refusals, a checklist and the optional audit, and to `review` three refusals and the checklist.
+- `detector-command` [06248fc6]: The command `detect-direct-tracker-calls.sh` reports files outside the module that name the queue, `_paq` by default.
+- `layout` [6d4c8496]: The module keeps everything in its own folder: rules, script, audit, documentation and change log.
+- `detector-limit` [028fbb09]: The detector reads text only, so a call made through an alias goes unseen, and the audit says so.
+- `dated-by-the-audit` [f6bec133]: The audit asks when the authority's texts were last read. Without an answer, the project rereads them before its answers count.
+- `event-outside-the-catalogue` [690c88ef]: An event in the code but absent from the list is reported with its file and its rule.
+- `call-outside-the-module` [b48c68c1]: The script reports each page outside the module that calls the queue, and exits with code 3.
+- `raw-address` [0313182f]: An address sent with its query, fragment or variable part, or read by the tracker, is reported.
+- `literal-identifier-or-ignored-signal` [ef75e35f]: A site identifier written in the code, or a tracker loaded despite the browser's signal, is reported. An empty identifier is not.
+- `opt-out-too-short` [287cb632]: A refusal shorter than the measurement, a send despite an unreadable marker, or a missing control in the policy, is reported.
+- `marker-without-expiry-passes` [b4d32fa9]: A marker with no expiry, lasting until it is cleared, is not reported.
+- `question-by-question` [ea8f5291]: Each of the fifteen questions gets yes, no or not verifiable, with its source. A campaign tag is reported as outside the exemption.
+- `vendor-script-or-loose-body` [8a55b8c3]: A page loading the tool's script, a send to another domain, or an unlisted key is reported with its file.
+- `proxy-relays-too-much` [9f227948]: A proxy that relays a whole path, logs the route, or lets the visitor set the client address is reported.
+- `no-proxy-configuration` [1cb09129]: Without proxy configuration in the repository, the answer stays not verifiable, never yes.
+- `failure-reaches-the-page` [7fa54670]: A module without the three tests for a failed send is reported. A module that starts after load and passes them is not.
+- `shared-database` [40c46d2c]: A tool stored in the application's database, read by one of its roles, or with no retention or purge, is reported.
+- `generic-and-passes-the-gate` [cfd039e7]: Both checks pass, no file names a project or a ticket, and the tools named are only examples.

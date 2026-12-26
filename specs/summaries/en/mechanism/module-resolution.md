@@ -1,0 +1,9 @@
+- `reachable-and-run` [8272c6e8]: Declaring is not enough: the system decides what is reachable, the configuration decides what runs. A declared but disabled module is reported as absent, not as an error.
+- `undeclared-is-dropped` [7e184b09]: A module found on the machine but absent from the configuration is discarded: this project does not run it.
+- `finding-is-elsewhere` [f7b396b4]: Out of scope: how folders are searched, and the cases of zero or two answers, are described elsewhere.
+- `never-cached` [c9a517e7]: Present modules are re-read on every call, never cached. The configuration says which of them run.
+- `retired-shape-said` [029fc198]: The `modules` key alone is read, with no warning. The older shapes are read too, with a migration warning.
+- `empty-composition-named` [1ad5bf13]: A configuration that declares nothing says so, instead of staying silent.
+- `retired-list-holds-bare-names` [7e91a8b1]: A bare name is not a declaration under `modules`, but the old `extends` list held them and still resolves them.
+- `path-is-load-bearing` [8700e826]: The harness adds each enabled module's bin folder to PATH, so no module has to publish an executable.
+- `app-of-a-file` [70efd31b]: A file belongs to the application with the longest path that contains it.

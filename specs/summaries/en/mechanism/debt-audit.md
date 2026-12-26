@@ -1,0 +1,11 @@
+- `a-human-call-on-a-named-area, the-area-comes-first` [36b045d6]: A person triggers it on a perimeter named in advance: an audit of the whole project yields a list nobody sorts.
+- `for-what-no-ticket-walks-past` [9d53353f]: Debt met on a ticket's path is already filed by step 4 of `scrumia-ticket`. This occasion covers the rest.
+- `what-it-reads, runs-the-shipped-audits` [c941a796]: It reads the area with the audits of the plugged-in modules, and fixes nothing. The gap between spec and code is mostly read by hand.
+- `filing-is-its-own-step` [ff5dad25]: The audits stop at a list that dies with the session. Turning it into tickets is this occasion's own step.
+- `situated-and-unlabelled` [4fd9e48d]: Each ticket gives its file or perimeter, the fault and its severity, with no `scope/*` or `risk/*` label.
+- `files-never-fixes` [7e8c4010]: The debt audit files tickets and never changes code: a fix goes through a ticket with an acceptance criterion.
+- `asynchronous` [559a7d3b]: It is asynchronous: it reads records and writes tickets, roles judge in writing, and the human sorts a list.
+- `issues-and-no-code` [9b7152c3]: A debt audit on a named perimeter files situated tickets and changes no code.
+- `the-list-is-filed` [a103c9ce]: An audit run through the shipped skills ends with filed tickets, not a list lost with the session.
+- `no-label-of-its-own` [e3582209]: The tickets it files carry no `scope/*` or `risk/*` label of its own.
+- `no-area-refused` [f5daf5b9]: A debt audit requested over the whole project, with no perimeter named, is refused before it starts.

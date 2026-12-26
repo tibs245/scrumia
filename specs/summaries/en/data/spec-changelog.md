@@ -1,0 +1,8 @@
+- `an-entry` [b750bab1]: One entry per notable change, newest first: the date, a one-line title, the ticket carrying the change, its category, and whether it breaks what exists.
+- `never-the-why, three-places-for-history` [aebbfffe]: The changelog never says why, the ticket does. History lives in three places: the changelog for what and when, commits for who, tickets for why and the paths rejected.
+- `only-what-exists-when-written` [5912ee9c]: An entry names only what exists when written: the ticket yes, the pull request number no. An empty field gets a placeholder, which looks filled.
+- `one-change-per-entry` [7164339d]: An entry classifies one change. A change spanning two categories makes two entries, since one label would be false for half of it.
+- `categories-in-the-catalogue` [fa2c3298]: The catalogue states which categories exist, and why the Keep a Changelog set is narrowed.
+- `no-reasoning-in-an-entry` [302c9db5]: An entry gives the date, a title, the ticket, the category and whether it breaks, with no reason for the change.
+- `issue-yes-pr-no` [d6f0e230]: An entry carries the ticket number, known when written, never the pull request number, and no field serves as a placeholder.
+- `two-categories-two-entries` [a38b2b5c]: A change that adds one rule and alters another makes two entries, each with its own title.

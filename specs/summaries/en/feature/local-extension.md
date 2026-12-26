@@ -1,0 +1,13 @@
+- `value` [98975dd1]: A project may add a module of its own, kept in one of three declared places and found by one search. Without this, it would fork the whole marketplace, and the fork would stop receiving updates.
+- `measure` [acc02382]: Number of steps from a module on disk to its appearance in a register: the aim is one declaration and nothing more.
+- `most-needs-are-smaller-than-a-module, home-of-what-fits-no-shape` [0e1f4ac3]: Most additions are smaller than a module. What fits none of the three shapes belongs to this feature.
+- `extended-without-a-module` [05d1a80e]: A project with only local material is correctly extended, and nothing treats it as holding a malformed module. Its configuration folder is not a module.
+- `precedence-is-elsewhere` [076a735f]: Where a local directive sits against a module's, and which one wins, is set by the feature on module composition.
+- `claims-stay-true-for-a-clone, declared-absence` [aaf6e050]: What the project's `CLAUDE.md` claims stays true for a clone without local material. A capability out of a clone's reach is a declared absence, with no failure.
+- `two-comparisons` [d0cbe462]: Each declaration is compared with what this machine finds. Each `CLAUDE.md` in its scope is compared with the resolved state, to say whether it stays true.
+- `the-cost-of-a-shared-checkout` [8a5bf183]: A module or directive inside the project travels with the clone. A shared folder travels with nobody, and a module on one machine cannot be handed on.
+- `a-clone-is-told-and-works` [d04b0d98]: A clone that cannot find a shared module reports it as absent, and the registers render without it, with no failure.
+- `only-local-material` [72a4dc73]: A project whose only extension is local directives is correctly extended, and its directives appear, with no finding of a missing or malformed module.
+- `a-directive-needs-no-installation` [2e5fadb7]: A directive added to a register appears with no module to create, version or install.
+- `contract-roots-are-not-local-material, contract-roots-beside-a-directive` [5912ad6d]: Contract roots are reported by the contracts that declare them, never as local material, with or without a directive, and no finding calls them malformed.
+- `the-bound-and-its-exclusion` [64504122]: The rules of local material name its three forms and exclude project content declared by another module's contract.

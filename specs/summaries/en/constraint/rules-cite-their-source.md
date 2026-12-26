@@ -1,0 +1,3 @@
+- `cited-or-not-shipped, never-a-source` [d2e391e7]: A rule without a recognised source is not shipped, and an opinion piece or forum answer never counts as a source.
+- `removed-when-no-longer-stated` [f7417b76]: A rule the source no longer states is removed, never reworded.
+- `one-file-per-behaviour` [f8d59dd6]: This specification describes what the module does, not good practices: those live in the module's rules, one file each, each cited.

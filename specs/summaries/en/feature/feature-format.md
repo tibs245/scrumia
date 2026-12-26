@@ -1,0 +1,51 @@
+- `value` [7e3cd3f7]: Anyone who writes or reads a spec needs targeted files with declared limits: a reader loads only what the task needs, and a missing file means something. Without that, every ticket becomes an investigation.
+- `measure` [9e36f222]: Measured by the number of problems the validation check finds in the specs, which CI keeps at zero.
+- `targeted-files` [3f3f24a6]: A feature is a folder of targeted files, each covering one angle for a defined reader. It is not one document that grows without end.
+- `business-stratum` [15bdba82]: The business level says what and why, with no screen, API or tech choice. It is the reference for the other level.
+- `app-stratum, app-to-app-stays-in-its-app` [512f2c6d]: The app level says how one single app delivers its share, never two. A feature may cite another app without covering it.
+- `app-without-a-parent` [3cd49c1a]: Without a business parent, an app feature is allowed only if purely technical, and its index must say so. Otherwise, write the business feature first.
+- `references-go-up-or-across` [06b5cc45]: References go from an app to the business, or to another app. A business index may point to its implementation, without its rules depending on it.
+- `referenced-never-copied, value-of-the-share` [5f62e161]: Each rule lives in one place only, in the business feature that owns it. The app refers to it, keeps only its own case and its value, never a copy.
+- `what-licenses-nesting` [7346f1b5]: Nesting requires a parent that sets what any answer must hold, the child being one such answer. A dependency or a mention stays side by side, linked.
+- `a-parent-is-a-full-feature` [e445bdbf]: A parent carries all its mandatory files, each with its own content. No folder that only holds children is allowed, at any depth.
+- `depth-bounded-by-structure` [d760a222]: Depth follows structure, not a number: a child of a child is valid if each level has its own content and a constraint the parent does not state.
+- `nesting-declared-on-both-sides` [0c915d28]: Parent and child both declare the link, and the child takes its parent's level.
+- `closed-link-keys` [0b0dbf1c]: Index links use a fixed set of keys: four structural, declared on both sides, the others simple references. `Cited by` marks the home of a finding.
+- `three-part-boundary` [b5fc2d7e]: Each file states what it holds, what it may hold and what it must not hold, naming the file for each exclusion. One membership test settles any clash.
+- `business-or-ux, business-or-tech` [baf54bd0]: A journey step with no screen goes to business, one naming a screen goes to the UX file. A product promise stays in business, its implementation goes to tech.
+- `tech-or-archi` [eb61dd9b]: A data flow staying inside one app goes to the tech file. One crossing several apps, tied to an epic, goes to `archi.md`.
+- `ux-or-qa` [3afe76b6]: An accessibility property written in prose goes to the UX file. A testable check becomes a tagged acceptance criterion. A design system rule is cited, never copied.
+- `the-index-indexes, index-sections-declared-once` [bf30cd56]: The index holds only the brief, the links and the file table, in sections the template sets. A rule or rationale found there is a defect.
+- `no-ticket-in-a-spec` [8d28bbb4]: A spec cites no ticket and no pull request. Only the changelog points at tickets. Elsewhere, write the fact and search the tracker.
+- `value-stated-first` [5a3c66d4]: The business file answers four questions: for whom, what it brings, why, and whether it is measured. An unstatable value marks the feature for splitting or deletion.
+- `global-index` [58b51231]: The specs root holds a global index, one line per feature. A tool generates it, nobody edits it by hand, and the check fails on any drift.
+- `absence-is-information` [c4d10875]: An optional file exists only when it has content, never filled with N/A. Its absence means there is nothing to say on that subject.
+- `mandatory-files-escape-the-content-test, the-specs-module-declares-the-mandatory-set` [c377c048]: Mandatory files skip the content test: their absence is only a gap. The specs module declares that set, and another module may set a different one.
+- `a-consumer-delegates` [aae4be43]: A consumer hands the writing to the module's own skill, without touching its files or inferring the set from CLAUDE.md. Until the contract declares it, the set stays unknown.
+- `four-mandatory-files` [b81bbe97]: The scrumia-specs module declares its two categories together, in its catalogue. Four files are mandatory everywhere: index.md, qa.md, CHANGELOG.md and business.md. The rest are tested on their content.
+- `closed-questions, declined-subjects-reported` [a7f41239]: Each optional subject carries closed questions, each with a default answer. The author reports the subjects set aside and the answer that set them aside.
+- `project-may-fix-a-subject` [234070cd]: A project with steady obligations may set each subject: always required, by context or off. A required but empty subject says so, with a date.
+- `no-inline-history` [818ffd69]: A spec keeps only its current version: no "formerly" wording, no struck-through section.
+- `archi-only-in-a-cross-app-epic` [4d1ab597]: `archi.md` exists only in an epic touching two or more apps, and describes how they exchange. Not in an app feature, not outside the features.
+- `archi-dies-with-its-epic` [886a786f]: `archi.md` is deleted when the epic closes, not merely left unmaintained. What must outlive the epic becomes a project architecture decision.
+- `splitting-is-elsewhere, enforcement-is-tooling` [77566da6]: Out of scope: when to split a feature, with its numeric guardrails, and automated checks. The feature that implements those checks owns them, with no guarantee here.
+- `no-surface-of-its-own` [77333d80]: The format is a documentation convention: no personal data, payment or regulated content, no security risk, no interface or library, and never two apps touched.
+- `enacted-by` [0334960e]: No app feature applies the format. The scrumia-specs module does, with one tool to create features and one to walk them.
+- `the-operational-catalogue` [82360775]: The module's operational catalogue holds the angles, the categories, the membership tests and the decision rule. Each angle keeps its limits and review checklist beside it.
+- `created-because-it-has-content, no-file-saying-nothing` [33974066]: An optional file exists only when it carries concrete content. Without a subject, no file at all, not even a N/A one.
+- `mandatory-files-whatever-the-subject` [fa7d28a2]: Whatever the subject, the four mandatory files exist at both levels. An audit reports any missing one as a defect. The two categories are declared together in the catalogue.
+- `parent-referenced, one-app-each` [9f8cf534]: An app's business file refers to the parent and keeps only its own case, without copying its wording. Each app has its folder, and no folder covers two apps.
+- `archi-in-the-epic` [94909c84]: An epic touching two or more apps keeps its `archi.md` in its business feature, and nowhere else. What must outlive the epic becomes a project decision.
+- `archi-deleted-at-close` [3258c3e5]: An epic closed, shipped or abandoned, has its `archi.md` deleted. An `archi.md` left in a closed feature is a defect.
+- `mandatory-set-never-assumed` [2d271a81]: A consumer hands the writing of mandatory files to the module's skill, without setting the set or inferring it from CLAUDE.md.
+- `entry-states-its-boundary` [349e2de6]: Each catalogue entry names what the file holds, may hold, must not hold, and where each exclusion goes. An entry that only describes its subject is a defect.
+- `rule-hidden-in-an-index` [f9adca8e]: A rule, decision or rationale found in an index is a defect, to move to its own file. It is removed only if it already lives elsewhere, cited.
+- `stray-section-detected, global-index-cannot-drift` [0257e48a]: Validation fails on an index section outside the template, or on a global index not regenerated after a change, and names the culprit.
+- `one-risk-scale` [bd371cdd]: Two features rating the same risk axis use the catalogue's single scale. An accepted risk records its rating, reason, named acceptor and revisit condition.
+- `ticket-reference-refused` [aca625cb]: A ticket or pull request reference outside the changelog fails validation, and the fact is written in words instead.
+- `value-is-readable` [6a008e05]: Each business file states who it is for, what it brings, why it matters and whether it is measured. An unstatable value makes the feature a split or deletion candidate.
+- `dependency-is-not-nesting` [317a9709]: A mere dependency leaves two features side by side, linked. Nesting happens only when the parent sets what any answer must hold.
+- `nested-on-both-sides` [67ae739a]: A nested feature is declared by its parent as well as by itself. The parent carries all its mandatory files, each with its own content.
+- `unknown-link-key` [4cff2f93]: An index using a key outside the fixed set is flagged, as is a structural link declared on one side only.
+- `declined-subject-named` [79c8dd2e]: The report names each declined subject with the answer that declined it. A subject missing from the report looks the same as one never considered.
+- `no-error-on-depth-alone` [e772fcca]: Depth alone raises no error. An error is raised for a folder holding a child but no content of its own, or for a structural link declared on one side.

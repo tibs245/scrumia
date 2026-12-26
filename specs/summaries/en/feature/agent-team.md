@@ -1,0 +1,30 @@
+- `value` [546dfd0f]: You know who is consulted and who is not. Each role is bounded by what it refuses: a manager never decides a business rule, and a disagreement stays visible.
+- `measure` [49e54dab]: Nothing counts today how often a role's refusal held or was crossed. Only a reading of the spec and the exchanges checks it.
+- `words-in-an-arbitration, verdict-line` [ae93914a]: A verdict is a role's explicit answer: approved, with reservations, or blocked, signed on the ticket.
+- `standing-roles, every-role-refuses-something` [20155de4]: Four standing roles carry the work, and each states its scope and its explicit refusal.
+- `manager` [38b4271b]: The manager keeps the board, routes tickets and settles business against tech. It never decides a business rule, the architecture, or the final merge.
+- `business` [8af72b45]: Business owns business rules and their acceptance criteria. It leaves the architecture to tech and the priorities to the manager.
+- `tech` [07570e44]: Tech owns the architecture, API contracts and code quality. It leaves business rules to business.
+- `designer` [fab52679]: The designer owns visual identity and legibility. It never decides the message, the architecture, or a value the design already sets.
+- `empty-slot-no-role` [7cf415f9]: A role whose slot is empty does not exist: it would only guard its own taste.
+- `manager-comes-first` [c97bd28f]: The manager acts first on every ticket, gives it one scope label, and prepares each sprint.
+- `business-needs-a-business-rule, tech-from-scope-m` [a608175f]: Business joins an L ticket that changes a business rule, and tech any M or L ticket.
+- `label-at-entry-diff-at-exit` [66ec99f3]: The label decides who is consulted at entry. The real diff decides who reviews at exit.
+- `three-always-escalate, arbitration-does-not-average` [56ec625e]: A disagreement, a missing business rule, or a shared contract change always reaches you, whatever the mode, with no compromise.
+- `role-off-goes-to-the-human, manager-off-still-escalates` [141a4c80]: If business or tech is off, its question comes to you. If the manager is off, escalation still reaches you.
+- `model-in-the-agent, opus-is-the-ceiling` [e972366d]: Each role's model is set in its agent file, and all run on opus, never fable by default.
+- `two-sessions-for-two-sprints` [45bd61c4]: Preparing the next sprint during a run takes a second session, and the two meet only through the board.
+- `last-writer-wins` [c9e73d96]: Shared state has no lock or claim: the last write stands, with no error, and each session rereads before deciding.
+- `out-of-scope` [d36a1c50]: Out of scope: the model-choice grid, locks on concurrent writes, and personal, payment or user content.
+- `verdict-posted-by-the-role, the-gate-is-elsewhere` [faf6d685]: The role writes its own verdict, not the executor. Which reviews are required is set elsewhere.
+- `where-the-roles-live, who-calls-them` [f521a408]: Roles are agent definitions, called by the ticket's review step, never by its first step.
+- `business-asked-on-its-trigger, contract-only-leaves-business-out` [5a0542db]: An L ticket changing a business rule calls business at entry, not a plain contract between apps.
+- `manager-delegates-the-substance` [42148590]: The manager never answers an architecture or dependency question itself. It hands it to tech.
+- `disagreement-reaches-the-human, autonomous-still-escalates` [95dbef3c]: A disagreement between roles reaches you with both positions and no compromise, even in autonomous mode.
+- `unlabeled-stays-out-of-the-sprint` [c3650db0]: A ticket with no scope label is left out of the sprint as unscoped.
+- `one-session-cannot-prepare-the-next` [bfe0f735]: A session running one sprint cannot prepare the next. A second session does it, through the board.
+- `foreign-role-survives-a-reconfiguration` [4e97620d]: A role from another module is reported active and left intact after a reconfiguration.
+- `disabled-tech-is-not-replaced, empty-design-slot-offers-no-designer` [bc92b002]: A disabled role is never replaced. Without a designer, the gap is stated, not filled by taste.
+- `review-not-run-as-the-role-says-so` [ba9dfd25]: If a role's agent cannot be called, the verdict says so, and a general agent never passes as that role.
+- `last-write-stands, stale-write-accepted` [0d11f943]: On one card, the last write stands with no error, even when it rests on a stale read.
+- `verdict-names-its-role` [47ebfde4]: The comment is signed by the role, with the Verdict prefix, one of three outcomes, and the ticket.

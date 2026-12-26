@@ -1,0 +1,6 @@
+- `compared-on-entry` [cb7070f7]: Each new idea is compared with all others, declined ones included. Resembling ones show, and nothing is written. A plain search lists the five nearest, blocking nothing.
+- `look-then-judge` [20f79bf9]: Whoever submits opens the resembling ones. If question and reasons hold, it is a known choice and they stop. Otherwise they give the unweighed reason and resubmit, naming those read.
+- `resembles-by-its-words` [76369f05]: Two texts resemble each other by their rarer words, the words all specs share counting little.
+- `limit-other-words` [00626b98]: Known limit: the same idea said in entirely different words is not noticed.
+- `known-choice-is-shown, written-once-looked-at` [468a0399]: A settled idea shows its answer, who settled it and when, and nothing is written. Resubmitted with the decision looked at, it is written.
+- `unrelated-goes-through, never-over-another` [cb69ca32]: An idea resembling nothing is written at once. A name already taken is refused, the file left intact.

@@ -1,0 +1,25 @@
+- `value` [3bd3f6a0]: Ktor's defaults are permissive, so this module states the shape the library asks for as refusals, for servers, clients or both.
+- `measure` [a9bb89c8]: Nothing counts how many projects ship these habits, because their failure stays silent until load.
+- `documentation-is-the-single-source, no-surface-of-its-own` [cebf1656]: Only what the Ktor 3.x documentation states is a rule here. The module adds no interface, regulation or security control of its own.
+- `taken-alone, no-dependency-on-zod` [039cc388]: This module works alone, in a server, an app or a CLI. It can pair with Zod, and neither module requires the other.
+- `solid-http-wiring, anchored-in-the-library-seams` [1b464ce0]: HTTP wiring goes through the library's own installed features, such as authentication, logging and serialization, not improvised code.
+- `eight-families-and-a-ninth-rule` [de45d700]: Ktor's eight rule families are each stated once here, and a ninth keeps HTTP status out of error handling.
+- `status-is-not-effect-semantics` [6b7f67ed]: An HTTP status is not a domain outcome. Turning it into a failure is misplaced unless named, exhaustive and on the client side.
+- `not-the-build-wiring, not-the-typed-error-paradigm, not-the-kotlin-language, not-multiplatform-interop` [32963fe3]: Error models, build files, Kotlin code and multiplatform setups each belong to other sources, not to this module.
+- `the-shape-is-elsewhere, only-home-of-the-ktor-rules` [893c2c83]: The common module format belongs to another feature. The Ktor rules are written only in this module, and no other feature restates them.
+- `no-settings` [ee829b68]: This module reads no ScrumIA setting. Each configuration value it needs is named by its key and lives in the project's own files.
+- `three-registers` [5405c1f2]: The module adds rules to three registers. A project using none of them pays nothing.
+- `implement-entries, review-entries` [08d4a760]: Writing code gets nine refusals and one audit, and reviewing gets the same nine for a reviewer.
+- `find-spec-entry` [997aab3d]: The `find-spec` register maps eleven short keys to rule files inside this module.
+- `extends-is-the-single-source` [8a676581]: A project adopts this module only by listing it in its configuration. Enabling it elsewhere gives it no rules.
+- `a-rule-file, the-audit` [a6f06969]: Each rule file gives the refusal, its replacement, the reason and its sources. The audit asks nine questions in order and changes no code.
+- `the-audit-description, stops-on-another-major` [6e26f26c]: The audit says when to run it and targets Ktor 3.x. On Ktor 2.x, it stops at the version check and reports drift.
+- `declared-to-the-marketplace` [2b13cef9]: The module's name, version and texts are declared in its manifest, the marketplace and the site.
+- `tried-alone` [736ca2c1]: Each check runs on a plain JVM Ktor project that uses none of the three related modules.
+- `activates-alone` [639e1cb0]: In a project using only this module, the listing shows it, and its rules reach the three registers.
+- `server-and-client-apart` [ab6027be]: Each rule names the server or the client it concerns, and content negotiation names each side's installation site and type.
+- `route-outside-the-tree, hand-rolled-parse, check-inside-the-handler, println-in-a-handler, literal-port-or-secret` [f23f1ece]: The audit flags each faulty server example under its own rule, and flags it again on a second run.
+- `per-call-client, status-turned-into-a-failure` [c25dedb0]: The audit flags a client built for one call or missing `expectSuccess`, and a status turned into a failure without naming the cases.
+- `real-port-test, protocol-that-does-not-fit` [dc7d4623]: The audit flags a test on a real port, a one-way websocket and an event stream that cannot resume.
+- `passes-the-anatomy-check` [b19bb2f2]: The module passes the structural check with no findings, and repository validation exits cleanly.
+- `paths-stay-inside, stated-in-one-feature` [91194cd9]: Every location the registers read stays inside this module, and a search of the specs finds the Ktor rules only in this feature.

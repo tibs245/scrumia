@@ -1,0 +1,3 @@
+- `patterns-with-their-cost` [260dfa62]: Le module fournit des motifs pour les problèmes récurrents de son sujet. Chaque motif donne sa source, ses compromis et l'échec qu'il évite.
+- `design-and-audit` [2cee23f2]: Le module enseigne à concevoir et à auditer son sujet, pas seulement à savoir ce qu'il doit être. L'audit refuse la forme qui passerait sinon.
+- `reader-can-catch-it` [4a715036]: Le lecteur repart avec le principe, et sait repérer l'erreur typique du sujet.

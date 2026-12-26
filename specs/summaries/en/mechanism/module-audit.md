@@ -1,0 +1,12 @@
+- `takes-what-has-to-be-read` [74b4d9d5]: The audit takes in what must be read to judge: a file answering two questions, an index holding content, a rule copied instead of pointed to.
+- `a-skill-not-a-binary` [a1122226]: The audit is an agent skill, not a program: a closed checklist of questions, asked one at a time, on one file at a time.
+- `no-rule-of-its-own` [d792fb23]: Each question restates one rule of the standard, in closed form. The audit adds no rule: what it cannot ask that way belongs to the procedural check, or to nothing.
+- `cheap-or-never-run` [3b0a7f0e]: The questions are simple enough for the cheapest model, otherwise the audit would run only once, when the standard is written.
+- `never-rewrites-what-it-criticises` [96ef7feb]: The audit writes nothing, and holds to that more strictly, since it could offer to rewrite the file it just judged.
+- `url-read-once-that-day` [8c21df8e]: Each address is opened that day only, with no cache, retry or guessed redirect, so a later move goes unseen. A blank home page belongs to the procedural check.
+- `two-questions-in-one-file, long-on-one-question` [b69477a3]: A file that answers two questions is a finding. A long file on one question is not.
+- `index-carrying-a-rule` [4e6b099c]: An index holding a rule found nowhere else is a finding, and the finding names that index.
+- `closed-questions` [a3055106]: Each checklist question takes yes or no, names one rule of the standard, and is answered from one file alone. None states a rule of its own.
+- `operative-doc-cited` [0dc5a668]: A skill applying a rule it does not state, by pointing outside, is a finding. The finding names the reference, even written as a bare path.
+- `provenance-cited` [b90b1ee0]: No finding when a skill points outside only for a rule's reason, or cites with its licence a source nobody can copy in.
+- `publication-that-does-not-resolve, no-publication-field` [bd63b27c]: A publication address that does not resolve that day is a finding naming its file and field. No address, no finding.

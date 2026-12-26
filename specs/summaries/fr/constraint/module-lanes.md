@@ -1,0 +1,15 @@
+- `refining-module-is-ordinary` [56266be6]: Un module qui en affine un autre se déclare comme les autres, à côté du module d'implémentation. Aucun réglage ne le met à part.
+- `refining-module-owes` [2c423acb]: Il affine un point nommé du contrat et fonctionne seul. Il livre trois savoir-faire, documente ses réglages et ne se classe jamais.
+- `paradigm-in-every-language` [41dcb514]: Un module de paradigme ne garde que des règles valables partout. Une règle propre à un langage est mal placée : elle passe à son module, avant fusion.
+- `paradigm-stands-alone` [b3beae8c]: Un module de paradigme s'active seul, sans autre module nécessaire à ses règles. Il se fusionne indépendamment des autres modules.
+- `paradigm-names-no-language` [ef3364dc]: Un module de paradigme ne nomme ni type, ni mot-clé, ni bibliothèque d'un langage. Le faire est une dérive, signalée comme règle mal placée.
+- `typed-effects` [5a6b5b10]: Le module des effets rend explicite qu'une fonction décrit un effet sans l'exécuter. Ce principe vaut quelle que soit l'approche choisie, qui s'y ajoute sans le remplacer.
+- `typed-effects-boundary` [3d5a72b5]: Le module des effets se déclare comme les autres. Son README renvoie le paradigme, la concurrence et les statuts HTTP vers d'autres modules.
+- `typed-effects-approaches` [d08655c4]: Un projet qui n'utilise qu'une approche ne compte aucune règle des autres comme essentielle. Les modules choisis par le projet décident des approches en vigueur.
+- `typed-effects-library-agnostic` [5f770ecf]: La référence est citée par son adresse web, jamais importée : le module ne dépend d'aucune bibliothèque.
+- `web-design-lane` [7b03a9f5]: Le module de conception web fournit identité, jetons et composants aux interfaces web. Ses jetons sont des variables CSS. Ses décisions ne visent que le web.
+- `material-design-lane` [69b7420b]: Le module Material 3 couvre Android et Kotlin multiplateforme : jetons, composants, thèmes, accessibilité. Il fixe les seuils de toucher, de contraste et de description.
+- `design-lanes-never-mix` [34d93149]: Les deux domaines de conception ne partagent aucun vocabulaire. Emprunter un terme à l'autre domaine est refusé, des deux côtés.
+- `which-design-lane` [ba46cd1d]: Un projet Android prend le module Material 3, un projet web celui de conception web. Les deux ensemble restent deux domaines indépendants.
+- `vocabulary-check` [a76f7804]: Le module de paradigme vérifie son vocabulaire à chaque intégration continue. Il ignore son README et la ligne de pied qui cite les langues vérifiées.
+- `language-token-refused` [ee572fa1]: Un mot propre à un langage ajouté à une règle fait échouer le contrôle, qui le nomme. La réécriture avant fusion se vérifie à la relecture.

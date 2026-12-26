@@ -1,0 +1,22 @@
+- `value` [7d78186a]: Whoever writes, audits or changes a module needs a stated shape, judged by a verdict that no careful reader must supply.
+- `measure` [145d1618]: We count the findings on this repository's own modules, and how many validator checks are already covered elsewhere.
+- `slow-not-silent` [3fb59166]: The failure is slow, not loud: an agent loads a whole skill for one sentence, and a defect ships because no reader caught it. A module can break every rule and still compose, so a check must run.
+- `the-one-test` [9bdb1c7a]: A module is well made when an agent finds the right line without loading the rest, and no defect ships unnoticed.
+- `not-pluggability, not-what-a-change-costs` [a43761ca]: Out of scope: what a module owes to be pluggable, and what a change costs, belong to other features.
+- `one-concern-per-file, three-concerns-before-splitting` [7a2d4b6a]: One file answers one question. Split only from about three distinct concerns on a topic, never by line count.
+- `an-index-routes` [cc8a24d4]: An index says what exists and when to open each part, and nothing else.
+- `carries-the-docs-it-needs, the-modules-copy-runs` [bca4d6fa]: A document a skill needs ships inside the module, and the module's copy is the one that runs.
+- `lost-when-unreachable, the-act-not-the-form` [a7e44008]: A document carrying a rule or method ships with the module, except an external source nobody can vendor, cited with its licence.
+- `one-authority-two-surfaces, both-may-reach-one-rule` [0f252670]: A program decides what it can judge without reading for meaning, and the audit reads the rest. A rule may be shared, never asked twice.
+- `who-judges-an-outward-reference` [a4bc4976]: The audit judges whether an outward reference is operative or only its origin. The check should flag it, but that part is a debt.
+- `a-consumer-adds-only-its-own` [a6652fd0]: A consumer adds only what the checks do not cover, and repeats nothing they do cover.
+- `kept-until-taken` [89c1a857]: A rule a check could decide stays with the consumer, named as such, until the check takes it.
+- `nothing-is-written` [eed8700d]: The checks write nothing: no repair, no created file. Module creation does that, with a human in front.
+- `nothing-is-ranked, a-finding` [1469b221]: A finding names the module, the file and the rule, with no severity. It does not mean the check itself failed.
+- `absences-are-rules-too, never-inside-a-module` [c04b3177]: Absences are checked like presences: no duplicated rule, broken link, missing script, or published name that cannot run.
+- `shipped-data-is-checked` [247d9005]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
+- `a-role-ships-its-agent` [2d812c89]: A module declaring a standing role ships that role's agent. A role enabled without its agent is a finding.
+- `no-screen-no-privilege` [510c0df6]: There is no interface, no personal data and no privileged access. The checks read only the module's own tree and write nothing.
+- `four-runs-write-nothing` [f4bf75b5]: Four runs over a faulty module create, repair and reformat nothing, and each second run reports what the first did.
+- `the-gate-delegates, what-the-gate-keeps` [d9a59d12]: The marketplace gate takes each shared rule from a check, never verifies it twice, and keeps only what no check applies.
+- `one-shape-for-both` [2ab2396a]: Findings from the check and from the audit share one shape: module, file, rule and one line, with no sign of their origin.

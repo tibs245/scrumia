@@ -1,0 +1,6 @@
+- `marketplace` [61dac96f]: For a need of everyone running ScrumIA, the module lives on the marketplace, which anyone can declare. Its source is the owner and the repository.
+- `shared-checkout` [e7da11fc]: For one person's need across projects, the module lives in a shared folder that each machine names for itself. Its source is shared.
+- `inside-the-project` [88beaa46]: For a need of this project alone, the module lives in a modules folder beside the configuration. Its source is local.
+- `exactly-one, location-is-not-a-slot` [86db75cb]: A module lives in exactly one of these three places, which is neither a slot nor a source. It fills at most one slot.
+- `narrowest-first` [646a8327]: From narrowest to widest: the project, a shared folder, then the marketplace.
+- `declared-outside-its-tree` [8319d0e7]: Its origin comes from each project's configuration, or for a marketplace from its own manifest, never from the module itself.

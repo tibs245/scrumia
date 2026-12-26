@@ -1,0 +1,13 @@
+- `what-is-recorded` [18903199]: A deviation is a human decision against the policy, or a refused split. It is recorded once, in one place, in fields, and found by its cell.
+- `posted-before-the-work` [16771250]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
+- `reason-is-mandatory` [7fde75fb]: The `Reason:` line is mandatory: a deviation without a reason is flagged as non-compliant, not counted as explained.
+- `issues-only` [0199f63e]: The search sees tickets only, so a deviation posted on a pull request is invisible.
+- `nobody-reads-on-a-schedule` [c8050f03]: Nothing reads these deviations on a set date, and nobody is assigned to do it.
+- `shape` [4049d0f5]: The `Deviation:` line gives the kind, cell, policy, model run and author. The `Reason:` line follows and may span several lines.
+- `kind` [c6334b0d]: `override` means a human decision against the policy. `split_refused` means a split the cell preferred, which proved impossible.
+- `cell` [861c018e]: The cell takes the scope and risk in the axes' own vocabulary. Without a scope label, it starts with `unlabeled`.
+- `policy` [0c9c28c2]: The policy is taken word for word: a model name, a split with a fallback model, or a plain split.
+- `ran` [aa93d1cd]: The model that actually ran the ticket.
+- `who` [3c793dea]: For `override`, `human` followed by the handle of the decision maker. For `split_refused`, the skill that judged the work indivisible.
+- `cells-do-not-collide` [30f62fc0]: `L/low` does not match `XL/low`, so the cell token alone tells two cells apart.
+- `no-reason-not-counted` [9474abee]: A deviation whose `Reason:` line is missing or empty is flagged non-compliant, not counted as explained.

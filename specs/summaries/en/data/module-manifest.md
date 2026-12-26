@@ -1,0 +1,5 @@
+- `the-file` [b3501944]: A module's manifest is the file `.claude-plugin/plugin.json`, which the module ships itself.
+- `always-present` [674ade37]: Every manifest carries a name, a version and a description.
+- `publication-fields, other-conditional-fields` [7d974ac9]: The fields repository, homepage, author, license and keywords appear only when the module has something to fill them with.
+- `component-fields` [ad569987]: A component field appears only when the module ships that component, and types names the file declaring each noun it adds.
+- `only-what-the-schema-defines` [851bc40e]: A manifest carries only fields the plugin schema defines, the schema alone being authoritative. Invented keys and conditional fields filled in early are refused.

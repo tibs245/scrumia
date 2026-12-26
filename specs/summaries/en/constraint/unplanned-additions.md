@@ -1,0 +1,6 @@
+- `look-first` [40febd77]: Before adding what the ticket does not ask, look whether the idea was already thought of. Declined or postponed, it is not built.
+- `needed-by-a-criterion` [0b3ed089]: A criterion of the ticket cannot be met without it: build it, and say so in the pull request.
+- `real-risk` [dd22f75e]: Leaving it out leaks data, loses data or stops the service: stop and ask the person.
+- `already-a-rule` [0ad7c5b3]: The project's rules already require it, so it is not an addition: apply them.
+- `a-shortcut-taken` [179ae446]: Something was knowingly left worse than it should be: open a technical debt ticket that says what will force it to be repaid.
+- `everything-else` [3903a038]: Write an `undecided` proposal and carry on with the ticket. The idea keeps the benefit of the doubt without entering the product unseen.

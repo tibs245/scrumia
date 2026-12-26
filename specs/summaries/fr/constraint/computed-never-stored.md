@@ -1,0 +1,2 @@
+- `no-derived-file` [baf2fe7f]: Dépendances, contenu d'une fonctionnalité et péremption se calculent à chaque demande, jamais dans un fichier, donc jamais périmé ni en conflit de fusion.
+- `progress-stays-in-the-tracker` [f7c02221]: L'avancement n'est jamais écrit dans les spécifications ni les propositions : il reste dans l'outil de suivi.

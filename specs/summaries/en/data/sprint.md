@@ -1,0 +1,16 @@
+- `name, order` [f75cc1d1]: A sprint has a non-empty name that identifies it, and an integer order unique in the project.
+- `objective, testable` [bea3b932]: The objective is non-empty text. The testable list shows what a person can really try once the sprint is over, not just what is coded.
+- `source` [2131af4a]: The source has a kind among milestone, tickets, column or other, with a non-empty reference.
+- `tickets` [d8f31351]: The ticket list is not empty. Each ticket has a positive number unique in the sprint, a title, a description and its status.
+- `state, resolved` [9c8cff95]: The state is planned, running or done. The last-updated time is set by the module, never given by the agent.
+- `a-lot` [d7af43bf]: A lot is what you ask to take into account: a milestone, ticket numbers, a column or other. A sprint is one such lot, recorded with its source.
+- `not-the-sprint-of-dev-flow` [e76825b3]: It is not the development flow's sprint, a batch run on its own branch. No roadmap sprint runs that way, and such a batch need not be on the roadmap.
+- `order-is-unique` [1d064f53]: A new name taking another sprint's order is refused, naming that sprint. A known sprint keeps its order.
+- `testable-never-silently-empty` [af90639c]: An empty testable list must say nothing is testable, and that sentence never goes with a non-empty list. Otherwise it is refused.
+- `form-not-truth` [0540bd80]: The module checks the form of the testable list, not whether it is true: judging that stays with the agent and the reader.
+- `recorded-by-name` [990f393d]: A sprint recorded under an existing name replaces it whole. Under a new name it is added. Each recording resets the time.
+- `older-shape` [51f81069]: A sprint stored in an older, incomplete shape shows what it has and says what is missing, without failing.
+- `replaced-by-name` [013f0b4a]: A sprint recorded again under the same name shows only its latest objective, and both sprints stay visible.
+- `malformed-refused, same-order-refused` [cddaf1b4]: A malformed call, or a name taking an order already used, is refused with its reason, and nothing is stored.
+- `nothing-testable-said` [56025b81]: An empty testable list must say nothing is testable, or it is refused. The pane then says so in words.
+- `older-shape-draws` [96d94e57]: A sprint stored with only a name, an order and an objective shows, saying its source and testable list are missing.

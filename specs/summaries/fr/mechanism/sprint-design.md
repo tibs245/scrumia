@@ -1,0 +1,19 @@
+- `one-analysis-before-the-sprint` [34bccf6d]: La conception du sprint se fait une fois, entre le lot et le lancement, par les rôles concernés. Les exécutants l'appliquent sans la refaire.
+- `on-the-branch-before-any-worktree, durable-decisions-are-spec-edits` [b2452210]: Les décisions durables sont des modifications de spécification, sur la branche du sprint, avant toute copie de travail.
+- `the-spec-is-the-record` [aa3b38ad]: Une décision écrite seulement dans la page n'est pas prise : la spécification fait foi.
+- `footprints-are-the-input, crossed-by-a-tool` [ad07bc72]: Chaque ticket porte une empreinte. L'outil la croise avec le code tel qu'il est aujourd'hui et signale les conflits : il calcule, la conception décide.
+- `seams-first, then-one-section-per-app` [a328a6a6]: La conception ouvre sur ce qui traverse les applications. Puis elle prévoit une section par application, sur les fichiers qu'elle touche.
+- `model-the-project-names` [3f4c3a45]: Le projet choisit le modèle qui écrit la page. Sans choix, le plafond du module s'applique, et la présentation le dit.
+- `bounded` [0d7daadf]: La conception nomme des surfaces, un ordre et des décisions partagées, jamais l'intérieur d'un ticket. Une seule page, une seule réunion.
+- `the-rest-is-the-draft-pr` [7617d4b9]: Ce qui ne vaut que pour ce sprint, ordre et conditions compris, va dans sa pull request en brouillon.
+- `validated-with-the-batch` [971b554f]: Une personne valide le lot et la conception ensemble, au même moment. Le lancement reste sa décision, et la conception n'ajoute aucun contrôle.
+- `what-it-does-not-prevent` [05326770]: Limite connue : un lot qui retire un nom utilisé par un autre, dans un fichier neuf, échappe aux empreintes. Une recherche finale reste le dernier filet.
+- `sprint-design-stated-once` [f9001390]: La règle n'est écrite qu'à un seul endroit. Les autres textes y renvoient sans la répéter.
+- `shown-with-the-batch` [1131668e]: Au moment de la validation, le lot et la conception sont montrés ensemble, les jonctions en tête.
+- `no-design-or-no-seams` [f7ff3e15]: Un lot lancé sans conception, ou avec des sections par application sans jonctions, est un échec.
+- `decisions-before-the-first-cut` [55311b45]: Les décisions partagées sont enregistrées sur la branche du sprint avant la première copie de travail, et chaque branche part de là.
+- `decision-only-in-the-page` [51069eb6]: Une décision présente dans la page, mais absente des spécifications, est un échec.
+- `draft-pr-carries-the-order` [99cf65a1]: Une pull request en brouillon, ouverte sur la branche du sprint, porte l'ordre, les lots fusionnés et les conditions.
+- `crossing-reports-and-decides-nothing` [6720acb7]: Le recoupement des empreintes signale une surface disparue ou un retrait encore utilisé, sans rien trancher.
+- `missing-footprint-is-said` [32ecfd3d]: Un ticket sans empreinte est signalé comme tel, jamais ignoré.
+- `inside-of-a-ticket-sent-back` [f39eb31e]: Une ligne qui détaille l'intérieur d'un ticket, sans nommer de surface, d'ordre ni de lot, retourne au ticket.

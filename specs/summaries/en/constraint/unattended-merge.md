@@ -1,0 +1,20 @@
+- `four-conditions` [db534eeb]: An unattended merge needs four conditions, and none makes up for another. If one is missing, a person merges.
+- `condition-level` [6795b5f1]: The autonomy level must be autonomous. Guided and assisted always keep a person at gate 3.
+- `condition-every-path, eligible-change` [d07e55e1]: Every changed file must match an active category. One file outside them rules out the whole change.
+- `condition-ci-green` [d4d52c33]: The automatic checks must be green. A single red one always blocks the merge.
+- `condition-verdict-on-record, silence-is-no-verdict` [a4f6c92f]: A favorable verdict, attributed to a reviewer, must be on record. A missing verdict, even if a check did not run, is a refusal.
+- `named-categories-only, no-all` [371d4f81]: Only categories named for the whole project may merge without a person. There is no 'all', no general rule, and no default.
+- `list-is-closed` [5d128dcb]: A category missing from the list does not count at all. The list is read from the default branch when the check runs.
+- `list-is-explicit` [6ac5b473]: Each category lists its files, and nothing is inferred from the absence of other files.
+- `malformed-list-is-reported` [db48843c]: A list that breaks these rules is reported, never quietly narrowed.
+- `paths-no-category-admits, never-widens-itself, what-that-protects` [05137d63]: No category admits the product, the specifications, the decisions or the project's configuration, which cannot widen itself.
+- `where-each-part-lives` [8af45a28]: The conditions are written here, once. The list lives in the project's configuration, and the trace in the tracker.
+- `all-four-hold` [f30eb49a]: A change with all four conditions met merges without a person.
+- `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
+- `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
+- `empty-list-merges-nothing` [e036b4e3]: With an empty list of categories, nothing merges without a person.
+- `criteria-read-the-rule` [cd670750]: The last criteria are checked on the text of the rule, even if nothing yet runs the check.
+- `value-space-is-a-list, nothing-offers-all` [efe4a5bc]: The setting is a list of named categories, empty when there are none, never a single value. No source offers all, or any synonym.
+- `mixed-change-not-eligible` [275e013e]: A change mixing one covered file and one outside any category does not merge without a person.
+- `scrumia-paths-never-eligible` [eb1fac52]: A change touching the project's configuration never merges without a person.
+- `defined-once` [7820acc9]: The conditions are defined once here, and other texts point back to them.

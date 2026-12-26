@@ -1,0 +1,32 @@
+- `value` [faeb8b80]: A procedure useful in several places becomes a compliant module, made in one guided pass. Without it, the module would be improvised, so never checked.
+- `measure` [91eb6d7f]: A module the pass produces should show no finding at the check, and a promotion rewrites no file.
+- `the-pass, clean-on-the-first-check` [7c56a49c]: The pass asks, refuses, and can end having created nothing. Its output passes the check first time, or the pass is unfinished.
+- `states-none-of-the-standard` [b9633a1f]: The pass applies the structure rules described elsewhere and never copies them.
+- `created-where-first-used` [26f100c3]: A module is created where its need is narrowest, and moves only if that need shows up elsewhere.
+- `not-the-marketplace-first` [04d25f9a]: Publishing before a second use costs a version and a delay on every fix. Starting inside the project costs nothing.
+- `promotion-moves-never-reshapes` [82bd9d17]: A promotion moves the module and what declares it, rewriting none of its files. It is neither a release nor a version change, though either may follow.
+- `the-manifest-does-not-move` [e4e3ee02]: The module's manifest stays identical through a promotion, version included. The marketplace entry derives from it, never the reverse.
+- `honest-from-creation` [26cc7042]: Created in a project, a module keeps the manifest it would have anywhere, minus only the fields false here. Promotion adds nothing on the way.
+- `demotion` [fe7eaef7]: A module serving one project moves back into it. Adopters are told through the versioning rule, or the gap is named.
+- `editing-is-the-same-pass, names-the-commit-signal` [97b2358f]: Editing runs the same pass and check as creating, with no shortcut. The pass names the commit's type and scope, and announces no level.
+- `below-the-threshold, enumerates-no-destination` [a30cd36a]: One standing rule, or fewer than about three distinct concerns, makes no module. The pass points to the placement tree and never copies it.
+- `no-slot-for-a-module` [dbcb640f]: No new slot unless a real project would fill it differently. Otherwise, one more capability, or a module filling no slot.
+- `refusals-not-guidance` [0ed191f5]: These rules are written as refusals, because an agent asked for a module will create one.
+- `writes-nothing-for-nothing` [7c2b0b7c]: When there is nothing to write, the pass writes nothing. A placeholder counts as a finding.
+- `who-checks-the-manifest` [3c93a61e]: The check enforces the manifest's schema fields. The audit confirms that a named publication exists.
+- `no-promotion-onto-a-name-in-use` [a7845a48]: A promotion onto a taken name is refused before anything moves, naming the module in place, its source and the names it would capture.
+- `two-ways-out, carried-at-the-moment-of-the-move` [c6f5ead5]: Two ways remain: rename within the versioning window, or choose another destination. Only a name still taken at the moment of the move counts.
+- `no-mechanics-here` [e905c441]: No mechanism here: the check and the search outside the marketplace are described elsewhere, and the pass is an agent skill.
+- `first-run-clean` [ad7a64b5]: If the need has at least three distinct concerns and no module answers it, a full pass yields a module accepted with no edit.
+- `this-projects-need` [42be7c72]: A need that belongs to this project alone yields a module inside it, with the inferred reach stated so it can be contested.
+- `one-persons-need` [137c0477]: One person's need across projects yields a module in the shared checkout, reached through the standard resolution, not a path the pass writes.
+- `anyones-need` [92c2b919]: A need of everyone running ScrumIA targets the marketplace, and two obligations, versions and a removal window, are stated before anything is created.
+- `promotion-is-byte-identical` [b600bbe0]: A promotion changes only the location and the declarations. Every file stays identical, manifest included with no field added, and the check verdict too.
+- `demotion-invents-nothing` [44f20539]: A move back into one project rewrites no file. Adopters are told through the versioning rule, and nothing else.
+- `edit-introducing-a-finding, findings-already-there` [1c09a92b]: An edit that creates a finding is reported before success, and findings already present are shown apart.
+- `type-and-scope-no-level` [6c53e68e]: A change to what a skill tells the agent names the commit's type and scope, points to the versioning rule, and announces no level.
+- `one-rule-is-not-a-module, two-concerns-are-not-a-module` [31f61a7b]: One rule, two concerns, or a procedure no register asks for makes no module, and the tree names the destination.
+- `slot-refused` [09931f16]: A slot claimed without a real project to fill it is refused, and the pass offers one more capability or a module without a slot.
+- `three-absences` [824f1c4a]: A module with no register, no setting and no published name has no register file, no settings section and no empty heading. A dependencies file remains allowed.
+- `created-nothing-is-a-result` [77de59d3]: When the pass finds no module warranted, it says so with its reason, changes nothing, and counts as a success.
+- `shadowing-move-refused, swap-refused` [88f3ddc0]: A promotion onto a taken name is refused before anything moves, and a name swap is refused until the new name is published at the destination.

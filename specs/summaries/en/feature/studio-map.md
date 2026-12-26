@@ -1,0 +1,27 @@
+- `value` [9f3e2efd]: For the person who designs the product: they see what features are made of, what a change reaches and what does not hold together, without opening files one by one.
+- `measure` [2fefaf28]: Nothing measures it today: it is judged in use, in a real design session.
+- `map` [ec271317]: Shared bricks sit left, features right. Reaching a brick, by pointer or keyboard, lights up what is tied to it, directly or not.
+- `brick` [68d5ae48]: A brick opens on its subject, its card of counts and what it shares. Relations, weight and tickets have other tabs.
+- `every-rule` [abe54cab]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
+- `lists-in-order` [b9deca83]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
+- `types-stand-out` [5594b2ce]: Each type shows its colour, frame and picture at the head of its list, with its name, what it answers and its line count.
+- `origin` [83167ac2]: Each line says where its rule comes from: this project, or the module that ships it, with its colour and picture.
+- `show-and-hide` [2e392ff0]: Each type can be hidden or shown, and so can each origin when there are several. What is hidden stays hidden from one brick to the next.
+- `length` [3e39936b]: Summaries say in plain words what rules say, opening on them word for word. Titles name them. Full view shows all. A rule with no summary shows its title.
+- `old-summary-is-said` [e2074190]: A summary whose rules have changed since is marked to be read again, and still shows.
+- `numbered-sketch` [22ea7c1f]: The sketch stands beside the rules it draws, joined by a number. What they already have without the feature is grey.
+- `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
+- `relations` [2d1d6400]: One brick stands in the centre, with what it includes and the features sharing it. One sentence says how many features a change can reach.
+- `narrow-screen` [b866a5b4]: On a narrow screen, lines disappear and columns stack. Everything stays reachable.
+- `local` [17e19d88]: It rereads a local folder at each reload, since an agent may write to it. The network serves only to open tickets of tracked items.
+- `copy` [be1f8061]: The same interface can be written as one file that opens in a browser, read only.
+- `every-brick-is-on-the-map` [eaa7a127]: On a folder of composed specs, the map shows every brick.
+- `markup-stays-text` [9da465a6]: A fact holding markup shows as plain text in the one-file copy, and cannot break the page.
+- `narrow-screen-fits` [36544fd1]: On a 390-pixel screen, no screen scrolls sideways.
+- `keyboard-lights-the-map` [5245e6c8]: On the map, a brick reached by keyboard lights what is tied to it, even as the page scrolls under a still mouse.
+- `brought-rules-are-shown` [0f5da4b3]: A feature including shared bricks shows every rule that holds for it, once.
+- `ordered-lists` [54594025]: On a feature's page, types keep their order, the essential first, and every line names its origin.
+- `origin-hidden` [336f621a]: When a module is hidden, only the project's rules remain.
+- `summary-opens-on-its-rules` [bae6eb96]: An opened summary shows the rules it sums up, word for word.
+- `hidden-until-asked` [e0403783]: A type hidden on one brick stays hidden on the next, and one control shows it again.
+- `relations-both-ways` [87aba35f]: A feature's relations draw what it includes and the features sharing it, tied by lines.

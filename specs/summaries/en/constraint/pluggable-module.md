@@ -1,0 +1,15 @@
+- `three-things` [bdd7990e]: A module owes three things, no more: a `SKILL.md`, never assuming another module is present, and references that stay inside it.
+- `silent-breakage-is-the-test` [2d4ddf20]: An item joins the list only if skipping it breaks silently, which leaves out the extension data files.
+- `skill-md` [b4ede731]: The `SKILL.md` is the module's entry: its settings and what an agent must know. Without it, the module cannot be composed.
+- `never-assumes-another` [547edadc]: A module never assumes another's capability is present: if it is missing, it says so, proposes the next step, and does not guess.
+- `cited-by-name` [d6e4af9d]: A module cites another by name, never by a relative path. Nothing turns that name into a module at runtime.
+- `reaches-nothing-outside, another-module-s-file` [a36e0998]: Every reference stays inside its module, or it does not resolve. A file of another module is reached by its published name, never by a path.
+- `running-a-name-is-not-resolving` [29811ef3]: Running a published name is not resolving at runtime: the name is written, fixed, and easy to search for.
+- `document-of-no-module` [78db5736]: A document belonging to no module is copied in, or cited by its absolute public address.
+- `own-home-rule-restated` [bd73f5f5]: A feature rule of the home repository is restated before its citation, which then serves only as a reference.
+- `resolves-in-either-layout` [be206e86]: From the installed root, every reference stays inside. Neither a green validator nor a session in the home repository proves anything.
+- `named-gap-then-continues` [506a4458]: A missing capability is reported in a precise message, and the work carries on in degraded mode, with no error and no guessed layout.
+- `no-degraded-mode-without-settings` [799afdc2]: When the missing piece is the resolver the module's settings pass through, there is no degraded mode, and the skill stops.
+- `reaches-another-by-name` [9e9d5c7f]: A skill reaching another module's capability names that module, never by a path or a runtime call.
+- `restated-for-a-consumer` [eb78c3d8]: For a consumer, a cited feature rule of the home repository is restated in full. The citation is only a reference.
+- `restated-at-home-too` [c0edac56]: Even in the home repository, the rule is restated in plain words, and it agrees with the cited text.

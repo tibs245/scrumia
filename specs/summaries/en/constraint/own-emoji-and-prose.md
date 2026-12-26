@@ -1,0 +1,1 @@
+- `emoji-and-prose` [af27242a]: The module has an emoji no other module uses, and its text exists in both French and English.

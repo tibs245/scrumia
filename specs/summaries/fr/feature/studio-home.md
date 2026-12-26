@@ -1,0 +1,20 @@
+- `value` [3bd18e1f]: Quiconque ouvre le projet trouve ce qu'il cherche, quel que soit son rôle. L'arbre montre ce que fait le produit, et un raccourci mène de partout à une fonctionnalité, une règle ou la vue utile.
+- `measure` [f041e852]: Rien ne le mesure aujourd'hui. On le juge en regardant un nouveau trouver une fonctionnalité dont on lui a parlé.
+- `tree` [ca1d844f]: La fenêtre s'ouvre sur toutes les fonctionnalités, une carte par domaine, dans l'ordre du projet. Une fonctionnalité se déplie sur ses briques, et celles-ci sur leurs propres briques.
+- `no-area` [ffd9587a]: Les fonctionnalités sans domaine ont chacune une carte à part, en fin de liste. Celles encore au format ancien suivent, signalées comme non converties.
+- `tags` [e5a0b57e]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
+- `marks-of-a-brick` [9ee82ef5]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
+- `area-is-a-tag` [e9a791c9]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
+- `change-a-picture` [2e5f0e17]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
+- `drawer` [ceb0f967]: Choisir une brique ouvre un tiroir : son but, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.
+- `views` [ac7dbca3]: Un menu à gauche mène à chaque écran, et se replie sur un écran étroit. Tickets, documentation et liens apparaissent si un module ou le projet les apporte.
+- `to-do` [a628706a]: Ce qui attend une personne rassemble les questions ouvertes, les choix pris seul par un agent, les idées prêtes ou non triées, et les incohérences. Les tickets n'y sont pas.
+- `quick-search` [e2bf1985]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche depuis n'importe quel écran. Vide, elle propose les écrans. En tapant, elle trouve fonctionnalités, liens, briques, décisions, idées et règles.
+- `keyboard-only` [acc2d319]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
+- `opens-on-the-tree, unfolds-on-its-bricks` [ab1eeaa9]: Chaque fonctionnalité figure dans l'arbre, les anciennes marquées comme non converties, et déplier une fonctionnalité montre ses briques, puis celles de chacune à leur tour.
+- `drawer-without-leaving` [dc53c34a]: Un tiroir ouvert au clavier montre tout son but, et Échap le ferme en rendant le focus à la fonctionnalité.
+- `picture-for-everyone, picture-already-taken` [cc117ffd]: Choisir une autre image ne modifie que le fichier de cette brique. Une image déjà portée par une autre brique est refusée, et cette brique est nommée.
+- `tags-narrow-the-tree` [2275e9eb]: Choisir une marque ne garde que les fonctionnalités qui la portent.
+- `shortcut-to-a-feature, shortcut-to-a-view` [d6a30d56]: Sans souris, le raccourci ouvre une fonctionnalité à partir d'un bout de son nom tapé, et propose tous les écrans tant que rien n'est tapé.
+- `no-answer-is-said` [9bc2a6cc]: Des mots qui ne correspondent à rien donnent un message qui le dit, et Entrée ne mène nulle part.
+- `escape-gives-the-focus-back` [277ecb39]: Échap ferme la recherche et rend le focus au lien qui l'avait ouverte.

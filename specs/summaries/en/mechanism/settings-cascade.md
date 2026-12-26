@@ -1,0 +1,27 @@
+- `three-layers` [bcd1e31c]: Three layers stack, the last one winning: shared settings, the module's own parameters, then local settings, never committed.
+- `order-decides` [c720011f]: Layer order decides, and no way of writing a value overrides it. The order is written where the layers are, so it is checkable.
+- `own-key-in-params` [eb1f0ba4]: A key one module reads belongs in its parameters. Shared settings hold only what no module owns.
+- `per-machine-layer` [18106cdf]: The local layer lets one machine hold its own value. Two machines can then read different values from the same modules: ask the tool.
+- `value-never-absence, what-a-higher-layer-keeps` [5200f75c]: A key written bare carries no value, so the layer beneath answers. An empty block keeps everything below, and an empty list replaces it.
+- `no-other-subtraction` [36301e63]: No layer otherwise removes what lies beneath it: a key truly absent must be deleted from the layer carrying it.
+- `read-through-the-cascade` [94aa4fe3]: A module reads its settings through the cascade, never straight from the file, which would ignore the local layers.
+- `names-its-retired-nest` [82afc6b3]: A module still reading an old section names it to the resolver, which reconciles only what it was told.
+- `unresolved-stops` [2e41f10c]: A module that cannot resolve its settings names what is missing, suggests a fix, and stops, never using defaults.
+- `defaults-said-out-loud` [0090b4b3]: A module may hold a default for a minor setting and says so when it applies. Never for what it exists to resolve.
+- `unresolvable-is-never-cleared` [03c158f7]: A configuration becomes unresolvable only when no layer carries its block, never because one was cleared.
+- `provenance-names-what-answered` [5c43777e]: A layer left with only bare keys is not named among the layers that answered.
+- `normalised-before-merging` [11a2fd37]: Each layer is brought to the current shape before layers combine, because old and new shapes coexist during migration.
+- `shape-within-a-layer` [5c762ff2]: Within one layer the current shape wins key by key. Across layers, the higher layer wins whatever its shape.
+- `merged-per-key` [59afdbdc]: Layers merge key by key, never by picking a whole block, or settings written in the other block are lost.
+- `nulls-dropped-first, absent-nest-is-clean` [df11dccd]: Nulls are dropped before layers combine. A retired section that no layer carries resolves empty, without error.
+- `nest-closes-consumers-first` [b56f94e1]: A retired section closes in the modules that read it first, and in the resolver last, as the version rules set.
+- `later-layer-wins` [c58e8b93]: The local layer wins, then the module's parameters, then shared settings. This order is written where the layers are.
+- `shared-key-stays-in-the-base` [a56c5b3b]: A key several modules read stays in shared settings, and all of them see it without moving it.
+- `raw-read-misses-overrides` [0a3d138f]: A module reading the file itself sees only the shared value, and misses both the module and local overrides.
+- `unresolved-says-so` [df586167]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
+- `diagnostic-still-runs` [5bcbd839]: A diagnostic command still runs when settings cannot resolve, and reports that failure as one of its checks.
+- `shape-never-outranks-layer` [3aa0ce8b]: The higher layer wins whatever shape it uses.
+- `both-shapes-in-one-layer` [095b3f11]: Within one layer, the current shape wins key by key, and the old shape only fills what remains.
+- `finished-migration-resolves` [695a12d3]: A module naming a retired section that no layer carries still resolves, carrying nothing from it.
+- `bare-key-defers, all-bare-layer-not-named` [dcb116c7]: A bare key is not a value, so the layer beneath answers. A layer of only bare keys is not named as having answered.
+- `bare-cell-defers` [d30f4e5d]: A bare cell in a table lets the layer beneath answer, while a cell written empty is an answer.

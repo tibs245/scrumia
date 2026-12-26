@@ -1,0 +1,2 @@
+- `extends-the-implementation-modules` [ccf19aea]: The module extends the implementation modules concerned. A project using one gains what the module brings, and one using none pays nothing.
+- `taken-directly` [441cf1d0]: A project without these frameworks can use it directly as an implementation module. Limiting it to one framework is only a default, not a requirement.

@@ -1,0 +1,13 @@
+- `a-label-has-a-reader` [11c89fe7]: A label exists only if something reads it, or as a marker for people.
+- `one-meaning-per-label` [9e7b38eb]: A label read two ways becomes two labels, and the second one drifts.
+- `gates-ignore-the-scope-label` [d6ab0e92]: Gate 2 routes by what the change actually touches, not by the scope label: a label cannot check itself.
+- `manager-reads-scope` [9b03b4cf]: The manager reads scope at entry to decide whom to ask, and at exit to announce the review: a help, not a gate.
+- `absent-label-default` [0595928f]: Without a label, the default applied is stated, never applied silently.
+- `discussion-is-not-a-ticket` [ff18f300]: A discussion is not a ticket awaiting refinement: counting it as one makes the backlog unreadable.
+- `discussion-has-no-card` [02605b54]: A discussion is created without a card. If a person adds one by hand, the board still leaves it out.
+- `discussion-stays-findable` [12708a23]: A search on the label finds every discussion, open or closed: the only way to see what stays unresolved.
+- `scope, risk` [483626b0]: `scope/*` and `risk/*` are the two axes of the execution matrix, read by the model choice.
+- `epic` [830535cb]: The `epic` label is read by no script: it marks the ticket for people scanning the board.
+- `sprint-fast` [dbffce2e]: `process/sprint-fast` is read by the gather and the retrospective: it flags a verdict held on the sprint's pull request.
+- `discussion` [15dddccf]: `discussion` is the only label read by subtraction: it removes open points that are not work from status readings.
+- `discussion-filed-without-a-card, carded-discussion-is-a-failure` [34c29b86]: A discussion created without a card appears in no column or board reading: a card placed on it is a failure.

@@ -1,0 +1,34 @@
+- `one-integration-branch` [71f92582]: Each sprint has its own integration branch, cut from the default branch and pushed before the first working copy. Two sprints never share a branch.
+- `deleted-on-merge` [2ba99982]: The sprint branch is deleted once it merges into the default branch, so it cannot serve as the next sprint's base by accident.
+- `slug` [780d298a]: The branch name comes from the milestone title in lowercase, each run of special characters becoming one dash. Every tool must compute it the same way.
+- `cut-from-the-sprint-branch` [897acd02]: Each ticket branch starts from the sprint branch, never from the default branch, and its starting point is always given explicitly.
+- `named-after-its-final-intent` [48f12dad]: A ticket branch carries the type of what it delivers at merge, not that of its first phase, from its first commit.
+- `one-branch-one-pr` [3e17c6e8]: The specification and implementation phases of a ticket share one branch, closed by one pull request. There is no second branch and no handover between them.
+- `ticket-pr-targets-the-sprint` [c020df57]: A ticket's pull request targets the sprint branch, and its text carries the ticket reference without any closing keyword.
+- `closed-by-the-sprint-pr` [a573344e]: A ticket is closed only once, by the sprint's pull request. A closing word in a ticket pull request would close it too early.
+- `review-against-the-sprint` [ab56484c]: The review compares the work to the sprint branch, not the default branch, so it does not see other tickets' changes.
+- `merge-commit-never-squash` [7124981b]: The sprint merges through a merge commit, never a squash, or the ticket references disappear. Only that commit closes the sprint.
+- `not-rewritten-under-live-branches` [0a90a71d]: The sprint branch is never rewritten while a ticket branch depends on it. One exception, described in another specification, is allowed.
+- `card-waits-in-review` [b948769f]: A ticket's card stays in review until the sprint merges, then moves to done. This state is read on the pull request, never on the board.
+- `outside-a-sprint` [75bc81c8]: A ticket started outside a sprint works as before: with no sprint branch, it starts from the default branch. It never requires a sprint branch.
+- `sprint-branch-stated-once` [f6d51324]: This rule is written only here. The skills that cite it do not repeat it, since two copies could diverge.
+- `pushed-before-the-first-worktree` [d08aa49e]: Before the first working copy of a sprint, its branch exists locally and on the server, with the default branch's tip as its only commit.
+- `no-sprint-branch-on-the-remote` [21f98ffa]: A first working copy made without a sprint branch on the server is spotted before any pull request, since its base stays the default branch.
+- `merge-base-is-the-sprint-tip` [19882ecb]: When a ticket branch is cut, its common base with the sprint branch is the tip of that sprint branch.
+- `missing-start-point-shows` [86951951]: A working copy made without a starting point has the default branch's tip as its common base, and the criterion fails.
+- `prefix-of-the-delivery` [fecb6c73]: A ticket branch that delivers a feature and its implementation carries that type from the start, with no rename and no second branch.
+- `example-of-a-phase-prefix` [1e7f1eb0]: An example that names the branch after its first phase leads to a second branch or a rename, and that is a defect.
+- `one-branch-counted` [5e832e6b]: A ticket counts one branch and one pull request, even with two phases. A pull request per phase does not conform.
+- `skill-asking-a-second-branch` [574b9e4f]: An instruction that asks for a second branch for the implementation, after specification edits, fails this criterion.
+- `base-and-refs-only` [a76f1d44]: A ticket's pull request targets the sprint branch, and its text carries the reference with no closing keyword at all.
+- `closing-keyword-in-a-ticket-pr` [0c19643c]: A ticket pull request containing a closing keyword closes the ticket before its work reaches the default branch, and the criterion fails.
+- `early-fix-stays-out-of-the-diff` [67a24b80]: A ticket's review does not contain a fix made earlier on the sprint branch, only the ticket's own work.
+- `default-base-misroutes` [b44742fa]: A review that compares to the default branch routes on other tickets' changes, and the criterion fails.
+- `merged-then-gone` [6c0af4f8]: Once the sprint has merged, the merge is a merge commit, and the sprint branch disappears locally and on the server.
+- `squash-loses-references` [d04aa729]: A sprint merged by squash keeps the reference on one commit at most, or none, and other tickets vanish from the history.
+- `not-done-before-the-sprint-lands` [803d838b]: A ticket merged into the sprint branch stays in review until the sprint merges into the default branch.
+- `done-with-the-sprint` [486f7b4b]: When the sprint's pull request enters the default branch, the card moves to done through the usual transition.
+- `direct-ticket-unchanged` [fd518572]: A ticket started by hand outside a sprint targets the default branch, carries a closing word, and runs without requiring a sprint branch.
+- `unresolved-sprint-falls-back` [75952b38]: If the sprint branch cannot be found, the ticket's base stays the default branch's tip.
+- `both-skills-cite-it` [ed7b9fce]: Both skills cite the rule without restating it, and it is stated only once.
+- `a-copy-that-diverges` [cdb0d575]: A copy of the rule that differs in starting point, base, merge or deletion is a finding to correct.

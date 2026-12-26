@@ -1,0 +1,2 @@
+- `keyed-by-register, no-consumer-named` [7b9037d2]: A contribution is keyed by its register and names no skill, module or app.
+- `five-fields` [1f91acaf]: Each contribution states its name, type, when, a one-line summary and where its rule sits.

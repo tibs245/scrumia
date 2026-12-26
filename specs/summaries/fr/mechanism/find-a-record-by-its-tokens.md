@@ -1,0 +1,5 @@
+- `why-a-comment` [df464b49]: Un commentaire porte le contenu à côté du ticket : une étiquette n'en porte pas, et un champ ferait migrer l'état vers le tableau.
+- `trust-the-token` [77cf1bbb]: Dans tout le projet, un enregistrement se reconnaît à son marqueur, car son seul préfixe repère aussi les textes qui en parlent.
+- `qualifier-never-folded` [a601c888]: Le filtre sur les commentaires est une option à part, jamais facultative : glissé dans la requête, il renvoie tout le dépôt sans avertissement.
+- `read-one-ticket, search-the-project` [8d9761d5]: Pour un ticket, on lit ses commentaires. Pour tout le projet, on cherche dans leur texte deux termes qui doivent être présents ensemble.
+- `found-without-opening-tickets` [db53f044]: Un enregistrement se retrouve par ses marqueurs sans parcourir le tableau. Un terme absent ne renvoie rien. Une recherche de tout le dépôt échoue.

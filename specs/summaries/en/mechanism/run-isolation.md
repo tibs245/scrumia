@@ -1,0 +1,8 @@
+- `orchestrator-decides` [519c3b8b]: The layer assembling a batch picks its mode, and a ticket running alone never decides for itself.
+- `sprint-orchestrator, one-layer-creates-the-worktree` [a84c18c9]: A sprint picks the mode and creates the worktrees, while the executor never creates one and stops if the branch is missing.
+- `human-orchestrator` [56e889b3]: A human starting one ticket alone decides whether to isolate the work, from a tree already on the ticket's branch.
+- `relative-path-from-the-cwd, what-they-create-may-vanish` [ca072421]: A worktree is tied to the folder it was made from, which may vanish, so what matters must be committed.
+- `executor-uses-the-tree-it-is-given` [d67a28a7]: The executor works in the tree it is given and never makes a second one, which would nest it inside itself.
+- `direct-call-states-its-precondition` [bc27d526]: A ticket started directly by a human states it needs its branch checked out, and stops instead of isolating itself.
+- `torn-down-tree-loses-nothing` [8cc08f7a]: A commit made before a pause survives a deleted worktree, but uncommitted work there is never guaranteed.
+- `one-layer-says-it` [fdb5c394]: Exactly one of the two skills says who creates the worktree, and the other refers to it without repeating it.

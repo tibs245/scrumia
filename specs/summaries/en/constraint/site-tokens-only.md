@@ -1,0 +1,3 @@
+- `values-from-the-tokens` [1a0638c2]: The site draws no colour, spacing or duration of its own: all come from the shared design values. The one exception is the geometry of a control that appears once.
+- `derived-not-copied` [0fea85da]: A derived tint, such as a wash or a glow, is calculated from its source and never copies its value.
+- `theme-is-a-token-redefinition` [3210a627]: A theme redefines the shared values once, for light and dark. No section writes anything per theme.

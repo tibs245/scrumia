@@ -1,0 +1,3 @@
+- `same-keys-in-every-language` [61dba315]: Texts load through the same path in every language. A key present in one language but missing from another fails the build.
+- `leftover-string-fails` [90946c7e]: A page text that no template reads also fails the build, in whichever language holds it.
+- `shared-strings-not-checked-for-leftovers` [03c547b0]: Out of scope: the unused-text check stops at page texts. Shared texts are left out on purpose, because the builder reads some directly.

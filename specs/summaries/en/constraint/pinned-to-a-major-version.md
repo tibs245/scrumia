@@ -1,0 +1,1 @@
+- `pin-beside-the-citation, drifted-is-rewritten` [21d4f3df]: The README names the pinned major version beside its source, and a rule whose citation drifts is rewritten against it.

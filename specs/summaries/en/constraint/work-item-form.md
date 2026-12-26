@@ -1,0 +1,11 @@
+- `tracker-renders` [5f2b374a]: The form says what a ticket contains. The tracker displays it with its own tools and defines none of it.
+- `kept-as-written, rule-changes-do-not-propagate` [c84f1fc4]: A ticket keeps what was required when it was opened, even if a rule later changes. Updating it is a choice, made on the tickets chosen.
+- `composed-by-the-modules` [bfbd38a6]: Each ticket carries start and done conditions. The form does not write them. The project's modules do.
+- `two-levels` [660ba3bd]: A ticket is either a unit of value to split or work to execute. There are only these two levels.
+- `level-is-declared-elsewhere` [0fd99085]: The form reads the level without defining it. The module owning the vocabulary declares it, never inferring it from sub-tickets.
+- `classification-meaning-is-elsewhere` [abaade78]: Out of scope: a ticket's reach and risk, and what each of their levels means, are defined elsewhere.
+- `flow-is-elsewhere` [ce2ebd6e]: Out of scope: where a ticket sits on the board, and the difference between a ticket and a discussion, are defined elsewhere.
+- `shipping-is-elsewhere` [592347bf]: Out of scope: how a change reaches the default branch. The form names no branch.
+- `lists-come-from-the-modules` [0d71fe54]: Two apps of one project differ only by the rules their modules contribute.
+- `not-recomputed` [8d3301a7]: Changing a rule does not change an open ticket's body, and nothing marks it outdated by itself.
+- `other-level-not-reached` [ae5d2670]: A rule for one level is absent from a ticket of the other, since the level comes from the module that owns it.

@@ -1,0 +1,3 @@
+- `values-from-the-tokens` [1a0638c2]: Le site ne dessine aucune couleur, aucun espace ni aucune durée en propre : tout vient des valeurs partagées de conception. Seule exception, la géométrie d'un contrôle qui n'apparaît qu'une fois.
+- `derived-not-copied` [0fea85da]: Une teinte dérivée, comme un voile ou une lueur, se calcule à partir de sa source et ne recopie jamais sa valeur.
+- `theme-is-a-token-redefinition` [3210a627]: Un thème redéfinit les valeurs partagées une seule fois, en clair et en sombre. Aucune section n'écrit rien par thème.

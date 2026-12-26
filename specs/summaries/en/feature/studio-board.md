@@ -1,0 +1,18 @@
+- `value` [a19b0bb7]: For whoever follows the work, what is ready, under way and done shows beside the specs, without going to the tracker.
+- `measure` [748f4fbc]: Not measured yet: we ask whether people still open the tracker to see where things stand.
+- `shown-the-trackers-way` [a316ff24]: Columns, order and names come from the tracker, empty or newly added ones included. The project picks columns or sprints first, and you change that choice while reading.
+- `read-only` [e4b1a42a]: Nothing changes here. A ticket opens in your browser, where it can be changed.
+- `only-when-opened` [bbda16e9]: The tracker is asked only when tickets open or a reread is requested, never before. No copy is kept, as it would show yesterday's tickets as today's.
+- `tied-by-name` [f797b351]: A ticket concerns the bricks named in its title or text, older paths included. A brick cited only to wait for, or to recheck, does not count.
+- `by-sprint` [fcdd3c38]: By sprint, the nearest first, tickets without a sprint last. Each ticket shows its number, its labels, and its column or sprint, whichever the page does not sort by.
+- `read-time-said` [a8408cd3]: The page says when it was read and offers to read again. If a reread fails, it says why and keeps what it had, with its time.
+- `nothing-silently-missing` [16e8eeb7]: Finished tickets stay hidden until asked, and the page says so. Closed-unfinished tickets and discussions stay apart under their own name. A partial reading keeps both numbers.
+- `tickets-of-a-feature` [c4200eea]: A feature or shared brick shows its tickets with column and sprint, or says what to write to link one. Without a tracker module, this tab does not exist.
+- `setting` [edb15430]: Tickets come from GitHub, supplied by the module, and the project chooses board or sprints in the studio settings.
+- `one-reader` [9a79f6fb]: The connector reads the board with the same command the agents use, and shows its answer. It needs `gh`, signed in with the right to read projects.
+- `no-tracker-no-view` [b004626b]: Without a tracker module, no view mentions tickets, even if the project chose how to show them.
+- `nothing-asked-before` [c15de477]: Opening the studio and reading other screens does not ask the tracker.
+- `columns-then-sprints` [57e2d694]: With tickets in two columns and two sprints, each sits in its column, then in its sprint.
+- `failure-keeps-the-last, partial-is-said` [3df26930]: A failed reread shows its reason and keeps the tickets on screen. An answer shorter than the board keeps both counts for the page.
+- `only-its-own` [47e34077]: When a feature's tickets are opened, only the one naming it appears.
+- `recheck-is-not-its-work` [905b537e]: A proposal ticket on a shared brick, listing features to recheck, belongs to that brick and to none of them.

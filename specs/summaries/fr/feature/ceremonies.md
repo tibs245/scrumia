@@ -1,0 +1,29 @@
+- `value` [4650e3ef]: Trois tests empêchent qu'une occasion à côté des tickets devienne une corvée dictée par le calendrier. Son coût est uniforme, sa valeur ne l'est pas.
+- `measure` [af3abf7e]: Rien ne compte encore les candidats admis ou refusés : les tests sont appliqués en lisant, sans outil.
+- `what-a-ceremony-is` [0a3170c0]: Une cérémonie est une occasion nommée à côté des tickets, qui relit plusieurs passages. Un candidat qui échoue à un test est abandonné.
+- `not-a-gate, not-a-standup` [fdc38b87]: Ni un contrôle, qui décide d'un changement en cours, ni une convocation des rôles, qui n'est qu'une question, n'est une cérémonie.
+- `test-one-not-a-calendar, test-two-input-exists` [4daee56d]: Aucune cérémonie ne se déclenche à la seule date, et chacune lit des documents écrits avant son début.
+- `test-three-its-own-artefact` [7a2685fd]: Une cérémonie sans document propre, consultable après coup, est abandonnée. Une pull request ne compte pas, car le chemin des tickets la produit déjà.
+- `all-three-tests, two-are-admitted` [4eb3f5ef]: Seule une occasion passant les trois tests est admise. La rétrospective et l'audit de dette le sont.
+- `the-class-is-judged-not-the-run` [55bde901]: Les tests jugent la cérémonie, non un passage. Un passage qui ne trouve rien reste valable, à condition de laisser une trace.
+- `sync-or-async-with-its-reason` [b78d9d6f]: Chaque cérémonie choisit synchrone ou asynchrone, avec sa raison. L'asynchrone est attendu : une entrée écrite n'exige personne en même temps.
+- `refactor-session-dropped` [2837f682]: La session de refactorisation échoue au troisième test : sa sortie est une pull request, déjà produite par le chemin des tickets.
+- `refactor-skills-kept` [bbdc9056]: L'occasion est abandonnée, pas les savoir-faire `scrumia-tdd-refactor` et `scrumia-solid-refactor`, qui traitent chacun une constatation nommée, où qu'elle soit écrite.
+- `no-work-called-a-session` [2487a85d]: Le mot « session » ne sert jamais à nommer un travail : appeler un ticket une session lui a fait éviter son critère d'acceptation.
+- `sprint-gather-not-admitted` [b62edecd]: Le bilan de clôture de `scrumia-sprint` n'est pas admis : il recopie des enregistrements déjà écrits et ne survit à rien.
+- `batch-approval-is-a-gate` [efc11961]: La validation du lot par l'humain est un contrôle, non une cérémonie : elle décide d'un travail en cours.
+- `no-module-no-slot` [80fdef52]: Les cérémonies sont décrites ici et réalisées par les modules branchés. Aucun emplacement `ceremonies` n'existe ni n'est réclamé, et `scrumia-ceremonies` n'est pas construit.
+- `reason-one-no-new-question` [fbe15bac]: Premier motif : un emplacement est une question, et aucune cérémonie n'en pose une nouvelle.
+- `reason-two-cannot-degrade` [9d72471d]: Deuxième motif : un module ne peut supposer un autre emplacement rempli, or sans le suivi, une cérémonie n'a plus rien à faire.
+- `reason-three-slotless-is-no-way-out` [b93aa166]: Troisième motif : se passer d'emplacement n'est pas une issue, car rien ne justifie un troisième genre de module.
+- `refusal-has-no-adr-yet` [5c2ea93d]: Ce refus n'énonce ni coût ni condition de réouverture, et n'a pas encore sa décision écrite : cette brique en tient lieu.
+- `where-a-skill-would-land` [d4462caf]: Un futur automatisme serait un savoir-faire de plus, rangé dans le module qui détient les connaissances, non là où son résultat est classé.
+- `out-of-scope` [bdc8e5a8]: Hors champ : les contrôles, le contenu d'un enregistrement d'écart et son lieu sur le suivi, et la construction des cérémonies comme savoir-faire.
+- `no-surface-of-its-own` [20466c63]: Aucune interface ni code propre : seuls les enregistrements du projet sont lus, et rien de ce que voit un utilisateur ne change.
+- `trigger-input-artefact-stated` [c71acc4a]: Chaque cérémonie admise énonce son déclencheur, ce qu'elle lit et ce qu'elle laisse : les trois.
+- `asynchrony-stated-with-its-reason` [8fd7705c]: Chaque cérémonie admise dit si elle est synchrone ou asynchrone, et pourquoi.
+- `every-two-weeks-refused` [6bc88e74]: Une cérémonie « toutes les deux semaines », sans fait enregistré derrière, est refusée au premier test. Le calendrier ne sert que de borne pour regarder.
+- `refactor-session-fails-test-three, gather-fails-test-three` [30db042b]: La session de refactorisation et le bilan de clôture de `scrumia-sprint` échouent au troisième test et sont écartés.
+- `named-finding-is-not-refused` [15272080]: Un savoir-faire de refactorisation ouvert sur une constatation nommée n'est jamais refusé, où que la constatation soit écrite.
+- `module-refused-on-a-named-reason` [feefbdf2]: Un module ou un emplacement `ceremonies` proposé est refusé, en nommant lequel des trois motifs il échoue.
+- `new-question-reopens-the-answer` [7710c843]: Une capacité qui pose une question nouvelle, et garde du travail sans suivi, n'est refusée par aucun des trois motifs. Son module est rouvert, non tranché par précédent.

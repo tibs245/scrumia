@@ -1,0 +1,14 @@
+- `name-and-paragraph, what-it-answers, what-it-refuses, what-it-ships` [aee1f2ae]: Always present: the name with a paragraph, the question it answers, what it refuses, and what it ships.
+- `settings-it-reads, what-it-expects-to-find` [62f94f64]: Settings read and outside needs are optional: their absence says the module has none.
+- `decisions` [e689da71]: Decisions appear only if the module ships some. Their absence says it ships none.
+- `not-shipped-yet` [4a6b23ea]: What is described but not yet built must be said. Its absence claims the module is complete.
+- `for-who-has-not-adopted-it` [c80663a3]: Every module has a README for whoever is deciding to run it, not for the agent that runs it.
+- `not-the-contract` [efa7a0b8]: The README neither replaces nor repeats the `SKILL.md` contract, which addresses the agent.
+- `one-order` [7aebc4d6]: Sections follow the fixed order, because readers compare modules by position. Only the optional ones vary.
+- `eighty-lines-is-a-prompt-to-look` [0efd8d9f]: Past about eighty lines, the text belongs in skills or documentation. It is a signal to check, not a rule.
+- `omitted-section-is-read` [b9944f9e]: Whether an optional section is wrongly missing is for the audit, since the module's tree does not say.
+- `no-readme` [ca6a71a9]: A module without a README gets a finding, even if it has a `SKILL.md` contract.
+- `required-section-missing, wrong-order` [f5d0cee7]: A missing required section, or one in the wrong order, gives a finding naming it.
+- `optional-sections-omitted` [82a4c981]: A README with the four required parts and none of the optional ones gets no finding.
+- `needed-section-omitted` [019a56f4]: The audit flags a module that reads settings without the section describing them, not one that reads none.
+- `past-eighty-lines` [442ccac6]: Past the line guardrail, the audit judges what those lines do, never their number.

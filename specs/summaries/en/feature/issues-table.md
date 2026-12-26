@@ -1,0 +1,28 @@
+- `value` [e0c74f20]: For whoever runs a long session: one table of each ticket named, to see where each one stands without rereading.
+- `measure` [33bad05f]: Not measured yet: the value is checked by trying the table in a session.
+- `one-tool` [3fcfdfa4]: The agent records each ticket with one tool: number, whether it was covered, status and what remains.
+- `reported-not-read, told-to-read-the-board` [5df1ba8d]: The agent must read the status on the board, then report it. The module never rereads the board and checks nothing.
+- `tied-to-the-session-id` [84a594a6]: The table follows the session's id. After `/clear`, or a resume under a new id, it starts empty.
+- `thirty-sessions` [e5055e63]: The thirty most recently touched sessions keep their table. Older ones are dropped.
+- `what-it-is-not` [ee5c1c36]: It is not the tracking module: the table moves no ticket on the board. From other modules, it reads only the columns.
+- `the-pane` [8fd3873f]: `/issues` opens a pane showing the table, in the terminal and the desktop app. When no ticket is named, the pane says so.
+- `where-statuses-come-from` [c940a2ec]: The pane always says where its statuses come from: the tracker's columns, or the defaults and why they serve.
+- `open-first` [69bfdeaf]: Open tickets are listed before those in the done column, each in number order, under a summary line.
+- `names` [165bd4c6]: The module is called `scrumia-issues`, and its tool `mcp__scrumia-issues__track_issue`.
+- `tests` [371ce87f]: Each criterion, including those of the included bricks, names the test that proves it.
+- `recorded` [fcfabce9]: A ticket recorded with its status and what remains is accepted and counted as open.
+- `any-case` [d3d7ddca]: Case does not matter, the status keeps the board's spelling, and `Unknown` is always accepted.
+- `parallel-tickets` [5e341074]: Tickets recorded at the same moment all stay in the table, even those a prompt names at that moment.
+- `own-columns, last-column-closes` [10eb4d30]: Only the tracker's columns, read at start, are accepted, and a ticket in the last column is no longer open.
+- `read-on-first-call` [03dfe0e4]: Without an earlier start, the columns are read at the first call, and the ticket is accepted.
+- `unreadable-tracker` [dfe90878]: When the tracker cannot be read, the six default columns serve, and the pane says why.
+- `told-to-read-the-board-first` [b71e7ee3]: The module runs only the two column reads, and the tool's description asks the agent to read the board first.
+- `same-id-same-table, clear-starts-empty` [f97d4205]: A resume under the same id finds its table again. After `/clear`, the new table is empty and the old one stays apart.
+- `one-session-only` [7621b064]: Another session never sees this session's tickets, and it is reminded of the ticket as a new one.
+- `least-recent-dropped` [69cd361c]: Only the thirty most recently touched sessions keep their table, the least recently touched being dropped first.
+- `pane-lists-both` [ad95499c]: The pane shows a named ticket and a recorded one with what remains, in the terminal and the desktop app.
+- `pane-with-nothing` [b73c13c5]: When no ticket is named, the pane says so.
+- `tried-by-a-person` [48c236cb]: Not automated: a person tries the module in the terminal and the desktop app, then records the result.
+- `failed-read-retried` [f005fa80]: A failed read is not kept: the next read reads the columns again, and the pane names them.
+- `named-done-column` [c6fb6724]: A ticket in the column `board.flow.done` names is no longer open. Without columns, the keys of `board.options` serve, the last one being done.
+- `open-tickets-first` [621283e8]: In the pane, open tickets come before the others, each group in number order, under the summary line.

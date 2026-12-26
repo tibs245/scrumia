@@ -1,0 +1,9 @@
+- `file` [e5870c54]: Un fichier Markdown par langue, à côté des briques et non dedans : les agents travaillent sur les règles, sans jamais charger les résumés.
+- `line` [791db208]: Une ligne résume une règle, ou plusieurs du même type qui disent une seule chose. L'ordre des lignes est celui de la lecture.
+- `fingerprint` [29e4778e]: Une empreinte est calculée sur le texte des règles. Elle est écrite dans chaque langue, une fois le résumé relu face à ses règles.
+- `the-rule-wins` [af1d9135]: Un résumé ne décide rien : en cas d'écart avec sa règle, c'est la règle qui a raison.
+- `plain-words` [2f958e26]: Un résumé tient en une ou deux phrases courtes, sans terme de métier qu'un lecteur extérieur au projet devrait chercher.
+- `true-for-all` [d0fc4b3c]: Le résumé d'une brique partagée est lu sur la page de chaque fonctionnalité qui l'inclut, donc il ne nomme aucune d'elles.
+- `limits-are-kept` [b7fb4452]: Ce que la règle ne couvre pas est dit aussi dans le résumé, sinon il promettrait plus qu'elle.
+- `changed-rule-is-said` [08a54851]: Quand une règle est reformulée ou supprimée, la vérification demande de relire sa ligne, sans faire échouer quoi que ce soit.
+- `out-of-place-refused` [0b1b3c10]: Un résumé d'une brique inexistante, dans une langue non prise en charge, ou qui résume une règle deux fois, est une erreur à la vérification.

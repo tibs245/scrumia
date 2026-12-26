@@ -1,0 +1,3 @@
+- `nothing-waits-for-a-script` [b3d77d7a]: Aucun élément ne reste caché en attendant un script. Sans script, sur un vieux navigateur ou avec mouvement réduit, tout s'affiche dès la première image.
+- `gate-before-first-paint` [4d664932]: Le marqueur est posé avant le premier affichage, et seulement si le navigateur sait observer les éléments. Il n'est pas posé si le mouvement réduit est demandé.
+- `hidden-state-expires` [89b53b3f]: Le marqueur ne garantit pas que le fichier d'animation arrive. Le style qui cache se révèle donc seul après un délai, et toute règle future qui cache fera de même.

@@ -1,0 +1,18 @@
+- `card-only-for-work` [9dc32249]: An issue that is work has a card, and one that is not takes none. Without a card, it appears in no board reading.
+- `tickets-only` [1a7f1625]: This cycle covers only tickets: a discussion has no card and enters no column.
+- `reservation-needs-its-card` [b9fa4980]: A reservation raised in review is handled only once its ticket carries a card.
+- `no-status-is-its-own-group` [469dce59]: A newly added card has no status at all, not even Backlog, until someone places it. The board shows it apart.
+- `flow-step-not-column` [3d3c8079]: The agent moves a card by flow step, never by column, except the first placement in Backlog.
+- `closed-keeps-its-status` [08bcdef8]: Closing a ticket does not move its card, which keeps its last status. Done means only merged tickets.
+- `state-tells-live-work` [c37a08cc]: Whether a ticket is still work is read from its state, open or closed, not from its column.
+- `columns` [4cfd9a39]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
+- `flow-steps` [784a5aea]: Four flow steps: ready, in progress, in review, done. Each points to one column.
+- `to-backlog` [b060006f]: A created ticket enters Backlog by its name, once, with no flow step.
+- `to-ready` [cd9579c9]: Refinement moves the ticket to Ready for dev once its four conditions are met.
+- `to-to-dev` [0743adc7]: Ready for dev to To dev: choosing a ticket for a sprint batch moves no card.
+- `to-in-progress, to-in-review` [65cd173a]: The ticket moves to In progress when its work starts, then to In review when its pull request opens.
+- `to-done` [5947fa5c]: In review to Done, outside a sprint: merging alone does not move the card. The merging skill, or the next board reading, does.
+- `dwell-in-review` [3b531306]: A pull request merged into the sprint branch, before validation, is read from it, not from the card.
+- `to-done-with-the-sprint` [41220b41]: In review to Done, within a sprint: the sprint's pull request merges into the default branch, and the card follows.
+- `new-card-has-no-status` [d4aad2c9]: A card created without status appears in its own no-status group, not in Backlog.
+- `in-review-until-the-sprint-merges, done-when-the-sprint-merges` [47b06a81]: A card stays in review until the sprint merges, then moves to Done.

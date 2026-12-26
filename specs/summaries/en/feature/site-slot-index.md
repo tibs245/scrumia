@@ -1,0 +1,12 @@
+- `value` [6799e36a]: For a visitor who wants to know what this repository runs on, the page answers six questions about its modules, each with what answers it or an honest admission that nothing does. Any project can claim to be modular. Showing what it runs makes the claim checkable.
+- `measure` [6de215c1]: Not measured today: opening a row and reading time are not tracked.
+- `no-rule-of-its-own` [1ef73330]: It has no business parent: no app feature implements this concept, and this page only shows it.
+- `slot-card-is-retired-elsewhere` [0d3c4044]: Out of scope: retiring the older slot card and its Claude Design card. The local retirement is done, but the Claude Design side is not yet.
+- `the-section` [ffa363d6]: On the home page, each row shows what answers its slot in this repository, or that nothing does. Opening a row shows that answer.
+- `six-real-rows` [e7ed0296]: Exactly six rows, with no invented seventh example, since such a row would be a claim without proof.
+- `slot-stays-untranslated` [fd001fa8]: The word "slot" stays untranslated in the French copy: it is the site's own term, not a word awaiting translation.
+- `opens-without-javascript` [f6095e55]: With JavaScript off or failed, all six rows stay readable, and opening one closes the row that was open.
+- `empty-in-words` [aba65a77]: The empty implementation slot reads "nothing installed" in words, and its dashed line only reinforces that text.
+- `one-component-draws-a-slot` [8c4c8eed]: Only one design component draws a slot, and it keeps its refusals. The old card component was moved, not duplicated.
+- `keyboard-in-both-themes` [a53732fe]: With the keyboard alone, Enter or Space opens every row, and a visible focus ring shows in light and dark themes.
+- `intro-names-the-rule-not-the-count` [3f815204]: The intro says what a slot is and what an empty one means, without saying how many are empty. It keeps the honest line: nothing is faked in their place.

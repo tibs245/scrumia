@@ -1,0 +1,4 @@
+- `include-never-copy` [ffc6d3c1]: A rule several features follow is a brick of its own, included by name. Another value is passed as a parameter, never written again.
+- `what-is-shared-is-true-everywhere` [304a0c21]: A shared brick says only what holds for all its features. What holds for one alone stays with that one, or the rule is wrong.
+- `not-shared-for-one` [62ea4db6]: A brick is made when a second feature needs it or a part is worth reading alone. Splitting further costs a jump and saves nothing.
+- `long-repeat-refused` [db16ad5e]: Two facts of eight words or more with the same text fail the check, and the error names both.

@@ -1,0 +1,26 @@
+- `value` [3c16eaf3]: For whoever ships a component library: reusable parts that compose at the call site without leaking their internal state.
+- `measure` [73b46a4a]: Nothing counts today how many components a library exposes as one unit, rather than as scattered imports.
+- `the-pattern` [c83586a3]: The parent exposes its parts through one API. Children reach it through context or its equivalent, and sub-components stay beside it.
+- `same-principle-other-mechanism` [ff96321c]: The principle stays the same for React, Vue, Solid and Angular, only the mechanism changes.
+- `single-reference` [36c3b74c]: The patterns.dev page is the only source, and a principle it does not state stays out of the module.
+- `rotted-citation` [815b3306]: A dead citation is rewritten from the patterns.dev page that still resolves.
+- `solid-composition` [611385d1]: The parent owns its parts, context carries the exchange rather than props chained down, and the public API is one symbol. The documented principle decides, not a convention.
+- `anchored-in-the-public-surface` [baa36389]: What a library exposes as one unit is what its consumers import, sub-components included. The audit flags anyone importing a part on its own.
+- `nothing-in-review` [8ee1e4ab]: The module adds nothing to review, which stays the one any component passes.
+- `no-exception-to-composing` [e60a9ca2]: Being framework-agnostic does not exempt the module from any composition rule for modules.
+- `no-surface-of-its-own` [47b29519]: The module has no interface, no personal data and no privileged access of its own.
+- `compound-component` [4a197e1c]: A compound is a parent that exposes its parts through one API, not a list of components imported separately.
+- `context-equivalent` [19a5c9fd]: The context equivalent is what a framework offers to make a value reach its descendants without props.
+- `one-register` [d3992736]: The module adds its refusals to the one implementation register, for each module whose framework has context.
+- `contribution-fields` [c29593a5]: Each contribution carries a name, the type `refusal`, a one-line summary and a link to its rule. It is not required.
+- `layout` [ab764b4c]: The module is one folder: rules, framework docs, audit skill, module manifest, readme and changelog.
+- `audit-follows-the-framework` [7e7792e5]: The docs state the same principle in each idiom, and the audit uses the one matching the reviewed file.
+- `context-detector` [a7008890]: A detector traces a value from its definition to its use. A context provider justifies it, otherwise three levels of props are a finding.
+- `detector-is-heuristic` [d858a85d]: This detector is a heuristic, and the audit says so. A case it misses gets a manual review.
+- `no-version-pin` [992abb2e]: The citation pins no version, only the address has to resolve. A dead address is a finding of the audit.
+- `context-over-prop-chains` [3a8861e5]: A compound passing parent state down three or more prop levels gets a finding.
+- `two-levels-pass` [2bcc9606]: Two levels of props give no finding: the threshold is the third.
+- `parts-travel-with-the-parent` [462c3e18]: A sub-component exported apart from its parent gets a finding.
+- `three-frameworks-documented` [382b6072]: At least three of the four frameworks must be documented, each with its example. One framework under four names does not count.
+- `reference-cited` [2dfa2b30]: The README cites the patterns.dev page for the principle, and a README without it gets a finding.
+- `passes-the-gate` [9f0fae85]: The module passes the repository check, appears once in its listing, and in no review table.

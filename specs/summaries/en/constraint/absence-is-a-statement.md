@@ -1,0 +1,2 @@
+- `absent-not-filled` [12443021]: Empty optional content stays absent, never filled with "none" or a marker. Its absence, stated precisely and true, is no finding.
+- `no-empty-heading` [45a02dac]: A heading with nothing under it is worse than no heading at all.

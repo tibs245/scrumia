@@ -1,0 +1,25 @@
+- `value` [5f692d0e]: For anyone publishing a web app: accessible interfaces, aligned with W3C and Mozilla guidance. A `div` acting as a button passes visual checks, fails assistive technology, and no design system catches it.
+- `measure` [d48ab7c4]: Today nothing counts the flags a project raises during implementation.
+- `the-principle` [67824cc2]: A semantic element beats ARIA when both mean the same. Widgets use the element fitting their purpose, and tests query like a screen reader.
+- `stands-alone` [5ad39b5f]: A project without React or SolidJS can still use this module, at no cost for the contributions it does not enable.
+- `five-sources, attribution-travels` [d0efb845]: Each rule cites one of five MDN or W3C sources, and that source's required licence notice follows the rule.
+- `rotted-citation` [10899caf]: A dead source is flagged by the audit, and the rule is rewritten on a live source instead of removed.
+- `principle-pinned-not-content` [f6c83c1f]: The module pins no source text, only the principle each rule applies.
+- `solid-accessibility` [71a7a836]: The module aims at durable accessibility, grounded in specifications and not tied to any framework.
+- `anchored-in-the-tests` [81e96c8f]: Accessibility is checked in the project's tests when vitest is detected, using role or label queries.
+- `room-for-other-plugins` [2f7828a8]: This capability names the principle. One module realises it, and others can join without rewriting it.
+- `composing-is-elsewhere` [aa05816c]: Out of scope: how a module declares its contributions and the check it passes are described elsewhere.
+- `no-surface-of-its-own` [7390ff38]: This capability adds no interface, no personal data and no privileged access.
+- `semantics` [62d0dc1e]: An element keeps a contract with assistive technology: what is announced, keyboard activation and focus handling.
+- `aria-role` [b0a4e9bc]: An ARIA role lets a non-semantic element follow that same contract, but by hand.
+- `two-registers` [ac4207e0]: The module adds findings to the `implement` and `review` registers, off by default for React and SolidJS, and each names its source.
+- `contribution-fields` [5f372a42]: Each contribution has a name, a finding type, a one-line explanation and a link to its rule. It stays optional.
+- `conditional-on-vitest` [d893278d]: The by-role query rule applies only when vitest and a component test exist. The other two rules always apply.
+- `layout` [36fafdc2]: The module is one folder: scripts, rules, skill, manifest, README and changelog.
+- `a-rule-file-is-one-paragraph` [cc9c5462]: Each rule file is one paragraph holding the rule, its source and its licence.
+- `semantic-over-aria` [3f4962a0]: A button built from a clickable `div` is flagged by the audit, with its rule, a one-line reason and an MDN citation.
+- `element-follows-purpose` [b196449b]: A `span` styled as a button is flagged by the audit: the element should follow its use, not its look, with a W3C reference.
+- `accessible-queries-advised` [a3471633]: With vitest and a component test, a directive advises role or label queries over test IDs or CSS classes.
+- `silent-without-vitest` [6856447c]: Without vitest or a component test, no such directive is added: the silence is intended.
+- `source-and-licence-cited` [1be839f1]: Each rule in the README carries its source and licence line, otherwise it is flagged.
+- `passes-the-gate` [9adf36a2]: The repository gate passes, and the module appears only once in the listing.

@@ -1,0 +1,9 @@
+- `file` [e5870c54]: One Markdown file per language, beside the bricks and not in them: agents work from rules and never load the summaries.
+- `line` [791db208]: A line sums up one rule, or several of one type that say one thing. Lines are read in their order.
+- `fingerprint` [29e4778e]: A fingerprint is computed from the rules' text. It is written in every language once the summary has been checked against its rules.
+- `the-rule-wins` [af1d9135]: A summary decides nothing. If it differs from its rule, the rule is right.
+- `plain-words` [2f958e26]: A summary takes one or two short sentences, with no trade word an outsider would have to look up.
+- `true-for-all` [d0fc4b3c]: A shared brick's summary is read on every feature page that includes it, so it names none of them.
+- `limits-are-kept` [b7fb4452]: What a rule does not cover is also said in its summary, or the summary promises more than the rule.
+- `changed-rule-is-said` [08a54851]: When a rule is reworded or removed, the check asks for its line to be read again, and nothing fails.
+- `out-of-place-refused` [0b1b3c10]: A summary of an unknown brick, in an unsupported language, or summing up one rule twice, is an error at check time.

@@ -1,0 +1,19 @@
+- `contribution` [9f140e30]: Chaque module déclare dans sa fiche les rôles qu'il offre au projet, et leur union forme la liste.
+- `enablement` [05096250]: Le projet fixe ses rôles dans ses réglages, chacun activé ou non, avec le module qui le fournit.
+- `three-states` [a0261fb8]: Un rôle est coupé, activé avec son module, ou activé sans lui. Ce dernier cas est le pire : un relecteur annoncé n'existe pas.
+- `both-lists-must-agree` [6df3bccf]: Un rôle n'est convoqué que s'il est activé, qu'un module le fournit, et que son module d'origine en fait partie.
+- `empty-extends-is-a-finding` [d7f609cb]: Un rôle listé sans aucun module qui le fournit est signalé, jamais convoqué en silence.
+- `offered-not-enabled-stays-down` [ebcb44d4]: Un rôle offert mais non activé reste coupé. Il n'est mentionné que si une question touche son domaine.
+- `enabled-not-offered-is-a-finding` [a10b57af]: Un rôle activé qu'aucun module ne fournit est signalé comme lacune, car il n'a aucune définition à lire.
+- `wrong-source-is-a-finding` [96dfb88f]: Un rôle dont le module d'origine ne figure pas parmi ses fournisseurs est signalé, jamais corrigé en silence.
+- `installed-not-just-declared` [8dec1800]: Le module de chaque rôle activé doit être installé, sinon la commande d'installation est donnée.
+- `convening-is-not-a-sprint` [e5b2480c]: Convoquer les rôles ne lance aucun sprint et ne déplace aucune carte. Chacun se présente, puis la main vous revient.
+- `restart-after-install` [cfd29bf4]: Un module de rôles juste installé ou mis à jour exige un redémarrage : sans lui, les rôles restent introuvables.
+- `convened-without-a-sprint` [e0839f30]: Sur demande, les rôles activés se présentent, sans lancer de sprint ni déplacer de carte.
+- `contribution-is-listed` [b8878fd5]: Chaque rôle déclaré par un module figure dans la liste, avec son nom, son type, son résumé et ses fournisseurs.
+- `row-without-source-reported` [672b1f0a]: Un rôle sans module fournisseur est signalé, jamais omis de la liste en silence.
+- `enabled-without-contribution` [a27792bc]: Un rôle activé que nul module ne fournit est signalé dans le compte rendu, jamais omis en silence.
+- `source-mismatch-not-convened` [ccbe5909]: Si le module d'origine ne correspond pas, le rôle n'est pas convoqué et le désaccord est signalé.
+- `convened-when-all-three-agree` [9b072f9f]: Un rôle n'est convoqué que si ses trois indications concordent. Sans module d'origine, il est signalé.
+- `module-absent-is-a-gap` [ccf72c1c]: Un rôle activé dont le module manque est signalé comme lacune, avec la commande d'installation à lancer.
+- `restart-is-named` [3488275e]: Un module de rôles juste installé ou mis à jour exige un redémarrage : sans lui, la réponse le dit.

@@ -1,0 +1,5 @@
+- `one-drawing` [8d808f02]: Only one component draws a slot. It refuses extra cards, "coming soon", counts, dashes-only signals and any script to open or close.
+- `anatomy` [5c5f1853]: A row shows a sign, a name, a question, a dotted line and a fill saying what answers it. There is one row per slot: six.
+- `empty-row` [a8359a83]: An empty row has a faded name and a dashed line beside its words.
+- `native-accordion` [5960a20d]: Rows open like native accordions: opening one closes the open row of its group, with no script.
+- `what-a-slot-is-lives-elsewhere` [3232480a]: The site only draws slots: what they are and what an absence means are defined elsewhere.

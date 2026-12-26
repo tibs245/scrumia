@@ -1,0 +1,7 @@
+- `never-a-written-list` [51b81678]: The statuses are the tracker's configured columns plus `Unknown`. A project with other columns gets its own.
+- `refused-with-the-list` [5d2508a4]: A status is matched regardless of case and stored as the tracker spells it. Any other is refused with the list of columns.
+- `done-column` [ba89eefa]: The column that closes a ticket is the one `board.flow.done` names, else the last. A name is never written into the module.
+- `defaults` [fc0b0e85]: Without readable columns, six default columns, from `Backlog` to `Done`, serve and the pane says so. The module never stops working.
+- `failure-not-kept` [4e02b201]: Only a successful read is kept. After a failure, the defaults serve one call, and the next call reads again.
+- `source` [be4c199a]: The columns come from the GitHub tracking module, read through the settings. Failing that, the keys of its board options.
+- `when-read` [a8c16938]: The columns are read when the session starts, before the tool is registered, so its schema lists them.

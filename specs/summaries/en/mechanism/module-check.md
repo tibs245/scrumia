@@ -1,0 +1,27 @@
+- `decides-from-the-tree` [e17e2c0a]: It judges only what a program can decide alone: files present, data readable, links resolving, nothing outside the module.
+- `reads-nothing-else, what-it-cannot-see` [1ab465af]: It reads only the module's own tree, never the modules a project chose. A rule about the specs or between two modules escapes it.
+- `what-is-a-module` [27c428fd]: A directory is a module if, and only if, it holds the `.claude-plugin/plugin.json` manifest. Otherwise it is refused.
+- `not-a-linter-nor-the-gate, not-the-compositions-question` [867f3722]: Out of scope: it is not a language linter, nor the marketplace gate, and it does not say whether a module should be chosen.
+- `reported-with-the-rule-and-its-url` [2b881394]: A finding cites its rule by qualified identifier, and any document cited by a full absolute address.
+- `the-command` [7053b4ee]: The `scrumia-module check` command judges one module, the working directory by default, and `--json` gives the same verdict unrendered.
+- `reached-by-name` [43b683f5]: Callers use the name published on PATH, never a path to the module. Installing the module is enough.
+- `exit-0, exit-3` [6ec0d719]: Code 0 means a conforming module, code 3 a module fully read with findings.
+- `exit-1, exit-2, codes-not-free-to-reassign` [e419175a]: Code 1 means the tool failed, code 2 a bad call, as everywhere else. These codes are never reassigned.
+- `exit-4` [fb710764]: Code 4 means the target has no module manifest. It must never pass as clean, nor count as a finding.
+- `non-zero-is-not-a-finding` [5ee660bd]: A non-zero code is not a finding: a missing tool and a faulty module mean opposite things.
+- `the-envelope` [043327cb]: The JSON has fixed fields: `ok`, `state`, `module` and `findings`, each finding carrying module, file, rule and message.
+- `state-is-authoritative` [4ad3694d]: Only `state` gives the outcome. A caller never infers it from an empty findings list.
+- `only-the-process-boundary` [25ba6418]: The check is used only through its exit code and its JSON, never as a library.
+- `reached-in-ci` [d060ddc7]: In CI, the marketplace gate reaches the check through the `SCRUMIA_MODULE_DIR` variable, never by a bare name on PATH.
+- `one-module-per-run` [5cedc7be]: The check runs on one module at a time, the loop lives in the caller, and code 4 or 1 never counts as a finding.
+- `five-outcomes` [e0c3aa7b]: The check tells five outcomes apart: conforming, faulty, not a module, bad call and tool failure, and the JSON names each.
+- `finds-something-on-malformed-modules` [9ed1d587]: On the shipped modules that do not conform, the check returns findings, each naming a module and a file that exist.
+- `the-owner-is-checked` [c78a5ad4]: The module that carries the check is checked like the others, with the same finding shape and no exemption.
+- `a-path-leaving-the-module` [f1889d81]: A relative path leaving the module gives a finding naming the file, the reference and the composition rule.
+- `permitted-references` [ec5855ad]: A call by published name and a citation by absolute address give no finding.
+- `missing-link-and-script` [29e21915]: A missing relative link or script gives a separate finding for each, naming the file that cites it.
+- `published-name-that-cannot-run, dangling-name-said-as-such` [ac9610aa]: An unusable published name gives a finding, and a broken link is said to resolve nowhere, distinct from not executable.
+- `no-extension-data` [dd81c1f2]: A module with no extension data and no directive gets no missing-declaration finding.
+- `malformed-extension-data, unknown-source-not-judged` [e87d4964]: Malformed extension data, or data naming an unused register or a name with no source, gives a finding. A source is never judged.
+- `not-a-module-refused` [f167663e]: A directory without a module manifest exits with code 4 and gives no finding.
+- `invented-key, omitted-conditional-field` [d4110d0d]: A manifest key the schema does not define gives a finding, but an omitted optional field does not. The three required fields must be present.

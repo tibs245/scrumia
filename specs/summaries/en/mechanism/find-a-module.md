@@ -1,0 +1,43 @@
+- `one-pass-three-tiers, a-stated-place-never-a-search` [1f4027f0]: The three places are read in one pass, and none replaces another. Each place reads one folder per entry, and never searches deeper.
+- `location-in-the-key, no-path-outside-the-project` [79efa536]: The key carries the module and its source, with no other field to disagree. No versioned file names a path outside the project, or leaves out the place.
+- `the-machines-half` [5b7ad8b5]: The `shared` place is given by the `SCRUMIA_SHARED_DIR` variable in the local file, never committed. A clone without it reports declared absences, which is the right start.
+- `a-path-not-a-setting` [b7e8c20f]: This machine's paths and values live in two local files, both kept out of Git. The shared folder variable is not a setting.
+- `the-environment-wins, whoever-resolves-loads-it` [ba50664b]: A variable already set in the environment beats the file. Every reader that turns a declaration into a place loads that file.
+- `an-empty-file-is-reported` [261d24c0]: A local file that sets nothing, or names a missing folder, is reported rather than ignored.
+- `declares-not-runs` [3a05042a]: A display that only repeats declarations proves no presence: its heading says declared, never running.
+- `one-module-two-routes, the-declaration-already-chose` [fbaeeac4]: Two paths to the same files make one module, and a copy in an undeclared place is not a rival.
+- `location-is-reported` [f23963b9]: Each module reports where it came from, so a diverging local copy cannot run silently.
+- `brought-modules` [ae5a9d4a]: A module brings its dependencies, from the same source and scope. The project's own declaration wins, and a dependency on another marketplace brings no declaration.
+- `shadow` [bfe8995c]: A declaration naming no place, answered from several, takes the narrowest one and always reports it, with the fix.
+- `conflict, a-conflict-blocks-one-module` [5ee63ae4]: Two modules for one key form a conflict: neither is used, and only that declaration is blocked. Only the dependency check then fails.
+- `withdrawn-declaration` [aab54041]: A declaration whose module has left its source is withdrawn, and the dependency check fails.
+- `an-unreadable-configuration-stops` [29afe20f]: An unreadable configuration is an error on every output. An empty composition, by contrast, is legitimate.
+- `modules-surface` [5185aba9]: The module list shows the place of each resolved module, the expected place of an absent one, and every root of a conflict or `shadow`.
+- `brought-is-shown` [6fb5d2bd]: A module brought in by another is shown with the key that brings it, and counted apart.
+- `register-table` [0609e283]: A register's table shows resolved modules and `shadow` ones, without absent or conflicting ones, and never fails.
+- `check-surface` [f95b60e8]: The check stays silent on a resolved module. It fails for a withdrawn or conflicting module, and names a `shadow` without counting it.
+- `location-in-json` [53285d34]: A JSON row carries `location` beside `source`: they agree for a resolved module, and a gap between them is a defect.
+- `modules-in-json, no-outside-consumer-yet` [9b5d8e80]: The JSON is not an API contract, since no outside tool reads it yet. It gives one object per declaration, with the list of its roots.
+- `marketplace-tier, module-dir-override` [1b967530]: The marketplace place searches the bin folders of published modules in the PATH, and `SCRUMIA_MODULE_DIR` replaces that search without touching the other two places.
+- `shared-tier` [2059acc5]: The shared place is the folder named by `SCRUMIA_SHARED_DIR`, and it is empty when the variable is unset, the normal state of a fresh clone.
+- `local-tier` [06a28cda]: The local place is the `modules` folder beside the configuration, not the working folder.
+- `reading-the-env-file` [2b1d214d]: The local file is read line by line, as `KEY=value`. Nothing is expanded or interpreted, and only `SCRUMIA_SHARED_DIR` is read.
+- `binding` [c8a5e120]: A declaration binds a root whose name and place agree. A `local:` key never binds a published module.
+- `rank-is-written` [79e516f7]: The priority `local`, `shared`, `marketplace` is written in the code, not taken from discovery order.
+- `four-outcomes` [53d0c112]: Each declaration has one state: `resolved`, `absent`, `shadow` or `conflict`, depending on how many roots are found, and where.
+- `three-sets-of-roots` [5f2c424e]: Most reads follow the bound roots. Identity checks read a set reduced by name, preferring the bound root.
+- `no-new-dependency` [9c1214bb]: No new tool is needed: bash, jq and a YAML reader already present are enough.
+- `limit-ci` [00c9743c]: Known limit: CI only exercises the module folder override, never the PATH. The shared and local places are tested.
+- `limit-two-keys-one-root` [13f852e5]: Known limit: two keys pointing to one folder double its directives without saying so.
+- `limit-no-command-outside-a-marketplace` [72c03295]: Known limit: a module bound outside a marketplace cannot publish a command, yet the check accepts it anyway.
+- `shared-checkout-reaches-the-table` [b0e32718]: A module placed in the shared folder brings its directive after two steps, with no versioned path. A published module not declared changes nothing.
+- `in-project-module-reaches-the-table` [de1ebc26]: A module kept in the project and declared `local:` brings the same directive, and only the place shown differs.
+- `every-module-shows-its-location` [84ba3267]: The list shows each module's place and folder. An absent module is a declared absence, never a blank.
+- `brought-once-and-overridden` [a13b3b84]: A module brought in by others appears once, and the project's own declaration is the one shown.
+- `same-verdict-from-two-locations` [abcc7cd5]: A local module that would raise findings if published gets the same verdicts, wherever the check runs.
+- `two-modules-one-key` [914f0c65]: A conflict names both folders and uses neither. It blocks only its directives, and the check fails once. Other declarations stay resolved.
+- `one-directory-two-paths` [42ece055]: A module reached by two paths to one folder is one module, used, whose place is reported once.
+- `checkout-beside-its-published-copy` [86c56264]: A declared shared copy is used, with no conflict. The published module installed beside it does not run.
+- `bare-name-shadowed` [757ca8ab]: A bare name answered by a published module and a copy uses the narrowest place, names every place and the fix, and does not fail.
+- `no-outside-path-versioned` [d2f858f8]: A module from a shared folder is keyed `shared:`, no path outside the project appears in versioned files, and the local file is excluded from Git.
+- `env-file-as-people-write-it` [60e6b30a]: A local file written loosely, with `export`, spaces, quotes or a comment, still resolves the shared place. Empty, or naming a missing folder, it is reported.

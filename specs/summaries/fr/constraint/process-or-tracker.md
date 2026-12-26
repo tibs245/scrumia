@@ -1,0 +1,8 @@
+- `process-is-owned-by-dev-flow, process-governs` [222a1971]: Seule la spécification du processus fixe comment un ticket devient une modification à relire. Si un outil diverge, la règle du processus l'emporte.
+- `tracker-traces-it` [c4694f52]: L'outil de suivi montre chaque étape du processus comme un élément concret sur son outil, et ne définit pas le processus.
+- `replacement-test` [da530c9c]: Imaginez un outil sur fichiers, sans pull request ni tableau. Une règle qui tient est du processus, une règle vidée de sens est de l'outil.
+- `one-statement-at-a-time, one-side-only` [3dc159ea]: Appliquez ce test à une seule affirmation à la fois, en découpant toute règle à deux réponses, et écrivez chaque règle d'un seul côté.
+- `examples-of-process, examples-of-tracker` [c1f6eb0d]: Une branche par ticket et une relecture avant fusion restent vraies. Pull requests et déplacements de colonnes n'ont de sens que sur un outil.
+- `specs-not-modules` [b0d89430]: Il s'agit de fichiers de spécification, pas de modules. Un module de suivi peut appliquer le cycle, tandis que la spécification du processus le décrit.
+- `the-tracker-is-corrected` [e4242a79]: Si un outil de suivi contredit le processus, la règle du processus tient et celle de l'outil est corrigée.
+- `filed-on-one-side` [38c00fb4]: Une règle nouvelle est classée d'un seul côté : celui du processus si elle tient mot pour mot, sinon celui de l'outil.

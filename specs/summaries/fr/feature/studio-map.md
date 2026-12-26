@@ -1,0 +1,27 @@
+- `value` [9f3e2efd]: Pour la personne qui conçoit le produit : elle voit de quoi sont faites les fonctionnalités, ce qu'une modification touche et ce qui tient mal ensemble, sans ouvrir les fichiers un par un.
+- `measure` [2fefaf28]: Aujourd'hui rien ne le mesure : on le juge à l'usage, sur une vraie session de conception.
+- `map` [ec271317]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
+- `brick` [68d5ae48]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
+- `every-rule` [abe54cab]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
+- `lists-in-order` [b9deca83]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
+- `types-stand-out` [5594b2ce]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
+- `origin` [83167ac2]: Chaque ligne indique d'où vient sa règle : ce projet, ou le module qui la fournit, avec sa couleur et son image.
+- `show-and-hide` [2e392ff0]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Ce qui est caché le reste d'une brique à l'autre.
+- `length` [3e39936b]: Le résumé en mots simples s'ouvre sur les règles mot pour mot. Le titre les nomme, la vue complète les montre toutes, et une règle sans résumé montre son titre.
+- `old-summary-is-said` [e2074190]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
+- `numbered-sketch` [22ea7c1f]: Le croquis se place à côté des règles qu'il dessine, reliées par un numéro. Ce qu'on a déjà sans la fonctionnalité est en gris.
+- `readers` [9f732d72]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur.
+- `relations` [2d1d6400]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent. Une phrase dit combien de fonctionnalités une modification peut toucher.
+- `narrow-screen` [b866a5b4]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
+- `local` [17e19d88]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert qu'à ouvrir les tickets suivis.
+- `copy` [be1f8061]: La même interface peut être écrite en un seul fichier, qui s'ouvre dans un navigateur, en lecture seule.
+- `every-brick-is-on-the-map` [eaa7a127]: Sur un dossier de spécifications en briques, la carte montre chaque brique.
+- `markup-stays-text` [9da465a6]: Un fait contenant du balisage s'affiche comme texte dans la copie en un fichier, sans pouvoir casser la page.
+- `narrow-screen-fits` [36544fd1]: Sur un écran de 390 pixels, aucun écran ne défile latéralement.
+- `keyboard-lights-the-map` [5245e6c8]: Sur la carte, une brique atteinte au clavier allume ce qui s'y rattache, même si la page défile sous une souris immobile.
+- `brought-rules-are-shown` [0f5da4b3]: Une fonctionnalité qui inclut des briques partagées montre chaque règle qui la concerne, une seule fois.
+- `ordered-lists` [54594025]: Sur la page d'une fonctionnalité, les types suivent leur ordre, l'essentiel en tête de chacun, et chaque ligne nomme son origine.
+- `origin-hidden` [336f621a]: Quand un module est caché, il ne reste que les règles du projet.
+- `summary-opens-on-its-rules` [bae6eb96]: Un résumé ouvert affiche les règles qu'il résume, mot pour mot.
+- `hidden-until-asked` [e0403783]: Un type caché sur une brique reste caché sur la suivante, et un seul bouton le rend visible.
+- `relations-both-ways` [87aba35f]: Les relations d'une fonctionnalité dessinent ce qu'elle inclut et les fonctionnalités qui le partagent, reliées par des traits.

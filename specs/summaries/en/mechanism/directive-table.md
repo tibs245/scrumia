@@ -1,0 +1,24 @@
+- `skill-states-its-goal-and-stops` [a5f3cbeb]: A main skill states its goal and stops. What it applies comes from modules as one table, never recomposed by the agent.
+- `never-merged-into-fragments, order-is-the-composition-s` [ad4f26f6]: The table orders contributions and never merges them into fragments. The order belongs to the project, never to a module.
+- `register-is-a-question` [4bea543b]: A register is a question: it exists even with no contribution, and an empty one gives an empty table, which is an answer.
+- `one-skill-opens-it, open-vocabulary` [cadb9222]: Each register has one opening skill, yet any module may open a new one. A misspelt name stays silent until the check reports it.
+- `data-and-nothing-else` [d3dba7c0]: A contribution is plain data, with no code and no condition, and a fragment path may not leave its module.
+- `arbitrates-nothing` [c2ec4339]: The table decides nothing: contradicting contributions are both printed, and a person must resolve them.
+- `nothing-stored` [a7f7d851]: The table is computed on request and kept nowhere. A module enabled but not yet restarted adds nothing, silently.
+- `one-fragment-one-scope, summary-says-what-it-says` [43193283]: A fragment has one scope, and its summary says what it states, not what it is about.
+- `required-is-a-promise` [d6efad21]: Required is a promise: every unit of work in scope obeys it, or agents learn to ignore the column.
+- `each-register-its-own-row` [e26fdf27]: A module contributes to each register separately: one same row everywhere means it has not decided.
+- `pipeline` [f3fbb456]: Four steps, storing nothing: find the modules, keep those the app runs, collect the asked rows, add the project's, order all.
+- `rank` [01e3f8d2]: Scope comes from where a module is named, never from what it says of itself. The order is fixed, so repeated runs match.
+- `no-grain-field` [76eb9738]: No field lets a module call itself technical or cross-cutting: that claim cannot be checked. The project decides by writing its own row.
+- `resolved-at-every-call, writes-nothing-anywhere` [8b39265b]: Each call reads the module files afresh and writes nothing: no cache, no temporary file, no lock.
+- `keyed-files-and-a-flat-one` [e9867ad8]: Contributions are grouped once under their register name, so one typo cannot orphan one. Dependencies stay a flat list.
+- `bash-and-jq-only` [641f64fb]: The tool needs only `bash` and `jq`, reads YAML with a tool already present, and adds no third dependency.
+- `bash-three-two` [439bf9dd]: On macOS, the old `bash` 3.2 misreads a closing parenthesis in a case pattern, so the code uses a suffix test.
+- `empty-register-answers` [28998e4b]: With no contribution, a register gives an empty table, stated as such, and the skill goes on without error.
+- `two-openers-reported, many-contributors-accepted` [960ae60e]: Many contributions to one register are all accepted. Two modules opening the same register are reported by name, never picked.
+- `one-principle-three-registers` [3902aeb0]: A cross-cutting principle names only its register, and reaches implementation, review and audit without being copied.
+- `rendered-in-a-stated-order` [8f262898]: Each contribution appears once, in a stated order: the project's own, then the app's, then project-wide, required first.
+- `change-shows-at-once` [02bf09c1]: A change in the composition shows at once, with no build step and nothing to regenerate.
+- `override-beats-specific-beats-generic` [abb270ef]: A project's own row prints first, then the app's modules, then project-wide ones. No module ranks itself.
+- `contradiction-printed-twice` [7a9aab54]: Two contributions that contradict each other are both printed, none dropped or marked superseded. You decide between them.

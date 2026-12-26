@@ -1,0 +1,20 @@
+- `declares-what-it-runs` [7738dfd2]: Each name a module runs carries the source that publishes it, and a name nobody publishes, or published elsewhere, is reported.
+- `absent-is-not-silent` [51e96fe2]: An absent name is never read as "this module adds nothing": a module awaiting a restart would then pass for having no rules.
+- `opening-is-the-promise` [6d73de5a]: Opening a register is a promise to consult it: opened and never asked for, it is reported. Consulting one unopened needs no declaration.
+- `source-is-a-claim` [c2eafc16]: A name shared by several sources is reported: the declared source only verifies it, never chooses which command runs.
+- `register-names-carry-no-source` [d78e7272]: A register has no source: it is a concept local to the modules a project chooses, not a name the whole system shares.
+- `strict-where-authored` [f4504169]: Strict where code is written, tolerant where it is used: a third party's laxness never blocks a project, and this repository ships none.
+- `reporting-never-fails` [f6c595d1]: Reporting the modules a project chooses never fails: a register nothing extends gives a table, and that is a success.
+- `limit-check-not-automatic` [5b4bd18d]: Known limit: the check does not run on its own in a consuming project, so a module enabled without restart adds nothing, silently.
+- `limit-grep-matches-a-string` [a1884526]: Known limit: the search that checks a call matches a string, so renaming the tool or using a variable defeats it.
+- `error-in-both` [4d22e938]: The project check and the validator both flag as an error a name nothing publishes, or published by another source.
+- `error-in-the-project-check` [dbf5aec6]: Only the project check makes an error of a contribution to a register nobody opens, or of two modules opening one register.
+- `error-in-the-validator` [95a9da50]: Only the validator reports a module's own defects as errors: a path leaving the module, a missing file, a register wrongly linked.
+- `softer-in-the-project` [d012022e]: The project check reports, without blocking, a name with no source or a publisher with no repository, which the validator judges more strictly.
+- `nothing-for-an-empty-register` [2a003d40]: A register nothing feeds raises no error: an empty table is an answer.
+- `orphan-contribution-is-an-error` [d3f67821]: Contributing to a register nobody opens is an error: a typo would make the whole contribution unread without any signal.
+- `publisher-on-check-only` [a57eb2d2]: Which module publishes a command is read from its executables, and only at check time.
+- `opened-and-never-asked, no-second-list` [65dfe390]: A register the module opens must be asked for by one of its own skills, and one list of registers is the reference.
+- `unsatisfied-edge-named` [9277f4d4]: The check fails, naming each case apart: a name nobody provides, a contribution to an unopened register, or a register never asked for.
+- `same-name-other-source` [7c68f744]: A name published by two sources is checked against its real publisher. A mismatched source is reported as another command.
+- `sourceless-publisher-unverifiable, unqualified-refused-here-reported-there` [63968660]: A name with no source is refused here, only reported in a consuming project. A publisher with no source is unverifiable, never satisfied.

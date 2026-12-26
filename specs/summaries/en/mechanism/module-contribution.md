@@ -1,0 +1,15 @@
+- `parts-ship-with-the-studio` [8d605029]: A part's code belongs to the studio and runs only when asked. A module never brings code, and a missing part is added for everyone.
+- `a-module-configures` [8647cfef]: A module names the parts it wants, with their settings. The project asks the same way for itself, and its own requests come first.
+- `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
+- `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
+- `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
+- `data-only` [bb70266f]: What a module ships is read, never run. Trust in the marketplace covers what it says, not what it could do.
+- `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
+- `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
+- `look` [8c974e2a]: Each module gives its icon and colour, which set its rules, guides and links apart. Without them, it shows in grey.
+- `same-answer-as-the-agents` [f33746ef]: Modules and settings are read by the agents' command, so they never disagree. A window opened by hand reads them another way, and updates when the configuration changes.
+- `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.
+- `unknown-part-is-said` [09c56055]: A module asking for a part this studio lacks is named with it, and everything else shows.
+- `not-installed-is-said` [4d1aa792]: A module declared but absent from this machine is named once, and a feature including one of its bricks is an error the check reports.
+- `included-by-name` [5da9aaa4]: A brick shipped by a module is read from that module and weighed with the feature that includes it by name.
+- `look-that-cannot-be-drawn-is-said` [e1023507]: An unknown icon or colour in a module's look is reported with that module, which shows in grey.

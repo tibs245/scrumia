@@ -1,0 +1,16 @@
+- `unpublished-is-free` [3b68a46a]: Un module peut renommer ou retirer librement ce qu'il ne publie pas. Ce qu'il publie reste utilisable sous l'ancien nom pendant un délai compté en versions publiées, jamais en commits.
+- `release-n-renames` [fad7597a]: À la version N, les deux noms marchent et le nouveau est préféré. Le journal range l'ancien sous `Deprecated` et dit quand il partira, sans numéro.
+- `release-n-plus-one-keeps, release-n-plus-two-may-remove` [311c04fd]: À N+1, les deux noms marchent encore. Retirer l'ancien est possible en N+2 ou plus, avec un signal de rupture.
+- `withdrawing-the-module-itself` [ad90fb99]: Un module retiré n'a qu'une version de préavis : la dernière porte le signal de rupture et annonce son retrait.
+- `told-at-update, told-at-install` [15b6fee7]: Le journal prévient à la mise à jour de la marketplace et à l'installation, deux étapes séparées, jamais en continu.
+- `told-at-first-use` [982c3baf]: Un projet qui a sauté une version et lit un nom disparu échoue au premier usage. Le message nomme le module, la version et le remplacement.
+- `withdrawal-told-by-absence` [9bfd0054]: Pour un module retiré, son absence sert d'avis, à la mise à jour comme à l'installation, et le journal se lit une fois.
+- `never-is-not-an-answer` [a3d7ea13]: Un projet est toujours prévenu d'une majeure ou d'un retrait : lire le journal fait partie de la mise à jour.
+- `withdrawal-checked-by-hand` [83524fd2]: Aucun contrôle automatique ne vérifie un retrait : le signal, le journal et la fiche se relisent à la main.
+- `removed-too-early` [4d84d3b0]: Un ancien nom retiré dès N ou N+1 est refusé : la fenêtre dure deux versions publiées.
+- `deprecation-names-its-end` [08825ec9]: Une dépréciation qui ne nomme pas la version qui la retire est incomplète.
+- `never-updated-never-told, last-release-never-taken` [df902551]: Un projet qui n'a pas pris la dernière version ne reçoit aucun avis et ne casse pas : c'est voulu.
+- `skipped-release-still-told` [a726d624]: Un projet qui saute N et installe N+2 lit les deux entrées, car le journal est cumulatif.
+- `removed-name-fails-by-name` [64d70db3]: Un projet qui utilise encore un nom retiré échoue au premier usage, en nommant le module, la version et le remplacement.
+- `withdrawal-at-the-last-release, withdrawal-is-not-a-rename` [7f66fa42]: La dernière version d'un module retiré doit porter le signal de rupture et annoncer un retrait, non un renommage.
+- `dependency-check-says-so` [c074db32]: Après un retrait, un projet qui a mis sa copie à jour voit la vérification échouer. Elle nomme le module, sa source et l'action à faire.

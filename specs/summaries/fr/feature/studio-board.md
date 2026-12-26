@@ -1,0 +1,18 @@
+- `value` [a19b0bb7]: Pour qui suit le travail, ce qui est prêt, en cours et terminé s'affiche à côté des spécifications, sans passer par le suivi.
+- `measure` [748f4fbc]: Pas encore mesuré : on demande si la personne ouvre encore le suivi pour savoir où en sont les choses.
+- `shown-the-trackers-way` [a316ff24]: Colonnes, ordre et noms viennent du suivi, vides ou nouvelles comprises. Le projet choisit colonnes ou sprints en premier, et vous changez ce choix en lisant.
+- `read-only` [e4b1a42a]: Rien ne se modifie ici. Un ticket s'ouvre dans votre navigateur, où il peut être modifié.
+- `only-when-opened` [bbda16e9]: Le suivi n'est interrogé qu'à l'ouverture des tickets ou à une relecture demandée, jamais avant. Aucune copie n'est gardée, car elle montrerait ceux d'hier comme ceux d'aujourd'hui.
+- `tied-by-name` [f797b351]: Un ticket concerne les briques nommées dans son titre ou texte, anciens chemins compris. Une brique citée pour attendre ou être revérifiée ne compte pas.
+- `by-sprint` [fcdd3c38]: Par sprint, la plus proche d'abord, sans sprint en dernier. Chaque ticket affiche son numéro, ses étiquettes, et sa colonne ou son sprint, celui que le tri ne prend pas.
+- `read-time-said` [a8408cd3]: La page dit quand elle a été lue et propose de relire. Si la relecture échoue, elle dit pourquoi et garde ce qu'elle avait, avec son heure.
+- `nothing-silently-missing` [16e8eeb7]: Les tickets finis sont cachés jusqu'à demande, et la page le dit. Fermés non aboutis et discussions restent à part, sous leur nom. Une lecture partielle garde les deux nombres.
+- `tickets-of-a-feature` [c4200eea]: Une fonctionnalité ou brique partagée affiche ses tickets avec colonne et sprint, ou dit quoi écrire pour en rattacher un. Sans module de suivi, cet onglet n'existe pas.
+- `setting` [edb15430]: Les tickets viennent de GitHub, fournis par le module, et le projet choisit tableau ou sprints dans les réglages du studio.
+- `one-reader` [9a79f6fb]: Le connecteur lit le tableau avec la même commande que les agents, et en affiche la réponse. Il lui faut `gh`, connecté avec le droit de lire les projets.
+- `no-tracker-no-view` [b004626b]: Sans module de suivi, aucune vue ne parle de tickets, même si le projet a choisi leur affichage.
+- `nothing-asked-before` [c15de477]: Ouvrir le studio et lire les autres écrans ne sollicite pas le suivi.
+- `columns-then-sprints` [57e2d694]: Avec des tickets dans deux colonnes et deux sprints, chacun se trouve dans sa colonne, puis dans son sprint.
+- `failure-keeps-the-last, partial-is-said` [3df26930]: Une relecture ratée affiche sa raison et garde les tickets à l'écran. Une réponse plus courte que le tableau garde les deux nombres pour la page.
+- `only-its-own` [47e34077]: À l'ouverture des tickets d'une fonctionnalité, seul celui qui la nomme apparaît.
+- `recheck-is-not-its-work` [905b537e]: Un ticket de proposition sur une brique partagée, qui liste des fonctionnalités à revérifier, appartient à la brique et à aucune de ces fonctionnalités.

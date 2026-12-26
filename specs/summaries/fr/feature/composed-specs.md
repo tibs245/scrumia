@@ -1,0 +1,9 @@
+- `value` [6ac0131f]: Vous recevez seulement les phrases utiles, une règle partagée s'écrit une seule fois, et un changement montre les fonctionnalités qu'il touche.
+- `measure` [46061c29]: Sur un autre projet, les mêmes questions ont demandé 62 % de mots en moins, pour des réponses notées de la même façon. En partie grâce à un texte plus court, et chaque cas n'a été essayé qu'une fois.
+- `ask-then-open` [2b3ade01]: Quand vous demandez une brique, vous voyez ce qu'elle inclut, avec leur taille, et n'ouvrez que ce qui vous manque.
+- `one-feature-at-a-time` [cfbdb762]: Les fonctionnalités passent au nouveau format une à une, chacune dans un seul format, et les anciennes restent cherchées et listées à côté des autres.
+- `conversion-is-reviewed` [e6a94c92]: Chaque conversion garde chaque règle et chaque critère, et une personne qui ne l'a pas faite compare les deux versions avant de supprimer l'ancienne.
+- `includes-are-listed` [6861c54c]: Afficher une fonctionnalité liste ses briques avec leur taille, sans leur texte. Demandée par son nom, une brique montre son texte avec les valeurs de cette fonctionnalité.
+- `reach-is-given-with-its-path` [4d184335]: Quand vous demandez ce qui dépend d'une brique, chacun arrive avec le chemin qui y mène, même à travers une autre brique.
+- `both-formats-are-searched` [0a3b4a27]: Une question sur une règle d'une fonctionnalité encore dans l'ancien format reçoit la réponse de sa section.
+- `broken-composition-refused` [626c06b5]: La vérification échoue si une brique en inclut une absente, oublie un paramètre ou s'inclut elle-même.

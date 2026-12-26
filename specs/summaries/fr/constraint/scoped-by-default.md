@@ -1,0 +1,2 @@
+- `extends-the-implementation-modules` [ccf19aea]: Le module étend les modules d'implémentation concernés. Qui en utilise un y gagne ce que le module apporte, qui n'en utilise aucun ne paie rien.
+- `taken-directly` [441cf1d0]: Un projet sans ces frameworks peut l'employer directement comme module d'implémentation. La limite à un framework n'est qu'un défaut, pas une exigence.

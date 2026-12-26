@@ -1,0 +1,18 @@
+- `file, head` [47549441]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, sketch.
+- `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
+- `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
+- `areas` [0e4ee092]: The project lists its areas in display order, one line each with icon, name, colour and scope. Without that list, areas show by name.
+- `facts` [12979a16]: Each fact is one line under a section: a name, an optional case, former identifiers, then its text. One line each keeps branches from conflicting.
+- `case` [ea5954dd]: A criterion is nominal, limit or accessibility. A rule is essential when lacking it loses something, misleads, or makes the feature useless. Only a few per feature.
+- `sections` [33f44ef2]: The sections are Why, Rules, Screen, Contract, Data, Technical and Criteria. An absent section means there is nothing to say.
+- `nothing-outside-the-format` [a231bc3b]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
+- `only-a-feature-has-an-area` [5c41fee2]: Only a feature has an area, a few words the project picks. A shared brick has none, since it belongs to every feature that includes it.
+- `a-feature-says-why` [003f3a98]: Every feature has at least one Why and one criterion.
+- `a-criterion-can-fail` [39190a38]: A criterion describes a situation that can turn out false, and names the test that proves it.
+- `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
+- `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
+- `read-and-written-unchanged` [1a48d8a4]: A well-formed brick, read then written, comes back identical.
+- `area-on-a-shared-brick-refused` [8343f862]: A shared brick that names an area is an error.
+- `unknown-icon-refused` [232f89a1]: A picture outside the family is an error, and two bricks sharing one is a warning.
+- `unknown-area-refused` [759867e4]: A feature naming an area the project does not list is an error that names that area.
+- `loose-sentence-refused, incomplete-feature-refused` [ab3ff3e4]: A sentence outside any fact is an error naming its line, and so is a feature missing its Why or its criterion.

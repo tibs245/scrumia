@@ -1,0 +1,1 @@
+- `zero-is-not-clean` [84829899]: A count of zero proves nothing, since nothing forces it to be written. It never says that a case was in order.

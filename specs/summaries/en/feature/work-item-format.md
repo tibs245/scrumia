@@ -1,0 +1,27 @@
+- `value` [9fa10b6f]: For whoever writes or picks up a ticket: tickets that read the same whichever agent or tool wrote them.
+- `measure` [049f30e7]: From module verdicts, we count open tickets with no criterion that can fail, and those started with an unresolved alert.
+- `declared-by-a-module` [de4a7c00]: The project sets the form of its tickets by choosing a module that holds it. The tracker displays it and asks that module for its verdict.
+- `form-and-tracker-change-apart` [cf028f8b]: Changing tracker keeps the same form, and changing form keeps the same tracker.
+- `one-rule-per-file` [33d1813f]: Each rule lives in its own file. A project removes or adds rules without editing any of them.
+- `judgement-ships-with-the-form` [37f72c4b]: The form says how to write a ticket and decides whether it meets that, in one module.
+- `judged-by-one-text` [bdee5b5c]: Starting a ticket and executing it answer the same question, written once.
+- `severity-from-the-caller` [5b3d4ecb]: The form reports what is missing, and the caller decides whether it stops. Refinement may refuse to promote a ticket that execution starts with an alert.
+- `someone-must-decide` [03bae574]: The form never refuses work, it reports the gap. The gap must be filled, or a person must authorise going on.
+- `authorisation-is-human-and-specific, verdict-and-answer-recorded` [436b961f]: An authorisation comes from a person, for one gap on one ticket. The verdict and the answer stay recorded on the ticket.
+- `nobody-there-stops-the-work` [8a73dc17]: With nobody to decide, the work stops and passes the gap on. It never goes on by itself.
+- `no-forced-knowledge` [79c78079]: The form does not write the start and done conditions itself, since it would have to know every possible rule.
+- `condition-answerable-without-the-rule` [26fb8c79]: Each rule says when it applies, from what the reader already knows: the project's modules, a setting, the ticket.
+- `unrecognised-condition-is-silent` [8dfa2f44]: A condition nobody recognises leaves its rule unapplied, with no error and no visible gap.
+- `bounded-by-title-body-labels` [87df3752]: A form asks only for a title, a body and labels. A richer form is allowed, but it says so and only suits some tools.
+- `a-second-form-sits-beside` [8ea3aac7]: This repository's form is one instance of this standard. A second form sits beside it without repeating what both must meet.
+- `no-legal-note-here` [afe8b657]: Out of scope: this standard handles no personal data. Only a module's rule can ask for a legal notice.
+- `no-app` [50e82eb5]: No app carries this feature: a form module does, and the tracker module uses it.
+- `survives-a-change-of-tracker, tracker-states-no-form` [9e06131c]: After a tracker change, new tickets keep the same sections, and the tracker states none of its own.
+- `file-with-two-rules-is-a-defect` [f2779b48]: A file stating two rules is reported as a defect, never accepted as a group.
+- `one-text-at-both-moments` [9e67bcc0]: The text that allows starting a ticket is the same as the one that allows executing it.
+- `same-verdict-two-severities` [ce56ca68]: One gap gets the same verdict at refinement and at execution. Refusal or going on does not come from the form.
+- `fixed-or-authorised` [8e1b06b4]: When a gap is reported, it is filled, or a person authorised going on while naming that gap.
+- `unmet-condition-not-read, vague-condition-is-a-defect` [6ef4143a]: Without a testing module, the rule depending on it is not handed over. A vague condition such as "when relevant" is reported as a defect.
+- `nobody-to-decide` [0f83dd46]: With nobody available to answer, the work stops and escalates, with no authorisation inferred from silence.
+- `record-outlives-the-run` [d9f2eaef]: An execution interrupted before any other output leaves the verdict and authorisation readable on the ticket.
+- `too-rich-form-says-so` [7b106a77]: A form asking for more than a title, body and labels states which tools carry it. The project is warned when assembled.
