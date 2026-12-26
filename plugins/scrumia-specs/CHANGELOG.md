@@ -10,8 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 - `scrumia-brick` gives each new brick an icon nobody carries yet, so that people find it at
   a glance in the studio.
-- `scrumia-brick` says how to sum a brick up in plain words, in English and in French, and
-  which rules to mark as essential.
+- `scrumia-brick` says how to sum a brick up in plain words, in each language the project
+  lists, how to keep the translations up to date, and which rules to mark as essential.
 
 ## [0.6.0] - 2026-12-24
 ### Added

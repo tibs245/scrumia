@@ -44,15 +44,18 @@ A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. 
 
 ## The summary
 
-People read a brick through its summary first: `specs/summaries/<en|fr>/<kind>/<name>.md`, one line for one rule, or for several that say one thing.
+People read a brick through its summary first: `specs/summaries/<language>/<kind>/<name>.md`, one line for one rule, or for several that say one thing. `specs/languages.md` lists the languages, the main one marked; a project without that file has no summary to keep.
+
+You work from the rules, never from a summary: `scrumia-spec show` does not print them. Open one only to write it.
 
 ```markdown
 - `nothing-lost`: What is written at the same moment is kept.
 ```
 
 - Plain, short sentences. Say the limits too. The summary of a shared brick speaks of no feature in particular.
-- After writing or correcting them, compare each line with its rules, then `scrumia-spec reread <brick>`. Never run it to silence the check: it says somebody compared them.
-- When you change a rule, correct its summary in every language it exists in.
+- When you change a rule, correct its summary in the main language, then in each other one. A translation starts with the title, `# <title>`, and holds the same lines in the same order.
+- After writing or correcting them, compare each line with its rules, then `scrumia-spec reread <brick>`, with `--language <code>` when you did only one. Never run it to silence the check: it says somebody compared them.
+- `scrumia-spec languages` lists what is missing or late in each. A whole language to add is work for the smallest model, one agent for a few bricks, read again by another.
 - Mark a rule `(essential)` after its name when, without it, the person loses something, is misled, or the feature is of no use. A few per feature.
 
 ## Before writing
