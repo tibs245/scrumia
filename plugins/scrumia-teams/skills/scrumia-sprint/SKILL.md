@@ -17,6 +17,8 @@ scrumia-board ready --milestone "<sprint>"
 
 A milestone is the sprint's boundary. Without it you are reading the whole ready column and calling it a sprint. Check `filter_suspect` in the answer before concluding a milestone is empty — an unknown milestone name and an empty one look identical.
 
+A ticket already picked by an earlier launch has left that column. Look for it with `scrumia-board read --query 'milestone:"<sprint>"'`: an open ticket still in the selected column was picked and never started. Name it in Step 3 and let the human say whether it goes in this batch.
+
 `scrumia-board` is the name that module publishes on the session's PATH; this skill holds no path to it and must not construct one, because where that module is installed is not knowable from here. Another tracker module fills the slot differently, and the name will not be found at all: ask it for what's ready in its own terms rather than assuming this one's layout. A name that is not found is a slot answered differently, never a cue to read the board by hand — an unfiltered `gh project` read is silently truncated at 30 items.
 
 Then cross the footprints. Every ready ticket carries one under *Additional information* — what it reuses, what it creates, what it retires, which surfaces it touches — and the tracker module crosses them against the tree as it is today:
@@ -94,6 +96,16 @@ not the directory, so an executor that commits before any yield is durable acros
 The convention that puts `.worktrees/` inside the project directory (not `../<repo>-<n>`)
 is a permission-scope choice: a worktree outside the project triggers extra prompts or
 fails outright in restricted modes. Both rules apply to whatever cwd this skill runs in.
+
+### First, show the selection on the board
+
+The human has launched: every ticket of the batch leaves the ready column, so anyone reading the board tells what is in the sprint from what is only ready. For each one:
+
+```bash
+scrumia-board move <n> selected
+```
+
+Not before the launch: a batch presented may be refused. A ticket taken out of the batch before its execution starts goes back with `scrumia-board move <n> ready`. If the board has no such column, or the name is not found, go on and say in one line that the selection does not show: a card that did not move is not a blocked ticket.
 
 ### Step 4a — Create and push the sprint branch, once
 

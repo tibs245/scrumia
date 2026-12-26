@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 
 ### Changed
+- `scrumia-sprint` and `scrumia-sprint-fast` — once the human has launched, each ticket of the
+  batch moves to the `selected` step (`To dev`), and the board shows what is in the sprint.
 - `scrumia-sprint` — a ticket's gate 1 runs the unit tests of the app it touches, not of all.
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
   by a rule or common practice, no business impact) draws no role review, even when it edits a

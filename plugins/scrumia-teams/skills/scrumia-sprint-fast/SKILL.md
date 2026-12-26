@@ -41,6 +41,9 @@ retrospective where to find the gate-2 record (the sprint PR, not each
 ticket's issue), and the absence of it is the failure `specs/bricks/data/github-role-verdict.md`
 AC-42 names by name. Add the label here, before any ticket worktree is cut.
 
+Once the human has launched, the cards of the batch move to `selected`, as the start of
+Step 4 of `scrumia-sprint` says.
+
 ## Step 4 — Create and push the sprint branch, once
 
 Step 4a of `scrumia-sprint` applies unchanged, including its second half: the design
