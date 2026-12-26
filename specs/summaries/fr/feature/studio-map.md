@@ -6,7 +6,9 @@
 - `brick` [0a12f9f9]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
 - `why-a-constraint` [9a1eced1]: Une contrainte dit d'abord ce qu'elle protège et d'où elle vient, puis ce qu'elle demande.
-- `lists-in-order` [96aeca32]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
+- `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
+- `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
+- `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
 - `types-stand-out` [313973e9]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
 - `origin` [39850fa8]: Chaque ligne indique d'où vient sa règle : ce projet, ou le module qui la fournit, avec sa couleur et son image.
 - `show-and-hide` [b62a858c]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Ce qui est caché le reste d'une brique à l'autre.

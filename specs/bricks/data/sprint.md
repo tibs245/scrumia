@@ -4,6 +4,10 @@
 - uses: constraint/refused-with-its-reason (thing = "a sprint", store = "the roadmap")
 - uses: data/tracker-columns
 
+## Scope
+
+- `not-the-sprint-of-dev-flow` (out): It is not dev-flow's sprint, a batch of tickets executed in parallel on a branch of its own (`mechanism/sprint-branch`): a roadmap sprint may never be executed that way, and a batch executed that way need not be on the roadmap.
+
 ## Data
 
 - `name`: Non-empty text that identifies the sprint.
@@ -13,12 +17,12 @@
 - `testable`: What a person can really try once the sprint is over, not what is merely implemented.
 - `tickets` [BR-r1]: A non-empty list, each with a positive number, a title, a description and its board status, no number twice in one sprint.
 - `state` [BR-r1]: Planned, running or done.
+- `overwrite`: Given only when the state disagrees with the tickets, and its one value is `tickets`: the state holds over them, on purpose (`feature/roadmap`).
 - `resolved`: The time it was last resolved from its source, stamped by the mod, not given by the agent.
 
 ## Rules
 
 - `a-lot`: A lot is whatever the person asks the session to take into account: a milestone, a list of ticket numbers, a board column, or something else. A sprint here is one such lot, as the roadmap names it. The agent resolves it and records it with its source.
-- `not-the-sprint-of-dev-flow`: It is not dev-flow's sprint, a batch of tickets executed in parallel on a branch of its own (`mechanism/sprint-branch`): a roadmap sprint may never be executed that way, and a batch executed that way need not be on the roadmap.
 - `order-is-unique` [BR-r1]: A sprint recorded under a new name with the order of another is refused, naming that sprint; recorded under its own name it keeps its order.
 - `testable-never-silently-empty` [BR-r2]: The testable list names what a person can try, or is empty together with an explicit statement that nothing is testable, which the pane shows in words. An empty list without that statement is refused, and so is that statement beside a non-empty list.
 - `form-not-truth` [BR-r11]: The mod checks the form of the testable list, not its truth. It cannot judge whether a line is really something a person can try; that stays with the agent and the person who reads the card.

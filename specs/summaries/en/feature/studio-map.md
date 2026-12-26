@@ -4,7 +4,9 @@
 - `brick` [586b6785]: A brick opens on its subject, its card of counts and what it shares. Relations, weight and tickets have other tabs.
 - `every-rule` [eba04a2d]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
 - `why-a-constraint` [b5f53d6f]: A constraint first says what it protects and where it comes from, then what it asks for.
-- `lists-in-order` [adb8b8b0]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
+- `replaced-rules-are-hidden, replaced-rule-crossed-out` [e24dc8e1]: A rule replaced for this feature is hidden. One choice shows it crossed out, with the one that replaces it.
+- `scope-is-folded` [e72c81e5]: The scope stays folded: one click opens it.
+- `lists-in-order` [eb32a35f]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
 - `types-stand-out` [b8161eb6]: Each type shows its colour, frame and picture at the head of its list, with its name, what it answers and its line count.
 - `origin` [83167ac2]: Each line says where its rule comes from: this project, or the module that ships it, with its colour and picture.
 - `show-and-hide` [2e392ff0]: Each type can be hidden or shown, and so can each origin when there are several. What is hidden stays hidden from one brick to the next.

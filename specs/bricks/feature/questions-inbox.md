@@ -16,6 +16,10 @@
 - `value`: For the person who drives long agent sessions, and the agent working in them. What is the person's to decide waits at their own pace instead of interrupting the work or sinking in the scrollback, and the agent carries on without guessing at a decision that is not its own. Without it, every such decision either blocks the session on a question typed in chat, or is taken silently by the agent.
 - `measure`: Not instrumented today: nothing counts parked questions, answers lost or sessions unblocked. The value is read by trying the mod in a session.
 
+## Scope
+
+- `what-it-is-not` (out): It is not a tracker and not a chat: it holds no decision once delivered, and it asks nothing of the person on its own. It reads nothing of the other modules; the linked ticket is free text.
+
 ## Rules
 
 - `park-instead-of-block` (essential): The model parks a question that belongs to the person instead of blocking the session on it; the person reads and answers from a pane when they choose; the answers return together, with their next prompt.
@@ -25,7 +29,6 @@
 - `what-an-answer-carries` [BR-q9, BR-q11]: Each returned answer carries the question's number, its linked ticket when there is one, the question, the answer and the notes. When a ticket is linked, the decision taken is reported in it, because state lives in the tracker: what the inbox held is gone once delivered and purged.
 - `shared-by-the-project` [BR-q12]: Two sessions open on the same project share its inbox: an answer given in one session is delivered at the next typed prompt of whichever session reads the project first.
 - `dropped-after-thirty-days` [BR-q14]: A delivered question is dropped thirty days after it was delivered, at the next delivery that follows. A question stored without its delivery time counts from the day it was asked. A question not yet answered or not yet delivered is never dropped by age.
-- `what-it-is-not`: It is not a tracker and not a chat: it holds no decision once delivered, and it asks nothing of the person on its own. It reads nothing of the other modules; the linked ticket is free text.
 - `numbers-without-a-hash`: A question's number is written "question 3", never with a leading hash, so nothing reads it as a ticket.
 
 ## Screen

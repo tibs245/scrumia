@@ -7,6 +7,13 @@
 - `protects`: A team that changes tracker would lose the way its tickets are written. And whoever picks up a ticket could no longer tell what was asked when it was opened, if today's rules had silently replaced those of the time.
 - `origin`: Settled in August 2026: the form used to live inside the tracker's module, so a project could not keep one and change the other.
 
+## Scope
+
+- `level-is-declared-elsewhere` (out) [BR-9]: The form reads the level and does not define it: the module that owns the work items' vocabulary does, and says how. The level is declared, not inferred from having children, which do not exist yet when the item is written.
+- `classification-meaning-is-elsewhere` (out): A work item carries a measure of reach and a measure of risk; what each level of them means is specified in `feature/execution-policy`.
+- `flow-is-elsewhere` (out): Where a work item is in its flow (columns, cards, transitions), and what is a ticket and what is a discussion, is specified in `feature/github-tracking`.
+- `shipping-is-elsewhere` (out): How the change reaches the default branch (branches, isolation, the reviewable proposal) is specified in `feature/dev-flow`. A form states no branch name: a name a tool derives and a human can mistype has one failure mode and no benefit.
+
 ## Rules
 
 - `tracker-renders` [BR-1]: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.
@@ -14,10 +21,6 @@
 - `rule-changes-do-not-propagate` [BR-5]: A rule that changes does not reach the work items already open. Bringing them into line is work someone decides to do, on the items they choose.
 - `composed-by-the-modules` [BR-6]: A work item carries a definition of ready and a definition of done, and the form writes the content of neither. Each module the project runs contributes what it requires before work starts in its territory and before work is called finished, so two apps with different modules get different lists without a second form.
 - `two-levels` [BR-9]: A work item is either a unit of value to be split or a piece of work to be executed. One form covers both: the level is a condition on the contributed rules, since ready to be split and ready to be started are not the same thing. There are two values and no more, or the form diverges again from underneath.
-- `level-is-declared-elsewhere` [BR-9]: The form reads the level and does not define it: the module that owns the work items' vocabulary does, and says how. The level is declared, not inferred from having children, which do not exist yet when the item is written.
-- `classification-meaning-is-elsewhere`: A work item carries a measure of reach and a measure of risk; what each level of them means is specified in `feature/execution-policy`.
-- `flow-is-elsewhere`: Where a work item is in its flow (columns, cards, transitions), and what is a ticket and what is a discussion, is specified in `feature/github-tracking`.
-- `shipping-is-elsewhere`: How the change reaches the default branch (branches, isolation, the reviewable proposal) is specified in `feature/dev-flow`. A form states no branch name: a name a tool derives and a human can mistype has one failure mode and no benefit.
 
 ## Criteria
 

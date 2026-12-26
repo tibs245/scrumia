@@ -1,15 +1,17 @@
 # Une brique [bbbf7f09]
 
-- `file, head` [d1fb9573]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis.
+- `file, head` [dc324340]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.
 - `facts` [fa56ad44]: Chaque fait est une ligne sous une section : un nom, un cas facultatif, les anciens identifiants, puis le texte. Une ligne par fait évite les conflits entre branches.
-- `case` [03b0392d]: Un critère est nominal, limite ou d'accessibilité. Une règle est essentielle si son absence fait perdre quelque chose, induit en erreur ou rend la fonctionnalité inutile. Peu par fonctionnalité.
-- `sections` [67e1fae3]: Les sections sont Why, Rules, Screen, Contract, Data, Technical et Criteria : une section absente signifie qu'il n'y a rien à dire.
+- `case` [d78be2e1]: Un critère est nominal, limite ou d'accessibilité. Une règle est essentielle si son absence fait perdre quelque chose, induit en erreur ou rend la fonctionnalité inutile. Peu par fonctionnalité.
+- `sections` [cd9cab8f]: Les sections sont Why, Scope, Rules, Screen, Contract, Data, Technical et Criteria : une section absente signifie qu'il n'y a rien à dire.
 - `nothing-outside-the-format` [3596ca34]: Une ligne que l'outil ne sait pas classer est une erreur : personne ne la verrait, et une approbation l'effacerait.
 - `only-a-feature-has-an-area` [c0b61a9a]: Seule une fonctionnalité a un domaine, quelques mots choisis par le projet. Une brique partagée n'en a pas, car elle appartient à toutes les fonctionnalités qui l'incluent.
 - `a-feature-says-why` [feab79f1]: Chaque fonctionnalité a au moins un bloc Why et un critère.
+- `scope-apart-from-rules` [e173cfef]: Ce qu'une brique traite, et ce qu'elle laisse à d'autres, s'écrit à part de ses règles. Les agents le lisent toujours.
+- `overwrite-is-written` [249af1d3]: Une fonctionnalité peut remplacer une règle partagée par la sienne, en l'écrivant clairement. L'ancienne reste vraie partout ailleurs.
 - `a-constraint-says-why` [32a836ad]: Une contrainte dit toujours ce qu'elle protège. Elle dit aussi d'où elle vient, quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
@@ -19,4 +21,6 @@
 - `unknown-icon-refused` [d9a6765f]: Une image hors de la famille est une erreur, et deux briques qui partagent la même image donnent un avertissement.
 - `unknown-area-refused` [9488e881]: Une fonctionnalité qui nomme un domaine absent de la liste du projet est une erreur, qui nomme ce domaine.
 - `loose-sentence-refused, incomplete-feature-refused` [b112ea96]: Une phrase hors de tout fait est une erreur qui nomme sa ligne, et il en va de même pour une fonctionnalité sans Why ou sans critère.
+- `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [0e1d4293]: Une règle remplacée n'est plus lue à cet endroit. Remplacer une règle qui n'existe pas, ou deux fois la même, est refusé.
+- `scope-is-marked` [7db1b6fb]: Chaque ligne d'un périmètre dit si c'est traité ici ou non.
 - `constraint-without-why-is-said` [1bb06d9d]: Une contrainte sans raison écrite est signalée, sans rien bloquer.

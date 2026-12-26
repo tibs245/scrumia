@@ -13,12 +13,15 @@
 - `value`: For a project that needs ScrumIA to do something no published module does, and for a person with the same house rules across every project they run: three declared places a module may live, one resolution that finds all three, and an answer to the question before them, whether a module was needed at all. The alternative is forking the marketplace, and a fork stops receiving everything it did not fork for.
 - `measure`: The number of steps between having a module on disk and seeing it in a register's table, expected to be one declaration and nothing else.
 
+## Scope
+
+- `precedence-is-elsewhere` (out): Where a project-local directive sits relative to a module's, and which wins, is `feature/modular-composition`'s.
+
 ## Rules
 
 - `most-needs-are-smaller-than-a-module` [BR-3]: Most of what a project needs to add is smaller than a module, and creating one for it is the expensive answer.
 - `home-of-what-fits-no-shape`: Something a project owns that fits none of the three shapes is a finding about this feature: `scrumia-place` sends it here.
 - `extended-without-a-module` [BR-4]: A project with local material and no local module is correctly extended, and nothing reports it as carrying a malformed module: a project whose whole extension is four directives has none to be malformed. The directory the configuration sits in is not a module, and no surface reads it as one.
-- `precedence-is-elsewhere`: Where a project-local directive sits relative to a module's, and which wins, is `feature/modular-composition`'s.
 - `claims-stay-true-for-a-clone` [BR-8]: What a project's `CLAUDE.md` claims stays true for someone who clones it without any of the local material.
 - `declared-absence` [BR-8]: A capability reachable only from a location a clone cannot reach is reported as a declared absence naming the module and the source its key states. It is never reported as present and never causes a failure.
 - `two-comparisons` [BR-8]: Every declaration is compared with the roots resolution found, which says what this machine has; the text of each `CLAUDE.md` in the declaration's scope is compared with the state each declaration resolved to, which says whether that file is true for whoever reads it. Neither reads English.

@@ -11,6 +11,10 @@
 - `value`: For whoever executes a ticket and the humans reviewing which model ran it: the model comes from two labels set independently at refinement, not from a judgement improvised when execution starts, and a disagreement with the grid can be counted. Without it a grid can ship inverted, parse cleanly and run a whole sprint with the weak model where the risk is.
 - `measure`: The deviation record, queried by cell: how often a cell was overridden or a split refused, and in which direction. Who reads that count, and how often, is still open.
 
+## Scope
+
+- `out-of-scope` (out): Not here: who reads the accumulated records and when; the grid's cells, order and ceiling; the mechanics of the script that enacts the policy (its flags, its output, how it detects a broken grid), which implements these criteria and is not specified by them; which artefact holds the durable record (`feature/github-tracking`); which model a role runs as, which lives in the role's own agent (`feature/agent-team`).
+
 ## Data
 
 - `risk`: What it costs if the change is wrong, carried by a `risk/*` label: `low`, `medium`, `high` or `critical`.
@@ -46,7 +50,6 @@
 - `no-cell`: Where the grid has no cell for the pair, the unlabeled default runs and the hole is reported.
 - `a-project-keeps-its-words`: A project does not relabel its backlog to adopt the policy. It configures a prefix per axis (so `size:` or `T-shirt/` is read as it is) and an alias table per axis (`size:S → S`, `risk:red → critical`).
 - `aliases-add-no-level`: Aliasing translates and adds no level: each axis keeps four values, because the grid is defined over them. A project that needs a fifth is asking to change the policy and says so.
-- `out-of-scope`: Not here: who reads the accumulated records and when; the grid's cells, order and ceiling; the mechanics of the script that enacts the policy (its flags, its output, how it detects a broken grid), which implements these criteria and is not specified by them; which artefact holds the durable record (`feature/github-tracking`); which model a role runs as, which lives in the role's own agent (`feature/agent-team`).
 - `a-wrong-routing-costs-a-rerun`: The policy handles no personal data, payment or user content, and touches no app. A wrong routing costs a rerun, not an unrecoverable loss.
 - `no-reason-non-compliant`: A deviation recorded without its reason is non-compliant, not an entry to complete later.
 - `stated-at-decision-time`: Whoever decides the deviation states the reason in the answer that announces it, while it can still be contradicted. The policy's own answer carries only the obligation to state one, since a deviation happens after the policy has spoken.

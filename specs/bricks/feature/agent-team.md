@@ -12,6 +12,11 @@
 - `value`: For the humans who steer the project and the agents who execute its tickets: they know who is asked and who is not. Each role's ownership is bounded by what it refuses, so a disagreement comes to the surface instead of being averaged away, and a manager never decides a business rule nor a tech role a delivery priority.
 - `measure`: Not instrumented today: nothing counts how often a role's refusal held or was crossed. What each role owns, and the escalation rule, are checked by reading the spec and the transcripts.
 
+## Scope
+
+- `out-of-scope` (out): Not here: the grid and the mechanics of `scrumia-pick-model`; any mechanism that claims or enforces concurrent writes (session tags, leases, locks); personal data, payment or user content, which the team's own workflow does not touch.
+- `the-gate-is-elsewhere` (out): Which changes are reviewed, the states a review's record may take and what happens when it is missing are `mechanism/role-review`'s. Where the verdict sits and how it is read back are the tracker's, `data/github-role-verdict` on GitHub.
+
 ## Data
 
 - `words-in-an-arbitration`: A verdict is a role's explicit answer: approved or blocked, compliant or non-compliant, or their "with reservations" variants.
@@ -38,9 +43,7 @@
 - `opus-is-the-ceiling`: All roles run on `opus`, the most this project assigns without being asked. A stronger model exists (`fable`, twice the price per token) and no default reaches for it: moving a role there is an explicit human decision, case by case.
 - `two-sessions-for-two-sprints`: Preparing sprint N+1 while sprint N executes takes two Claude Code sessions on the same repository: a subagent cannot spawn subagents (`docs/adr/0002-standing-roles.md`), so the manager that launches one sprint's parallel executions cannot be scoping the next at the same time. The two do not coordinate directly; they agree through the board, which each reads fresh and neither holds in memory.
 - `last-writer-wins`: Shared state has no compare-and-swap, no lock, no claim and no lease. No session may assume its write depended on what it last read: two sessions writing the same card race, no error comes back, and the last write stands. Each decides from a fresh read at the point of decision.
-- `out-of-scope`: Not here: the grid and the mechanics of `scrumia-pick-model`; any mechanism that claims or enforces concurrent writes (session tags, leases, locks); personal data, payment or user content, which the team's own workflow does not touch.
 - `verdict-posted-by-the-role`: The role's agent writes its own verdict on the ticket's issue, not the executor, in a form a later reader finds without running the review again. A field in the agent's return would die with the session, and a summary the executor wrote is not a verdict.
-- `the-gate-is-elsewhere`: Which changes are reviewed, the states a review's record may take and what happens when it is missing are `mechanism/role-review`'s. Where the verdict sits and how it is read back are the tracker's, `data/github-role-verdict` on GitHub.
 
 ## Technical
 

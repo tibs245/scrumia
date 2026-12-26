@@ -9,6 +9,11 @@
 - `value`: For everyone who writes or reads a spec, the humans steering the project and the agents executing its tickets: targeted files with declared boundaries, so a reader loads only what its task needs and an absence is an assertion rather than an oversight. Execution runs on the specs, so a format that drifts turns every ticket into archaeology.
 - `measure`: Measured by the validation gate's finding count over the specs tree, which CI holds at zero.
 
+## Scope
+
+- `splitting-is-elsewhere` (out): Out of scope: when a feature should become two, and the numeric guardrails (`business.md` around 200 lines, `qa.md` around 12 scenarios), which belong to the splitting criterion of ADR-0004.
+- `enforcement-is-tooling` (out): Out of scope: automated enforcement, such as a linter that deletes an empty file or flags a duplicated rule, is a concern of whichever App feature implements it, not a guarantee made here.
+
 ## Rules
 
 - `targeted-files`: A feature is a directory of targeted files, each the output of one angle with a defined reader, not a single document that grows without bound.
@@ -45,8 +50,6 @@
 - `no-inline-history`: A spec holds only its current version: no "formerly", no "since v2", no struck-through section left for context.
 - `archi-only-in-a-cross-app-epic`: `archi.md` exists only in a Business feature whose EPIC's implementation touches two or more apps; not in an App feature, not outside `features/` (`docs/adr/0003-cross-cutting-architecture.md`). It carries how those apps talk to each other for this EPIC: the contracts at stake, the data flow, the deployment order if it matters, the degraded modes.
 - `archi-dies-with-its-epic`: `archi.md` is deleted once the EPIC closes, not merely left unmaintained. The test is ADR-0003's: "if the EPIC is shipped and closed, does this document still have value? Yes: ADR. No: `archi.md`." A decision that outlives the EPIC is a project ADR under `docs/adr/`.
-- `splitting-is-elsewhere`: Out of scope: when a feature should become two, and the numeric guardrails (`business.md` around 200 lines, `qa.md` around 12 scenarios), which belong to the splitting criterion of ADR-0004.
-- `enforcement-is-tooling`: Out of scope: automated enforcement, such as a linter that deletes an empty file or flags a duplicated rule, is a concern of whichever App feature implements it, not a guarantee made here.
 - `no-surface-of-its-own`: The format is a documentation convention: it processes no personal data, payment or regulated content, touches no two apps, carries no security risk and exposes no interface or library.
 
 ## Technical

@@ -17,12 +17,15 @@
 - `one-claim`: The section argues one thing, which the slot section cannot: a project extends ScrumIA without replacing anything and without forking anything. A skill declares where it can be extended, any module contributes, and nothing is stored, so nothing goes stale.
 - `measure`: The gap it closes was counted: `extends` appeared twice on the whole home page and not once in the reference.
 
+## Scope
+
+- `renders-a-rule-it-does-not-own` (out): What a register, a directive and a contribution are, what a contribution may name and the order the table renders in belong to `feature/modular-composition`. This section renders them, states none of them and does not implement them. The figure is drawn from the mechanism as that feature describes it; when the mechanism changes the figure is wrong, not stale.
+- `not-a-tutorial` (out): It does not teach how to write a contribution: that belongs to the reference and to each module's documentation. It ends by pointing there, and stops.
+- `beside-the-slots` (out): `feature/site-slot-index` answers what can be replaced, this section what can be added without replacing anything. Neither restates the other, and a reader of one can reach the other.
+
 ## Rules
 
 - `shown-not-asserted`: The claim is carried by showing the mechanism, never by asserting it (`design/identity.md`). It is the most tempting place on the site to break that, because the mechanism is abstract and an assertion would be shorter.
-- `renders-a-rule-it-does-not-own`: What a register, a directive and a contribution are, what a contribution may name and the order the table renders in belong to `feature/modular-composition`. This section renders them, states none of them and does not implement them. The figure is drawn from the mechanism as that feature describes it; when the mechanism changes the figure is wrong, not stale.
-- `not-a-tutorial`: It does not teach how to write a contribution: that belongs to the reference and to each module's documentation. It ends by pointing there, and stops.
-- `beside-the-slots`: `feature/site-slot-index` answers what can be replaced, this section what can be added without replacing anything. Neither restates the other, and a reader of one can reach the other.
 - `no-count-that-rots`: A number of registers, modules or directives is generated with the page or is not written: the composition changes.
 
 ## Screen

@@ -3,6 +3,10 @@
 - icon: book-open
 - uses: constraint/absence-is-a-statement
 
+## Scope
+
+- `not-the-contract` (out) [BR-4]: It is not the `SKILL.md` contract, which `feature/modular-composition` requires and which addresses the agent, and does not restate it. Neither stands in for the other: a contract that explains what the module is for has the wrong audience too.
+
 ## Data
 
 - `name-and-paragraph` [BR-4]: Always. `# <module name>`, the published one, then one paragraph saying what the module is for in a reader's terms, not the composition's.
@@ -17,7 +21,6 @@
 ## Rules
 
 - `for-who-has-not-adopted-it` [BR-4]: Every module carries a README, addressed to whoever is deciding whether to run it, not to the agent running it: what it is for, what it refuses, what it ships, what it expects to find. Without one, every person who considers the module pays for reading its skills.
-- `not-the-contract` [BR-4]: It is not the `SKILL.md` contract, which `feature/modular-composition` requires and which addresses the agent, and does not restate it. Neither stands in for the other: a contract that explains what the module is for has the wrong audience too.
 - `one-order` [BR-4]: The sections come in the order listed here, because a reader scanning four modules compares them by position. What varies between modules is which optional sections appear, never where the required ones sit.
 - `eighty-lines-is-a-prompt-to-look` [BR-4]: Past roughly eighty lines a README has become documentation, which belongs in the module's skills or in `docs/`. It is a guardrail, not a rule: it calls for checking what the extra lines do, not for cutting, and the procedural check does not own it, since a length that raises a finding is the proxy `one-concern-per-file` refuses.
 - `omitted-section-is-read` [BR-4]: Whether an optional section is wrongly missing is the audit's: whether a module reads a setting is not decidable from its tree. Without that question, the section whose absence asserts something could be omitted by a module the assertion is false for.

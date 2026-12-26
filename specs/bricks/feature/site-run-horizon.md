@@ -14,9 +14,9 @@
 - `value`: For the visitor reading past the hero: a single run of seven steps, three carried by a human and four by an agent, so the split `feature/dev-flow` describes in words is seen in one glance. Someone who reads none of those words still sees the shape of the work.
 - `measure`: Not instrumented today: neither scroll depth nor time on the section is tracked.
 
-## Rules
+## Scope
 
-- `what-it-does-not-own`: The seven steps belong to `feature/dev-flow`, which this section renders without implementing it. The legend's promise that swapping a module changes the shape of the line belongs to `feature/site-composer`. The composition output in `#install` and the per-module identities (`feature/site-module-pages`) share these files and not this section.
+- `what-it-does-not-own` (out): The seven steps belong to `feature/dev-flow`, which this section renders without implementing it. The legend's promise that swapping a module changes the shape of the line belongs to `feature/site-composer`. The composition output in `#install` and the per-module identities (`feature/site-module-pages`) share these files and not this section.
 
 ## Screen
 

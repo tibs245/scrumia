@@ -19,6 +19,15 @@
 - `what-it-refuses`: A ticket with no verifiable acceptance criterion, a run whose in-flight work is not committed before it yields, and a tracker feature restating the process instead of tracing it.
 - `measure`: Not instrumented today: no measure counts refused executions or compliance with committing before a yield; both are read from the ticket and the branch, not from a dashboard.
 
+## Scope
+
+- `not-the-model` (out): Out of scope: which model executes a ticket (`scope/*` and `risk/*` through `scrumia-pick-model`). `feature/execution-policy` specifies it.
+- `not-the-ceremonies` (out): Out of scope: the ceremonies (retrospective, refactor session, debt audit), their trigger, cadence, artefact and which are admitted at all. `feature/ceremonies` specifies them. A gate is a decision point inside the path, not a ceremony, and stays here.
+- `not-the-artefacts` (out): Out of scope: the concrete artefacts the cycle is traced through (the pull request, the board column, the milestone, the spellings of a commit's reference and of the closing keyword). Whichever feature fills the tracker slot specifies them, today `feature/github-tracking`; none redefines the process.
+- `not-the-version-worth` (out): Out of scope: what a commit's type and scope are worth (which bump each earns, what a bump promises, how long a renamed thing keeps working). `feature/release-versioning` specifies it; here a commit only carries them.
+- `not-the-roles` (out): Out of scope: who the roles are and what each owns, the manager included. `feature/agent-team` specifies it.
+- `not-the-test-levels` (out): Out of scope: what a test level is, what each needs to run and asserts, how each is written, and when end-to-end automation may be declared deferred. The module the app extends for its testing practice specifies it, today `scrumia-tdd`; here is only when each level runs.
+
 ## Rules
 
 - `two-paths`: Two paths are kept deliberately apart. Brainstorming goes from an idea to a scoped ticket, human-led and agent-challenged; execution goes from a scoped ticket to a reviewable PR, agent-led with the human validating at the end.
@@ -39,12 +48,6 @@
 - `gate-3` [AC-10]: Gate 3, human, on execution: the merge, always, unless `settings.autonomy.auto_merge` names a category whose allowed-path set contains every file in the change and the three other conditions of `constraint/unattended-merge` hold (level, CI, verdict).
 - `autonomy-level` [AC-9, AC-10]: `settings.autonomy.level` in `.scrumia/config.yaml` widens or narrows how far into execution the human reaches, without ever removing gate 3. `guided` adds a human check on each ticket's scoping, a second decision before any agent starts; `assisted` and `autonomous` do not. Only `autonomous`, and only where `auto_merge` names a category, its default being the empty list, lets gate 3 go unattended.
 - `enacted-by-the-plugins`: No app code implements this feature: the plugin composition enacts it directly (`scrumia-discovery`, `scrumia-github-project`, `scrumia-teams`).
-- `not-the-model`: Out of scope: which model executes a ticket (`scope/*` and `risk/*` through `scrumia-pick-model`). `feature/execution-policy` specifies it.
-- `not-the-ceremonies`: Out of scope: the ceremonies (retrospective, refactor session, debt audit), their trigger, cadence, artefact and which are admitted at all. `feature/ceremonies` specifies them. A gate is a decision point inside the path, not a ceremony, and stays here.
-- `not-the-artefacts`: Out of scope: the concrete artefacts the cycle is traced through (the pull request, the board column, the milestone, the spellings of a commit's reference and of the closing keyword). Whichever feature fills the tracker slot specifies them, today `feature/github-tracking`; none redefines the process.
-- `not-the-version-worth`: Out of scope: what a commit's type and scope are worth (which bump each earns, what a bump promises, how long a renamed thing keeps working). `feature/release-versioning` specifies it; here a commit only carries them.
-- `not-the-roles`: Out of scope: who the roles are and what each owns, the manager included. `feature/agent-team` specifies it.
-- `not-the-test-levels`: Out of scope: what a test level is, what each needs to run and asserts, how each is written, and when end-to-end automation may be declared deferred. The module the app extends for its testing practice specifies it, today `scrumia-tdd`; here is only when each level runs.
 
 ## Criteria
 

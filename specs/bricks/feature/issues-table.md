@@ -15,6 +15,10 @@
 - `value`: For the person who drives a long session: one table of every ticket the session named, with whether it was taken into account, its status and what exactly remains, so they tell where each one stands without rereading the conversation.
 - `measure`: Not instrumented today; the value is read by trying the table in a session.
 
+## Scope
+
+- `what-it-is-not` (out): It is not the tracker and does not move a ticket on the board. The only thing it reads of the other modules is the list of columns.
+
 ## Rules
 
 - `one-tool` [BR-i1]: The agent records a ticket with one tool: the number, whether the session took it into account, its status and what remains, and optionally a short title.
@@ -22,7 +26,6 @@
 - `told-to-read-the-board` [BR-i7]: The tool's description tells the agent to read the ticket's status from the board first (for example with `scrumia-board` when it is available, that command belonging to the tracker module and possibly absent) and to report that.
 - `tied-to-the-session-id` [BR-i12]: The session is the id it answers to. The same id back, a session resumed under its own id, shows the same table. A `/clear` starts the conversation under a new id, so the table starts empty and the previous one stays stored under its id. A resume that goes on under a new id (a fork) starts empty too.
 - `thirty-sessions` [BR-i13]: Tables are kept for the thirty most recently touched sessions; the oldest beyond that are dropped.
-- `what-it-is-not`: It is not the tracker and does not move a ticket on the board. The only thing it reads of the other modules is the list of columns.
 
 ## Screen
 

@@ -16,7 +16,8 @@
 - `two-sessions-for-two-sprints` [45bd61c4]: Preparing the next sprint during a run takes a second session, and the two meet only through the board.
 - `last-writer-wins` [c9e73d96]: Shared state has no lock or claim: the last write stands, with no error, and each session rereads before deciding.
 - `out-of-scope` [d36a1c50]: Out of scope: the model-choice grid, locks on concurrent writes, and personal, payment or user content.
-- `verdict-posted-by-the-role, the-gate-is-elsewhere` [faf6d685]: The role writes its own verdict, not the executor. Which reviews are required is set elsewhere.
+- `verdict-posted-by-the-role` [ec757524]: The role writes its own verdict, not the executor.
+- `the-gate-is-elsewhere` [50012e2a]: Which reviews are required, and where a verdict is kept, are set elsewhere.
 - `where-the-roles-live, who-calls-them` [f521a408]: Roles are agent definitions, called by the ticket's review step, never by its first step.
 - `business-asked-on-its-trigger, contract-only-leaves-business-out` [5a0542db]: An L ticket changing a business rule calls business at entry, not a plain contract between apps.
 - `manager-delegates-the-substance` [42148590]: The manager never answers an architecture or dependency question itself. It hands it to tech.

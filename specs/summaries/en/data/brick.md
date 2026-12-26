@@ -1,13 +1,15 @@
-- `file, head` [a5b27642]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch.
+- `file, head` [f4b050af]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch.
 - `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
 - `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
 - `areas` [0e4ee092]: The project lists its areas in display order, one line each with icon, name, colour and scope. Without that list, areas show by name.
 - `facts` [12979a16]: Each fact is one line under a section: a name, an optional case, former identifiers, then its text. One line each keeps branches from conflicting.
-- `case` [ea5954dd]: A criterion is nominal, limit or accessibility. A rule is essential when lacking it loses something, misleads, or makes the feature useless. Only a few per feature.
-- `sections` [33f44ef2]: The sections are Why, Rules, Screen, Contract, Data, Technical and Criteria. An absent section means there is nothing to say.
+- `case` [448a94b9]: A criterion is nominal, limit or accessibility. A rule is essential when lacking it loses something, misleads, or makes the feature useless. Only a few per feature.
+- `sections` [a6665ac0]: The sections are Why, Scope, Rules, Screen, Contract, Data, Technical and Criteria. An absent section means there is nothing to say.
 - `nothing-outside-the-format` [ad0916cc]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
 - `only-a-feature-has-an-area` [5c41fee2]: Only a feature has an area, a few words the project picks. A shared brick has none, since it belongs to every feature that includes it.
 - `a-feature-says-why` [003f3a98]: Every feature has at least one Why and one criterion.
+- `scope-apart-from-rules` [bcc7e2ed]: What a brick covers, and what it leaves to others, is written apart from its rules. Agents always read it.
+- `overwrite-is-written` [bbca04cb]: A feature may replace a shared rule by its own, by writing it down. The former stays true everywhere else.
 - `a-constraint-says-why` [b57259c8]: What a constraint protects is always written. Where it comes from is too, when it is known, never guessed.
 - `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
@@ -17,4 +19,6 @@
 - `unknown-icon-refused` [232f89a1]: A picture outside the family is an error, and two bricks sharing one is a warning.
 - `unknown-area-refused` [759867e4]: A feature naming an area the project does not list is an error that names that area.
 - `loose-sentence-refused, incomplete-feature-refused` [ab3ff3e4]: A sentence outside any fact is an error naming its line, and so is a feature missing its Why or its criterion.
+- `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [5ab1eca7]: A replaced rule is no longer read there. Replacing a rule that does not exist, or twice, is refused.
+- `scope-is-marked` [f4c2e56c]: Each line of a scope says whether it is in or out.
 - `constraint-without-why-is-said` [4c71b17e]: A constraint without its reason is a warning, not an error.

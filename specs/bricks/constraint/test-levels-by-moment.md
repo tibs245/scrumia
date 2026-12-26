@@ -7,6 +7,10 @@
 - `protects`: Teams would either wait hours at each check for tests their change cannot affect, or skip the one that would have caught the fault. The person who accepts the sprint would then take a test nobody ran for a test that passed.
 - `origin`: Settled in September 2026. Until then the first gate asked for "tests" without saying which, and skills could each carry a rhythm of their own. Limiting unit tests to the touched app came later. `specs/decisions/unit-tests-at-gate-1.md`
 
+## Scope
+
+- `levels-defined-elsewhere` (out) [AC-62]: What unit, integration and end-to-end are (what each needs to run, what each asserts, which invariant belongs to which) is defined by the module the app extends for its testing practice, today `scrumia-tdd`, which states no moment of its own. Which module it is for a given app is answered by `scrumia-extends implement --app <name>`, never assumed.
+
 ## Rules
 
 - `derived-from-the-diff` [AC-57]: What a gate runs is derived from the diff, and what it does not run it names. A batch that replays every check on every pass pays hours for a red almost never in the part it replayed; one that picks by hand skips the one thing that would have gone red.
@@ -15,7 +19,6 @@
 - `at-gate-1` [AC-56]: At every gate 1 of a ticket or a lot, and after every rebase: all unit tests of the touched app, which is what "fast" is for; only the integration tests the diff impacts; no end-to-end.
 - `at-the-end-of-a-sprint` [AC-59]: At the end of a sprint, the sprint branch rebased on the default branch, before gate 3: all unit tests, all integration tests, and all automated journeys or the declared manual walk.
 - `gate-1-never-asks-for-more` [AC-56]: Gate 1 of a ticket or a lot never requires the full integration suite and never requires an end-to-end run. Taking the shared lock for a change that reaches nothing behind it holds the lock away from the lot that needs it.
-- `levels-defined-elsewhere` [AC-62]: What unit, integration and end-to-end are (what each needs to run, what each asserts, which invariant belongs to which) is defined by the module the app extends for its testing practice, today `scrumia-tdd`, which states no moment of its own. Which module it is for a given app is answered by `scrumia-extends implement --app <name>`, never assumed.
 - `mapping-is-declared` [AC-57]: The gate reads `git diff --name-only <base>...HEAD` and maps those paths to the tests they reach, against a mapping the project declares (by module, package or adapter) under the params of the module that owns the levels, resolved through `scrumia-extends --settings`.
 - `which-checks-run-at-all`: The same derivation says which checks run at all, from broadest to narrowest, first match wins: a change to the root build files or to a shared core reaches everything; to a server or a migration, that server's checks under its lock; to an app alone, that app's checks and the repo-wide guards; to documents alone, the guards.
 - `doubt-widens` [AC-57]: A path the mapping does not answer for is the whole suite, and when in doubt the selection widens: one extra level costs minutes, one missing level costs a red found by the next batch.

@@ -14,9 +14,12 @@
 - `value`: For every visitor, in either theme, either language, with or without JavaScript: the ground everything else is read on, legible and complete whatever their system or preferences ask for. Every other feature of the site is read through this one, so a broken shell undermines all of them at once.
 - `measure`: Not instrumented today: neither legibility nor completion is tracked.
 
+## Scope
+
+- `scope` (in): Everything on the site that is not a section: the tokens the pages are written in, the lit ground, and the chrome (header, footer, skip link, theme toggle, arrival gate). The direction adopted is `design/explorations/orbit.html`. What stands on the ground belongs to `feature/site-hero`, `feature/site-slot-index` and `feature/site-run-horizon`.
+
 ## Rules
 
-- `scope`: Everything on the site that is not a section: the tokens the pages are written in, the lit ground, and the chrome (header, footer, skip link, theme toggle, arrival gate). The direction adopted is `design/explorations/orbit.html`. What stands on the ground belongs to `feature/site-hero`, `feature/site-slot-index` and `feature/site-run-horizon`.
 - `technical-only`: It has no Business parent and carries no business rule, only what keeps an interface honest across two themes, two languages and a reader without JavaScript.
 - `why-a-legal-risk`: ScrumIA is a marketplace that distributes Claude Code plugins, uses a palette inspired by Claude Code's but, after the first mitigation, distinct from it, and ships an original mascot. That combination sits close enough to the edge of nominative fair use that the residual risk needs a name and an owner. It is a trademark risk, not a data-protection one.
 - `named-never-affiliated`: Claude Code and Anthropic are third-party marks. ScrumIA may name them ("a Claude Code plugin marketplace" is accurate, necessary and protected as nominative fair use), but it may not imply sponsorship, endorsement or affiliation that does not exist.

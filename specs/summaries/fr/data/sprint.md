@@ -16,3 +16,4 @@
 - `malformed-refused, same-order-refused` [8031221e]: Un appel mal formé, ou un nom qui prend un numéro déjà utilisé, est refusé avec sa raison, sans rien stocker.
 - `nothing-testable-said` [690c69fa]: Une liste d'essais vide doit dire que rien n'est testable, sinon elle est refusée. Le volet l'écrit alors en mots.
 - `older-shape-draws` [d82ae852]: Un sprint stocké avec seulement un nom, un ordre et un objectif s'affiche, en disant que sa source et ses essais manquent.
+- `overwrite` [3a37f70b]: Dit que l'état l'emporte sur des tickets qui le contredisent. Jamais donné autrement.

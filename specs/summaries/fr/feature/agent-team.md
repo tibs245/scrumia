@@ -18,7 +18,8 @@
 - `two-sessions-for-two-sprints` [f63b8dab]: Préparer le sprint suivant pendant l'exécution demande une seconde session, et les deux ne se parlent que par le tableau.
 - `last-writer-wins` [6badd227]: L'état partagé n'a ni verrou ni réservation : la dernière écriture reste, sans erreur, et chaque session relit avant de décider.
 - `out-of-scope` [8b0ed093]: Hors champ : la grille du choix de modèle, les verrous sur les écritures concurrentes, et les données personnelles, de paiement ou de contenu.
-- `verdict-posted-by-the-role, the-gate-is-elsewhere` [2f3896cb]: Le verdict est écrit par le rôle lui-même, pas par l'exécutant. Quelles revues sont requises est fixé ailleurs.
+- `verdict-posted-by-the-role` [5cdbd209]: Le verdict est écrit par le rôle lui-même, pas par l'exécutant.
+- `the-gate-is-elsewhere` [ebc1f1c5]: Quelles revues sont requises, et où se garde un verdict, est fixé ailleurs.
 - `where-the-roles-live, who-calls-them` [456a722a]: Les rôles sont des définitions d'agent, appelées par la relecture du ticket, jamais par son étape initiale.
 - `business-asked-on-its-trigger, contract-only-leaves-business-out` [567f27c0]: Un ticket L qui change une règle métier appelle le métier à l'entrée, pas un simple contrat entre applications.
 - `manager-delegates-the-substance` [9e19b395]: Le manager ne répond jamais lui-même à une question d'architecture ou de dépendance : il la confie au tech.

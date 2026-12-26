@@ -9,6 +9,13 @@
 - `for-whom`: The project lead, whose tracker slot must stay empty; the agent, who writes to the shared store from a linked worktree without knowing where it was set up; the operator, who sets the store up once per machine and never touches it again.
 - `measure`: The time during which a sprint's five concurrent worktrees all address one store and one another, and the absence of any "X saw a stale view of Y" defect across a sprint that follows these rules.
 
+## Scope
+
+- `out-of-scope-records` (out): The shapes of the records are out of scope: fields, log format and index belong to the ticket-file record and the index, which read the store's address as a parameter.
+- `out-of-scope-lock-timeout` (out): How a write behaves against the lock's timeout, contention and crash recovery, and what the operator sees when a writer dies holding the lock, belong to the ticket-file record.
+- `out-of-scope-ticket-identity` (out): A ticket's identity, the allocator that mints it and the high-water mark that keeps an id from being reused belong to the ticket-file record; here it is only said that they live under the lock.
+- `out-of-scope-other-machines` (out): State across machines, and any replication, are out of scope: a store on several hosts or filesystems would need a distributed lock and a consensus algorithm, and would be a different feature.
+
 ## Rules
 
 - `outside-the-repository`: The store is a directory on the machine that runs the method. No ticket file, index, log, lock, counter or derived artefact is written inside the project tree. It is held outside, not gitignored inside: `docs/adr/0008` applies to a project without a platform too, since a state file in the tree has the same two writers, missing lock and missing consistency constraint.
@@ -34,10 +41,6 @@
 - `cost-delete`: Deleting the repository does not delete the store, which stays where the method put it.
 - `cost-same-name`: Two projects of the same `<owner>/<repo>` on one machine share a key. The collision is reported, never resolved silently: the operator installs them under distinct paths, or attaches an existing store to the second.
 - `answers-no-lock-only`: Of the three mechanisms `docs/adr/0008` names (two writers, no lock, no consistency constraint), this feature answers one: no lock. Two writers is the ticket-file record's to answer; no consistency constraint is the index's, plus the high-water mark in the ticket-file record. A mechanism left unanswered by the part of the design that owes it stops the design there.
-- `out-of-scope-records`: The shapes of the records are out of scope: fields, log format and index belong to the ticket-file record and the index, which read the store's address as a parameter.
-- `out-of-scope-lock-timeout`: How a write behaves against the lock's timeout, contention and crash recovery, and what the operator sees when a writer dies holding the lock, belong to the ticket-file record.
-- `out-of-scope-ticket-identity`: A ticket's identity, the allocator that mints it and the high-water mark that keeps an id from being reused belong to the ticket-file record; here it is only said that they live under the lock.
-- `out-of-scope-other-machines`: State across machines, and any replication, are out of scope: a store on several hosts or filesystems would need a distributed lock and a consensus algorithm, and would be a different feature.
 
 - `no-screen-no-personal-data`: The store has no interface and its ticket files hold no personal data: their contents are the user's own. The lock and the one-machine precondition are its threat model.
 

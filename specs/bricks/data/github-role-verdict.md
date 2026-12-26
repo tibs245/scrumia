@@ -4,9 +4,12 @@
 - uses: constraint/record-on-the-issue (record = "a role's verdict on one ticket, except in a sprint-fast sprint,")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one ticket", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
 
+## Scope
+
+- `the-gate-is-elsewhere` (out): When a verdict is owed, what its absence means and who then runs the review are `mechanism/role-review`'s. Here is only where the verdict sits on GitHub and how it is read.
+
 ## Rules
 
-- `the-gate-is-elsewhere`: When a verdict is owed, what its absence means and who then runs the review are `mechanism/role-review`'s. Here is only where the verdict sits on GitHub and how it is read.
 - `fixed-format`: The format is not negotiated per role or per ticket: it is the vocabulary the gate reads. A verdict that does not match it is read as absent, `not_run`.
 - `posted-by-the-role`: The reviewing role's agent posts it at the end of its review. Except in a `sprint-fast` sprint, the executor convenes the review; it is not the reviewer, the two being distinct agents with their own definitions.
 - `reported-from-the-comment`: The verdict is never reported from the pull request body alone: the executor writes that body, so it cannot tell a review that ran from one that was skipped.

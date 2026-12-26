@@ -10,6 +10,10 @@
 - `value`: For whoever builds a public web app and wants to know how many people visit it, what they use and whether they follow a link to the app stores, without a consent banner: a short list of refusals that keep a measurement inside the data-protection authority's exemption, and a checklist that turns "is this still exempt?" into questions with an answer. The exemption is lost silently: one added event, one cookie, one campaign tag takes the whole processing back under consent while the privacy policy still says otherwise.
 - `measure`: Not instrumented today: nothing counts how many measured apps meet every condition.
 
+## Scope
+
+- `control-accessibility-elsewhere` (out): Of the opt-out control's accessibility this feature states only the status region and the three states; the rest is `feature/html-css-and-accessibility`'s.
+
 ## Rules
 
 - `generic` [BR-1]: The module is generic. The product (Umami, with Matomo as another) is a worked example and never a requirement; no rule names a setting a project cannot map onto another product.
@@ -19,7 +23,6 @@
 - `production-only` [BR-5]: The site identifier is a build-time setting, and empty means nothing is rendered: nothing is measured outside production.
 - `browser-signals` [BR-5]: The tracker is not loaded when the browser sends Global Privacy Control or Do Not Track.
 - `objection-that-lasts` [BR-6]: The person can object from the privacy policy, in stated states, by a marker the tool respects. The objection outlasts the measurement, and a marker that cannot be read means nothing is sent.
-- `control-accessibility-elsewhere`: Of the opt-out control's accessibility this feature states only the status region and the three states; the rest is `feature/html-css-and-accessibility`'s.
 - `checklist-of-closed-questions` [BR-7]: The exemption conditions are a checklist of closed questions. Campaign attribution is outside the exemption and is written as a refusal.
 - `which-regulator` [BR-8]: The module states which regulator it draws from, the French data-protection authority. A project under another authority replaces the checklist and keeps the structure.
 - `sent-directly` [BR-9]: The module sends to the tool's collection itself, on the site's own domain, with only the keys the specification lists; the tool's script is not loaded.

@@ -14,15 +14,18 @@
 - `search-surface`: One page per module and per language is what a search engine can index and rank one by one, instead of one marketplace page competing for every query.
 - `measure`: Not instrumented today: neither traffic nor search ranking per module is tracked.
 
+## Scope
+
+- `presents-does-not-define` (out): What a module is and what it owes belong to `feature/modular-composition`, its Business parent. This feature decides how one is shown and adds no rule.
+- `site-mark-is-not-a-module-emoji` (out): The emoji of the site's own favicon is not the concern of `site/modules.json`. That it reuses a module's glyph is a coincidence for the designer to settle, not a second declaration.
+- `design-is-not-decided-here` (out): The template carries the structure and the tokens and no design decision: the look of the page belongs to the site's redesign.
+
 ## Rules
 
 - `the-manifest-enumerates`: A module is on the site because it is in `.claude-plugin/marketplace.json`, what a user installs from: a page the manifest does not know would be a page nobody can install. The build knows neither the number of modules nor the number of languages.
 - `generated-not-written`: One page per module per language, generated from one template. Prose is the only thing written by hand, one file per module per language, and the only thing that exists twice.
-- `presents-does-not-define`: What a module is and what it owes belong to `feature/modular-composition`, its Business parent. This feature decides how one is shown and adds no rule.
 - `english-only-facts-stay-off-the-prose`: The manifest is English-only, so it gives facts and never prose: a module's description comes from the i18n file, not from the manifest's `description`, or a French page would carry an English sentence the build cannot see.
 - `skills-named-not-described`: A page names a module's skills and stops there: their descriptions live in an English-only frontmatter, which whoever installs the module already gets.
-- `site-mark-is-not-a-module-emoji`: The emoji of the site's own favicon is not the concern of `site/modules.json`. That it reuses a module's glyph is a coincidence for the designer to settle, not a second declaration.
-- `design-is-not-decided-here`: The template carries the structure and the tokens and no design decision: the look of the page belongs to the site's redesign.
 
 ## Screen
 

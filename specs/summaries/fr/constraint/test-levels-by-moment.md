@@ -6,7 +6,8 @@
 - `three-moments, during-a-ticket` [eb08ba1d]: Les niveaux ne tournent qu'à trois moments : pendant un ticket, seuls les tests unitaires de l'application modifiée tournent, en continu.
 - `at-gate-1, gate-1-never-asks-for-more` [05ae578e]: Au contrôle 1 et après chaque rebase : tests unitaires de l'application modifiée, tests d'intégration touchés seulement, jamais la suite complète ni le bout en bout.
 - `at-the-end-of-a-sprint` [d5e7d1cb]: Fin de sprint, après rebase sur la branche par défaut, avant le contrôle 3 : tous les tests unitaires, d'intégration et de bout en bout tournent.
-- `levels-defined-elsewhere, no-command-in-a-skill` [89e91326]: Un niveau se définit par le module de tests de l'application. Aucun savoir-faire n'écrit de commande : elles sont dans les données du projet.
+- `levels-defined-elsewhere` [980a47dd]: Ce qu'est un niveau de test se définit dans le module de tests de l'application.
+- `no-command-in-a-skill` [86b90f5d]: Aucun savoir-faire n'écrit de commande de test : elles sont dans les données du projet.
 - `which-checks-run-at-all` [af6fdc9c]: Premier cas trouvé : le build racine ou le cœur partagé lance tout, un serveur ses contrôles, une application les siens, les documents seulement les garde-fous.
 - `doubt-widens` [dedaf546]: Un chemin qu'aucune ligne ne couvre lance toute la suite : un niveau de trop coûte des minutes, un niveau manquant coûte un rouge plus tard.
 - `red-at-the-end` [94905631]: La suite complète de fin de sprint ne doit jamais échouer. Si elle échoue, on corrige, et la rétrospective demande quelle ligne a manqué.

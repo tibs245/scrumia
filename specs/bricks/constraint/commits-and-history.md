@@ -7,6 +7,10 @@
 - `protects`: Whoever reads the history to learn what a ticket delivered, or which modules a change touched, gets a partial answer that looks complete, and version numbers come out wrong. A rewrite in the wrong place erases work a colleague had already saved.
 - `origin`: A count over the first 116 commits: none named what it touched, and a search for one ticket found only one of the four commits its proposal had delivered. `docs/adr/0017`
 
+## Scope
+
+- `scope-is-not-the-label` (out): A commit's scope and a ticket's `scope/*` label are different words that happen to match. The label measures how far a change reaches and decides which model runs it (`feature/execution-policy`); a commit's scope names what the change touches, with no size judgement. Neither is derivable from the other, nor read where the other is expected.
+
 ## Rules
 
 - `type-and-scope` [AC-16]: Every commit carries a type and a scope: `<type>(<scope>): <subject>`. The scope is mandatory here, on top of a standard that makes it optional, because which modules a change touches has to be readable from history without opening a diff.
@@ -16,7 +20,6 @@
 - `star-is-an-escape-hatch` [AC-13]: `<type>(*):` is not a fifth namespace. `*` stands for "touches more scopes than are worth naming individually", typically past three. It is a judgement on informativeness, not a count: nothing forbids it earlier, and nothing requires it past three.
 - `star-hides-no-module` [AC-13]: `*` derives no bump and never stands in for a module: every module a commit changes is named individually, comma-separated alongside `*` or any other token (`refactor(specs,*): …`), or a per-module bump would no longer be derivable from history.
 - `one-list-three-uses`: The same vocabulary of types names the branch and titles the reviewable proposal, so a branch prefix that appears in no type list cannot exist.
-- `scope-is-not-the-label`: A commit's scope and a ticket's `scope/*` label are different words that happen to match. The label measures how far a change reaches and decides which model runs it (`feature/execution-policy`); a commit's scope names what the change touches, with no size judgement. Neither is derivable from the other, nor read where the other is expected.
 - `every-commit-references-its-item` [AC-16]: Every commit of a branch references the work item it belongs to. Redundant is fine; incomplete is not: a lookup that returns some of a ticket's commits is worse than one that returns none, because it reads complete.
 - `one-closing-statement`: There is exactly one closing statement per change, carried by the reviewable proposal rather than by a commit, so that what closed a work item stays answerable.
 - `spellings-are-the-trackers`: The spelling of the reference trailer and of the closing keyword, and which of them the tool acts on, belong to whichever feature fills the tracker slot and are not restated here.

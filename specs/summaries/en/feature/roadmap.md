@@ -4,7 +4,9 @@
 - `what-it-is-not` [3034c797]: It is neither the board nor a planner: no plan is computed, and a shown status is the one last recorded.
 - `progress` [66e9e469]: Progress is the number of finished tickets over the total, from the statuses the agent recorded only.
 - `possibly-stale` [fa47db10]: A sprint the agent did not record in the current session is marked possibly stale, even after a reload.
-- `state-against-tickets` [34b18d81]: A state that contradicts its tickets is not refused: a mark shows it, and the roadmap does not choose between the two.
+- `state-against-tickets` [c02c2384]: A state that contradicts its tickets is refused, unless the agent says the state wins with `overwrite: "tickets"`.
+- `overwrite-is-shown` [b832a5dc]: The card shows that choice, with the gap. An older sprint shows the gap alone.
+- `overwrite-has-a-reason-to-be` [aa37bed1]: Without a contradiction, this choice is refused: it would hide the next one.
 - `cards` [c29f0fd3]: The pane lists sprints in order, as cards with state, objective, testable items and tickets. You can filter by state.
 - `status-colours` [db2eaf44]: The done column is green, `Unknown` red, the columns after the first and before done orange, and the others dimmed.
 - `resolved-time` [af71e099]: Each sprint shows its progress and when it was last updated from its source.
@@ -17,5 +19,5 @@
 - `one-project-only, parallel-sprints` [edf41b39]: A project does not show another project's sprints, and three simultaneous recordings give three sprints.
 - `done-column-counts` [8d1bbd23]: A status outside the columns is refused with the list. `Unknown` passes, and tickets in the column named as done count as done.
 - `default-columns-then-read-again` [3c0ff8be]: Without a readable tracker, six default columns serve and the pane says so. Reading is retried on each call.
-- `mismatch-marked` [a755aec0]: A state contradicting its tickets is accepted with a mark giving the gap. Without a gap, there is no mark.
+- `mismatch-refused, overwrite-recorded-and-shown, needless-overwrite-refused, older-mismatch-still-marked` [c47d5e9a]: A contradiction is refused without this choice, and accepted then shown with it. Without a contradiction the choice is refused, and older sprints keep their mark.
 - `tried-by-a-person` [2e2dbf15]: A person tries the pane on each surface, and the result is recorded where the work is tracked, with the surface.

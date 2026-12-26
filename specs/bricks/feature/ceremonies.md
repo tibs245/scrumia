@@ -10,11 +10,15 @@
 - `value`: For the humans and standing roles deciding whether an occasion beside the ticket path is worth holding, or checking a candidate before proposing it: three tests that keep such an occasion from becoming busywork driven by the calendar, a uniform cost against a value that is not.
 - `measure`: Not instrumented today: nothing counts how many candidates were admitted or refused. The tests are applied by reading, not by a tool.
 
+## Scope
+
+- `not-a-gate` (out): A gate (`docs/adr/0005-validation-gates.md`, `feature/dev-flow`) sits inside the execution path and decides whether one change proceeds; a ceremony decides nothing about a change in flight and reads what finished runs left behind. A gate is never called nor counted as one: three gates and two ceremonies are five things, not five ceremonies.
+- `not-a-standup` (out): Convening the roles (`scrumia-standup`) is not a ceremony: it is a question with an answer, with no trigger, no cadence and nothing left behind.
+- `out-of-scope` (out): Not here: the gates (`feature/dev-flow`); what a deviation record contains (`feature/execution-policy`) and where it lives on this tracker (`feature/github-tracking`), which this feature reads and does not shape; the venue and shape of the retrospective's mark; building either ceremony as a skill.
+
 ## Rules
 
 - `what-a-ceremony-is`: A named occasion beside the ticket path that looks at several runs at once, mobilising a human or the standing roles. The word is reserved for what passes the three tests: a candidate that fails one is not "a light ceremony", it is dropped.
-- `not-a-gate`: A gate (`docs/adr/0005-validation-gates.md`, `feature/dev-flow`) sits inside the execution path and decides whether one change proceeds; a ceremony decides nothing about a change in flight and reads what finished runs left behind. A gate is never called nor counted as one: three gates and two ceremonies are five things, not five ceremonies.
-- `not-a-standup`: Convening the roles (`scrumia-standup`) is not a ceremony: it is a question with an answer, with no trigger, no cadence and nothing left behind.
 - `test-one-not-a-calendar` [BR-1]: No ceremony triggers on time alone. A calendar may bound when it is convenient to look, at a sprint's end or a milestone; what fires a ceremony is a recorded fact or a human call. An occasion fired by a date mobilises the human whether or not there is anything to decide, which is why the founding note removed BMAD's mandatory ceremonies.
 - `test-two-input-exists` [BR-2]: A ceremony reads artefacts written before it starts. One whose first job is to collect facts by conversation is a recording defect wearing a ceremony's name: what gets fixed is the recording.
 - `test-three-its-own-artefact` [BR-3]: A ceremony that leaves no artefact of its own, queryable once everyone has left, is dropped and not kept for form's sake. An artefact the ordinary ticket path would have produced anyway, such as a pull request, is not its own.
@@ -33,7 +37,6 @@
 - `reason-three-slotless-is-no-way-out`: Third reason: `scrumia-core` and `scrumia-rules` fill no slot because they describe the composition; ceremonies consume it, and nothing found justifies inventing a third kind of module.
 - `refusal-has-no-adr-yet`: This refusal carries no stated cost or reopen condition, which is what an ADR is for (as `docs/adr/0013-tracker-stays-one-slot.md` does for a neighbouring one). Whether it belongs in an ADR is an open question; until it is settled, this is the decision's only home.
 - `where-a-skill-would-land`: If automation is ever written, it is one more skill in an existing module (`docs/modules.md`), the one that holds the knowledge its findings need, not the one where the output is filed. The debt audit's missing part, the gap between spec and code, needs the `specs` slot's knowledge. The retrospective needs the grid and the roles' judgement, both the `team` slot's, which also makes the edits to `settings.team.execution`.
-- `out-of-scope`: Not here: the gates (`feature/dev-flow`); what a deviation record contains (`feature/execution-policy`) and where it lives on this tracker (`feature/github-tracking`), which this feature reads and does not shape; the venue and shape of the retrospective's mark; building either ceremony as a skill.
 - `no-surface-of-its-own`: The feature has no interface, no library and no implementation, and touches no app. It handles the project's own records only, with no personal data, payment or user content, and neither ceremony changes code or what a user sees.
 
 ## Criteria

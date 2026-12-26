@@ -12,6 +12,10 @@
 - `value`: For whoever ships a web app: interfaces that stay accessible and aligned with W3C and Mozilla guidance. A `<div>` that behaves like a button is a defect no design system catches: the visual layer passes, the assistive layer fails, and the bug ships.
 - `measure`: Not instrumented today: nothing counts how many refusals a project triggered during implementation.
 
+## Scope
+
+- `composing-is-elsewhere` (out): How a module declares its contributions and what its `extends.json` owes to compose is `feature/modular-composition`'s; the procedural check every plugin passes is `feature/module-anatomy`'s.
+
 ## Rules
 
 - `the-principle`: A semantic element beats an ARIA role when both express the same intent, an interactive widget uses the element that matches its purpose, and tests query the component the way a screen reader does.
@@ -23,7 +27,6 @@
 - `solid-accessibility` [BR-4]: The module helps web development carry solid notions of accessibility: durable across browser generations, derived from a specification and grounded in established assistive-technology behaviour. Not fashionable, not minimal, not framework-specific.
 - `anchored-in-the-tests` [BR-5]: Accessibility is anchored in the application's test suite, not in a separate audit pass: what a project's tests assert, not what its docs claim. Tests query components through `getByRole`, `getByLabelText` and `getByText`, so a passing test catches what a screen reader would surface and a failing one catches the regression. The directive that activates when vitest is detected does the anchoring.
 - `room-for-other-plugins`: The capability names the principle; the plugin `scrumia-html-css` is one realisation, and later plugins may add to the same register without rewriting this feature.
-- `composing-is-elsewhere`: How a module declares its contributions and what its `extends.json` owes to compose is `feature/modular-composition`'s; the procedural check every plugin passes is `feature/module-anatomy`'s.
 - `no-surface-of-its-own`: The capability carries no interface, no personal data and no privileged surface.
 
 ## Data

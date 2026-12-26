@@ -14,3 +14,4 @@
 - `malformed-refused, same-order-refused` [cddaf1b4]: A malformed call, or a name taking an order already used, is refused with its reason, and nothing is stored.
 - `nothing-testable-said` [56025b81]: An empty testable list must say nothing is testable, or it is refused. The pane then says so in words.
 - `older-shape-draws` [96d94e57]: A sprint stored with only a name, an order and an objective shows, saying its source and testable list are missing.
+- `overwrite` [25090bf1]: Says the state wins over tickets that contradict it. Never given otherwise.

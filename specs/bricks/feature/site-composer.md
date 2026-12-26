@@ -14,6 +14,10 @@
 - `value`: For a visitor deciding whether ScrumIA fits their project: the one place on the site where they act rather than read. They assemble a composition slot by slot and leave with the install commands and the `.scrumia/config.yaml` their choices produce, so "swap a module" becomes something they just did.
 - `measure`: Not instrumented today: nothing tracks how far a visitor gets through the six slots or whether they copy an artifact.
 
+## Scope
+
+- `what-it-does-not-own` (out): The section reporting this repository's own composition is `feature/site-slot-index`, the run is `feature/site-run-horizon`, and the captured `compose-status.sh` output in `#install` is another section. It applies the rules of `feature/modular-composition` to one screen and copies none.
+
 ## Rules
 
 - `empty-is-an-offered-option`: Every slot carries a `leave it empty` choice whose description says what the absence costs, in the voice of `feature/modular-composition` (the gap named, the next step proposed, work continuing). No sentence implies that the agents break.
@@ -22,7 +26,6 @@
 - `honest-install-claim`: No one-liner consumes a generated config, and the site claims none: `feature/modular-composition` forbids modules that promise, and the site gets no exemption. It says what is true: commit the file, install the modules, run `scrumia-init`, which finds an existing `.scrumia/config.yaml` and verifies it instead of proposing one.
 - `unknown-module-never-installed`: No install command is emitted for a module the site does not ship: it cannot know one, and one fabricated line makes the true ones unverifiable. The composition carries the module, and the emission says the omission rather than leaving it to be noticed.
 - `no-custom-slot`: There is deliberately no custom slot: the configuration has no slot key to write one into. A visitor wanting their own step contributes a directive to a register (`feature/local-extension`), which needs neither module nor slot.
-- `what-it-does-not-own`: The section reporting this repository's own composition is `feature/site-slot-index`, the run is `feature/site-run-horizon`, and the captured `compose-status.sh` output in `#install` is another section. It applies the rules of `feature/modular-composition` to one screen and copies none.
 
 ## Screen
 

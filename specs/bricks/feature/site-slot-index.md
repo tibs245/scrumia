@@ -14,10 +14,13 @@
 - `value`: For a visitor who wants to know what this repository itself runs on: the six questions of `feature/modular-composition`, each with what currently answers it or the honest admission that nothing does. "Modular" is a claim any project can make; showing the real composition is what makes it checkable.
 - `measure`: Not instrumented today: no opening of a row and no reading time is tracked.
 
+## Scope
+
+- `slot-card-is-retired-elsewhere` (out): Retiring the older `slot-card` preview and its Claude Design card is out of scope: the local retirement is done, the Claude Design side has not caught up yet.
+
 ## Rules
 
 - `no-rule-of-its-own`: It has no Business parent: `feature/modular-composition` names its own mechanism as implemented by no App feature. This one renders that concept without being its implementation.
-- `slot-card-is-retired-elsewhere`: Retiring the older `slot-card` preview and its Claude Design card is out of scope: the local retirement is done, the Claude Design side has not caught up yet.
 
 ## Screen
 

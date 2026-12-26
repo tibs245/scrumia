@@ -19,6 +19,12 @@
 - `measure`: Not instrumented today: nothing counts how many projects run with which modules; the composition's shape is read from `.scrumia/config.yaml`, not aggregated.
 - `routing-first`: The composition is a routing mechanism first. An agent is effective when it reads the minimum it needs, but to read little it must know where the essential of its task is. Declaring the modules answers that, across projects with disjoint contexts served by the same modules (a team inside a large company, a for-profit monorepo, this plugin repository). Extension, a project customising or adding to a module's behaviour, is a consequence of that routing, not its object.
 
+## Scope
+
+- `versioning-elsewhere` (out): Out of scope: module versioning and migration on a breaking change, that is what a major, minor or patch bump means for a project already using a module, how long a renamed thing keeps working, the deprecation window, and when that project is told. `feature/release-versioning` specifies it; this feature establishes that a module exists and can be composed, not how it evolves once adopted or what changing it costs.
+- `module-contracts-elsewhere` (out): Out of scope: any single module's own settings or file layout. Each module documents what it reads under its own settings key in its own `README.md` (`feature/module-anatomy`); this feature holds only the shared rule that a contract must exist.
+- `summary-accuracy-unchecked` (out): Out of scope: whether a directive's one-line summary still describes its fragment. Nothing checks it and nothing can, since it is prose about prose. The mechanism narrows the drift to one line sitting beside the path it describes, instead of a paragraph in a different module, and claims no more. No exit is planned: closing it means reading English.
+
 ## Rules
 
 - `documentation-and-data`: Modules connect to each other through documentation and data, never through a lookup that hides who answered.
@@ -30,9 +36,6 @@
 - `one-repo-one-marketplace` [BR-5]: ScrumIA's own modules ship from a single repository, which is also the marketplace (`docs/adr/0007`), so a cross-cutting change to the composition fits in one atomic pull request instead of coordinated releases. A third-party module is not required to: it declares its own source in `marketplace.json`, at the adopting project's discretion.
 - `external-sources`: `marketplace.json` accepts external sources (`github`, `git-subdir`, `npm`, `archive`) alongside the relative paths used for ScrumIA's own plugins, so a third-party module changes nothing in this structure.
 - `role-ships-with-its-capability`: A module may ship the standing role that guards its capability, rather than that role living in the team module; `scrumia-design` was the first, since a design role in a project with no design system would have nothing to judge but taste. The role registers in the same `settings.team.roles` list, so routing stays single-sourced (`docs/adr/0014`, `feature/agent-team`).
-- `versioning-elsewhere`: Out of scope: module versioning and migration on a breaking change, that is what a major, minor or patch bump means for a project already using a module, how long a renamed thing keeps working, the deprecation window, and when that project is told. `feature/release-versioning` specifies it; this feature establishes that a module exists and can be composed, not how it evolves once adopted or what changing it costs.
-- `module-contracts-elsewhere`: Out of scope: any single module's own settings or file layout. Each module documents what it reads under its own settings key in its own `README.md` (`feature/module-anatomy`); this feature holds only the shared rule that a contract must exist.
-- `summary-accuracy-unchecked`: Out of scope: whether a directive's one-line summary still describes its fragment. Nothing checks it and nothing can, since it is prose about prose. The mechanism narrows the drift to one line sitting beside the path it describes, instead of a paragraph in a different module, and claims no more. No exit is planned: closing it means reading English.
 
 ## Contract
 

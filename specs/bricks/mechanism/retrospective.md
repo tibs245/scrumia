@@ -3,6 +3,10 @@
 - icon: rewind
 - uses: constraint/no-record-proves-nothing (record = "the facts a retrospective reads", claim = "a clean period")
 
+## Scope
+
+- `a-venue-not-a-reader` (out): It is a venue where the deviation record is read when it is read. It settles neither who counts, nor the threshold at which a cell is edited, nor whether anything surfaces the record unprompted. It specifies its own timing only, and does not speak for the other two candidate venues, a sprint boundary and a status pass.
+
 ## Rules
 
 - `fired-by-recorded-facts`: A human calls it where facts have accumulated, usually a sprint's end, and what makes the call worth making is at least one fact recorded since the previous retrospective read: a deviation record (an override or a refused split, as `feature/execution-policy` defines them), a gate-2 Blocked verdict, a gap between the label and the diff recorded against its ticket (`feature/dev-flow`), or a ticket reopened after merge.
@@ -15,7 +19,6 @@
 - `the-mark-has-no-venue-yet`: Where the mark is kept, and its shape, belong to the feature that fills the tracker slot and are not written yet: until then `leaves-a-mark` states an obligation no venue accepts.
 - `asynchronous`: It is asynchronous: its whole input is already written, so an agent prepares the reading and proposes the edits, and the human decides when they get to it. Held synchronously, it would spend its time collecting again, by conversation, facts already queryable.
 - `counts-on-a-cell`: Repetition is counted on a cell of the grid, never on the person a record names. It looks for a cell the grid gets wrong, not a person who gets it wrong.
-- `a-venue-not-a-reader`: It is a venue where the deviation record is read when it is read. It settles neither who counts, nor the threshold at which a cell is edited, nor whether anything surfaces the record unprompted. It specifies its own timing only, and does not speak for the other two candidate venues, a sprint boundary and a status pass.
 
 ## Criteria
 

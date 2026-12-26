@@ -16,6 +16,11 @@
 - `value`: For whoever runs or reviews a ticket, a human or a standing role: one place to see what is ready, what is running and what shipped, beside the diff itself, so a ticket's status and its code do not drift apart in two tools someone keeps in sync by hand.
 - `measure`: Every state transition (a card entering a column, an issue closing, a pull request opening) is a timestamped event on the board or the issue, so quality is queried and not estimated: how long a ticket sat in each column, how many closed without a pull request ever opening, how many deviations landed on which cell.
 
+## Scope
+
+- `out-of-scope-setup` (out): Creating the project and the board's columns (`scrumia-project-setup`) is out of scope: it is setup, not the reading and moving specified here.
+- `out-of-scope-reachability` (out): Authentication and reachability failures (`gh` not logged in, the `project` scope missing, the board unreachable) are out of scope: `scrumia-board doctor` names which one.
+
 ## Rules
 
 - `milestone-is-a-sprint`: One milestone bounds one sprint. `scrumia-board ready --milestone "<name>"` answers what is ready to start for this sprint; without a milestone it is the whole ready column, not a sprint.
@@ -30,8 +35,6 @@
 - `the-slot-does-three-things`: The module filling the `tracker` slot implements three concerns, by decision and not by necessity (`docs/adr/0013`): the work items (issues, labels, milestones, epics), the board (columns, Status, transitions) and the code cycle (branches, worktrees, pull request creation, review routing, merge).
 - `dev-flow-governs-the-cycle`: The process of the code cycle (isolation per ticket, when work is committed, what a commit must carry, what is reviewed when, what may merge) is specified in `feature/dev-flow`, which also holds the test that files a rule on one side. This feature only says which GitHub artefact each step becomes: the reviewable proposal is a pull request, opened and linked to its issue this way, and its progress shows as a column move. Where the two disagree, `feature/dev-flow` governs and this one changes.
 - `no-other-tracker-with-github-pull-requests`: Issues in one tracker with pull requests on GitHub cannot be composed today: a module filling the slot with Jira, Linear or a local store would have to reimplement branches, worktrees and pull requests, or leave a ticket with no way to open one. `docs/adr/0013` defers the split and names what reopens it: a real project blocked by this, a file-based tracker module being written, or `scrumia-review` and `scrumia-status` observed to need different things from the slot.
-- `out-of-scope-setup`: Creating the project and the board's columns (`scrumia-project-setup`) is out of scope: it is setup, not the reading and moving specified here.
-- `out-of-scope-reachability`: Authentication and reachability failures (`gh` not logged in, the `project` scope missing, the board unreachable) are out of scope: `scrumia-board doctor` names which one.
 
 ## Technical
 

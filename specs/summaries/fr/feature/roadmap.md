@@ -6,7 +6,9 @@
 - `what-it-is-not` [f117d5b5]: Ce n'est ni le tableau ni un planificateur : aucun plan n'est calculé, et un statut affiché est le dernier noté.
 - `progress` [af1b80c2]: La progression est le nombre de tickets terminés sur le total, d'après les seuls statuts que l'agent a notés.
 - `possibly-stale` [469cc96b]: Un sprint que l'agent n'a pas noté dans la session en cours est marqué possiblement périmé, même après un rechargement.
-- `state-against-tickets` [8b365335]: Un état qui contredit ses tickets n'est pas refusé : une mention le signale, sans que la feuille tranche entre les deux.
+- `state-against-tickets` [78a031fb]: Un état qui contredit ses tickets est refusé, sauf si l'agent écrit que l'état l'emporte, avec `overwrite: "tickets"`.
+- `overwrite-is-shown` [2f08ad53]: La carte affiche ce choix, avec l'écart. Un sprint plus ancien affiche seulement l'écart.
+- `overwrite-has-a-reason-to-be` [56daaaa4]: Sans contradiction, ce choix est refusé : il cacherait la prochaine.
 - `cards` [48983111]: Le volet liste les sprints dans l'ordre, en cartes avec état, objectif, essais possibles et tickets. Vous pouvez filtrer par état.
 - `status-colours` [174af593]: La colonne terminée est en vert, `Unknown` en rouge, les colonnes après la première et avant elle en orange, et les autres estompées.
 - `resolved-time` [3148f3f4]: Chaque sprint affiche sa progression et le moment de sa dernière mise à jour depuis sa source.
@@ -19,5 +21,5 @@
 - `one-project-only, parallel-sprints` [4390303f]: Un projet ne montre pas les sprints d'un autre, et trois enregistrements simultanés donnent trois sprints.
 - `done-column-counts` [12f5af6f]: Un statut hors colonnes est refusé avec la liste. `Unknown` passe, et les tickets de la colonne désignée comme terminée comptent comme terminés.
 - `default-columns-then-read-again` [ea3ad78d]: Sans tableau lisible, six colonnes par défaut servent et le volet le dit. La lecture recommence à chaque appel.
-- `mismatch-marked` [29cc9129]: Un état qui contredit ses tickets est accepté et porte une mention qui chiffre l'écart. Sans écart, pas de mention.
+- `mismatch-refused, overwrite-recorded-and-shown, needless-overwrite-refused, older-mismatch-still-marked` [7d53ab0e]: Une contradiction est refusée sans ce choix, acceptée et affichée avec lui. Sans contradiction, le choix est refusé, et les anciens sprints gardent leur mention.
 - `tried-by-a-person` [55cf9016]: Une personne essaie le volet sur chaque surface, et le résultat est noté là où le travail est suivi, avec la surface.

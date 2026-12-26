@@ -4,7 +4,8 @@
 - `three-moments, during-a-ticket` [e77c4097]: Levels run at three moments only. During a ticket, only the unit tests of the changed app run, continuously.
 - `at-gate-1, gate-1-never-asks-for-more` [8019f33d]: At gate 1 and after each rebase, the changed app's unit tests run, with only impacted integration tests, never the full suite nor end-to-end.
 - `at-the-end-of-a-sprint` [62c57539]: At sprint end, before gate 3, every unit, integration and end-to-end test runs, after a rebase on the default branch.
-- `levels-defined-elsewhere, no-command-in-a-skill` [d5d5da07]: A level is defined by the app's testing module. No skill writes a test command, which lives in project data.
+- `levels-defined-elsewhere` [567b3d4f]: What a test level is belongs to the app's testing module.
+- `no-command-in-a-skill` [c57fd9cd]: No skill writes a test command: it lives in project data.
 - `which-checks-run-at-all` [57a670a7]: First match wins: a root build or shared core runs everything, a server its checks, an app its own, documents only the guards.
 - `doubt-widens` [a752a1f4]: A path no row answers for runs the whole suite: an extra level costs minutes, a missing one costs a red later.
 - `red-at-the-end` [41fc4371]: The end-of-sprint full run should never fail. If it does, fix the red, and the retrospective asks which mapping row missed it.

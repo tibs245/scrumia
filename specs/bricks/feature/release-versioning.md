@@ -9,6 +9,12 @@
 - `value`: For a project that has adopted a module and is deciding whether to take an update, and for whoever ships that module: a number that says on its own whether the update asks anything of the project, a stated window before a renamed thing disappears, and a stated moment at which the project is told. The alternative is reading a diff to find out whether it is about to break, or finding out at runtime.
 - `measure`: Not instrumented today: nothing computes a version from history, nothing checks a commit against this rule, and nothing counts the modules that shipped a change with their number frozen; the gap is read from the changelog and the manifest, by hand.
 
+## Scope
+
+- `commit-content-is-elsewhere` (out): Out of scope: what a commit message must carry and who may rewrite a branch are `feature/dev-flow`'s; the GitHub spellings of a commit's reference and of the single close are `feature/github-tracking`'s, since neither survives a tracker with no issues. This feature says what the type and scope are worth, not that they are written.
+- `changelog-format-is-elsewhere` (out): Out of scope: the changelog file format is `feature/feature-format`'s and the modules' own; a module's six categories are not a spec changelog's four.
+- `release-slot-left-open` (out): Out of scope: whether a `release` slot exists, which module would fill it, and whether the derivation is ever automated. It is open, and deliberately not decided.
+
 ## Rules
 
 - `the-module-is-the-unit`: The unit that bumps is the module, never the repository: a project pinning one module is not moved by another's release.
@@ -25,9 +31,6 @@
 - `act-means-to-keep-working`: "Must act on" means must act on to keep working, not will notice a difference. The test: does the change break anything on an old project, or under its old practices? The project's already-produced commits staying valid, and no config key it already set moving, are evidence toward no; neither suffices, since a published name invoked in its old spelling breaks even when both hold.
 - `the-commit-is-authoritative`: The commit's breaking signal is the authoritative assertion of breakage, because the version is derived from history. A specs changelog's `Breaking:` field describes another object, a rule under the specs root that carries no version, for another reader. Where one change touches both a module and a spec, both are written and must agree: `Breaking: yes` with no signal behind it, or the reverse, is a defect to reconcile, not two claims to weigh.
 - `enforced-by-nothing`: Known limit: no validator reads a commit message, no script derives a number, and no release run exists. Until a gate does, conformance is a habit, and a module's version is moved by whoever edits its manifest.
-- `release-slot-left-open`: Out of scope: whether a `release` slot exists, which module would fill it, and whether the derivation is ever automated. It is open, and deliberately not decided.
-- `commit-content-is-elsewhere`: Out of scope: what a commit message must carry and who may rewrite a branch are `feature/dev-flow`'s; the GitHub spellings of a commit's reference and of the single close are `feature/github-tracking`'s, since neither survives a tracker with no issues. This feature says what the type and scope are worth, not that they are written.
-- `changelog-format-is-elsewhere`: Out of scope: the changelog file format is `feature/feature-format`'s and the modules' own; a module's six categories are not a spec changelog's four.
 - `no-surface-of-its-own`: A version number carries no personal data, no risk surface and no interface.
 
 ## Data

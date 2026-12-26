@@ -6,7 +6,8 @@
 - `eight-families-and-a-ninth-rule` [de45d700]: Ktor's eight rule families are each stated once here, and a ninth keeps HTTP status out of error handling.
 - `status-is-not-effect-semantics` [6b7f67ed]: An HTTP status is not a domain outcome. Turning it into a failure is misplaced unless named, exhaustive and on the client side.
 - `not-the-build-wiring, not-the-typed-error-paradigm, not-the-kotlin-language, not-multiplatform-interop` [32963fe3]: Error models, build files, Kotlin code and multiplatform setups each belong to other sources, not to this module.
-- `the-shape-is-elsewhere, only-home-of-the-ktor-rules` [893c2c83]: The common module format belongs to another feature. The Ktor rules are written only in this module, and no other feature restates them.
+- `the-shape-is-elsewhere` [2475afa8]: The form all modules share belongs to another feature.
+- `only-home-of-the-ktor-rules` [752737ac]: The Ktor rules are written only in this module, and no other feature restates them.
 - `no-settings` [ee829b68]: This module reads no ScrumIA setting. Each configuration value it needs is named by its key and lives in the project's own files.
 - `three-registers` [5405c1f2]: The module adds rules to three registers. A project using none of them pays nothing.
 - `implement-entries, review-entries` [08d4a760]: Writing code gets nine refusals and one audit, and reviewing gets the same nine for a reviewer.
