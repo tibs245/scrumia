@@ -68,10 +68,6 @@ async function call(method, route, body) {
   return value;
 }
 const js = (script, ...args) => call("POST", `/session/${session}/execute/sync`, { script, args });
-const click = async (css) => {
-  const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
-  await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
-};
 async function until(what, test) {
   for (let i = 0; i < 100; i++) {
     const got = await test().catch(() => null);
@@ -80,10 +76,19 @@ async function until(what, test) {
   }
   throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
 }
+/** A screen that is still arriving refuses a click: it is asked again until it takes it. */
+const click = (css) => until(`a click on ${css}`, async () => {
+  const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
+  await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
+  return true;
+});
 /** Typed for real: a value set from outside is one React never hears of. */
 async function type(css, text) {
-  const el = Object.values(await until(css, () => call("POST", `/session/${session}/element`, { using: "css selector", value: css })))[0];
-  await call("POST", `/session/${session}/element/${el}/clear`, {}).catch(() => {});
+  const el = await until(`an empty field ${css}`, async () => {
+    const found = Object.values(await call("POST", `/session/${session}/element`, { using: "css selector", value: css }))[0];
+    await call("POST", `/session/${session}/element/${found}/clear`, {});
+    return found;
+  });
   await call("POST", `/session/${session}/element/${el}/value`, { text });
 }
 const press = (label) => until(`a button ${label}`, () => js("const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === arguments[0] && !b.disabled); b?.click(); return !!b", label));
