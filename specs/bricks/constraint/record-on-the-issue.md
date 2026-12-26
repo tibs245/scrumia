@@ -3,6 +3,11 @@
 - icon: message-square-text
 - params: record
 
+## Why
+
+- `protects`: When a run stops early, what it found disappears with it. Whoever later checks the ticket, or counts how often a problem came back, sees nothing and believes nothing happened.
+- `origin`: The signal that a ticket was wrongly sized used to be written only in a pull request, so a run that died before opening one lost it (`plugins/scrumia-github-project/CHANGELOG.md`).
+
 ## Rules
 
 - `comment-on-the-issue` [AC-10, AC-15, AC-16]: {record} is a comment on the ticket's own issue. The issue exists independently of the run, so the comment survives a run that dies before `gh pr create`.

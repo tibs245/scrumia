@@ -4,6 +4,11 @@
 - params: group
 - uses: constraint/site-absence-in-words (thing = "An empty slot", words = "nothing installed")
 
+## Why
+
+- `protects`: A visitor who meets the same slot drawn in two ways has to learn it twice, and may think they are two different things. An empty slot left out or poorly marked looks like an oversight, when it is a choice.
+- `origin`: A separate card once showed the same information as this row. The designer ruled that the card goes and the row stays: with two drawings, a design system "has decided nothing". `design/components/slot-index/spec.md`
+
 ## Rules
 
 - `one-drawing`: `design/components/slot-index/spec.md` is the only component that draws a slot, and carries its refusals: no card alongside it, no "coming soon", no count, no signal by dashes only, no script to open or close.

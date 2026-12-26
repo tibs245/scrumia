@@ -2,6 +2,11 @@
 
 - icon: plug
 
+## Why
+
+- `protects`: A project that installs only some modules, or swaps one, gets agents that follow dead links or improvise, with no message saying why. Its team finds out from wrong results, while everything still looks fine for the module's author.
+- `origin`: Twenty references worked in this repository and led nowhere once installed, while the automatic check stayed green. Starting a sprint could not reach the board's script, so the agent read the board by hand, unfiltered. `docs/adr/0018`
+
 ## Rules
 
 - `three-things`: A module owes three things to be pluggable, no more: a `SKILL.md`, never assuming another module is present, and every reference it writes resolving inside itself. A module that skips one still runs, until a project composes it with a different set of modules than the one it was written against, and then breaks silently.

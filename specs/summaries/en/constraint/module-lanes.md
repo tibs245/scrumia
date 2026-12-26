@@ -1,3 +1,5 @@
+- `protects` [7f596fe7]: Without a clear owner, two modules disagree on one subject, and a team follows advice made for another language.
+- `origin` [0ead21f6]: Practices copied into each language's module were bound to diverge, so they got modules of their own.
 - `refining-module-is-ordinary` [56266be6]: A module that refines another is declared like any other, beside the implementation module. No setting sets it apart.
 - `refining-module-owes` [2c423acb]: It refines a named point of the contract and works alone. It ships three skills, documents its settings, and never ranks itself.
 - `paradigm-in-every-language` [41dcb514]: A paradigm module keeps only rules that hold in every language. A rule specific to one language is misplaced: it moves to that language's module, before merge.

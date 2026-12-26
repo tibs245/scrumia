@@ -3,6 +3,10 @@
 - icon: pin
 - params: source
 
+## Why
+
+- `protects`: A team on another major version would be told that sound code is wrong, or follow advice its library no longer accepts, without knowing why. With the version written down, they see at once whether the rules are meant for them.
+
 ## Rules
 
 - `pin-beside-the-citation`: The plugin's README cites {source} and names beside it the major version the rules were written against.

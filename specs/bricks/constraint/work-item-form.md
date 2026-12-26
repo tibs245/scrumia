@@ -2,6 +2,11 @@
 
 - icon: clipboard-list
 
+## Why
+
+- `protects`: A team that changes tracker would lose the way its tickets are written. And whoever picks up a ticket could no longer tell what was asked when it was opened, if today's rules had silently replaced those of the time.
+- `origin`: Settled in August 2026: the form used to live inside the tracker's module, so a project could not keep one and change the other.
+
 ## Rules
 
 - `tracker-renders` [BR-1]: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.

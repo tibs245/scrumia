@@ -1,1 +1,3 @@
+- `protects` [69edb585]: Without it, a refused message silently loses what it carried, and you believe the agent received it.
+- `origin` [cefda196]: A review of the first questions inbox, which ticked answers off before knowing the message had gone through.
 - `once, counted-after` [4387ffff]: What goes with your message is delivered once. If the message is refused, it leaves with the next one.

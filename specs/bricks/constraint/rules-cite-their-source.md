@@ -3,6 +3,10 @@
 - icon: quote
 - params: source, excluded
 
+## Why
+
+- `protects`: A project adopting the module would see its code refused over someone's opinion or an outdated habit, with no way to check who is right. With the source beside each rule, a developer can verify it, or contest it.
+
 ## Rules
 
 - `cited-or-not-shipped` [BR-3]: The module's authority is {source}. Every rule it ships cites that source; a rule without a citation is not shipped.

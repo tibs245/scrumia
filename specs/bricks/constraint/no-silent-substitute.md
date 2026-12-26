@@ -3,6 +3,11 @@
 - icon: replace
 - params: missing
 
+## Why
+
+- `protects`: The person who reads the answer trusts a check or a rating that nobody made. They do not ask for the real one, and a mistake it would have caught goes through.
+- `origin`: On one sprint, reviews done without the real roles gave five approvals and two reservations; the roles themselves, on the same five pull requests, gave one blocker and nine (`plugins/scrumia-github-project/skills/scrumia-ticket/SKILL.md`).
+
 ## Rules
 
 - `the-gap-is-said`: When {missing} is missing, the answer names the gap instead of papering over it.

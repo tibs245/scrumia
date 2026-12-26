@@ -1,5 +1,7 @@
 # Ce qu'un module doit respecter pour se brancher [f4fc36cd]
 
+- `protects` [3fb2b5b7]: Sans elle, un projet qui choisit ses modules se retrouve avec des agents qui improvisent, sans aucun message d'erreur.
+- `origin` [c106da1f]: Vingt références marchaient ici, mais ne menaient nulle part une fois les modules installés. La vérification automatique n'a rien vu.
 - `three-things` [c621ada2]: Un module doit tenir trois engagements, ni plus ni moins : un `SKILL.md`, ne jamais supposer un autre module présent, et des références internes.
 - `silent-breakage-is-the-test` [3b9d3eff]: Un élément n'entre dans la liste que si l'oublier casse en silence, ce qui exclut les fichiers de données d'extension.
 - `skill-md` [e1604eeb]: Le `SKILL.md` est l'entrée du module : ses réglages, ce que l'agent doit savoir. Sans lui, le module ne s'assemble pas.

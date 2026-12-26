@@ -1,3 +1,5 @@
+- `protects` [71ee3ebe]: Without it, you receive things you never chose or had refused, and good ideas get lost.
+- `origin` [f5421125]: Agents were adding things on their own, and nothing told a needed one from a refused one.
 - `look-first` [40febd77]: Before adding what the ticket does not ask, look whether the idea was already thought of. Declined or postponed, it is not built.
 - `needed-by-a-criterion` [0b3ed089]: A criterion of the ticket cannot be met without it: build it, and say so in the pull request.
 - `real-risk` [dd22f75e]: Leaving it out leaks data, loses data or stops the service: stop and ask the person.

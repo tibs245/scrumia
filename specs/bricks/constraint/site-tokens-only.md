@@ -2,6 +2,11 @@
 
 - icon: swatch-book
 
+## Why
+
+- `protects`: Visitors, who would meet mismatched shades or text hard to read in one of the two themes, and whoever changes the look: they would correct a colour in one place and miss the copies left elsewhere.
+- `origin`: The glow around the accent colour used to be written out separately for each theme, and the two copies stopped matching. `design/tokens.css`
+
 ## Rules
 
 - `values-from-the-tokens`: What the site draws holds no literal colour, spacing or duration of its own: each is a `var(--token)` of `design/tokens.css`, the only vocabulary. The only literals left are the geometry of a single control that appears once.

@@ -1,1 +1,3 @@
+- `protects` [5a71ab0a]: Without it, the person reads incomplete lines, and the agent believes it recorded everything.
+- `origin` [9c9668a0]: The review of the first questions inbox asked for it: what the agent sent was not checked.
 - `nothing-stored, call-again` [7f58b5e1]: An incomplete request is refused, with the reason. The agent corrects it and tries again.

@@ -1,1 +1,3 @@
+- `protects` [fdbb452e]: Without it, an automatic message passes for yours, and takes your answers or adds tickets you never mentioned.
+- `origin` [8b09dfa9]: A review of the questions inbox: until then, answers left with any message, even an automatic one.
 - `typed, not-typed` [422a43bc]: Only a message sent by you, or in your name, counts as yours.

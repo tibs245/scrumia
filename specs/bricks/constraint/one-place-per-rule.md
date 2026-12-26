@@ -2,6 +2,11 @@
 
 - icon: map-pin
 
+## Why
+
+- `protects`: When a rule is copied, someone corrects one copy and forgets the others. The next reader, person or agent, lands on an old copy and builds what was already abandoned, with nothing to show that the texts disagree.
+- `origin`: The specs of three modules said the same things three times, and correcting one left two untouched. The format made of small shared files was chosen to end that. `docs/adr/0027`
+
 ## Rules
 
 - `include-never-copy`: A rule several features follow is a brick of its own, included by name. A feature that needs it with another value gives that value as a parameter; it does not write the rule again.

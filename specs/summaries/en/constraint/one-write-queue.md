@@ -1,1 +1,3 @@
+- `protects` [734794c0]: No entry disappears without a word when several are recorded at once.
+- `origin` [8c929dd0]: The review of the first questions inbox refused it while a question could still be lost.
 - `nothing-lost, one-process` [9351b6ee]: What is written at the same moment is kept, except between two processes.

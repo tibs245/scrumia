@@ -1,3 +1,5 @@
+- `protects` [c81b43c1]: Without it, Kotlin code that compiles today crashes later, and teams must learn tools they do not use.
+- `origin` [00eb85d2]: The official Kotlin documentation, the only source these rules cite.
 - `the-lane` [497d58b0]: The Kotlin lane gives six families of rules and depends on no other Kotlin module. Each family has a case that can fail.
 - `fills-the-implementation-slot` [130bc06f]: For pure Kotlin, the lane also fills the JVM and Android implementation slot. A Kotlin Multiplatform Mobile project uses another module in that slot.
 - `no-paradigm-dependency, no-multiplatform-dependency, no-build-dependency` [9898059f]: Every rule is written in pure Kotlin, without assuming functional programming, Kotlin Multiplatform or Gradle.

@@ -1,3 +1,5 @@
+- `protects` [ce761bd2]: Without it, a visitor can no longer see at a glance what they decide and what the agent does.
+- `origin` [2b15257c]: The old site split the two by accident; the colours were then swapped, since coral is Claude's own.
 - `who-acts` [15f754b2]: `--human` marks what a person does or decides, `--agent` what an agent does. There is no third actor colour.
 - `never-on-scenery` [03291d36]: The sky is scenery, not an actor: neither colour goes on it.
 - `human-is-not-the-pointer` [d6d54ae6]: `--human` stays clearly apart from `--accent` in hue and colour distance, so a human decision never looks like the pointer.

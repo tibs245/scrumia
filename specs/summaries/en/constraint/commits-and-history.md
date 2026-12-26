@@ -1,3 +1,5 @@
+- `protects` [0c6f68f3]: Without it, history gives incomplete answers, version numbers go wrong, and a rewrite can erase someone's work.
+- `origin` [f355aaf8]: A count of past commits: none named what it touched, and one ticket's search missed three of its four commits.
 - `type-and-scope` [878109cc]: Every commit carries a type and a scope, required here, so history shows which modules a change touches.
 - `vocabulary-lives-in-the-adr` [8c966e23]: Commit types are written once, in a repository decision. This rule only sets how many names, from which families, a scope may carry.
 - `one-commit-per-scope` [f2f09ad1]: A commit touching several scopes is split into one per scope by default. Where that makes no sense, it lists its scopes comma-separated, from any family.

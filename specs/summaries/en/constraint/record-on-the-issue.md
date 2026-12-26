@@ -1,2 +1,4 @@
+- `protects` [b0f3b926]: Without it, a run that stops early takes its findings with it, and nobody knows there were any.
+- `origin` [4b8fa229]: Findings used to live only in the pull request, and were lost when a run died before opening one.
 - `comment-on-the-issue, pull-request-only-echoes` [9c8d9ee3]: The record is a comment on the ticket, which survives a run aborted before the pull request. The pull request only copies it.
 - `outlives-the-run, echo-alone-is-no-record` [412201e6]: A run stopped after posting the record leaves a comment on the ticket. A record only in the pull request does not exist.

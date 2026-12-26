@@ -1,5 +1,7 @@
 # Sur le site, un slot se dessine d'une seule façon [99d206f2]
 
+- `protects` [9feba355]: Sans elle, le visiteur prend un même slot pour deux choses différentes, ou un slot vide pour un oubli.
+- `origin` [33d2be2a]: Une carte montrait déjà la même chose. La personne chargée du design l'a retirée pour ne garder qu'un seul dessin.
 - `one-drawing` [dbb1632e]: Un seul composant dessine un slot. Il refuse les cartes voisines, « bientôt disponible », les décomptes, les signaux faits des seuls tirets et tout script pour ouvrir ou fermer.
 - `anatomy` [c6cb5d9b]: Une ligne montre un signe, un nom, une question, un trait pointillé et une réponse qui dit ce qui répond. Il y a une ligne par slot : six.
 - `empty-row` [2321ee99]: Une ligne vide a un nom estompé et un trait pointillé à côté de ses mots.

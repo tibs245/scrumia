@@ -2,6 +2,11 @@
 
 - icon: braces
 
+## Why
+
+- `protects`: Kotlin teams pay later for habits that compile today: a crash on a value that was absent after all, background work that outlives its screen. A team that writes only Kotlin would also have to install and learn tools it does not use.
+- `origin`: The official Kotlin documentation, the only source its rules cite, so that a rule and the language's own guide say the same thing (`plugins/scrumia-kotlin/README.md`).
+
 ## Rules
 
 - `the-lane`: `scrumia-kotlin` fills the language lane for a Kotlin codebase: six rule families a project receives through the `implement` and `review` registers, without depending on any other Kotlin ecosystem module. Each family carries at least one scenario that can fail.

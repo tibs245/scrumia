@@ -2,6 +2,10 @@
 
 - icon: split
 
+## Why
+
+- `protects`: Teams and agents that read only one of the two specs. With the same rule in both, one copy ages, and they follow the wrong one with full confidence. A team that changes its tracker would also lose rules that had nothing to do with it.
+
 ## Rules
 
 - `process-is-owned-by-dev-flow` [AC-12]: `feature/dev-flow` owns the code cycle: how a scoped ticket becomes a reviewable change (isolation per ticket, when work is committed, what must be reviewed and when, what may merge unattended) is specified there, and only there.

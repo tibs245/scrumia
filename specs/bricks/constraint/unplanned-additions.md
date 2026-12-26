@@ -2,6 +2,11 @@
 
 - icon: circle-plus
 
+## Why
+
+- `protects`: The person who steers the project receives things they never chose, sometimes ones they had refused, and has to review and maintain them. Good ideas noticed along the way are lost, then studied all over again.
+- `origin`: Agents were adding things on their own, and nothing kept apart what the ticket needed, what was a good idea for later and what had been turned down (`docs/adr/0028`).
+
 ## Rules
 
 - `look-first`: Before adding anything the ticket does not ask for, look whether it was already thought of. What was declined or postponed is not built.

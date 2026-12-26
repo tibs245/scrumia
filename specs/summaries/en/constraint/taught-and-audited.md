@@ -1,3 +1,4 @@
+- `protects` [4bb34f5a]: Without it, developers miss a mistake that looks right, and the app's users are the ones who meet it.
 - `patterns-with-their-cost` [260dfa62]: The module provides patterns for the recurring problems of its topic. Each pattern gives its source, its trade-offs and the failure it prevents.
 - `design-and-audit` [2cee23f2]: The module teaches how to design and audit its topic, not only what it should be. The audit refuses the shape that would otherwise pass.
 - `reader-can-catch-it` [4a715036]: The reader leaves knowing the principle and how to spot the usual mistake of the topic.

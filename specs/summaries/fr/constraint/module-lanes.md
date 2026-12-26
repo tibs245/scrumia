@@ -1,5 +1,7 @@
 # Quel module s'occupe de quel sujet [9d7f78ba]
 
+- `protects` [373202ea]: Sans elle, deux modules se contredisent, et une équipe suit des conseils faits pour un autre langage.
+- `origin` [5c6453ff]: Recopiées pour chaque langage, les bonnes pratiques auraient fini par se contredire. Elles ont donc leurs propres modules.
 - `refining-module-is-ordinary` [286d4924]: Un module qui en affine un autre se déclare comme les autres, à côté du module d'implémentation. Aucun réglage ne le met à part.
 - `refining-module-owes` [7cbf4a3a]: Il affine un point nommé du contrat et fonctionne seul. Il livre trois savoir-faire, documente ses réglages et ne se classe jamais.
 - `paradigm-in-every-language` [3e47a979]: Un module de paradigme ne garde que des règles valables partout. Une règle propre à un langage est mal placée : elle passe à son module, avant fusion.

@@ -1,1 +1,3 @@
+- `protects` [fb626709]: Nobody takes silence for good news and leaves a problem in place.
+- `origin` [29fda0f1]: First written for the record of runs that left the model policy, which nothing forces anyone to fill in.
 - `zero-is-not-clean` [84829899]: A count of zero proves nothing, since nothing forces it to be written. It never says that a case was in order.

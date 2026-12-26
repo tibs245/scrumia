@@ -2,6 +2,11 @@
 
 - icon: git-commit-horizontal
 
+## Why
+
+- `protects`: Whoever reads the history to learn what a ticket delivered, or which modules a change touched, gets a partial answer that looks complete, and version numbers come out wrong. A rewrite in the wrong place erases work a colleague had already saved.
+- `origin`: A count over the first 116 commits: none named what it touched, and a search for one ticket found only one of the four commits its proposal had delivered. `docs/adr/0017`
+
 ## Rules
 
 - `type-and-scope` [AC-16]: Every commit carries a type and a scope: `<type>(<scope>): <subject>`. The scope is mandatory here, on top of a standard that makes it optional, because which modules a change touches has to be readable from history without opening a diff.

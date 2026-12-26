@@ -2,6 +2,11 @@
 
 - icon: save
 
+## Why
+
+- `protects`: The person waiting for the result, and whoever takes over during a pause. If the folder disappears before the work is saved on the branch, that work is gone for good, and a reviewer gives an opinion on something other than what was done.
+- `origin`: The tool that runs the agents can delete the folder they work in, at a pause or at the end of a session. Only what was saved on the branch outlives it, as `mechanism/run-isolation` explains.
+
 ## Rules
 
 - `commit-before-yield`: An execution commits its in-flight work to the ticket's branch before the run yields control. A yield is any pause that hands the next move to someone else: a role review, a sub-agent, a human verdict, a wait on a check.

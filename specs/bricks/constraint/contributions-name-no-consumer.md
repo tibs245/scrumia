@@ -2,6 +2,11 @@
 
 - icon: venetian-mask
 
+## Why
+
+- `protects`: Whoever maintains a module would have to list every skill that might ever use its rules, and reopen that list each time a module arrives. A skill left off the list would work without the rule, and nobody would be told.
+- `origin`: Skills used to describe other modules' rules in their own prose, and one of these texts ended up in five copies that nothing kept equal. It was then decided that modules offer their rules as data. `docs/adr/0020`
+
 ## Contract
 
 - `keyed-by-register`: `extends.json` keys a contribution by the name of the register it feeds, never by a section named after a consumer.

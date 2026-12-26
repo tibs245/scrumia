@@ -2,6 +2,11 @@
 
 - icon: git-merge
 
+## Why
+
+- `protects`: Every project that runs what was merged. A change that looks right but is wrong, or that nobody examined, would reach them with no one having seen it, and an agent could even loosen the settings that keep it in check.
+- `origin`: Asking a person about everything wastes their attention, and automating everything removes the last guarantee when an agent is wrong in a plausible way. The answer was a written list of what may go through alone. `docs/adr/0005`
+
 ## Rules
 
 - `four-conditions` [AC-10, AC-18.5]: Gate 3 opens unattended only when four conditions all hold: (1) the level, (2) the paths, (3) CI, (4) the verdict. Each is necessary, none is sufficient alone, and failing any one falls back to the human. None makes up for another: a `not_run` verdict cannot be made up by widened paths, nor CI by a clean verdict.

@@ -1,2 +1,4 @@
+- `protects` [480719a7]: Someone choosing a module could no longer tell what it truly lacks from what was left unfinished.
+- `origin` [e9001a73]: Borrowed from the specs, where sections holding only "none" were noise nobody cleaned up.
 - `absent-not-filled` [12443021]: Empty optional content stays absent, never filled with "none" or a marker. Its absence, stated precisely and true, is no finding.
 - `no-empty-heading` [45a02dac]: A heading with nothing under it is worse than no heading at all.

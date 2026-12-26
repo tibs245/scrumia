@@ -2,6 +2,11 @@
 
 - icon: palette
 
+## Why
+
+- `protects`: A visitor sees at a glance which steps are theirs and which the agent handles. If the colours are swapped, scattered or too alike, they misread who decides, which is the very thing the site sets out to show.
+- `origin`: The old site coloured human and agent steps orange and blue by accident. The distinction was kept and the colours swapped, because coral is Claude's own colour and belongs on the agent. `design/identity.md`
+
 ## Rules
 
 - `who-acts`: `--human` marks what a person does or decides, `--agent` what an agent does (`design/identity.md`, decision 1). There is no third actor colour.

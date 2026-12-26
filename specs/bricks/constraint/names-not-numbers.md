@@ -2,6 +2,11 @@
 
 - icon: case-sensitive
 
+## Why
+
+- `protects`: Two people working at the same time each take the next number, and nothing warns them: one identifier then means two different things, and whoever follows it may build or check the wrong one.
+- `origin`: The former specs numbered their rules with a counter. Two branches could both take the next number, and git merged them "without a word". `docs/adr/0027`
+
 ## Rules
 
 - `a-name-says-what-it-is`: Bricks, facts and proposals are identified by a name in lowercase words joined with hyphens. No counter hands out the next number, so two branches cannot take the same one.

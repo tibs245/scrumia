@@ -2,6 +2,11 @@
 
 - icon: flask-conical
 
+## Why
+
+- `protects`: Teams would either wait hours at each check for tests their change cannot affect, or skip the one that would have caught the fault. The person who accepts the sprint would then take a test nobody ran for a test that passed.
+- `origin`: Settled in September 2026. Until then the first gate asked for "tests" without saying which, and skills could each carry a rhythm of their own. Limiting unit tests to the touched app came later. `specs/decisions/unit-tests-at-gate-1.md`
+
 ## Rules
 
 - `derived-from-the-diff` [AC-57]: What a gate runs is derived from the diff, and what it does not run it names. A batch that replays every check on every pass pays hours for a red almost never in the part it replayed; one that picks by hand skips the one thing that would have gone red.

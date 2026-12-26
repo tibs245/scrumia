@@ -1,5 +1,7 @@
 # Ce que porte un commit, et qui peut en réécrire un [ef645142]
 
+- `protects` [7da04713]: Sans elle, l'historique répond à moitié, les numéros de version sont faux, et une réécriture peut effacer du travail.
+- `origin` [2171ca12]: Un relevé des anciens commits : aucun ne disait ce qu'il touchait, et chercher un ticket en oubliait trois sur quatre.
 - `type-and-scope` [e57794c5]: Chaque commit porte un type et un périmètre, obligatoire ici, pour que l'historique montre les modules touchés.
 - `vocabulary-lives-in-the-adr` [427345a1]: Les types de commit sont écrits une seule fois, dans une décision du dépôt. Cette règle fixe seulement combien de noms un périmètre peut porter, et de quelles familles.
 - `one-commit-per-scope` [c6ad64de]: Un commit touchant plusieurs périmètres se découpe par défaut en un par périmètre. Si cela n'a pas de sens, il liste ses périmètres par virgules, de toute famille.

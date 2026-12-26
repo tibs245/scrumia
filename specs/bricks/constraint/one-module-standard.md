@@ -2,6 +2,11 @@
 
 - icon: ruler
 
+## Why
+
+- `protects`: A team that wrote a module for itself could not share it without redoing it, so it would stay where it is. And whoever adopts a published module could not count on it having passed the same check as the others.
+- `origin`: Settled in August 2026, when it was laid down that a module may live in a marketplace, in a folder shared between projects, or inside one: a lighter local version was turned down so that publishing a module stays a simple move.
+
 ## Rules
 
 - `same-artefact-everywhere` [local-extension/BR-1]: A module is the same artefact in a marketplace, in a shared checkout and inside a project.

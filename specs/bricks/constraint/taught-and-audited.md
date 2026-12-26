@@ -3,6 +3,10 @@
 - icon: graduation-cap
 - params: topic, problems, question, learned, slip
 
+## Why
+
+- `protects`: A developer who only knows what good work looks like still ships the mistake, because it runs and looks right. The people who use the app are the ones who meet it.
+
 ## Rules
 
 - `patterns-with-their-cost` [BR-6]: The module provides patterns for {problems}. Each pattern carries its source citation, its trade-offs and the failure mode it prevents.

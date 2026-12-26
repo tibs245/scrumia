@@ -1,3 +1,5 @@
+- `protects` [05ac8a56]: Without it, a team could not share its own module without redoing it, and so would never share it.
+- `origin` [747264c5]: Settled with the places a module may live: publishing one had to stay a simple move.
 - `same-artefact-everywhere, no-sense-of-location` [1903951a]: A module is the same artifact everywhere, and the check judges the tree it receives without asking where it sits.
 - `no-local-tier` [5b113b7a]: Outside a marketplace the same standard applies, with no local tier and no relaxed variant. A module failing on a marketplace fails inside a project too.
 - `no-exemption-for-the-owner` [037d8623]: Every module the marketplace ships is checked, including the check and the audit themselves. A finding on them is reported like any other.

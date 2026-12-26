@@ -1,3 +1,5 @@
+- `protects` [2a7fd80c]: Without it, a team waits hours for useless tests, or skips the one that would have found the fault.
+- `origin` [d3d07796]: Settled in September 2026: the first check asked for "tests" without saying which.
 - `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [852e57c7]: A gate picks what it runs from the changed files and a declared mapping, and names each skipped level and why.
 - `three-moments, during-a-ticket` [e77c4097]: Levels run at three moments only. During a ticket, only the unit tests of the changed app run, continuously.
 - `at-gate-1, gate-1-never-asks-for-more` [8019f33d]: At gate 1 and after each rebase, the changed app's unit tests run, with only impacted integration tests, never the full suite nor end-to-end.

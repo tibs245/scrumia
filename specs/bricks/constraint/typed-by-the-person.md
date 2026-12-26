@@ -2,6 +2,11 @@
 
 - icon: keyboard
 
+## Why
+
+- `protects`: Messages also arrive from agents, timers and other plugins. Mistaken for the person's, one of them could carry off answers meant for their next message, or list tickets they never mentioned: the session would act on words they did not write.
+- `origin`: A review of the questions inbox. Until then answers left with whatever message came next; since, a background notification or a message of unknown origin leaves them waiting. `plugins/scrumia-questions/CHANGELOG.md`
+
 ## Rules
 
 - `typed` [BR-q9, BR-i9]: Only the person's own gesture (the prompt box, the Remote Control bridge) and a plugin submitting explicitly as the person count as typed.

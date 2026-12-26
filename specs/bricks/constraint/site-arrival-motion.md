@@ -2,6 +2,10 @@
 
 - icon: sparkles
 
+## Why
+
+- `protects`: Visitors with a poor connection, an old browser, scripts turned off or discomfort with movement. They would face an empty area where the text should be, with no way to bring it back, all for a decorative effect.
+
 ## Rules
 
 - `nothing-waits-for-a-script`: Nothing is hidden by CSS that JavaScript has to un-hide. What arrives is hidden only under the class `.js` on the root; without it (no JavaScript, a failed script, an old browser, `prefers-reduced-motion: reduce`) nothing matches, and everything is drawn in its resting state from the first frame.

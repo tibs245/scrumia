@@ -1,3 +1,5 @@
+- `protects` [44d976bc]: Without it, changing tracker means losing how tickets are written, and nobody knows what was asked at the start.
+- `origin` [05fe38a1]: The form used to live inside the tracker's module: a project could not change one without the other.
 - `tracker-renders` [5f2b374a]: The form says what a ticket contains. The tracker displays it with its own tools and defines none of it.
 - `kept-as-written, rule-changes-do-not-propagate` [c84f1fc4]: A ticket keeps what was required when it was opened, even if a rule later changes. Updating it is a choice, made on the tickets chosen.
 - `composed-by-the-modules` [bfbd38a6]: Each ticket carries start and done conditions. The form does not write them. The project's modules do.

@@ -1,5 +1,7 @@
 # Quel niveau de test tourne à quel moment [0fbea95e]
 
+- `protects` [d520bbc5]: Sans elle, une équipe attend des heures pour des tests inutiles, ou saute celui qui aurait trouvé l'erreur.
+- `origin` [0b38f96c]: Décidé en septembre 2026 : le premier contrôle demandait des « tests », sans dire lesquels.
 - `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [bec43143]: Un contrôle choisit ce qu'il lance d'après les fichiers modifiés et une correspondance déclarée, et il nomme chaque niveau sauté, avec sa raison.
 - `three-moments, during-a-ticket` [eb08ba1d]: Les niveaux ne tournent qu'à trois moments : pendant un ticket, seuls les tests unitaires de l'application modifiée tournent, en continu.
 - `at-gate-1, gate-1-never-asks-for-more` [05ae578e]: Au contrôle 1 et après chaque rebase : tests unitaires de l'application modifiée, tests d'intégration touchés seulement, jamais la suite complète ni le bout en bout.

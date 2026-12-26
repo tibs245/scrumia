@@ -1,5 +1,7 @@
 # Ce qu'exige une fusion sans humain [d4ec3116]
 
+- `protects` [60dbea92]: Aucun changement faux ou jamais relu ne passe seul, et un agent ne peut pas desserrer ses propres limites.
+- `origin` [77c69692]: Un agent peut se tromper en ayant l'air d'avoir raison : seuls des cas écrits d'avance se passent d'une personne.
 - `four-conditions` [2b76c782]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
 - `condition-level` [ec073e6a]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.
 - `condition-every-path, eligible-change` [988f0647]: Chaque fichier modifié doit relever d'une catégorie active. Un seul fichier hors catégorie exclut tout le changement.

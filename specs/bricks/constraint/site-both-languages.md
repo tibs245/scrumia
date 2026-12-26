@@ -2,6 +2,11 @@
 
 - icon: languages
 
+## Why
+
+- `protects`: A visitor who reads one language meets a hole where the other shows a sentence, and nobody on the team is told. Whoever maintains the site also keeps translating sentences that no page shows any more.
+- `origin`: For the unused texts: they only raised a warning at first, and one stayed there unnoticed until it was deleted. The warning then became a failure.
+
 ## Rules
 
 - `same-keys-in-every-language`: The strings of every page are loaded from `site/i18n/<lang>/`, through the same `load_strings` and `render` path. A key present in one language and absent in another fails the build of `tools/build_site.py`.

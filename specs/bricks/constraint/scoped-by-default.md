@@ -3,6 +3,10 @@
 - icon: scan
 - params: modules, gained, others
 
+## Why
+
+- `protects`: Teams outside the expected setup, who would be shut out of help that is just as useful to them, and teams the module does not concern, who would otherwise receive instructions about tools they do not use.
+
 ## Rules
 
 - `extends-the-implementation-modules` [BR-1]: The module extends {modules}. A project running any of them gains the module's {gained}; a project running none pays no cost.

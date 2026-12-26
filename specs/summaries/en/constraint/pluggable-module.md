@@ -1,3 +1,5 @@
+- `protects` [2ed354d9]: Without it, a project that picks its own modules gets agents that silently follow dead links or improvise.
+- `origin` [9cfb6462]: Twenty references worked here but led nowhere once installed, and the automatic check saw nothing.
 - `three-things` [bdd7990e]: A module owes three things, no more: a `SKILL.md`, never assuming another module is present, and references that stay inside it.
 - `silent-breakage-is-the-test` [2d4ddf20]: An item joins the list only if skipping it breaks silently, which leaves out the extension data files.
 - `skill-md` [b4ede731]: The `SKILL.md` is the module's entry: its settings and what an agent must know. Without it, the module cannot be composed.

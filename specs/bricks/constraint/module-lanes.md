@@ -2,6 +2,11 @@
 
 - icon: signpost
 
+## Why
+
+- `protects`: With no clear owner, the same advice ends up in two modules that slowly disagree, and a team gets advice made for another language or another kind of screen. One owner per subject tells an author where to write, and a project what to switch on.
+- `origin`: Good practices written into each language's module were bound to diverge, so they got modules of their own. These were first a category apart, until that category turned out to describe nothing. `docs/adr/0010`, `docs/adr/0024`
+
 ## Rules
 
 - `refining-module-is-ordinary`: A module that refines another is a module like any other: declared in an app's own `modules`, alongside the implementation module. No key, category or vocabulary sets apart one that only carries good practice for extending a stack, since both answer the same question, how an app is built, at two granularities.

@@ -1,3 +1,5 @@
+- `protects` [93465c55]: No wrong or unexamined change goes through alone, and an agent cannot loosen its own limits.
+- `origin` [01e14d0a]: Agents can be wrong while looking right, so a person steps aside only for a written list of cases.
 - `four-conditions` [db534eeb]: An unattended merge needs four conditions, and none makes up for another. If one is missing, a person merges.
 - `condition-level` [6795b5f1]: The autonomy level must be autonomous. Guided and assisted always keep a person at gate 3.
 - `condition-every-path, eligible-change` [d07e55e1]: Every changed file must match an active category. One file outside them rules out the whole change.

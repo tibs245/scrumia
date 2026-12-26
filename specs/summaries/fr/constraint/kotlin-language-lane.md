@@ -1,5 +1,7 @@
 # Du Kotlin naturel [535880ff]
 
+- `protects` [e3818ddf]: Sans elle, du code Kotlin accepté aujourd'hui plante plus tard, et l'équipe doit apprendre des outils inutiles pour elle.
+- `origin` [ffddc616]: La documentation officielle de Kotlin, seule source citée par ces règles.
 - `the-lane` [3c229dfe]: Le domaine Kotlin donne six familles de règles au projet, sans dépendre d'autre module Kotlin. Chaque famille a au moins un cas qui peut échouer.
 - `fills-the-implementation-slot` [c4552c01]: Pour du Kotlin pur, le domaine remplit aussi l'emplacement d'implémentation JVM et Android. Un projet Kotlin Multiplatform Mobile prend un autre module à cet emplacement.
 - `no-paradigm-dependency, no-multiplatform-dependency, no-build-dependency` [97c1351b]: Chaque règle s'énonce en Kotlin pur, sans supposer la programmation fonctionnelle, Kotlin Multiplatform ni Gradle.
