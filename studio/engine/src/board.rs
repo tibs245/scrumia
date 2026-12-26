@@ -6,6 +6,7 @@ use crate::brick;
 use crate::module::{self, is_web};
 use crate::proposal::{LANDS_FIRST, TO_RECHECK};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::Path;
 
 /// How the tickets can be shown, and where they can be read from.
@@ -26,6 +27,8 @@ pub struct Board {
     /// Closed without being finished: not work, and not hidden either.
     pub closed: Vec<Ticket>,
     pub discussions: Vec<Ticket>,
+    /// The colour the tracker gives a label, `c2e0c6`.
+    pub colours: BTreeMap<String, String>,
     pub read: usize,
     pub total: usize,
     pub finished: bool,
@@ -68,6 +71,8 @@ struct Answer {
     columns: Vec<Group>,
     closed_without_pr: Vec<Ticket>,
     discussions: Vec<Ticket>,
+    #[serde(default)]
+    label_colours: BTreeMap<String, String>,
 }
 #[derive(Deserialize)]
 struct Group {
@@ -104,7 +109,9 @@ pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
             None => columns.push(Column { name: g.status, tickets }),
         }
     }
-    Ok(Board { columns, closed: clean(a.closed_without_pr), discussions: clean(a.discussions), read: a.count, total: a.total_matching, finished })
+    // It ends in a style: only a colour goes through.
+    let colours = a.label_colours.into_iter().filter(|(_, c)| c.len() == 6 && c.bytes().all(|b| b.is_ascii_hexdigit())).collect();
+    Ok(Board { columns, colours, closed: clean(a.closed_without_pr), discussions: clean(a.discussions), read: a.count, total: a.total_matching, finished })
 }
 
 /// `feature/roadmap`, also inside a path, and `features/<area>/roadmap` as older tickets

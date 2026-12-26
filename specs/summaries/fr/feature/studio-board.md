@@ -7,6 +7,7 @@
 - `only-when-opened` [5f4c613e]: Le suivi n'est interrogé qu'à l'ouverture des tickets ou à une relecture demandée, jamais avant. Aucune copie n'est gardée, car elle montrerait ceux d'hier comme ceux d'aujourd'hui.
 - `tied-by-name` [1b923c2a]: Un ticket concerne les briques nommées dans son titre ou texte, anciens chemins compris. Une brique citée pour attendre ou être revérifiée ne compte pas.
 - `by-sprint` [c3316549]: Par sprint, la plus proche d'abord, sans sprint en dernier. Chaque ticket affiche son numéro, ses étiquettes, et sa colonne ou son sprint, celui que le tri ne prend pas.
+- `labels-as-on-the-tracker` [d5ec8537]: Une étiquette a la même couleur que sur GitHub, adoucie la nuit. Si sa couleur n'est pas connue, elle reste neutre.
 - `read-time-said` [4c21fdf5]: La page dit quand elle a été lue et propose de relire. Si la relecture échoue, elle dit pourquoi et garde ce qu'elle avait, avec son heure.
 - `nothing-silently-missing` [fd084bb0]: Les tickets finis sont cachés jusqu'à demande, et la page le dit. Fermés non aboutis et discussions restent à part, sous leur nom. Une lecture partielle garde les deux nombres.
 - `tickets-of-a-feature` [90a338e7]: Une fonctionnalité ou brique partagée affiche ses tickets avec colonne et sprint, ou dit quoi écrire pour en rattacher un. Sans module de suivi, cet onglet n'existe pas.
@@ -15,6 +16,7 @@
 - `no-tracker-no-view` [d38fe601]: Sans module de suivi, aucune vue ne parle de tickets, même si le projet a choisi leur affichage.
 - `nothing-asked-before` [1bb6b812]: Ouvrir le studio et lire les autres écrans ne sollicite pas le suivi.
 - `columns-then-sprints` [781f8a2e]: Avec des tickets dans deux colonnes et deux sprints, chacun se trouve dans sa colonne, puis dans son sprint.
+- `label-keeps-its-colour` [a87fd417]: L'étiquette d'un ticket s'affiche avec sa couleur de GitHub, et ce qui n'est pas une couleur est ignoré.
 - `failure-keeps-the-last, partial-is-said` [3681212f]: Une relecture ratée affiche sa raison et garde les tickets à l'écran. Une réponse plus courte que le tableau garde les deux nombres pour la page.
 - `only-its-own` [f1c67c3c]: À l'ouverture des tickets d'une fonctionnalité, seul celui qui la nomme apparaît.
 - `recheck-is-not-its-work` [2dbf2e76]: Un ticket de proposition sur une brique partagée, qui liste des fonctionnalités à revérifier, appartient à la brique et à aucune de ces fonctionnalités.

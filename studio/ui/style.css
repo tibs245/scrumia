@@ -105,6 +105,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .tag.waits { color: var(--human); }
 .tag.hued { border-color: transparent; background: light-dark(color-mix(in oklab, var(--kind) 14%, var(--surface)), color-mix(in oklab, var(--kind) 20%, var(--surface))); color: color-mix(in oklab, var(--kind) 80%, var(--text)); font-weight: var(--weight-strong); }
 .tag.impact.high { background: var(--kind); color: var(--surface); }
+/* The tracker's own colour. By night it is a tint, and the text takes the hue, light enough to read. */
+.label-of { --lit: oklch(from var(--label) max(l, .8) min(c, .13) h); border-color: light-dark(color-mix(in oklab, var(--label) 80%, var(--text)), color-mix(in oklab, var(--lit) 45%, var(--surface))); background: light-dark(var(--label), color-mix(in oklab, var(--label) 22%, var(--surface))); color: light-dark(var(--text), var(--lit)); font-weight: var(--weight-strong); }
+.label-of.deep { color: light-dark(var(--surface), var(--lit)); }
 .bars { display: inline-flex; align-items: end; gap: 2px; height: .8em; }
 .bars > span { width: 3px; height: 40%; border-radius: 1px; background: currentColor; opacity: .3; }
 .bars > :nth-child(2) { height: 70%; }

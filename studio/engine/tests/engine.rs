@@ -911,12 +911,13 @@ fn a_module_brings_tickets_and_the_project_chooses_how_they_show() {
 #[test]
 fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
     let ticket = |n: u64, url: &str| json!({"number": n, "title": "T", "labels": [], "url": url});
-    let answer = json!({"ok": true, "count": 3, "total_matching": 9, "order": ["Backlog", "Doing", "Done"], "columns": [{"status": "New one", "items": [ticket(1, "javascript:alert(1)")]}, {"status": "doing", "items": [ticket(2, "https://example.org/2")]}], "closed_without_pr": [ticket(3, "https://example.org/3")], "discussions": []});
+    let answer = json!({"ok": true, "count": 3, "total_matching": 9, "order": ["Backlog", "Doing", "Done"], "columns": [{"status": "New one", "items": [ticket(1, "javascript:alert(1)")]}, {"status": "doing", "items": [ticket(2, "https://example.org/2")]}], "closed_without_pr": [ticket(3, "https://example.org/3")], "discussions": [], "label_colours": {"bug": "d73a4a", "odd": "red;}"}});
     let b = board::parse(&answer.to_string(), false).unwrap();
     assert_eq!(b.columns.iter().map(|c| (c.name.as_str(), c.tickets.len())).collect::<Vec<_>>(), [("Backlog", 0), ("Doing", 1), ("New one", 1)]);
     // Finished tickets not asked for are not shown as an empty column.
     assert_eq!(board::parse(&answer.to_string(), true).unwrap().columns[2].name, "Done");
     assert_eq!((b.read, b.total), (3, 9));
+    assert_eq!(b.colours.keys().collect::<Vec<_>>(), ["bug"], "what is not a colour is left out");
     assert!(b.holds("https://example.org/2") && b.holds("https://example.org/3") && !b.holds("javascript:alert(1)"));
     assert_eq!(board::parse(r#"{"ok":false,"error":"gh is not signed in"}"#, false).unwrap_err(), "gh is not signed in");
 }

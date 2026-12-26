@@ -37,7 +37,7 @@ fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, 
 const card = (number, title, status, { body, ...more } = {}) => ({ content: { number, body, type: "Issue", url: `https://github.com/acme/shop/issues/${number}` }, title, status, labels: [], ...more });
 const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items.length, items }));
 cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
-put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN" }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
+put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN", labels: { nodes: [{ name: "scope/S", color: "c2e0c6" }] } }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
 put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
 // A translator that marks each sentence, and says what it was given.
 put("bin/claude", `#!/bin/sh\n[ "$1" = "-p" ] || exit 1\ntee "${project}/translated" | sed -e 's/^\\["/["FR /' -e 's/","/","FR /g'\n`, 0o755);
@@ -131,6 +131,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.deepEqual(await lanes(), ["Backlog (2) #8 · Sprint 1, #10", "In progress (1) #7 · Sprint 2"]);
   await until("the closed ones apart", () => js("return [...document.querySelectorAll('.part-of > header')].some((x) => x.textContent === 'Closed without being finished1')"));
   await shows("Read at");
+  assert.equal(await js("document.documentElement.dataset.theme = 'light'; const c = getComputedStyle(document.querySelector('.ticket .label-of')).backgroundColor; delete document.documentElement.dataset.theme; return c"), "rgb(194, 224, 198)");
   await shot("tickets");
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'By sprint').click()");
   assert.deepEqual(await lanes(), ["Sprint 1 (1) #8 · Backlog", "Sprint 2 (1) #7 · In progress", "No sprint (1) #10 · Backlog"]);

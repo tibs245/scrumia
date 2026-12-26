@@ -678,9 +678,18 @@ let boardShown = null;
 async function readTickets(finished) {
   try { board = { ...(await invoke("tickets", { finished })), at: new Date(), problem: null }; } catch (e) { board = { ...board, problem: String(e) }; }
 }
+/** A label looks as it does on the tracker. By day its colour is the ground, and the text takes whichever ink reads best on it. */
+function labelTag(name) {
+  const colour = board.colours?.[name];
+  if (!colour) return h("span", { class: "tag" }, name);
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(colour.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const tag = h("span", { class: `tag label-of ${0.2126 * r + 0.7152 * g + 0.0722 * b < 0.19 ? "deep" : ""}` }, name);
+  tag.style.setProperty("--label", `#${colour}`);
+  return tag;
+}
 function ticketCard(x, where) {
   const body = [h("h3", {}, x.title), h("small", {}, [x.number ? `#${x.number}` : t("Draft"), where].filter(Boolean).join(" · ")),
-    x.labels.length > 0 && h("span", { class: "row" }, x.labels.map((l) => h("span", { class: "tag" }, l)))];
+    x.labels.length > 0 && h("span", { class: "row" }, x.labels.map(labelTag))];
   return x.url ? spec("a", { class: "card ticket", ...outside({ address: x.url }) }, body) : spec("div", { class: "card ticket" }, body);
 }
 function lanes(groups) {

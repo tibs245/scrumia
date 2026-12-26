@@ -5,6 +5,7 @@
 - `only-when-opened` [bbda16e9]: The tracker is asked only when tickets open or a reread is requested, never before. No copy is kept, as it would show yesterday's tickets as today's.
 - `tied-by-name` [f797b351]: A ticket concerns the bricks named in its title or text, older paths included. A brick cited only to wait for, or to recheck, does not count.
 - `by-sprint` [fcdd3c38]: By sprint, the nearest first, tickets without a sprint last. Each ticket shows its number, its labels, and its column or sprint, whichever the page does not sort by.
+- `labels-as-on-the-tracker` [256237a1]: A label has the same colour as on GitHub, softened at night. Without a known colour it stays plain.
 - `read-time-said` [a8408cd3]: The page says when it was read and offers to read again. If a reread fails, it says why and keeps what it had, with its time.
 - `nothing-silently-missing` [16e8eeb7]: Finished tickets stay hidden until asked, and the page says so. Closed-unfinished tickets and discussions stay apart under their own name. A partial reading keeps both numbers.
 - `tickets-of-a-feature` [c4200eea]: A feature or shared brick shows its tickets with column and sprint, or says what to write to link one. Without a tracker module, this tab does not exist.
@@ -13,6 +14,7 @@
 - `no-tracker-no-view` [b004626b]: Without a tracker module, no view mentions tickets, even if the project chose how to show them.
 - `nothing-asked-before` [c15de477]: Opening the studio and reading other screens does not ask the tracker.
 - `columns-then-sprints` [57e2d694]: With tickets in two columns and two sprints, each sits in its column, then in its sprint.
+- `label-keeps-its-colour` [d266d839]: A ticket's label shows with its GitHub colour, and anything that is not a colour is ignored.
 - `failure-keeps-the-last, partial-is-said` [3df26930]: A failed reread shows its reason and keeps the tickets on screen. An answer shorter than the board keeps both counts for the page.
 - `only-its-own` [47e34077]: When a feature's tickets are opened, only the one naming it appears.
 - `recheck-is-not-its-work` [905b537e]: A proposal ticket on a shared brick, listing features to recheck, belongs to that brick and to none of them.
