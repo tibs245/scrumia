@@ -6,7 +6,7 @@
 - `reads-nothing-else, what-it-cannot-see` [286ef556]: Il ne lit que l'arbre du module, jamais les modules choisis par le projet. Une règle sur les spécifications ou entre deux modules lui échappe.
 - `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.
 - `not-a-linter-nor-the-gate, not-the-compositions-question` [780dfc83]: Hors champ : le contrôle n'est ni un linter, ni la porte du marché, et ne dit pas si un module doit être choisi.
-- `reported-with-the-rule-and-its-url` [b3389091]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
+- `reported-with-the-rule-and-its-url` [25e2e79e]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
 - `the-command` [2e2267a9]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme.
 - `reached-by-name` [21a3d0a4]: Un appelant utilise le nom publié sur PATH, jamais un chemin vers le module. Il suffit que le module soit installé.
 - `exit-0, exit-3` [23a07e34]: Le code 0 veut dire module conforme, le code 3 module lu en entier avec des constats.

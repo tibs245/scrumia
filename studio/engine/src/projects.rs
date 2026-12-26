@@ -1,7 +1,7 @@
 //! The projects one person opened, so that a window finds them again. The list is theirs:
 //! it sits beside their preferences, and no repository holds it.
 
-use crate::{module, preferences, workspace};
+use crate::{module, preferences, project, workspace};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 
@@ -24,7 +24,7 @@ pub fn projects(list: &Path, open: Option<&Path>) -> Result<Vec<Known>, String> 
     let known = |root: PathBuf| Known {
         name: name(&root),
         branch: workspace::current(&root),
-        here: root.join("specs/bricks").is_dir(),
+        here: project::is_project(&root),
         open: open.is_some_and(|o| same(o, &root)),
         root,
     };

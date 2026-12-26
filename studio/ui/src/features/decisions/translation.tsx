@@ -21,7 +21,9 @@ const target = () => {
 const key = (text: string, to = target()) => `${to} ${text}`;
 export function useInWords() {
   const { words, original } = useStore(heard);
-  return (text: string) => (!original && words.get(key(text))) || text;
+  const { worded } = useProject();
+  // A title is translated once for everyone, since it shows in many places; the rest is asked for.
+  return (text: string) => (original ? text : (words.get(key(text)) ?? worded(text)));
 }
 export const forgetWords = (texts: string[]) =>
   heard.set((now) => {
@@ -49,7 +51,7 @@ export const wholly = (d: Decision) => [
 ];
 
 export function Translator({ texts }: { texts: string[] }) {
-  const { main } = useProject();
+  const { main, worded } = useProject();
   const { words, original } = useStore(heard);
   const [asked, setAsked] = useState<{ to: string; texts: string[] } | null>(null);
   const translate = useTranslate({
@@ -61,7 +63,7 @@ export function Translator({ texts }: { texts: string[] }) {
     onError: failed,
     onSettled: () => setAsked(null),
   });
-  const all = [...new Set(texts)];
+  const all = [...new Set(texts)].filter((x) => worded(x) === x);
   if (!main || main === target() || !all.length) return null;
   const left = all.filter((x) => !words.has(key(x)));
   const ask = () => {

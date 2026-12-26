@@ -3,13 +3,15 @@
 - `the-list-is-personal` [1aaf7f08]: The list of projects is yours alone. Taking one off it leaves its folder as it is.
 - `two-kinds-of-settings` [5d8a2b49]: What the team shares and what you choose for yourself are never on the same screen.
 - `nothing-of-the-former-one` [9299ec18]: When another project opens, nothing of the former stays on screen.
-- `project-and-branch-always-shown` [2e6ae167]: The project and its branch are always named at the top of the menu, where one changes them.
+- `project-and-branch-always-shown` [c43ef6eb]: One wide button at the top of the menu names the project and its branch. It lists your projects, adds one, and leads to the branches.
+- `added-by-choosing-its-folder` [79395e7e]: You add a project by choosing its folder, or by pasting its address.
 - `known-projects` [39d66185]: One card per project, with its branch and its folder.
-- `settings-of-the-project` [15a8b731]: The settings of the project show with the file where each is changed.
+- `settings-of-the-project` [c9b0b819]: The settings of the project show with their files. Who decides is changed there; the rest, in the files.
 - `file` [42b02bd0]: The list is one file, beside your preferences.
 - `last-one-first` [d218b062]: The last project opened is first, and each is there once.
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
-- `not-a-project-is-said` [ba2a774f]: A folder that is not a project is said, and the window stays where it was.
+- `without-specs-yet` [2ba14375]: A project set up for ScrumIA opens even before it has specs.
+- `not-a-project-is-said` [a95d2e96]: A folder that is not a project is said, and the window stays where it was.
 - `a-folder-made-by-another-is-asked-about, asked-once` [586f4f5b]: A folder may bring commands git would run on your machine. The window names them and asks once whether you trust who made it.
 - `reading-runs-nothing, nothing-ran` [b5241888]: Reading a project never runs what it holds.
 - `inside-its-folder, links-stay-inside` [a33b21d9]: A link that leads out of the project is neither read nor written through.

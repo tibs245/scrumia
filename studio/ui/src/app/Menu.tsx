@@ -4,9 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { css, cva } from "styled-system/css";
+import { cx } from "~/lib/cx";
 import { number, t } from "~/lib/language";
 import { useProject, waitingCount } from "~/lib/model";
-import { projectQueries, useOpenProject, usePrefer, workspaceQueries } from "~/lib/queries";
+import { projectQueries, useAddProject, useOpenProject, usePrefer, workspaceQueries } from "~/lib/queries";
 import { failed } from "~/lib/say";
 import { live } from "~/lib/window";
 import { Button } from "~/ui/controls";
@@ -137,26 +138,25 @@ const where = css({
   "& small": { color: "text-soft" },
 });
 
+const ADD = "add";
+const apartInside = css({ mt: "2", borderTop: "1px solid", borderTopColor: "border", borderTopRadius: "0" });
+
 /** The project on screen and its branch are always in sight, and one click from the others. */
 function Switcher() {
   const projects = useQuery(projectQueries.all());
   const work = useQuery(workspaceQueries.all());
   const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
-  if (!live)
-    return (
-      <a
-        className={css({ px: "3", fontFamily: "display", fontWeight: "strong", fontSize: "md", textDecoration: "none" })}
-        href="#/"
-        data-open=""
-      >
-        ScrumIA Studio
-      </a>
-    );
-  const others = (projects.data ?? []).filter((p) => !p.open && p.here);
+  const add = useAddProject({ onSuccess: () => go("#/"), onError: failed });
+  if (!live) return null;
+  const known = (projects.data ?? []).filter((p) => p.here);
   return (
     <Ark.Root
       positioning={{ placement: "bottom-start" }}
-      onSelect={({ value }) => (value.startsWith("#") ? go(value) : open.mutate({ path: value }))}
+      onSelect={({ value }) => {
+        if (value === ADD) add.mutate();
+        else if (value.startsWith("#")) go(value);
+        else if (!known.some((p) => p.open && p.root === value)) open.mutate({ path: value });
+      }}
     >
       <Ark.Trigger
         id="project"
@@ -193,23 +193,33 @@ function Switcher() {
       <Portal>
         <Ark.Positioner>
           <Ark.Content className={sheet}>
-            {others.length > 0 && (
+            {known.length > 0 && (
               <Ark.ItemGroup>
-                <Ark.ItemGroupLabel className={title}>{t("Change project")}</Ark.ItemGroupLabel>
-                {others.map((p) => (
+                <Ark.ItemGroupLabel className={title}>{t("My projects")}</Ark.ItemGroupLabel>
+                {known.map((p) => (
                   <Ark.Item key={p.root} value={p.root} className={choice}>
                     <Icon name="folder" />
                     <span className={where}>
                       {p.name}
                       <small>{p.branch}</small>
                     </span>
+                    {p.open && (
+                      <>
+                        <Icon name="check" className={css({ color: "accent" })} />
+                        <Unseen>{t("On screen")}</Unseen>
+                      </>
+                    )}
                   </Ark.Item>
                 ))}
               </Ark.ItemGroup>
             )}
+            <Ark.Item value={ADD} className={cx(choice, known.length > 0 && apartInside)} data-add-project="">
+              <Icon name="circle-plus" />
+              {t("Add a project…")}
+            </Ark.Item>
             <Ark.Item value="#/projects" className={choice}>
               <Icon name="folders" />
-              {t("Open another project")}
+              {t("Manage my projects")}
             </Ark.Item>
             {work.data?.git && (
               <Ark.Item value="#/branches" className={choice}>
@@ -246,9 +256,22 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
   return (
     <nav className={side} aria-label={t("Screens")} data-folded={folded || undefined}>
       <div className={css({ display: "flex", alignItems: "center", gap: "2" })} data-head="">
-        <div className={css({ flex: "1", minWidth: "0" })}>
-          <Switcher />
-        </div>
+        <a
+          className={css({
+            flex: "1",
+            minWidth: "0",
+            px: "2",
+            py: "1",
+            fontFamily: "display",
+            fontWeight: "strong",
+            lineHeight: "1.6",
+            textDecoration: "none",
+          })}
+          href="#/"
+          data-open=""
+        >
+          ScrumIA Studio
+        </a>
         <Button
           look="bare"
           icon="menu"
@@ -268,6 +291,7 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
           className={css({ display: { base: "none", md: "inline-flex" }, color: "text-soft" })}
         />
       </div>
+      <Switcher />
       <button
         type="button"
         id="search"

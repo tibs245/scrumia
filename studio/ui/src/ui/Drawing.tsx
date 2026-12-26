@@ -3,6 +3,7 @@ import { Portal } from "@ark-ui/react/portal";
 import { useEffect, useRef, useState } from "react";
 import { css } from "styled-system/css";
 import { t } from "~/lib/language";
+import { useProject } from "~/lib/model";
 import { chose } from "~/lib/preferences";
 import { createStore, useStore } from "~/lib/store";
 import type { Size } from "~/lib/types";
@@ -39,7 +40,8 @@ function inTheirLetters(html: string, letters?: string) {
 
 /** A drawing written as a page. No script runs in there: the studio only reads how tall it is.
  * With a width, it is laid out at that width, then shrunk to the room there is. */
-export function Drawing({ html, title, width }: { html: string; title: string; width?: number }) {
+export function Drawing({ html: written, title, width }: { html: string; title: string; width?: number }) {
+  const html = useProject().drawing(written);
   const letters = chose("font");
   const key = `${width ?? ""} ${letters} ${html}`;
   const [height, setHeight] = useState(heights.get(key));

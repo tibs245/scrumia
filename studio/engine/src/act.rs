@@ -1,20 +1,38 @@
 //! What a person or an agent does to the project: read it, let the rules work out what
 //! changes, save that. The rules themselves know neither the disk nor the date.
 
-use crate::decision::{self, Decision};
+use crate::decision::{self, Answer, Decision};
+use crate::person::{self, Person};
 use crate::proposal::{self, Proposal, Ticket};
 use crate::submit::{self, Refused};
 use crate::{icon, summary, Project};
 use std::path::Path;
 
-pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str, seen: Option<&str>) -> Result<Decision, String> {
+fn with_decision(root: &Path, id: &str, seen: Option<&str>) -> Result<Project, String> {
     let project = Project::open(root)?;
     if let Some(d) = project.decisions.get(id) {
         proposal::as_seen(seen, &decision::mark(d))?;
     }
-    let d = decision::settled(&project, id, option, own, said, &today())?;
+    Ok(project)
+}
+
+pub fn settle(root: &Path, id: &str, answer: Answer, seen: Option<&str>) -> Result<Decision, String> {
+    let d = decision::settled(&with_decision(root, id, seen)?, id, answer, &today())?;
     decision::edits(&d).save(root)?;
     Ok(d)
+}
+
+pub fn archive(root: &Path, id: &str, away: bool, seen: Option<&str>) -> Result<(), String> {
+    decision::put_away(&with_decision(root, id, seen)?, id, away, &today())?.save(root)
+}
+
+pub fn delete_decision(root: &Path, id: &str, seen: Option<&str>) -> Result<(), String> {
+    decision::deleted(&with_decision(root, id, seen)?, id)?.save(root)
+}
+
+/// The whole list, as it is to be from now on.
+pub fn say_who_decides(root: &Path, all: &[Person]) -> Result<(), String> {
+    person::written(all)?.save(root)
 }
 
 pub fn decide(root: &Path, id: &str, state: &str, reason: &str, seen: Option<&str>) -> Result<Proposal, String> {

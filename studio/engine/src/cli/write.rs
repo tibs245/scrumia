@@ -1,6 +1,7 @@
 //! What changes the files of the project.
 
 use super::{get_proposal, json, one, read::print_near, say, Call, Done};
+use scrumia_spec::decision::Answer;
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{act, edit, module, proposal, studio, summary, Project};
 use std::path::Path;
@@ -28,12 +29,29 @@ pub fn settle(c: &Call) -> Done {
     let d = act::settle(
         &c.root,
         c.a.word(1, "a decision")?,
-        c.a.words.get(2).map(String::as_str).unwrap_or(""),
-        c.a.option("--own"),
-        c.a.option("--said").unwrap_or(""),
+        Answer {
+            option: c.a.words.get(2).map(String::as_str).unwrap_or(""),
+            own: c.a.option("--own"),
+            said: c.a.option("--said").unwrap_or(""),
+            by: c.a.option("--by"),
+        },
         None,
     )?;
     say!("{}\nWrite what it changes into the bricks it names: {}", d.brief(), d.about.join(", "));
+    Ok(())
+}
+
+pub fn archive(c: &Call) -> Done {
+    let id = c.a.word(1, "a decision")?;
+    act::archive(&c.root, id, true, None)?;
+    say!("{id} is put away. It asks and answers nothing any more; `scrumia-spec unarchive {id}` takes it out again.");
+    Ok(())
+}
+
+pub fn unarchive(c: &Call) -> Done {
+    let id = c.a.word(1, "a decision")?;
+    act::archive(&c.root, id, false, None)?;
+    say!("{id} counts again.");
     Ok(())
 }
 

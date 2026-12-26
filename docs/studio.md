@@ -13,6 +13,9 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | See what a change reaches | **Relations** and the map |
 | Follow what a person goes through | **Journeys**: every path on one screen, the good one, the ones that go wrong and the detours |
 | Answer what the agents ask | **To do**, then the question: the situation, the answer advised, the reasons |
+| See which questions are yours | **To do**, “For me”, once the project settings say who decides on what |
+| Put a decision away | Its page: archive it, or delete it |
+| Pass to another project, or add one | The button at the top of the menu |
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
 | Send your work without knowing git | **Share**: a line of work, a record, a proposal to review |

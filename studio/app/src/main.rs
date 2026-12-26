@@ -1,8 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use scrumia_spec::board::{self, Board};
+use scrumia_spec::decision;
 use scrumia_spec::module::{self, Composition, Parts};
-use scrumia_spec::project::find_root;
+use scrumia_spec::person::Person;
+use scrumia_spec::project::find_project;
 use scrumia_spec::{
     act, branch, documentation, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project,
 };
@@ -12,6 +14,7 @@ use std::process::Command;
 use std::sync::Mutex;
 use std::time::SystemTime;
 use tauri::State;
+use tauri_plugin_dialog::DialogExt;
 
 /// The project on screen. Every answer is read from the files again, because an agent may
 /// be writing them at the same moment.
@@ -176,7 +179,7 @@ fn open(
     sure: bool,
 ) -> Result<bool, String> {
     let path = std::path::absolute(path.trim()).map_err(|e| e.to_string())?;
-    let found = find_root(&path).ok_or("There is no specs/bricks in this folder.")?;
+    let found = find_project(&path).ok_or("This folder holds no project: neither specs nor a ScrumIA configuration.")?;
     let doubt = if sure { None } else { doubt(&found) };
     let asks = doubt.is_some();
     *waiting.0.lock().map_err(|e| e.to_string())? = doubt;
@@ -307,8 +310,31 @@ fn approve(root: State<Root>, id: String, mark: String) -> Result<Vec<Text>, Str
 }
 
 #[tauri::command(async)]
-fn settle(root: State<Root>, id: String, option: String, own: String, said: String, mark: String) -> Result<(), String> {
-    act::settle(&root.get()?, &id, &option, Some(&own), &said, Some(&mark)).map(|_| ())
+fn settle(root: State<Root>, id: String, option: String, own: String, said: String, by: String, mark: String) -> Result<(), String> {
+    let answer = decision::Answer { option: &option, own: Some(&own), said: &said, by: Some(&by) };
+    act::settle(&root.get()?, &id, answer, Some(&mark)).map(|_| ())
+}
+
+#[tauri::command(async)]
+fn archive(root: State<Root>, id: String, away: bool, mark: String) -> Result<(), String> {
+    act::archive(&root.get()?, &id, away, Some(&mark))
+}
+
+#[tauri::command(async)]
+fn delete_decision(root: State<Root>, id: String, mark: String) -> Result<(), String> {
+    act::delete_decision(&root.get()?, &id, Some(&mark))
+}
+
+#[tauri::command(async)]
+fn say_who_decides(root: State<Root>, all: Vec<Person>) -> Result<(), String> {
+    act::say_who_decides(&root.get()?, &all)
+}
+
+/// The window of the system in which a folder is chosen. None when the person closed it.
+#[tauri::command(async)]
+fn pick_folder(app: tauri::AppHandle) -> Option<String> {
+    let picked = app.dialog().file().blocking_pick_folder()?;
+    picked.into_path().ok().map(|p| p.display().to_string())
 }
 
 /// Reaches the network through the person's own Claude Code, only when they ask.
@@ -344,13 +370,14 @@ fn prefer(changes: std::collections::BTreeMap<String, String>) -> Result<(), Str
 #[allow(clippy::expect_used)]
 fn main() {
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
-    let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
+    let root = start.and_then(|p| find_project(&std::path::absolute(&p).unwrap_or(p)));
     let doubt = root.as_deref().and_then(doubt);
     let root = root.filter(|_| doubt.is_none());
     if let Some(root) = &root {
         remember(root);
     }
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .manage(Root(Mutex::new(root)))
         .manage(Waiting(Mutex::new(doubt)))
         .manage(Asked(Mutex::new(None)))
@@ -369,6 +396,10 @@ fn main() {
             preferences,
             prefer,
             settle,
+            archive,
+            delete_decision,
+            say_who_decides,
+            pick_folder,
             changes,
             give_icon,
             translate,

@@ -4,6 +4,7 @@ import { dayOf, plural, t } from "~/lib/language";
 import { answerOf, useProject } from "~/lib/model";
 import type { Decision } from "~/lib/types";
 import { live } from "~/lib/window";
+import { AskedOf, Person } from "~/ui/Avatar";
 import { Card } from "~/ui/Card";
 import { Drawing } from "~/ui/Drawing";
 import { Fold } from "~/ui/Fold";
@@ -12,8 +13,10 @@ import { measure, Part, Row, Stack } from "~/ui/layout";
 import { BrickLink, BrickLinks } from "~/ui/links";
 import { Missing } from "~/ui/Missing";
 import { ANSWERED, SETTLED_ICON } from "~/ui/states";
+import { Tag } from "~/ui/Tag";
 import { H1, H3, Prose, Soft, Unseen } from "~/ui/text";
 import { About } from "./DecisionCard";
+import { PutAway } from "./PutAway";
 import { Settle } from "./Settle";
 import { Translator, useInWords, wholly } from "./translation";
 
@@ -107,6 +110,12 @@ export function DecisionScreen({ id }: { id: string }) {
           <Prose>{inWords(d.situation)}</Prose>
         </p>
         <About d={d} />
+        {d.archived && (
+          <p>
+            <Tag icon="archive">{t("Archived on {day}: it asks nothing any more", { day: dayOf(d.archived) })}</Tag>
+          </p>
+        )}
+        {!settled && !d.archived && <AskedOf people={d.asked} />}
         <Translator texts={wholly(d)} />
       </Stack>
       <section className={answered({ settled })} data-answer={d.state}>
@@ -119,6 +128,7 @@ export function DecisionScreen({ id }: { id: string }) {
           <Icon name={SETTLED_ICON[d.state]} className={css({ fontSize: "lg" })} />
           <b>{t(ANSWERED[d.state])}</b>
           {d.settled && <span>{dayOf(d.settled)}</span>}
+          {d.by && <Person login={d.by} />}
         </p>
         {answer ? (
           <p lang="" className={cx(decided, settled ? css({ fontSize: "xl" }) : css({ fontSize: "lg" }))}>
@@ -174,7 +184,10 @@ export function DecisionScreen({ id }: { id: string }) {
         )}
       </Part>
       {live ? (
-        <Settle key={`${d.id} ${d.state} ${d.answer}`} d={d} />
+        <>
+          <Settle key={`${d.id} ${d.state} ${d.answer}`} d={d} />
+          <PutAway key={d.id} d={d} />
+        </>
       ) : (
         <Soft>{t("This is a read-only copy. Decide from the application, or tell your agent.")}</Soft>
       )}

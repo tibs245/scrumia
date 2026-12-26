@@ -3,6 +3,7 @@
 - icon: scale
 - area: Specs and studio
 - uses: data/decision
+- uses: data/decider
 - uses: mechanism/submit-without-duplicate
 - uses: mechanism/news-for-agents
 - leads: feature/studio-map (a brick the answer concerns is opened)
@@ -20,6 +21,7 @@
 - `an-agent-writes-its-choices`: An agent that settles something the specs do not say writes it down when it does so, with what it set aside.
 - `confirm-or-choose-otherwise`: A person may confirm what an agent settled alone, choose another option, or give an answer of their own. The reasons argued for the former answer go with it.
 - `the-rule-goes-in-the-spec`: Once settled, what the product does is written in the brick; the decision keeps the why and what was set aside. A choice of structure for the whole project remains an ADR.
+- `archived-or-deleted`: A decision that serves no more is archived: it keeps its reasons, asks nothing, and stays out of the lists until it is asked for. Deleting it removes its file, and is refused while a brick cites it.
 - `shown-with-the-feature`: Reading a feature lists, in short form, the decisions about it and about what it includes.
 - `translation-only-helps-reading`: A decision is written in the language of the project alone. A translation is made for the person who asks, by the `claude` command of their machine, and forgotten once they decide or the window closes. No file holds it, and what is recorded is the original or the person's own words.
 - `doubtful-translation-refused`: A sentence whose numbers or names in backticks changed stays in the original. When the sentences do not match one for one, the whole translation is refused.
@@ -34,6 +36,9 @@
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
 - `translate-on-request`: When the person reads in another language than the project's, the page says which language the project writes in, and one action translates what waits, decisions and ideas, or the one that is open. The translation is said to be automatic, the original is one action away, and each option to choose keeps its original sentence under it. The person's own words are never translated.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
+- `who-is-asked`: A question that waits shows whom it is for, with their picture, and a settled one shows who settled it. Whoever gave their own account sees, in what waits, those that are for them.
+- `named-in-the-settings`: Those who decide are named in the settings of the project: their GitHub account, what they decide on, and from which impact they are asked.
+- `put-away-from-its-page`: Archiving and deleting are at the foot of a decision, folded. Deleting asks to be confirmed, and says that git alone may still have the file.
 
 ## Criteria
 
@@ -44,3 +49,6 @@
 - `narrowed-by-state` (nominal): Given decisions in several states, when one state is chosen, then only those remain. Test: `studio/tests/page.js`.
 - `translated-for-reading` (nominal): Given a decision that waits, when the person has it translated, then it is read in their language, the original stays under each option, and once they decide the file holds the original sentence and no word of the translation. Test: `studio/tests/window.js`.
 - `changed-number-refused` (limit): Given a translation that changes a number, drops a name in backticks or misses a sentence, when it arrives, then it is not shown. Test: `a_translation_that_cannot_be_trusted_is_not_shown`.
+- `named-then-asked` (nominal): Given someone added in the settings for every domain, when a question that waits is opened, then it shows it is asked of them. Test: `studio/tests/window.js`.
+- `archived-waits-no-more` (nominal): Given a decision that waits, when it is archived, then it leaves what waits and its file stays; taken out of the archive, the file is as it was. Test: `studio/tests/window.js`.
+- `cited-is-not-deleted` (limit): Given a decision a brick cites, when it is deleted, then it is refused and names the brick. Test: `a_decision_put_away_asks_nothing_and_one_that_is_cited_is_not_deleted`.

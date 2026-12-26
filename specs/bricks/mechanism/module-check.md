@@ -18,7 +18,7 @@
 - `reads-nothing-else`: It reads one module's own tree. It does not read `.scrumia/config.yaml`, does not ask which modules a project runs, nor whether the module is installed: conformity belongs to the module, not to the composition it sits in. That is what lets it run on a module being authored, before it is declared anywhere.
 - `what-it-cannot-see` [BR-5]: A rule about the specs tree or about the relationship between two modules is invisible from here and cannot be handed to it: that would leave the rule unenforced.
 - `what-is-a-module`: A directory is a module when it carries `.claude-plugin/plugin.json`: that file and only that file. A directory without it is refused as not a module instead of judged against every rule it happens not to meet.
-- `reported-with-the-rule-and-its-url` [BR-7]: A finding names its rule by the qualified identifier of the feature that owns it, `module-anatomy/BR-4` or `modular-composition/BR-7`, since a bare `BR-7` names two different rules. A document it cites is an absolute URL: the check runs in projects that never had this repository's `features/` tree (`docs/adr/0020-skill-extension-protocol.md`).
+- `reported-with-the-rule-and-its-url` [BR-7]: A finding names its rule by the qualified identifier of the feature that owns it, `module-anatomy/BR-4` or `modular-composition/BR-7`, since a bare `BR-7` names two different rules. A document it cites is an absolute URL: the check runs in projects that never had this repository's `specs/` tree (`docs/adr/0020-skill-extension-protocol.md`).
 
 ## Contract
 

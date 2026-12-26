@@ -4,17 +4,36 @@ import { useId } from "react";
 import { css } from "styled-system/css";
 import { go } from "~/app/router";
 import { t } from "~/lib/language";
-import { projectQueries, useForgetProject, useOpenProject } from "~/lib/queries";
+import { projectQueries, useAddProject, useForgetProject, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
 import type { KnownProject } from "~/lib/types";
 import { Card } from "~/ui/Card";
 import { Button, Input } from "~/ui/controls";
+import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
-import { Cards, Lead, measure, Part, Row, Titled } from "~/ui/layout";
+import { Cards, Lead, measure, Part, Row, Stack, Titled } from "~/ui/layout";
 import { Tag } from "~/ui/Tag";
 import { H3, Id, Soft } from "~/ui/text";
 
-export function OpenFolder({ onOpened }: { onOpened?: () => void }) {
+/** The folder is shown rather than typed; its address stays possible, for whoever has it at hand. */
+export function AddProject({ onOpened }: { onOpened?: () => void }) {
+  const add = useAddProject({ onSuccess: onOpened, onError: failed });
+  return (
+    <Stack gap={3}>
+      <Soft measure>{t("Choose the folder of the project on this machine. Nothing is copied, and nothing is written there.")}</Soft>
+      <div>
+        <Button look="go" icon="folder-open" disabled={add.isPending} onClick={() => add.mutate()} data-pick="">
+          {t("Choose a folder…")}
+        </Button>
+      </div>
+      <Fold title={t("Paste its address instead")} data-paste="">
+        <OpenFolder onOpened={onOpened} />
+      </Fold>
+    </Stack>
+  );
+}
+
+function OpenFolder({ onOpened }: { onOpened?: () => void }) {
   const id = useId();
   const open = useOpenProject({ onSuccess: onOpened, onError: failed });
   const form = useForm({ defaultValues: { path: "" }, onSubmit: ({ value }) => open.mutate({ path: value.path.trim() }) });
@@ -27,7 +46,7 @@ export function OpenFolder({ onOpened }: { onOpened?: () => void }) {
       }}
     >
       <label htmlFor="folder">
-        <b>{t("Folder that holds specs/bricks")}</b>
+        <b>{t("Folder of the project")}</b>
       </label>
       <form.Field name="path">
         {(f) => (
@@ -113,8 +132,8 @@ export function ProjectsScreen() {
           <Known key={p.root} p={p} />
         ))}
       </Cards>
-      <Part sign="folder-open" title={t("Open another project")}>
-        <OpenFolder onOpened={() => go("#/")} />
+      <Part sign="folder-open" title={t("Add a project")}>
+        <AddProject onOpened={() => go("#/")} />
       </Part>
     </>
   );
@@ -134,7 +153,7 @@ export function WhichProject({ why }: { why: string }) {
           ))}
         </Cards>
       )}
-      <OpenFolder />
+      <AddProject />
     </>
   );
 }

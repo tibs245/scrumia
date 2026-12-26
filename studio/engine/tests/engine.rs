@@ -5,8 +5,8 @@ use scrumia_spec::module::{self, Composition, Gone, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
-    act, brick, check, cross, decision, documentation, edit, icon, news, preferences, search, sketch, studio, summary, translate, weight,
-    Project,
+    act, brick, check, cross, decision, documentation, edit, icon, news, person, preferences, search, sketch, studio, summary, translate,
+    weight, wording, Project,
 };
 use serde_json::json;
 use std::fs;
@@ -654,10 +654,86 @@ fn the_navigation_is_translated_whole() {
     assert_eq!(told(&format!("{words}{words}")).1.unreadable.len(), 4);
 }
 
+fn says<'a>(option: &'a str, said: &'a str) -> decision::Answer<'a> {
+    decision::Answer { option, said, ..Default::default() }
+}
+
+#[test]
+fn a_project_without_specs_opens() {
+    let t = Tree::new(&[(".scrumia/config.yaml", "project:\n  repo: acme/shop\n"), ("elsewhere/notes.md", "Nothing.\n")]);
+    fs::remove_dir_all(t.0.join("specs")).unwrap();
+    assert_eq!(scrumia_spec::project::find_project(&t.0.join("elsewhere")), Some(t.0.clone()));
+    assert_eq!(Project::open(&t.0).unwrap().bricks.len(), 0);
+    fs::remove_dir_all(t.0.join(".scrumia")).unwrap();
+    assert!(!scrumia_spec::project::is_project(&t.0));
+}
+
+#[test]
+fn a_question_goes_to_those_who_decide_and_keeps_who_answered() {
+    let deciders = "# Who decides\n\n- `ana`: ux, product\n- `ben`: all (from high)\n";
+    let asked = |impact: &str, domain: &str| {
+        let d = bell(&format!("- state: open\n- impact: {impact}\n- domain: {domain}\n"));
+        let p = project(&[(BELL, &d), ("specs/deciders.md", deciders)]);
+        person::asked(&p.deciders, &p.decisions["bell"]).join(" ")
+    };
+    assert_eq!([asked("low", "ux"), asked("high", "ux"), asked("high", "legal"), asked("low", "legal")], ["ana", "ana ben", "ben", ""]);
+    let (all, problems) = person::parse(deciders);
+    assert_eq!((person::written(&all).unwrap().written[0].1.as_str(), problems.len()), (deciders, 0));
+    for wrong in ["- ana: ux\n", "- `a b`: ux\n", "- `ana`: taste\n", "- `ana`: ux (from huge)\n", "- `ana`: ux\n- `Ana`: all\n"] {
+        assert_eq!(person::parse(wrong).1.len(), 1, "{wrong}");
+    }
+    let p = project(&[(BELL, &silent())]);
+    let by = |by| decision::settled(&p, "bell", decision::Answer { by: Some(by), ..says("silent", "Yes.") }, "2027-01-31");
+    assert!(by("ana").unwrap().brief().contains("settled by ana, 2027-01-31"));
+    assert!(by("a b").is_err());
+}
+
+#[test]
+fn a_decision_put_away_asks_nothing_and_one_that_is_cited_is_not_deleted() {
+    let t = Tree::new(&[(BELL, &silent().replace("inbox.value", "inbox.gone"))]);
+    assert!(!errors(&Project::open(&t.0).unwrap()).is_empty());
+    act::archive(&t.0, "bell", true, None).unwrap();
+    let p = Project::open(&t.0).unwrap();
+    assert_eq!(errors(&p), Vec::<String>::new());
+    assert!(decision::by_priority(&p).is_empty() && decision::archived(&p).len() == 1);
+    assert!(p.decisions["bell"].brief().contains("archived"));
+    act::archive(&t.0, "bell", false, None).unwrap();
+    assert_eq!(decision::by_priority(&Project::open(&t.0).unwrap()).len(), 1);
+
+    let citing = |file: &str| {
+        let brick = format!("# Q\n\n## Rules\n\n- `one`: One at a time. `specs/decisions/{file}`\n");
+        decision::deleted(&project(&[(BELL, &silent()), ("specs/bricks/constraint/q.md", &brick)]), "bell")
+    };
+    assert!(citing("bell.md").unwrap_err().contains("constraint/q"));
+    assert_eq!(citing("bell-tower.md").unwrap().removed, [BELL]);
+    act::delete_decision(&t.0, "bell", None).unwrap();
+    assert!(!t.0.join(BELL).exists());
+}
+
+#[test]
+fn the_words_of_a_drawing_and_the_titles_are_translated() {
+    let told = |words: &str| {
+        project(&[
+            ("specs/languages.md", "- en English (main)\n- fr Français\n"),
+            ("specs/bricks/feature/x.md", "# X\n\n- sketch: sketches/x.html\n\n## Screen\n\n- `one`: One.\n"),
+            ("specs/sketches/x.html", "<p data-rule=\"one\">Pay\n  now <b>|| 2</b></p>"),
+            (BELL, &silent()),
+            ("specs/summaries/fr/words.md", words),
+        ])
+    };
+    let whole = "- Pay now\n  - Payer\n- Does the inbox ring a bell?\n  - La boîte sonne-t-elle ?\n";
+    let p = told(whole);
+    assert_eq!((wording::findings(&p), p.unreadable.len()), (vec![], 0));
+    let missing = wording::findings(&told("- Pay now\n  - Payer\n- Gone\n  - Parti\n"));
+    assert!(missing[0].1.contains("does not translate `Does the inbox ring a bell?`"), "{missing:?}");
+    assert!(missing[1].1.contains("nothing says any more: `Gone`"), "{missing:?}");
+    assert_eq!(told("- Alone\n- Pay now\n").unreadable.len(), 2);
+}
+
 #[test]
 fn a_question_is_settled_without_a_disk_nor_a_clock() {
     let p = project(&[(BELL, &bell("- state: open\n- impact: medium\n- domain: ux\n"))]);
-    let d = decision::settled(&p, "bell", "silent", None, "Yes, keep it quiet.", "2027-01-31").unwrap();
+    let d = decision::settled(&p, "bell", says("silent", "Yes, keep it quiet."), "2027-01-31").unwrap();
     assert_eq!((d.state, d.settled.as_deref()), (decision::State::ByPerson, Some("2027-01-31")));
     assert_eq!(p.decisions["bell"].state, decision::State::Open);
     let edits = decision::edits(&d);
@@ -714,13 +790,16 @@ fn a_translation_that_cannot_be_trusted_is_not_shown() {
 
 #[test]
 fn preferences_live_in_the_persons_own_folder() {
-    let at = |vars: &'static [(&str, &str)]| preferences::path_from(move |n| vars.iter().find(|(k, _)| *k == n).map(|(_, v)| v.into()));
-    assert_eq!(at(&[("HOME", "/home/ana")]).unwrap(), PathBuf::from("/home/ana/.config/scrumia/preferences.json"));
-    assert_eq!(at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "/cfg")]).unwrap(), PathBuf::from("/cfg/scrumia/preferences.json"));
-    assert_eq!(
-        at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "relative")]).unwrap(),
-        PathBuf::from("/home/ana/.config/scrumia/preferences.json")
-    );
+    // A path from the root is not written the same way on every system.
+    let (home, chosen) = if cfg!(windows) { ("C:\\ana", "C:\\cfg") } else { ("/home/ana", "/cfg") };
+    let at = |vars: &[(&'static str, &'static str)]| {
+        let vars = vars.to_vec();
+        preferences::path_from(move |n| vars.iter().find(|(k, _)| *k == n).map(|(_, v)| v.into()))
+    };
+    let own = PathBuf::from(home).join(".config/scrumia/preferences.json");
+    assert_eq!(at(&[("HOME", home)]).unwrap(), own);
+    assert_eq!(at(&[("HOME", home), ("XDG_CONFIG_HOME", chosen)]).unwrap(), PathBuf::from(chosen).join("scrumia/preferences.json"));
+    assert_eq!(at(&[("HOME", home), ("XDG_CONFIG_HOME", "relative")]).unwrap(), own);
     assert!(at(&[]).is_err());
 }
 
@@ -1135,16 +1214,17 @@ fn an_idea_that_resembles_nothing_goes_through() {
 #[test]
 fn a_person_confirms_or_answers_otherwise() {
     let t = Tree::new(&[(BELL, &silent())]);
-    assert!(act::settle(&t.0, "bell", "silent", None, " ", None).is_err());
-    assert!(act::settle(&t.0, "bell", "loud", None, "x", None).is_err());
-    let d = act::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.", None).unwrap();
+    assert!(act::settle(&t.0, "bell", says("silent", " "), None).is_err());
+    assert!(act::settle(&t.0, "bell", says("loud", "x"), None).is_err());
+    let d = act::settle(&t.0, "bell", says("silent", "Yes, keep it quiet."), None).unwrap();
     assert_eq!((d.state, d.why.len()), (decision::State::ByPerson, 1));
     assert!(d.why[0].contains("interrupts"));
-    let d = act::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.", None).unwrap();
+    let d =
+        act::settle(&t.0, "bell", decision::Answer { own: Some("A light blinks."), ..says("", "I look at the screen.") }, None).unwrap();
     assert_eq!(d.chosen().unwrap().text, "A light blinks.");
     assert!(!d.why[0].contains("interrupts"));
     // Another answer of their own leaves the reasons of the first one behind too.
-    let d = act::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.", None).unwrap();
+    let d = act::settle(&t.0, "bell", decision::Answer { own: Some("A flag rises."), ..says("", "Seen from afar.") }, None).unwrap();
     assert!(d.why.len() == 1 && d.why[0].contains("Seen from afar"), "{:?}", d.why);
     assert_eq!(errors(&Project::open(&t.0).unwrap()), Vec::<String>::new());
 }
@@ -1402,7 +1482,8 @@ fn pages_are_read_inside_their_own_folder_only() {
         std::os::unix::fs::symlink(to, t.0.join(at)).unwrap();
     }
     let c = Composition { modules: vec![module(&t, "net")], ..Composition::default() };
-    let asked = json!({"documentation": {"Ours": "docs/own.md", "Taken away": null, "Absolute": "/etc"}});
+    let elsewhere = std::env::temp_dir().display().to_string();
+    let asked = json!({"documentation": {"Ours": "docs/own.md", "Taken away": null, "Absolute": elsewhere}});
     let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
     let pages: Vec<_> = parts.pages.iter().map(|p| (p.id.as_str(), p.title.as_str(), p.source.as_str())).collect();
     assert_eq!(
@@ -1410,7 +1491,7 @@ fn pages_are_read_inside_their_own_folder_only() {
         [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]
     );
     for expected in [
-        "This project names the documentation `Absolute`: `/etc` leaves",
+        &format!("This project names the documentation `Absolute`: `{elsewhere}` leaves"),
         "`Out`: `../secret` leaves",
         "`Gone`: `nowhere`",
         "`Code`: `guides/x.txt` is not a Markdown file",

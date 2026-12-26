@@ -1,0 +1,970 @@
+- "local:acme-rules": {}
+  - "local:acme-rules": {}
+- "tibs245/scrumia:scrumia-specs": {}
+  - "tibs245/scrumia:scrumia-specs": {}
+- #7, In progress
+  - #7, En cours
+- #8, Backlog
+  - #8, En réserve
+- &gt; (inbox) in plain words
+  - &gt; (inbox) en mots simples
+- &gt; (map) The roadmap
+  - &gt; (map) La feuille de route
+- &gt; (queue) in plain words
+  - &gt; (queue) en mots simples
+- &gt; Change its icon
+  - &gt; Changer son icône
+- &nbsp; Relations &nbsp; Analysis
+  - &nbsp; Relations &nbsp; Analyse
+- 's job
+  - : son rôle
+- ( ) As a draft &nbsp; ( ) At the end &nbsp; ( ) another: ____
+  - ( ) En brouillon &nbsp; ( ) À la fin &nbsp; ( ) autre : ____
+- ( ) Leave it empty:
+  - ( ) Laisser vide :
+- ( ) Local dates
+  - ( ) Dates locales
+- ( ) Monospace
+  - ( ) Chasse fixe
+- ( ) Other
+  - ( ) Autre
+- ( ) Standard
+  - ( ) Standard
+- ( ) Your system's
+  - ( ) Celle du système
+- ( - ) Data 7
+  - ( - ) Données 7
+- (1) the rule it draws
+  - (1) la règle dessinée
+- (2) the next one
+  - (2) la suivante
+- (eye) Rules 28
+  - (eye) Règles 28
+- (eye) Screen 7
+  - (eye) Écran 7
+- (icon) How work moves
+  - (icon) Comment avance le travail
+- (icon) Modules
+  - (icon) Modules
+- (icon) Screen
+  - (icon) Écran
+- (inbox) The questions inbox
+  - (inbox) La boîte à questions
+- (o) OpenDyslexic
+  - (o) OpenDyslexic
+- (only on the pages that have something to say)
+  - (seulement sur les pages qui ont quelque chose à dire)
+- (queue) Writes go through one queue
+  - (queue) Une seule file d'écriture
+- (shown on keyboard focus)
+  - (visible quand on arrive au clavier)
+- (•) ISO dates
+  - (•) Dates ISO
+- (•) scrumia-design
+  - (•) scrumia-design
+- + Its own text
+  - + Son propre texte
+- + One write queue, also in 2 others
+  - + Une seule file d'écriture, aussi dans 2 autres
+- + implementation, how is code written, per app? - - - - - nothing installed
+  - + implementation, comment écrit-on le code, par application ? - - - - - rien d'installé
+- + one place
+  - + un lieu
+- + ready to read
+  - + prêt à lire
+- + tracker, team, discovery ········
+  - + suivi, équipe, exploration ········
+- - - &gt;
+  - - - &gt;
+- - order elsewhere
+  - - commander ailleurs
+- - stays open
+  - - reste ouvert
+- /plugin install scrumia-specs@scrumia
+  - /plugin install scrumia-specs@scrumia
+- 01 Brief
+  - 01 Demande
+- 02 Scoping
+  - 02 Cadrage
+- 03 Refine&shy;ment
+  - 03 Affi&shy;nage
+- 04 Sign-off
+  - 04 Accord
+- 05 Sprint
+  - 05 Sprint
+- 06 Build
+  - 06 Construction
+- 07 Merge
+  - 07 Fusion
+- 1 decision waits, 3 specs changed
+  - 1 décision attend, 3 specs modifiées
+- 1 of 2 done
+  - 1 sur 2 faite
+- 1 record to send
+  - 1 enregistrement à envoyer
+- 1. First export
+  - 1. Premier export
+- 1. Rules
+  - 1. Règles
+- 1. To do: sees what waits
+  - 1. À faire : voit ce qui attend
+- 1.3 times the middle feature
+  - 1,3 fois la fonctionnalité médiane
+- 2 decisions, 3 rules,
+  - 2 décisions, 3 règles,
+- 2 files not recorded
+  - 2 fichiers non enregistrés
+- 2 open
+  - 2 ouvertes
+- 2,140 words once everything is brought in
+  - 2 140 mots une fois tout réuni
+- 2. Constraints
+  - 2. Contraintes
+- 2. Decisions: settles
+  - 2. Décisions : tranche
+- 2. Import
+  - 2. Import
+- 24 criteria
+  - 24 critères
+- 28 rules, 9 its own
+  - 28 règles, dont 9 à elle
+- 3 questions wait, 1 blocks
+  - 3 questions attendent, 1 bloque
+- 3,100 words, 20 of 21 criteria with a test
+  - 3 100 mots, 20 critères sur 21 avec un test
+- 3. Branches: records, then sends
+  - 3. Branches : enregistre, puis envoie
+- 3. Contract and data &nbsp; 4. Acceptance criteria
+  - 3. Contrat et données &nbsp; 4. Critères d'acceptation
+- 312 words: one write queue, 15 %
+  - 312 mots : une seule file d'écriture, 15 %
+- 4 named, 3 taken into account,
+  - 4 citées, 3 prises en compte,
+- : every brick at once
+  - : toutes les briques d'un coup
+- A SMALL LABEL
+  - UNE PETITE ÉTIQUETTE
+- A brick
+  - Une brique
+- A parked question
+  - Une question mise de côté
+- A skill declares where it can be extended; any module answers, and nothing is stored.
+  - Une skill déclare où on peut l'étendre ; n'importe quel module répond, et rien n'est stocké.
+- A slot is a question. A module is one answer… nothing is faked in their place.
+  - Un emplacement est une question. Un module est une réponse… rien n'est inventé à leur place.
+- About
+  - À propos
+- Adding none is a complete composition
+  - N'en ajouter aucun est déjà une composition complète
+- Add and set up modules from the project settings
+  - Ajouter et régler des modules depuis les réglages du projet
+- Additional notes…
+  - Notes complémentaires…
+- Additions
+  - Ajouts
+- Agent
+  - Agent
+- All
+  - Tout
+- All 3
+  - Les 3
+- All the branches
+  - Toutes les branches
+- An agent chose: with the specs
+  - Un agent a choisi : avec les specs
+- An idea, its reason
+  - Une idée, sa raison
+- An idea, opened
+  - Une idée, ouverte
+- Analysis
+  - Analyse
+- Approve and write into the specs
+  - Approuver et écrire dans les specs
+- As a draft
+  - En brouillon
+- As a draft, after the design
+  - En brouillon, après la conception
+- Ask, and this project's own composition answers:
+  - Demandez, et la composition de ce projet répond :
+- At the end
+  - À la fin
+- Behind everything, a cold light and a faint grid that stay still while the page scrolls
+  - Derrière tout, une lumière froide et une grille discrète qui restent immobiles quand la page défile
+- Blocking 1
+  - Bloquantes 1
+- Button in the settings
+  - Bouton dans les réglages
+- By column
+  - Par colonne
+- By sprint
+  - Par sprint
+- By touch or without script, only a fixed underline marks the current page
+  - Au doigt ou sans script, seul un trait fixe marque la page en cours
+- Can a project choose the key of its local tracker?
+  - Un projet peut-il choisir le nom de son suivi local ?
+- Can a ticket be moved from the studio?
+  - Peut-on déplacer un ticket depuis le studio ?
+- Can a ticket be moved?
+  - Peut-on déplacer un ticket ?
+- Can wait 2
+  - Peuvent attendre 2
+- Catch more module mistakes
+  - Repérer plus d'erreurs dans les modules
+- Check again: two features
+  - À revérifier : deux fonctionnalités
+- Check the composition when a session starts
+  - Vérifier la composition au début d'une session
+- Checked by counting
+  - Vérifié en comptant
+- Cite rules by name in what the audits print
+  - Citer les règles par leur nom dans les audits
+- Claude Code plugin marketplace
+  - Catalogue de plugins Claude Code
+- Colour ( ) (o) ( )
+  - Couleur ( ) (o) ( )
+- Colour (o) ( ) ( )
+  - Couleur (o) ( ) ( )
+- Compose
+  - Composer
+- Compose your team
+  - Composez votre équipe
+- Constraint
+  - Contrainte
+- Context: other tools will read the file.
+  - Contexte : d'autres outils liront ce fichier.
+- Contract 11
+  - Contrat 11
+- Contributes
+  - Apporte
+- Copy
+  - Copier
+- Copy the link
+  - Copier le lien
+- Coroutines
+  - Coroutines
+- Dark
+  - Sombre
+- Decide
+  - Décider
+- Decisions
+  - Décisions
+- Decisions › Does the inbox ring?
+  - Décisions › La boîte sonne-t-elle ?
+- Declares
+  - Déclare
+- Decline
+  - Écarter
+- Declined
+  - Écartées
+- Design system first
+  - Le système de design d'abord
+- Dev flow
+  - Déroulé du développement
+- Developer
+  - Développeur
+- Direction
+  - Direction
+- Directive
+  - Directive
+- Do agents reach the studio through a command, or through a local server of tools?
+  - Les agents joignent-ils le studio par une commande, ou par un serveur d'outils local ?
+- Documentation
+  - Documentation
+- Does the Kotlin preset bring its six companion modules by itself?
+  - Le préréglage Kotlin amène-t-il de lui-même ses six modules compagnons ?
+- Does the dependency check fail when a module was withdrawn?
+  - La vérification des dépendances échoue-t-elle quand un module a été retiré ?
+- Does the inbox ring?
+  - La boîte sonne-t-elle ?
+- Does the studio also show documentation from the web?
+  - Le studio montre-t-il aussi de la documentation venue du web ?
+- Does the studio read the GitHub board itself, or through the command that agents already use?
+  - Le studio lit-il le tableau GitHub lui-même, ou par la commande que les agents utilisent déjà ?
+- Domain
+  - Domaine
+- Done
+  - Fait
+- EN / FR
+  - EN / FR
+- English
+  - English
+- Essential
+  - Essentiel
+- Estimate effort and maturity
+  - Estimer l'effort et la maturité
+- Exploring an idea
+  - Explorer une idée
+- Extends
+  - Extensions
+- Extends: the mechanism behind the additions
+  - Extensions : le mécanisme derrière les ajouts
+- Feature
+  - Fonctionnalité
+- Feature, How work moves
+  - Fonctionnalité, Comment avance le travail
+- Features
+  - Fonctionnalités
+- Features, Map, Roadmap
+  - Fonctionnalités, Carte, Feuille de route
+- Features, Map, Roadmap, To do, Analysis
+  - Fonctionnalités, Carte, Feuille de route, À faire, Analyse
+- Features, Map, Roadmap, To do, Links
+  - Fonctionnalités, Carte, Feuille de route, À faire, Liens
+- Finish the tracker without GitHub
+  - Terminer le suivi sans GitHub
+- Finished tickets are left out.
+  - Les tickets terminés sont laissés de côté.
+- For all my projects
+  - Pour tous mes projets
+- Français
+  - Français
+- From
+  - Depuis
+- From a milestone, read today at 14:02
+  - Depuis un jalon, lu aujourd'hui à 14:02
+- GitHub
+  - GitHub
+- He assembles once, then stays still
+  - Il s'assemble une fois, puis ne bouge plus
+- Hop
+  - Aller
+- How are the rules of a feature read first?
+  - Comment lit-on d'abord les règles d'une fonctionnalité ?
+- How does a project say that nothing merges without a person?
+  - Comment un projet dit-il que rien ne fusionne sans une personne ?
+- How does an agent at work learn that a rule or an answer changed?
+  - Comment un agent au travail apprend-il qu'une règle ou une réponse a changé ?
+- How does an idea become scoped work?
+  - Comment une idée devient-elle un travail cadré ?
+- How is an idea that was already settled noticed?
+  - Comment repère-t-on une idée déjà tranchée ?
+- How much of git does the studio show?
+  - Que montre le studio de git ?
+- How we work
+  - Notre façon de travailler
+- Human
+  - Humain
+- Human steps above the line, agent steps below
+  - Étapes humaines au-dessus de la ligne, étapes d'agents en dessous
+- Ideas waiting 9
+  - Idées en attente 9
+- Impact
+  - Impact
+- Impact: changing it later breaks them.
+  - Impact : le changer plus tard les casserait.
+- In full
+  - En entier
+- In progress
+  - En cours
+- In review
+  - En relecture
+- In session
+  - En session
+- In which language does a person read a decision?
+  - Dans quelle langue une personne lit-elle une décision ?
+- Inbox
+  - Boîte
+- Install
+  - Installer
+- Install it
+  - L'installer
+- Is a project without a `CLAUDE.md` in error?
+  - Un projet sans `CLAUDE.md` est-il en erreur ?
+- Is a small ticket reviewed when it touches what the product does?
+  - Un petit ticket est-il relu quand il touche à ce que fait le produit ?
+- Is the local tracker supported on a network drive?
+  - Le suivi local est-il pris en charge sur un disque réseau ?
+- Is there a retrospective when nothing was recorded?
+  - Y a-t-il une rétrospective quand rien n'a été noté ?
+- Its modules, its languages, its links
+  - Ses modules, ses langues, ses liens
+- Its skills
+  - Ses skills
+- Kept in ~/.config/scrumia/preferences.json
+  - Conservé dans ~/.config/scrumia/preferences.json
+- Kotlin documentation
+  - Documentation Kotlin
+- Kotlin rules
+  - Règles Kotlin
+- Language
+  - Langue
+- Language of the project's texts
+  - Langue des textes du projet
+- Later
+  - Plus tard
+- Let a module own releases
+  - Confier les versions à un module
+- Light
+  - Clair
+- Links
+  - Liens
+- Load the feature that owns the rule…
+  - Charger la fonctionnalité qui porte la règle…
+- Made of: …
+  - Composé de : …
+- Manager, business, tech, plus a designer. Each boundary is a line of refusal…
+  - Manager, métier, technique, plus un designer. Chaque limite est une ligne de refus…
+- Map
+  - Carte
+- Module
+  - Module
+- My display
+  - Mon affichage
+- My marks for each kind of brick
+  - Mes repères pour chaque type de brique
+- My projects
+  - Mes projets
+- Next version
+  - Prochaine version
+- No screen offers this passage
+  - Aucun écran ne propose ce passage
+- No: every criterion names a test
+  - Non : chaque critère nomme un test
+- Not assessed yet
+  - Pas encore évalué
+- Nothing leads there
+  - Rien n'y mène
+- Nothing new
+  - Rien de nouveau
+- Objective: a person can take their data away.
+  - Objectif : une personne peut emporter ses données.
+- Offer several work item forms
+  - Proposer plusieurs formulaires de ticket
+- On a phone
+  - Sur téléphone
+- One composition among many. &nbsp;
+  - Une composition parmi d'autres. &nbsp;
+- One move away
+  - À un geste
+- One sentence, with its links inside
+  - Une phrase, avec ses liens dedans
+- One write queue
+  - Une seule file d'écriture
+- Only on doubt or risk…
+  - Seulement en cas de doute ou de risque…
+- Only the same constraint
+  - Seulement la même contrainte
+- Open
+  - Ouvrir
+- Open the inbox
+  - Ouvrir la boîte
+- Open the page as it is here
+  - Ouvrir la page telle qu'elle est ici
+- Open the tickets in the tracker on approval
+  - Ouvrir les tickets dans le suivi à l'approbation
+- Open this shared page
+  - Ouvrir cette page partagée
+- Our review checklist
+  - Notre liste de relecture
+- Overview
+  - Vue d'ensemble
+- Pay in two clicks
+  - Payer en deux clics
+- Per-feature specs, as a catalogue of targeted files…
+  - Des specs par fonctionnalité, en catalogue de fichiers ciblés…
+- Planned
+  - Prévu
+- Pointing at a part says what it is
+  - Pointer une partie dit ce qu'elle est
+- Possibly stale: not recorded in this session
+  - Peut-être dépassé : pas noté dans cette session
+- Product
+  - Produit
+- Production
+  - Production
+- Production backlog
+  - Réserve de production
+- Propose a draft: title, text
+  - Proposer un brouillon : titre, texte
+- Proposed: the new sentence
+  - Proposé : la nouvelle phrase
+- Protect two processes writing at the same time
+  - Protéger deux processus qui écrivent en même temps
+- Question 1, blocks:
+  - Question 1, bloque :
+- Question 2, can wait…
+  - Question 2, peut attendre…
+- Questions inbox
+  - Boîte à questions
+- Read
+  - Lire
+- Read again
+  - Relire
+- Read at 14:02.
+  - Lu à 14:02.
+- Read it
+  - Le lire
+- Read the identity and the tokens…
+  - Lire l'identité et les tokens…
+- Read the records we ask for
+  - Lire ce que nous demandons de noter
+- Read the ticket statuses from the board in the issues table
+  - Lire l'état des tickets sur le tableau dans la table des tickets
+- Read: the feature itself, in the other tab
+  - Lire : la fonctionnalité elle-même, dans l'autre onglet
+- Ready, 2 tickets
+  - Prêts, 2 tickets
+- Reason…
+  - Raison…
+- Receive
+  - Recevoir
+- Record
+  - Enregistrer
+- Record 1 file
+  - Enregistrer 1 fichier
+- Reference
+  - Référence
+- Register
+  - Registre
+- Relations
+  - Relations
+- Remove
+  - Retirer
+- Remove this question
+  - Retirer cette question
+- Repo
+  - Dépôt
+- Roadmap
+  - Feuille de route
+- Rules
+  - Règles
+- Running
+  - En route
+- Same as the interface
+  - Comme l'interface
+- Same as the system
+  - Comme le système
+- Scoping, specs, tickets, code, reviews: each one a Claude Code plugin…
+  - Cadrage, specs, tickets, code, relectures : chacun est un plugin Claude Code…
+- Screen 16
+  - Écran 16
+- ScrumIA
+  - ScrumIA
+- ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic.
+  - ScrumIA est un projet indépendant, sans lien, parrainage ni approbation d'Anthropic.
+- Search Ctrl K
+  - Rechercher Ctrl K
+- See
+  - Voir
+- See a full run
+  - Voir un déroulé complet
+- See also:
+  - Voir aussi :
+- See its relations
+  - Voir ses relations
+- See what it changes: decisions, rules, ideas
+  - Voir ce qu'elle change : décisions, règles, idées
+- Send
+  - Envoyer
+- Send 2 answers
+  - Envoyer 2 réponses
+- Send the receipt
+  - Envoyer le reçu
+- Set in .scrumia/config.yaml
+  - Réglé dans .scrumia/config.yaml
+- Settle a question and share the answer
+  - Trancher une question et partager la réponse
+- Seven steps. Three of them are you.
+  - Sept étapes. Trois sont pour vous.
+- Share
+  - Partager
+- Share this page
+  - Partager cette page
+- Shared from louder-bell, and you are on main
+  - Partagé depuis louder-bell, et vous êtes sur main
+- Shares bricks with…
+  - Partage des briques avec…
+- Show the original
+  - Voir l'original
+- Six slots, six decisions
+  - Six emplacements, six décisions
+- Skip to content
+  - Aller au contenu
+- Slots
+  - Emplacements
+- Slots: the index of what this repository runs
+  - Emplacements : la liste de ce que ce dépôt utilise
+- Solo script
+  - Script en solo
+- Something here is not sent yet
+  - Quelque chose ici n'est pas encore envoyé
+- Sprint 1 (1)
+  - Sprint 1 (1)
+- Sprint 2 (1)
+  - Sprint 2 (1)
+- Staging
+  - Préproduction
+- Start from
+  - Partir de
+- Start this branch
+  - Commencer cette branche
+- State
+  - État
+- Status
+  - Statut
+- Statuses: the tracker's columns
+  - Statuts : les colonnes du suivi
+- Studio
+  - Studio
+- Suggested: as a draft
+  - Suggéré : en brouillon
+- Summaries
+  - Résumés
+- Symbol [flag] [star]
+  - Symbole [flag] [star]
+- Symbol [stop] [lock]
+  - Symbole [stop] [lock]
+- Tags
+  - Étiquettes
+- Team on Jira / other
+  - Équipe sur Jira / autre
+- Tell the agents at work
+  - Prévenir les agents au travail
+- Test
+  - Test
+- Text of the page.
+  - Texte de la page.
+- The board
+  - Le tableau
+- The board on GitHub: the pane never reads it nor changes it
+  - Le tableau sur GitHub : le panneau ne le lit ni ne le change
+- The cards of all the modules
+  - Les cartes de tous les modules
+- The composer, where additions were just offered
+  - Le compositeur, où des ajouts viennent d'être proposés
+- The composer: the same index, to answer
+  - Le compositeur : la même liste, pour répondre
+- The conversation goes on: the agent keeps working on what does not depend on the answer…
+  - La conversation continue : l'agent avance sur ce qui ne dépend pas de la réponse…
+- The conversation: “look at 5 and 20, and check that 1 is finished”
+  - La conversation : « regarde 5 et 20, et vérifie que 1 est terminé »
+- The conversation: “plan the next two milestones”
+  - La conversation : « prévois les deux prochains jalons »
+- The file itself
+  - Le fichier lui-même
+- The final call is yours…
+  - Le dernier mot vous revient…
+- The footer of the site
+  - Le pied de page du site
+- The header of the site
+  - L'en-tête du site
+- The hero
+  - L'accroche
+- The issues table
+  - La table des tickets
+- The map
+  - La carte
+- The person decides
+  - La personne décide
+- The person who decides, 5 steps, 1 that no screen offers
+  - La personne qui décide, 5 étapes, dont 1 qu'aucun écran ne propose
+- The prompt, where the person types
+  - La saisie, où la personne écrit
+- The questions inbox
+  - La boîte à questions
+- The roadmap
+  - La feuille de route
+- The run of seven steps
+  - Le déroulé en sept étapes
+- The run of seven steps, then the slots…
+  - Le déroulé en sept étapes, puis les emplacements…
+- The same three facts, in sentences…
+  - Les trois mêmes faits, en phrases…
+- The settings of shop
+  - Les réglages de shop
+- The six rows, from this repository's own configuration
+  - Les six lignes, tirées de la configuration de ce dépôt
+- The slots, then the composer
+  - Les emplacements, puis le compositeur
+- The spec is written first
+  - La spec s'écrit d'abord
+- The tracker's columns
+  - Les colonnes du suivi
+- Theme
+  - Thème
+- They open in your own browser.
+  - Ils s'ouvrent dans votre navigateur.
+- This page is on another branch
+  - Cette page est sur une autre branche
+- This project
+  - Ce projet
+- Ticket
+  - Ticket
+- Tickets
+  - Tickets
+- Tickets it would open: three
+  - Tickets qu'elle ouvrirait : trois
+- Tie a running page to its features
+  - Relier une page en marche à ses fonctionnalités
+- Titles
+  - Titres
+- To decide
+  - À décider
+- To do 22
+  - À faire 22
+- To settle first: one open question
+  - À trancher d'abord : une question ouverte
+- To try at the end: download the file from the settings
+  - À essayer à la fin : télécharger le fichier depuis les réglages
+- Today: the sentence as it stands
+  - Aujourd'hui : la phrase telle quelle
+- Translate into French
+  - Traduire en français
+- Two calls at the same moment…
+  - Deux appels au même moment…
+- Two tests to write, then the review
+  - Deux tests à écrire, puis la relecture
+- Typeface
+  - Police
+- Unknown
+  - Inconnu
+- What are you going to work on?
+  - Sur quoi allez-vous travailler ?
+- What does colour say in the studio?
+  - Que dit la couleur dans le studio ?
+- What does the picture of a brick say?
+  - Que dit l'image d'une brique ?
+- What does the studio open on?
+  - Sur quoi s'ouvre le studio ?
+- What each section draws: hero, run, slots, composer…
+  - Ce que dessine chaque section : accroche, déroulé, emplacements, compositeur…
+- What happens when two people changed the same line?
+  - Que se passe-t-il quand deux personnes ont modifié la même ligne ?
+- What it goes well with
+  - Ce avec quoi il va bien
+- What it is for, in full.
+  - À quoi il sert, en entier.
+- What it is responsible for
+  - Ce dont il est responsable
+- What it plugs into
+  - Ce sur quoi il se branche
+- What it says
+  - Ce qu'il dit
+- What remains
+  - Ce qui reste
+- What the person sees
+  - Ce que voit la personne
+- What ties a ticket to a feature?
+  - Qu'est-ce qui relie un ticket à une fonctionnalité ?
+- When does the pull request of a sprint open?
+  - Quand s'ouvre la pull request d'un sprint ?
+- When does the pull request open?
+  - Quand s'ouvre la pull request ?
+- Where are decisions kept?
+  - Où sont gardées les décisions ?
+- Where are questions and decisions kept?
+  - Où sont gardées les questions et les décisions ?
+- Where do specs live, in what shape?
+  - Où vivent les specs, et sous quelle forme ?
+- Where does a link of the project open?
+  - Où s'ouvre un lien du projet ?
+- Where does state live?
+  - Où vit l'état ?
+- Where does the design system live?
+  - Où vit le système de design ?
+- Where it comes from: …
+  - D'où il vient : …
+- Where people arrive
+  - Là où l'on arrive
+- Which format do the specs of a new project take?
+  - Quel format prennent les specs d'un nouveau projet ?
+- Which languages is a project read in?
+  - Dans quelles langues lit-on un projet ?
+- Which standing roles?
+  - Quels rôles permanents ?
+- Which unit tests run before a ticket is reviewed?
+  - Quels tests unitaires tournent avant la relecture d'un ticket ?
+- Which version of a module's rule does a project read?
+  - Quelle version d'une règle de module un projet lit-il ?
+- Who adds a part the studio does not have?
+  - Qui ajoute une partie que le studio n'a pas ?
+- Who moves a card to `Done` when the work is merged?
+  - Qui déplace une carte vers `Done` quand le travail est fusionné ?
+- Why it exists
+  - Pourquoi elle existe
+- With finished ones
+  - Avec les terminés
+- Work on this one
+  - Travailler sur celui-ci
+- Workflow
+  - Déroulé
+- Yes: it says why it exists
+  - Oui : elle dit pourquoi elle existe
+- You are on clearer-inbox
+  - Vous êtes sur clearer-inbox
+- You brief
+  - Vous demandez
+- You merge
+  - Vous fusionnez
+- You sign off
+  - Vous donnez votre accord
+- You state the problem…
+  - Vous posez le problème…
+- Your project,
+  - Votre projet,
+- [ ] One write queue
+  - [ ] Une seule file d'écriture
+- [ ] scrumia-rules &nbsp; [ ] scrumia-tdd &nbsp; [ ] …
+  - [ ] scrumia-rules &nbsp; [ ] scrumia-tdd &nbsp; [ ] …
+- [a module]
+  - [un module]
+- [screen] [idea]
+  - [écran] [idée]
+- [this project]
+  - [ce projet]
+- [v] Decided: no
+  - [v] Décidé : non
+- [x] A module of your own
+  - [x] Un module à vous
+- [x] Rust &nbsp; [x] SolidJS &nbsp; [ ] React &nbsp; [ ] Something else…
+  - [x] Rust &nbsp; [x] SolidJS &nbsp; [ ] React &nbsp; [ ] Autre chose…
+- [x] The questions inbox
+  - [x] La boîte à questions
+- a question that waits is opened
+  - une question qui attend est ouverte
+- and the specs change
+  - et les specs changent
+- because its body holds the order
+  - parce que son texte contient l'ordre
+- by name only
+  - par son nom seulement
+- concerned: opens one rule
+  - concerné : ouvre une règle
+- contributes
+  - apporte
+- design
+  - design
+- discovery
+  - exploration
+- everyone's
+  - à tout le monde
+- for what can be replaced; writing a contribution is the
+  - pour ce qui peut être remplacé ; écrire un apport revient au
+- human touchpoints
+  - moments humains
+- implement
+  - écrire le code
+- implement ·······
+  - écrire le code ·······
+- implementation
+  - code
+- main
+  - main
+- main, on screen
+  - main, à l'écran
+- modules shipped
+  - modules livrés
+- needs a note
+  - demande une note
+- no contribution
+  - aucun apport
+- no design contract, values go inline…
+  - pas de contrat de design, les valeurs sont écrites sur place…
+- not concerned: carries on
+  - pas concerné : continue
+- nothing
+  - rien
+- one style for all of them
+  - un seul style pour toutes
+- opens
+  - ouvre
+- opens this pane
+  - ouvre ce panneau
+- planned
+  - prévu
+- recommended
+  - conseillé
+- reference
+  - référence
+- running
+  - en route
+- scrumia, specs, features, tdd
+  - scrumia, specs, features, tdd
+- scrumia-brick, scrumia-feature, scrumia-proposal…
+  - scrumia-brick, scrumia-feature, scrumia-proposal…
+- scrumia-extends implement
+  - scrumia-extends implement
+- shop
+  - shop
+- shop, on main
+  - shop, sur main
+- slot: specs
+  - emplacement : specs
+- slots
+  - emplacements
+- specs
+  - specs
+- sprint - - - - -
+  - sprint - - - - -
+- studio
+  - studio
+- team
+  - équipe
+- the assumption it makes
+  - l'hypothèse qu'il fait
+- the drawing
+  - le dessin
+- the menu
+  - le menu
+- the ring
+  - l'anneau
+- the third is not ready, it stays
+  - le troisième n'est pas prêt, il reste
+- tracker
+  - suivi
+- v (inbox) The questions inbox
+  - v (inbox) La boîte à questions
+- version: 0.6.0
+  - version : 0.6.0
+- what it refuses
+  - ce qu'il refuse
+- which date format in the export?
+  - quel format de date dans l'export ?
+- yes
+  - oui
+- your modules.
+  - vos modules.
+- your workflow,
+  - votre déroulé,
+- || Medium impact
+  - || Impact moyen
+- ········ scrumia-design
+  - ········ scrumia-design
+- ········ scrumia-discovery
+  - ········ scrumia-discovery
+- ········ scrumia-github-project
+  - ········ scrumia-github-project
+- ········ scrumia-impl-rust, scrumia-impl-solidjs
+  - ········ scrumia-impl-rust, scrumia-impl-solidjs
+- ········ scrumia-specs
+  - ········ scrumia-specs
+- ········ scrumia-teams
+  - ········ scrumia-teams
+- … and why
+  - … et pourquoi
+- …a paragraph each…
+  - …un paragraphe chacun…
+- ← All modules
+  - ← Tous les modules
+- → A few lines
+  - → Quelques lignes
+- → Agent on the forms
+  - → Agent sur les formulaires
+- → Agent on the roadmap
+  - → Agent sur la feuille de route
+- ○ 02 Scoping, Agent
+  - ○ 02 Cadrage, Agent
+- ○ 03 Refinement, Agent
+  - ○ 03 Affinage, Agent
+- ● 01 Brief, Human
+  - ● 01 Demande, Humain
+- ● 04 Sign-off, Human
+  - ● 04 Accord, Humain
+- ● 3 of 7 &nbsp; ○ 4 of 7
+  - ● 3 sur 7 &nbsp; ○ 4 sur 7
+- ● Human: 3 of 7 &nbsp; ○ Agents: 4 of 7
+  - ● Humain : 3 sur 7 &nbsp; ○ Agents : 4 sur 7
+- ● filled, ○ hollow, and the actor written in words
+  - ● plein, ○ vide, et l'acteur écrit en mots
+- 📐 scrumia-specs
+  - 📐 scrumia-specs

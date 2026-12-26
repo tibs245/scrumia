@@ -7,6 +7,7 @@ import { Cards, Lead, Part, Row, Stack, Titled } from "~/ui/layout";
 import { Go } from "~/ui/links";
 import { OriginTag } from "~/ui/Marks";
 import { H3, Soft } from "~/ui/text";
+import { Deciders } from "./Deciders";
 
 const CONFIG = ".scrumia/config.yaml";
 const Where = ({ file, line }: { file: string; line: string }) => (
@@ -69,6 +70,9 @@ export function SettingsScreen() {
           })}
         </Cards>
         <Where file={CONFIG} line="modules" />
+      </Part>
+      <Part sign="users" title={t("Who decides")} n={data.deciders.length || undefined}>
+        <Deciders />
       </Part>
       <Part sign="languages" title={t("Its languages")}>
         <ul className={css({ display: "grid", gap: "2" })}>

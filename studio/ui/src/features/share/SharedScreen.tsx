@@ -11,7 +11,7 @@ import { Part, Row, Titled } from "~/ui/layout";
 import { Go } from "~/ui/links";
 import { Id, None, Soft } from "~/ui/text";
 import { SwitchTo } from "../branches/StartBranch";
-import { OpenFolder } from "../project/ProjectsScreen";
+import { AddProject } from "../project/ProjectsScreen";
 
 const Named = ({ children }: { children: ReactNode }) => <b lang="">{children}</b>;
 const AsItIsHere = ({ f }: { f: Followed }) => <Go href={hrefOf(f.at)}>{t("Open the page as it is here")}</Go>;
@@ -38,7 +38,7 @@ function NotHere({ f }: { f: Followed }) {
         </Row>
       </Part>
       <Part sign="folder-open" title={t("Already on this computer?")} says={t("Open its folder once: the link then leads to its page.")}>
-        <OpenFolder />
+        <AddProject />
       </Part>
     </>
   );

@@ -54,7 +54,17 @@ export function modelOf(data: Studio) {
     return about.find((l) => l.facts.length === 1) ?? about[0];
   };
   /** A sentence of a journey or of a move, in the language read; as it is written while nobody translated it. */
-  const worded = (text: string) => data.navigation_words[reader()]?.[text] ?? text;
+  const worded = (text: string) => data.words[reader()]?.[text] ?? text;
+  /** The words of a drawing, in the language read. Its style and its marks stay as they are. */
+  const drawing = (html: string) => {
+    const from = html.lastIndexOf("</style>") + 1;
+    const said = (text: string) => {
+      const plain = text.trim().replace(/\s+/g, " ");
+      const other = plain && worded(plain);
+      return other === plain ? text : text.replace(/\S[\s\S]*\S|\S/, () => other);
+    };
+    return html.slice(0, from) + html.slice(from).replace(/>([^<]+)/g, (_, text: string) => `>${said(text)}`);
+  };
   const way = <T extends { by: string | null }>(x: T): T => ({ ...x, by: x.by && worded(x.by) });
   const step = (s: Step): Step => ({ ...way(s), text: worded(s.text) });
   /** Asked once per screen drawn, so that they follow the language chosen meanwhile. */
@@ -121,6 +131,8 @@ export function modelOf(data: Studio) {
     bricks,
     features,
     main,
+    worded,
+    drawing,
     reader,
     title,
     summary,
@@ -180,10 +192,11 @@ export function useProject() {
 /** What a person has to settle, computed from the specs. */
 export function waiting({ data }: Model) {
   const undecided = data.proposals.filter((p) => p.state === "undecided");
+  const decisions = data.decisions.filter((d) => !d.archived);
   const planned = data.proposals.filter((p) => p.state === "next");
   return {
-    decisions: data.decisions.filter((d) => d.state === "open"),
-    alone: data.decisions.filter((d) => d.state === "settled-by-agent"),
+    decisions: decisions.filter((d) => d.state === "open"),
+    alone: decisions.filter((d) => d.state === "settled-by-agent"),
     // One already meant for the next version cannot be taken while it asks something.
     questions: [...undecided, ...planned].filter((p) => p.questions.length),
     ready: planned.filter((p) => p.changes.length && !p.blockers.length),

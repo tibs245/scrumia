@@ -52,6 +52,11 @@ export type Decision = {
   about: string[];
   settled?: string | null;
   said?: string | null;
+  /** The GitHub account of who settled it. */
+  by?: string | null;
+  archived?: string | null;
+  /** The accounts it is for. */
+  asked: string[];
   why: string[];
   context: string[];
   options: { name: string; text: string; gains: string[]; costs: string[] }[];
@@ -98,13 +103,17 @@ export type Journey = {
   detours: Detour[];
 };
 export type Screen = { id: string; depth: number | null; to: Move[]; from: string[]; journeys: string[] };
+/** No domain listed: all of them. */
+export type Decider = { login: string; domains: string[]; from: "low" | "medium" | "high" };
 export type Studio = {
   views: View[];
   bricks: Brick[];
   middle: number;
   areas: Area[];
   area_words: Record<string, Record<string, [string, string]>>;
-  navigation_words: Record<string, Record<string, string>>;
+  /** By language, then by the sentence as the project writes it. */
+  words: Record<string, Record<string, string>>;
+  deciders: Decider[];
   languages: { code: string; name: string; main?: boolean }[];
   legacy: { id: string; title: string; brief: string; words: number; status: string; links: string[] }[];
   decisions: Decision[];

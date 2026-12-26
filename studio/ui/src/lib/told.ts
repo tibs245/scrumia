@@ -15,7 +15,10 @@ export const TOLD: Record<string, string> = {
     "`{m}` n'est pas déclaré dans `{CONFIG}`, alors que ses règles servent ici.",
   "{who} {own} from the module {m}, which is not here": "{who} {own} du module {m}, qui n'est pas là",
   "Git is not installed on this machine.": "Git n'est pas installé sur cette machine.",
-  "There is no specs/bricks in this folder.": "Il n'y a pas de specs/bricks dans ce dossier.",
+  "This folder holds no project: neither specs nor a ScrumIA configuration.":
+    "Ce dossier ne contient pas de projet\u00a0: ni specs, ni configuration ScrumIA.",
+  "{id} is still cited by {}. Archive it, or correct them first.":
+    "{id} est encore citée par {1}. Archivez-la, ou corrigez d'abord ces briques.",
   "This project is not kept in git, so it has no branches and nothing can be recorded or sent.":
     "Ce projet n'est pas suivi par git\u00a0: il n'a pas de branche, et rien ne peut être enregistré ni envoyé.",
   "Two versions are being put together by another tool, and that is not finished: finish it there first.":

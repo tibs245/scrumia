@@ -35,6 +35,7 @@ pub fn all(project: &Project) -> Vec<Finding> {
     out.extend(both_formats(project));
     out.extend(proposals(project));
     out.extend(decisions(project));
+    out.extend(crate::wording::findings(project).into_iter().map(|(file, m)| warning(&file, m)));
     out.extend(moves(project));
     if project.languages.len() > 1 {
         let twice = crate::summary::shared_addresses(project).into_iter();

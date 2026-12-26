@@ -42,7 +42,7 @@ This is the only moment where the human's extended presence is justified — and
 
 ## 2. Scoping produces issues and a specs branch
 
-Business features first, then app features — one per app, never two. Then the issues.
+The features first: one file each, with the shared rules they include. Then the issues, which say which app each one touches.
 
 The specs go out on a `specs/<slug>` branch, in a PR left open. The human reviews the design in the same tool as the code, and the refinement that follows starts from something frozen rather than from the memory of a discussion.
 

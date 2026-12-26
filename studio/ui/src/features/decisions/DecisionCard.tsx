@@ -3,6 +3,7 @@ import { cx } from "~/lib/cx";
 import { dayOf, t } from "~/lib/language";
 import { answerOf } from "~/lib/model";
 import type { Decision } from "~/lib/types";
+import { AskedOf, Person } from "~/ui/Avatar";
 import { CardLink } from "~/ui/Card";
 import { Icon } from "~/ui/Icon";
 import { Row } from "~/ui/layout";
@@ -83,6 +84,8 @@ export function DecisionCard({ d }: { d: Decision }) {
         </p>
       )}
       <About d={d} />
+      {!settled && !d.archived && <AskedOf people={d.asked} />}
+      {settled && d.by && <Person login={d.by} />}
     </CardLink>
   );
 }

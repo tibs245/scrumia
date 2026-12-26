@@ -1,13 +1,15 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
 import { DecisionCard } from "~/features/decisions/DecisionCard";
 import { briefly, ofIdea, Translator, useInWords } from "~/features/decisions/translation";
 import { cx } from "~/lib/cx";
-import { t } from "~/lib/language";
+import { number, t } from "~/lib/language";
 import { useProject, waiting, waitingCount } from "~/lib/model";
+import { chose } from "~/lib/preferences";
 import { told } from "~/lib/told";
 import type { Decision, Finding, Proposal } from "~/lib/types";
 import { CardLink } from "~/ui/Card";
+import { Button, Group } from "~/ui/controls";
 import { Cards, measure, Part } from "~/ui/layout";
 import { H1, H3, Prose, Soft } from "~/ui/text";
 
@@ -61,7 +63,12 @@ export function Problems({ all }: { all: Finding[] }) {
 
 export function TodoScreen() {
   const m = useProject();
-  const { decisions, alone, questions, ready, unsorted } = waiting(m);
+  const { decisions: open, alone: chosen, questions, ready, unsorted } = waiting(m);
+  const [mine, setMine] = useState(false);
+  const me = chose("github");
+  const forMe = me ? [...open, ...chosen].filter((d) => d.asked.includes(me)) : [];
+  const shown = (all: Decision[]) => (mine ? all.filter((d) => forMe.includes(d)) : all);
+  const [decisions, alone] = [shown(open), shown(chosen)];
   const [errors, looks] = [m.data.findings.filter((f) => f.error), m.data.findings.filter((f) => !f.error)];
   const inWords = useInWords();
   const reason = (p: Proposal) => (
@@ -72,6 +79,16 @@ export function TodoScreen() {
   return (
     <>
       <H1>{waitingCount(m) ? t("What waits for you") : t("Nothing waits for you")}</H1>
+      {forMe.length > 0 && (
+        <Group label={t("Decisions")} shown>
+          <Button look="chip" on={!mine} onClick={() => setMine(false)}>
+            {t("All")}
+          </Button>
+          <Button look="chip" icon="user" on={mine} onClick={() => setMine(true)} data-mine="">
+            {t("For me")} <small>{number(forMe.length)}</small>
+          </Button>
+        </Group>
+      )}
       <Translator texts={[...[...decisions, ...alone].flatMap(briefly), ...[...questions, ...ready, ...unsorted].flatMap(ofIdea)]} />
       <Some sign="triangle-alert" title={t("To repair")} n={errors.length}>
         <Problems all={errors} />

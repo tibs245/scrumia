@@ -56,8 +56,10 @@ Decide
   decision <id>                  the question, the answer, why, and the choices compared
   submit <decision|proposal> <id> <file|->  [--seen <id,id>]
                                  take in a new one; what resembles it is shown first
-  settle <id> <option> --said <their words> [--own <answer>]
+  settle <id> <option> --said <their words> [--own <answer>] [--by <GitHub account>]
                                  a person settles it; --own when they chose none of the options
+  deciders                       who decides on what, and from which impact
+  archive <id>, unarchive <id>   put away a decision that holds no more; take it out again
   changes [--since <rev>] [--for <brick>]
                                  what to tell agents at work: names only, since the last commit
 
@@ -83,7 +85,7 @@ impl Args {
             match w.as_str() {
                 "--json" => a.json = true,
                 "--full" => a.full = true,
-                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--since" | "--for" | "--language" => {
+                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--by" | "--since" | "--for" | "--language" => {
                     let v = it.next().ok_or(format!("{w} needs a value"))?;
                     a.options.push((w, v));
                 }
@@ -164,6 +166,9 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
         "icon" => write::icon(c),
         "reread" => write::reread(c),
         "settle" => write::settle(c),
+        "archive" => write::archive(c),
+        "unarchive" => write::unarchive(c),
+        "deciders" => read::deciders(c),
         "stamp" => write::stamp(c),
         "decide" => write::decide(c),
         "tickets" => write::tickets(c),

@@ -100,7 +100,11 @@ pub fn compare(name: &str, against: &str, before: &Project, main: &Project, now:
         name: name.into(),
         against: against.into(),
         bricks: bricks(before, now),
-        waiting: decisions.iter().filter(|d| d.what != REMOVED && d.state != decision::State::ByPerson).cloned().collect(),
+        waiting: decisions
+            .iter()
+            .filter(|d| d.what != REMOVED && d.state != decision::State::ByPerson && now.decisions[&d.id].archived.is_none())
+            .cloned()
+            .collect(),
         decisions,
         proposals: proposals(before, now),
         problems: check::all(now).into_iter().filter(|f| !known.contains(f)).collect(),
@@ -173,7 +177,7 @@ fn decisions(before: &Project, now: &Project) -> Vec<DecisionChange> {
             about: d.about.clone(),
         })
     };
-    decision::by_priority(now).into_iter().chain(gone).filter_map(seen).collect()
+    decision::by_priority(now).into_iter().chain(decision::archived(now)).chain(gone).filter_map(seen).collect()
 }
 
 fn proposals(before: &Project, now: &Project) -> Vec<ProposalChange> {

@@ -5,12 +5,14 @@
 - `answer-first` [1ad52372]: Then come, in this order: the answer, the why, the context, then the options. A reader who stops early has the most useful part.
 - `options` [7d7f47d2]: There are at least two options, each with its gains and costs, and the answer is one of them. While the question is open, the answer is the suggestion.
 - `state` [83d471e0]: The state is open, settled alone by an agent, or settled by a person. A settled state carries its date.
+- `by, archived` [f36412eb]: It may also say which account settled it, and the day it was archived.
 - `sorted-by` [56d217a4]: Each decision records its subject, its impact if wrong, its domain, when it came up, and whether it blocks work.
 - `drawing` [f45bbe3e]: A drawing is optional, for when seeing it says more than reading it.
 - `short-form` [4bcd1a17]: The question, the answer, who settled it, when and the impact form one line, computed from the file. Agents see no more until they open it; the studio shows a card.
 - `priority-is-computed` [b6e8ecdc]: Open questions come first, then those an agent settled alone. Within each group, blocking items come first, then impact, then the number of features reached.
 - `person-in-their-words` [a215e345]: A decision settled by a person keeps their words, in the language they used; without them, an agent cannot say it is theirs. Chosen in the studio without a reason, it says just that.
 - `too-heavy-for-an-agent` [0eb7515c]: An agent never settles alone a high impact or a security or legal matter. It leaves the question open, with its suggestion.
+- `archived-is-not-checked` [73dc0884]: An archived decision may name things that are gone: that is no error.
 - `incomplete-is-refused` [d699aaf3]: A decision with one option, no situation or context, an answer outside its options, or no why, is an error.
 - `agent-never-signs-for-a-person` [faa86605]: A decision settled by a person without their words, or by an agent on a legal, security or high-impact matter, is an error.
 - `about-something-real` [0c334e9f]: A decision about a rule that no longer exists is an error.

@@ -199,7 +199,7 @@ async function soon(read, expected, says) {
 
       await page.evaluate(() => (location.hash = "#/decisions"));
       const cards = page.locator("main [data-asks]");
-      await soon(() => cards.count(), data.decisions.length);
+      await soon(() => cards.count(), data.decisions.filter((d) => !d.archived).length);
       await page.getByLabel("State").selectOption("settled-by-agent");
       await soon(() => cards.count(), data.decisions.filter((d) => d.state === "settled-by-agent").length);
       await page.getByLabel("State").selectOption("");

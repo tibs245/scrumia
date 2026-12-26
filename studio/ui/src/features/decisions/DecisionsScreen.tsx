@@ -16,6 +16,7 @@ import { briefly, Translator } from "./translation";
 
 /** Kept while the window is open: one comes back to the list from each decision. */
 const narrowed = createStore({ state: "", domain: "", impact: "" });
+const ARCHIVED = "archived";
 type Key = keyof ReturnType<typeof narrowed.get>;
 const Filter = ({ of, label, names }: { of: Key; label: string; names: [string, string][] }) => (
   <Select
@@ -54,22 +55,27 @@ function News() {
 export function DecisionsScreen() {
   const { data } = useProject();
   const asked = useStore(narrowed);
-  const kept = data.decisions.filter((d) => (Object.keys(asked) as Key[]).every((k) => !asked[k] || d[k] === asked[k]));
+  const { state, ...others } = asked;
+  // Those archived are one state more, and hidden until it is asked for.
+  const among = data.decisions.filter((d) => Boolean(d.archived) === (state === ARCHIVED));
+  const kept = among.filter((d) =>
+    Object.entries({ ...others, state: state === ARCHIVED ? "" : state }).every(([k, v]) => !v || d[k as Key] === v),
+  );
   return (
     <>
       <Titled title={t("What was decided, and what is open")}>
         <Soft role="status">
-          {kept.length === data.decisions.length
+          {kept.length === among.length
             ? t("{questions}, the most pressing first.", { questions: plural(kept.length, "question") })
-            : t("{kept} of {all}", { kept: kept.length, all: plural(data.decisions.length, "question") })}
+            : t("{kept} of {all}", { kept: kept.length, all: plural(among.length, "question") })}
         </Soft>
         <Row className={css({ columnGap: "4" })}>
-          <Filter of="state" label={t("State")} names={Object.entries(SETTLED)} />
+          <Filter of="state" label={t("State")} names={[...Object.entries(SETTLED), [ARCHIVED, "Archived"]]} />
           <Filter of="domain" label={t("Domain")} names={Object.entries(DOMAIN).map(([k, [name]]) => [k, name])} />
           <Filter of="impact" label={t("Impact")} names={Object.entries(IMPACT).map(([k, [name]]) => [k, name])} />
         </Row>
       </Titled>
-      <Translator texts={data.decisions.filter((d) => d.state !== "settled-by-person").flatMap(briefly)} />
+      <Translator texts={among.filter((d) => d.state !== "settled-by-person").flatMap(briefly)} />
       {kept.length ? (
         <Cards>
           {kept.map((d) => (

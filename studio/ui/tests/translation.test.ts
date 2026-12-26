@@ -58,7 +58,7 @@ test("journeys and moves are read in the language chosen, whole or as they are w
       },
     ],
     screens: [{ id: "feature/home", depth: 0, to: [{ id: "feature/home", by: "it is opened" }], from: [], journeys: ["a"] }],
-    navigation_words: { fr: { Answer: "Répondre", "Reads it.": "La lit.", "it is opened": "on l'ouvre" } },
+    words: { fr: { Answer: "Répondre", "Reads it.": "La lit.", "it is opened": "on l'ouvre" } },
   });
   expect(m.journeys[0]!.title).toBe("Answer");
   applyPreferences({ language: "fr" });

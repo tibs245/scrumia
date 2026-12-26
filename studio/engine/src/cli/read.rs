@@ -2,8 +2,9 @@
 
 use super::{clip, get_proposal, json, one, put, say, Call, Done};
 use scrumia_spec::brick::{self, View};
+use scrumia_spec::decision::State;
 use scrumia_spec::project::{fill, Included};
-use scrumia_spec::{decision, icon, language, navigation, news, proposal, search, submit, summary, weight, Project};
+use scrumia_spec::{decision, icon, language, navigation, news, person, proposal, search, submit, summary, weight, wording, Project};
 
 pub fn find(c: &Call) -> Done {
     let project = &c.offered()?;
@@ -170,6 +171,15 @@ pub fn languages(c: &Call) -> Done {
                 say!("  {what}: {}", ids.join(" "));
             }
         }
+        if !s.language.main {
+            let (sentences, _) = wording::late(project, &s.language.code);
+            if !sentences.is_empty() {
+                say!("  to translate in {}{}/{}.md:", summary::FOLDER, s.language.code, wording::NAME);
+            }
+            for sentence in sentences {
+                say!("- {sentence}");
+            }
+        }
     }
     Ok(())
 }
@@ -268,8 +278,25 @@ pub fn decisions(c: &Call) -> Done {
         json(&all)?;
     } else {
         for d in all {
-            say!("{}\n  {}{}", d.id, if d.blocks { "BLOCKS. " } else { "" }, d.brief());
+            let asked = person::asked(&project.deciders, d);
+            let whom = if d.state == State::Open && !asked.is_empty() { format!(" For {}.", asked.join(", ")) } else { String::new() };
+            say!("{}\n  {}{}{whom}", d.id, if d.blocks { "BLOCKS. " } else { "" }, d.brief());
         }
+    }
+    Ok(())
+}
+
+pub fn deciders(c: &Call) -> Done {
+    let project = &c.project()?;
+    if c.a.json {
+        return json(&project.deciders);
+    }
+    if project.deciders.is_empty() {
+        say!("Nobody is named in {}: any person of the project may decide.", person::PATH);
+    }
+    for p in &project.deciders {
+        let domains = p.domains.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ");
+        say!("{}: {}, from {} impact", p.login, if domains.is_empty() { "every domain" } else { &domains }, p.from);
     }
     Ok(())
 }

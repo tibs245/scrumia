@@ -40,7 +40,8 @@ export const project = (bricks: Brick[], more: Partial<Studio> = {}) =>
     middle: 0,
     areas: [],
     area_words: {},
-    navigation_words: {},
+    words: {},
+    deciders: [],
     languages: [
       { code: "en", name: "English", main: true },
       { code: "fr", name: "Français" },

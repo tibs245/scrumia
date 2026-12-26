@@ -19,6 +19,7 @@ pub mod link;
 pub mod module;
 pub mod navigation;
 pub mod news;
+pub mod person;
 pub mod preferences;
 pub mod project;
 pub mod projects;
@@ -31,6 +32,7 @@ pub mod summary;
 pub mod translate;
 pub mod weight;
 pub mod word;
+pub mod wording;
 pub mod workspace;
 
 pub use project::Project;

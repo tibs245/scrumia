@@ -14,6 +14,8 @@
 - `enforced-by-nothing` [4209d827]: Nothing yet checks commits: compliance is a habit, and whoever edits a manifest sets its number.
 - `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [5dd71807]: Out of scope: the automatic release step, left open, and the content of commits or the changelog format, handled elsewhere.
 - `no-surface-of-its-own` [64073781]: A version number holds no personal data, no risk and no interface.
+- `studio-packaged-on-three-systems, a-person-publishes` [e874808d]: Tagging a version packages the studio for Linux, macOS and Windows in a draft, which a person publishes.
+- `packages-not-signed` [3a7c20b7]: The packages are not signed yet: macOS and Windows warn the first time.
 - `published-surface` [188699f5]: What a module publishes: its settings, its contract block, the names of its skills, the scripts others call, and its instructions to agents.
 - `patch` [782e38b0]: A patch moves nothing published. The project owes nothing and has nothing to read.
 - `minor` [138369d0]: A minor adds or changes what is seen without stopping anything. The project owes nothing, but reads the changelog.

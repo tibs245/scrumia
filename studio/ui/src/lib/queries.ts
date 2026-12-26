@@ -1,6 +1,6 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { applyPreferences } from "./preferences";
-import type { Studio } from "./types";
+import type { Decider, Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
@@ -173,8 +173,11 @@ function useWrite<Out, In>(work: (input: In) => Promise<Out>, changes: Key[], { 
 const SPECS: Key[] = ["studio", "workspace", "branches", "answers"];
 const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "pages", "projects", "pullRequest", "links"];
 
-export const useSettle = (o?: Options<void, { id: string; option: string; own: string; said: string; mark: string }>) =>
+export const useSettle = (o?: Options<void, { id: string; option: string; own: string; said: string; by: string; mark: string }>) =>
   useWrite((x) => ask("settle", x), SPECS, o);
+export const useArchive = (o?: Options<void, { id: string; away: boolean; mark: string }>) => useWrite((x) => ask("archive", x), SPECS, o);
+export const useDeleteDecision = (o?: Options<void, { id: string; mark: string }>) => useWrite((x) => ask("delete_decision", x), SPECS, o);
+export const useSayWhoDecides = (o?: Options<void, { all: Decider[] }>) => useWrite((x) => ask("say_who_decides", x), SPECS, o);
 export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string; mark: string }>) =>
   useWrite((x) => ask("decide", x), SPECS, o);
 export const useApprove = (o?: Options<Opened, { id: string; mark: string }>) => useWrite((x) => ask("approve", x), SPECS, o);
@@ -197,6 +200,17 @@ export function useOpenProject(o: { onSuccess?: () => void; onError?: (e: unknow
       await forgetProject(client);
       o.onSuccess?.();
     },
+  });
+}
+/** The folder is chosen in the window of the system. Closed without choosing, nothing happens. */
+export function useAddProject(o: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) {
+  const open = useOpenProject(o);
+  return useMutation({
+    mutationFn: async () => {
+      const path = await ask("pick_folder");
+      if (path) open.mutate({ path });
+    },
+    onError: o.onError,
   });
 }
 const forgetProject = (client: QueryClient) => client.resetQueries({ predicate: (q) => q.queryKey[0] !== keys.preferences.all[0] });

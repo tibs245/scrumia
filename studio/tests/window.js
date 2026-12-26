@@ -250,6 +250,28 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shot("decided");
   await go("#/todo");
   await until("once settled it waits no more", async () => !(await waiting()));
+  // Someone is named, then asked, then signs what they settle.
+  await go("#/project");
+  await click("[data-add-decider]");
+  await type("input[name=login]", "@amelie");
+  await click("[data-decider] [type=submit]");
+  await until("she is among those who decide", () => js("return !!document.querySelector('[data-who=amelie]')"));
+  assert.match(fs.readFileSync(file("deciders.md"), "utf8"), /^- `amelie`: all$/m);
+  const others = JSON.parse(execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["decisions", "--json", "--root", project], { encoding: "utf8" }));
+  const shelved = others.find((d) => d.state === "settled-by-agent" && d.id !== "how-agents-learn-what-changed").id;
+  await go(`#/decision/${shelved}`);
+  await until("she is asked", () => js("return document.querySelector('[data-asked]')?.dataset.asked.includes('amelie')"));
+  // Archived, it asks nothing and stays; taken out, it is as it was.
+  const asItWas = fs.readFileSync(file(`decisions/${shelved}.md`), "utf8");
+  await js("document.querySelector('details[data-put-away]').open = true");
+  await click("[data-archive]");
+  await until("the file says it is archived", async () => /^- archived: /m.test(fs.readFileSync(file(`decisions/${shelved}.md`), "utf8")));
+  await go("#/todo");
+  await until("archived, it waits no more", () => js("return !document.querySelector('main a[href=\"#/decision/' + arguments[0] + '\"]')", shelved));
+  await go(`#/decision/${shelved}`);
+  await js("document.querySelector('details[data-put-away]').open = true");
+  await click("[data-archive]");
+  await until("taken out, its file is as it was", async () => fs.readFileSync(file(`decisions/${shelved}.md`), "utf8") === asItWas);
   await go("#/preferences");
   await click("input[name=language][value=fr]");
   await shows("Mon affichage");
@@ -262,11 +284,11 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shows("Traduire en français");
   await click("#translate");
   await shows("Traduction automatique.");
-  await until("the title is translated", () => js("return document.querySelector('h1').textContent.startsWith('FR ')"));
+  await until("what it says is translated", () => js("return document.querySelector('main').innerText.includes('FR ')"));
   assert.equal(await js("return document.querySelector('[data-answered]:has(:checked) [data-written]').textContent"), first.replaceAll("`", ""));
   await type("#said", "Je confirme.");
   await click("#original");
-  await until("the original is back, and what was typed stays", () => js("return !document.querySelector('h1').textContent.startsWith('FR ') && document.getElementById('said').value === 'Je confirme.'"));
+  await until("the original is back, and what was typed stays", () => js("return !document.querySelector('main').innerText.includes('FR ') && document.getElementById('said').value === 'Je confirme.'"));
   await click("#original");
   await type("#said", " ");
   await shot("translated");
@@ -393,11 +415,15 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await go("#/preferences");
   await click("input[name=language][value=en]");
   // Another project in the same window, and back.
+  const paste = async (folder) => {
+    await js("document.querySelector('details[data-paste]').open = true");
+    await type("#folder", folder);
+  };
   await go("#/projects");
-  await type("#folder", os.tmpdir());
+  await paste(os.tmpdir());
   await click("form [type=submit]");
-  await shows("There is no specs/bricks in this folder.");
-  await type("#folder", other);
+  await shows("This folder holds no project");
+  await paste(other);
   await click("form [type=submit]");
   await until("the other project is on screen", () => js("return document.querySelector('#project')?.textContent.startsWith('other')"));
   // A folder that would have this machine run its own commands is asked about, once.
@@ -408,7 +434,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   const shown = (name) => until(`${name} is on screen`, () => js("return document.querySelector('#project')?.textContent.startsWith(arguments[0])", name));
   for (const [answer, then] of [["[data-stay]", "other"], ["[data-trust]", "theirs"]]) {
     await go("#/projects");
-    await type("#folder", theirs);
+    await paste(theirs);
     await click("form [type=submit]");
     await shows("filter.theirs.clean");
     if (then === "other") await shot("trust");
@@ -417,12 +443,16 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
     await shown(then);
   }
   await go("#/projects");
-  await type("#folder", other);
+  await paste(other);
   await click("form [type=submit]");
   await shown("other");
   await go("#/projects");
   await shows(path.basename(project));
   await shot("projects");
+  await click("#project");
+  await until("the menu lists the projects and offers to add one", () => js("return document.querySelectorAll('[role=menu][data-state=open] [role=menuitem]').length >= 4 && !!document.querySelector('[role=menu] [data-add-project]')"));
+  await shot("switcher");
+  await click("#project");
   await click(`[data-project="shop"] button, [data-project="${path.basename(project)}"] button`);
   await until("the first one is back", () => js("return !document.querySelector('#project')?.textContent.startsWith('other') && document.querySelectorAll('[data-tree] li').length > 10"));
   console.log("window: opens on the project, finds, decides, approves, and shares it on a branch");

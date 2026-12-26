@@ -80,6 +80,11 @@ fn allowed(name: &str, value: &str) -> Result<(), String> {
         if value != "interface" && !crate::language::is_code(value) {
             return Err(format!("`{name}` is `interface` or a language such as `fr`, not `{value}`"));
         }
+    } else if name == "github" {
+        // Who they are among those who decide; none when they took it back.
+        if !value.is_empty() && !crate::person::is_login(value) {
+            return Err(format!("`{value}` is not a GitHub account"));
+        }
     } else {
         let of_module = name.starts_with("module:") && name.ends_with(":colour");
         let allowed = if of_module { Some(COLOURS) } else { CHOICES.iter().find(|(n, _)| *n == name).map(|(_, all)| *all) };

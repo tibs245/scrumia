@@ -9,8 +9,10 @@ use crate::journey::{self, Journey};
 use crate::language::{self, Language};
 use crate::legacy::{self, Legacy};
 use crate::module::{self, Composition};
+use crate::person::{self, Person};
 use crate::proposal::{self, Change, Proposal};
 use crate::summary::{self, AreaWords, Phrase, Summaries};
+use crate::wording;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 
@@ -37,6 +39,9 @@ pub struct Project {
     pub area_words: BTreeMap<String, Vec<AreaWords>>,
     /// The words of the journeys and of the moves between screens, by language.
     pub phrases: BTreeMap<String, Vec<Phrase>>,
+    /// The sentences of the drawings and the titles, by language.
+    pub wordings: BTreeMap<String, wording::Words>,
+    pub deciders: Vec<Person>,
     /// The modules it declares or uses that are not here.
     pub missing: Vec<module::Missing>,
     /// What could not be read, as (file, message).
@@ -58,6 +63,10 @@ impl Project {
                 let (areas, problems) = area::parse(text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
                 p.areas = areas;
+            } else if path == person::PATH {
+                let (people, problems) = person::parse(text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.deciders = people;
             } else if path == language::PATH {
                 let (languages, problems) = language::parse(text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
@@ -104,6 +113,12 @@ impl Project {
             let (words, problems) = summary::parse_phrases(text);
             self.unreadable.extend(problems.into_iter().map(|m| (path.to_string(), m)));
             self.phrases.insert(lang.into(), words);
+            return;
+        }
+        if let Some((lang, wording::NAME)) = place.filter(|_| module.is_none()) {
+            let (words, problems) = wording::parse(text);
+            self.unreadable.extend(problems.into_iter().map(|m| (path.to_string(), m)));
+            self.wordings.insert(lang.into(), words);
             return;
         }
         let Some((lang, own)) = place.filter(|(_, i)| brick::is_id(i)) else {
@@ -278,6 +293,15 @@ pub fn fill(text: &str, args: &Args) -> String {
 
 pub fn find_root(from: &Path) -> Option<PathBuf> {
     from.ancestors().find(|d| d.join("specs/bricks").is_dir()).map(Path::to_path_buf)
+}
+
+/// What the window can show: specs in either format, or a project that has none yet.
+pub fn is_project(folder: &Path) -> bool {
+    folder.join("specs/bricks").is_dir() || folder.join("features").is_dir() || folder.join(module::CONFIG).is_file()
+}
+
+pub fn find_project(from: &Path) -> Option<PathBuf> {
+    find_root(from).or_else(|| from.ancestors().find(|d| is_project(d)).map(Path::to_path_buf))
 }
 
 pub(crate) fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), String> {

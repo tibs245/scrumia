@@ -32,6 +32,9 @@
 - `the-commit-is-authoritative`: The commit's breaking signal is the authoritative assertion of breakage, because the version is derived from history. A specs changelog's `Breaking:` field describes another object, a rule under the specs root that carries no version, for another reader. Where one change touches both a module and a spec, both are written and must agree: `Breaking: yes` with no signal behind it, or the reverse, is a defect to reconcile, not two claims to weigh.
 - `enforced-by-nothing`: Known limit: no validator reads a commit message, no script derives a number, and no release run exists. Until a gate does, conformance is a habit, and a module's version is moved by whoever edits its manifest.
 - `no-surface-of-its-own`: A version number carries no personal data, no risk surface and no interface.
+- `studio-packaged-on-three-systems`: A tag `v<version>` packages the studio for Linux, macOS and Windows, with the `scrumia-spec` command and the sums that verify them. A tag that is not the version of the studio builds nothing.
+- `a-person-publishes`: The packages arrive in a draft. A person reads it and publishes it; nothing does so on its own.
+- `packages-not-signed`: Known limit: neither Apple nor Microsoft vouches for the packages, so macOS and Windows warn the first time they are opened.
 
 ## Data
 

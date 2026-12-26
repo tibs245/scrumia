@@ -3,6 +3,7 @@
 
 use crate::brick::{backticked, is_name};
 use crate::edit::Edits;
+use crate::person;
 use crate::project::Project;
 use crate::sketch;
 use crate::word::words;
@@ -50,6 +51,10 @@ pub struct Decision {
     pub blocks: bool,
     pub about: Vec<String>,
     pub settled: Option<String>,
+    /// The GitHub account of the person, when they gave it.
+    pub by: Option<String>,
+    /// The day it was put away: it is kept, and asks and answers nothing any more.
+    pub archived: Option<String>,
     /// What the person said, in their words: an agent cannot sign for them without it.
     pub said: Option<String>,
     pub drawing: Option<String>,
@@ -69,7 +74,8 @@ impl Decision {
     pub fn brief(&self) -> String {
         let answer = self.chosen().map(|c| c.text.as_str()).unwrap_or("no answer suggested");
         let how = match (self.state, &self.settled) {
-            (State::ByPerson, Some(d)) => format!("settled by a person, {d}"),
+            _ if self.archived.is_some() => "archived, it holds no more".into(),
+            (State::ByPerson, Some(d)) => format!("settled by {}, {d}", self.by.as_deref().unwrap_or("a person")),
             (State::ByAgent, Some(d)) => format!("chosen by an agent alone, {d}"),
             _ => "open, suggested".into(),
         };
@@ -151,11 +157,15 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
         "blocks" => return Err("`blocks` is `yes`, or is not written".into()),
         "about" => d.about.push(value),
         "settled" => d.settled = Some(value),
+        "by" if person::is_login(&value) => d.by = Some(value),
+        "by" => return Err(format!("`{value}` is not a GitHub account")),
+        "archived" if is_date(&value) => d.archived = Some(value),
+        "archived" => return Err("archived on which day? `- archived: 2027-01-31`".into()),
         "said" => d.said = Some(value),
         "drawing" => d.drawing = Some(value),
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, said or drawing"
+                "unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, by, archived, said or drawing"
             ))
         }
     }
@@ -214,7 +224,8 @@ fn unsettled(d: &Decision) -> Vec<String> {
         }
     };
     if d.state == State::Open {
-        need(d.settled.is_none() && d.said.is_none(), "an open question is not settled yet: remove `settled` and `said`".into());
+        let nobody = d.settled.is_none() && d.said.is_none() && d.by.is_none();
+        need(nobody, "an open question is not settled yet: remove `settled`, `by` and `said`".into());
     } else {
         need(d.answer.is_some(), "settled without an answer".into());
         need(d.settled.as_deref().is_some_and(is_date), "settled on which day? `- settled: 2027-01-31`".into());
@@ -223,7 +234,7 @@ fn unsettled(d: &Decision) -> Vec<String> {
         need(d.said.is_some(), "settled by a person, but their words are missing: `- said: …`".into());
     }
     if d.state == State::ByAgent {
-        need(d.said.is_none(), "an agent chose alone: `said` holds a person's words".into());
+        need(d.said.is_none() && d.by.is_none(), "an agent chose alone: `by` and `said` are a person's".into());
         need(
             d.impact != Impact::High && !matches!(d.domain, Domain::Security | Domain::Legal),
             "too heavy for an agent alone (high impact, security or legal): leave it open with your suggestion".into(),
@@ -246,6 +257,8 @@ pub fn render(d: &Decision) -> String {
     head("blocks", d.blocks.then(|| "yes".to_string()).as_ref());
     d.about.iter().for_each(|a| head("about", Some(a)));
     head("settled", d.settled.as_ref());
+    head("by", d.by.as_ref());
+    head("archived", d.archived.as_ref());
     head("said", d.said.as_ref());
     head("drawing", d.drawing.as_ref());
     for (name, lines) in [("Why", &d.why), ("Context", &d.context)] {
@@ -266,6 +279,10 @@ pub fn render(d: &Decision) -> String {
 /// What the text alone cannot tell: whether what it names exists. (is it an error, message)
 pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
     let mut out = vec![];
+    if d.archived.is_some() {
+        // What it was about may well be gone: that is often why it was put away.
+        return out;
+    }
     for a in &d.about {
         let (brick, fact) = a.split_once('.').map_or((a.as_str(), None), |(b, f)| (b, Some(f)));
         if !p.bricks.get(brick).is_some_and(|b| fact.is_none_or(|f| b.fact(f).is_some())) {
@@ -292,8 +309,17 @@ pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
 }
 
 /// Nobody maintains a priority: what blocks, then what hurts most if wrong, then what reaches furthest.
+/// Those put away are not among them.
 pub fn by_priority(p: &Project) -> Vec<&Decision> {
-    let mut all: Vec<&Decision> = p.decisions.values().collect();
+    sorted(p, |d| d.archived.is_none())
+}
+
+pub fn archived(p: &Project) -> Vec<&Decision> {
+    sorted(p, |d| d.archived.is_some())
+}
+
+fn sorted(p: &Project, kept: impl Fn(&Decision) -> bool) -> Vec<&Decision> {
+    let mut all: Vec<&Decision> = p.decisions.values().filter(|d| kept(d)).collect();
     all.sort_by_cached_key(|d| (d.state, !d.blocks, d.impact, std::cmp::Reverse(reach(p, d).len()), d.id.clone()));
     all
 }
@@ -325,11 +351,56 @@ pub fn mark(d: &Decision) -> String {
     crate::brick::fingerprint(&render(d))
 }
 
-/// A person settles it. With `own`, they answer with none of the options offered.
-pub fn settled(project: &Project, id: &str, option: &str, own: Option<&str>, said: &str, today: &str) -> Result<Decision, String> {
-    let mut d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?.clone();
-    if let Some((f, m)) = project.unreadable.iter().find(|(f, _)| *f == path(id)) {
-        return Err(format!("{f}: {m}"));
+fn sound(project: &Project, id: &str) -> Result<Decision, String> {
+    let d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?.clone();
+    match project.unreadable.iter().find(|(f, _)| *f == path(id)) {
+        Some((f, m)) => Err(format!("{f}: {m}")),
+        None => Ok(d),
+    }
+}
+
+/// Puts it away, or takes it out again.
+pub fn put_away(project: &Project, id: &str, away: bool, today: &str) -> Result<Edits, String> {
+    let mut d = sound(project, id)?;
+    d.archived = away.then(|| today.into());
+    Ok(edits(&d))
+}
+
+/// Its file goes. Refused while a sentence of the specs sends its reader there.
+pub fn deleted(project: &Project, id: &str) -> Result<Edits, String> {
+    if !project.decisions.contains_key(id) {
+        return Err(format!("no decision `{id}`"));
+    }
+    let named = |text: &str| {
+        text.match_indices(&format!("specs/decisions/{id}")).any(|(at, x)| {
+            // `where-kept` is not `where`.
+            !text[at + x.len()..].starts_with(|c: char| c.is_ascii_alphanumeric() || c == '-')
+        })
+    };
+    let own = project.bricks.values().filter(|b| b.module().is_none());
+    let citing: Vec<&str> = own.filter(|b| b.facts.iter().any(|f| named(&f.text))).map(|b| b.id.as_str()).collect();
+    if !citing.is_empty() {
+        return Err(format!("{id} is still cited by {}. Archive it, or correct them first.", citing.join(", ")));
+    }
+    Ok(Edits { removed: vec![path(id)], ..Edits::default() })
+}
+
+/// How a person answers: an option, or `own` words when none of them suits.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Answer<'a> {
+    pub option: &'a str,
+    pub own: Option<&'a str>,
+    pub said: &'a str,
+    pub by: Option<&'a str>,
+}
+
+/// A person settles it.
+pub fn settled(project: &Project, id: &str, answer: Answer, today: &str) -> Result<Decision, String> {
+    let Answer { option, own, said, by } = answer;
+    let mut d = sound(project, id)?;
+    let by = by.map(str::trim).filter(|b| !b.is_empty());
+    if let Some(wrong) = by.filter(|b| !person::is_login(b)) {
+        return Err(format!("`{wrong}` is not a GitHub account"));
     }
     let line = |t: &str| t.split_whitespace().collect::<Vec<_>>().join(" ");
     let said = line(said);
@@ -360,6 +431,8 @@ pub fn settled(project: &Project, id: &str, option: &str, own: Option<&str>, sai
     d.state = State::ByPerson;
     d.settled = Some(today.into());
     d.said = Some(said);
+    d.by = by.map(Into::into);
+    d.archived = None;
     d.blocks = false;
     Ok(d)
 }

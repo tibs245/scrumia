@@ -16,6 +16,8 @@
 - `answer-first`: Then, in this order: the answer, why, the context, the options. A reader who stops early has the most useful part.
 - `options`: At least two, each with what it gains and what it costs. The answer is one of them. While the question is open, it is the suggested one.
 - `state`: `open`, `settled-by-agent` when an agent chose alone, `settled-by-person`. Settled carries its day.
+- `by`: Optional, on one a person settled: their GitHub account.
+- `archived`: Optional: the day it was put away.
 - `sorted-by`: What it is about (bricks or rules), its impact if it is wrong (high, medium, low), its domain (product, UX, security, technical, data, legal, process), the moment it came up (design, development, review), and whether it blocks work.
 - `drawing`: Optional: a drawing of `specs/sketches/`, when seeing it says more than reading it.
 
@@ -25,6 +27,7 @@
 - `priority-is-computed`: Open ones first, then those an agent settled alone; within each, what blocks, then the impact, then how many features it reaches. Nobody maintains a second scale.
 - `person-in-their-words`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs. Someone who chooses in the studio without giving a reason is not made to say one: the file records that they chose there, and which answer.
 - `too-heavy-for-an-agent`: An agent settles nothing alone when the impact is high or the domain is security or legal: it leaves the question open, with its suggestion.
+- `archived-is-not-checked`: Once archived, a decision is about the past: what it names may be gone, and that is no error.
 
 ## Criteria
 

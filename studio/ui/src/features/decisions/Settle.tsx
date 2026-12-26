@@ -1,11 +1,12 @@
 import { useForm } from "@tanstack/react-form";
 import { css } from "styled-system/css";
 import { t } from "~/lib/language";
-import { answerOf } from "~/lib/model";
-import { useSettle } from "~/lib/queries";
+import { answerOf, useProject } from "~/lib/model";
+import { chose } from "~/lib/preferences";
+import { usePrefer, useSettle } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { Decision } from "~/lib/types";
-import { Button, decideBox, Input, radio, Textarea } from "~/ui/controls";
+import { Button, decideBox, Input, radio, Select, Textarea } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { H2, Prose } from "~/ui/text";
 import { forgetWords, offered, useInWords, wholly } from "./translation";
@@ -15,6 +16,9 @@ const answered = css({ display: "flex", alignItems: "center", gap: "3" });
 
 export function Settle({ d }: { d: Decision }) {
   const inWords = useInWords();
+  const people = useProject().data.deciders.map((p) => p.login);
+  const prefer = usePrefer();
+  const me = chose("github") ?? "";
   const settle = useSettle({
     onSuccess: () => {
       forgetWords(wholly(d));
@@ -24,8 +28,13 @@ export function Settle({ d }: { d: Decision }) {
     onError: failed,
   });
   const form = useForm({
-    defaultValues: { option: d.answer ?? "", own: d.answer === OWN ? (answerOf(d)?.text ?? "") : "", said: "" },
-    onSubmit: ({ value: { option, own, said } }) => {
+    defaultValues: {
+      option: d.answer ?? "",
+      own: d.answer === OWN ? (answerOf(d)?.text ?? "") : "",
+      said: "",
+      by: people.includes(me) ? me : "",
+    },
+    onSubmit: ({ value: { option, own, said, by } }) => {
       if (!option || (option === OWN && !own.trim())) return say(t("Write your answer, or choose one of the others."));
       const text = option === OWN ? own : d.options.find((o) => o.name === option)?.text;
       settle.mutate({
@@ -33,6 +42,7 @@ export function Settle({ d }: { d: Decision }) {
         mark: d.mark,
         option,
         own: option === OWN ? own : "",
+        by,
         said: said.trim() || `Chosen in the studio: ${text}`,
       });
     },
@@ -110,6 +120,27 @@ export function Settle({ d }: { d: Decision }) {
           />
         )}
       </form.Field>
+      {people.length > 0 && (
+        <form.Field name="by">
+          {(by) => (
+            <Select
+              label={t("You are")}
+              value={by.state.value}
+              data-by=""
+              onChange={(e) => {
+                by.handleChange(e.currentTarget.value);
+                // Asked once: this machine is one person's.
+                prefer.mutate({ github: e.currentTarget.value });
+              }}
+            >
+              <option value="">{t("Someone else")}</option>
+              {people.map((p) => (
+                <option key={p}>{p}</option>
+              ))}
+            </Select>
+          )}
+        </form.Field>
+      )}
       <div>
         <Button type="submit" look="decide" disabled={settle.isPending}>
           {t("Decide")}

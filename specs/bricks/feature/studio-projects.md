@@ -23,9 +23,10 @@
 
 ## Screen
 
-- `project-and-branch-always-shown`: At the top of the menu, one button names the project and the branch on screen. It offers the other projects and the branches.
+- `project-and-branch-always-shown`: At the top of the menu, one button as wide as it names the project and the branch on screen. It lists the known projects, the one on screen checked, and offers to add one and to see the branches. The button that folds the menu is above it, beside the name of the studio.
+- `added-by-choosing-its-folder`: A project is added by choosing its folder in the window of the system. Pasting its address is possible too, folded.
 - `known-projects`: One card per project, with its branch and its folder. One whose folder is gone says so.
-- `settings-of-the-project`: Its modules, its languages, its tickets, links and documentation, each with the file where it is set. They are changed there, not here.
+- `settings-of-the-project`: Its modules, who decides, its languages, its tickets, links and documentation, each with the file where it is set. Who decides is changed here; the others are changed in their files.
 
 ## Technical
 
@@ -35,7 +36,8 @@
 
 - `last-one-first` (nominal): Given two projects opened one after the other, when the list is read, then the last is first and each is there once. Test: `the_projects_opened_are_listed_the_last_one_first`.
 - `passes-from-one-to-the-other` (nominal): Given two projects, when the second is opened and then the first again, then the window shows the features of each in turn. Test: `studio/tests/window.js`.
-- `not-a-project-is-said` (limit): Given a folder without specs, when it is asked for, then the window says so and stays where it was. Test: `studio/tests/window.js`.
+- `without-specs-yet` (nominal): Given a folder with a ScrumIA configuration and no specs, when it is opened, then it is a project, and its settings show its modules. Test: `a_project_without_specs_opens`.
+- `not-a-project-is-said` (limit): Given a folder with neither specs nor a ScrumIA configuration, when it is asked for, then the window says so and stays where it was. Test: `studio/tests/window.js`.
 - `asked-once` (limit): Given a folder whose git settings name commands, when it is opened for the first time, then the window names them and opens it only on a yes, and does not ask again. Test: `studio/tests/window.js`.
 - `nothing-ran` (limit): Given a project with a file watcher of its own and a repository hidden in a folder, when it is read, then neither ran anything. Test: `reading_a_project_runs_nothing_it_carries`.
 - `links-stay-inside` (limit): Given a link to a file or a folder outside, when the project is read or written, then it is refused, and nothing was written. Test: `a_link_that_leaves_the_project_is_neither_read_nor_written_through`.

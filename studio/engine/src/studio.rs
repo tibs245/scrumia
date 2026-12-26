@@ -11,6 +11,7 @@ use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
 use crate::navigation::{self, JourneyView, Screen};
+use crate::person::{self, Person};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
 use crate::sketch::{self, Sketch};
@@ -29,8 +30,9 @@ pub struct Studio<'a> {
     pub areas: &'a [Area],
     /// What the areas are called, by language.
     pub area_words: BTreeMap<&'a str, BTreeMap<&'a str, [&'a str; 2]>>,
-    /// By language, then by the sentence as the project writes it.
-    pub navigation_words: BTreeMap<&'a str, BTreeMap<&'a str, &'a str>>,
+    /// By language, then by the sentence as the project writes it: journeys, drawings, titles.
+    pub words: BTreeMap<&'a str, BTreeMap<&'a str, &'a str>>,
+    pub deciders: &'a [Person],
     pub languages: Vec<Language>,
     pub legacy: &'a [Legacy],
     /// The most pressing first.
@@ -78,6 +80,8 @@ pub struct DecisionView<'a> {
     #[serde(flatten)]
     pub decision: &'a Decision,
     pub mark: String,
+    /// The accounts it is for.
+    pub asked: Vec<&'a str>,
     pub drawn: Option<String>,
     pub reach: Vec<String>,
 }
@@ -102,6 +106,14 @@ fn said(w: &AreaWords) -> (&str, [&str; 2]) {
     (&w.area, [&w.name, &w.text])
 }
 
+fn words(p: &Project) -> BTreeMap<&str, BTreeMap<&str, &str>> {
+    let mut out: BTreeMap<&str, BTreeMap<&str, &str>> = p.phrases.keys().map(|l| (l.as_str(), summary::said_of_navigation(p, l))).collect();
+    for (lang, said) in &p.wordings {
+        out.entry(lang).or_default().extend(said.iter().map(|(s, t)| (s.as_str(), t.as_str())));
+    }
+    out
+}
+
 pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
     let (wrong, sorted) = (proposal::already_wrong(p), decision::by_priority(p));
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
@@ -111,7 +123,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         middle: weight::middle(p),
         areas: &p.areas,
         area_words: p.area_words.iter().map(|(l, all)| (l.as_str(), all.iter().map(said).collect())).collect(),
-        navigation_words: p.phrases.keys().map(|l| (l.as_str(), summary::said_of_navigation(p, l))).collect(),
+        words: words(p),
+        deciders: &p.deciders,
         languages: summary::languages(p),
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),
@@ -154,12 +167,15 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 decisions: decision::among(p, &b.id, &sorted).into_iter().map(|d| d.id.as_str()).collect(),
             })
             .collect(),
+        // Those put away come last: a screen that does not ask for them stops before.
         decisions: sorted
             .iter()
             .copied()
+            .chain(decision::archived(p))
             .map(|d| DecisionView {
                 decision: d,
                 mark: decision::mark(d),
+                asked: person::asked(&p.deciders, d),
                 drawn: decision::drawing(p, d),
                 reach: decision::reach(p, d).into_iter().collect(),
             })

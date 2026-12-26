@@ -7,12 +7,14 @@
 - `answer-first` [9702655d]: Viennent ensuite, dans cet ordre : la réponse, le pourquoi, le contexte, puis les options. Un lecteur qui s'arrête tôt a déjà le plus utile.
 - `options` [d89e7925]: Il y a au moins deux options, chacune avec ce qu'elle gagne et coûte, et la réponse en est une. Tant que la question est ouverte, c'est la suggestion.
 - `state` [3a3289ea]: L'état est ouvert, tranché seul par un agent ou tranché par une personne. Un état tranché porte sa date.
+- `by, archived` [5e0d0bd7]: Elle peut aussi dire quel compte a tranché, et le jour où elle a été archivée.
 - `sorted-by` [a692ccc7]: Chaque décision indique son sujet, son impact si elle est fausse, son domaine, le moment où elle est née et si elle bloque le travail.
 - `drawing` [c83b6d8f]: Un schéma est facultatif, pour quand le voir en dit plus que le lire.
 - `short-form` [6bae1018]: En bref, une ligne calculée donne la question, la réponse, qui a tranché, quand et l'impact. Un agent ne voit rien de plus avant de l'ouvrir ; le studio montre une carte.
 - `priority-is-computed` [91f5ec3d]: Les questions ouvertes passent d'abord, puis celles qu'un agent a tranchées seul. Dans chaque groupe, le bloquant vient en tête, puis l'impact, puis le nombre de fonctionnalités touchées.
 - `person-in-their-words` [9630f580]: Une décision tranchée par une personne garde ses mots, dans la langue employée ; sans eux, un agent ne peut pas la lui attribuer. Choisie dans le studio sans raison donnée, elle dit seulement cela.
 - `too-heavy-for-an-agent` [5dfbff81]: Un agent ne tranche jamais seul un impact élevé, ni un sujet de sécurité ou juridique : il laisse la question ouverte, avec sa suggestion.
+- `archived-is-not-checked` [918f6c4a]: Une décision archivée peut citer des choses disparues : ce n'est pas une erreur.
 - `incomplete-is-refused` [4caafecf]: Une décision incomplète est une erreur : une seule option, pas de situation ni de contexte, une réponse hors options ou sans pourquoi.
 - `agent-never-signs-for-a-person` [376baa4a]: Une décision donnée comme tranchée par une personne sans ses mots, ou tranchée par un agent sur un sujet juridique, de sécurité ou à fort impact, est une erreur.
 - `about-something-real` [ea6cbc84]: Une décision portant sur une règle qui n'existe plus est une erreur.

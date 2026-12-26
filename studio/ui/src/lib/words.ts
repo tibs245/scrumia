@@ -418,12 +418,10 @@ export const FR: Record<string, string> = {
   "Not here any more": "Ce n'est plus là",
   "{name} is not in this project.": "{name} n'est pas dans ce projet.",
   "Which project?": "Quel projet\u00a0?",
-  "Folder that holds specs/bricks": "Dossier qui contient specs/bricks",
 
   // The application
   "Reading the project…": "Lecture du projet…",
   "Where you are": "Où vous êtes",
-  "Change project": "Changer de projet",
   "Open another project": "Ouvrir un autre projet",
   "See the branches": "Voir les branches",
   "For all my projects": "Pour tous mes projets",
@@ -619,6 +617,54 @@ export const FR: Record<string, string> = {
   "Where people arrive": "Là où l'on arrive",
   "The first screens they see.": "Les premiers écrans vus.",
   "One step away": "À un pas",
+
+  // People, archive, adding a project
+  "Asked of": "À demander à",
+  "Archived. It is kept, and asks nothing any more.": "Archivée. Elle est conservée, et ne demande plus rien.",
+  "It counts again.": "Elle compte à nouveau.",
+  "Deleted.": "Supprimée.",
+  "Archive or delete": "Archiver ou supprimer",
+  "Take out of the archive": "Sortir des archives",
+  Archive: "Archiver",
+  "It is kept with its reasons, and no list shows it unless it is asked for.":
+    "Elle est conservée avec ses raisons, et aucune liste ne la montre sauf si on la demande.",
+  "Delete it for good?": "La supprimer définitivement\u00a0?",
+  "Delete it": "La supprimer",
+  "Keep it": "La garder",
+  Delete: "Supprimer",
+  "Its file goes. If it was never recorded in git, nothing can bring it back.":
+    "Son fichier disparaît. S'il n'a jamais été enregistré dans git, rien ne peut le ramener.",
+  "Archived on {day}: it asks nothing any more": "Archivée le {day}\u00a0: elle ne demande plus rien",
+  Archived: "Archivées",
+  "You are": "Vous êtes",
+  "Someone else": "Quelqu'un d'autre",
+  "Every question": "Toutes les questions",
+  "Medium and high impact": "Impact moyen et fort",
+  "High impact only": "Impact fort seulement",
+  "GitHub account": "Compte GitHub",
+  "Decides on": "Décide sur",
+  "Asked about": "À solliciter pour",
+  Save: "Enregistrer",
+  Cancel: "Annuler",
+  "Saved in the project. Record and send it so that the others see it.":
+    "Enregistré dans le projet. Validez et envoyez pour que les autres le voient.",
+  "An agent that hesitates knows whom to ask, and each question shows it. It locks nothing: anyone may still answer.":
+    "Un agent qui hésite sait à qui demander, et chaque question l'affiche. Cela ne bloque rien\u00a0: tout le monde peut encore répondre.",
+  "Nobody is named yet: every question waits for anyone.": "Personne n'est encore nommé\u00a0: chaque question attend n'importe qui.",
+  Change: "Modifier",
+  "Take off": "Retirer",
+  "Add someone": "Ajouter quelqu'un",
+  "Kept in {file}.": "Conservé dans {file}.",
+  "Who decides": "Qui décide",
+  "For me": "Pour moi",
+  "Add a project…": "Ajouter un projet…",
+  "Add a project": "Ajouter un projet",
+  "Manage my projects": "Gérer mes projets",
+  "Choose the folder of the project on this machine. Nothing is copied, and nothing is written there.":
+    "Choisissez le dossier du projet sur cette machine. Rien n'y est copié ni écrit.",
+  "Choose a folder…": "Choisir un dossier…",
+  "Paste its address instead": "Coller plutôt son adresse",
+  "Folder of the project": "Dossier du projet",
 
   // Projects and settings
   "In a file manager, copy the address of the folder and paste it here.":

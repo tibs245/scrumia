@@ -20,6 +20,7 @@
 - `new-projects-start-composed`: A project that has no specs yet starts with composed ones, unless the person asks for a directory per feature. One that already has such directories keeps them, and nothing converts them unasked.
 - `conversion-is-reviewed`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
 - `parts-by-need`: A reader may ask for the part that serves them: `product`, `dev`, `screen` or `test`. A program gets the same answer with `--json`, no more poured in than for a person.
+- `drawings-and-titles-translated`: The sentences of the drawings and the titles of decisions and ideas are translated once, in `specs/summaries/<language>/words.md`, since they show on many screens. What is missing there is read in the main language, and `scrumia-spec languages` lists it.
 - `one-door`: Agents read and write the specs through the `scrumia-spec` command alone, whether the studio is open or not. The window and the checks of a pull request use the same engine, so all of them get the same answer.
 
 ## Criteria
@@ -29,3 +30,4 @@
 - `empty-project-is-sound` (nominal): Given a project whose specs tree was just created and holds no brick, when the specs are checked, then nothing is wrong. Test: `a_new_project_starts_sound_and_draws_with_our_pencil`.
 - `both-formats-are-searched` (nominal): Given a rule in an unconverted feature, when a question about it is asked, then its section answers. Test: `a_question_finds_bricks_proposals_and_old_specs`.
 - `broken-composition-refused` (limit): Given a brick that includes one that does not exist, forgets a parameter or includes itself, when the specs are checked, then each is an error. Test: `broken_links_parameters_and_cycles_are_errors`.
+- `untranslated-sentence-is-said` (limit): Given a language with such a file, when a drawing gains a sentence it lacks, then the check says so, and names it. Test: `the_words_of_a_drawing_and_the_titles_are_translated`.

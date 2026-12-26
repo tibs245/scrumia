@@ -20,32 +20,30 @@ export const Standing = ({ d }: { d: Pick<Decision, "state"> }) =>
     <span className={css({ color: "human" })}>{t(SETTLED[d.state])}</span>
   );
 export function DecisionLinks({ of }: { of: Brick }) {
+  const m = useProject();
   return (
     <Links>
-      {useProject()
-        .decisions(of)
-        .map((d) => (
-          <Split key={d.id} end={<Standing d={d} />}>
-            <Go lang="" href={`#/decision/${d.id}`}>
-              <Prose>{d.title}</Prose>
-            </Go>
-          </Split>
-        ))}
+      {m.decisions(of).map((d) => (
+        <Split key={d.id} end={<Standing d={d} />}>
+          <Go lang="" href={`#/decision/${d.id}`}>
+            <Prose>{m.worded(d.title)}</Prose>
+          </Go>
+        </Split>
+      ))}
     </Links>
   );
 }
 export function ProposalLinks({ of }: { of: Brick }) {
+  const m = useProject();
   return (
     <Links>
-      {useProject()
-        .proposals(of)
-        .map((p) => (
-          <Split key={p.id} end={t(STATE[p.state])}>
-            <Go lang="" href={`#/proposal/${p.id}`}>
-              {p.title}
-            </Go>
-          </Split>
-        ))}
+      {m.proposals(of).map((p) => (
+        <Split key={p.id} end={t(STATE[p.state])}>
+          <Go lang="" href={`#/proposal/${p.id}`}>
+            {m.worded(p.title)}
+          </Go>
+        </Split>
+      ))}
     </Links>
   );
 }

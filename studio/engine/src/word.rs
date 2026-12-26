@@ -44,6 +44,13 @@ macro_rules! words {
                 s.serialize_str(self.as_str())
             }
         }
+
+        impl<'de> serde::Deserialize<'de> for $name {
+            fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+                let word = <String as serde::Deserialize>::deserialize(d)?;
+                Self::read(stringify!($name), &word).map_err(serde::de::Error::custom)
+            }
+        }
     };
 }
 pub(crate) use words;

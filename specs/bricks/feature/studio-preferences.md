@@ -25,11 +25,12 @@
 - `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the tool says of a file stays in English.
 - `reading-language`: When the project lists several languages, titles, areas and summaries are read in the one chosen, the interface's at first. What is missing in it is read in the main one. The rules stay as the project wrote them.
 - `own-marks`: For each kind of brick and for the acceptance criteria, a colour and a symbol among those offered, emoji included. Two of them never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the type is always readable. For each module of the project, a colour and a picture. One button goes back to the first settings.
+- `own-account`: Which of those who decide the person is. Asked the first time they settle something, then remembered: it signs their answers and tells them which questions are for them.
 - `where-it-is-kept`: The page says which file holds the choices. The copy that opens in a browser keeps them there.
 
 ## Data
 
-- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `motion`, `menu`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `motion`, `menu`, `github`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
 
 ## Criteria
 

@@ -4,7 +4,7 @@
 - `reads-nothing-else, what-it-cannot-see` [1ab465af]: It reads only the module's own tree, never the modules a project chose. A rule about the specs or between two modules escapes it.
 - `what-is-a-module` [27c428fd]: A directory is a module if, and only if, it holds the `.claude-plugin/plugin.json` manifest. Otherwise it is refused.
 - `not-a-linter-nor-the-gate, not-the-compositions-question` [867f3722]: Out of scope: it is not a language linter, nor the marketplace gate, and it does not say whether a module should be chosen.
-- `reported-with-the-rule-and-its-url` [2b881394]: A finding cites its rule by qualified identifier, and any document cited by a full absolute address.
+- `reported-with-the-rule-and-its-url` [a19aa4fd]: A finding cites its rule by qualified identifier, and any document cited by a full absolute address.
 - `the-command` [7053b4ee]: The `scrumia-module check` command judges one module, the working directory by default, and `--json` gives the same verdict unrendered.
 - `reached-by-name` [43b683f5]: Callers use the name published on PATH, never a path to the module. Installing the module is enough.
 - `exit-0, exit-3` [6ec0d719]: Code 0 means a conforming module, code 3 a module fully read with findings.

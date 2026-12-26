@@ -1,4 +1,4 @@
-import type { Board, Branch, BranchView, Doubt, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+import type { Board, Branch, BranchView, Decider, Doubt, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
 
 export type Kept = { path: string | null; chosen: Record<string, string> };
 export type Opened = { title: string; body: string }[];
@@ -21,7 +21,11 @@ type Commands = {
   follow: (x: { link: string }) => Followed;
   preferences: () => Kept;
   prefer: (x: { changes: Record<string, string> }) => void;
-  settle: (x: { id: string; option: string; own: string; said: string; mark: string }) => void;
+  settle: (x: { id: string; option: string; own: string; said: string; by: string; mark: string }) => void;
+  archive: (x: { id: string; away: boolean; mark: string }) => void;
+  delete_decision: (x: { id: string; mark: string }) => void;
+  say_who_decides: (x: { all: Decider[] }) => void;
+  pick_folder: () => string | null;
   decide: (x: { id: string; to: string; reason: string; mark: string }) => void;
   approve: (x: { id: string; mark: string }) => Opened;
   give_icon: (x: { id: string; icon: string }) => void;
