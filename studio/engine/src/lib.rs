@@ -13,6 +13,7 @@ pub mod icon;
 pub mod journey;
 pub mod language;
 pub mod legacy;
+pub mod link;
 pub mod module;
 pub mod navigation;
 pub mod news;

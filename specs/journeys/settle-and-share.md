@@ -10,3 +10,4 @@
 - `feature/studio-branches.start-from-a-title`: Says what this work is about. The answer comes along.
 - `feature/studio-branches.one-move-at-a-time`: Records, then sends.
 - `feature/studio-branches.draft-proposal`: Proposes it as a draft, for the others to read.
+- `feature/studio-sharing.share-button`: Gives a colleague the link to the answer.

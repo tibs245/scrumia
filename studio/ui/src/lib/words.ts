@@ -255,6 +255,22 @@ export const FR: Record<string, string> = {
   "Read from its tracker, {shown} first.": "Lus depuis son outil de suivi, d'abord {shown}.", "by column": "par colonne", "by sprint": "par sprint",
   "No tracker is read here.": "Aucun outil de suivi n'est lu ici.", "It names none itself.": "Il n'en nomme aucun lui-même.",
 
+  // A link to share
+  "Share": "Partager", "Share this page": "Partager cette page", "Copy the link": "Copier le lien", "The link is copied.": "Le lien est copié.", "Making the link…": "Préparation du lien…",
+  "Not everything is sent": "Tout n'est pas envoyé", "Go to the branches": "Aller aux branches",
+  "Your branch is only on this computer: send it first, or nobody will find it.": "Votre branche n'est que sur cet ordinateur\u00a0: envoyez-la d'abord, sinon personne ne la trouvera.",
+  "Something here is not sent yet: the others will see it without that.": "Quelque chose ici n'est pas encore envoyé\u00a0: les autres ne le verront pas.",
+  "Whoever has the studio pastes it in the search, and arrives here.": "La personne qui a le studio le colle dans la recherche, et arrive ici.",
+  "Shared with you": "Partagé avec vous", "Open this shared page": "Ouvrir cette page partagée", "Following the link…": "Ouverture du lien…", "This link leads nowhere": "Ce lien ne mène nulle part",
+  "Open the page as it is here": "Ouvrir la page telle qu'elle est ici", "Get {name} first": "Il vous faut d'abord {name}",
+  "This link is about a project the studio never opened on this computer.": "Ce lien parle d'un projet que le studio n'a jamais ouvert sur cet ordinateur.",
+  "Not on this computer yet?": "Pas encore sur cet ordinateur\u00a0?", "Copy it from its address, with the tool you use for that.": "Copiez-le depuis son adresse, avec votre outil habituel.", "See the project online": "Voir le projet en ligne",
+  "Already on this computer?": "Déjà sur cet ordinateur\u00a0?", "Open its folder once: the link then leads to its page.": "Ouvrez son dossier une fois\u00a0: le lien mène ensuite à sa page.",
+  "This page is in another project": "Cette page est dans un autre projet", "The studio will show {name} in place of the project on screen.": "Le studio affichera {name} à la place du projet à l'écran.", "Open this project": "Ouvrir ce projet",
+  "This page is on another branch": "Cette page est sur une autre branche", "It was shared from {branch}, and you are on {on}.": "Elle a été partagée depuis {branch}, et vous êtes sur {on}.", "It was shared from {branch}.": "Elle a été partagée depuis {branch}.",
+  "Something new was sent here": "Du nouveau a été envoyé ici", "Receive it to see the page as it was shared with you.": "Recevez-le pour voir la page telle qu'on vous l'a partagée.",
+  "This branch is not to be found": "Cette branche est introuvable", "{branch} was not sent, or was taken away once accepted.": "{branch} n'a pas été envoyée, ou a été retirée une fois acceptée.",
+
   // Counted
   "{n} rule": "{n} règle", "{n} rules": "{n} règles", "{n} decision to take": "{n} décision à prendre", "{n} decisions to take": "{n} décisions à prendre",
   "{n} decision changed": "{n} décision modifiée", "{n} decisions changed": "{n} décisions modifiées", "{n} contradiction": "{n} contradiction", "{n} contradictions": "{n} contradictions",

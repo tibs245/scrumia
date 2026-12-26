@@ -1,4 +1,4 @@
-use scrumia_spec::{branch, projects, proposal, workspace, Project};
+use scrumia_spec::{branch, link, projects, proposal, workspace, Project};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -549,4 +549,43 @@ fn the_projects_opened_are_listed_the_last_one_first() {
     fs::write(&list, "{ half").unwrap();
     refused(projects::opened(&list, &ana), "is not a list of folders");
     assert_eq!(fs::read_to_string(&list).unwrap(), "{ half");
+}
+
+#[test]
+fn a_link_finds_the_project_and_the_branch_on_another_machine() {
+    let p = Place::new();
+    let (ana, bob) = (p.ana(), p.clone_of("bob"));
+    let list = p.0.join("projects.json");
+    // The address everyone knows, answered here by the folder beside.
+    for at in [&ana, &bob] {
+        git(at, &["config", "remote.origin.url", "https://example.org/acme/shop.git"]);
+        git(at, &["config", &format!("url.{}.insteadOf", p.0.join("origin.git").display()), "https://example.org/acme/shop.git"]);
+    }
+    assert_eq!(link::share(&ana, "brick/feature/inbox").unwrap(), "scrumia://example.org/acme/shop?at=brick/feature/inbox", "everyone's branch goes without saying");
+    workspace::start_branch(&ana, "Louder bell").unwrap();
+    write(&ana, BELL, &open_bell());
+    commit(&ana, "bell");
+    workspace::send(&ana).unwrap();
+    let shared = link::share(&ana, "decision/bell").unwrap();
+    assert_eq!(shared, "scrumia://example.org/acme/shop?branch=louder-bell&at=decision/bell");
+
+    let unknown = link::follow(&list, None, &shared).unwrap();
+    assert_eq!((unknown.root, unknown.project.as_str(), unknown.address.as_str()), (None, "shop", "https://example.org/acme/shop"));
+    projects::opened(&list, &bob).unwrap();
+    let closed = link::follow(&list, None, &shared).unwrap();
+    assert_eq!((closed.root.as_deref(), closed.open), (Some(bob.as_path()), false));
+    // Bob never heard of the branch: the server is asked, and nothing here moves.
+    let before = (head(&bob), status(&bob));
+    let there = link::follow(&list, Some(&bob), &shared).unwrap();
+    assert_eq!((there.open, there.known, there.on.as_deref(), there.branch.as_deref(), there.offline), (true, true, Some("main"), Some("louder-bell"), None));
+    assert_eq!((head(&bob), status(&bob)), before);
+    workspace::switch_branch(&bob, "louder-bell").unwrap();
+    write(&ana, "notes.txt", "two\n");
+    commit(&ana, "more");
+    workspace::send(&ana).unwrap();
+    assert_eq!(link::follow(&list, Some(&bob), &shared).unwrap().behind, 1);
+    assert!(!link::follow(&list, Some(&bob), "scrumia://example.org/acme/shop?branch=gone").unwrap().known);
+    // The folder beside is not an address to give.
+    git(&ana, &["config", "remote.origin.url", "../origin.git"]);
+    assert!(link::share(&ana, "").unwrap_err().contains("not an address others can reach"));
 }

@@ -18,7 +18,7 @@ export const placeOf = ({ screen, rest }: Route): PlaceName | null => (screen in
 /** From the place in the menu down to what is on screen. The last one is where the person stands. */
 export function trail(m: Model, { screen, rest }: Route): Crumb[] {
   const home = placeOf({ screen, rest });
-  const top: Crumb[] = home ? [{ label: t(PLACES[home].name), href: PLACES[home].href }] : [{ label: t("Search") }];
+  const top: Crumb[] = screen === "shared" ? [{ label: t("Shared with you") }] : home ? [{ label: t(PLACES[home].name), href: PLACES[home].href }] : [{ label: t("Search") }];
   const brick = m.bricks.get(rest);
   if (brick && (screen === "brick" || screen in OF_A_BRICK)) {
     const area = m.area(brick.area);

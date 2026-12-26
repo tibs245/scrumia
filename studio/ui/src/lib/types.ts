@@ -46,6 +46,8 @@ export type KnownProject = { root: string; name: string; branch: string | null; 
 export type Changed = { path: string; what: What; specs: boolean };
 export type What = "added" | "changed" | "removed";
 export type Workspace = { root: string; name: string; git: boolean; branch: string | null; main: string | null; remote: boolean; published: boolean; ahead: number; behind: number; changed: Changed[] };
+/** Where a shared link leads on this machine. */
+export type Followed = { project: string; address: string; at: string; branch: string | null; root: string | null; name: string | null; open: boolean; on: string | null; known: boolean; behind: number; offline: string | null };
 export type Branch = { name: string; current: boolean; main: boolean; published: boolean; local: boolean; ahead: number; behind: number; when: string; who: string };
 export type BranchDecision = { id: string; title: string; situation: string; state: DecisionState; what: What; answer: string | null; impact: string; about: string[] };
 export type BranchView = {

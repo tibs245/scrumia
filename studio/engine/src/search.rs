@@ -88,16 +88,16 @@ pub(crate) fn rank(docs: Vec<Hit>, query: &str, limit: usize) -> Vec<Hit> {
     let mut words = tokens(query);
     words.sort();
     words.dedup();
+    let rarity = |w: &String| {
+        let with = bags.iter().filter(|b| b.contains_key(w)).count() as f64;
+        (1.0 + (count - with + 0.5) / (with + 0.5)).ln()
+    };
+    let words: Vec<(f64, String)> = words.into_iter().map(|w| (rarity(&w), w)).collect();
     let mut scored: Vec<(f64, usize)> = vec![];
     for (i, bag) in bags.iter().enumerate() {
         let score: f64 = words
             .iter()
-            .filter_map(|w| bag.get(w).map(|n| (w, n)))
-            .map(|(w, n)| {
-                let with = bags.iter().filter(|b| b.contains_key(w)).count() as f64;
-                let rarity = (1.0 + (count - with + 0.5) / (with + 0.5)).ln();
-                rarity * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * sizes[i] / mean))
-            })
+            .filter_map(|(rarity, w)| bag.get(w).map(|n| rarity * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * sizes[i] / mean))))
             .sum();
         if score > 0.0 {
             scored.push((score, i));

@@ -15,7 +15,7 @@ import { Icon } from "~/ui/Icon";
 import { kindWord, Mark } from "~/ui/Marks";
 import { SETTLED, STATE } from "~/ui/states";
 import { GENERAL, isThere, MENU, PLACES } from "./places";
-import { go } from "./router";
+import { go, sharedAt } from "./router";
 
 /** `leads` is where a brick found opens: its page, or the centre of the relations when that is what was asked. */
 const search = createStore<{ open: boolean; leads: string | null }>({ open: false, leads: null });
@@ -25,6 +25,8 @@ const remember = () => { from = document.activeElement as HTMLElement | null; };
 export const openSearch = (leads: string | null = null) => { remember(); search.set({ open: true, leads }); };
 export const toggleSearch = () => { if (!search.get().open) remember(); search.set((s) => ({ open: !s.open, leads: null })); };
 const close = () => search.set((s) => ({ ...s, open: false }));
+
+const isLink = (text: string) => live && text.startsWith("scrumia://");
 
 type Option = { name: string; href: string; note?: string; sign: ReactNode; around?: string; outside?: boolean };
 type Found = [title: string, options: Option[]];
@@ -41,6 +43,7 @@ const closest = (asked: string[], all: Option[], max: number) =>
   all.map((x) => [closeness(asked, x.name, x.around), x] as const).filter(([c]) => c != null).sort(([a], [b]) => a! - b!).slice(0, max).map(([, x]) => x);
 
 function named(m: Model, text: string, leads: string | null): Found[] {
+  if (!leads && isLink(text)) return [["Shared with you", [{ name: t("Open this shared page"), href: sharedAt(text), note: text.slice(10).split("?")[0], sign: <Icon name="share" /> }]]];
   const asked = text.toLowerCase().split(/\s+/).filter(Boolean);
   const places = [...MENU.flatMap(([, all]) => all), ...GENERAL].filter((p) => isThere(p, m)).map((p): Option => ({ name: t(PLACES[p].name), href: PLACES[p].href, note: t(PLACES[p].note), sign: <Icon name={PLACES[p].icon} /> }));
   if (!asked.length) return leads ? [] : [["Go to", places]];
@@ -80,7 +83,7 @@ function Answers({ leads }: { leads: string | null }) {
   const m = useProject();
   const [text, setText] = useState("");
   const asked = useDeferredValue(text.trim());
-  const answers = useAnswers(leads ? "" : asked);
+  const answers = useAnswers(leads || isLink(asked) ? "" : asked);
   const groups = useMemo(() => withHits(m, named(m, asked, leads), leads || !asked ? [] : (answers.hits ?? []), asked).filter(([, all]) => all.length), [m, asked, leads, answers.hits]);
   const collection = useMemo(() => createListCollection({ items: groups.flatMap(([, all]) => all), itemToValue: (x) => x.href, itemToString: (x) => x.name }), [groups]);
   const follow = (x: Option | undefined) => {

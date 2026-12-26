@@ -53,7 +53,10 @@ git(project, "add", ".");
 git(project, "commit", "-m", "As it was");
 const origin_ = path.join(project, "origin.git");
 git(project, "clone", "--bare", project, origin_);
-git(project, "remote", "add", "origin", origin_);
+// The address everyone knows, answered here by the folder beside.
+const address = "https://example.org/acme/shop";
+git(project, "remote", "add", "origin", address);
+git(project, "config", `url.${origin_}.insteadOf`, address);
 git(project, "fetch", "origin");
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
@@ -76,9 +79,11 @@ async function until(what, test) {
   }
   throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
 }
-/** A screen that is still arriving refuses a click: it is asked again until it takes it. */
+/** A screen that is still arriving refuses a click: it is asked again until it takes it,
+ * and one that still moves would have the click land beside. */
 const click = (css) => until(`a click on ${css}`, async () => {
   const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
+  if (!(await js(`const at = () => JSON.stringify(arguments[0].getBoundingClientRect()); arguments[0].scrollIntoView({ block: "nearest" }); const was = at(); return new Promise((r) => setTimeout(() => r(was === at() && !document.getAnimations().some((a) => a.playState === "running" && a.effect.target?.contains(arguments[0]))), 60))`, el))) return false;
   await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
   return true;
 });
@@ -341,6 +346,31 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await js("document.querySelector('[data-changed=\"feature/questions-inbox\"] summary').click()");
   await shows("The test wrote this.");
   await shot("branch");
+  // A decision is shared from the branch, and the link leads back to it from another one.
+  const shared = "decision/how-a-brick-is-read-first";
+  await go(`#/${shared}`);
+  await click("[data-share]");
+  const link = await until("the link is made", () => js("return document.querySelector('[data-link]')?.textContent"));
+  assert.equal(link, `scrumia://example.org/acme/shop?branch=une-boite-plus-claire&at=${shared}`);
+  await shot("share");
+  await press("Copy the link");
+  await shows("The link is copied.");
+  await go("#/branches");
+  await click('[data-branch=main] button');
+  await shows("You are now on main");
+  await search();
+  await type("#query", link);
+  await until("the link is recognised", () => js("return document.querySelector('#answers [role=option]')?.dataset.href.startsWith('#/shared/')"));
+  await click("#answers [role=option]");
+  await shows("This page is on another branch");
+  await shot("shared");
+  await press("Work on this one");
+  await until("the page shared is open", () => js("return location.hash === arguments[0]", `#/${shared}`));
+  assert.equal(git(project, "branch", "--show-current"), "une-boite-plus-claire");
+  await go(`#/shared/${encodeURIComponent("scrumia://example.org/acme/other?at=todo")}`);
+  await shows("Get other first");
+  await shows("https://example.org/acme/other");
+  await shot("shared-unknown");
   await go("#/branches");
   await click('[data-branch=main] button');
   await shows("You are now on main");

@@ -31,7 +31,7 @@ cargo run --manifest-path studio/Cargo.toml -p scrumia-studio
 
 It opens the project it is started in, or the folder given as its argument.
 
-It remembers the projects it opened, so one window serves them all, and it starts, records, sends, receives and proposes branches with the `git` of the machine (2.38 or newer), and `gh` signed in for proposals.
+It remembers the projects it opened, so one window serves them all, and it starts, records, sends, receives and proposes branches with the `git` of the machine (2.38 or newer), and `gh` signed in for proposals. **Share** gives a link to the page on screen, which a colleague pastes in the search of their own studio.
 
 Its interface is compiled in: `cargo run` builds it again when one of its files changed.
 

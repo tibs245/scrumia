@@ -3,7 +3,7 @@
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::board::{self, Board};
-use scrumia_spec::{branch, decision, documentation, icon, news, preferences, projects, proposal, search, studio, translate, workspace, Project};
+use scrumia_spec::{branch, decision, documentation, icon, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -227,6 +227,20 @@ fn pull_request(root: State<Root>, seen: State<Seen>) -> Result<Option<workspace
     Ok(found)
 }
 
+/// The address of what is on screen, for someone else who has the studio.
+#[tauri::command(async)]
+fn share(root: State<Root>, at: String) -> Result<String, String> {
+    link::share(&root.get()?, &at)
+}
+
+#[tauri::command(async)]
+fn follow(root: State<Root>, seen: State<Seen>, link: String) -> Result<link::Followed, String> {
+    let found = link::follow(&projects::path()?, root.get().ok().as_deref(), &link)?;
+    // Shown in full beside the button that opens it.
+    seen.pull(&found.address)?;
+    Ok(found)
+}
+
 #[tauri::command]
 fn decide(root: State<Root>, id: String, to: String, reason: String) -> Result<(), String> {
     proposal::decide(&root.get()?, &id, &to, &reason).map(|_| ())
@@ -284,7 +298,7 @@ fn main() {
         .manage(Seen::default())
         .invoke_handler(tauri::generate_handler![
             studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon, translate, projects, forget, workspace,
-            branches, branch, start_branch, switch_branch, record, send, receive, catch_up, propose, pull_request
+            branches, branch, start_branch, switch_branch, record, send, receive, catch_up, propose, pull_request, share, follow
         ])
         .run(tauri::generate_context!())
         .expect("the window opens");

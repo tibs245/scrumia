@@ -47,6 +47,8 @@ export const TOLD: Record<string, string> = {
   "`{name}` and `{against}` have no beginning in common, so they cannot be compared.": "`{name}` et `{against}` n'ont aucun début en commun\u00a0: on ne peut pas les comparer.",
   "The server does not know who you are on this machine: sign in to it first (for GitHub, `gh auth login`).": "Le serveur ne sait pas qui vous êtes sur cette machine\u00a0: connectez-vous d'abord (pour GitHub, `gh auth login`).",
   "The server cannot be reached: look at your connection, then try again.": "Le serveur est injoignable\u00a0: vérifiez votre connexion, puis réessayez.",
+  "The `origin` of this project is not an address others can reach.": "L'`origin` de ce projet n'est pas une adresse que les autres peuvent atteindre.",
+  "This is not a link made by the studio, or a part of it is missing.": "Ce n'est pas un lien fait par le studio, ou il en manque un morceau.",
   "Another program is using git on this project right now: try again in a moment.": "Un autre programme utilise git sur ce projet en ce moment\u00a0: réessayez dans un instant.",
   "This is the answer that came back: {}": "Voici la réponse reçue\u00a0: {0}",
   "Nothing was received.": "Rien n'a été reçu.", "Nothing was changed.": "Rien n'a changé.", "Nothing was sent.": "Rien n'a été envoyé.", "Nothing was recorded.": "Rien n'a été enregistré.",

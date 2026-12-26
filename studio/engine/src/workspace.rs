@@ -70,7 +70,7 @@ struct Tip {
 pub(crate) struct Repo {
     top: PathBuf,
     /// From the top to the project, `` or `docs/`.
-    prefix: String,
+    pub(crate) prefix: String,
     pub(crate) branch: Option<String>,
     pub(crate) main: Option<String>,
     remote: bool,
@@ -210,7 +210,12 @@ impl Repo {
         Ok(on)
     }
 
-    fn shared(&self) -> Result<(), String> {
+    /// Here or on the server, as last heard of.
+    pub(crate) fn has(&self, name: &str) -> bool {
+        self.here.contains_key(name) || self.origin.contains_key(name)
+    }
+
+    pub(crate) fn shared(&self) -> Result<(), String> {
         if self.remote { Ok(()) } else { Err("This project is on this machine only: it has no `origin` to share with.".into()) }
     }
 
@@ -220,7 +225,7 @@ impl Repo {
         if known { Ok(()) } else { Err("Git does not know who you are yet, and signs everything it records: give it your name (`git config --global user.name`) and your address (`git config --global user.email`) once.".into()) }
     }
 
-    fn fetch(&self) -> Result<(), String> {
+    pub(crate) fn fetch(&self) -> Result<(), String> {
         self.act(&["fetch", "--quiet", "origin"], None, "Nothing was received.").map(|_| ())
     }
 

@@ -1,6 +1,6 @@
 import { queryOptions, useMutation, useQueryClient, type QueryClient, type UseMutationOptions } from "@tanstack/react-query";
 import { ask, live } from "./window";
-import type { Board, Branch, BranchView, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+import type { Board, Branch, BranchView, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
 
 const keys = {
   studio: { all: ["studio"] as const },
@@ -11,6 +11,7 @@ const keys = {
   pullRequest: { all: ["pull-request"] as const },
   tickets: { all: ["tickets"] as const, list: (finished: boolean) => ["tickets", finished] as const },
   pages: { all: ["pages"] as const, detail: (id: string) => ["pages", id] as const },
+  links: { all: ["links"] as const, write: (at: string) => ["links", "to", at] as const, follow: (link: string) => ["links", "from", link] as const },
   answers: { all: ["answers"] as const, search: (words: string) => ["answers", words] as const },
 };
 const minutes = (n: number) => n * 60_000;
@@ -28,6 +29,12 @@ export const pullRequestQueries = { all: () => queryOptions({ queryKey: keys.pul
 export const ticketQueries = { list: (finished: boolean) => queryOptions({ queryKey: keys.tickets.list(finished), queryFn: () => ask<Board>("tickets", { finished }), staleTime: Infinity, retry: false, refetchOnWindowFocus: false }) };
 export const pageQueries = { detail: (id: string) => queryOptions({ queryKey: keys.pages.detail(id), queryFn: () => ask<string>("page", { id }), staleTime: 0 }) };
 export const answerQueries = { search: (words: string) => queryOptions({ queryKey: keys.answers.search(words), queryFn: () => ask<Hit[]>("find", { query: words }), enabled: live && words !== "", staleTime: minutes(1) }) };
+
+/** Following asks the server what is new: once when the person arrives, and after what they do about it. */
+export const linkQueries = {
+  write: (at: string) => queryOptions({ queryKey: keys.links.write(at), queryFn: () => ask<string>("share", { at }), staleTime: 0, retry: false, enabled: live }),
+  follow: (link: string) => queryOptions({ queryKey: keys.links.follow(link), queryFn: () => ask<Followed>("follow", { link }), staleTime: 0, retry: false, refetchOnWindowFocus: false, enabled: live }),
+};
 
 export type Kept = { path: string | null; chosen: Record<string, string> };
 const STORED = "scrumia-preferences";
@@ -50,7 +57,7 @@ function useWrite<Out, In>(work: (input: In) => Promise<Out>, changes: Key[], { 
   } });
 }
 const SPECS: Key[] = ["studio", "workspace", "branches", "answers"];
-const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "pages", "projects", "pullRequest"];
+const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "pages", "projects", "pullRequest", "links"];
 
 export const useSettle = (o?: Options<void, { id: string; option: string; own: string; said: string }>) => useWrite((x) => ask<void>("settle", x), SPECS, o);
 export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string }>) => useWrite((x) => ask<void>("decide", x), SPECS, o);

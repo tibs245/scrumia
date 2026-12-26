@@ -32,6 +32,7 @@ import { MapScreen } from "./features/relations/MapScreen";
 import { RelationsScreen } from "./features/relations/RelationsScreen";
 import { ProposalScreen } from "./features/roadmap/ProposalScreen";
 import { RoadmapScreen } from "./features/roadmap/RoadmapScreen";
+import { SharedScreen } from "./features/share/SharedScreen";
 import { TicketsScreen } from "./features/tickets/TicketsScreen";
 import { TodoScreen } from "./features/todo/TodoScreen";
 import { TreeScreen } from "./features/tree/TreeScreen";
@@ -43,6 +44,7 @@ import { say, status } from "./lib/say";
 import { Prose } from "./ui/text";
 import { useStore } from "./lib/store";
 import { reason } from "./lib/told";
+import { live } from "./lib/window";
 
 function screenOf({ screen, rest }: Route): ReactNode {
   switch (screen) {
@@ -68,6 +70,7 @@ function screenOf({ screen, rest }: Route): ReactNode {
     case "project": return <SettingsScreen />;
     case "projects": return <ProjectsScreen />;
     case "preferences": return <PreferencesScreen />;
+    case "shared": return <SharedScreen link={rest} />;
     case "find": return <FindScreen words={rest} />;
     default: return <TreeScreen />;
   }
@@ -76,6 +79,7 @@ function screenOf({ screen, rest }: Route): ReactNode {
 function reachable(m: Model, route: Route): Route {
   const place = placeOf(route);
   const there = isScreen(route.screen) && (!place || isThere(place, m)) && !(route.screen === "tickets" && !isThere("tickets", m));
+  if (route.screen === "shared") return live ? route : { screen: "", rest: "" };
   return there ? route : { screen: "", rest: "" };
 }
 

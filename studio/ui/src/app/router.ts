@@ -9,6 +9,8 @@ export function routeOf(hash: string): Route {
   return { screen, rest: rest.join("/") };
 }
 export const go = (href: string) => void (location.hash = href);
+export const hrefOf = (at: string) => `#/${at.split("/").map(encodeURIComponent).join("/")}`;
+export const sharedAt = (link: string) => `#/shared/${encodeURIComponent(link)}`;
 export const pageAt = (id: string) => `#/page/${encodeURIComponent(id)}`;
 export const branchAt = (name: string) => `#/branch/${encodeURIComponent(name)}`;
 export const areaAt = (name: string) => `#/area/${encodeURIComponent(name)}`;
