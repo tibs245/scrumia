@@ -5,7 +5,7 @@ use serde::Serialize;
 use std::collections::BTreeMap;
 
 pub const KINDS: [&str; 4] = ["constraint", "data", "mechanism", "feature"];
-pub const VIEWS: [&str; 7] = ["Why", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"];
+pub const VIEWS: [&str; 8] = ["Why", "Scope", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"];
 
 /// How a screen is reached without another one leading to it: where people arrive, or from
 /// everywhere, as with a menu.
@@ -18,6 +18,15 @@ pub type Args = BTreeMap<String, String>;
 pub struct Use {
     pub id: String,
     pub args: Args,
+}
+
+/// One of its rules takes the place of a rule it includes, for this brick and all that
+/// include it. The rule replaced holds everywhere else.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Overwrite {
+    /// `kind/name.fact`, the rule set aside.
+    pub target: String,
+    pub by: String,
 }
 
 /// From this screen one can go to that one, by doing this. It includes nothing.
@@ -47,6 +56,7 @@ pub struct Brick {
     pub area: Option<String>,
     pub params: Vec<String>,
     pub uses: Vec<Use>,
+    pub overwrites: Vec<Overwrite>,
     pub leads: Vec<Move>,
     pub reached: Option<String>,
     pub sketch: Option<String>,
@@ -157,6 +167,18 @@ fn parse_move(s: &str) -> Result<Move, String> {
     Ok(Move { id: id.into(), by: by.into() })
 }
 
+/// `kind/name.fact (own-fact)`.
+fn parse_overwrite(s: &str) -> Result<Overwrite, String> {
+    let (target, rest) = s.trim().split_once(' ').unwrap_or((s.trim(), ""));
+    let whole = target.split_once('.').is_some_and(|(id, fact)| is_id(crate::module::split(id).map_or(id, |(_, own)| own)) && is_name(fact));
+    if !whole {
+        return Err(format!("`{target}` is not a rule: overwrite names one as kind/name.rule"));
+    }
+    let by = rest.trim().strip_prefix('(').and_then(|r| r.strip_suffix(')')).map(|b| b.trim().trim_matches('`')).filter(|b| is_name(b));
+    let by = by.ok_or_else(|| format!("say between parentheses which rule of this brick takes its place: `- overwrite: {target} (…)`"))?;
+    Ok(Overwrite { target: target.into(), by: by.into() })
+}
+
 /// Nothing outside the format is accepted: a sentence the tool cannot place would be a
 /// sentence nobody is served, and it would be lost when an approval rewrites the file.
 pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
@@ -223,6 +245,13 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "area" => brick.area = Some(value.trim().to_string()),
         "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
         "uses" => brick.uses.push(parse_use(value)?),
+        "overwrite" => {
+            let o = parse_overwrite(value)?;
+            if brick.overwrites.iter().any(|x| x.target == o.target) {
+                return Err(format!("{} is overwritten twice", o.target));
+            }
+            brick.overwrites.push(o);
+        }
         "leads" => {
             let to = parse_move(value)?;
             if brick.leads.contains(&to) {
@@ -233,7 +262,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "reached" if ![START, ANYWHERE].contains(&value.trim()) => return Err(format!("`reached` is `{START}` or `{ANYWHERE}`")),
         "reached" => brick.reached = Some(value.trim().to_string()),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
-        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses, leads, reached or sketch")),
+        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached or sketch")),
     }
     Ok(())
 }
@@ -270,6 +299,9 @@ pub fn render(brick: &Brick) -> String {
     }
     for u in &brick.uses {
         head += &format!("- uses: {}\n", render_use(u));
+    }
+    for o in &brick.overwrites {
+        head += &format!("- overwrite: {} ({})\n", o.target, o.by);
     }
     for m in &brick.leads {
         head += &format!("- leads: {} ({})\n", m.id, m.by);

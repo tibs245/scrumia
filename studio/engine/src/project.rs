@@ -2,7 +2,7 @@
 //! asks for is computed here on demand; nothing computed is ever written back.
 
 use crate::area::{self, Area};
-use crate::brick::{self, Args, Brick};
+use crate::brick::{self, Args, Brick, Fact};
 use crate::decision::{self, Decision};
 pub use crate::git::git;
 use crate::journey::{self, Journey};
@@ -183,6 +183,23 @@ impl Project {
             out.push(next);
         }
         out
+    }
+
+    /// Among bricks read together, each rule another one takes the place of, with that other.
+    pub fn overwritten(&self, together: &[Included]) -> BTreeMap<String, BTreeSet<String>> {
+        let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        for b in together.iter().filter_map(|i| self.bricks.get(&i.id)) {
+            for o in &b.overwrites {
+                out.entry(o.target.clone()).or_default().insert(format!("{}.{}", b.id, o.by));
+            }
+        }
+        out
+    }
+
+    /// The facts of one of these bricks that still hold when they are all read together.
+    pub fn in_force(&self, id: &str, together: &[Included]) -> Vec<&Fact> {
+        let gone = self.overwritten(together);
+        self.bricks.get(id).into_iter().flat_map(|b| &b.facts).filter(|f| !gone.contains_key(&format!("{id}.{}", f.name))).collect()
     }
 
     pub fn direct_dependents(&self, id: &str) -> Vec<&str> {

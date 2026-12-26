@@ -20,7 +20,7 @@ import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
 
 /** What each reader sets aside. */
-const READINGS: Record<string, ListName[]> = { All: [], Product: ["Contract", "Criteria", "Technical"], Developer: ["Why"], Test: ["Why", "Screen", "Rules", "Constraints", "Contract", "Technical"] };
+const READINGS: Record<string, ListName[]> = { All: [], Product: ["Contract", "Criteria", "Technical"], Developer: ["Why"], Test: ["Why", "Screen", "Rules", "Constraints", "Contract", "Technical", "Scope"] };
 const LENGTHS = { short: "Summaries", titles: "Titles", full: "In full" } as const;
 const roomy = matchMedia("(min-width: 1101px)");
 
@@ -45,16 +45,17 @@ const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: R
 
 export function BrickScreen({ id }: { id: string }) {
   const m = useProject();
-  const { hidden, off, length: asked, rail: railOpen } = useReading();
+  const { hidden, off, length: asked, rail: railOpen, replaced } = useReading();
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
   const included = m.included(b);
   const why = reasonsOf(b);
   // A rule the drawing shows is read beside it, not a second time in its list.
   const draws = b.sketch && !hidden.has("Screen") && !off.has(originOf(b)) ? b.sketch : null;
-  const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [] });
+  const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [], replaced });
+  const gone = m.overwritten(b);
   const all = [b, ...included.map((x) => x.b)];
-  const facts = all.flatMap((x) => x.facts.filter((f) => f.view !== "Why").map((f) => ({ list: listOf(x, f), origin: originOf(x) })));
+  const facts = [...new Set(all)].flatMap((x) => x.facts.filter((f) => f.view !== "Why" && (replaced || !gone.has(`${x.id}.${f.name}`))).map((f) => ({ list: listOf(x, f), origin: originOf(x) })));
   const present = LIST_NAMES.filter((l) => (l === "Why" ? why.length : (l === "Screen" && b.sketch) || facts.some((x) => x.list === l)));
   const howMany = (l: ListName) => (l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : lines.filter((x) => x.list === l).length);
   const same = Object.keys(READINGS).find((r) => READINGS[r]!.length === hidden.size && READINGS[r]!.every((v) => hidden.has(v)));
@@ -79,6 +80,7 @@ export function BrickScreen({ id }: { id: string }) {
           <H3 className={railTitle}>{t("Types of information")}</H3>
           {present.map((l) => <Eye key={l} on={!hidden.has(l)} name={t(LISTS[l][0])} sign={<ListMark list={l} />} n={howMany(l)} onFlip={hide(l)} />)}
           {origins.length > 1 && <><H3 className={railTitle}>{t("Origin")}</H3>{origins.map((o) => <Eye key={o} on={!off.has(o)} name={o || t("This project")} sign={<OriginMark module={o || null} />} n={facts.filter((x) => x.origin === o).length} onFlip={() => read({ off: flipped(off, o) })} />)}</>}
+          {gone.size > 0 && <><H3 className={railTitle}>{t("Replaced rules")}</H3><Eye on={replaced} name={t("Show them, crossed out")} sign={<Icon name="replace" />} n={gone.size} onFlip={() => read({ replaced: !replaced })} /></>}
         </details>
         <Stack gap={6}>
           {shown.map((l) => l === "Screen" && draws

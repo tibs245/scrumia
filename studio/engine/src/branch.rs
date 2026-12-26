@@ -35,6 +35,8 @@ pub struct BrickChange {
     pub what: &'static str,
     pub facts: Vec<FactChange>,
     pub uses: Uses,
+    /// The rules it sets aside, or no longer does.
+    pub overwrites: Uses,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -118,7 +120,7 @@ fn bricks(before: &Project, now: &Project) -> Vec<BrickChange> {
         .filter_map(|id| {
             let (old, new) = (before.bricks.get(id), now.bricks.get(id));
             let what = what(old, new)?;
-            Some(BrickChange { id: id.clone(), title: new.or(old)?.title.clone(), what, facts: facts(old, new), uses: Uses { added: lacks(new, old), removed: lacks(old, new) } })
+            Some(BrickChange { id: id.clone(), title: new.or(old)?.title.clone(), what, facts: facts(old, new), uses: Uses { added: lacks(new, old), removed: lacks(old, new) }, overwrites: Uses { added: spares(new, old), removed: spares(old, new) } })
         })
         .collect()
 }
@@ -127,6 +129,11 @@ fn bricks(before: &Project, now: &Project) -> Vec<BrickChange> {
 fn lacks(of: Option<&Brick>, other: Option<&Brick>) -> Vec<String> {
     let ids: BTreeSet<&String> = of.iter().flat_map(|b| &b.uses).filter(|u| !other.is_some_and(|o| o.uses.contains(u))).map(|u| &u.id).collect();
     ids.into_iter().cloned().collect()
+}
+
+/// What `of` overwrites and `other` does not.
+fn spares(of: Option<&Brick>, other: Option<&Brick>) -> Vec<String> {
+    of.iter().flat_map(|b| &b.overwrites).filter(|x| !other.is_some_and(|o| o.overwrites.contains(x))).map(|x| x.target.clone()).collect()
 }
 
 fn facts(old: Option<&Brick>, new: Option<&Brick>) -> Vec<FactChange> {
@@ -174,7 +181,7 @@ pub fn brief(v: &View) -> String {
         b.uses.added.iter().map(said).chain(b.uses.removed.iter().filter(|id| !b.uses.added.contains(id)).map(|id| format!("no longer includes {id}"))).collect()
     };
     let brick = |b: &BrickChange| {
-        let inside: Vec<String> = b.facts.iter().map(|f| format!("{} {}", f.what, f.name)).chain(uses(b)).collect();
+        let inside: Vec<String> = b.facts.iter().map(|f| format!("{} {}", f.what, f.name)).chain(uses(b)).chain(b.overwrites.added.iter().map(|t| format!("overwrites {t}"))).chain(b.overwrites.removed.iter().filter(|t| !b.overwrites.added.contains(t)).map(|t| format!("no longer overwrites {t}"))).collect();
         match b.what {
             CHANGED if inside.is_empty() => format!("{}: its heading changed", b.id),
             CHANGED => format!("{}: {}", b.id, inside.join(", ")),

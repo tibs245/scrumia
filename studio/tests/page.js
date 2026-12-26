@@ -259,7 +259,7 @@ async function soon(read, expected, says) {
       await soon(() => page.locator("[data-fact][open]").count(), 0);
       await page.getByRole("button", { name: "All", exact: true }).click();
       // Always the same lists in the same order, the essential first, each line with its origin.
-      await soon(() => page.locator("main [data-sorted] h2").allInnerTexts(), ["1. Rules", "2. Constraints", "3. Contract and data", "4. Acceptance criteria", "5. Technical"]);
+      await soon(() => page.locator("main [data-sorted] h2").allInnerTexts(), ["1. Rules", "2. Constraints", "3. Contract and data", "4. Acceptance criteria", "5. Technical", "6. Scope"]);
       const inboxRules = page.locator("main [data-sorted]").first().locator("[data-fact]");
       const essential = data.bricks.find((b) => b.id === "feature/questions-inbox").facts.filter((f) => f.case === "essential").length;
       assert.deepEqual((await inboxRules.evaluateAll((all) => all.map((x) => x.querySelector("[data-notes]").textContent.startsWith("Essential")))).lastIndexOf(true), essential - 1);
@@ -347,6 +347,51 @@ async function soon(read, expected, says) {
   await page.getByRole("button", { name: /^scrumia-design/ }).click();
   await soon(() => from.count(), 0);
   assert.ok(await page.locator("[data-sorted] [data-fact]").count());
+
+  // A feature that replaces a shared rule by one of its own: none of this project's does, so one is lent to it.
+  const other = await browser.newPage({ viewport: sizes.wide });
+  other.setDefaultTimeout(8000);
+  other.on("pageerror", (e) => errors.push(String(e)));
+  await other.addInitScript(() => { let kept; Object.defineProperty(window, "SNAPSHOT", { get: () => kept, set: (v) => { v.bricks.find((b) => b.id === "feature/questions-inbox").overwrites = [{ target: "constraint/one-write-queue.nothing-lost", by: "park-instead-of-block" }]; kept = v; } }); });
+  await other.goto(`file://${page_}#/brick/feature/questions-inbox`);
+  const replaced = other.locator("[data-replaced]");
+  const its = other.locator("[data-rule-id='constraint/one-write-queue.nothing-lost']");
+  await other.locator("[data-sorted]").first().waitFor();
+  assert.deepEqual([await replaced.count(), await its.count()], [0, 0], "a replaced rule is still followed");
+  await other.locator("[data-fact]", { has: other.locator("[data-rule-id='feature/questions-inbox.park-instead-of-block']") }).first().locator("[data-instead]", { hasText: "constraint/one-write-queue.nothing-lost" }).waitFor({ state: "attached" });
+  // Written in a prompt, the rule set aside would be followed.
+  await other.locator("[data-prompt=brick]").click();
+  const box = other.getByRole("textbox", { name: "The prompt" });
+  assert.match(await box.inputValue(), /`feature\/questions-inbox`[^]*scrumia-spec show feature\/questions-inbox --full`/);
+  await other.getByRole("combobox", { name: "What the agent reads" }).selectOption("test");
+  assert.match(await box.inputValue(), /--full --view test`/);
+  await other.getByRole("combobox", { name: "What the agent reads" }).selectOption("all");
+  await other.getByRole("checkbox").check();
+  const written = await box.inputValue();
+  assert.ok(written.includes("- park-instead-of-block: ") && written.includes("- one-process: ") && written.includes("- what-it-is-not: "));
+  assert.ok(!written.includes("nothing-lost"), "a replaced rule is in the prompt");
+  assert.ok(!/\{\w+\}/.test(written), "a value is missing from the prompt");
+  await other.getByRole("button", { name: "Change it" }).click();
+  assert.match(await box.inputValue(), /What I want: $/);
+  await other.keyboard.press("Escape");
+  await other.getByRole("button", { name: /crossed out/ }).click();
+  await replaced.locator("del").waitFor();
+  await replaced.locator("summary").click();
+  await replaced.getByText("In its place").waitFor();
+  assert.equal(await replaced.locator("[data-prompt]").count(), 0);
+  // A shared rule still followed here comes with the way to replace it.
+  const shared = other.locator("[data-fact]", { has: other.locator("[data-rule-id='constraint/kept-on-the-machine.a-buffer']") });
+  await shared.locator("summary").click();
+  await shared.locator("[data-prompt=rule]").click();
+  await other.getByRole("button", { name: "Replace it here" }).click();
+  assert.match(await box.inputValue(), /`- overwrite: constraint\/kept-on-the-machine\.a-buffer \(/);
+  await other.keyboard.press("Escape");
+  // Where a feature stops is there, folded.
+  assert.equal(await other.locator("[data-perimeter]").getAttribute("open"), null);
+  assert.equal(await other.locator("[data-perimeter] [data-fact]").first().isVisible(), false);
+  await other.locator("[data-perimeter] > summary").click();
+  await other.locator("[data-perimeter] [data-fact]").first().waitFor();
+
   assert.deepEqual(errors, []);
   await browser.close();
   console.log("page: every screen opens, fits and leads somewhere");

@@ -261,6 +261,9 @@ pub fn bring(project: &mut Project, composition: &Composition) {
             for u in b.uses.iter_mut().filter(|u| split(&u.id).is_none()) {
                 u.id = format!("{}:{}", m.name, u.id);
             }
+            for o in b.overwrites.iter_mut().filter(|o| split(&o.target).is_none()) {
+                o.target = format!("{}:{}", m.name, o.target);
+            }
             wrong.extend(problems.into_iter().map(|p| (id.clone(), p)));
             if b.sketch.take().is_some() {
                 wrong.push((id.clone(), "a module's brick has no drawing".into()));

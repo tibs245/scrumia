@@ -14,8 +14,10 @@ const Told = ({ title, some, children }: { title: string; some: boolean; childre
 
 export function Glance({ b, included, wide }: { b: Brick; included: Included[]; wide: boolean }) {
   const m = useProject();
-  const own = (v: View) => b.facts.filter((f) => f.view === v).length;
-  const all = (v: View) => own(v) + included.reduce((n, x) => n + x.b.facts.filter((f) => f.view === v).length, 0);
+  const gone = m.overwritten(b);
+  const held = (x: Brick, v: View) => x.facts.filter((f) => f.view === v && !gone.has(`${x.id}.${f.name}`)).length;
+  const own = (v: View) => held(b, v);
+  const all = (v: View) => own(v) + included.reduce((n, x) => n + held(x.b, v), 0);
   const isFeature = b.kind === "feature";
   const shares = [...m.sharing(b)];
   const others = isFeature ? shares.filter(([, by]) => !m.onlyConstraints(by)).map(([f]) => f) : m.reached(b);

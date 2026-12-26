@@ -14,6 +14,7 @@ import { BrickLinks } from "~/ui/links";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
 import { H2, H3, Prose } from "~/ui/text";
+import { PromptButton } from "~/features/prompt/Prompt";
 import { closeDrawer, drawn } from "./drawn";
 import { IconPicker } from "./IconPicker";
 import { Reasons, reasonsOf } from "./Reasons";
@@ -62,9 +63,9 @@ function Inside({ b }: { b: Brick }) {
         <Button look="bare" icon="x" aria-label={t("Close")} onClick={closeDrawer} />
       </header>
       <div className={css({ p: "5", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignContent: "start" })}>
-        <Row><LinkButton look="go" href={m.href(b.id)}>{t("Read it")}</LinkButton><LinkButton icon="share-2" href={`#/relations/${b.id}`}>{t("See its relations")}</LinkButton></Row>
+        <Row><LinkButton look="go" href={m.href(b.id)}>{t("Read it")}</LinkButton><LinkButton icon="share-2" href={`#/relations/${b.id}`}>{t("See its relations")}</LinkButton><PromptButton about={{ of: "brick", b }} /></Row>
         <IconPicker b={b} />
-        {why ? <p lang="" data-why="">{told(why)}</p> : <>{(b.kind === "constraint" || reasonsOf(b).length > 0) && <Listed title={t("Why it exists")} some><Reasons b={b} /></Listed>}<Listed title={t("What it asks for")} some>{b.facts.filter((f) => f.view !== "Criteria" && f.view !== "Why").map((f) => <div key={f.name} lang=""><b>{worded(f.name)}</b><p className={css({ color: "text-soft" })}>{told(f)}</p></div>)}</Listed></>}
+        {why ? <p lang="" data-why="">{told(why)}</p> : <>{(b.kind === "constraint" || reasonsOf(b).length > 0) && <Listed title={t("Why it exists")} some><Reasons b={b} /></Listed>}<Listed title={t("What it asks for")} some>{b.facts.filter((f) => !["Criteria", "Why", "Scope"].includes(f.view)).map((f) => <div key={f.name} lang=""><b>{worded(f.name)}</b><p className={css({ color: "text-soft" })}>{told(f)}</p></div>)}</Listed></>}
         {b.kind === "feature" && <Row>{tagsOf(m, b).map(([k, x]) => <span key={k} className={cx(css({ display: "inline-flex", alignItems: "center", gap: "2", fontSize: "sm" }), x.waits && css({ color: "human" }))}><Icon name={x.icon} />{t(x.name)}</span>)}</Row>}
         <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "4" })}>{figures.map(([n, what]) => <div key={what} className={css({ display: "flex", flexDirection: "column-reverse", justifyContent: "flex-end" })}><dt className={css({ color: "text-soft", fontSize: "sm", lineHeight: "snug" })}>{what}</dt><dd className={css({ fontFamily: "display", fontWeight: "strong", fontSize: "lg", lineHeight: "snug" })}>{n}</dd></div>)}</dl>
         <Listed title={t("Leads to")} some={Boolean(b.leads?.length)}><BrickLinks ids={[...new Set(b.leads?.map((x) => x.id))]} /></Listed>

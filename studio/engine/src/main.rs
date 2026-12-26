@@ -416,10 +416,11 @@ fn get_proposal<'a>(project: &'a Project, a: &Args) -> Result<&'a proposal::Prop
 fn views(name: Option<&str>) -> Result<Vec<&'static str>, String> {
     Ok(match name {
         None => VIEWS.to_vec(),
-        Some("product") => vec!["Why", "Rules", "Screen"],
-        Some("dev") => vec!["Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
-        Some("screen") => vec!["Screen", "Rules"],
-        Some("test") => vec!["Criteria"],
+        // Whoever builds is told where to stop, whatever they came to read.
+        Some("product") => vec!["Why", "Scope", "Rules", "Screen"],
+        Some("dev") => vec!["Scope", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
+        Some("screen") => vec!["Scope", "Screen", "Rules"],
+        Some("test") => vec!["Scope", "Criteria"],
         Some(other) => return Err(format!("unknown view `{other}`: product, dev, screen or test")),
     })
 }
@@ -439,6 +440,7 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
         let (shown, left): (Vec<_>, Vec<_>) = all.iter().enumerate().partition(|(n, i)| whole(*n, i));
         let brick = |(_, i): &(usize, &Included)| {
             let mut b = project.bricks[&i.id].clone();
+            b.facts = project.in_force(&i.id, &all).into_iter().cloned().collect();
             b.facts.retain(|f| views.contains(&f.view.as_str()));
             b.facts.iter_mut().for_each(|f| f.text = fill(&f.text, &i.args));
             b
@@ -450,7 +452,7 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
     let mut left = vec![];
     for (n, i) in all.iter().enumerate() {
         if n == 0 || a.full || with.contains(&i.id.as_str()) {
-            print_brick(project, i, &views);
+            print_brick(project, i, &all, &views);
         } else {
             left.push(i);
         }
@@ -479,18 +481,21 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
     Ok(())
 }
 
-fn print_brick(project: &Project, i: &Included, views: &[&str]) {
+fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[&str]) {
     let b: &brick::Brick = &project.bricks[&i.id];
+    let held = project.in_force(&b.id, together);
+    // The rule set aside is named, never quoted: read, it would be followed.
+    let instead = |name: &str| b.overwrites.iter().filter(|o| o.by == name).map(|o| format!(" (overwrites {})", o.target)).collect::<String>();
     say!("[{}] {}", b.id, b.title);
     for v in views {
-        let facts: Vec<_> = b.facts.iter().filter(|f| f.view == *v).collect();
+        let facts: Vec<_> = held.iter().filter(|f| f.view == *v).collect();
         let moves = if *v == "Screen" { moves(project, b) } else { vec![] };
         if !facts.is_empty() || !moves.is_empty() {
             say!("{v}");
         }
         for f in facts {
             let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
-            say!("- {}{case}: {}", f.name, fill(&f.text, &i.args));
+            say!("- {}{case}{}: {}", f.name, instead(&f.name), fill(&f.text, &i.args));
         }
         for m in moves {
             say!("- {m}");

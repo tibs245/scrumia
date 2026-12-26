@@ -5,6 +5,8 @@ import type { Kind } from "./types";
 /** What is shown and hidden while reading: it holds from one brick to the next, until the window closes. */
 export const reading = createStore({
   hidden: new Set<ListName>(), off: new Set<string>(), length: "short" as "short" | "titles" | "full", kindsOff: new Set<Kind>(), tags: new Set<string>(),
+  /** Rules another one replaces are left out, until asked for. */
+  replaced: false,
   marks: true, unfold: false, seen: null as string | null, rail: null as boolean | null,
 });
 type Reading = ReturnType<typeof reading.get>;

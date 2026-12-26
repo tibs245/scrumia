@@ -3,7 +3,7 @@
 
 use crate::area::Area;
 use crate::board::Tickets;
-use crate::brick::{Fact, Move, Use, KINDS, VIEWS};
+use crate::brick::{Fact, Move, Overwrite, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
@@ -22,7 +22,7 @@ use std::collections::BTreeMap;
 #[derive(Serialize)]
 pub struct Studio<'a> {
     pub kinds: [&'static str; 4],
-    pub views: [&'static str; 7],
+    pub views: [&'static str; 8],
     pub bricks: Vec<BrickView<'a>>,
     /// Words of the middle feature, to say what "big" is here.
     pub middle: usize,
@@ -56,6 +56,7 @@ pub struct BrickView<'a> {
     pub area: Option<&'a str>,
     pub params: &'a [String],
     pub uses: &'a [Use],
+    pub overwrites: &'a [Overwrite],
     pub leads: &'a [Move],
     pub reached: Option<&'a str>,
     pub facts: &'a [Fact],
@@ -128,6 +129,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 area: b.area.as_deref(),
                 params: &b.params,
                 uses: &b.uses,
+                overwrites: &b.overwrites,
                 leads: &b.leads,
                 reached: b.reached.as_deref(),
                 facts: &b.facts,

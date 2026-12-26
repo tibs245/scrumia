@@ -38,7 +38,8 @@ const Lot = ({ hue, sign, title, n, children }: { hue: string; sign: ReactNode; 
 export function Sketch({ b, sketch: { html, rules }, included }: { b: Brick; sketch: NonNullable<Brick["sketch"]>; included: Included[] }) {
   const m = useProject();
   const { off } = useReading();
-  const left = (x: Brick) => x.facts.filter((f) => f.view === "Screen" && !rules.includes(`${x.id}.${f.name}`));
+  const gone = m.overwritten(b);
+  const left = (x: Brick) => x.facts.filter((f) => f.view === "Screen" && !gone.has(`${x.id}.${f.name}`) && !rules.includes(`${x.id}.${f.name}`));
   const drawn = rules.flatMap((r, i) => {
     const [id, name] = r.split(".") as [string, string];
     const from = m.bricks.get(id);

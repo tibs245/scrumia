@@ -2,7 +2,7 @@
 export type Kind = "feature" | "constraint" | "data" | "mechanism";
 /** A criterion is no brick, yet it wears a mark of its own and is found the same way. */
 export type Marked = Kind | "criterion";
-export type View = "Why" | "Rules" | "Screen" | "Contract" | "Data" | "Technical" | "Criteria";
+export type View = "Why" | "Scope" | "Rules" | "Screen" | "Contract" | "Data" | "Technical" | "Criteria";
 export type Args = Record<string, string>;
 export type Fact = { name: string; view: View; case: string | null; was: string[]; text: string };
 export type SummaryLine = { facts: string[]; text: string; old?: boolean };
@@ -10,7 +10,7 @@ export type Move = { id: string; by: string };
 export type Weight = { total: number; parts: { id: string; args: Args; words: number }[]; criteria: number; tested: number; checks: { what: string; met: boolean; of?: [number, number] | null }[]; longest: [string, number] | null };
 export type Brick = {
   id: string; kind: Kind; module: string | null; title: string; icon: string | null; area: string | null; params: string[];
-  uses: { id: string; args: Args }[]; facts: Fact[]; titles: Record<string, string>; summaries: Record<string, SummaryLine[]>;
+  uses: { id: string; args: Args }[]; overwrites: { target: string; by: string }[]; facts: Fact[]; titles: Record<string, string>; summaries: Record<string, SummaryLine[]>;
   sketch: { html: string; rules: string[] } | null; weight: Weight; used_by: string[]; reaches: string[]; proposals: string[]; decisions: string[];
   leads?: Move[]; reached?: string | null;
 };
@@ -52,7 +52,7 @@ export type Branch = { name: string; current: boolean; main: boolean; published:
 export type BranchDecision = { id: string; title: string; situation: string; state: DecisionState; what: What; answer: string | null; impact: string; about: string[] };
 export type BranchView = {
   name: string; against: string;
-  bricks: { id: string; title: string; what: What; facts: { name: string; view: View; what: What; before: string | null; after: string | null }[]; uses: { added: string[]; removed: string[] } }[];
+  bricks: { id: string; title: string; what: What; facts: { name: string; view: View; what: What; before: string | null; after: string | null }[]; uses: { added: string[]; removed: string[] }; overwrites: { added: string[]; removed: string[] } }[];
   decisions: BranchDecision[]; waiting: BranchDecision[]; proposals: { id: string; title: string; state: ProposalState; what: What }[]; problems: Finding[]; contradictions: string[];
 };
 export type PullRequest = { number: number; title: string; url: string; draft: boolean; state: string };

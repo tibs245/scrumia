@@ -211,6 +211,64 @@ fn a_constraint_says_what_it_protects() {
     assert!(!told("## Why\n\n- `protects`: No question is lost.\n\n"));
 }
 
+/// A constraint asks one thing, a feature that includes it needs another.
+fn exception(line: &str) -> Project {
+    project(&[
+        ("specs/bricks/constraint/turns.md", "# Q\n\n## Why\n\n- `protects`: No question is lost.\n\n## Rules\n\n- `one`: One write at a time.\n- `two`: The second write waits.\n"),
+        ("specs/bricks/feature/inbox.md", &format!("# I\n\n- uses: constraint/turns\n{line}\n## Why\n\n- `value`: For whoever asks.\n\n## Rules\n\n- `both`: Two writes go at once.\n\n## Criteria\n\n- `ok` (nominal): Given x, when y, then z. Test: t.\n")),
+        ("specs/bricks/feature/other.md", "# O\n\n- uses: constraint/turns\n\n## Why\n\n- `value`: For someone else entirely.\n\n## Criteria\n\n- `fine` (nominal): Given a, when b, then c. Test: u.\n"),
+    ])
+}
+
+#[test]
+fn an_overwritten_rule_holds_everywhere_else() {
+    let p = exception("- overwrite: constraint/turns.one (both)\n");
+    assert_eq!(errors(&p), Vec::<String>::new());
+    let held = |id: &str| p.in_force("constraint/turns", &p.assemble(id)).into_iter().map(|f| f.name.as_str()).collect::<Vec<_>>();
+    assert_eq!(held("feature/inbox"), ["protects", "two"]);
+    assert_eq!(held("feature/other"), ["protects", "one", "two"]);
+    let words = |id: &str| scrumia_spec::weight::weigh(&p, id).parts[1].words;
+    assert_eq!(words("feature/inbox") + 5, words("feature/other"));
+    assert_eq!(brick::parse("feature/inbox", &brick::render(&p.bricks["feature/inbox"])).0, p.bricks["feature/inbox"]);
+}
+
+#[test]
+fn a_scope_says_what_is_in_and_what_is_out() {
+    let with = |line: &str| errors(&project(&[("specs/bricks/data/x.md", &format!("# X\n\n## Scope\n\n- `edge`{line}: Neither a board nor a planner.\n\n## Rules\n\n- `one`: It counts.\n"))]));
+    assert_eq!(with(" (out)"), Vec::<String>::new());
+    assert_eq!(with(" (in)"), Vec::<String>::new());
+    assert!(with("").iter().any(|e| e.contains("data/x.edge says neither `(in)` nor `(out)`")));
+    assert!(with(" (limit)").iter().any(|e| e.contains("expected one of in, out")));
+}
+
+#[test]
+fn an_overwrite_names_two_rules_that_exist() {
+    for (line, expected) in [
+        ("- overwrite: constraint/turns.three (both)\n", "overwrites constraint/turns.three, which does not exist"),
+        ("- overwrite: constraint/turns.one (none)\n", "with `none`, which is none of its rules"),
+        ("- overwrite: constraint/lost.one (both)\n", "does not include constraint/lost"),
+        ("- overwrite: feature/inbox.value (both)\n", "overwrites its own `value`"),
+        ("- overwrite: constraint/turns.one\n", "which rule of this brick takes its place"),
+        ("- overwrite: constraint/turns (both)\n", "is not a rule"),
+    ] {
+        let all = errors(&exception(line)).join("\n");
+        assert!(all.contains(expected), "{expected} missing from\n{all}");
+    }
+}
+
+#[test]
+fn two_rules_overwriting_the_same_one_have_to_be_settled() {
+    let mut p = exception("- overwrite: constraint/turns.one (both)\n- uses: mechanism/fast\n");
+    let add = |p: &mut Project, line: &str| {
+        let text = format!("# F\n\n- uses: constraint/turns\n{line}\n## Rules\n\n- `none`: Writes never wait at all.\n");
+        p.bricks.insert("mechanism/fast".into(), brick::parse("mechanism/fast", &text).0);
+    };
+    add(&mut p, "- overwrite: constraint/turns.one (none)\n");
+    assert!(errors(&p).iter().any(|e| e.contains("feature/inbox reads 2 rules that overwrite constraint/turns.one: feature/inbox.both and mechanism/fast.none")));
+    add(&mut p, "");
+    assert!(errors(&p).is_empty(), "{:?}", errors(&p));
+}
+
 #[test]
 fn a_ticket_number_and_a_repeated_sentence_are_errors() {
     let p = project(&[

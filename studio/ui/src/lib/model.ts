@@ -5,9 +5,11 @@ import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Studio, SummaryL
 import { ICONS } from "./window";
 
 export type Included = { b: Brick; args: Args; via: string | null };
-export type ListName = "Why" | "Screen" | "Rules" | "Constraints" | "Contract" | "Criteria" | "Technical";
+export type ListName = "Why" | "Screen" | "Rules" | "Constraints" | "Contract" | "Criteria" | "Technical" | "Scope";
 /** A line of a list: a summary and the rules behind it, or one rule under its name. */
-export type Line = { b: Brick; args: Args[]; facts: Fact[]; text?: string; old?: boolean; list: ListName; key: boolean };
+export type Line = { b: Brick; args: Args[]; facts: Fact[]; text?: string; old?: boolean; list: ListName; key: boolean; by?: Rule };
+/** One rule of one brick. */
+export type Rule = { b: Brick; f: Fact };
 
 /** Same rule as the engine: a sentence that starts with a parameter keeps its capital. */
 export function fill(text: string, args: Args = {}) {
@@ -50,6 +52,16 @@ export function modelOf(data: Studio) {
     const via = (id: string) => (direct.has(id) ? null : (parts.find((p) => bricks.get(p.id)?.uses.some((u) => u.id === id))?.id ?? null));
     return byKind(parts.flatMap((p) => { const x = bricks.get(p.id); return x ? [{ b: x, args: p.args, via: via(p.id) }] : []; }), (x) => x.b.kind);
   };
+  const rule = (at: string): Rule | undefined => {
+    const [id = "", name] = at.split(".");
+    const b = bricks.get(id);
+    const f = b?.facts.find((x) => x.name === name);
+    return b && f && { b, f };
+  };
+  /** Among all that is read with a brick, the rules replaced there, each with the one that takes its place. */
+  const overwritten = (b: Brick) => new Map([b, ...included(b).map((x) => x.b)].flatMap((x) => x.overwrites.flatMap((o): [string, Rule][] => { const by = rule(`${x.id}.${o.by}`); return by ? [[o.target, by]] : []; })));
+  /** The bricks where a rule gives way to another. */
+  const exceptions = (at: string) => data.bricks.filter((b) => b.overwrites.some((o) => o.target === at));
   /** The other features that hold one of its shared bricks, and which. */
   const sharing = (b: Brick) => {
     const out = new Map<string, string[]>();
@@ -61,7 +73,7 @@ export function modelOf(data: Studio) {
   const area = (name: string | null | undefined): Area | null => data.areas.find((a) => a.name === name) ?? (name ? { icon: "folder", name, colour: "slate", text: "" } : null);
 
   return {
-    data, bricks, features, journeys, screens, main, reader, title, summary, summed, uses, reached, included, sharing, decisions, proposals, area,
+    data, bricks, features, journeys, screens, main, reader, title, summary, summed, uses, reached, included, overwritten, exceptions, rule, sharing, decisions, proposals, area,
     ideas: (b: Brick) => proposals(b).filter((p) => p.state !== "declined"),
     pending: (b: Brick) => decisions(b).filter((d) => d.state !== "settled-by-person"),
     /** Its name and what it covers, as the reader calls them. */

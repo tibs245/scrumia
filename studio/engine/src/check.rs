@@ -17,6 +17,8 @@ pub struct Finding {
 }
 
 const CASES: [&str; 4] = ["nominal", "limit", "a11y", "essential"];
+/// What the brick covers, and what it leaves to others.
+const SCOPE: [&str; 2] = ["in", "out"];
 
 fn error(about: &str, message: String) -> Finding {
     Finding { error: true, about: about.into(), message }
@@ -51,6 +53,24 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
             for p in u.args.keys().filter(|p| !target.params.contains(p)) {
                 out.push(error(&b.id, format!("{} gives {} a parameter it does not have: `{p}`", b.id, u.id)));
             }
+        }
+        let together = project.assemble(&b.id);
+        for o in &b.overwrites {
+            let (id, fact) = o.target.split_once('.').unwrap_or((&o.target, ""));
+            if id == b.id {
+                out.push(error(&b.id, format!("{} overwrites its own `{fact}`: rewrite that rule, git keeps the former one", b.id)));
+            } else if !together.iter().any(|i| i.id == id) {
+                out.push(error(&b.id, format!("{} overwrites {}, but does not include {id}", b.id, o.target)));
+            } else if project.bricks[id].fact(fact).is_none() {
+                out.push(error(&b.id, format!("{} overwrites {}, which does not exist", b.id, o.target)));
+            }
+            if b.fact(&o.by).is_none() {
+                out.push(error(&b.id, format!("{} overwrites {} with `{}`, which is none of its rules", b.id, o.target, o.by)));
+            }
+        }
+        for (target, by) in project.overwritten(&together).into_iter().filter(|(_, by)| by.len() > 1) {
+            let by: Vec<_> = by.into_iter().collect();
+            out.push(error(&b.id, format!("{} reads {} rules that overwrite {target}: {}. Let one overwrite the other", b.id, by.len(), by.join(" and "))));
         }
         if let Some(cycle) = cycle(project, &b.id) {
             out.push(error(&b.id, format!("{} includes itself: {}", b.id, cycle.join(" -> "))));
@@ -108,8 +128,11 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
             if f.view == "Criteria" && b.module().is_none() && !f.text.contains("Test:") {
                 out.push(warning(&b.id, format!("{here} names no test: end it with `Test:` and the test that proves it, or `none automated` and how it is checked")));
             }
-            if let Some(c) = f.case.as_ref().filter(|c| !CASES.contains(&c.as_str())) {
-                out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", CASES.join(", "))));
+            let known: &[&str] = if f.view == "Scope" { &SCOPE } else { &CASES };
+            match &f.case {
+                Some(c) if !known.contains(&c.as_str()) => out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", known.join(", ")))),
+                None if f.view == "Scope" => out.push(error(&b.id, format!("{here} says neither `(in)` nor `(out)`: a scope tells what is covered from what is not"))),
+                _ => {}
             }
             if cites_ticket(&f.text) {
                 out.push(error(&b.id, format!("{here} cites a ticket: the tracker holds those")));

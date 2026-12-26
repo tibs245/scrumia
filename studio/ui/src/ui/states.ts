@@ -3,7 +3,7 @@ import type { ListName } from "~/lib/model";
 import type { Marked } from "~/lib/types";
 
 /** The words, pictures and hues of what the specs may say, in one place: every screen shows them alike. */
-export const VIEW_ICON: Record<View, string> = { Why: "target", Screen: "monitor", Rules: "list-checks", Contract: "braces", Data: "table", Technical: "code", Criteria: "clipboard-check" };
+export const VIEW_ICON: Record<View, string> = { Why: "target", Scope: "frame", Screen: "monitor", Rules: "list-checks", Contract: "braces", Data: "table", Technical: "code", Criteria: "clipboard-check" };
 export const STATE: Record<ProposalState, string> = { next: "Next version", later: "Later", undecided: "To decide", declined: "Declined" };
 export const STATE_ICON: Record<ProposalState, string> = { next: "calendar-check", later: "hourglass", undecided: "circle-question-mark", declined: "ban" };
 export const PROPOSAL_STATES = Object.keys(STATE) as ProposalState[];
@@ -15,13 +15,14 @@ export const DOMAIN: Record<string, [name: string, icon: string, hue: string]> =
 };
 /** The impact is a scale: how full the tag and its bars are says how much, the hue only repeats it. */
 export const IMPACT: Record<string, [name: string, level: number, hue: string]> = { high: ["High impact", 3, "red"], medium: ["Medium impact", 2, "gold"], low: ["Low impact", 1, "slate"] };
-export const CASE: Record<string, string> = { limit: "limit case", a11y: "accessibility" };
+export const CASE: Record<string, string> = { limit: "limit case", a11y: "accessibility", in: "Covered", out: "Not here" };
 
 /** The lists of a page about one brick, always in this order: name, picture, what it answers, whose colour. */
 export const LISTS: Record<ListName, [name: string, icon: string, says: string, kind: Marked]> = {
   Why: ["Why", "target", "Who it is for", "feature"], Screen: ["Screen", "monitor", "What the person sees", "feature"], Rules: ["Rules", "list-checks", "What it does", "feature"],
   Constraints: ["Constraints", "octagon-alert", "What must always be respected", "constraint"], Contract: ["Contract and data", "database", "What is exchanged and kept", "data"],
   Criteria: ["Acceptance criteria", "clipboard-check", "How it is checked", "criterion"], Technical: ["Technical", "code", "How it is built", "mechanism"],
+  Scope: ["Scope", "frame", "What is covered here, and what is left to others", "feature"],
 };
 export const LIST_NAMES = Object.keys(LISTS) as ListName[];
 export const CHANGED: Record<"added" | "changed" | "removed", [name: string, icon: string]> = { added: ["Added", "plus"], changed: ["Changed", "pencil"], removed: ["Removed", "minus"] };

@@ -416,12 +416,12 @@ fn a_branch_is_read_without_going_to_it() {
     assert_eq!(serde_json::to_value(&v).unwrap(), serde_json::json!({
         "name": "a", "against": "main",
         "bricks": [
-            { "id": "constraint/queue", "title": "One queue", "what": "changed", "uses": { "added": [], "removed": [] }, "facts": [
+            { "id": "constraint/queue", "title": "One queue", "what": "changed", "overwrites": { "added": [], "removed": [] }, "uses": { "added": [], "removed": [] }, "facts": [
                 { "name": "one", "view": "Rules", "what": "changed", "before": "One write at a time.", "after": "Writes go one by one." },
                 { "name": "three", "view": "Rules", "what": "added", "before": null, "after": "Three wait too." },
                 { "name": "two", "view": "Rules", "what": "removed", "before": "Two processes wait.", "after": null },
             ] },
-            { "id": "feature/inbox", "title": "Inbox", "what": "changed", "facts": [], "uses": { "added": ["constraint/lock"], "removed": ["constraint/queue"] } },
+            { "id": "feature/inbox", "title": "Inbox", "what": "changed", "facts": [], "overwrites": { "added": [], "removed": [] }, "uses": { "added": ["constraint/lock"], "removed": ["constraint/queue"] } },
         ],
         "decisions": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],
         "waiting": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],

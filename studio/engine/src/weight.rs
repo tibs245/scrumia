@@ -40,10 +40,12 @@ pub fn names_a_test(f: &Fact) -> bool {
 pub fn weigh(p: &Project, id: &str) -> Weight {
     let mut parts = vec![];
     let mut facts: Vec<(String, &Fact, usize)> = vec![];
-    for i in p.assemble(id) {
+    let together = p.assemble(id);
+    let gone = p.overwritten(&together);
+    for i in together {
         let b = &p.bricks[&i.id];
         let mut words = 0;
-        for f in &b.facts {
+        for f in b.facts.iter().filter(|f| !gone.contains_key(&format!("{}.{}", b.id, f.name))) {
             let n = fill(&f.text, &i.args).split_whitespace().count();
             words += n;
             facts.push((format!("{}.{}", b.id, f.name), f, n));

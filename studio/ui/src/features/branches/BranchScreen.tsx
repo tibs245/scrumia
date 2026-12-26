@@ -39,11 +39,13 @@ function Changes({ b }: { b: BranchView["bricks"][number] }) {
   const name = (id: string) => <Spec><Prose>{m.title(id)}</Prose></Spec>;
   const same = b.uses.added.filter((x) => b.uses.removed.includes(x));
   const uses: [string, string[]][] = [["Now includes", b.uses.added.filter((x) => !same.includes(x))], ["No longer includes", b.uses.removed.filter((x) => !same.includes(x))], ["Includes with other values", same]];
+  const swaps: [string, string[]][] = [["Now replaces", b.overwrites.added], ["No longer replaces", b.overwrites.removed.filter((x) => !b.overwrites.added.includes(x))]];
   return (
     <section className={lot} data-changed={b.id}>
       <Fold className={css({ px: "4", py: "2" })} title={<Row><Framed kind={kind} icon={m.bricks.get(b.id)?.icon ?? PLAIN[kind]} /><Spec><Prose>{b.title}</Prose></Spec><WhatTag what={b.what} /><span className={css({ color: "text-soft", fontSize: "sm", fontWeight: "body" })}>{b.facts.length ? plural(b.facts.length, "rule") : t("Its heading")}</span></Row>}>
         <Stack gap={5} className={css({ py: "4" })}>
           {uses.map(([says, ids]) => ids.length > 0 && <p key={says}>{t(says)}: {ids.map((id, i) => <span key={id}>{i > 0 && ", "}{name(id)}</span>)}</p>)}
+          {swaps.map(([says, all]) => all.length > 0 && <p key={says}>{t(says)}: {all.map((x) => <Spec key={x}><code>{x}</code> </Spec>)}</p>)}
           {b.facts.map((f) => <Stack key={f.name} gap={2}><b className={css({ display: "flex", alignItems: "center", gap: "2" })}><Icon name={VIEW_ICON[f.view]} />{worded(f.name)}</b><Sides before={f.before} after={f.after} was={t("Before")} will={t("On this branch")} /></Stack>)}
           {m.bricks.has(b.id) && <p><Go href={m.href(b.id)}>{t("Open this brick as it is here")}</Go></p>}
         </Stack>

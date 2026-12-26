@@ -57,7 +57,7 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
         c.keys().filter_map(|k| k.split('.').next().map(Into::into)).collect()
     };
     let rewired = |side: &Project| -> BTreeSet<String> {
-        side.bricks.iter().filter(|(id, x)| base.bricks.get(*id).is_none_or(|old| old.uses != x.uses)).map(|(id, _)| id.clone()).collect()
+        side.bricks.iter().filter(|(id, x)| base.bricks.get(*id).is_none_or(|old| (&old.uses, &old.overwrites) != (&x.uses, &x.overwrites))).map(|(id, _)| id.clone()).collect()
     };
     let (ba, bb) = (&bricks(&ca) | &rewired(a), &bricks(&cb) | &rewired(b));
     for (mine, theirs, project, who) in [(&ba, &bb, b, "first"), (&bb, &ba, a, "second")] {
@@ -126,6 +126,7 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                 }
                 mine.facts.retain(|m| !(same(m) && theirs.fact(&m.name).is_none()));
                 lines(before.map_or(&[], |o| &o.uses), &mut mine.uses, &theirs.uses);
+                lines(before.map_or(&[], |o| &o.overwrites), &mut mine.overwrites, &theirs.overwrites);
                 lines(before.map_or(&[], |o| &o.leads), &mut mine.leads, &theirs.leads);
                 if before.is_some_and(|o| o.reached == mine.reached) {
                     mine.reached = theirs.reached.clone();

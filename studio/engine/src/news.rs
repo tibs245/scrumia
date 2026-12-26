@@ -64,6 +64,10 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
             (_, false) => format!("no longer includes {u}"),
             _ => format!("includes {u} with other values"),
         }));
+        let over = |p: &Project| -> BTreeSet<String> { p.bricks.get(id).iter().flat_map(|b| &b.overwrites).map(|o| format!("{} overwrites {}", o.by, o.target)).collect() };
+        let (old, new) = (over(before), over(now));
+        changed.extend(new.difference(&old).map(|o| format!("now {o}")));
+        changed.extend(old.difference(&new).map(|o| format!("no longer {o}")));
         changed.extend(moves(before.bricks.get(id), now.bricks.get(id)));
         if !changed.is_empty() {
             news.rules.insert(id.clone(), changed);
