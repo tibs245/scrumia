@@ -4,10 +4,11 @@
 use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
 use crate::decision::{self, Decision};
+use crate::language::{self, Language};
 use crate::legacy::{self, Legacy};
 use crate::module::{self, Composition};
 use crate::proposal::{self, Change, Proposal};
-use crate::summary::{self, Summaries};
+use crate::summary::{self, AreaWords, Summaries};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -22,7 +23,10 @@ pub struct Project {
     pub legacy: Vec<Legacy>,
     pub areas: Vec<Area>,
     pub sketches: Files,
+    pub languages: Vec<Language>,
     pub summaries: Summaries,
+    /// What the areas are called, by language.
+    pub area_words: BTreeMap<String, Vec<AreaWords>>,
     /// What could not be read, as (file, message).
     pub unreadable: Vec<(String, String)>,
 }
@@ -42,6 +46,10 @@ impl Project {
                 let (areas, problems) = area::parse(text);
                 p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
                 p.areas = areas;
+            } else if path == language::PATH {
+                let (languages, problems) = language::parse(text);
+                p.unreadable.extend(problems.into_iter().map(|m| (path.clone(), m)));
+                p.languages = languages;
             } else if let Some(id) = path.strip_prefix("specs/bricks/").and_then(|r| r.strip_suffix(".md")) {
                 if !brick::is_id(id) {
                     p.unreadable.push((path.clone(), format!("expected specs/bricks/<{}>/<name>.md", brick::KINDS.join("|"))));
@@ -69,15 +77,24 @@ impl Project {
     }
 
     pub(crate) fn take_summary(&mut self, module: Option<&str>, path: &str, text: &str) {
-        let Some((lang, own)) = summary::place(path).filter(|(l, i)| summary::LANGUAGES.contains(l) && brick::is_id(i)) else {
-            let expected = format!("expected {}<{}>/<kind>/<name>.md", summary::FOLDER, summary::LANGUAGES.join("|"));
-            return self.unreadable.push((path.into(), expected));
+        let place = summary::place(path);
+        if let Some((lang, summary::AREAS)) = place.filter(|_| module.is_none()) {
+            let (words, problems) = summary::parse_areas(text);
+            self.unreadable.extend(problems.into_iter().map(|m| (path.to_string(), m)));
+            self.area_words.insert(lang.into(), words);
+            return;
+        }
+        let Some((lang, own)) = place.filter(|(_, i)| brick::is_id(i)) else {
+            // A fault in what a module ships is its author's business.
+            if module.is_none() {
+                self.unreadable.push((path.into(), format!("expected {}<language>/<kind>/<name>.md, the language as `fr` or `pt-br`", summary::FOLDER)));
+            }
+            return;
         };
-        let (lines, problems) = summary::parse(text);
-        // A fault in what a module ships is its author's business.
+        let (found, problems) = summary::parse(text);
         self.unreadable.extend(problems.into_iter().filter(|_| module.is_none()).map(|m| (path.to_string(), m)));
         let id = module.map_or(own.to_string(), |m| format!("{m}:{own}"));
-        self.summaries.entry(id).or_default().insert(lang.into(), lines);
+        self.summaries.entry(id).or_default().insert(lang.into(), found);
     }
 
     /// The project's specs, and the bricks of its modules when it includes one of them:

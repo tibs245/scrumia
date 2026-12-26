@@ -8,6 +8,7 @@ pub mod cross;
 pub mod decision;
 pub mod documentation;
 pub mod icon;
+pub mod language;
 pub mod legacy;
 pub mod module;
 pub mod news;

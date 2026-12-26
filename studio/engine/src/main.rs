@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, icon, module, news, proposal, search, studio, summary, weight, Project};
+use scrumia_spec::{check, cross, decision, icon, language, module, news, proposal, search, studio, summary, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -39,7 +39,9 @@ Draw
   icon <brick> <name>            give a brick its picture, in its own file
 
 Sum up
-  reread <brick>                 say its summaries were compared with its rules, in every language
+  languages                      where each language of the project stands: what is missing, what to read again
+  reread <brick|areas> [--language <l>]
+                                 say its summaries were compared with its rules, in every language or one
 
 Decide
   decisions [<words…>]           one line each, the most pressing first; with words, the five nearest
@@ -71,7 +73,7 @@ impl Args {
             match w.as_str() {
                 "--json" => a.json = true,
                 "--full" => a.full = true,
-                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--since" | "--for" => {
+                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--since" | "--for" | "--language" => {
                     let v = it.next().ok_or(format!("{w} needs a value"))?;
                     a.options.push((w, v));
                 }
@@ -149,8 +151,29 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             say!("{id} carries `{}`.", a.word(2, "the name of an icon")?);
         }
         "reread" => {
-            for file in summary::reread(&root, &project, &one(&project, a.word(1, "a brick")?)?)? {
+            let wanted = a.word(1, "a brick")?;
+            let id = if wanted == summary::AREAS { wanted.to_string() } else { one(&project, wanted)? };
+            for file in summary::reread(&root, &project, &id, a.option("--language"))? {
                 say!("{file}");
+            }
+        }
+        "languages" => {
+            let states = summary::states(&project);
+            if a.json {
+                json(&states)?;
+                return Ok(ExitCode::SUCCESS);
+            }
+            if states.is_empty() {
+                say!("No language is listed: write {}.", language::PATH);
+            }
+            for s in states {
+                let main = if s.language.main { ", main" } else { "" };
+                say!("{} ({}{main}): {} up to date, {} to read again, {} missing", s.language.name, s.language.code, s.done, s.again.len(), s.missing.len());
+                for (what, ids) in [("to read again", &s.again), ("missing", &s.missing)] {
+                    if !ids.is_empty() {
+                        say!("  {what}: {}", ids.join(" "));
+                    }
+                }
             }
         }
         "weigh" => match a.words.get(1) {

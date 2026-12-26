@@ -93,6 +93,11 @@ const SOLID = {
 };
 const SYMBOLS = { feature: ["flag", "star", "window", "🎯", "✨"], constraint: ["octagon", "lock", "shield", "⛔", "📏"], data: ["cylinder", "grid", "sheet", "🗄️", "📦"], mechanism: ["gear", "bolt", "play", "⚙️", "🔁"], criterion: ["tick", "target", "medal", "✅", "🧪"] };
 
+/** The language the project is read in: the one chosen, else the interface's, else the one it is written in. */
+function reader() {
+  const has = (code) => data.languages.some((l) => l.code === code);
+  return [mine.chosen["reading-language"], language, data.languages.find((l) => l.main)?.code].find(has) ?? data.languages[0]?.code;
+}
 let data = window.SNAPSHOT;
 let bricks = new Map();
 /** What is shown and hidden while reading: it holds from one brick to the next, until the window closes. */
@@ -160,7 +165,9 @@ const kindWord = (kind, n = 1) => t(KIND[kind][n > 1 ? 1 : 0]);
 const saidKind = (b) => h("span", { class: "unseen" }, `${kindWord(b.kind)}: `);
 const areaIcon = (a) => (ICONS[a.icon] ? icon(a.icon) : h("span", { class: "icon emo", "aria-hidden": "true" }, a.icon));
 const areaOf = (b) => data.areas.find((a) => a.name === b?.area) ?? (b?.area ? { icon: "folder", name: b.area, colour: "slate", text: "" } : null);
-const areaTag = (a) => a && h("span", { class: "area", "data-area": a.colour }, areaIcon(a), spec("span", {}, a.name));
+/** Its name and what it covers, as the reader calls them. */
+const areaWords = (a) => data.area_words[reader()]?.[a.name] ?? [a.name, a.text];
+const areaTag = (a) => a && h("span", { class: "area", "data-area": a.colour }, areaIcon(a), spec("span", {}, areaWords(a)[0]));
 const nameOf = (id) => { const b = bricks.get(id); return h("li", {}, b && mark(b), h("a", { href: link(id) }, b && saidKind(b), spec("span", {}, prose(titleOf(id))))); };
 
 const features = () => data.bricks.filter((b) => b.kind === "feature");
@@ -289,7 +296,7 @@ function screenTree() {
   const all = features();
   const kept = all.filter((b) => [...reading.tags].every((k) => TAG[k][2](b)));
   const named = [...new Set(kept.map((b) => b.area ?? ""))].filter((n) => !data.areas.some((a) => a.name === n)).sort((a, b) => (!a) - (!b) || a.localeCompare(b));
-  const card = (a, items) => h("section", { "data-area": a.colour }, h("header", {}, areaIcon(a), spec("div", {}, h("h2", {}, a.name), a.text && h("p", {}, a.text)), h("span", { class: "count" }, String(items.length))), h("ul", {}, items));
+  const card = (a, items) => h("section", { "data-area": a.colour }, h("header", {}, areaIcon(a), spec("div", {}, h("h2", {}, areaWords(a)[0]), a.text && h("p", {}, areaWords(a)[1])), h("span", { class: "count" }, String(items.length))), h("ul", {}, items));
   const list = (name) => kept.filter((b) => (b.area ?? "") === name).sort((a, b) => a.title.localeCompare(b.title));
   const old = (l) => h("li", { "data-id": l.id }, h("div", { class: "line" }, h("span", { class: "fold" }), framed("feature", PLAIN.feature), h("a", { class: "name", href: link(l.id) }, spec("span", {}, l.title))));
   const cards = [...data.areas.map((a) => a.name), ...named].map((n) => [n, list(n)]).filter(([, l]) => l.length)
@@ -459,8 +466,8 @@ function fact(brick, f, args, numbered) {
 /** The list a rule is read in, whatever brick it comes from. */
 const listOf = (b, f) => (f.view === "Data" ? "Contract" : f.view !== "Rules" ? f.view : b.kind === "constraint" ? "Constraints" : b.kind === "data" ? "Contract" : "Rules");
 const originOf = (b) => b.module ?? "";
-/** The short reading in the person's language, else in the first one written. */
-const shortOf = (b) => b.summaries[language] ?? Object.values(b.summaries)[0] ?? [];
+/** A summary missing in the language asked for is read in the main one, else in whichever was written. */
+const shortOf = (b) => b.summaries[reader()] ?? b.summaries[data.languages.find((l) => l.main)?.code] ?? Object.values(b.summaries)[0] ?? [];
 /** One entry per line shown: a summary and the rules behind it, or one rule under its name. */
 function linesOf(b, inc, drawn) {
   // A brick included several times, with other values, is one line that opens on each of its readings.
@@ -976,8 +983,19 @@ function settling(d) {
 }
 
 /* ---------- Search ---------- */
-/** The copy has no engine behind it: it keeps the facts that hold every word. */
+/** The summaries that hold every word: a person searches with the words they read. */
+function summedUp(query) {
+  const asked = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return data.bricks.flatMap((b) => shortOf(b).filter((l) => asked.every((w) => `${b.title} ${l.text}`.toLowerCase().includes(w)))
+    .map((l) => ({ at: `${b.id}.${l.facts[0]}`, title: b.title, text: l.text, source: "brick" })));
+}
 async function answersTo(query) {
+  const [short, rules] = [summedUp(query).slice(0, 8), await ruled(query)];
+  const seen = new Set(short.map((x) => x.at));
+  return [...short, ...rules.filter((x) => !seen.has(x.at)).map((x) => ({ ...x, title: x.source === "brick" ? titleOf(x.at.split(".")[0]) : x.title }))];
+}
+/** The copy has no engine behind it: it keeps the facts that hold every word. */
+async function ruled(query) {
   if (invoke) return invoke("find", { query });
   const asked = query.toLowerCase().split(/\s+/).filter(Boolean);
   return data.bricks.flatMap((b) => b.facts
@@ -1020,7 +1038,7 @@ function named(text) {
   const asked = text.toLowerCase().split(/\s+/).filter(Boolean);
   const places = PLACES.filter(([, href]) => !absent(href)).map(([name, href, note, sign]) => ({ name: t(name), href, note: t(note), sign: icon(sign) }));
   if (!asked.length) return leads ? [] : [["Go to", places]];
-  const brick = (b) => ({ name: b.title, href: leads ? leads + b.id : link(b.id), note: b.area ?? kindWord(b.kind), sign: mark(b), around: `${b.id} ${b.area ?? ""}` });
+  const brick = (b) => ({ name: b.title, href: leads ? leads + b.id : link(b.id), note: b.area ? areaWords(areaOf(b))[0] : kindWord(b.kind), sign: mark(b), around: `${b.id} ${b.written} ${b.area ?? ""}` });
   const found = [["Features", closest(asked, [...features().map(brick), ...(leads ? [] : data.legacy).map((l) => ({ name: l.title, href: link(l.id), note: t("Not converted yet"), sign: icon("archive"), around: l.id }))], 6)],
     ["Shared bricks", closest(asked, data.bricks.filter((b) => b.kind !== "feature").map(brick), leads ? 8 : 4)]];
   if (leads) return found;
@@ -1105,6 +1123,8 @@ async function prefer(changes) {
 function screenPreferences() {
   const CHOICES = {
     language: [t("Language of the interface"), { system: t("Same as the system"), en: "English", fr: "Français" }],
+    // One language leaves nothing to choose.
+    ...(data.languages.length > 1 && { "reading-language": [t("Language of the project's texts"), { interface: t("Same as the interface"), ...Object.fromEntries(data.languages.map((l) => [l.code, l.name])) }] }),
     font: [t("Typeface"), { standard: "Standard", mono: "Monospace", opendyslexic: "OpenDyslexic", system: t("Your system's") }],
     theme: [t("Theme"), { system: t("Same as the system"), light: t("Light"), dark: t("Dark") }],
   };
@@ -1124,12 +1144,12 @@ function screenPreferences() {
       h("div", { class: "pick", role: "group", "aria-label": `${t("Colour")}, ${m}` }, Object.entries(HUES).map(([hue, name]) => chosen({ class: "swatch", "data-hue": hue, "data-key": `${m}-${hue}`, title: t(name), "aria-label": t(name), onclick: () => change({ [`module:${m}:colour`]: hue }) }, look.colour === hue))),
       h("details", { class: "swap", ontoggle: (e) => { if (e.target.open && !all.children.length) all.append(...pictures()); } }, h("summary", {}, icon("chevron-right"), t("Another icon")), all));
   };
-  const first = { language: "system", font: "standard", theme: "system", ...Object.fromEntries(MARKED.flatMap((k) => [[`${k}-colour`, FIRST[k][0]], [`${k}-symbol`, FIRST[k][1]]])),
+  const first = { language: "system", "reading-language": "interface", font: "standard", theme: "system", ...Object.fromEntries(MARKED.flatMap((k) => [[`${k}-colour`, FIRST[k][0]], [`${k}-symbol`, FIRST[k][1]]])),
     ...Object.fromEntries(modules.flatMap((m) => ["icon", "colour"].filter((k) => mine.chosen[`module:${m}:${k}`]).map((k) => [`module:${m}:${k}`, lookOf(m).own[k]]))) };
   show(titled(t("My display"), soft(t("Yours alone: it follows you in every project, and no repository holds it."))),
     h("div", { class: "fieldsets" }, Object.entries(CHOICES).map(([name, [title, all]]) => h("fieldset", {}, h("legend", {}, title), Object.entries(all).map(([value, label]) =>
       h("label", { "data-sample": name === "font" && value }, h("input", { type: "radio", name, value, "data-key": `${name}-${value}`, checked: (mine.chosen[name] ?? Object.keys(all)[0]) === value, onchange: () => change({ [name]: value }) }), label))))),
-    soft(t("What the project wrote stays in its own language.")),
+    soft(t("Titles and summaries are read in the language chosen. The rules stay in the one the project is written in.")),
     part("brush", t("My marks for each type of information"), null, soft(t("Colour, frame and name say the kind. The picture inside says which brick it is.")), h("div", { class: "kinds" }, MARKED.map(kindCard))),
     modules.length > 0 && part("toy-brick", t("My marks for each module"), null, soft(t("Each module comes with its own. They tell where a rule, a guide or a link comes from.")), h("div", { class: "kinds" }, modules.map(moduleCard))),
     h("div", { class: "row" }, h("button", { type: "button", "data-key": "first", onclick: () => change(first) }, icon("undo-2"), t("Back to the first settings"))),
@@ -1190,6 +1210,11 @@ async function reload(draw = true) {
 }
 
 function use() {
+  // The title follows the reader everywhere it is shown; the one it was written with is still searched for.
+  for (const b of data.bricks) {
+    const written = b.title;
+    Object.defineProperties(b, { written: { value: written }, title: { get: () => b.titles[reader()] ?? written } });
+  }
   bricks = new Map(data.bricks.map((b) => [b.id, b]));
   frame();
 }

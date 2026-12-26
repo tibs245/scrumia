@@ -393,7 +393,7 @@ fn a_summary_is_known_to_be_old_once_its_rule_changes() {
     let old = |t: &Tree| check::all(&Project::open(&t.0).unwrap()).into_iter().filter(|f| f.message.contains("read again")).collect::<Vec<_>>();
     assert_eq!(old(&t).len(), 2, "never compared");
     assert!(old(&t).iter().all(|f| !f.error));
-    summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox").unwrap();
+    summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox", None).unwrap();
     assert!(old(&t).is_empty());
     t.write("specs/bricks/feature/inbox.md", &INBOX.replace("Questions wait", "Every question waits"));
     let found = old(&t);
@@ -405,19 +405,73 @@ fn a_summary_is_known_to_be_old_once_its_rule_changes() {
     assert_eq!(lines.iter().map(|l| l.old).collect::<Vec<_>>(), [true, false]);
     t.write("specs/bricks/feature/inbox.md", &INBOX.replace("`value`", "`worth`"));
     assert!(old(&t)[0].message.contains("has no `value` any more"));
-    assert!(summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox").unwrap_err().contains("does not have"));
+    assert!(summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox", None).unwrap_err().contains("does not have"));
 }
 
 #[test]
 fn a_summary_out_of_place_or_twice_is_refused() {
     for (path, text, expected) in [
-        ("specs/summaries/de/feature/inbox.md", "- `value`: Ja.\n", "expected specs/summaries/<en|fr>"),
+        ("specs/summaries/German/feature/inbox.md", "- `value`: Ja.\n", "expected specs/summaries/<language>"),
         ("specs/summaries/fr/feature/gone.md", "- `value`: Oui.\n", "which does not exist"),
         ("specs/summaries/fr/feature/inbox.md", "- `value`: Oui.\n- `value`: Encore.\n", "summed up twice"),
         ("specs/summaries/fr/feature/inbox.md", "Une phrase.\n", "line 1: expected"),
     ] {
         let found = errors(&project(&[(path, text)]));
         assert!(found.len() == 1 && found[0].contains(expected), "{path}: {found:?}");
+    }
+}
+
+const TWO: &str = "# Languages\n\n- en English (main)\n- fr Français\n";
+
+#[test]
+fn a_translation_follows_the_sentence_it_translates() {
+    let t = Tree::new(&[
+        ("specs/languages.md", TWO),
+        ("specs/summaries/en/feature/inbox.md", "- `value`: Your answer is waited for.\n"),
+        ("specs/summaries/fr/feature/inbox.md", "# La boîte\n\n- `value`: On attend votre réponse.\n"),
+    ]);
+    let open = || Project::open(&t.0).unwrap();
+    let state = |code: &str| summary::states(&open()).into_iter().find(|s| s.language.code == code).unwrap();
+    let old = || check::all(&open()).into_iter().filter(|f| f.message.contains("read again")).map(|f| f.message).collect::<Vec<_>>();
+    summary::reread(&t.0, &open(), "feature/inbox", None).unwrap();
+    assert_eq!(old(), Vec::<String>::new());
+    // The rule stays, the main sentence moves: only the translation has work.
+    let main = std::fs::read_to_string(t.0.join("specs/summaries/en/feature/inbox.md")).unwrap();
+    t.write("specs/summaries/en/feature/inbox.md", &main.replace("waited for", "expected"));
+    assert!(old().len() == 1 && old()[0].contains("the fr summary"), "{:?}", old());
+    // Bringing the main one up to date does not say that anybody read the other.
+    summary::reread(&t.0, &open(), "feature/inbox", Some("en")).unwrap();
+    assert_eq!(old().len(), 1);
+    summary::reread(&t.0, &open(), "feature/inbox", Some("fr")).unwrap();
+    assert!(old().is_empty());
+    let title = INBOX.lines().next().unwrap();
+    t.write("specs/bricks/feature/inbox.md", &INBOX.replacen(title, "# Another name", 1));
+    assert!(old().len() == 1 && old()[0].contains("the fr title"), "{:?}", old());
+    assert!(!state("fr").missing.is_empty(), "the other bricks of this project have no words yet");
+}
+
+#[test]
+fn what_a_language_lacks_is_said_in_one_line() {
+    let t = Tree::new(&[("specs/languages.md", TWO), ("specs/summaries/fr/feature/inbox.md", "- `value`: On attend votre réponse.\n")]);
+    let p = Project::open(&t.0).unwrap();
+    let all: Vec<_> = check::all(&p).into_iter().filter(|f| f.about == "specs/languages.md").collect();
+    assert_eq!(all.len(), 2, "one per language: {all:?}");
+    assert!(all.iter().all(|f| !f.error && f.message.contains("is not whole")));
+    assert!(check::all(&p).iter().any(|f| f.message.contains("the fr summary of feature/inbox says nothing of")));
+    let bad = |text: &str| errors(&project(&[("specs/languages.md", text)])).join(" ");
+    assert!(bad("- en English\n- fr Français\n").contains("(main)"));
+    assert!(bad("- en English (main)\n- French\n").contains("line 2: expected"));
+    let stray = errors(&project(&[("specs/languages.md", TWO), ("specs/summaries/de/feature/inbox.md", "- `value`: Ja.\n")])).join(" ");
+    assert!(stray.contains("specs/summaries/de/ is written in a language"), "{stray}");
+}
+
+#[test]
+fn agents_are_never_given_a_summary() {
+    let t = Tree::new(&[("specs/languages.md", TWO), ("specs/summaries/fr/feature/inbox.md", "# Titre étranger\n\n- `value`: Phrase étrangère.\n")]);
+    for asked in [&["show", "feature/inbox", "--full"][..], &["show", "feature/inbox", "--json"], &["find", "étrangère"], &["find", "inbox"], &["list"]] {
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_scrumia-spec")).args(asked).arg("--root").arg(&t.0).output().unwrap();
+        let said = String::from_utf8(out.stdout).unwrap();
+        assert!(out.status.success() && !said.is_empty() && !said.contains("étrang"), "{asked:?}: {said}");
     }
 }
 
@@ -444,6 +498,8 @@ fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read
     assert_eq!(preferences::read(&file).unwrap(), all);
     assert!(preferences::choose(&file, "font", "comic").unwrap_err().contains("opendyslexic"));
     assert!(preferences::choose(&file, "size", "big").is_err());
+    assert!(preferences::choose(&file, "reading-language", "de").is_ok() && preferences::choose(&file, "reading-language", "interface").is_ok());
+    assert!(preferences::choose(&file, "reading-language", "Deutsch").is_err());
     preferences::choose(&file, "module:net:colour", "gold").unwrap();
     assert_eq!(preferences::choose(&file, "module:net:icon", "anchor").unwrap()["module:net:colour"], "gold");
     assert!(preferences::choose(&file, "module:net:colour", "beige").is_err());

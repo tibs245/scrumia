@@ -7,12 +7,13 @@ use crate::brick::{Fact, Use, KINDS, VIEWS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
+use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
 use crate::sketch::{self, Sketch};
-use crate::summary::{self, LineView};
+use crate::summary::{self, AreaWords, LineView};
 use crate::weight::{self, Weight};
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -25,6 +26,9 @@ pub struct Studio<'a> {
     /// Words of the middle feature, to say what "big" is here.
     pub middle: usize,
     pub areas: &'a [Area],
+    /// What the areas are called, by language.
+    pub area_words: BTreeMap<&'a str, BTreeMap<&'a str, [&'a str; 2]>>,
+    pub languages: Vec<Language>,
     pub legacy: &'a [Legacy],
     /// The most pressing first.
     pub decisions: Vec<DecisionView<'a>>,
@@ -49,7 +53,8 @@ pub struct BrickView<'a> {
     pub params: &'a [String],
     pub uses: &'a [Use],
     pub facts: &'a [Fact],
-    /// By language.
+    /// By language, as the summaries: none in the one it is written in.
+    pub titles: BTreeMap<&'a str, &'a str>,
     pub summaries: BTreeMap<&'a str, Vec<LineView<'a>>>,
     pub sketch: Option<Sketch>,
     pub weight: Weight,
@@ -82,6 +87,10 @@ pub struct ProposalView<'a> {
     pub tickets: Vec<Ticket>,
 }
 
+fn said(w: &AreaWords) -> (&str, [&str; 2]) {
+    (&w.area, [&w.name, &w.text])
+}
+
 pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
@@ -89,6 +98,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         views: VIEWS,
         middle: weight::middle(p),
         areas: &p.areas,
+        area_words: p.area_words.iter().map(|(l, all)| (l.as_str(), all.iter().map(said).collect())).collect(),
+        languages: summary::languages(p),
         legacy: &p.legacy,
         findings: check::all(p).into_iter().chain(asked).collect(),
         links: &parts.links,
@@ -109,6 +120,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 params: &b.params,
                 uses: &b.uses,
                 facts: &b.facts,
+                titles: summary::titles(p, b),
                 summaries: summary::of(p, b),
                 sketch: sketch::sketch(p, &b.id),
                 weight: weight::weigh(p, &b.id),

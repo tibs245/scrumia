@@ -200,12 +200,12 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.match(settled, /- said: I want to hear it\.\n/);
   await shot("decided");
   await go("#/preferences");
-  await click("input[value=fr]");
+  await click("input[name=language][value=fr]");
   await shows("Mon affichage");
   for (const [at, said] of [["#/tickets", "Rien ne se change d'ici."], ["#/decision/how-agents-learn-what-changed", "Changer d'avis"], ["#/proposal/window-test", "Votre décision"], ["#/decisions", "Prévenir les agents au travail"]]) { await go(at); await shows(said); }
   assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
   await go("#/preferences");
-  await click("input[value=en]");
+  await click("input[name=language][value=en]");
   await shows("My display");
 
   await go("#/analysis/feature/roadmap");

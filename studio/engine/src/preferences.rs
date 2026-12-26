@@ -57,6 +57,11 @@ pub fn choose(path: &Path, name: &str, value: &str) -> Result<Map<String, Value>
         if !crate::icon::family().contains_key(value) {
             return Err(format!("`{value}` is not an icon of the studio"));
         }
+    } else if name == "reading-language" {
+        // The languages differ from one project to the next: one it lacks falls back on its main one.
+        if value != "interface" && !crate::language::is_code(value) {
+            return Err(format!("`{name}` is `interface` or a language such as `fr`, not `{value}`"));
+        }
     } else {
         let of_module = name.starts_with("module:") && name.ends_with(":colour");
         let allowed = if of_module { Some(COLOURS) } else { CHOICES.iter().find(|(n, _)| *n == name).map(|(_, all)| *all) };

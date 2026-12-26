@@ -1,8 +1,11 @@
 //! The short reading of a brick, one file per language: `specs/summaries/<language>/<kind>/<name>.md`.
 //! Each line says in plain words what one or several rules say, and carries the fingerprint
-//! of those it was written against: once a rule moves, its summary is known to be old.
+//! of what it was written against: its rules, and in a translation the sentence of the main
+//! language too. Once one of them moves, the line is known to be old.
 
+use crate::area::Area;
 use crate::brick::{backticked, fingerprint, is_name, Brick};
+use crate::language::{self, Language};
 use crate::project::Project;
 use crate::proposal;
 use serde::Serialize;
@@ -10,12 +13,28 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const FOLDER: &str = "specs/summaries/";
-pub const LANGUAGES: [&str; 2] = ["en", "fr"];
+/// What the names of the areas are kept under, beside the bricks.
+pub const AREAS: &str = "areas";
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Line {
     pub facts: Vec<String>,
     pub read: Option<String>,
+    pub text: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Summary {
+    /// The title in this language, and the fingerprint of the one it translates.
+    pub title: Option<(Option<String>, String)>,
+    pub lines: Vec<Line>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AreaWords {
+    pub area: String,
+    pub read: Option<String>,
+    pub name: String,
     pub text: String,
 }
 
@@ -26,79 +45,201 @@ pub struct LineView<'a> {
     pub old: bool,
 }
 
+/// Where one language stands: what is up to date, what has to be read again, what is missing.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct State {
+    #[serde(flatten)]
+    pub language: Language,
+    pub done: usize,
+    pub again: Vec<String>,
+    pub missing: Vec<String>,
+}
+
 /// Brick, then language.
-pub type Summaries = BTreeMap<String, BTreeMap<String, Vec<Line>>>;
+pub type Summaries = BTreeMap<String, BTreeMap<String, Summary>>;
 
 /// `fr/feature/inbox` out of the path of a summary.
 pub fn place(path: &str) -> Option<(&str, &str)> {
-    path.strip_prefix(FOLDER)?.strip_suffix(".md")?.split_once('/')
+    path.strip_prefix(FOLDER)?.strip_suffix(".md")?.split_once('/').filter(|(l, _)| language::is_code(l))
 }
 
-pub fn parse(source: &str) -> (Vec<Line>, Vec<String>) {
-    let (mut lines, mut problems, mut seen): (Vec<Line>, _, _) = (vec![], vec![], BTreeSet::new());
+pub fn parse(source: &str) -> (Summary, Vec<String>) {
+    let (mut out, mut problems, mut seen) = (Summary::default(), vec![], BTreeSet::new());
     for (n, text) in source.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
+        if let Some(title) = text.strip_prefix("# ").filter(|_| out == Summary::default()) {
+            out.title = Some(marked_title(title));
+            continue;
+        }
         match one(text) {
             Some(l) => {
                 for f in l.facts.iter().filter(|f| !seen.insert((*f).clone())) {
                     problems.push(format!("line {}: `{f}` is summed up twice", n + 1));
                 }
-                lines.push(l);
+                out.lines.push(l);
             }
             None => problems.push(format!("line {}: expected ``- `<rule>, <rule>`: <what they say>``", n + 1)),
         }
     }
-    (lines, problems)
+    (out, problems)
 }
 
-fn one(line: &str) -> Option<Line> {
+fn marked_title(s: &str) -> (Option<String>, String) {
+    let marked = s.trim().strip_suffix(']').and_then(|r| r.rsplit_once(" [")).filter(|(_, m)| m.len() == 8 && m.chars().all(|c| c.is_ascii_hexdigit()));
+    marked.map_or((None, s.trim().into()), |(title, mark)| (Some(mark.into()), title.trim().into()))
+}
+
+/// `` `name` [mark]: text ``
+fn entry(line: &str) -> Option<(&str, Option<String>, &str)> {
     let (names, rest) = backticked(line.strip_prefix("- ")?)?;
-    let facts: Vec<String> = names.split(',').map(|n| n.trim().to_string()).collect();
     let (read, rest) = match rest.strip_prefix('[') {
         Some(r) => r.split_once(']').map(|(mark, rest)| (Some(mark.to_string()), rest))?,
         None => (None, rest),
     };
     let text = rest.strip_prefix(':')?.trim();
-    (facts.iter().all(|f| is_name(f)) && !text.is_empty()).then(|| Line { facts, read, text: text.into() })
+    (!text.is_empty()).then_some((names, read, text))
 }
 
-fn render(lines: &[Line]) -> String {
-    let mark = |l: &Line| l.read.as_ref().map(|r| format!(" [{r}]")).unwrap_or_default();
-    lines.iter().map(|l| format!("- `{}`{}: {}\n", l.facts.join(", "), mark(l), l.text)).collect()
+fn one(line: &str) -> Option<Line> {
+    let (names, read, text) = entry(line)?;
+    let facts: Vec<String> = names.split(',').map(|n| n.trim().to_string()).collect();
+    facts.iter().all(|f| is_name(f)).then(|| Line { facts, read, text: text.into() })
+}
+
+pub fn parse_areas(source: &str) -> (Vec<AreaWords>, Vec<String>) {
+    let (mut out, mut problems) = (vec![], vec![]);
+    for (n, line) in source.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
+        match entry(line).and_then(|(area, read, said)| said.split_once(": ").map(|(name, text)| (area, read, name, text))) {
+            Some((area, read, name, text)) => out.push(AreaWords { area: area.into(), read, name: name.trim().into(), text: text.trim().into() }),
+            None => problems.push(format!("line {}: expected ``- `<area>`: <its name>: <what it covers>``", n + 1)),
+        }
+    }
+    (out, problems)
+}
+
+fn mark(read: &Option<String>) -> String {
+    read.as_ref().map(|r| format!(" [{r}]")).unwrap_or_default()
+}
+
+fn render(s: &Summary) -> String {
+    let title = s.title.as_ref().map(|(read, t)| format!("# {t}{}\n\n", mark(read))).unwrap_or_default();
+    title + &s.lines.iter().map(|l| format!("- `{}`{}: {}\n", l.facts.join(", "), mark(&l.read), l.text)).collect::<String>()
+}
+
+/// The summary a translation in `lang` follows: none for the main language itself.
+fn followed<'a>(p: &'a Project, id: &str, lang: &str) -> Option<&'a Summary> {
+    let main = p.languages.iter().find(|l| l.main).filter(|l| l.code != lang)?;
+    p.summaries.get(id)?.get(&main.code)
 }
 
 /// None once one of the rules is gone.
-fn wording(b: &Brick, l: &Line) -> Option<String> {
-    let texts: Option<Vec<&str>> = l.facts.iter().map(|f| b.fact(f).map(|x| x.text.as_str())).collect();
-    texts.map(|t| fingerprint(&t.join("\n")))
+fn wording(b: &Brick, l: &Line, main: Option<&Summary>) -> Option<String> {
+    let mut texts: Vec<&str> = l.facts.iter().map(|f| b.fact(f).map(|x| x.text.as_str())).collect::<Option<_>>()?;
+    if let Some(m) = main {
+        texts.push(m.lines.iter().find(|x| x.facts == l.facts).map_or("", |x| &x.text));
+    }
+    Some(fingerprint(&texts.join("\n")))
 }
 
-fn is_old(b: &Brick, l: &Line) -> bool {
-    l.read.is_none() || l.read != wording(b, l)
+fn is_old(p: &Project, b: &Brick, lang: &str, l: &Line) -> bool {
+    // Whether a module keeps its own up to date is its author's business.
+    b.module().is_none() && (l.read.is_none() || l.read != wording(b, l, followed(p, &b.id, lang)))
 }
 
-pub fn of<'a>(p: &'a Project, b: &Brick) -> BTreeMap<&'a str, Vec<LineView<'a>>> {
-    let view = |l: &'a Line| LineView { facts: &l.facts, text: &l.text, old: is_old(b, l) };
-    p.summaries.get(&b.id).into_iter().flatten().map(|(lang, all)| (lang.as_str(), all.iter().map(view).collect())).collect()
+fn title_is_old(b: &Brick, s: &Summary) -> bool {
+    s.title.as_ref().is_some_and(|(read, _)| *read != Some(fingerprint(&b.title)))
 }
 
-/// As (is it an error, brick, message). An old summary breaks nothing, so it is a question.
+fn area_mark(a: &Area) -> String {
+    fingerprint(&format!("{}\n{}", a.name, a.text))
+}
+
+pub fn of<'a>(p: &'a Project, b: &'a Brick) -> BTreeMap<&'a str, Vec<LineView<'a>>> {
+    let view = |lang: &str, l: &'a Line| LineView { facts: &l.facts, text: &l.text, old: is_old(p, b, lang, l) };
+    p.summaries.get(&b.id).into_iter().flatten().map(|(lang, s)| (lang.as_str(), s.lines.iter().map(|l| view(lang, l)).collect())).collect()
+}
+
+pub fn titles<'a>(p: &'a Project, b: &Brick) -> BTreeMap<&'a str, &'a str> {
+    p.summaries.get(&b.id).into_iter().flatten().filter_map(|(lang, s)| Some((lang.as_str(), s.title.as_ref()?.1.as_str()))).collect()
+}
+
+/// The languages a reader may choose from: those listed, else those somebody wrote in.
+pub fn languages(p: &Project) -> Vec<Language> {
+    if !p.languages.is_empty() {
+        return p.languages.clone();
+    }
+    let found: BTreeSet<&String> = p.summaries.values().flat_map(BTreeMap::keys).collect();
+    found.into_iter().map(|c| Language { code: c.clone(), name: c.clone(), main: false }).collect()
+}
+
+pub fn states(p: &Project) -> Vec<State> {
+    let own = || p.bricks.values().filter(|b| b.module().is_none());
+    p.languages
+        .iter()
+        .map(|language| {
+            let mut s = State { language: language.clone(), done: 0, again: vec![], missing: vec![] };
+            let mut put = |id: &str, whole: bool, old: bool| match (whole, old) {
+                (false, _) => s.missing.push(id.into()),
+                (_, true) => s.again.push(id.into()),
+                _ => s.done += 1,
+            };
+            for b in own() {
+                let Some(found) = p.summaries.get(&b.id).and_then(|x| x.get(&language.code)) else {
+                    put(&b.id, false, false);
+                    continue;
+                };
+                let whole = silent(b, found).is_empty() && (language.main || found.title.is_some());
+                put(&b.id, whole, title_is_old(b, found) || found.lines.iter().any(|l| is_old(p, b, &language.code, l)));
+            }
+            if !language.main && !p.areas.is_empty() {
+                let words = p.area_words.get(&language.code).map(Vec::as_slice).unwrap_or_default();
+                let of = |a: &Area| words.iter().find(|w| w.area == a.name);
+                put(AREAS, p.areas.iter().all(|a| of(a).is_some()), p.areas.iter().any(|a| of(a).is_some_and(|w| w.read != Some(area_mark(a)))));
+            }
+            s
+        })
+        .collect()
+}
+
+/// The rules a summary says nothing of.
+fn silent<'a>(b: &'a Brick, s: &Summary) -> Vec<&'a str> {
+    b.facts.iter().map(|f| f.name.as_str()).filter(|n| !s.lines.iter().any(|l| l.facts.iter().any(|x| x == n))).collect()
+}
+
+/// As (is it an error, about, message). An old or missing one breaks nothing, so it is a question.
 pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
     let mut out = vec![];
+    let ticks = |names: &[&str]| names.iter().map(|n| format!("`{n}`")).collect::<Vec<_>>().join(", ");
+    let used: BTreeSet<&String> = p.summaries.iter().filter(|(id, _)| crate::module::split(id).is_none()).flat_map(|(_, x)| x.keys()).chain(p.area_words.keys()).collect();
+    for lang in used.into_iter().filter(|c| !p.languages.is_empty() && !p.languages.iter().any(|l| l.code == **c)) {
+        out.push((true, language::PATH.into(), format!("{FOLDER}{lang}/ is written in a language {} does not list", language::PATH)));
+    }
     for (id, languages) in &p.summaries {
-        for (lang, lines) in languages {
+        for (lang, s) in languages {
             let Some(b) = p.bricks.get(id) else {
                 out.push((true, id.clone(), format!("{FOLDER}{lang}/{id}.md sums up {id}, which does not exist")));
                 continue;
             };
-            if !p.is_reached(id) || b.module().is_some() {
+            if b.module().is_some() {
                 continue;
             }
-            for l in lines.iter().filter(|l| is_old(b, l)) {
-                let gone: Vec<_> = l.facts.iter().filter(|f| b.fact(f).is_none()).map(|f| format!("`{f}`")).collect();
+            let listed = p.languages.iter().find(|l| l.code == *lang);
+            if listed.is_some_and(|l| l.main) && s.title.is_some() {
+                out.push((true, id.clone(), format!("{FOLDER}{lang}/{id}.md gives a title: in the main language it is the one of the brick")));
+            }
+            if title_is_old(b, s) {
+                out.push((false, id.clone(), format!("the {lang} title of {id} has to be read again: the brick is called `{}`. Correct it, then `scrumia-spec reread {id}`", b.title)));
+            }
+            if listed.is_some() && !silent(b, s).is_empty() {
+                out.push((false, id.clone(), format!("the {lang} summary of {id} says nothing of {}", ticks(&silent(b, s)))));
+            }
+            for l in s.lines.iter().filter(|l| is_old(p, b, lang, l)) {
+                let gone: Vec<_> = l.facts.iter().map(String::as_str).filter(|f| b.fact(f).is_none()).collect();
                 let why = if !gone.is_empty() {
-                    format!("{id} has no {} any more", gone.join(", "))
+                    format!("{id} has no {} any more", ticks(&gone))
                 } else if l.read.is_none() {
                     "it was never compared with its rules".into()
+                } else if followed(p, id, lang).is_some() {
+                    "its rules, or the sentence it translates, changed since".into()
                 } else {
                     "its rules changed since".into()
                 };
@@ -106,24 +247,59 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
             }
         }
     }
+    for (lang, words) in &p.area_words {
+        for w in words {
+            let why = match p.areas.iter().find(|a| a.name == w.area) {
+                None => "no area has this name any more",
+                Some(a) if w.read != Some(area_mark(a)) => "the area changed since, or they were never compared",
+                Some(_) => continue,
+            };
+            out.push((false, crate::area::PATH.into(), format!("the {lang} words of the area `{}` have to be read again: {why}. Correct them, then `scrumia-spec reread {AREAS}`", w.area)));
+        }
+    }
+    // One line per language: a language just added lacks everything, and that is one thing to do.
+    for s in states(p) {
+        let absent: Vec<&str> = s.missing.iter().map(String::as_str).filter(|id| p.bricks.get(*id).is_none_or(|b| p.summaries.get(*id).and_then(|x| x.get(&s.language.code)).is_none_or(|x| silent(b, x).is_empty()))).collect();
+        if !absent.is_empty() {
+            let more = absent.len().saturating_sub(5);
+            let rest = if more > 0 { format!(" and {more} more, which `scrumia-spec languages` lists") } else { String::new() };
+            out.push((false, language::PATH.into(), format!("{} is not whole: its words are missing for {}{rest}", s.language.name, ticks(&absent[..absent.len().min(5)]))));
+        }
+    }
     out
 }
 
-/// Says that the summaries of a brick, in every language, say what its rules say today.
-/// Returns the files it marked.
-pub fn reread(root: &Path, p: &Project, id: &str) -> Result<Vec<String>, String> {
-    let (b, languages) = p.bricks.get(id).zip(p.summaries.get(id)).ok_or_else(|| format!("{id} has no summary: write {FOLDER}<{}>/{id}.md first", LANGUAGES.join("|")))?;
-    if let Some((module, _)) = crate::module::split(id) {
-        return Err(format!("{id} comes with the module {module}: its summary is changed there."));
+/// Says that the summaries of a brick, in every language or in one, say what its rules say
+/// today. Returns the files it marked.
+pub fn reread(root: &Path, p: &Project, id: &str, only: Option<&str>) -> Result<Vec<String>, String> {
+    if let Some(l) = only.filter(|l| !p.summaries.values().any(|x| x.contains_key(*l)) && !p.area_words.contains_key(*l)) {
+        return Err(format!("nothing is written in `{l}`"));
     }
+    let wanted = |lang: &str| only.is_none_or(|l| l == lang);
     let mut out = vec![];
-    for (lang, lines) in languages {
-        let file = format!("{FOLDER}{lang}/{id}.md");
-        if let Some((_, problem)) = p.unreadable.iter().find(|(f, _)| *f == file) {
-            return Err(format!("{file} has to be repaired first: {problem}"));
+    let sound = |file: &str| match p.unreadable.iter().find(|(f, _)| f == file) {
+        Some((_, problem)) => Err(format!("{file} has to be repaired first: {problem}")),
+        None => Ok(()),
+    };
+    if id == AREAS {
+        for (lang, words) in p.area_words.iter().filter(|(l, _)| wanted(l)) {
+            let file = format!("{FOLDER}{lang}/{AREAS}.md");
+            sound(&file)?;
+            let line = |w: &AreaWords| p.areas.iter().find(|a| a.name == w.area).map(|a| format!("- `{}` [{}]: {}: {}\n", w.area, area_mark(a), w.name, w.text)).ok_or_else(|| format!("{file}: no area is called `{}`", w.area));
+            out.push((file.clone(), words.iter().map(line).collect::<Result<String, _>>()?));
         }
-        let read = |l: &Line| wording(b, l).map(|w| Line { read: Some(w), ..l.clone() }).ok_or_else(|| format!("{file}: `{}` names a rule {id} does not have", l.facts.join(", ")));
-        out.push((file.clone(), render(&lines.iter().map(read).collect::<Result<Vec<_>, _>>()?)));
+    } else {
+        let (b, languages) = p.bricks.get(id).zip(p.summaries.get(id)).ok_or_else(|| format!("{id} has no summary: write {FOLDER}<language>/{id}.md first"))?;
+        if let Some((module, _)) = crate::module::split(id) {
+            return Err(format!("{id} comes with the module {module}: its summary is changed there."));
+        }
+        for (lang, s) in languages.iter().filter(|(l, _)| wanted(l)) {
+            let file = format!("{FOLDER}{lang}/{id}.md");
+            sound(&file)?;
+            let read = |l: &Line| wording(b, l, followed(p, id, lang)).map(|w| Line { read: Some(w), ..l.clone() }).ok_or_else(|| format!("{file}: `{}` names a rule {id} does not have", l.facts.join(", ")));
+            let title = s.title.as_ref().map(|(_, t)| (Some(fingerprint(&b.title)), t.clone()));
+            out.push((file.clone(), render(&Summary { title, lines: s.lines.iter().map(read).collect::<Result<_, _>>()? })));
+        }
     }
     for (file, text) in &out {
         proposal::write(&root.join(file), text)?;
