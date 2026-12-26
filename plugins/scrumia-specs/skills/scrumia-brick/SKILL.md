@@ -29,12 +29,26 @@ Experimental: a project uses this beside the per-feature format, and converts on
 ```
 
 - One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`), then the text.
-- Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion.
+- Sections, all optional: `Why`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion, a constraint needs a `Why`.
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - Nothing else is allowed in the file. No ticket number.
+
+## Why a constraint exists
+
+A constraint asks for something and gives nothing back on its own, so whoever meets it wonders what it is for, and drops it when it is in the way. Its `Why` comes before its rules:
+
+```markdown
+## Why
+
+- `protects`: Two questions asked at the same moment both reach the person. Without it the second erases the first, and nobody knows it was asked.
+- `origin`: Seen in use: two agents wrote the inbox at once and one question was lost.
+```
+
+- `protects`, always: what is lost, broken or misled the day it is not followed, and for whom. True for every feature that includes it, and never the rule said again.
+- `origin`, when it is written somewhere: the event, the decision, the law or the outside source, with the document that says it. Ask the person when they state the rule: it is the one moment somebody knows. Not found: leave the line out, the studio says it is missing. Never deduce it.
 
 ## The sketch
 
