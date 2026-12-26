@@ -8,9 +8,12 @@ export function createStore<T>(first: T) {
     get: () => value,
     set: (next: T | ((now: T) => T)) => {
       value = typeof next === "function" ? (next as (now: T) => T)(value) : next;
-      listeners.forEach((tell) => tell());
+      for (const tell of [...listeners]) tell();
     },
-    subscribe: (tell: () => void) => (listeners.add(tell), () => void listeners.delete(tell)),
+    subscribe: (tell: () => void) => {
+      listeners.add(tell);
+      return () => void listeners.delete(tell);
+    },
   };
 }
 export type Store<T> = ReturnType<typeof createStore<T>>;

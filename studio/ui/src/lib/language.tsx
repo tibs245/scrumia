@@ -4,15 +4,22 @@ import { FR } from "./words";
 export type Language = "en" | "fr";
 /** English is written where it is used; `FR` answers for French. The whole page is drawn again when it changes. */
 let spoken: Language = "en";
-export const speak = (language: Language) => void (spoken = language);
+export const speak = (language: Language) => {
+  spoken = language;
+};
 export const language = () => spoken;
 
 declare global { interface Window { UNTRANSLATED: Set<string> } }
-const missing = (window.UNTRANSLATED = new Set<string>());
+const missing = new Set<string>();
+window.UNTRANSLATED = missing;
+function left(text: string) {
+  missing.add(text);
+  return text;
+}
 
 type Values = Record<string, string | number>;
 export function t(text: string, values?: Values): string {
-  const said = spoken === "fr" ? (FR[text] ?? (missing.add(text), text)) : text;
+  const said = spoken === "fr" ? (FR[text] ?? left(text)) : text;
   return values ? said.replace(/\{(\w+)\}/g, (as, key) => String(values[key] ?? as)) : said;
 }
 /** The same, with elements in place of the names. */

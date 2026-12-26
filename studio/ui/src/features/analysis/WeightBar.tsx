@@ -33,7 +33,11 @@ export function WeightBar({ segments, scale, height, on, onPoint, onPick, quiet 
   const total = segments.reduce((n, s) => n + s.words, 0);
   const definition = useMemo(() => {
     let at = 0;
-    const placed = segments.filter((s) => s.words).map((s): Placed => ({ ...s, from: at, to: (at += s.words) }));
+    const placed = segments.filter((s) => s.words).map((s): Placed => {
+    const from = at;
+    at += s.words;
+    return { ...s, from, to: at };
+  });
     return defineChart({
       marks: [barX(placed, { x1: (s) => s.from, x2: (s) => s.to, y: () => "words", key: (s) => s.key, fill: (s) => s.colour, stroke: () => "var(--surface)", strokeWidth: 2, radius: 3 })],
       scales: { x: { scale: scaleLinear().domain([0, Math.max(1, scale)]) }, y: { scale: () => scaleBand() } },

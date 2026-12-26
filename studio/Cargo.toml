@@ -11,6 +11,16 @@ edition = "2021"
 license = "MIT"
 repository = "https://github.com/tibs245/scrumia"
 
+# The baseline of `scrumia-impl-rust`, its fifth guide. Tests are free to unwrap: studio/clippy.toml.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+dbg_macro = "deny"
+todo = "warn"
+
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

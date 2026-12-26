@@ -86,7 +86,7 @@ export function Menu({ route }: { route: Route }) {
         <div className={css({ flex: "1", minWidth: "0" })}><Switcher /></div>
         <Button look="bare" icon="menu" aria-label={t("Menu")} aria-expanded={open} onClick={() => setOpen(!open)} className={css({ display: { base: "inline-flex", md: "none" } })} />
       </div>
-      <button type="button" id="search" className={item()} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" onClick={() => openSearch()}><Icon name="search" /><span className={wide}>{t("Search")}</span><kbd aria-hidden="true" className={css({ fontFamily: "mono", fontSize: "xs", color: "text-faint", display: { base: "none", md: "inline" } })}>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd></button>
+      <button type="button" id="search" className={item()} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" onClick={() => openSearch()}><Icon name="search" /><span className={wide}>{t("Search")}</span><span aria-hidden="true"><kbd className={css({ fontFamily: "mono", fontSize: "xs", color: "text-faint", display: { base: "none", md: "inline" } })}>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd></span></button>
       {MENU.map(([name, places]) => (
         <div key={name} role="group" aria-label={t(name)} className={open ? shown : more}><p className={title}>{t(name)}</p>{places.filter((p) => isThere(p, m)).map((p) => <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />)}</div>
       ))}

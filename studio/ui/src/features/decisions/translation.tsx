@@ -20,7 +20,7 @@ export function useInWords() {
   const { words, original } = useStore(heard);
   return (text: string) => (!original && words.get(key(text))) || text;
 }
-export const forgetWords = (texts: string[]) => heard.set((now) => { const words = new Map(now.words); texts.forEach((x) => words.delete(key(x))); return { ...now, words }; });
+export const forgetWords = (texts: string[]) => heard.set((now) => { const words = new Map(now.words); for (const x of texts) words.delete(key(x)); return { ...now, words }; });
 
 /** A person's own words are never translated: neither what they said, nor the answer they wrote. */
 export const offered = (d: Decision) => d.options.filter((o) => o.name !== "own-answer");

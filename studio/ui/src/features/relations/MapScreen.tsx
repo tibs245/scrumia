@@ -15,7 +15,9 @@ const COLUMNS: Kind[][] = [["constraint"], ["data", "mechanism"], ["feature"]];
 /** Moves each brick near what it is tied to, so that fewer lines cross. */
 function arranged(columns: string[][], edges: Edge[]) {
   const place = new Map<string, number>();
-  const settle = () => columns.forEach((c) => c.forEach((id, i) => place.set(id, i / Math.max(1, c.length - 1))));
+  const settle = () => {
+    for (const c of columns) for (const [i, id] of c.entries()) place.set(id, i / Math.max(1, c.length - 1));
+  };
   settle();
   for (let round = 0; round < 8; round++) for (const column of columns) {
     const pull = new Map(column.map((id) => {

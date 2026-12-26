@@ -45,7 +45,9 @@ function Record({ w }: { w: Workspace }) {
   const [specs, others] = [w.changed.filter((c) => c.specs), w.changed.filter((c) => !c.specs)];
   const form = useForm({ defaultValues: { message: "", left: [] as string[], taken: [] as string[] }, onSubmit: ({ value }) => record.mutate({ message: value.message, paths: [...specs.filter((c) => !value.left.includes(c.path)), ...others.filter((c) => value.taken.includes(c.path))].map((c) => c.path) }, { onSuccess: () => form.reset() }) });
   const list = (all: Changed[], field: "left" | "taken") => (
-    <form.Field name={field}>{(f) => <ul className={css({ display: "grid", gap: "1" })}>{all.map((c) => { const named = f.state.value.includes(c.path); return <li key={c.path}><label className={css({ display: "flex", gap: "2", alignItems: "baseline", py: "1" })}><input type="checkbox" checked={field === "left" ? !named : named} onChange={() => f.handleChange(named ? f.state.value.filter((p) => p !== c.path) : [...f.state.value, c.path])} /><Named c={c} m={m} /></label></li>; })}</ul>}</form.Field>
+    <form.Field name={field}>{(f) => <ul className={css({ display: "grid", gap: "1" })}>{all.map((c) => { const named = f.state.value.includes(c.path); return <li key={c.path}>
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: `Named` writes the words of the label */}
+      <label className={css({ display: "flex", gap: "2", alignItems: "baseline", py: "1" })}><input type="checkbox" checked={field === "left" ? !named : named} onChange={() => f.handleChange(named ? f.state.value.filter((p) => p !== c.path) : [...f.state.value, c.path])} /><Named c={c} m={m} /></label></li>; })}</ul>}</form.Field>
   );
   return (
     <form className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "3" })} onSubmit={(e) => { e.preventDefault(); void form.handleSubmit(); }}>

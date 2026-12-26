@@ -286,6 +286,8 @@ fn prefer(name: String, value: String) -> Result<(), String> {
     preferences::choose(&preferences::path()?, &name, &value).map(|_| ())
 }
 
+// 2026-12-26: without its window there is nothing left to run, and nobody to answer to.
+#[allow(clippy::expect_used)]
 fn main() {
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));

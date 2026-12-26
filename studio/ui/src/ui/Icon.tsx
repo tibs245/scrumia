@@ -7,6 +7,8 @@ const solid = css({ display: "grid", placeItems: "center", width: "1.3em", heigh
 
 /** Drawn from what the studio ships only, never from a spec. */
 const drawn = (inner: string) => ({ __html: `<svg viewBox="0 0 24 24">${inner}</svg>` });
+// biome-ignore-start lint/security/noDangerouslySetInnerHtml: the shapes come from icons.json, packed with the studio
 export const Icon = ({ name, className }: { name: string; className?: string }) => <span className={cx(box, className)} aria-hidden="true" dangerouslySetInnerHTML={drawn(ICONS[name] ?? "")} />;
 export const Solid = ({ path }: { path: string }) => <span className={solid} aria-hidden="true" dangerouslySetInnerHTML={drawn(`<path d="${path}"/>`)} />;
+// biome-ignore-end lint/security/noDangerouslySetInnerHtml: the shapes come from icons.json, packed with the studio
 export const Sign = ({ text }: { text: string }) => <span className={solid} aria-hidden="true">{text}</span>;

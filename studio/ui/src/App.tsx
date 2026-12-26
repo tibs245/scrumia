@@ -91,7 +91,8 @@ const inside = css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap
 function Studio({ m, route: asked }: { m: Model; route: Route }) {
   const route = reachable(m, asked);
   const at = useRef<HTMLElement>(null);
-  const beside = useBeside() && Boolean(useStore(drawn));
+  const [wideEnough, opened] = [useBeside(), useStore(drawn)];
+  const beside = wideEnough && Boolean(opened);
   const key = `${route.screen}/${route.rest}`;
   // The page starts anew at each address: from the top, read from its first words, with nothing left over it.
   const former = useRef(key);
@@ -141,6 +142,7 @@ export function App() {
   useEffect(() => { if (preferences.error) say(`${t("Your preferences could not be read.")} ${reason(preferences.error)}`); }, [preferences.error]);
   // Before anything is drawn below: the colours, the symbols and the language are read from there.
   const wanted = useMemo(() => { applyPreferences(chosen ?? {}); return chosen; }, [chosen]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another language is another project on screen, though nothing here names it
   const m = useMemo(() => studio.data && modelOf(studio.data), [studio.data, wanted]);
   if (preferences.isLoading) return null;
   return (

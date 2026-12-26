@@ -36,6 +36,7 @@ const code = css({ whiteSpace: "pre", overflowX: "auto" });
 const table = css({ overflowX: "auto", "& th, & td": { textAlign: "left", verticalAlign: "top", py: "2", pr: "4", pl: "0", borderBottom: "1px solid", borderBottomColor: "border" }, "& th": { color: "text-soft", fontSize: "sm", fontWeight: "body" } });
 
 function Blocks({ of, page }: On & { of: Block[] }) {
+  // biome-ignore lint/suspicious/useIterableCallbackReturn: every kind of block is there, and the compiler checks it
   return of.map((x, i): ReactNode => {
     switch (x.is) {
       case "code": return <pre key={i} tabIndex={0} className={cx(pre, code)}>{x.text}</pre>;

@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { plural, rich, t, worded } from "~/lib/language";

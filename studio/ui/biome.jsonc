@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["src/**", "tests/**", "*.ts", "*.jsonc", "package.json", "tsconfig.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 140 },
+  "linter": {
+    "domains": { "react": "recommended", "test": "recommended" },
+    "rules": {
+      "correctness": { "noUnusedVariables": "error", "noUnusedImports": "error" },
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": {
+        // The lists drawn come whole from a file read once: nothing is ever inserted in one of them.
+        "noArrayIndexKey": "off"
+      },
+      "a11y": {
+        // A part that scrolls has to be reached with the keyboard, and then has a tabindex.
+        "noNoninteractiveTabindex": "off",
+        // A group of buttons is not a set of form fields.
+        "useSemanticElements": "off",
+        "noLabelWithoutControl": { "level": "error", "options": { "inputComponents": ["Input", "Textarea"] } }
+      }
+    }
+  }
+}

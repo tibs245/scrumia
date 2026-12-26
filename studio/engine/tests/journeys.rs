@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
+
 use scrumia_spec::module::Parts;
 use scrumia_spec::{brick, check, cross, journey, navigation, news, proposal, search, studio, weight, Project};
 use serde_json::json;

@@ -74,6 +74,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check how the interface is written, then test its parts
+        run: |
+          npm ci --prefix studio/ui --no-audit --no-fund
+          npm run --prefix studio/ui codegen
+          npm run --prefix studio/ui check
+          npm test --prefix studio/ui
+      - name: Check how the engine is laid out
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --manifest-path studio/Cargo.toml --all --check
       - name: Test the specs engine
         run: cargo test --manifest-path studio/Cargo.toml -p scrumia-spec
       - name: Check the composed specs
@@ -93,4 +103,5 @@ jobs:
       - name: Drive the real window
         run: |
           cargo build --manifest-path studio/Cargo.toml -p scrumia-studio
+          cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
           xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio

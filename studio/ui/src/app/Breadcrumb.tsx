@@ -6,7 +6,7 @@ import { Icon } from "~/ui/Icon";
 import { PromptButton } from "~/features/prompt/Prompt";
 import { Share } from "~/features/share/Share";
 import { live } from "~/lib/window";
-import { type Route } from "./router";
+import type { Route } from "./router";
 import { trail } from "./trail";
 
 const line = css({ ml: "-1", display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: "tight", columnGap: "1", fontSize: "sm", color: "text-soft" });

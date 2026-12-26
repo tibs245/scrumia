@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
+
 use scrumia_spec::{branch, link, projects, proposal, workspace, Project};
 use std::fs;
 use std::path::{Path, PathBuf};

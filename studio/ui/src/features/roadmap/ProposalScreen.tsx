@@ -37,8 +37,8 @@ export function ProposalScreen({ id }: { id: string }) {
           {p.touches.length > 0 && <p className={change}><span>{t("Also concerns")} {p.touches.map((x, i) => <Fragment key={x}>{i > 0 && ", "}<a lang="" href={m.href(x)}>{m.title(x)}</a></Fragment>)}</span></p>}
         </Part>
         <Panel>
-          <Aside title={t("To settle first")} items={p.blockers.map((b) => <span lang=""><Prose>{b}</Prose></span>)} />
-          <Aside title={t("Features to check again")} items={p.recheck.map((r) => <BrickLink id={r} />)} />
+          <Aside title={t("To settle first")} items={p.blockers.map((b) => <span key={b} lang=""><Prose>{b}</Prose></span>)} />
+          <Aside title={t("Features to check again")} items={p.recheck.map((r) => <BrickLink key={r} id={r} />)} />
           <Aside title={t("Tickets it would open")} items={p.tickets.map((x) => <><span lang="">{x.title}</span>{x.after.length > 0 && <small className={css({ color: "text-soft" })}> {t("after {bricks}", { bricks: x.after.map(m.title).join(", ") })}</small>}</>)} />
         </Panel>
       </div>

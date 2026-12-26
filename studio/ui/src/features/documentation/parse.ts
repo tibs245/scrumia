@@ -12,7 +12,7 @@ export const contents = (text: string, title: string) => blocks(text, title).fla
 const FOUND = /(`+)(.+?)\1(?!`)|\*\*(.+?)\*\*|(?<![\w*])[*_](?![\s*_])([^*_]+?)[*_](?![\w*])|!?\[((?:`[^`]*`|[^\]`])*)\]\(([^)\s]+)[^)]*\)|<(https?:[^>\s]+)>|\\([!-/:-@[-`{-~])/;
 export function spans(text: string): Span[] {
   const out: Span[] = [];
-  for (let m: RegExpExecArray | null; (m = FOUND.exec(text)); text = text.slice(m.index + m[0].length)) {
+  for (let m = FOUND.exec(text); m; text = text.slice(m.index + m[0].length), m = FOUND.exec(text)) {
     out.push(text.slice(0, m.index));
     const [, , code, strong, em, label, href, bare, escaped] = m;
     if (code != null) out.push({ is: "code", text: code.trim() });

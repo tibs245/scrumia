@@ -6,7 +6,9 @@
     "codegen": "panda codegen --silent",
     "build": "panda codegen --silent && tsc --noEmit && vite build",
     "watch": "vite build --watch",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit && biome check --error-on-warnings",
+    "format": "biome check --write",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.3",
@@ -18,13 +20,16 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@pandacss/dev": "^2.8.0",
     "@pandacss/preset-base": "^2.8.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

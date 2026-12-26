@@ -13,7 +13,7 @@ export function linesOf(m: Model, b: Brick, included: Included[], { summed, off,
     const short = !summed ? [] : m.summary(x).filter((l) => l.facts.length === 1 || holds(l.facts)).flatMap(({ facts: names, text, old }) => {
       const known = names.flatMap((n) => left.get(n) ?? []);
       const facts = known.filter((f) => listOf(x, f) === listOf(x, known[0]!));
-      facts.forEach((f) => left.delete(f.name));
+      for (const f of facts) left.delete(f.name);
       return facts.length ? [{ facts, text: fill(text, args[0]), old }] : [];
     });
     const alone: { facts: Fact[]; text?: string; old?: boolean }[] = [...left.values()].map((f) => ({ facts: [f] }));

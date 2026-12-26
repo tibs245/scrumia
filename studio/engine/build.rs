@@ -1,5 +1,7 @@
 //! Builds the interface before the engine that carries it, so that one `cargo` command is enough.
 
+#![allow(clippy::expect_used)] // 2026-12-26: a build that cannot go on stops here and says why; nobody runs this but Cargo.
+
 use std::path::Path;
 use std::process::Command;
 
