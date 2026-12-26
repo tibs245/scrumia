@@ -70,7 +70,7 @@ function Step({ s, n }: { s: Journey["steps"][number]; n: number }) {
         {f && (
           <Soft small>
             <Spec>
-              <Prose>{fill(f.text)}</Prose>
+              <Prose>{fill((b && m.summed(b, f)?.text) ?? f.text)}</Prose>
             </Spec>
           </Soft>
         )}
