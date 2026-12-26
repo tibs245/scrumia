@@ -4,6 +4,7 @@
 use crate::area::{self, Area};
 use crate::brick::{self, Args, Brick};
 use crate::decision::{self, Decision};
+pub use crate::git::git;
 use crate::journey::{self, Journey};
 use crate::language::{self, Language};
 use crate::legacy::{self, Legacy};
@@ -12,9 +13,14 @@ use crate::proposal::{self, Change, Proposal};
 use crate::summary::{self, AreaWords, Summaries};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 pub type Files = BTreeMap<String, String>;
+
+const FOLDERS: [&str; 2] = ["specs", "features"];
+
+fn is_text(path: &str) -> bool {
+    Path::new(path).extension().is_some_and(|x| x == "md" || x == "html" || x == "css")
+}
 
 #[derive(Clone, Default)]
 pub struct Project {
@@ -118,25 +124,36 @@ impl Project {
 
     fn own(root: &Path) -> Result<Self, String> {
         let mut files = Files::new();
-        for dir in ["specs", "features"] {
+        for dir in FOLDERS {
             walk(root, &root.join(dir), &mut files)?;
         }
         Ok(Self::from_files(&files))
     }
 
     pub fn at_revision(root: &Path, revision: &str) -> Result<Self, String> {
-        let list = git(root, &["ls-tree", "-r", "-z", "--name-only", "--end-of-options", revision, "--", "specs"])?;
-        let mut files = Files::new();
-        for path in list.split('\0').filter(|p| !p.is_empty()) {
-            files.insert(path.into(), git(root, &["show", "--end-of-options", &format!("{revision}:{path}")])?);
-        }
-        Ok(Self::from_files(&files).completed(root))
+        Ok(Self::own_at(root, revision)?.completed(root))
     }
 
-    fn completed(mut self, root: &Path) -> Self {
+    fn own_at(root: &Path, revision: &str) -> Result<Self, String> {
+        Ok(Self::from_files(&crate::git::files(root, revision, &FOLDERS, is_text)?.into_iter().collect()))
+    }
+
+    /// Several moments of one project, None for the files as they stand. The modules are
+    /// looked for once at most.
+    pub fn moments(root: &Path, revisions: &[Option<&str>]) -> Result<Vec<Self>, String> {
+        let modules = std::cell::OnceCell::new();
+        let read = |r: &Option<&str>| r.map_or_else(|| Self::own(root), |r| Self::own_at(root, r));
+        revisions.iter().map(|r| Ok(read(r)?.completed_by(|| modules.get_or_init(|| module::compose(root)).clone()))).collect()
+    }
+
+    fn completed(self, root: &Path) -> Self {
+        self.completed_by(|| module::compose(root))
+    }
+
+    fn completed_by(mut self, compose: impl FnOnce() -> Composition) -> Self {
         let proposed = self.proposals.values().flat_map(|p| &p.changes).filter_map(|c| if let Change::Use { target, .. } = c { Some(target) } else { None });
         if self.bricks.values().flat_map(|b| &b.uses).chain(proposed).any(|u| module::split(&u.id).is_some()) {
-            let composition = module::compose(root);
+            let composition = compose();
             module::bring(&mut self, &composition);
             if self.bricks.values().flat_map(|b| &b.uses).any(|u| !self.bricks.contains_key(&u.id)) {
                 self.unreadable.extend(composition.problems.into_iter().map(|m| (module::CONFIG.to_string(), m)));
@@ -237,18 +254,10 @@ pub(crate) fn walk(root: &Path, dir: &Path, files: &mut Files) -> Result<(), Str
         let path = entry.map_err(|e| e.to_string())?.path();
         if path.is_dir() {
             walk(root, &path, files)?;
-        } else if path.extension().is_some_and(|x| x == "md" || x == "html" || x == "css") {
+        } else if is_text(&path.to_string_lossy()) {
             let name = path.strip_prefix(root).map_err(|e| e.to_string())?.to_string_lossy().replace('\\', "/");
             files.insert(name, std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?);
         }
     }
     Ok(())
-}
-
-pub fn git(root: &Path, args: &[&str]) -> Result<String, String> {
-    let out = Command::new("git").arg("-C").arg(root).args(args).output().map_err(|e| format!("git: {e}"))?;
-    if !out.status.success() {
-        return Err(format!("git {}: {}", args[0], String::from_utf8_lossy(&out.stderr).trim()));
-    }
-    String::from_utf8(out.stdout).map_err(|e| format!("git {}: {e}", args[0]))
 }

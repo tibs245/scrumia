@@ -1,7 +1,7 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{check, cross, decision, icon, language, module, navigation, news, proposal, search, studio, summary, weight, Project};
+use scrumia_spec::{branch, check, cross, decision, icon, language, module, navigation, news, proposal, search, studio, summary, weight, Project};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -60,6 +60,8 @@ Decide
 Check
   check                          everything wrong; fails when there is an error
   cross <a> <b> [--base <rev>]   contradictions between two branches
+  branch [<name>]                what a branch changes in the specs of the main one, by name, and
+                                 what waits for a person there; the current one when none is named
   export <file>                  the studio as one read-only page";
 
 struct Args {
@@ -121,6 +123,11 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         Some(r) => r.into(),
         None => find_root(&here).ok_or("no specs/bricks here or above")?,
     };
+    if command == "branch" {
+        let view = branch::read(&root, a.words.get(1).map(String::as_str))?;
+        if a.json { json(&view)? } else { put!("{}", branch::brief(&view)) }
+        return Ok(ExitCode::SUCCESS);
+    }
     // What a reader may choose from: these also name the bricks nobody includes yet.
     let project = match command {
         "find" | "list" | "show" => Project::open_with(&root, &module::compose(&root))?,

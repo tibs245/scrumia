@@ -3,7 +3,7 @@
 use scrumia_spec::project::find_root;
 use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::board::{self, Board};
-use scrumia_spec::{decision, documentation, icon, news, preferences, proposal, search, studio, translate, Project};
+use scrumia_spec::{branch, decision, documentation, icon, news, preferences, projects, proposal, search, studio, translate, workspace, Project};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -21,8 +21,32 @@ struct Asked(Mutex<Option<(Stamp, Answer)>>);
 type Stamp = Vec<(PathBuf, Option<SystemTime>)>;
 type Answer = (Composition, Result<serde_json::Map<String, serde_json::Value>, String>);
 
-/// The tickets on screen, so that their addresses can be opened and no other.
-struct Seen(Mutex<Option<Board>>);
+/// The addresses this window was given beside the project's links: the tickets on screen and
+/// the pull requests. They can be opened, and no other.
+#[derive(Default)]
+struct Seen {
+    board: Mutex<Option<Board>>,
+    pulls: Mutex<Vec<String>>,
+}
+
+impl Seen {
+    fn holds(&self, address: &str) -> Result<bool, String> {
+        let ticket = self.board.lock().map_err(|e| e.to_string())?.as_ref().is_some_and(|b| b.holds(address));
+        Ok(ticket || self.pulls.lock().map_err(|e| e.to_string())?.iter().any(|a| a == address))
+    }
+    fn pull(&self, address: &str) -> Result<(), String> {
+        let mut all = self.pulls.lock().map_err(|e| e.to_string())?;
+        if !all.iter().any(|a| a == address) {
+            all.push(address.into());
+        }
+        Ok(())
+    }
+    fn forget(&self) -> Result<(), String> {
+        *self.board.lock().map_err(|e| e.to_string())? = None;
+        self.pulls.lock().map_err(|e| e.to_string())?.clear();
+        Ok(())
+    }
+}
 
 impl Asked {
     fn get(&self, root: &Path) -> Result<Answer, String> {
@@ -94,17 +118,16 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
     }
     let board = board::read(&root, finished)?;
     let answer = serde_json::to_value(&board).map_err(|e| e.to_string())?;
-    *seen.0.lock().map_err(|e| e.to_string())? = Some(board);
+    *seen.board.lock().map_err(|e| e.to_string())? = Some(board);
     Ok(answer)
 }
 
 /// Opens a link in the person's own browser, where their sessions are. Only a link the
-/// project or its modules name, or a ticket on screen: the page cannot have any other
+/// project or its modules name, a ticket on screen or a pull request: the page cannot have any other
 /// address opened.
 #[tauri::command(async)]
 fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
-    let ticket = seen.0.lock().map_err(|e| e.to_string())?.as_ref().is_some_and(|b| b.holds(&address));
-    if !ticket && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
+    if !seen.holds(&address)? && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
         return Err("This address is not one of the project's links.".into());
     }
     let (program, before): (&str, &[&str]) = if cfg!(target_os = "windows") {
@@ -119,10 +142,89 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
 }
 
 #[tauri::command]
-fn open(root: State<Root>, path: String) -> Result<(), String> {
-    let found = find_root(Path::new(path.trim())).ok_or("There is no specs/bricks in this folder.")?;
+fn open(root: State<Root>, asked: State<Asked>, seen: State<Seen>, path: String) -> Result<(), String> {
+    let path = std::path::absolute(path.trim()).map_err(|e| e.to_string())?;
+    let found = find_root(&path).ok_or("There is no specs/bricks in this folder.")?;
+    remember(&found);
     *root.0.lock().map_err(|e| e.to_string())? = Some(found);
-    Ok(())
+    *asked.0.lock().map_err(|e| e.to_string())? = None;
+    seen.forget()
+}
+
+/// A list that cannot be written never keeps a project from opening: `projects` says why.
+fn remember(root: &Path) {
+    let _ = projects::path().and_then(|list| projects::opened(&list, root));
+}
+
+#[tauri::command(async)]
+fn projects(root: State<Root>) -> Result<Vec<projects::Known>, String> {
+    projects::projects(&projects::path()?, root.get().ok().as_deref())
+}
+
+#[tauri::command]
+fn forget(root: String) -> Result<(), String> {
+    projects::forget(&projects::path()?, Path::new(&root))
+}
+
+#[tauri::command(async)]
+fn workspace(root: State<Root>) -> Result<workspace::Workspace, String> {
+    workspace::workspace(&root.get()?)
+}
+
+#[tauri::command(async)]
+fn branches(root: State<Root>) -> Result<Vec<workspace::Branch>, String> {
+    workspace::branches(&root.get()?)
+}
+
+#[tauri::command(async)]
+fn branch(root: State<Root>, name: String) -> Result<branch::View, String> {
+    branch::read(&root.get()?, Some(&name))
+}
+
+#[tauri::command(async)]
+fn start_branch(root: State<Root>, title: String) -> Result<String, String> {
+    workspace::start_branch(&root.get()?, &title)
+}
+
+#[tauri::command(async)]
+fn switch_branch(root: State<Root>, name: String) -> Result<String, String> {
+    workspace::switch_branch(&root.get()?, &name)
+}
+
+#[tauri::command(async)]
+fn record(root: State<Root>, message: String, paths: Vec<String>) -> Result<String, String> {
+    workspace::record(&root.get()?, &message, &paths)
+}
+
+#[tauri::command(async)]
+fn send(root: State<Root>) -> Result<String, String> {
+    workspace::send(&root.get()?)
+}
+
+#[tauri::command(async)]
+fn receive(root: State<Root>) -> Result<String, String> {
+    workspace::receive(&root.get()?)
+}
+
+#[tauri::command(async)]
+fn catch_up(root: State<Root>) -> Result<String, String> {
+    workspace::catch_up(&root.get()?)
+}
+
+#[tauri::command(async)]
+fn propose(root: State<Root>, seen: State<Seen>, title: String, body: String) -> Result<String, String> {
+    let address = workspace::propose(&root.get()?, "gh", &title, &body)?;
+    seen.pull(&address)?;
+    Ok(address)
+}
+
+#[tauri::command(async)]
+fn pull_request(root: State<Root>, seen: State<Seen>) -> Result<Option<workspace::PullRequest>, String> {
+    let found = workspace::pull_request(&root.get()?, "gh")?;
+    if let Some(p) = &found {
+        seen.pull(&p.url)?;
+    }
+    Ok(found)
 }
 
 #[tauri::command]
@@ -173,11 +275,17 @@ fn prefer(name: String, value: String) -> Result<(), String> {
 fn main() {
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_root(&std::path::absolute(&p).unwrap_or(p)));
+    if let Some(root) = &root {
+        remember(root);
+    }
     tauri::Builder::default()
         .manage(Root(Mutex::new(root)))
         .manage(Asked(Mutex::new(None)))
-        .manage(Seen(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon, translate])
+        .manage(Seen::default())
+        .invoke_handler(tauri::generate_handler![
+            studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon, translate, projects, forget, workspace,
+            branches, branch, start_branch, switch_branch, record, send, receive, catch_up, propose, pull_request
+        ])
         .run(tauri::generate_context!())
         .expect("the window opens");
 }

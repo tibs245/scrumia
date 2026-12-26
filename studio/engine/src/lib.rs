@@ -2,11 +2,13 @@
 
 pub mod area;
 pub mod board;
+pub mod branch;
 pub mod brick;
 pub mod check;
 pub mod cross;
 pub mod decision;
 pub mod documentation;
+pub mod git;
 pub mod icon;
 pub mod journey;
 pub mod language;
@@ -16,6 +18,7 @@ pub mod navigation;
 pub mod news;
 pub mod preferences;
 pub mod project;
+pub mod projects;
 pub mod proposal;
 pub mod search;
 pub mod sketch;
@@ -24,5 +27,6 @@ pub mod submit;
 pub mod summary;
 pub mod translate;
 pub mod weight;
+pub mod workspace;
 
 pub use project::Project;
