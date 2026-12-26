@@ -1,13 +1,15 @@
 # Do agents reach the studio through a command, or through a local server of tools?
 
 - situation: An agent is about to build a feature and needs its rules. Today it types a command in its terminal to read them. The studio could instead hand it ready-made tools, as other applications do for assistants: is that worth it?
-- state: open
+- state: settled-by-person
 - answer: the-command-alone
 - impact: medium
 - domain: technical
 - moment: design
 - about: feature/composed-specs
 - about: mechanism/news-for-agents
+- settled: 2026-12-26
+- said: Garder la commande
 
 ## Why
 

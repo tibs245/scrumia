@@ -4,6 +4,7 @@
 - `one-feature-at-a-time` [cfbdb762]: Features convert one at a time, each in one format only, and old ones are still searched and listed beside the others.
 - `conversion-is-reviewed` [e6a94c92]: Each conversion keeps every rule and criterion, and someone who did not write it compares both versions before the old one goes.
 - `parts-by-need` [198c9ddd]: A reader may ask only for the part they need: product, developer, screen or test. A program gets the same answer in its own format.
+- `one-door` [d4ff8379]: Agents use one command, even with the studio closed. The studio and the checks give the same answers as it does.
 - `includes-are-listed` [6861c54c]: Showing a feature lists its bricks with sizes, not their text, and naming one shows its text with this feature's values.
 - `reach-is-given-with-its-path` [4d184335]: When dependents of a brick are asked for, each comes with the path that leads to it, even through another brick.
 - `both-formats-are-searched` [0a3b4a27]: A question about a rule in an old-format feature gets the answer from its section.

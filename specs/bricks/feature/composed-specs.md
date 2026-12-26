@@ -19,6 +19,7 @@
 - `one-feature-at-a-time`: A project converts its features one at a time. Those still in the per-feature format are searched and listed beside the others, and a feature exists in one format only.
 - `conversion-is-reviewed`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
 - `parts-by-need`: A reader may ask for the part that serves them: `product`, `dev`, `screen` or `test`. A program gets the same answer with `--json`, no more poured in than for a person.
+- `one-door`: Agents read and write the specs through the `scrumia-spec` command alone, whether the studio is open or not. The window and the checks of a pull request use the same engine, so all of them get the same answer.
 
 ## Criteria
 
