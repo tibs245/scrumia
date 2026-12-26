@@ -11,7 +11,7 @@ const names = [
 const TYPE_SIZES = /^text-(xs|sm|base|md|lg|xl|2xl|3xl|statement|display|hero)$/;
 const group = (prefix: RegExp, keep = (n: string) => n.replace(prefix, "")) =>
   Object.fromEntries(names.filter((n) => prefix.test(n)).map((n) => [keep(n), { value: `var(--${n})` }]));
-const COLOURS = /^(ground|surface|border|text|accent|human|agent|ok|area-|kind-|sky)/;
+const COLOURS = /^(ground|surface|border|text|accent|human|agent|ok|area-|kind-|way-|sky)/;
 
 export default defineConfig({
   preflight: false,

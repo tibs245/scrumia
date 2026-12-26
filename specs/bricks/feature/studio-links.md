@@ -5,6 +5,7 @@
 - uses: mechanism/module-contribution
 - reached: anywhere
 - sketch: sketches/studio-links.html
+- sizes: half, computer
 
 ## Why
 

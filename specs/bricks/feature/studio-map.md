@@ -12,6 +12,7 @@
 - leads: feature/studio-proposals (an idea about it is opened)
 - reached: anywhere
 - sketch: sketches/studio-map.html
+- sizes: half, computer
 
 ## Why
 
@@ -31,7 +32,7 @@
 - `show-and-hide`: Each type of information can be hidden and shown again, and so can each origin when there are several. What is hidden stays so from one brick to the next.
 - `length`: Three lengths. Summaries say in plain words, in the person's language, what the rules say, and open on the rules word for word. Titles name the rules. In full shows them all. A rule nobody summed up shows its title.
 - `old-summary-is-said`: A summary whose rules changed since is marked to be read again, and still shows.
-- `numbered-sketch`: The sketch stands beside the rules it draws, joined by a number. What the person has without the feature is grey.
+- `numbered-sketch`: The sketch stands beside the rules it draws, joined by a number, at the size of each screen it is made for: phone, half screen, whole screen. It is laid out at that width, then shrunk to the room there is. What the person has without the feature is grey.
 - `readers`: Ready-made readings choose the types for a product reader, a developer or a tester.
 - `relations`: One brick stands in the centre, what it includes on one side gathered by kind, the features it shares them with on the other gathered by area. A solid line includes directly, a dashed one through another brick. One sentence says how many features a change can reach. Pointing at a brick lights up its lines, choosing it opens the drawer, and any brick can be put in the centre.
 - `ties-are-told-apart`: What two features have in common is named, or shown by its pictures when there are several. Those that only follow the same constraint are listed apart, after those that use the same data or mechanism, because following one rule does not make two features work together.

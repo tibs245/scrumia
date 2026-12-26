@@ -49,7 +49,7 @@ pub fn find(project: &Project, query: &str, limit: usize) -> Vec<Hit> {
         });
     }
     for j in project.journeys.values() {
-        let steps: Vec<&str> = j.steps.iter().map(|s| s.text.as_str()).collect();
+        let steps: Vec<&str> = j.all_steps().map(|s| s.text.as_str()).chain(j.detours.iter().map(|d| d.when.as_str())).collect();
         docs.push(Hit {
             at: crate::journey::path(&j.id),
             title: j.title.clone(),

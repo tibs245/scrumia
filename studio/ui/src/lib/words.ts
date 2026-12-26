@@ -574,9 +574,26 @@ export const FR: Record<string, string> = {
   "Every move is offered by a screen.": "Chaque passage est offert par un écran.",
   "Dead end: it leads nowhere": "Impasse\u00a0: ne mène nulle part",
   Journeys: "Parcours",
-  "The paths people take to reach a goal, then every screen and where it leads. A journey that needs a move no screen offers shows it.":
-    "Les chemins que l'on prend pour atteindre un but, puis chaque écran et où il mène. Un parcours qui demande un passage qu'aucun écran n'offre le signale.",
-  "From a goal to its last step": "D'un but à sa dernière étape",
+  "The paths people take to reach a goal. Choose a screen to know more, its corner to open its page.":
+    "Les chemins que l'on prend pour atteindre un but. Choisissez un écran pour en savoir plus, son coin pour ouvrir sa page.",
+  Phone: "Téléphone",
+  "Half screen": "Demi-écran",
+  "Whole screen": "Plein écran",
+  "Size of the screen": "Taille de l'écran",
+  "Expected way": "Chemin prévu",
+  "Another way": "Autre chemin",
+  "When it fails": "Quand ça échoue",
+  "The ways of “{name}”": "Les chemins de «\u00a0{name}\u00a0»",
+  "It ends there.": "Le chemin s'arrête là.",
+  "The goal is reached": "Le but est atteint",
+  "Then back to: {name}": "Puis retour à\u00a0: {name}",
+  "Then back to step {n}.": "Puis retour à l'étape {n}.",
+  "After step {n}": "Après l'étape {n}",
+  "What one does there": "Ce qu'on y fait",
+  "Open the page of {name}": "Ouvrir la page de «\u00a0{name}\u00a0»",
+  "Open the page": "Ouvrir la page",
+  "Opened from anywhere": "Accessibles de partout",
+  "The menu or the search leads there.": "Le menu ou la recherche y mène.",
   "No journey is written yet. One is a goal, and the screens crossed to reach it.":
     "Aucun parcours n'est encore écrit. C'est un but, et les écrans traversés pour l'atteindre.",
   "Map of the screens": "Plan des écrans",
@@ -590,10 +607,6 @@ export const FR: Record<string, string> = {
   "Where people arrive": "Là où l'on arrive",
   "The first screens they see.": "Les premiers écrans vus.",
   "One step away": "À un pas",
-  "One move from an arrival.": "Un passage depuis une arrivée.",
-  "Two steps away": "À deux pas",
-  "Two moves from an arrival.": "Deux passages depuis une arrivée.",
-  "The further it is, the harder it is to find.": "Plus c'est loin, plus c'est dur à trouver.",
 
   // Projects and settings
   "In a file manager, copy the address of the folder and paste it here.":

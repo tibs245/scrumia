@@ -1,6 +1,7 @@
 //! A sketch is a fragment of HTML. An element that shows a rule says so with
 //! `data-rule="<fact>"`, which numbers it and ties it to the sentence it draws.
 
+use crate::brick::Size;
 use crate::project::Project;
 use serde::Serialize;
 
@@ -9,6 +10,8 @@ pub struct Sketch {
     pub html: String,
     /// The rules drawn, as `brick.fact`; the first is number 1.
     pub rules: Vec<String>,
+    /// The widths it is to be seen at.
+    pub sizes: Vec<Size>,
 }
 
 const MARK: &str = "data-rule=\"";
@@ -37,11 +40,17 @@ pub fn page(p: &Project, html: &str) -> String {
 }
 
 pub fn sketch(p: &Project, brick: &str) -> Option<Sketch> {
-    let source = p.sketches.get(p.bricks.get(brick)?.sketch.as_ref()?)?;
+    let b = p.bricks.get(brick)?;
+    let source = p.sketches.get(b.sketch.as_ref()?)?;
+    let sizes = if b.sizes.is_empty() { Size::ALL.to_vec() } else { b.sizes.clone() };
     let names = drawn(source);
     let numbered = names
         .iter()
         .enumerate()
         .fold(source.clone(), |html, (n, name)| html.replace(&format!("{MARK}{name}\""), &format!("{MARK}{name}\" data-n=\"{}\"", n + 1)));
-    Some(Sketch { html: page(p, &numbered), rules: names.iter().map(|n| resolve(p, brick, n).unwrap_or_else(|| n.to_string())).collect() })
+    Some(Sketch {
+        html: page(p, &numbered),
+        rules: names.iter().map(|n| resolve(p, brick, n).unwrap_or_else(|| n.to_string())).collect(),
+        sizes,
+    })
 }

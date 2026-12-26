@@ -5,6 +5,7 @@
 - leads: feature/studio-home (a project is opened)
 - reached: anywhere
 - sketch: sketches/studio-projects.html
+- sizes: half, computer
 
 ## Why
 

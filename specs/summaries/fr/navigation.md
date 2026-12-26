@@ -50,3 +50,18 @@
 - `feature/studio-sharing > feature/decision-register` [26e6e77b]: la page partagée est une décision
 - `feature/studio-sharing > feature/studio-branches` [af335b25]: quelque chose n'est pas encore envoyé, ou la page est sur une autre branche
 - `feature/studio-sharing > feature/studio-projects` [b260883f]: le projet n'a jamais été ouvert ici
+- `understand-a-feature by-its-name.when` [58991421]: Elle connaît déjà un mot de son nom
+- `understand-a-feature by-its-name feature/studio-home.quick-search` [5923199f]: Le tape, depuis n'importe quel écran, et ouvre ce qui est trouvé.
+- `understand-a-feature no-rule-answers.when` [556e64b4]: Aucune règle ne répond à la question
+- `understand-a-feature no-rule-answers feature/studio-prompts.what-to-ask` [620a5fb9]: Prépare une demande pour un agent, qui nomme la fonctionnalité affichée.
+- `settle-and-share an-agent-already-chose.when` [9e4f2db2]: Un agent a déjà tranché, seul
+- `settle-and-share an-agent-already-chose feature/decision-register.confirm-or-choose-otherwise` [0f36b7b6]: Lit ses raisons, puis confirme ou choisit autre chose.
+- `settle-and-share a-check-refuses.when` [1201f030]: Les contrôles du projet refusent
+- `settle-and-share a-check-refuses feature/studio-branches.the-projects-checks-hold` [c91425d7]: Lit la raison. Rien n'a changé.
+- `settle-and-share both-sides-wrote.when` [1cc7d159]: Quelqu'un a changé les mêmes lignes entre-temps
+- `settle-and-share both-sides-wrote feature/studio-branches.conflicts-are-settled-elsewhere` [524ab14b]: Voit quels fichiers sont touchés, et les confie à quelqu'un qui connaît git.
+- `choose-modules reads-on-first.when` [9090acf3]: Elle veut voir comment ça marche avant de choisir
+- `choose-modules reads-on-first feature/site-run-horizon.the-section` [c9846962]: Voit les sept étapes, et les trois qui reviennent à une personne.
+- `choose-modules reads-on-first feature/site-slot-index.the-section` [c280ec57]: Voit ce que ce projet lui-même répond à chaque question.
+- `choose-modules nothing-fits.when` [42241a9d]: Aucun module ne couvre un des besoins
+- `choose-modules nothing-fits feature/site-composer.empty-is-an-offered-option` [b9ea416c]: Laisse le besoin vide, et lit ce que cette absence coûte.

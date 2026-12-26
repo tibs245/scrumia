@@ -150,7 +150,12 @@ pub fn parse_phrases(source: &str) -> (Vec<Phrase>, Vec<String>) {
 pub fn phrases(p: &Project) -> Vec<(String, &str)> {
     let journeys = p.journeys.values().flat_map(|j| {
         let own = [("title", &j.title), ("who", &j.who), ("goal", &j.goal)].map(|(k, text)| (format!("{}.{k}", j.id), text.as_str()));
-        own.into_iter().chain(j.steps.iter().map(|s| (format!("{} {}", j.id, s.name()), s.text.as_str())))
+        let aside = j.detours.iter().flat_map(|d| {
+            let here = format!("{} {}", j.id, d.name);
+            let steps = d.steps.iter().map(|s| (format!("{here} {}", s.name()), s.text.as_str())).collect::<Vec<_>>();
+            std::iter::once((format!("{here}.when"), d.when.as_str())).chain(steps)
+        });
+        own.into_iter().chain(j.steps.iter().map(|s| (format!("{} {}", j.id, s.name()), s.text.as_str()))).chain(aside)
     });
     let moves = p
         .bricks

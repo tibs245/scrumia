@@ -54,6 +54,7 @@ test("journeys and moves are read in the language chosen, whole or as they are w
         who: "Anyone",
         goal: "Settle it",
         steps: [{ at: "feature/home", rule: null, text: "Reads it.", offered: true, by: "it is opened" }],
+        detours: [],
       },
     ],
     screens: [{ id: "feature/home", depth: 0, to: [{ id: "feature/home", by: "it is opened" }], from: [], journeys: ["a"] }],

@@ -28,7 +28,7 @@ export type Brick = {
   facts: Fact[];
   titles: Record<string, string>;
   summaries: Record<string, SummaryLine[]>;
-  sketch: { html: string; rules: string[] } | null;
+  sketch: { html: string; rules: string[]; sizes: Size[] } | null;
   weight: Weight;
   used_by: string[];
   reaches: string[];
@@ -75,12 +75,24 @@ export type Page = { id: string; title: string; path: string; source: string; mo
 export type Link = { name: string; address: string; module: string | null };
 export type Look = { module: string; icon: string; colour: string };
 export type Finding = { error: boolean; about: string; message: string };
+export type Step = { at: string; rule: string | null; text: string; offered: boolean; by: string | null };
+/** What leaves the main way, and where it comes back; without a way back, it ends there. */
+export type Detour = {
+  name: string;
+  way: "Alternative" | "Failure";
+  when: string;
+  after: number;
+  steps: Step[];
+  back: { to: number; offered: boolean; by: string | null } | null;
+};
+export type Size = "phone" | "half" | "computer";
 export type Journey = {
   id: string;
   title: string;
   who: string;
   goal: string;
-  steps: { at: string; rule: string | null; text: string; offered: boolean; by: string | null }[];
+  steps: Step[];
+  detours: Detour[];
 };
 export type Screen = { id: string; depth: number | null; to: Move[]; from: string[]; journeys: string[] };
 export type Studio = {

@@ -6,7 +6,7 @@ import { trail } from "~/app/trail";
 import { brick, project } from "./project";
 
 const map = brick("feature/map", [], { title: "The map", area: "studio" });
-const journey = { id: "answer", title: "Answer", who: "Anyone", goal: "Settle it", steps: [] };
+const journey = { id: "answer", title: "Answer", who: "Anyone", goal: "Settle it", steps: [], detours: [] };
 const m = project([map], { areas: [{ name: "studio", icon: "flag", colour: "teal", text: "" }], journeys: [journey] });
 
 test("every place of the menu opens a screen that belongs to it", () => {

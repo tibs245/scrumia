@@ -2,18 +2,19 @@ import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { fill, useProject } from "~/lib/model";
-import type { Journey } from "~/lib/types";
-import { Drawing } from "~/ui/Drawing";
+import type { Step as Taken } from "~/lib/types";
+import { SizedDrawing } from "~/ui/Drawing";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { Part, Stack, surface, Titled } from "~/ui/layout";
 import { BrickLink } from "~/ui/links";
 import { Missing } from "~/ui/Missing";
 import { H3, Prose, Soft, Spec } from "~/ui/text";
-import { missingMoves } from "./JourneysScreen";
+import { Diagram, Key, WayName } from "./Diagram";
+import { missingMoves, WAYS, type Way } from "./ways";
 
 /** What is done to leave one screen for the next. */
-const Between = ({ s }: { s: Journey["steps"][number] }) => (
+const Between = ({ s }: { s: Pick<Taken, "offered" | "by"> }) => (
   <p
     data-offered={s.offered}
     className={css({
@@ -39,7 +40,7 @@ const Between = ({ s }: { s: Journey["steps"][number] }) => (
   </p>
 );
 
-function Step({ s, n }: { s: Journey["steps"][number]; n: number }) {
+function Step({ s, n, way }: { s: Taken; n: number; way: Way }) {
   const m = useProject();
   const b = m.bricks.get(s.at);
   const f = b?.facts.find((x) => x.name === s.rule);
@@ -52,10 +53,10 @@ function Step({ s, n }: { s: Journey["steps"][number]; n: number }) {
           display: "grid",
           placeItems: "center",
           borderRadius: "pill",
-          bg: "accent",
-          color: "accent-ink",
+          color: "surface",
           fontWeight: "strong",
         })}
+        style={{ background: WAYS[way].colour }}
         aria-hidden="true"
       >
         {n}
@@ -76,13 +77,24 @@ function Step({ s, n }: { s: Journey["steps"][number]; n: number }) {
         )}
         {b?.sketch && (
           <Fold title={t("See the screen")}>
-            <Drawing html={b.sketch.html} title={t("Sketch of {name}", { name: m.title(b.id) })} />
+            <SizedDrawing html={b.sketch.html} sizes={b.sketch.sizes} title={t("Sketch of {name}", { name: m.title(b.id) })} />
           </Fold>
         )}
       </Stack>
     </article>
   );
 }
+
+const Steps = ({ steps, way }: { steps: Taken[]; way: Way }) => (
+  <ol className={css({ maxWidth: "88ch" })}>
+    {steps.map((s, i) => (
+      <li key={i}>
+        {(i > 0 || way !== "Expected") && <Between s={s} />}
+        <Step s={s} n={i + 1} way={way} />
+      </li>
+    ))}
+  </ol>
+);
 
 export function JourneyScreen({ id }: { id: string }) {
   const j = useProject().journeys.find((x) => x.id === id);
@@ -110,21 +122,34 @@ export function JourneyScreen({ id }: { id: string }) {
             <Prose>{j.goal}</Prose>
           </dd>
         </dl>
+        <Key />
       </Titled>
+      <div className={cx(surface, css({ p: "4" }))}>
+        <Diagram j={j} />
+      </div>
       <Part
         sign="route"
         title={plural(j.steps.length, "step")}
         says={missing ? plural(missing, "move nobody offers", "moves nobody offers") : t("Every move is offered by a screen.")}
       >
-        <ol className={css({ maxWidth: "88ch" })}>
-          {j.steps.map((s, i) => (
-            <li key={i}>
-              {i > 0 && <Between s={s} />}
-              <Step s={s} n={i + 1} />
-            </li>
-          ))}
-        </ol>
+        <Steps steps={j.steps} way="Expected" />
       </Part>
+      {j.detours.map((d) => (
+        <Part key={d.name} sign={WAYS[d.way].icon} title={<Spec>{d.when}</Spec>} says={t("After step {n}", { n: d.after + 1 })}>
+          <div className={css({ display: "grid", gap: "2" })} data-detour={d.name}>
+            <WayName way={d.way} />
+            <Steps steps={d.steps} way={d.way} />
+            {d.back ? (
+              <>
+                {!d.back.offered && <Between s={d.back} />}
+                <p>{t("Then back to step {n}.", { n: d.back.to + 1 })}</p>
+              </>
+            ) : (
+              <p>{t("It ends there.")}</p>
+            )}
+          </div>
+        </Part>
+      ))}
     </>
   );
 }

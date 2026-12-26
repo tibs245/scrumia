@@ -6,6 +6,7 @@
 - uses: mechanism/read-the-github-board
 - reached: anywhere
 - sketch: sketches/studio-board.html
+- sizes: half, computer
 
 ## Why
 

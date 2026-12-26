@@ -4,6 +4,7 @@
 - area: Specs and studio
 - reached: anywhere
 - sketch: sketches/studio-preferences.html
+- sizes: half, computer
 
 ## Why
 

@@ -314,15 +314,34 @@ pub fn journeys(c: &Call) -> Done {
         return json(&j);
     }
     say!("{}\n  who: {}\n  goal: {}\n", j.title, j.who, j.goal);
-    for (n, s) in j.steps.iter().enumerate() {
-        match &s.by {
-            Some(by) => say!("   ({by})"),
-            None if !s.offered => say!("   (nothing says how one goes there)"),
-            None => {}
+    walked(&j.steps);
+    for d in &j.detours {
+        say!("\n{} `{}`, after step {}: {}", d.way, d.name, d.after + 1, d.when);
+        walked(&d.steps);
+        match &d.back {
+            Some(b) => {
+                passage(b.offered, b.by.as_deref());
+                say!("   back to step {}", b.to + 1)
+            }
+            None => say!("   it ends there"),
         }
-        say!("{}. {}: {}", n + 1, s.step.name(), s.step.text);
     }
     Ok(())
+}
+
+fn walked(steps: &[navigation::StepView]) {
+    for (n, s) in steps.iter().enumerate() {
+        passage(s.offered, s.by.as_deref());
+        say!("{}. {}: {}", n + 1, s.step.name(), s.step.text);
+    }
+}
+
+fn passage(offered: bool, by: Option<&str>) {
+    match by {
+        Some(by) => say!("   ({by})"),
+        None if !offered => say!("   (nothing says how one goes there)"),
+        None => {}
+    }
 }
 
 pub fn sitemap(c: &Call) -> Done {

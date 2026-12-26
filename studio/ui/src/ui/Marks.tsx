@@ -52,7 +52,7 @@ const frame = cva({
       mechanism: { clipPath: "polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%)" },
     },
     size: {
-      small: { width: "1.85rem", height: "1.85rem", fontSize: ".95rem" },
+      small: { width: "1.85rem", height: "1.85rem", fontSize: "0.95rem" },
       big: { width: "2.9rem", height: "2.9rem", fontSize: "1.4rem" },
       huge: { width: "4.5rem", height: "4.5rem", fontSize: "2.2rem" },
     },

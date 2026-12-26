@@ -782,6 +782,32 @@ fn a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones() {
     assert!(errors(&draw("<p data-rule=\"gone\">a</p>"))[0].contains("draws `gone`"));
 }
 
+#[test]
+fn the_sizes_of_a_screen_are_known_and_go_with_a_drawing() {
+    let with = |head: &str| {
+        let brick = INBOX.replace("\n\n## Why", &format!("\n{head}\n\n## Why"));
+        project(&[("specs/bricks/feature/inbox.md", brick.as_str()), ("specs/sketches/x.html", "<p>a</p>")])
+    };
+    let sizes = |head: &str| {
+        let s = sketch::sketch(&with(head), "feature/inbox").unwrap();
+        s.sizes.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(" ")
+    };
+    assert_eq!(sizes("- sketch: sketches/x.html"), "phone half computer");
+    let two = "- sketch: sketches/x.html\n- sizes: half, computer";
+    assert_eq!(sizes(two), "half computer");
+    assert!(errors(&with(two)).is_empty());
+    assert!(brick::render(&with(two).bricks["feature/inbox"]).contains(two), "written back as it was read");
+    for (head, said) in [
+        ("- sketch: sketches/x.html\n- sizes: watch", "a size `watch`: expected one of phone, half, computer"),
+        ("- sketch: sketches/x.html\n- sizes: computer, half", "lists each once, in this order"),
+        ("- sketch: sketches/x.html\n- sizes: half, half", "lists each once, in this order"),
+        ("- sizes: half", "says the sizes of a screen it does not draw"),
+    ] {
+        let found = errors(&with(head));
+        assert!(found.iter().any(|e| e.contains(said)), "{said}: {found:?}");
+    }
+}
+
 // Search
 
 #[test]

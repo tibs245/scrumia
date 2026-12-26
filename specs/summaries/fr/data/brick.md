@@ -2,7 +2,7 @@
 
 - `serves` [46117ae6]: Qui écrit ou lit les spécifications trouve chaque information toujours au même endroit.
 - `origin` [9a5e7fc3]: La même règle était écrite plusieurs fois : en corriger une laissait les autres fausses.
-- `file, head` [dc324340]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis.
+- `file, head` [69326610]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.
@@ -26,3 +26,5 @@
 - `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [0e1d4293]: Une règle remplacée n'est plus lue à cet endroit. Remplacer une règle qui n'existe pas, ou deux fois la même, est refusé.
 - `scope-is-marked` [7db1b6fb]: Chaque ligne d'un périmètre dit si c'est traité ici ou non.
 - `shared-brick-without-why-is-said` [34f781cf]: Une brique partagée sans raison écrite est signalée, sans rien bloquer.
+- `sizes` [38c86ecc]: Un dessin dit pour quels écrans il est fait : téléphone, demi-écran, plein écran. Sans cette ligne, les trois.
+- `sizes-are-known` [309af562]: Une taille inconnue, dans le désordre ou sans dessin est une erreur.

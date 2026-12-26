@@ -7,6 +7,7 @@
 - leads: feature/studio-map (a feature or one of its bricks is read)
 - reached: anywhere
 - sketch: sketches/studio-analysis.html
+- sizes: half, computer
 
 ## Why
 

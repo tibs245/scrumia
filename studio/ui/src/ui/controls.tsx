@@ -28,7 +28,7 @@ export const button = cva({
       "background var(--dur-1) var(--ease-move), border-color var(--dur-1) var(--ease-move), transform var(--dur-1) var(--ease-move)",
     _hover: { borderColor: "accent" },
     _pressed: { bg: "accent-surface", color: "accent", borderColor: "accent" },
-    _disabled: { opacity: ".5", cursor: "not-allowed" },
+    _disabled: { opacity: "0.5", cursor: "not-allowed" },
     "&:active:not(:disabled)": { transform: "scale(.98)" },
   },
   variants: {

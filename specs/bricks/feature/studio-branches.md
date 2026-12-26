@@ -7,6 +7,7 @@
 - leads: feature/decision-register (a decision of the branch is opened)
 - reached: anywhere
 - sketch: sketches/studio-branches.html
+- sizes: half, computer
 
 ## Why
 

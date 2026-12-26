@@ -9,6 +9,7 @@
 - leads: feature/studio-projects (no project is there to open)
 - reached: start
 - sketch: sketches/studio-home.html
+- sizes: half, computer
 
 ## Why
 

@@ -8,3 +8,8 @@
 - `whole-or-refused` [70a4b51f]: Without a person, a goal or a second step, a journey is refused.
 - `lost-screen-said` [e996ce69]: A screen nothing leads to is named.
 - `missing-passage-shown` [677d5cd1]: A step no screen offers is said on the journey.
+- `detour` [7a5ed5db]: A journey may also say what else happens: another way to the goal, or what goes wrong. Each says where it leaves and where it comes back.
+- `the-main-way-stands-alone` [8580dc01]: The main way tells the journey when all goes well. One understands it without the detours.
+- `a-detour-names-its-steps` [a99b62a2]: A detour that names a step that does not exist is refused.
+- `detour-placed-or-refused` [b8b45266]: A detour without a name, a reason, a step or a place to start from is refused.
+- `detour-leaves-and-comes-back` [0be8c343]: A detour says where it leaves, and where it comes back or that it ends there.

@@ -1,10 +1,15 @@
 - `value` [30c72bf4]: You who design the product follow someone from what they want to where they get it, and see where the way breaks.
 - `measure` [650962bf]: Two figures: the screens nothing leads to, and the steps no screen offers.
 - `computed-from-the-screens` [75a6b313]: The map is computed from what each screen says. Nobody draws it.
-- `journeys-first` [5b5ca304]: The journeys come first: who, what for, and what is missing.
-- `step-by-step` [ab8ecb42]: A journey reads step by step, with what one does to pass from one screen to the next.
-- `sitemap` [81543ce3]: The screens are placed by their distance from where people arrive. Those nothing leads to are apart.
-- `neighbours-light-up` [c27a4491]: Pointing at a screen lights those before and after it.
+- `journeys-first` [2d7af223]: The journeys come first: who takes them, and what is missing.
+- `step-by-step` [33a221d5]: Under the drawing, the journey reads step by step, then each detour, with what one does to pass from one screen to the next.
+- `sitemap` [9f1bbe7a]: Every screen is on one map, by its distance from where people arrive. Those nothing leads to are apart.
+- `neighbours-light-up` [07b35a45]: Pointing at a screen lights those before and after it, and draws the arrows.
 - `nothing-written-yet` [d3328a8e]: With nothing written yet, the page explains what to write and where.
 - `distance-from-the-start` [39a134c9]: Each screen gets its number of moves from the arrival.
 - `every-journey-opens` [8e7ebbb4]: Every journey opens, fits the screen and leads to things that exist.
+- `whole-journey-at-once` [a70b0a0b]: Each journey is one drawing you see whole, even on half a screen: the main way, and what leaves it.
+- `three-ways` [abb658a4]: A whole green line is the expected way, a dashed violet one another way, a dotted red one a failure. Each has its picture and its words.
+- `a-screen-is-a-picture-and-a-name` [0050df77]: A screen shows its picture and its name. A click tells more beside the page; its corner opens its page.
+- `detours-drawn` [818e63f7]: Each detour starts after the screen it leaves, and none stands over another.
+- `opens-the-panel-then-the-page` [d1d2ac73]: A click opens the panel, the corner opens the page.

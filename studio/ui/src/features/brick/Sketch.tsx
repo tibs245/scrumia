@@ -6,7 +6,7 @@ import { fill, type Included, originOf, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { useReading } from "~/lib/reading";
 import type { Args, Brick, Fact } from "~/lib/types";
-import { Drawing } from "~/ui/Drawing";
+import { SizedDrawing, useSize } from "~/ui/Drawing";
 import { turning } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { band, lot, Stack } from "~/ui/layout";
@@ -57,7 +57,7 @@ function Drawn({ from, f, args, n }: { from: Brick; f: Fact; args?: Args; n?: nu
             {n}
           </span>
         ) : (
-          <Icon name="chevron-right" className={cx(turning, css({ mt: ".12em", color: "text-soft" }))} />
+          <Icon name="chevron-right" className={cx(turning, css({ mt: "0.12em", color: "text-soft" }))} />
         )}
         <span lang="" className={said} data-said="">
           {short ? <Prose>{fill(short.text, args)}</Prose> : worded(f.name)}
@@ -85,9 +85,19 @@ const Lot = ({ hue, sign, title, n, children }: { hue: string; sign: ReactNode; 
   );
 
 /** The drawing beside the sentences it draws, joined by a number. */
-export function Sketch({ b, sketch: { html, rules }, included }: { b: Brick; sketch: NonNullable<Brick["sketch"]>; included: Included[] }) {
+export function Sketch({
+  b,
+  sketch: { html, rules, sizes },
+  included,
+}: {
+  b: Brick;
+  sketch: NonNullable<Brick["sketch"]>;
+  included: Included[];
+}) {
   const m = useProject();
   const { off } = useReading();
+  // Beside its rules, a drawing wider than a phone would be too small to read.
+  const beside = useSize(sizes) === "phone";
   const gone = m.overwritten(b);
   const left = (x: Brick) =>
     x.facts.filter((f) => f.view === "Screen" && !gone.has(`${x.id}.${f.name}`) && !rules.includes(`${x.id}.${f.name}`));
@@ -101,16 +111,14 @@ export function Sketch({ b, sketch: { html, rules }, included }: { b: Brick; ske
   const sign = <Framed kind={b.kind} icon="monitor" />;
   return (
     <div
-      className={css({
-        display: "grid",
-        gridTemplateColumns: { base: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" },
-        gap: "5",
-        alignItems: "start",
-      })}
+      className={cx(
+        css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignItems: "start" }),
+        beside && css({ md: { gridTemplateColumns: "390px minmax(0, 1fr)" } }),
+      )}
     >
       <Stack>
         <Soft>{t("Numbers mark what this feature brings. Grey is what is there without it.")}</Soft>
-        <Drawing html={html} title={t("Sketch of {name}", { name: m.title(b.id) })} />
+        <SizedDrawing html={html} sizes={sizes} title={t("Sketch of {name}", { name: m.title(b.id) })} />
       </Stack>
       <Stack>
         <Lot hue={hue} sign={sign} title={t("What the drawing shows")} n={drawn.length}>

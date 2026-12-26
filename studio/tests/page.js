@@ -151,6 +151,21 @@ async function soon(read, expected, says) {
       await page.locator("[data-map] > svg path[d]").first().waitFor({ state: "attached" });
       assert.ok(await page.locator("[data-map] > svg path[d]").count() >= inbox.weight.parts.length);
       assert.ok(await page.locator("[data-map] svg path[data-far]").count());
+      // A journey holds in the window with its detours; its screens open the panel, their corner the page.
+      const here = page.url();
+      await page.evaluate(() => (location.hash = "#/journey/settle-and-share"));
+      const way = page.locator("[data-diagram]");
+      await way.locator('[data-screen="feature/studio-sharing"]').waitFor();
+      if (await way.evaluate((d) => d.dataset.diagram === "spread")) {
+        await page.waitForFunction(() => document.querySelectorAll("[data-diagram] path[data-way]").length === 8);
+        assert.ok(await way.evaluate((d) => d.offsetHeight < innerHeight), "a journey does not hold in the window");
+      }
+      await way.locator('[data-screen="feature/studio-sharing"] button').click();
+      await page.locator("#drawer [data-crossed=settle-and-share]").waitFor();
+      await page.locator("#drawer [aria-label=Close]").click();
+      await way.locator('[data-screen="feature/studio-sharing"] a').click();
+      await page.locator("h1", { hasText: "sharing" }).waitFor();
+      await page.goto(here);
       // Beside the drawer the room is short: the columns stack instead of squeezing the names.
       await page.locator('[data-map] [data-node="feature/roadmap"]').click();
       await page.locator("#drawer h2", { hasText: "The roadmap" }).waitFor();

@@ -6,6 +6,7 @@
 - leads: feature/studio-links (an address of the project is met in a page)
 - reached: anywhere
 - sketch: sketches/studio-documentation.html
+- sizes: half, computer
 
 ## Why
 

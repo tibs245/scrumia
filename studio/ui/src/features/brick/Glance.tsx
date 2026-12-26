@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { crossing } from "~/features/journeys/ways";
 import { number, plural, t } from "~/lib/language";
 import { type Included, once, useProject } from "~/lib/model";
 import { KINDS } from "~/lib/preferences";
@@ -30,7 +31,7 @@ export function Glance({ b, included, wide }: { b: Brick; included: Included[]; 
   const loose = isFeature ? shares.length - others.length : 0;
   const kinds = KINDS.map((k) => [k, once(included).filter((x) => x.b.kind === k).length] as const).filter(([, n]) => n);
   const screen = m.screens.get(b.id);
-  const journeys = m.journeys.filter((j) => j.steps.some((s) => s.at === b.id));
+  const journeys = crossing(m.journeys, b.id);
   return (
     <Panel>
       <H2>{t("At a glance")}</H2>

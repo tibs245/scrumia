@@ -95,6 +95,9 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         if let Some(s) = b.sketch.as_ref().filter(|s| !project.sketches.contains_key(*s)) {
             out.push(error(&b.id, format!("{} shows {s}, which does not exist", b.id)));
         }
+        if b.sketch.is_none() && !b.sizes.is_empty() {
+            out.push(error(&b.id, format!("{} says the sizes of a screen it does not draw", b.id)));
+        }
         if let Some(html) = b.sketch.as_ref().and_then(|s| project.sketches.get(s)) {
             for name in sketch::drawn(html).into_iter().filter(|n| sketch::resolve(project, &b.id, n).is_none()) {
                 out.push(error(&b.id, format!("the sketch of {} draws `{name}`, which is none of its rules", b.id)));
@@ -201,14 +204,30 @@ fn moves(project: &Project) -> Vec<Finding> {
     for j in navigation::journeys(project) {
         let about = crate::journey::path(j.id);
         let exists = |at: &str| project.bricks.contains_key(at);
-        for (n, s) in j.steps.iter().enumerate() {
-            let here = format!("journey {}, step {}", j.id, n + 1);
+        let unsaid = |here: &str, from: &str, to: &str| {
+            (exists(from) && exists(to)).then(|| warning(&about, format!("{here}: nothing says how one goes from {from} to {to}")))
+        };
+        for d in &j.detours {
+            for (s, last) in d.back.iter().zip(d.steps.last()).filter(|(b, _)| !b.offered) {
+                out.extend(unsaid(&format!("journey {}, end of {}", j.id, d.name), &last.step.at, &j.steps[s.to].step.at));
+            }
+        }
+        let main = j
+            .steps
+            .iter()
+            .enumerate()
+            .map(|(n, s)| (format!("journey {}, step {}", j.id, n + 1), n.checked_sub(1).map(|b| &j.steps[b]), s));
+        let aside = j.detours.iter().flat_map(|d| {
+            let before = |n: usize| n.checked_sub(1).map_or(&j.steps[d.after], |b| &d.steps[b]);
+            d.steps.iter().enumerate().map(move |(n, s)| (format!("journey {}, {}, step {}", j.id, d.name, n + 1), Some(before(n)), s))
+        });
+        for (here, before, s) in main.chain(aside) {
+            if let Some(b) = before.filter(|_| !s.offered) {
+                out.extend(unsaid(&here, &b.step.at, &s.step.at));
+            }
             let real = project.bricks.get(&s.step.at).is_some_and(|b| s.step.rule.as_ref().is_none_or(|r| b.fact(r).is_some()));
             if !real {
                 out.push(error(&about, missing(project, &format!("{here} names"), &s.step.name())));
-            }
-            if !s.offered && exists(&s.step.at) && exists(&j.steps[n - 1].step.at) {
-                out.push(warning(&about, format!("{here}: nothing says how one goes from {} to {}", j.steps[n - 1].step.at, s.step.at)));
             }
         }
     }

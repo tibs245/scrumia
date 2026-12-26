@@ -177,6 +177,45 @@ fn a_step_says_whether_the_screens_offer_it() {
     assert_eq!(said(&p, false), ["journey newcomer, step 5: nothing says how one goes from feature/find to feature/home"]);
 }
 
+const DETOURS: &str = "\n## Alternative `by-its-name`: They know its name\n\n- after: `feature/home`\n- `feature/find`: Types it.\n- rejoins: `feature/map.shown`\n\n## Failure `nothing-there`: The inbox is empty\n\n- after: `feature/map.shown`\n- `feature/board`: Sees why.\n";
+
+#[test]
+fn a_detour_leaves_the_main_way_and_says_where_it_ends() {
+    let p = project(&[(PATH, &format!("{NEWCOMER}{DETOURS}"))]);
+    assert_eq!(said(&p, true), Vec::<String>::new());
+    let walked = navigation::walk(&p, &p.journeys["newcomer"]);
+    assert_eq!(walked.steps.len(), 2, "the main way is left as it is");
+    let seen: Vec<_> = walked
+        .detours
+        .iter()
+        .map(|d| (d.name, d.way.as_str(), d.after, d.steps[0].offered, d.back.as_ref().map(|b| (b.to, b.offered))))
+        .collect();
+    assert_eq!(seen, [("by-its-name", "Alternative", 0, true, Some((1, false))), ("nothing-there", "Failure", 1, true, None)]);
+    assert_eq!(said(&p, false), ["journey newcomer, end of by-its-name: nothing says how one goes from feature/find to feature/map"]);
+    assert!(p.journeys["newcomer"].crosses("feature/board"), "a screen only met when it fails is crossed too");
+}
+
+#[test]
+fn a_detour_out_of_place_is_refused() {
+    for (from, to, expected) in [
+        ("## Alternative", "## Elsewhere", "line 11: unknown section `Elsewhere `by-its-name`: They know its name`"),
+        ("`by-its-name`: They know its name", "They know", "line 11: a detour has a name between backticks"),
+        (": They know its name", "", "line 11: `by-its-name` does not say when"),
+        ("`nothing-there`", "`by-its-name`", "line 17: two detours are named `by-its-name`"),
+        ("- after: `feature/home`\n", "", "line 11: the detour does not say which step it leaves"),
+        ("- after: `feature/home`", "- after: `feature/gone`", "line 11: `feature/gone` is no step of the main way"),
+        ("- after: `feature/home`", "- after: home", "line 13: `after` names a step"),
+        ("- `feature/find`: Types it.\n", "", "line 11: the detour goes nowhere"),
+    ] {
+        let (j, problems) = journey::parse("newcomer", &format!("{NEWCOMER}{DETOURS}").replacen(from, to, 1));
+        assert!(problems.iter().any(|m| m.starts_with(expected)), "{expected}: {problems:?}");
+        assert_eq!(j.steps.len(), 2, "no step of a detour lands on the main way");
+    }
+    let twice = NEWCOMER.replace("- `feature/map.shown`", "- `feature/home`: Comes back.\n- `feature/map.shown`");
+    let (_, problems) = journey::parse("newcomer", &format!("{twice}{DETOURS}"));
+    assert_eq!(problems, ["line 12: `feature/home` is several steps of the main way: name the rule each is about"]);
+}
+
 // Checks
 
 #[test]
@@ -243,7 +282,7 @@ fn the_studio_is_given_the_screens_and_the_journeys() {
         json!([{"id": "newcomer", "title": "Someone new finds a rule", "who": "A developer who joined this week", "goal": "Know what the inbox must do", "steps": [
             {"at": "feature/home", "rule": null, "text": "Recognises the name.", "offered": true, "by": null},
             {"at": "feature/map", "rule": "shown", "text": "Reads the rules in order.", "offered": true, "by": "an area is unfolded"},
-        ]}])
+        ], "detours": []}])
     );
 }
 

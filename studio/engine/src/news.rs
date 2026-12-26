@@ -40,7 +40,7 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
             _ => "changed",
         };
         let known: Vec<_> = [new, old].into_iter().flatten().collect();
-        if old != new && known.iter().any(|j| j.steps.iter().any(|s| mine(&s.at))) {
+        if old != new && known.iter().any(|j| j.all_steps().any(|s| mine(&s.at))) {
             news.journeys.push((id.clone(), format!("{} [{how}]", known[0].title)));
         }
     }

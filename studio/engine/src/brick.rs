@@ -19,6 +19,11 @@ impl View {
     }
 }
 
+words!(
+    /// A width a screen is made for, in the order of their room.
+    Size { Phone = "phone", Half = "half", Computer = "computer" }
+);
+
 /// How a screen is reached without another one leading to it: where people arrive, or from
 /// everywhere, as with a menu.
 pub const START: &str = "start";
@@ -72,6 +77,8 @@ pub struct Brick {
     pub leads: Vec<Move>,
     pub reached: Option<String>,
     pub sketch: Option<String>,
+    /// The widths its screen is made for; empty when it does not say, which is every one.
+    pub sizes: Vec<Size>,
     pub facts: Vec<Fact>,
 }
 
@@ -241,6 +248,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "params" => !brick.params.is_empty(),
         "reached" => brick.reached.is_some(),
         "sketch" => brick.sketch.is_some(),
+        "sizes" => !brick.sizes.is_empty(),
         _ => false,
     };
     if twice {
@@ -270,7 +278,15 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "reached" if ![START, ANYWHERE].contains(&value.trim()) => return Err(format!("`reached` is `{START}` or `{ANYWHERE}`")),
         "reached" => brick.reached = Some(value.trim().to_string()),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
-        other => return Err(format!("unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached or sketch")),
+        "sizes" => {
+            brick.sizes = value.split(',').map(|s| Size::read("a size", s.trim())).collect::<Result<_, _>>()?;
+            if !brick.sizes.is_sorted_by(|a, b| a < b) {
+                return Err(format!("`sizes` lists each once, in this order: {}", Size::list()));
+            }
+        }
+        other => {
+            return Err(format!("unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached, sketch or sizes"))
+        }
     }
     Ok(())
 }
@@ -316,6 +332,9 @@ pub fn render(brick: &Brick) -> String {
     }
     head += &line("reached", &brick.reached);
     head += &line("sketch", &brick.sketch);
+    if !brick.sizes.is_empty() {
+        head += &format!("- sizes: {}\n", brick.sizes.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
+    }
     if !head.is_empty() {
         out += &format!("\n{head}");
     }

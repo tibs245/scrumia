@@ -10,3 +10,8 @@
 - `whole-or-refused` [812e0ab4]: Sans personne, sans but ou sans deuxième étape, un parcours est refusé.
 - `lost-screen-said` [59338886]: Un écran où rien ne mène est nommé.
 - `missing-passage-shown` [d8d9431f]: Une étape qu'aucun écran n'offre est signalée sur le parcours.
+- `detour` [2a8aa328]: Un parcours peut aussi dire ce qui arrive d'autre : un autre chemin vers le but, ou ce qui échoue. Chacun dit d'où il part et où il revient.
+- `the-main-way-stands-alone` [9ecbd215]: Le chemin principal raconte le parcours quand tout va bien. On le comprend sans les détours.
+- `a-detour-names-its-steps` [d1f4001e]: Un détour qui nomme une étape qui n'existe pas est refusé.
+- `detour-placed-or-refused` [40c76ed4]: Un détour sans nom, sans raison, sans étape ou sans point de départ est refusé.
+- `detour-leaves-and-comes-back` [c05190ff]: Un détour dit d'où il part, et où il revient ou qu'il s'arrête là.

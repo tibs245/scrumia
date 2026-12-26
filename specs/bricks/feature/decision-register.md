@@ -8,6 +8,7 @@
 - leads: feature/studio-map (a brick the answer concerns is opened)
 - reached: anywhere
 - sketch: sketches/decision-register.html
+- sizes: half, computer
 
 ## Why
 

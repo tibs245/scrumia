@@ -49,7 +49,7 @@ function Option({ d, option }: { d: Decision; option: Decision["options"][number
       <li key={`${good} ${i}`} className={css({ display: "flex", gap: "2" })}>
         <Icon
           name={good ? "plus" : "minus"}
-          className={good ? css({ mt: ".15em", color: "ok" }) : css({ mt: ".15em", color: "text-soft" })}
+          className={good ? css({ mt: "0.15em", color: "ok" }) : css({ mt: "0.15em", color: "text-soft" })}
         />
         <span>
           <Unseen>{good ? t("For") : t("Against")}: </Unseen>

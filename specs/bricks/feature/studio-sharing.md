@@ -8,6 +8,7 @@
 - leads: feature/studio-projects (the project was never opened here)
 - reached: anywhere
 - sketch: sketches/studio-sharing.html
+- sizes: half, computer
 
 ## Why
 

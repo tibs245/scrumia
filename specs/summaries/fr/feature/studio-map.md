@@ -14,7 +14,7 @@
 - `show-and-hide` [b62a858c]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Ce qui est caché le reste d'une brique à l'autre.
 - `length` [7bf634d1]: Le résumé en mots simples s'ouvre sur les règles mot pour mot. Le titre les nomme, la vue complète les montre toutes, et une règle sans résumé montre son titre.
 - `old-summary-is-said` [507fcad1]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
-- `numbered-sketch` [ad54ff97]: Le croquis se place à côté des règles qu'il dessine, reliées par un numéro. Ce qu'on a déjà sans la fonctionnalité est en gris.
+- `numbered-sketch` [4f241e8a]: Le croquis se place à côté des règles qu'il dessine, reliées par un numéro. On le voit en taille téléphone, demi-écran ou plein écran. Ce qu'on a déjà sans la fonctionnalité est en gris.
 - `readers` [409224e5]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur.
 - `relations` [308abca6]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent. Une phrase dit combien de fonctionnalités une modification peut toucher.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.

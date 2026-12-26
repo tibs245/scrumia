@@ -2,7 +2,7 @@
 //! drawn by hand.
 
 use crate::brick::{Brick, Move, View, ANYWHERE, START};
-use crate::journey::{Journey, Step};
+use crate::journey::{Journey, Step, Way};
 use crate::project::Project;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -28,12 +28,31 @@ pub struct StepView<'a> {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct DetourView<'a> {
+    pub name: &'a str,
+    pub way: Way,
+    pub when: &'a str,
+    pub after: usize,
+    pub steps: Vec<StepView<'a>>,
+    pub back: Option<Back>,
+}
+
+/// Where a detour comes back to the main way, and whether a screen offers it.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Back {
+    pub to: usize,
+    pub offered: bool,
+    pub by: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct JourneyView<'a> {
     pub id: &'a str,
     pub title: &'a str,
     pub who: &'a str,
     pub goal: &'a str,
     pub steps: Vec<StepView<'a>>,
+    pub detours: Vec<DetourView<'a>>,
 }
 
 /// Whether the project describes its navigation at all.
@@ -99,11 +118,25 @@ fn way(p: &Project, from: &str, to: &str) -> (bool, Option<String>) {
 }
 
 pub fn walk<'a>(p: &Project, j: &'a Journey) -> JourneyView<'a> {
-    let step = |(n, step): (usize, &'a Step)| {
-        let (offered, by) = if n == 0 { (true, None) } else { way(p, &j.steps[n - 1].at, &step.at) };
+    let detours = j.detours.iter().map(|d| {
+        let last = d.steps.last().unwrap_or(&j.steps[d.after]);
+        let back = d.rejoins.map(|to| {
+            let (offered, by) = way(p, &last.at, &j.steps[to].at);
+            Back { to, offered, by }
+        });
+        DetourView { name: &d.name, way: d.way, when: &d.when, after: d.after, steps: follow(p, Some(&j.steps[d.after]), &d.steps), back }
+    });
+    JourneyView { id: &j.id, title: &j.title, who: &j.who, goal: &j.goal, steps: follow(p, None, &j.steps), detours: detours.collect() }
+}
+
+/// Each step, and how one gets there from the one before.
+fn follow<'a>(p: &Project, from: Option<&Step>, steps: &'a [Step]) -> Vec<StepView<'a>> {
+    let before = std::iter::once(from).chain(steps.iter().map(Some));
+    let one = |(before, step): (Option<&Step>, &'a Step)| {
+        let (offered, by) = before.map_or((true, None), |b| way(p, &b.at, &step.at));
         StepView { step, offered, by }
     };
-    JourneyView { id: &j.id, title: &j.title, who: &j.who, goal: &j.goal, steps: j.steps.iter().enumerate().map(step).collect() }
+    before.zip(steps).map(one).collect()
 }
 
 pub fn journeys(p: &Project) -> Vec<JourneyView<'_>> {

@@ -1,6 +1,7 @@
 import { Dialog } from "@ark-ui/react/dialog";
 import { type ReactNode, useSyncExternalStore } from "react";
 import { css, cva } from "styled-system/css";
+import { allSteps, crossing } from "~/features/journeys/ways";
 import { PromptButton } from "~/features/prompt/Prompt";
 import { cx } from "~/lib/cx";
 import { number, t, worded } from "~/lib/language";
@@ -11,10 +12,10 @@ import type { Brick, Fact } from "~/lib/types";
 import { Button, LinkButton } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { band, grow, Row, Stack } from "~/ui/layout";
-import { BrickLinks } from "~/ui/links";
+import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
-import { H2, H3, Prose } from "~/ui/text";
+import { H2, H3, Prose, Spec } from "~/ui/text";
 import { closeDrawer, drawn } from "./drawn";
 import { IconPicker } from "./IconPicker";
 import { Reasons, reasonsOf } from "./Reasons";
@@ -107,6 +108,7 @@ function Asked({ b }: { b: Brick }) {
 function Inside({ b }: { b: Brick }) {
   const m = useProject();
   const w = b.weight;
+  const journeys = crossing(m.journeys, b.id);
   const parts = once(m.included(b)).map((x) => x.b.id);
   const isFeature = b.kind === "feature";
   const why = isFeature && reasonsOf(b)[0];
@@ -192,7 +194,31 @@ function Inside({ b }: { b: Brick }) {
           ))}
         </dl>
         <Listed title={t("Leads to")} some={Boolean(b.leads?.length)}>
-          <BrickLinks ids={[...new Set(b.leads?.map((x) => x.id))]} />
+          <Links>
+            {m.screens.get(b.id)?.to.map((x) => (
+              <li key={`${x.id} ${x.by}`}>
+                <BrickLink id={x.id} /> <Spec className={css({ color: "text-soft", fontSize: "sm" })}>{x.by}</Spec>
+              </li>
+            ))}
+          </Links>
+        </Listed>
+        <Listed title={t("What one does there")} some={journeys.length > 0}>
+          {journeys.map((j) => (
+            <div key={j.id} data-crossed={j.id}>
+              <Go href={`#/journey/${j.id}`}>
+                <Spec>{j.title}</Spec>
+              </Go>
+              <ul className={css({ mt: "1", pl: "3", borderLeft: "2px solid", borderLeftColor: "border" })}>
+                {allSteps(j)
+                  .filter((s) => s.at === b.id)
+                  .map((s) => (
+                    <li key={`${s.rule} ${s.text}`} lang="">
+                      <Prose>{s.text}</Prose>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
         </Listed>
         <Listed title={t("Decisions")} some={m.decisions(b).length > 0}>
           <DecisionLinks of={b} />

@@ -77,6 +77,12 @@
   --kind-blue: light-dark(#1B6FC2, #5AA9F5);
   --kind-ink: light-dark(#1C2733, #E3E9F0);
 
+  /* The ways through the screens. Never alone: the first is a whole line, the second a
+   * dashed one, the third a dotted one, and each has its picture and its words. */
+  --way-expected: var(--ok);
+  --way-alternative: var(--area-violet);
+  --way-failure: var(--kind-red);
+
   /* Elevation. On navy a shadow is invisible, so depth is carried by the surface
    * step and a hairline; the shadow only deepens what is already there. A shadow's
    * colour is the absence of light rather than a palette entry, which is why these

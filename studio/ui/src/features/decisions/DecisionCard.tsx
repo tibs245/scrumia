@@ -12,7 +12,7 @@ import { H3, Prose, Soft } from "~/ui/text";
 import { useInWords } from "./translation";
 
 const Bars = ({ n }: { n: number }) => (
-  <span className={css({ display: "inline-flex", alignItems: "end", gap: "2px", height: ".8em" })} aria-hidden="true">
+  <span className={css({ display: "inline-flex", alignItems: "end", gap: "2px", height: "0.8em" })} aria-hidden="true">
     {[1, 2, 3].map((i) => (
       <span
         key={i}

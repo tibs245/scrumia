@@ -1,7 +1,7 @@
 import { createContext, use } from "react";
 import { language } from "./language";
 import { chose, HUES, KINDS } from "./preferences";
-import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Studio, SummaryLine } from "./types";
+import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Step, Studio, SummaryLine } from "./types";
 import { ICONS } from "./window";
 
 export type Included = { b: Brick; args: Args; via: string | null };
@@ -56,6 +56,7 @@ export function modelOf(data: Studio) {
   /** A sentence of a journey or of a move, in the language read; as it is written while nobody translated it. */
   const worded = (text: string) => data.navigation_words[reader()]?.[text] ?? text;
   const way = <T extends { by: string | null }>(x: T): T => ({ ...x, by: x.by && worded(x.by) });
+  const step = (s: Step): Step => ({ ...way(s), text: worded(s.text) });
   /** Asked once per screen drawn, so that they follow the language chosen meanwhile. */
   const journeys = (): Journey[] =>
     (data.journeys ?? []).map((j) => ({
@@ -63,7 +64,8 @@ export function modelOf(data: Studio) {
       title: worded(j.title),
       who: worded(j.who),
       goal: worded(j.goal),
-      steps: j.steps.map((s) => ({ ...way(s), text: worded(s.text) })),
+      steps: j.steps.map(step),
+      detours: j.detours.map((d) => ({ ...d, when: worded(d.when), steps: d.steps.map(step), back: d.back && way(d.back) })),
     }));
   const screens = () => new Map((data.screens ?? []).map((s) => [s.id, { ...s, to: s.to.map(way) }]));
   const uses = (b: Brick) =>

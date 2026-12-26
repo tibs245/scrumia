@@ -12,7 +12,7 @@
 - `show-and-hide` [2e392ff0]: Each type can be hidden or shown, and so can each origin when there are several. What is hidden stays hidden from one brick to the next.
 - `length` [3e39936b]: Summaries say in plain words what rules say, opening on them word for word. Titles name them. Full view shows all. A rule with no summary shows its title.
 - `old-summary-is-said` [e2074190]: A summary whose rules have changed since is marked to be read again, and still shows.
-- `numbered-sketch` [22ea7c1f]: The sketch stands beside the rules it draws, joined by a number. What they already have without the feature is grey.
+- `numbered-sketch` [fee9c0f5]: The sketch stands beside the rules it draws, joined by a number, and shows at the size of a phone, half a screen or a whole one. What they already have without the feature is grey.
 - `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
 - `relations` [2d1d6400]: One brick stands in the centre, with what it includes and the features sharing it. One sentence says how many features a change can reach.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.

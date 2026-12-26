@@ -11,9 +11,10 @@
 ## Data
 
 - `file`: One Markdown file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`.
-- `head`: A title, then optional lines: `icon` the picture that tells it from the others, `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `overwrite` a rule it includes that one of its own replaces, `leads` a screen this one leads to and what one does to go there, `reached` how people arrive (`data/journey.moves`), `sketch` a drawing of its screen.
+- `head`: A title, then optional lines: `icon` the picture that tells it from the others, `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `overwrite` a rule it includes that one of its own replaces, `leads` a screen this one leads to and what one does to go there, `reached` how people arrive (`data/journey.moves`), `sketch` a drawing of its screen, `sizes` the widths that screen is made for.
 - `icon`: A name of the studio's family of pictures, chosen for what the brick is about. `scrumia-spec icons <words>` lists those nobody carries, `scrumia-spec icon <brick> <name>` writes one. Without it, a brick shows the picture of its kind.
 - `drawing`: A sketch is a fragment of HTML in `specs/sketches/`. An element that draws a rule names it with `data-rule`: a fact of the brick, or `kind/name.fact` for one it includes.
+- `sizes`: Among `phone`, `half` (half a computer screen) and `computer`, in that order. Without this line, a drawing is looked at in all three.
 - `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the same family, or a character such as an emoji. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.
 - `facts`: One line each under a section: a name, an optional case, the identifiers it used to have, then the text. One line per fact keeps two branches that touch two facts from conflicting on a reflowed paragraph.
 - `case`: For a criterion, `nominal`, `limit` or `a11y`. For a scope, `in` or `out`. For a rule, `essential`: without it, the person loses something, is misled, or the feature is of no use. A few per feature, or the word says nothing.
@@ -33,6 +34,7 @@
 ## Criteria
 
 - `sketch-draws-real-rules` (limit): Given a sketch that names a rule its brick does not have, when the specs are checked, then it is an error; the rules it does have are numbered in the order they are drawn. Test: `a_sketch_numbers_the_rules_it_draws_and_refuses_unknown_ones`.
+- `sizes-are-known` (limit): Given a brick that names a size that does not exist, gives them out of order, or gives some without a drawing, when the specs are checked, then it is an error. Test: `the_sizes_of_a_screen_are_known_and_go_with_a_drawing`.
 - `read-and-written-unchanged` (nominal): Given a well-formed brick, when it is read then written, then the file is identical. Test: `a_brick_survives_being_read_and_written`.
 - `area-on-a-shared-brick-refused` (limit): Given a shared brick that names an area, when the specs are checked, then it is an error. Test: `only_a_feature_hangs_from_the_tree`.
 - `unknown-icon-refused` (limit): Given a brick whose icon is not in the family, when the specs are checked, then it is an error; when two bricks carry the same one, it is a warning, because two branches may each have chosen it in good faith. Test: `an_icon_is_known_and_two_bricks_with_the_same_one_are_said`.

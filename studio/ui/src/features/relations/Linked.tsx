@@ -48,13 +48,13 @@ const wires = css({
     fill: "none",
     stroke: "border-strong",
     strokeWidth: "1.75",
-    opacity: ".75",
+    opacity: "0.75",
     transition: "opacity var(--dur-1) var(--ease-move)",
   },
   "& [data-far]": { strokeDasharray: "5 6" },
-  "[data-lit] > &": { "& path": { opacity: ".12" }, "& path[data-on]": { stroke: "accent", strokeWidth: "2.5", opacity: "1" } },
+  "[data-lit] > &": { "& path": { opacity: "0.12" }, "& path[data-on]": { stroke: "accent", strokeWidth: "2.5", opacity: "1" } },
 });
-const faint = css({ "& path": { strokeWidth: "1", opacity: ".45" } });
+const faint = css({ "& path": { strokeWidth: "1", opacity: "0.45" } });
 
 /** Draws a line per tie, and lights up everything tied to the node under the pointer or the keyboard. */
 export function Linked({
@@ -147,7 +147,7 @@ export const node = css({
   transition: "opacity var(--dur-1) var(--ease-move), border-color var(--dur-1) var(--ease-move)",
   _hover: { borderColor: "accent" },
   "&[data-on]": { borderColor: "accent" },
-  "[data-lit] &": { "&:not([data-on])": { opacity: ".4" } },
+  "[data-lit] &": { "&:not([data-on])": { opacity: "0.4" } },
   "& small": { display: "block", color: "text-soft", fontSize: "sm" },
 });
 export const column = css({
