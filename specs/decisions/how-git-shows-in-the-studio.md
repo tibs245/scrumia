@@ -1,12 +1,14 @@
 # How much of git does the studio show?
 
 - situation: Someone who has never used git settles a question in the studio. How do they pass the answer on to the others?
-- state: open
+- state: settled-by-person
 - answer: four-moves
 - impact: high
 - domain: product
 - moment: design
 - about: feature/studio-branches.one-move-at-a-time
+- settled: 2026-12-26
+- said: Bouton séparer je pense. Le bouton partager est plus un contexte / lien qui permettrai d'avoir un accés rapide à partager
 
 ## Why
 
