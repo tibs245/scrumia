@@ -21,10 +21,11 @@ import { SwitchTo } from "./StartBranch";
 const WhatTag = ({ what }: { what: What }) => <Tag icon={CHANGED[what][1]}>{t(CHANGED[what][0])}</Tag>;
 
 function Decided({ d }: { d: BranchDecision }) {
-  const here = useProject().data.decisions.some((x) => x.id === d.id && x.state === d.state);
+  const m = useProject();
+  const here = m.data.decisions.some((x) => x.id === d.id && x.state === d.state);
   const title = (
     <Spec>
-      <Prose>{d.title}</Prose>
+      <Prose>{m.worded(d.title)}</Prose>
     </Spec>
   );
   return (
@@ -133,6 +134,7 @@ function Changes({ b }: { b: BranchView["bricks"][number] }) {
 }
 
 export function BranchScreen({ name }: { name: string }) {
+  const m = useProject();
   const read = useQuery(branchQueries.detail(name));
   const work = useQuery(workspaceQueries.all());
   const v = read.data;
@@ -223,7 +225,7 @@ export function BranchScreen({ name }: { name: string }) {
             {v.proposals.map((p) => (
               <Card key={p.id}>
                 <H3 lang="">
-                  <Prose>{p.title}</Prose>
+                  <Prose>{m.worded(p.title)}</Prose>
                 </H3>
                 <Row>
                   <Tag icon={STATE_ICON[p.state]}>{t(STATE[p.state])}</Tag>

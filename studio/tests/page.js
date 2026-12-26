@@ -179,7 +179,7 @@ async function soon(read, expected, says) {
       await page.evaluate(() => (location.hash = "#/"));
       await page.getByRole("button", { name: /^Contract/ }).focus();
       await page.keyboard.press("Enter");
-      assert.match(await page.evaluate(() => document.activeElement.textContent), /^Contract/, "a control that redraws its screen loses the focus");
+      await soon(() => page.evaluate(() => /^Contract/.test(document.activeElement.textContent)), true, "a control that redraws its screen loses the focus");
       const hasContract = data.bricks.filter((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Contract")).length;
       await soon(() => page.locator("[data-tree] [data-area] > ul > li").count(), hasContract);
       await page.getByRole("button", { name: /^Contract/ }).click();

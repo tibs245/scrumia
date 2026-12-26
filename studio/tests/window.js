@@ -451,6 +451,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shot("projects");
   await click("#project");
   await until("the menu lists the projects and offers to add one", () => js("return document.querySelectorAll('[role=menu][data-state=open] [role=menuitem]').length >= 4 && !!document.querySelector('[role=menu] [data-add-project]')"));
+  await until("and it is on screen, under its button", () => js("const at = document.querySelector('[role=menu]').getBoundingClientRect(); return at.top >= document.querySelector('#project').getBoundingClientRect().bottom - 1 && at.bottom <= innerHeight"));
   await shot("switcher");
   await click("#project");
   await click(`[data-project="shop"] button, [data-project="${path.basename(project)}"] button`);

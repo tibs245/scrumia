@@ -151,6 +151,8 @@ function Switcher() {
   const known = (projects.data ?? []).filter((p) => p.here);
   return (
     <Ark.Root
+      // Named here and not on the button: the sheet finds by this name what it opens under.
+      ids={{ trigger: "project" }}
       positioning={{ placement: "bottom-start" }}
       onSelect={({ value }) => {
         if (value === ADD) add.mutate();
@@ -159,7 +161,6 @@ function Switcher() {
       }}
     >
       <Ark.Trigger
-        id="project"
         className={css({
           display: "flex",
           alignItems: "center",

@@ -11,8 +11,11 @@ const told = <T extends Named>({ title, icon, all, note, about }: Told<T>) => {
   return {
     title,
     icon,
-    all: (m: Model) => all(m).map((x) => ({ id: x.id, name: x.title.replaceAll("`", ""), note: note(x) })),
-    name: (m: Model, id: string) => one(m, id)?.title.replaceAll("`", ""),
+    all: (m: Model) => all(m).map((x) => ({ id: x.id, name: m.worded(x.title).replaceAll("`", ""), note: note(x) })),
+    name: (m: Model, id: string) => {
+      const x = one(m, id);
+      return x && m.worded(x.title).replaceAll("`", "");
+    },
     about: (m: Model, id: string) => {
       const x = one(m, id);
       return x && about(x);

@@ -1491,11 +1491,12 @@ fn pages_are_read_inside_their_own_folder_only() {
         [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]
     );
     for expected in [
-        &format!("This project names the documentation `Absolute`: `{elsewhere}` leaves"),
+        format!("This project names the documentation `Absolute`: `{elsewhere}` leaves").as_str(),
         "`Out`: `../secret` leaves",
         "`Gone`: `nowhere`",
         "`Code`: `guides/x.txt` is not a Markdown file",
-        "`Guides`: `guides/",
+        // The links that lead out, made above where links are had without a special right.
+        if cfg!(unix) { "`Guides`: `guides/" } else { "" },
     ] {
         assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
     }

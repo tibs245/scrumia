@@ -15,6 +15,9 @@ fn main() {
     }
     println!("cargo:rerun-if-changed=../../design/tokens.css");
     let ui = Path::new(UI);
+    // One at a time: a package is built twice at once, and both would install and write in this folder.
+    let turn = std::fs::File::create(ui.join(".building")).expect("the folder of the interface can be written");
+    turn.lock().expect("this system locks files");
     // npm writes this file last: older than the list of packages, or absent, the folder is not up to date.
     let installed = ui.join("node_modules/.package-lock.json");
     if !newer(&installed, &ui.join("package-lock.json")) {
