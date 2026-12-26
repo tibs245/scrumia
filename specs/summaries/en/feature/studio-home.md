@@ -7,7 +7,7 @@
 - `area-is-a-tag` [e9a791c9]: An area shows as a pale tag with its icon and name. What waits for a person stays blue, and colour is never alone.
 - `change-a-picture` [2e5f0e17]: The drawer offers another picture for a brick, among those no other brick carries, saved with it for everyone. The browser copy offers none.
 - `drawer` [1ad15121]: Choosing a brick opens a drawer with its purpose in plain words, contents, size, decisions, waiting ideas and links. On a wide window it sits beside the screen, which stays usable.
-- `views` [586e0221]: The menu gathers the screens by what you come for: understand, decide, move forward, the project. What holds for all your projects is apart.
+- `views` [11d3df9e]: The menu gathers the screens by what you come for. What holds for all your projects is apart. It folds to its pictures.
 - `where-one-stands, the-way-back-is-written` [ecbb076b]: A line at the top says where you are and leads back, step by step.
 - `movement-that-explains` [2ddf8426]: Short movements help the eye follow what changed. They can be turned off.
 - `to-do` [a628706a]: What waits for a person gathers open questions, choices an agent made alone, ideas ready or unsorted, and inconsistencies. Tickets are not in it.
@@ -23,3 +23,4 @@
 - `no-answer-is-said` [9bc2a6cc]: Words that match nothing get a message saying so, and Enter leads nowhere.
 - `escape-gives-the-focus-back` [277ecb39]: Escape closes the search and gives the focus back to the link that opened it.
 - `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.
+- `menu-folded-by-choice` [4ec0ae80]: A folded menu stays folded the next time.

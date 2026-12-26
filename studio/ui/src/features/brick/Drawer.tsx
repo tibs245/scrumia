@@ -53,6 +53,7 @@ export function Drawer() {
   const b = m.bricks.get(useStore(drawn) ?? "");
   return (
     <Dialog.Root
+      ids={{ content: DRAWER }}
       open={Boolean(b)}
       onOpenChange={(e) => !e.open && closeDrawer()}
       modal={!beside}
@@ -67,9 +68,7 @@ export function Drawer() {
         />
       )}
       <Dialog.Positioner className={place({ beside })}>
-        <Dialog.Content id={DRAWER} className={cx(sheet, !beside && css({ boxShadow: "2" }))}>
-          {b && <Inside key={b.id} b={b} />}
-        </Dialog.Content>
+        <Dialog.Content className={cx(sheet, !beside && css({ boxShadow: "2" }))}>{b && <Inside key={b.id} b={b} />}</Dialog.Content>
       </Dialog.Positioner>
     </Dialog.Root>
   );
@@ -107,7 +106,7 @@ function Asked({ b }: { b: Brick }) {
 /** Enough to know whether this is the one, without leaving the screen. */
 function Inside({ b }: { b: Brick }) {
   const m = useProject();
-  // The library leaves the keyboard on the page behind.
+  // Beside the page nothing holds the keyboard, so nothing else brings it here.
   useEffect(() => document.getElementById(DRAWER)?.focus(), []);
   const w = b.weight;
   const journeys = crossing(m.journeys, b.id);

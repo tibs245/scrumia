@@ -6,7 +6,7 @@ import { useState } from "react";
 import { css, cva } from "styled-system/css";
 import { number, t } from "~/lib/language";
 import { useProject, waitingCount } from "~/lib/model";
-import { projectQueries, useOpenProject, workspaceQueries } from "~/lib/queries";
+import { projectQueries, useOpenProject, usePrefer, workspaceQueries } from "~/lib/queries";
 import { failed } from "~/lib/say";
 import { live } from "~/lib/window";
 import { Button } from "~/ui/controls";
@@ -36,6 +36,25 @@ const side = css({
   borderStyle: "solid",
   borderTopWidth: "0",
   borderLeftWidth: "0",
+  // Folded, only the pictures stay in sight; who hears the page still hears the names.
+  "&[data-folded]": {
+    md: {
+      px: "2",
+      "& [data-what], & [data-title]": {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        overflow: "hidden",
+        clipPath: "inset(50%)",
+        whiteSpace: "nowrap",
+        flex: "none",
+      },
+      "& [data-open]": { display: "none" },
+      "& [data-head]": { flexDirection: "column" },
+      "& [data-count]": { position: "absolute", top: "0", right: "1", fontSize: "xs" },
+      "& a, & button": { justifyContent: "center", px: "0" },
+    },
+  },
 });
 const item = cva({
   base: {
@@ -67,14 +86,14 @@ const wide = css({ position: "relative", flex: "1", minWidth: "0" });
 function PlaceLink({ name, here, count }: { name: PlaceName; here: boolean; count?: number }) {
   const { href, icon, note, name: label } = PLACES[name];
   return (
-    <a className={item()} href={href} title={t(note)} aria-current={here ? "page" : undefined}>
+    <a className={item()} href={href} title={`${t(label)}. ${t(note)}`} aria-current={here ? "page" : undefined}>
       {here && <motion.span layoutId="here" className={lit} transition={{ duration: 0.2 }} />}
       <Icon name={icon} className={above} />
       <span className={wide} data-what="">
         {t(label)}
       </span>
       {count ? (
-        <span className={css({ position: "relative", color: "human", fontWeight: "strong" })}>
+        <span className={css({ position: "relative", color: "human", fontWeight: "strong" })} data-count="">
           {number(count)}
           <Unseen> {t("wait for a person")}</Unseen>
         </span>
@@ -125,7 +144,11 @@ function Switcher() {
   const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
   if (!live)
     return (
-      <a className={css({ px: "3", fontFamily: "display", fontWeight: "strong", fontSize: "md", textDecoration: "none" })} href="#/">
+      <a
+        className={css({ px: "3", fontFamily: "display", fontWeight: "strong", fontSize: "md", textDecoration: "none" })}
+        href="#/"
+        data-open=""
+      >
         ScrumIA Studio
       </a>
     );
@@ -154,7 +177,7 @@ function Switcher() {
         })}
       >
         <Icon name="folder" />
-        <span className={where}>
+        <span className={where} data-open="">
           <b>{work.data?.name ?? "…"}</b>
           {work.data?.branch && (
             <small className={css({ display: "flex", alignItems: "center", gap: "1" })}>
@@ -163,7 +186,9 @@ function Switcher() {
             </small>
           )}
         </span>
-        <Icon name="chevrons-up-down" />
+        <span data-open="">
+          <Icon name="chevrons-up-down" />
+        </span>
       </Ark.Trigger>
       <Portal>
         <Ark.Positioner>
@@ -203,8 +228,9 @@ const group = css({ display: "grid", gap: "tight" });
 /** What follows the person from one project to the next, at the foot of the menu. */
 const apart = css({ display: "grid", gap: "tight", pt: "4", borderTop: "3px solid", borderTopColor: "border" });
 
-export function Menu({ route }: { route: Route }) {
+export function Menu({ route, folded }: { route: Route; folded: boolean }) {
   const m = useProject();
+  const prefer = usePrefer({ onError: (e) => live && failed(e) });
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(route);
   // Folded again by the way out, wherever it led.
@@ -218,8 +244,8 @@ export function Menu({ route }: { route: Route }) {
   const more = css({ display: { base: "none", md: "grid" }, gap: "tight" });
   const shown = css({ display: "grid", gap: "tight" });
   return (
-    <nav className={side} aria-label={t("Screens")}>
-      <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+    <nav className={side} aria-label={t("Screens")} data-folded={folded || undefined}>
+      <div className={css({ display: "flex", alignItems: "center", gap: "2" })} data-head="">
         <div className={css({ flex: "1", minWidth: "0" })}>
           <Switcher />
         </div>
@@ -231,6 +257,16 @@ export function Menu({ route }: { route: Route }) {
           onClick={() => setOpen(!open)}
           className={css({ display: { base: "inline-flex", md: "none" } })}
         />
+        <Button
+          id="fold-menu"
+          look="bare"
+          icon={folded ? "panel-left-open" : "panel-left-close"}
+          aria-label={folded ? t("Unfold the menu") : t("Fold the menu")}
+          title={folded ? t("Unfold the menu") : t("Fold the menu")}
+          aria-expanded={!folded}
+          onClick={() => prefer.mutate({ menu: folded ? "open" : "folded" })}
+          className={css({ display: { base: "none", md: "inline-flex" }, color: "text-soft" })}
+        />
       </div>
       <button
         type="button"
@@ -241,8 +277,10 @@ export function Menu({ route }: { route: Route }) {
         onClick={() => openSearch()}
       >
         <Icon name="search" />
-        <span className={wide}>{t("Search")}</span>
-        <span aria-hidden="true">
+        <span className={wide} data-what="">
+          {t("Search")}
+        </span>
+        <span aria-hidden="true" data-open="">
           <kbd className={css({ fontFamily: "mono", fontSize: "xs", color: "text-faint", display: { base: "none", md: "inline" } })}>
             {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
           </kbd>
@@ -257,7 +295,9 @@ export function Menu({ route }: { route: Route }) {
           style={name === FOR_ALL ? { marginTop: "auto" } : undefined}
         >
           <div className={name === FOR_ALL ? apart : group}>
-            <p className={title}>{t(name)}</p>
+            <p className={title} data-title="">
+              {t(name)}
+            </p>
             {places
               .filter((p) => isThere(p, m))
               .map((p) => (

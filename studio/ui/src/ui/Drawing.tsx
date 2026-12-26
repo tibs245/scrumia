@@ -1,3 +1,5 @@
+import { Dialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
 import { useEffect, useRef, useState } from "react";
 import { css } from "styled-system/css";
 import { t } from "~/lib/language";
@@ -90,21 +92,50 @@ export function Drawing({ html, title, width }: { html: string; title: string; w
   );
 }
 
+const Sizes = ({ sizes, size }: { sizes: Size[]; size: Size }) =>
+  sizes.length > 1 && (
+    <Group label={t("Size of the screen")}>
+      {sizes.map((s) => (
+        <Button key={s} look="chip" icon={SIZES[s].icon} on={s === size} onClick={() => asked.set(s)} data-size={s}>
+          {t(SIZES[s].name)}
+        </Button>
+      ))}
+    </Group>
+  );
+
 /** The same drawing on each kind of screen it is made for. */
 export function SizedDrawing({ html, title, sizes }: { html: string; title: string; sizes: Size[] }) {
   const size = useSize(sizes);
+  const [alone, setAlone] = useState(false);
+  const drawing = <Drawing key={size} html={html} title={title} width={SIZES[size].width} />;
   return (
     <>
-      {sizes.length > 1 && (
-        <Group label={t("Size of the screen")}>
-          {sizes.map((s) => (
-            <Button key={s} look="chip" icon={SIZES[s].icon} on={s === size} onClick={() => asked.set(s)} data-size={s}>
-              {t(SIZES[s].name)}
-            </Button>
-          ))}
-        </Group>
-      )}
-      <Drawing key={size} html={html} title={title} width={SIZES[size].width} />
+      <div className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "2" })}>
+        <Sizes sizes={sizes} size={size} />
+        <Button look="chip" icon="expand" onClick={() => setAlone(true)} data-enlarge="">
+          {t("See it large")}
+        </Button>
+      </div>
+      {drawing}
+      {/* Nothing beside it: this is how the screen looks when it is the only thing there. */}
+      <Dialog.Root ids={{ content: "large" }} open={alone} onOpenChange={(e) => setAlone(e.open)} lazyMount unmountOnExit>
+        <Portal>
+          <Dialog.Positioner className={css({ position: "fixed", inset: "0", zIndex: 9, bg: "ground", overflowY: "auto" })}>
+            <Dialog.Content className={css({ minHeight: "full", display: "grid", gap: "3", alignContent: "start", p: "3" })}>
+              <div className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
+                <Dialog.Title asChild>
+                  <b lang="">{title}</b>
+                </Dialog.Title>
+                <Sizes sizes={sizes} size={size} />
+                <Button icon="x" onClick={() => setAlone(false)}>
+                  {t("Close")}
+                </Button>
+              </div>
+              {drawing}
+            </Dialog.Content>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
     </>
   );
 }

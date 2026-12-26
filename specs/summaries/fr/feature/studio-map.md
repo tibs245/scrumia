@@ -11,10 +11,10 @@
 - `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
 - `types-stand-out` [1fde74cd]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
 - `origin` [05b0b278]: Une règle apportée par un module le nomme, avec sa couleur et son image. Les autres sont de ce projet.
-- `show-and-hide` [b62a858c]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Ce qui est caché le reste d'une brique à l'autre.
+- `show-and-hide` [fa39f1a0]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Le panneau qui les choisit se replie.
 - `length` [7bf634d1]: Le résumé en mots simples s'ouvre sur les règles mot pour mot. Le titre les nomme, la vue complète les montre toutes, et une règle sans résumé montre son titre.
 - `old-summary-is-said` [507fcad1]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
-- `numbered-sketch` [4f241e8a]: Le croquis se place à côté des règles qu'il dessine, reliées par un numéro. On le voit en taille téléphone, demi-écran ou plein écran. Ce qu'on a déjà sans la fonctionnalité est en gris.
+- `numbered-sketch` [e2bbf862]: Le croquis accompagne les règles qu'il dessine, reliées par un numéro. Ses cadres distinguent une carte, une section et un détail. On le voit à chaque taille d'écran, ou en grand, sans rien autour.
 - `readers` [409224e5]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur.
 - `relations` [308abca6]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent. Une phrase dit combien de fonctionnalités une modification peut toucher.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
@@ -36,3 +36,4 @@
 - `the-copy-asks-nobody` [3bfeb440]: Un dessin qui nomme une adresse extérieure n'obtient rien d'elle.
 - `counts-agree, same-figures` [72e28677]: La fiche et les têtes de liste montrent les mêmes chiffres, sous les mêmes noms.
 - `read-again-on-return` [14005963]: Revenir sur la fenêtre relit le projet, même si elle était seulement à côté d'une autre.
+- `drawing-alone` [7e13c048]: Vu en grand, un dessin prend toute la fenêtre. Échap ramène à la page.

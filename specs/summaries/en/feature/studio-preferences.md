@@ -9,7 +9,7 @@
 - `reading-language` [811b945f]: Titles and summaries may be read in another language of the project. What is missing is read in the main one. The rules do not change.
 - `own-marks` [07c17e43]: Each kind of brick, criterion and module has its own colour and symbol. Choosing a colour already taken swaps the two.
 - `where-it-is-kept` [ce1f3c5d]: The page says which file holds your choices. The copy opened in a browser keeps them in that same place.
-- `file` [bea97bf4]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
+- `file` [e6cc4ceb]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
 - `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
 - `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
 - `widest-typeface-fits` [a0dd30d5]: With OpenDyslexic on a 390-pixel screen, the main screens never scroll sideways.

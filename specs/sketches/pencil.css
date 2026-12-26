@@ -11,9 +11,22 @@ p { margin: 6px 0; }
 .btn { display: inline-block; border: 2px solid #2f2f2f; border-radius: 12px 5px 13px 6px / 6px 12px 5px 13px; padding: 3px 12px; background: #fff; }
 .on { background: #dde8ee; }
 .around { color: #767676; border-color: #bdbdbd; border-style: dashed; background: #f3f2ed; }
-.dim { color: #6b6b6b; }
+.dim { color: #5c5c5c; }
 .fill { height: 14px; border: 2px solid #5c5c5c; }
 .dark { background: #5c5c5c; }
 table { width: 100%; border-collapse: collapse; }
 td, th { text-align: left; border-bottom: 1.5px dashed #a5a5a5; padding: 6px 8px 6px 0; vertical-align: top; }
-[data-n]::before { content: attr(data-n); display: inline-block; min-width: 22px; height: 22px; margin-right: 7px; border-radius: 50%; background: #0A6076; color: #fff; font: 700 13px/22px sans-serif; text-align: center; }
+/* What the feature brings fills the place it takes, under the words: nothing is pushed aside, and the
+ * number sits on the corner. The frame says the level: a card that holds others is thick and plain, a
+ * section is thin and wears a pattern, a detail in a line is dotted. Neighbours differ by their pattern
+ * and not by their hue alone. */
+[data-n] { position: relative; isolation: isolate; }
+span[data-n], b[data-n] { display: inline-block; }
+[data-n]::after { content: ""; position: absolute; inset: -4px -5px; z-index: -1; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--ground) var(--pattern); }
+.box[data-n]::after, [data-n]:has([data-n], .box)::after { border-width: 4px; border-radius: 14px; background: var(--ground); }
+span[data-n]::after, b[data-n]::after { border-style: dotted; border-width: 2.5px; background: var(--ground); }
+[data-n]::before { content: attr(data-n); position: absolute; top: -14px; right: -12px; z-index: 1; min-width: 22px; height: 22px; border-radius: 50%; background: #0A6076; color: #fff; font: 700 13px/22px sans-serif; text-align: center; }
+[data-n="1"], [data-n="5"], [data-n="9"], [data-n="13"], [data-n="17"], [data-n="21"] { --ground: #eef7ef; --edge: #8dbb97; --pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22%3E%3Cpath fill='%23cfe7d4' d='M12 5l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6zM34 27l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z'/%3E%3C/svg%3E"); }
+[data-n="2"], [data-n="6"], [data-n="10"], [data-n="14"], [data-n="18"], [data-n="22"] { --ground: #edf4fb; --edge: #8fb0d3; --pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%2218%22%3E%3Cg fill='%23cbdff2'%3E%3Ccircle cx='5' cy='5' r='2.4'/%3E%3Ccircle cx='14' cy='14' r='2.4'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-n="3"], [data-n="7"], [data-n="11"], [data-n="15"], [data-n="19"], [data-n="23"] { --ground: #fbf4e4; --edge: #cdb06c; --pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22%3E%3Cpath stroke='%23f0dfb4' stroke-width='3' d='M-4 4l8-8M-4 20l24-24M12 20l8-8'/%3E%3C/svg%3E"); }
+[data-n="4"], [data-n="8"], [data-n="12"], [data-n="16"], [data-n="20"], [data-n="24"] { --ground: #f6f0fa; --edge: #b59bcb; --pattern: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22%3E%3Cpath fill='none' stroke='%23e2d3ee' stroke-width='2.4' d='M6 2v8M2 6h8M18 14v8M14 18h8'/%3E%3C/svg%3E"); }

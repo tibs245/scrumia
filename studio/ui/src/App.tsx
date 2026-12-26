@@ -14,6 +14,7 @@ import { WhichProject } from "./features/project/ProjectsScreen";
 import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
+import { chose } from "./lib/preferences";
 import { preferenceQueries, studioQueries } from "./lib/queries";
 import { say, status } from "./lib/say";
 import { useStore } from "./lib/store";
@@ -27,6 +28,8 @@ const page = css({
   gridTemplateColumns: { base: "minmax(0, 1fr)", md: "250px minmax(0, 1fr)" },
 });
 const besides = css({ xl: { gridTemplateColumns: "250px minmax(0, 1fr) 440px" } });
+const slim = css({ md: { gridTemplateColumns: "68px minmax(0, 1fr)" } });
+const slimBesides = css({ xl: { gridTemplateColumns: "68px minmax(0, 1fr) 440px" } });
 const main = css({
   container: "main / inline-size",
   minWidth: "0",
@@ -48,6 +51,7 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
   const at = useRef<HTMLElement>(null);
   const [wideEnough, opened] = [useBeside(), useStore(drawn)];
   const beside = wideEnough && Boolean(opened);
+  const folded = chose("menu") === "folded";
   const key = `${route.screen}/${route.rest}`;
   // The page starts anew at each address: from the top, read from its first words, with nothing left over it.
   const former = useRef(key);
@@ -62,8 +66,8 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
   }, [key]);
   return (
     <ProjectContext value={m}>
-      <div className={cx(page, beside && besides)}>
-        <Menu route={route} />
+      <div className={cx(page, folded ? slim : undefined, beside && (folded ? slimBesides : besides))}>
+        <Menu route={route} folded={folded} />
         <main id="main" ref={at} tabIndex={-1} className={main}>
           <motion.div
             key={key}

@@ -465,6 +465,27 @@ async function soon(read, expected, says) {
     await reader.keyboard.press("Escape");
     await soon(() => reader.evaluate(() => Boolean(document.activeElement.closest("main [data-screen]"))), true);
   }
+  // Large, the drawing has nothing beside it, at any size of window.
+  await reader.setViewportSize({ width: 900, height: 700 });
+  await reader.evaluate(() => (location.hash = "#/brick/feature/studio-home"));
+  await reader.locator("[data-enlarge]").first().click();
+  for (const [size, width] of [["computer", 1280], ["half", 720]]) {
+    await reader.locator(`#large [data-size=${size}]`).click();
+    await reader.locator(`#large [data-width="${width}"] iframe`).waitFor();
+  }
+  assert.ok(await reader.locator("#large").evaluate((d) => d.clientWidth >= innerWidth - 20), "the drawing does not have the window");
+  await reader.keyboard.press("Escape");
+  await reader.locator("#large").waitFor({ state: "detached" });
+  // The menu folds to its pictures, stays so, and keeps its names.
+  const room = () => reader.locator("nav").first().evaluate((x) => x.offsetWidth);
+  const unfolded = await room();
+  await reader.locator("#fold-menu").click();
+  await soon(async () => (await room()) < 80 && unfolded > 200, true);
+  await reader.reload();
+  await soon(async () => (await room()) < 80, true);
+  await reader.getByRole("link", { name: /^(Relations)$/ }).first().waitFor();
+  await reader.locator("#fold-menu").click();
+  await soon(room, unfolded);
   // The widest letters, at every width: no word broken in two, and the drawings are lettered alike.
   await reader.evaluate(() => (location.hash = "#/preferences"));
   await reader.locator("[data-sample=opendyslexic]").first().click();

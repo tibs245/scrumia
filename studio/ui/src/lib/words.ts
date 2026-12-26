@@ -144,6 +144,9 @@ export const FR: Record<string, string> = {
   "Included bricks": "Briques incluses",
   "Back to the features": "Revenir aux fonctionnalités",
   "Search something else": "Chercher autre chose",
+  "See it large": "Voir en grand",
+  "Fold the menu": "Replier le menu",
+  "Unfold the menu": "Déplier le menu",
   "Clear the filters": "Effacer les filtres",
   "Not yet: {check}": "Pas encore : {check}",
   "This project writes its decisions and its ideas in {language}.": "Ce projet écrit ses décisions et ses idées en {language}.",
@@ -219,8 +222,8 @@ export const FR: Record<string, string> = {
   "From {name}": "Vient de {name}",
   "{n} criterion": "{n} critère",
   "{n} criteria": "{n} critères",
-  "Numbers mark what this feature brings. Grey is what is there without it.":
-    "Les numéros montrent ce que cette fonctionnalité apporte. En gris, ce qui existe sans elle.",
+  "Numbers mark what this feature brings: a thick frame is a card, a pattern a section, dots a detail. Grey is what is there without it.":
+    "Les numéros montrent ce que cette fonctionnalité apporte : cadre épais, une carte ; motif, une section ; pointillés, un détail. En gris, ce qui existe sans elle.",
   "Sketch of {name}": "Croquis de {name}",
   "What the drawing shows": "Ce que montre le dessin",
   "The rest of the screen": "Le reste de l'écran",

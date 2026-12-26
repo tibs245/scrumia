@@ -85,6 +85,7 @@ A shared rule that does not suit one feature is not rewritten for everyone, and 
 A fragment of HTML in `specs/sketches/`, styled by `specs/sketches/pencil.css`. It shows what is on the screen and in what order, never a finished design.
 
 - An element that draws a rule names it: `<p data-rule="nothing-lost">…</p>`, or `data-rule="kind/name.fact"` for a rule it includes. The studio numbers it and puts the sentence beside it.
+- Name the rule on the whole place it concerns, never on its first word: the studio fills that place and frames it by its level. On a `.box`, or on what holds others, it reads as a card; on a line or a paragraph, as a section; on a `<span>`, as a detail.
 - What the person already has without the feature takes `class="around"`: it shows grey, so what the feature brings stands out.
 
 ## The moves between screens

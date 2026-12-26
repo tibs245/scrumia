@@ -9,7 +9,7 @@
 - `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
 - `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
 - `drawer` [c1dc55c0]: Choisir une brique ouvre un tiroir : son but en mots simples, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.
-- `views` [32038915]: Le menu range les écrans selon ce que vous venez faire : comprendre, décider, avancer, le projet. Ce qui vaut pour tous vos projets est à part.
+- `views` [4995f71b]: Le menu range les écrans selon ce que vous venez faire. Ce qui vaut pour tous vos projets est à part. Il se replie sur ses icônes.
 - `where-one-stands, the-way-back-is-written` [d5ed96e9]: Une ligne en haut dit où vous êtes et permet de revenir, étape par étape.
 - `movement-that-explains` [6924eb98]: De courts mouvements aident l'œil à suivre ce qui change. On peut les couper.
 - `to-do` [cb15b092]: Ce qui attend une personne rassemble les questions ouvertes, les choix pris seul par un agent, les idées prêtes ou non triées, et les incohérences. Les tickets n'y sont pas.
@@ -25,3 +25,4 @@
 - `no-answer-is-said` [f36baadd]: Des mots qui ne correspondent à rien donnent un message qui le dit, et Entrée ne mène nulle part.
 - `escape-gives-the-focus-back` [2b2c5482]: Échap ferme la recherche et rend le focus au lien qui l'avait ouverte.
 - `drawer-over-the-page` [af374464]: Quand le volet couvre la page, le clavier y entre, puis revient à sa place quand il se ferme.
+- `menu-folded-by-choice` [b0c26de9]: Un menu replié le reste la fois suivante.

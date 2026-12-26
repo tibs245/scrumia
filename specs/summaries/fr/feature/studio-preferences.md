@@ -11,7 +11,7 @@
 - `reading-language` [c64de305]: Titres et résumés peuvent se lire dans une autre langue du projet. Ce qui manque se lit dans la langue principale. Les règles ne changent pas.
 - `own-marks` [32469824]: Chaque type de brique, critère et module a sa couleur et son symbole. Choisir une couleur déjà prise échange les deux.
 - `where-it-is-kept` [26efc973]: La page indique le fichier qui garde vos choix. La copie qui s'ouvre dans un navigateur les garde au même endroit.
-- `file` [d8693650]: Vos réglages sont dans `preferences.json`, dans votre dossier de configuration. Une clé que cette version ne connaît pas est conservée.
+- `file` [4e3f3c83]: Vos réglages sont dans `preferences.json`, dans votre dossier de configuration. Une clé que cette version ne connaît pas est conservée.
 - `kept-between-openings, one-folder-for-all-projects` [6fa71338]: Le choix de police survit à la réouverture, dans votre dossier de configuration, et le projet n'en garde rien.
 - `unreadable-file-left-alone` [92639b70]: Un fichier de réglages invalide refuse tout choix, avec sa raison, et reste inchangé.
 - `widest-typeface-fits` [695ca772]: Avec OpenDyslexic sur un écran de 390 pixels, les écrans principaux ne défilent jamais de côté.

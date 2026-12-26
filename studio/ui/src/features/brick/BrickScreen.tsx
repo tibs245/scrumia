@@ -86,6 +86,7 @@ const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: R
 export function BrickScreen({ id }: { id: string }) {
   const m = useProject();
   const { hidden, off, length: asked, rail: railOpen, replaced } = useReading();
+  const railShown = railOpen ?? roomy.matches;
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
   const included = m.included(b);
@@ -124,22 +125,34 @@ export function BrickScreen({ id }: { id: string }) {
         <Glance b={b} included={included} wide={!reason} howMany={howMany} />
       </div>
       <div
-        className={css({
-          display: "grid",
-          gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "236px minmax(0, 1fr)" },
-          _dyslexic: { gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "308px minmax(0, 1fr)" } },
-          gap: "6",
-          alignItems: "start",
-        })}
+        className={cx(
+          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", alignItems: "start" }),
+          railShown &&
+            css({
+              lg: { gridTemplateColumns: "236px minmax(0, 1fr)" },
+              _dyslexic: { lg: { gridTemplateColumns: "308px minmax(0, 1fr)" } },
+            }),
+        )}
       >
-        <details className={rail} open={railOpen ?? roomy.matches} onToggle={(e) => read({ rail: e.currentTarget.open })}>
+        <details
+          className={cx(rail, !railShown && css({ position: "static!", overflow: "visible" }))}
+          open={railShown}
+          onToggle={(e) => read({ rail: e.currentTarget.open })}
+        >
           <summary
-            className={css({ display: { base: "flex", lg: "none" }, alignItems: "center", gap: "2", minHeight: "8", fontWeight: "strong" })}
+            className={css({
+              display: "flex",
+              alignItems: "center",
+              gap: "2",
+              minHeight: "8",
+              fontWeight: "strong",
+              _hover: { color: "accent" },
+            })}
           >
-            <Icon name="eye" />
+            <Icon name={railShown ? "panel-left-close" : "panel-left-open"} />
             {t("Show and hide")}
           </summary>
-          <H3 className={cx(railTitle, css({ mt: "0" }))}>{t("Ready-made reading")}</H3>
+          <H3 className={cx(railTitle, css({ mt: "2" }))}>{t("Ready-made reading")}</H3>
           <Group label={t("Ready-made reading")} className={css({ px: "2" })}>
             {Object.keys(READINGS).map((r) => (
               <Button key={r} className={small} on={r === same} onClick={() => read({ hidden: new Set(READINGS[r]) })}>

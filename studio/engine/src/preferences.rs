@@ -9,11 +9,12 @@ use std::path::{Path, PathBuf};
 pub const COLOURS: &[&str] = &["teal", "red", "blue", "ink", "violet", "gold", "pink", "green", "slate"];
 
 /// The first value of each is what holds before anything is chosen, but for the colours.
-pub const CHOICES: [(&str, &[&str]); 14] = [
+pub const CHOICES: [(&str, &[&str]); 15] = [
     ("language", &["system", "en", "fr"]),
     ("font", &["standard", "mono", "opendyslexic", "system"]),
     ("theme", &["system", "light", "dark"]),
     ("motion", &["system", "off"]),
+    ("menu", &["open", "folded"]),
     ("feature-colour", COLOURS),
     ("constraint-colour", COLOURS),
     ("data-colour", COLOURS),

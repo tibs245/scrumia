@@ -117,7 +117,11 @@ export function Sketch({
       )}
     >
       <Stack>
-        <Soft>{t("Numbers mark what this feature brings. Grey is what is there without it.")}</Soft>
+        <Soft>
+          {t(
+            "Numbers mark what this feature brings: a thick frame is a card, a pattern a section, dots a detail. Grey is what is there without it.",
+          )}
+        </Soft>
         <SizedDrawing html={html} sizes={sizes} title={t("Sketch of {name}", { name: m.title(b.id) })} />
       </Stack>
       <Stack>

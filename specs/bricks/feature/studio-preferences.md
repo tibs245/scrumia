@@ -29,7 +29,7 @@
 
 ## Data
 
-- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `motion`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `motion`, `menu`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
 
 ## Criteria
 

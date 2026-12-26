@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-brick` says where a sketch names a rule, so that a card, a section and a detail are
+  told apart when the studio frames them.
 - `scrumia-brick` has a `Scope` section for what a brick covers and what it leaves to others,
   kept apart from its rules; `overwrite:` for the rule of one brick that takes the place of a
   shared one; and asks each constraint what it

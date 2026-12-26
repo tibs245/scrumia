@@ -9,10 +9,10 @@
 - `lists-in-order` [eb32a35f]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
 - `types-stand-out` [bb56463a]: Each type shows its colour, frame and picture at the head of its list, with its name, what it answers and its line count.
 - `origin` [a145d283]: A rule brought by a module names it, with its colour and picture. The others are this project's.
-- `show-and-hide` [2e392ff0]: Each type can be hidden or shown, and so can each origin when there are several. What is hidden stays hidden from one brick to the next.
+- `show-and-hide` [943862e0]: Each type can be hidden or shown, and so can each origin when there are several. The panel that chooses them folds.
 - `length` [3e39936b]: Summaries say in plain words what rules say, opening on them word for word. Titles name them. Full view shows all. A rule with no summary shows its title.
 - `old-summary-is-said` [e2074190]: A summary whose rules have changed since is marked to be read again, and still shows.
-- `numbered-sketch` [fee9c0f5]: The sketch stands beside the rules it draws, joined by a number, and shows at the size of a phone, half a screen or a whole one. What they already have without the feature is grey.
+- `numbered-sketch` [5005c32b]: The sketch stands with the rules it draws, joined by a number. Its frames tell a card from a section and from a detail. It shows at each size of screen, or large with nothing around it.
 - `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
 - `relations` [2d1d6400]: One brick stands in the centre, with what it includes and the features sharing it. One sentence says how many features a change can reach.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.
@@ -34,3 +34,4 @@
 - `the-copy-asks-nobody` [315726e9]: A drawing that names an address outside gets nothing from it.
 - `counts-agree, same-figures` [97370e74]: The card and the heads of the lists show the same figures, under the same names.
 - `read-again-on-return` [63498821]: Coming back to the window reads the project again, even when it was only beside another.
+- `drawing-alone` [e61b3468]: Shown large, a drawing takes the whole window. Escape brings the page back.
