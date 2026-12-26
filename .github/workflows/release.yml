@@ -1,0 +1,100 @@
+name: Release the studio
+
+# A tag makes a draft release, which a person reads and publishes. On the branch it only packs, to
+# learn that a system refuses to before the day of the release.
+on:
+  push:
+    tags: ['v*']
+    branches: [scrumia-2027]
+    paths:
+      - '.github/workflows/release.yml'
+      - 'studio/app/**'
+      - 'studio/Cargo.toml'
+      - 'studio/Cargo.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest one with this webview: a package made on it opens on those that follow.
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: macos-latest, name: macos-universal, target: universal-apple-darwin }
+          - { os: windows-latest, name: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Refuse a tag that is not the version of the studio
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' studio/Cargo.toml | head -1)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, and studio/Cargo.toml says $version"; exit 1; }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install what the window is drawn with
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev librsvg2-dev patchelf file rpm
+      - name: Add the other processor of a Mac
+        if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - name: Pack the window
+        working-directory: studio/app
+        run: npx --yes @tauri-apps/cli@2.13.1 build ${{ matrix.target && format('--target {0}', matrix.target) }}
+      - name: Build the command the agents use
+        run: |
+          mkdir -p out
+          cd studio
+          if [ "$RUNNER_OS" = macOS ]; then
+            for t in x86_64-apple-darwin aarch64-apple-darwin; do cargo build --release -p scrumia-spec --target "$t"; done
+            lipo -create -output scrumia-spec target/{x86_64,aarch64}-apple-darwin/release/scrumia-spec
+            tar -czf ../out/scrumia-spec-${{ matrix.name }}.tar.gz scrumia-spec
+          elif [ "$RUNNER_OS" = Windows ]; then
+            cargo build --release -p scrumia-spec
+            7z a ../out/scrumia-spec-${{ matrix.name }}.zip ./target/release/scrumia-spec.exe
+          else
+            cargo build --release -p scrumia-spec
+            tar -czf ../out/scrumia-spec-${{ matrix.name }}.tar.gz -C target/release scrumia-spec
+          fi
+      - name: Gather the packages
+        run: |
+          find studio/target -path '*/bundle/*' -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' -o -name '*-setup.exe' \) -exec cp {} out/ \;
+          ls -l out
+          [ "$(ls out | wc -l)" -ge 2 ]
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.name }}
+          path: out
+          if-no-files-found: error
+
+  draft:
+    if: github.ref_type == 'tag'
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: out
+          merge-multiple: true
+      - name: Draft the release, with the fingerprint of each file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd out && sha256sum * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "ScrumIA $GITHUB_REF_NAME" --generate-notes

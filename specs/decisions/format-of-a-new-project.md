@@ -1,12 +1,14 @@
 # Which format do the specs of a new project take?
 
 - situation: Someone starts a project today. Should its specs be written the new way, in small files that include each other, or in one folder per feature as before?
-- state: open
+- state: settled-by-person
 - answer: composed
 - impact: high
 - domain: product
 - moment: design
 - about: feature/composed-specs.new-projects-start-composed
+- settled: 2026-12-26
+- said: Oui bien sûr, il faut que tous les modules / plugins soient retravaillés pour être adaptés et mis à jour avec le nouveau format
 
 ## Why
 

@@ -1,4 +1,4 @@
-name: Validate marketplace
+name: Quality
 
 on:
   push:
@@ -8,6 +8,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push makes the check of the former one useless; `main` always finishes its own.
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   validate:
@@ -64,13 +69,10 @@ jobs:
           python3 tools/build_site.py
           git diff --exit-code site/
 
-  studio:
-    # Ubuntu 26.04 no longer packages webkit2gtk-driver, which the window test needs.
-    runs-on: ubuntu-24.04
+  interface:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
@@ -80,14 +82,48 @@ jobs:
           npm run --prefix studio/ui codegen
           npm run --prefix studio/ui check
           npm test --prefix studio/ui
-      - name: Check how the engine is laid out
-        run: |
-          rustup component add rustfmt clippy
-          cargo fmt --manifest-path studio/Cargo.toml --all --check
+      - name: Check that every sentence has its translation
+        run: node studio/tests/words.js
+
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The tests compare whole files: a line end changed on the way would fail them all.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: Swatinem/rust-cache@aa7c1c80a07a27a84c0aa76d0cef0aad3830e330 # v2.7.8
+        with:
+          workspaces: studio
       - name: Test the specs engine
         run: cargo test --manifest-path studio/Cargo.toml -p scrumia-spec
-      - name: Check the composed specs
-        run: studio/target/debug/scrumia-spec check
+      - name: Check how it is laid out, and the specs of this project
+        if: runner.os == 'Linux'
+        run: |
+          cargo fmt --manifest-path studio/Cargo.toml --all --check
+          studio/target/debug/scrumia-spec check
+
+  window:
+    # Ubuntu 26.04 no longer packages webkit2gtk-driver, which the window test needs.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: Swatinem/rust-cache@aa7c1c80a07a27a84c0aa76d0cef0aad3830e330 # v2.7.8
+        with:
+          workspaces: studio
       - name: Install what the window is drawn with, and what drives it
         run: |
           sudo apt-get update -qq
@@ -95,13 +131,41 @@ jobs:
           cargo install tauri-driver --version 2.0.4 --locked
           npm install --no-save --prefix "$RUNNER_TEMP" playwright@1.63.0
           "$RUNNER_TEMP/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check the code of the engine and of the window
+        run: cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Open every screen of the exported page
         run: |
+          cargo build --manifest-path studio/Cargo.toml --workspace
           PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
-          node studio/tests/words.js
           NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
       - name: Drive the real window
+        run: xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio
+
+  # The three modules that change Claude Code itself: pinned, so that a run can be done again.
+  mods:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - name: Validate and test every module that ships a hooks module
         run: |
-          cargo build --manifest-path studio/Cargo.toml -p scrumia-studio
-          cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
-          xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio
+          failed=0
+          for hooks in $(grep -l '"modules"' plugins/*/hooks/hooks.json); do
+            plugin=$(dirname "$(dirname "$hooks")")
+            claude plugin validate "$plugin" && (cd "$plugin" && claude plugin test .) || { echo "::error::$plugin failed"; failed=1; }
+          done
+          exit $failed
+
+  # Known flaws in what the studio is built with. Apart, so that one published overnight is told
+  # from a mistake of the change under review.
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: npm audit --prefix studio/ui --omit=dev --audit-level=high
+      - run: |
+          cargo install cargo-audit --locked
+          cargo audit --file studio/Cargo.lock
