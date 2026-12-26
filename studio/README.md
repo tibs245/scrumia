@@ -62,4 +62,32 @@ They are found with `scrumia-extends`, which needs `scrumia-core` installed for 
 cargo test --manifest-path studio/Cargo.toml
 ```
 
-`tests/words.js` checks that every sentence of the interface has its French, and needs Node alone. `tests/page.js` needs Playwright. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Each says how to call it on its first lines, and CI runs them all.
+```bash
+npm test --prefix studio/ui
+```
+
+`studio/ui/tests` holds the tests of the interface's own reasoning, with Vitest. `tests/words.js` checks that every sentence of the interface has its French, and needs Node alone. `tests/page.js` needs Playwright. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Each says how to call it on its first lines, and CI runs them all.
+
+## How the code is written
+
+Two tools lay it out and look for mistakes; CI refuses what they refuse. The interface has Biome:
+
+```bash
+npm run --prefix studio/ui format
+```
+
+```bash
+npm run --prefix studio/ui check
+```
+
+The engine and the window have rustfmt and Clippy:
+
+```bash
+cargo fmt --manifest-path studio/Cargo.toml --all
+```
+
+```bash
+cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
+```
+
+A rule set aside is set aside where it is written, with its reason: `studio/ui/biome.jsonc`, `studio/Cargo.toml`, or a comment on the line.
