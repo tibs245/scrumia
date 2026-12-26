@@ -94,8 +94,14 @@ pub fn parse(id: &str, source: &str) -> (Decision, Vec<String>) {
         } else {
             match (section, line.strip_prefix("- "), line.strip_prefix("  - ")) {
                 (None, Some(item), _) => header(&mut d, item),
-                (Some("Why"), Some(item), _) => { d.why.push(item.trim().into()); Ok(()) }
-                (Some("Context"), Some(item), _) => { d.context.push(item.trim().into()); Ok(()) }
+                (Some("Why"), Some(item), _) => {
+                    d.why.push(item.trim().into());
+                    Ok(())
+                }
+                (Some("Context"), Some(item), _) => {
+                    d.context.push(item.trim().into());
+                    Ok(())
+                }
                 (Some("Options"), Some(item), _) => option(&mut d, item),
                 (Some("Options"), None, Some(item)) => trade(&mut d, item),
                 _ => Err(format!("outside the format: {line}")),
@@ -128,7 +134,11 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
         "settled" => d.settled = Some(value),
         "said" => d.said = Some(value),
         "drawing" => d.drawing = Some(value),
-        other => return Err(format!("unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, said or drawing")),
+        other => {
+            return Err(format!(
+                "unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, said or drawing"
+            ))
+        }
     }
     Ok(())
 }
@@ -159,10 +169,19 @@ fn is_date(s: &str) -> bool {
 
 fn incomplete(d: &Decision) -> Vec<String> {
     let mut out = vec![];
-    let mut need = |ok: bool, what: String| if !ok { out.push(what) };
+    let mut need = |ok: bool, what: String| {
+        if !ok {
+            out.push(what)
+        }
+    };
     need(d.title.ends_with('?'), "the title is the question, and ends with a question mark".into());
     need(!d.situation.is_empty(), "no situation: say in everyday words when the question arises, `- situation: …`".into());
-    for (key, value, known) in [("state", &d.state, &STATES[..]), ("impact", &d.impact, &IMPACTS), ("domain", &d.domain, &DOMAINS), ("moment", &d.moment, &MOMENTS)] {
+    for (key, value, known) in [
+        ("state", &d.state, &STATES[..]),
+        ("impact", &d.impact, &IMPACTS),
+        ("domain", &d.domain, &DOMAINS),
+        ("moment", &d.moment, &MOMENTS),
+    ] {
         need(known.contains(&value.as_str()), format!("{key} `{value}`: expected one of {}", known.join(", ")));
     }
     need(!d.about.is_empty(), "about nothing: name the brick or the rule it concerns".into());
@@ -183,14 +202,21 @@ fn incomplete(d: &Decision) -> Vec<String> {
     }
     if d.state == BY_AGENT {
         need(d.said.is_none(), "an agent chose alone: `said` holds a person's words".into());
-        need(d.impact != "high" && !["security", "legal"].contains(&d.domain.as_str()), "too heavy for an agent alone (high impact, security or legal): leave it open with your suggestion".into());
+        need(
+            d.impact != "high" && !["security", "legal"].contains(&d.domain.as_str()),
+            "too heavy for an agent alone (high impact, security or legal): leave it open with your suggestion".into(),
+        );
     }
     out
 }
 
 pub fn render(d: &Decision) -> String {
     let mut out = format!("# {}\n\n- situation: {}\n- state: {}\n", d.title, d.situation, d.state);
-    let mut head = |key: &str, value: Option<&String>| if let Some(v) = value { out += &format!("- {key}: {v}\n") };
+    let mut head = |key: &str, value: Option<&String>| {
+        if let Some(v) = value {
+            out += &format!("- {key}: {v}\n")
+        }
+    };
     head("answer", d.answer.as_ref());
     head("impact", Some(&d.impact));
     head("domain", Some(&d.domain));
@@ -229,7 +255,15 @@ pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
     }
     if d.state != BY_PERSON {
         for o in d.options.iter().filter(|o| o.gains.is_empty() || o.costs.is_empty()) {
-            out.push((false, format!("decision {}: `{}` says no {}, so it cannot be compared", d.id, o.name, if o.gains.is_empty() { "gain" } else { "cost" })));
+            out.push((
+                false,
+                format!(
+                    "decision {}: `{}` says no {}, so it cannot be compared",
+                    d.id,
+                    o.name,
+                    if o.gains.is_empty() { "gain" } else { "cost" }
+                ),
+            ));
         }
     }
     out
@@ -239,7 +273,9 @@ pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
 pub fn by_priority(p: &Project) -> Vec<&Decision> {
     let mut all: Vec<&Decision> = p.decisions.values().collect();
     let rank = |list: &[&str], v: &str| list.iter().position(|x| *x == v).unwrap_or(list.len());
-    all.sort_by_cached_key(|d| (rank(&STATES, &d.state), !d.blocks, rank(&IMPACTS, &d.impact), std::cmp::Reverse(reach(p, d).len()), d.id.clone()));
+    all.sort_by_cached_key(|d| {
+        (rank(&STATES, &d.state), !d.blocks, rank(&IMPACTS, &d.impact), std::cmp::Reverse(reach(p, d).len()), d.id.clone())
+    });
     all
 }
 
@@ -283,7 +319,10 @@ pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str
     };
     let replaced = option == OWN && d.options.iter().find(|o| o.name == OWN).map(|o| &o.text) != former.as_ref();
     if !d.options.iter().any(|o| o.name == option) {
-        return Err(format!("`{option}` is none of its options: {}", d.options.iter().map(|o| o.name.as_str()).collect::<Vec<_>>().join(", ")));
+        return Err(format!(
+            "`{option}` is none of its options: {}",
+            d.options.iter().map(|o| o.name.as_str()).collect::<Vec<_>>().join(", ")
+        ));
     }
     if d.answer.as_deref() != Some(option) || replaced {
         // The reasons argued for another answer.

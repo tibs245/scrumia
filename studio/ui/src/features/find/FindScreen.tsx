@@ -13,7 +13,20 @@ export function FindScreen({ words }: { words: string }) {
   return (
     <>
       <H1>{hits.length ? t("Closest to “{words}”", { words }) : t("Nothing for “{words}”", { words })}</H1>
-      <Cards>{hits.map((x) => <CardLink key={`${x.source} ${x.at}`} lang="" href={opens(m, x)}><H3 className={css({ display: "flex", alignItems: "center", gap: "2" })}>{signOf(m, x)}{x.title}</H3><p><Prose>{x.text}</Prose></p><Id>{x.at}</Id></CardLink>)}</Cards>
+      <Cards>
+        {hits.map((x) => (
+          <CardLink key={`${x.source} ${x.at}`} lang="" href={opens(m, x)}>
+            <H3 className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+              {signOf(m, x)}
+              {x.title}
+            </H3>
+            <p>
+              <Prose>{x.text}</Prose>
+            </p>
+            <Id>{x.at}</Id>
+          </CardLink>
+        ))}
+      </Cards>
     </>
   );
 }

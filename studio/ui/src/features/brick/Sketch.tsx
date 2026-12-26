@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
-import { fill, originOf, useProject, type Included } from "~/lib/model";
+import { fill, type Included, originOf, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { useReading } from "~/lib/reading";
 import type { Args, Brick, Fact } from "~/lib/types";
@@ -24,22 +24,73 @@ function Drawn({ from, f, args, n }: { from: Brick; f: Fact; args?: Args; n?: nu
   const short = length === "short" ? m.summed(from, f) : undefined;
   return (
     <details key={length} className={fact} open={length === "full" || Boolean(n && !short && wide.matches)} data-fact="">
-      <summary className={css({ display: "flex", alignItems: "start", gap: "2", minHeight: "10", py: "2", px: "4", fontWeight: "medium", lineHeight: "1.5", _hover: { bg: "surface-sunken" } })}>
-        {n ? <span data-number="" className={css({ flex: "none", width: "6", height: "6", display: "grid", placeItems: "center", borderRadius: "pill", bg: "accent", color: "accent-ink", fontWeight: "strong", fontSize: "sm", lineHeight: "1" })}>{n}</span> : <Icon name="chevron-right" className={cx(turning, css({ mt: ".12em", color: "text-soft" }))} />}
-        <span lang="" className={said} data-said="">{short ? <Prose>{fill(short.text, args)}</Prose> : worded(f.name)}</span><ToRead old={short?.old} />{f.case && CASE[f.case] && <Tag>{t(CASE[f.case]!)}</Tag>}
+      <summary
+        className={css({
+          display: "flex",
+          alignItems: "start",
+          gap: "2",
+          minHeight: "10",
+          py: "2",
+          px: "4",
+          fontWeight: "medium",
+          lineHeight: "1.5",
+          _hover: { bg: "surface-sunken" },
+        })}
+      >
+        {n ? (
+          <span
+            data-number=""
+            className={css({
+              flex: "none",
+              width: "6",
+              height: "6",
+              display: "grid",
+              placeItems: "center",
+              borderRadius: "pill",
+              bg: "accent",
+              color: "accent-ink",
+              fontWeight: "strong",
+              fontSize: "sm",
+              lineHeight: "1",
+            })}
+          >
+            {n}
+          </span>
+        ) : (
+          <Icon name="chevron-right" className={cx(turning, css({ mt: ".12em", color: "text-soft" }))} />
+        )}
+        <span lang="" className={said} data-said="">
+          {short ? <Prose>{fill(short.text, args)}</Prose> : worded(f.name)}
+        </span>
+        <ToRead old={short?.old} />
+        {f.case && CASE[f.case] && <Tag>{t(CASE[f.case]!)}</Tag>}
       </summary>
-      <div className={css({ display: "grid", gap: "2", maxWidth: "74ch", pb: "4", pr: "4", pl: "calc(var(--space-4) + 1.75rem)" })}><Sentence f={f} args={args} /><RuleId id={from.id} f={f} /></div>
+      <div className={css({ display: "grid", gap: "2", maxWidth: "74ch", pb: "4", pr: "4", pl: "calc(var(--space-4) + 1.75rem)" })}>
+        <Sentence f={f} args={args} />
+        <RuleId id={from.id} f={f} />
+      </div>
     </details>
   );
 }
-const Lot = ({ hue, sign, title, n, children }: { hue: string; sign: ReactNode; title: ReactNode; n: number; children: ReactNode }) => n > 0 && <section className={lot}><header className={band({ size: "list" })} data-hue={hue} data-band="">{sign}<H3 className={css({ flex: "1", fontSize: "md" })}>{title}</H3><Count>{n}</Count></header>{children}</section>;
+const Lot = ({ hue, sign, title, n, children }: { hue: string; sign: ReactNode; title: ReactNode; n: number; children: ReactNode }) =>
+  n > 0 && (
+    <section className={lot}>
+      <header className={band({ size: "list" })} data-hue={hue} data-band="">
+        {sign}
+        <H3 className={css({ flex: "1", fontSize: "md" })}>{title}</H3>
+        <Count>{n}</Count>
+      </header>
+      {children}
+    </section>
+  );
 
 /** The drawing beside the sentences it draws, joined by a number. */
 export function Sketch({ b, sketch: { html, rules }, included }: { b: Brick; sketch: NonNullable<Brick["sketch"]>; included: Included[] }) {
   const m = useProject();
   const { off } = useReading();
   const gone = m.overwritten(b);
-  const left = (x: Brick) => x.facts.filter((f) => f.view === "Screen" && !gone.has(`${x.id}.${f.name}`) && !rules.includes(`${x.id}.${f.name}`));
+  const left = (x: Brick) =>
+    x.facts.filter((f) => f.view === "Screen" && !gone.has(`${x.id}.${f.name}`) && !rules.includes(`${x.id}.${f.name}`));
   const drawn = rules.flatMap((r, i) => {
     const [id, name] = r.split(".") as [string, string];
     const from = m.bricks.get(id);
@@ -49,12 +100,46 @@ export function Sketch({ b, sketch: { html, rules }, included }: { b: Brick; ske
   const hue = hueOf(b.kind);
   const sign = <Framed kind={b.kind} icon="monitor" />;
   return (
-    <div className={css({ display: "grid", gridTemplateColumns: { base: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" }, gap: "5", alignItems: "start" })}>
-      <Stack><Soft>{t("Numbers mark what this feature brings. Grey is what is there without it.")}</Soft><Drawing html={html} title={t("Sketch of {name}", { name: m.title(b.id) })} /></Stack>
+    <div
+      className={css({
+        display: "grid",
+        gridTemplateColumns: { base: "minmax(0, 1fr)", md: "minmax(0, 1fr) minmax(0, 1fr)" },
+        gap: "5",
+        alignItems: "start",
+      })}
+    >
       <Stack>
-        <Lot hue={hue} sign={sign} title={t("What the drawing shows")} n={drawn.length}>{drawn}</Lot>
-        <Lot hue={hue} sign={sign} title={t("The rest of the screen")} n={left(b).length}>{left(b).map((f) => <Drawn key={f.name} from={b} f={f} />)}</Lot>
-        {included.filter((x) => !off.has(originOf(x.b))).map(({ b: x, args }, i) => <Lot key={`${x.id} ${i}`} hue={hueOf(x.kind)} sign={<Mark b={x} />} title={<a href={m.href(x.id)} lang=""><Prose>{m.title(x.id)}</Prose></a>} n={left(x).length}>{left(x).map((f) => <Drawn key={f.name} from={x} f={f} args={args} />)}</Lot>)}
+        <Soft>{t("Numbers mark what this feature brings. Grey is what is there without it.")}</Soft>
+        <Drawing html={html} title={t("Sketch of {name}", { name: m.title(b.id) })} />
+      </Stack>
+      <Stack>
+        <Lot hue={hue} sign={sign} title={t("What the drawing shows")} n={drawn.length}>
+          {drawn}
+        </Lot>
+        <Lot hue={hue} sign={sign} title={t("The rest of the screen")} n={left(b).length}>
+          {left(b).map((f) => (
+            <Drawn key={f.name} from={b} f={f} />
+          ))}
+        </Lot>
+        {included
+          .filter((x) => !off.has(originOf(x.b)))
+          .map(({ b: x, args }, i) => (
+            <Lot
+              key={`${x.id} ${i}`}
+              hue={hueOf(x.kind)}
+              sign={<Mark b={x} />}
+              title={
+                <a href={m.href(x.id)} lang="">
+                  <Prose>{m.title(x.id)}</Prose>
+                </a>
+              }
+              n={left(x).length}
+            >
+              {left(x).map((f) => (
+                <Drawn key={f.name} from={x} f={f} args={args} />
+              ))}
+            </Lot>
+          ))}
       </Stack>
     </div>
   );

@@ -18,11 +18,7 @@ fn facts(p: &Project) -> BTreeMap<String, &str> {
 }
 
 fn changed<'a>(base: &BTreeMap<String, &'a str>, side: &BTreeMap<String, &'a str>) -> BTreeMap<String, Option<&'a str>> {
-    base.keys()
-        .chain(side.keys())
-        .filter(|k| base.get(*k) != side.get(*k))
-        .map(|k| (k.clone(), side.get(k).copied()))
-        .collect()
+    base.keys().chain(side.keys()).filter(|k| base.get(*k) != side.get(*k)).map(|k| (k.clone(), side.get(k).copied())).collect()
 }
 
 pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
@@ -53,11 +49,14 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
         };
         out.push(Clash { contradiction: true, message });
     }
-    let bricks = |c: &BTreeMap<String, Option<&str>>| -> BTreeSet<String> {
-        c.keys().filter_map(|k| k.split('.').next().map(Into::into)).collect()
-    };
+    let bricks =
+        |c: &BTreeMap<String, Option<&str>>| -> BTreeSet<String> { c.keys().filter_map(|k| k.split('.').next().map(Into::into)).collect() };
     let rewired = |side: &Project| -> BTreeSet<String> {
-        side.bricks.iter().filter(|(id, x)| base.bricks.get(*id).is_none_or(|old| (&old.uses, &old.overwrites) != (&x.uses, &x.overwrites))).map(|(id, _)| id.clone()).collect()
+        side.bricks
+            .iter()
+            .filter(|(id, x)| base.bricks.get(*id).is_none_or(|old| (&old.uses, &old.overwrites) != (&x.uses, &x.overwrites)))
+            .map(|(id, _)| id.clone())
+            .collect()
     };
     let (ba, bb) = (&bricks(&ca) | &rewired(a), &bricks(&cb) | &rewired(b));
     for (mine, theirs, project, who) in [(&ba, &bb, b, "first"), (&bb, &ba, a, "second")] {
@@ -65,15 +64,16 @@ pub fn cross(base: &Project, a: &Project, b: &Project) -> Vec<Clash> {
             for reached in project.dependents(brick).into_iter().map(|(d, _)| d).filter(|d| theirs.contains(d)) {
                 out.push(Clash {
                     contradiction: false,
-                    message: format!("the {who} side changes `{brick}`, which `{reached}` relies on and the other side changes: read them together"),
+                    message: format!(
+                        "the {who} side changes `{brick}`, which `{reached}` relies on and the other side changes: read them together"
+                    ),
                 });
             }
         }
     }
     // Each side is sound alone; what the merge would break shows only once both are in.
     let merged = merge(base, a, b);
-    let known: BTreeSet<String> =
-        [a, b].iter().flat_map(|p| check::rules(p)).filter(|f| f.error).map(|f| f.message).collect();
+    let known: BTreeSet<String> = [a, b].iter().flat_map(|p| check::rules(p)).filter(|f| f.error).map(|f| f.message).collect();
     out.extend(
         check::rules(&merged)
             .into_iter()

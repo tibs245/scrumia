@@ -142,11 +142,19 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 weight: weight::weigh(p, &b.id),
                 used_by: p.direct_dependents(&b.id),
                 reaches: p.dependents(&b.id).into_iter().map(|(d, _)| d).collect(),
-                proposals: p.proposals.values().filter(|x| x.bricks().contains(&b.id) || x.touches.contains(&b.id)).map(|x| x.id.as_str()).collect(),
+                proposals: p
+                    .proposals
+                    .values()
+                    .filter(|x| x.bricks().contains(&b.id) || x.touches.contains(&b.id))
+                    .map(|x| x.id.as_str())
+                    .collect(),
                 decisions: decision::of(p, &b.id).into_iter().map(|d| d.id.as_str()).collect(),
             })
             .collect(),
-        decisions: decision::by_priority(p).into_iter().map(|d| DecisionView { decision: d, drawn: decision::drawing(p, d), reach: decision::reach(p, d).into_iter().collect() }).collect(),
+        decisions: decision::by_priority(p)
+            .into_iter()
+            .map(|d| DecisionView { decision: d, drawn: decision::drawing(p, d), reach: decision::reach(p, d).into_iter().collect() })
+            .collect(),
         proposals: p
             .proposals
             .values()
@@ -185,7 +193,10 @@ fn fonts() -> String {
     FONTS
         .iter()
         .map(|(name, weight, bytes)| {
-            format!("@font-face{{font-family:\"{name}\";font-weight:{weight};src:url(data:font/woff2;base64,{}) format(\"woff2\")}}\n", base64(bytes))
+            format!(
+                "@font-face{{font-family:\"{name}\";font-weight:{weight};src:url(data:font/woff2;base64,{}) format(\"woff2\")}}\n",
+                base64(bytes)
+            )
         })
         .collect()
 }

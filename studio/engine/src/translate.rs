@@ -21,12 +21,31 @@ pub fn into(lang: &str, texts: &[String]) -> Result<Vec<Option<String>>, String>
     // No tool, no setting, no memory, and outside the project: it sees these sentences and nothing else.
     let mut child = Command::new("claude")
         .current_dir(std::env::temp_dir())
-        .args(["-p", "--model", "sonnet", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--disable-slash-commands", "--system-prompt", &asked])
+        .args([
+            "-p",
+            "--model",
+            "sonnet",
+            "--tools",
+            "",
+            "--strict-mcp-config",
+            "--setting-sources",
+            "",
+            "--no-session-persistence",
+            "--disable-slash-commands",
+            "--system-prompt",
+            &asked,
+        ])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| if e.kind() == ErrorKind::NotFound { "Translating needs Claude Code: no `claude` command was found on this machine.".into() } else { format!("claude: {e}") })?;
+        .map_err(|e| {
+            if e.kind() == ErrorKind::NotFound {
+                "Translating needs Claude Code: no `claude` command was found on this machine.".into()
+            } else {
+                format!("claude: {e}")
+            }
+        })?;
     let sent = serde_json::to_string(texts).map_err(|e| e.to_string())?;
     if let Some(mut to) = child.stdin.take() {
         // A command that stops early says why by its exit.
@@ -59,7 +78,8 @@ pub fn into(lang: &str, texts: &[String]) -> Result<Vec<Option<String>>, String>
 
 pub fn read(said: &str, texts: &[String]) -> Result<Vec<Option<String>>, String> {
     let list = said.find('[').zip(said.rfind(']')).and_then(|(a, b)| said.get(a..=b));
-    let all: Vec<String> = list.and_then(|l| serde_json::from_str(l).ok()).ok_or("The translation could not be read. The original is unchanged.")?;
+    let all: Vec<String> =
+        list.and_then(|l| serde_json::from_str(l).ok()).ok_or("The translation could not be read. The original is unchanged.")?;
     // One sentence too few would put every answer after it under the wrong option.
     if all.len() != texts.len() {
         return Err("The translation does not match the text sentence by sentence. The original is unchanged.".into());

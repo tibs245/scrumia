@@ -20,7 +20,12 @@ pub fn parse(source: &str) -> (Vec<Area>, Vec<String>) {
     for (n, line) in source.lines().enumerate().filter(|(_, l)| !l.trim().is_empty() && !l.starts_with("# ")) {
         match one(line) {
             Some(a) if !COLOURS.contains(&a.colour.as_str()) => {
-                problems.push(format!("line {}: `{}` is not a colour of the studio, expected one of {}", n + 1, a.colour, COLOURS.join(", ")));
+                problems.push(format!(
+                    "line {}: `{}` is not a colour of the studio, expected one of {}",
+                    n + 1,
+                    a.colour,
+                    COLOURS.join(", ")
+                ));
             }
             Some(a) if areas.iter().any(|x| x.name == a.name) => problems.push(format!("line {}: `{}` is written twice", n + 1, a.name)),
             Some(a) => areas.push(a),
@@ -36,6 +41,10 @@ fn one(line: &str) -> Option<Area> {
     let (colour, text) = rest.split_once("): ")?;
     // A line that starts with an unknown word has forgotten its icon.
     let drawn = crate::icon::family().contains_key(icon) || (!icon.is_empty() && !icon.chars().any(|c| c.is_ascii_alphanumeric()));
-    (drawn && !name.trim().is_empty() && !text.trim().is_empty())
-        .then(|| Area { icon: icon.into(), name: name.trim().into(), colour: colour.into(), text: text.trim().into() })
+    (drawn && !name.trim().is_empty() && !text.trim().is_empty()).then(|| Area {
+        icon: icon.into(),
+        name: name.trim().into(),
+        colour: colour.into(),
+        text: text.trim().into(),
+    })
 }

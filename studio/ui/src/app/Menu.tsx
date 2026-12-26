@@ -18,11 +18,45 @@ import { openSearch } from "./Search";
 import { placeOf } from "./trail";
 
 const side = css({
-  display: "flex", flexDirection: "column", bg: "surface", borderColor: "border", gap: "4", zIndex: 2, position: { base: "static", md: "sticky" }, top: "0", height: { base: "auto", md: "100dvh" }, overflowY: "auto",
-  py: { base: "3", md: "4" }, px: { base: "4", md: "3" }, borderRightWidth: { base: "0", md: "1px" }, borderBottomWidth: { base: "1px", md: "0" }, borderStyle: "solid", borderTopWidth: "0", borderLeftWidth: "0",
+  display: "flex",
+  flexDirection: "column",
+  bg: "surface",
+  borderColor: "border",
+  gap: "4",
+  zIndex: 2,
+  position: { base: "static", md: "sticky" },
+  top: "0",
+  height: { base: "auto", md: "100dvh" },
+  overflowY: "auto",
+  py: { base: "3", md: "4" },
+  px: { base: "4", md: "3" },
+  borderRightWidth: { base: "0", md: "1px" },
+  borderBottomWidth: { base: "1px", md: "0" },
+  borderStyle: "solid",
+  borderTopWidth: "0",
+  borderLeftWidth: "0",
 });
 const item = cva({
-  base: { position: "relative", display: "flex", alignItems: "center", gap: "3", width: "full", minHeight: "38px", py: "1", px: "3", border: "0", borderRadius: "sm", bg: "transparent", color: "text-soft", textAlign: "left", textDecoration: "none", lineHeight: "snug", cursor: "pointer", _hover: { bg: "surface-sunken", color: "text" }, _current: { color: "accent", fontWeight: "strong", _hover: { bg: "transparent", color: "accent" } } },
+  base: {
+    position: "relative",
+    display: "flex",
+    alignItems: "center",
+    gap: "3",
+    width: "full",
+    minHeight: "38px",
+    py: "1",
+    px: "3",
+    border: "0",
+    borderRadius: "sm",
+    bg: "transparent",
+    color: "text-soft",
+    textAlign: "left",
+    textDecoration: "none",
+    lineHeight: "snug",
+    cursor: "pointer",
+    _hover: { bg: "surface-sunken", color: "text" },
+    _current: { color: "accent", fontWeight: "strong", _hover: { bg: "transparent", color: "accent" } },
+  },
 });
 const title = css({ px: "3", pb: "1", fontFamily: "body", fontSize: "sm", fontWeight: "strong", color: "text-faint" });
 const lit = css({ position: "absolute", inset: "0", borderRadius: "sm", bg: "accent-surface" });
@@ -34,34 +68,129 @@ function PlaceLink({ name, here, count }: { name: PlaceName; here: boolean; coun
   return (
     <a className={item()} href={href} title={t(note)} aria-current={here ? "page" : undefined}>
       {here && <motion.span layoutId="here" className={lit} transition={{ duration: 0.2 }} />}
-      <Icon name={icon} className={above} /><span className={wide} data-what="">{t(label)}</span>
-      {count ? <span className={css({ position: "relative", color: "human", fontWeight: "strong" })}>{number(count)}<Unseen> {t("wait for a person")}</Unseen></span> : null}
+      <Icon name={icon} className={above} />
+      <span className={wide} data-what="">
+        {t(label)}
+      </span>
+      {count ? (
+        <span className={css({ position: "relative", color: "human", fontWeight: "strong" })}>
+          {number(count)}
+          <Unseen> {t("wait for a person")}</Unseen>
+        </span>
+      ) : null}
     </a>
   );
 }
 
-const sheet = css({ minWidth: "260px", maxWidth: "min(380px, 92vw)", maxHeight: "70vh", overflowY: "auto", p: "2", bg: "surface-raised", border: "1px solid", borderColor: "border-strong", borderRadius: "md", boxShadow: "2", outline: "none", zIndex: 5 });
-const choice = css({ display: "flex", alignItems: "center", gap: "3", minHeight: "10", py: "1", px: "3", borderRadius: "sm", cursor: "pointer", textDecoration: "none", _highlighted: { bg: "accent-surface", color: "accent" } });
-const where = css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", flex: "1", minWidth: "0", lineHeight: "snug", "& small": { color: "text-soft" } });
+const sheet = css({
+  minWidth: "260px",
+  maxWidth: "min(380px, 92vw)",
+  maxHeight: "70vh",
+  overflowY: "auto",
+  p: "2",
+  bg: "surface-raised",
+  border: "1px solid",
+  borderColor: "border-strong",
+  borderRadius: "md",
+  boxShadow: "2",
+  outline: "none",
+  zIndex: 5,
+});
+const choice = css({
+  display: "flex",
+  alignItems: "center",
+  gap: "3",
+  minHeight: "10",
+  py: "1",
+  px: "3",
+  borderRadius: "sm",
+  cursor: "pointer",
+  textDecoration: "none",
+  _highlighted: { bg: "accent-surface", color: "accent" },
+});
+const where = css({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  flex: "1",
+  minWidth: "0",
+  lineHeight: "snug",
+  "& small": { color: "text-soft" },
+});
 
 /** The project on screen and its branch are always in sight, and one click from the others. */
 function Switcher() {
   const projects = useQuery(projectQueries.all());
   const work = useQuery(workspaceQueries.all());
   const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
-  if (!live) return <a className={css({ px: "3", fontFamily: "display", fontWeight: "strong", fontSize: "md", textDecoration: "none" })} href="#/">ScrumIA Studio</a>;
+  if (!live)
+    return (
+      <a className={css({ px: "3", fontFamily: "display", fontWeight: "strong", fontSize: "md", textDecoration: "none" })} href="#/">
+        ScrumIA Studio
+      </a>
+    );
   const others = (projects.data ?? []).filter((p) => !p.open && p.here);
   return (
-    <Ark.Root positioning={{ placement: "bottom-start" }} onSelect={({ value }) => (value.startsWith("#") ? go(value) : open.mutate({ path: value }))}>
-      <Ark.Trigger id="project" className={css({ display: "flex", alignItems: "center", gap: "2", width: "full", py: "2", px: "3", border: "1px solid", borderColor: "border-strong", borderRadius: "md", bg: "surface", textAlign: "left", cursor: "pointer", _hover: { borderColor: "accent" } })}>
-        <Icon name="folder" /><span className={where}><b>{work.data?.name ?? "…"}</b>{work.data?.branch && <small className={css({ display: "flex", alignItems: "center", gap: "1" })}><Icon name="git-branch" />{work.data.branch}</small>}</span><Icon name="chevrons-up-down" />
+    <Ark.Root
+      positioning={{ placement: "bottom-start" }}
+      onSelect={({ value }) => (value.startsWith("#") ? go(value) : open.mutate({ path: value }))}
+    >
+      <Ark.Trigger
+        id="project"
+        className={css({
+          display: "flex",
+          alignItems: "center",
+          gap: "2",
+          width: "full",
+          py: "2",
+          px: "3",
+          border: "1px solid",
+          borderColor: "border-strong",
+          borderRadius: "md",
+          bg: "surface",
+          textAlign: "left",
+          cursor: "pointer",
+          _hover: { borderColor: "accent" },
+        })}
+      >
+        <Icon name="folder" />
+        <span className={where}>
+          <b>{work.data?.name ?? "…"}</b>
+          {work.data?.branch && (
+            <small className={css({ display: "flex", alignItems: "center", gap: "1" })}>
+              <Icon name="git-branch" />
+              {work.data.branch}
+            </small>
+          )}
+        </span>
+        <Icon name="chevrons-up-down" />
       </Ark.Trigger>
       <Portal>
         <Ark.Positioner>
           <Ark.Content className={sheet}>
-            {others.length > 0 && <Ark.ItemGroup><Ark.ItemGroupLabel className={title}>{t("Change project")}</Ark.ItemGroupLabel>{others.map((p) => <Ark.Item key={p.root} value={p.root} className={choice}><Icon name="folder" /><span className={where}>{p.name}<small>{p.branch}</small></span></Ark.Item>)}</Ark.ItemGroup>}
-            <Ark.Item value="#/projects" className={choice}><Icon name="folders" />{t("Open another project")}</Ark.Item>
-            {work.data?.git && <Ark.Item value="#/branches" className={choice}><Icon name="git-branch" />{t("See the branches")}</Ark.Item>}
+            {others.length > 0 && (
+              <Ark.ItemGroup>
+                <Ark.ItemGroupLabel className={title}>{t("Change project")}</Ark.ItemGroupLabel>
+                {others.map((p) => (
+                  <Ark.Item key={p.root} value={p.root} className={choice}>
+                    <Icon name="folder" />
+                    <span className={where}>
+                      {p.name}
+                      <small>{p.branch}</small>
+                    </span>
+                  </Ark.Item>
+                ))}
+              </Ark.ItemGroup>
+            )}
+            <Ark.Item value="#/projects" className={choice}>
+              <Icon name="folders" />
+              {t("Open another project")}
+            </Ark.Item>
+            {work.data?.git && (
+              <Ark.Item value="#/branches" className={choice}>
+                <Icon name="git-branch" />
+                {t("See the branches")}
+              </Ark.Item>
+            )}
           </Ark.Content>
         </Ark.Positioner>
       </Portal>
@@ -74,7 +203,10 @@ export function Menu({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(route);
   // Folded again by the way out, wherever it led.
-  if (at !== route) { setAt(route); setOpen(false); }
+  if (at !== route) {
+    setAt(route);
+    setOpen(false);
+  }
   const here = placeOf(route);
   const work = useQuery(workspaceQueries.all());
   const counts: Partial<Record<PlaceName, number>> = { todo: waitingCount(m), branches: work.data?.changed.length ?? 0 };
@@ -83,15 +215,51 @@ export function Menu({ route }: { route: Route }) {
   return (
     <nav className={side} aria-label={t("Screens")}>
       <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
-        <div className={css({ flex: "1", minWidth: "0" })}><Switcher /></div>
-        <Button look="bare" icon="menu" aria-label={t("Menu")} aria-expanded={open} onClick={() => setOpen(!open)} className={css({ display: { base: "inline-flex", md: "none" } })} />
+        <div className={css({ flex: "1", minWidth: "0" })}>
+          <Switcher />
+        </div>
+        <Button
+          look="bare"
+          icon="menu"
+          aria-label={t("Menu")}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className={css({ display: { base: "inline-flex", md: "none" } })}
+        />
       </div>
-      <button type="button" id="search" className={item()} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" onClick={() => openSearch()}><Icon name="search" /><span className={wide}>{t("Search")}</span><span aria-hidden="true"><kbd className={css({ fontFamily: "mono", fontSize: "xs", color: "text-faint", display: { base: "none", md: "inline" } })}>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}</kbd></span></button>
+      <button
+        type="button"
+        id="search"
+        className={item()}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        onClick={() => openSearch()}
+      >
+        <Icon name="search" />
+        <span className={wide}>{t("Search")}</span>
+        <span aria-hidden="true">
+          <kbd className={css({ fontFamily: "mono", fontSize: "xs", color: "text-faint", display: { base: "none", md: "inline" } })}>
+            {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
+          </kbd>
+        </span>
+      </button>
       {MENU.map(([name, places]) => (
-        <div key={name} role="group" aria-label={t(name)} className={open ? shown : more}><p className={title}>{t(name)}</p>{places.filter((p) => isThere(p, m)).map((p) => <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />)}</div>
+        <div key={name} role="group" aria-label={t(name)} className={open ? shown : more}>
+          <p className={title}>{t(name)}</p>
+          {places
+            .filter((p) => isThere(p, m))
+            .map((p) => (
+              <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />
+            ))}
+        </div>
       ))}
       <div role="group" aria-label={t("For all my projects")} className={open ? shown : more} style={{ marginTop: "auto" }}>
-        <div className={css({ display: "grid", gap: "tight", pt: "4", borderTop: "3px solid", borderTopColor: "border" })}><p className={title}>{t("For all my projects")}</p>{GENERAL.filter((p) => isThere(p, m)).map((p) => <PlaceLink key={p} name={p} here={here === p} />)}</div>
+        <div className={css({ display: "grid", gap: "tight", pt: "4", borderTop: "3px solid", borderTopColor: "border" })}>
+          <p className={title}>{t("For all my projects")}</p>
+          {GENERAL.filter((p) => isThere(p, m)).map((p) => (
+            <PlaceLink key={p} name={p} here={here === p} />
+          ))}
+        </div>
       </div>
     </nav>
   );

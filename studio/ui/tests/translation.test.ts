@@ -4,13 +4,17 @@ import { t } from "~/lib/language";
 import { applyPreferences } from "~/lib/preferences";
 import { brick, fact, project } from "./project";
 
-const sprint = brick("data/sprint", [fact("objective", "The outcome it delivers."), fact("testable", "What a person can try."), fact("alone", "Said by nobody.")], {
-  titles: { fr: "Un sprint" },
-  summaries: {
-    en: [{ facts: ["objective"], text: "What it brings." }],
-    fr: [{ facts: ["objective", "testable"], text: "Ce qu'il apporte, et qu'on peut essayer." }],
+const sprint = brick(
+  "data/sprint",
+  [fact("objective", "The outcome it delivers."), fact("testable", "What a person can try."), fact("alone", "Said by nobody.")],
+  {
+    titles: { fr: "Un sprint" },
+    summaries: {
+      en: [{ facts: ["objective"], text: "What it brings." }],
+      fr: [{ facts: ["objective", "testable"], text: "Ce qu'il apporte, et qu'on peut essayer." }],
+    },
   },
-});
+);
 
 test("a rule summed up with others is told by the sentence they share", () => {
   applyPreferences({ language: "fr" });
@@ -42,7 +46,15 @@ test("the language of the project follows the interface until another is chosen"
 
 test("journeys and moves are read in the language chosen, whole or as they are written", () => {
   const m = project([brick("feature/home", [])], {
-    journeys: [{ id: "a", title: "Answer", who: "Anyone", goal: "Settle it", steps: [{ at: "feature/home", rule: null, text: "Reads it.", offered: true, by: "it is opened" }] }],
+    journeys: [
+      {
+        id: "a",
+        title: "Answer",
+        who: "Anyone",
+        goal: "Settle it",
+        steps: [{ at: "feature/home", rule: null, text: "Reads it.", offered: true, by: "it is opened" }],
+      },
+    ],
     screens: [{ id: "feature/home", depth: 0, to: [{ id: "feature/home", by: "it is opened" }], from: [], journeys: ["a"] }],
     navigation_words: { fr: { Answer: "Répondre", "Reads it.": "La lit.", "it is opened": "on l'ouvre" } },
   });

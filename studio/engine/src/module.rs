@@ -80,7 +80,10 @@ pub fn compose(root: &Path) -> Composition {
     }
     match ask(root, &["--modules", "--json"], &[]) {
         Ok(answer) => read_rows(&answer),
-        Err(e) => Composition { modules: vec![], problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")] },
+        Err(e) => Composition {
+            modules: vec![],
+            problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")],
+        },
     }
 }
 
@@ -132,7 +135,11 @@ pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Val
 
 /// Everything asked of the studio, the project's own first.
 pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
-    let mut out = Parts { modules: composition.modules.iter().map(|m| m.name.clone()).collect(), problems: composition.problems.clone(), ..Parts::default() };
+    let mut out = Parts {
+        modules: composition.modules.iter().map(|m| m.name.clone()).collect(),
+        problems: composition.problems.clone(),
+        ..Parts::default()
+    };
     match project {
         Ok(asked) => out.take(None, root, asked),
         // The tool that lists the modules reads the settings too: its failure is said once.
@@ -165,13 +172,18 @@ impl Parts {
             None | Some(Value::Null) => String::new(),
             Some(Value::String(v)) if allowed.contains(&v.as_str()) => v.clone(),
             Some(v) => {
-                self.problems.push(format!("{who} asks for tickets with `{key}` {v}, which this studio does not know: it knows {}.", allowed.join(", ")));
+                self.problems.push(format!(
+                    "{who} asks for tickets with `{key}` {v}, which this studio does not know: it knows {}.",
+                    allowed.join(", ")
+                ));
                 String::new()
             }
         };
         let (from, shown) = (known("from", &FROM), known("shown", &SHOWN));
         match &mut self.tickets {
-            Some(t) if !t.from.is_empty() && !from.is_empty() => self.problems.push(format!("{who} also brings tickets. Only the first are shown.")),
+            Some(t) if !t.from.is_empty() && !from.is_empty() => {
+                self.problems.push(format!("{who} also brings tickets. Only the first are shown."))
+            }
             Some(t) => {
                 if t.shown.is_empty() {
                     t.shown = shown;
@@ -204,7 +216,9 @@ impl Parts {
                             Value::String(a) if is_web(a) && !name.trim().is_empty() => {
                                 self.links.push(Link { name: name.trim().into(), address: a.clone(), module: module.map(Into::into) });
                             }
-                            _ => self.problems.push(format!("{who} names a link `{name}` whose address does not start with http:// or https://.")),
+                            _ => self
+                                .problems
+                                .push(format!("{who} names a link `{name}` whose address does not start with http:// or https://.")),
                         }
                     }
                 }
@@ -214,16 +228,25 @@ impl Parts {
                     if crate::icon::family().contains_key(&look.icon) && COLOURS.contains(&look.colour.as_str()) {
                         self.looks.push(look);
                     } else {
-                        self.problems.push(format!("{who} gives a `look` this studio cannot draw: it needs an `icon` of the studio and a `colour` among {}.", COLOURS.join(", ")));
+                        self.problems.push(format!(
+                            "{who} gives a `look` this studio cannot draw: it needs an `icon` of the studio and a `colour` among {}.",
+                            COLOURS.join(", ")
+                        ));
                     }
                 }
-                ("look", _) if module.is_some() => self.problems.push(format!("{who} gives `look` in another form than `icon` and `colour`.")),
+                ("look", _) if module.is_some() => {
+                    self.problems.push(format!("{who} gives `look` in another form than `icon` and `colour`."))
+                }
                 ("tickets", Value::Object(asked)) => self.take_tickets(&who, module, asked),
                 ("tickets", _) => self.problems.push(format!("{who} gives `tickets` in another form than `from` and `shown`.")),
                 ("documentation", Value::Object(all)) => documentation::read(&who, module, root, all, &mut self.pages, &mut self.problems),
-                ("documentation", _) => self.problems.push(format!("{who} gives `documentation` in another form than a name and a path each.")),
+                ("documentation", _) => {
+                    self.problems.push(format!("{who} gives `documentation` in another form than a name and a path each."))
+                }
                 ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
-                _ => self.problems.push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),
+                _ => self
+                    .problems
+                    .push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),
             }
         }
     }
@@ -252,7 +275,9 @@ pub fn bring(project: &mut Project, composition: &Composition) {
             }
         }
         for (path, text) in &files {
-            let Some(own) = path.strip_prefix("bricks/").and_then(|r| r.strip_suffix(".md")).filter(|i| brick::is_id(i) && !i.starts_with("feature/")) else {
+            let Some(own) =
+                path.strip_prefix("bricks/").and_then(|r| r.strip_suffix(".md")).filter(|i| brick::is_id(i) && !i.starts_with("feature/"))
+            else {
                 wrong.push((m.name.clone(), format!("{path}: a module ships bricks/<constraint|data|mechanism>/<name>.md")));
                 continue;
             };
@@ -300,11 +325,21 @@ pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => run(Some(path_of_plugins(root)?)),
         other => other,
     };
-    out.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { format!("{owner} is not installed for this project.") } else { format!("{tool}: {e}") })
+    out.map_err(|e| {
+        if e.kind() == std::io::ErrorKind::NotFound {
+            format!("{owner} is not installed for this project.")
+        } else {
+            format!("{tool}: {e}")
+        }
+    })
 }
 
 fn path_of_plugins(root: &Path) -> Result<OsString, String> {
-    let out = Command::new("claude").current_dir(root).args(["plugin", "list", "--json"]).output().map_err(|_| "Neither `scrumia-extends` nor `claude` was found.".to_string())?;
+    let out = Command::new("claude")
+        .current_dir(root)
+        .args(["plugin", "list", "--json"])
+        .output()
+        .map_err(|_| "Neither `scrumia-extends` nor `claude` was found.".to_string())?;
     let answer = String::from_utf8_lossy(&out.stdout);
     let mut all = plugin_folders(&answer).ok_or("`claude plugin list` gave no list.")?;
     all.extend(std::env::var_os("PATH").iter().flat_map(std::env::split_paths));

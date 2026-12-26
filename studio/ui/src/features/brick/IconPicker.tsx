@@ -13,5 +13,13 @@ export function IconPicker({ b }: { b: Brick }) {
   const give = useGiveIcon({ onSuccess: () => say(t("Its icon is changed, for everyone who opens this project.")), onError: failed });
   if (!live || b.module) return null;
   const taken = new Set(data.bricks.filter((x) => !x.module && x.id !== b.id).map((x) => x.icon));
-  return <Pictures title={t("Change its icon")} now={b.icon} without={taken} note={<Soft>{t("The choice holds for the whole project. Icons other bricks carry are left out.")}</Soft>} onPick={(icon) => give.mutate({ id: b.id, icon })} />;
+  return (
+    <Pictures
+      title={t("Change its icon")}
+      now={b.icon}
+      without={taken}
+      note={<Soft>{t("The choice holds for the whole project. Icons other bricks carry are left out.")}</Soft>}
+      onPick={(icon) => give.mutate({ id: b.id, icon })}
+    />
+  );
 }

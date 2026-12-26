@@ -1,7 +1,9 @@
 use scrumia_spec::brick::{self, VIEWS};
 use scrumia_spec::project::{fill, find_root, git, Included};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{branch, check, cross, decision, icon, language, module, navigation, news, proposal, search, studio, summary, weight, Project};
+use scrumia_spec::{
+    branch, check, cross, decision, icon, language, module, navigation, news, proposal, search, studio, summary, weight, Project,
+};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -125,7 +127,11 @@ fn run(a: &Args) -> Result<ExitCode, String> {
     };
     if command == "branch" {
         let view = branch::read(&root, a.words.get(1).map(String::as_str))?;
-        if a.json { json(&view)? } else { put!("{}", branch::brief(&view)) }
+        if a.json {
+            json(&view)?
+        } else {
+            put!("{}", branch::brief(&view))
+        }
         return Ok(ExitCode::SUCCESS);
     }
     // What a reader may choose from: these also name the bricks nobody includes yet.
@@ -179,7 +185,14 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             }
             for s in states {
                 let main = if s.language.main { ", main" } else { "" };
-                say!("{} ({}{main}): {} up to date, {} to read again, {} missing", s.language.name, s.language.code, s.done, s.again.len(), s.missing.len());
+                say!(
+                    "{} ({}{main}): {} up to date, {} to read again, {} missing",
+                    s.language.name,
+                    s.language.code,
+                    s.done,
+                    s.again.len(),
+                    s.missing.len()
+                );
                 for (what, ids) in [("to read again", &s.again), ("missing", &s.missing)] {
                     if !ids.is_empty() {
                         say!("  {what}: {}", ids.join(" "));
@@ -200,14 +213,26 @@ fn run(a: &Args) -> Result<ExitCode, String> {
                     say!("  {:>5}  {:>3} %  {}", p.words, (p.words * 100 + w.total / 2) / w.total.max(1), p.id);
                 }
                 for c in &w.checks {
-                    say!("  [{}] {}{}", if c.met { "x" } else { " " }, c.what, c.of.map(|(n, all)| format!(" ({n} of {all})")).unwrap_or_default());
+                    say!(
+                        "  [{}] {}{}",
+                        if c.met { "x" } else { " " },
+                        c.what,
+                        c.of.map(|(n, all)| format!(" ({n} of {all})")).unwrap_or_default()
+                    );
                 }
             }
             None => {
-                let mut all: Vec<_> = project.bricks.keys().filter(|i| i.starts_with("feature/")).map(|i| (weight::weigh(&project, i), i)).collect();
+                let mut all: Vec<_> =
+                    project.bricks.keys().filter(|i| i.starts_with("feature/")).map(|i| (weight::weigh(&project, i), i)).collect();
                 all.sort_by_key(|(w, _)| std::cmp::Reverse(w.total));
                 for (w, id) in all {
-                    say!("{:>5} words, {:>3} % its own, {} of {} criteria name a test  {id}", w.total, (w.parts[0].words * 100 + w.total / 2) / w.total.max(1), w.tested, w.criteria);
+                    say!(
+                        "{:>5} words, {:>3} % its own, {} of {} criteria name a test  {id}",
+                        w.total,
+                        (w.parts[0].words * 100 + w.total / 2) / w.total.max(1),
+                        w.tested,
+                        w.criteria
+                    );
                 }
             }
         },
@@ -238,7 +263,14 @@ fn run(a: &Args) -> Result<ExitCode, String> {
             let p = get_proposal(&project, a)?;
             put!("{}", proposal::render(p));
             let blockers = proposal::blockers(&project, p);
-            say!("\n{}", if blockers.is_empty() { "Can be approved.".into() } else { format!("Cannot be approved yet:\n- {}", blockers.join("\n- ")) });
+            say!(
+                "\n{}",
+                if blockers.is_empty() {
+                    "Can be approved.".into()
+                } else {
+                    format!("Cannot be approved yet:\n- {}", blockers.join("\n- "))
+                }
+            );
         }
         "decisions" if a.words.len() > 1 => {
             let near = submit::search(&project, &a.words[1..].join(" "));
@@ -261,7 +293,11 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         "decision" => {
             let id = a.word(1, "a decision")?;
             let d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?;
-            if a.json { json(d)? } else { put!("{}", decision::render(d)) }
+            if a.json {
+                json(d)?
+            } else {
+                put!("{}", decision::render(d))
+            }
         }
         "journeys" => journeys(&project, a)?,
         "sitemap" if a.json => json(&navigation::screens(&project))?,
@@ -271,14 +307,24 @@ fn run(a: &Args) -> Result<ExitCode, String> {
         }
         "submit" => return take_in(&root, a),
         "settle" => {
-            let d = decision::settle(&root, a.word(1, "a decision")?, a.words.get(2).map(String::as_str).unwrap_or(""), a.option("--own"), a.option("--said").unwrap_or(""))?;
+            let d = decision::settle(
+                &root,
+                a.word(1, "a decision")?,
+                a.words.get(2).map(String::as_str).unwrap_or(""),
+                a.option("--own"),
+                a.option("--said").unwrap_or(""),
+            )?;
             say!("{}\nWrite what it changes into the bricks it names: {}", d.brief(), d.about.join(", "));
         }
         "changes" => {
             let since = a.option("--since").unwrap_or("HEAD");
             let only = a.option("--for").map(|b| one(&project, b)).transpose()?;
             let n = news::between(&Project::at_revision(&root, since)?, &project, only.as_deref());
-            if a.json { json(&n)? } else { put!("{}", news::brief(&n, if since == "HEAD" { "the last commit" } else { since })) }
+            if a.json {
+                json(&n)?
+            } else {
+                put!("{}", news::brief(&n, if since == "HEAD" { "the last commit" } else { since }))
+            }
         }
         "stamp" => {
             let p = get_proposal(&project, a)?;
@@ -302,7 +348,13 @@ fn run(a: &Args) -> Result<ExitCode, String> {
                 for f in &findings {
                     say!("{}: {}", if f.error { "error" } else { "warning" }, f.message);
                 }
-                say!("{} bricks, {} decisions, {} proposals, {errors} error(s), {} warning(s)", project.bricks.len(), project.decisions.len(), project.proposals.len(), findings.len() - errors);
+                say!(
+                    "{} bricks, {} decisions, {} proposals, {errors} error(s), {} warning(s)",
+                    project.bricks.len(),
+                    project.decisions.len(),
+                    project.proposals.len(),
+                    findings.len() - errors
+                );
             }
             return Ok(if errors > 0 { ExitCode::FAILURE } else { ExitCode::SUCCESS });
         }
@@ -361,7 +413,8 @@ fn print_near(near: &[submit::Near]) {
 
 fn take_in(root: &Path, a: &Args) -> Result<ExitCode, String> {
     let (kind, id, from) = (a.word(1, "decision or proposal")?, a.word(2, "a name")?, a.word(3, "a file, or - for the standard input")?);
-    let text = if from == "-" { std::io::read_to_string(std::io::stdin()) } else { std::fs::read_to_string(from) }.map_err(|e| format!("{from}: {e}"))?;
+    let text = if from == "-" { std::io::read_to_string(std::io::stdin()) } else { std::fs::read_to_string(from) }
+        .map_err(|e| format!("{from}: {e}"))?;
     let seen: Vec<&str> = a.option("--seen").map(|s| s.split(',').map(str::trim).collect()).unwrap_or_default();
     match submit::submit(root, kind, id, &text, &seen) {
         Ok(file) => {
@@ -446,8 +499,13 @@ fn show(project: &Project, a: &Args) -> Result<(), String> {
             b
         };
         let named = |(_, i): &(usize, &Included)| serde_json::json!({"id": i.id, "title": project.bricks[&i.id].title, "words": project.bricks[&i.id].words()});
-        let ideas: Vec<_> = proposal::guard(project, &id).into_iter().map(|p| serde_json::json!({"id": p.id, "title": p.title, "state": p.state, "reason": p.reason})).collect();
-        return json(&serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}));
+        let ideas: Vec<_> = proposal::guard(project, &id)
+            .into_iter()
+            .map(|p| serde_json::json!({"id": p.id, "title": p.title, "state": p.state, "reason": p.reason}))
+            .collect();
+        return json(
+            &serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}),
+        );
     }
     let mut left = vec![];
     for (n, i) in all.iter().enumerate() {
@@ -485,7 +543,8 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
     let b: &brick::Brick = &project.bricks[&i.id];
     let held = project.in_force(&b.id, together);
     // The rule set aside is named, never quoted: read, it would be followed.
-    let instead = |name: &str| b.overwrites.iter().filter(|o| o.by == name).map(|o| format!(" (overwrites {})", o.target)).collect::<String>();
+    let instead =
+        |name: &str| b.overwrites.iter().filter(|o| o.by == name).map(|o| format!(" (overwrites {})", o.target)).collect::<String>();
     say!("[{}] {}", b.id, b.title);
     for v in views {
         let facts: Vec<_> = held.iter().filter(|f| f.view == *v).collect();
@@ -506,7 +565,8 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
 
 /// Where a screen leads, how it is reached, and who goes through it.
 fn moves(project: &Project, b: &brick::Brick) -> Vec<String> {
-    let reached = b.reached.iter().map(|r| if r == brick::START { "where people arrive".into() } else { "reached from every screen".into() });
+    let reached =
+        b.reached.iter().map(|r| if r == brick::START { "where people arrive".into() } else { "reached from every screen".into() });
     let leads = b.leads.iter().map(|m| format!("leads to {}: {}", m.id, m.by));
     let crossed = navigation::crossing(project, &b.id).map(|j| format!("on the journey {}: {}", j.id, j.title));
     reached.chain(leads).chain(crossed).collect()

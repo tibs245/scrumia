@@ -25,18 +25,12 @@ pub struct Section {
 }
 
 pub fn read(files: &Files) -> Vec<Legacy> {
-    let ids: Vec<&str> = files
-        .keys()
-        .filter_map(|p| p.strip_suffix("/index.md"))
-        .filter(|d| d.starts_with("features/"))
-        .collect();
+    let ids: Vec<&str> = files.keys().filter_map(|p| p.strip_suffix("/index.md")).filter(|d| d.starts_with("features/")).collect();
     ids.iter()
         .map(|id| {
             let index = &files[&format!("{id}/index.md")];
-            let own: Vec<(&String, &String)> = files
-                .iter()
-                .filter(|(p, _)| p.rsplit_once('/').is_some_and(|(dir, _)| dir == *id))
-                .collect();
+            let own: Vec<(&String, &String)> =
+                files.iter().filter(|(p, _)| p.rsplit_once('/').is_some_and(|(dir, _)| dir == *id)).collect();
             Legacy {
                 id: id.to_string(),
                 title: index.lines().find_map(|l| l.strip_prefix("# ")).unwrap_or(id).trim().into(),

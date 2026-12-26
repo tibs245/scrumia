@@ -1,15 +1,15 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { cx } from "~/lib/cx";
 import { areaAt } from "~/app/router";
+import { openDrawer } from "~/features/brick/drawn";
+import { TAGS, tagsOf } from "~/features/brick/tags";
+import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
-import { useProject, type Model } from "~/lib/model";
+import { type Model, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Area, Brick } from "~/lib/types";
 import { ICONS } from "~/lib/window";
-import { openDrawer } from "~/features/brick/drawn";
-import { TAGS, tagsOf } from "~/features/brick/tags";
 import { Button, Group } from "~/ui/controls";
 import { turning } from "~/ui/Fold";
 import { Icon, Sign } from "~/ui/Icon";
@@ -17,9 +17,39 @@ import { lot, Titled } from "~/ui/layout";
 import { Framed, Mark, PLAIN, SaidKind } from "~/ui/Marks";
 import { Count, H2, None, Prose, Soft, Spec, Unseen } from "~/ui/text";
 
-const line = css({ display: "flex", alignItems: "center", gap: "2", minHeight: "10", borderRadius: "sm", _hover: { bg: "surface-sunken" } });
-const fold = css({ flex: "none", width: "6", minHeight: "8", display: "grid", placeItems: "center", p: "0", border: "0", bg: "transparent", color: "text-soft", cursor: "pointer" });
-const name = css({ flex: "1", minWidth: "0", py: "1", px: "0", border: "0", bg: "transparent", textAlign: "left", lineHeight: "snug", textDecoration: "none", cursor: "pointer", _hover: { textDecoration: "underline", textUnderlineOffset: "3px" } });
+const line = css({
+  display: "flex",
+  alignItems: "center",
+  gap: "2",
+  minHeight: "10",
+  borderRadius: "sm",
+  _hover: { bg: "surface-sunken" },
+});
+const fold = css({
+  flex: "none",
+  width: "6",
+  minHeight: "8",
+  display: "grid",
+  placeItems: "center",
+  p: "0",
+  border: "0",
+  bg: "transparent",
+  color: "text-soft",
+  cursor: "pointer",
+});
+const name = css({
+  flex: "1",
+  minWidth: "0",
+  py: "1",
+  px: "0",
+  border: "0",
+  bg: "transparent",
+  textAlign: "left",
+  lineHeight: "snug",
+  textDecoration: "none",
+  cursor: "pointer",
+  _hover: { textDecoration: "underline", textUnderlineOffset: "3px" },
+});
 const under = css({ mt: "0", mb: "2", ml: "3", pl: "3", borderLeft: "2px solid", borderLeftColor: "border", overflow: "hidden" });
 
 /** One line of the tree. What is under it is built when it opens, so a broken loop of inclusions cannot hang the page. */
@@ -32,23 +62,114 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
   return (
     <li data-id={b.id}>
       <div className={line}>
-        {parts.length ? <button type="button" className={fold} data-fold="" aria-label={t("What {name} includes", { name: title })} aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="chevron-right" className={turning} /></button> : <span className={fold} />}
+        {parts.length ? (
+          <button
+            type="button"
+            className={fold}
+            data-fold=""
+            aria-label={t("What {name} includes", { name: title })}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name="chevron-right" className={turning} />
+          </button>
+        ) : (
+          <span className={fold} />
+        )}
         <Mark b={b} />
-        <button type="button" className={cx(name, css({ fontWeight: top ? "medium" : "body" }))} aria-haspopup="dialog" onClick={() => openDrawer(b.id)}>{!top && <SaidKind kind={b.kind} />}<Spec><Prose>{title}</Prose></Spec></button>
-        {top && marks && <span className={css({ flex: "none", display: "flex", gap: "2", pr: "2", color: "text-soft", fontSize: "sm" })}>{tagsOf(m, b).map(([k, x]) => <span key={k} title={t(x.name)} className={cx(css({ position: "relative", display: "grid" }), x.waits && css({ color: "human" }))}><Icon name={x.icon} /><Unseen>{t(x.name)}</Unseen></span>)}</span>}
+        <button
+          type="button"
+          className={cx(name, css({ fontWeight: top ? "medium" : "body" }))}
+          aria-haspopup="dialog"
+          onClick={() => openDrawer(b.id)}
+        >
+          {!top && <SaidKind kind={b.kind} />}
+          <Spec>
+            <Prose>{title}</Prose>
+          </Spec>
+        </button>
+        {top && marks && (
+          <span className={css({ flex: "none", display: "flex", gap: "2", pr: "2", color: "text-soft", fontSize: "sm" })}>
+            {tagsOf(m, b).map(([k, x]) => (
+              <span
+                key={k}
+                title={t(x.name)}
+                className={cx(css({ position: "relative", display: "grid" }), x.waits && css({ color: "human" }))}
+              >
+                <Icon name={x.icon} />
+                <Unseen>{t(x.name)}</Unseen>
+              </span>
+            ))}
+          </span>
+        )}
       </div>
-      <AnimatePresence initial={false}>{open && <motion.ul className={under} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }}>{parts.map((p) => <Branch key={p.id} b={p} />)}</motion.ul>}</AnimatePresence>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ul
+            className={under}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            {parts.map((p) => (
+              <Branch key={p.id} b={p} />
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </li>
   );
 }
 
 const inked = css({ color: "color-mix(in oklab, var(--hue) 80%, var(--text))" });
-function AreaCard({ area, title, text, href, items, children }: { area: Pick<Area, "colour" | "icon">; title: string; text: string; href?: string; items: number; children: React.ReactNode }) {
+function AreaCard({
+  area,
+  title,
+  text,
+  href,
+  items,
+  children,
+}: {
+  area: Pick<Area, "colour" | "icon">;
+  title: string;
+  text: string;
+  href?: string;
+  items: number;
+  children: React.ReactNode;
+}) {
   return (
-    <motion.section layout="position" transition={{ duration: 0.2 }} className={cx(lot, css({ display: "inline-block", width: "full", verticalAlign: "top", mb: "5", boxShadow: "1" }))} data-area="" data-hue={area.colour}>
-      <header className={css({ display: "flex", alignItems: "start", gap: "3", p: "4", bg: "color-mix(in oklab, var(--hue) 16%, var(--surface))" })}>
-        <span className={cx(inked, css({ fontSize: "xl", lineHeight: "1" }))}>{ICONS[area.icon] ? <Icon name={area.icon} /> : <Sign text={area.icon} />}</span>
-        <div className={css({ flex: "1", minWidth: "0" })} lang=""><H2 className={inked}>{href ? <a href={href} className={css({ textDecoration: "none", _hover: { textDecoration: "underline" } })}>{title}</a> : title}</H2>{text && <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{text}</p>}</div>
+    <motion.section
+      layout="position"
+      transition={{ duration: 0.2 }}
+      className={cx(lot, css({ display: "inline-block", width: "full", verticalAlign: "top", mb: "5", boxShadow: "1" }))}
+      data-area=""
+      data-hue={area.colour}
+    >
+      <header
+        className={css({
+          display: "flex",
+          alignItems: "start",
+          gap: "3",
+          p: "4",
+          bg: "color-mix(in oklab, var(--hue) 16%, var(--surface))",
+        })}
+      >
+        <span className={cx(inked, css({ fontSize: "xl", lineHeight: "1" }))}>
+          {ICONS[area.icon] ? <Icon name={area.icon} /> : <Sign text={area.icon} />}
+        </span>
+        <div className={css({ flex: "1", minWidth: "0" })} lang="">
+          <H2 className={inked}>
+            {href ? (
+              <a href={href} className={css({ textDecoration: "none", _hover: { textDecoration: "underline" } })}>
+                {title}
+              </a>
+            ) : (
+              title
+            )}
+          </H2>
+          {text && <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{text}</p>}
+        </div>
         <Count>{items}</Count>
       </header>
       <ul className={css({ pt: "2", px: "3", pb: "3" })}>{children}</ul>
@@ -58,8 +179,16 @@ function AreaCard({ area, title, text, href, items, children }: { area: Pick<Are
 
 /** The areas in the order of the project, then those it names nowhere, then what has none. */
 function byArea(m: Model, kept: Brick[]) {
-  const named = [...new Set(kept.map((b) => b.area ?? ""))].filter((n) => !m.data.areas.some((a) => a.name === n)).sort((a, b) => Number(!a) - Number(!b) || a.localeCompare(b));
-  return [...m.data.areas.map((a) => a.name), ...named].map((n) => ({ area: m.area(n), name: n, all: kept.filter((b) => (b.area ?? "") === n).sort((a, b) => m.title(a.id).localeCompare(m.title(b.id))) })).filter((x) => x.all.length);
+  const named = [...new Set(kept.map((b) => b.area ?? ""))]
+    .filter((n) => !m.data.areas.some((a) => a.name === n))
+    .sort((a, b) => Number(!a) - Number(!b) || a.localeCompare(b));
+  return [...m.data.areas.map((a) => a.name), ...named]
+    .map((n) => ({
+      area: m.area(n),
+      name: n,
+      all: kept.filter((b) => (b.area ?? "") === n).sort((a, b) => m.title(a.id).localeCompare(m.title(b.id))),
+    }))
+    .filter((x) => x.all.length);
 }
 
 /** The whole product, or one of its areas. */
@@ -74,19 +203,78 @@ export function TreeScreen({ only }: { only?: string }) {
   return (
     <>
       <Titled title={area ? <Spec>{m.areaWords(area)[0]}</Spec> : t("What the product does")}>
-        <Soft role="status">{tags.size ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") }) : `${plural(all.length + legacy.length, "feature")}. ${t("Choose one to know more, or unfold it to see what it is made of.")}`}</Soft>
-        <Group label={t("Keep only")} shown>{Object.entries(TAGS).map(([k, x]) => <Button key={k} look="chip" icon={x.icon} on={tags.has(k)} className={x.waits && !tags.has(k) ? css({ color: "human" }) : undefined} onClick={() => read({ tags: flipped(tags, k) })}>{t(x.name)}<small>{all.filter((b) => x.has(m, b)).length}</small></Button>)}</Group>
-        <Group label={t("Show")} shown><Button look="chip" icon={marks ? "eye" : "eye-off"} on={marks} onClick={() => read({ marks: !marks })}>{t("Marks")}</Button><Button look="chip" icon={unfold ? "eye" : "eye-off"} on={unfold} onClick={() => read({ unfold: !unfold })}>{t("Included bricks")}</Button></Group>
+        <Soft role="status">
+          {tags.size
+            ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") })
+            : `${plural(all.length + legacy.length, "feature")}. ${t("Choose one to know more, or unfold it to see what it is made of.")}`}
+        </Soft>
+        <Group label={t("Keep only")} shown>
+          {Object.entries(TAGS).map(([k, x]) => (
+            <Button
+              key={k}
+              look="chip"
+              icon={x.icon}
+              on={tags.has(k)}
+              className={x.waits && !tags.has(k) ? css({ color: "human" }) : undefined}
+              onClick={() => read({ tags: flipped(tags, k) })}
+            >
+              {t(x.name)}
+              <small>{all.filter((b) => x.has(m, b)).length}</small>
+            </Button>
+          ))}
+        </Group>
+        <Group label={t("Show")} shown>
+          <Button look="chip" icon={marks ? "eye" : "eye-off"} on={marks} onClick={() => read({ marks: !marks })}>
+            {t("Marks")}
+          </Button>
+          <Button look="chip" icon={unfold ? "eye" : "eye-off"} on={unfold} onClick={() => read({ unfold: !unfold })}>
+            {t("Included bricks")}
+          </Button>
+        </Group>
       </Titled>
       {groups.length + legacy.length > 0 ? (
         <div className={css({ columns: { base: "auto", md: "4 330px" }, columnGap: "5" })} data-tree="">
           {groups.map(({ area: a, name: n, all: items }) => {
             const [title, text] = a ? m.areaWords(a) : [t("Without an area"), ""];
-            return <AreaCard key={n} area={a ?? { icon: "folder", colour: "slate" }} title={title} text={text} href={a && !only ? areaAt(n) : undefined} items={items.length}>{items.map((b) => <Branch key={`${b.id} ${unfold}`} b={b} top />)}</AreaCard>;
+            return (
+              <AreaCard
+                key={n}
+                area={a ?? { icon: "folder", colour: "slate" }}
+                title={title}
+                text={text}
+                href={a && !only ? areaAt(n) : undefined}
+                items={items.length}
+              >
+                {items.map((b) => (
+                  <Branch key={`${b.id} ${unfold}`} b={b} top />
+                ))}
+              </AreaCard>
+            );
           })}
-          {legacy.length > 0 && <AreaCard area={{ icon: "archive", colour: "slate" }} title={t("Not converted yet")} text={t("Still in the older format.")} items={legacy.length}>{legacy.map((l) => <li key={l.id} data-id={l.id}><div className={line}><span className={fold} /><Framed kind="feature" icon={PLAIN.feature} /><a className={name} href={m.href(l.id)} lang="">{l.title}</a></div></li>)}</AreaCard>}
+          {legacy.length > 0 && (
+            <AreaCard
+              area={{ icon: "archive", colour: "slate" }}
+              title={t("Not converted yet")}
+              text={t("Still in the older format.")}
+              items={legacy.length}
+            >
+              {legacy.map((l) => (
+                <li key={l.id} data-id={l.id}>
+                  <div className={line}>
+                    <span className={fold} />
+                    <Framed kind="feature" icon={PLAIN.feature} />
+                    <a className={name} href={m.href(l.id)} lang="">
+                      {l.title}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </AreaCard>
+          )}
         </div>
-      ) : <None>{t("No feature has all these marks.")}</None>}
+      ) : (
+        <None>{t("No feature has all these marks.")}</None>
+      )}
     </>
   );
 }

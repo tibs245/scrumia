@@ -18,7 +18,8 @@ pub struct News {
 
 /// With `only`, what touches that brick or what it includes, today or before.
 pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
-    let scope: Option<BTreeSet<String>> = only.map(|b| [before, now].iter().filter(|p| p.bricks.contains_key(b)).flat_map(|p| p.assemble(b)).map(|i| i.id).collect());
+    let scope: Option<BTreeSet<String>> =
+        only.map(|b| [before, now].iter().filter(|p| p.bricks.contains_key(b)).flat_map(|p| p.assemble(b)).map(|i| i.id).collect());
     let mine = |brick: &str| scope.as_ref().is_none_or(|s| s.contains(brick));
     let mut news = News::default();
     for (id, d) in &now.decisions {
@@ -33,23 +34,41 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
     }
     for id in before.journeys.keys().chain(now.journeys.keys()).collect::<BTreeSet<_>>() {
         let (old, new) = (before.journeys.get(id), now.journeys.get(id));
-        let how = match (old, new) { (None, _) => "new", (_, None) => "removed", _ => "changed" };
+        let how = match (old, new) {
+            (None, _) => "new",
+            (_, None) => "removed",
+            _ => "changed",
+        };
         let known: Vec<_> = [new, old].into_iter().flatten().collect();
         if old != new && known.iter().any(|j| j.steps.iter().any(|s| mine(&s.at))) {
             news.journeys.push((id.clone(), format!("{} [{how}]", known[0].title)));
         }
     }
-    let ids: BTreeSet<&String> = before.bricks.keys().chain(now.bricks.keys()).filter(|b| mine(b) && crate::module::split(b).is_none()).collect();
+    let ids: BTreeSet<&String> =
+        before.bricks.keys().chain(now.bricks.keys()).filter(|b| mine(b) && crate::module::split(b).is_none()).collect();
     for id in ids {
         let facts = |p: &Project| -> BTreeMap<String, String> {
-            p.bricks.get(id).iter().flat_map(|b| b.facts.iter().map(|f| (f.name.clone(), format!("{}{:?}{}", f.view, f.case, f.text)))).collect()
+            p.bricks
+                .get(id)
+                .iter()
+                .flat_map(|b| b.facts.iter().map(|f| (f.name.clone(), format!("{}{:?}{}", f.view, f.case, f.text))))
+                .collect()
         };
         let (old, new) = (facts(before), facts(now));
         let names: BTreeSet<&String> = old.keys().chain(new.keys()).collect();
         let mut changed: Vec<String> = names
             .into_iter()
             .filter(|n| old.get(*n) != new.get(*n))
-            .map(|n| format!("{} {n}", match (old.contains_key(n), new.contains_key(n)) { (false, _) => "added", (_, false) => "removed", _ => "reworded" }))
+            .map(|n| {
+                format!(
+                    "{} {n}",
+                    match (old.contains_key(n), new.contains_key(n)) {
+                        (false, _) => "added",
+                        (_, false) => "removed",
+                        _ => "reworded",
+                    }
+                )
+            })
             .collect::<Vec<_>>();
         // A brick rewords its own rules by what it includes, and by the values it gives.
         let uses = |p: &Project| -> BTreeMap<String, Vec<crate::brick::Args>> {
@@ -64,7 +83,9 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
             (_, false) => format!("no longer includes {u}"),
             _ => format!("includes {u} with other values"),
         }));
-        let over = |p: &Project| -> BTreeSet<String> { p.bricks.get(id).iter().flat_map(|b| &b.overwrites).map(|o| format!("{} overwrites {}", o.by, o.target)).collect() };
+        let over = |p: &Project| -> BTreeSet<String> {
+            p.bricks.get(id).iter().flat_map(|b| &b.overwrites).map(|o| format!("{} overwrites {}", o.by, o.target)).collect()
+        };
         let (old, new) = (over(before), over(now));
         changed.extend(new.difference(&old).map(|o| format!("now {o}")));
         changed.extend(old.difference(&new).map(|o| format!("no longer {o}")));
@@ -95,11 +116,15 @@ fn moves(before: Option<&Brick>, now: Option<&Brick>) -> Vec<String> {
     };
     let (old, new) = (leads(before), leads(now));
     let ids: BTreeSet<&String> = old.keys().chain(new.keys()).collect();
-    let mut out: Vec<String> = ids.into_iter().filter(|i| old.get(*i) != new.get(*i)).map(|i| match (old.contains_key(i), new.contains_key(i)) {
-        (false, _) => format!("now leads to {i}"),
-        (_, false) => format!("no longer leads to {i}"),
-        _ => format!("leads to {i} by doing something else"),
-    }).collect();
+    let mut out: Vec<String> = ids
+        .into_iter()
+        .filter(|i| old.get(*i) != new.get(*i))
+        .map(|i| match (old.contains_key(i), new.contains_key(i)) {
+            (false, _) => format!("now leads to {i}"),
+            (_, false) => format!("no longer leads to {i}"),
+            _ => format!("leads to {i} by doing something else"),
+        })
+        .collect();
     let reached = |b: Option<&Brick>| b.and_then(|b| b.reached.clone());
     match (reached(before), reached(now)) {
         (old, Some(new)) if old.as_ref() != Some(&new) => out.push(format!("now reached: {new}")),
@@ -113,7 +138,8 @@ pub fn brief(n: &News, since: &str) -> String {
     if *n == News::default() {
         return format!("Nothing changed in the specs since {since}.\n");
     }
-    let mut out = format!("The specs changed since {since}. These are only the names: open what concerns your work, and carry on if nothing does.\n");
+    let mut out =
+        format!("The specs changed since {since}. These are only the names: open what concerns your work, and carry on if nothing does.\n");
     if !n.decisions.is_empty() {
         out += "\nDecisions (`scrumia-spec decision <name>` for the reasons)\n";
         out.extend(n.decisions.iter().map(|(id, b)| format!("- {id}: {b}\n")));

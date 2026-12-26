@@ -12,8 +12,31 @@ export function FormerScreen({ id }: { id: string }) {
   if (!l) return <Missing id={id} />;
   return (
     <>
-      <Titled title={<Spec>{l.title}</Spec>}><Id>{l.id}</Id><p lang=""><Prose>{l.brief}</Prose></p><Soft>{t("{words}, status {status}. Still one directory of files: it can be searched here, and read there.", { words: plural(l.words, "word"), status: l.status || "?" })}</Soft></Titled>
-      {l.links.length > 0 && <Part sign="link" title={t("Its index names")}><Links>{l.links.map((x) => <li key={x}><Go href={m.href(x)}><Spec>{m.title(x)}</Spec></Go></li>)}</Links></Part>}
+      <Titled title={<Spec>{l.title}</Spec>}>
+        <Id>{l.id}</Id>
+        <p lang="">
+          <Prose>{l.brief}</Prose>
+        </p>
+        <Soft>
+          {t("{words}, status {status}. Still one directory of files: it can be searched here, and read there.", {
+            words: plural(l.words, "word"),
+            status: l.status || "?",
+          })}
+        </Soft>
+      </Titled>
+      {l.links.length > 0 && (
+        <Part sign="link" title={t("Its index names")}>
+          <Links>
+            {l.links.map((x) => (
+              <li key={x}>
+                <Go href={m.href(x)}>
+                  <Spec>{m.title(x)}</Spec>
+                </Go>
+              </li>
+            ))}
+          </Links>
+        </Part>
+      )}
     </>
   );
 }

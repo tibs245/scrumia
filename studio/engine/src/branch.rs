@@ -83,7 +83,9 @@ pub fn read(root: &Path, name: Option<&str>) -> Result<View, String> {
     let id = repo.seen(name).ok_or_else(|| unknown(name))?;
     let against = repo.main.clone().ok_or(NO_MAIN)?;
     let shared = repo.tip(&against).ok_or(NO_MAIN)?;
-    let base = repo.base(id, shared).ok_or_else(|| format!("`{name}` and `{against}` have no beginning in common, so they cannot be compared."))?;
+    let base = repo
+        .base(id, shared)
+        .ok_or_else(|| format!("`{name}` and `{against}` have no beginning in common, so they cannot be compared."))?;
     let current = repo.branch.as_deref() == Some(name);
     let all = Project::moments(root, &[Some(&base), Some(shared), (!current).then_some(id)])?;
     let [before, main, now] = &all[..] else { return Err("The branch could not be read.".into()) };
@@ -120,14 +122,22 @@ fn bricks(before: &Project, now: &Project) -> Vec<BrickChange> {
         .filter_map(|id| {
             let (old, new) = (before.bricks.get(id), now.bricks.get(id));
             let what = what(old, new)?;
-            Some(BrickChange { id: id.clone(), title: new.or(old)?.title.clone(), what, facts: facts(old, new), uses: Uses { added: lacks(new, old), removed: lacks(old, new) }, overwrites: Uses { added: spares(new, old), removed: spares(old, new) } })
+            Some(BrickChange {
+                id: id.clone(),
+                title: new.or(old)?.title.clone(),
+                what,
+                facts: facts(old, new),
+                uses: Uses { added: lacks(new, old), removed: lacks(old, new) },
+                overwrites: Uses { added: spares(new, old), removed: spares(old, new) },
+            })
         })
         .collect()
 }
 
 /// What `of` includes and `other` does not, values counted.
 fn lacks(of: Option<&Brick>, other: Option<&Brick>) -> Vec<String> {
-    let ids: BTreeSet<&String> = of.iter().flat_map(|b| &b.uses).filter(|u| !other.is_some_and(|o| o.uses.contains(u))).map(|u| &u.id).collect();
+    let ids: BTreeSet<&String> =
+        of.iter().flat_map(|b| &b.uses).filter(|u| !other.is_some_and(|o| o.uses.contains(u))).map(|u| &u.id).collect();
     ids.into_iter().cloned().collect()
 }
 
@@ -143,7 +153,13 @@ fn facts(old: Option<&Brick>, new: Option<&Brick>) -> Vec<FactChange> {
         let (o, n) = (old.and_then(|b| b.fact(&f.name)), new.and_then(|b| b.fact(&f.name)));
         let said = |f: Option<&crate::brick::Fact>| f.map(|f| (f.view.clone(), f.case.clone(), f.text.clone()));
         let what = what(said(o).as_ref(), said(n).as_ref())?;
-        Some(FactChange { name: f.name.clone(), view: f.view.clone(), what, before: o.map(|f| f.text.clone()), after: n.map(|f| f.text.clone()) })
+        Some(FactChange {
+            name: f.name.clone(),
+            view: f.view.clone(),
+            what,
+            before: o.map(|f| f.text.clone()),
+            after: n.map(|f| f.text.clone()),
+        })
     })
     .collect()
 }
@@ -170,25 +186,52 @@ fn proposals(before: &Project, now: &Project) -> Vec<ProposalChange> {
     now.proposals
         .values()
         .chain(gone)
-        .filter_map(|p| Some(ProposalChange { what: what(before.proposals.get(&p.id), now.proposals.get(&p.id))?, id: p.id.clone(), title: p.title.clone(), state: p.state.clone() }))
+        .filter_map(|p| {
+            Some(ProposalChange {
+                what: what(before.proposals.get(&p.id), now.proposals.get(&p.id))?,
+                id: p.id.clone(),
+                title: p.title.clone(),
+                state: p.state.clone(),
+            })
+        })
         .collect()
 }
 
 /// For agents: names only, they open what concerns them.
 pub fn brief(v: &View) -> String {
     let uses = |b: &BrickChange| -> Vec<String> {
-        let said = |id: &String| if b.uses.removed.contains(id) { format!("includes {id} with other values") } else { format!("now includes {id}") };
-        b.uses.added.iter().map(said).chain(b.uses.removed.iter().filter(|id| !b.uses.added.contains(id)).map(|id| format!("no longer includes {id}"))).collect()
+        let said = |id: &String| {
+            if b.uses.removed.contains(id) {
+                format!("includes {id} with other values")
+            } else {
+                format!("now includes {id}")
+            }
+        };
+        b.uses
+            .added
+            .iter()
+            .map(said)
+            .chain(b.uses.removed.iter().filter(|id| !b.uses.added.contains(id)).map(|id| format!("no longer includes {id}")))
+            .collect()
     };
     let brick = |b: &BrickChange| {
-        let inside: Vec<String> = b.facts.iter().map(|f| format!("{} {}", f.what, f.name)).chain(uses(b)).chain(b.overwrites.added.iter().map(|t| format!("overwrites {t}"))).chain(b.overwrites.removed.iter().filter(|t| !b.overwrites.added.contains(t)).map(|t| format!("no longer overwrites {t}"))).collect();
+        let inside: Vec<String> = b
+            .facts
+            .iter()
+            .map(|f| format!("{} {}", f.what, f.name))
+            .chain(uses(b))
+            .chain(b.overwrites.added.iter().map(|t| format!("overwrites {t}")))
+            .chain(b.overwrites.removed.iter().filter(|t| !b.overwrites.added.contains(t)).map(|t| format!("no longer overwrites {t}")))
+            .collect();
         match b.what {
             CHANGED if inside.is_empty() => format!("{}: its heading changed", b.id),
             CHANGED => format!("{}: {}", b.id, inside.join(", ")),
             other => format!("{} [{other}]", b.id),
         }
     };
-    let decision = |d: &DecisionChange| format!("{} [{}, {}]: {} -> {}", d.id, d.what, d.state, d.title, d.answer.as_deref().unwrap_or("no answer suggested"));
+    let decision = |d: &DecisionChange| {
+        format!("{} [{}, {}]: {} -> {}", d.id, d.what, d.state, d.title, d.answer.as_deref().unwrap_or("no answer suggested"))
+    };
     let parts: [(&str, Vec<String>); 6] = [
         ("Waiting for a person", v.waiting.iter().map(|d| d.id.clone()).collect()),
         ("Decisions (`scrumia-spec decision <name>` once on the branch)", v.decisions.iter().map(decision).collect()),

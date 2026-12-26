@@ -91,12 +91,24 @@ impl Repo {
         let out = call(root, &["rev-parse", "--show-toplevel", "--show-prefix"], None)?;
         if !out.status.success() {
             let said = String::from_utf8_lossy(&out.stderr);
-            return if said.contains("not a git repository") { Ok(None) } else { Err(format!("Git cannot read this project. {}", clip(&said))) };
+            return if said.contains("not a git repository") {
+                Ok(None)
+            } else {
+                Err(format!("Git cannot read this project. {}", clip(&said)))
+            };
         }
         let said = String::from_utf8(out.stdout).map_err(|e| e.to_string())?;
         let mut lines = said.lines();
         let top = PathBuf::from(lines.next().unwrap_or_default());
-        let mut repo = Repo { prefix: lines.next().unwrap_or_default().into(), branch: current(root), main: None, remote: false, here: BTreeMap::new(), origin: BTreeMap::new(), top };
+        let mut repo = Repo {
+            prefix: lines.next().unwrap_or_default().into(),
+            branch: current(root),
+            main: None,
+            remote: false,
+            here: BTreeMap::new(),
+            origin: BTreeMap::new(),
+            top,
+        };
         repo.remote = git(&repo.top, &["config", "--get", "remote.origin.url"]).is_ok();
         let format = "--format=%(refname)%00%(symref)%00%(objectname)%00%(committerdate:unix)%00%(committerdate:iso-strict)%00%(authorname)%00%(worktreepath)";
         let mut usual = None;
@@ -106,19 +118,27 @@ impl Repo {
                 usual = symbolic.strip_prefix("refs/remotes/origin/").map(String::from);
                 continue;
             }
-            let tip = Tip { id: id.into(), seconds: seconds.parse().unwrap_or(0), when: when.into(), who: who.into(), folder: (!folder.is_empty()).then(|| folder.into()) };
+            let tip = Tip {
+                id: id.into(),
+                seconds: seconds.parse().unwrap_or(0),
+                when: when.into(),
+                who: who.into(),
+                folder: (!folder.is_empty()).then(|| folder.into()),
+            };
             if let Some(name) = name.strip_prefix("refs/heads/") {
                 repo.here.insert(name.into(), tip);
             } else if let Some(name) = name.strip_prefix("refs/remotes/origin/") {
                 repo.origin.insert(name.into(), tip);
             }
         }
-        repo.main = usual.into_iter().chain(["main".into(), "master".into()]).find(|n| repo.here.contains_key(n) || repo.origin.contains_key(n));
+        repo.main =
+            usual.into_iter().chain(["main".into(), "master".into()]).find(|n| repo.here.contains_key(n) || repo.origin.contains_key(n));
         Ok(Some(repo))
     }
 
     pub(crate) fn open(root: &Path) -> Result<Self, String> {
-        Self::find(root)?.ok_or_else(|| "This project is not kept in git, so it has no branches and nothing can be recorded or sent.".into())
+        Self::find(root)?
+            .ok_or_else(|| "This project is not kept in git, so it has no branches and nothing can be recorded or sent.".into())
     }
 
     fn git(&self, args: &[&str]) -> Result<String, String> {
@@ -171,7 +191,11 @@ impl Repo {
 
     fn changed(&self) -> Result<Vec<Changed>, String> {
         // Reading must never hold the lock an agent at work needs.
-        let said = self.act(&["--no-optional-locks", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"], None, "The changed files could not be read.")?;
+        let said = self.act(
+            &["--no-optional-locks", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
+            None,
+            "The changed files could not be read.",
+        )?;
         let mut found: BTreeMap<&str, (bool, bool)> = BTreeMap::new();
         for line in said.split('\0') {
             let (Some(code), Some(path)) = (line.get(..2), line.get(3..)) else { continue };
@@ -191,7 +215,10 @@ impl Repo {
             (true, false) => Some("removed"),
             (false, false) => None,
         };
-        Ok(found.into_iter().filter_map(|(path, state)| Some(Changed { path: path.into(), what: what(state)?, specs: path.starts_with(&specs) })).collect())
+        Ok(found
+            .into_iter()
+            .filter_map(|(path, state)| Some(Changed { path: path.into(), what: what(state)?, specs: path.starts_with(&specs) }))
+            .collect())
     }
 
     /// The branch to act on, once nothing begun elsewhere stands in the way.
@@ -216,13 +243,21 @@ impl Repo {
     }
 
     pub(crate) fn shared(&self) -> Result<(), String> {
-        if self.remote { Ok(()) } else { Err("This project is on this machine only: it has no `origin` to share with.".into()) }
+        if self.remote {
+            Ok(())
+        } else {
+            Err("This project is on this machine only: it has no `origin` to share with.".into())
+        }
     }
 
     /// Asked before writing: git would otherwise find it out halfway.
     fn signed(&self) -> Result<(), String> {
         let known = ["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"].iter().all(|v| self.git(&["var", v]).is_ok());
-        if known { Ok(()) } else { Err("Git does not know who you are yet, and signs everything it records: give it your name (`git config --global user.name`) and your address (`git config --global user.email`) once.".into()) }
+        if known {
+            Ok(())
+        } else {
+            Err("Git does not know who you are yet, and signs everything it records: give it your name (`git config --global user.name`) and your address (`git config --global user.email`) once.".into())
+        }
     }
 
     pub(crate) fn fetch(&self) -> Result<(), String> {
@@ -241,7 +276,11 @@ impl Repo {
         let changed = self.changed()?;
         let blocked: Vec<&str> = changed.iter().map(|c| c.path.as_str()).filter(|p| touched.contains(p)).collect();
         if !blocked.is_empty() {
-            return Err(format!("Nothing was changed: what comes from {from} touches {} you changed and did not record: {}. Record first, then try again.", files(blocked.len()), names(&blocked)));
+            return Err(format!(
+                "Nothing was changed: what comes from {from} touches {} you changed and did not record: {}. Record first, then try again.",
+                files(blocked.len()),
+                names(&blocked)
+            ));
         }
         let goal = if ahead == 0 { result } else { self.join(&result, theirs, from)? };
         // Going forward to a version made aside is all or nothing: no half-merged folder.
@@ -261,7 +300,9 @@ impl Repo {
                 all.dedup();
                 Err(format!("Nothing was changed: here and on {from}, the same lines were written differently in {}: {}. Someone has to choose between them, with a tool that shows both.", files(all.len()), names(&all)))
             }
-            _ if self.base("HEAD", theirs).is_none() => Err(format!("Nothing was changed: this branch and {from} have no beginning in common.")),
+            _ if self.base("HEAD", theirs).is_none() => {
+                Err(format!("Nothing was changed: this branch and {from} have no beginning in common."))
+            }
             _ => Err("Nothing was changed: git could not tell whether both sides fit together. It needs version 2.38 or newer.".into()),
         }
     }
@@ -319,17 +360,20 @@ pub fn branches(root: &Path) -> Result<Vec<Branch>, String> {
         let Some(id) = repo.seen(name) else { continue };
         let Some(tip) = [repo.here.get(name), repo.origin.get(name)].into_iter().flatten().find(|t| t.id == id) else { continue };
         let (ahead, behind) = main.map_or(Ok((0, 0)), |m| repo.apart(id, m))?;
-        all.push((tip.seconds, Branch {
-            name: name.clone(),
-            current: repo.branch.as_ref() == Some(name),
-            main: repo.main.as_ref() == Some(name),
-            published: repo.origin.contains_key(name),
-            local: repo.here.contains_key(name),
-            ahead,
-            behind,
-            when: tip.when.clone(),
-            who: tip.who.clone(),
-        }));
+        all.push((
+            tip.seconds,
+            Branch {
+                name: name.clone(),
+                current: repo.branch.as_ref() == Some(name),
+                main: repo.main.as_ref() == Some(name),
+                published: repo.origin.contains_key(name),
+                local: repo.here.contains_key(name),
+                ahead,
+                behind,
+                when: tip.when.clone(),
+                who: tip.who.clone(),
+            },
+        ));
     }
     all.sort_by_key(|(seconds, b)| (!b.main, std::cmp::Reverse(*seconds), b.name.clone()));
     Ok(all.into_iter().map(|(_, b)| b).collect())
@@ -365,7 +409,11 @@ pub fn switch_branch(root: &Path, name: &str) -> Result<String, String> {
     }
     let changed = repo.changed()?.len();
     if changed > 0 {
-        return Err(format!("{} not recorded yet: record {} before switching to another branch.", if changed == 1 { "1 file is".into() } else { format!("{changed} files are") }, if changed == 1 { "it" } else { "them" }));
+        return Err(format!(
+            "{} not recorded yet: record {} before switching to another branch.",
+            if changed == 1 { "1 file is".into() } else { format!("{changed} files are") },
+            if changed == 1 { "it" } else { "them" }
+        ));
     }
     if let Some(folder) = here.and_then(|t| t.folder.as_ref()) {
         return Err(format!("`{name}` is already open in another folder, {}: open that folder instead.", folder.display()));
@@ -396,13 +444,21 @@ pub fn record(root: &Path, message: &str, paths: &[String]) -> Result<String, St
     let all: Vec<&str> = changed.iter().map(|c| c.path.as_str()).filter(|c| paths.iter().any(|p| p == c)).collect();
     let known = call(&repo.top, &["ls-files", "-z"], None)?.stdout;
     let known: std::collections::BTreeSet<&[u8]> = known.split(|b| *b == 0).collect();
-    let new: Vec<&str> = changed.iter().filter(|c| c.what == "added" && all.contains(&c.path.as_str()) && !known.contains(c.path.as_bytes())).map(|c| c.path.as_str()).collect();
+    let new: Vec<&str> = changed
+        .iter()
+        .filter(|c| c.what == "added" && all.contains(&c.path.as_str()) && !known.contains(c.path.as_bytes()))
+        .map(|c| c.path.as_str())
+        .collect();
     let failed = "Nothing was recorded.";
     let named = ["--pathspec-from-file=-", "--pathspec-file-nul"];
     if !new.is_empty() {
         repo.act(&[&["--literal-pathspecs", "add", "--intent-to-add"], &named[..]].concat(), Some(&list(&new)), failed)?;
     }
-    let done = repo.act(&[&["--literal-pathspecs", "commit", "--quiet", "--only", &format!("--message={message}")], &named[..]].concat(), Some(&list(&all)), failed);
+    let done = repo.act(
+        &[&["--literal-pathspecs", "commit", "--quiet", "--only", &format!("--message={message}")], &named[..]].concat(),
+        Some(&list(&all)),
+        failed,
+    );
     if let Err(e) = done {
         // Announcing the new files was only for this record: they go back to being unknown.
         let _ = call(&repo.top, &["update-index", "--force-remove", "-z", "--stdin"], Some(&list(&new)));
@@ -461,7 +517,9 @@ pub fn propose(root: &Path, gh: &str, title: &str, body: &str) -> Result<String,
     }
     repo.shared()?;
     let main = repo.main.as_deref().ok_or(NO_MAIN)?;
-    let (Some(here), Some(shared)) = (repo.here.get(on), repo.tip(main)) else { return Err("Nothing is recorded yet, so there is nothing to propose.".into()) };
+    let (Some(here), Some(shared)) = (repo.here.get(on), repo.tip(main)) else {
+        return Err("Nothing is recorded yet, so there is nothing to propose.".into());
+    };
     if repo.apart(&here.id, shared)?.0 == 0 {
         return Err(format!("`{on}` has nothing more than `{main}`: record something first."));
     }
@@ -471,8 +529,25 @@ pub fn propose(root: &Path, gh: &str, title: &str, body: &str) -> Result<String,
     if repo.origin.get(on).is_none_or(|o| o.id != here.id) {
         repo.push(on)?;
     }
-    let said = github(&repo, gh, &["pr", "create", "--draft", &format!("--head={on}"), &format!("--base={main}"), &format!("--title={title}"), &format!("--body={body}")])?;
-    said.lines().rev().map(str::trim).find(|l| is_web(l)).map(Into::into).ok_or_else(|| "The proposal was sent, but GitHub gave no address for it: look for it there.".into())
+    let said = github(
+        &repo,
+        gh,
+        &[
+            "pr",
+            "create",
+            "--draft",
+            &format!("--head={on}"),
+            &format!("--base={main}"),
+            &format!("--title={title}"),
+            &format!("--body={body}"),
+        ],
+    )?;
+    said.lines()
+        .rev()
+        .map(str::trim)
+        .find(|l| is_web(l))
+        .map(Into::into)
+        .ok_or_else(|| "The proposal was sent, but GitHub gave no address for it: look for it there.".into())
 }
 
 pub fn pull_request(root: &Path, gh: &str) -> Result<Option<PullRequest>, String> {
@@ -491,16 +566,25 @@ fn asked(repo: &Repo, gh: &str, on: &str) -> Result<Option<PullRequest>, String>
 
 fn github(repo: &Repo, gh: &str, args: &[&str]) -> Result<String, String> {
     let out = quiet(Command::new(gh)).current_dir(&repo.top).args(args).env("GH_PROMPT_DISABLED", "1").env("NO_COLOR", "1").output();
-    let out = out.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { "Proposing goes through GitHub's own command, `gh`, which is not installed on this machine.".into() } else { format!("gh: {e}") })?;
+    let out = out.map_err(|e| {
+        if e.kind() == std::io::ErrorKind::NotFound {
+            "Proposing goes through GitHub's own command, `gh`, which is not installed on this machine.".into()
+        } else {
+            format!("gh: {e}")
+        }
+    })?;
     let said = String::from_utf8_lossy(&out.stderr);
     match out.status.code() {
         Some(0) => Ok(String::from_utf8_lossy(&out.stdout).into_owned()),
-        code if code == Some(4) || said.contains("gh auth login") => Err("GitHub does not know you on this machine yet: run `gh auth login` once, then try again.".into()),
+        code if code == Some(4) || said.contains("gh auth login") => {
+            Err("GitHub does not know you on this machine yet: run `gh auth login` once, then try again.".into())
+        }
         _ => Err(format!("GitHub did not accept. {}", explain(&said))),
     }
 }
 
-pub(crate) const NO_MAIN: &str = "This project has no main branch to compare with: neither the one `origin` names, nor `main`, nor `master`.";
+pub(crate) const NO_MAIN: &str =
+    "This project has no main branch to compare with: neither the one `origin` names, nor `main`, nor `master`.";
 
 pub(crate) fn unknown(name: &str) -> String {
     format!("There is no branch called `{name}` here or on `origin`.")
@@ -508,8 +592,13 @@ pub(crate) fn unknown(name: &str) -> String {
 
 /// A name git takes as it is: `@{-1}` is one it would turn into another.
 pub(crate) fn checked(root: &Path, name: &str) -> Result<(), String> {
-    let same = !name.starts_with('-') && git(root, &["check-ref-format", "--branch", name]).is_ok_and(|n| n.trim_end_matches(['\r', '\n']) == name);
-    if same { Ok(()) } else { Err(format!("`{name}` cannot be the name of a branch.")) }
+    let same = !name.starts_with('-')
+        && git(root, &["check-ref-format", "--branch", name]).is_ok_and(|n| n.trim_end_matches(['\r', '\n']) == name);
+    if same {
+        Ok(())
+    } else {
+        Err(format!("`{name}` cannot be the name of a branch."))
+    }
 }
 
 /// A plain title as a name every machine accepts: `Réglages d'été` is `reglages-d-ete`.
@@ -535,16 +624,46 @@ pub fn slug(title: &str) -> String {
 }
 
 const FOLDED: [(&str, &str); 18] = [
-    ("àáâãäåāăą", "a"), ("çćč", "c"), ("ďđð", "d"), ("èéêëēėęě", "e"), ("ğ", "g"), ("ìíîïīįıĩ", "i"), ("łľ", "l"), ("ñńň", "n"),
-    ("òóôõöøōő", "o"), ("ř", "r"), ("śšş", "s"), ("ťţț", "t"), ("ùúûüūůű", "u"), ("ýÿ", "y"), ("źżž", "z"), ("ß", "ss"), ("œ", "oe"), ("æ", "ae"),
+    ("àáâãäåāăą", "a"),
+    ("çćč", "c"),
+    ("ďđð", "d"),
+    ("èéêëēėęě", "e"),
+    ("ğ", "g"),
+    ("ìíîïīįıĩ", "i"),
+    ("łľ", "l"),
+    ("ñńň", "n"),
+    ("òóôõöøōő", "o"),
+    ("ř", "r"),
+    ("śšş", "s"),
+    ("ťţț", "t"),
+    ("ùúûüūůű", "u"),
+    ("ýÿ", "y"),
+    ("źżž", "z"),
+    ("ß", "ss"),
+    ("œ", "oe"),
+    ("æ", "ae"),
 ];
 
 fn explain(said: &str) -> String {
     let has = |all: &[&str]| all.iter().any(|w| said.contains(w));
-    if has(&["could not read Username", "could not read Password", "Authentication failed", "Permission denied (", "terminal prompts disabled"]) {
+    if has(&[
+        "could not read Username",
+        "could not read Password",
+        "Authentication failed",
+        "Permission denied (",
+        "terminal prompts disabled",
+    ]) {
         return "The server does not know who you are on this machine: sign in to it first (for GitHub, `gh auth login`).".into();
     }
-    if has(&["Could not resolve host", "Could not resolve hostname", "Failed to connect", "Connection refused", "Connection timed out", "Network is unreachable", "error connecting to"]) {
+    if has(&[
+        "Could not resolve host",
+        "Could not resolve hostname",
+        "Failed to connect",
+        "Connection refused",
+        "Connection timed out",
+        "Network is unreachable",
+        "error connecting to",
+    ]) {
         return "The server cannot be reached: look at your connection, then try again.".into();
     }
     if has(&["index.lock"]) {

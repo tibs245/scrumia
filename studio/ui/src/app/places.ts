@@ -33,11 +33,18 @@ export const GENERAL: PlaceName[] = ["projects", "preferences"];
 /** A part no module and no project asked for has no place anywhere. */
 export function isThere(name: PlaceName, { data, journeys, screens }: Model) {
   switch (name) {
-    case "links": return data.links.length > 0;
-    case "documentation": return data.pages.length > 0;
-    case "tickets": return live && data.tickets != null;
-    case "journeys": return journeys.length > 0 || screens.size > 0;
-    case "branches": case "projects": return live;
-    default: return true;
+    case "links":
+      return data.links.length > 0;
+    case "documentation":
+      return data.pages.length > 0;
+    case "tickets":
+      return live && data.tickets != null;
+    case "journeys":
+      return journeys.length > 0 || screens.size > 0;
+    case "branches":
+    case "projects":
+      return live;
+    default:
+      return true;
   }
 }

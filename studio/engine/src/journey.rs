@@ -105,7 +105,11 @@ fn step(j: &mut Journey, item: &str) -> Result<(), String> {
     if !is_feature(at) || !rule.is_none_or(is_name) {
         return Err(format!("`{name}` is not a feature nor one of its rules: write feature/<name> or feature/<name>.<rule>"));
     }
-    let text = rest.strip_prefix(':').map(str::trim).filter(|t| !t.is_empty()).ok_or(format!("`{name}` does not say what the person does there, after a colon"))?;
+    let text = rest
+        .strip_prefix(':')
+        .map(str::trim)
+        .filter(|t| !t.is_empty())
+        .ok_or(format!("`{name}` does not say what the person does there, after a colon"))?;
     let step = Step { at: at.into(), rule: rule.map(Into::into), text: text.into() };
     if j.steps.contains(&step) {
         return Err(format!("the same step is written twice: `{name}`"));

@@ -35,6 +35,11 @@ fn npm(args: &[&str]) {
     let done = Command::new(name).args(args).current_dir(UI).output();
     let out = done.unwrap_or_else(|e| panic!("The studio's interface is built with Node.js 22 or newer, and `npm` did not answer ({e}). Install it from https://nodejs.org, then run the same command again."));
     if !out.status.success() {
-        panic!("npm {} failed in studio/ui:\n{}{}", args.join(" "), String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+        panic!(
+            "npm {} failed in studio/ui:\n{}{}",
+            args.join(" "),
+            String::from_utf8_lossy(&out.stdout),
+            String::from_utf8_lossy(&out.stderr)
+        );
     }
 }

@@ -15,7 +15,14 @@ const answered = css({ display: "flex", alignItems: "center", gap: "3" });
 
 export function Settle({ d }: { d: Decision }) {
   const inWords = useInWords();
-  const settle = useSettle({ onSuccess: () => { forgetWords(wholly(d)); scrollTo(0, 0); say(t("Decided. The bricks it concerns may need rewording.")); }, onError: failed });
+  const settle = useSettle({
+    onSuccess: () => {
+      forgetWords(wholly(d));
+      scrollTo(0, 0);
+      say(t("Decided. The bricks it concerns may need rewording."));
+    },
+    onError: failed,
+  });
   const form = useForm({
     defaultValues: { option: d.answer ?? "", own: d.answer === OWN ? (answerOf(d)?.text ?? "") : "", said: "" },
     onSubmit: ({ value: { option, own, said } }) => {
@@ -25,19 +32,91 @@ export function Settle({ d }: { d: Decision }) {
     },
   });
   const body = (
-    <form className={decideBox} data-decide="" onSubmit={(e) => { e.preventDefault(); void form.handleSubmit(); }}>
+    <form
+      className={decideBox}
+      data-decide=""
+      onSubmit={(e) => {
+        e.preventDefault();
+        void form.handleSubmit();
+      }}
+    >
       {d.state !== "settled-by-person" && <H2>{t(d.state === "open" ? "Your decision" : "Confirm it, or choose otherwise")}</H2>}
-      <form.Field name="option">{(option) => (
-        <div role="radiogroup" aria-label={t("Answer")} className={css({ display: "grid", gap: "2" })}>
-          {offered(d).map((o) => <label key={o.name} className={answered} data-answered=""><input type="radio" name="option" value={o.name} className={radio} checked={option.state.value === o.name} onChange={() => option.handleChange(o.name)} /><span lang=""><Prose>{inWords(o.text)}</Prose>{inWords(o.text) !== o.text && <small data-written="" className={css({ display: "block", color: "text-soft" })}><Prose>{o.text}</Prose></small>}</span></label>)}
-          <div className={answered}><input type="radio" name="option" value={OWN} className={radio} aria-label={t("Another answer, written beside")} checked={option.state.value === OWN} onChange={() => option.handleChange(OWN)} /><form.Field name="own">{(own) => <Input id="own" aria-label={t("Another answer")} placeholder={t("Another answer")} value={own.state.value} onChange={(e) => { own.handleChange(e.currentTarget.value); option.handleChange(OWN); }} />}</form.Field></div>
-        </div>
-      )}</form.Field>
+      <form.Field name="option">
+        {(option) => (
+          <div role="radiogroup" aria-label={t("Answer")} className={css({ display: "grid", gap: "2" })}>
+            {offered(d).map((o) => (
+              <label key={o.name} className={answered} data-answered="">
+                <input
+                  type="radio"
+                  name="option"
+                  value={o.name}
+                  className={radio}
+                  checked={option.state.value === o.name}
+                  onChange={() => option.handleChange(o.name)}
+                />
+                <span lang="">
+                  <Prose>{inWords(o.text)}</Prose>
+                  {inWords(o.text) !== o.text && (
+                    <small data-written="" className={css({ display: "block", color: "text-soft" })}>
+                      <Prose>{o.text}</Prose>
+                    </small>
+                  )}
+                </span>
+              </label>
+            ))}
+            <div className={answered}>
+              <input
+                type="radio"
+                name="option"
+                value={OWN}
+                className={radio}
+                aria-label={t("Another answer, written beside")}
+                checked={option.state.value === OWN}
+                onChange={() => option.handleChange(OWN)}
+              />
+              <form.Field name="own">
+                {(own) => (
+                  <Input
+                    id="own"
+                    aria-label={t("Another answer")}
+                    placeholder={t("Another answer")}
+                    value={own.state.value}
+                    onChange={(e) => {
+                      own.handleChange(e.currentTarget.value);
+                      option.handleChange(OWN);
+                    }}
+                  />
+                )}
+              </form.Field>
+            </div>
+          </div>
+        )}
+      </form.Field>
       <label htmlFor="said">{t("Why this answer")}</label>
-      <form.Field name="said">{(said) => <Textarea id="said" rows={2} placeholder={t("Your reason, if you want to leave one")} value={said.state.value} onChange={(e) => said.handleChange(e.currentTarget.value)} />}</form.Field>
-      <div><Button type="submit" look="decide" disabled={settle.isPending}>{t("Decide")}</Button></div>
+      <form.Field name="said">
+        {(said) => (
+          <Textarea
+            id="said"
+            rows={2}
+            placeholder={t("Your reason, if you want to leave one")}
+            value={said.state.value}
+            onChange={(e) => said.handleChange(e.currentTarget.value)}
+          />
+        )}
+      </form.Field>
+      <div>
+        <Button type="submit" look="decide" disabled={settle.isPending}>
+          {t("Decide")}
+        </Button>
+      </div>
     </form>
   );
   // Once decided, the choice is what the page shows: changing it is one step away.
-  return d.state === "settled-by-person" ? <Fold title={t("Change your mind")} data-again="">{body}</Fold> : body;
+  return d.state === "settled-by-person" ? (
+    <Fold title={t("Change your mind")} data-again="">
+      {body}
+    </Fold>
+  ) : (
+    body
+  );
 }

@@ -80,10 +80,7 @@ impl Brick {
 }
 
 pub fn is_name(s: &str) -> bool {
-    !s.is_empty()
-        && !s.starts_with('-')
-        && !s.ends_with('-')
-        && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    !s.is_empty() && !s.starts_with('-') && !s.ends_with('-') && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
 /// `kind/name`, both well formed.
@@ -126,10 +123,7 @@ pub(crate) fn parse_use(s: &str) -> Result<Use, String> {
     };
     let mut args = Args::new();
     if !rest.is_empty() {
-        rest = rest
-            .strip_prefix('(')
-            .and_then(|r| r.strip_suffix(')'))
-            .ok_or_else(|| format!("unreadable parameters: {s}"))?;
+        rest = rest.strip_prefix('(').and_then(|r| r.strip_suffix(')')).ok_or_else(|| format!("unreadable parameters: {s}"))?;
         while !rest.trim().is_empty() {
             let (key, after) = rest.split_once('=').ok_or_else(|| format!("unreadable parameters: {s}"))?;
             let after = after.trim_start().strip_prefix('"').ok_or_else(|| format!("a value needs quotes: {s}"))?;
@@ -170,7 +164,8 @@ fn parse_move(s: &str) -> Result<Move, String> {
 /// `kind/name.fact (own-fact)`.
 fn parse_overwrite(s: &str) -> Result<Overwrite, String> {
     let (target, rest) = s.trim().split_once(' ').unwrap_or((s.trim(), ""));
-    let whole = target.split_once('.').is_some_and(|(id, fact)| is_id(crate::module::split(id).map_or(id, |(_, own)| own)) && is_name(fact));
+    let whole =
+        target.split_once('.').is_some_and(|(id, fact)| is_id(crate::module::split(id).map_or(id, |(_, own)| own)) && is_name(fact));
     if !whole {
         return Err(format!("`{target}` is not a rule: overwrite names one as kind/name.rule"));
     }

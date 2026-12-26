@@ -95,10 +95,8 @@ pub(crate) fn rank(docs: Vec<Hit>, query: &str, limit: usize) -> Vec<Hit> {
     let words: Vec<(f64, String)> = words.into_iter().map(|w| (rarity(&w), w)).collect();
     let mut scored: Vec<(f64, usize)> = vec![];
     for (i, bag) in bags.iter().enumerate() {
-        let score: f64 = words
-            .iter()
-            .filter_map(|(rarity, w)| bag.get(w).map(|n| rarity * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * sizes[i] / mean))))
-            .sum();
+        let score: f64 =
+            words.iter().filter_map(|(rarity, w)| bag.get(w).map(|n| rarity * n * 2.2 / (n + 1.2 * (0.25 + 0.75 * sizes[i] / mean)))).sum();
         if score > 0.0 {
             scored.push((score, i));
         }

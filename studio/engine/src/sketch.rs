@@ -39,11 +39,9 @@ pub fn page(p: &Project, html: &str) -> String {
 pub fn sketch(p: &Project, brick: &str) -> Option<Sketch> {
     let source = p.sketches.get(p.bricks.get(brick)?.sketch.as_ref()?)?;
     let names = drawn(source);
-    let numbered = names.iter().enumerate().fold(source.clone(), |html, (n, name)| {
-        html.replace(&format!("{MARK}{name}\""), &format!("{MARK}{name}\" data-n=\"{}\"", n + 1))
-    });
-    Some(Sketch {
-        html: page(p, &numbered),
-        rules: names.iter().map(|n| resolve(p, brick, n).unwrap_or_else(|| n.to_string())).collect(),
-    })
+    let numbered = names
+        .iter()
+        .enumerate()
+        .fold(source.clone(), |html, (n, name)| html.replace(&format!("{MARK}{name}\""), &format!("{MARK}{name}\" data-n=\"{}\"", n + 1)));
+    Some(Sketch { html: page(p, &numbered), rules: names.iter().map(|n| resolve(p, brick, n).unwrap_or_else(|| n.to_string())).collect() })
 }

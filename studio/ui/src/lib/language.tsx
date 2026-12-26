@@ -9,7 +9,11 @@ export const speak = (language: Language) => {
 };
 export const language = () => spoken;
 
-declare global { interface Window { UNTRANSLATED: Set<string> } }
+declare global {
+  interface Window {
+    UNTRANSLATED: Set<string>;
+  }
+}
 const missing = new Set<string>();
 window.UNTRANSLATED = missing;
 function left(text: string) {
@@ -24,15 +28,21 @@ export function t(text: string, values?: Values): string {
 }
 /** The same, with elements in place of the names. */
 export const rich = (text: string, parts: Record<string, ReactNode>) =>
-  t(text).split(/\{(\w+)\}/).map((part, i) => <Fragment key={i}>{i % 2 ? parts[part] : part}</Fragment>);
+  t(text)
+    .split(/\{(\w+)\}/)
+    .map((part, i) => <Fragment key={i}>{i % 2 ? parts[part] : part}</Fragment>);
 export const number = (n: number) => n.toLocaleString(spoken);
 /** French counts nought and one as one. */
-export const plural = (n: number, one: string, many = `${one}s`) => t((spoken === "fr" ? n < 2 : n === 1) ? `{n} ${one}` : `{n} ${many}`, { n: number(n) });
+export const plural = (n: number, one: string, many = `${one}s`) =>
+  t((spoken === "fr" ? n < 2 : n === 1) ? `{n} ${one}` : `{n} ${many}`, { n: number(n) });
 export function dayOf(day: string) {
   const at = new Date(day.length > 10 ? day : `${day}T00:00:00Z`);
   return Number.isNaN(at.getTime()) ? day : at.toLocaleDateString(spoken, { dateStyle: "long", timeZone: "UTC" });
 }
 export const languageName = (code: string) => new Intl.DisplayNames([spoken], { type: "language" }).of(code) ?? code;
 /** `one-write-queue` read as a sentence. */
-export const worded = (name: string) => { const s = name.replaceAll("-", " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+export const worded = (name: string) => {
+  const s = name.replaceAll("-", " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 export const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text);

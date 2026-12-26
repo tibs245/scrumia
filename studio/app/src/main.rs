@@ -1,9 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use scrumia_spec::project::find_root;
-use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::board::{self, Board};
-use scrumia_spec::{branch, decision, documentation, icon, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project};
+use scrumia_spec::module::{self, Composition, Parts};
+use scrumia_spec::project::find_root;
+use scrumia_spec::{
+    branch, decision, documentation, icon, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project,
+};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -95,7 +97,12 @@ fn studio(root: State<Root>, asked: State<Asked>) -> Result<serde_json::Value, S
 #[tauri::command(async)]
 fn page(root: State<Root>, asked: State<Asked>, id: String) -> Result<String, String> {
     let parts = asked.parts(&root.get()?)?;
-    parts.pages.into_iter().find(|p| p.id == id).map(|p| p.text).ok_or_else(|| "This page is not one of the project's documentation.".into())
+    parts
+        .pages
+        .into_iter()
+        .find(|p| p.id == id)
+        .map(|p| p.text)
+        .ok_or_else(|| "This page is not one of the project's documentation.".into())
 }
 
 #[tauri::command(async)]
@@ -137,8 +144,13 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
     } else {
         ("xdg-open", &[])
     };
-    let done = Command::new(program).args(before).arg(&address).status().map_err(|e| format!("No browser could be opened ({program}: {e})."))?;
-    if done.success() { Ok(()) } else { Err(format!("No browser could be opened for {address}.")) }
+    let done =
+        Command::new(program).args(before).arg(&address).status().map_err(|e| format!("No browser could be opened ({program}: {e})."))?;
+    if done.success() {
+        Ok(())
+    } else {
+        Err(format!("No browser could be opened for {address}."))
+    }
 }
 
 #[tauri::command]
@@ -299,8 +311,35 @@ fn main() {
         .manage(Asked(Mutex::new(None)))
         .manage(Seen::default())
         .invoke_handler(tauri::generate_handler![
-            studio, find, browse, tickets, page, open, decide, approve, preferences, prefer, settle, changes, give_icon, translate, projects, forget, workspace,
-            branches, branch, start_branch, switch_branch, record, send, receive, catch_up, propose, pull_request, share, follow
+            studio,
+            find,
+            browse,
+            tickets,
+            page,
+            open,
+            decide,
+            approve,
+            preferences,
+            prefer,
+            settle,
+            changes,
+            give_icon,
+            translate,
+            projects,
+            forget,
+            workspace,
+            branches,
+            branch,
+            start_branch,
+            switch_branch,
+            record,
+            send,
+            receive,
+            catch_up,
+            propose,
+            pull_request,
+            share,
+            follow
         ])
         .run(tauri::generate_context!())
         .expect("the window opens");

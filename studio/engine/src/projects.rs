@@ -79,7 +79,11 @@ pub fn name(root: &Path) -> String {
 /// `project.name` when it is written on one line; anything cleverer is left to the folder's name.
 fn project_name(yaml: &str) -> Option<String> {
     let lines = yaml.lines().filter(|l| !l.trim().is_empty() && !l.trim_start().starts_with('#'));
-    let mut inside = lines.skip_while(|l| l.split('#').next().map(str::trim_end) != Some("project:")).skip(1).take_while(|l| l.starts_with(' ')).peekable();
+    let mut inside = lines
+        .skip_while(|l| l.split('#').next().map(str::trim_end) != Some("project:"))
+        .skip(1)
+        .take_while(|l| l.starts_with(' '))
+        .peekable();
     let depth = |l: &str| l.len() - l.trim_start().len();
     let first = depth(inside.peek()?);
     let value = inside.filter(|l| depth(l) == first).find_map(|l| l.trim().strip_prefix("name:"))?.trim();

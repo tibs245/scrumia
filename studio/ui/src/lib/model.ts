@@ -17,9 +17,17 @@ export function fill(text: string, args: Args = {}) {
   return text.startsWith("{") && out !== text ? out.charAt(0).toUpperCase() + out.slice(1) : out;
 }
 export const listOf = (b: Brick, f: Fact): ListName =>
-  f.view === "Data" ? "Contract" : f.view !== "Rules" ? f.view : b.kind === "constraint" ? "Constraints" : b.kind === "data" ? "Contract" : "Rules";
+  f.view === "Data"
+    ? "Contract"
+    : f.view !== "Rules"
+      ? f.view
+      : b.kind === "constraint"
+        ? "Constraints"
+        : b.kind === "data"
+          ? "Contract"
+          : "Rules";
 export const originOf = (b: Brick) => b.module ?? "";
-const byKind = <T,>(all: T[], kind: (x: T) => Kind) => [...all].sort((x, y) => KINDS.indexOf(kind(x)) - KINDS.indexOf(kind(y)));
+const byKind = <T>(all: T[], kind: (x: T) => Kind) => [...all].sort((x, y) => KINDS.indexOf(kind(x)) - KINDS.indexOf(kind(y)));
 export const once = (all: Included[]) => all.filter((x, i) => all.findIndex((y) => y.b.id === x.b.id) === i);
 
 /** The project on screen, and all that is worked out from it. Built once per answer of the engine. */
@@ -38,7 +46,8 @@ export function modelOf(data: Studio) {
     return b ? (b.titles[reader()] ?? b.title) : (data.legacy.find((l) => l.id === id)?.title ?? id);
   };
   /** A summary missing in the language asked for is read in the main one, else in whichever was written. */
-  const summary = (b: Brick): SummaryLine[] => b.summaries[reader()] ?? (main ? b.summaries[main] : undefined) ?? Object.values(b.summaries)[0] ?? [];
+  const summary = (b: Brick): SummaryLine[] =>
+    b.summaries[reader()] ?? (main ? b.summaries[main] : undefined) ?? Object.values(b.summaries)[0] ?? [];
   /** What its summary says of one rule: alone when it can, else with those told in the same sentence. */
   const summed = (b: Brick, f: Fact) => {
     const about = summary(b).filter((l) => l.facts.includes(f.name));
@@ -48,16 +57,33 @@ export function modelOf(data: Studio) {
   const worded = (text: string) => data.navigation_words[reader()]?.[text] ?? text;
   const way = <T extends { by: string | null }>(x: T): T => ({ ...x, by: x.by && worded(x.by) });
   /** Asked once per screen drawn, so that they follow the language chosen meanwhile. */
-  const journeys = (): Journey[] => (data.journeys ?? []).map((j) => ({ ...j, title: worded(j.title), who: worded(j.who), goal: worded(j.goal), steps: j.steps.map((s) => ({ ...way(s), text: worded(s.text) })) }));
+  const journeys = (): Journey[] =>
+    (data.journeys ?? []).map((j) => ({
+      ...j,
+      title: worded(j.title),
+      who: worded(j.who),
+      goal: worded(j.goal),
+      steps: j.steps.map((s) => ({ ...way(s), text: worded(s.text) })),
+    }));
   const screens = () => new Map((data.screens ?? []).map((s) => [s.id, { ...s, to: s.to.map(way) }]));
-  const uses = (b: Brick) => byKind([...new Set(b.uses.map((u) => u.id))].flatMap((id) => bricks.get(id) ?? []), (x) => x.kind);
+  const uses = (b: Brick) =>
+    byKind(
+      [...new Set(b.uses.map((u) => u.id))].flatMap((id) => bricks.get(id) ?? []),
+      (x) => x.kind,
+    );
   const reached = (b: Brick) => b.reaches.filter((id) => bricks.get(id)?.kind === "feature");
   /** All a brick brings in, with the values given on the way, and through what when it is not direct. */
   const included = (b: Brick): Included[] => {
     const parts = b.weight.parts.slice(1);
     const direct = new Set(b.uses.map((u) => u.id));
     const via = (id: string) => (direct.has(id) ? null : (parts.find((p) => bricks.get(p.id)?.uses.some((u) => u.id === id))?.id ?? null));
-    return byKind(parts.flatMap((p) => { const x = bricks.get(p.id); return x ? [{ b: x, args: p.args, via: via(p.id) }] : []; }), (x) => x.b.kind);
+    return byKind(
+      parts.flatMap((p) => {
+        const x = bricks.get(p.id);
+        return x ? [{ b: x, args: p.args, via: via(p.id) }] : [];
+      }),
+      (x) => x.b.kind,
+    );
   };
   const rule = (at: string): Rule | undefined => {
     const [id = "", name] = at.split(".");
@@ -66,7 +92,15 @@ export function modelOf(data: Studio) {
     return b && f && { b, f };
   };
   /** Among all that is read with a brick, the rules replaced there, each with the one that takes its place. */
-  const overwritten = (b: Brick) => new Map([b, ...included(b).map((x) => x.b)].flatMap((x) => x.overwrites.flatMap((o): [string, Rule][] => { const by = rule(`${x.id}.${o.by}`); return by ? [[o.target, by]] : []; })));
+  const overwritten = (b: Brick) =>
+    new Map(
+      [b, ...included(b).map((x) => x.b)].flatMap((x) =>
+        x.overwrites.flatMap((o): [string, Rule][] => {
+          const by = rule(`${x.id}.${o.by}`);
+          return by ? [[o.target, by]] : [];
+        }),
+      ),
+    );
   /** The bricks where a rule gives way to another. */
   const exceptions = (at: string) => data.bricks.filter((b) => b.overwrites.some((o) => o.target === at));
   /** The other features that hold one of its shared bricks, and which. */
@@ -77,12 +111,34 @@ export function modelOf(data: Studio) {
   };
   const decisions = (b: Brick) => data.decisions.filter((d) => b.decisions.includes(d.id));
   const proposals = (b: Brick) => data.proposals.filter((p) => b.proposals.includes(p.id));
-  const area = (name: string | null | undefined): Area | null => data.areas.find((a) => a.name === name) ?? (name ? { icon: "folder", name, colour: "slate", text: "" } : null);
+  const area = (name: string | null | undefined): Area | null =>
+    data.areas.find((a) => a.name === name) ?? (name ? { icon: "folder", name, colour: "slate", text: "" } : null);
 
   return {
-    data, bricks, features, main, reader, title, summary, summed, uses, reached, included, overwritten, exceptions, rule, sharing, decisions, proposals, area,
-    get journeys() { return journeys(); },
-    get screens() { return screens(); },
+    data,
+    bricks,
+    features,
+    main,
+    reader,
+    title,
+    summary,
+    summed,
+    uses,
+    reached,
+    included,
+    overwritten,
+    exceptions,
+    rule,
+    sharing,
+    decisions,
+    proposals,
+    area,
+    get journeys() {
+      return journeys();
+    },
+    get screens() {
+      return screens();
+    },
     ideas: (b: Brick) => proposals(b).filter((p) => p.state !== "declined"),
     pending: (b: Brick) => decisions(b).filter((d) => d.state !== "settled-by-person"),
     /** Its name and what it covers, as the reader calls them. */
@@ -90,7 +146,17 @@ export function modelOf(data: Studio) {
     /** Two features under the same constraint do not work together: only a mechanism or a data ties them. */
     onlyConstraints: (ids: string[]) => ids.every((id) => bricks.get(id)?.kind === "constraint"),
     href: (id: string) => (bricks.has(id) ? `#/brick/${id}` : `#/old/${id}`),
-    modules: [...new Set([...data.modules, ...data.looks.map((l) => l.module), ...data.bricks.map((b) => b.module), ...data.links.map((l) => l.module), ...data.pages.map((p) => p.module)])].filter((m) => m != null).sort(),
+    modules: [
+      ...new Set([
+        ...data.modules,
+        ...data.looks.map((l) => l.module),
+        ...data.bricks.map((b) => b.module),
+        ...data.links.map((l) => l.module),
+        ...data.pages.map((p) => p.module),
+      ]),
+    ]
+      .filter((m) => m != null)
+      .sort(),
     /** A module is told apart by its own colour and picture, unless the person chose others. */
     look: (module: string | null) => {
       if (!module) return { icon: "folder", colour: "slate", own: { icon: "folder", colour: "slate" } };

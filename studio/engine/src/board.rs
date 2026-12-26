@@ -86,7 +86,9 @@ pub fn read(root: &Path, finished: bool) -> Result<Board, String> {
     let out = module::run("scrumia-board", "The module that reads the tickets", root, args, &[])?;
     let answer = String::from_utf8_lossy(&out.stdout);
     match parse(&answer, finished) {
-        Err(_) if out.status.code() == Some(2) => Err("The module that reads the tickets is older than this studio: update `scrumia-github-project`.".into()),
+        Err(_) if out.status.code() == Some(2) => {
+            Err("The module that reads the tickets is older than this studio: update `scrumia-github-project`.".into())
+        }
         Err(_) if answer.trim().is_empty() => Err(String::from_utf8_lossy(&out.stderr).trim().to_string()),
         other => other,
     }
@@ -98,9 +100,23 @@ pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
         return Err(value["error"].as_str().unwrap_or("The tracker did not say why.").to_string());
     }
     let a: Answer = serde_json::from_value(value).map_err(|e| format!("The answer of the tracker could not be read: {e}"))?;
-    let clean = |all: Vec<Ticket>| -> Vec<Ticket> { all.into_iter().map(|t| Ticket { bricks: named(&format!("{}\n{}", t.title, t.body)), body: String::new(), url: t.url.filter(|u| is_web(u)), ..t }).collect() };
+    let clean = |all: Vec<Ticket>| -> Vec<Ticket> {
+        all.into_iter()
+            .map(|t| Ticket {
+                bricks: named(&format!("{}\n{}", t.title, t.body)),
+                body: String::new(),
+                url: t.url.filter(|u| is_web(u)),
+                ..t
+            })
+            .collect()
+    };
     // Finished tickets were not asked for: an empty column would say there are none.
-    let mut columns: Vec<Column> = a.order.into_iter().filter(|name| finished || !name.eq_ignore_ascii_case("done")).map(|name| Column { name, tickets: vec![] }).collect();
+    let mut columns: Vec<Column> = a
+        .order
+        .into_iter()
+        .filter(|name| finished || !name.eq_ignore_ascii_case("done"))
+        .map(|name| Column { name, tickets: vec![] })
+        .collect();
     for g in a.columns {
         let tickets = clean(g.items);
         match columns.iter_mut().find(|c| c.name.eq_ignore_ascii_case(&g.status)) {
@@ -111,7 +127,15 @@ pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
     }
     // It ends in a style: only a colour goes through.
     let colours = a.label_colours.into_iter().filter(|(_, c)| c.len() == 6 && c.bytes().all(|b| b.is_ascii_hexdigit())).collect();
-    Ok(Board { columns, colours, closed: clean(a.closed_without_pr), discussions: clean(a.discussions), read: a.count, total: a.total_matching, finished })
+    Ok(Board {
+        columns,
+        colours,
+        closed: clean(a.closed_without_pr),
+        discussions: clean(a.discussions),
+        read: a.count,
+        total: a.total_matching,
+        finished,
+    })
 }
 
 /// `feature/roadmap`, also inside a path, and `features/<area>/roadmap` as older tickets
@@ -128,7 +152,8 @@ pub fn named(text: &str) -> Vec<String> {
         }
         for word in line.split(|c: char| !(c.is_ascii_alphanumeric() || "-_/:".contains(c))) {
             let steps: Vec<&str> = word.split('/').collect();
-            let mut found: Vec<String> = steps.windows(2).map(|w| w.join("/")).filter(|id| brick::is_id(id.rsplit(':').next().unwrap_or(id))).collect();
+            let mut found: Vec<String> =
+                steps.windows(2).map(|w| w.join("/")).filter(|id| brick::is_id(id.rsplit(':').next().unwrap_or(id))).collect();
             found.extend(steps.windows(3).filter(|w| w[0] == "features" && brick::is_name(w[2])).map(|w| format!("feature/{}", w[2])));
             for id in found {
                 if !out.contains(&id) {

@@ -74,7 +74,9 @@ pub fn close_to(p: &Project, text: &str) -> Vec<Near> {
         count += 1.0;
         t.into_iter().for_each(|w| *seen.entry(w).or_default() += 1.0);
     }
-    let weight = |words: &mut dyn Iterator<Item = &String>| words.map(|w| (1.0 + count / (1.0 + seen.get(w).copied().unwrap_or(0.0))).ln()).sum::<f64>();
+    let weight = |words: &mut dyn Iterator<Item = &String>| {
+        words.map(|w| (1.0 + count / (1.0 + seen.get(w).copied().unwrap_or(0.0))).ln()).sum::<f64>()
+    };
     let wanted = bag(text);
     let mine = weight(&mut wanted.iter());
     let mut near: Vec<(f64, Near)> = docs

@@ -1,26 +1,31 @@
 import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
-import { listOf, originOf, useProject, type ListName } from "~/lib/model";
+import { type ListName, listOf, originOf, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Brick } from "~/lib/types";
 import { Button, Group } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { Panel, Part, Stack } from "~/ui/layout";
-import { Missing } from "~/ui/Missing";
 import { OriginMark } from "~/ui/Marks";
+import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
 import { Heading } from "./Heading";
-import { linesOf } from "./sorting";
 import { Hide, ListMark, SortedList } from "./Lines";
 import { Reasons, reasonsOf } from "./Reasons";
 import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
+import { linesOf } from "./sorting";
 
 /** What each reader sets aside. */
-const READINGS: Record<string, ListName[]> = { All: [], Product: ["Contract", "Criteria", "Technical"], Developer: ["Why"], Test: ["Why", "Screen", "Rules", "Constraints", "Contract", "Technical", "Scope"] };
+const READINGS: Record<string, ListName[]> = {
+  All: [],
+  Product: ["Contract", "Criteria", "Technical"],
+  Developer: ["Why"],
+  Test: ["Why", "Screen", "Rules", "Constraints", "Contract", "Technical", "Scope"],
+};
 const LENGTHS = { short: "Summaries", titles: "Titles", full: "In full" } as const;
 const roomy = matchMedia("(min-width: 1101px)");
 
@@ -29,19 +34,54 @@ function Why({ b }: { b: Brick }) {
   const { length } = useReading();
   return (
     <Panel className={css({ alignContent: "start" })}>
-      <H2 className={css({ display: "flex", alignItems: "center", gap: "3" })}><Icon name={VIEW_ICON.Why} className={css({ fontSize: "xl" })} />{t(b.kind === "feature" ? "Why" : "Why it exists")}</H2>
-      {b.kind !== "feature" ? <Reasons b={b} full={length !== "short"} /> : reasonsOf(b).map((f, i) => {
-        const short = length === "short" ? m.summed(b, f) : undefined;
-        return <p key={f.name} lang="" className={i ? css({ color: "text-soft", maxWidth: "76ch" }) : css({ maxWidth: "64ch", fontSize: "lg", lineHeight: "1.55" })}>{i > 0 && !short && <b>{worded(f.name)}. </b>}<Prose>{short?.text ?? f.text}</Prose> <ToRead old={short?.old} />{i === 0 && <Unseen>{`${b.id}.${f.name}`}</Unseen>}</p>;
-      })}
+      <H2 className={css({ display: "flex", alignItems: "center", gap: "3" })}>
+        <Icon name={VIEW_ICON.Why} className={css({ fontSize: "xl" })} />
+        {t(b.kind === "feature" ? "Why" : "Why it exists")}
+      </H2>
+      {b.kind !== "feature" ? (
+        <Reasons b={b} full={length !== "short"} />
+      ) : (
+        reasonsOf(b).map((f, i) => {
+          const short = length === "short" ? m.summed(b, f) : undefined;
+          return (
+            <p
+              key={f.name}
+              lang=""
+              className={i ? css({ color: "text-soft", maxWidth: "76ch" }) : css({ maxWidth: "64ch", fontSize: "lg", lineHeight: "1.55" })}
+            >
+              {i > 0 && !short && <b>{worded(f.name)}. </b>}
+              <Prose>{short?.text ?? f.text}</Prose> <ToRead old={short?.old} />
+              {i === 0 && <Unseen>{`${b.id}.${f.name}`}</Unseen>}
+            </p>
+          );
+        })
+      )}
     </Panel>
   );
 }
 
-const rail = css({ position: { base: "static", lg: "sticky" }, top: "16", maxHeight: { base: "none", lg: "calc(100dvh - var(--space-24))" }, overflowY: "auto", p: "3", border: "1px solid", borderColor: "border", borderRadius: "md", bg: "surface" });
+const rail = css({
+  position: { base: "static", lg: "sticky" },
+  top: "16",
+  maxHeight: { base: "none", lg: "calc(100dvh - var(--space-24))" },
+  overflowY: "auto",
+  p: "3",
+  border: "1px solid",
+  borderColor: "border",
+  borderRadius: "md",
+  bg: "surface",
+});
 const railTitle = css({ px: "2", pb: "1", mt: "4", color: "text-soft" });
 const small = css({ minHeight: "36px", py: "1", px: "3" });
-const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: React.ReactNode; n: number; onFlip: () => void }) => <Button look="line" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip}>{sign}<span data-what="" className={css({ flex: "1", minWidth: "0" })}>{name}</span><span className={css({ color: "text-soft", fontVariantNumeric: "tabular-nums" })}>{n}</span></Button>;
+const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: React.ReactNode; n: number; onFlip: () => void }) => (
+  <Button look="line" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip}>
+    {sign}
+    <span data-what="" className={css({ flex: "1", minWidth: "0" })}>
+      {name}
+    </span>
+    <span className={css({ color: "text-soft", fontVariantNumeric: "tabular-nums" })}>{n}</span>
+  </Button>
+);
 
 export function BrickScreen({ id }: { id: string }) {
   const m = useProject();
@@ -55,9 +95,14 @@ export function BrickScreen({ id }: { id: string }) {
   const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [], replaced });
   const gone = m.overwritten(b);
   const all = [b, ...included.map((x) => x.b)];
-  const facts = [...new Set(all)].flatMap((x) => x.facts.filter((f) => f.view !== "Why" && (replaced || !gone.has(`${x.id}.${f.name}`))).map((f) => ({ list: listOf(x, f), origin: originOf(x) })));
+  const facts = [...new Set(all)].flatMap((x) =>
+    x.facts
+      .filter((f) => f.view !== "Why" && (replaced || !gone.has(`${x.id}.${f.name}`)))
+      .map((f) => ({ list: listOf(x, f), origin: originOf(x) })),
+  );
   const present = LIST_NAMES.filter((l) => (l === "Why" ? why.length : (l === "Screen" && b.sketch) || facts.some((x) => x.list === l)));
-  const howMany = (l: ListName) => (l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : lines.filter((x) => x.list === l).length);
+  const howMany = (l: ListName) =>
+    l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : lines.filter((x) => x.list === l).length;
   const same = Object.keys(READINGS).find((r) => READINGS[r]!.length === hidden.size && READINGS[r]!.every((v) => hidden.has(v)));
   const origins = [...new Set(all.map(originOf))].sort();
   const summed = all.some((x) => m.summary(x).length);
@@ -69,23 +114,104 @@ export function BrickScreen({ id }: { id: string }) {
   return (
     <>
       <Heading b={b} here="Read" />
-      <div className={cx(css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5" }), reason && css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }))}>{reason && <Why b={b} />}<Glance b={b} included={included} wide={!reason} /></div>
-      <div className={css({ display: "grid", gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "236px minmax(0, 1fr)" }, gap: "6", alignItems: "start" })}>
+      <div
+        className={cx(
+          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5" }),
+          reason && css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }),
+        )}
+      >
+        {reason && <Why b={b} />}
+        <Glance b={b} included={included} wide={!reason} />
+      </div>
+      <div
+        className={css({
+          display: "grid",
+          gridTemplateColumns: { base: "minmax(0, 1fr)", lg: "236px minmax(0, 1fr)" },
+          gap: "6",
+          alignItems: "start",
+        })}
+      >
         <details className={rail} open={railOpen ?? roomy.matches} onToggle={(e) => read({ rail: e.currentTarget.open })}>
-          <summary className={css({ display: { base: "flex", lg: "none" }, alignItems: "center", gap: "2", minHeight: "8", fontWeight: "strong" })}><Icon name="eye" />{t("Show and hide")}</summary>
+          <summary
+            className={css({ display: { base: "flex", lg: "none" }, alignItems: "center", gap: "2", minHeight: "8", fontWeight: "strong" })}
+          >
+            <Icon name="eye" />
+            {t("Show and hide")}
+          </summary>
           <H3 className={cx(railTitle, css({ mt: "0" }))}>{t("Ready-made reading")}</H3>
-          <Group label={t("Ready-made reading")} className={css({ px: "2" })}>{Object.keys(READINGS).map((r) => <Button key={r} className={small} on={r === same} onClick={() => read({ hidden: new Set(READINGS[r]) })}>{t(r)}</Button>)}</Group>
+          <Group label={t("Ready-made reading")} className={css({ px: "2" })}>
+            {Object.keys(READINGS).map((r) => (
+              <Button key={r} className={small} on={r === same} onClick={() => read({ hidden: new Set(READINGS[r]) })}>
+                {t(r)}
+              </Button>
+            ))}
+          </Group>
           <H3 className={railTitle}>{t("Reading length")}</H3>
-          <Group label={t("Reading length")} className={css({ px: "2" })}>{(Object.keys(LENGTHS) as (keyof typeof LENGTHS)[]).filter((k) => summed || k !== "short").map((k) => <Button key={k} className={small} on={length === k} onClick={() => read({ length: k })}>{t(LENGTHS[k])}</Button>)}</Group>
+          <Group label={t("Reading length")} className={css({ px: "2" })}>
+            {(Object.keys(LENGTHS) as (keyof typeof LENGTHS)[])
+              .filter((k) => summed || k !== "short")
+              .map((k) => (
+                <Button key={k} className={small} on={length === k} onClick={() => read({ length: k })}>
+                  {t(LENGTHS[k])}
+                </Button>
+              ))}
+          </Group>
           <H3 className={railTitle}>{t("Types of information")}</H3>
-          {present.map((l) => <Eye key={l} on={!hidden.has(l)} name={t(LISTS[l][0])} sign={<ListMark list={l} />} n={howMany(l)} onFlip={hide(l)} />)}
-          {origins.length > 1 && <><H3 className={railTitle}>{t("Origin")}</H3>{origins.map((o) => <Eye key={o} on={!off.has(o)} name={o || t("This project")} sign={<OriginMark module={o || null} />} n={facts.filter((x) => x.origin === o).length} onFlip={() => read({ off: flipped(off, o) })} />)}</>}
-          {gone.size > 0 && <><H3 className={railTitle}>{t("Replaced rules")}</H3><Eye on={replaced} name={t("Show them, crossed out")} sign={<Icon name="replace" />} n={gone.size} onFlip={() => read({ replaced: !replaced })} /></>}
+          {present.map((l) => (
+            <Eye key={l} on={!hidden.has(l)} name={t(LISTS[l][0])} sign={<ListMark list={l} />} n={howMany(l)} onFlip={hide(l)} />
+          ))}
+          {origins.length > 1 && (
+            <>
+              <H3 className={railTitle}>{t("Origin")}</H3>
+              {origins.map((o) => (
+                <Eye
+                  key={o}
+                  on={!off.has(o)}
+                  name={o || t("This project")}
+                  sign={<OriginMark module={o || null} />}
+                  n={facts.filter((x) => x.origin === o).length}
+                  onFlip={() => read({ off: flipped(off, o) })}
+                />
+              ))}
+            </>
+          )}
+          {gone.size > 0 && (
+            <>
+              <H3 className={railTitle}>{t("Replaced rules")}</H3>
+              <Eye
+                on={replaced}
+                name={t("Show them, crossed out")}
+                sign={<Icon name="replace" />}
+                n={gone.size}
+                onFlip={() => read({ replaced: !replaced })}
+              />
+            </>
+          )}
         </details>
         <Stack gap={6}>
-          {shown.map((l) => l === "Screen" && draws
-            ? <Part key={l} sign={LISTS.Screen[1]} title={t(LISTS.Screen[0])} says={t(LISTS.Screen[2])} action={<Hide name={t(LISTS.Screen[0])} onHide={hide(l)} />}><Sketch b={b} sketch={draws} included={included} /></Part>
-            : <SortedList key={l} here={b} list={l} rank={LIST_NAMES.indexOf(l) - 1} lines={lines.filter((x) => x.list === l)} open={length === "full"} onHide={hide(l)} />)}
+          {shown.map((l) =>
+            l === "Screen" && draws ? (
+              <Part
+                key={l}
+                sign={LISTS.Screen[1]}
+                title={t(LISTS.Screen[0])}
+                says={t(LISTS.Screen[2])}
+                action={<Hide name={t(LISTS.Screen[0])} onHide={hide(l)} />}
+              >
+                <Sketch b={b} sketch={draws} included={included} />
+              </Part>
+            ) : (
+              <SortedList
+                key={l}
+                here={b}
+                list={l}
+                rank={LIST_NAMES.indexOf(l) - 1}
+                lines={lines.filter((x) => x.list === l)}
+                open={length === "full"}
+                onHide={hide(l)}
+              />
+            ),
+          )}
           {!shown.length && <None>{t("Nothing here for this reading. Choose a type of information to show.")}</None>}
         </Stack>
       </div>

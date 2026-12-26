@@ -99,7 +99,10 @@ fn only_a_feature_is_a_screen() {
 fn a_journey_is_read_and_nothing_else_is_accepted() {
     let (j, problems) = journey::parse("newcomer", NEWCOMER);
     assert_eq!(problems, Vec::<String>::new());
-    assert_eq!((j.who.as_str(), j.steps[0].rule.as_deref(), j.steps[1].name().as_str()), ("A developer who joined this week", None, "feature/map.shown"));
+    assert_eq!(
+        (j.who.as_str(), j.steps[0].rule.as_deref(), j.steps[1].name().as_str()),
+        ("A developer who joined this week", None, "feature/map.shown")
+    );
     let home = "- `feature/home`: Recognises the name.\n";
     for (from, to, expected) in [
         ("# Someone", "# One\n# Someone", "line 2: a second title"),
@@ -113,7 +116,11 @@ fn a_journey_is_read_and_nothing_else_is_accepted() {
         ("## Steps", "## Notes", "line 6: unknown section `Notes`"),
         ("## Steps", "## Steps\n## Steps", "line 7: `Steps` is written twice"),
         (home, "", "fewer than two steps"),
-        (home, "- `feature/home`: Recognises the name.\n- `feature/home`: Recognises the name.\n", "line 9: the same step is written twice"),
+        (
+            home,
+            "- `feature/home`: Recognises the name.\n- `feature/home`: Recognises the name.\n",
+            "line 9: the same step is written twice",
+        ),
         (home, "- `data/home`: Looks.\n", "line 8: `data/home` is not a feature nor one of its rules"),
         (home, "- `feature/home`:\n", "line 8: `feature/home` does not say what the person does"),
         (home, "- feature/home: Looks.\n", "line 8: a step starts with"),
@@ -142,7 +149,16 @@ fn screens_know_how_far_they_are_and_what_leads_there() {
     ]);
     let all = navigation::screens(&p);
     let depths: Vec<_> = all.iter().map(|s| (s.id, s.depth)).collect();
-    assert_eq!(depths, [("feature/board", Some(2)), ("feature/find", Some(1)), ("feature/home", Some(0)), ("feature/lost", None), ("feature/map", Some(1))]);
+    assert_eq!(
+        depths,
+        [
+            ("feature/board", Some(2)),
+            ("feature/find", Some(1)),
+            ("feature/home", Some(0)),
+            ("feature/lost", None),
+            ("feature/map", Some(1))
+        ]
+    );
     assert_eq!((all[0].from.clone(), all[0].to.len()), (vec!["feature/map"], 0));
     assert_eq!(all[4].journeys, ["newcomer"]);
     assert!(all[3].to.is_empty(), "a screen that does not exist is not one to go to");
@@ -154,7 +170,10 @@ fn a_step_says_whether_the_screens_offer_it() {
     let p = project(&[(PATH, &(NEWCOMER.split("- `feature/home`").next().unwrap().to_string() + steps))]);
     let walked = navigation::walk(&p, &p.journeys["newcomer"]);
     let seen: Vec<_> = walked.steps.iter().map(|s| (s.offered, s.by.as_deref())).collect();
-    assert_eq!(seen, [(true, None), (true, None), (true, Some("a ticket is clicked, or its number is typed")), (true, None), (false, None)]);
+    assert_eq!(
+        seen,
+        [(true, None), (true, None), (true, Some("a ticket is clicked, or its number is typed")), (true, None), (false, None)]
+    );
     assert_eq!(said(&p, false), ["journey newcomer, step 5: nothing says how one goes from feature/find to feature/home"]);
 }
 
@@ -163,15 +182,21 @@ fn a_step_says_whether_the_screens_offer_it() {
 #[test]
 fn what_a_move_or_a_step_names_exists() {
     let p = project(&[
-        ("specs/bricks/feature/find.md", &screen("find", "- leads: feature/gone (x)\n- leads: net:feature/gone (x)\n- reached: anywhere\n")),
+        (
+            "specs/bricks/feature/find.md",
+            &screen("find", "- leads: feature/gone (x)\n- leads: net:feature/gone (x)\n- reached: anywhere\n"),
+        ),
         (PATH, &NEWCOMER.replace("feature/home", "feature/gone").replace("map.shown", "map.gone")),
     ]);
-    assert_eq!(said(&p, true), [
-        "feature/find leads to feature/gone, which does not exist",
-        "feature/find leads to feature/gone from the module net, which does not ship it or is not installed here",
-        "journey newcomer, step 1 names feature/gone, which does not exist",
-        "journey newcomer, step 2 names feature/map.gone, which does not exist",
-    ]);
+    assert_eq!(
+        said(&p, true),
+        [
+            "feature/find leads to feature/gone, which does not exist",
+            "feature/find leads to feature/gone from the module net, which does not ship it or is not installed here",
+            "journey newcomer, step 1 names feature/gone, which does not exist",
+            "journey newcomer, step 2 names feature/map.gone, which does not exist",
+        ]
+    );
     assert_eq!(said(&p, false), Vec::<String>::new());
 }
 
@@ -182,10 +207,13 @@ fn a_screen_nothing_leads_to_is_said_and_a_dead_end_is_not() {
         ("specs/bricks/feature/home.md", &screen("home", "- leads: feature/map (x)\n")),
         ("specs/bricks/feature/lost.md", &screen("lost", "")),
     ]);
-    assert_eq!(said(&p, false), [
-        "nothing leads to feature/lost: write `leads` on the screen one comes from, or how it is `reached`",
-        "no screen is where people arrive: write `- reached: start` on it",
-    ]);
+    assert_eq!(
+        said(&p, false),
+        [
+            "nothing leads to feature/lost: write `leads` on the screen one comes from, or how it is `reached`",
+            "no screen is where people arrive: write `- reached: start` on it",
+        ]
+    );
 }
 
 #[test]
@@ -202,12 +230,21 @@ fn the_studio_is_given_the_screens_and_the_journeys() {
     let v = serde_json::to_value(studio::view(&p, &parts)).unwrap();
     let of = |list: &str, id: &str| v[list].as_array().unwrap().iter().find(|x| x["id"] == id).unwrap().clone();
     assert_eq!(of("bricks", "feature/home")["leads"], json!([{"id": "feature/map", "by": "an area is unfolded"}]));
-    assert_eq!((of("bricks", "feature/home")["reached"].clone(), of("bricks", "feature/map")["reached"].clone()), (json!("start"), json!(null)));
-    assert_eq!(of("screens", "feature/home"), json!({"id": "feature/home", "depth": 0, "to": [{"id": "feature/map", "by": "an area is unfolded"}], "from": ["feature/map"], "journeys": ["newcomer"]}));
-    assert_eq!(v["journeys"], json!([{"id": "newcomer", "title": "Someone new finds a rule", "who": "A developer who joined this week", "goal": "Know what the inbox must do", "steps": [
-        {"at": "feature/home", "rule": null, "text": "Recognises the name.", "offered": true, "by": null},
-        {"at": "feature/map", "rule": "shown", "text": "Reads the rules in order.", "offered": true, "by": "an area is unfolded"},
-    ]}]));
+    assert_eq!(
+        (of("bricks", "feature/home")["reached"].clone(), of("bricks", "feature/map")["reached"].clone()),
+        (json!("start"), json!(null))
+    );
+    assert_eq!(
+        of("screens", "feature/home"),
+        json!({"id": "feature/home", "depth": 0, "to": [{"id": "feature/map", "by": "an area is unfolded"}], "from": ["feature/map"], "journeys": ["newcomer"]})
+    );
+    assert_eq!(
+        v["journeys"],
+        json!([{"id": "newcomer", "title": "Someone new finds a rule", "who": "A developer who joined this week", "goal": "Know what the inbox must do", "steps": [
+            {"at": "feature/home", "rule": null, "text": "Recognises the name.", "offered": true, "by": null},
+            {"at": "feature/map", "rule": "shown", "text": "Reads the rules in order.", "offered": true, "by": "an area is unfolded"},
+        ]}])
+    );
 }
 
 #[test]
@@ -216,13 +253,19 @@ fn the_command_line_reads_journeys_and_draws_the_sitemap() {
     proposal::write(&t.0.join("specs/bricks/feature/lost.md"), &screen("lost", "")).unwrap();
     assert_eq!(t.cli(&["sitemap"]), "feature/home  home\n  feature/find  find (from every screen)\n  feature/map  map (an area is unfolded)\n    feature/board  board (a ticket is clicked, or its number is typed)\n\nNot reachable from where people arrive\n  feature/lost  lost\n");
     assert!(t.cli(&["journeys"]).contains("newcomer: Someone new finds a rule (2 steps)"));
-    assert!(t.cli(&["journeys", "newcomer"]).ends_with("1. feature/home: Recognises the name.\n   (an area is unfolded)\n2. feature/map.shown: Reads the rules in order.\n"));
+    assert!(t
+        .cli(&["journeys", "newcomer"])
+        .ends_with("1. feature/home: Recognises the name.\n   (an area is unfolded)\n2. feature/map.shown: Reads the rules in order.\n"));
     assert!(t.cli(&["journeys", "nobody"]).contains("no journey `nobody`"));
     let read = |args: &[&str]| serde_json::from_str::<serde_json::Value>(&t.cli(args)).unwrap();
     assert_eq!(read(&["sitemap", "--json"])[0]["id"], "feature/board");
     assert_eq!(read(&["journeys", "--json"])[0], read(&["journeys", "newcomer", "--json"]));
     let shown = t.cli(&["show", "map"]);
-    assert!(shown.contains("Screen\n- shown: The list of map.\n- leads to feature/board: a ticket is clicked\n") && shown.contains("- on the journey newcomer: Someone new finds a rule\n"), "{shown}");
+    assert!(
+        shown.contains("Screen\n- shown: The list of map.\n- leads to feature/board: a ticket is clicked\n")
+            && shown.contains("- on the journey newcomer: Someone new finds a rule\n"),
+        "{shown}"
+    );
     assert!(!t.cli(&["show", "map", "--view", "test"]).contains("leads to"));
     assert!(t.cli(&["show", "lost"]).contains("Screen\n- shown: The list of lost.\nCriteria"));
 }
@@ -237,12 +280,23 @@ fn a_question_finds_a_journey() {
 fn the_message_names_journeys_and_moves() {
     let before = project(&[]);
     let now = project(&[
-        ("specs/bricks/feature/map.md", &screen("map", "- reached: anywhere\n- leads: feature/board (a ticket is clicked)\n- leads: feature/find (a word is typed)\n")),
+        (
+            "specs/bricks/feature/map.md",
+            &screen("map", "- reached: anywhere\n- leads: feature/board (a ticket is clicked)\n- leads: feature/find (a word is typed)\n"),
+        ),
         (PATH, &NEWCOMER.replace("Recognises", "Sees")),
         ("specs/journeys/other.md", &NEWCOMER.replace("Someone new", "Someone else").replace("feature/home", "feature/find")),
     ]);
     let n = news::between(&before, &now, None);
-    assert_eq!(n.rules["feature/map"], ["leads to feature/board by doing something else", "now leads to feature/find", "no longer leads to feature/home", "now reached: anywhere"]);
+    assert_eq!(
+        n.rules["feature/map"],
+        [
+            "leads to feature/board by doing something else",
+            "now leads to feature/find",
+            "no longer leads to feature/home",
+            "now reached: anywhere"
+        ]
+    );
     let named = |n: news::News| n.journeys.into_iter().map(|(id, what)| format!("{id}: {what}")).collect::<Vec<_>>();
     assert_eq!(named(n), ["newcomer: Someone new finds a rule [changed]", "other: Someone else finds a rule [new]"]);
     assert_eq!(named(news::between(&before, &now, Some("feature/find"))), ["other: Someone else finds a rule [new]"]);
@@ -254,8 +308,10 @@ fn the_message_names_journeys_and_moves() {
 #[test]
 fn two_branches_cross_on_a_journey_and_on_what_it_names() {
     let base = project(&[]);
-    let says = |a: &Project, b: &Project| cross::cross(&base, a, b).into_iter().filter(|c| c.contradiction).map(|c| c.message).collect::<Vec<_>>();
-    let (sees, knows) = (project(&[(PATH, &NEWCOMER.replace("Recognises", "Sees"))]), project(&[(PATH, &NEWCOMER.replace("Recognises", "Knows"))]));
+    let says =
+        |a: &Project, b: &Project| cross::cross(&base, a, b).into_iter().filter(|c| c.contradiction).map(|c| c.message).collect::<Vec<_>>();
+    let (sees, knows) =
+        (project(&[(PATH, &NEWCOMER.replace("Recognises", "Sees"))]), project(&[(PATH, &NEWCOMER.replace("Recognises", "Knows"))]));
     assert_eq!(says(&sees, &knows), ["both sides reword the journey `newcomer` differently"]);
     assert_eq!(says(&sees, &base), Vec::<String>::new());
     let mut without = base.clone();

@@ -17,4 +17,4 @@ export function createStore<T>(first: T) {
   };
 }
 export type Store<T> = ReturnType<typeof createStore<T>>;
-export const useStore = <T,>(store: Store<T>) => useSyncExternalStore(store.subscribe, store.get);
+export const useStore = <T>(store: Store<T>) => useSyncExternalStore(store.subscribe, store.get);

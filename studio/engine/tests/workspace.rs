@@ -40,7 +40,9 @@ impl Place {
     fn clone_of(&self, who: &str) -> PathBuf {
         git(&self.0, &["clone", "-q", "origin.git", who]);
         let at = self.0.join(who);
-        for (key, value) in [("user.name", who), ("user.email", "x@example.invalid"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
+        for (key, value) in
+            [("user.name", who), ("user.email", "x@example.invalid"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")]
+        {
             git(&at, &["config", key, value]);
         }
         at
@@ -105,13 +107,17 @@ fn what_changed_is_named_whatever_the_path() {
     git(&at, &["add", "a\"b.txt"]);
     write(&at, RULE, "changed");
     fs::remove_file(at.join("notes.txt")).unwrap();
-    let expected = [("a\"b.txt", "added", false), ("notes.txt", "removed", false), (RULE, "changed", true), ("specs/été dernier.md", "added", true)];
+    let expected =
+        [("a\"b.txt", "added", false), ("notes.txt", "removed", false), (RULE, "changed", true), ("specs/été dernier.md", "added", true)];
     assert_eq!(changed(&at), expected.map(|(p, w, s)| (p.to_string(), w, s)));
     // Taken out of git and still there: it changed, once.
     git(&at, &["rm", "-q", "--cached", FEATURE]);
     assert!(changed(&at).contains(&(FEATURE.into(), "changed", true)));
     let w = workspace::workspace(&at).unwrap();
-    assert_eq!((w.branch.as_deref(), w.main.as_deref(), w.remote, w.published, w.ahead, w.behind), (Some("main"), Some("main"), true, true, 0, 0));
+    assert_eq!(
+        (w.branch.as_deref(), w.main.as_deref(), w.remote, w.published, w.ahead, w.behind),
+        (Some("main"), Some("main"), true, true, 0, 0)
+    );
 }
 
 #[test]
@@ -154,20 +160,34 @@ fn branches_here_and_elsewhere_are_one_list() {
     git(&bob, &["switch", "-qc", "theirs"]);
     write(&bob, "b.txt", "b");
     git(&bob, &["add", "-A"]);
-    let later = Command::new("git").current_dir(&bob).args(["commit", "-qm", "b"]).env("GIT_COMMITTER_DATE", "2099-01-02T03:04:05Z").status().unwrap();
+    let later = Command::new("git")
+        .current_dir(&bob)
+        .args(["commit", "-qm", "b"])
+        .env("GIT_COMMITTER_DATE", "2099-01-02T03:04:05Z")
+        .status()
+        .unwrap();
     assert!(later.success());
     git(&bob, &["push", "-q", "-u", "origin", "theirs"]);
     git(&ana, &["fetch", "-q"]);
     git(&ana, &["branch", "mine"]);
     let all = workspace::branches(&ana).unwrap();
     let seen: Vec<_> = all.iter().map(|b| (b.name.as_str(), b.current, b.main, b.published, b.local, b.ahead, b.behind)).collect();
-    assert_eq!(seen, [("main", true, true, true, true, 0, 0), ("theirs", false, false, true, false, 1, 0), ("mine", false, false, false, true, 0, 0)]);
+    assert_eq!(
+        seen,
+        [("main", true, true, true, true, 0, 0), ("theirs", false, false, true, false, 1, 0), ("mine", false, false, false, true, 0, 0)]
+    );
     assert_eq!((all[1].who.as_str(), &all[1].when[..10]), ("bob", "2099-01-02"));
 }
 
 #[test]
 fn a_branch_is_named_after_a_plain_title() {
-    for (title, name) in [("Réglages d'été : l'œuvre", "reglages-d-ete-l-oeuvre"), ("  --Force  ", "force"), ("e\u{301}te\u{301}", "ete"), ("日本", ""), ("../x@{1}", "x-1")] {
+    for (title, name) in [
+        ("Réglages d'été : l'œuvre", "reglages-d-ete-l-oeuvre"),
+        ("  --Force  ", "force"),
+        ("e\u{301}te\u{301}", "ete"),
+        ("日本", ""),
+        ("../x@{1}", "x-1"),
+    ] {
         assert_eq!(workspace::slug(title), name);
     }
     assert!(workspace::slug(&"word ".repeat(40)).len() <= 60);
@@ -178,7 +198,10 @@ fn starting_a_branch_takes_along_what_is_not_recorded() {
     let p = Place::new();
     let at = p.ana();
     write(&at, "notes.txt", "two\n");
-    assert_eq!(workspace::start_branch(&at, "Sonner la nuit ?").unwrap(), "You are now on the new branch `sonner-la-nuit`. 1 file not recorded yet came along.");
+    assert_eq!(
+        workspace::start_branch(&at, "Sonner la nuit ?").unwrap(),
+        "You are now on the new branch `sonner-la-nuit`. 1 file not recorded yet came along."
+    );
     assert_eq!((workspace::current(&at).as_deref(), status(&at).as_str()), (Some("sonner-la-nuit"), " M notes.txt"));
     refused(workspace::start_branch(&at, "Sonner la nuit"), "already a branch called `sonner-la-nuit`");
     refused(workspace::start_branch(&at, "Main"), "already a branch called `main`");
@@ -245,7 +268,10 @@ fn recording_takes_the_files_named_and_no_other() {
     refused(workspace::record(&at, "x", &paths(&["*.txt", "specs"])), "`specs` is not among the changed files");
     let said = workspace::record(&at, "--amend\n\nwhy", &paths(&["*.txt", "specs/été.md", RULE])).unwrap();
     assert_eq!(said, "Recorded 3 files on `a`, on this machine only until you send.");
-    assert_eq!(git(&at, &["-c", "core.quotePath=false", "show", "--format=%B", "--name-status", "--no-renames", "HEAD"]), format!("--amend\n\nwhy\n\n\nA\t*.txt\nD\t{RULE}\nA\tspecs/été.md"));
+    assert_eq!(
+        git(&at, &["-c", "core.quotePath=false", "show", "--format=%B", "--name-status", "--no-renames", "HEAD"]),
+        format!("--amend\n\nwhy\n\n\nA\t*.txt\nD\t{RULE}\nA\tspecs/été.md")
+    );
     assert_eq!(git(&at, &["rev-list", "--count", "HEAD"]), "2");
     assert_eq!(status(&at), "M  notes.txt\nA  staged.txt\n?? left.txt");
 }
@@ -415,25 +441,28 @@ fn a_branch_is_read_without_going_to_it() {
     let before = (head(&at), status(&at), git(&at, &["reflog"]));
     let v = branch::read(&at, Some("a")).unwrap();
     assert_eq!((head(&at), status(&at), git(&at, &["reflog"])), before);
-    assert_eq!(serde_json::to_value(&v).unwrap(), serde_json::json!({
-        "name": "a", "against": "main",
-        "bricks": [
-            { "id": "constraint/queue", "title": "One queue", "what": "changed", "overwrites": { "added": [], "removed": [] }, "uses": { "added": [], "removed": [] }, "facts": [
-                { "name": "one", "view": "Rules", "what": "changed", "before": "One write at a time.", "after": "Writes go one by one." },
-                { "name": "three", "view": "Rules", "what": "added", "before": null, "after": "Three wait too." },
-                { "name": "two", "view": "Rules", "what": "removed", "before": "Two processes wait.", "after": null },
-            ] },
-            { "id": "feature/inbox", "title": "Inbox", "what": "changed", "facts": [], "overwrites": { "added": [], "removed": [] }, "uses": { "added": ["constraint/lock"], "removed": ["constraint/queue"] } },
-        ],
-        "decisions": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],
-        "waiting": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],
-        "proposals": [],
-        "problems": [
-            { "error": false, "about": "constraint/queue", "message": "constraint/queue is used by nothing" },
-            { "error": true, "about": "feature/inbox", "message": "feature/inbox uses constraint/lock, which does not exist" },
-        ],
-        "contradictions": [],
-    }));
+    assert_eq!(
+        serde_json::to_value(&v).unwrap(),
+        serde_json::json!({
+            "name": "a", "against": "main",
+            "bricks": [
+                { "id": "constraint/queue", "title": "One queue", "what": "changed", "overwrites": { "added": [], "removed": [] }, "uses": { "added": [], "removed": [] }, "facts": [
+                    { "name": "one", "view": "Rules", "what": "changed", "before": "One write at a time.", "after": "Writes go one by one." },
+                    { "name": "three", "view": "Rules", "what": "added", "before": null, "after": "Three wait too." },
+                    { "name": "two", "view": "Rules", "what": "removed", "before": "Two processes wait.", "after": null },
+                ] },
+                { "id": "feature/inbox", "title": "Inbox", "what": "changed", "facts": [], "overwrites": { "added": [], "removed": [] }, "uses": { "added": ["constraint/lock"], "removed": ["constraint/queue"] } },
+            ],
+            "decisions": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],
+            "waiting": [{ "id": "bell", "title": "Does the inbox ring?", "situation": "A question comes at night.", "state": "open", "what": "added", "answer": "It stays quiet.", "impact": "medium", "about": ["feature/inbox"] }],
+            "proposals": [],
+            "problems": [
+                { "error": false, "about": "constraint/queue", "message": "constraint/queue is used by nothing" },
+                { "error": true, "about": "feature/inbox", "message": "feature/inbox uses constraint/lock, which does not exist" },
+            ],
+            "contradictions": [],
+        })
+    );
     refused(branch::read(&at, Some("nowhere")), "no branch called `nowhere`");
     refused(branch::read(&at, Some("--all")), "cannot be the name of a branch");
 }
@@ -481,7 +510,10 @@ fn agents_read_a_branch_by_names() {
         (out.status.code().unwrap(), String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr))
     };
     let (code, said) = cli(&["branch", "a"]);
-    assert!(code == 0 && said.contains("- bell") && said.contains("- constraint/queue: changed two") && !said.contains("processes fail"), "{said}");
+    assert!(
+        code == 0 && said.contains("- bell") && said.contains("- constraint/queue: changed two") && !said.contains("processes fail"),
+        "{said}"
+    );
     assert!(cli(&["branch", "a", "--json"]).1.contains("Two processes fail."));
     assert_eq!(cli(&["branch", "nowhere"]).0, 2);
     assert!(cli(&["help"]).1.contains("branch [<name>]"));
@@ -492,7 +524,12 @@ fn agents_read_a_branch_by_names() {
 /// Written by another process: a file still open here for writing could not be run.
 #[cfg(unix)]
 fn script(at: &Path, body: &str) {
-    let done = Command::new("sh").args(["-c", "mkdir -p \"$(dirname \"$1\")\" && printf '#!/bin/sh\\n%s\\n' \"$2\" > \"$1\" && chmod +x \"$1\"", "sh"]).arg(at).arg(body).status().unwrap();
+    let done = Command::new("sh")
+        .args(["-c", "mkdir -p \"$(dirname \"$1\")\" && printf '#!/bin/sh\\n%s\\n' \"$2\" > \"$1\" && chmod +x \"$1\"", "sh"])
+        .arg(at)
+        .arg(body)
+        .status()
+        .unwrap();
     assert!(done.success());
 }
 
@@ -507,8 +544,15 @@ fn a_branch_is_proposed_as_a_draft() {
         file.to_string_lossy().into_owned()
     };
     let log = p.0.join("asked");
-    let none = gh("none", &format!("if [ \"$2\" = list ]; then echo '[]'; else printf '%s\\n' \"$@\" > '{}'; echo https://example.invalid/pull/7; fi", log.display()));
-    let one = gh("one", "echo '[{\"number\":7,\"title\":\"T\",\"url\":\"https://example.invalid/pull/7\",\"isDraft\":true,\"state\":\"OPEN\"}]'");
+    let none = gh(
+        "none",
+        &format!(
+            "if [ \"$2\" = list ]; then echo '[]'; else printf '%s\\n' \"$@\" > '{}'; echo https://example.invalid/pull/7; fi",
+            log.display()
+        ),
+    );
+    let one =
+        gh("one", "echo '[{\"number\":7,\"title\":\"T\",\"url\":\"https://example.invalid/pull/7\",\"isDraft\":true,\"state\":\"OPEN\"}]'");
     refused(workspace::propose(&at, &none, "T", ""), "start a branch first, then propose there");
     assert_eq!(workspace::pull_request(&at, "not-a-command"), Ok(None));
     workspace::start_branch(&at, "a").unwrap();
@@ -517,7 +561,10 @@ fn a_branch_is_proposed_as_a_draft() {
     workspace::record(&at, "x", &paths(&["a.txt"])).unwrap();
     refused(workspace::propose(&at, &none, " ", ""), "Give the proposal a title");
     refused(workspace::propose(&at, "not-a-command", "T", ""), "`gh`, which is not installed");
-    refused(workspace::propose(&at, &gh("out", "echo 'To get started, please run:  gh auth login' >&2; exit 4"), "T", ""), "run `gh auth login` once");
+    refused(
+        workspace::propose(&at, &gh("out", "echo 'To get started, please run:  gh auth login' >&2; exit 4"), "T", ""),
+        "run `gh auth login` once",
+    );
     refused(workspace::propose(&at, &one, "T", ""), "`a` is already proposed: https://example.invalid/pull/7");
     assert!(!workspace::workspace(&at).unwrap().published, "a refusal sends nothing");
     assert_eq!(workspace::propose(&at, &none, "--web", "line\n--fill"), Ok("https://example.invalid/pull/7".into()));
@@ -525,7 +572,10 @@ fn a_branch_is_proposed_as_a_draft() {
     assert!(workspace::workspace(&at).unwrap().published);
     assert_eq!(workspace::pull_request(&at, &none), Ok(None));
     let found = serde_json::to_value(workspace::pull_request(&at, &one).unwrap()).unwrap();
-    assert_eq!(found, serde_json::json!({ "number": 7, "title": "T", "url": "https://example.invalid/pull/7", "draft": true, "state": "OPEN" }));
+    assert_eq!(
+        found,
+        serde_json::json!({ "number": 7, "title": "T", "url": "https://example.invalid/pull/7", "draft": true, "state": "OPEN" })
+    );
 }
 
 // The projects of one person
@@ -563,7 +613,11 @@ fn a_link_finds_the_project_and_the_branch_on_another_machine() {
         git(at, &["config", "remote.origin.url", "https://example.org/acme/shop.git"]);
         git(at, &["config", &format!("url.{}.insteadOf", p.0.join("origin.git").display()), "https://example.org/acme/shop.git"]);
     }
-    assert_eq!(link::share(&ana, "brick/feature/inbox").unwrap(), "scrumia://example.org/acme/shop?at=brick/feature/inbox", "everyone's branch goes without saying");
+    assert_eq!(
+        link::share(&ana, "brick/feature/inbox").unwrap(),
+        "scrumia://example.org/acme/shop?at=brick/feature/inbox",
+        "everyone's branch goes without saying"
+    );
     workspace::start_branch(&ana, "Louder bell").unwrap();
     write(&ana, BELL, &open_bell());
     commit(&ana, "bell");
@@ -579,7 +633,10 @@ fn a_link_finds_the_project_and_the_branch_on_another_machine() {
     // Bob never heard of the branch: the server is asked, and nothing here moves.
     let before = (head(&bob), status(&bob));
     let there = link::follow(&list, Some(&bob), &shared).unwrap();
-    assert_eq!((there.open, there.known, there.on.as_deref(), there.branch.as_deref(), there.offline), (true, true, Some("main"), Some("louder-bell"), None));
+    assert_eq!(
+        (there.open, there.known, there.on.as_deref(), there.branch.as_deref(), there.offline),
+        (true, true, Some("main"), Some("louder-bell"), None)
+    );
     assert_eq!((head(&bob), status(&bob)), before);
     workspace::switch_branch(&bob, "louder-bell").unwrap();
     write(&ana, "notes.txt", "two\n");

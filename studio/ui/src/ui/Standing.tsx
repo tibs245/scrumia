@@ -8,12 +8,44 @@ import { SETTLED, STATE } from "./states";
 import { Prose } from "./text";
 
 /** What a person settled carries the green sign wherever it is named. */
-export const Standing = ({ d }: { d: Pick<Decision, "state"> }) => d.state === "settled-by-person"
-  ? <span className={css({ display: "inline-flex", alignItems: "center", gap: "1", whiteSpace: "nowrap", color: "ok", fontWeight: "medium" })}><Icon name="circle-check" />{t("Decided")}</span>
-  : <span className={css({ color: "human" })}>{t(SETTLED[d.state])}</span>;
+export const Standing = ({ d }: { d: Pick<Decision, "state"> }) =>
+  d.state === "settled-by-person" ? (
+    <span
+      className={css({ display: "inline-flex", alignItems: "center", gap: "1", whiteSpace: "nowrap", color: "ok", fontWeight: "medium" })}
+    >
+      <Icon name="circle-check" />
+      {t("Decided")}
+    </span>
+  ) : (
+    <span className={css({ color: "human" })}>{t(SETTLED[d.state])}</span>
+  );
 export function DecisionLinks({ of }: { of: Brick }) {
-  return <Links>{useProject().decisions(of).map((d) => <Split key={d.id} end={<Standing d={d} />}><Go lang="" href={`#/decision/${d.id}`}><Prose>{d.title}</Prose></Go></Split>)}</Links>;
+  return (
+    <Links>
+      {useProject()
+        .decisions(of)
+        .map((d) => (
+          <Split key={d.id} end={<Standing d={d} />}>
+            <Go lang="" href={`#/decision/${d.id}`}>
+              <Prose>{d.title}</Prose>
+            </Go>
+          </Split>
+        ))}
+    </Links>
+  );
 }
 export function ProposalLinks({ of }: { of: Brick }) {
-  return <Links>{useProject().proposals(of).map((p) => <Split key={p.id} end={t(STATE[p.state])}><Go lang="" href={`#/proposal/${p.id}`}>{p.title}</Go></Split>)}</Links>;
+  return (
+    <Links>
+      {useProject()
+        .proposals(of)
+        .map((p) => (
+          <Split key={p.id} end={t(STATE[p.state])}>
+            <Go lang="" href={`#/proposal/${p.id}`}>
+              {p.title}
+            </Go>
+          </Split>
+        ))}
+    </Links>
+  );
 }

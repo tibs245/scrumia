@@ -1,15 +1,30 @@
 /** Only what guides use of Markdown: a page is read into blocks, and a line into spans. */
-export type Span = string | { is: "code"; text: string } | { is: "strong"; of: Span[] } | { is: "em"; of: Span[] } | { is: "link"; href: string; of: Span[]; named: boolean };
+export type Span =
+  | string
+  | { is: "code"; text: string }
+  | { is: "strong"; of: Span[] }
+  | { is: "em"; of: Span[] }
+  | { is: "link"; href: string; of: Span[]; named: boolean };
 export type Block =
-  | { is: "code" | "text"; text: string } | { is: "rule" } | { is: "title"; level: number; text: string } | { is: "quote"; of: Block[] }
-  | { is: "list"; start: number | null; items: Block[][] } | { is: "table"; head: string[]; rows: string[][] };
+  | { is: "code" | "text"; text: string }
+  | { is: "rule" }
+  | { is: "title"; level: number; text: string }
+  | { is: "quote"; of: Block[] }
+  | { is: "list"; start: number | null; items: Block[][] }
+  | { is: "table"; head: string[]; rows: string[][] };
 
-export const slug = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+export const slug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "");
 const plain = (all: Span[]): string => all.map((x) => (typeof x === "string" ? x : "text" in x ? x.text : plain(x.of))).join("");
 /** The second-level titles, for the table of contents. */
-export const contents = (text: string, title: string) => blocks(text, title).flatMap((b) => (b.is === "title" && b.level === 2 ? [{ slug: slug(b.text), text: plain(spans(b.text)) }] : []));
+export const contents = (text: string, title: string) =>
+  blocks(text, title).flatMap((b) => (b.is === "title" && b.level === 2 ? [{ slug: slug(b.text), text: plain(spans(b.text)) }] : []));
 
-const FOUND = /(`+)(.+?)\1(?!`)|\*\*(.+?)\*\*|(?<![\w*])[*_](?![\s*_])([^*_]+?)[*_](?![\w*])|!?\[((?:`[^`]*`|[^\]`])*)\]\(([^)\s]+)[^)]*\)|<(https?:[^>\s]+)>|\\([!-/:-@[-`{-~])/;
+const FOUND =
+  /(`+)(.+?)\1(?!`)|\*\*(.+?)\*\*|(?<![\w*])[*_](?![\s*_])([^*_]+?)[*_](?![\w*])|!?\[((?:`[^`]*`|[^\]`])*)\]\(([^)\s]+)[^)]*\)|<(https?:[^>\s]+)>|\\([!-/:-@[-`{-~])/;
 export function spans(text: string): Span[] {
   const out: Span[] = [];
   for (let m = FOUND.exec(text); m; text = text.slice(m.index + m[0].length), m = FOUND.exec(text)) {
@@ -26,7 +41,12 @@ export function spans(text: string): Span[] {
 }
 
 const ITEM = /^(\s*)([-*+]|\d+[.)])(\s+)(.*)$/;
-const cells = (l: string) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replaceAll("\\|", "|"));
+const cells = (l: string) =>
+  l
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim().replaceAll("\\|", "|"));
 const isRule = (l = "") => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(l) && l.includes("|");
 const isTable = (lines: string[], i: number) => lines[i]!.includes("|") && isRule(lines[i + 1]);
 const starts = (lines: string[], i: number) => /^\s*(```|~~~|#{1,6}\s|>)/.test(lines[i]!) || ITEM.test(lines[i]!) || isTable(lines, i);
@@ -54,7 +74,7 @@ function item(lines: string[], from: number, m: RegExpExecArray): [inner: string
 
 function read(lines: string[], titled: boolean): Block[] {
   const out: Block[] = [];
-  for (let i = 0; i < lines.length;) {
+  for (let i = 0; i < lines.length; ) {
     const line = lines[i]!;
     const fence = /^(\s*)(`{3,}|~{3,})/.exec(line);
     const head = /^\s*(#{1,6})\s+(.*?)\s*#*$/.exec(line);
@@ -63,7 +83,8 @@ function read(lines: string[], titled: boolean): Block[] {
     else if (fence) {
       const [, margin = "", mark = ""] = fence;
       const code: string[] = [];
-      for (i++; i < lines.length && !(lines[i]!.trim().startsWith(mark) && !lines[i]!.trim().replaceAll(mark[0]!, "")); i++) code.push(lines[i]!.startsWith(margin) ? lines[i]!.slice(margin.length) : lines[i]!);
+      for (i++; i < lines.length && !(lines[i]!.trim().startsWith(mark) && !lines[i]!.trim().replaceAll(mark[0]!, "")); i++)
+        code.push(lines[i]!.startsWith(margin) ? lines[i]!.slice(margin.length) : lines[i]!);
       i++;
       out.push({ is: "code", text: code.join("\n") });
     } else if (head) {
@@ -71,15 +92,21 @@ function read(lines: string[], titled: boolean): Block[] {
       if (head[1]!.length === 1 && !titled) titled = true;
       else out.push({ is: "title", level: head[1]!.length, text: head[2]! });
       i++;
-    } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push({ is: "rule" }); i++; }
-    else if (/^\s*>/.test(line)) {
+    } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) {
+      out.push({ is: "rule" });
+      i++;
+    } else if (/^\s*>/.test(line)) {
       const quoted: string[] = [];
       for (; i < lines.length && /^\s*>/.test(lines[i]!); i++) quoted.push(lines[i]!.replace(/^\s*> ?/, ""));
       out.push({ is: "quote", of: read(quoted, true) });
     } else if (first) {
       const items: Block[][] = [];
       const numbered = /\d/.test(first[2]!);
-      for (let m = ITEM.exec(line); m && m[1]!.length === first[1]!.length && /\d/.test(m[2]!) === numbered; m = i < lines.length ? ITEM.exec(lines[i]!) : null) {
+      for (
+        let m = ITEM.exec(line);
+        m && m[1]!.length === first[1]!.length && /\d/.test(m[2]!) === numbered;
+        m = i < lines.length ? ITEM.exec(lines[i]!) : null
+      ) {
         const [inner, next] = item(lines, i, m);
         items.push(read(inner, true));
         i = next;
@@ -98,7 +125,10 @@ function read(lines: string[], titled: boolean): Block[] {
   return out;
 }
 export function blocks(text: string, title: string): Block[] {
-  const lines = text.replace(/^---\n[\s\S]*?\n---\n/, "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/);
+  const lines = text
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .split(/\r?\n/);
   const first = lines.findIndex((l) => l.trim());
   if (lines[first]?.trim() === title) lines[first] = "";
   return read(lines, false);

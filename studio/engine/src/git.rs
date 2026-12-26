@@ -15,7 +15,13 @@ pub fn call(root: &Path, args: &[&str], input: Option<&[u8]>) -> Result<Output, 
             c.env("GIT_SSH_COMMAND", ssh);
         }
     }
-    answer(&mut c, input).map_err(|e| if e.kind() == ErrorKind::NotFound { "Git is not installed on this machine.".into() } else { format!("git: {e}") })
+    answer(&mut c, input).map_err(|e| {
+        if e.kind() == ErrorKind::NotFound {
+            "Git is not installed on this machine.".into()
+        } else {
+            format!("git: {e}")
+        }
+    })
 }
 
 pub fn git(root: &Path, args: &[&str]) -> Result<String, String> {

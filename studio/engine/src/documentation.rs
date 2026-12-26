@@ -42,7 +42,14 @@ pub fn read(who: &str, module: Option<&str>, root: &Path, asked: &Map<String, Va
             let id = module.map_or(path.clone(), |m| format!("{m}:{path}"));
             // A page two sources share is one page, under the first.
             if !pages.iter().any(|p| p.id == id) {
-                pages.push(Page { id, title: title(&path, &text), source: source.trim().into(), module: module.map(Into::into), path, text });
+                pages.push(Page {
+                    id,
+                    title: title(&path, &text),
+                    source: source.trim().into(),
+                    module: module.map(Into::into),
+                    path,
+                    text,
+                });
             }
         }
     }
@@ -72,7 +79,8 @@ fn gather(root: &Path, named: &str, found: &mut Vec<(String, String)>) -> Result
             }
         }
         if path.is_dir() {
-            let mut inner: Vec<_> = std::fs::read_dir(&path).map_err(|e| format!("`{shown}`: {e}"))?.filter_map(|e| e.ok().map(|e| e.path())).collect();
+            let mut inner: Vec<_> =
+                std::fs::read_dir(&path).map_err(|e| format!("`{shown}`: {e}"))?.filter_map(|e| e.ok().map(|e| e.path())).collect();
             inner.retain(|p| !p.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.')));
             inner.sort_by(|a, b| b.cmp(a));
             waiting.extend(inner);
@@ -103,7 +111,11 @@ fn title(path: &str, text: &str) -> String {
         }
     }
     // Some pages open on a bare line instead of a marked title.
-    if let Some(first) = text.lines().find(|l| !l.trim().is_empty()).filter(|l| l.len() <= 80 && l.starts_with(char::is_alphanumeric) && !l.ends_with(['.', ':'])) {
+    if let Some(first) = text
+        .lines()
+        .find(|l| !l.trim().is_empty())
+        .filter(|l| l.len() <= 80 && l.starts_with(char::is_alphanumeric) && !l.ends_with(['.', ':']))
+    {
         return first.trim().into();
     }
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -118,7 +130,12 @@ pub fn find(pages: &[Page], query: &str, limit: usize) -> Vec<Hit> {
         let mut keep = |text: &mut String| {
             let text = std::mem::take(text);
             if !text.trim().is_empty() {
-                passages.push(Hit { at: p.id.clone(), title: p.title.clone(), text: text.split_whitespace().collect::<Vec<_>>().join(" "), source: "page" });
+                passages.push(Hit {
+                    at: p.id.clone(),
+                    title: p.title.clone(),
+                    text: text.split_whitespace().collect::<Vec<_>>().join(" "),
+                    source: "page",
+                });
             }
         };
         for line in p.text.lines() {

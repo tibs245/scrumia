@@ -1,8 +1,8 @@
 //! A link to what one person reads, for another who has the studio. It names the project by the
 //! address of its repository, which is the same for everyone, where a folder is not.
 
-use crate::{git::git, projects, workspace};
 use crate::workspace::Repo;
+use crate::{git::git, projects, workspace};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 
@@ -87,7 +87,8 @@ pub fn follow(list: &Path, open: Option<&Path>, text: &str) -> Result<Followed, 
     let all = open.map(PathBuf::from).into_iter().chain(known.into_iter().filter(|p| p.here && !p.open).map(|p| p.root));
     let root = all.into_iter().find(|r| link.leads_to(r));
     let project = link.project.rsplit('/').next().unwrap_or_default().into();
-    let mut out = Followed { project, address: format!("https://{}", link.project), at: link.at, branch: link.branch, ..Followed::default() };
+    let mut out =
+        Followed { project, address: format!("https://{}", link.project), at: link.at, branch: link.branch, ..Followed::default() };
     let Some(root) = root else { return Ok(out) };
     out.name = Some(projects::name(&root));
     out.open = open == Some(root.as_path());
@@ -131,13 +132,17 @@ fn address(remote: &str) -> Option<String> {
 /// Opened in a browser as it stands, so nothing in it may mean anything but a host and a path.
 fn plain(project: &str) -> Option<String> {
     let project = project.trim_end_matches('/');
-    let fine = |part: &str| !part.is_empty() && !part.starts_with(['.', '-']) && part.chars().all(|c| c.is_ascii_alphanumeric() || "._-~".contains(c));
+    let fine = |part: &str| {
+        !part.is_empty() && !part.starts_with(['.', '-']) && part.chars().all(|c| c.is_ascii_alphanumeric() || "._-~".contains(c))
+    };
     let host = project.split('/').next()?;
     (host.contains('.') && project.contains('/') && project.split('/').all(fine)).then(|| project.into())
 }
 
 fn escaped(text: &str) -> String {
-    text.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-._~/".contains(&b) { char::from(b).to_string() } else { format!("%{b:02X}") }).collect()
+    text.bytes()
+        .map(|b| if b.is_ascii_alphanumeric() || b"-._~/".contains(&b) { char::from(b).to_string() } else { format!("%{b:02X}") })
+        .collect()
 }
 
 fn unescaped(text: &str) -> Option<String> {
@@ -160,21 +165,46 @@ mod tests {
 
     #[test]
     fn a_project_has_one_name_however_it_is_reached_and_no_secret() {
-        for remote in ["git@GitHub.com:acme/shop.git", "https://github.com/acme/shop", "https://me:s3cret@github.com/acme/shop.git/", "ssh://git@github.com:22/acme/shop.git"] {
+        for remote in [
+            "git@GitHub.com:acme/shop.git",
+            "https://github.com/acme/shop",
+            "https://me:s3cret@github.com/acme/shop.git/",
+            "ssh://git@github.com:22/acme/shop.git",
+        ] {
             assert_eq!(address(remote).as_deref(), Some("github.com/acme/shop"), "{remote}");
         }
-        for remote in ["/srv/origin.git", "../origin.git", "origin.git", "C:/work/shop", "file:///srv/shop", "https://localhost/shop", "https://a.org/x y"] {
+        for remote in [
+            "/srv/origin.git",
+            "../origin.git",
+            "origin.git",
+            "C:/work/shop",
+            "file:///srv/shop",
+            "https://localhost/shop",
+            "https://a.org/x y",
+        ] {
             assert_eq!(address(remote), None, "{remote}");
         }
     }
 
     #[test]
     fn a_link_reads_back_as_it_was_written() {
-        let link = Link { project: "github.com/acme/shop".into(), folder: "docs/".into(), branch: Some("été & more".into()), at: "decision/how-100%".into() };
+        let link = Link {
+            project: "github.com/acme/shop".into(),
+            folder: "docs/".into(),
+            branch: Some("été & more".into()),
+            at: "decision/how-100%".into(),
+        };
         assert_eq!(Link::read(&format!(" {}\n", link.write())), Ok(link));
         let home = Link { project: "github.com/acme/shop".into(), folder: String::new(), branch: None, at: String::new() };
         assert_eq!(home.write(), "scrumia://github.com/acme/shop");
-        for wrong in ["https://github.com/acme/shop", "scrumia://", "scrumia://me@evil.org/x", "scrumia://github.com/../x", "scrumia://github.com/a?at=%0A", "scrumia://github.com/a?at=%z"] {
+        for wrong in [
+            "https://github.com/acme/shop",
+            "scrumia://",
+            "scrumia://me@evil.org/x",
+            "scrumia://github.com/../x",
+            "scrumia://github.com/a?at=%0A",
+            "scrumia://github.com/a?at=%z",
+        ] {
             assert!(Link::read(wrong).is_err(), "{wrong}");
         }
     }

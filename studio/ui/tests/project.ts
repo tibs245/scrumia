@@ -1,7 +1,14 @@
 import { modelOf } from "~/lib/model";
 import type { Brick, Fact, Studio } from "~/lib/types";
 
-export const fact = (name: string, text: string, more: Partial<Fact> = {}): Fact => ({ name, view: "Rules", case: null, was: [], text, ...more });
+export const fact = (name: string, text: string, more: Partial<Fact> = {}): Fact => ({
+  name,
+  view: "Rules",
+  case: null,
+  was: [],
+  text,
+  ...more,
+});
 
 export const brick = (id: string, facts: Fact[], more: Partial<Brick> = {}): Brick => ({
   id,

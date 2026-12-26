@@ -4,7 +4,9 @@ use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::{self, Refused};
-use scrumia_spec::{brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, translate, weight, Project};
+use scrumia_spec::{
+    brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, translate, weight, Project,
+};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -155,7 +157,10 @@ fn an_included_brick_takes_the_values_of_the_one_that_includes_it() {
 fn values_pass_through_a_brick_in_between() {
     let p = project(&[
         ("specs/bricks/mechanism/store.md", "# Store\n\n- params: what\n- uses: constraint/queue (store = \"{what}\")\n"),
-        ("specs/bricks/feature/z.md", "# Z\n\n- uses: mechanism/store (what = \"the notes\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n"),
+        (
+            "specs/bricks/feature/z.md",
+            "# Z\n\n- uses: mechanism/store (what = \"the notes\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n",
+        ),
     ]);
     assert!(errors(&p).is_empty(), "{:?}", errors(&p));
     assert_eq!(p.assemble("feature/z")[2].args["store"], "the notes");
@@ -185,11 +190,20 @@ fn sound_specs_have_no_error() {
 #[test]
 fn broken_links_parameters_and_cycles_are_errors() {
     let p = project(&[
-        ("specs/bricks/data/a.md", "# A\n\n- uses: data/b\n- uses: data/none\n- uses: constraint/queue\n\n## Data\n\n- `x`: Holds {hole}.\n"),
+        (
+            "specs/bricks/data/a.md",
+            "# A\n\n- uses: data/b\n- uses: data/none\n- uses: constraint/queue\n\n## Data\n\n- `x`: Holds {hole}.\n",
+        ),
         ("specs/bricks/data/b.md", "# B\n\n- uses: data/a (extra = \"1\")\n"),
     ]);
     let all = errors(&p).join("\n");
-    for expected in ["data/none, which does not exist", "without giving `store`", "does not have: `extra`", "data/a includes itself: data/a -> data/b -> data/a", "mentions `{hole}`"] {
+    for expected in [
+        "data/none, which does not exist",
+        "without giving `store`",
+        "does not have: `extra`",
+        "data/a includes itself: data/a -> data/b -> data/a",
+        "mentions `{hole}`",
+    ] {
         assert!(all.contains(expected), "{expected} missing from\n{all}");
     }
 }
@@ -203,7 +217,10 @@ fn a_feature_needs_a_why_and_a_criterion() {
 #[test]
 fn a_constraint_says_what_it_protects() {
     let told = |why: &str| {
-        let p = project(&[("specs/bricks/constraint/queue.md", &format!("# One queue\n\n- params: store\n\n{why}## Rules\n\n- `one`: One write at a time in {{store}}.\n"))]);
+        let p = project(&[(
+            "specs/bricks/constraint/queue.md",
+            &format!("# One queue\n\n- params: store\n\n{why}## Rules\n\n- `one`: One write at a time in {{store}}.\n"),
+        )]);
         assert!(errors(&p).is_empty());
         let feature = scrumia_spec::weight::weigh(&p, "feature/inbox");
         assert!(feature.checks[0].met, "its own reason counts");
@@ -216,9 +233,14 @@ fn a_constraint_says_what_it_protects() {
 #[test]
 fn a_shared_brick_says_what_it_serves() {
     let told = |why: &str| {
-        let p = project(&[("specs/bricks/mechanism/sweep.md", &format!("# A sweep\n\n{why}## Rules\n\n- `daily`: The store is swept once a day.\n"))]);
+        let p = project(&[(
+            "specs/bricks/mechanism/sweep.md",
+            &format!("# A sweep\n\n{why}## Rules\n\n- `daily`: The store is swept once a day.\n"),
+        )]);
         assert!(errors(&p).is_empty());
-        scrumia_spec::check::bricks(&p).iter().any(|f| f.message.contains("mechanism/sweep does not say why it exists: add a Why that names what it `serves`"))
+        scrumia_spec::check::bricks(&p)
+            .iter()
+            .any(|f| f.message.contains("mechanism/sweep does not say why it exists: add a Why that names what it `serves`"))
     };
     assert!(told(""));
     assert!(!told("## Why\n\n- `serves`: The person finds only what still waits.\n\n"));
@@ -247,7 +269,12 @@ fn an_overwritten_rule_holds_everywhere_else() {
 
 #[test]
 fn a_scope_says_what_is_in_and_what_is_out() {
-    let with = |line: &str| errors(&project(&[("specs/bricks/data/x.md", &format!("# X\n\n## Scope\n\n- `edge`{line}: Neither a board nor a planner.\n\n## Rules\n\n- `one`: It counts.\n"))]));
+    let with = |line: &str| {
+        errors(&project(&[(
+            "specs/bricks/data/x.md",
+            &format!("# X\n\n## Scope\n\n- `edge`{line}: Neither a board nor a planner.\n\n## Rules\n\n- `one`: It counts.\n"),
+        )]))
+    };
     assert_eq!(with(" (out)"), Vec::<String>::new());
     assert_eq!(with(" (in)"), Vec::<String>::new());
     assert!(with("").iter().any(|e| e.contains("data/x.edge says neither `(in)` nor `(out)`")));
@@ -277,7 +304,12 @@ fn two_rules_overwriting_the_same_one_have_to_be_settled() {
         p.bricks.insert("mechanism/fast".into(), brick::parse("mechanism/fast", &text).0);
     };
     add(&mut p, "- overwrite: constraint/turns.one (none)\n");
-    assert!(errors(&p).iter().any(|e| e.contains("feature/inbox reads 2 rules that overwrite constraint/turns.one: feature/inbox.both and mechanism/fast.none")));
+    assert!(
+        errors(&p)
+            .iter()
+            .any(|e| e
+                .contains("feature/inbox reads 2 rules that overwrite constraint/turns.one: feature/inbox.both and mechanism/fast.none"))
+    );
     add(&mut p, "");
     assert!(errors(&p).is_empty(), "{:?}", errors(&p));
 }
@@ -285,7 +317,10 @@ fn two_rules_overwriting_the_same_one_have_to_be_settled() {
 #[test]
 fn a_ticket_number_and_a_repeated_sentence_are_errors() {
     let p = project(&[
-        ("specs/bricks/data/x.md", "# X\n\n## Data\n\n- `a`: See #412.\n- `b`: One long sentence that is certainly written in two places.\n"),
+        (
+            "specs/bricks/data/x.md",
+            "# X\n\n## Data\n\n- `a`: See #412.\n- `b`: One long sentence that is certainly written in two places.\n",
+        ),
         ("specs/bricks/data/y.md", "# Y\n\n## Data\n\n- `b`: One long sentence that is certainly written in two places.\n"),
     ]);
     let all = errors(&p).join("\n");
@@ -341,8 +376,12 @@ fn what_blocks_an_approval_is_said_and_nothing_is_written() {
     ];
     let t = Tree::new(&[(LOCK, &good()), ("specs/bricks/data/x.md", "# X\n\nA line out of place.\n")]);
     let p = Project::open(&t.0).unwrap();
-    assert!(proposal::blockers(&p, &p.proposals["lock"]).iter().any(|b| b.contains("data/x.md cannot be read")), "the button would stay open");
-    let removal = good() + &format!("- remove `constraint/queue.kept` @{}\n", brick::fingerprint("Writes to {store} go through one queue."));
+    assert!(
+        proposal::blockers(&p, &p.proposals["lock"]).iter().any(|b| b.contains("data/x.md cannot be read")),
+        "the button would stay open"
+    );
+    let removal =
+        good() + &format!("- remove `constraint/queue.kept` @{}\n", brick::fingerprint("Writes to {store} go through one queue."));
     let t = Tree::new(&[(LOCK, &removal), (BELL, &silent().replace("feature/inbox.value", "constraint/queue.kept"))]);
     let e = proposal::approve(&t.0, "lock").unwrap_err();
     assert!(e.contains("decision bell is about constraint/queue.kept"), "{e}");
@@ -424,7 +463,8 @@ fn a_change_names_what_it_writes() {
 
 #[test]
 fn a_proposal_may_concern_a_brick_it_does_not_change() {
-    let text = "# Settle it\n\n- state: undecided\n- reason: Two sentences disagree.\n- question: Which one holds?\n- touches: feature/inbox\n";
+    let text =
+        "# Settle it\n\n- state: undecided\n- reason: Two sentences disagree.\n- question: Which one holds?\n- touches: feature/inbox\n";
     let p = project(&[("specs/proposals/settle-it.md", text)]);
     assert!(errors(&p).is_empty(), "{:?}", errors(&p));
     let parts = Parts::default();
@@ -435,7 +475,9 @@ fn a_proposal_may_concern_a_brick_it_does_not_change() {
 
 #[test]
 fn only_a_feature_hangs_from_the_tree() {
-    let with = |kind: &str| format!("# A title\n\n- area: Follow-up\n\n## Why\n\n- `value`: For {kind}.\n\n## Criteria\n\n- `holds` (nominal): Given a {kind}, when read, then it holds. Test: none.\n");
+    let with = |kind: &str| {
+        format!("# A title\n\n- area: Follow-up\n\n## Why\n\n- `value`: For {kind}.\n\n## Criteria\n\n- `holds` (nominal): Given a {kind}, when read, then it holds. Test: none.\n")
+    };
     let p = project(&[("specs/bricks/feature/new.md", &with("feature")), ("specs/bricks/data/new.md", &with("brick"))]);
     let found = errors(&p);
     assert_eq!(found.len(), 1, "{found:?}");
@@ -446,14 +488,23 @@ fn only_a_feature_hangs_from_the_tree() {
 
 #[test]
 fn areas_are_listed_once_with_a_known_colour() {
-    let feature = |area: &str| format!("# A title\n\n- area: {area}\n\n## Why\n\n- `value`: For someone.\n\n## Criteria\n\n- `holds` (nominal): Given it, when read, then it holds. Test: none.\n");
+    let feature = |area: &str| {
+        format!("# A title\n\n- area: {area}\n\n## Why\n\n- `value`: For someone.\n\n## Criteria\n\n- `holds` (nominal): Given it, when read, then it holds. Test: none.\n")
+    };
     let areas = |extra: &str| format!("# Areas\n\n- 🔁 Follow-up (violet): What is under way.\n{extra}");
-    let ok = project(&[("specs/areas.md", &areas("- hammer Tools (gold): What helps.\n")), ("specs/bricks/feature/new.md", &feature("Follow-up"))]);
+    let ok = project(&[
+        ("specs/areas.md", &areas("- hammer Tools (gold): What helps.\n")),
+        ("specs/bricks/feature/new.md", &feature("Follow-up")),
+    ]);
     assert!(errors(&ok).is_empty(), "{:?}", errors(&ok));
     assert_eq!(studio::view(&ok, &Parts::default()).areas.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(), ["Follow-up", "Tools"]);
     let found = errors(&project(&[("specs/areas.md", &areas("")), ("specs/bricks/feature/new.md", &feature("Folow-up"))]));
     assert!(found.len() == 1 && found[0].contains("`Folow-up`"), "{found:?}");
-    for (line, expected) in [("- 🔁 Follow-up (gold): Again.\n", "written twice"), ("- 🔁 Tools (red): Red.\n", "not a colour"), ("- Tools (gold): No icon.\n", "expected `- <icon>")] {
+    for (line, expected) in [
+        ("- 🔁 Follow-up (gold): Again.\n", "written twice"),
+        ("- 🔁 Tools (red): Red.\n", "not a colour"),
+        ("- Tools (gold): No icon.\n", "expected `- <icon>"),
+    ] {
         let found = errors(&project(&[("specs/areas.md", &areas(line))]));
         assert!(found.len() == 1 && found[0].contains(expected), "{line}: {found:?}");
     }
@@ -466,7 +517,8 @@ fn an_icon_is_known_and_two_bricks_with_the_same_one_are_said() {
     let with = |text: &str, icon: &str| text.replacen("\n\n", &format!("\n\n- icon: {icon}\n"), 1);
     let unknown = project(&[("specs/bricks/feature/inbox.md", &with(INBOX, "no-such-picture"))]);
     assert!(errors(&unknown).iter().any(|e| e.contains("`no-such-picture`")), "{:?}", errors(&unknown));
-    let twice = project(&[("specs/bricks/feature/inbox.md", &with(INBOX, "inbox")), ("specs/bricks/feature/roadmap.md", &with(ROADMAP, "inbox"))]);
+    let twice =
+        project(&[("specs/bricks/feature/inbox.md", &with(INBOX, "inbox")), ("specs/bricks/feature/roadmap.md", &with(ROADMAP, "inbox"))]);
     let said: Vec<_> = check::all(&twice).into_iter().filter(|f| f.message.contains("same icon")).collect();
     assert!(said.len() == 1 && !said[0].error && said[0].message.contains("feature/inbox"), "{said:?}");
 }
@@ -492,7 +544,8 @@ fn a_picture_is_given_once_and_written_with_the_brick() {
 fn a_summary_is_known_to_be_old_once_its_rule_changes() {
     let summed = "- `value`: On attend votre réponse.\n- `kept-all`: Rien ne se perd.\n";
     let t = Tree::new(&[("specs/summaries/fr/feature/inbox.md", summed)]);
-    let old = |t: &Tree| check::all(&Project::open(&t.0).unwrap()).into_iter().filter(|f| f.message.contains("read again")).collect::<Vec<_>>();
+    let old =
+        |t: &Tree| check::all(&Project::open(&t.0).unwrap()).into_iter().filter(|f| f.message.contains("read again")).collect::<Vec<_>>();
     assert_eq!(old(&t).len(), 2, "never compared");
     assert!(old(&t).iter().all(|f| !f.error));
     summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox", None).unwrap();
@@ -578,10 +631,15 @@ fn what_a_language_lacks_is_said_in_one_line() {
 
 #[test]
 fn the_navigation_is_translated_whole() {
-    let journey = "# Answer\n\n- who: The person\n- goal: Settle it\n\n## Steps\n\n- `feature/inbox`: Reads it.\n- `feature/roadmap`: Goes on.\n";
+    let journey =
+        "# Answer\n\n- who: The person\n- goal: Settle it\n\n## Steps\n\n- `feature/inbox`: Reads it.\n- `feature/roadmap`: Goes on.\n";
     let words = "- `answer.title`: Répondre\n- `answer.who`: La personne\n- `answer.goal`: Trancher\n- `answer feature/inbox`: La lit.\n";
     let told = |words: &str| {
-        let p = project(&[("specs/languages.md", "- en English (main)\n- fr Français\n"), ("specs/journeys/answer.md", journey), ("specs/summaries/fr/navigation.md", words)]);
+        let p = project(&[
+            ("specs/languages.md", "- en English (main)\n- fr Français\n"),
+            ("specs/journeys/answer.md", journey),
+            ("specs/summaries/fr/navigation.md", words),
+        ]);
         (scrumia_spec::summary::findings(&p), p)
     };
     let says = |found: &[(bool, String, String)], error: bool, what: &str| found.iter().any(|(e, _, m)| *e == error && m.contains(what));
@@ -597,8 +655,17 @@ fn the_navigation_is_translated_whole() {
 
 #[test]
 fn agents_are_never_given_a_summary() {
-    let t = Tree::new(&[("specs/languages.md", TWO), ("specs/summaries/fr/feature/inbox.md", "# Titre étranger\n\n- `value`: Phrase étrangère.\n")]);
-    for asked in [&["show", "feature/inbox", "--full"][..], &["show", "feature/inbox", "--json"], &["find", "étrangère"], &["find", "inbox"], &["list"]] {
+    let t = Tree::new(&[
+        ("specs/languages.md", TWO),
+        ("specs/summaries/fr/feature/inbox.md", "# Titre étranger\n\n- `value`: Phrase étrangère.\n"),
+    ]);
+    for asked in [
+        &["show", "feature/inbox", "--full"][..],
+        &["show", "feature/inbox", "--json"],
+        &["find", "étrangère"],
+        &["find", "inbox"],
+        &["list"],
+    ] {
         let out = std::process::Command::new(env!("CARGO_BIN_EXE_scrumia-spec")).args(asked).arg("--root").arg(&t.0).output().unwrap();
         let said = String::from_utf8(out.stdout).unwrap();
         assert!(out.status.success() && !said.is_empty() && !said.contains("étrang"), "{asked:?}: {said}");
@@ -625,7 +692,10 @@ fn preferences_live_in_the_persons_own_folder() {
     let at = |vars: &'static [(&str, &str)]| preferences::path_from(move |n| vars.iter().find(|(k, _)| *k == n).map(|(_, v)| v.into()));
     assert_eq!(at(&[("HOME", "/home/ana")]).unwrap(), PathBuf::from("/home/ana/.config/scrumia/preferences.json"));
     assert_eq!(at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "/cfg")]).unwrap(), PathBuf::from("/cfg/scrumia/preferences.json"));
-    assert_eq!(at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "relative")]).unwrap(), PathBuf::from("/home/ana/.config/scrumia/preferences.json"));
+    assert_eq!(
+        at(&[("HOME", "/home/ana"), ("XDG_CONFIG_HOME", "relative")]).unwrap(),
+        PathBuf::from("/home/ana/.config/scrumia/preferences.json")
+    );
     assert!(at(&[]).is_err());
 }
 
@@ -641,7 +711,9 @@ fn choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read
     assert_eq!(preferences::read(&file).unwrap(), all);
     assert!(preferences::choose(&file, "font", "comic").unwrap_err().contains("opendyslexic"));
     assert!(preferences::choose(&file, "size", "big").is_err());
-    assert!(preferences::choose(&file, "reading-language", "de").is_ok() && preferences::choose(&file, "reading-language", "interface").is_ok());
+    assert!(
+        preferences::choose(&file, "reading-language", "de").is_ok() && preferences::choose(&file, "reading-language", "interface").is_ok()
+    );
     assert!(preferences::choose(&file, "reading-language", "Deutsch").is_err());
     preferences::choose(&file, "module:net:colour", "gold").unwrap();
     assert_eq!(preferences::choose(&file, "module:net:icon", "anchor").unwrap()["module:net:colour"], "gold");
@@ -733,11 +805,17 @@ fn contradictions_git_would_merge_are_found() {
 
     // One side adds a parameter, the other a new use of the brick without it.
     let param = project(&[
-        ("specs/bricks/constraint/queue.md", &QUEUE.replace("params: store", "params: store, owner").replace("Two processes", "Two of {owner}")),
+        (
+            "specs/bricks/constraint/queue.md",
+            &QUEUE.replace("params: store", "params: store, owner").replace("Two processes", "Two of {owner}"),
+        ),
         ("specs/bricks/feature/inbox.md", &INBOX.replace("(store", "(owner = \"us\", store")),
         ("specs/bricks/feature/roadmap.md", &ROADMAP.replace("(store", "(owner = \"us\", store")),
     ]);
-    let new_use = project(&[("specs/bricks/feature/z.md", "# Z\n\n- uses: constraint/queue (store = \"z\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n")]);
+    let new_use = project(&[(
+        "specs/bricks/feature/z.md",
+        "# Z\n\n- uses: constraint/queue (store = \"z\")\n\n## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n",
+    )]);
     assert!(say(&param, &new_use).contains("once merged, feature/z uses constraint/queue without giving `owner`"));
 }
 
@@ -751,7 +829,10 @@ fn a_change_to_what_the_other_side_relies_on_is_to_be_read_again() {
     // Beginning to include it counts as much as writing a rule.
     let z = |uses: &str| format!("# Z\n\n{uses}## Why\n\n- `v`: Why.\n\n## Criteria\n\n- `c`: Given.\n");
     let before = project(&[("specs/bricks/feature/z.md", &z(""))]);
-    let a = project(&[("specs/bricks/feature/z.md", &z("")), ("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "protected"))]);
+    let a = project(&[
+        ("specs/bricks/feature/z.md", &z("")),
+        ("specs/bricks/constraint/queue.md", &QUEUE.replace("not protected", "protected")),
+    ]);
     let b = project(&[("specs/bricks/feature/z.md", &z("- uses: constraint/queue (store = \"z\")\n\n"))]);
     assert!(cross::cross(&before, &a, &b).iter().any(|c| c.message.contains("feature/z")));
 }
@@ -788,10 +869,16 @@ fn showing_a_brick_lists_what_it_includes_without_pouring_it_in() {
     let t = Tree::new(&[(LOCK, &good())]);
     let (_, short) = t.cli(&["show", "inbox", "--view", "dev"]);
     let words = Project::open(&t.0).unwrap().bricks["constraint/queue"].words();
-    assert!(short.lines().any(|l| l.contains("constraint/queue") && l.contains(&format!("{words} words"))) && !short.contains("Writes to the inbox"));
+    assert!(
+        short.lines().any(|l| l.contains("constraint/queue") && l.contains(&format!("{words} words")))
+            && !short.contains("Writes to the inbox")
+    );
     assert!(short.contains("Not approved, do not build:\n  [next] Protect two processes") && short.contains("Seen in use."));
     let (_, asked) = t.cli(&["show", "inbox", "--view", "dev", "--json"]);
-    assert!(asked.contains("not_approved_do_not_build") && asked.contains("Seen in use.") && !asked.contains("Writes to the inbox"), "{asked}");
+    assert!(
+        asked.contains("not_approved_do_not_build") && asked.contains("Seen in use.") && !asked.contains("Writes to the inbox"),
+        "{asked}"
+    );
     assert!(!short.contains("Questions wait for the person"));
     let (_, full) = t.cli(&["show", "inbox", "--full"]);
     assert!(full.contains("Writes to the inbox go through one queue."));
@@ -860,7 +947,9 @@ fn an_agent_never_signs_for_a_person_nor_settles_what_is_too_heavy() {
 
 #[test]
 fn a_decision_about_nothing_is_an_error() {
-    assert!(errors(&project(&[(BELL, &silent().replace("inbox.value", "inbox.gone"))])).iter().any(|m| m.contains("feature/inbox.gone, which does not exist")));
+    assert!(errors(&project(&[(BELL, &silent().replace("inbox.value", "inbox.gone"))]))
+        .iter()
+        .any(|m| m.contains("feature/inbox.gone, which does not exist")));
 }
 
 #[test]
@@ -873,7 +962,12 @@ fn a_feature_shows_the_decisions_about_what_it_includes() {
 #[test]
 fn what_presses_most_comes_first() {
     let open = |impact: &str, more: &str| bell(&format!("- state: open\n- answer: silent\n- impact: {impact}\n- domain: ux\n{more}"));
-    let p = project(&[(BELL, &silent()), ("specs/decisions/low.md", &open("low", "")), ("specs/decisions/high.md", &open("high", "")), ("specs/decisions/stuck.md", &open("low", "- blocks: yes\n"))]);
+    let p = project(&[
+        (BELL, &silent()),
+        ("specs/decisions/low.md", &open("low", "")),
+        ("specs/decisions/high.md", &open("high", "")),
+        ("specs/decisions/stuck.md", &open("low", "- blocks: yes\n")),
+    ]);
     assert_eq!(decision::by_priority(&p).iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["stuck", "high", "low", "bell"]);
 }
 
@@ -896,7 +990,10 @@ fn an_idea_that_resembles_nothing_goes_through() {
     let t = Tree::new(&[(BELL, &silent())]);
     let idea = "# Export the roadmap as a calendar\n\n- state: undecided\n- reason: Sprints have dates people want beside their meetings.\n- touches: feature/roadmap\n";
     submit::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
-    assert!(matches!(submit::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
+    assert!(matches!(
+        submit::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]),
+        Err(Refused::Invalid(_))
+    ));
     assert_eq!(t.read("specs/proposals/calendar.md"), idea);
 }
 
@@ -930,7 +1027,12 @@ fn the_message_names_what_changed_and_nothing_else() {
     assert!(text.contains("bell: Does the inbox") && text.contains("- feature/inbox: reworded value"), "{text}");
     assert!(!text.contains("quietly") && !text.contains("kept-all"), "{text}");
     // Other values, or one brick more, reword the feature without a rule of its own moving.
-    let with = |inbox: String| news::between(&project(&[]), &project(&[("specs/bricks/feature/inbox.md", &inbox)]), None).rules.remove("feature/inbox").unwrap_or_default();
+    let with = |inbox: String| {
+        news::between(&project(&[]), &project(&[("specs/bricks/feature/inbox.md", &inbox)]), None)
+            .rules
+            .remove("feature/inbox")
+            .unwrap_or_default()
+    };
     assert_eq!(with(INBOX.replace("the inbox", "the tray")), ["includes constraint/queue with other values"]);
     assert_eq!(with(INBOX.replace("- uses: constraint/queue (store = \"the inbox\")\n", "")), ["no longer includes constraint/queue"]);
     assert_eq!(news::between(&before, &now, Some("feature/roadmap")), news::News::default());
@@ -980,8 +1082,13 @@ fn a_missing_module_is_named_and_its_bricks_are_not_the_projects_to_change() {
     let (t, _) = with_a_module();
     let found = errors(&Project::open_with(&t.0, &Composition::default()).unwrap());
     assert!(found.len() == 1 && found[0].contains("mechanism/retry from the module net"), "{found:?}");
-    t.write("specs/proposals/other.md", "# Other\n\n- state: undecided\n- reason: Because.\n\n## Changes\n\n- add `net:mechanism/retry.more` in Rules: Four times.\n");
-    assert!(errors(&Project::open_with(&t.0, &Composition::default()).unwrap()).iter().any(|e| e.contains("`net:mechanism/retry` is not a brick")));
+    t.write(
+        "specs/proposals/other.md",
+        "# Other\n\n- state: undecided\n- reason: Because.\n\n## Changes\n\n- add `net:mechanism/retry.more` in Rules: Four times.\n",
+    );
+    assert!(errors(&Project::open_with(&t.0, &Composition::default()).unwrap())
+        .iter()
+        .any(|e| e.contains("`net:mechanism/retry` is not a brick")));
 }
 
 #[test]
@@ -1009,12 +1116,24 @@ fn a_module_gives_its_look() {
         ("dull/studio.json", r#"{"look": {"icon": "anchor", "colour": "no-such-colour"}}"#),
         ("net/bricks/constraint/limit.md", "# Limit\n\n## Rules\n\n- `kept`: Holds.\n"),
         ("net/summaries/fr/constraint/limit.md", "- `kept`: Tient.\n"),
-        ("specs/bricks/feature/inbox.md", &INBOX.replace("- uses: constraint/queue", "- uses: net:constraint/limit\n- uses: constraint/queue")),
+        (
+            "specs/bricks/feature/inbox.md",
+            &INBOX.replace("- uses: constraint/queue", "- uses: net:constraint/limit\n- uses: constraint/queue"),
+        ),
     ]);
     let c = Composition { modules: ["net", "odd", "dull"].map(|n| module(&t, n)).into(), problems: vec![] };
     let parts = module::parts(&t.0, &c, &Ok(Default::default()));
-    assert_eq!(parts.looks.iter().map(|l| (l.module.as_str(), l.icon.as_str(), l.colour.as_str())).collect::<Vec<_>>(), [("net", "anchor", "gold")]);
-    assert!(parts.problems.len() == 2 && parts.problems[0].contains("`odd` gives a `look`") && parts.problems[1].contains("`dull` gives a `look`"), "{:?}", parts.problems);
+    assert_eq!(
+        parts.looks.iter().map(|l| (l.module.as_str(), l.icon.as_str(), l.colour.as_str())).collect::<Vec<_>>(),
+        [("net", "anchor", "gold")]
+    );
+    assert!(
+        parts.problems.len() == 2
+            && parts.problems[0].contains("`odd` gives a `look`")
+            && parts.problems[1].contains("`dull` gives a `look`"),
+        "{:?}",
+        parts.problems
+    );
     let p = Project::open_with(&t.0, &c).unwrap();
     assert_eq!(studio::view(&p, &parts).bricks.iter().find(|b| b.id == "net:constraint/limit").unwrap().summaries["fr"][0].text, "Tient.");
     assert!(!check::all(&p).iter().any(|f| f.message.contains("read again")), "its author's business");
@@ -1031,9 +1150,24 @@ fn a_project_without_modules_is_asked_nothing() {
 #[test]
 fn a_module_not_found_here_is_said_once() {
     let row = |module: &str, state: &str, roots: &[&str]| json!({"module": module, "state": state, "roots": roots.iter().map(|r| json!({"root": r})).collect::<Vec<_>>()});
-    let c = module::read_rows(&json!([row("a", "resolved", &["/x/a"]), row("a", "resolved", &["/x/a"]), row("b", "absent", &[]), row("b", "absent", &[]), row("c", "conflict", &["/x/c", "/y/c"])]).to_string());
+    let c = module::read_rows(
+        &json!([
+            row("a", "resolved", &["/x/a"]),
+            row("a", "resolved", &["/x/a"]),
+            row("b", "absent", &[]),
+            row("b", "absent", &[]),
+            row("c", "conflict", &["/x/c", "/y/c"])
+        ])
+        .to_string(),
+    );
     assert_eq!(c.modules, [Module { name: "a".into(), root: "/x/a".into() }]);
-    assert!(c.problems.len() == 2 && c.problems[0].contains("`b` is not installed") && c.problems[1].contains("`c` is installed in two versions"), "{:?}", c.problems);
+    assert!(
+        c.problems.len() == 2
+            && c.problems[0].contains("`b` is not installed")
+            && c.problems[1].contains("`c` is installed in two versions"),
+        "{:?}",
+        c.problems
+    );
 }
 
 #[test]
@@ -1071,7 +1205,10 @@ fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
     let ticket = |n: u64, url: &str| json!({"number": n, "title": "T", "labels": [], "url": url});
     let answer = json!({"ok": true, "count": 3, "total_matching": 9, "order": ["Backlog", "Doing", "Done"], "columns": [{"status": "New one", "items": [ticket(1, "javascript:alert(1)")]}, {"status": "doing", "items": [ticket(2, "https://example.org/2")]}], "closed_without_pr": [ticket(3, "https://example.org/3")], "discussions": [], "label_colours": {"bug": "d73a4a", "odd": "red;}"}});
     let b = board::parse(&answer.to_string(), false).unwrap();
-    assert_eq!(b.columns.iter().map(|c| (c.name.as_str(), c.tickets.len())).collect::<Vec<_>>(), [("Backlog", 0), ("Doing", 1), ("New one", 1)]);
+    assert_eq!(
+        b.columns.iter().map(|c| (c.name.as_str(), c.tickets.len())).collect::<Vec<_>>(),
+        [("Backlog", 0), ("Doing", 1), ("New one", 1)]
+    );
     // Finished tickets not asked for are not shown as an empty column.
     assert_eq!(board::parse(&answer.to_string(), true).unwrap().columns[2].name, "Done");
     assert_eq!((b.read, b.total), (3, 9));
@@ -1083,7 +1220,10 @@ fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
 #[test]
 fn pages_are_read_inside_their_own_folder_only() {
     let t = Tree::new(&[
-        ("net/studio.json", r#"{"documentation": {"Guides": "guides", "Again": "guides/a.md", "Out": "../secret", "Gone": "nowhere", "Code": "guides/x.txt"}}"#),
+        (
+            "net/studio.json",
+            r#"{"documentation": {"Guides": "guides", "Again": "guides/a.md", "Out": "../secret", "Gone": "nowhere", "Code": "guides/x.txt"}}"#,
+        ),
         ("net/guides/a.md", "---\nk: v\n---\n\n```\n# not this\n```\n\n# The `first` one\n\nA payment is retried.\n"),
         ("net/guides/deep/b.md", "A bare title\n\n# Later\n\nText.\n"),
         ("net/guides/x.txt", "Text."),
@@ -1099,8 +1239,17 @@ fn pages_are_read_inside_their_own_folder_only() {
     let asked = json!({"documentation": {"Ours": "docs/own.md", "Taken away": null, "Absolute": "/etc"}});
     let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
     let pages: Vec<_> = parts.pages.iter().map(|p| (p.id.as_str(), p.title.as_str(), p.source.as_str())).collect();
-    assert_eq!(pages, [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]);
-    for expected in ["This project names the documentation `Absolute`: `/etc` leaves", "`Out`: `../secret` leaves", "`Gone`: `nowhere`", "`Code`: `guides/x.txt` is not a Markdown file", "`Guides`: `guides/"] {
+    assert_eq!(
+        pages,
+        [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]
+    );
+    for expected in [
+        "This project names the documentation `Absolute`: `/etc` leaves",
+        "`Out`: `../secret` leaves",
+        "`Gone`: `nowhere`",
+        "`Code`: `guides/x.txt` is not a Markdown file",
+        "`Guides`: `guides/",
+    ] {
         assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
     }
     assert_eq!(parts.problems.len(), 5, "{:?}", parts.problems);
@@ -1116,6 +1265,11 @@ fn a_ticket_belongs_to_the_bricks_it_names_as_its_work() {
     assert!(written.contains("- `feature/inbox`"), "{written}");
     // The features to check again are named in it, and are not what it works on.
     assert_eq!(board::named(&written), ["constraint/queue"]);
-    assert_eq!(board::named("See specs/bricks/feature/inbox.md, `feature/roadmap.ordered` and features/business/dev-flow/qa.md; net:mechanism/retry too."), ["feature/inbox", "feature/roadmap", "feature/dev-flow", "net:mechanism/retry"]);
+    assert_eq!(
+        board::named(
+            "See specs/bricks/feature/inbox.md, `feature/roadmap.ordered` and features/business/dev-flow/qa.md; net:mechanism/retry too."
+        ),
+        ["feature/inbox", "feature/roadmap", "feature/dev-flow", "net:mechanism/retry"]
+    );
     assert_eq!(board::named("The feature/ folder, a feature or/and data / x, https://example.org/data/Report"), Vec::<String>::new());
 }

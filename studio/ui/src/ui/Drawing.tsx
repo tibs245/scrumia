@@ -9,11 +9,36 @@ const heightOf = (el: HTMLIFrameElement) => (el.contentDocument?.body ? el.conte
 export function Drawing({ html, title }: { html: string; title: string }) {
   const [height, setHeight] = useState(heights.get(html));
   const watch = useRef<ResizeObserver>(null);
-  const measure = (el: HTMLIFrameElement) => { const h = heightOf(el); if (h) { heights.set(html, h); setHeight(h); } };
+  const measure = (el: HTMLIFrameElement) => {
+    const h = heightOf(el);
+    if (h) {
+      heights.set(html, h);
+      setHeight(h);
+    }
+  };
   return (
-    <iframe sandbox="allow-same-origin" srcDoc={html} title={title} style={height ? { height } : undefined}
-      onLoad={(e) => { const el = e.currentTarget; measure(el); watch.current?.disconnect(); watch.current = new ResizeObserver(() => measure(el)); watch.current.observe(el); }}
+    <iframe
+      sandbox="allow-same-origin"
+      srcDoc={html}
+      title={title}
+      style={height ? { height } : undefined}
+      onLoad={(e) => {
+        const el = e.currentTarget;
+        measure(el);
+        watch.current?.disconnect();
+        watch.current = new ResizeObserver(() => measure(el));
+        watch.current.observe(el);
+      }}
       ref={() => () => watch.current?.disconnect()}
-      className={css({ width: "full", minHeight: "200px", display: "block", border: "1px solid", borderColor: "border", borderRadius: "md", bg: "surface" })} />
+      className={css({
+        width: "full",
+        minHeight: "200px",
+        display: "block",
+        border: "1px solid",
+        borderColor: "border",
+        borderRadius: "md",
+        bg: "surface",
+      })}
+    />
   );
 }

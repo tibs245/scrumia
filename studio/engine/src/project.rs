@@ -107,7 +107,10 @@ impl Project {
         let Some((lang, own)) = place.filter(|(_, i)| brick::is_id(i)) else {
             // A fault in what a module ships is its author's business.
             if module.is_none() {
-                self.unreadable.push((path.into(), format!("expected {}<language>/<kind>/<name>.md, the language as `fr` or `pt-br`", summary::FOLDER)));
+                self.unreadable.push((
+                    path.into(),
+                    format!("expected {}<language>/<kind>/<name>.md, the language as `fr` or `pt-br`", summary::FOLDER),
+                ));
             }
             return;
         };
@@ -159,7 +162,13 @@ impl Project {
     }
 
     fn completed_by(mut self, compose: impl FnOnce() -> Composition) -> Self {
-        let proposed = self.proposals.values().flat_map(|p| &p.changes).filter_map(|c| if let Change::Use { target, .. } = c { Some(target) } else { None });
+        let proposed = self.proposals.values().flat_map(|p| &p.changes).filter_map(|c| {
+            if let Change::Use { target, .. } = c {
+                Some(target)
+            } else {
+                None
+            }
+        });
         if self.bricks.values().flat_map(|b| &b.uses).chain(proposed).any(|u| module::split(&u.id).is_some()) {
             let composition = compose();
             module::bring(&mut self, &composition);
@@ -232,11 +241,7 @@ impl Project {
     }
 
     pub fn dependent_features(&self, ids: &BTreeSet<String>) -> BTreeSet<String> {
-        ids.iter()
-            .flat_map(|t| self.dependents(t))
-            .map(|(d, _)| d)
-            .filter(|d| d.starts_with("feature/") && !ids.contains(d))
-            .collect()
+        ids.iter().flat_map(|t| self.dependents(t)).map(|(d, _)| d).filter(|d| d.starts_with("feature/") && !ids.contains(d)).collect()
     }
 
     /// Resolves an id, a short name, or an identifier from the per-feature format.

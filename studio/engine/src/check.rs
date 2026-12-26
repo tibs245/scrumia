@@ -70,7 +70,10 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
         for (target, by) in project.overwritten(&together).into_iter().filter(|(_, by)| by.len() > 1) {
             let by: Vec<_> = by.into_iter().collect();
-            out.push(error(&b.id, format!("{} reads {} rules that overwrite {target}: {}. Let one overwrite the other", b.id, by.len(), by.join(" and "))));
+            out.push(error(
+                &b.id,
+                format!("{} reads {} rules that overwrite {target}: {}. Let one overwrite the other", b.id, by.len(), by.join(" and ")),
+            ));
         }
         if let Some(cycle) = cycle(project, &b.id) {
             out.push(error(&b.id, format!("{} includes itself: {}", b.id, cycle.join(" -> "))));
@@ -99,7 +102,9 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
             out.push(error(&b.id, format!("{} carries `{i}`, which is not an icon of the studio", b.id)));
         }
         // Two branches may each take the same picture in good faith: nothing is broken by it.
-        if let Some(first) = b.icon.as_ref().filter(|_| b.module().is_none()).and_then(|i| crate::icon::carrier(project, i)).filter(|x| x.id != b.id) {
+        if let Some(first) =
+            b.icon.as_ref().filter(|_| b.module().is_none()).and_then(|i| crate::icon::carrier(project, i)).filter(|x| x.id != b.id)
+        {
             out.push(warning(&b.id, format!("{} has the same icon as {}: a picture tells one brick from the others", b.id, first.id)));
         }
         if b.area.is_some() && b.kind() != "feature" {
@@ -122,17 +127,28 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
         if b.kind() != "feature" && b.module().is_none() && !b.facts.iter().any(|f| f.view == "Why") {
             let says = if b.kind() == "constraint" { "what it `protects`" } else { "what it `serves`" };
-            out.push(warning(&b.id, format!("{} does not say why it exists: add a Why that names {says}, and its `origin` when it is known", b.id)));
+            out.push(warning(
+                &b.id,
+                format!("{} does not say why it exists: add a Why that names {says}, and its `origin` when it is known", b.id),
+            ));
         }
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);
             if f.view == "Criteria" && b.module().is_none() && !f.text.contains("Test:") {
-                out.push(warning(&b.id, format!("{here} names no test: end it with `Test:` and the test that proves it, or `none automated` and how it is checked")));
+                out.push(warning(
+                    &b.id,
+                    format!(
+                        "{here} names no test: end it with `Test:` and the test that proves it, or `none automated` and how it is checked"
+                    ),
+                ));
             }
             let known: &[&str] = if f.view == "Scope" { &SCOPE } else { &CASES };
             match &f.case {
-                Some(c) if !known.contains(&c.as_str()) => out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", known.join(", ")))),
-                None if f.view == "Scope" => out.push(error(&b.id, format!("{here} says neither `(in)` nor `(out)`: a scope tells what is covered from what is not"))),
+                Some(c) if !known.contains(&c.as_str()) => {
+                    out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", known.join(", "))))
+                }
+                None if f.view == "Scope" => out
+                    .push(error(&b.id, format!("{here} says neither `(in)` nor `(out)`: a scope tells what is covered from what is not"))),
                 _ => {}
             }
             if cites_ticket(&f.text) {
@@ -199,7 +215,12 @@ fn both_formats(project: &Project) -> Vec<Finding> {
         .legacy
         .iter()
         .filter(|l| project.bricks.contains_key(&format!("feature/{}", name(&l.id))))
-        .map(|l| error(&l.id, format!("{} is also written as feature/{}: a feature exists in one format only, delete the older one", l.id, name(&l.id))))
+        .map(|l| {
+            error(
+                &l.id,
+                format!("{} is also written as feature/{}: a feature exists in one format only, delete the older one", l.id, name(&l.id)),
+            )
+        })
         .collect()
 }
 
@@ -209,7 +230,12 @@ pub fn rules(project: &Project) -> Vec<Finding> {
 }
 
 fn decisions(project: &Project) -> Vec<Finding> {
-    let of = |d: &crate::decision::Decision| crate::decision::findings(project, d).into_iter().map(|(wrong, m)| if wrong { error(&crate::decision::path(&d.id), m) } else { warning(&crate::decision::path(&d.id), m) }).collect::<Vec<_>>();
+    let of = |d: &crate::decision::Decision| {
+        crate::decision::findings(project, d)
+            .into_iter()
+            .map(|(wrong, m)| if wrong { error(&crate::decision::path(&d.id), m) } else { warning(&crate::decision::path(&d.id), m) })
+            .collect::<Vec<_>>()
+    };
     project.decisions.values().flat_map(of).collect()
 }
 

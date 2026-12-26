@@ -286,9 +286,7 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     out.extend(p.touches.iter().filter(|t| !is_id(t)).map(|t| format!("{t} is still in the per-feature format: convert it first.")));
     if !p.changes.iter().any(|c| match c {
         Change::Add { fact, .. } => fact.view == "Criteria",
-        Change::Change { brick, name, .. } => {
-            project.bricks.get(brick).and_then(|b| b.fact(name)).is_some_and(|f| f.view == "Criteria")
-        }
+        Change::Change { brick, name, .. } => project.bricks.get(brick).and_then(|b| b.fact(name)).is_some_and(|f| f.view == "Criteria"),
         _ => false,
     }) {
         out.push("No criterion: nothing would say that it is done.".into());
@@ -334,7 +332,9 @@ pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
                     .iter()
                     .filter_map(|c| match c {
                         Change::Add { brick, fact } if fact.view == "Criteria" => Some(format!("{brick}.{}", fact.name)),
-                        Change::Change { brick, name, .. } if next.bricks[brick].fact(name).is_some_and(|f| f.view == "Criteria") => Some(c.target()),
+                        Change::Change { brick, name, .. } if next.bricks[brick].fact(name).is_some_and(|f| f.view == "Criteria") => {
+                            Some(c.target())
+                        }
                         _ => None,
                     })
                     .collect(),
@@ -384,7 +384,11 @@ pub fn ticket_body(t: &Ticket) -> String {
     out += &list(LANDS_FIRST, &t.after, "Nothing.");
     out += &list(TO_RECHECK, &t.recheck, "None beyond the brick itself.");
     out += "\n## To complete by hand\n\nCode files touched, size, risk, and the order against tickets of other proposals.\n";
-    out + &format!("\nFrom proposal `{}`, deleted when it was approved: `git log --diff-filter=D -- {}` gives it back.\n", t.proposal, path(&t.proposal))
+    out + &format!(
+        "\nFrom proposal `{}`, deleted when it was approved: `git log --diff-filter=D -- {}` gives it back.\n",
+        t.proposal,
+        path(&t.proposal)
+    )
 }
 
 /// Pairs of proposals that write the same thing: approving one makes the other stale.
