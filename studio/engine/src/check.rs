@@ -2,6 +2,7 @@
 //! for whoever wrote the brick.
 
 use crate::brick::{View, START};
+use crate::module::{self, Gone, Missing};
 use crate::navigation;
 use crate::project::Project;
 use crate::proposal::{self, State};
@@ -29,6 +30,7 @@ fn warning(about: &str, message: String) -> Finding {
 
 pub fn all(project: &Project) -> Vec<Finding> {
     let mut out: Vec<Finding> = project.unreadable.iter().map(|(f, m)| error(f, format!("{f}: {m}"))).collect();
+    out.extend(modules(project));
     out.extend(bricks(project));
     out.extend(both_formats(project));
     out.extend(proposals(project));
@@ -44,7 +46,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
     for b in project.bricks.values().filter(|b| project.is_reached(&b.id)) {
         for u in &b.uses {
             let Some(target) = project.bricks.get(&u.id) else {
-                out.push(error(&b.id, missing(&format!("{} uses", b.id), &u.id)));
+                out.push(error(&b.id, missing(project, &format!("{} uses", b.id), &u.id)));
                 continue;
             };
             for p in target.params.iter().filter(|p| !u.args.contains_key(*p)) {
@@ -165,8 +167,21 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
     out
 }
 
-fn missing(who: &str, what: &str) -> String {
-    match crate::module::split(what) {
+/// One line for each module that is not here, with the features that lose its rules. Not
+/// having installed one is this machine's state; losing its rules, or its source, is the project's.
+fn modules(project: &Project) -> Vec<Finding> {
+    let of = |m: &Missing| {
+        let own = |id: &str| module::split(id).is_some_and(|(x, _)| x == m.module);
+        let used = project.bricks.values().flat_map(|b| &b.uses).map(|u| u.id.clone()).filter(|id| own(id)).collect();
+        let without = project.dependent_features(&used);
+        Finding { error: !used.is_empty() || m.why == Gone::Withdrawn, about: module::CONFIG.into(), message: m.said(&without) }
+    };
+    project.missing.iter().map(of).collect()
+}
+
+fn missing(project: &Project, who: &str, what: &str) -> String {
+    match module::split(what) {
+        Some((m, own)) if project.missing.iter().any(|x| x.module == m) => format!("{who} {own} from the module {m}, which is not here"),
         Some((m, own)) => format!("{who} {own} from the module {m}, which does not ship it or is not installed here"),
         None => format!("{who} {what}, which does not exist"),
     }
@@ -180,7 +195,7 @@ fn moves(project: &Project) -> Vec<Finding> {
     let mut out = vec![];
     for b in navigation::features(project) {
         for m in b.leads.iter().filter(|m| !project.bricks.contains_key(&m.id)) {
-            out.push(error(&b.id, missing(&format!("{} leads to", b.id), &m.id)));
+            out.push(error(&b.id, missing(project, &format!("{} leads to", b.id), &m.id)));
         }
     }
     for j in navigation::journeys(project) {
@@ -190,7 +205,7 @@ fn moves(project: &Project) -> Vec<Finding> {
             let here = format!("journey {}, step {}", j.id, n + 1);
             let real = project.bricks.get(&s.step.at).is_some_and(|b| s.step.rule.as_ref().is_none_or(|r| b.fact(r).is_some()));
             if !real {
-                out.push(error(&about, missing(&format!("{here} names"), &s.step.name())));
+                out.push(error(&about, missing(project, &format!("{here} names"), &s.step.name())));
             }
             if !s.offered && exists(&s.step.at) && exists(&j.steps[n - 1].step.at) {
                 out.push(warning(&about, format!("{here}: nothing says how one goes from {} to {}", j.steps[n - 1].step.at, s.step.at)));

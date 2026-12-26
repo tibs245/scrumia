@@ -18,7 +18,7 @@
 
 - Converting the former specs put side by side two sentences that disagree. Both were kept, because choosing is not a conversion's to do.
 - One rule exits with an error on a withdrawn module. The rule on what the check prints says nothing of any absent module.
-- Not built yet: the check cannot tell a withdrawn module from one this machine never installed. The proposal `notice-a-withdrawn-module` says how it could.
+- A withdrawn module is told from one this machine never installed by the listing of its marketplace, as last fetched.
 
 ## Options
 

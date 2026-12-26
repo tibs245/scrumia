@@ -15,6 +15,7 @@
 - `changed-at-its-source`: A brick of a module is not the project's to change: a proposal that rewords one is refused, and its page says which module it comes with.
 - `offered-then-shown`: The command line offers every brick of the installed modules to whoever writes; the screens show only those the project includes.
 - `data-only`: What a module ships for the specs and the studio is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine. Two commands are run all the same, by name, and no other: `scrumia-extends`, and the tracker module's `scrumia-board` when the person opens the tickets.
+- `missing-module-names-who-loses`: A module that is not here is said in one line, with why (withdrawn by its source, not installed on this machine, in conflict, or used without being declared) and the features that lose its rules, those that reach them through another brick included. It is to repair when a feature loses something or when its source withdrew it, and only to look at otherwise. What is to repair comes first among what waits for the person, before any decision.
 - `nothing-when-absent`: Without the module, none of its bricks, links or screens exist.
 
 ## Data
@@ -31,5 +32,7 @@
 - `absent-leaves-no-trace` (limit): Given a project that runs no module and names nothing itself, when it is opened, then nothing is asked of any tool and no part shows. Test: `a_project_without_modules_is_asked_nothing`.
 - `unknown-part-is-said` (limit): Given a module that asks for a part this studio does not have, when the project opens, then the studio names the module and the part, and shows everything else. Test: `studio/tests/window.js`.
 - `not-installed-is-said` (limit): Given a module the project declares and this machine lacks, when the project opens, then the studio names it once; a feature that includes one of its bricks is an error of the check. Test: `studio/tests/window.js`, `a_missing_module_is_named_and_its_bricks_are_not_the_projects_to_change`.
+- `withdrawn-names-the-features` (nominal): Given a module its marketplace no longer publishes, and two features that use its rules, one of them through another brick, when the project opens, then the studio names the module, its source, what to do and both features. Test: `a_withdrawn_module_names_its_source_and_the_features_that_lose_its_rules`, `studio/tests/window.js`.
+- `unread-list-blames-none` (limit): Given a list of modules that could not be read, when the specs are checked, then no module is said to be missing. Test: `a_list_of_modules_that_could_not_be_read_blames_none`.
 - `included-by-name` (nominal): Given a project that runs a module shipping a brick, when a feature includes that brick, then its text is read from the module and weighed with the feature. Test: `a_brick_of_a_module_is_included_by_name_and_weighed`.
 - `look-that-cannot-be-drawn-is-said` (limit): Given a module whose look names an unknown icon or colour, when the project opens, then the studio names the module and shows it in grey. Test: `a_module_gives_its_look`.

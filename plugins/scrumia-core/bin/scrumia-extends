@@ -67,7 +67,9 @@ Each source is looked for in its own place, all three in one pass:
                   (KEY=value, never committed) unless the environment already carries it.
   local           .scrumia/modules/<module>/, beside the configuration that declares it.
 
-A declaration no root answers is a declared absence. One that two distinct roots answer
+A declaration no root answers is a declared absence. Where this machine has fetched the
+marketplace of its source and the listing does not carry the module, it is withdrawn, and
+--check exits non-zero on it. One that two distinct roots answer
 is a conflict, named with both and bound to neither; --check exits non-zero on it. Only a
 bare name from the retired list can be answered in more than one place at once: there the
 narrowest wins and says so, so promoting a module never disables it.
@@ -84,8 +86,8 @@ a marketplace or from inside the project, the module is what is missing rather t
 sentence; naming the declaration key states the source and settles it either way.
 
 Reads $SCRUMIA_CONFIG (default .scrumia/config.yaml), $SCRUMIA_CONFIG_LOCAL (default
-.scrumia/config.local.yaml) and each module's own extends.json, registers.json and
-dependencies.jsonl. Writes nothing, anywhere.
+.scrumia/config.local.yaml), each module's own extends.json, registers.json and
+dependencies.jsonl, and the marketplaces the harness last fetched. Writes nothing, anywhere.
 EOF
   exit 2
 }
@@ -410,10 +412,30 @@ rows_for() {
     | sort_by([.scope, (if .when == "required" then 0 else 1 end), .module, .name])' <<<"$MODULES"
 }
 
+# What each marketplace this machine knows published when it was last fetched, by the
+# repository it comes from: the only thing that tells a module its source dropped from one
+# this machine never installed. A listing that cannot be read is left out, so nothing is
+# claimed from it.
+published() {
+  local known alias source at
+  known=${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-${HOME:-}/.claude}/plugins}/known_marketplaces.json
+  { [ ! -f "$known" ] || jq -r 'to_entries[] | .value as $v
+      | [ .key
+        , (($v.source.repo // $v.source.url // "") | sub("^[a-z+]+://[^/]+/"; "") | sub("^[^/@]+@[^/:]+:"; "")
+            | sub("/$"; "") | sub("\\.git$"; ""))
+        , ($v.installLocation // "") ]
+      | select(all(.[]; . != "")) | @tsv' "$known" 2>/dev/null; } |
+    while IFS=$'\t' read -r alias source at; do
+      [ ! -d "$at" ] || at=$at/.claude-plugin/marketplace.json
+      jq -c --arg a "$alias" --arg s "$source" \
+        'select(.plugins | type == "array") | {alias: $a, source: $s, names: [.plugins[].name]}' "$at" 2>/dev/null
+    done | jq -sc '.'
+}
+
 # Every declaration this project makes, with what it bound to. One list, so the register
 # tables, --modules and --check cannot disagree about what resolved.
 bindings() {
-  jq -c --argjson scopes "$SCOPES" "$BIND_DEFS"'
+  jq -c --argjson scopes "$SCOPES" --argjson published "$(published)" "$BIND_DEFS"'
     # An absent declaration still states where it would have come from — that is the whole
     # content of a declared absence (BR-8). A bare name from the retired list states none,
     # which is what the grammar replaced it for.
@@ -424,6 +446,10 @@ bindings() {
     . as $mods
     | [ bound(($scopes.project // []); $mods)[] | . + {scope: "project-wide"} ]
       + [ $scopes.apps[] | .name as $a | bound(.modules; $mods)[] | . + {scope: $a} ]
+    # Two marketplaces may serve one source: it is gone once none of them lists it.
+    | map(. as $d | [ $published[] | select(.source == $d.source) ] as $from
+          | if .state == "absent" and ($from | length) > 0 and all($from[]; .names | index($d.module) | not)
+            then .state = "withdrawn" | .marketplace = $from[0].alias else . end)
     # A conflict resolved nowhere, so it is credited with nowhere: naming the narrowest of
     # the roots it refused to pick between would read as the one it picked.
     | map({ key, module, source, scope, state, brought_by
@@ -432,7 +458,8 @@ bindings() {
                         elif .legacy then "any"
                         elif .source == "" then "(none)"
                         else (.source | tier) end )
-          , roots: [.roots[] | {location, root}] })' <<<"$MODULES"
+          , roots: [.roots[] | {location, root}] }
+          + (if .marketplace then {marketplace} else {} end))' <<<"$MODULES"
 }
 
 # A module's manifest names the modules it comes with, in the field the harness installs
@@ -479,6 +506,15 @@ conflict_lines() {
     | "`\(.key)` is answered by \(.roots | length) different modules — "
       + ([.roots[] | .location + " " + .root] | join(", "))
       + " — so it binds neither and contributes no directive. Nothing picks between them."' \
+    <<<"$1" | awk 'NF && !seen[$0]++'
+}
+
+withdrawn_lines() {
+  jq -r '.[] | select(.state == "withdrawn")
+    | "`\(.key)` is withdrawn: the marketplace `\(.marketplace)`, as this machine last fetched it, does not publish it. "
+      + (if .brought_by then "`\(.brought_by)` brings it: update that module."
+         else "Declare what its changelog names in its place, or take the key out of the configuration, then `claude plugin uninstall \(.module)@\(.marketplace)`." end)
+      + " If the listing is old, `claude plugin marketplace update \(.marketplace)` first."' \
     <<<"$1" | awk 'NF && !seen[$0]++'
 }
 
@@ -577,7 +613,7 @@ cmd_modules() {
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     note "$line"
-  done < <(conflict_lines "$all"; shadow_lines "$all")
+  done < <(conflict_lines "$all"; withdrawn_lines "$all"; shadow_lines "$all")
 }
 
 cmd_list() {
@@ -686,7 +722,7 @@ publisher_of() {
 
 cmd_check() {
   local failed=0 line all
-  # The one surface a conflict is fatal at (local-extension BR-9). Everywhere else it is
+  # The one surface a conflict or a withdrawal is fatal at (local-extension BR-9, BR-10). Everywhere else it is
   # reported and the composition carries on; here it is what it is — a declaration that
   # cannot be met, so nothing that depends on that module can be trusted to have run.
   all=$(bindings)
@@ -694,7 +730,7 @@ cmd_check() {
     [ -n "$line" ] || continue
     echo "$line" >&2
     failed=$((failed + 1))
-  done < <(conflict_lines "$all")
+  done < <(conflict_lines "$all"; withdrawn_lines "$all")
 
   # A shadow is met, so it is said and not counted. Said here because this is the surface
   # someone runs when asking what is wrong, and it was the only one staying silent.
@@ -912,6 +948,9 @@ reconcile_claims_file() {
       # file to repeat and no wording that would have been better; keying it by source is
       # the fix, and load_config and the shadow report already name it.
       verdict=unsourced
+    elif [ "$state" = withdrawn ]; then
+      # Nothing to restore: --check fails on it, and says what to do.
+      verdict=withdrawn
     elif [ "$keyed" = yes ]; then
       # The key is the one string carrying the module *and* its source, so a file naming it
       # has said where the capability would come from, in the configuration's own words.

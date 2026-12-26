@@ -15,4 +15,4 @@
 - `skipped-release-still-told` [a726d624]: A project that skips N and installs N+2 reads both entries, since the changelog is cumulative.
 - `removed-name-fails-by-name` [64d70db3]: A project still using a removed name fails at first use, naming the module, the version and the replacement.
 - `withdrawal-at-the-last-release, withdrawal-is-not-a-rename` [7f66fa42]: The last version of a withdrawn module must carry the breaking signal and announce a withdrawal, not a rename.
-- `dependency-check-says-so` [c074db32]: After a withdrawal, a project that updated its copy sees the check fail. It names the module, its source and what to do.
+- `dependency-check-says-so` [665346e0]: After a withdrawal, a project that updated its copy sees the check fail. It names the module, its source and what to do.

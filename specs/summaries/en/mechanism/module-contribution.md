@@ -6,6 +6,7 @@
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
 - `data-only` [38961c2c]: What a module ships is read, never run, except two known commands: the one that lists the modules, and the one that reads the tickets.
+- `missing-module-names-who-loses` [f240e5ea]: A missing module is told in one line, with the reason and every feature that loses its rules. What needs repair comes before everything else that waits.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
 - `look` [8c974e2a]: Each module gives its icon and colour, which set its rules, guides and links apart. Without them, it shows in grey.
@@ -13,5 +14,7 @@
 - `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.
 - `unknown-part-is-said` [09c56055]: A module asking for a part this studio lacks is named with it, and everything else shows.
 - `not-installed-is-said` [4d1aa792]: A module declared but absent from this machine is named once, and a feature including one of its bricks is an error the check reports.
+- `withdrawn-names-the-features` [1025a36e]: When a marketplace withdraws a module, the studio names it, says what to do, and lists the features that used its rules, even through another brick.
+- `unread-list-blames-none` [25aa7181]: When the list of modules cannot be read, no module is said to be missing.
 - `included-by-name` [5da9aaa4]: A brick shipped by a module is read from that module and weighed with the feature that includes it by name.
 - `look-that-cannot-be-drawn-is-said` [e1023507]: An unknown icon or colour in a module's look is reported with that module, which shows in grey.

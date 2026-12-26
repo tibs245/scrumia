@@ -56,7 +56,9 @@ def run(args: list[str], config: Path, local: Path | None = None, shared: Path |
     fail on whose machine it ran.
     """
     env = {**os.environ, "SCRUMIA_MODULE_DIR": "plugins", "NO_COLOR": "1",
-           "SCRUMIA_CONFIG": str(config), "SCRUMIA_SHARED_DIR": str(shared) if shared else ""}
+           "SCRUMIA_CONFIG": str(config), "SCRUMIA_SHARED_DIR": str(shared) if shared else "",
+           # Nor what the marketplaces of that machine publish.
+           "CLAUDE_CONFIG_DIR": "/nonexistent", "CLAUDE_CODE_PLUGIN_CACHE_DIR": ""}
     env["SCRUMIA_CONFIG_LOCAL"] = str(local) if local else "/nonexistent/config.local.yaml"
     proc = subprocess.run([str(TOOL), *args], cwd=ROOT, env=env,
                           capture_output=True, text=True, timeout=60)
@@ -966,6 +968,58 @@ apps:
     shutil.rmtree(project)
 
 
+def machine_knowing(*markets: tuple[str, dict, list[str] | None]) -> Path:
+    """The settings folder of a machine, with what each marketplace published when it was
+    last fetched. None stands for a listing that cannot be read."""
+    home = Path(tempfile.mkdtemp(prefix="scrumia-machine-"))
+    known: dict = {}
+    (home / "plugins").mkdir()
+    for alias, source, names in markets:
+        at = home / "plugins" / "marketplaces" / alias
+        (at / ".claude-plugin").mkdir(parents=True)
+        listing = "{" if names is None else json.dumps({"name": alias, "plugins": [{"name": n} for n in names]})
+        (at / ".claude-plugin" / "marketplace.json").write_text(listing, encoding="utf-8")
+        known[alias] = {"source": source, "installLocation": str(at)}
+    (home / "plugins" / "known_marketplaces.json").write_text(json.dumps(known), encoding="utf-8")
+    return home
+
+
+def test_ac14_a_withdrawn_module_fails_the_check_and_an_absent_one_does_not() -> None:
+    print("AC-14 — a module its marketplace no longer lists is withdrawn, not merely absent")
+    config = config_with("""
+modules:
+  "acme/market:gone": {}
+  "acme/market:kept": {}
+  "tibs245/scrumia:scrumia-core": {}
+""")
+    github = {"source": "github", "repo": "acme/market"}
+    ssh = {"source": "git", "url": "git@example.org:acme/market.git"}
+    other = {"source": "github", "repo": "acme/other"}
+
+    def told(*markets):
+        env = {**os.environ, "SCRUMIA_MODULE_DIR": "plugins", "SCRUMIA_CONFIG": str(config), "SCRUMIA_SHARED_DIR": "",
+               "SCRUMIA_CONFIG_LOCAL": "/nonexistent", "CLAUDE_CONFIG_DIR": str(machine_knowing(*markets))}
+        env.pop("CLAUDE_CODE_PLUGIN_CACHE_DIR", None)
+        ask = lambda *a: subprocess.run([str(TOOL), *a], cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+        states = {m["module"]: m["state"] for m in json.loads(ask("--modules", "--json").stdout)}
+        done = ask("--check")
+        return states, done.returncode, done.stderr
+
+    for name, source in (("github", github), ("git address", ssh)):
+        states, code, err = told(("market", source, ["kept"]))
+        check(f"{name}: only the one no longer listed is withdrawn",
+              (states["gone"], states["kept"], states["scrumia-core"]) == ("withdrawn", "absent", "resolved"), states)
+        check(f"{name}: the check fails and names the module, its source and the marketplace",
+              code == 1 and "`acme/market:gone` is withdrawn" in err and "gone@market" in err
+              and "acme/market:kept" not in err, err)
+    for name, markets in (("no marketplace known", []), ("another marketplace known", [("other", other, ["kept"])]),
+                          ("a listing that cannot be read", [("market", github, None)]),
+                          ("a second marketplace of that source still lists it",
+                           [("old", github, ["kept"]), ("new", github, ["kept", "gone"])])):
+        states, code, err = told(*markets)
+        check(f"{name}: nothing claims it was withdrawn", states["gone"] == "absent" and code == 0, err)
+
+
 def test_a_project_with_no_claude_md_claims_nothing() -> None:
     print("no CLAUDE.md anywhere is reported and is not a failure")
     absent = """
@@ -1223,6 +1277,7 @@ def main() -> int:
     test_claims_matches_a_name_at_its_edges_and_only_where_reach_is_at_stake()
     test_claims_answers_for_a_shadow_a_conflict_and_a_named_file()
     test_a_module_brings_the_ones_its_manifest_names()
+    test_ac14_a_withdrawn_module_fails_the_check_and_an_absent_one_does_not()
     test_a_project_with_no_claude_md_claims_nothing()
     test_claims_refuses_to_answer_when_it_could_not_read()
     test_ac14_per_app_stub_is_reconciled_against_its_own_scope()

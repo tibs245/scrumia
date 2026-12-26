@@ -5,6 +5,7 @@ import { briefly, Translator } from "~/features/decisions/translation";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { useProject, waiting, waitingCount } from "~/lib/model";
+import { told } from "~/lib/told";
 import type { Decision, Finding, Proposal } from "~/lib/types";
 import { CardLink } from "~/ui/Card";
 import { Cards, measure, Part } from "~/ui/layout";
@@ -41,7 +42,7 @@ export function Problems({ all }: { all: Finding[] }) {
       {all.map((f, i) => (
         <li key={i}>
           <span lang="">
-            <Prose>{f.message}</Prose>
+            <Prose>{told(f.message)}</Prose>
           </span>
           {m.bricks.has(f.about) && (
             <>
@@ -68,6 +69,9 @@ export function TodoScreen() {
     <>
       <H1>{waitingCount(m) ? t("What waits for you") : t("Nothing waits for you")}</H1>
       <Translator texts={[...decisions, ...alone].flatMap(briefly)} />
+      <Some sign="triangle-alert" title={t("To repair")} n={errors.length}>
+        <Problems all={errors} />
+      </Some>
       <Some sign="scale" title={t("To decide")} hint={t("The most pressing first. Each has a suggested answer.")} n={decisions.length}>
         <Choices all={decisions} />
       </Some>
@@ -78,9 +82,6 @@ export function TodoScreen() {
         n={alone.length}
       >
         <Choices all={alone} />
-      </Some>
-      <Some sign="triangle-alert" title={t("To repair")} n={errors.length}>
-        <Problems all={errors} />
       </Some>
       <Some sign="eye" title={t("To look at")} n={looks.length}>
         <Problems all={looks} />

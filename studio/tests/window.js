@@ -20,7 +20,7 @@ fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n
 execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
 // A module and links of its own, found by the real tool, and a browser that only writes down what it is given.
 const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, at)), { recursive: true }); fs.writeFileSync(path.join(project, at), text, { mode }); };
-put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
+put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\n  "acme/market:left": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
 put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n    documentation:\n      Notes of this machine: notes\n");
 put("notes/mine.md", "# Kept here\n\nOnly on this machine.\n");
 put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
@@ -31,6 +31,10 @@ put("modules/net/guides/more/limit.md", "# How long to wait\n\nA zebra waits ten
 put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n- `ten`: Ten seconds at most.\n");
 put("specs/bricks/feature/window-test.md", "# Included by the window test\n\n- area: Specs and studio\n- uses: net:constraint/limit\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
+// What the marketplace of this machine still publishes: one module it lacks, not the other.
+put("machine/plugins/known_marketplaces.json", JSON.stringify({ market: { source: { source: "github", repo: "acme/market" }, installLocation: path.join(project, "machine/market") } }));
+put("machine/market/.claude-plugin/marketplace.json", '{ "name": "market", "plugins": [{ "name": "net" }, { "name": "gone" }] }');
+put("specs/bricks/feature/window-lost.md", "# Loses a rule in the window test\n\n- area: Specs and studio\n- uses: left:constraint/calm\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 // The real reader of the board, on a GitHub that is only a file.
 const plugins = path.join(__dirname, "../../plugins");
 fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, "modules/scrumia-github-project"));
@@ -61,7 +65,7 @@ git(project, "fetch", "origin");
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
-const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings } });
+const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, CLAUDE_CONFIG_DIR: path.join(project, "machine") } });
 let session;
 
 async function call(method, route, body) {
@@ -198,6 +202,9 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await go("#/todo");
   await shows("net asks for hologram, a part this studio does not have");
   await shows("gone is not installed on this machine");
+  await shows("left was withdrawn: acme/market does not publish it");
+  await shows("These features lose its rules: feature/window-lost");
+  await shot("a-withdrawn-module");
   await go("#/brick/net:constraint/limit");
   await shows("Comes with the module net");
   await go("#/documentation");

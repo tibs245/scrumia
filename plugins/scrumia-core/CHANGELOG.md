@@ -12,6 +12,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-extends` — declaring a module declares the ones its manifest names in
   `dependencies`, from the same source and in the same scope. `--modules` says what came with
   what, and `--claims` asks no sentence about a module nobody wrote down.
+- `scrumia-extends` — a declared module its marketplace no longer lists, as this machine
+  last fetched it, is `withdrawn` and no longer `absent`: `--check` fails on it and names the
+  module, its source and what to do. With no listing to read, nothing is claimed.
 ### Changed
 - `scrumia-extend` and `scrumia-compose` say how a module brings others, and not to declare
   those again.

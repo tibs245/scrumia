@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::board;
-use scrumia_spec::module::{self, Composition, Module, Parts};
+use scrumia_spec::module::{self, Composition, Gone, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
@@ -1081,7 +1081,7 @@ fn with_a_module() -> (Tree, Composition) {
         ("net/bricks/data/spare.md", "# Spare\n\nnot in the format\n"),
     ]);
     let modules = vec![module(&t, "net")];
-    (t, Composition { modules, problems: vec![] })
+    (t, Composition { modules, ..Composition::default() })
 }
 
 #[test]
@@ -1103,7 +1103,13 @@ fn a_brick_of_a_module_is_included_by_name_and_weighed() {
 fn a_missing_module_is_named_and_its_bricks_are_not_the_projects_to_change() {
     let (t, _) = with_a_module();
     let found = errors(&Project::open_with(&t.0, &Composition::default()).unwrap());
-    assert!(found.len() == 1 && found[0].contains("mechanism/retry from the module net"), "{found:?}");
+    assert_eq!(
+        found,
+        [
+            "`net` is not declared in `.scrumia/config.yaml`, and rules of it are used here. These features lose its rules: `feature/pay`.",
+            "feature/pay uses mechanism/retry from the module net, which is not here"
+        ]
+    );
     t.write(
         "specs/proposals/other.md",
         "# Other\n\n- state: undecided\n- reason: Because.\n\n## Changes\n\n- add `net:mechanism/retry.more` in Rules: Four times.\n",
@@ -1119,7 +1125,7 @@ fn a_module_asks_for_parts_and_what_is_unknown_is_said() {
         ("net/studio.json", r#"{"links": {"Official guide": "https://example.org/guide", "Trap": "javascript:alert(1)"}, "hologram": {}}"#),
         ("broken/studio.json", "{"),
     ]);
-    let c = Composition { modules: ["net", "broken", "quiet"].map(|n| module(&t, n)).into(), problems: vec![] };
+    let c = Composition { modules: ["net", "broken", "quiet"].map(|n| module(&t, n)).into(), ..Composition::default() };
     let asked = json!({"links": {"Staging": "https://staging.example.org", "Gone": null}});
     let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
     let links: Vec<_> = parts.links.iter().map(|l| (l.name.as_str(), l.module.as_deref())).collect();
@@ -1143,7 +1149,7 @@ fn a_module_gives_its_look() {
             &INBOX.replace("- uses: constraint/queue", "- uses: net:constraint/limit\n- uses: constraint/queue"),
         ),
     ]);
-    let c = Composition { modules: ["net", "odd", "dull"].map(|n| module(&t, n)).into(), problems: vec![] };
+    let c = Composition { modules: ["net", "odd", "dull"].map(|n| module(&t, n)).into(), ..Composition::default() };
     let parts = module::parts(&t.0, &c, &Ok(Default::default()));
     assert_eq!(
         parts.looks.iter().map(|l| (l.module.as_str(), l.icon.as_str(), l.colour.as_str())).collect::<Vec<_>>(),
@@ -1183,13 +1189,38 @@ fn a_module_not_found_here_is_said_once() {
         .to_string(),
     );
     assert_eq!(c.modules, [Module { name: "a".into(), root: "/x/a".into() }]);
-    assert!(
-        c.problems.len() == 2
-            && c.problems[0].contains("`b` is not installed")
-            && c.problems[1].contains("`c` is installed in two versions"),
-        "{:?}",
-        c.problems
+    assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("b", Gone::Absent), ("c", Gone::Conflict)]);
+}
+
+#[test]
+fn a_withdrawn_module_names_its_source_and_the_features_that_lose_its_rules() {
+    let (t, _) = with_a_module();
+    t.write("specs/bricks/mechanism/card.md", "# Card\n\n- uses: net:constraint/limit\n\n## Rules\n\n- `one`: One card.\n");
+    t.write("specs/bricks/feature/refund.md", "# Refund\n\n- uses: mechanism/card\n\n## Why\n\n- `v`: For whoever paid.\n\n## Criteria\n\n- `c`: It is given back. Test: none automated.\n");
+    let row = |module: &str, state: &str| json!({"module": module, "source": "acme/market", "state": state, "roots": []});
+    let c = module::read_rows(&json!([row("net", "withdrawn"), row("spare", "withdrawn"), row("away", "absent")]).to_string());
+    let p = Project::open_with(&t.0, &c).unwrap();
+    let lines: Vec<_> = check::all(&p).into_iter().filter(|f| f.about == module::CONFIG).map(|f| (f.error, f.message)).collect();
+    let gone = |m: &str| {
+        format!(
+            "`{m}` was withdrawn: `acme/market` does not publish it. Declare what replaces it, or take it out of `.scrumia/config.yaml`."
+        )
+    };
+    assert_eq!(
+        lines,
+        [
+            (true, gone("net") + " These features lose its rules: `feature/pay`, `feature/refund`."),
+            (true, gone("spare")),
+            (false, "`away` is not installed on this machine: what it adds does not show.".into()),
+        ]
     );
+}
+
+#[test]
+fn a_list_of_modules_that_could_not_be_read_blames_none() {
+    let (t, _) = with_a_module();
+    let c = Composition { problems: vec!["No answer.".into()], ..Composition::default() };
+    assert_eq!(Project::open_with(&t.0, &c).unwrap().missing, []);
 }
 
 #[test]
@@ -1202,7 +1233,7 @@ fn asks(t: &Tree, project: serde_json::Value, modules: &[(&str, serde_json::Valu
     for (name, asked) in modules {
         t.write(&format!("{name}/studio.json"), &asked.to_string());
     }
-    let c = Composition { modules: modules.iter().map(|(n, _)| module(t, n)).collect(), problems: vec![] };
+    let c = Composition { modules: modules.iter().map(|(n, _)| module(t, n)).collect(), ..Composition::default() };
     module::parts(&t.0, &c, &Ok(project.as_object().unwrap().clone()))
 }
 
@@ -1257,7 +1288,7 @@ fn pages_are_read_inside_their_own_folder_only() {
     for (to, at) in [("../../secret/s.md", "net/guides/link.md"), ("../../secret", "net/guides/folder"), ("..", "net/guides/loop")] {
         std::os::unix::fs::symlink(to, t.0.join(at)).unwrap();
     }
-    let c = Composition { modules: vec![module(&t, "net")], problems: vec![] };
+    let c = Composition { modules: vec![module(&t, "net")], ..Composition::default() };
     let asked = json!({"documentation": {"Ours": "docs/own.md", "Taken away": null, "Absolute": "/etc"}});
     let parts = module::parts(&t.0, &c, &Ok(asked.as_object().unwrap().clone()));
     let pages: Vec<_> = parts.pages.iter().map(|p| (p.id.as_str(), p.title.as_str(), p.source.as_str())).collect();

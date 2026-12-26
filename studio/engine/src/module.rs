@@ -7,8 +7,10 @@ use crate::brick;
 use crate::documentation::{self, Page};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
+use crate::word::words;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
+use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -21,10 +23,42 @@ pub struct Module {
     pub root: PathBuf,
 }
 
+words!(
+    /// Why a module is not here.
+    Gone { Withdrawn = "withdrawn", Absent = "absent", Conflict = "conflict", Undeclared = "undeclared" }
+);
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Missing {
+    pub module: String,
+    pub source: String,
+    pub why: Gone,
+}
+
+impl Missing {
+    /// `without` names the features that lose what it brought.
+    pub fn said(&self, without: &BTreeSet<String>) -> String {
+        let (m, source) = (&self.module, &self.source);
+        let what = match self.why {
+            Gone::Withdrawn => {
+                format!("`{m}` was withdrawn: `{source}` does not publish it. Declare what replaces it, or take it out of `{CONFIG}`.")
+            }
+            Gone::Absent => format!("`{m}` is not installed on this machine: what it adds does not show."),
+            Gone::Conflict => format!("`{m}` is installed in two versions and neither is chosen: what it adds does not show."),
+            Gone::Undeclared => format!("`{m}` is not declared in `{CONFIG}`, and rules of it are used here."),
+        };
+        if without.is_empty() {
+            return what;
+        }
+        format!("{what} These features lose its rules: {}.", without.iter().map(|f| format!("`{f}`")).collect::<Vec<_>>().join(", "))
+    }
+}
+
 /// The modules found on this machine, and what kept others from being found.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Composition {
     pub modules: Vec<Module>,
+    pub missing: Vec<Missing>,
     pub problems: Vec<String>,
 }
 
@@ -60,6 +94,8 @@ pub struct Link {
 #[derive(Deserialize)]
 struct Row {
     module: String,
+    #[serde(default)]
+    source: String,
     state: String,
     roots: Vec<Place>,
 }
@@ -81,8 +117,8 @@ pub fn compose(root: &Path) -> Composition {
     match ask(root, &["--modules", "--json"], &[]) {
         Ok(answer) => read_rows(&answer),
         Err(e) => Composition {
-            modules: vec![],
             problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")],
+            ..Composition::default()
         },
     }
 }
@@ -97,7 +133,7 @@ pub fn read_rows(answer: &str) -> Composition {
         }
     };
     for row in rows {
-        let problem = match (row.state.as_str(), row.roots.first()) {
+        let why = match (row.state.as_str(), row.roots.first()) {
             ("resolved" | "shadow", Some(at)) => {
                 let found = Module { name: row.module, root: at.root.clone() };
                 // One module declared by two apps is one module.
@@ -106,11 +142,12 @@ pub fn read_rows(answer: &str) -> Composition {
                 }
                 continue;
             }
-            ("conflict", _) => format!("`{}` is installed in two versions and neither is chosen: what it adds does not show.", row.module),
-            _ => format!("`{}` is not installed on this machine: what it adds does not show.", row.module),
+            // Whatever a newer tool says of it, it is not here.
+            (state, _) => Gone::from_word(state).unwrap_or(Gone::Absent),
         };
-        if !out.problems.contains(&problem) {
-            out.problems.push(problem);
+        let missing = Missing { module: row.module, source: row.source, why };
+        if !out.missing.contains(&missing) {
+            out.missing.push(missing);
         }
     }
     out
@@ -295,6 +332,20 @@ pub fn bring(project: &mut Project, composition: &Composition) {
             }
             project.bricks.insert(id, b);
         }
+    }
+    project.missing = composition.missing.clone();
+    // What could not be read cannot be said to be undeclared.
+    if composition.problems.is_empty() {
+        let used: BTreeSet<String> = project
+            .bricks
+            .values()
+            .filter(|b| b.module().is_none())
+            .flat_map(|b| &b.uses)
+            .filter_map(|u| Some(split(&u.id)?.0.into()))
+            .collect();
+        let known = |m: &String| composition.modules.iter().any(|x| x.name == *m) || composition.missing.iter().any(|x| x.module == *m);
+        let undeclared = used.into_iter().filter(|m| !known(m));
+        project.missing.extend(undeclared.map(|module| Missing { module, source: String::new(), why: Gone::Undeclared }));
     }
     // A fault in a brick nobody includes is its author's business, not this project's.
     let reached: Vec<_> = wrong.into_iter().filter(|(id, _)| project.is_reached(id)).collect();

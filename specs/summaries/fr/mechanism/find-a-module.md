@@ -16,7 +16,7 @@
 - `conflict, a-conflict-blocks-one-module` [e89fe452]: Deux modules pour une même clé forment un conflit : aucun n'est utilisé, et seule cette déclaration est bloquée. Seule la vérification des dépendances échoue alors.
 - `withdrawn-declaration` [e04498dc]: Une déclaration dont le module a quitté sa source est retirée, et la vérification des dépendances échoue.
 - `an-unreadable-configuration-stops` [d84c2d23]: Une configuration illisible est une erreur sur toutes les sorties. Une composition vide, elle, est légitime.
-- `modules-surface` [a74138f8]: La liste des modules montre le lieu de chaque module résolu, le lieu attendu d'un absent, et toutes les racines d'un conflit ou d'une `shadow`.
+- `modules-surface` [03b7db79]: La liste des modules montre le lieu de chaque module résolu, le lieu attendu d'un absent, le marché d'un module retiré, et toutes les racines d'un conflit ou d'une `shadow`.
 - `brought-is-shown` [b335eaf1]: Un module apporté par un autre est montré avec la clé qui l'apporte, et compté à part.
 - `register-table` [0aac94fd]: Un tableau de registre montre les modules résolus et les `shadow`, sans les absents ni les conflits, et ne fait jamais échouer.
 - `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
@@ -28,7 +28,7 @@
 - `reading-the-env-file` [11ebdc5f]: Le fichier local se lit ligne à ligne, en `CLÉ=valeur`. Rien n'est développé ni interprété, et seule `SCRUMIA_SHARED_DIR` est lue.
 - `binding` [64bf0e73]: Une déclaration lie une racine dont le nom et le lieu concordent. Une clé `local:` ne lie jamais un module publié.
 - `rank-is-written` [f57779dd]: La priorité `local`, `shared`, `marketplace` est écrite dans le code, non dans l'ordre de découverte.
-- `four-outcomes` [012100e7]: Chaque déclaration a un seul état : `resolved`, `absent`, `shadow` ou `conflict`, selon le nombre et le lieu des racines trouvées.
+- `five-outcomes` [4ac3ed92]: Chaque déclaration a un seul état : `resolved`, `absent`, `withdrawn`, `shadow` ou `conflict`, selon les racines trouvées et ce que son marché publie.
 - `three-sets-of-roots` [bbe0adae]: La plupart des lectures suivent les racines liées. Les contrôles d'identité en lisent un ensemble réduit par nom, en préférant la racine liée.
 - `no-new-dependency` [2efd82d7]: Aucun outil nouveau n'est requis : bash, jq et un lecteur YAML déjà présents suffisent.
 - `limit-ci` [e44dc3c5]: Limite connue : la CI n'exerce que le dossier de modules forcé, jamais le PATH. Les lieux partagé et local, eux, sont testés.
@@ -45,3 +45,5 @@
 - `bare-name-shadowed` [98c14274]: Un nom nu répondu par un module publié et une copie prend le lieu le plus étroit, nomme tous les lieux et la correction, sans échec.
 - `no-outside-path-versioned` [ef2bfc99]: Un module partagé est déclaré par sa clé `shared:`, aucun chemin hors du projet n'apparaît dans les fichiers versionnés, et le fichier local est exclu de Git.
 - `env-file-as-people-write-it` [3316d796]: Un fichier local mal écrit, avec `export`, espaces, guillemets ou commentaire, donne quand même le dossier partagé. Vide, ou nommant un dossier absent, il est signalé.
+- `withdrawn-read-from-the-source` [9dc4d0b7]: Ce qu'une source publie encore est lu dans la liste du marché que cette machine a reçue en dernier. Sans cette liste, rien n'est dit retiré.
+- `withdrawn-is-not-absent` [92656a33]: La vérification échoue pour un module que son marché a retiré, pas pour un module qui manque seulement ici.

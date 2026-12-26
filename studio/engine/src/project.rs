@@ -37,6 +37,8 @@ pub struct Project {
     pub area_words: BTreeMap<String, Vec<AreaWords>>,
     /// The words of the journeys and of the moves between screens, by language.
     pub phrases: BTreeMap<String, Vec<Phrase>>,
+    /// The modules it declares or uses that are not here.
+    pub missing: Vec<module::Missing>,
     /// What could not be read, as (file, message).
     pub unreadable: Vec<(String, String)>,
 }

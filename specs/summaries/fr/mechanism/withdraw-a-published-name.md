@@ -17,4 +17,4 @@
 - `skipped-release-still-told` [74fdf141]: Un projet qui saute N et installe N+2 lit les deux entrées, car le journal est cumulatif.
 - `removed-name-fails-by-name` [48ae8cec]: Un projet qui utilise encore un nom retiré échoue au premier usage, en nommant le module, la version et le remplacement.
 - `withdrawal-at-the-last-release, withdrawal-is-not-a-rename` [b2add791]: La dernière version d'un module retiré doit porter le signal de rupture et annoncer un retrait, non un renommage.
-- `dependency-check-says-so` [f3d3fea2]: Après un retrait, un projet qui a mis sa copie à jour voit la vérification échouer. Elle nomme le module, sa source et l'action à faire.
+- `dependency-check-says-so` [51c665d0]: Après un retrait, un projet qui a mis sa copie à jour voit la vérification échouer. Elle nomme le module, sa source et l'action à faire.

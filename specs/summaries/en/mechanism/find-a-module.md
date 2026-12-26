@@ -14,7 +14,7 @@
 - `conflict, a-conflict-blocks-one-module` [5ee63ae4]: Two modules for one key form a conflict: neither is used, and only that declaration is blocked. Only the dependency check then fails.
 - `withdrawn-declaration` [aab54041]: A declaration whose module has left its source is withdrawn, and the dependency check fails.
 - `an-unreadable-configuration-stops` [29afe20f]: An unreadable configuration is an error on every output. An empty composition, by contrast, is legitimate.
-- `modules-surface` [5185aba9]: The module list shows the place of each resolved module, the expected place of an absent one, and every root of a conflict or `shadow`.
+- `modules-surface` [556b374a]: The module list shows the place of each resolved module, the expected place of an absent one, the marketplace of a withdrawn one, and every root of a conflict or `shadow`.
 - `brought-is-shown` [6fb5d2bd]: A module brought in by another is shown with the key that brings it, and counted apart.
 - `register-table` [0609e283]: A register's table shows resolved modules and `shadow` ones, without absent or conflicting ones, and never fails.
 - `check-surface` [f95b60e8]: The check stays silent on a resolved module. It fails for a withdrawn or conflicting module, and names a `shadow` without counting it.
@@ -26,7 +26,7 @@
 - `reading-the-env-file` [2b1d214d]: The local file is read line by line, as `KEY=value`. Nothing is expanded or interpreted, and only `SCRUMIA_SHARED_DIR` is read.
 - `binding` [c8a5e120]: A declaration binds a root whose name and place agree. A `local:` key never binds a published module.
 - `rank-is-written` [79e516f7]: The priority `local`, `shared`, `marketplace` is written in the code, not taken from discovery order.
-- `four-outcomes` [53d0c112]: Each declaration has one state: `resolved`, `absent`, `shadow` or `conflict`, depending on how many roots are found, and where.
+- `five-outcomes` [ad31ffa1]: Each declaration has one state: `resolved`, `absent`, `withdrawn`, `shadow` or `conflict`, depending on the roots found and on what its marketplace lists.
 - `three-sets-of-roots` [5f2c424e]: Most reads follow the bound roots. Identity checks read a set reduced by name, preferring the bound root.
 - `no-new-dependency` [9c1214bb]: No new tool is needed: bash, jq and a YAML reader already present are enough.
 - `limit-ci` [00c9743c]: Known limit: CI only exercises the module folder override, never the PATH. The shared and local places are tested.
@@ -43,3 +43,5 @@
 - `bare-name-shadowed` [757ca8ab]: A bare name answered by a published module and a copy uses the narrowest place, names every place and the fix, and does not fail.
 - `no-outside-path-versioned` [d2f858f8]: A module from a shared folder is keyed `shared:`, no path outside the project appears in versioned files, and the local file is excluded from Git.
 - `env-file-as-people-write-it` [60e6b30a]: A local file written loosely, with `export`, spaces, quotes or a comment, still resolves the shared place. Empty, or naming a missing folder, it is reported.
+- `withdrawn-read-from-the-source` [528dbfa1]: What a source still publishes is read from the marketplace list this machine last fetched. Without that list, nothing is said to be withdrawn.
+- `withdrawn-is-not-absent` [7d2a847b]: The check fails on a module its marketplace dropped, not on one that is only missing here.

@@ -3,6 +3,17 @@ import { language } from "./language";
 /** What the engine answers about branches and folders, word for word as it writes it, and its French.
  * Whatever is not here, such as what git itself says, is shown as it came. */
 export const TOLD: Record<string, string> = {
+  // About the modules of the project.
+  "{what} These features lose its rules: {}.": "{what} Ces fonctionnalités perdent ses règles\u00a0: {1}.",
+  "`{m}` was withdrawn: `{source}` does not publish it. Declare what replaces it, or take it out of `{CONFIG}`.":
+    "`{m}` a été retiré\u00a0: `{source}` ne le publie pas. Déclarez ce qui le remplace, ou enlevez-le de `{CONFIG}`.",
+  "`{m}` is not installed on this machine: what it adds does not show.":
+    "`{m}` n'est pas installé sur cette machine\u00a0: ce qu'il apporte ne s'affiche pas.",
+  "`{m}` is installed in two versions and neither is chosen: what it adds does not show.":
+    "`{m}` est installé en deux versions, et aucune n'est choisie\u00a0: ce qu'il apporte ne s'affiche pas.",
+  "`{m}` is not declared in `{CONFIG}`, and rules of it are used here.":
+    "`{m}` n'est pas déclaré dans `{CONFIG}`, alors que ses règles servent ici.",
+  "{who} {own} from the module {m}, which is not here": "{who} {own} du module {m}, qui n'est pas là",
   "Git is not installed on this machine.": "Git n'est pas installé sur cette machine.",
   "There is no specs/bricks in this folder.": "Il n'y a pas de specs/bricks dans ce dossier.",
   "This project is not kept in git, so it has no branches and nothing can be recorded or sent.":
@@ -95,6 +106,8 @@ const rules = Object.entries(TOLD).map(([en, fr]) => {
   return { fr, names, all: new RegExp(`^${pieces.map((p, i) => (i % 2 ? "(.*?)" : literal(p))).join("")}$`, "s") };
 });
 const COUNTED: [RegExp, string][] = [
+  [/^uses (?=[\w-]+\/)/, "utilise "],
+  [/^leads to (?=[\w-]+\/)/, "mène à "],
   [/\b(\d+) files?( are| is)?\b/g, "$1 fichier(s)"],
   [/\b(\d+) recorded changes?\b/g, "$1 enregistrement(s)"],
   [/` on `origin`/g, "` sur `origin`"],

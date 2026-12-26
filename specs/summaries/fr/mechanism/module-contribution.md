@@ -8,6 +8,7 @@
 - `changed-at-its-source` [090a0db2]: Une brique d'un module ne se modifie pas dans le projet : une proposition qui la réécrit est refusée, et sa page dit quel module l'apporte.
 - `offered-then-shown` [4ddd4297]: La ligne de commande propose à qui écrit toutes les briques des modules installés, et les écrans ne montrent que celles que le projet inclut.
 - `data-only` [8a8b0b8e]: Ce qu'un module apporte est lu, jamais exécuté, sauf deux commandes connues : celle qui liste les modules, et celle qui lit les tickets.
+- `missing-module-names-who-loses` [9ccccb2d]: Un module qui manque est dit en une ligne, avec la raison et chaque fonctionnalité qui perd ses règles. Ce qui est à réparer passe avant tout le reste.
 - `nothing-when-absent` [d030064e]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
 - `files` [797d5db6]: Le module déclare ses pièces dans `studio.json`, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
 - `look` [3d5bc4db]: Chaque module donne son icône et sa couleur, qui distinguent ses règles, guides et liens du reste. Sans elles, il apparaît en gris.
@@ -15,5 +16,7 @@
 - `absent-leaves-no-trace` [e70d5a3f]: Un projet sans module, et sans rien nommer lui-même, ne demande rien à aucun outil et n'affiche aucune pièce.
 - `unknown-part-is-said` [6f69d161]: Un module qui demande une pièce absente de ce studio est nommé avec elle, et tout le reste s'affiche.
 - `not-installed-is-said` [d2254bf1]: Un module déclaré mais absent de cette machine est nommé une fois, et une fonctionnalité qui inclut une de ses briques est une erreur que le contrôle signale.
+- `withdrawn-names-the-features` [9eb7ed18]: Quand un marché retire un module, le studio le nomme, dit quoi faire, et liste les fonctionnalités qui utilisaient ses règles, même à travers une autre brique.
+- `unread-list-blames-none` [31fb4e92]: Quand la liste des modules ne peut pas être lue, aucun module n'est dit manquant.
 - `included-by-name` [114f3d56]: Une brique livrée par un module est lue dans ce module et pesée avec la fonctionnalité qui l'inclut par son nom.
 - `look-that-cannot-be-drawn-is-said` [cc3738dc]: Une icône ou une couleur inconnue dans le look d'un module est signalée avec ce module, qui s'affiche en gris.

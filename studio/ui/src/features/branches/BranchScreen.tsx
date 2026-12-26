@@ -3,7 +3,7 @@ import { css } from "styled-system/css";
 import { plural, rich, t, worded } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { branchQueries, workspaceQueries } from "~/lib/queries";
-import { reason } from "~/lib/told";
+import { reason, told } from "~/lib/told";
 import type { BranchDecision, BranchView, Kind, What } from "~/lib/types";
 import { Card } from "~/ui/Card";
 import { Fold } from "~/ui/Fold";
@@ -239,7 +239,7 @@ export function BranchScreen({ name }: { name: string }) {
           <ul className={css({ display: "grid", gap: "2" })}>
             {v.problems.map((f, i) => (
               <li key={i} lang="">
-                <Prose>{f.message}</Prose>
+                <Prose>{told(f.message)}</Prose>
               </li>
             ))}
           </ul>
