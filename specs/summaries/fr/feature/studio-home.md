@@ -9,7 +9,9 @@
 - `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
 - `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
 - `drawer` [c1dc55c0]: Choisir une brique ouvre un tiroir : son but en mots simples, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.
-- `views` [2b22abc6]: Un menu à gauche mène à chaque écran, et se replie sur un écran étroit. Tickets, documentation et liens apparaissent si un module ou le projet les apporte.
+- `views` [32038915]: Le menu range les écrans selon ce que vous venez faire : comprendre, décider, avancer, le projet. Ce qui vaut pour tous vos projets est à part.
+- `where-one-stands, the-way-back-is-written` [d5ed96e9]: Une ligne en haut dit où vous êtes et permet de revenir, étape par étape.
+- `movement-that-explains` [6924eb98]: De courts mouvements aident l'œil à suivre ce qui change. On peut les couper.
 - `to-do` [cb15b092]: Ce qui attend une personne rassemble les questions ouvertes, les choix pris seul par un agent, les idées prêtes ou non triées, et les incohérences. Les tickets n'y sont pas.
 - `quick-search` [e282fa83]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche depuis n'importe quel écran. Vide, elle propose les écrans. En tapant, elle trouve fonctionnalités, liens, briques, décisions, idées et règles.
 - `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.

@@ -5,6 +5,12 @@
 - uses: data/brick
 - uses: constraint/computed-never-stored
 - uses: data/summary
+- leads: feature/studio-home (the area of the feature is chosen)
+- leads: feature/studio-analysis (the tab of its weight is opened)
+- leads: feature/studio-board (the tab of its tickets is opened)
+- leads: feature/decision-register (a decision about it is opened)
+- leads: feature/studio-proposals (an idea about it is opened)
+- reached: anywhere
 - sketch: sketches/studio-map.html
 
 ## Why

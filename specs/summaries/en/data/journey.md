@@ -1,0 +1,9 @@
+- `file` [b63e8af3]: A journey is a small file: who the person is, what they came for, then what they do step by step.
+- `step` [7e5ea05e]: Each step names the screen where it happens. A journey has at least two.
+- `moves` [d6f5ec23]: Each screen says where it leads and how. The journeys only follow.
+- `a-screen-is-a-feature-that-shows` [327e3dc7]: A feature that shows something counts as a screen. The others are left off the map.
+- `asked-only-once-started, nothing-asked-before-the-first-move` [dee2a51b]: Nothing is asked of a project until it writes its first move. After that, a screen nothing leads to is said.
+- `a-dead-end-is-no-mistake` [4252a71b]: A screen that leads nowhere is shown, not reported: it may be the end of the way.
+- `whole-or-refused` [70a4b51f]: Without a person, a goal or a second step, a journey is refused.
+- `lost-screen-said` [e996ce69]: A screen nothing leads to is named.
+- `missing-passage-shown` [677d5cd1]: A step no screen offers is said on the journey.

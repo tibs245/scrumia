@@ -2,6 +2,7 @@
 
 - icon: settings-2
 - area: Specs and studio
+- reached: anywhere
 - sketch: sketches/studio-preferences.html
 
 ## Why
@@ -19,6 +20,7 @@
 
 - `typeface`: Standard, monospace, OpenDyslexic, or the one of the system. Each name is written in its own typeface.
 - `theme`: The system's, light or dark. Each has its own colours: by day a head is filled with the hue of its kind; by night it is dark, only tinted, with the hue on its mark and under it, and a drawing becomes light pencil on a dark page.
+- `movement`: As the system asks, or none.
 - `language`: The words of the studio are in English or in French, the system's unless one is chosen. What the tool says of a file stays in English.
 - `reading-language`: When the project lists several languages, titles, areas and summaries are read in the one chosen, the interface's at first. What is missing in it is read in the main one. The rules stay as the project wrote them.
 - `own-marks`: For each kind of brick and for the acceptance criteria, a colour and a symbol among those offered, emoji included. Two of them never wear the same colour: choosing one that is taken swaps them. The shape of the frame and the name stay, so the type is always readable. For each module of the project, a colour and a picture. One button goes back to the first settings.
@@ -26,7 +28,7 @@
 
 ## Data
 
-- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
+- `file`: `scrumia/preferences.json` under `XDG_CONFIG_HOME`, else `APPDATA`, else `~/.config`. Keys: `language`, `reading-language`, `font`, `theme`, `motion`, `<kind>-colour` and `<kind>-symbol` for each kind and for `criterion`, `module:<name>:colour` and `module:<name>:icon`. A key this version does not know is kept.
 
 ## Criteria
 

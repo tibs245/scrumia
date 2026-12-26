@@ -6,6 +6,7 @@
 - uses: data/sprint
 - uses: constraint/kept-on-the-machine (state = "the roadmap", owner = "the project root it was recorded in")
 - uses: constraint/one-write-queue (store = "the roadmap", things = "sprints recorded", owner = "project")
+- reached: anywhere
 - sketch: sketches/roadmap.html
 
 ## Why

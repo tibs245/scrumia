@@ -7,7 +7,7 @@
 - `bounded` [a425ced7]: Une source donne au plus 500 pages, et les fichiers cachés sont laissés de côté.
 - `read-only` [b6e43265]: Rien n'est modifié ici, et aucune page ne lance de script : son contenu, balises comprises, s'affiche en texte.
 - `export-carries-the-pages` [cd6e078a]: L'export d'une page garde le texte de la documentation nommée par le projet et ses modules. Les réglages propres à votre machine restent exclus.
-- `grouped` [a42198c4]: Les pages du projet viennent d'abord, puis celles de chaque module sous son nom, chacune sous son titre d'origine.
+- `grouped` [7c05ed4d]: Les pages du projet d'abord, puis celles de chaque module, réunies par dossier. Un champ en trouve une par son nom.
 - `links-in-a-page` [68dbf37a]: Un lien vers une autre page l'ouvre ici. Une adresse web ne s'ouvre que si c'est un lien du projet, sinon elle est écrite pour être copiée.
 - `searched-too` [a7045150]: La recherche rapide répond aussi avec ces pages, après les fonctionnalités et les règles.
 - `no-source-no-screen` [2d416a1d]: Sans aucune page, ni l'écran ni sa place dans le menu et la recherche n'existent.

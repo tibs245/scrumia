@@ -5,7 +5,7 @@
 - `bounded` [a9b601e9]: A source gives at most 500 pages, and hidden files are left out.
 - `read-only` [9c1173a4]: Nothing is edited here, and no page runs a script: its content, markup included, shows as text.
 - `export-carries-the-pages` [d63fa7a7]: An exported page keeps the text of the documentation the project and its modules name. Settings specific to your machine stay out.
-- `grouped` [ebecf6d1]: The project's pages come first, then each module's under its name, each under the title its source gave.
+- `grouped` [edfd37c5]: The project's pages first, then each module's, gathered by folder. A field finds one by its name.
 - `links-in-a-page` [38d0e7da]: A link to another page opens it here. A web address opens only if it is a link of the project, otherwise it is written out to copy.
 - `searched-too` [4f6f1356]: The quick search also answers with these pages, after the features and the rules.
 - `no-source-no-screen` [c55af5cf]: Without any page, neither the screen nor its place in the menu and the search exists.

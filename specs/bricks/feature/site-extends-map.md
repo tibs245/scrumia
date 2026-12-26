@@ -8,6 +8,7 @@
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
+- leads: feature/site-module-pages (a module is chosen in the list that follows)
 - sketch: sketches/site-extends-map.html
 
 ## Why

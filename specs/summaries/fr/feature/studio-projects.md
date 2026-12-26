@@ -1,0 +1,14 @@
+# Le studio : une fenêtre pour tous les projets [91bb938e]
+
+- `value` [aead21c4]: Vous qui suivez plusieurs projets passez de l'un à l'autre dans une seule fenêtre, en sachant toujours où vous êtes.
+- `measure` [a4b86ed2]: Rien ne le mesure aujourd'hui : on demande si chacun ouvre encore une fenêtre par projet.
+- `the-list-is-personal` [17628d16]: La liste des projets est à vous seul. En retirer un ne touche pas à son dossier.
+- `two-kinds-of-settings` [ba84a736]: Ce que l'équipe partage et ce que vous choisissez pour vous ne sont jamais sur le même écran.
+- `nothing-of-the-former-one` [ecea7182]: Quand un autre projet s'ouvre, rien de l'ancien ne reste à l'écran.
+- `project-and-branch-always-shown` [a6e05578]: Le projet et sa branche sont toujours nommés en haut du menu. C'est là qu'on en change.
+- `known-projects` [3fd533c8]: Une carte par projet, avec sa branche et son dossier.
+- `settings-of-the-project` [bc850c78]: Les réglages du projet s'affichent avec le fichier où chacun se change.
+- `file` [64ce5572]: La liste est un fichier, à côté de vos préférences.
+- `last-one-first` [048b4a5a]: Le dernier projet ouvert est en tête, et chacun n'y est qu'une fois.
+- `passes-from-one-to-the-other` [901067b4]: Ouvrir un projet puis l'autre montre les fonctionnalités de chacun.
+- `not-a-project-is-said` [d19f2a8e]: Un dossier qui n'est pas un projet est signalé, et la fenêtre reste où elle était.

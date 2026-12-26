@@ -1,0 +1,11 @@
+# Un parcours à travers les écrans [a05842b7]
+
+- `file` [a2a94f26]: Un parcours est un petit fichier : qui est la personne, ce qu'elle vient chercher, puis ce qu'elle fait étape par étape.
+- `step` [842533a0]: Chaque étape nomme l'écran où elle se passe. Un parcours en a au moins deux.
+- `moves` [642fb2f7]: Chaque écran dit où il mène, et comment. Les parcours ne font que suivre.
+- `a-screen-is-a-feature-that-shows` [f0232967]: Une fonctionnalité qui montre quelque chose compte comme un écran. Les autres ne sont pas sur le plan.
+- `asked-only-once-started, nothing-asked-before-the-first-move` [febf4091]: On ne demande rien à un projet tant qu'il n'a pas écrit un premier passage. Ensuite, un écran où rien ne mène est signalé.
+- `a-dead-end-is-no-mistake` [8015a2dd]: Un écran qui ne mène nulle part se voit, sans être signalé : c'est peut-être la fin du chemin.
+- `whole-or-refused` [812e0ab4]: Sans personne, sans but ou sans deuxième étape, un parcours est refusé.
+- `lost-screen-said` [59338886]: Un écran où rien ne mène est nommé.
+- `missing-passage-shown` [d8d9431f]: Une étape qu'aucun écran n'offre est signalée sur le parcours.

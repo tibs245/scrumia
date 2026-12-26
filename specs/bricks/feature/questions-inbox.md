@@ -8,6 +8,7 @@
 - uses: constraint/delivered-when-the-prompt-passes (carried = "a sent answer")
 - uses: constraint/kept-on-the-machine (owner = "the project root the questions were asked in", state = "the inbox")
 - uses: constraint/one-write-queue (owner = "project", store = "the inbox", things = "questions parked")
+- reached: anywhere
 - sketch: sketches/questions-inbox.html
 
 ## Why

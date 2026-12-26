@@ -3,6 +3,11 @@
 - icon: list-tree
 - area: Specs and studio
 - uses: data/brick
+- leads: feature/studio-map (a feature is read whole)
+- leads: feature/decision-register (a question that waits is opened)
+- leads: feature/studio-proposals (an idea that waits is opened)
+- leads: feature/studio-projects (no project is there to open)
+- reached: start
 - sketch: sketches/studio-home.html
 
 ## Why
@@ -19,7 +24,9 @@
 - `area-is-a-tag`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
 - `change-a-picture`: The drawer offers another picture for a brick, among those nobody carries. The choice is written with the brick, so everyone sees it. The copy that opens in a browser offers none.
 - `drawer`: Choosing a brick opens a drawer: what it is for, in plain words and in the person's language, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable.
-- `views`: A menu on the left leads to every screen: the features, the relations of one brick, the map of all; what waits for a person, the decisions, the roadmap; the analysis. The tickets, the documentation and the links are there when the project or a module brings some. On a narrow screen the menu folds.
+- `views`: A menu on the left leads to every screen, gathered by what one comes for: understand, decide, move forward, the project, then, apart, what holds for all one's projects. The tickets, the documentation and the links are there when the project or a module brings some; the branches and the projects, in the window only. On a narrow screen the menu folds.
+- `where-one-stands`: Under a screen of the menu, one line gives the way back from the menu to here, each step a link, and the menu marks the first of them. A brick shows its area, whatever way one came.
+- `movement-that-explains`: A screen appears, a drawer slides, a list unfolds, briefly, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
 - `to-do`: What waits for a person gathers the open questions, what an agent settled alone, the ideas ready to be approved, the ideas nobody has sorted, and what does not hold together. It is computed from the specs; tickets are not in it.
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
@@ -38,3 +45,4 @@
 - `shortcut-to-a-view` (nominal): Given the search just opened, when nothing is typed, then every screen is offered, and choosing one opens it. Test: `studio/tests/page.js`.
 - `no-answer-is-said` (limit): Given words nothing matches, when they are typed, then the search says so and Enter leads nowhere. Test: `studio/tests/page.js`.
 - `escape-gives-the-focus-back` (a11y): Given the search opened from a link that had the focus, when the person presses Escape, then the search closes and the link has the focus again. Test: `studio/tests/page.js`.
+- `the-way-back-is-written` (nominal): Given any screen that is not in the menu, when it is opened, then the way to it shows, ends with it, and every step leads somewhere. Test: `studio/tests/page.js`.

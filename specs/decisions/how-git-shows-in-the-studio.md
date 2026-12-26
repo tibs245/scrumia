@@ -1,0 +1,26 @@
+# How much of git does the studio show?
+
+- situation: Someone who has never used git settles a question in the studio. How do they pass the answer on to the others?
+- state: open
+- answer: four-moves
+- impact: high
+- domain: product
+- moment: design
+- about: feature/studio-branches.one-move-at-a-time
+
+## Why
+
+- Someone new needs to know at each step what has left their machine. One button that does everything hides it, and does the wrong thing the day it stops half way.
+
+## Context
+
+- Asked for: something simple and reliable, even for people who do not know git, with its usual words still there.
+
+## Options
+
+- `four-moves`: Four moves in everyday words, git's own beside each.
+  - for: One always knows what is done and what is left. Whoever learns git finds its words again.
+  - against: Three clicks to share one answer.
+- `one-button`: A single button that records and sends everything.
+  - for: One click.
+  - against: Sends things nobody meant to send, and is hard to explain when it fails.

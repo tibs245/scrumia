@@ -1,4 +1,4 @@
-- `file, head` [47549441]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, sketch.
+- `file, head` [a5b27642]: A brick is one Markdown file of one of four kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch.
 - `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
 - `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
 - `areas` [0e4ee092]: The project lists its areas in display order, one line each with icon, name, colour and scope. Without that list, areas show by name.

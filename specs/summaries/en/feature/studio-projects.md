@@ -1,0 +1,12 @@
+- `value` [83fbb665]: You who follow several projects pass from one to the other in one window, and always know where you are.
+- `measure` [3869883d]: Nothing measures it today: ask whether people still open one window per project.
+- `the-list-is-personal` [1aaf7f08]: The list of projects is yours alone. Taking one off it leaves its folder as it is.
+- `two-kinds-of-settings` [5d8a2b49]: What the team shares and what you choose for yourself are never on the same screen.
+- `nothing-of-the-former-one` [9299ec18]: When another project opens, nothing of the former stays on screen.
+- `project-and-branch-always-shown` [2e6ae167]: The project and its branch are always named at the top of the menu, where one changes them.
+- `known-projects` [39d66185]: One card per project, with its branch and its folder.
+- `settings-of-the-project` [15a8b731]: The settings of the project show with the file where each is changed.
+- `file` [42b02bd0]: The list is one file, beside your preferences.
+- `last-one-first` [d218b062]: The last project opened is first, and each is there once.
+- `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
+- `not-a-project-is-said` [ba2a774f]: A folder that is not a project is said, and the window stays where it was.

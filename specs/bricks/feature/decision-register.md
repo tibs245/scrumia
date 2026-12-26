@@ -5,6 +5,8 @@
 - uses: data/decision
 - uses: mechanism/submit-without-duplicate
 - uses: mechanism/news-for-agents
+- leads: feature/studio-map (a brick the answer concerns is opened)
+- reached: anywhere
 - sketch: sketches/decision-register.html
 
 ## Why

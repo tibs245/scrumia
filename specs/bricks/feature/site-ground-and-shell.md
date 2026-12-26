@@ -6,6 +6,7 @@
 - uses: constraint/site-actor-colours
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-both-languages
+- reached: anywhere
 - sketch: sketches/site-ground-and-shell.html
 
 ## Why

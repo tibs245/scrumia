@@ -1,6 +1,6 @@
 # Une brique [bbbf7f09]
 
-- `file, head` [18673c76]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, croquis.
+- `file, head` [d1fb9573]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.

@@ -3,6 +3,7 @@
 - icon: link
 - area: Specs and studio
 - uses: mechanism/module-contribution
+- reached: anywhere
 - sketch: sketches/studio-links.html
 
 ## Why

@@ -34,10 +34,6 @@
 - `module-contracts-elsewhere`: Out of scope: any single module's own settings or file layout. Each module documents what it reads under its own settings key in its own `README.md` (`feature/module-anatomy`); this feature holds only the shared rule that a contract must exist.
 - `summary-accuracy-unchecked`: Out of scope: whether a directive's one-line summary still describes its fragment. Nothing checks it and nothing can, since it is prose about prose. The mechanism narrows the drift to one line sitting beside the path it describes, instead of a paragraph in a different module, and claims no more. No exit is planned: closing it means reading English.
 
-## Screen
-
-- `no-interface`: This feature has no interface of its own. `feature/site-composer` and `feature/site-module-pages` are the site's rendering of a composition; neither implements the mechanism, they present it.
-
 ## Contract
 
 - `schema-ships-with-the-skill`: The field-by-field reference of the three data files, and how to open an extension point in a skill, ship inside `scrumia-core`'s `scrumia-extend` skill and are deliberately not restated here: a project must read the version matching the tooling it installed, not whatever this repository's `main` carries that day, and restating it guarantees the two diverge.
@@ -53,6 +49,7 @@
 
 ## Technical
 
+- `no-interface`: This feature has no interface of its own. `feature/site-composer` and `feature/site-module-pages` are the site's rendering of a composition; neither implements the mechanism, they present it.
 - `lives-in-the-kernel`: The mechanism lives in `scrumia-core` (`plugins/scrumia-core/`): it reads `.scrumia/config.yaml`, writes the composition table into `CLAUDE.md`, renders a register's directives through the `scrumia-extends` name it publishes, and prints the composition through `plugins/scrumia-core/scripts/compose-status.sh`. Each module declares what it opens, contributes and consumes in its own `registers.json`, `extends.json` and `dependencies.jsonl`. `docs/adr/0020` states the decision and what it rejected.
 
 ## Criteria

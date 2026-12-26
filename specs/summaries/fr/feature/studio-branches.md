@@ -1,0 +1,23 @@
+# Le studio : travailler sur une branche et la partager [cd0fb401]
+
+- `value` [7b61d4d5]: Sans connaître git, vous travaillez à part, gardez ce que vous avez fait, le montrez aux autres et recevez le leur, sans peur de perdre quelque chose.
+- `measure` [53ac5d75]: Rien ne le mesure aujourd'hui : on regarde quelqu'un qui n'a jamais utilisé git partager une décision.
+- `nothing-is-ever-lost` [684d18ed]: Rien n'est jamais forcé ni effacé. Ce qui n'est pas sûr est refusé, avec ce qu'il faut faire.
+- `one-move-at-a-time` [0012ef18]: Quatre gestes séparés : recevoir, enregistrer, envoyer, proposer. Le mot de git est écrit à côté de chacun.
+- `everyones-branch-is-protected` [780100db]: Rien ne s'écrit d'ici sur la branche de tous. Vous commencez la vôtre, et vos changements suivent.
+- `conflicts-are-settled-elsewhere` [8a39c5e4]: Quand deux personnes ont changé la même ligne, les fichiers sont nommés et rien ne bouge. Le choix se fait avec un autre outil.
+- `the-projects-checks-hold` [92fca667]: Les contrôles du projet valent ici aussi. Si l'un refuse, tout reste comme avant.
+- `where-you-are` [8ca317eb]: La page s'ouvre sur votre branche, et dit ce que chaque geste ferait maintenant.
+- `files-by-their-title` [9781c753]: Ce qui n'est pas enregistré est listé par titre, et vous choisissez ce qui en fait partie.
+- `start-from-a-title` [265ffb8f]: Vous dites en mots simples sur quoi vous allez travailler. Le nom de la branche en découle.
+- `all-the-branches` [c5cfcde2]: Chaque branche montre qui l'a touchée en dernier, ses décisions et les spécifications qu'elle change.
+- `what-a-branch-changes` [c70f4ed7]: Vous lisez ce qu'une branche change sans y aller : décisions, règles, idées.
+- `draft-proposal` [33196617]: Vous proposez votre branche aux autres en brouillon, avec un titre et un texte.
+- `needs` [7ba98a5d]: Il faut un git récent et, pour proposer, la commande de GitHub, connectée.
+- `whole-way-round` [07fbe251]: Du début d'une branche à son brouillon, les autres reçoivent les changements et la branche de tous ne bouge pas.
+- `received-from-someone-else` [259ad312]: Ce que quelqu'un d'autre a envoyé arrive ici.
+- `conflict-changes-nothing` [9d5ba874]: La même ligne écrite deux fois : le fichier est nommé, rien ne change.
+- `refused-check-leaves-all` [c2358798]: Un contrôle qui refuse laisse tout comme c'était.
+- `unrecorded-is-not-left-behind` [9c9152df]: On ne change pas de branche tant que quelque chose n'est pas enregistré.
+- `read-without-going` [fb56bf0d]: Lire une branche depuis une autre ne touche pas aux fichiers d'ici.
+- `only-the-chosen-files` [7bb39172]: Seuls les fichiers choisis sont enregistrés.

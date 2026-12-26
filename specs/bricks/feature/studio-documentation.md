@@ -3,6 +3,8 @@
 - icon: book-marked
 - area: Specs and studio
 - uses: mechanism/module-contribution
+- leads: feature/studio-links (an address of the project is met in a page)
+- reached: anywhere
 - sketch: sketches/studio-documentation.html
 
 ## Why
@@ -20,7 +22,7 @@
 
 ## Screen
 
-- `grouped`: The pages of the project come first, then those of each module under its name, each under the title its source was given.
+- `grouped`: The pages of the project come first, then those of each module under its name, with its picture and its colour. The pages of one folder are gathered in one card under the title their source was given. A field narrows them by name.
 - `links-in-a-page`: A link to another page of the documentation opens it here. An address of the web opens only when it is one of the project's links; any other is written out, to be copied.
 - `searched-too`: The quick search answers with these pages, after the features and the rules.
 - `no-source-no-screen`: Without any page, neither the screen nor its place in the menu and the search exists.

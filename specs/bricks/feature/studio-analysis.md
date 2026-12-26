@@ -4,6 +4,8 @@
 - area: Specs and studio
 - uses: data/brick
 - uses: constraint/computed-never-stored
+- leads: feature/studio-map (a feature or one of its bricks is read)
+- reached: anywhere
 - sketch: sketches/studio-analysis.html
 
 ## Why
@@ -20,13 +22,14 @@
 ## Screen
 
 - `total`: The first thing shown is the number of words once everything is brought in, and how many times the middle feature that is.
-- `bar`: One bar stands for the whole, one part for each brick, in proportion; a brick included several times with other values has one part for each. Its own text has one colour, what it brings in another. Pointing at a part gives its name, its words and its share.
+- `bar`: One bar stands for the whole, one part for each brick, in proportion; a brick included several times with other values has one part for each. A colour stands for each kind: its own text, constraints, data, mechanisms.
+- `every-part-explains-itself`: Pointing at a part of any bar, or reaching it with the keyboard, says what it is, how many words and which share, what that kind of brick means and whom a change to it would reach. A legend says the same without pointing.
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
 - `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The longest sentence to read is given beside them.
-- `all-features`: One table compares every feature on the same scale, the heaviest first.
+- `all-features`: The table of all features compares them on the same scale, the heaviest first, each with its own bar. Before it, what stands out is said in a sentence: those that weigh more than twice the middle one, and those no automated test covers.
 
 ## Criteria
 
 - `weighed-with-its-values` (nominal): Given a feature that includes a brick with a parameter, when it is weighed, then the words are those of the text with its value in place. Test: `a_feature_weighs_what_it_includes_with_its_own_values`.
 - `manual-check-is-not-a-test` (limit): Given criteria of which one names a test and another says none is automated, when they are counted, then only the first counts. Test: `a_criterion_counts_as_tested_only_when_it_names_an_automated_test`.
-- `pointing-names-the-part` (nominal): Given the analysis of a feature, when the pointer is on a part of the bar, then its name, words and share show and its line is marked. Test: `studio/tests/page.js`.
+- `pointing-names-the-part` (nominal): Given the analysis of a feature and that of all, when the pointer is on a part of a bar, then its name, its words, its share and what it means show, and in the first its line is marked. Test: `studio/tests/page.js`.

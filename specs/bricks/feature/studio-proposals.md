@@ -4,6 +4,8 @@
 - area: Specs and studio
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal
+- leads: feature/studio-map (a brick the idea changes is opened)
+- reached: anywhere
 - sketch: sketches/studio-proposals.html
 
 ## Why

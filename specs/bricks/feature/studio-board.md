@@ -4,6 +4,7 @@
 - area: Specs and studio
 - uses: mechanism/module-contribution
 - uses: mechanism/read-the-github-board
+- reached: anywhere
 - sketch: sketches/studio-board.html
 
 ## Why

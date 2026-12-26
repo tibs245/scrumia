@@ -6,6 +6,7 @@
 - uses: constraint/site-shows-what-runs
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
+- leads: feature/site-composer (one scrolls down)
 - sketch: sketches/site-slot-index.html
 
 ## Why

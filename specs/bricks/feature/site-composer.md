@@ -6,6 +6,7 @@
 - uses: constraint/site-actor-colours
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
+- leads: feature/site-extends-map (one scrolls down)
 - sketch: sketches/site-composer.html
 
 ## Why

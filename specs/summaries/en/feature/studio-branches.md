@@ -1,0 +1,21 @@
+- `value` [eadcc081]: Without knowing git, you work apart, keep what you did, show it to the others and take in theirs, without fear of losing anything.
+- `measure` [5e3f3da5]: Nothing measures it today: watch someone who never used git share a decision.
+- `nothing-is-ever-lost` [c2558ec9]: Nothing is ever forced or deleted. What is not safe is refused, with what to do instead.
+- `one-move-at-a-time` [ffd1f179]: Four separate moves: receive, record, send, propose. The word of git is written beside each.
+- `everyones-branch-is-protected` [e12bec43]: Nothing is written on everyone's branch from here. You start your own, and your changes come along.
+- `conflicts-are-settled-elsewhere` [a2cfbcc3]: When two people changed the same line, the files are named and nothing moves. The choice is made with another tool.
+- `the-projects-checks-hold` [cb8ece4c]: The checks of the project run here too. When one refuses, everything stays as before.
+- `where-you-are` [8b4ddc65]: The page opens on your branch, and says what each move would do now.
+- `files-by-their-title` [c15f5a32]: What is not recorded is listed by title, and you choose what goes in.
+- `start-from-a-title` [57e13386]: You say in plain words what you will work on. The name of the branch follows.
+- `all-the-branches` [8a3c051b]: Every branch shows who touched it last, its decisions and the specs it changes.
+- `what-a-branch-changes` [7826803c]: You read what a branch changes without going to it: decisions, rules, ideas.
+- `draft-proposal` [f733f646]: You propose your branch to the others as a draft, with a title and a text.
+- `needs` [b51d7373]: It needs a recent git, and for proposing, GitHub's own command, signed in.
+- `whole-way-round` [3c767539]: From the start of a branch to its draft, the others get the changes and everyone's branch does not move.
+- `received-from-someone-else` [f066a5a1]: What someone else sent arrives here.
+- `conflict-changes-nothing` [deb3afee]: The same line written twice: the file is named, nothing changes.
+- `refused-check-leaves-all` [1f5eeca4]: A check that refuses leaves everything as it was.
+- `unrecorded-is-not-left-behind` [3f0520e3]: You cannot change branch while something is not recorded.
+- `read-without-going` [d10b4bc6]: Reading a branch from another leaves the files here untouched.
+- `only-the-chosen-files` [f8618a0e]: Only the files you choose are recorded.

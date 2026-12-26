@@ -5,6 +5,9 @@
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
+- leads: feature/site-composer (the filled button is chosen)
+- leads: feature/site-run-horizon (one scrolls down)
+- reached: start
 - sketch: sketches/site-hero.html
 
 ## Why
