@@ -38,7 +38,7 @@ If nothing goes red, the safety net has a hole at that exact spot — a finding 
 
 ### 4. Mapping to acceptance criteria
 
-If the project writes `AC-n`: does every criterion of shipped features have a test that cites it? List the orphans in both directions — criterion without a test, and test citing a criterion that no longer exists. Rule and settings (`ac_mapping: strict|loose`): [`scrumia-tdd`, guides/03-ac-mapping.md](${CLAUDE_SKILL_DIR}/../scrumia-tdd/guides/03-ac-mapping.md).
+If the project writes acceptance criteria: does every criterion of shipped features have a test that cites it? List the orphans in both directions — criterion without a test, and test citing a criterion that no longer exists. Rule and settings (`ac_mapping: strict|loose`): [`scrumia-tdd`, guides/03-ac-mapping.md](${CLAUDE_SKILL_DIR}/../scrumia-tdd/guides/03-ac-mapping.md).
 
 ### 5. The mock boundary
 

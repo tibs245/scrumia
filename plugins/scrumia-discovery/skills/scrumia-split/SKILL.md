@@ -60,7 +60,7 @@ One ticket per executable unit of work. Each issue carries:
 - The feature it belongs to (path under `specs_root`, if a specs module is documented)
 - The acceptance criteria involved (identifiers in `ac_id_format`, from the file named by `acceptance_file`, if a specs module is documented)
 - The footprint, at the grain a split can know: which apps, which shared surfaces this unit **creates for the units after it** and which it **reuses** from the units before; refinement completes the four entries (reuses, creates, retires, surfaces)
-- A `scope/*` label — apply the Manager's grid: number of apps, spec modified or not, type of spec touched
+- A `scope/*` label — apply the tracker module's grid: how many apps, whether a rule read beyond one feature or app changes, whether an interface contract changes. It measures what a change reaches, not which files it edits
 
 A ticket without an acceptance criterion will not be executable. Create it anyway if needed, but leave it without a `scope/*` label: it will show up as unscoped in `scrumia-status`, which is exactly the intended signal.
 

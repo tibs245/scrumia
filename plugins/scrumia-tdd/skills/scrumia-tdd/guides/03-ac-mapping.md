@@ -9,9 +9,9 @@
 
 ## Rules
 
-### Rule 1: Every `AC-n` in scope becomes at least one test
+### Rule 1: Every criterion in scope becomes at least one test
 
-If the project writes acceptance criteria — whatever specs module carries them — each `AC-n` in scope becomes at least one test, and the link stays visible: the identifier in the test name or in an adjacent comment.
+If the project writes acceptance criteria — whatever specs module carries them — each criterion in scope becomes at least one test, and the link stays visible: its identifier, in the form the specs contract gives as `ac_id_format`, in the test name or in an adjacent comment.
 
 ### Rule 2: Without formal criteria, draw invariants from the request itself
 
@@ -23,7 +23,7 @@ Zero, boundary, duplicate, concurrency, cancellation, expiration, insufficient p
 
 ### Rule 4: A criterion is covered at the lowest level where it can fail
 
-Rule 1 says every `AC-n` gets a test; this one says where that test lives. Take the criterion's invariant to [06-test-levels, Rule 3](06-test-levels.md) and keep the **lowest** level that can actually go red on it — a criterion about a calculation is not covered by an end-to-end journey that happens to walk through it, and a criterion about what a constraint refuses is not covered by a unit test, which cannot fail on it whatever it asserts.
+Rule 1 says every criterion gets a test; this one says where that test lives. Take the criterion's invariant to [06-test-levels, Rule 3](06-test-levels.md) and keep the **lowest** level that can actually go red on it — a criterion about a calculation is not covered by an end-to-end journey that happens to walk through it, and a criterion about what a constraint refuses is not covered by a unit test, which cannot fail on it whatever it asserts.
 
 One criterion may need more than one level: the calculation at unit, what the store persists of it at integration. Each level's test cites the same identifier, and the mapping stays readable in both directions.
 
@@ -38,10 +38,10 @@ apps:
     modules:
       "tibs245/scrumia:scrumia-tdd":
         params:
-          ac_mapping: strict    # strict: every AC-n cited by a test; loose: correspondence checked at PR
+          ac_mapping: strict    # strict: every criterion cited by a test; loose: correspondence checked at PR
           exempt_paths: []      # paths declared outside TDD (prototypes, generated/)
 ```
 
 Read the effective value through `scrumia-extends --settings`, never out of the file — historically this sat under `settings.practices`, which the resolver still reconciles for the deprecation window.
 
-`ac_mapping: strict` enforces Rule 1 at commit time — no `AC-n` without a citing test. `ac_mapping: loose` defers the check to PR review, for projects that iterate faster than they can keep the citation current. `exempt_paths` names the paths carved out of this guide and of [04-where-tdd-stops](04-where-tdd-stops.md) — prefer a declared exemption there over a silent one here.
+`ac_mapping: strict` enforces Rule 1 at commit time — no criterion without a citing test. `ac_mapping: loose` defers the check to PR review, for projects that iterate faster than they can keep the citation current. `exempt_paths` names the paths carved out of this guide and of [04-where-tdd-stops](04-where-tdd-stops.md) — prefer a declared exemption there over a silent one here.

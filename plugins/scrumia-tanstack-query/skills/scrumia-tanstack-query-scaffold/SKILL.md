@@ -9,6 +9,8 @@ Generates a complete feature from an API schema, one artifact at a time: type â†
 
 **One step at a time. Never skip ahead, never generate two artifacts before showing the first.** An agent's default instinct is to produce the whole feature in one block â€” that defeats the point of the gates below, which exist so the user can redirect before a wrong assumption (a route param name, a mock shape) propagates through five files.
 
+**The paths below are examples.** Where a type, a request or a mock goes is for the project's layout to say: follow the implementation module of the app, or the neighbouring code. Only `queryKeys.ts` has its place here, under `data_root`.
+
 ## Required inputs
 
 Before starting, collect these from the user:

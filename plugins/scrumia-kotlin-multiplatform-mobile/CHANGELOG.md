@@ -12,6 +12,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   promised: they are its manifest's `dependencies`. A project that lists the seven by hand
   keeps working, and its own declarations win.
 
+### Fixed
+- The shape of a convention plugin is left to `scrumia-gradle`, whose rule the example
+  contradicted, and the examples write no version in a build script.
+
 ## [0.2.0] - 2026-08-22
 ### Added
 - Named as the **Kotlin Multiplatform Mobile implementation slot** — the pivot is what a Kotlin Multiplatform Mobile project names in its own `modules` to answer "how is code written for this app", the same role `scrumia-kotlin` plays alone for a pure-JVM/Android project. The pivot still opens no register of its own and still contributes only the six KMP-specific norms below.

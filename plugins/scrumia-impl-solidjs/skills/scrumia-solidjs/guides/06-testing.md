@@ -12,7 +12,7 @@
 
 ### Rule 1: Test what the user observes, not component internals
 
-Vitest plus `@solidjs/testing-library`: render, interact through roles and labels, assert on the rendered result. A test that reads a signal's value directly is coupled to an implementation detail that the next refactor will break. If the project writes acceptance criteria, the `AC-n` appears in the test name or an adjacent comment.
+Vitest plus `@solidjs/testing-library`: render, interact through roles and labels, assert on the rendered result. A test that reads a signal's value directly is coupled to an implementation detail that the next refactor will break. If the project writes acceptance criteria, its identifier appears in the test name or an adjacent comment.
 
 #### Correct
 
@@ -53,7 +53,7 @@ test('debounces to the last value', () => {
 
 ### Rule 4: Mock network at the `api.ts` boundary, not `fetch` globally
 
-It is a boundary you own the contract of (see [04-data-boundary.md](04-data-boundary.md)). Mocking `fetch` globally couples every test to transport details; do it only in `api.ts`'s own tests.
+It is a boundary you own the contract of (see [04-data-boundary.md](04-data-boundary.md)): it holds the network calls and nothing else, so a double there stands for the outside, not for our own code. Mocking `fetch` globally couples every test to transport details; do it only in `api.ts`'s own tests.
 
 ```tsx
 vi.mock('./api')
@@ -63,7 +63,7 @@ vi.mock('./api')
 
 ### Rule 5: Playwright for cross-page journeys, and only there
 
-End-to-end tests don't take part in the fast loop; they gate the merge, not the keystroke.
+End-to-end tests don't take part in the fast loop; when they run is the project's development flow to say.
 
 ---
 

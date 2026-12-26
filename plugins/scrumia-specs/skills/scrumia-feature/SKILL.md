@@ -65,11 +65,13 @@ its half in the same change.
 **8. Write `CHANGELOG.md`** — the entry that creates the feature, with the issue that
 carries the why.
 
-**9. Regenerate the global index** — `python3 tools/build_features_index.py`.
-Validation fails on drift.
+**9. Regenerate the global index** with the command the project has for it
+(`python3 tools/build_features_index.py` in ScrumIA's own repository). A project without one
+writes the line by hand.
 
 **10. Run the guard-rails.** Every angle you wrote, its `checklist.md`. Then
-`python3 tools/validate.py`. A checklist finds what a validator cannot read; the
+the project's own validation, when it has one (`python3 tools/validate.py` in ScrumIA's
+repository). A checklist finds what a validator cannot read; the
 validator finds what a reader skims past. Neither replaces the other.
 
 **11. Report.** See *What to hand back*, below.
@@ -101,8 +103,8 @@ An angle absent from this list is an angle nobody can tell was considered.
 6. If an optional file becomes meaningless, delete it — an empty file is worse than
    an absent one. Never a mandatory file: one that has gone thin is one to fill, not
    one to remove.
-7. If you created, renamed or removed a feature, regenerate the global index
-   (`python3 tools/build_features_index.py`).
+7. If you created, renamed or removed a feature, regenerate the global index,
+   as in step 9.
 8. Report, per *What to hand back*.
 
 ## Auditing a feature

@@ -73,6 +73,9 @@ function EffectAlbums({ artistId }: { artistId: string }) {
 
 ### Rule 2: `<form action>` replaces `onSubmit` for the submission itself
 
+This is for a form React holds by itself. When the app plugs in a module for a form library,
+that module says how a form is submitted, and this rule gives way.
+
 React 19's `<form>` docs state the case for `action` directly:
 
 > "Reading form data with `onSubmit` works in every version of React and gives you direct

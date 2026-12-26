@@ -11,6 +11,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
 
+### Fixed
+- `guides/05-result.md` says that the bridge from exceptions to `Result` lets a cancellation
+  through. Followed as it was, it broke a rule of `scrumia-kotlin`.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - `plugins/scrumia-effect/SKILL.md` — the reference skill, one entry point with the discipline section first and the four approach sections (`Result`, `Either`, `IO`/suspend, effect.website) layered on top, then error semantics and retry as data. Every rule's first line names the approach.

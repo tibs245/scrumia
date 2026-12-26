@@ -9,6 +9,12 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
 
+### Fixed
+- A criterion is cited by the identifier the specs contract gives, no longer by `AC-n` alone:
+  with criteria cited by name, `ac_mapping: strict` had nothing to check.
+- `guides/02-mock-boundary.md` says that a file whose only work is to reach the outside is a port,
+  which the implementation modules already assumed.
+
 ## [0.5.0] - 2026-09-14
 ### Added
 - `guides/06-test-levels.md` — unit, integration and end-to-end defined by what a test

@@ -28,7 +28,7 @@ How a component library exposes a parent with parts — `<Tabs>` with `<Tabs.Tab
 
 ## Settings it reads
 
-None. The plugin documents a pattern; the implementation modules (`scrumia-impl-reactjs`, `scrumia-impl-vue`, `scrumia-impl-solidjs`, `scrumia-impl-angular`) carry the framework-specific conventions it relies on.
+None. The plugin documents a pattern; the implementation module of the app, when it has one, carries the framework-specific conventions it relies on.
 
 ## What it expects to find
 

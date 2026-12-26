@@ -33,6 +33,12 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   names go in the release that closes the window
   [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md) fixes.
 
+### Fixed
+- `D-03` showed a form filled by an effect, right under the line that forbids it.
+- `queryKeys.ts` follows the `data_root` setting, and the paths of the scaffold are given as
+  examples: the layout of an app belongs to its implementation module.
+- The module no longer says that the marketplace has no React implementation module.
+
 ## [0.4.0] - 2026-08-10
 ### Added
 - TanStack Query, applied app by app and adapter-agnostic: query keys, the `queryOptions()` factory, `useQuery` through testing.

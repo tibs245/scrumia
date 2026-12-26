@@ -16,7 +16,7 @@
 React Testing Library plus Vitest: render, interact through roles and labels, assert on
 the rendered result. A test that reads a `useState` cell directly is coupled to an
 implementation detail the next refactor will break. If the project writes acceptance
-criteria, the `AC-n` appears in the test name or an adjacent comment.
+criteria, its identifier appears in the test name or an adjacent comment.
 
 #### Correct
 
@@ -90,7 +90,8 @@ test('debounces to the last value', async () => {
 ### Rule 4: Mock at the data boundary, not at `fetch` globally
 
 The data boundary in React 19 is the feature's `api.ts` (Server-side) or the Promise
-the Server Component creates (Client-side `use(promise)`). Mocking `fetch` globally
+the Server Component creates (Client-side `use(promise)`). It holds the network calls and
+nothing else, so a double there stands for the outside, not for our own code. Mocking `fetch` globally
 couples every test to transport details; do it only in the api layer's own tests.
 
 ```tsx
@@ -101,8 +102,8 @@ vi.mock('./api')
 
 ### Rule 5: Playwright for cross-page journeys, and only there
 
-End-to-end tests don't take part in the fast loop; they gate the merge, not the
-keystroke. The Playwright test invokes a Server Component the same way the browser
+End-to-end tests don't take part in the fast loop; when they run is the project's
+development flow to say. The Playwright test invokes a Server Component the same way the browser
 does — through a built app — and asserts on the rendered DOM.
 
 ---

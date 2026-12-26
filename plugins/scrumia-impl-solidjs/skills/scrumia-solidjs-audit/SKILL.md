@@ -37,7 +37,7 @@ Imported memoisation habits: `createMemo` wrapping trivial property reads, depen
 
 Enforces [04-data-boundary](${CLAUDE_SKILL_DIR}/../scrumia-solidjs/guides/04-data-boundary.md), Rule 1.
 
-`fetch(`, axios or client SDK imports inside `.tsx` component files: blocking finding — the component can't be tested without a server. Remedy: move to the feature's `api.ts`, reach it through `createResource`.
+`fetch(`, axios or client SDK imports inside `.tsx` component files: blocking finding — the component can't be tested without a server. Remedy: move to the feature's `api.ts`, reach it through `createResource`, or through what the app's server-state module asks for.
 
 ### 5. Structure
 
@@ -66,7 +66,7 @@ Enforces [06-testing](${CLAUDE_SKILL_DIR}/../scrumia-solidjs/guides/06-testing.m
 
 - Tests reading signals directly instead of asserting rendered output.
 - Components with behaviour and no test; primitives without their unit test.
-- If the project writes acceptance criteria: `AC-n` without a citing test.
+- If the project writes acceptance criteria: one with no test citing it.
 - If `scrumia-tdd` is plugged into this app, its audit (`scrumia-tdd-audit`) owns the suite-value passes — offer it instead of duplicating them here.
 
 ## The output

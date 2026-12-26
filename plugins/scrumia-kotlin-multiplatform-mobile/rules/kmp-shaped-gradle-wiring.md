@@ -11,26 +11,27 @@ A Kotlin Multiplatform build is wired in three layers:
 3. **Convention plugins externalise the wiring.** A `kmp-conventions` plugin applied by every KMP module applies `kotlin("multiplatform")`, declares the targets, configures the source sets, and registers the project's common dependencies. A module that consumes the convention plugin does not redeclare any of it.
 
 ```kotlin
-// build-logic/conventions/src/main/kotlin/KotlinMultiplatformConventionPlugin.kt
-class KotlinMultiplatformConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
-        with(pluginManager) {
-            apply("org.jetbrains.kotlin.multiplatform")
-        }
-        extensions.configure<KotlinMultiplatformExtension> {
-            androidTarget()
-            iosArm64()
-            iosSimulatorArm64()
-            jvm("desktop")
-            sourceSets {
-                commonMain.dependencies {
-                    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
-                }
-            }
+// build-logic/src/main/kotlin/acme.kmp-conventions.gradle.kts
+plugins {
+    kotlin("multiplatform")
+}
+
+kotlin {
+    androidTarget()
+    iosArm64()
+    iosSimulatorArm64()
+    jvm("desktop")
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core"))
         }
     }
 }
 ```
+
+What a convention plugin is, where it lives and how it reads the project's versions is
+Gradle's subject, not Kotlin Multiplatform's: `scrumia-gradle` states it. This rule only says
+what such a plugin holds for a multiplatform module.
 
 A consumer module then declares:
 
@@ -38,7 +39,7 @@ A consumer module then declares:
 // app/build.gradle.kts
 plugins {
     id("acme.kmp-conventions")
-    kotlin("native.cocoapods") version "2.0.0"
+    kotlin("native.cocoapods")
 }
 
 kotlin {
@@ -58,7 +59,7 @@ The source-set DSL is what makes a Gradle build KMP-shaped: a target's dependenc
 
 A convention plugin that declares `kotlin("multiplatform")` and the targets is the answer to the rule "every module that compiles the same set of targets repeats the same boilerplate": one plugin, one declaration, one place to change the target list when iOS gains a new architecture or the JVM target version moves.
 
-The split is Gradle the tool owning the *mechanism* (Kotlin DSL format, version catalogs, task configuration, build cache, plugin management) — that is a separate module's territory — and this module owning the *KMP-shaped wiring* (the `kotlin {}` block, the source-set DSL, convention plugins). The two meet at the build script's `plugins {}` block and never inside it.
+The split is Gradle the tool owning the *mechanism* (Kotlin DSL format, the shape of a convention plugin, version catalogs, task configuration, build cache, plugin management) — that is a separate module's territory — and this module owning the *KMP-shaped wiring* (the `kotlin {}` block, the source-set DSL, what a multiplatform convention plugin holds). The two meet at the build script's `plugins {}` block and never inside it.
 
 ## What is refused
 

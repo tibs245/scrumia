@@ -18,6 +18,8 @@ Three places, and only three, where mutation earns its keep:
 2. **I/O buffers** that the operating system or the language runtime hands the program as a mutable region. The mutation is forced by the interface the program is given; the alternative is to copy, and the copy is the cost.
 3. **Concurrent shared state** where a coordination protocol — a lock, a queue, an actor — mediates the access and the protocol is the program's contract. The mutation is the protocol's hand-off; the alternative is a queue with the same semantics and more allocation.
 
+A variable a function reassigns for itself, and that nobody else ever reads, is not this rule's subject: no reader can see it move. When a language prefers it to a loop written otherwise is that language's module to say.
+
 Outside these three, mutation is a default the program took because it was easier, not because it was right. The rule is to draw the line before the code is, and to name the place where mutation crosses it.
 
 ## What is written instead
@@ -26,7 +28,7 @@ A value that the program updates returns a new value. The interface is read-only
 
 A collection the program iterates without mutating is a collection whose interface does not include an update operation; the update is a new collection, and the old one is what the iteration sees.
 
-A counter the program increments is a function from the current count to the next count, and the next count is the function's return. The function is pure, the count is referentially transparent, and the iteration over the counter's history is a list of the values the function returned.
+A counter other parts of the program read is a function from the current count to the next count, and the next count is the function's return. The function is pure, the count is referentially transparent, and the iteration over the counter's history is a list of the values the function returned.
 
 The discipline is not "no mutation anywhere" — it is "mutation is named where it is, and every other place is immutable by default". A program whose mutation is named is a program whose readers can find the mutation; a program whose mutation is the default is a program whose readers cannot reason about it without running it.
 

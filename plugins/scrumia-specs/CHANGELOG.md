@@ -13,6 +13,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-brick` says how to sum a brick up in plain words, in each language the project
   lists, how to keep the translations up to date, and which rules to mark as essential.
 
+### Fixed
+- `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own
+  repository has.
+
 ## [0.6.0] - 2026-12-24
 ### Added
 - Composed specs, experimental: `scrumia-brick` writes a spec as small files that include

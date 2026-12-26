@@ -31,7 +31,7 @@ The chain has crossed a provider boundary without a provider — the parts reach
 
 ## What is written instead
 
-The provider is the parent; the parts reach it through `useContext`. Transcribed verbatim from patterns.dev:
+The provider is the parent; the parts reach it through `useContext`. From patterns.dev, with a `<button>` where it has a clickable `<div>`, which no keyboard reaches:
 
 ```jsx
 const FlyOutContext = createContext();
@@ -50,14 +50,14 @@ function Toggle() {
   const { open, toggle } = useContext(FlyOutContext);
 
   return (
-    <div onClick={() => toggle(!open)}>
+    <button type="button" onClick={() => toggle(!open)}>
       <Icon />
-    </div>
+    </button>
   );
 }
 ```
 
-The reach is one level: provider to consumer. The `<div>` wrapper above no longer breaks anything, because the lookup is by context, not by recursion depth. Every part reads the parent's state through `useContext(FlyOutContext)` regardless of where in the tree it sits.
+The reach is one level: provider to consumer. One extra `<div>` no longer breaks anything, because the lookup is by context, not by recursion depth. Every part reads the parent's state through `useContext(FlyOutContext)` regardless of where in the tree it sits.
 
 ## Why
 

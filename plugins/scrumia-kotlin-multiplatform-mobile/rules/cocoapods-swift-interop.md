@@ -9,8 +9,8 @@ A Kotlin Multiplatform module that depends on a Cocoapods pod declares the pod o
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("multiplatform") version "2.0.0"
-    kotlin("native.cocoapods") version "2.0.0"
+    kotlin("multiplatform")
+    kotlin("native.cocoapods")
 }
 
 kotlin {

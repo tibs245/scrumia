@@ -9,6 +9,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
 
+### Fixed
+- `total-functions` tells a broken program from an input without an answer: `scrumia-effect`
+  asks to stop on the first, and this module read as forbidding it.
+- `immutability` leaves a variable that only its own function reads to the language's module.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - `extends.json` — the six paradigm principles (purity, totality, referential

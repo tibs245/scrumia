@@ -109,7 +109,7 @@ Enforces [06-testing](${CLAUDE_SKILL_DIR}/../scrumia-reactjs/guides/06-testing.m
 - Components with behaviour and no test; primitives without their unit test.
 - Importing a Server Component into a client unit test — fails at import time and
   belongs to the framework's RSC test harness.
-- If the project writes acceptance criteria: `AC-n` without a citing test.
+- If the project writes acceptance criteria: one with no test citing it.
 - If `scrumia-tdd` is plugged into this app, its audit (`scrumia-tdd-audit`) owns
   the suite-value passes — offer it instead of duplicating them here.
 

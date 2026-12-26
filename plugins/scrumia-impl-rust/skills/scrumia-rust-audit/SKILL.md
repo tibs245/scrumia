@@ -58,7 +58,7 @@ The signs of representable invalid states: two booleans encoding one state, a `S
 Enforces [04-testing](${CLAUDE_SKILL_DIR}/../scrumia-rust/guides/04-testing.md).
 
 - Integration tests importing private items, tests named `test_<function>` rather than by invariant, central invariants without a test.
-- If the project writes acceptance criteria: `AC-n`s with no test citing them.
+- If the project writes acceptance criteria: those with no test citing them.
 - If `scrumia-tdd` is plugged into the app, its audit (`scrumia-tdd-audit`) is the authority on the suite's value — propose it instead of duplicating its passes here.
 
 ## The deliverable

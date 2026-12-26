@@ -23,7 +23,7 @@ The consumer reads three symbols where it should read one. The library now expos
 
 ## What is written instead
 
-The parts travel with the parent. Transcribed verbatim from patterns.dev:
+The parts travel with the parent. From patterns.dev, with a `<button>` where it has a clickable `<div>`, which no keyboard reaches:
 
 ```jsx
 const FlyOutContext = createContext();
@@ -42,9 +42,9 @@ function Toggle() {
   const { open, toggle } = useContext(FlyOutContext);
 
   return (
-    <div onClick={() => toggle(!open)}>
+    <button type="button" onClick={() => toggle(!open)}>
       <Icon />
-    </div>
+    </button>
   );
 }
 

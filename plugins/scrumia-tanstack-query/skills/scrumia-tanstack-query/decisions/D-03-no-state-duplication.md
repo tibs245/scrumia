@@ -39,16 +39,19 @@ The two exceptions (form initialization, ephemeral interaction state) are not ab
 - If you need to let the user modify data before submitting → local form state is fine, but initialize it once (not sync in useEffect).
 
 ```tsx
-// Form initialization — this is OK
-const { data } = useQuery(productQueries.detail(id));
-const [formValues, setFormValues] = useState<FormValues | null>(null);
+// Form initialization: the form mounts once the data is there, and starts from it
+function EditProduct({ id }: { id: string }) {
+  const { data } = useQuery(productQueries.detail(id));
+  return data ? <ProductForm key={id} initial={data} /> : <Loading />;
+}
 
-useEffect(() => {
-  if (data && !formValues) {
-    setFormValues({ name: data.name, price: data.price });
-  }
-}, [data, formValues]);
+function ProductForm({ initial }: { initial: Product }) {
+  const [formValues, setFormValues] = useState({ name: initial.name, price: initial.price });
+  // …
+}
 ```
+
+An app that uses a form library gives it these first values instead of `useState`.
 
 ## References
 
@@ -58,3 +61,4 @@ useEffect(() => {
 ## History
 
 - 2026-02-06: Created
+- 2026-12-26: the form example no longer fills its state from an effect, which the verdict above forbids

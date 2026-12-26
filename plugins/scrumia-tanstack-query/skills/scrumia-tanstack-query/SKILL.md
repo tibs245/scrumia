@@ -5,7 +5,7 @@ description: The ScrumIA TanStack Query reference — query keys, the queryOptio
 
 # Coding with TanStack Query
 
-This module refines one point of the implementation contract: **how server state is fetched, cached, and mutated.** It applies to apps that list it in their own `extends` in `.scrumia/config.yaml`, with or without an implementation module — nothing here assumes `scrumia-impl-solidjs`, `scrumia-impl-rust`, or any other module is present. When an implementation module for the app's framework does situate TanStack Query for its stack, its tooling takes precedence over the generic examples here; today none of this marketplace's implementation modules does, so the guides below are the whole answer.
+This module refines one point of the implementation contract: **how server state is fetched, cached, and mutated.** It applies to apps that list it in their own `extends` in `.scrumia/config.yaml`, with or without an implementation module — nothing here assumes `scrumia-impl-solidjs`, `scrumia-impl-rust`, or any other module is present. When an implementation module for the app's framework does situate TanStack Query for its stack, its tooling takes precedence over the generic examples here. Without one, the guides below are the whole answer, and they replace what an implementation module says of fetching in a component.
 
 > Entry point for an agent. Read this file first, then open only the guide(s) the task needs — loading all nine for a one-line fix defeats the point of splitting them.
 
@@ -104,7 +104,7 @@ The `decisions/` folder contains Architecture Decision Records (ADRs) explaining
 
 ## Framework notes
 
-Every guide's code examples use `@tanstack/react-query` — the richest surface to illustrate (Suspense boundaries, `useQueries`, hook destructuring). The rules themselves — the query key hierarchy, `queryOptions()` as the mandatory factory, the invalidation strategy, the mock boundary in tests — hold unchanged for `@tanstack/solid-query` and any other TanStack Query adapter. Each guide that touches a hook carries a one-line note on where the Solid primitive differs (mainly: `create*` instead of `use*`, and no destructuring the result). This marketplace currently ships `scrumia-impl-solidjs` as an implementation module and no `scrumia-impl-react` — this module does not assume either is present, and does not need one to apply.
+Every guide's code examples use `@tanstack/react-query` — the richest surface to illustrate (Suspense boundaries, `useQueries`, hook destructuring). The rules themselves — the query key hierarchy, `queryOptions()` as the mandatory factory, the invalidation strategy, the mock boundary in tests — hold unchanged for `@tanstack/solid-query` and any other TanStack Query adapter. Each guide that touches a hook carries a one-line note on where the Solid primitive differs (mainly: `create*` instead of `use*`, and no destructuring the result). This module assumes no implementation module, and does not need one to apply.
 
 ## Settings
 

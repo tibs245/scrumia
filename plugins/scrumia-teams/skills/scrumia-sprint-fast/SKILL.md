@@ -77,11 +77,10 @@ the ticket's effective review policy to "none, the verdict will land on the
 sprint PR." The instruction travels with the dispatch, in the deviation slot
 `scrumia-sprint` Step 4 already names for other model-or-split refusals:
 
-```bash
-scrumia-ticket <n> --review skipped
-```
+> Execute ticket <n>. Do not spawn the role review at Step 6: its verdict lands on the
+> sprint PR. Record it in the gate-2 trace.
 
-A skill reading this argument runs its diff through the role routing logic and
+It is said in words: `scrumia-ticket` takes a ticket number and no option. The execution runs its diff through the role routing logic and
 records the result in the gate-2 trace, but does not spawn the role review;
 the trace's `not_run` cause is "sprint-fast review skipped, verdict on sprint
 PR". The trace is internal — the issue carries no verdict comment, and the

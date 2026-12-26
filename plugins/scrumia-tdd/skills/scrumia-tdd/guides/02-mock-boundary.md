@@ -25,6 +25,6 @@ A mock of your own module that only checks it was called with what you just gave
 
 The two rules above are one rule read from both ends, and this is where they meet. A unit test's double stands **at a port this code owns** — a storage port, a clock, a provider client — and what it stands in for is the **external functionality** behind that port. That is what makes the unit level offline and fast, and it is the whole licence the level gets.
 
-"Unit tests use doubles" therefore licenses nothing about our own code: a sibling module is not external functionality, so it is never what a double replaces, at any level. Where a real service must be exercised, the answer is an integration test ([06-test-levels, Rule 3](06-test-levels.md)) — never a unit test with our own module faked out behind it.
+"Unit tests use doubles" therefore licenses nothing about our own code: a sibling module is not external functionality, so it is never what a double replaces, at any level. A file whose only work is to reach the outside (the one that holds the network calls, say) is such a port, even when it sits beside the code that uses it: a double may stand there, and its own tests run against the transport. Where a real service must be exercised, the answer is an integration test ([06-test-levels, Rule 3](06-test-levels.md)) — never a unit test with our own module faked out behind it.
 
 It decides the value of the entire suite: get this boundary wrong, and every other rule in this module — the cycle, the AC mapping — protects nothing.

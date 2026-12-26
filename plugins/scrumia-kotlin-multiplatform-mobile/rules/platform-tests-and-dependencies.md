@@ -11,10 +11,10 @@ A test that calls a platform API lives in the source set that sees the API. A te
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
+            implementation(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
-            implementation("androidx.core:core-ktx:1.13.0")
+            implementation(libs.androidx.core.ktx)
         }
         iosMain.dependencies {
             // Nothing here today; the iOS-only API is reached through cinterop, not a JAR.

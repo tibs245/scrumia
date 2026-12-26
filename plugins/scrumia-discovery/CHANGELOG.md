@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Fixed
+- `scrumia-split` sizes a ticket by what it reaches, like refinement. It still asked which spec
+  files were touched, a reading ADR-0015 replaced.
 
 ## [0.4.1] - 2026-09-10
 - `scrumia-split` step 4 — a ticket is created with the footprint at the grain a split can

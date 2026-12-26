@@ -10,7 +10,7 @@
 
 ### Rule 1: One test per invariant, not per function
 
-The test name states the invariant: `rejects_an_expired_token`, not `test_verify_token`. If the project writes acceptance criteria, the `AC-n` appears in the name or in an adjacent comment.
+The test name states the invariant: `rejects_an_expired_token`, not `test_verify_token`. If the project writes acceptance criteria, its identifier appears in the name or in an adjacent comment.
 
 #### Correct
 

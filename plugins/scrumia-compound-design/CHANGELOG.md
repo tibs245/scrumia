@@ -11,6 +11,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
 
+### Fixed
+- The recommended examples toggle with a `<button>`, no longer with a clickable `<div>` that no
+  keyboard reaches.
+- `README.md` no longer names two implementation modules that do not exist.
+
 ## [0.1.0] - 2026-08-14
 ### Added
 - `extends.json` contributing three refusals to the `implement` register only — children-reach-parent-through-context, sub-components-co-located, compound-consumed-as-unit. The plugin deliberately does not contribute to `review`; a compound's review is the same review any component passes.

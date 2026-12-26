@@ -10,7 +10,7 @@ None — this is the first file to create in a feature.
 
 ### Rule 1: One centralized `queryKeys.ts` per app or module
 
-All query keys for an app or module live in a single file at `/src/data/queryKeys.ts`. This file is the registry of your entire cache structure.
+All query keys for an app or module live in a single file, `queryKeys.ts`, under this module's `data_root` (`src/data` unless the project says otherwise). This file is the registry of your entire cache structure.
 
 #### Correct
 

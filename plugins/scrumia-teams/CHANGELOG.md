@@ -15,6 +15,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.
 
+### Fixed
+- `scrumia-sprint-fast` says in words that the role review waits for the sprint's PR. It called
+  `scrumia-ticket` with an option that does not exist.
+
 ## [0.6.1] - 2026-09-14
 ### Changed
 - `scrumia-sprint` — its execution outline names the level each step runs (the touched
