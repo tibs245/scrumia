@@ -1,0 +1,62 @@
+//! What a person or an agent does to the project: read it, let the rules work out what
+//! changes, save that. The rules themselves know neither the disk nor the date.
+
+use crate::decision::{self, Decision};
+use crate::proposal::{self, Proposal, Ticket};
+use crate::submit::{self, Refused};
+use crate::{icon, summary, Project};
+use std::path::Path;
+
+pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str) -> Result<Decision, String> {
+    let d = decision::settled(&Project::open(root)?, id, option, own, said, &today())?;
+    decision::edits(&d).save(root)?;
+    Ok(d)
+}
+
+pub fn decide(root: &Path, id: &str, state: &str, reason: &str) -> Result<Proposal, String> {
+    let p = proposal::decided(&Project::open(root)?, id, state, reason)?;
+    proposal::edits(&p).save(root)?;
+    Ok(p)
+}
+
+/// Records the wording a new proposal was written against.
+pub fn stamp(root: &Path, id: &str) -> Result<Proposal, String> {
+    let project = Project::open(root)?;
+    let p = proposal::stamp(&project, proposal::sound(&project, id)?)?;
+    proposal::edits(&p).save(root)?;
+    Ok(p)
+}
+
+/// Writes the changes into the bricks, deletes the proposal, returns the tickets. Every
+/// check runs before the first write.
+pub fn approve(root: &Path, id: &str) -> Result<Vec<Ticket>, String> {
+    let (tickets, edits) = proposal::approved(&Project::open(root)?, id)?;
+    edits.save(root)?;
+    Ok(tickets)
+}
+
+/// Gives a brick its picture, in its own file, so that everyone sees the same.
+pub fn give_icon(root: &Path, id: &str, icon: &str) -> Result<(), String> {
+    icon::given(&Project::open(root)?, id, icon)?.save(root)
+}
+
+/// Says that the summaries of a brick, in every language or in one, say what its rules say
+/// today. Returns the files it marked.
+pub fn reread(root: &Path, id: &str, only: Option<&str>) -> Result<Vec<String>, String> {
+    let edits = summary::reread(&Project::open(root)?, id, only)?;
+    edits.save(root)?;
+    Ok(edits.written.into_iter().map(|(file, _)| file).collect())
+}
+
+/// Writes a new decision or proposal, once what resembles it has been looked at.
+pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str]) -> Result<String, Refused> {
+    let invalid = |m: String| Refused::Invalid(vec![m]);
+    let (file, text) = submit::taken_in(Project::open(root).map_err(invalid)?, kind, id, text, looked_at)?;
+    crate::edit::write(&root.join(&file), &text).map_err(invalid)?;
+    Ok(file)
+}
+
+fn today() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    decision::date((secs / 86_400) as i64)
+}

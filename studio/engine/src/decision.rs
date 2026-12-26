@@ -2,20 +2,27 @@
 //! the context, then the choices with what each one gains and costs.
 
 use crate::brick::{backticked, is_name};
+use crate::edit::Edits;
 use crate::project::Project;
-use crate::proposal::write;
 use crate::sketch;
+use crate::word::words;
 use serde::Serialize;
 use std::collections::BTreeSet;
-use std::path::Path;
 
-pub const OPEN: &str = "open";
-pub const BY_AGENT: &str = "settled-by-agent";
-pub const BY_PERSON: &str = "settled-by-person";
-pub const STATES: [&str; 3] = [OPEN, BY_AGENT, BY_PERSON];
-pub const IMPACTS: [&str; 3] = ["high", "medium", "low"];
-pub const DOMAINS: [&str; 7] = ["product", "ux", "security", "technical", "data", "legal", "process"];
-pub const MOMENTS: [&str; 3] = ["design", "development", "review"];
+words!(State { Open = "open", ByAgent = "settled-by-agent", ByPerson = "settled-by-person" });
+words!(
+    /// What it costs to be wrong.
+    Impact { High = "high", Medium = "medium", Low = "low" }
+);
+words!(Domain {
+    Product = "product", Ux = "ux", Security = "security", Technical = "technical", Data = "data", Legal = "legal", Process = "process"
+});
+words!(
+    /// When the question came up.
+    Moment { Design = "design", Development = "development", Review = "review" }
+);
+/// The words a decision has to say, in the order they are asked for.
+const ASKED: [&str; 4] = ["state", "impact", "domain", "moment"];
 const SECTIONS: [&str; 3] = ["Why", "Context", "Options"];
 /// The option written when a person answers with none of those offered.
 pub const OWN: &str = "own-answer";
@@ -34,12 +41,12 @@ pub struct Decision {
     pub title: String,
     /// One concrete case, in everyday words, so the question means something before the answer.
     pub situation: String,
-    pub state: String,
+    pub state: State,
     /// The option chosen; while the question is open, the one suggested.
     pub answer: Option<String>,
-    pub impact: String,
-    pub domain: String,
-    pub moment: String,
+    pub impact: Impact,
+    pub domain: Domain,
+    pub moment: Moment,
     pub blocks: bool,
     pub about: Vec<String>,
     pub settled: Option<String>,
@@ -61,9 +68,9 @@ impl Decision {
     /// The least someone needs to know whether it is the same question.
     pub fn brief(&self) -> String {
         let answer = self.chosen().map(|c| c.text.as_str()).unwrap_or("no answer suggested");
-        let how = match (self.state.as_str(), &self.settled) {
-            (BY_PERSON, Some(d)) => format!("settled by a person, {d}"),
-            (BY_AGENT, Some(d)) => format!("chosen by an agent alone, {d}"),
+        let how = match (self.state, &self.settled) {
+            (State::ByPerson, Some(d)) => format!("settled by a person, {d}"),
+            (State::ByAgent, Some(d)) => format!("chosen by an agent alone, {d}"),
             _ => "open, suggested".into(),
         };
         format!("{} -> {answer} [{how}; {} impact]", self.title, self.impact)
@@ -78,6 +85,7 @@ pub fn parse(id: &str, source: &str) -> (Decision, Vec<String>) {
     let mut d = Decision { id: id.into(), ..Decision::default() };
     let mut problems = vec![];
     let mut section: Option<&str> = None;
+    let mut said: Vec<&str> = vec![];
     if !is_name(id) {
         problems.push(format!("`{id}` is not a name: lowercase letters, digits and hyphens"));
     }
@@ -93,7 +101,10 @@ pub fn parse(id: &str, source: &str) -> (Decision, Vec<String>) {
             section.map(|_| ()).ok_or(format!("unknown section `{name}`, expected one of {}", SECTIONS.join(", ")))
         } else {
             match (section, line.strip_prefix("- "), line.strip_prefix("  - ")) {
-                (None, Some(item), _) => header(&mut d, item),
+                (None, Some(item), _) => {
+                    said.push(item.split(':').next().unwrap_or(item).trim());
+                    header(&mut d, item)
+                }
                 (Some("Why"), Some(item), _) => {
                     d.why.push(item.trim().into());
                     Ok(())
@@ -111,7 +122,15 @@ pub fn parse(id: &str, source: &str) -> (Decision, Vec<String>) {
             problems.push(format!("line {n}: {e}"));
         }
     }
+    // What it was given to be decides what else it needs: without that, nothing more can be told.
+    let told = ASKED.iter().all(|k| said.contains(k)) && !problems.iter().any(|p| p.contains(": expected one of "));
+    let expected = [State::list(), Impact::list(), Domain::list(), Moment::list()];
+    let missing = ASKED.iter().zip(expected).filter(|(k, _)| !said.contains(k));
+    problems.extend(missing.map(|(k, all)| format!("no {k}: expected one of {all}")));
     problems.extend(incomplete(&d));
+    if told {
+        problems.extend(unsettled(&d));
+    }
     (d, problems)
 }
 
@@ -123,11 +142,11 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
     }
     match key.trim() {
         "situation" => d.situation = value,
-        "state" => d.state = value,
+        "state" => d.state = State::read("state", &value)?,
         "answer" => d.answer = Some(value),
-        "impact" => d.impact = value,
-        "domain" => d.domain = value,
-        "moment" => d.moment = value,
+        "impact" => d.impact = Impact::read("impact", &value)?,
+        "domain" => d.domain = Domain::read("domain", &value)?,
+        "moment" => d.moment = Moment::read("moment", &value)?,
         "blocks" if value == "yes" => d.blocks = true,
         "blocks" => return Err("`blocks` is `yes`, or is not written".into()),
         "about" => d.about.push(value),
@@ -176,14 +195,6 @@ fn incomplete(d: &Decision) -> Vec<String> {
     };
     need(d.title.ends_with('?'), "the title is the question, and ends with a question mark".into());
     need(!d.situation.is_empty(), "no situation: say in everyday words when the question arises, `- situation: …`".into());
-    for (key, value, known) in [
-        ("state", &d.state, &STATES[..]),
-        ("impact", &d.impact, &IMPACTS),
-        ("domain", &d.domain, &DOMAINS),
-        ("moment", &d.moment, &MOMENTS),
-    ] {
-        need(known.contains(&value.as_str()), format!("{key} `{value}`: expected one of {}", known.join(", ")));
-    }
     need(!d.about.is_empty(), "about nothing: name the brick or the rule it concerns".into());
     need(!d.context.is_empty(), "no context: whoever answers was not there when it came up".into());
     need(d.options.len() > 1, "a single option is not a choice: say what else was possible".into());
@@ -191,19 +202,30 @@ fn incomplete(d: &Decision) -> Vec<String> {
         need(d.chosen().is_some(), format!("the answer `{a}` is none of its options"));
         need(!d.why.is_empty(), "an answer without a why cannot be judged".into());
     }
-    if d.state == OPEN {
+    out
+}
+
+/// What each state asks for besides.
+fn unsettled(d: &Decision) -> Vec<String> {
+    let mut out = vec![];
+    let mut need = |ok: bool, what: String| {
+        if !ok {
+            out.push(what)
+        }
+    };
+    if d.state == State::Open {
         need(d.settled.is_none() && d.said.is_none(), "an open question is not settled yet: remove `settled` and `said`".into());
     } else {
         need(d.answer.is_some(), "settled without an answer".into());
         need(d.settled.as_deref().is_some_and(is_date), "settled on which day? `- settled: 2027-01-31`".into());
     }
-    if d.state == BY_PERSON {
+    if d.state == State::ByPerson {
         need(d.said.is_some(), "settled by a person, but their words are missing: `- said: …`".into());
     }
-    if d.state == BY_AGENT {
+    if d.state == State::ByAgent {
         need(d.said.is_none(), "an agent chose alone: `said` holds a person's words".into());
         need(
-            d.impact != "high" && !["security", "legal"].contains(&d.domain.as_str()),
+            d.impact != Impact::High && !matches!(d.domain, Domain::Security | Domain::Legal),
             "too heavy for an agent alone (high impact, security or legal): leave it open with your suggestion".into(),
         );
     }
@@ -218,9 +240,9 @@ pub fn render(d: &Decision) -> String {
         }
     };
     head("answer", d.answer.as_ref());
-    head("impact", Some(&d.impact));
-    head("domain", Some(&d.domain));
-    head("moment", Some(&d.moment));
+    head("impact", Some(&d.impact.to_string()));
+    head("domain", Some(&d.domain.to_string()));
+    head("moment", Some(&d.moment.to_string()));
     head("blocks", d.blocks.then(|| "yes".to_string()).as_ref());
     d.about.iter().for_each(|a| head("about", Some(a)));
     head("settled", d.settled.as_ref());
@@ -253,7 +275,7 @@ pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
     if let Some(s) = d.drawing.as_ref().filter(|s| !p.sketches.contains_key(*s)) {
         out.push((true, format!("decision {} shows {s}, which does not exist", d.id)));
     }
-    if d.state != BY_PERSON {
+    if d.state != State::ByPerson {
         for o in d.options.iter().filter(|o| o.gains.is_empty() || o.costs.is_empty()) {
             out.push((
                 false,
@@ -272,10 +294,7 @@ pub fn findings(p: &Project, d: &Decision) -> Vec<(bool, String)> {
 /// Nobody maintains a priority: what blocks, then what hurts most if wrong, then what reaches furthest.
 pub fn by_priority(p: &Project) -> Vec<&Decision> {
     let mut all: Vec<&Decision> = p.decisions.values().collect();
-    let rank = |list: &[&str], v: &str| list.iter().position(|x| *x == v).unwrap_or(list.len());
-    all.sort_by_cached_key(|d| {
-        (rank(&STATES, &d.state), !d.blocks, rank(&IMPACTS, &d.impact), std::cmp::Reverse(reach(p, d).len()), d.id.clone())
-    });
+    all.sort_by_cached_key(|d| (d.state, !d.blocks, d.impact, std::cmp::Reverse(reach(p, d).len()), d.id.clone()));
     all
 }
 
@@ -297,8 +316,7 @@ pub fn drawing(p: &Project, d: &Decision) -> Option<String> {
 }
 
 /// A person settles it. With `own`, they answer with none of the options offered.
-pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str) -> Result<Decision, String> {
-    let project = Project::open(root)?;
+pub fn settled(project: &Project, id: &str, option: &str, own: Option<&str>, said: &str, today: &str) -> Result<Decision, String> {
     let mut d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?.clone();
     if let Some((f, m)) = project.unreadable.iter().find(|(f, _)| *f == path(id)) {
         return Err(format!("{f}: {m}"));
@@ -329,17 +347,15 @@ pub fn settle(root: &Path, id: &str, option: &str, own: Option<&str>, said: &str
         d.why = vec![format!("A person chose it: {said}")];
     }
     d.answer = Some(option.into());
-    d.state = BY_PERSON.into();
-    d.settled = Some(today());
+    d.state = State::ByPerson;
+    d.settled = Some(today.into());
     d.said = Some(said);
     d.blocks = false;
-    write(&root.join(path(id)), &render(&d))?;
     Ok(d)
 }
 
-pub fn today() -> String {
-    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
-    date((secs / 86_400) as i64)
+pub fn edits(d: &Decision) -> Edits {
+    Edits::one(path(&d.id), render(d))
 }
 
 /// Days since 1970 to a calendar date (H. Hinnant's civil_from_days).

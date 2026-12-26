@@ -2,10 +2,9 @@
 //! one brick for each, so that a picture says which brick this is.
 
 use crate::brick::{self, Brick};
+use crate::edit::Edits;
 use crate::project::Project;
-use crate::proposal;
 use std::collections::BTreeMap;
-use std::path::Path;
 use std::sync::OnceLock;
 
 /// Name to drawing, from Lucide (`studio/ui/icons-LICENSE.txt`).
@@ -29,9 +28,8 @@ pub fn free(p: &Project, words: &[String]) -> Vec<&'static str> {
     family().keys().map(String::as_str).filter(|n| wanted(n) && carrier(p, n).is_none()).collect()
 }
 
-/// Gives a brick its picture, in its own file, so that everyone sees the same.
-pub fn give(root: &Path, id: &str, icon: &str) -> Result<(), String> {
-    let project = Project::open(root)?;
+/// The brick with its picture, in its own file, so that everyone sees the same.
+pub fn given(project: &Project, id: &str, icon: &str) -> Result<Edits, String> {
     if let Some((module, _)) = crate::module::split(id) {
         return Err(format!("{id} comes with the module {module}: its icon is changed there."));
     }
@@ -39,12 +37,12 @@ pub fn give(root: &Path, id: &str, icon: &str) -> Result<(), String> {
     if !family().contains_key(icon) {
         return Err(format!("`{icon}` is not an icon of the studio: `scrumia-spec icons <words>` lists those nobody uses."));
     }
-    if let Some(other) = carrier(&project, icon).filter(|b| b.id != id) {
+    if let Some(other) = carrier(project, icon).filter(|b| b.id != id) {
         return Err(format!("`{icon}` is already the icon of {}.", other.id));
     }
     let file = format!("specs/bricks/{id}.md");
     if let Some((_, problem)) = project.unreadable.iter().find(|(f, _)| *f == file) {
         return Err(format!("{file} has to be repaired first: {problem}"));
     }
-    proposal::write(&root.join(file), &brick::render(&Brick { icon: Some(icon.into()), ..brick.clone() }))
+    Ok(Edits::one(file, brick::render(&Brick { icon: Some(icon.into()), ..brick.clone() })))
 }

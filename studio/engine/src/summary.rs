@@ -5,12 +5,11 @@
 
 use crate::area::Area;
 use crate::brick::{backticked, fingerprint, is_name, Brick};
+use crate::edit::Edits;
 use crate::language::{self, Language};
 use crate::project::Project;
-use crate::proposal;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
 pub const FOLDER: &str = "specs/summaries/";
 /// What the names of the areas are kept under, beside the bricks.
@@ -402,9 +401,8 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
     out
 }
 
-/// Says that the summaries of a brick, in every language or in one, say what its rules say
-/// today. Returns the files it marked.
-pub fn reread(root: &Path, p: &Project, id: &str, only: Option<&str>) -> Result<Vec<String>, String> {
+/// The summaries of a brick, in every language or in one, marked as saying what its rules say today.
+pub fn reread(p: &Project, id: &str, only: Option<&str>) -> Result<Edits, String> {
     if let Some(l) =
         only.filter(|l| !p.summaries.values().any(|x| x.contains_key(*l)) && !p.area_words.contains_key(*l) && !p.phrases.contains_key(*l))
     {
@@ -464,8 +462,5 @@ pub fn reread(root: &Path, p: &Project, id: &str, only: Option<&str>) -> Result<
             out.push((file.clone(), render(&Summary { title, lines: s.lines.iter().map(read).collect::<Result<_, _>>()? })));
         }
     }
-    for (file, text) in &out {
-        proposal::write(&root.join(file), text)?;
-    }
-    Ok(out.into_iter().map(|(file, _)| file).collect())
+    Ok(Edits { written: out, removed: vec![] })
 }

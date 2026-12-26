@@ -1,10 +1,10 @@
 //! What is wrong with the specs as they stand. An error stops CI; a warning is a question
 //! for whoever wrote the brick.
 
-use crate::brick::START;
+use crate::brick::{View, START};
 use crate::navigation;
 use crate::project::Project;
-use crate::proposal;
+use crate::proposal::{self, State};
 use crate::sketch;
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -117,7 +117,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
             out.push(error(&b.id, format!("{} is in the area `{a}`, which {} does not list", b.id, crate::area::PATH)));
         }
         if b.kind() == "feature" {
-            for view in ["Why", "Criteria"] {
+            for view in [View::Why, View::Criteria] {
                 if !b.facts.iter().any(|f| f.view == view) {
                     out.push(error(&b.id, format!("{} has no {view}", b.id)));
                 }
@@ -125,7 +125,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         } else if project.direct_dependents(&b.id).is_empty() {
             out.push(warning(&b.id, format!("{} is used by nothing", b.id)));
         }
-        if b.kind() != "feature" && b.module().is_none() && !b.facts.iter().any(|f| f.view == "Why") {
+        if b.kind() != "feature" && b.module().is_none() && !b.facts.iter().any(|f| f.view == View::Why) {
             let says = if b.kind() == "constraint" { "what it `protects`" } else { "what it `serves`" };
             out.push(warning(
                 &b.id,
@@ -134,7 +134,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         }
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);
-            if f.view == "Criteria" && b.module().is_none() && !f.text.contains("Test:") {
+            if f.view == View::Criteria && b.module().is_none() && !f.text.contains("Test:") {
                 out.push(warning(
                     &b.id,
                     format!(
@@ -142,12 +142,12 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                     ),
                 ));
             }
-            let known: &[&str] = if f.view == "Scope" { &SCOPE } else { &CASES };
+            let known: &[&str] = if f.view == View::Scope { &SCOPE } else { &CASES };
             match &f.case {
                 Some(c) if !known.contains(&c.as_str()) => {
                     out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", known.join(", "))))
                 }
-                None if f.view == "Scope" => out
+                None if f.view == View::Scope => out
                     .push(error(&b.id, format!("{here} says neither `(in)` nor `(out)`: a scope tells what is covered from what is not"))),
                 _ => {}
             }
@@ -244,7 +244,7 @@ fn proposals(project: &Project) -> Vec<Finding> {
     for p in project.proposals.values() {
         let about = proposal::path(&p.id);
         // A declined or postponed idea may well outlive the wording it was written against.
-        if matches!(p.state.as_str(), "undecided" | "next") {
+        if matches!(p.state, State::Undecided | State::Next) {
             if let Err(e) = proposal::apply(project, p) {
                 out.push(warning(&about, format!("proposal {} no longer fits: {e}", p.id)));
             }

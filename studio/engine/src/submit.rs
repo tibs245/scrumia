@@ -6,7 +6,6 @@ use crate::search::tokens;
 use crate::{decision, proposal};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Near {
@@ -88,10 +87,10 @@ pub fn close_to(p: &Project, text: &str) -> Vec<Near> {
     near.into_iter().take(5).map(|(_, n)| n).collect()
 }
 
-/// Writes a new decision or proposal, once what resembles it has been looked at.
-pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str]) -> Result<String, Refused> {
+/// The file a new decision or proposal is written to and its text, once what resembles it has been looked at.
+pub fn taken_in(mut p: Project, kind: &str, id: &str, text: &str, looked_at: &[&str]) -> Result<(String, String), Refused> {
     let invalid = |m: String| Refused::Invalid(vec![m]);
-    let mut p = Project::open(root).map_err(invalid)?;
+    let known = p.decisions.contains_key(id) && kind == "decision" || p.proposals.contains_key(id) && kind == "proposal";
     let (file, about, rendered, mut problems);
     match kind {
         "decision" => {
@@ -116,7 +115,7 @@ pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str])
         }
         other => return Err(invalid(format!("`{other}`: a decision or a proposal is expected"))),
     }
-    if root.join(&file).exists() {
+    if known {
         problems.push(format!("{file} already exists: open it, or choose another name"));
     }
     if !problems.is_empty() {
@@ -126,6 +125,5 @@ pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str])
     if !near.is_empty() {
         return Err(Refused::Look(near));
     }
-    proposal::write(&root.join(&file), &rendered).map_err(invalid)?;
-    Ok(file)
+    Ok((file, rendered))
 }

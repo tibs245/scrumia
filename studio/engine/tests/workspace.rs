@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
-use scrumia_spec::{branch, link, projects, proposal, workspace, Project};
+use scrumia_spec::{branch, edit, link, projects, workspace, Project};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -63,7 +63,7 @@ fn git(at: &Path, args: &[&str]) -> String {
     String::from_utf8_lossy(&out.stdout).trim_end().into()
 }
 fn write(at: &Path, path: &str, text: &str) {
-    proposal::write(&at.join(path), text).unwrap();
+    edit::write(&at.join(path), text).unwrap();
 }
 fn commit(at: &Path, message: &str) {
     git(at, &["add", "-A"]);

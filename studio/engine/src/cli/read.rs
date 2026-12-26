@@ -1,0 +1,349 @@
+//! What only reads the specs.
+
+use super::{clip, get_proposal, json, one, put, say, Call, Done};
+use scrumia_spec::brick::{self, View};
+use scrumia_spec::project::{fill, Included};
+use scrumia_spec::{decision, icon, language, navigation, news, proposal, search, submit, summary, weight, Project};
+
+pub fn find(c: &Call) -> Done {
+    let project = &c.offered()?;
+    let hits = search::find(project, &c.a.words[1..].join(" "), 8);
+    if c.a.json {
+        json(&hits)?;
+    } else if hits.is_empty() {
+        say!("Nothing.");
+    } else {
+        for h in hits {
+            say!("{}\n  {}: {}\n", h.at, h.title, clip(&h.text, 60));
+        }
+    }
+    Ok(())
+}
+
+pub fn list(c: &Call) -> Done {
+    let project = &c.offered()?;
+    for b in project.bricks.values() {
+        say!("{:<48} {:>5} words  {}", b.id, b.words(), b.title);
+    }
+    for l in &project.legacy {
+        say!("{:<48} {:>5} words  {} (per-feature format)", l.id, l.words, l.title);
+    }
+    Ok(())
+}
+
+/// What is included is listed, not poured in: a reader who knows a brick already should
+/// not pay for it again.
+pub fn show(c: &Call) -> Done {
+    let (project, a) = (&c.offered()?, &c.a);
+    let id = one(project, a.word(1, "a brick")?)?;
+    let views = views(a.option("--view"))?;
+    let all = project.assemble(&id);
+    let with: Vec<&str> = a.option("--with").map(|w| w.split(',').map(str::trim).collect()).unwrap_or_default();
+    if let Some(unknown) = with.iter().find(|w| !all.iter().any(|i| i.id == **w)) {
+        return Err(format!("{id} does not include `{unknown}`"));
+    }
+    if a.json {
+        let whole = |n: usize, i: &Included| n == 0 || a.full || with.contains(&i.id.as_str());
+        let (shown, left): (Vec<_>, Vec<_>) = all.iter().enumerate().partition(|(n, i)| whole(*n, i));
+        let brick = |(_, i): &(usize, &Included)| {
+            let mut b = project.bricks[&i.id].clone();
+            b.facts = project.in_force(&i.id, &all).into_iter().cloned().collect();
+            b.facts.retain(|f| views.contains(&f.view));
+            b.facts.iter_mut().for_each(|f| f.text = fill(&f.text, &i.args));
+            b
+        };
+        let named = |(_, i): &(usize, &Included)| serde_json::json!({"id": i.id, "title": project.bricks[&i.id].title, "words": project.bricks[&i.id].words()});
+        let ideas: Vec<_> = proposal::guard(project, &id)
+            .into_iter()
+            .map(|p| serde_json::json!({"id": p.id, "title": p.title, "state": p.state, "reason": p.reason}))
+            .collect();
+        return json(
+            &serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}),
+        );
+    }
+    let mut left = vec![];
+    for (n, i) in all.iter().enumerate() {
+        if n == 0 || a.full || with.contains(&i.id.as_str()) {
+            print_brick(project, i, &all, &views);
+        } else {
+            left.push(i);
+        }
+    }
+    if !left.is_empty() {
+        say!("Also included (add with --with <id,id>, or --full):");
+        for i in left {
+            let b = &project.bricks[&i.id];
+            say!("  {:<44} {:>4} words  {}", i.id, b.words(), b.title);
+        }
+    }
+    let decided = decision::of(project, &id);
+    if !decided.is_empty() {
+        say!("\nDecided or still open (scrumia-spec decision <name>):");
+        for d in decided {
+            say!("  {}: {}", d.id, d.brief());
+        }
+    }
+    let guard = proposal::guard(project, &id);
+    if !guard.is_empty() {
+        say!("\nNot approved, do not build:");
+        for p in guard {
+            say!("  [{}] {}: {}", p.state, p.title, p.reason);
+        }
+    }
+    Ok(())
+}
+
+fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[View]) {
+    let b: &brick::Brick = &project.bricks[&i.id];
+    let held = project.in_force(&b.id, together);
+    // The rule set aside is named, never quoted: read, it would be followed.
+    let instead =
+        |name: &str| b.overwrites.iter().filter(|o| o.by == name).map(|o| format!(" (overwrites {})", o.target)).collect::<String>();
+    say!("[{}] {}", b.id, b.title);
+    for v in views {
+        let facts: Vec<_> = held.iter().filter(|f| f.view == *v).collect();
+        let moves = if *v == View::Screen { moves(project, b) } else { vec![] };
+        if !facts.is_empty() || !moves.is_empty() {
+            say!("{v}");
+        }
+        for f in facts {
+            let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
+            say!("- {}{case}{}: {}", f.name, instead(&f.name), fill(&f.text, &i.args));
+        }
+        for m in moves {
+            say!("- {m}");
+        }
+    }
+    say!();
+}
+
+/// Where a screen leads, how it is reached, and who goes through it.
+fn moves(project: &Project, b: &brick::Brick) -> Vec<String> {
+    let reached =
+        b.reached.iter().map(|r| if r == brick::START { "where people arrive".into() } else { "reached from every screen".into() });
+    let leads = b.leads.iter().map(|m| format!("leads to {}: {}", m.id, m.by));
+    let crossed = navigation::crossing(project, &b.id).map(|j| format!("on the journey {}: {}", j.id, j.title));
+    reached.chain(leads).chain(crossed).collect()
+}
+
+fn views(name: Option<&str>) -> Result<Vec<View>, String> {
+    Ok(match name {
+        None => View::ALL.to_vec(),
+        // Whoever builds is told where to stop, whatever they came to read.
+        Some("product") => vec![View::Why, View::Scope, View::Rules, View::Screen],
+        Some("dev") => vec![View::Scope, View::Rules, View::Screen, View::Contract, View::Data, View::Technical, View::Criteria],
+        Some("screen") => vec![View::Scope, View::Screen, View::Rules],
+        Some("test") => vec![View::Scope, View::Criteria],
+        Some(other) => return Err(format!("unknown view `{other}`: product, dev, screen or test")),
+    })
+}
+
+pub fn icons(c: &Call) -> Done {
+    let project = &c.project()?;
+    say!("{}", icon::free(project, &c.a.words[1..]).join(" "));
+    Ok(())
+}
+
+pub fn languages(c: &Call) -> Done {
+    let project = &c.project()?;
+    let states = summary::states(project);
+    if c.a.json {
+        json(&states)?;
+        return Ok(());
+    }
+    if states.is_empty() {
+        say!("No language is listed: write {}.", language::PATH);
+    }
+    for s in states {
+        let main = if s.language.main { ", main" } else { "" };
+        say!(
+            "{} ({}{main}): {} up to date, {} to read again, {} missing",
+            s.language.name,
+            s.language.code,
+            s.done,
+            s.again.len(),
+            s.missing.len()
+        );
+        for (what, ids) in [("to read again", &s.again), ("missing", &s.missing)] {
+            if !ids.is_empty() {
+                say!("  {what}: {}", ids.join(" "));
+            }
+        }
+    }
+    Ok(())
+}
+
+pub fn weigh(c: &Call) -> Done {
+    let project = &c.project()?;
+    let Some(wanted) = c.a.words.get(1) else {
+        weigh_all(project);
+        return Ok(());
+    };
+    let id = one(project, wanted)?;
+    let w = weight::weigh(project, &id);
+    if c.a.json {
+        json(&w)?;
+        return Ok(());
+    }
+    say!("{id}: {} words, middle feature {}", w.total, weight::middle(project));
+    for p in &w.parts {
+        say!("  {:>5}  {:>3} %  {}", p.words, (p.words * 100 + w.total / 2) / w.total.max(1), p.id);
+    }
+    for c in &w.checks {
+        say!("  [{}] {}{}", if c.met { "x" } else { " " }, c.what, c.of.map(|(n, all)| format!(" ({n} of {all})")).unwrap_or_default());
+    }
+    Ok(())
+}
+
+fn weigh_all(project: &Project) {
+    let mut all: Vec<_> = project.bricks.keys().filter(|i| i.starts_with("feature/")).map(|i| (weight::weigh(project, i), i)).collect();
+    all.sort_by_key(|(w, _)| std::cmp::Reverse(w.total));
+    for (w, id) in all {
+        say!(
+            "{:>5} words, {:>3} % its own, {} of {} criteria name a test  {id}",
+            w.total,
+            (w.parts[0].words * 100 + w.total / 2) / w.total.max(1),
+            w.tested,
+            w.criteria
+        );
+    }
+}
+
+pub fn dependents(c: &Call) -> Done {
+    let project = &c.project()?;
+    let id = one(project, c.a.word(1, "a brick")?)?;
+    let all = project.dependents(&id);
+    if all.is_empty() {
+        say!("Nothing relies on {id}.");
+    }
+    for (d, path) in all {
+        say!("{d}  (through {})", path.join(" -> "));
+    }
+    Ok(())
+}
+
+pub fn proposals(c: &Call) -> Done {
+    let project = &c.project()?;
+    let wanted = c.a.words.get(1).map(|w| proposal::State::read("state", w)).transpose()?;
+    let list: Vec<_> = project.proposals.values().filter(|p| wanted.is_none_or(|w| p.state == w)).collect();
+    if c.a.json {
+        json(&list)?;
+    } else {
+        for state in proposal::State::ALL {
+            for p in list.iter().filter(|p| p.state == *state) {
+                say!("[{state}] {}: {}\n  {}", p.id, p.title, p.reason);
+            }
+        }
+    }
+    Ok(())
+}
+
+pub fn one_proposal(c: &Call) -> Done {
+    let project = &c.project()?;
+    let p = get_proposal(project, &c.a)?;
+    put!("{}", proposal::render(p));
+    let blockers = proposal::blockers(project, p);
+    say!(
+        "\n{}",
+        if blockers.is_empty() { "Can be approved.".into() } else { format!("Cannot be approved yet:\n- {}", blockers.join("\n- ")) }
+    );
+    Ok(())
+}
+
+pub fn decisions(c: &Call) -> Done {
+    let project = &c.project()?;
+    if c.a.words.len() > 1 {
+        let near = submit::search(project, &c.a.words[1..].join(" "));
+        if c.a.json {
+            json(&near)?;
+        } else {
+            print_near(&near);
+        }
+
+        return Ok(());
+    }
+    let all = decision::by_priority(project);
+    if c.a.json {
+        json(&all)?;
+    } else {
+        for d in all {
+            say!("{}\n  {}{}", d.id, if d.blocks { "BLOCKS. " } else { "" }, d.brief());
+        }
+    }
+    Ok(())
+}
+
+pub fn one_decision(c: &Call) -> Done {
+    let project = &c.project()?;
+    let id = c.a.word(1, "a decision")?;
+    let d = project.decisions.get(id).ok_or(format!("no decision `{id}`"))?;
+    if c.a.json {
+        json(d)?
+    } else {
+        put!("{}", decision::render(d))
+    }
+    Ok(())
+}
+
+pub fn print_near(near: &[submit::Near]) {
+    if near.is_empty() {
+        say!("Nothing resembles it.");
+    }
+    for n in near {
+        say!("{} ({})\n  {}", n.id, n.kind, n.brief);
+    }
+}
+
+pub fn journeys(c: &Call) -> Done {
+    let (project, a) = (&c.project()?, &c.a);
+    let Some(id) = a.words.get(1) else {
+        let all = navigation::journeys(project);
+        if a.json {
+            return json(&all);
+        }
+        if all.is_empty() {
+            say!("No journey is written: one file each in specs/journeys/.");
+        }
+        for j in all {
+            say!("{}: {} ({} steps)\n  {}: {}", j.id, j.title, j.steps.len(), j.who, j.goal);
+        }
+        return Ok(());
+    };
+    let j = navigation::walk(project, project.journeys.get(id).ok_or(format!("no journey `{id}`"))?);
+    if a.json {
+        return json(&j);
+    }
+    say!("{}\n  who: {}\n  goal: {}\n", j.title, j.who, j.goal);
+    for (n, s) in j.steps.iter().enumerate() {
+        match &s.by {
+            Some(by) => say!("   ({by})"),
+            None if !s.offered => say!("   (nothing says how one goes there)"),
+            None => {}
+        }
+        say!("{}. {}: {}", n + 1, s.step.name(), s.step.text);
+    }
+    Ok(())
+}
+
+pub fn sitemap(c: &Call) -> Done {
+    let project = &c.project()?;
+    if c.a.json {
+        return json(&navigation::screens(project));
+    }
+    let map = navigation::sitemap(project);
+    put!("{}", if map.is_empty() { "No feature has a screen.\n" } else { &map });
+    Ok(())
+}
+
+pub fn changes(c: &Call) -> Done {
+    let project = &c.project()?;
+    let since = c.a.option("--since").unwrap_or("HEAD");
+    let only = c.a.option("--for").map(|b| one(project, b)).transpose()?;
+    let n = news::between(&Project::at_revision(&c.root, since)?, project, only.as_deref());
+    if c.a.json {
+        json(&n)?
+    } else {
+        put!("{}", news::brief(&n, if since == "HEAD" { "the last commit" } else { since }))
+    }
+    Ok(())
+}

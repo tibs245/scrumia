@@ -1,0 +1,100 @@
+//! What changes the files of the project.
+
+use super::{get_proposal, json, one, read::print_near, say, Call, Done};
+use scrumia_spec::submit::Refused;
+use scrumia_spec::{act, edit, module, proposal, studio, summary, Project};
+use std::path::Path;
+use std::process::ExitCode;
+
+pub fn icon(c: &Call) -> Done {
+    let project = &c.project()?;
+    let id = one(project, c.a.word(1, "a brick")?)?;
+    act::give_icon(&c.root, &id, c.a.word(2, "the name of an icon")?)?;
+    say!("{id} carries `{}`.", c.a.word(2, "the name of an icon")?);
+    Ok(())
+}
+
+pub fn reread(c: &Call) -> Done {
+    let project = &c.project()?;
+    let wanted = c.a.word(1, "a brick")?;
+    let id = if wanted == summary::AREAS || wanted == summary::NAVIGATION { wanted.to_string() } else { one(project, wanted)? };
+    for file in act::reread(&c.root, &id, c.a.option("--language"))? {
+        say!("{file}");
+    }
+    Ok(())
+}
+
+pub fn settle(c: &Call) -> Done {
+    let d = act::settle(
+        &c.root,
+        c.a.word(1, "a decision")?,
+        c.a.words.get(2).map(String::as_str).unwrap_or(""),
+        c.a.option("--own"),
+        c.a.option("--said").unwrap_or(""),
+    )?;
+    say!("{}\nWrite what it changes into the bricks it names: {}", d.brief(), d.about.join(", "));
+    Ok(())
+}
+
+pub fn stamp(c: &Call) -> Done {
+    say!("{} is written against today's specs.", act::stamp(&c.root, c.a.word(1, "a proposal")?)?.id);
+    Ok(())
+}
+
+pub fn decide(c: &Call) -> Done {
+    let p = act::decide(&c.root, c.a.word(1, "a proposal")?, c.a.word(2, "a state")?, &c.a.words[3..].join(" "))?;
+    say!("{} is now {}.", p.id, p.state);
+    Ok(())
+}
+
+pub fn tickets(c: &Call) -> Done {
+    let project = &c.project()?;
+    print_tickets(&proposal::tickets(project, get_proposal(project, &c.a)?)?, c.a.json)
+}
+
+pub fn approve(c: &Call) -> Done {
+    print_tickets(&act::approve(&c.root, c.a.word(1, "a proposal")?)?, c.a.json)
+}
+
+fn print_tickets(tickets: &[proposal::Ticket], as_json: bool) -> Result<(), String> {
+    if as_json {
+        return json(&tickets);
+    }
+    for t in tickets {
+        say!("# {}\n\n{}\n---\n", t.title, proposal::ticket_body(t));
+    }
+    say!("{} ticket(s). Nothing was sent to the tracker.", tickets.len());
+    Ok(())
+}
+
+pub fn submit(c: &Call) -> Result<ExitCode, String> {
+    let a = &c.a;
+    let (kind, id, from) = (a.word(1, "decision or proposal")?, a.word(2, "a name")?, a.word(3, "a file, or - for the standard input")?);
+    let text = if from == "-" { std::io::read_to_string(std::io::stdin()) } else { std::fs::read_to_string(from) }
+        .map_err(|e| format!("{from}: {e}"))?;
+    let seen: Vec<&str> = a.option("--seen").map(|s| s.split(',').map(str::trim).collect()).unwrap_or_default();
+    match act::submit(&c.root, kind, id, &text, &seen) {
+        Ok(file) => {
+            say!("{file}");
+            Ok(ExitCode::SUCCESS)
+        }
+        Err(Refused::Invalid(all)) => Err(all.join("\n")),
+        Err(Refused::Look(near)) => {
+            say!("Not written yet: it resembles what is already there.\n");
+            print_near(&near);
+            let all: Vec<&str> = near.iter().map(|n| n.id.as_str()).chain(seen).collect();
+            say!("\nOpen them (`scrumia-spec decision <id>`, `scrumia-spec proposal <id>`).\nThe same question, answered for reasons that still hold: stop here.\nA reason they did not weigh: say so in yours, and submit again with --seen {}", all.join(","));
+            Ok(ExitCode::FAILURE)
+        }
+    }
+}
+
+pub fn export(c: &Call) -> Done {
+    let file = c.a.word(1, "a file")?;
+    let composition = module::compose(&c.root);
+    let parts = module::parts(&c.root, &composition, &module::project_settings(&c.root, false));
+    let project = Project::open_with(&c.root, &composition)?;
+    edit::write(Path::new(file), &studio::page(Some(&studio::view(&project, &parts)))?)?;
+    say!("{file}");
+    Ok(())
+}

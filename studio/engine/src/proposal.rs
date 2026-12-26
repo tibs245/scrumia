@@ -1,13 +1,14 @@
 //! A proposal is a change to the specs that nobody has taken yet, with what was decided
 //! about it. Approving one writes its changes into the bricks and deletes it.
 
-use crate::brick::{self, backticked, fingerprint, is_id, is_name, parenthesised, parse_use, render_use, Brick, Fact, Use, VIEWS};
+use crate::brick::{self, backticked, fingerprint, is_id, is_name, parenthesised, parse_use, render_use, Brick, Fact, Use, View};
+use crate::edit::Edits;
 use crate::project::Project;
+use crate::word::words;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
-pub const STATES: [&str; 4] = ["undecided", "next", "later", "declined"];
+words!(State { Undecided = "undecided", Next = "next", Later = "later", Declined = "declined" });
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(tag = "op", rename_all = "lowercase")]
@@ -44,7 +45,7 @@ impl Change {
 pub struct Proposal {
     pub id: String,
     pub title: String,
-    pub state: String,
+    pub state: State,
     pub reason: String,
     pub questions: Vec<String>,
     /// Features still in the per-feature format that it would also change.
@@ -114,8 +115,8 @@ pub fn parse(id: &str, source: &str) -> (Proposal, Vec<String>) {
     if p.title.is_empty() {
         problems.push("no title".into());
     }
-    if !STATES.contains(&p.state.as_str()) {
-        problems.push(format!("state `{}`: expected one of {}", p.state, STATES.join(", ")));
+    if !source.lines().any(|l| l.starts_with("- state:")) {
+        problems.push(format!("no state: expected one of {}", State::list()));
     }
     if p.reason.is_empty() {
         problems.push("no reason: a decision nobody can explain is taken again later".into());
@@ -130,7 +131,7 @@ fn header(p: &mut Proposal, item: &str) -> Result<(), String> {
     let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
     let value = value.trim().to_string();
     match key.trim() {
-        "state" => p.state = value,
+        "state" => p.state = State::read("state", &value)?,
         "reason" => p.reason = value,
         "question" => p.questions.push(value),
         "touches" => p.touches.push(value.trim_end_matches('/').into()),
@@ -173,12 +174,9 @@ fn change(item: &str) -> Result<Change, String> {
         "add" => {
             let rest = rest.strip_prefix("in ").ok_or_else(|| format!("expected `in <section>`: {item}"))?;
             let end = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
-            let view = &rest[..end];
-            if !VIEWS.contains(&view) {
-                return Err(format!("unknown section `{view}`, expected one of {}", VIEWS.join(", ")));
-            }
+            let view = View::section(&rest[..end])?;
             let (case, rest) = parenthesised(rest[end..].trim_start());
-            Change::Add { brick, fact: Fact { name, view: view.into(), case: case.map(Into::into), was: vec![], text: text(rest)? } }
+            Change::Add { brick, fact: Fact { name, view, case: case.map(Into::into), was: vec![], text: text(rest)? } }
         }
         "change" => {
             let (seen, rest) = seen(rest);
@@ -277,7 +275,7 @@ pub fn apply(project: &Project, p: &Proposal) -> Result<Project, String> {
 /// Every reason the proposal cannot be approved today, in words.
 pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     let mut out = vec![];
-    if p.state == "declined" {
+    if p.state == State::Declined {
         out.push("It was declined: decide again first.".to_string());
     }
     // Approving rewrites files: none may hold a line nobody could read.
@@ -285,8 +283,10 @@ pub fn blockers(project: &Project, p: &Proposal) -> Vec<String> {
     out.extend(p.questions.iter().map(|q| format!("Open question: {q}")));
     out.extend(p.touches.iter().filter(|t| !is_id(t)).map(|t| format!("{t} is still in the per-feature format: convert it first.")));
     if !p.changes.iter().any(|c| match c {
-        Change::Add { fact, .. } => fact.view == "Criteria",
-        Change::Change { brick, name, .. } => project.bricks.get(brick).and_then(|b| b.fact(name)).is_some_and(|f| f.view == "Criteria"),
+        Change::Add { fact, .. } => fact.view == View::Criteria,
+        Change::Change { brick, name, .. } => {
+            project.bricks.get(brick).and_then(|b| b.fact(name)).is_some_and(|f| f.view == View::Criteria)
+        }
         _ => false,
     }) {
         out.push("No criterion: nothing would say that it is done.".into());
@@ -331,8 +331,8 @@ pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
                 criteria: changes
                     .iter()
                     .filter_map(|c| match c {
-                        Change::Add { brick, fact } if fact.view == "Criteria" => Some(format!("{brick}.{}", fact.name)),
-                        Change::Change { brick, name, .. } if next.bricks[brick].fact(name).is_some_and(|f| f.view == "Criteria") => {
+                        Change::Add { brick, fact } if fact.view == View::Criteria => Some(format!("{brick}.{}", fact.name)),
+                        Change::Change { brick, name, .. } if next.bricks[brick].fact(name).is_some_and(|f| f.view == View::Criteria) => {
                             Some(c.target())
                         }
                         _ => None,
@@ -393,7 +393,7 @@ pub fn ticket_body(t: &Ticket) -> String {
 
 /// Pairs of proposals that write the same thing: approving one makes the other stale.
 pub fn competing(project: &Project) -> Vec<(String, String, String)> {
-    let all: Vec<&Proposal> = project.proposals.values().filter(|p| p.state != "declined").collect();
+    let all: Vec<&Proposal> = project.proposals.values().filter(|p| p.state != State::Declined).collect();
     let mut out = vec![];
     for (i, a) in all.iter().enumerate() {
         let targets: BTreeSet<String> = a.changes.iter().map(Change::target).collect();
@@ -414,53 +414,38 @@ pub fn guard<'a>(project: &'a Project, brick: &str) -> Vec<&'a Proposal> {
         .collect()
 }
 
-pub fn decide(root: &Path, id: &str, state: &str, reason: &str) -> Result<Proposal, String> {
-    let project = Project::open(root)?;
-    let mut p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?.clone();
-    refuse_unreadable(&project, id)?;
-    if !STATES.contains(&state) {
-        return Err(format!("state `{state}`: expected one of {}", STATES.join(", ")));
+/// One that can be written again: rewriting a file the parser did not fully read would delete
+/// the lines it skipped.
+pub fn sound<'a>(project: &'a Project, id: &str) -> Result<&'a Proposal, String> {
+    let p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?;
+    match project.unreadable.iter().find(|(f, _)| *f == path(id)) {
+        Some((f, m)) => Err(format!("{f}: {m}")),
+        None => Ok(p),
     }
+}
+
+pub fn decided(project: &Project, id: &str, state: &str, reason: &str) -> Result<Proposal, String> {
+    let p = sound(project, id)?;
+    let state = State::read("state", state)?;
     let reason = reason.split_whitespace().collect::<Vec<_>>().join(" ");
     if reason.is_empty() {
         return Err("a decision needs its reason".into());
     }
-    p.state = state.into();
-    p.reason = reason;
-    write(&root.join(path(id)), &render(&p))?;
-    Ok(p)
+    Ok(Proposal { state, reason, ..p.clone() })
 }
 
-/// Rewriting a file the parser did not fully read would delete the lines it skipped.
-pub fn refuse_unreadable(project: &Project, id: &str) -> Result<(), String> {
-    match project.unreadable.iter().find(|(f, _)| *f == path(id)) {
-        Some((f, m)) => Err(format!("{f}: {m}")),
-        None => Ok(()),
-    }
+pub fn edits(p: &Proposal) -> Edits {
+    Edits::one(path(&p.id), render(p))
 }
 
-/// Writes the changes into the bricks, deletes the proposal, returns the tickets. Every
-/// check runs before the first write.
-pub fn approve(root: &Path, id: &str) -> Result<Vec<Ticket>, String> {
-    let project = Project::open(root)?;
+/// The tickets it opens, and the bricks as they read once it is taken. The proposal goes away.
+pub fn approved(project: &Project, id: &str) -> Result<(Vec<Ticket>, Edits), String> {
     let p = project.proposals.get(id).ok_or(format!("no proposal `{id}`"))?;
-    let blockers = blockers(&project, p);
+    let blockers = blockers(project, p);
     if !blockers.is_empty() {
         return Err(blockers.join("\n"));
     }
-    let tickets = tickets(&project, p)?;
-    let next = apply(&project, p)?;
-    for brick in p.bricks() {
-        write(&root.join(format!("specs/bricks/{brick}.md")), &brick::render(&next.bricks[&brick]))?;
-    }
-    std::fs::remove_file(root.join(path(id))).map_err(|e| format!("{}: {e}", path(id)))?;
-    Ok(tickets)
-}
-
-pub fn write(path: &Path, text: &str) -> Result<(), String> {
-    let fail = |e: std::io::Error| format!("{}: {e}", path.display());
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(fail)?;
-    }
-    std::fs::write(path, text).map_err(fail)
+    let next = apply(project, p)?;
+    let written = p.bricks().iter().map(|b| (format!("specs/bricks/{b}.md"), brick::render(&next.bricks[b]))).collect();
+    Ok((tickets(project, p)?, Edits { written, removed: vec![path(id)] }))
 }

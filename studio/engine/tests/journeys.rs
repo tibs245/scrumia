@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::module::Parts;
-use scrumia_spec::{brick, check, cross, journey, navigation, news, proposal, search, studio, weight, Project};
+use scrumia_spec::{brick, check, cross, edit, journey, navigation, news, search, studio, weight, Project};
 use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
@@ -48,7 +48,7 @@ impl Tree {
         static N: AtomicU32 = AtomicU32::new(0);
         let t = Tree(std::env::temp_dir().join(format!("scrumia-journeys-{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed))));
         for (p, text) in tree() {
-            proposal::write(&t.0.join(p), &text).unwrap();
+            edit::write(&t.0.join(p), &text).unwrap();
         }
         t
     }
@@ -250,7 +250,7 @@ fn the_studio_is_given_the_screens_and_the_journeys() {
 #[test]
 fn the_command_line_reads_journeys_and_draws_the_sitemap() {
     let t = Tree::new();
-    proposal::write(&t.0.join("specs/bricks/feature/lost.md"), &screen("lost", "")).unwrap();
+    edit::write(&t.0.join("specs/bricks/feature/lost.md"), &screen("lost", "")).unwrap();
     assert_eq!(t.cli(&["sitemap"]), "feature/home  home\n  feature/find  find (from every screen)\n  feature/map  map (an area is unfolded)\n    feature/board  board (a ticket is clicked, or its number is typed)\n\nNot reachable from where people arrive\n  feature/lost  lost\n");
     assert!(t.cli(&["journeys"]).contains("newcomer: Someone new finds a rule (2 steps)"));
     assert!(t

@@ -63,7 +63,7 @@ fn read(list: &Path) -> Result<Vec<PathBuf>, String> {
 fn write(list: &Path, all: &[PathBuf]) -> Result<(), String> {
     let text = serde_json::to_string_pretty(all).map_err(|e| e.to_string())? + "\n";
     let aside = list.with_extension(format!("{}.tmp", std::process::id()));
-    crate::proposal::write(&aside, &text)?;
+    crate::edit::write(&aside, &text)?;
     std::fs::rename(&aside, list).map_err(|e| {
         let _ = std::fs::remove_file(&aside);
         format!("{}: {e}", list.display())

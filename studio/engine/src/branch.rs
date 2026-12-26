@@ -1,12 +1,13 @@
 //! What a branch says that everyone's does not yet, read without going to it: the rules it
 //! changes, the answers it gives, what waits for a person, and what will not fit.
 
-use crate::brick::Brick;
+use crate::brick::{Brick, View as Section};
 use crate::check::{self, Finding};
 use crate::cross;
-use crate::decision::{self, Decision, BY_PERSON};
+use crate::decision::{self, Decision};
 use crate::module;
 use crate::project::Project;
+use crate::proposal;
 use crate::workspace::{checked, unknown, Repo, NO_MAIN};
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -42,7 +43,7 @@ pub struct BrickChange {
 #[derive(Debug, PartialEq, Serialize)]
 pub struct FactChange {
     pub name: String,
-    pub view: String,
+    pub view: Section,
     pub what: &'static str,
     pub before: Option<String>,
     pub after: Option<String>,
@@ -60,10 +61,10 @@ pub struct DecisionChange {
     pub id: String,
     pub title: String,
     pub situation: String,
-    pub state: String,
+    pub state: decision::State,
     pub what: &'static str,
     pub answer: Option<String>,
-    pub impact: String,
+    pub impact: decision::Impact,
     pub about: Vec<String>,
 }
 
@@ -71,7 +72,7 @@ pub struct DecisionChange {
 pub struct ProposalChange {
     pub id: String,
     pub title: String,
-    pub state: String,
+    pub state: proposal::State,
     pub what: &'static str,
 }
 
@@ -99,7 +100,7 @@ pub fn compare(name: &str, against: &str, before: &Project, main: &Project, now:
         name: name.into(),
         against: against.into(),
         bricks: bricks(before, now),
-        waiting: decisions.iter().filter(|d| d.what != REMOVED && d.state != BY_PERSON).cloned().collect(),
+        waiting: decisions.iter().filter(|d| d.what != REMOVED && d.state != decision::State::ByPerson).cloned().collect(),
         decisions,
         proposals: proposals(before, now),
         problems: check::all(now).into_iter().filter(|f| !known.contains(f)).collect(),
@@ -151,15 +152,9 @@ fn facts(old: Option<&Brick>, new: Option<&Brick>) -> Vec<FactChange> {
     let all = new.iter().flat_map(|b| &b.facts).chain(gone);
     all.filter_map(|f| {
         let (o, n) = (old.and_then(|b| b.fact(&f.name)), new.and_then(|b| b.fact(&f.name)));
-        let said = |f: Option<&crate::brick::Fact>| f.map(|f| (f.view.clone(), f.case.clone(), f.text.clone()));
+        let said = |f: Option<&crate::brick::Fact>| f.map(|f| (f.view, f.case.clone(), f.text.clone()));
         let what = what(said(o).as_ref(), said(n).as_ref())?;
-        Some(FactChange {
-            name: f.name.clone(),
-            view: f.view.clone(),
-            what,
-            before: o.map(|f| f.text.clone()),
-            after: n.map(|f| f.text.clone()),
-        })
+        Some(FactChange { name: f.name.clone(), view: f.view, what, before: o.map(|f| f.text.clone()), after: n.map(|f| f.text.clone()) })
     })
     .collect()
 }
@@ -173,8 +168,8 @@ fn decisions(before: &Project, now: &Project) -> Vec<DecisionChange> {
             id: d.id.clone(),
             title: d.title.clone(),
             situation: d.situation.clone(),
-            state: d.state.clone(),
-            impact: d.impact.clone(),
+            state: d.state,
+            impact: d.impact,
             about: d.about.clone(),
         })
     };
@@ -191,7 +186,7 @@ fn proposals(before: &Project, now: &Project) -> Vec<ProposalChange> {
                 what: what(before.proposals.get(&p.id), now.proposals.get(&p.id))?,
                 id: p.id.clone(),
                 title: p.title.clone(),
-                state: p.state.clone(),
+                state: p.state,
             })
         })
         .collect()

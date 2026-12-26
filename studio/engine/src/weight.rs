@@ -1,7 +1,7 @@
 //! What a brick weighs once everything it includes is brought in, and what can be said of
 //! it by counting alone. Nothing here is a judgment: same files, same numbers.
 
-use crate::brick::{Args, Fact};
+use crate::brick::{Args, Fact, View};
 use crate::project::{fill, Project};
 use serde::Serialize;
 
@@ -52,12 +52,12 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
         }
         parts.push(Part { id: i.id, args: i.args, words });
     }
-    let criteria: Vec<_> = facts.iter().filter(|(_, f, _)| f.view == "Criteria").collect();
+    let criteria: Vec<_> = facts.iter().filter(|(_, f, _)| f.view == View::Criteria).collect();
     let tested = criteria.iter().filter(|(_, f, _)| names_a_test(f)).count();
     let mut checks = vec![
         // Its own: what a brick it includes protects is not why the feature is there.
         Check {
-            met: p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == "Why")),
+            met: p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == View::Why)),
             what: "It says why it exists".into(),
             of: None,
         },
@@ -73,7 +73,7 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
             of: None,
         },
     ];
-    if p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == "Screen")) {
+    if p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == View::Screen)) {
         checks.push(Check { met: p.bricks[id].sketch.is_some(), what: "Its screen is drawn".into(), of: None });
     }
     Weight {

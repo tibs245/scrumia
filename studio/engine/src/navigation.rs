@@ -1,7 +1,7 @@
 //! How one goes from a screen to another: read from the moves the features write, never
 //! drawn by hand.
 
-use crate::brick::{Brick, Move, ANYWHERE, START};
+use crate::brick::{Brick, Move, View, ANYWHERE, START};
 use crate::journey::{Journey, Step};
 use crate::project::Project;
 use serde::Serialize;
@@ -56,7 +56,8 @@ pub fn screens(p: &Project) -> Vec<Screen<'_>> {
             from.entry(&m.id).or_default().insert(&b.id);
         });
     }
-    let shown = |b: &Brick| b.sketch.is_some() || b.reached.is_some() || !b.leads.is_empty() || b.facts.iter().any(|f| f.view == "Screen");
+    let shown =
+        |b: &Brick| b.sketch.is_some() || b.reached.is_some() || !b.leads.is_empty() || b.facts.iter().any(|f| f.view == View::Screen);
     let depths = depths(p);
     features(p)
         .filter(|b| shown(b) || from.contains_key(b.id.as_str()))

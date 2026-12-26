@@ -4,7 +4,7 @@ use scrumia_spec::board::{self, Board};
 use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::project::find_root;
 use scrumia_spec::{
-    branch, decision, documentation, icon, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project,
+    act, branch, documentation, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project,
 };
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -255,18 +255,18 @@ fn follow(root: State<Root>, seen: State<Seen>, link: String) -> Result<link::Fo
 
 #[tauri::command]
 fn decide(root: State<Root>, id: String, to: String, reason: String) -> Result<(), String> {
-    proposal::decide(&root.get()?, &id, &to, &reason).map(|_| ())
+    act::decide(&root.get()?, &id, &to, &reason).map(|_| ())
 }
 
 #[tauri::command]
 fn approve(root: State<Root>, id: String) -> Result<Vec<Text>, String> {
-    let tickets = proposal::approve(&root.get()?, &id)?;
+    let tickets = act::approve(&root.get()?, &id)?;
     Ok(tickets.iter().map(|t| Text { title: t.title.clone(), body: proposal::ticket_body(t) }).collect())
 }
 
 #[tauri::command]
 fn settle(root: State<Root>, id: String, option: String, own: String, said: String) -> Result<(), String> {
-    decision::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
+    act::settle(&root.get()?, &id, &option, Some(&own), &said).map(|_| ())
 }
 
 /// Reaches the network through the person's own Claude Code, only when they ask.
@@ -278,7 +278,7 @@ fn translate(to: String, texts: Vec<String>) -> Result<Vec<Option<String>>, Stri
 /// Written in the brick's own file: the picture is the same for everyone.
 #[tauri::command]
 fn give_icon(root: State<Root>, id: String, icon: String) -> Result<(), String> {
-    icon::give(&root.get()?, &id, &icon)
+    act::give_icon(&root.get()?, &id, &icon)
 }
 
 #[tauri::command]

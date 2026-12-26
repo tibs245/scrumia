@@ -3,7 +3,7 @@
 
 use crate::area::Area;
 use crate::board::Tickets;
-use crate::brick::{Fact, Move, Overwrite, Use, KINDS, VIEWS};
+use crate::brick::{Fact, Move, Overwrite, Use, View, KINDS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
@@ -22,7 +22,7 @@ use std::collections::BTreeMap;
 #[derive(Serialize)]
 pub struct Studio<'a> {
     pub kinds: [&'static str; 4],
-    pub views: [&'static str; 8],
+    pub views: &'static [View],
     pub bricks: Vec<BrickView<'a>>,
     /// Words of the middle feature, to say what "big" is here.
     pub middle: usize,
@@ -85,7 +85,7 @@ pub struct DecisionView<'a> {
 pub struct ProposalView<'a> {
     pub id: &'a str,
     pub title: &'a str,
-    pub state: &'a str,
+    pub state: crate::proposal::State,
     pub reason: &'a str,
     pub questions: &'a [String],
     pub touches: &'a [String],
@@ -104,7 +104,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
         kinds: KINDS,
-        views: VIEWS,
+        views: View::ALL,
         middle: weight::middle(p),
         areas: &p.areas,
         area_words: p.area_words.iter().map(|(l, all)| (l.as_str(), all.iter().map(said).collect())).collect(),
@@ -161,7 +161,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
             .map(|x| ProposalView {
                 id: &x.id,
                 title: &x.title,
-                state: &x.state,
+                state: x.state,
                 reason: &x.reason,
                 questions: &x.questions,
                 touches: &x.touches,

@@ -1,11 +1,23 @@
 //! One brick, one file. The path gives the id, so two branches creating the same brick
 //! collide in git instead of silently sharing a name.
 
+use crate::word::words;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
 pub const KINDS: [&str; 4] = ["constraint", "data", "mechanism", "feature"];
-pub const VIEWS: [&str; 8] = ["Why", "Scope", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"];
+words!(
+    /// The section a fact is written in.
+    View {
+        Why = "Why", Scope = "Scope", Rules = "Rules", Screen = "Screen", Contract = "Contract", Data = "Data", Technical = "Technical", Criteria = "Criteria"
+    }
+);
+
+impl View {
+    pub fn section(name: &str) -> Result<Self, String> {
+        Self::from_word(name).ok_or_else(|| format!("unknown section `{name}`, expected one of {}", Self::list()))
+    }
+}
 
 /// How a screen is reached without another one leading to it: where people arrive, or from
 /// everywhere, as with a menu.
@@ -39,7 +51,7 @@ pub struct Move {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Fact {
     pub name: String,
-    pub view: String,
+    pub view: View,
     pub case: Option<String>,
     /// Identifiers this fact had in the per-feature format.
     pub was: Vec<String>,
@@ -179,7 +191,8 @@ fn parse_overwrite(s: &str) -> Result<Overwrite, String> {
 pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
     let mut brick = Brick { id: id.to_string(), ..Brick::default() };
     let mut problems = vec![];
-    let mut view: Option<String> = None;
+    // None before the first section; then what it is, or nothing when no section is called so.
+    let mut view: Option<Option<View>> = None;
     for (n, line) in source.lines().enumerate().map(|(n, l)| (n + 1, l.trim_end())) {
         if line.is_empty() {
             continue;
@@ -191,18 +204,18 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
                 problems.push(format!("line {n}: a second title"));
             }
         } else if let Some(name) = line.strip_prefix("## ") {
-            if !VIEWS.contains(&name.trim()) {
-                problems.push(format!("line {n}: unknown section `{name}`, expected one of {}", VIEWS.join(", ")));
-            }
-            view = Some(name.trim().to_string());
+            let read = View::section(name.trim());
+            view = Some(read.as_ref().ok().copied());
+            problems.extend(read.err().map(|e| format!("line {n}: {e}")));
         } else if let Some(item) = line.strip_prefix("- ") {
-            match &view {
+            match view {
                 None => {
                     if let Err(e) = header(&mut brick, item) {
                         problems.push(format!("line {n}: {e}"));
                     }
                 }
-                Some(v) => match fact(v, item) {
+                Some(None) => {}
+                Some(Some(v)) => match fact(v, item) {
                     Ok(f) if brick.fact(&f.name).is_some() => {
                         problems.push(format!("line {n}: `{}` is written twice", f.name));
                     }
@@ -262,7 +275,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn fact(view: &str, item: &str) -> Result<Fact, String> {
+fn fact(view: View, item: &str) -> Result<Fact, String> {
     let (name, rest) = backticked(item).ok_or("a fact starts with its name between backticks")?;
     if !is_name(name) {
         return Err(format!("`{name}` is not a name: lowercase letters, digits and hyphens"));
@@ -276,7 +289,7 @@ fn fact(view: &str, item: &str) -> Result<Fact, String> {
     if text.is_empty() {
         return Err(format!("`{name}` has no text after a colon"));
     }
-    Ok(Fact { name: name.into(), view: view.into(), case: case.map(Into::into), was, text: text.into() })
+    Ok(Fact { name: name.into(), view, case: case.map(Into::into), was, text: text.into() })
 }
 
 pub(crate) fn render_fact(f: &Fact) -> String {
@@ -306,8 +319,8 @@ pub fn render(brick: &Brick) -> String {
     if !head.is_empty() {
         out += &format!("\n{head}");
     }
-    for view in VIEWS {
-        let facts: Vec<_> = brick.facts.iter().filter(|f| f.view == view).collect();
+    for view in View::ALL {
+        let facts: Vec<_> = brick.facts.iter().filter(|f| f.view == *view).collect();
         if !facts.is_empty() {
             out += &format!("\n## {view}\n\n");
             out.extend(facts.into_iter().map(render_fact));

@@ -3,9 +3,10 @@
 use scrumia_spec::board;
 use scrumia_spec::module::{self, Composition, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
-use scrumia_spec::submit::{self, Refused};
+use scrumia_spec::submit::Refused;
 use scrumia_spec::{
-    brick, check, cross, decision, documentation, icon, news, preferences, search, sketch, studio, summary, translate, weight, Project,
+    act, brick, check, cross, decision, documentation, edit, icon, news, preferences, search, sketch, studio, summary, translate, weight,
+    Project,
 };
 use serde_json::json;
 use std::fs;
@@ -51,7 +52,7 @@ impl Tree {
         t
     }
     fn write(&self, path: &str, text: &str) {
-        proposal::write(&self.0.join(path), text).unwrap();
+        edit::write(&self.0.join(path), text).unwrap();
     }
     fn read(&self, path: &str) -> String {
         fs::read_to_string(self.0.join(path)).unwrap()
@@ -352,7 +353,7 @@ fn a_proposal_without_reason_or_with_an_unknown_state_is_an_error() {
 #[test]
 fn approving_writes_the_specs_and_deletes_the_proposal() {
     let t = Tree::new(&[(LOCK, &good())]);
-    let tickets = proposal::approve(&t.0, "lock").unwrap();
+    let tickets = act::approve(&t.0, "lock").unwrap();
     assert!(t.read("specs/bricks/constraint/queue.md").contains("A lock protects two processes."));
     assert!(!t.0.join(LOCK).exists());
     assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
@@ -383,11 +384,11 @@ fn what_blocks_an_approval_is_said_and_nothing_is_written() {
     let removal =
         good() + &format!("- remove `constraint/queue.kept` @{}\n", brick::fingerprint("Writes to {store} go through one queue."));
     let t = Tree::new(&[(LOCK, &removal), (BELL, &silent().replace("feature/inbox.value", "constraint/queue.kept"))]);
-    let e = proposal::approve(&t.0, "lock").unwrap_err();
+    let e = act::approve(&t.0, "lock").unwrap_err();
     assert!(e.contains("decision bell is about constraint/queue.kept"), "{e}");
     for (text, why) in cases {
         let t = Tree::new(&[(LOCK, &text)]);
-        let e = proposal::approve(&t.0, "lock").unwrap_err();
+        let e = act::approve(&t.0, "lock").unwrap_err();
         assert!(e.contains(why), "expected {why}, got {e}");
         assert_eq!(t.read("specs/bricks/constraint/queue.md"), QUEUE);
         assert_eq!(t.read("specs/bricks/feature/inbox.md"), INBOX);
@@ -401,8 +402,8 @@ fn two_proposals_on_one_fact_compete_and_the_first_makes_the_second_stale() {
     let t = Tree::new(&[(LOCK, &good()), ("specs/proposals/other.md", &other)]);
     let p = Project::open(&t.0).unwrap();
     assert_eq!(proposal::competing(&p), [("lock".into(), "other".into(), "constraint/queue.two".into())]);
-    proposal::approve(&t.0, "lock").unwrap();
-    assert!(proposal::approve(&t.0, "other").unwrap_err().contains("was reworded"));
+    act::approve(&t.0, "lock").unwrap();
+    assert!(act::approve(&t.0, "other").unwrap_err().contains("was reworded"));
 }
 
 #[test]
@@ -417,10 +418,10 @@ fn stamping_records_todays_wording() {
 #[test]
 fn deciding_needs_a_reason_and_keeps_the_changes() {
     let t = Tree::new(&[(LOCK, &good())]);
-    assert!(proposal::decide(&t.0, "lock", "declined", "  ").is_err());
-    assert!(proposal::decide(&t.0, "lock", "never", "x").is_err());
+    assert!(act::decide(&t.0, "lock", "declined", "  ").is_err());
+    assert!(act::decide(&t.0, "lock", "never", "x").is_err());
     let before = Project::open(&t.0).unwrap().proposals["lock"].changes.clone();
-    proposal::decide(&t.0, "lock", "declined", "One\nprocess is enough.").unwrap();
+    act::decide(&t.0, "lock", "declined", "One\nprocess is enough.").unwrap();
     let after = Project::open(&t.0).unwrap().proposals["lock"].clone();
     assert_eq!((after.state.as_str(), after.reason.as_str()), ("declined", "One process is enough."));
     assert_eq!(after.changes, before);
@@ -430,8 +431,8 @@ fn deciding_needs_a_reason_and_keeps_the_changes() {
 fn a_file_only_half_understood_is_never_rewritten() {
     let text = good() + "A note the format does not know.\n";
     let t = Tree::new(&[(LOCK, &text)]);
-    assert!(proposal::decide(&t.0, "lock", "later", "x").is_err());
-    assert!(proposal::approve(&t.0, "lock").is_err());
+    assert!(act::decide(&t.0, "lock", "later", "x").is_err());
+    assert!(act::approve(&t.0, "lock").is_err());
     assert_eq!(t.read(LOCK), text);
 }
 
@@ -526,13 +527,13 @@ fn an_icon_is_known_and_two_bricks_with_the_same_one_are_said() {
 #[test]
 fn a_picture_is_given_once_and_written_with_the_brick() {
     let t = Tree::new(&[]);
-    icon::give(&t.0, "feature/inbox", "inbox").unwrap();
+    act::give_icon(&t.0, "feature/inbox", "inbox").unwrap();
     let written = fs::read_to_string(t.0.join("specs/bricks/feature/inbox.md")).unwrap();
     assert_eq!(written, INBOX.replacen("\n\n", "\n\n- icon: inbox\n", 1));
-    assert!(icon::give(&t.0, "feature/roadmap", "inbox").unwrap_err().contains("already the icon of feature/inbox"));
-    assert!(icon::give(&t.0, "feature/roadmap", "no-such-picture").is_err());
-    assert!(icon::give(&t.0, "net:constraint/limit", "map").unwrap_err().contains("changed there"));
-    icon::give(&t.0, "feature/inbox", "map").unwrap();
+    assert!(act::give_icon(&t.0, "feature/roadmap", "inbox").unwrap_err().contains("already the icon of feature/inbox"));
+    assert!(act::give_icon(&t.0, "feature/roadmap", "no-such-picture").is_err());
+    assert!(act::give_icon(&t.0, "net:constraint/limit", "map").unwrap_err().contains("changed there"));
+    act::give_icon(&t.0, "feature/inbox", "map").unwrap();
     let p = Project::open(&t.0).unwrap();
     assert_eq!(icon::free(&p, &["inbox".into()]), ["inbox"]);
     assert!(!icon::free(&p, &[]).contains(&"map"));
@@ -548,7 +549,7 @@ fn a_summary_is_known_to_be_old_once_its_rule_changes() {
         |t: &Tree| check::all(&Project::open(&t.0).unwrap()).into_iter().filter(|f| f.message.contains("read again")).collect::<Vec<_>>();
     assert_eq!(old(&t).len(), 2, "never compared");
     assert!(old(&t).iter().all(|f| !f.error));
-    summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox", None).unwrap();
+    act::reread(&t.0, "feature/inbox", None).unwrap();
     assert!(old(&t).is_empty());
     t.write("specs/bricks/feature/inbox.md", &INBOX.replace("Questions wait", "Every question waits"));
     let found = old(&t);
@@ -560,7 +561,7 @@ fn a_summary_is_known_to_be_old_once_its_rule_changes() {
     assert_eq!(lines.iter().map(|l| l.old).collect::<Vec<_>>(), [true, false]);
     t.write("specs/bricks/feature/inbox.md", &INBOX.replace("`value`", "`worth`"));
     assert!(old(&t)[0].message.contains("has no `value` any more"));
-    assert!(summary::reread(&t.0, &Project::open(&t.0).unwrap(), "feature/inbox", None).unwrap_err().contains("does not have"));
+    assert!(act::reread(&t.0, "feature/inbox", None).unwrap_err().contains("does not have"));
 }
 
 #[test]
@@ -588,12 +589,12 @@ fn a_translation_follows_the_sentence_it_translates() {
     let open = || Project::open(&t.0).unwrap();
     let state = |code: &str| summary::states(&open()).into_iter().find(|s| s.language.code == code).unwrap();
     let old = || check::all(&open()).into_iter().filter(|f| f.message.contains("read again")).map(|f| f.message).collect::<Vec<_>>();
-    summary::reread(&t.0, &open(), "feature/inbox", None).unwrap();
+    act::reread(&t.0, "feature/inbox", None).unwrap();
     assert_eq!(old(), Vec::<String>::new());
     // Even when the two do not gather the same rules in one sentence.
     let grouped = std::fs::read_to_string(t.0.join("specs/summaries/fr/feature/inbox.md")).unwrap();
     t.write("specs/summaries/fr/feature/inbox.md", "# La boîte\n\n- `value, kept-all`: On attend votre réponse.\n");
-    summary::reread(&t.0, &open(), "feature/inbox", None).unwrap();
+    act::reread(&t.0, "feature/inbox", None).unwrap();
     let english = std::fs::read_to_string(t.0.join("specs/summaries/en/feature/inbox.md")).unwrap();
     t.write("specs/summaries/en/feature/inbox.md", &english.replace("waited for", "expected"));
     assert!(old().iter().any(|m| m.contains("the fr summary")), "{:?}", old());
@@ -604,9 +605,9 @@ fn a_translation_follows_the_sentence_it_translates() {
     t.write("specs/summaries/en/feature/inbox.md", &main.replace("waited for", "expected"));
     assert!(old().len() == 1 && old()[0].contains("the fr summary"), "{:?}", old());
     // Bringing the main one up to date does not say that anybody read the other.
-    summary::reread(&t.0, &open(), "feature/inbox", Some("en")).unwrap();
+    act::reread(&t.0, "feature/inbox", Some("en")).unwrap();
     assert_eq!(old().len(), 1);
-    summary::reread(&t.0, &open(), "feature/inbox", Some("fr")).unwrap();
+    act::reread(&t.0, "feature/inbox", Some("fr")).unwrap();
     assert!(old().is_empty());
     let title = INBOX.lines().next().unwrap();
     t.write("specs/bricks/feature/inbox.md", &INBOX.replacen(title, "# Another name", 1));
@@ -651,6 +652,30 @@ fn the_navigation_is_translated_whole() {
     assert!(!says(&told(&compared).0, false, "`answer.title` have to be read again"));
     assert!(says(&told("- `gone.title`: Parti\n").0, true, "translates `gone.title`, which no journey and no screen says any more"));
     assert_eq!(told(&format!("{words}{words}")).1.unreadable.len(), 4);
+}
+
+#[test]
+fn a_question_is_settled_without_a_disk_nor_a_clock() {
+    let p = project(&[(BELL, &bell("- state: open\n- impact: medium\n- domain: ux\n"))]);
+    let d = decision::settled(&p, "bell", "silent", None, "Yes, keep it quiet.", "2027-01-31").unwrap();
+    assert_eq!((d.state, d.settled.as_deref()), (decision::State::ByPerson, Some("2027-01-31")));
+    assert_eq!(p.decisions["bell"].state, decision::State::Open);
+    let edits = decision::edits(&d);
+    assert_eq!((edits.written[0].0.as_str(), edits.removed.len()), (BELL, 0));
+    assert_eq!(decision::parse("bell", &edits.written[0].1), (d, vec![]));
+}
+
+#[test]
+fn a_word_out_of_its_list_is_said_once_with_the_words_it_may_be() {
+    let problems = |text: &str| decision::parse("bell", text).1;
+    assert_eq!(
+        problems(&silent().replace("settled-by-agent", "settled-by-agents")),
+        ["line 4: state `settled-by-agents`: expected one of open, settled-by-agent, settled-by-person"]
+    );
+    let without: String = silent().lines().filter(|l| !l.starts_with("- impact")).map(|l| format!("{l}\n")).collect();
+    assert_eq!(problems(&without), ["no impact: expected one of high, medium, low"]);
+    let (b, problems) = brick::parse("feature/a", "# A\n\n## Rulez\n\n- `x`: Lost.\n\n## Rules\n\n- `y`: Kept.\n");
+    assert_eq!((problems.len(), b.facts.len(), b.facts[0].view), (1, 1, brick::View::Rules));
 }
 
 #[test]
@@ -975,13 +1000,13 @@ fn what_presses_most_comes_first() {
 fn an_idea_already_settled_is_shown_before_anything_is_written() {
     let t = Tree::new(&[(BELL, &silent())]);
     let idea = "# Ring a bell when a question enters the inbox\n\n- state: undecided\n- reason: Questions wait and nobody notices them.\n- touches: feature/inbox\n";
-    let Err(Refused::Look(near)) = submit::submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
+    let Err(Refused::Look(near)) = act::submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
     assert_eq!(near[0].id, "bell");
     assert!(near[0].brief.contains("No, a number shows how many wait."));
     assert!(near[0].brief.contains("chosen by an agent alone, 2026-12-24"));
     assert!(!t.0.join("specs/proposals/ring.md").exists());
     assert!(t.cli(&["decisions", "nobody", "notices"]).1.starts_with("bell (decision)"));
-    submit::submit(&t.0, "proposal", "ring", idea, &["bell"]).unwrap();
+    act::submit(&t.0, "proposal", "ring", idea, &["bell"]).unwrap();
     assert!(t.0.join("specs/proposals/ring.md").exists());
 }
 
@@ -989,27 +1014,24 @@ fn an_idea_already_settled_is_shown_before_anything_is_written() {
 fn an_idea_that_resembles_nothing_goes_through() {
     let t = Tree::new(&[(BELL, &silent())]);
     let idea = "# Export the roadmap as a calendar\n\n- state: undecided\n- reason: Sprints have dates people want beside their meetings.\n- touches: feature/roadmap\n";
-    submit::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
-    assert!(matches!(
-        submit::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]),
-        Err(Refused::Invalid(_))
-    ));
+    act::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
+    assert!(matches!(act::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
     assert_eq!(t.read("specs/proposals/calendar.md"), idea);
 }
 
 #[test]
 fn a_person_confirms_or_answers_otherwise() {
     let t = Tree::new(&[(BELL, &silent())]);
-    assert!(decision::settle(&t.0, "bell", "silent", None, " ").is_err());
-    assert!(decision::settle(&t.0, "bell", "loud", None, "x").is_err());
-    let d = decision::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.").unwrap();
-    assert_eq!((d.state.as_str(), d.why.len()), (decision::BY_PERSON, 1));
+    assert!(act::settle(&t.0, "bell", "silent", None, " ").is_err());
+    assert!(act::settle(&t.0, "bell", "loud", None, "x").is_err());
+    let d = act::settle(&t.0, "bell", "silent", None, "Yes, keep it quiet.").unwrap();
+    assert_eq!((d.state, d.why.len()), (decision::State::ByPerson, 1));
     assert!(d.why[0].contains("interrupts"));
-    let d = decision::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.").unwrap();
+    let d = act::settle(&t.0, "bell", "", Some("A light blinks."), "I look at the screen.").unwrap();
     assert_eq!(d.chosen().unwrap().text, "A light blinks.");
     assert!(!d.why[0].contains("interrupts"));
     // Another answer of their own leaves the reasons of the first one behind too.
-    let d = decision::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.").unwrap();
+    let d = act::settle(&t.0, "bell", "", Some("A flag rises."), "Seen from afar.").unwrap();
     assert!(d.why.len() == 1 && d.why[0].contains("Seen from afar"), "{:?}", d.why);
     assert_eq!(errors(&Project::open(&t.0).unwrap()), Vec::<String>::new());
 }
