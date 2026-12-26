@@ -6,6 +6,7 @@ import { css } from "styled-system/css";
 import { short, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { browse } from "~/lib/queries";
+import { RECORDS, type RecordKind } from "~/lib/records";
 import { failed } from "~/lib/say";
 import { opens, signOf, useAnswers } from "~/lib/search";
 import { createStore, useStore } from "~/lib/store";
@@ -13,8 +14,7 @@ import type { Brick, Hit } from "~/lib/types";
 import { live } from "~/lib/window";
 import { Icon } from "~/ui/Icon";
 import { kindWord, Mark } from "~/ui/Marks";
-import { SETTLED, STATE } from "~/ui/states";
-import { GENERAL, isThere, MENU, PLACES } from "./places";
+import { isThere, MENU, PLACES } from "./places";
 import { go, sharedAt } from "./router";
 
 /** `leads` is where a brick found opens: its page, or the centre of the relations when that is what was asked. */
@@ -34,6 +34,7 @@ export const toggleSearch = () => {
 };
 const close = () => search.set((s) => ({ ...s, open: false }));
 
+const RECORD_KINDS = Object.keys(RECORDS) as RecordKind[];
 const isLink = (text: string) => live && text.startsWith("scrumia://");
 
 type Option = { name: string; href: string; note?: string; sign: ReactNode; around?: string; outside?: boolean };
@@ -64,7 +65,7 @@ function named(m: Model, text: string, leads: string | null): Found[] {
       ],
     ];
   const asked = text.toLowerCase().split(/\s+/).filter(Boolean);
-  const places = [...MENU.flatMap(([, all]) => all), ...GENERAL]
+  const places = MENU.flatMap(([, all]) => all)
     .filter((p) => isThere(p, m))
     .map((p): Option => ({ name: t(PLACES[p].name), href: PLACES[p].href, note: t(PLACES[p].note), sign: <Icon name={PLACES[p].icon} /> }));
   if (!asked.length) return leads ? [] : [["Go to", places]];
@@ -103,53 +104,26 @@ function named(m: Model, text: string, leads: string | null): Found[] {
       ),
     ],
     ...found,
-    [
-      "Journeys",
-      closest(
-        asked,
-        m.journeys.map((j) => ({ name: j.title, href: `#/journey/${j.id}`, note: j.who, sign: <Icon name="route" /> })),
-        3,
-      ),
-    ],
-    [
-      "Decisions",
-      closest(
-        asked,
-        m.data.decisions.map((d) => ({
-          name: d.title.replaceAll("`", ""),
-          href: `#/decision/${d.id}`,
-          note: t(SETTLED[d.state]),
-          sign: <Icon name="scale" />,
-        })),
-        4,
-      ),
-    ],
-    [
-      "Roadmap",
-      closest(
-        asked,
-        m.data.proposals.map((p) => ({
-          name: p.title,
-          href: `#/proposal/${p.id}`,
-          note: t(STATE[p.state]),
-          sign: <Icon name="lightbulb" />,
-        })),
-        4,
-      ),
-    ],
+    ...RECORD_KINDS.map(
+      (kind): Found => [
+        RECORDS[kind].title,
+        closest(
+          asked,
+          RECORDS[kind]
+            .all(m)
+            .map(({ id, name, note }) => ({ name, note, href: `#/${kind}/${id}`, sign: <Icon name={RECORDS[kind].icon} /> })),
+          4,
+        ),
+      ],
+    ),
   ];
 }
 
-const JOINED: [title: string, source: Hit["source"]][] = [
-  ["Decisions", "decision"],
-  ["Roadmap", "proposal"],
-  ["Journeys", "journey"],
-];
 /** Found by what they say rather than by their name: they join their own kind, a rule is something else. */
 function withHits(m: Model, groups: Found[], hits: Hit[], text: string): Found[] {
   const known = new Set(groups.flatMap(([, all]) => all.map((x) => x.href)));
   const joined = groups.map(([title, all]): Found => {
-    const source = JOINED.find(([g]) => g === title)?.[1];
+    const source = RECORD_KINDS.find((kind) => RECORDS[kind].title === title);
     return [
       title,
       [

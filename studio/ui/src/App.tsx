@@ -1,41 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { MotionConfig, motion } from "motion/react";
-import { type ReactNode, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { Breadcrumb } from "./app/Breadcrumb";
 import { Menu } from "./app/Menu";
-import { isThere } from "./app/places";
 import { type Route, routeOf, useHash } from "./app/router";
 import { Search, toggleSearch } from "./app/Search";
-import { isScreen, placeOf } from "./app/trail";
-import { AnalysisScreen } from "./features/analysis/AnalysisScreen";
-import { BrickAnalysis } from "./features/analysis/BrickAnalysis";
-import { BranchesScreen } from "./features/branches/BranchesScreen";
-import { BranchScreen } from "./features/branches/BranchScreen";
-import { BrickScreen } from "./features/brick/BrickScreen";
+import { reachable, screenOf } from "./app/screens";
 import { Drawer, useBeside } from "./features/brick/Drawer";
 import { closeDrawer, drawn } from "./features/brick/drawn";
-import { DecisionScreen } from "./features/decisions/DecisionScreen";
-import { DecisionsScreen } from "./features/decisions/DecisionsScreen";
-import { DocumentationScreen } from "./features/documentation/DocumentationScreen";
-import { PageScreen } from "./features/documentation/PageScreen";
-import { FindScreen } from "./features/find/FindScreen";
-import { FormerScreen } from "./features/find/FormerScreen";
-import { JourneyScreen } from "./features/journeys/JourneyScreen";
-import { JourneysScreen } from "./features/journeys/JourneysScreen";
-import { PreferencesScreen } from "./features/preferences/PreferencesScreen";
-import { LinksScreen } from "./features/project/LinksScreen";
-import { ProjectsScreen, WhichProject } from "./features/project/ProjectsScreen";
-import { SettingsScreen } from "./features/project/SettingsScreen";
-import { MapScreen } from "./features/relations/MapScreen";
-import { RelationsScreen } from "./features/relations/RelationsScreen";
-import { ProposalScreen } from "./features/roadmap/ProposalScreen";
-import { RoadmapScreen } from "./features/roadmap/RoadmapScreen";
-import { SharedScreen } from "./features/share/SharedScreen";
-import { TicketsScreen } from "./features/tickets/TicketsScreen";
-import { TodoScreen } from "./features/todo/TodoScreen";
-import { TreeScreen } from "./features/tree/TreeScreen";
+import { WhichProject } from "./features/project/ProjectsScreen";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
 import { applyPreferences } from "./lib/preferences";
@@ -43,70 +18,7 @@ import { preferenceQueries, studioQueries } from "./lib/queries";
 import { say, status } from "./lib/say";
 import { useStore } from "./lib/store";
 import { reason } from "./lib/told";
-import { live } from "./lib/window";
 import { Prose } from "./ui/text";
-
-function screenOf({ screen, rest }: Route): ReactNode {
-  switch (screen) {
-    case "area":
-      return <TreeScreen only={rest} />;
-    case "brick":
-      return <BrickScreen id={rest} />;
-    case "old":
-      return <FormerScreen id={rest} />;
-    case "relations":
-      return <RelationsScreen id={rest} />;
-    case "map":
-      return <MapScreen />;
-    case "journeys":
-      return <JourneysScreen />;
-    case "journey":
-      return <JourneyScreen id={rest} />;
-    case "documentation":
-      return <DocumentationScreen />;
-    case "page":
-      return <PageScreen id={rest} />;
-    case "links":
-      return <LinksScreen />;
-    case "todo":
-      return <TodoScreen />;
-    case "decisions":
-      return <DecisionsScreen />;
-    case "decision":
-      return <DecisionScreen id={rest} />;
-    case "proposals":
-      return <RoadmapScreen />;
-    case "proposal":
-      return <ProposalScreen id={rest} />;
-    case "tickets":
-      return <TicketsScreen id={rest} />;
-    case "analysis":
-      return rest ? <BrickAnalysis id={rest} /> : <AnalysisScreen />;
-    case "branches":
-      return <BranchesScreen />;
-    case "branch":
-      return <BranchScreen name={rest} />;
-    case "project":
-      return <SettingsScreen />;
-    case "projects":
-      return <ProjectsScreen />;
-    case "preferences":
-      return <PreferencesScreen />;
-    case "shared":
-      return <SharedScreen link={rest} />;
-    case "find":
-      return <FindScreen words={rest} />;
-    default:
-      return <TreeScreen />;
-  }
-}
-/** An address nothing answers to, or a part this project does not have, leads home. */
-function reachable(m: Model, route: Route): Route {
-  const place = placeOf(route);
-  const there = isScreen(route.screen) && (!place || isThere(place, m)) && !(route.screen === "tickets" && !isThere("tickets", m));
-  if (route.screen === "shared") return live ? route : { screen: "", rest: "" };
-  return there ? route : { screen: "", rest: "" };
-}
 
 const page = css({
   display: "grid",

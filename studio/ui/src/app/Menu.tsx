@@ -12,10 +12,10 @@ import { live } from "~/lib/window";
 import { Button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { Unseen } from "~/ui/text";
-import { GENERAL, isThere, MENU, PLACES, type PlaceName } from "./places";
+import { FOR_ALL, isThere, MENU, PLACES, type PlaceName } from "./places";
 import { go, type Route } from "./router";
 import { openSearch } from "./Search";
-import { placeOf } from "./trail";
+import { placeOf } from "./screens";
 
 const side = css({
   display: "flex",
@@ -198,6 +198,10 @@ function Switcher() {
   );
 }
 
+const group = css({ display: "grid", gap: "tight" });
+/** What follows the person from one project to the next, at the foot of the menu. */
+const apart = css({ display: "grid", gap: "tight", pt: "4", borderTop: "3px solid", borderTopColor: "border" });
+
 export function Menu({ route }: { route: Route }) {
   const m = useProject();
   const [open, setOpen] = useState(false);
@@ -244,23 +248,23 @@ export function Menu({ route }: { route: Route }) {
         </span>
       </button>
       {MENU.map(([name, places]) => (
-        <div key={name} role="group" aria-label={t(name)} className={open ? shown : more}>
-          <p className={title}>{t(name)}</p>
-          {places
-            .filter((p) => isThere(p, m))
-            .map((p) => (
-              <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />
-            ))}
+        <div
+          key={name}
+          role="group"
+          aria-label={t(name)}
+          className={open ? shown : more}
+          style={name === FOR_ALL ? { marginTop: "auto" } : undefined}
+        >
+          <div className={name === FOR_ALL ? apart : group}>
+            <p className={title}>{t(name)}</p>
+            {places
+              .filter((p) => isThere(p, m))
+              .map((p) => (
+                <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />
+              ))}
+          </div>
         </div>
       ))}
-      <div role="group" aria-label={t("For all my projects")} className={open ? shown : more} style={{ marginTop: "auto" }}>
-        <div className={css({ display: "grid", gap: "tight", pt: "4", borderTop: "3px solid", borderTopColor: "border" })}>
-          <p className={title}>{t("For all my projects")}</p>
-          {GENERAL.filter((p) => isThere(p, m)).map((p) => (
-            <PlaceLink key={p} name={p} here={here === p} />
-          ))}
-        </div>
-      </div>
     </nav>
   );
 }

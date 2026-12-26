@@ -1,0 +1,107 @@
+import type { ReactNode } from "react";
+import { AnalysisScreen } from "~/features/analysis/AnalysisScreen";
+import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
+import { BranchesScreen } from "~/features/branches/BranchesScreen";
+import { BranchScreen } from "~/features/branches/BranchScreen";
+import { BrickScreen } from "~/features/brick/BrickScreen";
+import { DecisionScreen } from "~/features/decisions/DecisionScreen";
+import { DecisionsScreen } from "~/features/decisions/DecisionsScreen";
+import { DocumentationScreen } from "~/features/documentation/DocumentationScreen";
+import { PageScreen } from "~/features/documentation/PageScreen";
+import { FindScreen } from "~/features/find/FindScreen";
+import { FormerScreen } from "~/features/find/FormerScreen";
+import { JourneyScreen } from "~/features/journeys/JourneyScreen";
+import { JourneysScreen } from "~/features/journeys/JourneysScreen";
+import { PreferencesScreen } from "~/features/preferences/PreferencesScreen";
+import { LinksScreen } from "~/features/project/LinksScreen";
+import { ProjectsScreen } from "~/features/project/ProjectsScreen";
+import { SettingsScreen } from "~/features/project/SettingsScreen";
+import { MapScreen } from "~/features/relations/MapScreen";
+import { RelationsScreen } from "~/features/relations/RelationsScreen";
+import { ProposalScreen } from "~/features/roadmap/ProposalScreen";
+import { RoadmapScreen } from "~/features/roadmap/RoadmapScreen";
+import { SharedScreen } from "~/features/share/SharedScreen";
+import { TicketsScreen } from "~/features/tickets/TicketsScreen";
+import { TodoScreen } from "~/features/todo/TodoScreen";
+import { TreeScreen } from "~/features/tree/TreeScreen";
+import { t } from "~/lib/language";
+import type { Model } from "~/lib/model";
+import type { Subject } from "~/lib/prompt";
+import { RECORDS, type RecordKind } from "~/lib/records";
+import { live } from "~/lib/window";
+import { isThere, type PlaceName } from "./places";
+import type { Route } from "./router";
+
+/** One address of the studio, whole: a new screen is a line here, and a line in the places if the menu names it. */
+type Screen = {
+  draw: (rest: string) => ReactNode;
+  /** Where it stands in the menu; a screen of none says what it is. */
+  place?: PlaceName;
+  title?: () => string;
+  /** What the trail calls the thing shown. */
+  name?: (m: Model, rest: string) => string | null | undefined;
+  /** What it says of one brick, when it is given one: it then stands under that brick. */
+  tab?: string;
+  about?: (m: Model, rest: string) => Subject | undefined;
+  there?: boolean;
+};
+
+const ofBrick = (m: Model, id: string): Subject | undefined => {
+  const b = m.bricks.get(id);
+  return b && { of: "brick", b };
+};
+const ofRecord = (kind: RecordKind) => ({ name: RECORDS[kind].name, about: RECORDS[kind].about });
+
+export const SCREENS: Record<string, Screen> = {
+  "": { place: "features", draw: () => <TreeScreen /> },
+  area: {
+    place: "features",
+    draw: (rest) => <TreeScreen only={rest} />,
+    name: (m, rest) => {
+      const a = m.area(rest);
+      return a && m.areaWords(a)[0];
+    },
+  },
+  brick: { place: "features", draw: (rest) => <BrickScreen id={rest} />, about: ofBrick },
+  old: { place: "features", draw: (rest) => <FormerScreen id={rest} />, name: (m, rest) => m.title(rest) },
+  journeys: { place: "journeys", draw: () => <JourneysScreen /> },
+  journey: { place: "journeys", draw: (rest) => <JourneyScreen id={rest} />, ...ofRecord("journey") },
+  relations: { place: "relations", draw: (rest) => <RelationsScreen id={rest} />, tab: "Relations", about: ofBrick },
+  map: { place: "relations", draw: () => <MapScreen />, name: () => t("Everything at once") },
+  documentation: { place: "documentation", draw: () => <DocumentationScreen /> },
+  page: { place: "documentation", draw: (rest) => <PageScreen id={rest} /> },
+  links: { place: "links", draw: () => <LinksScreen /> },
+  todo: { place: "todo", draw: () => <TodoScreen /> },
+  decisions: { place: "decisions", draw: () => <DecisionsScreen /> },
+  decision: { place: "decisions", draw: (rest) => <DecisionScreen id={rest} />, ...ofRecord("decision") },
+  proposals: { place: "roadmap", draw: () => <RoadmapScreen /> },
+  proposal: { place: "roadmap", draw: (rest) => <ProposalScreen id={rest} />, ...ofRecord("proposal") },
+  tickets: { place: "tickets", draw: (rest) => <TicketsScreen id={rest} />, tab: "Tickets", about: ofBrick },
+  branches: { place: "branches", draw: () => <BranchesScreen /> },
+  branch: { place: "branches", draw: (rest) => <BranchScreen name={rest} />, name: (_, rest) => rest },
+  analysis: {
+    place: "analysis",
+    draw: (rest) => (rest ? <BrickAnalysis id={rest} /> : <AnalysisScreen />),
+    tab: "Analysis",
+    about: ofBrick,
+  },
+  project: { place: "settings", draw: () => <SettingsScreen /> },
+  projects: { place: "projects", draw: () => <ProjectsScreen /> },
+  preferences: { place: "preferences", draw: () => <PreferencesScreen /> },
+  find: { title: () => t("Search"), draw: (rest) => <FindScreen words={rest} />, name: (_, rest) => rest },
+  shared: { title: () => t("Shared with you"), draw: (rest) => <SharedScreen link={rest} />, there: live },
+};
+
+/** Asked by an address anyone can type: only what is written above answers. */
+export const screenAt = ({ screen }: Route): Screen | undefined => (Object.hasOwn(SCREENS, screen) ? SCREENS[screen] : undefined);
+export const screenOf = (route: Route) => screenAt(route)?.draw(route.rest);
+export function placeOf(route: Route): PlaceName | null {
+  const s = screenAt(route);
+  return s?.tab && route.rest ? "features" : (s?.place ?? null);
+}
+
+/** An address nothing answers to, or a part this project does not have, leads home. */
+export function reachable(m: Model, route: Route): Route {
+  const s = screenAt(route);
+  return s && s.there !== false && (!s.place || isThere(s.place, m)) ? route : { screen: "", rest: "" };
+}

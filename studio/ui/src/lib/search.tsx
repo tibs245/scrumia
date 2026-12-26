@@ -4,6 +4,7 @@ import { Icon } from "~/ui/Icon";
 import { Mark } from "~/ui/Marks";
 import { type Model, useProject } from "./model";
 import { answerQueries } from "./queries";
+import { RECORDS, type RecordKind } from "./records";
 import type { Hit } from "./types";
 import { live } from "./window";
 
@@ -78,10 +79,6 @@ export function signOf(m: Model, hit: Hit) {
   return b ? (
     <Mark b={b} />
   ) : (
-    <Icon
-      name={
-        { page: "book-open", decision: "scale", proposal: "lightbulb", journey: "route", brick: "archive", feature: "archive" }[hit.source]
-      }
-    />
+    <Icon name={hit.source in RECORDS ? RECORDS[hit.source as RecordKind].icon : hit.source === "page" ? "book-open" : "archive"} />
   );
 }
