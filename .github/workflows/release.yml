@@ -54,7 +54,10 @@ jobs:
         run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
       - name: Pack the window
         working-directory: studio/app
-        run: npx --yes @tauri-apps/cli@2.13.1 build ${{ matrix.target && format('--target {0}', matrix.target) }}
+        # The page is written there by the build itself, but the folder is looked for before.
+        run: |
+          mkdir -p dist
+          npx --yes @tauri-apps/cli@2.13.1 build ${{ matrix.target && format('--target {0}', matrix.target) }}
       - name: Build the command the agents use
         run: |
           mkdir -p out

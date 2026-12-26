@@ -384,8 +384,8 @@ check("AC-11 names the source the colliding module is registered under",
       "source it is registered under" in step0_lower)
 check("AC-11 cites the bin/ PATH collision under modular-composition BR-11",
       "br-11" in step0_lower and "bin/" in step0_lower)
-check("AC-11 offers the rename path with the release-versioning window by line",
-      "release-versioning" in step0_lower and "107" in step0_lower and "119" in step0_lower)
+check("AC-11 offers the rename path, with the window that rule gives",
+      "mechanism/withdraw-a-published-name.md" in step0_lower)
 check("AC-11 offers the different-destination path",
       "different destination" in step0_lower)
 check("AC-11 closes the swap case in the same refusal",

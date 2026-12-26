@@ -221,6 +221,13 @@ def check_hooks() -> None:
 CANONICAL_BLOB = "https://github.com/tibs245/scrumia/blob/main/"
 
 
+def check_mods_are_tested() -> None:
+    """A hooks module runs inside every session of a project: none ships without a test."""
+    for hooks in sorted(ROOT.glob("plugins/*/hooks/hooks.json")):
+        if (load_json(hooks) or {}).get("modules") and not list(hooks.parent.glob("*.test.*")):
+            error(f"{hooks.relative_to(ROOT)}: names a hooks module and ships no test of it")
+
+
 def check_doc_links() -> None:
     """Relative markdown links outside plugins/ resolve, and a canonical URL names a file.
 
@@ -843,6 +850,7 @@ def main() -> int:
     check_hooks()
     check_plugin_changelogs()
 
+    check_mods_are_tested()
     check_doc_links()
     check_french_leftovers()
     check_composition_drift()
