@@ -5,7 +5,7 @@
 - `bricks` [bcd24aaa]: Un module livre contraintes, données et mécanismes, jamais une fonctionnalité. Le projet les inclut par leur nom, préfixé du module, et lit leur texte dans la version installée.
 - `changed-at-its-source` [090a0db2]: Une brique d'un module ne se modifie pas dans le projet : une proposition qui la réécrit est refusée, et sa page dit quel module l'apporte.
 - `offered-then-shown` [4ddd4297]: La ligne de commande propose à qui écrit toutes les briques des modules installés, et les écrans ne montrent que celles que le projet inclut.
-- `data-only` [50c294f8]: Ce qu'un module livre est lu, jamais exécuté. La confiance accordée à la place de marché couvre ce qu'il dit, pas ce qu'il pourrait faire.
+- `data-only` [8a8b0b8e]: Ce qu'un module apporte est lu, jamais exécuté, sauf deux commandes connues : celle qui liste les modules, et celle qui lit les tickets.
 - `nothing-when-absent` [d030064e]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
 - `files` [797d5db6]: Le module déclare ses pièces dans `studio.json`, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
 - `look` [3d5bc4db]: Chaque module donne son icône et sa couleur, qui distinguent ses règles, guides et liens du reste. Sans elles, il apparaît en gris.

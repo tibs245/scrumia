@@ -14,7 +14,7 @@
 - `kept-between-openings, one-folder-for-all-projects` [6fa71338]: Le choix de police survit à la réouverture, dans votre dossier de configuration, et le projet n'en garde rien.
 - `unreadable-file-left-alone` [92639b70]: Un fichier de réglages invalide refuse tout choix, avec sa raison, et reste inchangé.
 - `widest-typeface-fits` [695ca772]: Avec OpenDyslexic sur un écran de 390 pixels, les écrans principaux ne défilent jamais de côté.
-- `both-languages-whole` [4da276e8]: Avec l'interface en français, aucune phrase du studio ne reste en anglais, sur aucun écran.
+- `both-languages-whole` [fbf35c9b]: Avec l'interface en français, aucune phrase du studio ne reste en anglais, sur aucun écran.
 - `colours-swap` [5b5176c4]: Quand un type prend la couleur d'un autre, cet autre reprend son ancienne couleur.
 - `read-in-another-language` [729b8def]: Changer la langue des textes ne change pas l'interface, et la recherche trouve les mots de cette langue.
 - `night-colours-are-their-own` [bc6e5b74]: La nuit, les bandeaux et les croquis ne gardent pas leurs couleurs du jour.

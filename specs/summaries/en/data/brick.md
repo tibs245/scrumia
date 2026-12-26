@@ -5,10 +5,10 @@
 - `facts` [12979a16]: Each fact is one line under a section: a name, an optional case, former identifiers, then its text. One line each keeps branches from conflicting.
 - `case` [ea5954dd]: A criterion is nominal, limit or accessibility. A rule is essential when lacking it loses something, misleads, or makes the feature useless. Only a few per feature.
 - `sections` [33f44ef2]: The sections are Why, Rules, Screen, Contract, Data, Technical and Criteria. An absent section means there is nothing to say.
-- `nothing-outside-the-format` [a231bc3b]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
+- `nothing-outside-the-format` [ad0916cc]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
 - `only-a-feature-has-an-area` [5c41fee2]: Only a feature has an area, a few words the project picks. A shared brick has none, since it belongs to every feature that includes it.
 - `a-feature-says-why` [003f3a98]: Every feature has at least one Why and one criterion.
-- `a-criterion-can-fail` [39190a38]: A criterion describes a situation that can turn out false, and names the test that proves it.
+- `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
 - `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
 - `read-and-written-unchanged` [1a48d8a4]: A well-formed brick, read then written, comes back identical.

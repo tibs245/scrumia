@@ -13,7 +13,7 @@
 
 ## Rules
 
-- `shown-the-trackers-way`: The columns, their order and their names are the tracker's, the empty ones included, and a column added there since still shows. The project chooses what comes first, columns or sprints, and the person changes it while reading.
+- `shown-the-trackers-way`: The columns and their names are the tracker's, in the order the project's configuration gives, the empty ones included; a column added to the tracker since shows after them as soon as it holds a ticket. The project chooses what comes first, columns or sprints, and the person changes it while reading.
 - `read-only`: Nothing is changed from here. A ticket opens in the person's browser, where it can be.
 - `only-when-opened`: The tracker is asked when the person opens the tickets or asks to read again, never before. A copy that opens in a browser holds no ticket: it would show yesterday's as today's.
 - `tied-by-name`: A ticket concerns the bricks whose name is written in its title or its text, as the tickets of an approved proposal do; the path of an older feature counts too. What a ticket only waits for, or asks to check again, does not count. Nothing is to be kept up by hand.

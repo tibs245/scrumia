@@ -7,10 +7,10 @@
 - `facts` [fa56ad44]: Chaque fait est une ligne sous une section : un nom, un cas facultatif, les anciens identifiants, puis le texte. Une ligne par fait évite les conflits entre branches.
 - `case` [03b0392d]: Un critère est nominal, limite ou d'accessibilité. Une règle est essentielle si son absence fait perdre quelque chose, induit en erreur ou rend la fonctionnalité inutile. Peu par fonctionnalité.
 - `sections` [67e1fae3]: Les sections sont Why, Rules, Screen, Contract, Data, Technical et Criteria : une section absente signifie qu'il n'y a rien à dire.
-- `nothing-outside-the-format` [79498945]: Une ligne que l'outil ne sait pas classer est une erreur : personne ne la verrait, et une approbation l'effacerait.
+- `nothing-outside-the-format` [3596ca34]: Une ligne que l'outil ne sait pas classer est une erreur : personne ne la verrait, et une approbation l'effacerait.
 - `only-a-feature-has-an-area` [c0b61a9a]: Seule une fonctionnalité a un domaine, quelques mots choisis par le projet. Une brique partagée n'en a pas, car elle appartient à toutes les fonctionnalités qui l'incluent.
 - `a-feature-says-why` [feab79f1]: Chaque fonctionnalité a au moins un bloc Why et un critère.
-- `a-criterion-can-fail` [a2b8020d]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie.
+- `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.
 - `read-and-written-unchanged` [05ce227f]: Une brique bien formée, lue puis réécrite, ressort identique.

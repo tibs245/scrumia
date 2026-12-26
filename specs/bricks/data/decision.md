@@ -16,9 +16,9 @@
 
 ## Rules
 
-- `short-form`: The question, the answer, who settled it, when and the impact make one line, computed from the file. It is all that is shown until someone opens it.
+- `short-form`: The question, the answer, who settled it, when and the impact make one line, computed from the file. It is all an agent is shown until it opens the decision. The studio shows the question and who settled it beside a feature, and adds the situation and the answer on a card.
 - `priority-is-computed`: Open ones first, then those an agent settled alone; within each, what blocks, then the impact, then how many features it reaches. Nobody maintains a second scale.
-- `person-in-their-words`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs.
+- `person-in-their-words`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs. Someone who chooses in the studio without giving a reason is not made to say one: the file records that they chose there, and which answer.
 - `too-heavy-for-an-agent`: An agent settles nothing alone when the impact is high or the domain is security or legal: it leaves the question open, with its suggestion.
 
 ## Criteria

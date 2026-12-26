@@ -15,7 +15,7 @@
 - `one-is-not-enough, no-verdict-blocks` [53871b82]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
 - `lower-level-keeps-the-human` [eb4d8a8b]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
 - `empty-list-merges-nothing` [9cb606ba]: Avec une liste de catégories vide, rien ne fusionne sans personne.
-- `criteria-read-the-rule` [138937a3]: Les derniers critères se vérifient sur le texte de la règle, même si rien ne lance encore le contrôle.
+- `criteria-read-the-rule` [d7e13e96]: Les derniers critères se vérifient sur le texte de la règle, même si rien ne lance encore le contrôle.
 - `value-space-is-a-list, nothing-offers-all` [a2b78a49]: Le réglage est une liste de catégories nommées, vide s'il n'y en a aucune, jamais une valeur unique. Aucune source n'offre « tout », ni de synonyme.
 - `mixed-change-not-eligible` [36b96de5]: Un changement qui mêle un fichier couvert et un fichier hors catégorie ne fusionne pas sans personne.
 - `scrumia-paths-never-eligible` [fd5420e5]: Un changement qui touche à la configuration du projet ne fusionne jamais sans personne.

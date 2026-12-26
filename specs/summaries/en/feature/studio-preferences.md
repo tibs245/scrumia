@@ -12,7 +12,7 @@
 - `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
 - `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
 - `widest-typeface-fits` [a0dd30d5]: With OpenDyslexic on a 390-pixel screen, the main screens never scroll sideways.
-- `both-languages-whole` [22de5f23]: With the interface in French, no sentence of the studio stays in English on any screen.
+- `both-languages-whole` [a0c19604]: With the interface in French, no sentence of the studio stays in English on any screen.
 - `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.
 - `read-in-another-language` [1c228021]: Changing the language of the texts does not change the interface, and the search finds the words of that language.
 - `night-colours-are-their-own` [e898efe6]: The heads and the drawings do not keep their day colours at night.

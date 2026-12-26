@@ -3,7 +3,7 @@
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
-- `data-only` [bb70266f]: What a module ships is read, never run. Trust in the marketplace covers what it says, not what it could do.
+- `data-only` [38961c2c]: What a module ships is read, never run, except two known commands: the one that lists the modules, and the one that reads the tickets.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
 - `look` [8c974e2a]: Each module gives its icon and colour, which set its rules, guides and links apart. Without them, it shows in grey.

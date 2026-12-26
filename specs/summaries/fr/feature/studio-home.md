@@ -8,11 +8,13 @@
 - `marks-of-a-brick` [9d347376]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
 - `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
 - `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
-- `drawer` [f0f32827]: Choisir une brique ouvre un tiroir : son but, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.
+- `drawer` [c1dc55c0]: Choisir une brique ouvre un tiroir : son but en mots simples, son contenu, ses décisions, ses idées et ses liens. Sur grand écran, il tient à côté de la vue.
 - `views` [2b22abc6]: Un menu à gauche mène à chaque écran, et se replie sur un écran étroit. Tickets, documentation et liens apparaissent si un module ou le projet les apporte.
 - `to-do` [cb15b092]: Ce qui attend une personne rassemble les questions ouvertes, les choix pris seul par un agent, les idées prêtes ou non triées, et les incohérences. Les tickets n'y sont pas.
 - `quick-search` [e282fa83]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche depuis n'importe quel écran. Vide, elle propose les écrans. En tapant, elle trouve fonctionnalités, liens, briques, décisions, idées et règles.
 - `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
+- `whole-answers` [6a408a39]: Depuis la recherche, une ligne mène à une page avec tout ce qui est proche des mots tapés.
+- `which-project` [4cb2565a]: Ouverte hors d'un projet, la fenêtre demande un dossier.
 - `opens-on-the-tree, unfolds-on-its-bricks` [7de9638e]: Chaque fonctionnalité figure dans l'arbre, les anciennes marquées comme non converties, et déplier une fonctionnalité montre ses briques, puis celles de chacune à leur tour.
 - `drawer-without-leaving` [6314350e]: Un tiroir ouvert au clavier montre tout son but, et Échap le ferme en rendant le focus à la fonctionnalité.
 - `picture-for-everyone, picture-already-taken` [7aa41e03]: Choisir une autre image ne modifie que le fichier de cette brique. Une image déjà portée par une autre brique est refusée, et cette brique est nommée.

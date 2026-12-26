@@ -13,7 +13,7 @@
 - `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
 - `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
 - `empty-list-merges-nothing` [e036b4e3]: With an empty list of categories, nothing merges without a person.
-- `criteria-read-the-rule` [cd670750]: The last criteria are checked on the text of the rule, even if nothing yet runs the check.
+- `criteria-read-the-rule` [aa7009cb]: The last criteria are checked on the text of the rule, even if nothing yet runs the check.
 - `value-space-is-a-list, nothing-offers-all` [efe4a5bc]: The setting is a list of named categories, empty when there are none, never a single value. No source offers all, or any synonym.
 - `mixed-change-not-eligible` [275e013e]: A change mixing one covered file and one outside any category does not merge without a person.
 - `scrumia-paths-never-eligible` [eb1fac52]: A change touching the project's configuration never merges without a person.

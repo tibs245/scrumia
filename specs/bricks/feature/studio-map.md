@@ -15,10 +15,10 @@
 ## Screen
 
 - `map`: Shared bricks on one side, features on the other, a line for each inclusion. Pointing at a brick, or reaching it with the keyboard, lights up everything tied to it, directly or not.
-- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its criteria, its bricks, and names what it shares them with. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
-- `every-rule`: All the rules that hold for the feature are on its page, those of the bricks it includes too, read with this feature's values. Each line carries the picture of its brick; opened, it names that brick and how many features a change would reach.
-- `lists-in-order`: They are read as lists, one per type, always in this order: rules, constraints, contract and data, acceptance criteria, technical. In each, the essential comes first. A rule the drawing shows is read beside it.
-- `types-stand-out`: Each type wears its own colour, frame and picture across the whole head of its list, with its name, a line that says what it answers, and the number of lines.
+- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its criteria, its bricks, names the features it works with, and lists the decisions and the ideas about it. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
+- `every-rule`: All the rules that hold for the feature are on its page, those of the bricks it includes too, read with this feature's values. Each line of a list carries the picture of its brick; opened, it names that brick and how many features a change would reach.
+- `lists-in-order`: They are read as lists, one per type, always in this order: rules, constraints, contract and data, acceptance criteria, technical. The screen comes before them, drawn or listed. In each, the essential comes first. A rule the drawing shows is read beside it.
+- `types-stand-out`: Each type wears its own colour, frame and picture across the whole head of its list, with its name, a line that says what it answers, and the number of lines. The drawing of a screen has a plain head: it is looked at, not read as a list.
 - `origin`: Each line ends with where its rule comes from: this project, or the module that ships it, with that module's colour and picture.
 - `show-and-hide`: Each type of information can be hidden and shown again, and so can each origin when there are several. What is hidden stays so from one brick to the next.
 - `length`: Three lengths. Summaries say in plain words, in the person's language, what the rules say, and open on the rules word for word. Titles name the rules. In full shows them all. A rule nobody summed up shows its title.
@@ -26,11 +26,12 @@
 - `numbered-sketch`: The sketch stands beside the rules it draws, joined by a number. What the person has without the feature is grey.
 - `readers`: Ready-made readings choose the types for a product reader, a developer or a tester.
 - `relations`: One brick stands in the centre, what it includes on one side gathered by kind, the features it shares them with on the other gathered by area. A solid line includes directly, a dashed one through another brick. One sentence says how many features a change can reach. Pointing at a brick lights up its lines, choosing it opens the drawer, and any brick can be put in the centre.
+- `ties-are-told-apart`: What two features have in common is named, or shown by its pictures when there are several. Those that only follow the same constraint are listed apart, after those that use the same data or mechanism, because following one rule does not make two features work together.
 - `narrow-screen`: On a narrow screen the lines disappear and the columns stack; everything remains reachable.
 
 ## Technical
 
-- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person opens the tickets of a project, or of a feature, that has a tracker.
+- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, because an agent may be writing them, and it reaches the network only when the person asks for it: they open the tickets of a project, or of a feature, that has a tracker, or they have a decision translated.
 - `copy`: The same interface can be written as one file that opens in a browser, read only.
 
 ## Criteria
@@ -45,3 +46,4 @@
 - `summary-opens-on-its-rules` (nominal): Given a summary, when it is opened, then the rules it sums up are there word for word. Test: `studio/tests/page.js`.
 - `hidden-until-asked` (nominal): Given a type of information hidden on one brick, when another brick is opened, then it is hidden there too, and one control brings it back. Test: `studio/tests/page.js`.
 - `relations-both-ways` (nominal): Given a feature, when its relations are opened, then what it includes and the features that share it are drawn, and lines tie them. Test: `studio/tests/page.js`.
+- `constraint-is-a-loose-tie` (limit): Given two features that only include the same constraint, when the relations of one are opened, then the other is listed apart, with the name of that constraint. Test: `studio/tests/page.js`.

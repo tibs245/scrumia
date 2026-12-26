@@ -14,7 +14,8 @@
 
 - `sources`: The section gathers sources: the guides each installed module names, and the folders or files the project names. Each page says which source it comes from.
 - `on-the-machine-only`: Only Markdown files already on the machine are read. A path that leaves the folder of whoever names it, through a link of the file system included, is not read, and the studio says which.
-- `read-only`: Nothing is edited there, and a page runs no script: what it holds is shown as text, markup included.
+- `bounded`: A source gives at most 500 pages, and hidden files and folders are not read; the studio says when a source is cut.
+- `read-only`: Nothing is edited there, and a page runs no script: what it holds is shown as text, markup included. Only its comments and its head of settings, which are not for readers, are left out.
 - `export-carries-the-pages`: A page exported from the studio carries the text of the documentation the project and its modules name, so that it can be read elsewhere. What a machine's own settings name is left out.
 
 ## Screen

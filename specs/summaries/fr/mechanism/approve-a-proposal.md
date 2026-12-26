@@ -2,8 +2,8 @@
 
 - `what-approving-does` [f17e4d64]: Approuver écrit ses changements dans les briques, supprime son fichier et ouvre ses tickets. L'historique git garde le fichier, et chaque ticket dit comment le récupérer.
 - `on-the-sprint-branch` [dabd8d47]: L'approbation se fait sur la branche du sprint qui la prend, pour que la branche principale décrive ce qui est construit.
-- `what-blocks-it` [d294db16]: Un refus, une question ouverte, un critère manquant, un fait reformulé, un ancien format ou un résultat cassant : chacun est dit, rien n'est écrit.
-- `one-ticket-or-several` [ef53b39b]: Une brique incluse par deux autres a son ticket, en premier. Une brique incluse par une seule suit son parent, et une fonctionnalité a le sien.
+- `what-blocks-it` [c631ac18]: Un refus, une question ouverte, un critère manquant, un fait reformulé, un ancien format, un fichier illisible ou un résultat cassant : chacun est dit, rien n'est écrit.
+- `one-ticket-or-several` [22236124]: Une brique incluse par deux autres a son ticket, en premier. Une brique incluse par une seule suit son parent, et une fonctionnalité a le sien.
 - `what-a-ticket-holds` [d968cf85]: Un ticket porte le texte avant et après, les critères, les prérequis et les fonctionnalités à revérifier. Fichiers, taille, risque et ordre restent à compléter par une personne.
 - `nothing-is-sent` [d90769b6]: Approuver n'enregistre rien dans git et n'envoie rien au suivi des tickets.
 - `written-then-deleted` [f35e8e21]: Une proposition sans blocage, approuvée, écrit ses changements dans les briques, supprime son fichier, et ses tickets portent le texte avant et après.

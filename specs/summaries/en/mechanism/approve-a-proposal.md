@@ -1,7 +1,7 @@
 - `what-approving-does` [b9bd3f7c]: Approving writes its changes into the bricks, deletes its file and opens its tickets. Git keeps the file, and each ticket explains how to restore it.
 - `on-the-sprint-branch` [378aa60e]: Approval is done on the branch of the sprint that takes it, so the main branch keeps describing what is built.
-- `what-blocks-it` [64c8021d]: A declined state, an open question, no criterion, a fact reworded since, an old-format feature or a spec-breaking result blocks it: each is named, nothing is written.
-- `one-ticket-or-several` [e24490e4]: A brick two others include gets its own ticket, first. A brick one other includes rides with its parent, and a feature always has its own.
+- `what-blocks-it` [d3d83c33]: A declined state, an open question, no criterion, a fact reworded since, an old-format feature, an unreadable file or a spec-breaking result blocks it: each is named, nothing is written.
+- `one-ticket-or-several` [3735d759]: A brick two others include gets its own ticket, first. A brick one other includes rides with its parent, and a feature always has its own.
 - `what-a-ticket-holds` [878fa194]: A ticket holds the text before and after, the criteria, what lands first and the features to recheck. Files, size, risk and order are for a person.
 - `nothing-is-sent` [67cd6991]: Approving records nothing in git and sends nothing to the tracker.
 - `written-then-deleted` [51db6898]: An unblocked proposal, once approved, writes its changes into the bricks, deletes its file, and its tickets show the text before and after.

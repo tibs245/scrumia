@@ -9,7 +9,7 @@
 - `line`: ``- `<rule>, <rule>` [<fingerprint>]: <what they say>``. A line sums up one rule, or several of the same type that say one thing. The order of the lines is the order they are read in.
 - `translated-title`: A translation starts with the title of the brick, `# <title> [<fingerprint>]`. The main language has none: the brick already gives it.
 - `areas-translated`: `specs/summaries/<language>/areas.md` holds the name of each area and what it covers.
-- `fingerprint`: Computed from the text of the rules, and in a translation from the sentence of the main language too. `scrumia-spec reread <brick>` writes it once somebody has compared them, in every language, or in one with `--language`.
+- `fingerprint`: Computed from the text of the rules, and in a translation from every sentence of the main language that speaks of one of them, even grouped otherwise. `scrumia-spec reread <brick>` writes it once somebody has compared them, in every language, or in one with `--language`.
 - `where-each-stands`: `scrumia-spec languages` says for each language how many bricks are up to date, which to read again and which are missing.
 
 ## Rules

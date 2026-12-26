@@ -5,7 +5,7 @@
 - `line` [754a8e20]: Une ligne résume une règle, ou plusieurs qui disent la même chose. L'ordre des lignes est l'ordre de lecture.
 - `translated-title` [578e2051]: Une traduction donne aussi le titre de la brique.
 - `areas-translated` [967faffd]: Les noms des domaines, et ce qu'ils couvrent, sont traduits aussi.
-- `fingerprint` [738f8434]: Chaque ligne garde une trace du texte auquel elle a été comparée. C'est ainsi qu'un changement se voit.
+- `fingerprint` [4bab80a6]: Chaque ligne garde une trace du texte auquel elle a été comparée. C'est ainsi qu'un changement se voit.
 - `where-each-stands` [bd2d233f]: Une commande dit, pour chaque langue, ce qui est à jour, en retard ou manquant.
 - `the-rule-wins` [5a3b226d]: Un résumé ne décide de rien. S'il diffère de sa règle, c'est la règle qui a raison.
 - `plain-words` [89b5cd6b]: Une ou deux phrases courtes, avec des mots que tout le monde connaît.

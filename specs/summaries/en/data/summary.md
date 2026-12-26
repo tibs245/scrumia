@@ -3,7 +3,7 @@
 - `line` [791db208]: One line sums up one rule, or several that say the same thing. The order of the lines is the reading order.
 - `translated-title` [fc14d8e8]: A translation also gives the title of the brick.
 - `areas-translated` [b7b09710]: The names of the areas, and what they cover, are translated too.
-- `fingerprint` [e88ceb65]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
+- `fingerprint` [d9951467]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
 - `where-each-stands` [127d783b]: One command says, for each language, what is up to date, late or missing.
 - `the-rule-wins` [af1d9135]: A summary decides nothing. When it differs from its rule, the rule is right.
 - `plain-words` [2f958e26]: One or two short sentences, in words anybody knows.

@@ -1,6 +1,6 @@
 - `value` [a19b0bb7]: For whoever follows the work, what is ready, under way and done shows beside the specs, without going to the tracker.
 - `measure` [748f4fbc]: Not measured yet: we ask whether people still open the tracker to see where things stand.
-- `shown-the-trackers-way` [a316ff24]: Columns, order and names come from the tracker, empty or newly added ones included. The project picks columns or sprints first, and you change that choice while reading.
+- `shown-the-trackers-way` [2f1a2ae1]: Columns bear the tracker's names, in the order the project's settings give, empty ones included. A newer column shows once it holds a ticket. You switch between columns and sprints while reading.
 - `read-only` [e4b1a42a]: Nothing changes here. A ticket opens in your browser, where it can be changed.
 - `only-when-opened` [bbda16e9]: The tracker is asked only when tickets open or a reread is requested, never before. No copy is kept, as it would show yesterday's tickets as today's.
 - `tied-by-name` [f797b351]: A ticket concerns the bricks named in its title or text, older paths included. A brick cited only to wait for, or to recheck, does not count.

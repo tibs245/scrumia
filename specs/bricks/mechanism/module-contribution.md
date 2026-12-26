@@ -9,7 +9,7 @@
 - `bricks`: A module may ship constraints, data and mechanisms, never a feature: what the product does is the project's to say. A project includes them by name, prefixed by the module, like its own. The text is read from the installed version each time and nothing is copied, so a project follows the version it installs.
 - `changed-at-its-source`: A brick of a module is not the project's to change: a proposal that rewords one is refused, and its page says which module it comes with.
 - `offered-then-shown`: The command line offers every brick of the installed modules to whoever writes; the screens show only those the project includes.
-- `data-only`: What a module ships is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine.
+- `data-only`: What a module ships for the specs and the studio is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine. Two commands are run all the same, by name, and no other: `scrumia-extends`, and the tracker module's `scrumia-board` when the person opens the tickets.
 - `nothing-when-absent`: Without the module, none of its bricks, links or screens exist.
 
 ## Data

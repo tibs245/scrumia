@@ -14,7 +14,7 @@
 ## Rules
 
 - `not-the-specs`: Nothing in a proposal is a rule. The specs describe the product; a proposal is only what they could become.
-- `who-reads-what`: Someone building a brick is told the title, state and reason of the proposals that concern it, only to know what not to build. Someone looking for ideas reads them all, declined ones included.
+- `who-reads-what`: Someone building a brick is told the title, state and reason of the proposals that concern it or what it includes, only to know what not to build. Someone looking for ideas reads them all, declined ones included.
 - `two-on-one-fact`: Two proposals that write the same fact are reported while both are open: one of them will have to go.
 
 ## Criteria

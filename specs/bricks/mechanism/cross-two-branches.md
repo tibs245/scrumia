@@ -5,8 +5,8 @@
 
 ## Rules
 
-- `contradiction`: Both sides reword a fact differently, add the same name with two texts, or one removes what the other rewords. So is anything the two would break once merged though each is sound alone.
-- `read-again`: One side changes a brick, the other changes something that includes it. Nothing says they disagree; someone has to read them together.
+- `contradiction`: Both sides reword a fact differently, add the same name with two texts, or one removes what the other rewords. So is anything the two would break once merged though each is sound alone, a decision left about a rule that is gone included.
+- `read-again`: One side changes a brick, the other changes something that includes it, or begins to include it. Nothing says they disagree; someone has to read them together.
 - `what-it-cannot-see`: Two sentences in two facts that contradict each other in meaning only. A person or an agent reads for that.
 
 ## Criteria

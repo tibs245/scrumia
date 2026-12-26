@@ -4,9 +4,9 @@
 - `big-beside-the-others` [8c6a5e1d]: A size is compared with the middle feature of the project, not with a limit set in advance.
 - `a-named-test-is-not-a-run-test` [24bfa28c]: A criterion counts as tested when it names an automated test. Whether that test exists or passes is not checked.
 - `total` [5f3ebb92]: The first figure shown is the word count of everything together, and how many times it equals the middle feature.
-- `bar` [14c31b7b]: A bar shows the whole, one part per brick, to scale. Pointing at a part gives its name, its words and its share.
+- `bar` [78272277]: A bar shows the whole, one part per brick, to scale. Pointing at a part gives its name, its words and its share.
 - `parts` [ff683b5c]: Under the bar, each part unfolds on its text, with its words, its share and how many others include it.
-- `counted-checks` [18b5ed7c]: Each check is yes or no, never by colour alone: why it exists, its criteria, a named test for each, a limit case, a drawn screen.
+- `counted-checks` [82ab91c4]: Each check is yes or no, never by colour alone: why it exists, its criteria, a named test for each, a limit case, a drawn screen.
 - `all-features` [d8b90412]: One table compares every feature on the same scale, the heaviest first.
 - `weighed-with-its-values` [12962778]: A feature that includes a brick with a parameter is weighed with the words of its text, the value in place.
 - `manual-check-is-not-a-test` [efb5d8ec]: When one criterion names a test and another says none is automated, only the first counts.

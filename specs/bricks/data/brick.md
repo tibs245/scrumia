@@ -16,10 +16,10 @@
 
 ## Rules
 
-- `nothing-outside-the-format`: A line the tool cannot place is an error. It would be served to nobody, and lost when an approval rewrites the file.
+- `nothing-outside-the-format`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
 - `only-a-feature-has-an-area`: The area is a few words the project chooses, the same for features read together. A shared brick has none: it belongs to all that include it.
 - `a-feature-says-why`: A feature has at least one Why and one criterion.
-- `a-criterion-can-fail`: A criterion describes a situation that can turn out false, and names the test that proves it.
+- `a-criterion-can-fail`: A criterion describes a situation that can turn out false, and names the test that proves it after `Test:`, or says that none is automated and how it is checked.
 - `no-ticket`: A brick cites no ticket: the tracker holds those.
 
 ## Criteria

@@ -18,11 +18,13 @@
 - `marks-of-a-brick`: Wherever a brick is named, it carries a mark: the colour and the shape of the frame say its kind, the picture inside says which brick it is. No two bricks of a project share a picture. The head of a page or a card about one brick wears the colour of its kind.
 - `area-is-a-tag`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
 - `change-a-picture`: The drawer offers another picture for a brick, among those nobody carries. The choice is written with the brick, so everyone sees it. The copy that opens in a browser offers none.
-- `drawer`: Choosing a brick opens a drawer: what it is for in full, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable.
+- `drawer`: Choosing a brick opens a drawer: what it is for, in plain words and in the person's language, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable.
 - `views`: A menu on the left leads to every screen: the features, the relations of one brick, the map of all; what waits for a person, the decisions, the roadmap; the analysis. The tickets, the documentation and the links are there when the project or a module brings some. On a narrow screen the menu folds.
 - `to-do`: What waits for a person gathers the open questions, what an agent settled alone, the ideas ready to be approved, the ideas nobody has sorted, and what does not hold together. It is computed from the specs; tickets are not in it.
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
+- `whole-answers`: The last of the rules found leads to a page with all that is close to the words typed, each with more of its text.
+- `which-project`: Opened outside any project, the window asks for a folder instead of showing an empty tree.
 
 ## Criteria
 

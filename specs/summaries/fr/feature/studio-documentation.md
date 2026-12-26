@@ -4,7 +4,8 @@
 - `measure` [d5ece033]: Pas encore mesuré : on demande aux personnes si elles ouvrent les guides de leurs modules depuis cette section.
 - `sources` [1343a652]: La section réunit les guides des modules et les fichiers nommés, chaque page disant sa source.
 - `on-the-machine-only` [d114c5f3]: Seuls les fichiers Markdown de votre machine sont lus. Un chemin qui sort de son dossier, lien compris, n'est pas lu, et le studio le dit.
-- `read-only` [924d36e0]: Rien n'est modifié ici, et aucune page ne lance de script : son contenu, balises comprises, s'affiche en texte.
+- `bounded` [a425ced7]: Une source donne au plus 500 pages, et les fichiers cachés sont laissés de côté.
+- `read-only` [b6e43265]: Rien n'est modifié ici, et aucune page ne lance de script : son contenu, balises comprises, s'affiche en texte.
 - `export-carries-the-pages` [cd6e078a]: L'export d'une page garde le texte de la documentation nommée par le projet et ses modules. Les réglages propres à votre machine restent exclus.
 - `grouped` [a42198c4]: Les pages du projet viennent d'abord, puis celles de chaque module sous son nom, chacune sous son titre d'origine.
 - `links-in-a-page` [68dbf37a]: Un lien vers une autre page l'ouvre ici. Une adresse web ne s'ouvre que si c'est un lien du projet, sinon elle est écrite pour être copiée.

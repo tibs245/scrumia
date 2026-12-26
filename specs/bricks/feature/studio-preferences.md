@@ -34,7 +34,7 @@
 - `one-folder-for-all-projects` (nominal): Given a person's environment, when the path of their preferences is asked for, then it is in their configuration folder and does not depend on the project. Test: `preferences_live_in_the_persons_own_folder`.
 - `unreadable-file-left-alone` (limit): Given a preference file that is not valid, when a choice is made, then the choice is refused with the reason and the file is unchanged. Test: `choosing_keeps_what_it_does_not_know_and_never_overwrites_what_it_cannot_read`.
 - `widest-typeface-fits` (a11y): Given OpenDyslexic on a screen 390 pixels wide, when the main screens are opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.
-- `both-languages-whole` (limit): Given the interface in French, when every screen is opened, then no sentence of the studio is left in English. Test: `studio/tests/words.js`.
+- `both-languages-whole` (limit): Given the interface in French, when every screen is opened, then no sentence of the studio is left in English. Test: `studio/tests/words.js`, `studio/tests/page.js`.
 - `colours-swap` (nominal): Given two kinds, when one takes the colour of the other, then the other takes its former one. Test: `studio/tests/page.js`.
 - `read-in-another-language` (nominal): Given a project in two languages, when the second is chosen for its texts, then titles, areas and summaries are in it, the interface stays as it was, and the search finds their words. Test: `studio/tests/page.js`.
 - `night-colours-are-their-own` (nominal): Given the same page by day and by night, when its head and its drawing are looked at, then neither keeps the colours of the day. Test: `studio/tests/page.js`.

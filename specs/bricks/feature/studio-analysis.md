@@ -20,9 +20,9 @@
 ## Screen
 
 - `total`: The first thing shown is the number of words once everything is brought in, and how many times the middle feature that is.
-- `bar`: One bar stands for the whole, one part for each brick, in proportion. Its own text has one colour, what it brings in another. Pointing at a part gives its name, its words and its share.
+- `bar`: One bar stands for the whole, one part for each brick, in proportion; a brick included several times with other values has one part for each. Its own text has one colour, what it brings in another. Pointing at a part gives its name, its words and its share.
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
-- `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone.
+- `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The longest sentence to read is given beside them.
 - `all-features`: One table compares every feature on the same scale, the heaviest first.
 
 ## Criteria
