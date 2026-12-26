@@ -15,6 +15,7 @@ type Sprint = {
   nothingTestable?: boolean
   state?: SprintState
   tickets?: Ticket[]
+  overwrite?: 'tickets'
   resolvedAt?: number
   recordedIn?: string
 }
@@ -125,11 +126,12 @@ const notDoneCount = (one: Sprint, known: Vocabulary) => ticketsOf(one).filter(t
 function mismatchOf(one: Sprint, known: Vocabulary): string | undefined {
   const total = ticketsOf(one).length
   const open = notDoneCount(one, known)
+  const over = one.overwrite === 'tickets' ? 'over ' : ''
   if (stateOf(one) === 'done' && open > 0) {
-    return `state done, ${open} ticket(s) not done`
+    return `state done, ${over}${open} ticket(s) not done`
   }
   if (stateOf(one) === 'planned' && total > 0 && open === 0) {
-    return `state planned, all ${total} ticket(s) done`
+    return `state planned, ${over}all ${total} ticket(s) done`
   }
 
   return undefined
@@ -140,7 +142,7 @@ const whenText = (at: number | undefined) =>
   at === undefined ? 'at an unknown time' : `${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC`
 
 function problemWith(input: Record<string, unknown>, known: Vocabulary): string | undefined {
-  const { name, order, source, objective, testableAtEnd, nothingTestable, state, tickets } = input
+  const { name, order, source, objective, testableAtEnd, nothingTestable, state, tickets, overwrite } = input
   if (!isText(name)) {
     return 'name must be non-empty text'
   }
@@ -192,6 +194,16 @@ function problemWith(input: Record<string, unknown>, known: Vocabulary): string 
     }
     numbers.add(ticket.number)
   }
+  if (overwrite !== undefined && overwrite !== 'tickets') {
+    return 'overwrite must be "tickets", or left out'
+  }
+  const gap = mismatchOf({ state, tickets } as Sprint, known)
+  if (gap !== undefined && overwrite === undefined) {
+    return `${gap}: correct the state, or say overwrite: "tickets" if the state really holds over them`
+  }
+  if (gap === undefined && overwrite !== undefined) {
+    return 'overwrite: "tickets" has nothing to overwrite, the state and the tickets agree: leave it out'
+  }
 
   return undefined
 }
@@ -235,7 +247,7 @@ export const register: Register = on => {
       name: 'plan_sprint',
       isDeferred: false,
       description:
-        'Record or update, by name, one sprint of the roadmap. A lot is whatever the person asked you to take into account (a milestone, a list of ticket numbers, a column, something else): resolve it yourself and give its source. Give the sprint order, objective, what a person can really try at its end (testableAtEnd; if nothing, an empty list with nothingTestable: true), its state (planned, running, done) and its tickets with number, title, description and board status. The call is refused when a field is missing or malformed: read the reason and call again. The mod reads no ticket state, only the tracker\'s list of columns: it shows only what you record.',
+        'Record or update, by name, one sprint of the roadmap. A lot is whatever the person asked you to take into account (a milestone, a list of ticket numbers, a column, something else): resolve it yourself and give its source. Give the sprint order, objective, what a person can really try at its end (testableAtEnd; if nothing, an empty list with nothingTestable: true), its state (planned, running, done) and its tickets with number, title, description and board status. A state that disagrees with its tickets is refused unless overwrite: "tickets" says it is meant. The call is refused when a field is missing or malformed: read the reason and call again. The mod reads no ticket state, only the tracker\'s list of columns: it shows only what you record.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -260,6 +272,11 @@ export const register: Register = on => {
             description: 'true, with an empty testableAtEnd, when nothing can be tried at the end',
           },
           state: { type: 'string', enum: STATES },
+          overwrite: {
+            type: 'string',
+            enum: ['tickets'],
+            description: 'Only when the state disagrees with the tickets on purpose (done with tickets not done, planned with all of them done): the state holds over them. Left out otherwise',
+          },
           tickets: {
             type: 'array',
             items: {
@@ -308,6 +325,7 @@ export const register: Register = on => {
         nothingTestable: planned.nothingTestable === true,
         state: planned.state,
         tickets: planned.tickets.map(ticket => ({ ...ticket, status: statusOf(ticket.status, known)! })),
+        ...(planned.overwrite === undefined ? {} : { overwrite: planned.overwrite }),
         resolvedAt,
         recordedIn,
       }
@@ -409,7 +427,7 @@ export const register: Register = on => {
                 </Text>
                 <Text dimColor>resolved {whenText(sprint.resolvedAt)}</Text>
                 {isStale && <Text color="warning">possibly stale</Text>}
-                {mismatch !== undefined && <Text color="warning">{mismatch}</Text>}
+                {mismatch !== undefined && <Text color={sprint.overwrite === undefined ? 'warning' : 'subtle'}>{mismatch}</Text>}
               </Box>
               <Box flexDirection="column">
                 <Text color="subtle" bold>
