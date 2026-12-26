@@ -36,9 +36,9 @@ Experimental: a project uses this beside the per-feature format, and converts on
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - Nothing else is allowed in the file. No ticket number.
 
-## Why a constraint exists
+## Why a shared brick exists
 
-A constraint asks for something and gives nothing back on its own, so whoever meets it wonders what it is for, and drops it when it is in the way. Its `Why` comes before its rules:
+A constraint asks for something and gives nothing back on its own, so whoever meets it wonders what it is for, and drops it when it is in the way. A mechanism or a kind of data has the same trouble: it says how it works, never what it is for. Its `Why` comes first:
 
 ```markdown
 ## Why
@@ -47,8 +47,9 @@ A constraint asks for something and gives nothing back on its own, so whoever me
 - `origin`: Seen in use: two agents wrote the inbox at once and one question was lost.
 ```
 
-- `protects`, always: what is lost, broken or misled the day it is not followed, and for whom. True for every feature that includes it, and never the rule said again.
-- `origin`, when it is written somewhere: the event, the decision, the law or the outside source, with the document that says it. Ask the person when they state the rule: it is the one moment somebody knows. Not found: leave the line out, the studio says it is missing. Never deduce it.
+- `protects`, always, for a constraint: what is lost, broken or misled the day it is not followed, and for whom. True for every feature that includes it, and never the rule said again.
+- `serves`, always, for a mechanism or data: who needs it, and what they can do thanks to it that they could not without. Not how it works.
+- `origin`, for each of them, when it is written somewhere: the event, the decision, the law or the outside source, with the document that says it. Ask the person when they state the rule: it is the one moment somebody knows. Not found: leave the line out, the studio says it is missing. Never deduce it.
 
 ## Where a brick stops
 
