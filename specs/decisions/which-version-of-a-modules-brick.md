@@ -1,13 +1,14 @@
 # Which version of a module's rule does a project read?
 
 - situation: A module reworded a rule your feature relies on. Do you get the new wording when you update the module, or keep the old one?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: the-installed-one
 - impact: medium
 - domain: technical
 - moment: design
 - about: mechanism/module-contribution.bricks
-- settled: 2026-12-25
+- settled: 2026-12-26
+- said: Chosen in the studio: The one of the installed module, always.
 - other-words: After a plugin update changes wording I depend on, will my copy change too?
 - other-words: Should I pin an older plugin edition until I choose to move forward?
 - other-words: Une mise à jour de plugin qui reformule une règle s'applique-t-elle automatiquement ?

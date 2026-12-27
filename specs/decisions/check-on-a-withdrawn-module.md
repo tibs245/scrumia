@@ -1,14 +1,15 @@
 # Does the dependency check fail when a module was withdrawn?
 
 - situation: Your project uses a module, and its author removes it from the marketplace. Does your next check stop you, or carry on?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: it-fails
 - impact: medium
 - domain: technical
 - moment: development
 - about: mechanism/find-a-module.withdrawn-declaration
 - about: mechanism/find-a-module.check-surface
-- settled: 2026-12-25
+- settled: 2026-12-27
+- said: Chosen in the studio: Yes, naming the module and what to do.
 - other-words: If a plugin disappears from the marketplace, will my project still pass its verification?
 - other-words: My project's tool vanished from the marketplace; will the next run quietly continue?
 - other-words: Que se passe-t-il si un paquet retiré du catalogue reste installé dans mon projet ?

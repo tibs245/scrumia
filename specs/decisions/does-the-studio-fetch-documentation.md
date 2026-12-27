@@ -1,13 +1,15 @@
 # Does the studio also show documentation from the web?
 
 - situation: You want to read the official guide of a library beside your specs. Does the studio fetch it from its site, or only show the files already on your machine?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: files-on-the-machine
 - impact: low
 - domain: ux
 - moment: design
 - about: feature/studio-documentation.on-the-machine-only
-- settled: 2026-12-25
+- settled: 2026-12-27
+- by: tibs245
+- said: Chosen in the studio: Only the files already on the machine.
 - other-words: Can the app display a library's online guide beside my specs, or only local files?
 - other-words: Will the tool fetch a library's official pages online, or only read saved copies?
 - other-words: Peut-on lire la doc officielle d'un framework sur son site, à côté des specs ?

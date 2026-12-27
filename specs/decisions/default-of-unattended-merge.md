@@ -1,14 +1,15 @@
 # How does a project say that nothing merges without a person?
 
 - situation: A project wants a person to approve every change. Its settings file has a line for that, and our own documents show two ways of writing it.
-- state: settled-by-agent
-- answer: an-empty-list
+- state: settled-by-person
+- answer: own-answer
 - impact: medium
 - domain: technical
 - moment: design
 - about: constraint/unattended-merge.value-space-is-a-list
 - about: feature/dev-flow
-- settled: 2026-12-25
+- settled: 2026-12-27
+- said: Chosen in the studio: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497
 - other-words: Which value in the settings file blocks every change from landing on its own?
 - other-words: Should a repository write an empty list or the word none to forbid automatic changes?
 - other-words: Comment indiquer dans le fichier de configuration qu'aucune modification ne doit partir seule ?
@@ -16,7 +17,7 @@
 
 ## Why
 
-- The setting is a list of allowed kinds of change: none allowed is an empty list, with no special word to know.
+- A person chose it: Chosen in the studio: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497
 
 ## Context
 
@@ -34,3 +35,4 @@
 - `both`: Either one; `none` is read as an empty list.
   - for: No project breaks.
   - against: The tolerance stays for ever.
+- `own-answer`: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497

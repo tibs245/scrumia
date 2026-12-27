@@ -1,14 +1,16 @@
 # Who moves a card to `Done` when the work is merged?
 
 - situation: You merge a finished piece of work. On the board, its card still says it is waiting for review: does something move it, or do you have to?
-- state: settled-by-agent
-- answer: the-step-that-merges
+- state: settled-by-person
+- answer: the-platform
 - impact: medium
 - domain: process
 - moment: development
 - about: mechanism/github-ticket-lifecycle.to-done
 - about: mechanism/github-ticket-lifecycle.to-done-with-the-sprint
-- settled: 2026-12-25
+- settled: 2026-12-27
+- by: tibs245
+- said: GitHub project automation if possible with annotation on Commit and PR => Closes XXXX. And agent check and updates all tickets after each sprint
 - other-words: After a pull is accepted, does the board column change without anyone touching it?
 - other-words: Is there an automation that shifts the item to a finished column once code lands?
 - other-words: Une fois le code fusionné, la carte passe-t-elle seule dans la colonne terminée ?
@@ -16,7 +18,7 @@
 
 ## Why
 
-- A card left in review counts as unfinished work in every reading of the board.
+- A person chose it: GitHub project automation if possible with annotation on Commit and PR => Closes XXXX. And agent check and updates all tickets after each sprint
 
 ## Context
 

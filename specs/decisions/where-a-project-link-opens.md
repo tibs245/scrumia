@@ -1,13 +1,14 @@
 # Where does a link of the project open?
 
 - situation: You click on your staging site in the studio. Does it open in your usual browser, or inside the studio?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: own-browser
 - impact: low
 - domain: ux
 - moment: design
 - about: feature/studio-links.own-browser
-- settled: 2026-12-25
+- settled: 2026-12-27
+- said: Chosen in the studio: In your usual browser.
 - other-words: Should a test site address launch in my regular browser or a built-in panel?
 - other-words: Do I keep my logins and extensions when a preview address is clicked?
 - other-words: Faut-il ouvrir la préversion dans le navigateur habituel plutôt que dans l'outil ?
@@ -15,7 +16,7 @@
 
 ## Why
 
-- You are already signed in there, and your debugging tools are there.
+- A person chose it: Chosen in the studio: In your usual browser.
 
 ## Context
 

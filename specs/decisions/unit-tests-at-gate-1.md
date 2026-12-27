@@ -1,14 +1,16 @@
 # Which unit tests run before a ticket is reviewed?
 
 - situation: A ticket changes only the website. Before it is reviewed, do we also run the quick tests of the other applications?
-- state: settled-by-agent
-- answer: the-touched-app
+- state: settled-by-person
+- answer: own-answer
 - impact: low
 - domain: technical
 - moment: development
 - about: constraint/test-levels-by-moment.at-gate-1
 - about: constraint/test-levels-by-moment.gate-1-runs-unit-and-impacted
-- settled: 2026-12-25
+- settled: 2026-12-27
+- by: tibs245
+- said: Chosen in the studio: Tous ceux des fonctionnalités / scope touché. On essaye de testé tout ceux pertinents. En évitant de faire des tests non concernés.
 - other-words: If only one site changed, must every app's checks execute before a colleague looks?
 - other-words: Is it enough to verify just the application my edit affects during each rebase?
 - other-words: Pour une modification du site seul, faut-il lancer les contrôles des autres applications ?
@@ -16,7 +18,7 @@
 
 ## Why
 
-- The full run already happens at the end of the sprint, and this check runs again after each rebase.
+- A person chose it: Chosen in the studio: Tous ceux des fonctionnalités / scope touché. On essaye de testé tout ceux pertinents. En évitant de faire des tests non concernés.
 
 ## Context
 
@@ -31,3 +33,4 @@
 - `all-apps`: All those of the project.
   - for: Nothing breaks elsewhere unseen.
   - against: Slower with each app added, for a rare catch.
+- `own-answer`: Tous ceux des fonctionnalités / scope touché. On essaye de testé tout ceux pertinents. En évitant de faire des tests non concernés.

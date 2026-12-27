@@ -1,7 +1,7 @@
 # When does the pull request of a sprint open?
 
 - situation: Five tickets are being built at the same time. Can you already open one page on GitHub that shows the whole batch, or does that page appear only when all five are finished?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: draft-at-design
 - impact: medium
 - domain: process
@@ -9,7 +9,8 @@
 - about: mechanism/sprint-design.the-rest-is-the-draft-pr
 - about: mechanism/github-sprint-pull-request.opened-as-a-draft-at-design
 - about: mechanism/sprint-fast.checked-again-after-the-squash
-- settled: 2026-12-25
+- settled: 2026-12-26
+- said: Chosen in the studio: As a draft, right after the design; it is marked ready once everything is merged and checked.
 - other-words: Should the combined review for a batch of tasks be created early as a draft?
 - other-words: Is it better to wait until every task is merged before creating the batch summary?
 - other-words: Faut-il créer la demande de fusion groupée dès le début, en brouillon ?

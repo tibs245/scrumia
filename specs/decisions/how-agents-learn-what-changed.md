@@ -1,13 +1,14 @@
 # How does an agent at work learn that a rule or an answer changed?
 
 - situation: Two agents are working, and you change a rule one of them is using. How does it find out?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: computed-from-git
 - impact: medium
 - domain: technical
 - moment: development
 - about: mechanism/news-for-agents
-- settled: 2026-12-24
+- settled: 2026-12-27
+- said: Chosen in the studio: A short message computed on demand: the names of what changed, and how to read each.
 - drawing: sketches/news-for-agents.html
 - other-words: How can a helper catch up on what was modified since it began?
 - other-words: Is there a quick summary of recent edits that a parallel worker can request?

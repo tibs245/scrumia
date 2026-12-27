@@ -1,13 +1,15 @@
 # Is a project without a `CLAUDE.md` in error?
 
 - situation: You try ScrumIA on a new folder and have not written the file of instructions for agents yet. Does the check fail?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: no-claim
 - impact: low
 - domain: technical
 - moment: development
 - about: mechanism/claude-md-claims.no-file-no-claim
-- settled: 2026-12-25
+- settled: 2026-12-27
+- by: tibs245
+- said: Chosen in the studio: No: it is said, and the check passes.
 - other-words: Will the health check complain if the instructions document is still missing?
 - other-words: Must a brand-new repository have an instructions note before the tool accepts it?
 - other-words: Un dépôt sans fichier d'instructions pour l'agent bloque-t-il la vérification ?

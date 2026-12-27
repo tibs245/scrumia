@@ -1,14 +1,15 @@
 # Is there a retrospective when nothing was recorded?
 
 - situation: A sprint ends, and nobody wrote down any problem. Do we still hold the meeting where we look back on it?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: only-when-asked
 - impact: low
 - domain: process
 - moment: review
 - about: mechanism/retrospective.no-new-record-no-retrospective
 - about: mechanism/retrospective.asked-for-on-a-silent-period
-- settled: 2026-12-25
+- settled: 2026-12-27
+- said: Chosen in the studio: Only if a person asks for it.
 - other-words: Should the team still gather to review a period when no issues were logged?
 - other-words: If the board stayed empty all cycle, is a review meeting still useful?
 - other-words: Faut-il quand même organiser un bilan si aucun problème n'a été noté ?

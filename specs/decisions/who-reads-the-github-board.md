@@ -1,13 +1,15 @@
 # Does the studio read the GitHub board itself, or through the command that agents already use?
 
 - situation: You and an agent both look at the tickets. Do you read them the same way?
-- state: settled-by-agent
-- answer: the-agents-command
+- state: settled-by-person
+- answer: its-own-connector
 - impact: medium
 - domain: technical
 - moment: design
 - about: feature/studio-board.one-reader
-- settled: 2026-12-25
+- settled: 2026-12-27
+- by: tibs245
+- said: Chosen in the studio: By itself, straight from GitHub.
 - other-words: Should the interface query the project directly, or reuse the helper scripts?
 - other-words: Would the screen and the helper each pull tickets separately, or share one reader?
 - other-words: L'écran doit-il interroger GitHub directement, ou passer par l'outil déjà utilisé ?
@@ -15,7 +17,7 @@
 
 ## Why
 
-- The command already knows GitHub's traps: a list cut at thirty without a word, an index that lags. A second reader would learn them again, and the two would disagree.
+- A person chose it: Chosen in the studio: By itself, straight from GitHub.
 
 ## Context
 

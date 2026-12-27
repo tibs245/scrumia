@@ -1,13 +1,14 @@
 # Who adds a part the studio does not have?
 
 - situation: A module for another ticket tool wants to show its board, and the studio only knows GitHub's. Does the module bring its own code, or is the part added to the studio?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: the-studio-adds-it
 - impact: medium
 - domain: technical
 - moment: design
 - about: mechanism/module-contribution.parts-ship-with-the-studio
-- settled: 2026-12-25
+- settled: 2026-12-26
+- said: Je penses que pour des raisons de fiabilités on est mieux à ajouter les connecteurs officiellement et éviter une compilation différentes par projet. Seul la configuration permet de définir le connecteur à choisir, les paramètres, et comment gérer / afficher les tickets
 - other-words: Can a plugin ship its own screen code, or must the app add that screen first?
 - other-words: If a tracker plugin needs a view absent from the app, whose job is building it?
 - other-words: Un module peut-il embarquer son propre code d'affichage, ou faut-il l'ajouter à l'application ?

@@ -1,14 +1,15 @@
 # Can a project choose the key of its local tracker?
 
 - situation: Without GitHub, tickets are kept on your machine, in a place chosen from the project's folder. Can you point the project at another place?
-- state: settled-by-agent
+- state: settled-by-person
 - answer: yes-for-tests
 - impact: low
 - domain: technical
 - moment: design
 - about: feature/local-tracking.key-from-the-main-root
 - about: feature/local-tracking.key-override
-- settled: 2026-12-25
+- settled: 2026-12-26
+- said: Chosen in the studio: Yes, through the environment variable; otherwise the path decides.
 - other-words: Is there a way to make two projects point at the same ticket store on purpose?
 - other-words: Could I redirect the saved tickets to another folder with an environment setting?
 - other-words: Peut-on indiquer une autre place de stockage pour les tickets grâce à une variable ?
