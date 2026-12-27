@@ -21,6 +21,8 @@ minimum context it needs.
 ## What it refuses
 
 - No rule written twice. A second feature needs it: it becomes a brick both include.
+- No idea studied twice. What is submitted is first shown beside what is nearest, declined
+  ideas included.
 - No number for a rule or a criterion in composed specs: two branches would take the same one.
 - No empty section to fill. A spec carries only what it has something to say about.
 - No history inside a spec. A spec states current truth; what it used to say lives in git,
@@ -55,6 +57,13 @@ And where each feature has its directory:
 
 Under this module's own `params:` in `.scrumia/config.yaml`: `root`, where the specs live,
 `specs/bricks` for composed specs, read by `scrumia-specs-setup` at install time — no other skill in this module reads it back.
+
+`compare.model` and `compare.address` say which model notices that something is already
+written, and where it answers: any address that serves OpenAI-compatible embeddings. Unless
+the project says otherwise, it is `voyage-4-nano` on the machine, through Ollama; `none`
+compares words. An address elsewhere receives the text of the specs, and its key is read from
+`SCRUMIA_MODEL_KEY`, never from the project. Without a model everything works, and the answer
+says that words were compared.
 
 For the per-feature format, `params.angles`: one key per content-tested angle, valued
 `always`, `context` (the default) or `never`. It overrides that angle's activation

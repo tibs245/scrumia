@@ -38,6 +38,14 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   code: each field with a strict type and its limits, each reason to refuse, and examples that
   become the tests of both sides. `scrumia-spec contracts <openapi|graphql>` writes the standard
   file from them, and the setting `contracts` says which one the project uses.
+- What is already written is noticed by its meaning, in other words or another language:
+  `scrumia-spec near` before writing a rule, `duplicates` to look for repetitions, `submit` for
+  a decision or an idea. The settings `compare.model` and `compare.address` choose the model,
+  `voyage-4-nano` on the machine unless said otherwise; without one, words are compared (#490).
+- Decisions and proposals keep `other-words`, other ways to say the same thing, and
+  `scrumia-spec also` adds the ones that missed a repetition.
+- `extends.json` contributes “No rule is written twice” to `review`, and “What the product does
+  already” to `scope-idea`.
 - The specs can also be written by hand in ScrumIA Studio, sentence by sentence: the files keep the
   format `scrumia-brick` describes, and what would no longer hold is refused.
 - `extends.json` contributes “Both sides keep to the contract” to `implement`, and “An exchange

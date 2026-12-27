@@ -209,7 +209,7 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 
 ## Before writing
 
-1. `scrumia-spec find <words>`: the rule may exist already.
+1. The rule may exist already, in other words than yours. Say it in one sentence: `scrumia-spec near <that sentence>`. One says the same: include its brick, or take it out of its feature into one that both include, and write nothing twice. Two that look alike may differ on purpose; when you cannot tell, ask the person. `find <words>` looks for the words themselves.
 2. `scrumia-spec show <brick> --view dev`: what it says, what it includes, and what was thought of and **not** approved.
 3. `scrumia-spec dependents <brick>`: what your change reaches. Read those features before changing a shared brick.
 4. `scrumia-extends write-spec`: what the project's other modules ask of a spec. An empty table means nothing more.
@@ -246,7 +246,10 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 ```bash
 scrumia-spec check
 scrumia-spec weigh <brick>
+scrumia-spec duplicates <brick>
 ```
+
+`duplicates` names the sentences of this brick that may say what another says already. Read both: most pairs are two different things. The same thing: keep one, as above.
 
 `weigh` counts the words once everything it includes is brought in. A part that is large and included by one feature only gains nothing from being apart.
 

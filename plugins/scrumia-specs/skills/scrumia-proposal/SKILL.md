@@ -30,6 +30,8 @@ Take the first line that applies.
 - state: undecided
 - reason: A known limit: two windows on one project can lose a question.
 - question: Has it been seen in use?
+- other-words: What if two windows save at the same time?
+- other-words: Deux fenêtres ouvertes sur un même projet peuvent-elles perdre une réponse ?
 
 ## Changes
 
@@ -39,8 +41,9 @@ Take the first line that applies.
 
 - Write the sentences the specs would hold, not an intention: they become the tickets.
 - Also available: `` create `mechanism/lock`: Its title ``, `` use `feature/inbox` -> mechanism/lock (what = "…") ``, `` remove `brick.fact` ``. `- touches: feature/inbox` names a brick it concerns without rewording it, such as the one a question is about; `- touches: features/business/<name>`, a feature still in the per-feature format.
+- `other-words`: two to four lines, each saying the same idea as somebody who never read this file would, in the languages of the project. They are how it is found when it comes back.
 - A `question` is what only the person can answer. It blocks approval.
-- Submit it: `scrumia-spec submit proposal <name> <file>`. It shows first what resembles it, already settled or declined.
+- Submit it: `scrumia-spec submit proposal <name> <file>`. It shows first what is nearest: ideas and decisions, declined ones included, then rules, journeys and ADRs. One of them says it already: stop there. Otherwise submit again with `--seen <names>`.
 - Then `scrumia-spec stamp <name>` records which wording it was written against, and `scrumia-spec check`.
 
 ## Browsing and deciding

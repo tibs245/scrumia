@@ -41,6 +41,16 @@
         "openapi": "REST, described by OpenAPI",
         "graphql": "GraphQL"
       }
+    },
+    "compare.model": {
+      "says": "Model that notices what is written twice, or none to compare words",
+      "kind": "text",
+      "usual": "hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0"
+    },
+    "compare.address": {
+      "says": "Address of that model. Elsewhere than on this machine, it receives the text of the specs",
+      "kind": "text",
+      "usual": "http://127.0.0.1:11434/v1"
     }
   },
   "documentation": {
@@ -60,6 +70,8 @@
       "What the contracts are built with": "Avec quoi les contrats sont réalisés",
       "REST, described by OpenAPI": "REST, décrit par OpenAPI",
       "GraphQL": "GraphQL",
+      "Model that notices what is written twice, or none to compare words": "Modèle qui repère ce qui est écrit deux fois, ou none pour comparer les mots",
+      "Address of that model. Elsewhere than on this machine, it receives the text of the specs": "Adresse de ce modèle. Ailleurs que sur cette machine, elle reçoit le texte des specs",
       "<question>": "<question>"
     }
   }

@@ -11,7 +11,7 @@ No `specs/bricks` directory in this project? Then there is no register: ask the 
 
 ## You want to do it another way
 
-1. `scrumia-spec decisions <your idea in a few words>` gives the five nearest decisions and ideas, in a few lines each. Nearest is not close: most often none is your question.
+1. `scrumia-spec decisions <your idea in one sentence>` gives the five nearest decisions and ideas, in a few lines each. Nearest is not close: most often none is your question. When the answer ends with “Compared by words only”, try once more in other words.
 2. One is close? `scrumia-spec decision <name>` for its reasons, and the options it set aside.
 3. The reasons still hold: it is a known choice. Follow it, and do not raise it again.
 4. You have a reason it did not weigh, or one of its reasons is no longer true: say that one thing to the person, or submit a new question that names it.
@@ -39,6 +39,8 @@ A situation the reader can picture, the answer, then the reasons, then the rest:
 - domain: process
 - moment: development
 - about: mechanism/sprint-branch
+- other-words: Should the page that gathers a batch of tickets open before they are finished?
+- other-words: Faut-il ouvrir la relecture du lot dès le début, en brouillon ?
 
 ## Why
 
@@ -66,6 +68,7 @@ A situation the reader can picture, the answer, then the reasons, then the rest:
 - Every option gets an honest `for` and an honest `against`, the suggested one included. Between two and four options.
 - Say what it changes for whoever uses the product, not only for the code.
 - `impact`: `high`, `medium`, `low`. `domain`: `product`, `ux`, `security`, `technical`, `data`, `legal`, `process`. `moment`: `design`, `development`, `review`.
+- `other-words`: two to four lines, each asking the same question as somebody who never read this file would, in the languages of the project. They are how the next one who has the idea finds it. No sentence that would fit another question too.
 - Settled: `- settled: <day>`, and for a person `- said: <their words, as they wrote them>`. Nothing private: the file is versioned.
 
 **Draw it when the options are things one sees or a path things follow**: two layouts, who talks to whom, before and after. A small HTML file in `specs/sketches/`, without any script, using the classes of `specs/sketches/pencil.css`, then `- drawing: sketches/<name>.html`. Do not draw what a sentence says.
@@ -76,7 +79,9 @@ Then submit it instead of writing the file yourself:
 scrumia-spec submit decision when-the-sprint-pull-request-opens draft.md
 ```
 
-It is refused with what is missing, or with what resembles it. Look at those as above, and only then submit again with `--seen <names>`.
+It is refused with what is missing, or shows what is nearest: three decisions or ideas, then five rules, journeys or ADRs. No score says it is the same: read them as above, and only then submit again with `--seen <names>`.
+
+A repetition you notice once it is written: keep the first one, delete the other, and `scrumia-spec also <the first> <the words that missed it>`, so that it is found next time.
 
 ## Asking the person
 
