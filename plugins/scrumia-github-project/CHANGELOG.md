@@ -35,6 +35,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   account that cannot write to the repository never counts.
 
 ### Changed
+- A search for role verdicts that reaches GitHub's limit is reported as possibly incomplete.
 - A ticket closed as duplicate counts as not planned: it is not delivered.
 - The ticket and epic templates carry the five sections of the work item standard.
 - `scrumia-project-setup` creates the `process/sprint-fast` label.

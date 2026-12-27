@@ -46,7 +46,8 @@ gh search prs    --repo <owner>/<repo> --limit 1000 --match comments 'Verdict:' 
 
 Both are needed: the first never returns a pull request, and a `sprint-fast` sprint's
 verdict is on the sprint's own. Without `--limit`, each stops at 30 results and says
-nothing.
+nothing. At 1000 results, which is as far as GitHub goes, some may be missing: say so, or
+ask again by period with `--created`.
 
 The two terms are ANDed, and the `by scrumia-*` token is what discriminates a
 role verdict from a comment that happens to match the prefix; without it, a
