@@ -55,11 +55,16 @@ If absent, propose these values and write them. The columns reflect the real flo
 | `scope/S` `scope/M` `scope/L` `scope/XL` | How far the change reaches, set at refinement | `scrumia-pick-model`, and `scrumia-manager` at entry (routes who is asked); the PR review is routed by the diff, not by this label |
 | `risk/low` `risk/medium` `risk/high` `risk/critical` | What it costs to get this wrong | `scrumia-pick-model` |
 | `needs-<role>` | Escalation requested to a role — one per active role in `settings.team.roles`, including those a non-team module provides (`needs-design`) | `scrumia-manager` |
+| `bug` | Marks an issue that says something promised does not hold | `scrumia-board bugs`, which counts them by feature, and ScrumIA Studio |
 | `epic` | Marks a unit of value; its children are **native sub-issues** | no script — a marker for a person scanning the board |
 | `process/sprint-fast` | Marks a ticket of a `sprint-fast` sprint, whose gate-2 verdict sits on the sprint's pull request | the gather and the retrospective |
 | `discussion` | Marks an issue holding something unresolved rather than work to start | `scrumia-board read`, which **subtracts** it on behalf of `scrumia-status` and the next-step reading |
 
-`gh label create <name> --color <hex> --description <text>`, ignoring duplicate errors.
+`gh label create <name> --color <hex> --description <text>`, ignoring duplicate errors. GitHub gives `bug` to a new repository; one that removed it gets it back:
+
+```bash
+gh label create "bug" --color d73a4a --description "Something promised does not hold: it names its feature"
+```
 
 ### `discussion` is the one label spelled verbatim because a query selects on it
 

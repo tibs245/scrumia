@@ -59,6 +59,7 @@ For an epic, report GitHub's own count rather than recounting its children: `scr
 
 Only what deserves an action. Look for:
 
+- Open bugs, by feature: `scrumia-board bugs` counts them. Name the features that have the most, with their number, and the tickets under `unnamed`, which count for no feature until someone says which. `truncated: true` means the count is partial
 - Tickets open for a long time with no movement
 - Tickets with no acceptance criterion
 - An epic whose children are all closed while the epic itself stays open

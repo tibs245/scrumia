@@ -20,6 +20,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-board read` gives `state_reason`, what a ticket was closed for.
 - `scrumia-status` checks every ticket of a sprint once it has merged, and corrects what GitHub's
   automation missed.
+- `scrumia-board bugs [<feature>]` counts the open bugs by the feature they name, and lists those
+  that name none. `scrumia-refine` gives the label, `scrumia-status` reports the count, and
+  `scrumia-project-setup` creates `bug` where it is missing (#490).
 - A page of advice on what to let merge without a person, shown in the documentation of ScrumIA
   Studio.
 

@@ -122,6 +122,12 @@ Size and risk are independent, and their independence is the point. A one-line c
 
 If the ticket carries no risk label, execution assumes `execution.unrated_risk` and says so; the assumption is visible, not silent. Setting it here is still better than having it guessed.
 
+### A bug says so, and names its feature
+
+A ticket that repairs what a rule or a criterion already promises carries the label `bug` beside the two others. A new behaviour, or a rule that changes, is not one. Its body names the feature it is about, the way the specs contract does (`feature/checkout`): that name is what `scrumia-board bugs` and ScrumIA Studio count by. Before refining one, `scrumia-board bugs <feature>` lists those already open on it: the same defect may be there under other words.
+
+A bug reported without a feature: find which one with the specs module, write its name in the issue. If none fits, say so on the issue; a feature nobody described is the first thing missing.
+
 ## Step 6b — Write the footprint
 
 The footprint replaces the free-text scope: four entries under *Additional information*, under a `Footprint` heading, one bullet each, items separated by `;`:

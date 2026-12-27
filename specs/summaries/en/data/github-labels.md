@@ -1,5 +1,6 @@
 - `### axes` [1850e0f7]: Size and risk labels: The two labels that guide who is asked and which model works.
 - `### discussion` [1a741698]: Open points, not work: How a subject left open is kept out of the work to do.
+- `### bugs` [3712d89f]: Bugs, counted by feature: How to see where something does not hold.
 - `### markers` [10ab1498]: Labels that flag tickets: Labels that mark a big goal or a fast sprint.
 
 - `serves` [3cdcc46a]: You know what each label changes, and who reads it.
@@ -16,3 +17,6 @@
 - `discussion` [15dddccf]: `discussion` is the only label read by subtraction: it removes open points that are not work from status readings.
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [34c29b86]: A discussion created without a card appears in no column or board reading: a card placed on it is a failure.
 - `where-discussions-come-from` [46de16d5]: What makes something an open point is set elsewhere.
+- `a-bug-names-its-feature` [b1fb6d74]: A ticket is a bug when something promised does not hold. It says which feature.
+- `bugs-counted-by-feature, bugs-by-name` [16025105]: One command counts the open bugs of each feature. Those that name no feature are listed apart.
+- `bug` [bc448040]: The `bug` label is read by that count, by the status report and by the studio.

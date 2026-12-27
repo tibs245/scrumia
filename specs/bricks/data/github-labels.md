@@ -27,6 +27,11 @@
 - `discussion-has-no-card`: A discussion issue is created without `--project`, so it takes no card. The board carries what is in flight. Being uncarded is what keeps it out of the readings; subtracting it in the board read is a backstop for an issue a human carded by hand.
 - `discussion-stays-findable`: `scrumia-board issues --search "label:discussion"` returns every one of them, open and closed: the only way to see what was left unresolved, and the label's ordinary reader. The label is not queried on every path by a skill that runs unprompted; its readers are that published command and the status reading's fallback.
 
+### bugs: Bugs, counted by feature
+
+- `a-bug-names-its-feature`: An issue that says something promised does not hold carries `bug` and names its feature. Something new to add, or a rule that changes, is not a bug.
+- `bugs-counted-by-feature`: `scrumia-board bugs` counts the open ones by the feature they name, or gives those of one feature. It reads the issues, not the board, because a bug nobody put on the board is still one. Those that name no feature are listed apart, and a count that stopped at its limit says so.
+
 ## Data
 
 ### axes
@@ -38,6 +43,10 @@
 
 - `discussion`: `discussion`, found by `scrumia-board issues --search "label:discussion"` and subtracted by `scrumia-status` and the next-step reading: an issue holding something unresolved that is not work waiting to be started. It is the only label read as a subtraction.
 
+### bugs
+
+- `bug`: `bug`, or a label that holds that word such as `type: bug`, read by `scrumia-board bugs`, by `scrumia-status` and by the studio.
+
 ### markers: Labels that flag tickets
 
 - `epic`: `epic`, read by no script: a marker for a human scanning the board.
@@ -47,3 +56,4 @@
 
 - `discussion-filed-without-a-card` (limit) [AC-14] proves `discussion-has-no-card`: Given a discussion routed to a new issue, when the issue is created, then it has no project card, so it enters none of the six columns and appears in no board read. Test: none automated. File a discussion and look for its card.
 - `carded-discussion-is-a-failure` (limit) [AC-14] proves `discussion-has-no-card`, `discussion-is-not-a-ticket`: Given a discussion filed with a card instead, when a board read returns it, under `discussions` or in a column, then the filing failed either way, whether or not the label saved the readings downstream: a card is what makes an issue visible as work, and this one is not work. Test: none automated. Check that no skill files a discussion with `--project`.
+- `bugs-by-name` (limit) proves `bugs-counted-by-feature`, `a-bug-names-its-feature`: Given three open bugs, two that name a feature and one that names none, when they are counted, then the feature has two and the last is listed apart; a feature a bug only waits for is not counted. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.

@@ -2,6 +2,7 @@
 
 - `### axes` [b023d1a3]: Taille et risque: Les deux étiquettes qui guident qui consulter et quel modèle travaille.
 - `### discussion` [51523177]: Points ouverts, pas du travail: Comment un sujet en suspens reste à l'écart du travail à faire.
+- `### bugs` [57465a19]: Les bugs, comptés par fonctionnalité: Comment voir où quelque chose ne tient pas.
 - `### markers` [9533fcc5]: Étiquettes repères: Les étiquettes qui signalent un grand objectif ou un sprint rapide.
 
 - `serves` [2a46f943]: Vous savez ce que change chaque étiquette, et qui la lit.
@@ -18,3 +19,6 @@
 - `discussion` [d7ff6eec]: `discussion` est la seule étiquette lue par soustraction : elle écarte des statuts les points ouverts qui ne sont pas du travail.
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [88dfb18c]: Une discussion créée sans carte n’apparaît dans aucune colonne ni lecture du tableau : une carte posée dessus est une faute.
 - `where-discussions-come-from` [32d83c3d]: Ce qui fait d'un sujet un point ouvert est fixé ailleurs.
+- `a-bug-names-its-feature` [0e1fe54e]: Un ticket est un bug quand quelque chose de promis ne tient pas. Il dit quelle fonctionnalité.
+- `bugs-counted-by-feature, bugs-by-name` [447a300f]: Une commande compte les bugs ouverts de chaque fonctionnalité. Ceux qui n'en nomment aucune sont listés à part.
+- `bug` [981af903]: L'étiquette `bug` est lue par ce compte, par le point d'avancement et par le studio.

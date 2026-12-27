@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scrumia-board's cmd_read, cmd_issues, cmd_move, cmd_doctor and cmd_overlap — the criteria are named per check. `gh`
+# Tests scrumia-board's cmd_read, cmd_issues, cmd_move, cmd_doctor, cmd_overlap and cmd_bugs — the criteria are named per check. `gh`
 # is stubbed with a fixture: no network call, no dependency on the live board.
 
 set -uo pipefail
@@ -418,6 +418,41 @@ check "two rules of one brick are not taken for the same" \
 OUT=$(overlap features/ 'features/business/pay/business.md; src/pay.ts' 'features/business/pay/business.md; src/pay.ts' none none)
 check "one directory per feature: a shared spec file is no collision, a shared source file is" \
   "$([ "$OUT" = "shared_surface" ] && echo true || echo false)" "got: $OUT"
+
+echo
+
+# --- bugs, counted by feature ---
+BUGS_DIR="$WORKDIR/bugs"; mkdir -p "$BUGS_DIR"
+cat > "$BUGS_DIR/gh" <<'STUB'
+#!/usr/bin/env bash
+case "$1 $2" in
+  "api repos/acme/widgets/issues?state=open&per_page=100&page=1") cat "$FIXTURE_DIR/issues.json" ;;
+  "api repos/acme/widgets/issues?state=open&per_page=100&page=2") echo '[{"number": 101, "title": "feature/pay again", "labels": [{"name": "bug"}], "body": ""}]' ;;
+  *) exit 1 ;;
+esac
+STUB
+chmod +x "$BUGS_DIR/gh"
+cat > "$BUGS_DIR/issues.json" <<'JSON'
+[
+  {"number": 1, "title": "Paid twice", "html_url": "u1", "labels": [{"name": "bug"}],
+   "body": "Feature: `feature/pay.once`\r\n\r\n## Has to land first\r\n\r\n- feature/basket\r\n"},
+  {"number": 2, "title": "Wrong total", "html_url": "u2", "labels": [{"name": "type: Bug"}],
+   "body": "See specs/bricks/feature/pay.md and features/business/basket/business.md, not myfeature/other"},
+  {"number": 3, "title": "It is slow", "html_url": "u3", "labels": [{"name": "bug"}], "body": null},
+  {"number": 4, "title": "Pay by card in feature/pay", "labels": [{"name": "debug"}], "body": ""},
+  {"number": 5, "title": "Mend feature/pay", "labels": [{"name": "bug"}], "body": "", "pull_request": {}}
+]
+JSON
+bugs() { FIXTURE_DIR="$BUGS_DIR" PATH="$BUGS_DIR:$PATH" SCRUMIA_CONFIG="$WORKDIR/.scrumia/config.yaml" "$BOARD_SH" bugs "$@"; }
+OUT=$(bugs | jq -c '[.count, .by_feature, .unnamed, .truncated]')
+check "bugs are counted by the feature they name, and those that name none are set apart" \
+  "$([ "$OUT" = '[3,[{"feature":"feature/pay","count":2,"tickets":[1,2]},{"feature":"feature/basket","count":1,"tickets":[2]}],[3],false]' ] && echo true || echo false)" "got: $OUT"
+OUT=$(bugs basket | jq -c '[.count, .by_feature[].feature, .bugs[].number]')
+check "one feature can be asked for by its short name" \
+  "$([ "$OUT" = '[1,"feature/basket",2]' ] && echo true || echo false)" "got: $OUT"
+jq '. + [range(6; 101) | {number: ., title: "Other", labels: [], body: ""}]' "$BUGS_DIR/issues.json" > "$BUGS_DIR/full.json" && mv "$BUGS_DIR/full.json" "$BUGS_DIR/issues.json"
+OUT=$(bugs pay | jq -c '[.by_feature[0].tickets, .truncated]')
+check "a full page is followed by the next one" "$([ "$OUT" = '[[1,2,101],false]' ] && echo true || echo false)" "got: $OUT"
 
 echo
 
