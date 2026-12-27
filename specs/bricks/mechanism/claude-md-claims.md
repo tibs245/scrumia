@@ -2,6 +2,8 @@
 
 - icon: file-check
 - uses: data/module-location
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -17,7 +19,7 @@
 
 - `one-file-per-scope` [BR-8]: `scrumia-extends --claims` reads the root `CLAUDE.md` and every `apps[].path/CLAUDE.md` that exists, and holds each declaration against the file of its own scope: the root file for project-wide ones, the app's stub for that app's. It gives one row, and one verdict, per pair of a declaration and the file of its scope. A stub's reader is the app's reader. `scrumia-init` writes that stub, so it is covered as the root file is.
 - `a-named-file-alone` [BR-8]: A file the caller names is read on its own, with every declaration held against it: the way to audit one file in isolation.
-- `a-named-file-must-be-there`: A file the caller names that is missing or cannot be read is an error. Read as empty it would clear every claim and exit clean.
+- `a-named-file-must-be-there` answers `reliability`: A file the caller names that is missing or cannot be read is an error. Read as empty it would clear every claim and exit clean.
 - `no-file-no-claim`: A project with no `CLAUDE.md` anywhere claims nothing, at the root or in an app: that is reported and is not a failure. As soon as one exists, every scope is checked.
 
 ### matching: How a name is found
@@ -40,12 +42,12 @@
 - `honoured`: The declaration is `resolved` or `shadow` and the file names it, whichever way. The capability is here.
 - `unclaimed`: The declaration is `resolved` or `shadow` and the file does not name it. The capability is here either way.
 - `comes-with-another`: `comes with <key>`: the declaration was brought by another module, is `absent`, `conflict` or `withdrawn`, and the file does not name it. Nobody wrote it, so the file owes no sentence about it. Exit 0.
-- `not-claimed` [BR-8]: `not claimed`: the project wrote the declaration, it is `absent`, `conflict` or `withdrawn`, and the file of its scope does not name it, a claim the composition makes that nobody stated. Exit non-zero.
+- `not-claimed` [BR-8] answers `observability`: `not claimed`: the project wrote the declaration, it is `absent`, `conflict` or `withdrawn`, and the file of its scope does not name it, a claim the composition makes that nobody stated. Exit non-zero.
 - `unsourced`: The declaration is `absent` or `conflict`, states no source the grammar admits (from the retired list, no source, or a fourth thing such as `foo:x`), and the file names only the module. No wording could have repeated an origin the configuration does not give; keying the declaration by source is the fix. The test is the source, not the key's shape.
 - `named-as-absent`: `named as absent`: the declaration is `absent` or `conflict` and the file names its key, so the reader sees what is missing and where it would come from.
 - `reachable`: The declaration is `absent` or `conflict`, from a marketplace or inside the project, or bound under another key, and the file names only the module. What is missing is the module, not the sentence.
 - `withdrawn-claim`: `withdrawn`: the declaration is `withdrawn` and the file names it. Exit 0: what to do is `--check`'s to say.
-- `claimed` [BR-8]: The declaration is `absent` or `conflict`, from a shared checkout, and the file names only the module: a capability asserted to a reader who cannot reach it. Exit non-zero when the file is the root one or one the caller named; exit 0 when it is an app's stub, read in the app's context, the app owning its declarations.
+- `claimed` [BR-8] answers `observability`: The declaration is `absent` or `conflict`, from a shared checkout, and the file names only the module: a capability asserted to a reader who cannot reach it. Exit non-zero when the file is the root one or one the caller named; exit 0 when it is an app's stub, read in the app's context, the app owning its declarations.
 
 ## Technical
 
@@ -63,3 +65,7 @@
 - `no-other-surface-fails` (limit) [AC-7, BR-8] proves `fails-on-the-sentence-only`: Given any of the four cases above (a bare name, a key, everything resolved, a module missing for everyone), when the registers and the other surfaces run, then every register renders and none of them fails. Test: none automated on these four cases together. Run a register and `--check` on each.
 - `stub-against-its-own-scope` (nominal) [AC-14, BR-8] proves `one-file-per-scope`, `claimed`: Given a root `CLAUDE.md` that says nothing of a module, and an app's stub that names it by its bare name, declared `shared:acme-web` under that app's `modules:`, when `--claims` runs at the project root, then the stub is held against the app's own scope, the declaration is reported `claimed` against the app's file, and that module does not make the exit non-zero; a module declared project-wide is held against the root file. Test: `tools/test_scrumia_extends.py` > `test_ac14_per_app_stub_is_reconciled_against_its_own_scope`.
 - `stated-nowhere` (limit) [AC-14, BR-8] proves `not-claimed`: Given a module declared and mentioned in neither file, when `--claims` runs, then it is reported `not claimed` and the exit is non-zero. Test: `tools/test_scrumia_extends.py` > `test_ac14_per_app_stub_is_reconciled_against_its_own_scope`.
+
+## Assessment
+
+- `observability` (treated): A known limit: a file that pastes its own list of modules silences the check. Probability 2.

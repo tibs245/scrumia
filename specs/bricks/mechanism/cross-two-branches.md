@@ -2,6 +2,8 @@
 
 - icon: git-compare
 - uses: constraint/computed-never-stored
+- impact: 3
+- usage: 2
 
 ## Why
 

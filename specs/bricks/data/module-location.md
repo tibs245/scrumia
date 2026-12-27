@@ -1,6 +1,8 @@
 # Where a module lives
 
 - icon: folder-search
+- impact: 2
+- usage: 3
 
 ## Why
 

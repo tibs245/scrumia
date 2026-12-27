@@ -9,6 +9,8 @@
 - reached: anywhere
 - sketch: sketches/site-ground-and-shell.html
 - implemented: site
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -27,7 +29,7 @@
 ### themes: Light and dark themes
 
 - `theme-choice-wins`: The theme toggle overrides the system preference in both directions, and the choice survives a reload. Without a choice, the page follows the system.
-- `contrast-in-both-themes`: Every pair of tokens a page lays one on another meets its WCAG 2.1 minimum in light and in dark: 4.5:1 for body text, 3:1 for a boundary that carries meaning.
+- `contrast-in-both-themes` answers `accessibility`: Every pair of tokens a page lays one on another meets its WCAG 2.1 minimum in light and in dark: 4.5:1 for body text, 3:1 for a boundary that carries meaning.
 
 ### brand: Staying clear of Anthropic
 
@@ -52,7 +54,7 @@
 - `washes-are-mixed`: Both washes are `color-mix()` derivations of themed tokens (`--halo-near`, `--halo-far`, `--grid-line`), never a flat fill. `--halo-far` is mixed from `--sky`, not from `--human` or `--agent`.
 - `header-rail`: With a pointer that hovers, a rail is the header's one accent mark: it stands under the current page's link, moves under the link pointed at or focused, and slides back (`design/components/site-header/spec.md`). Under reduced motion it changes place without travelling.
 - `static-underline`: On a touch device or without script, the current page keeps a static accent underline.
-- `label-register`: The mono, uppercase, faint label that names what the nearby controls are for is one component, `design/components/label-register/spec.md`; its call sites consume it and do not restate it.
+- `label-register` answers `duplication`: The mono, uppercase, faint label that names what the nearby controls are for is one component, `design/components/label-register/spec.md`; its call sites consume it and do not restate it.
 
 ## Technical
 
@@ -62,21 +64,21 @@
 - `transitions-frozen-on-toggle`: `theme.js` sets `data-theme-switching` on the root, flips the theme, reads a computed style to force the recalculation, and clears the attribute on the next task. Without it, a transition already running on a property resolved through `light-dark()` is not re-resolved and keeps the previous theme's colour for good.
 - `style-read-is-not-dead-code`: That synchronous style read is what makes the freeze work; if a build step is ever introduced, it is protected from minification.
 - `browser-floor`: The palette is written with `light-dark()` and the washes with `color-mix()`: Chrome and Edge 123, Firefox 120, Safari 17.5. This floor is a deliberate bet.
-- `below-the-floor`: Below it, every `var(--token)` carrying an unsupported `light-dark()` is invalid at computed-value time and falls back to inherited or initial: the page is unstyled default text. Content, layout, navigation and the behaviour without JavaScript survive; the identity does not.
-- `no-second-palette`: There is no `@supports` fallback: the invalidation happens where `var()` is substituted, so a guard would need a second full palette, the duplication `palette-written-once` prevents. If the floor must drop, a build step expands the pairs; nobody keeps a second copy by hand.
+- `below-the-floor` answers `reliability`: Below it, every `var(--token)` carrying an unsupported `light-dark()` is invalid at computed-value time and falls back to inherited or initial: the page is unstyled default text. Content, layout, navigation and the behaviour without JavaScript survive; the identity does not.
+- `no-second-palette` answers `duplication`: There is no `@supports` fallback: the invalidation happens where `var()` is substituted, so a guard would need a second full palette, the duplication `palette-written-once` prevents. If the floor must drop, a build step expands the pairs; nobody keeps a second copy by hand.
 
 ### backdrop
 
 - `new-token-says-what-for`: A token added to `design/tokens.css` for the site's direction carries a comment saying what it is for.
-- `pairs-declared-with-their-use`: `tools/check_contrast.py` measures only the pairs it is told about. Whoever lays one token on another for the first time in `site/assets/style.css` adds the row to `PAIRS` in the same pull request.
+- `pairs-declared-with-their-use` answers `maintainability`: `tools/check_contrast.py` measures only the pairs it is told about. Whoever lays one token on another for the first time in `site/assets/style.css` adds the row to `PAIRS` in the same pull request.
 
 ### checks: What automatic checks cover
 
-- `no-script-executed-by-ci`: CI executes none of `composer.js`, `header.js`, `motion.js`, `theme.js` nor the inline `<head>` script: they are read as text or not at all. What CI guarantees is the floor without JavaScript, each page and each pre-rendered artifact complete with no script running. Above it, a broken behaviour ships green. The gap is accepted, not closed.
-- `parsing-is-all-that-is-checked`: `node --check` runs on every `site/assets/*.js`, one file per invocation, because a single glob stops after the first file and still exits 0. The inline `<head>` script is not covered. It proves the file parses, not what it does, and Node accepts more syntax than the browser floor.
+- `no-script-executed-by-ci` answers `observability`: CI executes none of `composer.js`, `header.js`, `motion.js`, `theme.js` nor the inline `<head>` script: they are read as text or not at all. What CI guarantees is the floor without JavaScript, each page and each pre-rendered artifact complete with no script running. Above it, a broken behaviour ships green. The gap is accepted, not closed.
+- `parsing-is-all-that-is-checked` answers `observability`: `node --check` runs on every `site/assets/*.js`, one file per invocation, because a single glob stops after the first file and still exits 0. The inline `<head>` script is not covered. It proves the file parses, not what it does, and Node accepts more syntax than the browser floor.
 - `no-dom-stub`: A DOM stub or a `node --test` suite running `configParts()` is refused: it would become a small selector engine more likely to misreport a good script than the code it tests.
 - `blocks-are-not-generated-from-the-script`: Generating the composer's pre-rendered blocks from the source `composer.js` reads is refused: two statements kept independently would become one, and the artifact checks of `tools/test_composer.py` tautologies.
-- `when-to-reopen`: A second app shipping browser JavaScript, or the composer coming to own something a reader without JavaScript cannot get either way: the answer is then a real browser (Playwright), never a hand-made DOM stub.
+- `when-to-reopen` answers `maintainability`: A second app shipping browser JavaScript, or the composer coming to own something a reader without JavaScript cannot get either way: the answer is then a real browser (Playwright), never a hand-made DOM stub.
 
 ## Criteria
 
@@ -91,3 +93,11 @@
 - `rail-without-travel` (a11y) [AC-9] proves `header-rail`: Given `prefers-reduced-motion: reduce` and a pointer that hovers, when the page loads and the reader hovers or focuses a nav link, then the rail is at the correct position at every point, home on load and under the link while pointing, with no animated transition between them. Test: none automated. Checked by a person with the setting on.
 - `every-script-parses` (limit) [AC-10] proves `parsing-is-all-that-is-checked`: Given the committed `site/assets/*.js`, when CI runs `node --check` on each, one file per invocation, then every check exits zero and CI fails the moment one does not. Test: the `node --check` step of `.github/workflows/validate.yml`.
 - `label-register-named-once` (nominal) [AC-11] proves `label-register`: Given `design/components/label-register/spec.md` and `site/assets/style.css`, when the stylesheet is read for `font-family: var(--font-mono)`, `font-size: var(--text-xs)`, `letter-spacing: var(--tracking-label)`, `text-transform: uppercase` and `color: var(--text-faint)`, then among the five call sites (`.slot-name`, `.presets-label`, `.ext-label`, `.shelf-label`, `.key-entry-label`) the five appear together exactly once, inside the component whose CSS the build mirrors, with a documented weight variant carrying `.shelf-label`'s `--weight-medium`; the call sites consume its class and add only contextual overrides (their layout, the slot's `--slot-name-color`). `.page-head .kicker`, `.count span` and `th` carry all five by deliberate parallel construction, each with its reason in the component's spec. Test: none automated. Checked by reading the stylesheet.
+
+## Assessment
+
+- `contracts` (irrelevant): Nothing is sent between two apps: these are the shared parts of static pages.
+- `security` (irrelevant): The pages are public, take nothing in and change nothing on a server.
+- `observability` (treated): The spec accepts that a broken script behaviour can ship with all checks passing (no-script-executed-by-ci). Probability 2.
+- `personal-data` (irrelevant): No personal data is processed, as no-personal-data in Scope says: only the chosen theme stays in the browser.
+- `accessibility` (treated): Contrast is checked automatically only for the pairs listed by hand (pairs-declared-with-their-use). Probability 2.

@@ -15,6 +15,8 @@
 - sketch: sketches/studio-map.html
 - sizes: half, computer
 - implemented: studio
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -58,8 +60,8 @@
 
 - `relations`: One brick stands in the centre, what it includes on one side gathered by kind, the features it shares them with on the other gathered by area. A solid line includes directly, a dashed one through another brick. Pointing at a brick lights up its lines, choosing it opens the drawer, and any brick can be put in the centre.
 - `ties-are-told-apart`: What two features have in common is named, or shown by its pictures when there are several. Those that only follow the same constraint are listed apart, after those that use the same data or mechanism, because following one rule does not make two features work together.
-- `map`: Shared bricks on one side, features on the other, a line for each inclusion. Pointing at a brick, or reaching it with the keyboard, lights up everything tied to it, directly or not.
-- `narrow-screen`: On a narrow screen the lines disappear and the columns stack; everything remains reachable.
+- `map` answers `accessibility`: Shared bricks on one side, features on the other, a line for each inclusion. Pointing at a brick, or reaching it with the keyboard, lights up everything tied to it, directly or not.
+- `narrow-screen` answers `accessibility`: On a narrow screen the lines disappear and the columns stack; everything remains reachable.
 
 ### impact: Before changing something
 
@@ -71,8 +73,8 @@
 
 ### window: The window and its copy
 
-- `local`: A window on the files of a local folder. It reads them again at each screen it reloads, and when the person comes back to it, even from a window beside it, because an agent may be writing them, and it reaches the network only for what needs it: the tickets of a tracker, a translation, the branches (`feature/studio-branches`), adding or updating a module (`feature/studio-settings`) and following a link (`feature/studio-sharing`). When the person set up a model on another machine to compare texts, the text compared is sent to it, and the screen says so.
-- `copy`: The same interface can be written as one file that opens in a browser, read only. It asks nothing of any address, whatever the project writes in its drawings. What a fact holds shows as text, markup included.
+- `local` answers `security`: A window on the files of a local folder. It reads them again at each screen it reloads, and when the person comes back to it, even from a window beside it, because an agent may be writing them, and it reaches the network only for what needs it: the tickets of a tracker, a translation, the branches (`feature/studio-branches`), adding or updating a module (`feature/studio-settings`) and following a link (`feature/studio-sharing`). When the person set up a model on another machine to compare texts, the text compared is sent to it, and the screen says so.
+- `copy` answers `security`: The same interface can be written as one file that opens in a browser, read only. It asks nothing of any address, whatever the project writes in its drawings. What a fact holds shows as text, markup included.
 
 ## Criteria
 
@@ -101,3 +103,9 @@
 - `criterion-leads-to-its-rule` (nominal) proves `rules-and-their-criteria`: Given a criterion that proves a rule, when their feature is read, then the rule says how many prove it and opens on that criterion, and the criterion leads to the rule; a rule that none proves says so. Test: `studio/tests/page.js`.
 - `rule-page-shows-its-use` (nominal) proves `one-rule-one-page`, `read-by-subject`, `general-view-then-flat`, `where-it-belongs`: Given a rule of a constraint several features include, when it is opened from a subject of one of them, then its page names its criteria and all these features. Given a part, when its page opens, then it is marked in the tree there, which leads to its parent. Given a parent feature, when it is laid flat, then the rules of its parts are on its page, and a brick only they share says it belongs there. Test: `studio/tests/page.js`.
 - `tree-and-group-in-sight` (nominal) proves `place-in-the-tree`, `one-group-one-page`: Given a feature with groups, when its page opens, then the tree shows its parent and its groups with nothing to unfold, and choosing a group opens a page with every rule it holds. Test: `studio/tests/page.js`.
+
+## Assessment
+
+- `accessibility` (treated): On this brick only the map says what the keyboard does, not the other reading screens. Probability 2.
+- `contracts` (irrelevant): It only shows the specs, and nothing is agreed between two apps here.
+- `personal-data` (irrelevant): It shows the text of the specs and keeps nothing about a person.

@@ -11,6 +11,8 @@
 - sketch: sketches/decision-register.html
 - sizes: half, computer
 - implemented: plugins/scrumia-specs, studio
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -39,7 +41,7 @@
 ### keeping: Writing down and putting away
 
 - `an-agent-writes-its-choices`: An agent that settles something the specs do not say writes it down when it does so, with what it set aside.
-- `the-rule-goes-in-the-spec`: Once settled, what the product does is written in the brick; the decision keeps the why and what was set aside.
+- `the-rule-goes-in-the-spec` answers `duplication`: Once settled, what the product does is written in the brick; the decision keeps the why and what was set aside.
 - `archived-or-deleted`: A decision that serves no more is archived: it keeps its reasons, asks nothing, and stays out of the lists until it is asked for. Deleting it removes its file, and is refused while a brick cites it.
 
 ## Screen
@@ -47,17 +49,17 @@
 ### reading
 
 - `one-list`: One view lists every question with its answer, the most pressing first, narrowed by state, domain or impact.
-- `sorted-by-colour`: The domain of a decision is a tag with its own colour, picture and word. Its impact is a scale: one, two or three bars, and only the highest fills the tag.
+- `sorted-by-colour` answers `accessibility`: The domain of a decision is a tag with its own colour, picture and word. Its impact is a scale: one, two or three bars, and only the highest fills the tag.
 - `answer-first`: A decision opens on the question, the situation it arises in and its answer, then why, then the drawing if there is one, then the options side by side with what each gains and costs, then where the question comes from and which features another answer would reach.
 - `settled-alone-stands-out`: What an agent settled alone is marked so wherever it shows, in the colour of what waits for a person, and is counted in what waits.
-- `settled-stands-out`: What a person settled is green wherever it shows, with a check and the day. On its page the answer and the option chosen are framed in it, the others step back, and changing one's mind is folded away. A choice made by an agent alone never looks like this.
+- `settled-stands-out` answers `accessibility`: What a person settled is green wherever it shows, with a check and the day. On its page the answer and the option chosen are framed in it, the others step back, and changing one's mind is folded away. A choice made by an agent alone never looks like this.
 
 ### deciding
 
 - `decide-there`: The person picks an option or writes their own answer, says why if they wish, and decides.
 - `message-for-agents`: From the list, one action writes the message that tells agents at work what changed.
 - `who-is-asked`: A question that waits shows whom it is for, with their picture, and a settled one shows who settled it. Whoever gave their own account sees, in what waits, those that are for them.
-- `named-in-the-settings`: Those who decide are added and changed on the team tab of the project's settings.
+- `named-in-the-settings` answers `maintainability`: Those who decide are added and changed on the team tab of the project's settings.
 
 ### translating
 
@@ -79,3 +81,7 @@
 - `named-then-asked` (nominal) proves `who-is-asked`, `data/decider.asked-by-domain-and-impact`: Given someone added in the settings for every domain, when a question that waits is opened, then it shows it is asked of them. Test: `studio/tests/window.js`.
 - `archived-waits-no-more` (nominal) proves `archived-or-deleted`: Given a decision that waits, when it is archived, then it leaves what waits and its file stays; taken out of the archive, the file is as it was. Test: `studio/tests/window.js`.
 - `cited-is-not-deleted` (limit) proves `archived-or-deleted`: Given a decision a brick cites, when it is deleted, then it is refused and names the brick. Test: `a_decision_put_away_asks_nothing_and_one_that_is_cited_is_not_deleted`.
+
+## Assessment
+
+- `accessibility` (treated): Colour is never alone, but no rule speaks of the keyboard or a screen reader to choose an answer. Probability 2.

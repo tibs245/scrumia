@@ -8,6 +8,8 @@
 - uses: mechanism/find-a-module
 - uses: mechanism/claude-md-claims
 - implemented: plugins/scrumia-core
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -24,7 +26,7 @@
 - `home-of-what-fits-no-shape`: Something a project owns that fits none of the three shapes is a finding about this feature: `scrumia-place` sends it here.
 - `extended-without-a-module` [BR-4]: A project with local material and no local module is correctly extended, and nothing reports it as carrying a malformed module: a project whose whole extension is four directives has none to be malformed. The directory the configuration sits in is not a module, and no surface reads it as one.
 - `claims-stay-true-for-a-clone` [BR-8]: What a project's `CLAUDE.md` claims stays true for someone who clones it without any of the local material.
-- `declared-absence` [BR-8]: A capability reachable only from a location a clone cannot reach is reported as a declared absence naming the module and the source its key states. It is never reported as present, and the absence itself never causes a failure.
+- `declared-absence` [BR-8] answers `reliability`, `errors`: A capability reachable only from a location a clone cannot reach is reported as a declared absence naming the module and the source its key states. It is never reported as present, and the absence itself never causes a failure.
 - `the-cost-of-a-shared-checkout` [BR-8]: A module or directive inside the project travels with the clone; a person's shared directory travels with nobody. A project cannot be handed to someone else with a module that lives on one machine only; whoever chooses that location should be able to read so.
 
 ## Criteria
@@ -36,3 +38,9 @@
 - `contract-roots-beside-a-directive` (limit) [AC-12, BR-3] proves `data/local-material.not-a-contracts-root`: Given the same project holding one directive as well, when the composition is checked, then the directive is reported as it would be without the contract roots, the roots are still reported by their contracts, and the two are not conflated. Test: none automated. Check such a project by hand.
 - `the-bound-and-its-exclusion` (nominal) [AC-13, BR-3] proves `data/local-material.only-these-three`, `data/local-material.not-a-contracts-root`, `data/local-material.the-only-list`: Given the rules of `data/local-material`, when the brick is read end to end, then they name the bounded shapes and state that project-owned material declared by another module's contract is not local material, so a reader who knows the three shapes alone has the full claim and the full exclusion. `scrumia-place` cites that list. Test: none automated. Read the brick.
 - `same-verdict-from-two-locations` (nominal) [AC-4, BR-2] proves `constraint/one-module-standard.no-local-tier`, `constraint/one-module-standard.no-sense-of-location`: Given a module inside a project that would produce findings if it were published, when the anatomy checker runs over the same tree from two locations, then the two verdicts are identical, in the same form, with no allowance for being local. Test: `tools/test_scrumia_extends.py` > `test_ac4_a_local_module_is_held_to_the_same_standard`.
+
+## Assessment
+
+- `personal-data` (irrelevant): Nothing about a person is kept: it only handles module files and project settings.
+- `accessibility` (irrelevant): It has no screen of its own: what it prints is plain text in the person's own tool.
+- `performance` (irrelevant): A project has a handful of local modules and rules, so nobody waits for them.

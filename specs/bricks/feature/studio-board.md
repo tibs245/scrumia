@@ -8,6 +8,8 @@
 - sketch: sketches/studio-board.html
 - sizes: half, computer
 - implemented: studio
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -22,7 +24,7 @@
 
 ### showing: Seeing the tickets
 
-- `shown-the-trackers-way`: The columns and their names are the tracker's, in the order the project's configuration gives, the empty ones included; a column added to the tracker since shows after them as soon as it holds a ticket. The project chooses what comes first, columns or sprints, and the person changes it while reading.
+- `shown-the-trackers-way` answers `maintainability`: The columns and their names are the tracker's, in the order the project's configuration gives, the empty ones included; a column added to the tracker since shows after them as soon as it holds a ticket. The project chooses what comes first, columns or sprints, and the person changes it while reading.
 - `tied-by-name`: A ticket concerns the bricks whose name is written in its title or its text, as the tickets of an approved proposal do; the path of an older feature counts too. What a ticket only waits for, or asks to check again, does not count. Nothing is to be kept up by hand.
 
 ### reading: Asking the tracker
@@ -39,8 +41,8 @@
 
 ### reading
 
-- `read-time-said`: The page says when it was read and offers to read again. When that fails it says why and keeps what it had, with its time.
-- `nothing-silently-missing`: Finished tickets are left out until asked for, and the page says so. A reading that brought only part of the board gives both numbers. Tickets closed without being finished, and discussions, stand apart under their own name.
+- `read-time-said` answers `errors`, `reliability`: The page says when it was read and offers to read again. When that fails it says why and keeps what it had, with its time.
+- `nothing-silently-missing` answers `reliability`: Finished tickets are left out until asked for, and the page says so. A reading that brought only part of the board gives both numbers. Tickets closed without being finished, and discussions, stand apart under their own name.
 
 ## Data
 
@@ -53,7 +55,7 @@
 ### reading
 
 - `its-own-reader`: The studio asks GitHub itself, through its public interface: neither the module's command nor `gh` has to be there. It reads the whole board page by page. The project's configuration says which connector, which board and which columns.
-- `a-key-already-there`: The key is one the machine already has: `GH_TOKEN` or `GITHUB_TOKEN`, else the one `gh` holds, else the one git keeps for github.com. The studio asks for none, writes none down and shows none, and sends it to GitHub alone. A key without the right to read projects is said, with the right it lacks.
+- `a-key-already-there` answers `security`, `errors`: The key is one the machine already has: `GH_TOKEN` or `GITHUB_TOKEN`, else the one `gh` holds, else the one git keeps for github.com. The studio asks for none, writes none down and shows none, and sends it to GitHub alone. A key without the right to read projects is said, with the right it lacks.
 
 ## Criteria
 
@@ -67,3 +69,8 @@
 - `recheck-is-not-its-work` (limit) proves `tied-by-name`: Given a ticket opened by a proposal on a shared brick, which lists the features to check again, when it is read, then it belongs to the shared brick and to none of those features. Test: `a_ticket_belongs_to_the_bricks_it_names_as_its_work`.
 - `read-to-the-last-page` (nominal) proves `its-own-reader`: Given a board of several pages, when it is read, then the tickets of every page are there, each with its column, its labels and its sprint. Test: `a_board_is_read_page_after_page`.
 - `no-key-is-said` (limit) proves `a-key-already-there`: Given a machine with no key for GitHub, or one that may not read projects, when the tickets are opened, then the page says which is the case and what to do, and GitHub was sent nothing else. Test: `without_a_key_the_studio_says_what_to_do`, `studio/tests/window.js`.
+
+## Assessment
+
+- `reliability` (treated): GitHub has already returned too few tickets, as the included board reading brick says. Probability 2.
+- `personal-data` (irrelevant): It shows tickets from the tracker and keeps nothing about a person.

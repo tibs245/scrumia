@@ -8,6 +8,8 @@
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
 - implemented: plugins/scrumia-compound-design
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -25,14 +27,14 @@
 ### composing: How a compound is built
 
 - `the-pattern`: A parent exposes its parts through a single API, children reach the parent through context or the framework's equivalent, and sub-components are co-located rather than scattered.
-- `anchored-in-the-public-surface` [BR-5]: Compound composition is anchored in the library's public surface, not in a separate audit pass: what the library exposes as a unit is what its consumers import. Sub-components travel with the parent (`Tabs.Tab`, not `Tab` imported separately) and exports expose the parent as the unit; a consumer who reaches for `<Tab items>` is reading the wrong shape, and the audit skill catches it.
+- `anchored-in-the-public-surface` [BR-5] answers `maintainability`: Compound composition is anchored in the library's public surface, not in a separate audit pass: what the library exposes as a unit is what its consumers import. Sub-components travel with the parent (`Tabs.Tab`, not `Tab` imported separately) and exports expose the parent as the unit; a consumer who reaches for `<Tab items>` is reading the wrong shape, and the audit skill catches it.
 - `solid-composition` [BR-4]: The module helps component-library authors carry solid notions of composition: the parent owns the parts, not the consumer. Solid means grounded in the pattern's documented principle, not in a community convention.
 - `same-principle-other-mechanism` [BR-1]: The pattern applies across React, Vue, Solid and Angular: the principle is the same, the mechanism differs. The pattern is the deliverable.
 
 ### source: Where the principle comes from
 
 - `single-reference`: The only source is `https://www.patterns.dev/react/compound-pattern/`. It uses React; the plugin's documentation states the principle in the idioms of React, Vue, Solid and Angular side by side rather than translating the React example alone. A principle not stated in the reference is not in the plugin.
-- `rotted-citation` [BR-3]: A rule whose citation has rotted is rewritten against the patterns.dev page that still resolves.
+- `rotted-citation` [BR-3] answers `maintainability`: A rule whose citation has rotted is rewritten against the patterns.dev page that still resolves.
 
 ## Data
 
@@ -72,3 +74,12 @@
 - `three-frameworks-documented` (limit) [AC-3] proves `same-principle-other-mechanism`, `single-reference`: Given the plugin's documentation directory, when it is read for framework coverage, then at least three of React, Vue, Solid and Angular are covered, each with an example in its own idiom and the same principle stated; fewer than three is refused, and one framework under four names does not satisfy it. Test: none automated. The directory is read.
 - `reference-cited` (nominal) [AC-4] proves `single-reference`, `no-version-pin`: Given the plugin's README, when it is read for the pattern citation, then `https://www.patterns.dev/react/compound-pattern/` is present; a citation missing the URL is a finding. Test: none automated. The README is read.
 - `passes-the-gate` (nominal) [AC-5] proves `one-register`, `nothing-in-review`: Given the plugin's tree, with an `extends.json` contributing to `implement` only, when the marketplace gate runs from the repository root, then it passes and names the plugin once in its listing, and the table `scrumia-extends` prints for `review` shows the plugin nowhere. Test: `tools/validate.py` for the gate; the `review` table is read.
+
+## Assessment
+
+- `security` (irrelevant): It only guides how parts of a component fit together, with no privileged surface, as `no-surface-of-its-own` says.
+- `personal-data` (irrelevant): It keeps no personal data, as `no-surface-of-its-own` says.
+- `accessibility` (irrelevant): It only rules how parts fit together: `nothing-in-review` leaves accessibility to the other modules.
+- `reliability` (irrelevant): It gives rules and reads code, so a run that stops loses nothing.
+- `performance` (irrelevant): It is a few rules read while writing code, so nobody waits for it.
+- `observability` (irrelevant): The person who runs the audit reads its answer at once, and nothing runs behind it.

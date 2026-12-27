@@ -2,6 +2,8 @@
 
 - icon: zap
 - uses: mechanism/sprint-branch
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -19,12 +21,12 @@
 - `first-steps-are-the-sprints` [AC-47]: Its steps 1 to 3 are the normal sprint's: batch from the milestone, conflicts discarded, model per ticket, human validation before anything runs. The skill `plugins/scrumia-teams/skills/scrumia-sprint-fast/` cites `plugins/scrumia-teams/skills/scrumia-sprint/` for them and owns only what differs.
 - `merged-on-ci-alone` [AC-39]: Each ticket runs `scrumia-ticket` without its per-ticket role review, and its PR merges into the sprint branch as soon as CI is green: gate 1 alone.
 - `labelled` [AC-42, AC-49]: Every ticket of the sprint carries `process/sprint-fast` (`data/github-labels`), set before execution starts by the `sprint-fast` orchestrator, which decided the mode, and not by the ticket skill. It tells the gather and the retrospective to read the sprint's pull request instead of the ticket's issue; without it, a ticket reviewed globally looks the same as one whose review never ran.
-- `sprint-fast-stated-once`: Prose copied from the normal sprint into the `sprint-fast` skill restates a rule this brick already states, and is refused.
+- `sprint-fast-stated-once` answers `duplication`: Prose copied from the normal sprint into the `sprint-fast` skill restates a rule this brick already states, and is refused.
 
 ### review: The one global review
 
 - `one-global-review` [AC-41]: When every ticket is merged, one global review runs on the sprint branch against the default branch. Its reviewers are the union of gate 2's answers over each ticket's own file set, still knowable because its PR is merged, not lost: the table in `scrumia-review` applies per ticket. A single ticket with a business impact draws the business role for the whole review.
-- `pending-global-review` [AC-40]: A ticket merged into the sprint branch before the global review has run is reported as `pending global review`, never as approved.
+- `pending-global-review` [AC-40] answers `observability`: A ticket merged into the sprint branch before the global review has run is reported as `pending global review`, never as approved.
 - `aggregate-is-read-too` [AC-42]: The global review also reads the aggregate diff for what no per-ticket review could see: two tickets that each make sense alone and contradict each other, a rule changed by one and consumed by another, a style drift visible only across several diffs. One pass, both readings.
 - `verdict-on-the-sprint-pr` [AC-43, AC-48]: The gate-2 verdict is one comment on the sprint's PR, in the format `feature/agent-team` defines, posted by the reviewing role's agent at the end of the global review, not by the orchestrator and not by the gather. It is not repeated on each ticket's issue, which would bring back the review per ticket the mode skips, or let an executor write a verdict for a review that did not happen. It is still role-signed and attributable; only the venue moves, because the review itself is sprint-level.
 - `sprint-verdict-or-not-run` [AC-43, AC-48]: A ticket of a `sprint-fast` sprint is `run` at gate 2 once the sprint's PR carries that verdict, and `not_run` otherwise: the orchestrator's net reads the carrier's absence as `not_run` with a cause, never as approval.
@@ -35,10 +37,10 @@
 - `fixes-are-fixups` [AC-44]: The findings are applied by one or more fix agents as `fixup!` commits, on fix branches cut from the sprint branch's tip, never on the sprint branch itself.
 - `orchestrator-autosquashes-once` [AC-50]: The orchestrator collects those commits and runs `git rebase --autosquash` on the sprint branch, exactly once.
 - `fixup-keeps-the-scope` [AC-44]: A `fixup!` carries the scope of the commit it corrects. Autosquash keeps the target's subject and drops the fixup's, so a fix that widens the scope would land under an incomplete one: that fix is a commit of its own, not a fixup.
-- `no-autosquash-under-live-work` [AC-50]: The autosquash does not start while any ticket worktree of the sprint is open or any ticket branch cut from the sprint branch is live. That is a precondition to verify, not an assumption: the gather is what answers it.
+- `no-autosquash-under-live-work` [AC-50] answers `reliability`: The autosquash does not start while any ticket worktree of the sprint is open or any ticket branch cut from the sprint branch is live. That is a precondition to verify, not an assumption: the gather is what answers it.
 - `autosquash-is-bounded` [AC-50]: The sprint branch may be autosquashed only in the phase after execution, under the same boundary as epic and ticket branches, and only by the orchestrator.
-- `checked-again-after-the-squash` [AC-45]: Gate 1 and the global review both run again, in full, on the post-squash state before the sprint's draft PR is marked ready: a green CI taken before the squash does not certify the state after it.
-- `human-at-gate-3` [AC-46]: Gate 3 stays human on the sprint's PR, whatever the autonomy level and whatever paths `merge_without_person` allows.
+- `checked-again-after-the-squash` [AC-45] answers `reliability`: Gate 1 and the global review both run again, in full, on the post-squash state before the sprint's draft PR is marked ready: a green CI taken before the squash does not certify the state after it.
+- `human-at-gate-3` [AC-46] answers `security`: Gate 3 stays human on the sprint's PR, whatever the autonomy level and whatever paths `merge_without_person` allows.
 
 ## Criteria
 

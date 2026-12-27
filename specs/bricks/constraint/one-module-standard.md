@@ -1,6 +1,8 @@
 # One standard for every module
 
 - icon: ruler
+- impact: 3
+- usage: 3
 
 ## Why
 

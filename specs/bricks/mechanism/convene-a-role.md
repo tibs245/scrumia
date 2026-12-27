@@ -1,6 +1,8 @@
 # Convening the roles
 
 - icon: bell-ring
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -14,12 +16,12 @@
 - `both-lists-must-agree`: A role is convened if and only if it is in the contribution with a non-empty `extends:` list, it is in `settings.team.roles` with `enabled: true`, and its `from:` there is one of the keys of its `extends:`. This check is the contract, not a courtesy of the convening skill: neither list alone is the truth.
 - `offered-not-enabled-stays-down`: A role contributed but not enabled stays down, the project having chosen so. It is mentioned only when a question reaches its domain and the convening skill has to say who is off.
 
-### findings: When the lists disagree
+### findings answers `observability`: When the lists disagree
 
 - `empty-extends-is-a-finding`: A `convene` row with no contributing source is a finding, never a role included in silence.
-- `enabled-not-offered-is-a-finding`: A role enabled that no module contributes is a reviewer with no agent file to read: reported as a finding, not omitted. The install command for the named source is the next step.
+- `enabled-not-offered-is-a-finding` answers `errors`: A role enabled that no module contributes is a reviewer with no agent file to read: reported as a finding, not omitted. The install command for the named source is the next step.
 - `wrong-source-is-a-finding`: A role enabled with a `from:` its `extends:` does not list is reported as a finding, not reconciled in silence.
-- `installed-not-just-declared`: Convening checks that each enabled role's module is installed, and reports one that is not with its install command. A smaller team brought up in silence would let a project believe it has a reviewer it does not.
+- `installed-not-just-declared` answers `observability`: Convening checks that each enabled role's module is installed, and reports one that is not with its install command. A smaller team brought up in silence would let a project believe it has a reviewer it does not.
 
 ### bringing-up: Bringing the team up
 

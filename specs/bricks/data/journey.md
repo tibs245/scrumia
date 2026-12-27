@@ -2,6 +2,8 @@
 
 - icon: goal
 - uses: constraint/names-not-numbers
+- impact: 1
+- usage: 1
 
 ## Why
 
@@ -24,7 +26,7 @@
 ### journey
 
 - `the-main-way-stands-alone`: The steps tell the journey when all goes well, from end to end. A detour is never needed to understand them.
-- `a-detour-names-its-steps`: A detour leaves and rejoins steps of the main way, named as they are written there. A name that is none of them, or that two steps share, is an error: the drawing would have to guess.
+- `a-detour-names-its-steps` answers `errors`: A detour leaves and rejoins steps of the main way, named as they are written there. A name that is none of them, or that two steps share, is an error: the drawing would have to guess.
 
 ### screens
 

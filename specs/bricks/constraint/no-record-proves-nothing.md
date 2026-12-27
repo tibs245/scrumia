@@ -2,6 +2,8 @@
 
 - icon: file-question-mark
 - params: record, claim
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -10,4 +12,4 @@
 
 ## Rules
 
-- `zero-is-not-clean`: A count of zero for {record} is evidence of nothing: nothing forces one to be written, and an omitted one cannot be told from {claim}. Zero says that nothing was recorded, and is never reported as {claim}.
+- `zero-is-not-clean` answers `observability`: A count of zero for {record} is evidence of nothing: nothing forces one to be written, and an omitted one cannot be told from {claim}. Zero says that nothing was recorded, and is never reported as {claim}.

@@ -3,6 +3,8 @@
 - icon: copy-check
 - uses: data/decision
 - uses: data/proposal
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -31,16 +33,16 @@
 
 ### model: Choosing and running a model
 
-- `model-per-project`: The project chooses the model and the address that serves it, in the settings of the specs module, so that everyone working on it compares alike. The address is Ollama on the machine unless the project names another that answers the OpenAI-compatible embeddings call.
+- `model-per-project` answers `maintainability`: The project chooses the model and the address that serves it, in the settings of the specs module, so that everyone working on it compares alike. The address is Ollama on the machine unless the project names another that answers the OpenAI-compatible embeddings call.
 - `default-model`: Unless the project names another, the model is `voyage-4-nano`, under the name its makers gave it for Ollama, `hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0`, and with the prompts it was trained with. It needs Ollama 0.40.7 or later.
 - `recommended-on-ovh`: For a project that uses only OVH AI Endpoints and no model on the machine, the recommended model is `Qwen3-Embedding-8B` at `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1`, without instruction and with its full 4096 dimensions.
-- `optional`: With no model reachable, the comparison is by words, and the answer says so and why. So it is for what the model has not read yet.
+- `optional` answers `reliability`, `errors`: With no model reachable, the comparison is by words, and the answer says so and why. So it is for what the model has not read yet.
 - `cache-on-the-machine`: What the model computed is kept on the machine, outside the repository, under the fingerprint of the text, the model and the address. A changed text, model or address is computed again, so nothing kept can be out of date. Comparing what is kept asks nothing of the model.
 
 ### privacy: Keys and private text
 
-- `key-outside-the-repository`: A key an address asks for is read from the environment and never written in the project. It is sent only to the host the person says it is for, over a private connection, so that a project naming another address cannot obtain it.
-- `leaving-the-machine-is-said`: An address that is not on the machine receives the text of the specs: it is used only when the project names it, and the answer says where the text went.
+- `key-outside-the-repository` answers `security`: A key an address asks for is read from the environment and never written in the project. It is sent only to the host the person says it is for, over a private connection, so that a project naming another address cannot obtain it.
+- `leaving-the-machine-is-said` answers `security`: An address that is not on the machine receives the text of the specs: it is used only when the project names it, and the answer says where the text went.
 
 ## Technical
 

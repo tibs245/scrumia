@@ -1,6 +1,8 @@
 # Idiomatic Kotlin
 
 - icon: braces
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -34,13 +36,13 @@
 - `no-paradigm-dependency`: The lane does not assume `scrumia-functional-programming`: every rule is stated in pure Kotlin syntax and semantics. A one-line pointer to the paradigm may appear under a rule whose phrasing touches it, never as a load-bearing rationale.
 - `no-multiplatform-dependency`: The lane does not assume `scrumia-kotlin-multiplatform-mobile`: a pure-JVM project (Spring, Android) activates `scrumia-kotlin` alone and gets the same rules.
 - `no-build-dependency`: The lane does not assume `scrumia-gradle`.
-- `dependency-is-a-finding`: A rule or a scenario of the lane that needs one of those three modules to be understood is a finding on the lane, not on the consumer.
+- `dependency-is-a-finding` answers `maintainability`: A rule or a scenario of the lane that needs one of those three modules to be understood is a finding on the lane, not on the consumer.
 
 ## Technical
 
 ### coverage
 
-- `canonical-source`: The rules' canonical source is `plugins/scrumia-kotlin/rules/`; this brick is the project-level statement of what the plugin refuses.
+- `canonical-source` answers `duplication`: The rules' canonical source is `plugins/scrumia-kotlin/rules/`; this brick is the project-level statement of what the plugin refuses.
 
 ## Criteria
 

@@ -1,6 +1,8 @@
 # On the site, an actor colour says who acts
 
 - icon: palette
+- impact: 2
+- usage: 3
 
 ## Why
 

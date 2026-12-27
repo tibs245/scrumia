@@ -5,6 +5,8 @@
 - part: feature/agent-team
 - part: feature/execution-policy
 - part: feature/ceremonies
+- impact: 3
+- usage: 3
 
 ## Why
 

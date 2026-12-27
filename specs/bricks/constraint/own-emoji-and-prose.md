@@ -1,6 +1,8 @@
 # The plugin has its own emoji and its prose on the marketplace page
 
 - icon: smile
+- impact: 1
+- usage: 3
 
 ## Why
 

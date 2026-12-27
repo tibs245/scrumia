@@ -1,6 +1,8 @@
 # What holds for a work item under any form
 
 - icon: clipboard-list
+- impact: 2
+- usage: 4
 
 ## Why
 
@@ -17,9 +19,9 @@
 
 ## Rules
 
-- `tracker-renders` [BR-1]: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.
+- `tracker-renders` [BR-1] answers `maintainability`: The form states what a work item contains; the module filling the tracker slot renders it on its own tool (templates, labels, sub-issues) and defines none of it.
 - `kept-as-written` [BR-5]: What is written into a work item stays as written. A rule that changes does not reach the items already open: bringing them into line is work someone decides to do, on the items they choose, and it leaves its own trace.
-- `composed-by-the-modules` [BR-6]: A work item carries a definition of ready and a definition of done, and the form writes the content of neither. Each module the project runs contributes what it requires before work starts in its territory and before work is called finished, so two apps with different modules get different lists without a second form.
+- `composed-by-the-modules` [BR-6] answers `maintainability`: A work item carries a definition of ready and a definition of done, and the form writes the content of neither. Each module the project runs contributes what it requires before work starts in its territory and before work is called finished, so two apps with different modules get different lists without a second form.
 - `two-levels` [BR-9]: A work item is either a unit of value to be split or a piece of work to be executed. One form covers both: the level is a condition on the contributed rules, since ready to be split and ready to be started are not the same thing. There are two values and no more, or the form diverges again from underneath.
 - `level-is-declared`: The level of a work item is declared. It is not inferred from having children, which do not exist yet when the item is written.
 - `no-branch-name`: A form states no branch name: a name a tool derives and a human can mistype has one failure mode and no benefit.

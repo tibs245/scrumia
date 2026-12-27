@@ -2,6 +2,8 @@
 
 - icon: folder-open
 - uses: data/module-declaration
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -14,10 +16,10 @@
 
 ## Rules
 
-- `reachable-and-run`: Declaring a module in `.scrumia/config.yaml` does not put it on `PATH`. Both are required and answer different questions: the harness decides what is reachable, the configuration decides what is run. A module declared and not enabled is reported as a declared absence, not as a configuration error.
-- `never-cached`: Which modules exist here is answered by the harness through `PATH` plus the shared and local directories, and which of them this project runs by `modules`, at every call. Where a `shared` or `local` module sits is read when such a key is declared.
-- `retired-shape-said`: Three shapes have existed, tested in a fixed order so a half-migrated file cannot resolve to nothing. `modules:` present: it, and only it, is read, with no warning. No `modules:` but `extends:`: that is read, with a warning to migrate to `modules:` (`docs/adr/0021`). Neither, but `composition:` or `practices:`: those are read, with a warning to migrate to `modules:`. None of them: nothing is read.
-- `empty-composition-named`: A file that declares nothing in any shape gives an empty composition, said as such. This case must not be silent: a tool that tests for the wrong shape resolves zero modules, every table then renders empty and nothing fails, so it looks like a correct run.
+- `reachable-and-run` answers `observability`: Declaring a module in `.scrumia/config.yaml` does not put it on `PATH`. Both are required and answer different questions: the harness decides what is reachable, the configuration decides what is run. A module declared and not enabled is reported as a declared absence, not as a configuration error.
+- `never-cached` answers `reliability`: Which modules exist here is answered by the harness through `PATH` plus the shared and local directories, and which of them this project runs by `modules`, at every call. Where a `shared` or `local` module sits is read when such a key is declared.
+- `retired-shape-said` answers `observability`, `maintainability`: Three shapes have existed, tested in a fixed order so a half-migrated file cannot resolve to nothing. `modules:` present: it, and only it, is read, with no warning. No `modules:` but `extends:`: that is read, with a warning to migrate to `modules:` (`docs/adr/0021`). Neither, but `composition:` or `practices:`: those are read, with a warning to migrate to `modules:`. None of them: nothing is read.
+- `empty-composition-named` answers `observability`: A file that declares nothing in any shape gives an empty composition, said as such. This case must not be silent: a tool that tests for the wrong shape resolves zero modules, every table then renders empty and nothing fails, so it looks like a correct run.
 - `retired-list-holds-bare-names`: A bare name is not a declaration under `modules:`, but it is what the retired `extends:` list carried, and there it is still resolved; the migration turns on that difference. The shadow it produces is `mechanism/find-a-module`'s.
 
 ## Technical

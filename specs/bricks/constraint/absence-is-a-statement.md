@@ -1,6 +1,8 @@
 # Nothing to say is said by leaving it out
 
 - icon: message-square-off
+- impact: 1
+- usage: 3
 
 ## Why
 

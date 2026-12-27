@@ -3,6 +3,8 @@
 - icon: library
 - area: Specs and studio
 - implemented: plugins/scrumia-core, plugins/scrumia-github-project
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -22,16 +24,16 @@
 - `one-fact-one-destination` [BR-1]: A fact is placed in exactly one destination. A second placement of the same fact is a finding, since a fact written twice will be corrected once. Where it seems to belong in two places, one is the authority and the other points at it: a pointer is not a placement.
 - `six-destinations` [BR-2]: A rule that holds for every project running a given module goes to that module; a rule that holds for this project, to the project, in one of the shapes `feature/local-extension` names; something that changes what the product does or must do, to a feature; a discussion, a thought, an event or an unresolved disagreement, to a ticket; something to correct now, small enough to carry its own justification, to the change itself; everything else, and only after the handover test says so, to agent memory.
 - `product-before-project`: The questions are asked in order and the first yes is the destination: a module, a feature, the project, a ticket, the change itself, and last the handover test for memory. The product comes before the project, since almost everything true of the product is also true of its repository.
-- `chooses-defines-none` [BR-2]: The tree chooses between the destinations and defines none.
+- `chooses-defines-none` [BR-2] answers `maintainability`: The tree chooses between the destinations and defines none.
 - `acting-now-is-a-destination` [BR-3]: Deciding to act now is a destination in the tree, not a question preceding it: whether to act or to file is the same decision as where to put the knowledge, taken once with the same information.
-- `absent-destination-named` [BR-9]: Where the destination's capability is absent from the composition (no tracker for a discussion, no specs module for a feature), the tree names the gap, the module that would fill it or the empty slot itself where no module can be named, and improvises no substitute. It never writes project state into the repository to compensate.
+- `absent-destination-named` [BR-9] answers `errors`, `reliability`: Where the destination's capability is absent from the composition (no tracker for a discussion, no specs module for a feature), the tree names the gap, the module that would fill it or the empty slot itself where no module can be named, and improvises no substitute. It never writes project state into the repository to compensate.
 
 ### memory: What agent memory keeps
 
 - `handover-test` [BR-4]: The single boundary of agent memory is: would this survive being handed to someone else, usefully? What a colleague cloning the repository would need does not belong there, since memory does not travel with the clone. A project prerequisite is the case that feels like memory and fails the test.
 - `what-memory-holds` [BR-4]: Agent memory holds behaviour, procedure and this machine's prerequisites: how the machine is set up, what this person prefers, which reflexes to reach for first. It holds no documentation, no business rule and no module rule.
 - `travels-not-path` [BR-4]: The test turns on whether the thing travels, never on the directory it sits in. A memory directory a project versions travels with the clone: its content is project material whatever its path, and the tree routes it like any other.
-- `misplaced-entry-reported` [BR-5]: An entry in agent memory that would have survived the handover is a placement failure, not a category of memory. It is reported as one, with the destination it should have had.
+- `misplaced-entry-reported` [BR-5] answers `observability`: An entry in agent memory that would have survived the handover is a placement failure, not a category of memory. It is reported as one, with the destination it should have had.
 
 ### discussions: Open questions and tickets
 
@@ -85,3 +87,11 @@
 - `index-asks-nothing` (limit) [AC-14, BR-8] proves `an-index-is-not-an-entry`: Given a memory directory's index rather than one of its entries, when it is written, then nothing is asked about it. Test: `plugins/scrumia-core/scripts/test_place_hook.sh`, the two checks named AC-14 on an index.
 - `no-tracker-names-the-gap` (limit) [AC-15, BR-9] proves `absent-destination-named`: Given a composition with no module in the tracker slot, when the tree routes a discussion, then it names the gap (the module that would fill it, or the empty slot where no module can be named, which is a complete answer), creates nothing, and does not write the discussion into a file of the repository. Test: none automated. The tree is asked in such a composition.
 - `quiet-without-a-composition` (limit) [AC-16, BR-10] proves `speaks-only-in-a-composition`: Given a repository that declares no composition, when something is written to agent memory in it, then nothing arrives unasked, not even the name of an empty slot; when someone invokes the tree there themselves, it answers. Test: `plugins/scrumia-core/scripts/test_place_hook.sh`, the checks named AC-16, for the silence; none automated for the tree answering when invoked. It is tried in such a repository.
+
+## Assessment
+
+- `observability` (treated): The brick itself says some reminders will be ignored. Probability 2.
+- `contracts` (irrelevant): Nothing is sent between two apps: an agent reads a tree and writes to places defined elsewhere.
+- `performance` (irrelevant): It asks one question after a note is written, and nobody waits for it.
+- `accessibility` (irrelevant): It has no screen: it is a skill and a short reminder read by an agent.
+- `personal-data` (irrelevant): The scope says it only moves the project's own working notes and processes no personal data.

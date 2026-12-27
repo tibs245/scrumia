@@ -3,6 +3,8 @@
 - icon: stamp
 - uses: data/proposal
 - uses: constraint/computed-never-stored
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -17,7 +19,7 @@
 
 - `what-approving-does`: Its changes are written into the bricks, its file is deleted, and its tickets are given. Git history keeps the file, and each ticket says how to get it back.
 - `on-the-sprint-branch`: It is done on the branch of the sprint that takes it, when it takes it, so the main branch keeps describing what is built.
-- `what-blocks-it`: A declined state, an open question, no criterion, a fact reworded since, a feature still in the older format, a file of the specs that cannot be read, or a result that would break the specs, a decision left about nothing included. Each is said in words, and nothing is written while one remains.
+- `what-blocks-it` answers `errors`: A declined state, an open question, no criterion, a fact reworded since, a feature still in the older format, a file of the specs that cannot be read, or a result that would break the specs, a decision left about nothing included. Each is said in words, and nothing is written while one remains.
 - `one-ticket-or-several`: A brick that two others include has its own ticket, which lands first, because each of them waits for it. A brick included by one other rides in that one's ticket, and so on up to a brick that several include. A feature always has its own.
 - `what-a-ticket-holds`: The change before and after, the criteria, what has to land first, the features to check again.
 - `nothing-is-sent`: Approving commits nothing and sends nothing to the tracker.

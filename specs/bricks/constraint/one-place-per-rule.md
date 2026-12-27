@@ -1,6 +1,8 @@
 # A rule is written in one place
 
 - icon: map-pin
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -9,7 +11,7 @@
 
 ## Rules
 
-- `include-never-copy`: A rule several features follow is a brick of its own, included by name. A feature that needs it with another value gives that value as a parameter; it does not write the rule again.
+- `include-never-copy` answers `duplication`, `maintainability`: A rule several features follow is a brick of its own, included by name. A feature that needs it with another value gives that value as a parameter; it does not write the rule again.
 - `what-is-shared-is-true-everywhere`: A shared brick says only what holds for every feature that includes it. What holds for one of them stays in that one: a rule shared too far is wrong somewhere without anyone reading it there.
 - `not-shared-for-one`: A brick is made when a second feature needs it, or when a part is worth reading alone. Splitting further costs a jump and saves nothing.
 - `nearest-to-its-users`: What features share belongs to the closest feature above all that use it; used by one, to that one; used across an area, to the area. That place is worked out each time, never written, so it stays right when features move or when one more uses it.

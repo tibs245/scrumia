@@ -1,6 +1,8 @@
 # How a module withdraws something it published
 
 - icon: undo-2
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -13,7 +15,7 @@
 
 ## Rules
 
-### renaming: Renaming or removing something
+### renaming answers `maintainability`: Renaming or removing something
 
 - `unpublished-is-free`: A module may rename or remove anything it does not publish. What it publishes, it keeps reading in the old spelling for a window counted in releases, never in commits, merges or "a while".
 - `release-n-renames`: At release N the module renames. Both spellings work, the new one is preferred, and the changelog carries the old one under `Deprecated`, naming the release that removes it: the release and not a version number, which at N is unknowable because it derives from commits not yet written.
@@ -24,13 +26,13 @@
 
 - `withdrawing-the-module-itself`: A withdrawn module has no old spelling to keep working, so its window is one release, not two. N, the last release, carries the breaking signal on its commit; its changelog carries a `Deprecated` entry naming the marketplace action (withdrawal, not a published-name spelling) and a `Removed` entry naming N as the release that removes the module. After N the marketplace manifest no longer carries it, and the install surface says so by the absence of an entry.
 - `withdrawal-told-by-absence`: For a withdrawn module, a project that updates to the last release reads its changelog, once, and learns the marketplace action. A clone that already reflects N finds no entry to install, and the manifest's absence is the notice. At install the dependency check meets the same absence. The notice is owed at install of N or later, not on a schedule.
-- `withdrawal-checked-by-hand`: Known limit: no validator checks that the last release carried the breaking signal, that its `Deprecated` entry names a withdrawal rather than a rename, or that the manifest no longer carries a module declared withdrawn.
+- `withdrawal-checked-by-hand` answers `observability`: Known limit: no validator checks that the last release carried the breaking signal, that its `Deprecated` entry names a withdrawal rather than a rename, or that the manifest no longer carries a module declared withdrawn.
 
-### warnings: How the project is warned
+### warnings answers `observability`: How the project is warned
 
 - `told-at-update`: The marketplace clone behind the repository is stale until the marketplace is updated, and the project is told then, by the module's changelog. Nothing polls, and nothing should: a project that never updates is never broken by a change it never took.
 - `told-at-install`: The installed cache behind the clone is stale independently, and refreshing one does not refresh the other. Installing replaces the cache, and the same changelog is the notice.
-- `told-at-first-use`: A project that skipped a release is caught at first use: a skill reading a published name the module has since renamed fails with a message naming the module, the version that removed the name and its replacement, instead of falling back to a default.
+- `told-at-first-use` answers `errors`: A project that skipped a release is caught at first use: a skill reading a published name the module has since renamed fails with a message naming the module, the version that removed the name and its replacement, instead of falling back to a default.
 - `never-is-not-an-answer`: A project is always told of a major or a withdrawal. A whole module leaving a marketplace is a breaking change, and reading the changelog is a step of taking an update, not a courtesy.
 
 ## Criteria
@@ -44,3 +46,7 @@
 - `withdrawal-is-not-a-rename` (limit) [AC-13] proves `withdrawing-the-module-itself`: Given a module withdrawn without N carrying the breaking signal, or with a `Deprecated` entry naming a published-name spelling, when the last release is checked, then it is non-conforming: a rename and a withdrawal cannot share an entry. Test: none automated. The manifest, the changelog and the commits are read.
 - `dependency-check-says-so` (nominal) [AC-14] proves `withdrawal-told-by-absence`, `never-is-not-an-answer`: Given a module withdrawn after N, and a project that took N and has since updated its marketplace clone and installed cache, when its dependency check runs, then it exits non-zero on the module's declaration, naming the module, its source and the marketplace action; that check is the surface that says so, not the changelog the project has already read once. Test: `tools/test_scrumia_extends.py` > `test_ac14_a_withdrawn_module_fails_the_check_and_an_absent_one_does_not`.
 - `last-release-never-taken` (limit) [AC-15] proves `told-at-update`: Given a module withdrawn at N, and a project that took N−1 and never updated its clone or cache to N, when the project runs, then nothing warns it and nothing breaks, and that is correct: it learns only when it next takes a release that exposes the absence. Test: none automated. Such a project is run.
+
+## Assessment
+
+- `maintainability` (treated): `withdrawal-checked-by-hand` is a known limit: no tool checks that a module was withdrawn the right way. Probability 2.

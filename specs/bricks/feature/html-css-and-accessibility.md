@@ -8,6 +8,8 @@
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
 - implemented: plugins/scrumia-html-css
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -24,16 +26,16 @@
 
 ### writing: Choosing the right element
 
-- `the-principle`: A semantic element beats an ARIA role when both express the same intent, an interactive widget uses the element that matches its purpose, and tests query the component the way a screen reader does.
-- `anchored-in-the-tests` [BR-5]: Accessibility is anchored in the application's test suite, not in a separate audit pass: what a project's tests assert, not what its docs claim. Tests query components through `getByRole`, `getByLabelText` and `getByText`, so a passing test catches what a screen reader would surface and a failing one catches the regression. The directive that activates when vitest is detected does the anchoring.
+- `the-principle` answers `accessibility`: A semantic element beats an ARIA role when both express the same intent, an interactive widget uses the element that matches its purpose, and tests query the component the way a screen reader does.
+- `anchored-in-the-tests` [BR-5] answers `accessibility`: Accessibility is anchored in the application's test suite, not in a separate audit pass: what a project's tests assert, not what its docs claim. Tests query components through `getByRole`, `getByLabelText` and `getByText`, so a passing test catches what a screen reader would surface and a failing one catches the regression. The directive that activates when vitest is detected does the anchoring.
 - `solid-accessibility` [BR-4]: The module helps web development carry solid notions of accessibility: durable across browser generations, derived from a specification and grounded in established assistive-technology behaviour. Not fashionable, not minimal, not framework-specific.
 
 ### source: Sources and their licences
 
 - `cited-pages` [BR-3]: A rule cites pages of MDN or of the W3C. The rule on test queries cites Testing Library's pages as well.
 - `attribution-travels`: MDN content is CC BY-SA 4.0 and W3C documents ship under the W3C Document Licence. Both require attribution, which travels with each rule the plugin ships; the plugin's README names each source URL with its licence.
-- `rotted-citation` [BR-3]: A source URL that has rotted (a 404, a redirect to unrelated content) is a finding against the plugin, reported by the audit skill. The rule is rewritten in terms of a source that still resolves, not removed for the dead link.
-- `principle-pinned-not-content`: The plugin does not pin source content, since MDN and W3C pages evolve and a snapshot would drift. What is pinned is the principle each rule enforces, which the sources agree on across versions; a rule depending on a specific MDN example would be another rule, written differently.
+- `rotted-citation` [BR-3] answers `maintainability`: A source URL that has rotted (a 404, a redirect to unrelated content) is a finding against the plugin, reported by the audit skill. The rule is rewritten in terms of a source that still resolves, not removed for the dead link.
+- `principle-pinned-not-content` answers `maintainability`: The plugin does not pin source content, since MDN and W3C pages evolve and a snapshot would drift. What is pinned is the principle each rule enforces, which the sources agree on across versions; a rule depending on a specific MDN example would be another rule, written differently.
 
 ## Data
 
@@ -65,3 +67,11 @@
 - `silent-without-vitest` (limit) [AC-3, BR-5] proves `conditional-on-vitest`: Given a project where vitest is absent or no component test exists, when the same contribution runs, then no such directive is contributed: the plugin's silence is its statement. Test: none automated. The directive table is read in such a project.
 - `source-and-licence-cited` (nominal) [AC-4, BR-3] proves `attribution-travels`, `constraint/rules-cite-their-source.cited-or-not-shipped`: Given any refusal the plugin ships, when the plugin's README is read, then the rule's source URL is present with its licence line beside it ("MDN content is CC BY-SA 4.0" or "W3C documents ship under the W3C Document Licence"); a rule without both is a finding. Test: none automated. The README is read.
 - `passes-the-gate` (nominal) [AC-5] proves `two-registers`: Given the plugin's tree, with an `extends.json` contributing to `implement` and `review` scoped to `scrumia-impl-reactjs` and `scrumia-impl-solidjs`, when the marketplace gate runs from the repository root, then it passes and names the plugin once in its listing. Test: `tools/validate.py`.
+
+## Assessment
+
+- `accessibility` (treated): Only three things are refused, and the test one needs vitest, so focus or label faults can still pass. Impact 3, probability 2.
+- `security` (irrelevant): It has no privileged surface and changes no right, as `no-surface-of-its-own` says.
+- `personal-data` (irrelevant): It keeps no personal data, as `no-surface-of-its-own` says.
+- `reliability` (irrelevant): It gives rules and reads code, so a run that stops loses nothing.
+- `performance` (irrelevant): It is a few rules read while writing code, so nobody waits for it.

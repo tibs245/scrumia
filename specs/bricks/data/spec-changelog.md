@@ -1,6 +1,8 @@
 # The changelog of a feature
 
 - icon: history
+- impact: 1
+- usage: 1
 
 ## Why
 
@@ -15,7 +17,7 @@
 ## Rules
 
 - `never-the-why`: The changelog never explains why; the issue does. An entry that explains is a spec that has started growing again, which is how the monolithic document this format replaces comes back.
-- `three-places-for-history`: History lives in three places, one per use: `CHANGELOG.md` for what changed and when, in one line; the commits for who changed it; the issues for why, and which alternatives were rejected.
+- `three-places-for-history` answers `duplication`: History lives in three places, one per use: `CHANGELOG.md` for what changed and when, in one line; the commits for who changed it; the issues for why, and which alternatives were rejected.
 - `only-what-exists-when-written`: An entry names only what exists when it is written: the issue does, the number of the PR it ships inside does not. A field nobody can fill gets a placeholder, and a placeholder reads as a filled one.
 - `one-change-per-entry`: An entry classifies one change. A change spanning two categories is two entries, since a single label would be false about half of it.
 

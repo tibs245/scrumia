@@ -2,6 +2,8 @@
 
 - icon: folder-kanban
 - area: How work moves
+- impact: 4
+- usage: 1
 
 ## Why
 
@@ -32,10 +34,10 @@
 
 ### setup: Setting up a machine
 
-- `never-a-second-store`: The tool never silently initialises a store, at a default location or elsewhere: two stores at two places is the defect the recorded path exists to prevent. A path that is missing or cannot be reached is reported as an absence.
-- `first-run-on-a-machine`: When no store exists at the expected path, the tool says so, naming the path and the operator step that creates the store.
+- `never-a-second-store` answers `reliability`: The tool never silently initialises a store, at a default location or elsewhere: two stores at two places is the defect the recorded path exists to prevent. A path that is missing or cannot be reached is reported as an absence.
+- `first-run-on-a-machine` answers `errors`: When no store exists at the expected path, the tool says so, naming the path and the operator step that creates the store.
 - `attach-is-asked`: When a store is reachable on the machine but not at the derived path, the tool offers to attach it, once, interactively, stating both paths. The operator's affirmation is required, never assumed or inferred, and the attachment is recorded.
-- `recorded-path-without-a-directory`: When the path is recorded but its directory does not exist, the tool reports the path and what it expected there, then waits. It means that what lived there is gone, whatever the cause (deleted by hand, lost in a backup, never brought to the new machine); what follows is the operator's decision.
+- `recorded-path-without-a-directory` answers `reliability`, `errors`: When the path is recorded but its directory does not exist, the tool reports the path and what it expected there, then waits. It means that what lived there is gone, whatever the cause (deleted by hand, lost in a backup, never brought to the new machine); what follows is the operator's decision.
 
 ### address: How the store is found
 
@@ -46,7 +48,7 @@
 ### writing: Writing without losing lines
 
 - `lock-is-an-atomic-mkdir`: A writer takes the lock by an atomic `mkdir` of a sentinel directory under `$STORE/locks/<name>`, holds it for the duration of its write and releases it by removing the directory. It adds no dependency.
-- `lock-is-mandatory`: Every writer takes the lock, always. A write without it is a defect the store does not tolerate: two writers read the file, both rename atomically, the second wins the whole file and the first's appended lines vanish. That lost update is prevented, never accepted, because the ticket file is the source of truth the rest of the store is rebuilt from.
+- `lock-is-mandatory` answers `reliability`: Every writer takes the lock, always. A write without it is a defect the store does not tolerate: two writers read the file, both rename atomically, the second wins the whole file and the first's appended lines vanish. That lost update is prevented, never accepted, because the ticket file is the source of truth the rest of the store is rebuilt from.
 - `log-in-the-file-needs-the-lock`: With the exclusive lock held for the whole read-modify-write, an append-only event log inside the ticket file is permitted: the writer reads the file, appends one event and writes it back atomically. Without the lock it is forbidden, because read-modify-write gives up atomic append.
 - `lock-per-record`: A ticket's lock is its own and so is the index's: they do not contend for one global lock, so writes run in parallel as far as their records allow.
 
@@ -108,3 +110,12 @@
 - `writing-discipline-is-stated` (nominal) [AC-4] proves `lock-is-an-atomic-mkdir`, `lock-is-mandatory`, `log-in-the-file-needs-the-lock`: Given the writing discipline, when this spec is read end to end, then the lock is an atomic `mkdir` (an `O_EXCL` sentinel), `flock` and lockfiles appear only as rejected, an event log in the file is permitted with the lock and forbidden without it, the lost update is described as prevented, and a write without the lock is named as a defect with its consequence. Test: none automated. Read the spec.
 - `precondition-and-costs-are-stated` (nominal) [AC-5] proves `one-machine-one-filesystem`, `cost-clone`, `cost-move`, `cost-same-name`: Given a reader of the locking and append rules, when they read them, then the one-machine, one-filesystem precondition is stated there as a design precondition that the lock, the atomic append and the `O_EXCL` creation all require, `flock` and lockfiles are rejected on those grounds and not on style, and the costs are listed: cloning, backup, moving or renaming, deleting, and two projects of the same name. Test: none automated. Read the spec.
 - `one-mechanism-answered` (nominal) [AC-6] proves `answers-no-lock-only`: Given the three mechanisms of `docs/adr/0008`, when this spec is read for which one it answers, then it says no lock, and says that two writers and no consistency constraint are not answered here and who answers them, and that an unanswered mechanism stops the design. Test: none automated. Read the spec.
+
+## Assessment
+
+- `reliability` (treated): What happens when a writer dies holding the lock is left to a record that is not written yet. Probability 2.
+- `security` (irrelevant): The store is on the person's own machine and one user writes to it.
+- `personal-data` (irrelevant): The brick says the ticket files hold no personal data: their content is the user's own.
+- `accessibility` (irrelevant): The store has no screen.
+- `performance` (irrelevant): It holds the tickets of one project on one machine, and no one waits on a large volume.
+- `observability` (irrelevant): Nothing runs in the background: a failure shows to whoever is writing.

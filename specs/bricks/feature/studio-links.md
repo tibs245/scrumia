@@ -7,6 +7,8 @@
 - sketch: sketches/studio-links.html
 - sizes: half, computer
 - implemented: studio
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -15,8 +17,8 @@
 
 ## Rules
 
-- `where-they-come-from`: The project names its own links and its environments; an installed module may add the official documentation of what it covers. An address that only holds on one machine stays in that machine's settings, and a page exported from the studio leaves it out.
-- `web-addresses-only`: A link is a web address. Anything else is refused and said, and the window opens no address but these links, the pages of a module of ScrumIA, a ticket on screen and a pull request.
+- `where-they-come-from` answers `security`: The project names its own links and its environments; an installed module may add the official documentation of what it covers. An address that only holds on one machine stays in that machine's settings, and a page exported from the studio leaves it out.
+- `web-addresses-only` answers `security`, `errors`: A link is a web address. Anything else is refused and said, and the window opens no address but these links, the pages of a module of ScrumIA, a ticket on screen and a pull request.
 
 ## Screen
 
@@ -35,3 +37,10 @@
 - `opens-outside` (nominal) proves `own-browser`, `where-they-come-from`: Given a link of a module, when it is chosen in the window, then the person's browser gets its address. Test: `studio/tests/window.js`.
 - `other-address-refused` (limit) proves `web-addresses-only`: Given an address that is none of the links, when the page asks for it, then the window refuses. Test: `studio/tests/window.js`.
 - `machine-address-stays` (limit) proves `where-they-come-from`: Given an address written in the machine's own settings, when the studio is exported, then the page does not hold it. Test: `studio/tests/window.js`.
+
+## Assessment
+
+- `performance` (irrelevant): It lists a handful of links and nobody waits for it.
+- `reliability` (irrelevant): It only reads names and addresses, and the person's browser does the opening.
+- `observability` (irrelevant): A refused address is said to the person at once, and nothing goes on behind the screen.
+- `personal-data` (irrelevant): It holds addresses of the project and nothing about a person.

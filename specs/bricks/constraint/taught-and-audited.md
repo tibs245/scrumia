@@ -2,6 +2,8 @@
 
 - icon: graduation-cap
 - params: topic, problems, question, learned, slip
+- impact: 2
+- usage: 3
 
 ## Why
 

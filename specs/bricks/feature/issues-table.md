@@ -10,6 +10,8 @@
 - reached: anywhere
 - sketch: sketches/issues-table.html
 - implemented: plugins/scrumia-issues
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -24,8 +26,8 @@
 
 ### recording: How tickets are recorded
 
-- `one-tool` [BR-i1]: The agent records a ticket with one tool: the number, whether the session took it into account, its status and what remains, and optionally a short title.
-- `reported-not-read` [BR-i7]: The agent reports the status; the mod does not read the board and makes no network call. It therefore cannot tell a status that is stale or wrong from one that is right: the table is what the agent said, which is why `remaining` is written as a sentence the person can check.
+- `one-tool` [BR-i1] answers `contracts`: The agent records a ticket with one tool: the number, whether the session took it into account, its status and what remains, and optionally a short title.
+- `reported-not-read` [BR-i7] answers `observability`: The agent reports the status; the mod does not read the board and makes no network call. It therefore cannot tell a status that is stale or wrong from one that is right: the table is what the agent said, which is why `remaining` is written as a sentence the person can check.
 - `told-to-read-the-board` [BR-i7]: The tool's description tells the agent to read the ticket's status from the board first (for example with `scrumia-board` when it is available, that command belonging to the tracker module and possibly absent) and to report that.
 
 ### sessions: One table per session
@@ -38,7 +40,7 @@
 ### pane: What the pane shows
 
 - `the-pane` [BR-i14]: `/issues` opens a pane showing the table, drawn on the terminal and on the desktop app. With no ticket named, the pane says so.
-- `where-statuses-come-from` [BR-i14]: The pane always says where its statuses come from: the tracker's columns, or the defaults and why they serve.
+- `where-statuses-come-from` [BR-i14] answers `errors`: The pane always says where its statuses come from: the tracker's columns, or the defaults and why they serve.
 - `open-first` [BR-i14]: Open tickets are listed before the ones in the done column, each in number order, under a summary line (tickets named, taken into account, open).
 
 ## Contract
@@ -70,3 +72,10 @@
 - `named-done-column` (nominal) [AC-67, BR-i5] proves `data/tracker-columns.done-column`, `data/tracker-columns.source`: Given a tracker with the columns `Todo`, `Shipped`, `Archived` whose `board.flow.done` names `Shipped`, and another that declares only `board.options` keys `Todo`, `Doing`, `Shipped`, when a ticket is recorded in `Shipped`, then one in `Archived` on the first tracker, and an unknown status is refused on the second, then the first ticket is not open and the second is; the second tracker's columns are its option keys, with `Unknown`, and its last one closes a ticket. Test: the status vocabulary comes from the tracker > board.flow.done names the done column, whatever its place; the status vocabulary comes from the tracker > without columns, the keys of board.options are the columns and the last one is done.
 - `open-tickets-first` (nominal) [AC-68, BR-i14] proves `open-first`: Given tickets 30 and 1 recorded as `Done`, 5 as `In progress` and 20 as `Backlog`, in that order, when the pane is drawn, then the rows read 5, 20, 1, 30 and the summary line says four mentioned, four taken into account, two open. Test: the pane > open tickets come first, each group by number, under the summary line.
 - `known-ticket-listed-once` (limit) [AC-40, BR-i1, BR-i11] proves `data/ticket-row.one-row-per-ticket`: Given a ticket recorded by the agent, then named again in a final text, when the turn completes and the agent records it again, then the table holds one row. Test: what is detected, and from where > what the agent says > a ticket already known is not listed twice.
+
+## Assessment
+
+- `observability` (treated): A known limit: a wrong or old status is not detected, the person has to check it. Probability 2.
+- `security` (irrelevant): The table stays on the machine and the mod makes no network call.
+- `personal-data` (irrelevant): It keeps ticket numbers and short notes on the work, nothing about a person.
+- `performance` (irrelevant): It holds the tickets of one session and reads no network.

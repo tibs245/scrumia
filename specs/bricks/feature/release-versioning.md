@@ -4,6 +4,8 @@
 - area: Modules
 - uses: mechanism/withdraw-a-published-name
 - implemented: plugins/scrumia-core, tools
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -29,7 +31,7 @@
 
 - `the-module-is-the-unit`: The unit that bumps is the module, never the repository: a project pinning one module is not moved by another's release.
 - `read-off-the-commit`: The bump is read off the commit, not chosen. Two things decide it: the type, and whether the scope names a module.
-- `one-definition-of-the-types`: Each type's level is in the table of `docs/adr/0017-version-bump-and-commit-signal.md`, the vocabulary's one definition, where a type is admitted. It is cited here and enumerated nowhere, since a second copy is a second definition. The changelog category it carries beside each level is a proposal: the entry is a human's sentence to a consumer.
+- `one-definition-of-the-types` answers `duplication`: Each type's level is in the table of `docs/adr/0017-version-bump-and-commit-signal.md`, the vocabulary's one definition, where a type is admitted. It is cited here and enumerated nowhere, since a second copy is a second definition. The changelog category it carries beside each level is a proposal: the entry is a human's sentence to a consumer.
 - `no-module-no-bump`: A bump happens only where the scope names a module. A commit scoped to an app, a feature or the repository moves no number, whatever its type; a change to a spec bumps nothing, since a feature carries no version.
 - `every-named-module-and-no-other`: A commit naming several modules bumps every module it names, at the same level, and no other. Inferring the modules from the paths touched would bump modules whose only change is their own version line.
 - `type-against-the-surface`: The type is chosen against the published surface, not against the files touched. A change that adds something a project can use is a feature; one that makes existing behaviour do what it was already meant to do is a fix; the types that move nothing a consumer reads or runs are for changes that do exactly that. Editing what a skill instructs is never one of those.
@@ -45,7 +47,7 @@
 ### studio-packages: Publishing the studio
 
 - `studio-packaged-on-three-systems`: A tag `v<version>` packages the studio for Linux, macOS and Windows, with the `scrumia-spec` command and the sums that verify them. A tag that is not the version of the studio builds nothing.
-- `a-person-publishes`: The packages arrive in a draft. A person reads it and publishes it; nothing does so on its own.
+- `a-person-publishes` answers `security`: The packages arrive in a draft. A person reads it and publishes it; nothing does so on its own.
 - `packages-not-signed`: Known limit: neither Apple nor Microsoft vouches for the packages, so macOS and Windows warn the first time they are opened.
 
 ## Data
@@ -68,3 +70,11 @@
 - `commit-decides-breakage` (limit) [AC-11] proves `the-commit-is-authoritative`, `changelog-and-signal-agree`: Given a change whose specs changelog entry says `Breaking: yes` while no commit behind it carries the breaking signal, or the reverse, when the module's version is derived, then the commit's signal decides the number, and the review at gate 2 reconciles the two rather than preferring whichever was written later, since no release run exists to catch it afterwards. Test: none automated. The entry and the commits are compared in review.
 - `signal-withheld` (nominal) [AC-12] proves `breaking-signal-is-owed`: Given a commit, of any type, that renames or removes something on the published surface or changes what a skill instructs in a way a project must adapt to, when it is written without `!` and without a `BREAKING CHANGE:` footer, then it is non-conforming. Test: none automated. The commit is read against its diff.
 - `future-runs-only-owe-no-signal` (limit) [AC-12] proves `act-means-to-keep-working`: Given a change to the published surface whose only effect is that the project's future commits or runs look different, nothing already produced ceasing to be valid and no config key already set moving, when it is checked, then it owes no breaking signal, and a commit without `!` for that reason is conforming, not withholding. Test: none automated. The commit is read against its diff.
+
+## Assessment
+
+- `security` (treated): The studio packages are not signed, as `packages-not-signed` says, so a user cannot be sure who made them. Impact 4, probability 2.
+- `maintainability` (treated): No tool reads commits or sets numbers, as `enforced-by-nothing` says, so a version can be wrong or stay frozen. Probability 3.
+- `personal-data` (irrelevant): Version numbers, tags and change notes keep nothing about a user.
+- `accessibility` (irrelevant): It has no screen: it is about version numbers, commits and published files.
+- `performance` (irrelevant): A version changes now and then and is read from one file, so nobody waits.

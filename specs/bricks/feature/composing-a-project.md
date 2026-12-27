@@ -4,6 +4,8 @@
 - area: Modules
 - part: feature/modular-composition
 - part: feature/local-extension
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -13,3 +15,8 @@
 ## Scope
 
 - `making-one` (out): Writing and publishing a module is `feature/making-a-module`.
+
+## Assessment
+
+- `personal-data` (irrelevant): Nothing about a person is kept: choosing modules only writes project settings.
+- `accessibility` (irrelevant): It has no screen of its own: what it prints is plain text in the person's own tool.

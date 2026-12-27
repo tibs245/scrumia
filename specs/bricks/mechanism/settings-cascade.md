@@ -1,6 +1,8 @@
 # How a module's settings resolve
 
 - icon: layers-2
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -15,7 +17,7 @@
 - `own-key-in-params` [BR-14]: A key one module reads belongs in that module's `params:`; `settings:` holds what is no module's, such as `settings.team.roles`, which declares the team, is owned by `feature/agent-team` and is read by three modules.
 - `per-machine-layer` [BR-14]: Layer 3 lets one developer run a different value without changing what the repository says. The cost is stated: two machines can resolve different settings from one repository, so a composition is reproducible in its modules, which the qualified key guarantees, and not necessarily in its values. Whoever needs to know what a machine actually resolved asks the tooling rather than reading the file.
 - `read-through-the-cascade` [BR-15]: A module reads its configuration through the cascade, never out of the raw configuration file: reading `settings:` directly resolves layer 1 and silently discards the other two, so a documented per-machine override changes nothing for the only thing that consumes it.
-- `provenance-names-what-answered`: A layer left carrying nothing once its bare keys are dropped is not named among the layers that answered: the provenance names what resolved, never what merely exists.
+- `provenance-names-what-answered` answers `observability`: A layer left carrying nothing once its bare keys are dropped is not named among the layers that answered: the provenance names what resolved, never what merely exists.
 
 ### empty-values: Keys left empty
 
@@ -25,14 +27,14 @@
 
 ### failing: When settings are missing
 
-- `unresolved-stops` [BR-16, BR-3]: A module that cannot resolve its configuration, the resolver absent or no layer carrying the block it reads, names what it could not resolve and for which module, proposes the next step, and stops. It does not answer from its own defaults: there is no degraded mode to continue in, because every later answer would be well-formed and wrong, on values nobody chose.
-- `a-diagnostic-reports` [BR-16]: A command whose purpose is to diagnose the composition reports an unresolved configuration as one of its checks instead of stopping.
-- `defaults-said-out-loud`: A module may carry a default for a knob it can sensibly do without, and says so when one stands in. It may not carry one for the thing it exists to resolve, where the default is indistinguishable from a resolved answer. Which of its keys is which is the module's own to state, in its README.
+- `unresolved-stops` [BR-16, BR-3] answers `errors`, `reliability`: A module that cannot resolve its configuration, the resolver absent or no layer carrying the block it reads, names what it could not resolve and for which module, proposes the next step, and stops. It does not answer from its own defaults: there is no degraded mode to continue in, because every later answer would be well-formed and wrong, on values nobody chose.
+- `a-diagnostic-reports` [BR-16] answers `observability`: A command whose purpose is to diagnose the composition reports an unresolved configuration as one of its checks instead of stopping.
+- `defaults-said-out-loud` answers `observability`: A module may carry a default for a knob it can sensibly do without, and says so when one stands in. It may not carry one for the thing it exists to resolve, where the default is indistinguishable from a resolved answer. Which of its keys is which is the module's own to state, in its README.
 - `unresolvable-is-never-cleared` [BR-16]: The state where a configuration cannot be resolved is reached by no layer carrying the block, never by clearing one.
 
 ### old-shape: The old way of writing
 
-- `names-its-retired-nest` [BR-15]: While a module still reads keys under a retired `settings.<slot>` nest, it names that nest to the resolver when it asks: the cascade reconciles the two shapes, and only for a nest it has been told about.
+- `names-its-retired-nest` [BR-15] answers `maintainability`: While a module still reads keys under a retired `settings.<slot>` nest, it names that nest to the resolver when it asks: the cascade reconciles the two shapes, and only for a nest it has been told about.
 
 ## Data
 
@@ -52,7 +54,7 @@
 - `normalised-before-merging`: `docs/adr/0021` moves what `settings.<slot>` held into the module's `params:`, so the same key exists in two shapes while a project migrates. The resolver, not the consumer, reconciles them: every layer is normalised to the current shape before the layers combine. Reconciled after the merge, shape would decide where the layer must, and the unmigrated per-machine layer, never committed and so carried forward by nothing, would be the one discarded.
 - `shape-within-a-layer`: At the top level of a layer, the key is read there: the current shape wins within its layer. Only under that layer's retired `settings.<slot>` nest, it is read there for the deprecation window. Both in one layer, they merge, the top-level key winning per key and never per block. Both in different layers, the later layer's value is read whichever shape carries it.
 - `absent-nest-is-clean`: A nest no layer carries resolves clean and empty: a fully migrated project names one that is gone, and a resolver that failed on it would stop every consumer the moment the migration succeeded.
-- `nest-closes-consumers-first`: Reading the retired nest is a deprecation like any other, and `feature/release-versioning` decides when it closes. The release that removes it is named in the module's own changelog, under `Deprecated`, where a project updating a module actually reads. It closes in the consumers first and in the resolver last: the resolver cannot drop the mapping while a module still names one.
+- `nest-closes-consumers-first` answers `maintainability`: Reading the retired nest is a deprecation like any other, and `feature/release-versioning` decides when it closes. The release that removes it is named in the module's own changelog, under `Deprecated`, where a project updating a module actually reads. It closes in the consumers first and in the resolver last: the resolver cannot drop the mapping while a module still names one.
 
 ## Criteria
 
@@ -67,3 +69,7 @@
 - `bare-key-defers` (limit) [AC-21, BR-14] proves `value-never-absence`: Given a key written bare in one layer, over a layer that carries a value for it, when the module reads it, then the layer beneath answers, whether the bare key sits at the top of the block or inside one: a key written bare is a key not yet migrated, never a value. Test: `tools/test_settings_cascade.py` > `test_a_bare_key_below_the_top_level_does_not_erase_the_layer_beneath`, `test_a_bare_key_mid_migration_is_absence_not_a_value` inside a block; `test_a_layer_of_bare_keys_is_not_named_among_those_that_answered` at the top of one.
 - `all-bare-layer-not-named` (limit) [AC-21] proves `provenance-names-what-answered`: Given a layer whose every key is written bare, when the configuration is read, then that layer is not named among the layers that answered: naming a layer whose value is discarded is worse than naming none, on the one output whose job is to make the cascade checkable. Test: `tools/test_settings_cascade.py` > `test_a_layer_of_bare_keys_is_not_named_among_those_that_answered`.
 - `bare-cell-defers` (limit) [AC-21] proves `value-never-absence`: Given a table a module reads by cell, one cell written bare in the layer above the one carrying the table, when the module reads that cell, then the lower layer's cell answers. A table has a hole where a layer leaves the cell out and never where a layer writes it empty: the two look alike in a file and mean opposite things. Test: none automated. Checked by writing one cell bare in the local layer over a configured table and reading it.
+
+## Assessment
+
+- `maintainability` (treated): Two shapes of the same key live side by side while a project moves to the new one. Probability 2.

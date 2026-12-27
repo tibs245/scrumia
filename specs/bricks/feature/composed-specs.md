@@ -9,6 +9,8 @@
 - uses: mechanism/cross-two-branches
 - uses: mechanism/module-contribution
 - implemented: plugins/scrumia-specs, studio
+- impact: 4
+- usage: 4
 
 ## Why
 
@@ -17,17 +19,17 @@
 
 ## Rules
 
-- `ask-then-open`: A reader asks a question or names a brick, gets it with the list of what it includes and their sizes, then opens the ones they lack. Everything included is never poured in unasked.
+- `ask-then-open` answers `performance`: A reader asks a question or names a brick, gets it with the list of what it includes and their sizes, then opens the ones they lack. Everything included is never poured in unasked.
 - `reach-is-said`: The dependents of a brick are each given with the path that leads to it.
-- `one-feature-at-a-time`: A project converts its features one at a time. Those still in the per-feature format are searched and listed beside the others, and a feature exists in one format only.
+- `one-feature-at-a-time` answers `reliability`: A project converts its features one at a time. Those still in the per-feature format are searched and listed beside the others, and a feature exists in one format only.
 - `new-projects-start-composed`: A project that has no specs yet starts with composed ones, unless the person asks for a directory per feature. One that already has such directories keeps them, and nothing converts them unasked.
-- `conversion-is-reviewed`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
+- `conversion-is-reviewed` answers `reliability`: A conversion keeps every rule and criterion. Someone who did not write it compares both versions before the older one is deleted.
 - `parts-by-need`: A reader may ask for the part that serves them: `product`, `dev`, `screen` or `test`. A program gets the same answer with `--json`, no more poured in than for a person.
 - `general-then-flat`: A feature made of others is read in two ways: its own few lines with the list of its parts, then, on request, laid flat, with each part after the other and what several include given once.
 - `places-on-request`: One command lists where every shared brick belongs, from the most local to what serves the whole product, with the features that use it.
 - `state-on-request`: One command says how far each feature is, or one of them with what the next step lacks and what it owes. The studio shows the same answer: `feature/studio-analysis` says how it is worked out.
 - `drawings-and-titles-translated`: The sentences of the drawings and the titles of decisions and ideas are translated once, in `specs/summaries/<language>/words.md`, since they show on many screens. What is missing there is read in the main language, and `scrumia-spec languages` lists it.
-- `one-door`: Agents read the specs through the `scrumia-spec` command, whether the studio is open or not. They write the brick files, then run `scrumia-spec check`. The window and the checks of a pull request use the same engine, so all of them get the same answer.
+- `one-door` answers `maintainability`: Agents read the specs through the `scrumia-spec` command, whether the studio is open or not. They write the brick files, then run `scrumia-spec check`. The window and the checks of a pull request use the same engine, so all of them get the same answer.
 
 ## Criteria
 
@@ -38,3 +40,9 @@
 - `both-formats-are-searched` (nominal) proves `one-feature-at-a-time`: Given a rule in an unconverted feature, when a question about it is asked, then its section answers. Test: `a_question_finds_bricks_proposals_and_old_specs`.
 - `broken-composition-refused` (limit) proves `data/brick.includes-hold`: Given a brick that includes one that does not exist, forgets a parameter or includes itself, when the specs are checked, then each is an error. Test: `broken_links_parameters_and_cycles_are_errors`.
 - `untranslated-sentence-is-said` (limit) proves `drawings-and-titles-translated`: Given a language with such a file, when a drawing gains a sentence it lacks, then the check says so, and names it. Test: `the_words_of_a_drawing_and_the_titles_are_translated`.
+
+## Assessment
+
+- `security` (irrelevant): It reads and writes spec files on the person's own machine, with the rights they already have.
+- `accessibility` (irrelevant): It has no screen of its own: the studio features say how specs are shown.
+- `personal-data` (irrelevant): The specs describe a product and keep nothing about a person.

@@ -1,6 +1,8 @@
 # Names, not numbers
 
 - icon: case-sensitive
+- impact: 2
+- usage: 4
 
 ## Why
 
@@ -11,7 +13,7 @@
 
 - `a-name-says-what-it-is`: Bricks, facts and proposals are identified by a name in lowercase words joined with hyphens. No counter hands out the next number, so two branches cannot take the same one.
 - `the-path-is-the-name`: The file path is the brick's identifier. Two branches creating the same brick collide in git instead of silently sharing it.
-- `old-identifiers-still-lead-there`: A converted fact keeps the identifiers it had, in square brackets, and they still find it.
+- `old-identifiers-still-lead-there` answers `maintainability`: A converted fact keeps the identifiers it had, in square brackets, and they still find it.
 
 ## Criteria
 

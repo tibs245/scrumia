@@ -2,6 +2,8 @@
 
 - icon: quote
 - params: source, excluded
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -15,4 +17,4 @@
 
 - `cited-or-not-shipped` [BR-3]: The module's authority is {source}. Every rule it ships cites that source; a rule without a citation is not shipped.
 - `never-a-source` [BR-3]: Never a source: {excluded}.
-- `removed-when-no-longer-stated` [BR-3]: A rule the source no longer states is removed, not paraphrased.
+- `removed-when-no-longer-stated` [BR-3] answers `maintainability`: A rule the source no longer states is removed, not paraphrased.

@@ -1,6 +1,8 @@
 # Which test level runs when
 
 - icon: flask-conical
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -18,17 +20,17 @@
 - `three-moments`: There are three moments at which levels run, and only three: during a ticket, at a gate 1, at the end of a sprint.
 - `during-a-ticket`: During a ticket, inside the TDD cycle: the touched app's unit suite, continuously; no integration test, no end-to-end.
 - `at-gate-1` [AC-56]: At every gate 1 of a ticket or a lot, and after every rebase, the unit tests of the features and of the code the change touches run, with those of what relies on them, in whichever app they are. A test the change cannot concern is left out.
-- `gate-1-never-asks-for-more` [AC-56]: At gate 1, only the integration tests the change impacts run, and no end-to-end: the full integration suite is never required. Taking the shared lock for a change that reaches nothing behind it holds the lock away from the lot that needs it.
-- `cadence-stated-once` [AC-62]: This is the one statement of the cadence. `scrumia-github-project:scrumia-ticket` (gate 1 of a ticket), `scrumia-teams:scrumia-sprint` (its execution outline and its gather) and `scrumia-teams:scrumia-sprint-fast` (its per-ticket merge, its autosquash and its post-squash re-check) cite it and restate no moment beside the citation. A skill whose cadence differs is the one that must change.
+- `gate-1-never-asks-for-more` [AC-56] answers `performance`: At gate 1, only the integration tests the change impacts run, and no end-to-end: the full integration suite is never required. Taking the shared lock for a change that reaches nothing behind it holds the lock away from the lot that needs it.
+- `cadence-stated-once` [AC-62] answers `duplication`: This is the one statement of the cadence. `scrumia-github-project:scrumia-ticket` (gate 1 of a ticket), `scrumia-teams:scrumia-sprint` (its execution outline and its gather) and `scrumia-teams:scrumia-sprint-fast` (its per-ticket merge, its autosquash and its post-squash re-check) cite it and restate no moment beside the citation. A skill whose cadence differs is the one that must change.
 
 ### choosing: Choosing what runs
 
-- `derived-from-the-diff` [AC-57]: What a gate runs is derived from the diff, and what it does not run it names. A batch that replays every check on every pass pays hours for a red almost never in the part it replayed; one that picks by hand skips the one thing that would have gone red.
-- `mapping-is-declared` [AC-57]: The gate reads `git diff --name-only <base>...HEAD` and maps those paths to the tests they reach, against a mapping the project declares (by module, package or adapter) under the params of the module that owns the levels, resolved through `scrumia-extends --settings`.
+- `derived-from-the-diff` [AC-57] answers `performance`: What a gate runs is derived from the diff, and what it does not run it names. A batch that replays every check on every pass pays hours for a red almost never in the part it replayed; one that picks by hand skips the one thing that would have gone red.
+- `mapping-is-declared` [AC-57] answers `maintainability`: The gate reads `git diff --name-only <base>...HEAD` and maps those paths to the tests they reach, against a mapping the project declares (by module, package or adapter) under the params of the module that owns the levels, resolved through `scrumia-extends --settings`.
 - `which-checks-run-at-all`: The same derivation says which checks run at all, from broadest to narrowest, first match wins: a change to the root build files or to a shared core reaches every check, without the full integration suite at a gate 1; to a server or a migration, that server's checks under its lock; to an app alone, that app's checks and the repo-wide guards; to documents alone, the guards.
 - `doubt-widens` [AC-57]: When no row of the mapping covers a path, the whole unit suite runs, never the integration suite. When in doubt about a unit test, it runs: a test too many costs minutes, a missing one costs a red found by the next batch.
-- `no-command-in-a-skill` [AC-57]: No skill hard-codes a stack's test command. The per-level commands and the mapping are project data.
-- `skipped-level-is-named` [AC-58]: A level that did not run is named, with its reason, in the gate report. A silent skip reads as a green, as a review that did not run would at gate 2.
+- `no-command-in-a-skill` [AC-57] answers `maintainability`: No skill hard-codes a stack's test command. The per-level commands and the mapping are project data.
+- `skipped-level-is-named` [AC-58] answers `observability`: A level that did not run is named, with its reason, in the gate report. A silent skip reads as a green, as a review that did not run would at gate 2.
 - `no-paid-or-random-gate` [AC-60]: A non-deterministic or paid measurement never enters a blocking gate. An evaluation that depends on a model provider, or that costs per run, runs on demand and is reported.
 
 ### sprint-end: The end of sprint run

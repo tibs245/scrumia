@@ -1,6 +1,8 @@
 # How a project declares its modules
 
 - icon: file-cog
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -18,21 +20,21 @@
 
 ### naming
 
-- `keyed-by-source` [BR-13]: A module is declared by a key of the form `<source>:<module>`, always: one grammar. A bare name is not a declaration, because it would make the file's meaning depend on what happens to be installed. No field beside the key restates the origin, so none can disagree with it.
+- `keyed-by-source` [BR-13] answers `contracts`: A module is declared by a key of the form `<source>:<module>`, always: one grammar. A bare name is not a declaration, because it would make the file's meaning depend on what happens to be installed. No field beside the key restates the origin, so none can disagree with it.
 - `key-names-who-runs`: A key names who runs, never what they contribute. What each module offers is its own `extends.json`, keyed by register; the two are deliberately not nested (`docs/adr/0021`).
 - `not-ordered`: The mapping is not ordered, against the last-wins reflex any reader brings: order between modules decides nothing.
 
 ### running: Which modules run where
 
-- `named-nowhere-is-inert` [BR-2]: A module installed, named in no `modules` mapping and brought by no module that is, is inert. Presence is never read as participation, and a project's `modules` is the only thing that decides which modules contribute. A project may have twenty modules enabled and run the five it names, which makes a module safe to install before deciding to use it; the mechanism never asks "is this slot filled", only "does this project run it".
+- `named-nowhere-is-inert` [BR-2] answers `security`: A module installed, named in no `modules` mapping and brought by no module that is, is inert. Presence is never read as participation, and a project's `modules` is the only thing that decides which modules contribute. A project may have twenty modules enabled and run the five it names, which makes a module safe to install before deciding to use it; the mechanism never asks "is this slot filled", only "does this project run it".
 - `per-app`: Whatever an app is built with, its stack and whatever refines it, is declared in that app's own `modules`. The mapping reaches only that app: TDD declared by `api` does not apply to `prototype` next to it.
 
 ### origin-of-name: Finding where it comes from
 
 - `source-is-established` [BR-13]: Whatever writes such a key, an installer or a migration off a shape that carried bare names, establishes the source from what makes the module resolvable: the repository the module's own manifest claims for a marketplace, the project's module directory, or the shared tier. Never from the marketplace it was installed through, and never from whichever module of that name happens to be installed.
 - `install-marketplace-is-a-cross-check` [BR-13]: The marketplace a person installed a module through is a cross-check, not the answer: the two agree for a marketplace serving its own repository and part company for a fork, where sourcing from the wrong one writes a key that resolves to nothing while every table merely renders shorter.
-- `ambiguous-name-not-written` [BR-13]: A name nothing establishes, or one several tiers answer at once, is reported and left unwritten, and a person decides.
-- `one-call-may-settle` [BR-13]: Resolution may settle an ambiguous name for the length of one call: it picks the narrowest tier and says so every time, because it recomputes on the next. A versioned key would assert on every machine, at every run, what one machine's layout happened to say.
+- `ambiguous-name-not-written` [BR-13] answers `errors`: A name nothing establishes, or one several tiers answer at once, is reported and left unwritten, and a person decides.
+- `one-call-may-settle` [BR-13] answers `observability`: Resolution may settle an ambiguous name for the length of one call: it picks the narrowest tier and says so every time, because it recomputes on the next. A versioned key would assert on every machine, at every run, what one machine's layout happened to say.
 
 ## Criteria
 

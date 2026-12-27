@@ -2,6 +2,8 @@
 
 - icon: handshake
 - uses: data/field-type
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -25,12 +27,12 @@
 
 ## Rules
 
-- `standard-file-comes-out`: From the contracts, a file is written for the technology of the project: OpenAPI, or GraphQL. It carries every limit, refusal and example that technology can say. None is written while a contract has an error. It is never read back.
+- `standard-file-comes-out` answers `contracts`: From the contracts, a file is written for the technology of the project: OpenAPI, or GraphQL. It carries every limit, refusal and example that technology can say. None is written while a contract has an error. It is never read back.
 
 ### writing
 
-- `written-before-the-code` (essential): A contract is written by hand when the feature is designed, and the code follows it. It is never taken from the code of the side that provides it, which would describe what was done and not what was agreed.
-- `names-no-technology` (essential): It names no protocol, no address and no code number. What the project builds it with is one of its settings, kept outside the specs: with another one, not a word of the contract changes.
+- `written-before-the-code` (essential) answers `contracts`: A contract is written by hand when the feature is designed, and the code follows it. It is never taken from the code of the side that provides it, which would describe what was done and not what was agreed.
+- `names-no-technology` (essential) answers `maintainability`: It names no protocol, no address and no code number. What the project builds it with is one of its settings, kept outside the specs: with another one, not a word of the contract changes.
 - `something-can-exist-first`: Two kinds of data that each need the other to be there first could never be made. One of the two fields is optional.
 
 ## Criteria

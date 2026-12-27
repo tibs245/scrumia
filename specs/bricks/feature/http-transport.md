@@ -6,6 +6,8 @@
 - uses: constraint/pinned-to-a-major-version (source = "`https://ktor.io/docs/welcome.html`")
 - uses: constraint/contributions-name-no-consumer
 - implemented: plugins/scrumia-ktor
+- impact: 3
+- usage: 1
 
 ## Why
 
@@ -25,7 +27,7 @@
 
 ### wiring: How Ktor is wired
 
-- `anchored-in-the-library-seams` [BR-5]: HTTP wiring is anchored in the library's own seams, not in ad-hoc defensive layers. Authentication is `install(Authentication)` with a named provider, not a header check in a handler. Logging is `install(CallLogging)` with a filter, not a `println`. Serialization is `install(ContentNegotiation)`, not a `Json.decodeFromString` on `call.receiveText()`. The seam is the plugin; the bypass is the failure mode.
+- `anchored-in-the-library-seams` [BR-5] answers `security`, `observability`: HTTP wiring is anchored in the library's own seams, not in ad-hoc defensive layers. Authentication is `install(Authentication)` with a named provider, not a header check in a handler. Logging is `install(CallLogging)` with a filter, not a `println`. Serialization is `install(ContentNegotiation)`, not a `Json.decodeFromString` on `call.receiveText()`. The seam is the plugin; the bypass is the failure mode.
 - `solid-http-wiring` [BR-4]: The module helps a Ktor codebase carry solid notions of HTTP wiring: grounded in the library's documented API, applied to its surface rather than the application's domain, and reasoned about in its own abstractions (`Application`, `HttpClient`, `Route`, `Principal`, `ApplicationConfig`). Not fashionable, not "defensive", not framework-specific.
 - `eight-families-and-a-ninth-rule` [BR-6]: The module states the eight rule families Ktor owns, once and in one plugin: routing (declared as a tree), content negotiation (installed once), HTTP client (built once, closed once), authentication (named providers), test client (the in-memory engine), server configuration (outside the code), WebSockets and SSE (each where it fits), observability (through `CallLogging`). `status-is-not-effect-semantics` is a ninth rule. Each family carries at least one falsifiable criterion here.
 - `server-or-client-named`: Each rule names the side it concerns, the server or the client. A rule that concerns both says where each side installs it.
@@ -33,7 +35,7 @@
 
 ### registers: What each register receives
 
-- `only-home-of-the-ktor-rules`: The nine rules are stated once, in the plugin's `rules/`, and no other feature restates them. `scrumia-effect`, `scrumia-gradle` and `scrumia-kotlin-multiplatform-mobile` hold only their own concerns, and this module's `extends.json` reaches into no other module's tree.
+- `only-home-of-the-ktor-rules` answers `duplication`: The nine rules are stated once, in the plugin's `rules/`, and no other feature restates them. `scrumia-effect`, `scrumia-gradle` and `scrumia-kotlin-multiplatform-mobile` hold only their own concerns, and this module's `extends.json` reaches into no other module's tree.
 
 ### adopting: Adopting the module
 
@@ -84,3 +86,7 @@
 - `passes-the-anatomy-check` (nominal) [AC-12] proves `declared-to-the-marketplace`: Given the project with `scrumia-ktor` activated, when `python3 plugins/scrumia-core/bin/scrumia-module check plugins/scrumia-ktor --json` runs, then the verdict's `state` is `clean` with an empty `findings` list, and `python3 tools/validate.py` exits `0`. Test: those two commands.
 - `paths-stay-inside` (nominal) [AC-13] proves `only-home-of-the-ktor-rules`: Given an `extends.json` contributing to `implement`, `review` and `find-spec`, when each `read` value is resolved from the module's root, then every path is under `plugins/scrumia-ktor/`. Test: none automated. The paths are resolved and read.
 - `stated-in-one-feature` (limit) [AC-14] proves `only-home-of-the-ktor-rules`: Given a project without the three other modules, when the specs are searched for `routing-is-a-tree`, then only this feature answers, pointing at `plugins/scrumia-ktor/rules/routing-is-a-tree.md`: no other feature restates the rule. Test: none automated. A recursive `grep` over the specs.
+
+## Assessment
+
+- `accessibility` (irrelevant): It has no screen, as `no-surface-of-its-own` says: it is about server and client code.

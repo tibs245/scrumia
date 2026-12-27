@@ -7,6 +7,8 @@
 - sizes: half, computer
 - uses: mechanism/module-contribution
 - implemented: studio
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -21,13 +23,13 @@
 
 ### modules: Adding a module
 
-- `installs-then-writes`: Adding a module installs it on this machine, for this project, then writes its line in the configuration. `scrumia-core`, without which no module is found, comes with the first one. When the installation fails nothing is written, and what Claude Code answered is shown.
-- `one-line-at-a-time`: A change touches the lines it concerns and no other: comments, order and spacing stay. A configuration written in a way the studio does not understand is refused and left as it is.
+- `installs-then-writes` answers `reliability`, `errors`: Adding a module installs it on this machine, for this project, then writes its line in the configuration. `scrumia-core`, without which no module is found, comes with the first one. When the installation fails nothing is written, and what Claude Code answered is shown.
+- `one-line-at-a-time` answers `errors`: A change touches the lines it concerns and no other: comments, order and spacing stay. A configuration written in a way the studio does not understand is refused and left as it is.
 - `nothing-is-sent`: What is changed stays in the files of the project until the person shares it.
 
 ### setup: Setting a module up
 
-- `only-what-a-module-names`: A setting shows when its module names it. The other values of the configuration are never shown, neither here nor in the page that is exported.
+- `only-what-a-module-names` answers `security`: A setting shows when its module names it. The other values of the configuration are never shown, neither here nor in the page that is exported.
 - `usual-value-when-empty`: A setting left empty is taken out of the file, and its usual value applies.
 
 ## Screen
@@ -40,7 +42,7 @@
 ### tabs: What the screen shows
 
 - `four-tabs`: Installed, browse, guide, then team and languages. Each has its address.
-- `installed-by-folder`: The modules of the whole project first, then those of each folder. Each says in one sentence what it does, and whether it is ready, late, missing from this machine, withdrawn or in conflict.
+- `installed-by-folder` answers `observability`: The modules of the whole project first, then those of each folder. Each says in one sentence what it does, and whether it is ready, late, missing from this machine, withdrawn or in conflict.
 - `browse-by-need`: The modules of ScrumIA grouped by what one looks for, with a search. One already there says so.
 - `guide-by-step`: The steps of the work in order, each with the commands to copy, then every command grouped by what one wants to do. A step no installed module does says so and leads to the module that does.
 

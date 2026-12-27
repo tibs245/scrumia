@@ -1,6 +1,8 @@
 # On the site, every string exists in every language
 
 - icon: languages
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -13,5 +15,9 @@
 
 ## Rules
 
-- `same-keys-in-every-language`: The strings of every page are loaded from `site/i18n/<lang>/`, through the same `load_strings` and `render` path. A key present in one language and absent in another fails the build of `tools/build_site.py`.
-- `leftover-string-fails`: A page-level string that no template reads fails the build too, in whichever language carries it.
+- `same-keys-in-every-language` answers `observability`: The strings of every page are loaded from `site/i18n/<lang>/`, through the same `load_strings` and `render` path. A key present in one language and absent in another fails the build of `tools/build_site.py`.
+- `leftover-string-fails` answers `maintainability`, `observability`: A page-level string that no template reads fails the build too, in whichever language carries it.
+
+## Assessment
+
+- `maintainability` (treated): The scope says unused texts shared by all pages are not checked. Probability 2.

@@ -3,6 +3,8 @@
 - icon: calendar-range
 - uses: constraint/refused-with-its-reason (thing = "a sprint", store = "the roadmap")
 - uses: data/tracker-columns
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -38,7 +40,7 @@
 - `order-is-unique` [BR-r1]: A sprint recorded under a new name with the order of another is refused, naming that sprint; recorded under its own name it keeps its order.
 - `testable-never-silently-empty` [BR-r2]: The testable list names what a person can try, or is empty together with an explicit statement that nothing is testable, which the pane shows in words. An empty list without that statement is refused, and so is that statement beside a non-empty list.
 - `recorded-by-name` [BR-r3]: A sprint recorded under a name that exists replaces it whole; under a new name it is added. Each recording restamps the time.
-- `older-shape` [BR-r9]: A sprint stored in an older shape, with parts missing, still shows what it has and says what it lacks, rather than failing to draw.
+- `older-shape` [BR-r9] answers `reliability`: A sprint stored in an older shape, with parts missing, still shows what it has and says what it lacks, rather than failing to draw.
 
 ## Criteria
 

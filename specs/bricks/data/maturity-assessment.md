@@ -1,6 +1,8 @@
 # What a brick says of its maturity
 
 - icon: list-ordered
+- impact: 2
+- usage: 2
 
 ## Why
 

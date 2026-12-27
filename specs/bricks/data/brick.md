@@ -2,6 +2,8 @@
 
 - icon: brick-wall
 - uses: constraint/names-not-numbers
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -31,8 +33,8 @@
 
 ### file
 
-- `nothing-outside-the-format`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
-- `rewritten-as-read`: A well-formed brick that is read and written again stays the same file.
+- `nothing-outside-the-format` answers `contracts`, `reliability`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
+- `rewritten-as-read` answers `reliability`: A well-formed brick that is read and written again stays the same file.
 
 ### looks
 
@@ -55,7 +57,7 @@
 ### including: Including other bricks
 
 - `includes-hold`: A brick includes only bricks that exist, gives a value to each of their parameters, and never includes itself, even through another.
-- `overwrite-is-written`: A brick may replace a rule it includes by one of its own, with `overwrite: <kind>/<name>.<rule> (<own rule>)`. The replaced rule is no longer read with this brick, nor with those that include it, and holds everywhere else. Two rules that contradict each other without this line are a mistake, not a choice. So are two bricks read together that replace the same rule, until one overwrites the other.
+- `overwrite-is-written` answers `duplication`: A brick may replace a rule it includes by one of its own, with `overwrite: <kind>/<name>.<rule> (<own rule>)`. The replaced rule is no longer read with this brick, nor with those that include it, and holds everywhere else. Two rules that contradict each other without this line are a mistake, not a choice. So are two bricks read together that replace the same rule, until one overwrites the other.
 - `a-parent-names-its-parts`: A feature made of others names each on a `part` line of its head, and may leave the criteria to them. A part belongs to one feature only, in the same area, and never contains itself.
 
 ## Criteria

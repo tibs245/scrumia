@@ -3,6 +3,8 @@
 - icon: badge-check
 - uses: constraint/record-on-the-issue (record = "a role's verdict on one ticket, except in a sprint-fast sprint,")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one ticket", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
+- impact: 4
+- usage: 3
 
 ## Why
 
@@ -17,9 +19,9 @@
 
 ### posting: The verdict comment
 
-- `fixed-format`: The format is not negotiated per role or per ticket: it is the vocabulary the gate reads. A verdict that does not match it is read as absent, `not_run`.
-- `posted-by-the-role`: The reviewing role's agent posts it at the end of its review. Except in a `sprint-fast` sprint, the executor convenes the review; it is not the reviewer, the two being distinct agents with their own definitions.
-- `reported-from-the-comment`: The verdict is never reported from the pull request body alone: the executor writes that body, so it cannot tell a review that ran from one that was skipped.
+- `fixed-format` answers `contracts`, `reliability`: The format is not negotiated per role or per ticket: it is the vocabulary the gate reads. A verdict that does not match it is read as absent, `not_run`.
+- `posted-by-the-role` answers `security`: The reviewing role's agent posts it at the end of its review. Except in a `sprint-fast` sprint, the executor convenes the review; it is not the reviewer, the two being distinct agents with their own definitions.
+- `reported-from-the-comment` answers `security`: The verdict is never reported from the pull request body alone: the executor writes that body, so it cannot tell a review that ran from one that was skipped.
 
 ### sprint-fast: In a fast sprint
 
@@ -39,3 +41,7 @@
 - `sprint-fast-body-only` (limit) [AC-43] proves `reported-from-the-comment`: Given that verdict written in the pull request's body and in no comment on it, when the gather reads, then it is reported absent: the body is an echo of the record, not the record. Test: none automated. Gather a sprint whose verdict is in the body only.
 - `sprint-fast-unsigned` (limit) [AC-43] proves `fixed-format`, `mechanism/find-a-record-by-its-tokens.trust-the-token`: Given that verdict in the right format without the `by scrumia-*` attribution, when the gather reads it, then it is absent and the state is `not_run`: an unattributed verdict is the substitution `feature/dev-flow` refuses. Test: none automated. Gather a sprint whose verdict is unsigned.
 - `sprint-fast-wrong-number` (limit) [AC-43] proves `sprint-fast-names-the-pull-request`: Given a verdict on the sprint's pull request that names a ticket's number instead of the pull request's, when the gather reads, then it is reported absent from this carrier: the format names the artefact the verdict sits on. Test: none automated. Gather a sprint whose verdict names a ticket.
+
+## Assessment
+
+- `security` (treated): `origin` says a skipped review was once taken for a real one, so this failure was already seen. Probability 2.

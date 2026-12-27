@@ -3,6 +3,8 @@
 - icon: git-pull-request
 - uses: mechanism/github-reference-and-close
 - uses: mechanism/sprint-branch
+- impact: 3
+- usage: 2
 
 ## Why
 

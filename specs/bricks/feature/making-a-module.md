@@ -5,6 +5,8 @@
 - part: feature/module-authoring
 - part: feature/module-anatomy
 - part: feature/release-versioning
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -14,3 +16,7 @@
 ## Scope
 
 - `using-one` (out): Declaring a module in a project is `feature/composing-a-project`.
+
+## Assessment
+
+- `accessibility` (irrelevant): It has no screen of its own: what it prints is plain text in the person's own tool.

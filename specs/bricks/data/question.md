@@ -2,6 +2,8 @@
 
 - icon: message-circle-question-mark
 - uses: constraint/refused-with-its-reason (thing = "a question", store = "the inbox")
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -26,11 +28,11 @@
 
 ## Rules
 
-- `older-shape` [BR-q15]: A question stored in an older shape, without the blocking mark, still shows, as one that can wait.
+- `older-shape` [BR-q15] answers `reliability`: A question stored in an older shape, without the blocking mark, still shows, as one that can wait.
 
 ### lines: Where lines may break
 
-- `single-lines` [BR-q17]: The question, the linked ticket, every suggested answer and the recommendation are single lines: a line break or any control character in one of them refuses the call, with a reason naming the field. They are copied as they are beside the person's answer, so a line break would let the model write a line that passes for that answer.
+- `single-lines` [BR-q17] answers `security`: The question, the linked ticket, every suggested answer and the recommendation are single lines: a line break or any control character in one of them refuses the call, with a reason naming the field. They are copied as they are beside the person's answer, so a line break would let the model write a line that passes for that answer.
 - `several-lines` [BR-q17]: Context and impact are only drawn in the pane and may span several lines.
 
 ## Criteria

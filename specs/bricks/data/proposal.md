@@ -2,6 +2,8 @@
 
 - icon: lightbulb
 - uses: constraint/names-not-numbers
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -27,7 +29,7 @@
 
 ### fate
 
-- `written-against-a-wording`: A change that rewords or removes a fact carries the fingerprint of the text it was written against, so a fact reworded since is noticed instead of overwritten.
+- `written-against-a-wording` answers `reliability`: A change that rewords or removes a fact carries the fingerprint of the text it was written against, so a fact reworded since is noticed instead of overwritten.
 - `deciding-keeps-the-changes`: Changing the state and the reason of a proposal leaves its changes as they were.
 - `declined-ones-stay`: A declined or postponed proposal stays in the folder with its reason. Kept only in git history, it would be found by nobody, and the same idea would be studied again.
 

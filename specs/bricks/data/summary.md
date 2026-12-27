@@ -1,6 +1,8 @@
 # The summary of a brick
 
 - icon: scroll
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -34,7 +36,7 @@
 
 ### writing
 
-- `the-rule-wins`: A summary decides nothing. When it differs from its rule, the rule is right.
+- `the-rule-wins` answers `duplication`: A summary decides nothing. When it differs from its rule, the rule is right.
 - `plain-words`: A summary holds in one or two short sentences, with no word of the trade a reader outside the project would have to look up.
 - `true-for-all`: The summary of a shared brick is read on the page of every feature that includes it, so it speaks of none of them.
 - `limits-are-kept`: What a rule does not cover is said in its summary too: left out, it would promise more than the rule.
@@ -46,7 +48,7 @@
 
 ### upkeep
 
-- `late-is-said`: A translation that is missing or late is said by the check and in the studio, and blocks nothing: the change to the rule does not wait for it.
+- `late-is-said` answers `observability`: A translation that is missing or late is said by the check and in the studio, and blocks nothing: the change to the rule does not wait for it.
 
 ## Criteria
 

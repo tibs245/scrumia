@@ -3,6 +3,8 @@
 - icon: table-rows-split
 - uses: constraint/refused-with-its-reason (thing = "a record", store = "the table")
 - uses: data/tracker-columns
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -12,7 +14,7 @@
 
 - `mandatory-parts` [BR-i1, BR-i3]: Number, in-session mark, status and remaining are mandatory in a call; the title is not.
 - `one-row-per-ticket` [BR-i1]: Recording a ticket already in the table updates its row in place; a ticket is never listed twice.
-- `not-assessed` [BR-i2]: The row of a ticket nobody has assessed reads `?`, status `Unknown` and `Not assessed yet`. It stays in the table until the agent records it: nothing is silently forgotten.
+- `not-assessed` [BR-i2] answers `observability`: The row of a ticket nobody has assessed reads `?`, status `Unknown` and `Not assessed yet`. It stays in the table until the agent records it: nothing is silently forgotten.
 
 ## Data
 

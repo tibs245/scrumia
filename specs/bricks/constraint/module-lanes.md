@@ -1,6 +1,8 @@
 # Which module owns which subject
 
 - icon: signpost
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -16,8 +18,8 @@
 
 ### paradigm: Rules for every language
 
-- `paradigm-in-every-language` [BR-17]: A paradigm module owns a discipline that holds with the same wording in every language that supports it. A rule that can only be stated in one language's terms is misplaced: it belongs to the language module, and the paradigm module names it and proposes the move before its own pull request merges.
-- `paradigm-stands-alone` [BR-17]: A paradigm module activates alone, no companion module being required for its rules to land, and lands and merges independently of every other satellite.
+- `paradigm-in-every-language` [BR-17] answers `duplication`: A paradigm module owns a discipline that holds with the same wording in every language that supports it. A rule that can only be stated in one language's terms is misplaced: it belongs to the language module, and the paradigm module names it and proposes the move before its own pull request merges.
+- `paradigm-stands-alone` [BR-17] answers `maintainability`: A paradigm module activates alone, no companion module being required for its rules to land, and lands and merges independently of every other satellite.
 - `paradigm-names-no-language` [BR-17]: A cross-dependency with a language module is itself a misplaced-rule finding: a paradigm module that names a type, a syntax keyword or a library from one language has already drifted, and the drift is what the finding names.
 
 ### typed-effects: Describing side effects

@@ -4,6 +4,8 @@
 - area: Specs and studio
 - uses: data/spec-changelog
 - implemented: plugins/scrumia-specs
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -23,7 +25,7 @@
 - `targeted-files`: A feature is a directory of targeted files, each the output of one angle with a defined reader, not a single document that grows without bound.
 - `four-mandatory-files`: `scrumia-specs` declares two categories, explicitly and together where its catalogue lives, never left to infer from a table cell. Mandatory in every feature: `index.md`, the single entry point; `qa.md`, since a feature nobody can test is not verifiable and ADR-0004 makes at least one independently verifiable scenario constitutive of a feature; `CHANGELOG.md`, since one nobody can follow over time is not maintainable; `business.md`, since one that cannot say who it serves is not a unit of value. Content-tested: every other file of the catalogue.
 - `mandatory-files-escape-the-content-test`: The content test gates the optional catalogue only. A feature also carries files it must have whatever it is about, those without which it cannot be found, followed over time or tested; their absence asserts nothing except that nobody wrote them, and is a gap.
-- `the-specs-module-declares-the-mandatory-set`: Which files are mandatory is declared by whichever module fills the `specs` slot; another specs module may require a different set and remain valid.
+- `the-specs-module-declares-the-mandatory-set` answers `maintainability`: Which files are mandatory is declared by whichever module fills the `specs` slot; another specs module may require a different set and remain valid.
 - `a-consumer-delegates`: A consumer does not resolve the mandatory set itself: it delegates the writing to the module's own writing skill. It does not reach into the module's files (`docs/adr/0012-specs-contract.md` rejected that), nor infer the set from `CLAUDE.md`'s `## Specs contract` block, which gives the names a module uses and marks nothing as required. Until the contract carries the set, a consumer treats it as undeclared.
 
 ### levels: Business and app levels
@@ -32,7 +34,7 @@
 - `app-stratum`: `features/app/<app>/<feature>/` is the how of a single app: the share of a Business feature in exactly one app, never two (`docs/adr/0004-feature-splitting.md`).
 - `app-without-a-parent`: An App feature with no Business parent is acceptable only if it is purely technical, and its `index.md` says so explicitly. Otherwise the Business feature is missing and is written first.
 - `references-go-up-or-across`: References flow from App to Business and from App to App, never from Business to App: the `Links` of a Business index may point to an App feature that implements it, but the business rules stay implementation-blind.
-- `referenced-never-copied`: A rule has one authoritative location, the Business feature that owns it. An App feature's `business.md` references its parent and records only what is specific to this app: the value of this app's share, a local restriction, an interpretation, a case only this app encounters. Two copies diverge as a matter of time, not of discipline.
+- `referenced-never-copied` answers `duplication`: A rule has one authoritative location, the Business feature that owns it. An App feature's `business.md` references its parent and records only what is specific to this app: the value of this app's share, a local restriction, an interpretation, a case only this app encounters. Two copies diverge as a matter of time, not of discipline.
 - `app-to-app-stays-in-its-app`: An App feature may reference another one, a frontend consuming a backend's `api-contract.md` for instance, but stays within its own app's directory tree and does not become a second App feature covering that other app.
 - `archi-only-in-a-cross-app-epic`: `archi.md` exists only in a Business feature whose EPIC's implementation touches two or more apps; not in an App feature, not outside `features/` (`docs/adr/0003-cross-cutting-architecture.md`). It carries how those apps talk to each other for this EPIC: the contracts at stake, the data flow, the deployment order if it matters, the degraded modes.
 - `archi-dies-with-its-epic`: `archi.md` is deleted once the EPIC closes, not merely left unmaintained. The test is ADR-0003's: "if the EPIC is shipped and closed, does this document still have value? Yes: ADR. No: `archi.md`." A decision that outlives the EPIC is a project ADR under `docs/adr/`.
@@ -53,8 +55,8 @@
 - `business-or-tech`: Mechanisms: a rule that constrains what the product promises, whatever tool enacts it, belongs to the business file; how a tool, command or flag achieves it, and what happens when it is misused, to the tech file.
 - `ux-or-qa`: Accessibility: a property the journey must have, stated in prose, belongs to the UX file; anything testable against a named technical criterion is an acceptance criterion, tagged as such. A rule the design system owns is cited, never restated.
 - `the-index-indexes`: The index is the entry point and nothing else: the brief, the links with one line of key info each, and the file table saying when to read each file. A rule, a decision or a rationale in an index is a defect, whatever heading it hides under; its home is the file whose subject it is.
-- `index-sections-declared-once`: The sections an index may carry are declared in exactly one place, the specs module's index template, so a section outside the set is detectable.
-- `global-index`: The specs root carries a global index, one line per feature (stratum, status, one-line brief), so a feature is reachable without a pointer and without walking the tree. A committed tool generates it, nobody edits it by hand, and validation fails on any drift, since a stale index is believed. The contract key naming it is `global_index` (`docs/adr/0016-global-feature-index.md`).
+- `index-sections-declared-once` answers `maintainability`: The sections an index may carry are declared in exactly one place, the specs module's index template, so a section outside the set is detectable.
+- `global-index` answers `observability`: The specs root carries a global index, one line per feature (stratum, status, one-line brief), so a feature is reachable without a pointer and without walking the tree. A committed tool generates it, nobody edits it by hand, and validation fails on any drift, since a stale index is believed. The contract key naming it is `global_index` (`docs/adr/0016-global-feature-index.md`).
 
 ### writing: What to write or leave
 
@@ -96,3 +98,11 @@
 - `unknown-link-key` (limit) [AC-20] proves `closed-link-keys`: Given an index whose links use a key the format does not define, when the index is checked, then the key is reported as outside the fixed set, and a structural link declared on one side only is reported as incomplete. Test: `tools/validate.py`.
 - `declined-subject-named` (nominal) [AC-21] proves `declined-subjects-reported`: Given a feature whose optional subjects have been considered, when the writing is reported, then each declined subject is named with the answer that declined it; one absent from the report cannot be told apart from one nobody considered. Test: none automated. The report is read.
 - `no-error-on-depth-alone` (limit) [AC-22] proves `depth-bounded-by-structure`, `a-parent-is-a-full-feature`: Given a feature nested more than one level below another, when the tree is checked, then no error is raised on depth alone; an error is still raised when a directory holds a child but no content of its own, and when a structural link is declared on one side only. Test: `tools/validate.py`.
+
+## Assessment
+
+- `observability` (treated): No tree in this format is left in this repository to check, as `measure` says. Probability 2.
+- `security` (irrelevant): It only says how text files are laid out, and grants no right to anyone.
+- `performance` (irrelevant): These are text files that are read; nobody waits on a time.
+- `reliability` (irrelevant): Writing these files can be done again, and git keeps the earlier text.
+- `accessibility` (irrelevant): It has no screen; the files are plain text, read in any editor.

@@ -1,6 +1,8 @@
 # The debt audit
 
 - icon: receipt
+- impact: 2
+- usage: 1
 
 ## Why
 

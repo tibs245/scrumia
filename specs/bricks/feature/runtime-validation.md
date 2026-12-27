@@ -9,6 +9,8 @@
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
 - implemented: plugins/scrumia-zod
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -24,9 +26,9 @@
 
 ### validating: What gets validated
 
-- `schema-is-the-source-of-truth`: The type is inferred from the schema, never declared a second time beside it.
-- `anchored-at-the-boundary` [BR-5]: Validation is applied where untrusted data enters the application, not on every internal call and not as an ad-hoc defensive layer. Schemas describe trust boundaries, not internal function arguments.
-- `errors-carry-a-message`: A schema whose failure a person reads declares a message for each field. A schema used only internally need not.
+- `schema-is-the-source-of-truth` answers `duplication`: The type is inferred from the schema, never declared a second time beside it.
+- `anchored-at-the-boundary` [BR-5] answers `security`: Validation is applied where untrusted data enters the application, not on every internal call and not as an ad-hoc defensive layer. Schemas describe trust boundaries, not internal function arguments.
+- `errors-carry-a-message` answers `errors`: A schema whose failure a person reads declares a message for each field. A schema used only internally need not.
 - `solid-validation` [BR-4]: The module helps web development carry solid notions of runtime validation, reasoned about in terms of the type system the schema produces. They are grounded in the library's documented API and not in a community convention. Not fashionable, not "defensive", not framework-specific.
 
 ### source: Documentation and version followed
@@ -71,3 +73,9 @@
 - `boundary-parse-passes` (limit) [AC-3, BR-3] proves `anchored-at-the-boundary`: Given a function that takes its argument across a boundary (network, file, user input, message queue), when the same contribution runs, then the refusal of internal validation does not apply to it. Test: none automated. The audit is run on such a function.
 - `source-and-version-cited` (nominal) [AC-4] proves `constraint/pinned-to-a-major-version.pin-beside-the-citation`: Given the plugin's README, when it is read for the schema-library citation, then `https://zod.dev/llms.txt` is present with the major version the rules were written against beside it; a citation without the version is a finding. Test: none automated. The README is read.
 - `passes-the-gate` (nominal) [AC-5] proves `scope-lives-in-the-composition`, `constraint/contributions-name-no-consumer.no-consumer-named`: Given the plugin's tree, with an `extends.json` contributing to `implement` and `review` and a README naming `scrumia-impl-reactjs` and `scrumia-impl-solidjs` as the default scope, when the marketplace gate runs from the repository root, then it passes and names the plugin once in its listing, and no contribution names a consuming module. Test: `tools/validate.py` for the gate; `extends.json` is read for the rest.
+
+## Assessment
+
+- `personal-data` (irrelevant): The module keeps no personal data of its own, as `no-privileged-surface` says.
+- `accessibility` (irrelevant): It has no screen of its own, as `no-privileged-surface` says.
+- `reliability` (irrelevant): It gives rules and reads code, so a run that stops loses nothing.

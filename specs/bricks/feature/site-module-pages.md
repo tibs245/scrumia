@@ -8,6 +8,8 @@
 - reached: start
 - sketch: sketches/site-module-pages.html
 - implemented: site
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -26,7 +28,7 @@
 ### pages: Which pages exist
 
 - `the-manifest-enumerates`: A module is on the site because it is in `.claude-plugin/marketplace.json`, what a user installs from: a page the manifest does not know would be a page nobody can install. The build knows neither the number of modules nor the number of languages.
-- `generated-not-written`: One page per module per language, generated from one template. Prose is the only thing written by hand, one file per module per language, and the only thing that exists twice.
+- `generated-not-written` answers `duplication`: One page per module per language, generated from one template. Prose is the only thing written by hand, one file per module per language, and the only thing that exists twice.
 
 ### facts: Where the facts come
 
@@ -50,7 +52,7 @@
 
 ### facts
 
-- `from-the-manifest`: Which modules exist, their name, version and tags come from `.claude-plugin/marketplace.json` and are never retyped.
+- `from-the-manifest` answers `contracts`: Which modules exist, their name, version and tags come from `.claude-plugin/marketplace.json` and are never retyped.
 - `from-the-skills-directory`: The skills are the `plugins/<name>/skills/*/SKILL.md` files: a count would go stale and a hand-written list would lie.
 - `from-the-name`: The install command and the source link are derived from the name, one rule for every page.
 - `from-the-declarations`: What a module plugs into is derived from every `plugins/*/registers.json` and `extends.json` of the whole marketplace, so a module this repository does not run still shows its connections.
@@ -67,16 +69,16 @@
 
 ### links
 
-- `links-computed`: `@modlink_<name>` is computed in `build()` from the same list of modules as `@emoji_<name>`, and passed to every page, `reference.html` included. No template types a `href="modules/…"`, and the names of `pairs_with` become links the same way, never typed into the prose, so a name that does not resolve fails the build: the string an author could get wrong lives in one expression.
-- `cards-still-hand-written`: The content of the module cards on the index page is hand-written per module; only the URL each points to is generated.
+- `links-computed` answers `maintainability`: `@modlink_<name>` is computed in `build()` from the same list of modules as `@emoji_<name>`, and passed to every page, `reference.html` included. No template types a `href="modules/…"`, and the names of `pairs_with` become links the same way, never typed into the prose, so a name that does not resolve fails the build: the string an author could get wrong lives in one expression.
+- `cards-still-hand-written` answers `maintainability`: The content of the module cards on the index page is hand-written per module; only the URL each points to is generated.
 
 ### build: What the build checks
 
-- `not-in-the-manifest`: The emoji and the slot are not in `marketplace.json`: `claude plugin validate --strict`, the mode a marketplace author is told to run in CI, rejects an unknown field, and a repository whose product is a marketplace does not ship a manifest that fails it. A guard that compares both files keeps the source single, not the location.
-- `silent-gap-becomes-a-red-build`: The build fails on a manifest plugin with no i18n file in either language, an i18n module file naming no plugin, a plugin missing from `site/modules.json`, an entry there naming no plugin, and an emoji used twice.
-- `pairs-are-checked`: The build fails on a `pairs_with` naming a module absent from the marketplace or the declaring module itself, and on a module with `pairs_with` names whose i18n file has no `pairs_with` prose in either language. That prose is read directly and declared as consumed (`preused`), because the section must vanish for a module with nothing to say.
-- `facts-escaped`: Names from the manifest and the skills tree are HTML-escaped before entering markup: harmless today, since every entry is written here and gated by `tools/validate.py`, and required the day the marketplace takes an outside contribution.
-- `broken-strings-reported-once`: A string file that does not parse is reported once, as an `error:` line, never as a traceback.
+- `not-in-the-manifest` answers `contracts`: The emoji and the slot are not in `marketplace.json`: `claude plugin validate --strict`, the mode a marketplace author is told to run in CI, rejects an unknown field, and a repository whose product is a marketplace does not ship a manifest that fails it. A guard that compares both files keeps the source single, not the location.
+- `silent-gap-becomes-a-red-build` answers `observability`: The build fails on a manifest plugin with no i18n file in either language, an i18n module file naming no plugin, a plugin missing from `site/modules.json`, an entry there naming no plugin, and an emoji used twice.
+- `pairs-are-checked` answers `observability`: The build fails on a `pairs_with` naming a module absent from the marketplace or the declaring module itself, and on a module with `pairs_with` names whose i18n file has no `pairs_with` prose in either language. That prose is read directly and declared as consumed (`preused`), because the section must vanish for a module with nothing to say.
+- `facts-escaped` answers `security`: Names from the manifest and the skills tree are HTML-escaped before entering markup: harmless today, since every entry is written here and gated by `tools/validate.py`, and required the day the marketplace takes an outside contribution.
+- `broken-strings-reported-once` answers `errors`: A string file that does not parse is reported once, as an `error:` line, never as a traceback.
 - `root-is-read-at-call-time`: `load_extends_map` resolves against `ROOT` as it is when called. The extension figure of the home page reads the real repository's `plugins/` instead, passed explicitly under a name that says so.
 - `whole-marketplace-for-a-module-page`: `load_extends_map` takes the list of modules it walks: the figure of `feature/site-extends-map` passes this repository's composition, a module page passes every plugin of the marketplace. Reading the composition here would show no connection for modules that do declare one.
 
@@ -97,3 +99,9 @@
 - `goes-well-with-cannot-be-invented` (nominal) [AC-13] proves `pairs-are-checked`, `from-the-prose`, `two-sections-two-forms`: Given a module whose usefulness beside another is expressed by no register (the kernel every composition needs, or a format written for implementation modules that declares no contribution), when its page is built, then it has a short editorial line naming those modules and the situation that calls for them, each linked to its page; a module naming one that does not exist fails the build rather than rendering a dead link; and a module with nothing to say has no such section and no empty heading. Test: `tools/test_build_site.py`, `test_ac13_module_page_shows_what_it_goes_well_with`.
 - `root-read-at-call-time` (limit) [AC-14] proves `root-is-read-at-call-time`: Given the `ROOT` of `tools/build_site.py` reassigned to a fixture tree, when `load_extends_map()` is called with no `plugins_root`, then it resolves against the reassigned `ROOT` and not the value seen at import, as `skill_names()` does. Test: `tools/test_build_site.py`, `test_ac14_default_root_tracks_root_and_real_repo_is_named`.
 - `real-repository-is-named` (limit) [AC-14] proves `root-is-read-at-call-time`: Given `extends_map_specials()`, which reads the real repository's `plugins/` whatever the fixture so that `tools/test_extends_map.py` does not regress, when it is read, then it passes the root explicitly under a constant or parameter whose name says so; and given one fixture build exercising both paths under one `run_fixture()`, then the call wanting the fixture reads the fixture and the one wanting the real repository reads it, both observable in the output. Test: `tools/test_build_site.py`, `test_ac14_default_root_tracks_root_and_real_repo_is_named`.
+
+## Assessment
+
+- `performance` (irrelevant): The pages are built ahead of time, so a visitor waits for nothing to be worked out.
+- `maintainability` (treated): The module cards of the index page are still written by hand for each module (cards-still-hand-written). Probability 2.
+- `personal-data` (irrelevant): Nothing about a visitor is kept or sent: the pages only describe modules.

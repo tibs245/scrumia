@@ -5,6 +5,8 @@
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
 - implemented: plugins/scrumia-web-audience
+- impact: 4
+- usage: 2
 
 ## Why
 
@@ -27,22 +29,22 @@
 
 ### counting: What gets counted
 
-- `closed-catalogue` [BR-2]: What is measured is a closed list. The specification holds the catalogue as a table and the code holds it once as a typed constant; an event in the code and not in the table is a finding.
-- `one-module-owns-the-tracker` [BR-3]: One module owns the tracker. Pages declare events by attribute; nothing outside the measurement module reaches the tracker's queue or names the product.
-- `cleaned-addresses` [BR-4]: The address sent is the path's template, with no query string and no fragment, and the referrer is reduced to its origin.
+- `closed-catalogue` [BR-2] answers `duplication`, `personal-data`: What is measured is a closed list. The specification holds the catalogue as a table and the code holds it once as a typed constant; an event in the code and not in the table is a finding.
+- `one-module-owns-the-tracker` [BR-3] answers `maintainability`: One module owns the tracker. Pages declare events by attribute; nothing outside the measurement module reaches the tracker's queue or names the product.
+- `cleaned-addresses` [BR-4] answers `personal-data`: The address sent is the path's template, with no query string and no fragment, and the referrer is reduced to its origin.
 
 ### refusing: Letting visitors refuse
 
-- `objection-that-lasts` [BR-6]: The person can object from the privacy policy, in stated states that are announced, by a marker the tool respects. The objection outlasts the measurement, and a marker that cannot be read means nothing is sent.
+- `objection-that-lasts` [BR-6] answers `personal-data`, `accessibility`: The person can object from the privacy policy, in stated states that are announced, by a marker the tool respects. The objection outlasts the measurement, and a marker that cannot be read means nothing is sent.
 - `browser-signals` [BR-5]: The tracker is not loaded and nothing is sent when the browser sends Global Privacy Control or Do Not Track. The module reads both before every send.
 - `production-only` [BR-5]: The site identifier is a build-time setting, and empty means nothing is rendered: nothing is measured outside production.
 
 ### sending: Sending without any harm
 
-- `sent-directly` [BR-9]: The module sends to the tool's collection itself, on the site's own domain, with only the keys the specification lists; the tool's script is not loaded.
-- `after-the-page` [BR-11]: The measurement starts when the page is loaded and idle, and no failure of the module, the network or the collection reaches the page; a test proves it.
-- `proxy-opens-one-route` [BR-10]: The reverse proxy relays the collection route only, under stated conditions, writes the client address itself, and keeps no access log of the route.
-- `tool-and-database-apart` [BR-12]: The tool has its own database that no application role reads, makes no outgoing call, and has its administration off the Internet. Where it has no retention setting, a purge keeps the stated duration.
+- `sent-directly` [BR-9] answers `contracts`: The module sends to the tool's collection itself, on the site's own domain, with only the keys the specification lists; the tool's script is not loaded.
+- `after-the-page` [BR-11] answers `reliability`, `performance`: The measurement starts when the page is loaded and idle, and no failure of the module, the network or the collection reaches the page; a test proves it.
+- `proxy-opens-one-route` [BR-10] answers `security`: The reverse proxy relays the collection route only, under stated conditions, writes the client address itself, and keeps no access log of the route.
+- `tool-and-database-apart` [BR-12] answers `security`, `personal-data`: The tool has its own database that no application role reads, makes no outgoing call, and has its administration off the Internet. Where it has no retention setting, a purge keeps the stated duration.
 
 ### source: Texts the rules follow
 
@@ -102,3 +104,8 @@
 - `failure-reaches-the-page` (nominal) [AC-10, BR-11] proves `after-the-page`: Given a module with no test that makes the send throw, reject or reach nothing, when the audit's sixth question is answered, then a finding names the rule (`measurement-after-the-page`); a module that starts only after load and idle, with those three tests, is not a finding. Test: none automated. The audit is run on such an app.
 - `shared-database` (nominal) [AC-11, BR-12] proves `tool-and-database-apart`: Given a tool whose schema sits in the application's database, an application role that can read the tool's, or a tool with no retention and no purge, when the audit's ninth question is answered from the deployment's configuration, then a finding names the rule (`tool-and-database-apart`). Test: none automated. The audit is run on such a deployment.
 - `generic-and-passes-the-gate` (nominal) [AC-7, BR-1] proves `generic`: Given the plugin's tree, when `scrumia-module check plugins/scrumia-web-audience` and `python3 tools/validate.py` run, then both pass with no finding; no file of the plugin names a project, a repository outside this one or a ticket; Umami and Matomo appear only as examples, never as a condition of a rule. Test: those two commands for the gate; the files are read for the rest.
+
+## Assessment
+
+- `personal-data` (treated): The exemption can be lost silently, and `detector-limit` says one kind of direct call is not found. Probability 2.
+- `errors` (irrelevant): The visitor never meets a failure of the measurement, so there is nothing for them to read.

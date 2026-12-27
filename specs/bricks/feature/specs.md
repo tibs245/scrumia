@@ -7,6 +7,8 @@
 - part: feature/evolution-proposals
 - part: feature/knowledge-placement
 - part: feature/feature-format
+- impact: 3
+- usage: 4
 
 ## Why
 

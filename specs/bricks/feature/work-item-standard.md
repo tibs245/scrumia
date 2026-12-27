@@ -4,6 +4,8 @@
 - area: How work moves
 - uses: constraint/work-item-form
 - implemented: plugins/scrumia-github-project
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -14,7 +16,7 @@
 
 ### layout: Layout of a ticket
 
-- `five-sections-in-order` [BR-1]: An issue carries a title and five sections, in this order: Need (why this exists, from a user's standpoint), Acceptance criteria (what has to be true for it to be finished), Definition of Done, Definition of Ready, Additional information. Whoever opens it writes three (Need, Acceptance criteria, Additional information); the two definitions are composed.
+- `five-sections-in-order` [BR-1] answers `contracts`: An issue carries a title and five sections, in this order: Need (why this exists, from a user's standpoint), Acceptance criteria (what has to be true for it to be finished), Definition of Done, Definition of Ready, Additional information. Whoever opens it writes three (Need, Acceptance criteria, Additional information); the two definitions are composed.
 - `no-section-omitted` [BR-1]: No section is optional or omitted when it holds nothing: absent and unanswered are told apart by what is under the heading, not by whether the heading is there.
 - `no-heading-for-an-absent-subject` [BR-1]: Security, compliance, performance and their like are not headings. A project to which one applies contributes it to the composed sections; the others never write "N/A". A heading most people fill with nothing makes a form stop being read.
 - `title-states-the-outcome` [BR-2]: A title says what is true once the issue is closed, not the task. "Refinement rejects an issue with no criterion that can fail" is a title; "Add a check to the refine skill" is a task, wrong as soon as the work is done differently. It is the only part most readers see, on a board, in a list or in a search.
@@ -26,20 +28,20 @@
 - `need-is-one-user-story` [BR-3]: The need is one sentence, one user, one capability: `As a <user>, I want <capability> so that <outcome>.` The skeleton is prescribed because its slots show an unstated user or a missing purpose: a need that cannot be written this way has no decided beneficiary.
 - `user-may-be-an-agent` [BR-3]: A user that is an agent, a role or another module is named as such; the form does not assume a human.
 - `criterion-can-fail` [BR-4]: Each acceptance criterion can be shown false. "The user can retrieve their invoice for a closed month" can fail; "the experience is smooth" cannot, and says nothing about whether the work is done.
-- `criteria-cite-the-spec` [BR-4]: Criteria are written in the issue in the form's own words. Where the project runs a specs module, they are also cited by that module's identifiers: the spec holds the authority, the issue the reference.
+- `criteria-cite-the-spec` [BR-4] answers `duplication`: Criteria are written in the issue in the form's own words. Where the project runs a specs module, they are also cited by that module's identifiers: the spec holds the authority, the issue the reference.
 
 ### footprint: What the ticket touches
 
 - `parent-feature-named` [BR-5]: Additional information names the parent feature, where the rules the issue serves are written, through the specs module's own vocabulary and never as a path typed from memory: a hard-coded path stops being true, unreported, in a project whose specs have another root.
-- `footprint-in-four-entries` [BR-5]: Additional information also carries the footprint, four lists each allowed to be empty and said so. It makes the issue sizeable before anyone opens an editor; a classification is set from it, and a sprint's design crosses it with the batch's other issues (`mechanism/sprint-design`).
+- `footprint-in-four-entries` [BR-5] answers `contracts`: Additional information also carries the footprint, four lists each allowed to be empty and said so. It makes the issue sizeable before anyone opens an editor; a classification is set from it, and a sprint's design crosses it with the batch's other issues (`mechanism/sprint-design`).
 - `reuses-must-resolve` [BR-5]: A citation under reuses resolves, or the issue is not ready. That is how a decision already written is found by the issue that needs it: the executor cites, it does not rediscover.
-- `surface-vocabulary-from-the-project` [BR-5]: The four headings are the form's. What a surface means (what must run alone, what blocks its consumers) is the project's, contributed through the `sprint` register the tracker's crossing reads (`docs/adr/0020`).
+- `surface-vocabulary-from-the-project` [BR-5] answers `maintainability`: The four headings are the form's. What a surface means (what must run alone, what blocks its consumers) is the project's, contributed through the `sprint` register the tracker's crossing reads (`docs/adr/0020`).
 
 ### whole-units: Bigger units of work
 
 - `unit-of-value-answers-higher` [BR-7]: A unit of value to be split takes the same five sections, read at its scale: the need names who gains from the whole unit, Additional information names the feature it serves, and the composed sections resolve against what is required before it may be split rather than started.
 - `open-questions-on-a-unit-of-value` [BR-7]: Open questions are contributed at the unit-of-value level only. There they are what the split turns into tickets; in a piece of work, an unanswered question is a reason not to start.
-- `unit-of-value-has-no-criteria` [BR-7]: A unit of value carries no acceptance criteria of its own: they live in the feature it serves, and its progress is the state of its children. Restating either in the body makes a second authority that stops matching the first time a child closes.
+- `unit-of-value-has-no-criteria` [BR-7] answers `duplication`: A unit of value carries no acceptance criteria of its own: they live in the feature it serves, and its progress is the state of its children. Restating either in the body makes a second authority that stops matching the first time a child closes.
 
 ## Data
 
@@ -69,3 +71,12 @@
 - `unit-of-value-body` (limit) [AC-11] proves `unit-of-value-answers-higher`, `open-questions-on-a-unit-of-value`, `unit-of-value-has-no-criteria`: Given a work item written at the unit-of-value level, when its body is read, then it carries the same five sections as a piece of work, carries open questions, and states no acceptance criterion of its own, naming the feature that holds them instead. Test: none automated. Read the body of a unit of value.
 - `footprint-resolves` (limit) [AC-12] proves `footprint-in-four-entries`, `reuses-must-resolve`: Given an issue judged ready to start, when its Additional information is read, then the footprint has its four entries, empty ones stated as empty, and every entry under reuses resolves: a spec section that exists under the project's specs root, or a symbol found in the code. Test: none automated. Follow each citation.
 - `unresolved-citation-is-not-ready` (limit) [AC-12] proves `reuses-must-resolve`: Given an issue whose reuses entry names a section or symbol that does not resolve, when it is judged, then it is not ready and the report names the entry. Test: none automated. Judge an issue citing a missing section.
+
+## Assessment
+
+- `security` (irrelevant): It only says what an issue contains; who may open or change one is the tracker's matter.
+- `personal-data` (irrelevant): The included brick says a form processes no personal data.
+- `accessibility` (irrelevant): It is the text of an issue; the screen belongs to the tracker.
+- `performance` (irrelevant): It is the shape of a short text; nothing in it has a time or a volume to hold.
+- `reliability` (irrelevant): It is a form: nothing runs that could stop halfway.
+- `observability` (irrelevant): Nothing runs behind it: a missing part is seen by whoever reads the issue.

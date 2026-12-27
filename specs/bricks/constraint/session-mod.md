@@ -1,6 +1,8 @@
 # What a session mod is
 
 - icon: app-window
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -13,4 +15,4 @@
 - `a-plugin-of-its-own` [BR-i15]: Each session mod is a plugin of its own, without a slot in the composition: it answers none of the composition's six questions (specs, tracker, team, discovery, design, implementation), and a project that does not install it loses nothing the other modules owe.
 - `a-technique-not-a-need`: Two session mods share a technique, not a need, so each has its own specification and its own plugin.
 - `a-plugin-like-any-other`: It is a plugin like any other for module-anatomy: it passes `scrumia-module check`. "Mod" names the technique, not a category of module, and there is none (`docs/adr/0024-no-category-of-module.md`).
-- `frozen-names`: The plugin name and the tool name are frozen, because the plugin name is part of the name the model calls (`mcp__<plugin>__<tool>`) and a project's prompts and permissions come to name it. A later version keeps the pair, or announces the change in its changelog.
+- `frozen-names` answers `maintainability`: The plugin name and the tool name are frozen, because the plugin name is part of the name the model calls (`mcp__<plugin>__<tool>`) and a project's prompts and permissions come to name it. A later version keeps the pair, or announces the change in its changelog.

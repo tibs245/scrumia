@@ -9,6 +9,8 @@
 - sketch: sketches/studio-branches.html
 - sizes: half, computer
 - implemented: studio
+- impact: 4
+- usage: 2
 
 ## Why
 
@@ -27,9 +29,9 @@
 
 ### safety: Never losing anything
 
-- `nothing-is-ever-lost` (essential): No move forces, deletes, sets aside or rewrites anything. What cannot be done safely is refused before anything changes, and the sentence says what to do.
-- `everyones-branch-is-protected`: On the branch everyone starts from, nothing is recorded or sent from here: the person is asked to start a branch, and what they changed comes along. Receiving stays possible there.
-- `the-projects-checks-hold`: The checks a project runs before recording or sending run here too. When one refuses, everything is as before and its reason is shown. They do not run when two sides are joined.
+- `nothing-is-ever-lost` (essential) answers `reliability`, `errors`: No move forces, deletes, sets aside or rewrites anything. What cannot be done safely is refused before anything changes, and the sentence says what to do.
+- `everyones-branch-is-protected` answers `security`: On the branch everyone starts from, nothing is recorded or sent from here: the person is asked to start a branch, and what they changed comes along. Receiving stays possible there.
+- `the-projects-checks-hold` answers `reliability`, `errors`: The checks a project runs before recording or sending run here too. When one refuses, everything is as before and its reason is shown. They do not run when two sides are joined.
 
 ## Screen
 
@@ -42,14 +44,14 @@
 
 ### conflicts
 
-- `warned-of-a-conflict`: When the branch in use can no longer be joined with the one everyone starts from, or with what others sent to it, a banner at the top of the page says so: who it clashes with, the files by their title, and one button that copies the request to give an agent. The menu wears a mark while this lasts. The same banner shows while a join is under way with files still to settle.
+- `warned-of-a-conflict` answers `observability`: When the branch in use can no longer be joined with the one everyone starts from, or with what others sent to it, a banner at the top of the page says so: who it clashes with, the files by their title, and one button that copies the request to give an agent. The menu wears a mark while this lasts. The same banner shows while a join is under way with files still to settle.
 - `request-for-an-agent`: The request that is copied names both sides and the files. It asks to be shown the two texts and what each protects before choosing, then to run the checks.
 
 ### comparing: Seeing what changed
 
 - `all-the-branches`: Every branch, here or elsewhere, the most recent first: who touched it last and when, how many decisions wait there, how many it took, how many specs it changes.
 - `what-a-branch-changes`: A branch is read without going to it: the decisions that wait, those it took, the rules it adds, rewords or removes, and the ideas. A brick the main branch changed too is marked.
-- `marked-where-it-is-read`: On every screen, a brick, a line, a journey, a decision or an idea that is not everyone's yet wears a mark: a dashed one when it is written here and not recorded, a full one when it is recorded on this branch only, each with its words. What is new says so, what was changed too. Nothing wears a mark on a project without git.
+- `marked-where-it-is-read` answers `accessibility`: On every screen, a brick, a line, a journey, a decision or an idea that is not everyone's yet wears a mark: a dashed one when it is written here and not recorded, a full one when it is recorded on this branch only, each with its words. What is new says so, what was changed too. Nothing wears a mark on a project without git.
 - `mostly-new-marks-less`: When more than half the bricks are new on the branch, only what is not recorded is marked: a mark worn by all tells nothing apart.
 - `see-only-what-changes`: On the features, the journeys, the contracts, the decisions and the ideas, one control keeps only what wears a mark, and says how many there are. It is there only when something changes.
 
@@ -71,3 +73,7 @@
 - `only-the-chosen-files` (nominal) proves `files-by-their-title`: Given two changed files, when one is chosen, then only that one is recorded. Test: `recording_takes_the_files_named_and_no_other`.
 - `clash-is-said-before-joining` (limit) proves `warned-of-a-conflict`, `request-for-an-agent`: Given a branch and the main one that reword the same rule, when the page of the branches is opened, then the banner names the file and the request to copy holds both sides, and nothing changed in the project. Test: `a_clash_is_known_before_joining`, `studio/tests/window.js`.
 - `no-clash-no-banner` (nominal) proves `warned-of-a-conflict`: Given two branches that touch two rules of the same file, when the page is opened, then there is no banner. Test: `a_clash_is_known_before_joining`.
+
+## Assessment
+
+- `reliability` (treated): It relies on git and on GitHub, and no rule says what the page shows when GitHub does not answer. Probability 2.

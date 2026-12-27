@@ -11,6 +11,8 @@
 - reached: anywhere
 - sketch: sketches/questions-inbox.html
 - implemented: plugins/scrumia-questions
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -32,10 +34,10 @@
 ### delivery: How answers go back
 
 - `beside-the-prompt` (essential) [BR-q9]: A sent answer reaches the model as context beside the next prompt the person typed. The text the person typed is never altered. A prompt the person did not type leaves the answers where they are.
-- `whose-words` (essential) [BR-q9]: The question texts are labelled as the model's own and the answers and notes as the person's, so the model's words never pass for the person's voice.
-- `what-an-answer-carries` [BR-q9, BR-q11]: Each returned answer carries the question's number, its linked ticket when there is one, the question, the answer and the notes. When a ticket is linked, the decision taken is reported in it, because state lives in the tracker: what the inbox held is gone once delivered and purged.
+- `whose-words` (essential) [BR-q9] answers `security`: The question texts are labelled as the model's own and the answers and notes as the person's, so the model's words never pass for the person's voice.
+- `what-an-answer-carries` [BR-q9, BR-q11] answers `contracts`: Each returned answer carries the question's number, its linked ticket when there is one, the question, the answer and the notes. When a ticket is linked, the decision taken is reported in it, because state lives in the tracker: what the inbox held is gone once delivered and purged.
 - `shared-by-the-project` [BR-q12]: Two sessions open on the same project share its inbox: an answer given in one session is delivered at the next typed prompt of whichever session reads the project first.
-- `dropped-after-thirty-days` [BR-q14]: A delivered question is dropped thirty days after it was delivered, at the next delivery that follows. A question stored without its delivery time counts from the day it was asked. A question not yet answered or not yet delivered is never dropped by age.
+- `dropped-after-thirty-days` [BR-q14] answers `personal-data`: A delivered question is dropped thirty days after it was delivered, at the next delivery that follows. A question stored without its delivery time counts from the day it was asked. A question not yet answered or not yet delivered is never dropped by age.
 
 ## Screen
 
@@ -81,3 +83,7 @@
 - `typed-prompt-takes-answers` (nominal) [AC-63, BR-q9, BR-q12] proves `constraint/typed-by-the-person.typed`, `shared-by-the-project`: Given an answer sent, in a project that two sessions share, when a prompt typed by the person reaches the session that reads the project first, then that prompt carries the answer, once. Test: the answers wait for a prompt the person typed (composer, bridge and a plugin submitting as the person take them).
 - `dropped-from-asking` (limit) [AC-64, BR-q14] proves `dropped-after-thirty-days`: Given a delivered question stored without a delivery time, asked forty days ago, and another asked five days ago, when the next delivery happens, then the first is dropped and the second kept. Test: a delivered question stored without deliveredAt is purged from the day it was asked.
 - `number-is-not-a-ticket` (limit) proves `numbers-without-a-hash`: Given an answer returned for question 3, when the issues table reads the conversation, then it lists no ticket 3. Test: a parked question is numbered without a hash by the inbox's own tests; `plugins/scrumia-issues/hooks/register.test.ts` > a question number is not a ticket.
+
+## Assessment
+
+- `performance` (irrelevant): It holds a handful of questions for one person, so speed with many is not a concern.

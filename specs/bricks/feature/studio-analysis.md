@@ -10,6 +10,8 @@
 - sketch: sketches/studio-analysis.html
 - sizes: half, computer
 - implemented: studio
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -49,19 +51,19 @@
 
 - `total`: The first thing shown is the number of words once everything is brought in, and how many times the middle feature that is.
 - `bar`: One bar stands for the whole, one part for each brick, in proportion; a brick included several times with other values has one part for each. A colour stands for each kind: its own text, constraints, contracts, data, mechanisms.
-- `every-part-explains-itself`: Pointing at a part of any bar, or reaching it with the keyboard, says what it is, how many words and which share, what that kind of brick means and whom a change to it would reach. A legend says the same without pointing.
+- `every-part-explains-itself` answers `accessibility`: Pointing at a part of any bar, or reaching it with the keyboard, says what it is, how many words and which share, what that kind of brick means and whom a change to it would reach. A legend says the same without pointing.
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
 
 ### checks
 
-- `counted-checks`: It says why it exists, it has criteria, every criterion names a test, every rule is proved by a criterion, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The rules that nothing proves are named. The longest sentence to read is given beside them.
+- `counted-checks` answers `accessibility`: It says why it exists, it has criteria, every criterion names a test, every rule is proved by a criterion, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The rules that nothing proves are named. The longest sentence to read is given beside them.
 
 ### state
 
 - `steps-then-what-lacks`: A narrow card beside why the feature exists shows the four steps from top to bottom, joined by a line, the one it is at marked. Each step says how many of its questions are answered, out of how many, and unfolds on them: those that hold, those that are missing, each leading to the rule, the brick or the question it is about. The next step is open when something is missing. Obsolete stands apart, under them, with why.
 - `state-changed-from-the-card`: In the window, the card holds what a person may say: that it is implemented, that it goes back to draft, that it is obsolete, and the way back from the last two. Implemented asks in which apps, the two others for one sentence. Once implemented, the card says where and offers no way to change it: moving a feature to another app is a migration, not a state. A step that comes from what is written has no button: it leads to writing what is missing.
 - `state-in-figures`: Under the steps, for the feature and those it is made of: its debt, with its points; its criteria that name a test; its rules that a criterion proves; what its specs lack; what the check finds wrong in it or in what it relies on, and the approved ideas about it that cannot be written in; the day it was last recorded with a change.
-- `bugs-are-asked-for`: The open tickets of the board with a bug label (`data/github-labels.bug`) that name the feature are counted when the person asks, because reading them reaches the network. Where they cannot be read, it says so and shows no number.
+- `bugs-are-asked-for` answers `errors`: The open tickets of the board with a bug label (`data/github-labels.bug`) that name the feature are counted when the person asks, because reading them reaches the network. Where they cannot be read, it says so and shows no number.
 
 ### compare: All features side by side
 
@@ -84,3 +86,8 @@
 - `built-then-owed` (nominal) proves `implemented-is-written`, `obsolete-is-written`, `debt-is-counted`: Given a feature that names an app and one debt, when its state is asked for, then it is implemented and owes one point; said to go, then it is obsolete and owes nothing. Test: `once_built_what_is_missing_is_owed`.
 - `least-advanced-part` (limit) proves `a-parent-follows-its-parts`: Given a parent with one part built and one not, when its state is asked for, then it is not implemented; the second said to go, then it is. Test: `a_feature_made_of_others_is_as_far_as_the_least_of_them`.
 - `step-is-marked` (nominal) proves `steps-then-what-lacks`: Given the page of a feature, when it opens, then one step is marked as the present one. Test: `studio/tests/page.js`.
+
+## Assessment
+
+- `observability` (irrelevant): The person asks and reads the result on the screen, and nothing goes on behind it.
+- `personal-data` (irrelevant): Its figures come from the spec files and tickets, and nothing about a person is kept.

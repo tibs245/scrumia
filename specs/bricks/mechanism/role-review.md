@@ -1,6 +1,8 @@
 # The review by the roles, gate 2
 
 - icon: glasses
+- impact: 4
+- usage: 4
 
 ## Why
 
@@ -27,17 +29,17 @@
 - `outcome-is-recorded` [AC-18]: A ticket is not complete at gate 2 unless the outcome of its review is recorded. The outcome is one of three states, named here once: `run`, `not_required`, `not_run`.
 - `state-run` [AC-18]: `run`: the review ran as the role, and a verdict is attached. The transport that reached the role (`claude -p --agent`, a subagent invocation, anything else) is not a state in itself.
 - `state-not-required` [AC-18]: `not_required`: the change is small and obvious, as `small-and-obvious-needs-none` defines it. Whoever gathers derives it from the ticket's two labels and the diff; it is never asserted by an executor, who would be choosing which role reviews it, the gate-2 substitution this refuses.
-- `state-not-run` [AC-18]: `not_run`: a required review did not run as its role. The cause is mandatory, in the same record that names the state. It is the only failure state at this gate; everything else is reporting.
+- `state-not-run` [AC-18] answers `observability`: `not_run`: a required review did not run as its role. The cause is mandatory, in the same record that names the state. It is the only failure state at this gate; everything else is reporting.
 - `skip-is-a-cause` [AC-18]: "Skipped" and "unreachable" are causes of `not_run`, not states.
-- `self-review-is-not-run` [AC-18]: A self-applied review, the executor reading its own diff through a general agent handed the role's definition, is not a role review and counts as `not_run`.
+- `self-review-is-not-run` [AC-18] answers `security`: A self-applied review, the executor reading its own diff through a general agent handed the role's definition, is not a role review and counts as `not_run`.
 - `same-decision-whatever-the-cause`: The human at gate 3 takes the same decision for any required and absent review, regardless of cause.
 
 ### verdict: Who writes the verdict
 
 - `the-role-records-it` [AC-18]: The role's agent posts its own verdict on the ticket's issue, in a form a later reader can find (for a `sprint-fast` sprint, on the sprint's pull request: `mechanism/sprint-fast`). Without a tracker the verdict is still the role's, and a missing one is `not_run` with a stated cause.
-- `executor-writes-no-record`: The executor writes neither the verdict nor a declaration that the review did not run: a record written by the run that ran the review fails with that run's death, and gate 3 cannot trust an executor's report on its own review.
-- `attributable-or-absent` [AC-18]: A verdict that does not name the role that produced it is treated as absent: `not_run`. The executor's report is not the record, and neither is a record the executor could have written. Without a role-signed entry the ticket's report is incomplete.
-- `orchestrator-net` [AC-18]: Where the role's verdict is not on the ticket at gate 3 (for a `sprint-fast` sprint, not on the sprint's PR), the orchestrator triggers the role review on that absence, a checkable fact and not a declaration by the executor.
+- `executor-writes-no-record` answers `reliability`: The executor writes neither the verdict nor a declaration that the review did not run: a record written by the run that ran the review fails with that run's death, and gate 3 cannot trust an executor's report on its own review.
+- `attributable-or-absent` [AC-18] answers `security`: A verdict that does not name the role that produced it is treated as absent: `not_run`. The executor's report is not the record, and neither is a record the executor could have written. Without a role-signed entry the ticket's report is incomplete.
+- `orchestrator-net` [AC-18] answers `observability`: Where the role's verdict is not on the ticket at gate 3 (for a `sprint-fast` sprint, not on the sprint's PR), the orchestrator triggers the role review on that absence, a checkable fact and not a declaration by the executor.
 - `blocked-keeps-it-open`: A `Blocked` verdict leaves the pull request open, returns the card to `in_progress` and has the gather flag the ticket. The merge stays gate 3's.
 
 ### gap: When the label was wrong
@@ -61,3 +63,7 @@
 - `unsigned-verdict-is-absent` (limit) [AC-18, agent-team/AC-22, github-tracking/AC-17] proves `attributable-or-absent`: Given a verdict posted on the ticket's issue that does not name the role that produced it, a comment whose body matches the verdict format but lacks the `by scrumia-*` token, when the gather reads it, then the verdict is treated as absent and the state is `not_run`. Test: none automated. Read from the ticket's issue and the gather's report.
 - `absence-triggers-the-review` (limit) [AC-17] proves `orchestrator-net`, `executor-writes-no-record`: Given a ticket at gate 2, outside a `sprint-fast` sprint, whose review did not run as the role and whose executor reports that no review ran, when the orchestrator finds no role-signed comment, then it triggers the review on that absence, trusting neither the report nor its silence. Test: none automated. Gather a ticket that has no signed comment.
 - `net-returns-blocked` (limit) [AC-18] proves `blocked-keeps-it-open`, `orchestrator-net`: Given a PR whose gate 2 returns a Blocked verdict, the orchestrator's net having run on the absence of the verdict rather than on an executor's "I did not run it", when the verdict lands on the open PR, then the PR stays open, the card returns to `in_progress`, and the gather flags the ticket; gate 3 keeps the merge regardless of where the net ran. Test: none automated. Read from the PR, the card and the gather's report.
+
+## Assessment
+
+- `security` (treated): The brick says self-review was measured to let through what the roles block. Only the rules keep a run from doing it. Probability 2.

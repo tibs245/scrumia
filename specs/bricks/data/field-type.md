@@ -1,6 +1,8 @@
 # A field and its type
 
 - icon: hash
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -28,9 +30,9 @@
 
 ### limits
 
-- `limits-are-mandatory` (essential): A text says its length, a number its limits, a decimal its decimals, a list how many it holds. A limit left out is an error: each side would guess its own.
-- `no-technology`: These types belong to no database and to no language. Whoever builds may loosen one or tighten it when the technology asks for it, knowingly, and what the two sides send each other keeps the limits written here.
-- `same-thing-same-limits`: A field of the same name has the same limits in a contract and in the data it carries. Otherwise it is another thing, and takes another name.
+- `limits-are-mandatory` (essential) answers `contracts`: A text says its length, a number its limits, a decimal its decimals, a list how many it holds. A limit left out is an error: each side would guess its own.
+- `no-technology` answers `contracts`: These types belong to no database and to no language. Whoever builds may loosen one or tighten it when the technology asks for it, knowingly, and what the two sides send each other keeps the limits written here.
+- `same-thing-same-limits` answers `contracts`: A field of the same name has the same limits in a contract and in the data it carries. Otherwise it is another thing, and takes another name.
 - `said-in-words`: Where a person reads a type, it is said with its limits in a few words of the language of the interface, numbers written as that language writes them.
 
 ## Scope

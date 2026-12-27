@@ -13,6 +13,8 @@
 - uses: mechanism/sprint-design
 - uses: mechanism/sprint-fast
 - implemented: plugins/scrumia-discovery, plugins/scrumia-teams, plugins/scrumia-github-project
+- impact: 4
+- usage: 4
 
 ## Why
 
@@ -52,8 +54,8 @@
 
 - `gate-1` [AC-39, AC-56]: Gate 1, automatic, on execution: CI, linter and tests. It blocks on a red check, at the levels `constraint/test-levels-by-moment` gives this gate.
 - `gate-2` [AC-11]: Gate 2, agent, on execution: the roles, routed by the diff's actual scope. It blocks on a Blocked verdict (`mechanism/role-review`).
-- `gate-3` [AC-10]: Gate 3, human, on execution: the merge, always, unless the four conditions of `constraint/unattended-merge` hold (level, paths, CI, verdict).
-- `autonomy-level` [AC-9, AC-10]: `settings.autonomy.level` in `.scrumia/config.yaml` widens or narrows how far into execution the human reaches, without ever removing gate 3. `guided` adds a human check on each ticket's scoping, a second decision before any agent starts; `assisted` and `autonomous` do not.
+- `gate-3` [AC-10] answers `security`: Gate 3, human, on execution: the merge, always, unless the four conditions of `constraint/unattended-merge` hold (level, paths, CI, verdict).
+- `autonomy-level` [AC-9, AC-10] answers `maintainability`: `settings.autonomy.level` in `.scrumia/config.yaml` widens or narrows how far into execution the human reaches, without ever removing gate 3. `guided` adds a human check on each ticket's scoping, a second decision before any agent starts; `assisted` and `autonomous` do not.
 
 ## Technical
 
@@ -71,3 +73,10 @@
 - `missing-rule-stops-the-run` (limit) [AC-7] proves `missing-rule-escalates`: Given an execution run that finds a business rule missing, or contradicted by another feature, when the contradiction surfaces, then the run stops, comments on the issue, and asks the business role, then the person when the role cannot answer, instead of deciding the rule itself. Test: none automated. Read from the ticket's comments.
 - `scoped-by-hand-and-said` (limit) [AC-8] proves `no-discovery-module`: Given the discovery slot is empty in `.scrumia/config.yaml`, when an idea needs scoping, then the human scopes it by hand into a ticket, and the absence of a scoping pass is stated rather than silently improvised. Test: none automated. Read from the configuration and the ticket.
 - `guided-asks-before-execution` (nominal) [AC-9] proves `autonomy-level`: Given `settings.autonomy.level` is `guided`, when a ticket finishes scoping, then the human validates the transition to execution before an agent starts it. Test: none automated. Read from the configuration and the ticket.
+
+## Assessment
+
+- `security` (treated): No test is automated, and every change goes through these checks. Probability 2.
+- `contracts` (irrelevant): No app implements it, so nothing is sent between apps.
+- `personal-data` (irrelevant): It says who decides what from idea to merge; it keeps no data about anyone.
+- `accessibility` (irrelevant): It has no screen of its own.

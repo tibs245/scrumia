@@ -2,6 +2,8 @@
 
 - icon: fingerprint-pattern
 - params: record, substance, terms, token
+- impact: 2
+- usage: 2
 
 ## Why
 

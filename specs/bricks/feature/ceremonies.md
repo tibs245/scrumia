@@ -5,6 +5,8 @@
 - uses: mechanism/retrospective
 - uses: mechanism/debt-audit
 - implemented: plugins/scrumia-teams
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -26,7 +28,7 @@
 - `test-one-not-a-calendar` [BR-1]: No ceremony triggers on time alone. A calendar may bound when it is convenient to look, at a sprint's end or a milestone; what fires a ceremony is a recorded fact or a human call. An occasion fired by a date mobilises the human whether or not there is anything to decide.
 - `test-two-input-exists` [BR-2]: A ceremony reads artefacts written before it starts. One whose first job is to collect facts by conversation is a recording defect wearing a ceremony's name: what gets fixed is the recording.
 - `test-three-its-own-artefact` [BR-3]: A ceremony that leaves no artefact of its own, queryable once everyone has left, is dropped and not kept for form's sake. An artefact the ordinary ticket path would have produced anyway, such as a pull request, is not its own.
-- `the-class-is-judged-not-the-run`: The tests judge the ceremony, not one run of it. A run that reads the facts and finds nothing worth changing is a correct outcome; what a run may never do is leave no trace of having looked.
+- `the-class-is-judged-not-the-run` answers `observability`: The tests judge the ceremony, not one run of it. A run that reads the facts and finds nothing worth changing is a correct outcome; what a run may never do is leave no trace of having looked.
 - `sync-or-async-with-its-reason` [BR-4]: Synchronous or asynchronous is decided per ceremony and stated with its reason. Asynchronous is the expected answer, because an input already written needs nobody present at the same moment. A human's decision inside an asynchronous ceremony is a decision point, not a reason to make it synchronous.
 
 ### admitted: What was kept or dropped
@@ -46,7 +48,7 @@
 - `reason-two-cannot-degrade`: Second reason: a module may not assume another slot is filled (`feature/modular-composition`), and one whose entire input is the tracker's record has nothing left to do when that slot is empty. A capability that cannot degrade is in the wrong place.
 - `reason-three-slotless-is-no-way-out`: Third reason: `scrumia-core` and `scrumia-rules` fill no slot because they describe the composition; ceremonies consume it, and nothing found justifies inventing a third kind of module.
 - `refusal-has-no-adr-yet`: This refusal carries no stated cost or reopen condition, which is what an ADR is for (as `docs/adr/0013-tracker-stays-one-slot.md` does for a neighbouring one). Whether it belongs in an ADR is an open question; until it is settled, this is the decision's only home.
-- `where-a-skill-would-land`: If automation is ever written, it is one more skill in an existing module (`docs/modules.md`), the one that holds the knowledge its findings need, not the one where the output is filed.
+- `where-a-skill-would-land` answers `maintainability`: If automation is ever written, it is one more skill in an existing module (`docs/modules.md`), the one that holds the knowledge its findings need, not the one where the output is filed.
 - `what-each-would-need`: The debt audit's missing part, the gap between spec and code, needs the `specs` slot's knowledge. The retrospective needs the grid and the roles' judgement, both the `team` slot's, which also makes the edits to its `execution` settings.
 
 ## Criteria
@@ -59,3 +61,10 @@
 - `gather-fails-test-three` (limit) [AC-6, BR-3] proves `sprint-gather-not-admitted`, `test-three-its-own-artefact`: Given the closing gather of `scrumia-sprint`, a named occasion at a boundary reading across several runs, when it is checked against the third test, then it is not admitted, because all it reports is a second copy of something recorded and it survives nothing itself. Test: none automated. Checked by reading the skill.
 - `module-refused-on-a-named-reason` (limit) [AC-12, BR-7] proves `no-module-no-slot`, `reason-one-no-new-question`, `reason-two-cannot-degrade`, `reason-three-slotless-is-no-way-out`: Given someone proposes `scrumia-ceremonies` as a module, or a `ceremonies` slot, when the proposal is checked against this feature, then it is refused, and the refusal names which of the three reasons it fails; a refusal that cites none has not applied this rule. Test: none automated. Checked by reading the refusal.
 - `new-question-reopens-the-answer` (limit) [AC-12] proves `reason-one-no-new-question`, `reason-two-cannot-degrade`: Given a candidate capability whose question no existing slot asks, and which would still have something to do with the tracker slot empty, when it is checked against the same three reasons, then none refuses it, and which module owns it is reopened instead of settled by this feature's precedent. Test: none automated. Checked by reading the proposal.
+
+## Assessment
+
+- `contracts` (irrelevant): It has no app and no format of its own: it reads and writes records that other features shape.
+- `performance` (irrelevant): It is run now and then on a few records, and nobody waits on it.
+- `accessibility` (irrelevant): It has no screen: it is a way of working on the records of the project.
+- `errors` (irrelevant): It is a set of rules for choosing occasions, with no program that can fail.

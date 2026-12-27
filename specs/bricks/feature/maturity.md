@@ -5,6 +5,8 @@
 - uses: data/maturity-assessment
 - sketch: sketches/maturity.html
 - implemented: plugins/scrumia-maturity, studio
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -25,7 +27,7 @@
 
 ### aspects: What is looked at
 
-- `aspects`: Each aspect is switched on or off by the project: `contracts`, `duplication`, `security`, `observability`, `performance`, `reliability`, `maintainability`, `personal-data` (with GDPR), `accessibility` and `errors`. A project adds its own with a name and the sentence that says what it asks. Setting the module up writes them all on.
+- `aspects` answers `maintainability`: Each aspect is switched on or off by the project: `contracts`, `duplication`, `security`, `observability`, `performance`, `reliability`, `maintainability`, `personal-data` (with GDPR), `accessibility` and `errors`. A project adds its own with a name and the sentence that says what it asks. Setting the module up writes them all on.
 - `switched-off`: An aspect switched off is neither asked, counted nor shown. What the specs already say of it stays in them.
 - `areas`: A project chooses the areas that are measured, the ones its features already hang from. With none chosen, all are. A shared brick is measured when a measured feature includes it.
 - `set-aside`: An aspect left out is either ignored on purpose (a proof of concept, too costly, no infrastructure yet) or not relevant (useless, beside the subject, risk too low), with its reason. One that is not relevant counts as treated. A line without its reason is refused, like any line outside the format.
@@ -35,7 +37,7 @@
 ### confirming: Who confirms
 
 - `counted-then-read-again`: The studio counts what is written, an agent reports what is incoherent, vague or said twice, and a person confirms.
-- `to-reread`: Confirming writes who confirmed, when, and the fingerprint of the brick and of each brick it includes, without their assessments. A brick is to be read again as soon as one of those differs; one never confirmed is shown as never confirmed.
+- `to-reread` answers `personal-data`: Confirming writes who confirmed, when, and the fingerprint of the brick and of each brick it includes, without their assessments. A brick is to be read again as soon as one of those differs; one never confirmed is shown as never confirmed.
 
 ### risk: The spec risk
 
@@ -49,12 +51,12 @@
 ### stability: Stability
 
 - `stability`: Stability is of a feature. It counts the bugs that name it, as `data/github-labels.a-bug-names-its-feature` says, created in the last 120 hours, open or closed, except those closed as not planned or duplicate: none is stable, one is to watch, two is not stable, three or more is unstable. A single bug with a spec risk of 9 or more makes it unstable.
-- `stability-unknown`: When no tracker is composed or its tickets cannot be read, stability is unknown, never stable, and the reason is said.
+- `stability-unknown` answers `reliability`, `errors`: When no tracker is composed or its tickets cannot be read, stability is unknown, never stable, and the reason is said.
 - `stability-waits-for-the-tickets`: The studio reads the tracker for the stability at the same moment as for the open bugs, when the person asks: until then it says it is not read yet. The command reads the tracker when it is run.
 
 ### module: A module of its own
 
-- `own-module`: Measuring and analysing maturity is a module of its own, `scrumia-maturity`. A project without it has none of its points, views or commands, and its specs are checked as before.
+- `own-module` answers `maintainability`: Measuring and analysing maturity is a module of its own, `scrumia-maturity`. A project without it has none of its points, views or commands, and its specs are checked as before.
 - `its-skills`: The module brings the skill `scrumia-maturity-setup`, which writes its settings, the skill `scrumia-maturity-assess`, which reads bricks, says what is incoherent, vague or said twice and writes nothing before a person confirms, and the command `scrumia-maturity`, which gives what the views show and writes a confirmation.
 - `settings`: The module is configured when the project declares it and its `params` hold `aspects`, one switch per name; `areas`, a list, is optional. Both are read through the settings cascade. In the studio, the drawer of the module shows each aspect as a switch and the areas as a text.
 - `documented`: The module documents itself in its own folder: how to set it up, what each aspect asks, the format of what is written with a filled example, how each level is computed, and what is shown without a tracker.
@@ -69,7 +71,7 @@
 ### risk
 
 - `highest-risk`: A brick shows its highest risk, with the number of its risks and of its points not analysed beside it.
-- `risk-analysis`: A risk analysis view lays out the points, their coverage and their risks for all features, each level in a colour and always also in words or a figure.
+- `risk-analysis` answers `accessibility`: A risk analysis view lays out the points, their coverage and their risks for all features, each level in a colour and always also in words or a figure.
 - `risk-beside-debt`: Among the features that owe the most, the highest spec risk stands beside the debt, under its own name.
 
 ### module
@@ -95,3 +97,9 @@
 - `apart-on-the-screen` (nominal) proves `page`, `nothing-asked-twice`, `usage-informs-probability`: Given a feature with six aspects looked at out of ten, when its page is opened, then a card marked optional says so apart from how far the feature is, and an aspect nobody looked at carries no warning. Test: `studio/tests/shop.js`.
 - `risks-side-by-side` (nominal) proves `risk-analysis`, `risk-beside-debt`: Given a feature whose highest spec risk is 12 and two others where none is known, when the risks are laid out, then it comes first with its figure and its word, the others are set apart as not known yet, and its 12 stands beside its debt. Test: `studio/tests/shop.js`.
 - `asked-with-the-open-bugs` (nominal) proves `stability-waits-for-the-tickets`, `highest-risk-is-of-the-spec`: Given a feature whose tickets nobody asked for, when the person has its bugs counted, then its stability replaces "not read yet" and its highest spec risk is the same. Test: `studio/tests/shop.js`.
+
+## Assessment
+
+- `security` (irrelevant): It reads specs and adds levels to the project files; who may change those is decided by the repository.
+- `observability` (irrelevant): A failure shows at once to the person who runs the command or opens the page.
+- `performance` (irrelevant): It counts lines in local files, and reads the tracker only when asked.

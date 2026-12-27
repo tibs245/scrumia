@@ -2,6 +2,8 @@
 
 - icon: funnel
 - generic: The skills and the studio both read the board, and must give the same answer.
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -15,16 +17,16 @@
 
 ### complete: Getting a complete answer
 
-- `through-scrumia-board`: No skill composes a `gh project` call to read the board. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read of a skill or an agent goes through `scrumia-board`, which always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.
+- `through-scrumia-board` answers `reliability`: No skill composes a `gh project` call to read the board. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read of a skill or an agent goes through `scrumia-board`, which always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.
 - `filter-not-a-bigger-limit`: A read is narrowed by milestone, by status or by query. Raising `--limit` is a workaround for one read: a bigger board outgrows it again.
-- `empty-is-suspect`: A filtered read that returns nothing while the board holds items is flagged `filter_suspect`. Nothing is reported as nothing to do before that flag is checked.
+- `empty-is-suspect` answers `reliability`, `observability`: A filtered read that returns nothing while the board holds items is flagged `filter_suspect`. Nothing is reported as nothing to do before that flag is checked.
 
 ### set-aside: Closed tickets and discussions
 
-- `subtract-not-drop`: What a read takes out of the columns arrives in a group of its own, named and counted. A read that silently returned fewer items than the board holds would be a filtered read that lies.
+- `subtract-not-drop` answers `observability`: What a read takes out of the columns arrives in a group of its own, named and counted. A read that silently returned fewer items than the board holds would be a filtered read that lies.
 - `discussion-subtracted-once`: Issues labelled `discussion` are taken out in the board read, not in each reading's prose, where each could forget it separately and its output would not show it. That covers the status reading, the next-step reading and any reading added later.
 - `label-before-state`: The `discussion` label is applied before the split on the issue's state. A discussion is normally closed once settled and never had a pull request, so splitting on state first would report it as a ticket abandoned mid-flight, the opposite of what it is.
-- `fallback-says-so`: When the board is unreachable or not configured, the status reading falls back to a plain issue list; it then excludes the label itself and says in its report that it did. It is the only place where the subtraction is a reader's own.
+- `fallback-says-so` answers `observability`, `errors`: When the board is unreachable or not configured, the status reading falls back to a plain issue list; it then excludes the label itself and says in its report that it did. It is the only place where the subtraction is a reader's own.
 
 ### settled: Finding settled work
 
@@ -42,11 +44,11 @@
 
 ### complete
 
-- `short-read-confirmed` [AC-4]: A filtered, non-empty read confirms its own `totalCount` before returning: it issues the same query again, backing off between checks, until two consecutive reads agree or a small retry budget runs out. This is internal to `scrumia-board` and changes no output field.
+- `short-read-confirmed` [AC-4] answers `reliability`: A filtered, non-empty read confirms its own `totalCount` before returning: it issues the same query again, backing off between checks, until two consecutive reads agree or a small retry budget runs out. This is internal to `scrumia-board` and changes no output field.
 
 ### set-aside
 
-- `state-in-one-call` [AC-8]: The issues' `state` is fetched in one batched call, not one per item.
+- `state-in-one-call` [AC-8] answers `performance`: The issues' `state` is fetched in one batched call, not one per item.
 
 ## Criteria
 
@@ -59,3 +61,7 @@
 - `not-planned-is-not-merged` (limit) proves `closed-without-pr-group`: Given a ticket closed as not planned or as a duplicate that the project's automation moved to `Done`, when the board is read, then it is under `closed_without_pr` and not in `Done`. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
 - `discussion-is-not-waiting-work` (limit) [AC-13] proves `discussion-subtracted-once`: Given issues on the board, one of them labelled `discussion`, when the status reading and the next-step reading count what is waiting to be started, then it is not among them and neither recommends refining it; the label declared with no reading subtracting it fails this. Test: `plugins/scrumia-github-project/scripts/test_board.sh`, the checks named AC-13, for the board read; none automated for the two readings.
 - `discussion-still-returned` (limit) [AC-13] proves `subtract-not-drop`, `three-groups`: Given the same board and a reader looking for the discussion itself, when the board is read, then the item is returned, in a group of its own and counted there, and the read's totals still account for it. Test: `plugins/scrumia-github-project/scripts/test_board.sh`, the checks named AC-13.
+
+## Assessment
+
+- `reliability` (treated): Short reads right after cards move were already seen, as `serves` and `origin` say. Probability 2.

@@ -2,6 +2,8 @@
 
 - icon: compass
 - uses: data/module-location
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -28,7 +30,7 @@
 - `the-machines-half` [BR-6]: The path `shared` resolves to is `SCRUMIA_SHARED_DIR`, in `.scrumia/.env.local`; `shared:acme-conventions` is looked for at `$SCRUMIA_SHARED_DIR/acme-conventions`. The file is never committed: a repository that versions it has put back the machine path this rule removes. A clone arriving without it is the right starting state, and reports declared absences.
 - `a-path-not-a-setting` [BR-6]: `.scrumia/.env.local` holds this machine's paths and says where a module is; `.scrumia/config.local.yaml` holds this machine's values and says what a module is configured with. Both are gitignored, for the same reason. `SCRUMIA_SHARED_DIR` carries no value a module reads, so it is outside the settings cascade.
 - `the-environment-wins` [BR-6]: A variable already set in the environment wins over the file, so one run can be pointed at another checkout without editing a machine's state, and tests and CI need no fixture file.
-- `an-empty-file-is-reported` [BR-6]: A `.scrumia/.env.local` that sets nothing, or names a directory that is not there, is reported. Read as an empty location it would take every `shared:` module with it, and every register would simply render shorter.
+- `an-empty-file-is-reported` [BR-6] answers `observability`: A `.scrumia/.env.local` that sets nothing, or names a directory that is not there, is reported. Read as an empty location it would take every `shared:` module with it, and every register would simply render shorter.
 - `whoever-resolves-loads-it` [BR-6]: Every reader that turns a declaration into a location loads that file; one that skipped it would report absent a module the machine can reach.
 
 ### matching: Matching a name to a copy
@@ -41,8 +43,8 @@
 ### two-answers: When two copies answer
 
 - `shadow` [BR-5, BR-7]: A declaration that names no location (only the retired list shape), answered by one module in each of several locations, is a shadow: the narrowest wins, is used, and is reported every time with the others and with the fix, key the declaration by source. Refusing to run one would punish a project for a grammar it is being migrated off.
-- `conflict` [BR-7]: One declaration answered by two distinct modules in the location it names is a conflict, reported naming both directories; neither is used and nothing picks between them silently. Both may sit in one location: a fork checked out beside the module it forked. Where a shadow's narrowest location itself holds two of the answers, nothing is narrowest and it is a conflict again.
-- `a-conflict-blocks-one-module` [BR-9]: A conflict blocks the declaration it applies to and nothing else: that module contributes no directive to any register, everything else resolves and renders, and the conflict is named on the error stream every time it is reached. It is fatal only at the dependency check, which exits non-zero on it. If it only shortened a table, a module would be silently missing; if it stopped every skill, one ambiguity would make a project that cannot be worked in.
+- `conflict` [BR-7] answers `errors`: One declaration answered by two distinct modules in the location it names is a conflict, reported naming both directories; neither is used and nothing picks between them silently. Both may sit in one location: a fork checked out beside the module it forked. Where a shadow's narrowest location itself holds two of the answers, nothing is narrowest and it is a conflict again.
+- `a-conflict-blocks-one-module` [BR-9] answers `reliability`: A conflict blocks the declaration it applies to and nothing else: that module contributes no directive to any register, everything else resolves and renders, and the conflict is named on the error stream every time it is reached. It is fatal only at the dependency check, which exits non-zero on it. If it only shortened a table, a module would be silently missing; if it stopped every skill, one ambiguity would make a project that cannot be worked in.
 
 ### broken: Gone or unreadable
 
@@ -51,7 +53,7 @@
 
 ### reports: What gets reported
 
-- `location-is-reported` [BR-5]: Resolution states the location each module came from. Otherwise a local copy that diverged from a published module could be the one running with nothing saying so, and the composition would describe a module nobody executes.
+- `location-is-reported` [BR-5] answers `observability`: Resolution states the location each module came from. Otherwise a local copy that diverged from a published module could be the one running with nothing saying so, and the composition would describe a module nobody executes.
 - `declares-not-runs` [BR-6]: A reader that only repeats what the configuration declares resolves nothing and needs nothing, and does not phrase its output as presence: its heading says these are the modules this project declares, never the ones it runs. The table `compose-status.sh` prints is one of these.
 
 ## Contract
@@ -79,7 +81,7 @@
 
 ### machine-paths
 
-- `reading-the-env-file` [BR-6]: One `KEY=value` per line. Blank lines and lines without `=` are skipped, which is what makes a comment a comment; surrounding quotes are dropped. Nothing else is interpreted and nothing is expanded: reading a machine's file as a shell is how a configuration executes. `SCRUMIA_SHARED_DIR` is the only variable read.
+- `reading-the-env-file` [BR-6] answers `security`: One `KEY=value` per line. Blank lines and lines without `=` are skipped, which is what makes a comment a comment; surrounding quotes are dropped. Nothing else is interpreted and nothing is expanded: reading a machine's file as a shell is how a configuration executes. `SCRUMIA_SHARED_DIR` is the only variable read.
 
 ### matching
 
@@ -110,3 +112,7 @@
 - `no-outside-path-versioned` (nominal) [AC-9, BR-6] proves `no-path-outside-the-project`, `the-machines-half`, `location-in-the-key`: Given a project running a module from a shared checkout, when every file the repository versions is read, then the module is keyed `shared:<module>` with nothing beside it stating its location, no path outside the project appears, the path comes from `.scrumia/.env.local`, and that file is excluded from version control. Test: `tools/test_scrumia_extends.py` > `test_ac9_ac10_no_versioned_path_and_no_installation` (the exclusion).
 - `env-file-as-people-write-it` (limit) [AC-9, BR-6] proves `reading-the-env-file`, `an-empty-file-is-reported`: Given `.scrumia/.env.local` with an `export` prefix, spaces around the `=`, a quoted value, a trailing space or a comment above, when resolution reads it, then the shared location resolves in every case; where it names nothing, or a directory not on this machine, that is reported. Test: `tools/test_scrumia_extends.py` > `test_env_local_is_read_or_reported_never_silently_empty`.
 - `withdrawn-is-not-absent` (nominal) proves `withdrawn-declaration`, `withdrawn-read-from-the-source`: Given two declared modules this machine lacks, one that its marketplace still lists and one that it does not, when the dependency check runs, then it fails on the second alone, naming the module, its source and the marketplace; and with no listing to read, it fails on neither. Test: `tools/test_scrumia_extends.py` > `test_ac14_a_withdrawn_module_fails_the_check_and_an_absent_one_does_not`.
+
+## Assessment
+
+- `observability` (treated): A known limit: two keys that name one folder load a module twice, and nothing says so. Probability 2.

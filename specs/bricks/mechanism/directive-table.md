@@ -2,6 +2,8 @@
 
 - icon: list-checks
 - uses: constraint/contributions-name-no-consumer
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -12,7 +14,7 @@
 
 ### reading: Reading the table
 
-- `skill-states-its-goal-and-stops` [BR-10]: A main skill states its description and its goal, and stops. What it must apply is contributed by other modules as data and rendered on demand into one table, never recomposed by the agent from one module's prose about another: nothing checks such a recomposition, the prose copies it produces outlive their original.
+- `skill-states-its-goal-and-stops` [BR-10] answers `duplication`: A main skill states its description and its goal, and stops. What it must apply is contributed by other modules as data and rendered on demand into one table, never recomposed by the agent from one module's prose about another: nothing checks such a recomposition, the prose copies it produces outlive their original.
 - `never-merged-into-fragments` [BR-10]: The table is never merged into the fragments' content. It orders contributions; inside a module, that module's own routing table orders its files.
 - `order-is-the-composition-s`: The order is the composition's, never a module's: project-local first, then the modules the app declares, then the project-wide ones; `required` before `optional` within a tier. Specific beats generic, and a project override beats both. A module does not rank itself against modules it has never heard of.
 - `arbitrates-nothing` [BR-12]: The table arbitrates nothing. Two contributions whose prose contradicts each other are both printed, in the computed order; resolving them is a composition decision a person makes, not one a generator, which cannot read English, may make silently. What the mechanism claims is only that they are visible in one place.
@@ -21,11 +23,11 @@
 
 - `register-is-a-question` [BR-1]: A register is a question, not a module. An extension point exists independently of whether any installed module currently contributes to it; a register nothing extends yields an empty table, which is an answer and not a failure.
 - `one-skill-opens-it` [BR-8]: A module opens a register by naming it, the main skill that consumes it, and its purpose. A register is opened by exactly one main skill, and may be extended by any number of modules. Two modules opening the same register is a conflict named by the check, never arbitrated by declaration order: `modules` carries no order to arbitrate by.
-- `open-vocabulary`: A module may open a register nobody had. There is no kernel-owned list: the vocabulary of a project is the union of what its installed modules open, so the only honest answer to "which registers exist here" is to ask the tool. A closed list would forbid a third-party module anything the kernel did not anticipate without a `scrumia-core` release. The cost is that a typo in a register name produces silence instead of an error, which is why an unmatched contribution is a named finding of the check.
+- `open-vocabulary` answers `observability`: A module may open a register nobody had. There is no kernel-owned list: the vocabulary of a project is the union of what its installed modules open, so the only honest answer to "which registers exist here" is to ask the tool. A closed list would forbid a third-party module anything the kernel did not anticipate without a `scrumia-core` release. The cost is that a typo in a register name produces silence instead of an error, which is why an unmatched contribution is a named finding of the check.
 
 ### contributing: Writing an instruction
 
-- `data-and-nothing-else`: A contribution is data: no executable, no condition, no logic. Contributing costs one file, since a module is discovered from the environment the harness already provides. A fragment path that leaves the module is refused.
+- `data-and-nothing-else` answers `security`: A contribution is data: no executable, no condition, no logic. Contributing costs one file, since a module is discovered from the environment the harness already provides. A fragment path that leaves the module is refused.
 - `one-fragment-one-scope`: When writing an extension, one fragment has one scope. A guide covering three principles can only be contributed whole, to every register at once, at whatever obligation fits the loosest of the three; splitting buys the ability to require one for implementation and leave another optional for review.
 - `summary-says-what-it-says`: The `summary` is written as what the fragment says, not what it is about. "One reason to change per unit" is usable without opening the file; "About the Single Responsibility Principle" is not, and an agent that must open every row has gained nothing over reading the whole module.
 - `required-is-a-promise`: `required` is a promise that every unit of work in scope obeys the directive. One marked required that applies only sometimes teaches an agent to discount the column.
@@ -33,7 +35,7 @@
 
 ### computing: How it is computed
 
-- `nothing-stored`: The table is computed when asked and thrown away: no artefact to commit, no digest to verify, no drift to gate, nothing to rebuild after adding a module. The accepted cost is that the answer depends on the environment at the moment of the call: a module enabled but not yet restarted into contributes nothing, silently, until the check is run.
+- `nothing-stored` answers `observability`: The table is computed when asked and thrown away: no artefact to commit, no digest to verify, no drift to gate, nothing to rebuild after adding a module. The accepted cost is that the answer depends on the environment at the moment of the call: a module enabled but not yet restarted into contributes nothing, silently, until the check is run.
 
 ## Technical
 
@@ -51,7 +53,7 @@
 
 - `pipeline`: Four steps, nothing stored in between: discover the module roots; keep the ones this project runs, for this app; collect from each `<root>/extends.json` the rows for the asked register; add the project's own `.scrumia/extends.json` and order everything. One table is printed.
 - `resolved-at-every-call`: A module's contributions are read from its own `extends.json` at every call, and a fragment's path, the module root joined with `read`, is worked out at print time. Every input is already on disk, so recomputing is cheap.
-- `writes-nothing-anywhere`: The tool writes nothing: not a cache, not a temporary file, not a lock. It is therefore safe to call from inside any skill, at any point, including concurrently across the worktrees a sprint opens.
+- `writes-nothing-anywhere` answers `reliability`: The tool writes nothing: not a cache, not a temporary file, not a lock. It is therefore safe to call from inside any skill, at any point, including concurrently across the worktrees a sprint opens.
 - `bash-and-jq-only`: `scrumia-extends` needs `bash` and `jq` and nothing else, because it runs in sessions that may have no Python environment configured. The YAML is read by `yq` or by `python3` with PyYAML, whichever the machine has, the same loader `scrumia-board` and `scrumia-pick-model` use, never a third dependency.
 - `bash-three-two`: `/bin/bash` is 3.2 on macOS and mis-parses the closing parenthesis of a `case` pattern inside a command substitution; the affected code uses a suffix test instead, with the reason in a comment beside it.
 
@@ -65,3 +67,7 @@
 - `change-shows-at-once` (nominal) [AC-6] proves `nothing-stored`: Given a project whose directive table was consulted, and whose composition has since changed (a module added to `modules`, or a module's own contributions edited), when the table is asked for again, then it reflects the change immediately, with no build step, no artefact in the repository to regenerate, and no staleness to detect or refuse. Test: none automated. Checked by changing the composition and asking again.
 - `override-beats-specific-beats-generic` (limit) [AC-8] proves `order-is-the-composition-s`: Given an implementation module and a module refining it contributing to the same register for the same app, and a project that has written its own row for the contested point, when the directives are asked for, then the project's own row is printed first, then the app's modules, then the project-wide ones, and no module has declared any ranking of itself against another. Test: none automated. Checked by reading the table and the modules' `extends.json`.
 - `contradiction-printed-twice` (limit) [AC-14, BR-12] proves `arbitrates-nothing`: Given two modules whose directives, in prose, contradict each other on the same point, when both are printed for the same register, then both rows appear, in the computed order, with nothing dropped and nothing marked as superseded, and resolving the contradiction is left to the person composing the project. Test: none automated. Checked by reading the table of such a composition.
+
+## Assessment
+
+- `observability` (treated): Two silent cases are written as known limits, in `nothing-stored` and `open-vocabulary`, until the check is run. Probability 3.

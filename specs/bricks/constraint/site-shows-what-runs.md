@@ -1,6 +1,8 @@
 # The site shows the composition this repository runs, never an example
 
 - icon: eye
+- impact: 3
+- usage: 3
 
 ## Why
 

@@ -18,6 +18,8 @@
 - part: feature/studio-projects
 - part: feature/studio-settings
 - part: feature/studio-preferences
+- impact: 3
+- usage: 4
 
 ## Why
 

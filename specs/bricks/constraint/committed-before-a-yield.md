@@ -1,6 +1,8 @@
 # Work is committed before control is given away
 
 - icon: save
+- impact: 4
+- usage: 4
 
 ## Why
 
@@ -9,9 +11,9 @@
 
 ## Rules
 
-- `commit-before-yield`: An execution commits its in-flight work to the ticket's branch before the run yields control. A yield is any pause that hands the next move to someone else: a role review, a sub-agent, a human verdict, a wait on a check.
+- `commit-before-yield` answers `reliability`: An execution commits its in-flight work to the ticket's branch before the run yields control. A yield is any pause that hands the next move to someone else: a role review, a sub-agent, a human verdict, a wait on a check.
 - `no-list-of-yields`: The rule is the general case: it covers every yield point, including one that no skill lists yet.
-- `the-branch-carries-the-work`: What carries an execution's output is the branch, not the working tree nor its directory. The tree belongs to whatever process holds it, and that process can vanish while the run is paused; a branch survives it. Uncommitted work is not work the run may assume it still has.
+- `the-branch-carries-the-work` answers `reliability`: What carries an execution's output is the branch, not the working tree nor its directory. The tree belongs to whatever process holds it, and that process can vanish while the run is paused; a branch survives it. Uncommitted work is not work the run may assume it still has.
 - `uncommitted-is-not-reviewed`: A reviewer asked for a verdict is reading the branch, so uncommitted work is not under review.
 
 ## Criteria

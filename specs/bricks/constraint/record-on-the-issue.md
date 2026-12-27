@@ -2,6 +2,8 @@
 
 - icon: message-square-text
 - params: record
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -10,8 +12,8 @@
 
 ## Rules
 
-- `comment-on-the-issue` [AC-10, AC-15, AC-16]: {record} is a comment on the ticket's own issue. The issue exists independently of the run, so the comment survives a run that dies before `gh pr create`.
-- `pull-request-only-echoes`: The pull request body repeats {record} for whoever reads the diff. That copy is a courtesy, never the record.
+- `comment-on-the-issue` [AC-10, AC-15, AC-16] answers `reliability`: {record} is a comment on the ticket's own issue. The issue exists independently of the run, so the comment survives a run that dies before `gh pr create`.
+- `pull-request-only-echoes` answers `duplication`: The pull request body repeats {record} for whoever reads the diff. That copy is a courtesy, never the record.
 
 ## Criteria
 

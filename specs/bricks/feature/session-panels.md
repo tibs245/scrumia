@@ -5,6 +5,8 @@
 - part: feature/questions-inbox
 - part: feature/issues-table
 - part: feature/roadmap
+- impact: 2
+- usage: 2
 
 ## Why
 

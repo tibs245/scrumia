@@ -11,6 +11,8 @@
 - sketch: sketches/studio-contracts.html
 - sizes: half, computer
 - implemented: studio
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -32,3 +34,8 @@
 - `an-example-is-read-once` (limit) proves `contract-page`: Given a contract, when its page is opened, then an example is not repeated as a criterion further down. Test: `studio/tests/shop.js`.
 - `data-of-an-area` (nominal) proves `drawn-data`: Given the drawing of the data, when an area is chosen, then the data none of its features uses are gone. Test: `studio/tests/shop.js`.
 - `held-stands-after-holder` (limit) proves `drawn-data`: Given data that hold others, and two that hold each other, when they are drawn, then each stands after what holds it and none is missing. Test: `studio/ui/tests/contracts.test.ts`.
+
+## Assessment
+
+- `personal-data` (irrelevant): It shows the shape of what apps exchange, and keeps nothing about a person.
+- `observability` (irrelevant): The person reads the screen, and nothing goes on behind it.

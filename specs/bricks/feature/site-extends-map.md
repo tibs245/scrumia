@@ -11,6 +11,8 @@
 - leads: feature/site-module-pages (a module is chosen in the list that follows)
 - sketch: sketches/site-extends-map.html
 - implemented: site
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -28,7 +30,7 @@
 ## Rules
 
 - `shown-not-asserted`: The claim is carried by showing the mechanism, never by asserting it (`design/identity.md`). It is the most tempting place on the site to break that, because the mechanism is abstract and an assertion would be shorter.
-- `no-count-that-rots`: A number of registers, modules or directives is generated with the page or is not written: the composition changes.
+- `no-count-that-rots` answers `maintainability`: A number of registers, modules or directives is generated with the page or is not written: the composition changes.
 
 ## Screen
 
@@ -44,7 +46,7 @@
 - `no-edge-between-the-outer-columns`: Nothing joins the declaring skill and the contributing modules but the register, and the absence of an edge between them is the honest drawing.
 - `empty-register-is-real`: The empty register shown is one this repository really opens and nobody fills, such as `sprint`. It is the fact that tells this mechanism from a plugin registry.
 - `computed-by-position`: That the table is computed when asked and stored nowhere is not drawn, because a table beside some modules reads as taken from somewhere. Position carries it: under the columns the invocation `scrumia-extends implement`, and under it the table as its output.
-- `prose-says-it-too`: Whatever the figure shows is also in the section's prose, and its text alternative describes the mechanism, not the shapes.
+- `prose-says-it-too` answers `accessibility`: Whatever the figure shows is also in the section's prose, and its text alternative describes the mechanism, not the shapes.
 - `three-column-table`: The table lists the directives a register really carries in this repository: directive, what it says, which module it came from. Not the path of the fragment, which the tool also prints: it is for an agent, and is the column that would force a sideways drag.
 
 ### look: Colours, motion and shape
@@ -54,7 +56,7 @@
 - `motion-carries-the-order`: The columns arrive on `--stagger` and the table after the invocation: causality is motion's job (`design/identity.md`, decision 2). A section whose central fact is temporal and in which nothing moves is mute, which is a defect here. Motion is arrival only, and its absence costs nothing but that cue.
 - `nothing-opens-or-closes`: No disclosure, no tab, no state beyond what the page loads with. `#slots` earns its `<details>` by six rows with long answers; three beats and one figure do not.
 - `html-not-svg`: The figure is HTML and CSS. Inline SVG on this site means Hop, and the other mechanism figure, the run, is HTML: SVG would mean both the character and the diagram.
-- `turns-never-scrolls`: Below the width where three columns fit, the figure becomes a vertical list, each register then its contributors indented under it: same rows, same order, same words, nothing cut. A column that fell off would take half the argument with it. Only the table may scroll, inside the existing `.table-wrap`.
+- `turns-never-scrolls` answers `accessibility`: Below the width where three columns fit, the figure becomes a vertical list, each register then its contributors indented under it: same rows, same order, same words, nothing cut. A column that fell off would take half the argument with it. Only the table may scroll, inside the existing `.table-wrap`.
 
 ## Technical
 
@@ -72,3 +74,12 @@
 - `figure-not-the-only-carrier` (a11y) [AC-8] proves `prose-says-it-too`, `computed-by-position`: Given a reader who cannot see the figure, when the section is read as text, then its three facts, and the fourth carried by the position of the invocation, are each stated in the prose or in the figure's text alternative, which describes the mechanism rather than the shapes. Test: `tools/test_extends_map.py`, `test_ac8_figure_is_not_the_only_carrier`.
 - `changed-mechanism-makes-it-wrong` (limit) [AC-9] proves `renders-a-rule-it-does-not-own`: Given a change to what `feature/modular-composition` states about registers, contributions or rendering order, when it is reviewed, then this section is named among what the change invalidates and treated as stating something no longer true rather than as pending work, and the names and rows shown are checked again as in `every-name-is-real`. Test: none automated. A review obligation, on purpose: a build can check that names exist, it cannot compare the meaning of a spec with a figure.
 - `no-hard-written-count` (limit) [AC-10] proves `no-count-that-rots`: Given the section as written, when it is checked for claims about the composition, then any count of registers, modules or directives is generated with the page and none is written into the prose. Test: `tools/test_extends_map.py`, `test_ac10_no_count_that_rots`.
+
+## Assessment
+
+- `contracts` (irrelevant): Nothing is sent or received: it is one part of a page built ahead of time.
+- `security` (irrelevant): It shows only public facts about the project, takes nothing in and changes nothing.
+- `performance` (irrelevant): It is one small fixed figure and one table, built ahead of time.
+- `maintainability` (treated): No automatic check sees the figure become wrong when the mechanism changes (criterion changed-mechanism-makes-it-wrong). Probability 2.
+- `personal-data` (irrelevant): Nothing about a person is kept, shown or sent.
+- `errors` (irrelevant): Nothing is loaded, chosen or opened here, so a visitor meets no failure.

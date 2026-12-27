@@ -2,6 +2,8 @@
 
 - icon: mail-check
 - params: carried
+- impact: 3
+- usage: 2
 
 ## Why
 
@@ -10,5 +12,5 @@
 
 ## Rules
 
-- `counted-after` (essential) [BR-q10, BR-i8]: {carried} counts as delivered only once the prompt carrying it went through; a prompt refused further down leaves it to the next one.
-- `once` (essential) [BR-q9, BR-i8]: {carried} is delivered once.
+- `counted-after` (essential) [BR-q10, BR-i8] answers `reliability`: {carried} counts as delivered only once the prompt carrying it went through; a prompt refused further down leaves it to the next one.
+- `once` (essential) [BR-q9, BR-i8] answers `reliability`: {carried} is delivered once.

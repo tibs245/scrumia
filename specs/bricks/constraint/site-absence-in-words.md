@@ -2,6 +2,8 @@
 
 - icon: text-cursor-input
 - params: thing, words
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -11,4 +13,4 @@
 ## Rules
 
 - `never-left-out`: {thing} is shown, never omitted: a missing row says "we forgot", a stated absence says "we decided".
-- `said-in-words`: {thing} reads `{words}`. A dashed line may reinforce the words and is never the only signal, because a stroke style alone is not perceivable to everyone.
+- `said-in-words` answers `accessibility`: {thing} reads `{words}`. A dashed line may reinforce the words and is never the only signal, because a stroke style alone is not perceivable to everyone.

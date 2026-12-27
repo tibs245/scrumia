@@ -3,6 +3,8 @@
 - icon: route-off
 - uses: constraint/record-on-the-issue (record = "the deviation record")
 - uses: mechanism/find-a-record-by-its-tokens (record = "a deviation record", substance = "reason", terms = "'Deviation:' 'cell L/low'", token = "its `cell` token")
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -18,19 +20,19 @@
 
 ### writing: Writing the record
 
-- `posted-before-the-work`: Whoever runs the ticket posts it before the work starts, not at pull request time.
-- `reason-is-mandatory`: `Reason:` is not optional. A `Deviation:` line with no reason under it is non-compliant: it is reported as such, not counted as a deviation somebody explained.
+- `posted-before-the-work` answers `reliability`: Whoever runs the ticket posts it before the work starts, not at pull request time.
+- `reason-is-mandatory` answers `observability`: `Reason:` is not optional. A `Deviation:` line with no reason under it is non-compliant: it is reported as such, not counted as a deviation somebody explained.
 
 ## Data
 
 ### line: What the comment says
 
-- `shape`: Two lines: `Deviation: <kind> — cell <scope>/<risk> — policy <decision> — ran <model> — by <who>`, then `Reason: <why, in as many lines as it takes>`.
+- `shape` answers `contracts`: Two lines: `Deviation: <kind> — cell <scope>/<risk> — policy <decision> — ran <model> — by <who>`, then `Reason: <why, in as many lines as it takes>`.
 - `kind`: `override` when a human chose against the policy's answer; `split_refused` when a `split_or_<model>` cell preferred a split and the work proved indivisible.
 - `cell`: The scope and risk the policy read, in the axes' own vocabulary (`L/low`, `XL/medium`), not the project's label spelling; `unlabeled/<risk>` when the ticket carried no scope label and the policy answered on its configured default.
 - `policy`: What the policy answered, verbatim: a model name, `split_or_<model>`, or `split` for a cell that named no fallback.
 - `ran`: The model the ticket actually executed on.
-- `who`: For `override`, `human` and the handle whose decision it was; for `split_refused`, the skill that judged the work indivisible.
+- `who` answers `personal-data`: For `override`, `human` and the handle whose decision it was; for `split_refused`, the skill that judged the work indivisible.
 
 ## Technical
 

@@ -1,6 +1,8 @@
 # What fails in a composition, and what says so
 
 - icon: triangle-alert
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -16,7 +18,7 @@
 ### commands: Commands a module runs
 
 - `declares-what-it-runs` [BR-11]: A module declares the published names it executes, each qualified by the source that publishes it, in its `dependencies.jsonl`. The caller declaring its own edges is what lets a broken call site be found other than by reading prose.
-- `absent-is-not-silent` [BR-11]: A name that is absent is never read as "this module contributes nothing": that reading turns a plugin awaiting a restart into a silent claim that no rules apply.
+- `absent-is-not-silent` [BR-11] answers `reliability`: A name that is absent is never read as "this module contributes nothing": that reading turns a plugin awaiting a restart into a silent claim that no rules apply.
 - `source-is-a-claim` [BR-11]: The session `PATH` is one flat namespace shared with every enabled plugin, and a naming convention two marketplaces both follow does not separate them, so a dependency states whose name it is: a collision becomes something a check reports. Qualifying is not resolving: what a skill invokes is still the bare name, and nothing consults a source to decide what to run, which would be a capability registry through the back door.
 - `limit-grep-matches-a-string`: Known limit: the search that proves a skill runs the tool matches a string, so renaming the tool, or invoking it through a variable, defeats it. It is a backstop; a stricter one would fail on legitimate phrasing.
 
@@ -35,7 +37,7 @@
 
 ### registers
 
-- `orphan-contribution-is-an-error`: A contribution to a register nobody opens is an error because it is the silent one: a register name is a free string, one typo turns a module's whole contribution into a file nobody reads, and no other signal exists.
+- `orphan-contribution-is-an-error` answers `observability`: A contribution to a register nobody opens is an error because it is the silent one: a register name is a free string, one typo turns a module's whole contribution into a file nobody reads, and no other signal exists.
 - `nothing-for-an-empty-register`: A register nothing contributes to raises nothing in either: an empty table is an answer.
 
 ### verdicts
@@ -54,7 +56,7 @@
 ### registers
 
 - `opened-and-never-asked`: That a skill asks for the register its module opens is checked by searching that module's skills for the invocation. It catches what a declaration check cannot: a skill that opens an extension point, reads as covered, and applies nothing.
-- `no-second-list`: The set that search runs over is `registers.json`, deliberately. Refused: a second list, `reads`, naming the registers a module consults. Two lists that must agree eventually will not, and where they differed the second hid the defect the check exists for: `scrumia-specs` opened `find-spec`, `scrumia-specs-find` never asked, and `reads` did not list it.
+- `no-second-list` answers `duplication`: The set that search runs over is `registers.json`, deliberately. Refused: a second list, `reads`, naming the registers a module consults. Two lists that must agree eventually will not, and where they differed the second hid the defect the check exists for: `scrumia-specs` opened `find-spec`, `scrumia-specs-find` never asked, and `reads` did not list it.
 
 ## Criteria
 
@@ -62,3 +64,7 @@
 - `same-name-other-source` (limit) [AC-12, BR-11] proves `source-is-a-claim`, `error-in-both`: Given two marketplaces whose modules both publish an executable of the same name, and a module that declares running that name qualified by the source it expects, when the composition is checked, then the name is resolved to the module that actually publishes it, that module's own declared source is compared against the one claimed, and a mismatch is reported as a different command wearing the same name. Test: none automated. Checked by running `scrumia-extends --check` on such a composition.
 - `sourceless-publisher-unverifiable` (limit) [AC-12, BR-11] proves `softer-in-the-project`: Given the publishing module declares no source of its own, when the composition is checked, then the claim is reported as unverifiable, never as satisfied. Test: none automated. Checked by running `scrumia-extends --check` on such a composition.
 - `unqualified-refused-here-reported-there` (limit) [AC-12, BR-11] proves `softer-in-the-project`, `strict-where-authored`: Given a declaration that carries no source at all, when it is checked, then this repository's own validator refuses it, while a consuming project's check reports it and continues: an author's laxness does not block someone else's project. Test: for the refusal, `tools/test_module_check.py` > `test_ac10_extension_data`, through `scrumia-module check`, to which `tools/validate.py` delegates; none automated for the consuming project.
+
+## Assessment
+
+- `observability` (treated): A known limit: in a project that uses the modules, the check does not run by itself. A missing module stays silent until someone asks. Probability 3.

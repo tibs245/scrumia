@@ -2,6 +2,8 @@
 
 - icon: gavel
 - uses: constraint/names-not-numbers
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -37,8 +39,8 @@
 
 ### settling
 
-- `person-in-their-words`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs. Someone who chooses in the studio without giving a reason is not made to say one: the file records that they chose there, and which answer.
-- `too-heavy-for-an-agent`: An agent settles nothing alone when the impact is high or the domain is security or legal: it leaves the question open, with its suggestion.
+- `person-in-their-words` answers `security`: A decision settled by a person carries their words, in the language they used. An agent that has none cannot give the decision as theirs. Someone who chooses in the studio without giving a reason is not made to say one: the file records that they chose there, and which answer.
+- `too-heavy-for-an-agent` answers `security`: An agent settles nothing alone when the impact is high or the domain is security or legal: it leaves the question open, with its suggestion.
 
 ### sorting
 

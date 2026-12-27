@@ -2,6 +2,8 @@
 
 - icon: container
 - uses: constraint/committed-before-a-yield
+- impact: 4
+- usage: 3
 
 ## Why
 
@@ -12,9 +14,9 @@
 - `orchestrator-decides` [AC-19]: The orchestrator decides the execution mode of a batch: one worktree per ticket in parallel, sequentially after the previous one, in the main tree without isolation, or another shape. The choice depends on how many tickets there are, whether they conflict and whether they can run at once, which only the layer that assembled the batch knows; a ticket executing alone must not decide for itself.
 - `sprint-orchestrator` [AC-19]: Where the batch is a sprint assembled by `scrumia-teams`, that module sets the mode and creates the worktree, citing this rule.
 - `human-orchestrator` [AC-19]: Where the batch is a single ticket invoked directly by a human, outside any sprint, the human is the orchestrator and decides whether to isolate and how: the call to `scrumia-ticket` arrives with a working tree already on the ticket's branch, and the executor reads that precondition.
-- `one-layer-creates-the-worktree` [AC-19]: One layer creates the worktree, never two. The executor never calls `git worktree add`: a ticket that finds no branch on its cwd has been handed an inconsistent invocation, and stops with a comment on the issue rather than silently isolating. Both `scrumia-teams:scrumia-sprint` and `scrumia-github-project:scrumia-ticket` cite this rule and never restate it.
+- `one-layer-creates-the-worktree` [AC-19] answers `errors`: One layer creates the worktree, never two. The executor never calls `git worktree add`: a ticket that finds no branch on its cwd has been handed an inconsistent invocation, and stops with a comment on the issue rather than silently isolating. Both `scrumia-teams:scrumia-sprint` and `scrumia-github-project:scrumia-ticket` cite this rule and never restate it.
 - `relative-path-from-the-cwd` [AC-19]: The path `.worktrees/<type>/<n>-<slug>` names no absolute location: it resolves against the cwd of whoever runs `git worktree add`. That cwd may be a directory the harness later tears down: a pause that hands control to a sibling, a sub-agent whose workspace is reclaimed on return, the normal end of a session.
-- `what-they-create-may-vanish` [AC-19]: This holds for `scrumia-sprint` and for a human invoking `scrumia-ticket` directly alike: what they create may not survive them, so what they commit must.
+- `what-they-create-may-vanish` [AC-19] answers `reliability`: This holds for `scrumia-sprint` and for a human invoking `scrumia-ticket` directly alike: what they create may not survive them, so what they commit must.
 
 ## Criteria
 

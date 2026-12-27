@@ -3,6 +3,8 @@
 - icon: clipboard-pen
 - uses: constraint/one-module-standard
 - uses: data/module-manifest
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -25,22 +27,22 @@
 
 ### answer: What the answer holds
 
-- `reported-with-the-rule-and-its-url` [BR-7]: A finding names its rule by the qualified identifier of the feature that owns it, `module-anatomy/BR-4` or `modular-composition/BR-7`, since a bare `BR-7` names two different rules. A document it cites is an absolute URL: the check runs in projects that never had this repository's `specs/` tree (`docs/adr/0020-skill-extension-protocol.md`).
+- `reported-with-the-rule-and-its-url` [BR-7] answers `errors`: A finding names its rule by the qualified identifier of the feature that owns it, `module-anatomy/BR-4` or `modular-composition/BR-7`, since a bare `BR-7` names two different rules. A document it cites is an absolute URL: the check runs in projects that never had this repository's `specs/` tree (`docs/adr/0020-skill-extension-protocol.md`).
 
 ## Contract
 
 ### answer
 
-- `the-envelope`: `--json` emits an object with `ok` (a boolean), `state` (`clean`, `findings`, `not_a_module` or `error`), `module` and `findings`, a list of objects with `module`, `file`, `rule` and `message`. The envelope is fixed because two independent surfaces emit it.
-- `state-is-authoritative`: `state` says the outcome; a consumer never infers it from whether `findings` is empty.
+- `the-envelope` answers `contracts`: `--json` emits an object with `ok` (a boolean), `state` (`clean`, `findings`, `not_a_module` or `error`), `module` and `findings`, a list of objects with `module`, `file`, `rule` and `message`. The envelope is fixed because two independent surfaces emit it.
+- `state-is-authoritative` answers `contracts`: `state` says the outcome; a consumer never infers it from whether `findings` is empty.
 
 ### running: Running the check
 
 - `the-command`: `scrumia-module check [<path>]` judges one module, by default the working directory; `scrumia-module check --json` gives the same verdict unrendered. `check` is a subcommand because `scrumia-board` already has some, and authoring will need a sibling on the same noun rather than a second binary answering about the same object.
 - `reached-by-name` [BR-7]: `scrumia-core` publishes `scrumia-module` under its `bin/`, on `PATH` for every enabled plugin. A consumer invokes the name and never composes a path into the owning module (`docs/adr/0018-modules-reach-by-name.md`). It works in a project that never heard of this repository: the module being installed is enough.
-- `only-the-process-boundary`: The tool speaks through its exit status and `--json`, and a subprocess call is the only integration guaranteed. No consumer depends on the language it is written in. One wanting more than an exit status parses `--json`; importing it as a library would be reaching into another module, which the tool itself reports.
+- `only-the-process-boundary` answers `maintainability`: The tool speaks through its exit status and `--json`, and a subprocess call is the only integration guaranteed. No consumer depends on the language it is written in. One wanting more than an exit status parses `--json`; importing it as a library would be reaching into another module, which the tool itself reports.
 
-### exit-codes: What each exit code means
+### exit-codes answers `contracts`: What each exit code means
 
 - `exit-0`: `0`, checked with no finding: the module meets the standard.
 - `exit-1`: `1`, the tool failed: a dependency is missing or an input could not be read.

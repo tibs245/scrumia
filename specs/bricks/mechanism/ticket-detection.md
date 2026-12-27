@@ -3,6 +3,8 @@
 - icon: radar
 - uses: constraint/typed-by-the-person
 - uses: constraint/delivered-when-the-prompt-passes (carried = "the reminder for a ticket")
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -13,7 +15,7 @@
 - `named-in-a-prompt` [BR-i8]: Every ticket number written with a leading hash in a prompt the person typed is added to the table at once as not assessed. A prompt the person did not type is never read for ticket numbers.
 - `reminder` [BR-i8]: A typed prompt that names a ticket carries a reminder, labelled with the mod's name, asking the agent to read its status on the board and record it. A ticket already recorded or already reminded gets none.
 - `named-by-the-agent` [BR-i11]: The final text of each turn the agent completed is read as the person's prompt is: the tickets it names are added as not assessed, and the next prompt the person types carries the reminder. So a ticket the agent names alone reaches the table without depending on the agent remembering to call the tool.
-- `unfinished-turn` [BR-i11]: A turn that was interrupted, refused or failed is not read.
+- `unfinished-turn` [BR-i11] answers `reliability`: A turn that was interrupted, refused or failed is not read.
 - `never-its-own-words` [BR-i10]: The mod never reads what it wrote itself. Lines carrying the mod's own label are left out, so its reminder pasted back or quoted by the agent names nothing.
 - `not-a-ticket` [BR-i10]: Code spans and fenced code are left out. A number preceded by a word character, `&` or `/` (an entity, a link fragment) is not a ticket. A hash followed by a number with a leading zero (`0012`, `000`) is not a ticket, since a ticket number starts with 1 to 9. A number of more than six digits is not a ticket.
 - `limit-colours` [BR-i10]: Known limit: a colour written in digits only and not starting with 0 (`111`), outside code, is read as a ticket.

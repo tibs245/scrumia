@@ -2,6 +2,8 @@
 
 - icon: tags
 - uses: data/scope-label
+- impact: 2
+- usage: 3
 
 ## Why
 
@@ -14,7 +16,7 @@
 
 ## Rules
 
-- `a-label-has-a-reader`: A label is declared only when something queries it, or as a marker said to be for humans. A label nothing queries is documentation, not a filter.
+- `a-label-has-a-reader` answers `maintainability`: A label is declared only when something queries it, or as a marker said to be for humans. A label nothing queries is documentation, not a filter.
 
 ### axes: Size and risk labels
 
@@ -30,7 +32,7 @@
 ### bugs: Bugs, counted by feature
 
 - `a-bug-names-its-feature`: An issue that says something promised does not hold carries `bug` and names its feature. Something new to add, or a rule that changes, is not a bug.
-- `bugs-counted-by-feature`: `scrumia-board bugs` counts the open ones by the feature they name, or gives those of one feature. It reads the issues, not the board, because a bug nobody put on the board is still one. Those that name no feature are listed apart, and a count that stopped at its limit says so. For stability, it also gives those created in the last 120 hours, open or closed, with the time each was created.
+- `bugs-counted-by-feature` answers `observability`: `scrumia-board bugs` counts the open ones by the feature they name, or gives those of one feature. It reads the issues, not the board, because a bug nobody put on the board is still one. Those that name no feature are listed apart, and a count that stopped at its limit says so. For stability, it also gives those created in the last 120 hours, open or closed, with the time each was created.
 
 ## Data
 

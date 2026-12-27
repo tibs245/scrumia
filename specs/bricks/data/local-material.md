@@ -1,6 +1,8 @@
 # What a project adds without a module
 
 - icon: house
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -20,4 +22,4 @@
 
 - `an-end-not-a-stage` [local-extension/BR-3]: Each of the three is legitimate as an end state. None is a degraded module or a step before becoming one.
 - `only-these-three`: Local material is what a project adds without creating a module, bounded to these three shapes. Anything larger is a module and is treated as one.
-- `the-only-list`: The three shapes are listed here and nowhere else; `feature/knowledge-placement` routes toward this list when its answer is "the project".
+- `the-only-list` answers `duplication`: The three shapes are listed here and nowhere else; `feature/knowledge-placement` routes toward this list when its answer is "the project".

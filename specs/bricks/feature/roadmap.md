@@ -9,6 +9,8 @@
 - reached: anywhere
 - sketch: sketches/roadmap.html
 - implemented: plugins/scrumia-roadmap
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -26,7 +28,7 @@
 ### card: What a card shows
 
 - `progress` [BR-r5]: Progress is the number of a sprint's tickets in the done column over the number of its tickets, counted from the statuses the agent recorded and nothing else.
-- `possibly-stale` [BR-r6]: A sprint the agent has not recorded in the current session is marked as possibly stale, since the board may have moved since. "This session" is the session id of the host, so a sprint recorded under another session id is possibly stale, also after a reload of the same process.
+- `possibly-stale` [BR-r6] answers `observability`: A sprint the agent has not recorded in the current session is marked as possibly stale, since the board may have moved since. "This session" is the session id of the host, so a sprint recorded under another session id is possibly stale, also after a reload of the same process.
 
 ### disagreement: When state and tickets disagree
 
@@ -67,3 +69,9 @@
 - `needless-overwrite-refused` (limit) proves `overwrite-has-a-reason-to-be`: Given a running sprint with one ticket done and one not, when it is recorded with an overwrite, then it is refused, and so is an overwrite of anything but the tickets. Test: an overwrite with nothing to overwrite is refused.
 - `older-mismatch-still-marked` (limit) proves `overwrite-is-shown`: Given a done sprint stored by a former version with a ticket not done, when the pane is opened, then it reads "state done, 1 ticket(s) not done". Test: a disagreement stored before overwrites is still marked.
 - `tried-by-a-person` (nominal) [AC-59] proves `cards`: Given the plugin installed in a terminal session and in a desktop-app session, when the agent records a sprint in each and the person opens the pane, then the result is recorded where the work is tracked, with the surface it was tried on. Test: none automated. What a mocked surface cannot prove is whether the pane draws and stays readable on the real surface; a person tries it and records the result.
+
+## Assessment
+
+- `security` (irrelevant): It stays on the person's machine, shows what their own session recorded and changes nothing on the board.
+- `performance` (irrelevant): It holds a few sprints and reads no ticket state, so nobody waits for it.
+- `personal-data` (irrelevant): It keeps goals, ticket titles and statuses, and nothing about a person.

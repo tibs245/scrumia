@@ -1,6 +1,8 @@
 # The audit of a module
 
 - icon: microscope
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -11,7 +13,7 @@
 
 - `takes-what-has-to-be-read` [BR-5]: It takes what has to be read to be judged: whether a file answers two questions, whatever its length, whether an index carries what it should route to, whether a paragraph restates another module's rule instead of pointing at it, and whether an outward reference carries what the module needs or only its reason.
 - `a-skill-not-a-binary`: The audit is a skill of `scrumia-core`: a closed checklist an agent answers over one module, one question at a time, one file at a time.
-- `no-rule-of-its-own` [BR-11]: Every question is one of the anatomy standard's rules, phrased as a question, closed, on one concern, and answerable from one file at a time. The audit is not a second standard. A question it cannot ask that way belongs to the procedural check or to neither.
+- `no-rule-of-its-own` [BR-11] answers `duplication`: Every question is one of the anatomy standard's rules, phrased as a question, closed, on one concern, and answerable from one file at a time. The audit is not a second standard. A question it cannot ask that way belongs to the procedural check or to neither.
 - `cheap-or-never-run` [BR-11]: The questions are written so the cheapest model available can answer them. That is the condition of the audit running at all: one that costs as much as a review is run once, when the standard is written, and never again.
 - `never-rewrites-what-it-criticises` [BR-6]: It is held to writing nothing the more strictly, being the surface that could plausibly offer to rewrite the file it just judged.
 - `url-read-once-that-day` [BR-13]: The audit opens each publication URL on the day it runs, reads no cache, makes no second attempt and does not guess at a redirect. A publication that moves later is not found again here. A blank `homepage` is a conditional field that should have been absent: the procedural check's, not a URL to open.

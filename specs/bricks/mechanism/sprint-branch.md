@@ -1,6 +1,8 @@
 # The branch of a sprint
 
 - icon: git-branch
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -16,18 +18,18 @@
 ### sprint-line: The branch of the sprint
 
 - `one-integration-branch` [AC-29]: A sprint runs on its own integration branch, `sprint/<milestone-slug>`, cut from the default branch at sprint opening and pushed before the first worktree exists. The milestone is the sprint's boundary, so two successive sprints cannot share a branch by accident, and the name says which sprint it is.
-- `slug`: `<milestone-slug>` is the milestone title lowercased, with runs of non-alphanumeric characters collapsed to a single `-` and leading and trailing `-` trimmed. The sprint orchestrator (creating the branch) and the ticket executor (resolving its base) derive it the same way; a divergence is a defect, since the ticket skill would resolve a branch that does not exist.
+- `slug` answers `reliability`: `<milestone-slug>` is the milestone title lowercased, with runs of non-alphanumeric characters collapsed to a single `-` and leading and trailing `-` trimmed. The sprint orchestrator (creating the branch) and the ticket executor (resolving its base) derive it the same way; a divergence is a defect, since the ticket skill would resolve a branch that does not exist.
 - `deleted-on-merge` [AC-35]: The sprint branch is deleted when it merges into the default branch; one left in place becomes the next sprint's ancestor by accident.
 - `merge-commit-never-squash` [AC-35]: The sprint branch merges into the default branch as a merge commit, never a squash, which would leave one `Refs:` trailer standing for every ticket's commits when each commit has to reference its own work item.
-- `not-rewritten-under-live-branches`: The sprint branch is not rewritten while any ticket branch cut from it is live: a force push on it invalidates every one of them.
-- `sprint-branch-stated-once` [AC-38]: This is the one statement of the sprint branch rule. `scrumia-teams:scrumia-sprint` and `scrumia-github-project:scrumia-ticket` cite it; neither restates a trigger or an obligation beside the citation. A restated trigger is a finding, the test being whether two copies could ever command different behaviour.
+- `not-rewritten-under-live-branches` answers `reliability`: The sprint branch is not rewritten while any ticket branch cut from it is live: a force push on it invalidates every one of them.
+- `sprint-branch-stated-once` [AC-38] answers `duplication`: This is the one statement of the sprint branch rule. `scrumia-teams:scrumia-sprint` and `scrumia-github-project:scrumia-ticket` cite it; neither restates a trigger or an obligation beside the citation. A restated trigger is a finding, the test being whether two copies could ever command different behaviour.
 
 ### ticket-branches: Each ticket has its branch
 
 - `cut-from-the-sprint-branch` [AC-30]: Every ticket branch of the sprint is cut from the sprint branch, never from the default branch: at the moment of the cut, `git merge-base sprint/<slug> <ticket-branch>` returns the sprint branch's tip. A `git worktree add` with no start point takes whatever the orchestrator has checked out, in practice the default branch, so the start point is always given.
 - `named-after-its-final-intent` [AC-31]: A ticket branch is named after what it delivers at merge, never after the phase it starts in: a ticket that begins with spec commits and continues into implementation carries the implementation's type from its first commit.
 - `one-branch-one-pr` [AC-32]: The specs phase and the implementation phase of a ticket share one branch, closed by one PR. There is no second branch and no handover between two.
-- `outside-a-sprint` [AC-37]: A ticket invoked outside any sprint keeps working unchanged. With no milestone, or a milestone whose `sprint/<slug>` branch does not exist, the base falls back to the default branch. The ticket skill does not require a sprint branch, and an orchestrator that never assembles a sprint is not asked to start one.
+- `outside-a-sprint` [AC-37] answers `reliability`: A ticket invoked outside any sprint keeps working unchanged. With no milestone, or a milestone whose `sprint/<slug>` branch does not exist, the base falls back to the default branch. The ticket skill does not require a sprint branch, and an orchestrator that never assembles a sprint is not asked to start one.
 
 ### ticket-merge: Review, merge and closing
 
@@ -58,3 +60,7 @@
 - `unresolved-sprint-falls-back` (limit) [AC-37] proves `outside-a-sprint`: Given the same invocation and a milestone whose `sprint/<slug>` does not resolve, because the orchestrator has not created it or a direct call reached the executor, when the executor computes its base, then it reads the default branch's tip. Test: none automated. Read from the ticket branch's base.
 - `both-skills-cite-it` (nominal) [AC-38] proves `sprint-branch-stated-once`: Given the sprint branch rule (integration branch, ticket branches cut from it, ticket PR target, merge-commit close, branch deletion, no rewrite, the card's dwell, the fallback outside a sprint), when a reader, human or skill, looks it up, then it is stated once, here, and `plugins/scrumia-teams/skills/scrumia-sprint/SKILL.md` and `plugins/scrumia-github-project/skills/scrumia-ticket/SKILL.md` cite it. Test: none automated. Read from the two skills.
 - `a-copy-that-diverges` (limit) [AC-38] proves `sprint-branch-stated-once`: Given a copy of the rule, a trigger or an obligation, written into either skill or into another spec, when the two copies are diffed, then they must command the same start point for ticket branches, the same PR base, the same merge form and the same deletion; any divergence is a finding. Test: none automated. Compare the skills with this brick.
+
+## Assessment
+
+- `reliability` (treated): Two skills each work out the branch name on their side, as `slug` says. Probability 2.

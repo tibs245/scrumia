@@ -10,6 +10,8 @@
 - reached: start
 - sketch: sketches/site-hero.html
 - implemented: site
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -25,7 +27,7 @@
 
 ### actions: Buttons and figures
 
-- `counts-are-computed`: The three figures of `.counts` are counted when the site is built, never typed: the modules from `.claude-plugin/marketplace.json`, the slots from the rows the page shows, the human touchpoints from the moments it describes. A figure that counts nothing fails the build.
+- `counts-are-computed` answers `maintainability`: The three figures of `.counts` are counted when the site is built, never typed: the modules from `.claude-plugin/marketplace.json`, the slots from the rows the page shows, the human touchpoints from the moments it describes. A figure that counts nothing fails the build.
 
 ## Screen
 
@@ -59,3 +61,10 @@
 - `assembled-without-motion` (a11y) [AC-4] proves `hop-arrives-once`, `constraint/site-arrival-motion.nothing-waits-for-a-script`: Given a reader with JavaScript disabled or `prefers-reduced-motion: reduce`, when the hero loads, then Hop is already assembled with its eye lit and nothing travels. Test: none automated. Checked by a person with each setting.
 - `no-actor-colour-spent` (nominal) [AC-5] proves `no-actor-colour`: Given the rendered hero, when the colour every element spends is inspected, then none uses `--human`, `--human-surface`, `--agent` or `--agent-surface`, and only `--accent`, the text colours, `--ground`, the surfaces and their borders appear. Test: none automated. Checked by reading the styles applied.
 - `headline-matches-the-sections` (limit) [AC-6] proves `headline-agrees-with-the-page`: Given the rendered headline and the sections that follow it, when the model it states is compared with the one `#slots` and `#extends` (or whichever sections describe the composition) show, then it names no capability, count or relationship they contradict; a headline still reading "every capability is a slot" fails once any section of the page describes a capability filling no slot. Test: none automated. Checked by a person reading the page.
+
+## Assessment
+
+- `contracts` (irrelevant): Nothing is sent or received: it is text and two links built ahead of time.
+- `security` (irrelevant): It shows only public text, takes nothing in and changes nothing.
+- `personal-data` (irrelevant): Nothing about a person is kept, shown or sent.
+- `errors` (irrelevant): It is built ahead of time, with nothing to load or fill in, so a visitor meets no failure.

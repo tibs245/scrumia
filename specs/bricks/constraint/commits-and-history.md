@@ -1,6 +1,8 @@
 # What a commit carries, and who may rewrite one
 
 - icon: git-commit-horizontal
+- impact: 4
+- usage: 4
 
 ## Why
 
@@ -32,7 +34,7 @@
 
 - `every-commit-references-its-item` [AC-16]: Every commit of a branch references the work item it belongs to. Redundant is fine; incomplete is not: a lookup that returns some of a ticket's commits is worse than one that returns none, because it reads complete.
 - `one-closing-statement`: There is exactly one closing statement per change, carried by the reviewable proposal rather than by a commit, so that what closed a work item stays answerable.
-- `who-may-rewrite` [AC-17]: Rewriting a branch's own history is allowed; rewriting the default branch's is not. Squashing a correction into the commit it fixes is allowed on epic and ticket branches and banned on the default branch, and only the executor that owns a branch may do it there.
+- `who-may-rewrite` [AC-17] answers `security`: Rewriting a branch's own history is allowed; rewriting the default branch's is not. Squashing a correction into the commit it fixes is allowed on epic and ticket branches and banned on the default branch, and only the executor that owns a branch may do it there.
 - `why-the-boundary` [AC-17]: The targets are commits already pushed, so the rewrite needs a force push, and during a sprint several worktrees share one `.git`, where a sibling may already have fetched the branch. A force push on anything a sibling reads destroys work that was committed precisely so it could not be lost.
 
 ## Criteria
@@ -44,3 +46,7 @@
 - `bump-from-the-module-token` (limit) [AC-13] proves `only-modules-bump`: Given a commit whose comma-separated scope names a module alongside an app, a feature or `repo`, when the version bump is derived, then only the module token named bumps, at ADR-0017's level. Test: none automated. Read from the commit and the bump derived from it.
 - `module-under-star-refused` (limit) [AC-13] proves `star-hides-no-module`: Given a commit that changes a module, scoped `refactor(*): …` with the module named nowhere, when it is checked against this commit rule, then it is non-conforming; the conforming form is `refactor(<module>,*): …`. Test: none automated. Read from the commit and its files.
 - `star-past-three` (nominal) [AC-13] proves `star-is-an-escape-hatch`, `star-hides-no-module`: Given a commit spanning more scopes than are worth naming individually, more than three, when the scope is written, then it may be `refactor(*): …`, which derives no bump on its own; a commit that also needs a module to bump names that module's real token alongside it (`refactor(specs,*): …`). Test: none automated. Read from the commit history.
+
+## Assessment
+
+- `security` (treated): The limit on rewriting history is a written rule, and this brick names nothing that stops a forced push. Probability 2.

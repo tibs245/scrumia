@@ -7,6 +7,8 @@
 - part: feature/site-slot-index
 - part: feature/site-composer
 - part: feature/site-extends-map
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -16,3 +18,9 @@
 ## Scope
 
 - `order-of-the-sections` (in): Its sections come in this order: the hero, the run in seven steps, the index of slots, the composer, the extensions.
+
+## Assessment
+
+- `contracts` (irrelevant): This brick only sets the order of the sections: nothing is sent or received.
+- `security` (irrelevant): The page is public, takes in no secret and changes nothing on a server.
+- `personal-data` (irrelevant): The page keeps and sends nothing about a visitor.

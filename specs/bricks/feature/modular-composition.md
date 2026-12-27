@@ -13,6 +13,8 @@
 - uses: constraint/kotlin-language-lane
 - uses: mechanism/composition-preset
 - implemented: plugins/scrumia-core
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -32,9 +34,9 @@
 
 ### adopting: Taking a module
 
-- `declared-not-copied`: A project adopts a module by declaring it, never by copying it: nothing is duplicated into its repository. `extraKnownMarketplaces` and `enabledPlugins` in its `.claude/settings.json` make the module reachable, and `modules` makes it run.
+- `declared-not-copied` answers `duplication`: A project adopts a module by declaring it, never by copying it: nothing is duplicated into its repository. `extraKnownMarketplaces` and `enabledPlugins` in its `.claude/settings.json` make the module reachable, and `modules` makes it run.
 - `native-marketplace`: Distribution rides on Claude Code's native plugin marketplace rather than a bespoke installer, because ScrumIA deliberately targets Claude Code alone (`docs/adr/0001`).
-- `one-repo-one-marketplace` [BR-5]: ScrumIA's own modules ship from a single repository, which is also the marketplace (`docs/adr/0007`), so a cross-cutting change to the composition fits in one atomic pull request. A third-party module need not: it declares its own source in `marketplace.json` (`github`, `git-subdir`, `npm`, `archive`), beside the relative paths of ScrumIA's plugins.
+- `one-repo-one-marketplace` [BR-5] answers `maintainability`: ScrumIA's own modules ship from a single repository, which is also the marketplace (`docs/adr/0007`), so a cross-cutting change to the composition fits in one atomic pull request. A third-party module need not: it declares its own source in `marketplace.json` (`github`, `git-subdir`, `npm`, `archive`), beside the relative paths of ScrumIA's plugins.
 - `role-ships-with-its-capability`: A module may ship the standing role that guards its capability, rather than that role living in the team module, as `scrumia-design` does with `designer`. The role registers in the same `settings.team.roles` list, with a `from:` naming its module, so routing stays single-sourced (`docs/adr/0014`, `feature/agent-team`).
 
 ### connecting: How modules connect
@@ -65,3 +67,9 @@
 
 - `third-party-plugs-in` (nominal) [AC-15, BR-5] proves `one-repo-one-marketplace`, `constraint/pluggable-module.three-things`, `mechanism/directive-table.open-vocabulary`: Given no ScrumIA-authored module answers a project's need, when a project or a third party writes that module, then it ships from its own repository, declared in `marketplace.json` through a `github`, `git-subdir`, `npm` or `archive` source instead of a relative path; it may open a register no ScrumIA module had; and it needs only the three things any module owes (a `SKILL.md`, never assuming another module is present, every reference resolving inside itself) to be composable. The extension data files are a separate list: a module that ships none is composable and contributes nothing. Test: none automated. Checked by reading what a third-party module had to provide to be composed.
 - `role-found-through-one-list` (nominal) [AC-16] proves `role-ships-with-its-capability`: Given a module providing a capability and shipping the standing role that guards it, whose definition lives in that module rather than in the team module's agents directory, when the composition is read to find out which roles are active, then the role appears in the single `settings.team.roles` list, carrying a `from:` naming its provider, and routing needs no knowledge of where the definition lives. Test: none automated. Checked by reading `settings.team.roles` in a project that runs such a module.
+
+## Assessment
+
+- `personal-data` (irrelevant): Nothing about a person is kept: it only handles module files and project settings.
+- `accessibility` (irrelevant): It has no screen, as `no-interface` says: the site pages that show it have their own specs.
+- `performance` (irrelevant): It reads a few small files on the machine, so nobody waits for them.

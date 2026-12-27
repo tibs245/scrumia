@@ -9,6 +9,8 @@
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
 - implemented: plugins/scrumia-rhf
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -74,3 +76,10 @@
 - `source-and-version-cited` (nominal) [AC-4] proves `constraint/pinned-to-a-major-version.pin-beside-the-citation`: Given the plugin's README, when it is read for the form-library citation, then `https://react-hook-form.com` is present with the major version the rules were written against beside it; a citation without the version is a finding. Test: none automated. The README is read.
 - `passes-the-gate` (nominal) [AC-5] proves `two-registers`: Given the plugin's tree, with an `extends.json` contributing to `implement` and `review` scoped to `scrumia-impl-reactjs` only, when the marketplace gate runs from the repository root, then it passes and names the plugin once in its listing. Test: `tools/validate.py`.
 - `nothing-where-not-listed` (limit) [AC-5, BR-1] proves `two-registers`: Given an app whose module list does not include `scrumia-rhf`, such as a SolidJS app, when its directive table is printed, then no directive of this plugin appears in it. Test: none automated. The table is read.
+
+## Assessment
+
+- `security` (irrelevant): It opens no right and has no privileged surface beyond input checks, as `no-surface-of-its-own` says.
+- `personal-data` (irrelevant): The module keeps no personal data, as `no-surface-of-its-own` says.
+- `accessibility` (irrelevant): The module has no screen: how a form looks and behaves is the app's, as `no-surface-of-its-own` says.
+- `observability` (irrelevant): The person who runs the audit reads its answer at once, and nothing runs behind it.

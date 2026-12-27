@@ -11,6 +11,8 @@
 - reached: anywhere
 - sketch: sketches/studio-editing.html
 - implemented: studio
+- impact: 4
+- usage: 3
 
 ## Why
 
@@ -30,13 +32,13 @@
 
 ### linking: Finding and linking rules
 
-- `already-written-is-shown`: What is new or reworded is compared with all that is written, while it is typed. It never holds up the saving: only the person knows whether two sentences say one thing.
+- `already-written-is-shown` answers `performance`: What is new or reworded is compared with all that is written, while it is typed. It never holds up the saving: only the person knows whether two sentences say one thing.
 
 ### saving: Saving what was written
 
-- `only-what-changed-moves`: Saving writes the lines that changed and leaves every other line of the file as it was. All that was written together is saved together, or nothing is.
-- `nothing-broken-is-saved`: What would make the specs no longer hold is refused, and the screen says what is wrong. What is still missing is listed before anyone presses Save, and choosing one leads to it.
-- `never-over-somebody-else`: What an agent or a person changed in the files since the page was opened is not written over. The page says so, and offers to start again from what they say now.
+- `only-what-changed-moves` answers `reliability`: Saving writes the lines that changed and leaves every other line of the file as it was. All that was written together is saved together, or nothing is.
+- `nothing-broken-is-saved` answers `errors`: What would make the specs no longer hold is refused, and the screen says what is wrong. What is still missing is listed before anyone presses Save, and choosing one leads to it.
+- `never-over-somebody-else` answers `reliability`, `errors`: What an agent or a person changed in the files since the page was opened is not written over. The page says so, and offers to start again from what they say now.
 - `a-name-is-followed`: A rule that takes another name, or goes to another brick, is followed everywhere it was named: what replaces it, the summaries, the drawings, the journeys, the decisions and the ideas.
 - `drafts-wait`: What is written and not saved waits while the person reads other pages, and is there when they come back. It does not outlive the window.
 
@@ -47,7 +49,7 @@
 - `where-it-opens`: Every page about a brick has an Edit button in the colour of what one mostly does, and so has every rule once unfolded, which opens on that rule. A rule that comes from a shared brick opens that brick, and says how many features it touches.
 - `one-line-at-a-time`: The page where a brick is written is laid out as the one where it is read: the same coloured head, the same lists in the same order, the same sentences at the same size. A sentence that speaks for several rules is one line there too. The parts the brick does not have are offered by name below.
 - `opens-over-the-page`: Pressing a line opens it over the page, in a large window that takes the whole screen when it is narrow. All there is to that line can be read and changed there. A shared brick opens with its whole page, and one of its lines opens over it, with a way back.
-- `fits-any-window`: The pages that write fit a narrow window and the widest letters, and are whole in the language of the interface.
+- `fits-any-window` answers `accessibility`: The pages that write fit a narrow window and the widest letters, and are whole in the language of the interface.
 
 ### linking
 
@@ -99,3 +101,10 @@
 - `narrow-and-french` (a11y) proves `fits-any-window`: Given a narrow window, French and the widest letters, when the pages that write are opened, then nothing leaves the screen sideways and nothing is left in English. Test: `studio/tests/editing.js`.
 - `criterion-started-from-its-rule` (nominal) proves `what-a-criterion-proves`: Given a rule that nothing proves, when a criterion is started from it and saved, then the file says that this criterion proves this rule. Test: `studio/tests/editing.js`.
 - `proof-follows-its-rule` (nominal) proves `a-name-is-followed`: Given a rule renamed, moved or deleted in the studio, when it is recorded, then the criteria that proved it name it as it is now, or no more. Test: `a_criterion_follows_the_rules_it_proves`.
+
+## Assessment
+
+- `reliability` (treated): Agents may write the same files while a person is editing them. Probability 2.
+- `accessibility` (treated): The rules cover narrow windows and large letters, not the keyboard or a screen reader. Probability 3.
+- `observability` (irrelevant): The person is at the screen when a save is refused and reads why at once.
+- `personal-data` (irrelevant): Only the text of the specs is written, and nothing about a person is kept.

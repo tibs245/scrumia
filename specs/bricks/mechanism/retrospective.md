@@ -2,6 +2,8 @@
 
 - icon: rewind
 - uses: constraint/no-record-proves-nothing (record = "the facts a retrospective reads", claim = "a clean period")
+- impact: 2
+- usage: 1
 
 ## Why
 
@@ -24,7 +26,7 @@
 ### reading: What it reads
 
 - `reads-what-the-tracker-holds`: Its input is those records as the tracker holds them, all written before it starts; nothing is rebuilt from anyone's memory of the sprint.
-- `says-how-it-read-the-gaps`: The deviation record can be found across a period; the gap between label and diff, today, only on the ticket it belongs to. A run that reports on that gap says whether it read ticket by ticket or in one read. The module that fills the `tracker` slot states what its own records carry, and until it serves this one across a period the input is only partly served.
+- `says-how-it-read-the-gaps` answers `observability`: The deviation record can be found across a period; the gap between label and diff, today, only on the ticket it belongs to. A run that reports on that gap says whether it read ticket by ticket or in one read. The module that fills the `tracker` slot states what its own records carry, and until it serves this one across a period the input is only partly served.
 - `counts-on-a-cell`: Repetition is counted on a cell of the grid, never on the person a record names. It looks for a cell the grid gets wrong, not a person who gets it wrong.
 
 ### result: What it leaves

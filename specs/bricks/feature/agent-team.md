@@ -7,6 +7,8 @@
 - uses: mechanism/consult-a-role
 - uses: constraint/no-silent-substitute (missing = "a role a question or a review needs")
 - implemented: plugins/scrumia-teams, plugins/scrumia-design
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -23,7 +25,7 @@
 ### who: Who does what
 
 - `standing-roles`: Four standing roles carry the execution. Manager, business and tech come from the `team` slot, designer from whichever module fills the `design` slot. They are permanent through the project's memory and the state kept on the board, not through a live process (`docs/adr/0002-standing-roles.md`).
-- `manager`: Owns the board, splitting value into tickets, routing a ticket to the role it belongs to, the sprint cadence, and arbitration between business and tech. Refuses to decide a business rule (routes to business), to judge architecture or implementation quality (routes to tech), and the final merge decision, which is the human's alone.
+- `manager` answers `security`: Owns the board, splitting value into tickets, routing a ticket to the role it belongs to, the sprint cadence, and arbitration between business and tech. Refuses to decide a business rule (routes to business), to judge architecture or implementation quality (routes to tech), and the final merge decision, which is the human's alone.
 - `business`: Owns business rules and domain vocabulary, consistency across business specs, legal and compliance constraints, business acceptance criteria. Refuses the architecture and the stack (tech), and delivery planning and priorities (manager).
 - `tech`: Owns cross-cutting architecture, API contracts, technical debt, implementation quality. Refuses business rules (business) and delivery priorities (manager).
 - `designer`: Owns visual identity, design-system consistency, legibility and visual hierarchy, and accessibility as far as it is visual. Refuses the message itself (business), the architecture (tech), delivery priorities (manager), and inventing a value the design system already answers.
@@ -40,17 +42,17 @@
 
 ### person: What reaches the person
 
-- `three-always-escalate`: Three things reach the human whatever `autonomy.level` says (`guided`, `assisted` or `autonomous`): a disagreement between roles, a missing business rule (a case nothing written settles) that the business role, asked first, cannot answer, and a contract change another app consumes. The level changes how much routine work runs unattended, never these.
+- `three-always-escalate` answers `security`: Three things reach the human whatever `autonomy.level` says (`guided`, `assisted` or `autonomous`): a disagreement between roles, a missing business rule (a case nothing written settles) that the business role, asked first, cannot answer, and a contract change another app consumes. The level changes how much routine work runs unattended, never these.
 - `arbitration-does-not-average`: When business and tech disagree on a ticket or a pull request, the manager relays both positions as given, adds its own recommendation and escalates to the human. It produces no compromise and picks no side on their behalf: "half-approved" would hide the disagreement, which is why roles report to the manager and do not negotiate with each other.
-- `role-off-goes-to-the-human`: When business or tech is disabled, the question that would have gone to it goes straight to the human. The manager does not settle it on the grounds that no one else is available.
-- `manager-off-still-escalates`: The manager carries out the escalation, so disabling it does not disable escalation: the skill that would have routed to it escalates to the human directly and says the manager is off. No composition lets a question reach nobody.
+- `role-off-goes-to-the-human` answers `reliability`: When business or tech is disabled, the question that would have gone to it goes straight to the human. The manager does not settle it on the grounds that no one else is available.
+- `manager-off-still-escalates` answers `reliability`: The manager carries out the escalation, so disabling it does not disable escalation: the skill that would have routed to it escalates to the human directly and says the manager is off. No composition lets a question reach nobody.
 
 ### running: Models and sessions
 
-- `model-in-the-agent`: The model a role runs on is declared in its own agent's frontmatter, for the roles this module ships and for any a plugged-in module registers beside them (`docs/adr/0014-roles-ship-with-their-capability.md`). `team.roles` holds no model: a second place claiming it would drift from the frontmatter that runs.
+- `model-in-the-agent` answers `maintainability`: The model a role runs on is declared in its own agent's frontmatter, for the roles this module ships and for any a plugged-in module registers beside them (`docs/adr/0014-roles-ship-with-their-capability.md`). `team.roles` holds no model: a second place claiming it would drift from the frontmatter that runs.
 - `opus-is-the-ceiling`: All roles run on `opus`, the most this project assigns without being asked. A stronger model exists (`fable`, twice the price per token) and no default reaches for it: moving a role there is an explicit human decision, case by case.
 - `two-sessions-for-two-sprints`: Preparing sprint N+1 while sprint N runs takes two Claude Code sessions on the same repository, since a subagent cannot spawn subagents (`docs/adr/0002-standing-roles.md`). The two do not coordinate directly: they agree through the board, which each reads fresh and neither holds in memory.
-- `last-writer-wins`: Shared state has no compare-and-swap, no lock, no claim and no lease. No session may assume its write depended on what it last read: two sessions writing the same card race, no error comes back, and the last write stands. Each decides from a fresh read at the point of decision.
+- `last-writer-wins` answers `reliability`: Shared state has no compare-and-swap, no lock, no claim and no lease. No session may assume its write depended on what it last read: two sessions writing the same card race, no error comes back, and the last write stands. Each decides from a fresh read at the point of decision.
 
 ## Data
 
@@ -77,3 +79,11 @@
 - `review-not-run-as-the-role-says-so` (limit) [AC-10] proves `mechanism/consult-a-role.unreachable-is-reported`, `constraint/no-silent-substitute.a-stand-in-is-named`: Given a sprint executing a ticket that reaches its role review, when the role's agent type does not resolve, then the verdict reports that the review did not run as that role, and a general agent handed the role's definition is never reported as the role. Test: none automated. Checked by reading the ticket's issue.
 - `last-write-stands` (limit) [AC-15] proves `last-writer-wins`: Given two sessions that target the same ticket's card, when both write to it one after the other, then the write executed last stands, and the shared state raises no error and no lock. Test: none automated. Checked by reading the card.
 - `stale-write-accepted` (limit) [AC-16] proves `last-writer-wins`: Given a session that decided its write from a read no longer current, when it writes anyway, then the write is accepted whatever state was read. Test: none automated. Checked by reading the card.
+
+## Assessment
+
+- `security` (treated): The limits of each role are written instructions, and nothing counts when one is crossed. Probability 2.
+- `reliability` (treated): A known limit: two sessions can write the same card and no error comes back. Probability 2.
+- `personal-data` (irrelevant): The scope says the team's work does not touch personal data.
+- `accessibility` (irrelevant): It has no screen of its own.
+- `performance` (irrelevant): It says who is asked about what; nothing in it has a time or a volume to hold.

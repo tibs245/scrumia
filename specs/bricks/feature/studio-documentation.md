@@ -8,6 +8,8 @@
 - sketch: sketches/studio-documentation.html
 - sizes: half, computer
 - implemented: studio
+- impact: 2
+- usage: 2
 
 ## Why
 
@@ -18,14 +20,14 @@
 
 ### pages: Which pages are shown
 
-- `sources`: The section gathers sources: the guides each installed module names, and the folders or files the project names. Each page says which source it comes from.
-- `bounded`: A source gives at most 500 pages, and hidden files and folders are not read; the studio says when a source is cut.
+- `sources` answers `maintainability`: The section gathers sources: the guides each installed module names, and the folders or files the project names. Each page says which source it comes from.
+- `bounded` answers `performance`: A source gives at most 500 pages, and hidden files and folders are not read; the studio says when a source is cut.
 
 ### safety: What stays protected
 
-- `on-the-machine-only`: Only Markdown files already on the machine are read. A path that leaves the folder of whoever names it, through a link of the file system included, is not read, and the studio says which.
-- `read-only`: Nothing is edited there, and a page runs no script: what it holds is shown as text, markup included. Only its comments and its head of settings, which are not for readers, are left out.
-- `export-carries-the-pages`: A page exported from the studio carries the text of the documentation the project and its modules name, so that it can be read elsewhere. What a machine's own settings name is left out.
+- `on-the-machine-only` answers `security`: Only Markdown files already on the machine are read. A path that leaves the folder of whoever names it, through a link of the file system included, is not read, and the studio says which.
+- `read-only` answers `security`: Nothing is edited there, and a page runs no script: what it holds is shown as text, markup included. Only its comments and its head of settings, which are not for readers, are left out.
+- `export-carries-the-pages` answers `security`: A page exported from the studio carries the text of the documentation the project and its modules name, so that it can be read elsewhere. What a machine's own settings name is left out.
 
 ## Screen
 
@@ -51,3 +53,9 @@
 - `stays-in-its-folder` (limit) proves `on-the-machine-only`: Given a source whose path or whose file leads out of its folder, when the documentation is read, then nothing outside is read, the studio names it, and the other pages show. Test: `pages_are_read_inside_their_own_folder_only`.
 - `markup-is-text` (limit) proves `read-only`: Given a page that holds an HTML element with a script, when it is opened, then the element is shown as text and nothing runs. Test: `studio/tests/window.js`.
 - `found-by-the-quick-search` (nominal) proves `searched-too`: Given a word that only a page holds, when it is typed in the quick search, then the page is offered after the rules. Test: `studio/tests/window.js`, `studio/tests/page.js`.
+
+## Assessment
+
+- `observability` (irrelevant): The person reads on the screen what was cut or not read, and nothing goes on behind it.
+- `reliability` (irrelevant): It only reads files on the machine, and reading again loses nothing.
+- `personal-data` (irrelevant): It shows guide pages and keeps nothing about a person.

@@ -1,6 +1,8 @@
 # What a module owes to be pluggable
 
 - icon: plug
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -21,8 +23,8 @@
 
 ### neighbours: Relying on other modules
 
-- `never-assumes-another` [BR-3]: A module never assumes another module's capability is present. It checks, and on finding the capability unprovided it names the gap in a message a human or an agent can act on, and proposes the next step, rather than failing, silently changing behaviour or guessing a substitute.
-- `cited-by-name` [BR-4]: A module cites another by name where the sentence needs the specific one, in its own prose, `SKILL.md` or `CLAUDE.md` line, and that name is one the harness resolves, never a relative path. Nothing resolves a name to a module at runtime. Replacing a module means checking the others that name it, a few minutes of search, done rarely.
+- `never-assumes-another` [BR-3] answers `errors`, `reliability`: A module never assumes another module's capability is present. It checks, and on finding the capability unprovided it names the gap in a message a human or an agent can act on, and proposes the next step, rather than failing, silently changing behaviour or guessing a substitute.
+- `cited-by-name` [BR-4] answers `maintainability`: A module cites another by name where the sentence needs the specific one, in its own prose, `SKILL.md` or `CLAUDE.md` line, and that name is one the harness resolves, never a relative path. Nothing resolves a name to a module at runtime. Replacing a module means checking the others that name it, a few minutes of search, done rarely.
 - `another-module-s-file` [BR-7]: A file another module ships is reached by running the name that module publishes under its own `bin/`, which the harness puts on the session's `PATH` with the install path already resolved, never by a path climbing out of the caller's own root. The caller holds no path at all.
 - `running-a-name-is-not-resolving` [BR-7, BR-4]: Running a published name is not the dynamic resolution `docs/adr/0009` rejected: the name is written down, constant and greppable, which a relative path is not, and nothing decides at runtime which module answers it (`docs/adr/0018`).
 
@@ -39,3 +41,7 @@
 - `reaches-another-by-name` (nominal) [AC-13, BR-4] proves `cited-by-name`: Given two modules that need to interoperate, for example the tracker's ticket skill reading the specs module's acceptance-file vocabulary, when one module's skill reaches a capability the other provides, then it names the other module in its own prose, in a form the harness resolves, never a relative path, and there is no runtime call, verb, or registry that resolves the name to a module on the agent's behalf. Test: none automated. Checked by reading the skill's prose.
 - `restated-for-a-consumer` (limit) [AC-23, BR-7] proves `own-home-rule-restated`: Given a plugin whose installed root is no longer its home repository, and which cites a spec rule owned by that home repository while the consumer's own specs have the same path shape and content that may differ under the same name, when the citation is read in a consumer's installation, in a session that has resolved neither the plugin's home repository nor any plugin named for its specs, then the plugin's own prose restates the operative rule inline, in a form a reader can apply without following the link; the citation is a provenance pointer, not a load-bearing reference, and the reader's session is not asked to mediate. Test: none automated. Checked by reading the citation without its link.
 - `restated-at-home-too` (limit) [AC-23, BR-7] proves `own-home-rule-restated`: Given the reader is in the plugin's own home repository, where the cited link resolves to the rule it was written against, when the same citation is read from there, then the rule is still restated inline, and the inline statement and the cited content agree. The home repository is where the inline statement looks redundant and is easiest to drop silently, so the obligation is not optional there. Test: none automated. Checked by reading the inline statement beside the cited rule.
+
+## Assessment
+
+- `reliability` (treated): The brick says twenty dead references were once found while the automatic check stayed green. Probability 2.

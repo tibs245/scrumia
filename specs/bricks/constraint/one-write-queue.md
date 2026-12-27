@@ -2,6 +2,8 @@
 
 - icon: list-end
 - params: store, things, owner
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -14,4 +16,8 @@
 
 ## Rules
 
-- `nothing-lost` [BR-q13, BR-i4, BR-r8]: Writes to {store} go through one queue, so {things} at the same moment are all kept.
+- `nothing-lost` [BR-q13, BR-i4, BR-r8] answers `reliability`: Writes to {store} go through one queue, so {things} at the same moment are all kept.
+
+## Assessment
+
+- `reliability` (treated): The scope says two processes writing at the same moment are not protected. Probability 2.

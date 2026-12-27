@@ -3,6 +3,8 @@
 - icon: refresh-cw
 - uses: mechanism/sprint-branch
 - uses: mechanism/github-reference-and-close
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -18,18 +20,18 @@
 
 - `card-only-for-work`: A card is what makes an issue visible as work: an issue that is work takes one, an issue that is not takes none. `scrumia-board read` and `ready` only see cards, so a ticket without one is as forgotten as no ticket: it reaches no status reading, no sprint and no reviewer. An issue nobody intends to start takes none, because a card with no Status is work someone has to triage.
 - `reservation-needs-its-card`: A reservation raised during a review is not handled until its ticket has a card.
-- `no-status-is-its-own-group`: A card just added (`gh issue create --project` or `gh project item-add`) carries no Status at all, not `Backlog`, until someone places it. `scrumia-board read` reports it in a `(no status)` group instead of folding it into `Backlog`: a card nobody placed is worth seeing.
-- `flow-step-not-column`: Skills move a card by naming a flow step, never a column. `settings.tracker.board.flow` in `.scrumia/config.yaml` maps each step to this board's column, so ScrumIA adopts an existing board without renaming anything or touching a skill. The one exception is the first placement: `Backlog` is entered by its literal name, once, at filing.
+- `no-status-is-its-own-group` answers `observability`: A card just added (`gh issue create --project` or `gh project item-add`) carries no Status at all, not `Backlog`, until someone places it. `scrumia-board read` reports it in a `(no status)` group instead of folding it into `Backlog`: a card nobody placed is worth seeing.
+- `flow-step-not-column` answers `maintainability`: Skills move a card by naming a flow step, never a column. `settings.tracker.board.flow` in `.scrumia/config.yaml` maps each step to this board's column, so ScrumIA adopts an existing board without renaming anything or touching a skill. The one exception is the first placement: `Backlog` is entered by its literal name, once, at filing.
 - `state-tells-live-work`: Whether a ticket is still live work is read from the issue's own `state` (open or closed), not from its card's Status.
 
 ### moves: Moving across the board
 
-- `selection-may-not-show`: A board with no column for selected tickets loses only that: the move is refused, the sprint goes on, and the person is told that the board does not show it. A board that names no column for the step but has `To dev` uses it.
+- `selection-may-not-show` answers `errors`: A board with no column for selected tickets loses only that: the move is refused, the sprint goes on, and the person is told that the board does not show it. A board that names no column for the step but has `To dev` uses it.
 
 ### done: Reaching the Done column
 
 - `moved-by-the-platform`: Nobody and no skill moves a card to `Done` at the merge: GitHub does. The pull request closes the ticket, `mechanism/github-reference-and-close` says how, and the automation "Item closed" of the GitHub project puts a closed ticket in `Done`. It is turned on once per project, by a person, on GitHub: `scrumia-board doctor` says when it is off, and the setup says where to turn it on.
-- `checked-after-each-sprint`: Once a sprint has merged, an agent reads every ticket of the sprint and puts right what the automation missed: a delivered ticket still open or not in `Done`, a ticket in `Done` that nothing delivered. It says what it changed. It is the only time a skill uses the step `done`, or closes a ticket a pull request delivered.
+- `checked-after-each-sprint` answers `reliability`: Once a sprint has merged, an agent reads every ticket of the sprint and puts right what the automation missed: a delivered ticket still open or not in `Done`, a ticket in `Done` that nothing delivered. It says what it changed. It is the only time a skill uses the step `done`, or closes a ticket a pull request delivered.
 - `done-is-not-merged`: A ticket may leave the flow sideways: closed as not planned from `Backlog`, or abandoned in `Ready for dev` or `In progress` with no pull request ever opened. The automation then puts its card in `Done` too, or leaves it where it was when it is off. Neither says that it was merged: GitHub keeps the reason a ticket was closed for, and a ticket closed as not planned is read apart, whatever its column.
 
 ## Data
@@ -60,3 +62,7 @@
 - `merged-ticket-reaches-done` (nominal) proves `moved-by-the-platform`: Given a project whose automation is on, when a pull request that closes a ticket merges by hand on GitHub, then the card is in `Done` and no skill moved it. Test: none automated. Read who moved the card in the ticket's timeline.
 - `missed-card-is-put-right` (limit) proves `checked-after-each-sprint`: Given a sprint that merged while the automation was off, when the check after the sprint runs, then every delivered ticket is closed and in `Done`, and the report names those it moved. Test: none automated. Read the report and the board.
 - `automation-off-is-said` (limit) proves `moved-by-the-platform`: Given a project whose automation is off, when `scrumia-board doctor` runs, then it says so and where to turn it on. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
+
+## Assessment
+
+- `reliability` (treated): The check of missed moves runs after a sprint only, and the automation is turned on by hand. Probability 2.

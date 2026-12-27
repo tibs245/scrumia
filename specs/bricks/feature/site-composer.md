@@ -9,6 +9,8 @@
 - leads: feature/site-extends-map (one scrolls down)
 - sketch: sketches/site-composer.html
 - implemented: site
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -35,7 +37,7 @@
 ### takeaway: The files you leave with
 
 - `honest-install-claim`: No one-liner consumes a generated config, and the site claims none. It says what is true: commit the file, install the modules, run `scrumia-init`, which finds an existing `.scrumia/config.yaml` and verifies it instead of proposing one.
-- `unknown-module-never-installed`: No install command is emitted for a module the site does not ship: it cannot know one, and one fabricated line makes the true ones unverifiable. The composition carries the module, and the emission says the omission rather than leaving it to be noticed.
+- `unknown-module-never-installed` answers `errors`: No install command is emitted for a module the site does not ship: it cannot know one, and one fabricated line makes the true ones unverifiable. The composition carries the module, and the emission says the omission rather than leaving it to be noticed.
 
 ## Screen
 
@@ -46,14 +48,14 @@
 - `implementation-is-per-app`: `implementation` is the slot that repeats, so it is a row of checkboxes. Every other module is offered once, on the additions shelf, with no distinction between one that fills a slot and one that refines what another says.
 - `told-apart-by-colour`: The fills of `#slots` report and are `--text-soft`; those of `#composer` record the visitor's decisions and are `--human`, because choosing is the one human act of the section.
 - `consequence-said-three-times`: An emptied slot the project declares states its cost three times: in the option's description when deciding, in the open row's gap line after, and as a comment in the emitted YAML. The comment is the only one that survives being pasted into a repository.
-- `keyboard-reaches-everything`: Every choice and both copy buttons work by keyboard alone, arrow keys stay inside one slot's radio group, and a focus ring shows in both themes.
+- `keyboard-reaches-everything` answers `accessibility`: Every choice and both copy buttons work by keyboard alone, arrow keys stay inside one slot's radio group, and a focus ring shows in both themes.
 
 ### additions
 
 - `shelf-without-a-row`: The additions reuse `.shelf` and `.opt`, what the six rows open into, and nothing of the row: no sign, no leader, no fill, no `<details>`. Three of a row's five cells would have nothing true in them, and `design/components/slot-index/spec.md` refuses "a row with a claim where its question should be".
 - `shelf-has-a-heading`: The additions carry a heading: without one, a shelf just after the sixth row looks like the body of an open row, and a visitor who left `design` open reads `scrumia-rules` as one of its options. The heading wears the label register of `.presets-label`, never `slot-name`'s, and labels the shelf's `role="group"`.
 - `own-module-is-one-field`: The visitor's own module is one field taking the whole `<source>:<module>` key (`design/components/key-entry/spec.md`), not a name plus an origin, a pairing ADR-0021 rejects. A picker cannot do it: the set of prefixes is open, and a picker always has a value, so a name with no source could never be typed, nor refused.
-- `field-has-a-real-label`: The field is drawn by a component of `design/components/`, and its label is not the placeholder alone.
+- `field-has-a-real-label` answers `accessibility`: The field is drawn by a component of `design/components/`, and its label is not the placeholder alone.
 
 ### takeaway
 
@@ -63,8 +65,8 @@
 
 ### takeaway
 
-- `config-shape`: The emitted YAML has the shape of ADR-0021 and `feature/modular-composition`, not of a consuming module's template: a `project:` block with `name` and `repo`; a `modules:` mapping of the modules the project runs; one `apps[]` entry per chosen stack with `name`, `path`, `type` and its own `modules:` mapping.
-- `every-key-has-a-source`: Every key is `<source>:<module>`, with no bare name and no exception: a bare name is a key nothing resolves. For a module this site ships the source is `tibs245/scrumia`, the marketplace the install block adds. Each value is an empty mapping.
+- `config-shape` answers `contracts`: The emitted YAML has the shape of ADR-0021 and `feature/modular-composition`, not of a consuming module's template: a `project:` block with `name` and `repo`; a `modules:` mapping of the modules the project runs; one `apps[]` entry per chosen stack with `name`, `path`, `type` and its own `modules:` mapping.
+- `every-key-has-a-source` answers `contracts`: Every key is `<source>:<module>`, with no bare name and no exception: a bare name is a key nothing resolves. For a module this site ships the source is `tibs245/scrumia`, the marketplace the install block adds. Each value is an empty mapping.
 - `no-settings-no-params`: The composer never emits `settings:`, nor `params:` under a key: each module's setup skill writes those, and `scrumia-init` filling them in later is not drift.
 
 ### entries: What the file lists
@@ -79,12 +81,12 @@
 
 ### additions
 
-- `shelf-is-derived`: `tools/build_site.py` builds one option per `site/modules.json` entry that fills no slot, minus the kernel, whose value is the module's name. `composer.js` holds no list of them, so a new module reaches the shelf on the build that adds it.
+- `shelf-is-derived` answers `maintainability`: `tools/build_site.py` builds one option per `site/modules.json` entry that fills no slot, minus the kernel, whose value is the module's name. `composer.js` holds no list of them, so a new module reaches the shelf on the build that adds it.
 
 ### noscript: Choosing without a script
 
-- `choosing-needs-no-script`: `<details>` owns what is open, native radios and checkboxes what is chosen, and CSS `:has()` which fill the row reports. Script writes the two artifacts and nothing else; without it they are pre-rendered in the template for the default composition, so the takeaway is never stale or empty.
-- `free-entry-needs-script`: The field for the visitor's own module needs script, because text cannot become YAML through `:has()`, and a field that silently does nothing is worse than none. It stays hidden until the root carries `.has-js`, set by the inline script of `<head>`. That marker is not `.js`, which is also withheld from a reader asking for reduced motion: a motion preference must not cost a capability.
+- `choosing-needs-no-script` answers `reliability`: `<details>` owns what is open, native radios and checkboxes what is chosen, and CSS `:has()` which fill the row reports. Script writes the two artifacts and nothing else; without it they are pre-rendered in the template for the default composition, so the takeaway is never stale or empty.
+- `free-entry-needs-script` answers `reliability`: The field for the visitor's own module needs script, because text cannot become YAML through `:has()`, and a field that silently does nothing is worse than none. It stays hidden until the root carries `.has-js`, set by the inline script of `<head>`. That marker is not `.js`, which is also withheld from a reader asking for reduced motion: a motion preference must not cost a capability.
 - `presets-need-script`: The row of presets is hidden without script too, by `.presets { display: none }` and `.js .presets`.
 
 ## Criteria
@@ -103,3 +105,11 @@
 - `extended-past-the-six` (nominal) [AC-9] proves `additions-are-offered-not-asked`, `shelf-without-a-row`, `addition-is-an-ordinary-key`: Given a visitor who answered the six slots, when they look for a module that adds a capability without replacing one, then the composer offers the modules that fill no slot as additions, not as one more slot; picking one changes both artifacts, the install commands and one more key of `modules`; leaving all unpicked is a complete composition; and the block carries no sign, no leader, no fill and no `<details>`. Test: `tools/test_composer.py`, `test_ac9_the_shelf_offers_every_module_that_fills_no_slot` and `test_ac9_the_additions_block_is_a_shelf_not_an_eighth_row` (what is offered and how it is drawn; that picking one changes both artifacts is tried by a person).
 - `own-module-only-in-the-config` (nominal) [AC-10] proves `own-module-in-the-config-only`, `unknown-module-never-installed`, `key-emitted-once`: Given a visitor who runs a module this site has never heard of, when they name it in the additions block with its source, then it appears in `modules` keyed `<source>:<module>` like every other entry; no install command is emitted for it; an entry that does not match `<source>:<module>` is refused; a key a chosen module already put there is emitted once, and the same name under another source stands beside it. Test: `tools/test_composer.py`, `test_ac10_the_visitors_own_module_reaches_the_config_and_only_the_config` and `test_ac10_a_key_with_no_source_is_refused` (the code of `composer.js` and its key pattern are read, not executed; the emitted entry is looked at by a person).
 - `free-entry-absent-without-script` (limit) [AC-11] proves `free-entry-needs-script`: Given the home page with JavaScript disabled, when the additions are rendered, then the free entry is not present and every other choice, the six rows and the shelf, still works through `:has()` alone; given the page with script, then the free entry is the last option of the shelf and reveals its field only when checked, so the section at rest holds no empty box, which would make it read as a form being filled. Test: `tools/test_composer.py`, `test_ac11_the_free_entry_is_the_only_thing_gated_on_script`.
+
+## Assessment
+
+- `security` (irrelevant): It takes in no secret and changes nothing on a server: the choices only write two texts in the visitor's own browser.
+- `performance` (irrelevant): It handles six rows and a short list of modules on the visitor's machine, so nobody waits for it.
+- `reliability` (treated): No automatic check runs the composer script, so it can break unseen (feature/site-ground-and-shell, no-script-executed-by-ci). Probability 2.
+- `personal-data` (irrelevant): Nothing about a person is kept or sent: the choices stay on the page and in what the visitor copies.
+- `accessibility` (treated): Keyboard use is only checked by a person, with no automatic test. Probability 2.

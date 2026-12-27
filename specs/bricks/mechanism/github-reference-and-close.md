@@ -2,6 +2,8 @@
 
 - icon: link-2
 - uses: constraint/commits-and-history
+- impact: 3
+- usage: 4
 
 ## Why
 

@@ -2,6 +2,8 @@
 
 - icon: scan
 - params: modules, gained, others
+- impact: 2
+- usage: 3
 
 ## Why
 

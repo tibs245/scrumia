@@ -8,6 +8,8 @@
 - sketch: sketches/studio-projects.html
 - sizes: half, computer
 - implemented: studio
+- impact: 3
+- usage: 3
 
 ## Why
 
@@ -20,12 +22,12 @@
 
 ## Rules
 
-- `two-kinds-of-settings`: What the team shares and what one person chooses are never on the same screen. The settings of the project are its files, read and reviewed like the others; what follows the person is under a heading that says so.
+- `two-kinds-of-settings` answers `maintainability`: What the team shares and what one person chooses are never on the same screen. The settings of the project are its files, read and reviewed like the others; what follows the person is under a heading that says so.
 
 ### list: Your list of projects
 
-- `the-list-is-personal`: The projects opened are kept in the person's own folder, the last one first. No project holds the list, and taking one off it leaves its folder as it is.
-- `what-a-project-is`: A folder is a project when it holds specs or a ScrumIA configuration. Any other is refused, and the window stays where it was.
+- `the-list-is-personal` answers `personal-data`: The projects opened are kept in the person's own folder, the last one first. No project holds the list, and taking one off it leaves its folder as it is.
+- `what-a-project-is` answers `errors`: A folder is a project when it holds specs or a ScrumIA configuration. Any other is refused, and the window stays where it was.
 
 ### switching: Changing project
 
@@ -33,9 +35,9 @@
 
 ### safety: Opening a folder safely
 
-- `a-folder-made-by-another-is-asked-about`: Git runs the commands a folder carries in its settings and its hooks. One that has some is opened for the first time only once the person has read them and said they trust who made it. A plain clone carries none, and asks nothing.
-- `reading-runs-nothing`: Reading a project never runs what it holds: neither a repository hidden in one of its folders, nor a file named like a library of the tools.
-- `inside-its-folder`: A link that leads out of the project is neither read nor written through.
+- `a-folder-made-by-another-is-asked-about` answers `security`: Git runs the commands a folder carries in its settings and its hooks. One that has some is opened for the first time only once the person has read them and said they trust who made it. A plain clone carries none, and asks nothing.
+- `reading-runs-nothing` answers `security`: Reading a project never runs what it holds: neither a repository hidden in one of its folders, nor a file named like a library of the tools.
+- `inside-its-folder` answers `security`: A link that leads out of the project is neither read nor written through.
 
 ## Screen
 
@@ -63,3 +65,10 @@
 - `asked-once` (limit) proves `a-folder-made-by-another-is-asked-about`: Given a folder whose git settings name commands, when it is opened for the first time, then the window names them and opens it only on a yes, and does not ask again. Test: `studio/tests/window.js`.
 - `nothing-ran` (limit) proves `reading-runs-nothing`: Given a project with a file watcher of its own and a repository hidden in a folder, when it is read, then neither ran anything. Test: `reading_a_project_runs_nothing_it_carries`.
 - `links-stay-inside` (limit) proves `inside-its-folder`: Given a link to a file or a folder outside, when the project is read or written, then it is refused, and nothing was written. Test: `a_link_that_leaves_the_project_is_neither_read_nor_written_through`.
+
+## Assessment
+
+- `security` (treated): A yes is asked only the first time, and no rule says what happens if the commands of the folder change later. Impact 4, probability 2.
+- `observability` (irrelevant): The person sees at once when a project does not open.
+- `performance` (irrelevant): It handles the short list of one person's projects.
+- `contracts` (irrelevant): Only the studio writes and reads its list of projects.

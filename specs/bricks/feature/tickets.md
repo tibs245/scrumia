@@ -6,6 +6,8 @@
 - part: feature/work-item-standard
 - part: feature/github-tracking
 - part: feature/local-tracking
+- impact: 3
+- usage: 4
 
 ## Why
 

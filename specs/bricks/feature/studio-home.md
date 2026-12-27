@@ -12,6 +12,8 @@
 - sketch: sketches/studio-home.html
 - sizes: half, computer
 - implemented: studio
+- impact: 3
+- usage: 4
 
 ## Why
 
@@ -34,28 +36,28 @@
 - `tags`: Marks say what a feature holds: a screen, accessibility, a contract, data, no automated test, debt, ideas waiting, decisions waiting. They are computed from the specs. The same marks, with their names and their counts, sit above the tree and keep only the features that have all those chosen.
 - `kept-by-state`: How far the features are, by name and by count, sits above the tree too: choosing one or several states keeps the features at any of them. In the tree, a feature says its state when it is not implemented, and a parent how many of its parts are.
 - `marks-of-a-brick`: Wherever a brick is named, it carries a mark: the colour and the shape of the frame say its kind, the picture inside says which brick it is. No two bricks of a project share a picture. The head of a page or a card about one brick wears the colour of its kind.
-- `area-is-a-tag`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
+- `area-is-a-tag` answers `accessibility`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
 - `change-a-picture`: The drawer offers another picture for a brick, among those nobody carries. The choice is written with the brick, so everyone sees it. The copy that opens in a browser offers none.
-- `drawer`: Choosing a brick opens a drawer: what it is for, in plain words and in the person's language, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable. On a narrower one it lies over the page and holds the keyboard until it is closed.
+- `drawer` answers `accessibility`: Choosing a brick opens a drawer: what it is for, in plain words and in the person's language, what it holds, its size, how many criteria have a test, the decisions about it, the ideas waiting on it, what it is made of and what includes it, and the way to read it whole or see its relations. On a wide window it stands beside the screen, which stays usable. On a narrower one it lies over the page and holds the keyboard until it is closed.
 
 ### search: Searching from anywhere
 
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions, the ideas and the journeys by name, then adds the rules that answer, and the pages of the documentation.
-- `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
+- `keyboard-only` answers `accessibility`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
 - `whole-answers`: The last of the rules found leads to a page with all that is close to the words typed, each with more of its text.
-- `close-in-meaning`: In the window and when a model is there, what says the same in other words, or in another language, joins the answers a moment later, under a heading of its own. The words never wait for it.
-- `nothing-found`: Words that match nothing are said so. In the window, the search offers instead to create something by that name.
+- `close-in-meaning` answers `performance`, `reliability`: In the window and when a model is there, what says the same in other words, or in another language, joins the answers a moment later, under a heading of its own. The words never wait for it.
+- `nothing-found` answers `errors`: Words that match nothing are said so. In the window, the search offers instead to create something by that name.
 
 ### moving: Finding your way around
 
 - `views`: A menu on the left leads to every screen, gathered by what one comes for: understand, decide, move forward, the project, then, apart, what holds for all one's projects. Journeys, contracts and data, tickets, documentation and links are there when the project or a module brings some. Tickets, branches and projects are in the window only. On a narrow screen the menu folds. On a wide one the person folds it to its pictures, and finds it so the next time.
 - `where-one-stands`: Under a screen of the menu, one line gives the way back from the menu to here, each step a link, and the menu marks the first of them. A brick shows its area, whatever way one came.
 - `previous`: On every page reached from another, a Previous button names the page one came from and goes back to it, where it was scrolled and with the drawer that was open. A page that leaves for another on its own, as when a decision is deleted, is not one of the steps. Opened directly, a page offers the one above it instead.
-- `movement-that-explains`: A screen appears, a drawer slides, a list unfolds, briefly, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
+- `movement-that-explains` answers `accessibility`: A screen appears, a drawer slides, a list unfolds, briefly, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
 
 ### opening: Opening the window
 
-- `opening`: Until the project is read, the window shows the mark. Two of its slots land, and the empty one looks for the project. The project fills it, and it grows into the screen. On a project already read, this lasts under two seconds; a click or a key ends it sooner. An exported copy, which has nothing to read, opens at once.
+- `opening` answers `performance`: Until the project is read, the window shows the mark. Two of its slots land, and the empty one looks for the project. The project fills it, and it grows into the screen. On a project already read, this lasts under two seconds; a click or a key ends it sooner. An exported copy, which has nothing to read, opens at once.
 - `which-project`: Opened outside any project, the window asks for a folder instead of showing an empty tree.
 
 ## Criteria
@@ -79,3 +81,11 @@
 - `escape-gives-the-focus-back` (a11y) proves `keyboard-only`: Given the search opened from a link that had the focus, when the person presses Escape, then the search closes and the link has the focus again. Test: `studio/tests/page.js`.
 - `the-way-back-is-written` (nominal) proves `where-one-stands`: Given any screen that is not in the menu, when it is opened, then the way to it shows, ends with it, and every step leads somewhere. Test: `studio/tests/page.js`.
 - `back-to-where-one-was` (nominal) proves `previous`: Given a page reached from another, when Previous is chosen, then the first is back, named beforehand on the button. Test: `studio/tests/page.js`.
+
+## Assessment
+
+- `accessibility` (treated): This is where everyone starts, and no rule says what a screen reader hears. Probability 2.
+- `performance` (treated): No time is set for the first reading of a project or for the search, on screens everyone uses. Probability 2.
+- `security` (irrelevant): It shows the specs of a project on one machine; its only write is the picture of a brick.
+- `observability` (irrelevant): The person sees a failed search or screen at once.
+- `personal-data` (irrelevant): It shows the specs and keeps nothing about a person; the one choice kept is a folded menu.
