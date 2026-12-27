@@ -42,7 +42,7 @@
 ### tabs: What the screen shows
 
 - `four-tabs`: Installed, browse, guide, then team and languages. Each has its address.
-- `installed-by-folder` answers `observability`: The modules of the whole project first, then those of each folder. Each says in one sentence what it does, and whether it is ready, late, missing from this machine, withdrawn or in conflict.
+- `installed-by-folder` answers `observability`: The modules of the whole project first, then those of each folder. Each says in one sentence what it does, and whether it is ready, late, missing from this machine, to read before agents follow it, withdrawn or in conflict.
 - `browse-by-need`: The modules of ScrumIA grouped by what one looks for, with a search. One already there says so.
 - `guide-by-step`: The steps of the work in order, each with the commands to copy, then every command grouped by what one wants to do. A step no installed module does says so and leads to the module that does.
 

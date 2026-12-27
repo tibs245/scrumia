@@ -2,6 +2,7 @@
 
 - icon: list-checks
 - uses: constraint/contributions-name-no-consumer
+- uses: mechanism/read-a-module-first
 - impact: 3
 - usage: 4
 

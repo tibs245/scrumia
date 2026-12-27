@@ -9,7 +9,7 @@
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
-- `data-only` [565d5cd6]: What a module brings is read, never run. To find and install modules, the studio runs two known commands only.
+- `data-only` [b18b3b89]: What a module brings is read, never run. To find, accept and install modules, the studio runs three known commands only.
 - `missing-module-names-who-loses` [881a08f4]: A missing module is told in one line, with why and which features lose rules. If the list cannot be read, none is blamed.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [3f98fc14]: The module declares its parts in `studio.json`, maturity among them, with its bricks and their summaries in each language. The project sets its own under `settings.studio`.

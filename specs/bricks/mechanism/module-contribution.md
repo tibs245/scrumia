@@ -1,6 +1,7 @@
 # What an installed module adds to the specs and the studio
 
 - icon: gift
+- uses: mechanism/read-a-module-first
 - impact: 4
 - usage: 3
 
@@ -22,7 +23,7 @@
 - `parts-ship-with-the-studio` answers `security`: What needs code is part of the studio and does nothing until something asks for it. A module never brings code to the window, and nobody compiles anything to add one: a part that is missing is added to the studio, for every module.
 - `a-module-configures`: A module names the parts it wants and gives their settings. The project asks for the same parts in the same way for itself, and what it asks comes first.
 - `unknown-part-named` answers `errors`: A part that this studio does not have is named with the module that asks for it, and everything else still shows.
-- `data-only` answers `security`: What a module ships for the specs and the studio is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine. To find and install modules, the studio runs two commands, by name, and none that a module chooses: `scrumia-extends`, and `claude plugin`.
+- `data-only` answers `security`: What a module ships for the specs and the studio is read, never run. Trust in what a module says never covers what it could do on the machine. To find, accept and install modules, the studio runs three commands, by name, and none that a module chooses: `scrumia-extends`, `scrumia-accept-module` and `claude plugin`.
 
 ### missing answers `observability`: When a module is missing
 
@@ -56,4 +57,4 @@
 
 ## Assessment
 
-- `security` (treated): Five bricks reach this one, and any installed module can bring text that agents read; `data-only` says this rests on trust in the marketplace. Probability 2.
+- `security` (treated): Five bricks reach this one, and an installed module brings text that agents read. A person reads it first; what Claude Code loads by itself stays out of reach. Probability 2.
