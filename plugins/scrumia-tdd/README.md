@@ -47,7 +47,7 @@ never hard-coded here.
 
 ## What it expects to find
 
-An app that lists `scrumia-tdd` in its own `extends`. A specs module writing
+An app that lists `scrumia-tdd` in its own `modules`. A specs module writing
 acceptance criteria sharpens the AC-mapping guide; without one, it draws invariants from the
 raw request instead. An optional `.scrumia/overrides/scrumia-tdd.md` records
 house exceptions without forking the module.

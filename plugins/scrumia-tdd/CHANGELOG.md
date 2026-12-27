@@ -18,6 +18,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   which the implementation modules already assumed.
 
 ### Changed
+- When no mapping covers a path, the whole unit suite runs, never the integration suite.
+- Wording: an app lists the module in its `modules`.
 - `guides/03-ac-mapping.md` shows how a criterion is cited in both spec formats, counts the criteria
   a feature includes, and accepts a link the spec writes itself by naming the test. The audit
   follows.
