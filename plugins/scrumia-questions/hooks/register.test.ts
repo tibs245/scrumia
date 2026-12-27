@@ -418,4 +418,50 @@ describe('questions inbox', () => {
     expect(seen.contexts[0]!.join('\n')).toContain('Nouvelle ?')
     await ui.unmount()
   })
+
+  describe('an inbox that cannot be read or written', () => {
+    const broken = (on: World, how: 'get' | 'set', stored?: unknown) => {
+      const seen = prepare(on, { isStoreOwn: true })
+      const written: unknown[] = []
+      on('store.get', () => {
+        if (how === 'get' && stored === undefined) {
+          throw new Error('disk')
+        }
+
+        return { value: stored }
+      })
+      on('store.set', (_$, e) => {
+        if (how === 'set') {
+          throw new Error('disk')
+        }
+        written.push(e.value)
+
+        return { value: undefined }
+      })
+
+      return Object.assign(seen, { written })
+    }
+
+    for (const how of ['get', 'set'] as const) {
+      test(`the model is told its question was not kept (store.${how})`, async ($, on) => {
+        broken(on, how)
+        expect((await $.tool.call(ASK)).deny).toContain('was not kept')
+      })
+    }
+
+    test('the person reads it in the pane and the prompt still passes', async ($, on) => {
+      const seen = broken(on, 'get')
+      const ui = await $.ui.mount({ plugin: 'scrumia-questions', surface: 'terminal', ...PANE })
+      expect(await ui.find({ text: /could not be read/ })).toBeDefined()
+      await ui.unmount()
+      await $.prompt.submit({ text: 'go on', origin: COMPOSER })
+      expect(seen.texts).toEqual(['go on'])
+    })
+
+    test('what is stored but is not an inbox is not written over', async ($, on) => {
+      const seen = broken(on, 'get', { half: true })
+      expect((await $.tool.call(ASK)).deny).toContain('was not kept')
+      expect(seen.written).toEqual([])
+    })
+  })
 })
