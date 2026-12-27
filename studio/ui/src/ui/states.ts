@@ -1,5 +1,6 @@
+import type { Level } from "~/lib/maturity";
 import type { ListName } from "~/lib/model";
-import type { Decision, Marked, ProposalState, Stage, View } from "~/lib/types";
+import type { Decision, Looked, Marked, ProposalState, Stability, Stage, View } from "~/lib/types";
 
 /** The words, pictures and hues of what the specs may say, in one place: every screen shows them alike. */
 export const VIEW_ICON: Record<View, string> = {
@@ -66,6 +67,26 @@ export const STAGES: Record<Stage, [name: string, icon: string, says: string]> =
   ready: ["Ready to build", "hammer", "Its constraints, its contracts and what a developer needs are there too."],
   implemented: ["Implemented", "circle-check", "Complete, and built in at least one app."],
   obsolete: ["Obsolete", "archive", "It is still there, and meant to go."],
+};
+/** Colours are for a known risk alone, and the figure and the word always say it too. */
+export const RISK: Record<Level, [name: string, hue: string, from: number, to: number]> = {
+  low: ["Low", "green", 1, 3],
+  medium: ["Medium", "gold", 4, 8],
+  high: ["High", "red", 9, 16],
+};
+/** An aspect nobody looked at is no lack: its sign is not the one of what the specs miss. */
+export const LOOKED: Record<NonNullable<Looked["status"]> | "nobody", [name: string, icon: string]> = {
+  treated: ["Treated", "check"],
+  ignored: ["Left out on purpose", "circle-pause"],
+  irrelevant: ["Not relevant", "minus"],
+  nobody: ["Not looked at yet", ""],
+};
+export const STABILITY: Record<Stability, string> = {
+  unknown: "Unknown",
+  stable: "Stable",
+  "to watch": "To watch",
+  "not stable": "Not stable",
+  unstable: "Unstable",
 };
 export const CASE: Record<string, string> = { limit: "limit case", a11y: "accessibility", in: "Covered", out: "Not here" };
 

@@ -16,9 +16,9 @@ import { Row, Stack, surface } from "~/ui/layout";
 import { Go, outside } from "~/ui/links";
 import { OriginTag } from "~/ui/Marks";
 import { H2, H3, Soft } from "~/ui/text";
-import { State } from "./ModuleCard";
+import { Said, State } from "./ModuleCard";
 import { ModuleSettings } from "./ModuleSettings";
-import { CONFIG, moveOf, type Place, placeName, STATE } from "./modules";
+import { CONFIG, isToSetUp, moveOf, type Place, placeName, STATE } from "./modules";
 
 export const cards = css({ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", alignItems: "stretch" });
 /** Always there to be heard, and no hole in the page while it says nothing. */
@@ -132,6 +132,19 @@ const Waiting = ({ on }: { on: boolean }) => (
     {on && t("Installing. This may take a minute.")}
   </div>
 );
+
+/** Declared with no aspect chosen, it shows nowhere: only here can one learn why. */
+function ToSetUp({ module }: { module: string }) {
+  if (!isToSetUp(useProject(), module)) return null;
+  return (
+    <Stack gap={2} className={css({ p: "3", borderRadius: "sm", bg: "surface-sunken" })} data-to-set-up="">
+      <div>
+        <Said icon="settings-2">{t("To set up")}</Said>
+      </div>
+      <Soft>{t("Nothing of it shows in the project until you choose below at least one thing to look at.")}</Soft>
+    </Stack>
+  );
+}
 
 const Brings = ({ o }: { o: Offer }) =>
   (o.rules > 0 || o.commands.length > 0) && (
@@ -293,6 +306,7 @@ function ModuleSheet({ tab, module }: { tab: Tab; module: string }) {
           {o ? told(o, o.says) : short(module)}
         </H2>
         {held[0] && <Mending module={module} state={held.find((x) => x.state !== "ready")?.state ?? "ready"} />}
+        <ToSetUp module={module} />
         {o && inside.length > 0 && <ModuleSettings o={o} inside={inside} />}
         {inside.length > 0 && where}
         {o && <Brings o={o} />}

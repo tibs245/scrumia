@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo } from "react";
 import { css } from "styled-system/css";
 import { SaidTwice } from "~/features/Near";
+import { SpecRisk } from "~/features/Risk";
 import { DebtTag } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { number, plural, rich, t } from "~/lib/language";
@@ -13,6 +14,7 @@ import { BrickLink } from "~/ui/links";
 import { KindSymbol } from "~/ui/Marks";
 import { STAGES } from "~/ui/states";
 import { Big, H2, Soft } from "~/ui/text";
+import { AnalysisTabs } from "./AnalysisTabs";
 import { byOrigin, ORIGINS, originName, originSays } from "./origins";
 import { share, WeightBar } from "./WeightBar";
 
@@ -183,6 +185,7 @@ function HowFar({ all }: { all: Brick[] }) {
               <li key={b.id} className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "3" })} data-owing-most={b.id}>
                 <BrickLink id={b.id} />
                 <DebtTag n={b.standing!.owed} />
+                <SpecRisk b={b} />
               </li>
             ))}
           </ol>
@@ -205,6 +208,7 @@ export function AnalysisScreen() {
             "A feature weighs what has to be read to work on it: its own words, and those of all it includes. The longer it is, the more an agent spends and the more it can miss.",
           )}
         </Lead>
+        <AnalysisTabs here="weight" />
       </Titled>
       <Panel>
         <H2>{t("What stands out")}</H2>

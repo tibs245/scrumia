@@ -268,9 +268,66 @@ export type Studio = {
   /** The whole project first, then each of its folders. */
   folders: Folder[];
   circles: Circle[];
+  /** What a module offers to look at beyond what the specs ask; none without that module. */
+  maturity: Measured | null;
   fresh: Fresh;
   journeys?: Journey[];
   screens?: Screen[];
+};
+
+/** `studio/engine/src/maturity.rs`: what may be looked at beyond what the specs must say. None of it is required. */
+export type Looked = {
+  aspect: string;
+  /** None when nobody looked. */
+  status: "treated" | "ignored" | "irrelevant" | null;
+  reason: string;
+  /** Its own rules that answer it, then the bricks it includes that do. */
+  rules: string[];
+  by: string[];
+  impact: number | null;
+  probability: number | null;
+  /** Impact times probability; 0 is unknown, never low. */
+  risk: number;
+};
+export type Maturity = {
+  aspects: Looked[];
+  highest: number;
+  risks: number;
+  unknown: number;
+  accepted: number;
+  included: [id: string, highest: number][];
+  impact: number | null;
+  usage: number | null;
+  reaches: number;
+  confirmed: [who: string, day: string] | null;
+  /** The bricks that changed since it was confirmed. */
+  changed: string[];
+  incoherent: string[];
+};
+export type Measured = {
+  module: string;
+  /** False until the project chose its aspects: nothing shows before. */
+  ready: boolean;
+  aspects: { name: string; title: string; asks: string }[];
+  off: string[];
+  areas: string[];
+  bricks: Record<string, Maturity>;
+};
+export type Stability = "unknown" | "stable" | "to watch" | "not stable" | "unstable";
+/** The bugs of the last days, open or closed. */
+export type Recent = {
+  bugs: {
+    number: number | null;
+    title: string;
+    url: string | null;
+    features: string[];
+    impact: number | null;
+    probability: number | null;
+  }[];
+  /** Why the count cannot be trusted. */
+  unread: string | null;
+  /** Only the features that have one. */
+  levels: Record<string, Stability>;
 };
 
 export type Ticket = {
@@ -291,6 +348,7 @@ export type Board = {
   finished: boolean;
   read: number;
   total: number;
+  recent: Recent | null;
 };
 export type Hit = { at: string; title: string; text: string; source: "brick" | "page" | "decision" | "proposal" | "journey" | "legacy" };
 

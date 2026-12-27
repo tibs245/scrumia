@@ -9,7 +9,7 @@ import { OriginTag } from "~/ui/Marks";
 import { Soft } from "~/ui/text";
 import { ModuleCard, Said, State } from "./ModuleCard";
 import { Beside, cards } from "./ModuleSheet";
-import { CONFIG, mainSetting } from "./modules";
+import { CONFIG, isToSetUp, mainSetting } from "./modules";
 
 type Placed = Folder["modules"][number];
 
@@ -23,7 +23,7 @@ function Whole({ x, open }: { x: Placed; open: boolean }) {
     <ModuleCard tab="installed" module={x.module} open={open} mark={<State state={x.state} />}>
       {offer && <p>{told(offer, offer.says)}</p>}
       <Row className={css({ color: "text-soft" })}>
-        <Said icon="settings-2">{set ?? t("Nothing to set")}</Said>
+        <Said icon="settings-2">{isToSetUp(m, x.module) ? t("To set up") : (set ?? t("Nothing to set"))}</Said>
         {m.data.pages.some((p) => p.module === x.module) && <Said icon="book-open">{t("Guides")}</Said>}
       </Row>
       {!x.written && <OlderForm />}

@@ -16,7 +16,7 @@ import { Points } from "./Points";
 
 const line = css({ display: "flex", flexWrap: "wrap", alignItems: "center", columnGap: "2", minHeight: "10" });
 /** One figure: its picture, its name, what it says. What it is made of is one press away. */
-const Measure = ({ name, icon, says, children }: { name: string; icon: string; says: ReactNode; children?: ReactNode }) => (
+export const Measure = ({ name, icon, says, children }: { name: string; icon: string; says: ReactNode; children?: ReactNode }) => (
   <li data-measure={icon} className={css({ "& + &": { borderTop: "1px solid", borderTopColor: "border" } })}>
     <div className={line}>
       <Icon name={icon} className={css({ width: "1.5rem", color: "text-soft" })} />

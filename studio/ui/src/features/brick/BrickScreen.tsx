@@ -18,6 +18,7 @@ import { OriginMark } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Soft, Unseen } from "~/ui/text";
+import { FurtherCard } from "./FurtherCard";
 import { Glance } from "./Glance";
 import { Place } from "./Place";
 import { Reasons, reasonsOf } from "./Reasons";
@@ -171,6 +172,7 @@ export function BrickScreen({ id }: { id: string }) {
         </Stack>
         <Stack gap={5}>
           <StageCard key={b.id} b={b} />
+          <FurtherCard b={b} />
           {b.kind === "contract" ? (
             <ContractAside b={b} />
           ) : formed ? (

@@ -13,12 +13,12 @@
 - `never-required` [01336b6b]: Ces évaluations sont facultatives. Ce qu'une spécification doit dire est demandé ailleurs et ne change pas. Aucune réponse ni aucun risque élevé ne bloque ou ne crée de dette.
 - `nothing-asked-twice` [fa8a28b6]: Ce que les spécifications exigent déjà, comme une raison ou des tests, n'est pas un aspect. On le voit seulement avec l'état de la fonctionnalité.
 - `accepted-gap-is-not-debt` [91ee7ffb]: Un aspect laissé de côté exprès est un manque accepté. Il est compté à part de la dette. Son risque dit s'il faut y revenir.
-- `aspects` [b4818f63]: Le projet allume ou éteint chaque aspect : contrats, redites, sécurité, surveillance, vitesse, fiabilité, facilité d'entretien, données personnelles, accessibilité et erreurs. Il peut ajouter les siens.
+- `aspects` [dfa446ab]: Le projet allume ou éteint chaque aspect : contrats, redites, sécurité, surveillance, vitesse, fiabilité, facilité d'entretien, données personnelles, accessibilité et gestion d'erreurs. Il peut ajouter les siens.
 - `switched-off` [f8f728ec]: Un aspect éteint n'est ni demandé, ni compté, ni montré. Ce que les spécifications en disent reste.
 - `areas` [0685b9d7]: Le projet peut ne mesurer que certains domaines. Une brique partagée est mesurée si une fonctionnalité mesurée l'inclut.
 - `set-aside` [dd4d5b4e]: Un aspect écarté est laissé de côté exprès ou sans objet, et dit toujours pourquoi. Sans objet compte comme traité.
 - `included-answers` [d302d406]: Une brique partagée peut répondre pour une fonctionnalité, et elle est nommée. Ses risques sont montrés à part.
-- `no-rule-on-an-aspect-set-aside` [0938c976]: Une règle sur un aspect que la même brique écarte est montrée comme une contradiction. La vérification des spécifications n'en dit rien.
+- `no-rule-on-an-aspect-set-aside` [1f32898c]: Une règle sur un aspect que la même brique écarte est montrée comme une contradiction. La vérification des spécifications n'en dit rien.
 - `counted-then-read-again` [606443e3]: Le studio compte, un agent signale ce qui est flou ou dit deux fois, et une personne confirme.
 - `to-reread` [ab3ca1c1]: On note qui a confirmé et quand. Si la brique ou une brique incluse change, il faut relire.
 - `risk` [94c787d6]: Le risque de la spec est un impact multiplié par une probabilité, de 1 à 4 chacun. Un point pas encore regardé est inconnu, jamais montré comme faible.
@@ -54,3 +54,6 @@
 - `nothing-required-changes` [1568f367]: Laisser de côté un aspect très risqué ne change ni l'état ni la dette d'une fonctionnalité finie. Un manque accepté est compté.
 - `set-aside-and-answered` [9a83ab74]: Une règle sur un aspect écarté est signalée comme une contradiction, sans être une erreur.
 - `included-risk-stays-apart` [509f9a7a]: Une brique partagée qui répond pour une fonctionnalité est nommée, et son risque est montré à part.
+- `apart-on-the-screen` [dac4719b]: Une carte à part, marquée facultative, ne montre jamais un aspect pas encore regardé comme une alerte.
+- `risks-side-by-side` [29533599]: Le plus haut risque vient en premier, et ce qui n'est pas encore connu est mis à part.
+- `asked-with-the-open-bugs` [9b510aaf]: Compter les bugs donne la stabilité, et ne change pas le risque.

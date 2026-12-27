@@ -17,7 +17,8 @@ fn project(till: &str) -> Project {
     let files =
         [("feature/till", till), ("constraint/names", NAMES), ("feature/other", "# Other\n\n- area: Office\n\n## Why\n\n- `value`: x\n")];
     let mut files: Files = files.into_iter().map(|(id, t)| (format!("specs/bricks/{id}.md"), t.to_string())).collect();
-    files.insert("specs/areas.md".into(), "# Areas\n\n- house Shop (gold): What is sold\n- wrench Office (green): What is counted\n".into());
+    files
+        .insert("specs/areas.md".into(), "# Areas\n\n- house Shop (gold): What is sold\n- wrench Office (green): What is counted\n".into());
     let mut p = Project::from_files(&files);
     p.apps = vec!["web".into()];
     assert!(p.unreadable.is_empty(), "{:?}", p.unreadable);

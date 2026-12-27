@@ -1,5 +1,7 @@
 import { short, told } from "~/features/offers";
 import { t } from "~/lib/language";
+import { isSetUp } from "~/lib/maturity";
+import type { Model } from "~/lib/model";
 import type { Folder, ModuleState, Offer, Setting, SettingValue } from "~/lib/types";
 
 export const CONFIG = ".scrumia/config.yaml";
@@ -40,6 +42,9 @@ export function found(offers: Offer[], asked: string, group: Chosen) {
     return words.every((w) => text.includes(w));
   });
 }
+
+/** Declared, and waiting for the project to say what it wants of it. */
+export const isToSetUp = (m: Model, module: string) => m.data.maturity?.module === module && !isSetUp(m.data);
 
 export type Place = Folder["name"];
 export const placeName = (place: Place) => place ?? t("the whole project");

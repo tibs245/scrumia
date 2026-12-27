@@ -38,7 +38,8 @@ const model = require("node:http").createServer(async (asked, answer) => {
 
 (async () => {
   await new Promise((done) => model.listen(0, "127.0.0.1", done));
-  fs.appendFileSync(path.join(project, ".scrumia/config.yaml"), `modules:\n  "tibs245/scrumia:scrumia-specs":\n    params:\n      compare:\n        model: test\n        address: http://127.0.0.1:${model.address().port}/v1\n`);
+  // Its modules come last in the configuration: this is one more of them.
+  fs.appendFileSync(path.join(project, ".scrumia/config.yaml"), `  "tibs245/scrumia:scrumia-specs":\n    params:\n      compare:\n        model: test\n        address: http://127.0.0.1:${model.address().port}/v1\n`);
   session = await require("./driver.js")(binary, {
     project,
     shots,

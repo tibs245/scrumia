@@ -6,3 +6,18 @@ apps:
     path: web
   - name: mobile
     path: mobile
+modules:
+  "tibs245/scrumia:scrumia-maturity":
+    params:
+      aspects:
+        contracts: true
+        duplication: true
+        security: true
+        observability: true
+        performance: true
+        reliability: true
+        maintainability: true
+        personal-data: false
+        accessibility: true
+        errors: true
+        busy-days: "Does it still hold on the busiest day of the year?"

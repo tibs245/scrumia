@@ -27,6 +27,7 @@ test("an address nothing answers to leads home, and so does a part the project l
   expect(reachable(m, routeOf("#/constructor")).screen).toBe("");
   expect(isThere("tickets", m)).toBe(false);
   expect(reachable(m, routeOf("#/tickets/feature/map")).screen).toBe("");
+  expect(reachable(m, routeOf("#/risks")).screen).toBe("");
   expect(reachable(m, routeOf("#/journey/answer"))).toEqual({ screen: "journey", rest: "answer" });
 });
 

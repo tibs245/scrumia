@@ -7,3 +7,7 @@
 ## Why
 
 - `serves`: Everyone who writes a price: it has the same size and the same cents everywhere.
+
+## Assessment
+
+- `contracts` (treated): The size and the cents are the same on both sides. Impact 3, probability 1.

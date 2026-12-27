@@ -11,12 +11,12 @@
 - `never-required` [c0e65d51]: These evaluations are optional. What a spec must say is asked elsewhere and does not change. No answer or high risk blocks anything or counts as debt.
 - `nothing-asked-twice` [b8c1c49d]: What specs already require, like a reason or tests, is not an aspect. It is shown only with the state of the feature.
 - `accepted-gap-is-not-debt` [b6c7366e]: An aspect ignored on purpose is an accepted gap. It is counted apart from the debt. Its risk says if it is worth coming back to.
-- `aspects` [096c8aea]: The project switches each aspect on or off: contracts, things said twice, security, watching it run, speed, reliability, ease of upkeep, personal data, accessibility and errors. It may add its own.
+- `aspects` [096c8aea]: The project switches each aspect on or off: contracts, things said twice, security, watching it run, speed, reliability, ease of upkeep, personal data, accessibility and error handling. It may add its own.
 - `switched-off` [8e9ae6fa]: An aspect switched off is not asked, counted or shown. What the specs say of it stays.
 - `areas` [7bb78f59]: The project may measure only some areas. A shared brick is measured if a measured feature includes it.
 - `set-aside` [9387fa79]: An aspect left out is ignored on purpose or not relevant, and always says why. Not relevant counts as treated.
 - `included-answers` [c9669c26]: A shared brick can answer for a feature, and is named. Its risks are shown apart.
-- `no-rule-on-an-aspect-set-aside` [68411543]: A rule on an aspect the same brick sets aside is shown as a contradiction. The check of the specs says nothing.
+- `no-rule-on-an-aspect-set-aside` [50fceaa1]: A rule on an aspect the same brick sets aside is shown as a contradiction. The check of the specs says nothing.
 - `counted-then-read-again` [95df2cbf]: The studio counts, an agent points out what is unclear or said twice, and a person confirms.
 - `to-reread` [e5173322]: Who confirmed and when is written down. If the brick or one it includes changes, it must be read again.
 - `risk` [148df8b3]: The spec risk is an impact times a probability, each from 1 to 4. A point not looked at yet is unknown, never shown as low.
@@ -52,3 +52,6 @@
 - `nothing-required-changes` [e016bd05]: Ignoring a very risky aspect changes neither the state nor the debt of a finished feature. One accepted gap is counted.
 - `set-aside-and-answered` [3cc0cb48]: A rule on an aspect set aside is said to be a contradiction, and is no error.
 - `included-risk-stays-apart` [8c054f63]: A shared brick that answers for a feature is named, and its risk is shown apart.
+- `apart-on-the-screen` [75770255]: A card of its own, marked optional, never shows an aspect nobody looked at as a warning.
+- `risks-side-by-side` [7c17000b]: The highest risk comes first, and what is not known yet is set apart.
+- `asked-with-the-open-bugs` [a0849303]: Counting the bugs gives the stability, and does not change the risk.

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AnalysisScreen } from "~/features/analysis/AnalysisScreen";
 import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
+import { RisksScreen } from "~/features/analysis/RisksScreen";
 import { BranchesScreen } from "~/features/branches/BranchesScreen";
 import { BranchScreen } from "~/features/branches/BranchScreen";
 import { BrickScreen } from "~/features/brick/BrickScreen";
@@ -29,6 +30,7 @@ import { TicketsScreen } from "~/features/tickets/TicketsScreen";
 import { TodoScreen } from "~/features/todo/TodoScreen";
 import { TreeScreen } from "~/features/tree/TreeScreen";
 import { t } from "~/lib/language";
+import { measuredIn } from "~/lib/maturity";
 import type { Model } from "~/lib/model";
 import type { Subject } from "~/lib/prompt";
 import { RECORDS, type RecordKind } from "~/lib/records";
@@ -50,7 +52,7 @@ type Screen = {
   about?: (m: Model, rest: string) => Subject | undefined;
   /** The part of the address that makes another page. What the rest opens is beside a list that stays as it was. */
   page?: (rest: string) => string;
-  there?: boolean;
+  there?: boolean | ((m: Model) => boolean);
 };
 
 const ofBrick = (m: Model, id: string): Subject | undefined => {
@@ -114,6 +116,12 @@ export const SCREENS: Record<string, Screen> = {
     tab: "Analysis",
     about: ofBrick,
   },
+  risks: {
+    place: "analysis",
+    draw: () => <RisksScreen />,
+    name: () => t("Risk analysis"),
+    there: (m) => measuredIn(m.data) != null,
+  },
   project: { place: "settings", draw: (rest) => <SettingsScreen rest={rest} />, page: (rest) => placeIn(rest).tab },
   projects: { place: "projects", draw: () => <ProjectsScreen /> },
   preferences: { place: "preferences", draw: () => <PreferencesScreen /> },
@@ -135,5 +143,6 @@ export function placeOf(route: Route): PlaceName | null {
 /** An address nothing answers to, or a part this project does not have, leads home. */
 export function reachable(m: Model, route: Route): Route {
   const s = screenAt(route);
-  return s && s.there !== false && (!s.place || isThere(s.place, m)) ? route : { screen: "", rest: "" };
+  const there = typeof s?.there === "function" ? s.there(m) : s?.there !== false;
+  return s && there && (!s.place || isThere(s.place, m)) ? route : { screen: "", rest: "" };
 }

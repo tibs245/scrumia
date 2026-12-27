@@ -1226,3 +1226,43 @@
   - Couverture de tests : 80 %
 - Gather the technical information in one view
   - Réunir les informations techniques dans une seule vue
+- 12, high
+  - 12, élevé
+- 2 risks known, 6 not known yet
+  - 2 risques connus, 6 pas encore connus
+- Accepted gaps: 1
+  - Manques acceptés : 1
+- Aspects looked at: 6 of 10
+  - Aspects regardés : 6 sur 10
+- Confirmed by a person
+  - Confirmé par une personne
+- Count the bugs
+  - Compter les bugs
+- Error handling
+  - Gestion d'erreurs
+- Highest
+  - Le plus haut
+- Highest spec risk: 12, high
+  - Plus haut risque de la spec : 12, élevé
+- How far it is: what its specs must say
+  - Où elle en est : ce que ses specs doivent dire
+- Not known yet
+  - Pas encore connu
+- Not looked at yet
+  - Pas encore regardé
+- Optional
+  - Facultatif
+- Order again
+  - Commander à nouveau
+- Pay the basket: debt 4, spec risk 12
+  - Payer le panier : dette 4, risque de la spec 12
+- Risk analysis
+  - Analyse des risques
+- Security
+  - Sécurité
+- The features that owe the most
+  - Les fonctionnalités qui ont le plus de dette
+- To go further
+  - Pour aller plus loin
+- Treated
+  - Traité

@@ -3,6 +3,19 @@ import { language } from "./language";
 /** What the engine answers about branches and folders, word for word as it writes it, and its French.
  * Whatever is not here, such as what git itself says, is shown as it came. */
 export const TOLD: Record<string, string> = {
+  // Beyond what the specs ask.
+  "`{aspect}` is {status}, and yet a rule answers it: {}": "`{aspect}` est {status}, et pourtant une règle y répond\u00a0: {2}",
+  "`{a}` is no aspect of this project": "`{a}` n'est pas un aspect de ce projet",
+  ignored: "laissé de côté exprès",
+  irrelevant: "sans objet",
+  "The aspect `{name}` of `{module}` is switched on or off: write true or false.":
+    "L'aspect `{name}` de `{module}` est allumé ou éteint\u00a0: écrivez true ou false.",
+  "The aspect `{name}` is not one of `{module}`: say in a sentence what it asks.":
+    "L'aspect `{name}` ne vient pas de `{module}`\u00a0: dites en une phrase ce qu'il demande.",
+  "`{}` measures the area `{a}`, which no feature hangs from.": "`{0}` mesure le domaine `{a}`, où il n'y a aucune fonctionnalité.",
+  "The configuration does not say which repository: it lacks `project.repo`.":
+    "La configuration ne dit pas quel dépôt\u00a0: il manque `project.repo`.",
+  "There are too many tickets: only some were read.": "Il y a trop de tickets\u00a0: seule une partie a été lue.",
   // About the modules of the project.
   "{what} These features lose its rules: {}.": "{what} Ces fonctionnalités perdent ses règles\u00a0: {1}.",
   "`{m}` was withdrawn: `{source}` does not publish it. Declare what replaces it, or take it out of `{CONFIG}`.":

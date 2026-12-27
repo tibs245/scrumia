@@ -28,7 +28,7 @@ async function soon(read, expected, says) {
     assert.ok(data.pages.length);
     const settings = ["project", "project/browse", "project/guide", "project/team", ...data.offers.map((o) => `project/browse/${o.module}`), ...new Set(data.folders.flatMap((f) => f.modules.map((x) => `project/installed/${x.module}`)))];
     assert.ok(settings.length > 30, "export with scrumia-extends on PATH, or the modules are not tried");
-    const routes = ["links", "documentation", ...settings, "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    const routes = ["links", "documentation", ...settings, "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", ...(data.maturity?.ready ? ["risks"] : []), "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
     // A rule and a criterion of each brick: every rule has its page, a quarter of them for each size and theme.
     const turn = i + (name === "wide" ? 0 : 2);
     const some = data.bricks.filter((_, n) => n % 4 === turn);
@@ -43,7 +43,7 @@ async function soon(read, expected, says) {
       assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
       const dead = await page.evaluate((settings) => [...document.querySelectorAll("main a:not([target=_blank])")].map((a) => a.getAttribute("href")).filter((h) => {
         const [, screen, ...rest] = h.split("/");
-        if (["", "map", "relations", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation", "project", "journeys"].includes(screen) && !rest.length) return false;
+        if (["", "map", "relations", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation", "project", "journeys", ...(window.SNAPSHOT.maturity?.ready ? ["risks"] : [])].includes(screen) && !rest.length) return false;
         if (settings.includes([screen, ...rest].join("/"))) return false;
         const id = decodeURIComponent(rest.join("/"));
         // Whatever was searched for has its page.
@@ -60,6 +60,14 @@ async function soon(read, expected, says) {
         const way = page.getByRole("navigation", { name: "Where you are" });
         assert.ok(await way.locator("a").count(), `${route} does not say where it stands`);
         await soon(() => way.locator("li:last-child [aria-current=page]").count(), 1, route);
+      }
+    }
+    // Optional: no trace of it in a project that does not ask for it.
+    if (!data.maturity?.ready) {
+      for (const route of ["analysis", `brick/${data.bricks[0].id}`, "brick/feature/questions-inbox"]) {
+        await page.evaluate((r) => (location.hash = `#/${r}`), route);
+        await page.locator(route === "analysis" ? "[data-how-far]" : "[data-band]").first().waitFor();
+        assert.equal(await page.locator("[data-further], [data-risk], a[href='#/risks']").count(), 0, `${route} shows what nobody asked for`);
       }
     }
     if (name === "narrow") {

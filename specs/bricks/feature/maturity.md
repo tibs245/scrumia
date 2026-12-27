@@ -3,6 +3,7 @@
 - icon: gauge
 - area: Specs and studio
 - uses: data/maturity-assessment
+- sketch: sketches/maturity.html
 - implemented: plugins/scrumia-maturity, studio
 
 ## Why
@@ -29,7 +30,7 @@
 - `areas`: A project chooses the areas that are measured, the ones its features already hang from. With none chosen, all are. A shared brick is measured when a measured feature includes it.
 - `set-aside`: An aspect left out is either ignored on purpose (a proof of concept, too costly, no infrastructure yet) or not relevant (useless, beside the subject, risk too low), with its reason. One that is not relevant counts as treated. A line without its reason is refused, like any line outside the format.
 - `included-answers`: An aspect answered by an included brick counts as answered and names that brick. The risks of an included brick are shown apart, under its name.
-- `no-rule-on-an-aspect-set-aside`: A rule that answers an aspect the same brick says ignored or not relevant is shown as incoherent, on the page of the evaluation and by the command. The check says nothing of it.
+- `no-rule-on-an-aspect-set-aside`: A rule that answers an aspect the same brick says ignored or not relevant is shown as incoherent, on the page of the feature and by the command. The check says nothing of it.
 
 ### confirming: Who confirms
 
@@ -91,3 +92,6 @@
 - `nothing-required-changes` (limit) proves `never-required`, `accepted-gap-is-not-debt`: Given an implemented feature that owes nothing, when an aspect is ignored on purpose with the highest risk and the others never looked at, then its step and its debt are the same, the check finds nothing, and one accepted gap is counted. Test: `what_is_required_is_the_same_with_or_without_an_assessment`, `studio/tests/shop.js`.
 - `set-aside-and-answered` (limit) proves `no-rule-on-an-aspect-set-aside`: Given a rule that answers an aspect its brick says ignored, when the brick is measured, then the contradiction is said, and the check finds no error. Test: `a_rule_on_an_aspect_set_aside_is_said_and_is_no_error`.
 - `included-risk-stays-apart` (nominal) proves `included-answers`, `treated-is-not-assessed`, `impact-starts-from-the-brick`: Given a feature of impact 3 that includes a brick answering accessibility at a risk of 8, when it is measured, then accessibility is treated and names that brick, whose 8 is shown apart. Test: `a_risk_nobody_assessed_is_unknown_and_never_low`.
+- `apart-on-the-screen` (nominal) proves `page`, `nothing-asked-twice`, `usage-informs-probability`: Given a feature with six aspects looked at out of ten, when its page is opened, then a card marked optional says so apart from how far the feature is, and an aspect nobody looked at carries no warning. Test: `studio/tests/shop.js`.
+- `risks-side-by-side` (nominal) proves `risk-analysis`, `risk-beside-debt`: Given a feature whose highest spec risk is 12 and two others where none is known, when the risks are laid out, then it comes first with its figure and its word, the others are set apart as not known yet, and its 12 stands beside its debt. Test: `studio/tests/shop.js`.
+- `asked-with-the-open-bugs` (nominal) proves `stability-waits-for-the-tickets`, `highest-risk-is-of-the-spec`: Given a feature whose tickets nobody asked for, when the person has its bugs counted, then its stability replaces "not read yet" and its highest spec risk is the same. Test: `studio/tests/shop.js`.
