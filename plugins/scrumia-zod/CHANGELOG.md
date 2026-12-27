@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its links and its quick search.
 - `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
   French (#490).
+### Changed
+- `zod-audit` stops on a Zod major newer than the one the rules are written against.
 
 ## [0.1.0] - 2026-08-14
 ### Added
