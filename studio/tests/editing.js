@@ -18,6 +18,8 @@ const again = "bricks/feature/order-again.md";
 fs.appendFileSync(file(again), "- `gone-since` (limit): Given an article no longer sold, when the order is taken again, then it says so. Test: none automated.\n");
 const without = read(again);
 let session;
+const other = fs.mkdtempSync(path.join(os.tmpdir(), "editing-other-"));
+fs.cpSync(path.join(__dirname, "shop"), other, { recursive: true });
 
 // Plays the model: these words mean the same to it, whatever the language.
 const SAME = [["total", "sum", "montant"], ["sight", "visible", "displayed", "visibles"]];
@@ -52,7 +54,7 @@ const model = require("node:http").createServer(async (asked, answer) => {
       XDG_CONFIG_HOME: path.join(project, "settings"), LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8",
     },
   });
-  const { js, until, click, type, shows, go, shot, size } = session;
+  const { js, until, click, type, keys, tabTo, shows, go, shot, size } = session;
   const adds = (list) => `[data-adds=${list}] input`;
   const sheet = (css) => `[data-sheet] ${css}`;
   // What was opened over the page is closed, and kept.
@@ -87,10 +89,50 @@ const model = require("node:http").createServer(async (asked, answer) => {
   await done();
   // Left for another page, what was written waits.
   await go("#/data");
+  // The window does not close on it without a word, nor does another project take its place.
+  const close = () => js("window.__TAURI__.window.getCurrentWindow().close()");
+  const stay = async () => {
+    await shows("What you wrote is not saved");
+    await click(sheet("[data-stay]"));
+    await until("nothing is asked any more", () => js("return !document.querySelector('[data-sheet]')"));
+  };
+  await close();
+  await until("it says what would be lost", () => js("return document.querySelector('[data-sheet] li')?.textContent === 'Pay the basket'"));
+  await shot("leaving");
+  await stay();
+  await go("#/projects");
+  await click("[data-paste] summary");
+  await type("#folder", other);
+  await click("[data-paste] button[type=submit]");
+  await stay();
   await go("#/edit/feature/pay-the-basket");
   await shows("The total stays in sight, however long the basket is.");
   await saved();
   assert.equal(read(pay), before.replace("The total stays in sight while the basket is long.", "The total stays in sight, however long the basket is."));
+
+  // The whole of it again, without the mouse.
+  const [enter, escape] = ["\uE007", "\uE00C"];
+  const byHand = read(pay);
+  await go("#/edit/feature/pay-the-basket");
+  await until("the page has the keyboard", () => js("return document.activeElement.id === 'main'"));
+  await tabTo(`${line("total-in-sight")} [data-edit-line]`);
+  await keys(enter);
+  await until("the line is open", () => js("return !!document.activeElement.closest('[data-sheet]')"));
+  await keys(escape);
+  await until("the keyboard is back on the line", () => js("return !document.querySelector('[data-sheet]') && document.activeElement.matches(arguments[0])", `${line("total-in-sight")} [data-edit-line]`));
+  await keys(enter);
+  await tabTo("[data-sheet] [data-text]");
+  await keys(" Always.");
+  await tabTo("[data-done]");
+  await keys(enter);
+  await until("the page is back", () => js("return !document.querySelector('[data-sheet]')"));
+  await tabTo("[data-write]");
+  await keys(enter);
+  await until("it is saved and left", () => js("return !location.hash.startsWith('#/edit')"));
+  assert.equal(read(pay), byHand.replace("however long the basket is.", "however long the basket is. Always."));
+  fs.writeFileSync(file(pay), byHand);
+  await js("location.reload()");
+  await until("the project is read again", () => js("return !!document.querySelector('main h1')"));
 
   // The same thing in other words is noticed before it is saved, and what is there can be used instead.
   const visible = "The sum is visible while the basket is long.";
@@ -303,5 +345,6 @@ const model = require("node:http").createServer(async (asked, answer) => {
     model.close();
     model.closeAllConnections();
     // The window may still be writing what it keeps.
+    fs.rmSync(other, { recursive: true, force: true });
     fs.rmSync(project, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });

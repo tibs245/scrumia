@@ -326,6 +326,17 @@ const reload = async () => {
   await until("taken out, its file is as it was", async () => fs.readFileSync(file(`decisions/${shelved}.md`), "utf8") === asItWas);
   // The same decision is answered below: the page has to show what the file says again.
   await until("the page read it again", () => js("return document.querySelector('[data-archive]')?.textContent === 'Archive'"));
+  // A file an agent has not finished writing is named, and nothing else is missing.
+  const halfWritten = file("bricks/feature/half-written.md");
+  const cameBack = "dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange'));";
+  fs.writeFileSync(halfWritten, "# Half written\n\n## Rules\n\n- `not-fin");
+  await go("#/todo");
+  await until("the file is named", () => js(`${cameBack} return document.querySelector('main').innerText.includes('bricks/feature/half-written.md')`));
+  await go("#/");
+  await shows("The panels of a session");
+  fs.rmSync(halfWritten);
+  await go("#/todo");
+  await until("right again by itself", () => js(`${cameBack} return !!document.querySelector('main h1') && !document.body.innerText.includes('half-written')`));
   await go("#/preferences");
   await click("input[name=language][value=fr]");
   await shows("Mon affichage");

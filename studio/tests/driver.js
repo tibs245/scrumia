@@ -45,6 +45,20 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     await call("POST", `/session/${session}/element/${el}/value`, { text });
   }
   const press = (label) => until(`a button ${label}`, () => js("const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === arguments[0] && !b.disabled); b?.click(); return !!b", label));
+  /** Without the mouse: one key, or some text, to what has the keyboard. */
+  const keys = async (text) => {
+    const el = Object.values(await call("GET", `/session/${session}/element/active`))[0];
+    await call("POST", `/session/${session}/element/${el}/value`, { text });
+  };
+  const TAB = "\uE004";
+  /** Reached as a person without a mouse would: one Tab after another. */
+  async function tabTo(css) {
+    for (let i = 0; i < 250; i++) {
+      if (await js("return document.activeElement.matches(arguments[0])", css)) return;
+      await keys(TAB);
+    }
+    throw new Error(`the keyboard never reached ${css}`);
+  }
   const shows = (text) => until(text, () => js("return document.body.innerText.includes(arguments[0])", text));
   const go = (hash) => js("location.hash = arguments[0]", hash);
   const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `${prefix}-${name}.png`), Buffer.from(await call("GET", `/session/${session}/screenshot`), "base64"));
@@ -57,5 +71,5 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     session = (await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } })).sessionId;
   } catch (e) { await end(); throw e; }
   const size = (width, height) => call("POST", `/session/${session}/window/rect`, { width, height });
-  return { size, js, until, click, type, press, shows, go, shot, end };
+  return { size, js, until, click, type, press, keys, tabTo, shows, go, shot, end };
 };

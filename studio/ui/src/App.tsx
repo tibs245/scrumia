@@ -8,6 +8,7 @@ import { Menu } from "./app/Menu";
 import { Opening } from "./app/Opening";
 import { pageOf, reachable, screenOf } from "./app/screens";
 import { Drawer, useBeside } from "./features/brick/Drawer";
+import { Leaving } from "./features/edit/Leaving";
 import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
@@ -164,6 +165,7 @@ export function App() {
         )}
       </Opening>
       <Trust />
+      <Leaving />
       <Status />
     </MotionConfig>
   );

@@ -1,6 +1,7 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { applyPreferences } from "./preferences";
 import type { AreaSent, Asking, Compared, Decider, How, Near, Sent, SettingValue, Studio } from "./types";
+import { mayLeave } from "./unsaved";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
@@ -265,7 +266,7 @@ export const useLeaveClosed = (o?: Options<void, void>) => useWrite(() => ask("l
  * One that has a question to answer first is not open yet: `Trust` asks it. */
 export function useOpenProject(o: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) {
   const client = useQueryClient();
-  return useWrite((x: { path: string }) => ask("open", x), ["projects"], {
+  return useWrite(async (x: { path: string }) => (await mayLeave()) && ask("open", x), ["projects"], {
     onError: o.onError,
     onSuccess: async (opened) => {
       if (!opened) return;

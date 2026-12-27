@@ -1111,6 +1111,10 @@ export const FR: Record<string, string> = {
   "Nothing was written:": "Rien n'a été écrit :",
   "Still to do before saving:": "Encore à faire avant d'enregistrer :",
   "Give up": "Abandonner",
+  "What you wrote is not saved": "Ce que vous avez écrit n'est pas enregistré",
+  "Stay and save it": "Rester et l'enregistrer",
+  "Leave without saving": "Partir sans enregistrer",
+  "If you leave now, these changes are lost:": "Si vous partez maintenant, ces changements sont perdus :",
   "Undo my changes": "Annuler mes changements",
   "Not saved yet. You may go and look elsewhere: it waits here.":
     "Pas encore enregistré. Vous pouvez aller voir ailleurs : cela vous attend ici.",

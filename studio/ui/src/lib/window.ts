@@ -82,11 +82,21 @@ declare global {
   interface Window {
     SNAPSHOT: unknown;
     ICONS: Record<string, string>;
-    __TAURI__?: { core: { invoke: (name: string, args?: object) => Promise<unknown> } };
+    __TAURI__?: {
+      core: { invoke: (name: string, args?: object) => Promise<unknown> };
+      window: {
+        getCurrentWindow: () => { onCloseRequested: (hear: (e: { preventDefault: () => void }) => Promise<void>) => Promise<() => void> };
+      };
+    };
   }
 }
 const invoke = window.__TAURI__?.core.invoke;
 export const live = Boolean(invoke);
 export const ask = <K extends keyof Commands>(name: K, ...[args]: Parameters<Commands[K]>): Promise<ReturnType<Commands[K]>> =>
   invoke ? (invoke(name, args) as Promise<ReturnType<Commands[K]>>) : Promise.reject(new Error("read only"));
+/** Hears that the window is about to close, and holds it unless `may` says yes. */
+export const beforeClosing = (may: () => Promise<boolean>) =>
+  window.__TAURI__?.window.getCurrentWindow().onCloseRequested(async (e) => {
+    if (!(await may())) e.preventDefault();
+  });
 export const ICONS = window.ICONS;

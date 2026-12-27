@@ -342,7 +342,7 @@ async function soon(read, expected, says) {
       await soon(() => page.locator("main [data-sorted] h2").allInnerTexts(), ["1. Rules", "2. Constraints", "3. Contract and data", "4. Acceptance criteria", "5. Technical", "6. Scope"]);
       const inboxRules = page.locator("main [data-sorted]").first().locator("[data-fact]");
       const essential = data.bricks.find((b) => b.id === "feature/questions-inbox").facts.filter((f) => f.case === "essential").length;
-      assert.deepEqual((await inboxRules.evaluateAll((all) => all.map((x) => x.querySelector("[data-notes]").textContent.startsWith("Essential")))).lastIndexOf(true), essential - 1);
+      assert.deepEqual((await inboxRules.evaluateAll((all) => all.map((x) => x.querySelector("[data-notes]").textContent.includes("Essential")))).lastIndexOf(true), essential - 1);
       // A line says where it comes from only when it is not from here.
       await soon(() => page.locator("[data-sorted] [data-fact] [data-origin]", { hasText: "This project" }).count(), 0);
       const figures = await page.locator("[data-counted]").evaluateAll((all) => all.map((x) => [x.querySelector("b").textContent, x.dataset.counted]));

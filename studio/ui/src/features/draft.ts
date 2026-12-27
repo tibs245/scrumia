@@ -1,8 +1,9 @@
 import { plain } from "~/lib/closeness";
 import { t } from "~/lib/language";
 import { isTyped, type Model } from "~/lib/model";
-import { createStore } from "~/lib/store";
+import type { Store } from "~/lib/store";
 import type { Args, Asking, Brick, Fact, Kind, Move, View } from "~/lib/types";
+import { unsaved, type Written } from "~/lib/unsaved";
 import { isWhole, NO_TYPE, type Typed, typedOf, typeText } from "./edit/types";
 
 /** One sentence of a brick, while somebody writes it. */
@@ -443,12 +444,13 @@ export function takenInstead(m: Model, all: Draft[], key: string, at: string): D
 }
 
 /** What somebody is writing, by the page it is written on. Left for another page, it is still there on the way back. */
-export type Work = { all: Draft[] };
-export const works = createStore<Record<string, Work>>({});
-export const keep = (at: string, all: Draft[] | null) =>
+export const works = unsaved as Store<Record<string, Written<Draft[]>>>;
+export const keep = (m: Model, at: string, all: Draft[] | null) =>
   works.set((now) => {
     const { [at]: _, ...others } = now;
-    return all ? { ...others, [at]: { all } } : others;
+    if (!all) return others;
+    const title = all[0]?.toldTitle || all[0]?.title || "";
+    return { ...others, [at]: { all, title, changed: all.some((d) => isChanged(m, d)) } };
   });
 
 /** A rule that lives in one feature, taken out into a brick that both may include. */

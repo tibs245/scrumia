@@ -72,7 +72,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
     // Started from a rule: the criterion that proves it is there to be written, and gone if nobody does.
     if (about && !work) {
       const one = newLine("Criteria", { proves: [about.key] });
-      keep(at, [{ ...d, lines: [...d.lines, one] }]);
+      keep(m, at, [{ ...d, lines: [...d.lines, one] }]);
       return [{ who: d.who, key: one.key, before: all }];
     }
     if (name?.startsWith("@")) {
@@ -87,7 +87,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const missing = changed.flatMap((x) => lacks(m, x));
   const stale = changed.filter((x) => !isNew(x) && m.bricks.get(x.id)?.mark !== x.mark);
   const leave = (id: string) => {
-    keep(at, null);
+    keep(m, at, null);
     const page = m.bricks.has(id) || id !== d.id ? `#/brick/${id}` : "#/";
     // Back to the group one came from, as long as it is still there.
     const from = line?.startsWith("@") && d.named.some((g) => g.name === line.slice(1)) ? groupAt(id, line.slice(1)) : page;
@@ -108,7 +108,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const go: Desk["go"] = (next, open) => {
     setRefused([]);
     if (open) setOpened([...opened, { ...open, before: all }]);
-    keep(at, next);
+    keep(m, at, next);
   };
   const desk: Desk = {
     all,
@@ -126,12 +126,12 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
       left.map((x) => x.who),
     );
     setOpened(left);
-    keep(at, next.length > 1 || isNew(d) || isChanged(m, next[0]!) ? next : null);
+    keep(m, at, next.length > 1 || isNew(d) || isChanged(m, next[0]!) ? next : null);
   };
   const giveUp = () => {
     if (isNew(d)) return leave("");
     setRefused([]);
-    keep(at, null);
+    keep(m, at, null);
   };
   const save = () =>
     write.mutateAsync({ drafts: changed.map((x) => sent(m, x)) }).then(
@@ -153,7 +153,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
       {stale.length > 0 && (
         <None>
           {t("These lines changed in the project since you started. What you wrote here cannot be put over them.")}{" "}
-          <Button icon="refresh-cw" onClick={() => keep(at, null)}>
+          <Button icon="refresh-cw" onClick={() => keep(m, at, null)}>
             {t("Start again from what they say now")}
           </Button>
         </None>
