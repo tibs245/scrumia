@@ -7,9 +7,9 @@
 - `### one-machine` [03a1d59f]: Pourquoi une seule machine: Ce que le disque doit offrir, et ce qui est écarté.
 - `### costs` [8ae80d9a]: Ce que ce choix coûte: Ce que vous perdez à garder le magasin à part.
 
-- `value` [7265af08]: Ces règles permettent à un projet sans plateforme de suivi de vivre entièrement sur disque.
-- `for-whom` [4b317317]: Elles servent le chef de projet, l'agent qui écrit depuis une copie de travail et l'opérateur qui installe le magasin une fois.
-- `measure` [7a77a7af]: On mesure l'absence de vue périmée entre les copies de travail d'un sprint qui partagent le magasin.
+- `value` [33738e86]: Un projet sans plateforme de tickets, par exemple sans réseau, peut quand même suivre toute la méthode sur l'ordinateur.
+- `for-whom` [7ae8c424]: Le chef de projet n'a besoin d'aucune plateforme. L'agent écrit ses tickets sur place, et une personne installe le tout une fois.
+- `measure` [9ca11cf6]: On vérifie qu'aucun des cinq travaux menés en parallèle ne lit une information périmée.
 - `outside-the-repository` [c7fdad64]: Le magasin vit hors du dossier du projet, même sous forme d'un fichier que git ignorerait.
 - `one-store-for-all-worktrees, key-from-the-main-root` [3e21f06b]: Toutes les copies de travail d'un projet partagent un seul magasin, dont la clé vient de la racine principale, sauf remplacement.
 - `common-dir-not-toplevel` [1729cb1b]: La racine principale se lit avec `git rev-parse --git-common-dir`, jamais avec `--show-toplevel`, qui donne la copie de travail.

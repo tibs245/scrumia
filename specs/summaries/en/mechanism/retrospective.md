@@ -3,7 +3,7 @@
 - `### result` [80837402]: What it leaves: The changes it proposes and the trace it keeps.
 
 - `serves` [82a6ad58]: You learn from several finished tickets and fix a rule that keeps being wrong.
-- `origin` [e3f00b72]: ScrumIA dropped BMAD's compulsory meetings. This one came back because it starts from recorded facts.
+- `origin` [e3f00b72]: ScrumIA dropped another method's compulsory meetings, from BMAD. This one came back because it starts from recorded facts.
 - `fired-by-recorded-facts` [fc88cdd8]: A person calls it, often at a sprint's end. It is worth it once one new fact is recorded, such as a deviation or a Blocked verdict.
 - `no-new-record-no-retrospective` [323881b5]: With nothing new written down, none is held unless a person asks for one.
 - `sprint-verdict-counts` [9f7455f4]: A fast sprint has one verdict, on its pull request, and a blocking one counts. With no verdict anywhere, the period is silent.

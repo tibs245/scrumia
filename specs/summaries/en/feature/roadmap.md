@@ -1,7 +1,7 @@
 - `### card` [d33619f6]: What a card shows: The progress, the colours and the buttons of a sprint.
 - `### disagreement` [7dbac3a6]: When state and tickets disagree: What happens if a sprint is said done and its tickets are not.
 
-- `value` [712ae258]: You ask a session to take lots of tickets into account: the agent plans them as sprints, and you read in a pane what each holds and what you can really try at its end.
+- `value` [712ae258]: You give a session some tickets. The agent groups them into sprints, and you see what you can try after each.
 - `measure` [2fbd5237]: Nothing is measured today. The value is judged by trying the roadmap in a session.
 - `only-what-was-recorded` [a81c39e9]: The roadmap reads the tracker's columns, not ticket states: it keeps only what the agent recorded, and says so. GitHub tracking is optional.
 - `what-it-is-not` [bc2cd804]: It is neither the board nor a planner: it works out no plan.

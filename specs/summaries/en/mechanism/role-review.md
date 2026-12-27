@@ -4,7 +4,7 @@
 - `### gap` [34d63b86]: When the label was wrong: The warning sent when a change was bigger than announced.
 
 - `serves` [540f9d4a]: Before merging, you know a second reader checked the change, or that nobody did.
-- `origin` [de74f18b]: Checks were split into stages so you are not asked about everything. A role reading its own work was tried and missed a lot.
+- `origin` [de74f18b]: You are not asked about everything, and agents are not left to judge their own work.
 - `routed-by-the-diff` [cfa00ff3]: Gate 2 is routed by what the change really does, not by the label alone. A gap between the two reports nothing on its own.
 - `small-and-obvious-needs-none` [4c48bc1f]: No role review when the ticket is size S, at low or medium risk, with no business impact, and a rule or a practice already gives the answer.
 - `business-impact-is-reviewed` [e244f025]: Any business change, whether a rule, a term, an amount or a legal commitment, is read by the business role with tech, even if small.

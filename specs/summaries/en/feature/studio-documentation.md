@@ -2,8 +2,8 @@
 - `### safety` [e6ca9c43]: What stays protected: What is never read, run or taken away.
 - `### reading` [9754285f]: Finding and reading pages: How to reach a page and move between pages.
 
-- `value` [b906b1ad]: For whoever builds or reviews, the project's good practices are one search away, not buried in a module's folder.
-- `measure` [7152a174]: Not measured yet: people are asked whether they open their modules' guides from this section.
+- `value` [b906b1ad]: Builders and reviewers find good practices with one search, without digging through folders.
+- `measure` [7152a174]: Not measured: we ask whether people open these guides here.
 - `sources` [1d3e463d]: The section gathers the guides of the modules and the files named, each page saying its source.
 - `on-the-machine-only` [ee40d8cb]: Only Markdown files on your machine are read. A path that leaves its folder, links included, is not read, and the studio says so.
 - `bounded` [a9b601e9]: A source gives at most 500 pages, and hidden files are left out.

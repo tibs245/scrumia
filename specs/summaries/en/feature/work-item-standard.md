@@ -3,8 +3,8 @@
 - `### footprint` [777b0377]: What the ticket touches: What it reuses, creates, removes and changes.
 - `### whole-units` [36a531fe]: Bigger units of work: What changes for a piece that must first be split.
 
-- `value` [522791f1]: A form short enough to fill honestly, and complete enough that whoever picks up the ticket needs nothing more. It avoids long forms that people fill with N/A, and free text whose author must be interviewed.
-- `measure` [0921155a]: Each of the three written sections can be checked on its own, so a ticket's conformity is counted, not judged by taste.
+- `value` [522791f1]: A short form, yet complete enough that whoever takes the ticket has nothing to ask.
+- `measure` [0921155a]: Measurable: each of the three written parts of a ticket is checked separately.
 - `five-sections-in-order, no-section-omitted` [451cb7bb]: A ticket has a title and five sections in this order. None is optional: the text under a heading shows whether it is unanswered.
 - `no-heading-for-an-absent-subject` [a1646c81]: Security, compliance or performance are not headings. A project that needs them adds them to the composed sections, and others never write "N/A".
 - `title-states-the-outcome` [9b184ccc]: The title says what will be true once the ticket is closed, not the task. It is the only part most readers see.

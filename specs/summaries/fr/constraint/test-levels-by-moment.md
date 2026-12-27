@@ -5,7 +5,7 @@
 - `### sprint-end` [e35d3d3a]: Le grand contrôle final: Tout est lancé une fois avant de fusionner le sprint.
 
 - `protects` [d520bbc5]: Sans elle, une équipe attend des heures pour des tests inutiles, ou saute celui qui aurait trouvé l'erreur.
-- `origin` [6ddc19f9]: Fixé en septembre 2026 : le premier contrôle demandait des « tests » sans dire lesquels. Le choix des tests unitaires est venu ensuite.
+- `origin` [ef0d51de]: Avant septembre 2026, on demandait des « tests » sans dire lesquels.
 - `levels-defined-elsewhere` [980a47dd]: Ce qu'est un niveau de test se définit dans le module de tests de l'application.
 - `three-moments, during-a-ticket` [eb08ba1d]: Les niveaux ne tournent qu'à trois moments : pendant un ticket, seuls les tests unitaires de l'application modifiée tournent, en continu.
 - `at-gate-1` [b026800a]: Au premier contrôle et après chaque rebase, les tests unitaires de ce qui change, et de ce qui en dépend, sont lancés.

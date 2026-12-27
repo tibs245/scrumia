@@ -1,5 +1,5 @@
-- `value` [d9d57cce]: For whoever tests or looks something up, the useful addresses are one shortcut away.
-- `measure` [ce47b6e7]: Nothing measures it yet: we ask people whether they still keep these addresses in a file or a chat of their own.
+- `value` [d9d57cce]: You open the test version, the live site or the documentation with one shortcut.
+- `measure` [ce47b6e7]: Not measured: we ask whether people still keep their own address lists.
 - `where-they-come-from` [fa62e145]: The project names its links, and a module can add its official documentation. An address held on one machine never leaves that machine.
 - `web-addresses-only` [3a41f90d]: A link must be a web address. The window opens only addresses it knows, such as these links or a ticket on screen.
 - `own-browser` [1d94a440]: A link opens in your own browser, where you are signed in and have your tools.

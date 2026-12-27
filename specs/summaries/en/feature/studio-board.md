@@ -1,7 +1,7 @@
 - `### showing` [79289d04]: Seeing the tickets: How tickets are sorted, shown and tied to features.
 - `### reading` [33cdfa95]: Asking the tracker: When the tickets are read, how, and what is said about it.
 
-- `value` [a19b0bb7]: For whoever follows the work, what is ready, under way and done shows beside the specs, without going to the tracker.
+- `value` [a19b0bb7]: You see what is ready, under way or done beside the specs, without opening the tracker.
 - `measure` [748f4fbc]: Not measured yet: we ask whether people still open the tracker to see where things stand.
 - `shown-the-trackers-way` [2f1a2ae1]: Columns bear the tracker's names, in the order the project's settings give, empty ones included. A newer column shows once it holds a ticket. You switch between columns and sprints while reading.
 - `read-only` [fb775d31]: Changing a ticket is done on GitHub, not here. A ticket opens in your browser.

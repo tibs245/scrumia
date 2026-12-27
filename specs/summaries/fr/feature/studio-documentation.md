@@ -4,8 +4,8 @@
 - `### safety` [d0ace816]: Ce qui est protégé: Ce qui n'est jamais lu, lancé ou emporté.
 - `### reading` [0c8c2e3f]: Trouver et lire une page: Comment atteindre une page et passer de l'une à l'autre.
 
-- `value` [6e7a65a2]: Pour qui construit ou relit le projet, les bonnes pratiques sont à une recherche près, et non dans le dossier d'un module.
-- `measure` [d5ece033]: Pas encore mesuré : on demande aux personnes si elles ouvrent les guides de leurs modules depuis cette section.
+- `value` [2e946735]: Vous qui construisez ou relisez trouvez les bonnes pratiques par une recherche, sans fouiller les dossiers.
+- `measure` [c6695ba6]: Pas mesuré : on demande si les gens ouvrent ces guides ici.
 - `sources` [1343a652]: La section réunit les guides des modules et les fichiers nommés, chaque page disant sa source.
 - `on-the-machine-only` [d114c5f3]: Seuls les fichiers Markdown de votre machine sont lus. Un chemin qui sort de son dossier, lien compris, n'est pas lu, et le studio le dit.
 - `bounded` [a425ced7]: Une source donne au plus 500 pages, et les fichiers cachés sont laissés de côté.

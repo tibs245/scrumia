@@ -43,8 +43,9 @@
 ### search: Searching from anywhere
 
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions, the ideas and the journeys by name, then adds the rules that answer, and the pages of the documentation.
+- `searched-as-one-speaks`: Accents, capitals and small words do not count, another ending is the same word, and a word mistyped is read as the nearest one the project writes, which is said. A decision is also found by the other ways its question is asked.
 - `keyboard-only` answers `accessibility`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
-- `whole-answers`: The last of the rules found leads to a page with all that is close to the words typed, each with more of its text.
+- `whole-answers`: The last of the rules found leads to a page with all that is close to the words typed, each with more of its text. A sentence found is shown whole, never cut.
 - `close-in-meaning` answers `performance`, `reliability`: In the window and when a model is there, what says the same in other words, or in another language, joins the answers a moment later, under a heading of its own. The words never wait for it.
 - `nothing-found` answers `errors`: Words that match nothing are said so. In the window, the search offers instead to create something by that name.
 
@@ -75,6 +76,7 @@
 - `tags-narrow-the-tree` (nominal) proves `tags`: Given features of which some have a contract, when that mark is chosen, then only those remain. Test: `studio/tests/page.js`.
 - `drafts-alone` (nominal) proves `kept-by-state`: Given features at several states, when the drafts are chosen, then only they remain; chosen again, all are back. Test: `studio/tests/page.js`.
 - `shortcut-to-a-feature` (a11y) proves `quick-search`, `keyboard-only`: Given any screen, when the person presses the shortcut, types part of a name and presses Enter, then that feature opens, without a mouse. Test: `studio/tests/page.js`.
+- `found-as-one-speaks` (nominal) proves `searched-as-one-speaks`, `whole-answers`: Given a question typed in one's own words, or with a letter wrong, when it is searched, then what answers is found and its sentence is whole. Test: `studio/ui/tests/closeness.test.ts`, `studio/tests/page.js`.
 - `found-in-other-words` (nominal) proves `close-in-meaning`: Given a rule written in English and a model, when it is searched in French, then it is offered. Test: `studio/tests/editing.js`.
 - `shortcut-to-a-view` (nominal) proves `quick-search`: Given the search just opened, when nothing is typed, then every screen is offered, and choosing one opens it. Test: `studio/tests/page.js`.
 - `no-answer-is-said` (limit) proves `nothing-found`: Given the copy that opens in a browser and words nothing matches, when they are typed, then the search says so and Enter leads nowhere. Test: `studio/tests/page.js`.

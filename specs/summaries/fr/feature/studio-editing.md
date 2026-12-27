@@ -8,7 +8,7 @@
 
 - `value` [9bce36c5]: Une phrase est fausse ou manque ? Vous la corrigez là où vous la lisez. Sans éditeur, sans format à connaître, sans agent.
 - `origin` [07133db8]: Demandé par une personne qui lit les spécifications dans le studio toute la journée.
-- `measure` [0eaa8ffd]: Rien ne le mesure aujourd'hui. Le signe à guetter : les petites corrections ne passent plus par un agent.
+- `measure` [98a05b14]: Pas encore mesuré : on regarde si les petites corrections passent encore par un agent.
 - `drawings-and-journeys` [224c8c39]: Le dessin d'un écran, ses tailles, les noms demandés par une brique partagée et les parcours ne se modifient pas ici.
 - `only-what-changed-moves` [73278443]: Enregistrer ne touche que les lignes changées. Tout s'enregistre ensemble, ou rien.
 - `nothing-broken-is-saved` [9c722ea8]: La page liste ce qui manque encore. Ce qui casserait les spécifications est refusé, avec la raison.

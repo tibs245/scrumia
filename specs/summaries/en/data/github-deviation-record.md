@@ -2,7 +2,7 @@
 - `### line` [36894e1f]: What the comment says: The fields of the line, one by one.
 
 - `serves` [882bb91d]: When someone departs from the model choice, you can find it later, with its reason.
-- `origin` [16e3a968]: Once, only pull requests noted these gaps, and repeated ones went uncounted.
+- `origin` [16e3a968]: These departures were only noted on pull requests. Nobody saw that they kept happening.
 - `what-is-recorded` [ea64322d]: What a departure is, and what its note must say, is set elsewhere. Here is only how it looks on GitHub.
 - `posted-before-the-work` [9744388f]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
 - `reason-is-mandatory` [7fde75fb]: The `Reason:` line is mandatory: a deviation without a reason is flagged as non-compliant, not counted as explained.

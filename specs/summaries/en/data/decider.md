@@ -1,4 +1,4 @@
-- `serves` [1b1e03b5]: You know whom to ask before building on a guess, and whoever is asked sees what is for them.
+- `serves` [1b1e03b5]: You know whom to ask before guessing, and that person sees which questions wait for them.
 - `origin` [1f94e6d6]: Asked for so that people from outside can contribute: nothing said which person a question was waiting for.
 - `file` [2f302770]: One file lists who decides, one line each.
 - `account` [f0130635]: Only the GitHub account is kept, and their picture comes from it.

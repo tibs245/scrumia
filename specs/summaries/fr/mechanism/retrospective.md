@@ -5,7 +5,7 @@
 - `### result` [b95a3024]: Ce qu'elle laisse: Les changements qu'elle propose et la trace qu'elle garde.
 
 - `serves` [08b3dbe0]: Vous tirez les leçons de plusieurs tickets finis et corrigez une règle qui se trompe souvent.
-- `origin` [28792fe7]: ScrumIA a retiré les réunions obligatoires de la méthode BMAD. Celle-ci est revenue parce qu'elle part de faits déjà notés.
+- `origin` [1a06255d]: ScrumIA a retiré les réunions obligatoires d'une autre méthode, BMAD. Celle-ci est revenue car elle part de faits notés.
 - `fired-by-recorded-facts` [695e3d2a]: Une personne la convoque, souvent en fin de sprint. Elle vaut la peine dès qu'un fait nouveau est noté, comme un écart ou un avis Bloqué.
 - `no-new-record-no-retrospective` [680bb6f5]: Sans rien de nouveau noté, il n'y en a pas, sauf si une personne la demande.
 - `sprint-verdict-counts` [a43bd7b6]: Un sprint rapide a un seul avis, sur sa demande de fusion, et un avis bloquant compte. Sans aucun avis, la période est muette.

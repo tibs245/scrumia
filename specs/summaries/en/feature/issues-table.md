@@ -2,7 +2,7 @@
 - `### sessions` [8b39dd76]: One table per session: Which table you find again, and how long it is kept.
 - `### pane` [4fd0a2d6]: What the pane shows: The list, its order and where statuses come from.
 
-- `value` [e0c74f20]: For whoever runs a long session: one table of each ticket named, to see where each one stands without rereading.
+- `value` [e0c74f20]: After a long session, you see where each named ticket stands, without rereading everything.
 - `measure` [33bad05f]: Not measured yet: the value is checked by trying the table in a session.
 - `one-tool` [3fcfdfa4]: The agent records each ticket with one tool: number, whether it was covered, status and what remains.
 - `reported-not-read, told-to-read-the-board` [c90d2950]: The agent must read the status on the board, then report it. The module never rereads the board and checks nothing.

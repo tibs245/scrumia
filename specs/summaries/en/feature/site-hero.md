@@ -2,9 +2,9 @@
 - `### actions` [7698b3e0]: Buttons and figures: The two buttons and the three numbers.
 - `### mascot` [038687a9]: The mascot arriving: How the little mascot appears.
 
-- `value` [8867b5a3]: A first-time visitor should understand plainly what ScrumIA is and want to learn more rather than leave. The other sections are read only if the top makes readers want to scroll down.
-- `search-result` [f3608e04]: The headline and the lead are also what a search engine shows before any visit.
-- `measure` [2ffe48bb]: Nothing measures today how often search shows the page or how long readers stay below the first screen.
+- `value` [8867b5a3]: A new visitor quickly understands what ScrumIA is, and stays instead of leaving.
+- `search-result` [f3608e04]: Search engines also show the title and opening sentence, before anyone visits.
+- `measure` [2ffe48bb]: Not measured today, neither in search engines nor on the page.
 - `only-the-hero` [aad17f61]: This feature covers only the top of the home page. What follows, and the header, belong to other features.
 - `counts-are-computed` [d89a2334]: The three figures are counted at each build, never typed by hand. A figure that counts nothing fails the build.
 - `no-actor-colour` [05e6fc1c]: The hero uses only the accent, the text and the surfaces, never the human or agent colours. It does not get ahead of the actor colour rule.

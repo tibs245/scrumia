@@ -3,8 +3,8 @@
 - `### source` [8afdb88a]: Documentation and version followed: Which documentation the rules follow, and for which version.
 - `### shipping` [de3014ff]: What the module ships: What the module adds to a project and holds.
 
-- `value` [8d5a033a]: Anyone building a web app on untrusted data gets types that hold at runtime, with clear errors. TypeScript stops at the trust boundary, and the schema makes that trust explicit.
-- `measure` [e18da40f]: Nothing counts today how many trust boundaries a project actually validates.
+- `value` [8d5a033a]: A web app checks the data it receives. Unexpected data gives a clear error instead of slipping through silently.
+- `measure` [e18da40f]: Not measured: nobody counts how much incoming data is really checked.
 - `schema-is-the-source-of-truth` [b41bc1be]: The data type comes from the schema, the description of the expected data. It is never written a second time.
 - `anchored-at-the-boundary` [29848d6e]: Data is checked where it enters the application, not at every internal step.
 - `errors-carry-a-message` [248f14b6]: When a person reads the error, it says which field is wrong. Internal checks do not need this.

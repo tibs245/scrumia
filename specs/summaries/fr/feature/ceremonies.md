@@ -4,8 +4,8 @@
 - `### admitted` [c9e2785a]: Retenus ou écartés: Les rendez-vous qui ont réussi les tests, et les autres.
 - `### module` [eb384663]: Pourquoi aucun module: Pourquoi ces rendez-vous n'ont pas de module à eux.
 
-- `value` [ab41b575]: Trois tests empêchent qu'une occasion à côté des tickets devienne une corvée dictée par le calendrier. Son coût est uniforme, sa valeur ne l'est pas.
-- `measure` [172c2f9e]: Rien ne compte encore les candidats admis ou refusés : les tests sont appliqués en lisant, sans outil.
+- `value` [de161e2e]: On évite les réunions tenues seulement parce que le calendrier le dit. Trois questions disent si une réunion vaut son temps.
+- `measure` [f65d6eec]: Pas mesuré aujourd'hui : les trois questions sont appliquées à la lecture.
 - `what-a-ceremony-is` [741eec74]: Une cérémonie est une occasion nommée à côté des tickets, qui relit plusieurs passages. Un candidat qui échoue à un test est abandonné.
 - `not-a-gate, not-a-standup` [7211995e]: Ni un contrôle, qui décide d'un changement en cours, ni une convocation des rôles, qui n'est qu'une question, n'est une cérémonie.
 - `test-one-not-a-calendar, test-two-input-exists` [34a29be0]: Aucune cérémonie ne se déclenche à la seule date, et chacune lit des documents écrits avant son début.

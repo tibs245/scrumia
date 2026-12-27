@@ -3,8 +3,8 @@
 - `### person` [ec4e99b6]: What reaches you: The cases that come back to you to decide.
 - `### running` [421bfeab]: Models and sessions: Which model runs the roles, and how sessions share the work.
 
-- `value` [546dfd0f]: You know who is consulted and who is not. Each role is bounded by what it refuses: a manager never decides a business rule, and a disagreement stays visible.
-- `measure` [49e54dab]: Nothing counts today how often a role's refusal held or was crossed. Only a reading of the spec and the exchanges checks it.
+- `value` [546dfd0f]: You know who decides what: the manager, for example, never sets business rules.
+- `measure` [49e54dab]: Not measured: we only check by reading the rules and the conversations.
 - `words-in-an-arbitration, verdict-line` [ae93914a]: A verdict is a role's explicit answer: approved, with reservations, or blocked, signed on the ticket.
 - `standing-roles, every-role-refuses-something` [20155de4]: Four standing roles carry the work, and each states its scope and its explicit refusal.
 - `manager` [e29e6a89]: The manager keeps the board, routes tickets and settles business against tech. It never decides a business rule, the architecture, or a merge you did not allow beforehand.

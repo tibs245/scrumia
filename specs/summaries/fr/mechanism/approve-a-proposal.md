@@ -1,6 +1,6 @@
 # Approuver une proposition [3dd510e4]
 
-- `serves` [be073d45]: La personne qui décide fait entrer une idée choisie dans les specs et les tickets, sans la recopier.
+- `serves` [d875c8fe]: Quand une idée est acceptée, ses phrases et ses tickets sont préparés sans tout retaper.
 - `origin` [cfef7b50]: Une idée gardée dans un ticket serait à réécrire plus tard, et rien ne dirait qu'elle a vieilli.
 - `what-approving-does` [f17e4d64]: Approuver écrit ses changements dans les briques, supprime son fichier et ouvre ses tickets. L'historique git garde le fichier, et chaque ticket dit comment le récupérer.
 - `only-a-person-approves, no-words-no-approval` [8edfa50b]: Seule une personne approuve. Un agent propose et donne son avis ; il doit citer votre accord, qui reste écrit sur les tickets.

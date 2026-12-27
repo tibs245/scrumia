@@ -4,9 +4,9 @@
 - `### building` [6361f922]: Réaliser le ticket: Qui décide quoi pendant le travail.
 - `### checks` [d36842bf]: Les contrôles avant fusion: Les contrôles automatiques, des rôles et humains.
 
-- `value` [7e2d8865]: Pour ceux dont la prochaine action dépend de la voie suivie, les décisions sont réparties nettement. Les règles de code, une branche par ticket, un commit avant de rendre la main, les contrôles, sont reprises telles quelles par tout outil de suivi.
-- `what-it-refuses` [746613de]: Il refuse un ticket sans critère d'acceptation vérifiable, une exécution dont le travail en cours n'est pas commité avant de rendre la main, et un outil de suivi qui refait le processus au lieu de le suivre.
-- `measure` [3708cf3b]: Rien ne le mesure encore : le commit avant de rendre la main se lit sur le ticket et sur la branche, pas sur un tableau de bord.
+- `value` [9f743cdb]: Chacun sait ce qu'il décide : une personne choisit quoi faire, les agents choisissent comment le construire.
+- `what-it-refuses` [f9900349]: Il refuse un ticket sans résultat vérifiable, un travail non sauvegardé avant une pause, et des règles réécrites ailleurs.
+- `measure` [653d3f9c]: Pas mesuré : on le vérifie à la main, ticket par ticket.
 - `not-the-model` [fa3134ff]: Hors champ : le modèle qui exécute un ticket, réglé par la politique d'exécution.
 - `not-the-ceremonies` [686dd314]: Hors champ : les cérémonies, comme la rétrospective ou l'audit de dette, et leur calendrier. Un contrôle reste ici, car c'est un point de décision.
 - `not-the-artefacts` [9d4fd9cb]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil de suivi ne redéfinit le processus.

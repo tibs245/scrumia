@@ -4,8 +4,8 @@
 - `### source` [7ab2ce2e]: Les sources et leurs licences: D’où viennent les règles et ce qu’il faut citer.
 - `### shipping` [3aaedd0a]: Ce que le module fournit: Les refus qu’il ajoute et les fichiers qu’il contient.
 
-- `value` [2bbe1738]: Pour qui publie une application web : des interfaces accessibles, alignées sur les recommandations du W3C et de Mozilla. Une `div` qui joue le rôle d'un bouton passe les contrôles visuels, échoue pour les technologies d'assistance, et aucun système de conception ne l'attrape.
-- `measure` [4b21c322]: Aujourd'hui, rien ne compte les signalements déclenchés pendant la mise en œuvre.
+- `value` [5e65e11a]: Les personnes qui utilisent un lecteur d'écran peuvent se servir de l'application, par exemple de ses boutons.
+- `measure` [3d8a2d9c]: Pas mesuré : on ne compte pas les problèmes signalés pendant le développement.
 - `the-principle` [063b5e7b]: Un élément sémantique prime sur ARIA s'il dit la même chose. Un widget prend l'élément de son usage, et les tests interrogent comme un lecteur d'écran.
 - `cited-pages, attribution-travels` [9ff6af6b]: Chaque règle cite des pages de MDN ou du W3C, et la règle des tests aussi Testing Library. La licence exigée par chaque source suit la règle.
 - `rotted-citation` [dda84c54]: Une source qui ne répond plus est signalée par l'audit, et la règle est réécrite sur une source vivante, au lieu d'être supprimée.

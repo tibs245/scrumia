@@ -1,7 +1,7 @@
 # Une règle est écrite à un seul endroit [0abdb27b]
 
-- `protects` [4660d5e7]: Sans elle, on corrige une copie, on oublie les autres, et quelqu'un travaille avec une règle périmée.
-- `origin` [5955f129]: Trois spécifications répétaient les mêmes règles : en corriger une laissait les deux autres fausses.
+- `protects` [a6a5a893]: Quand une règle est copiée, on en corrige une et on oublie les autres. Quelqu'un travaille alors avec la version périmée.
+- `origin` [7359cf78]: La même règle était écrite dans trois spécifications. En corriger une laissait les deux autres fausses.
 - `include-never-copy` [1602d152]: Une règle que plusieurs fonctionnalités suivent est une brique à part, incluse par son nom. Une autre valeur passe en paramètre, sans réécrire la règle.
 - `what-is-shared-is-true-everywhere` [6313bcbb]: Une brique partagée ne dit que ce qui vaut partout. Ce qui n'en concerne qu'une reste chez elle, sinon la règle se trompe.
 - `not-shared-for-one` [2170b0df]: Une brique naît quand une deuxième fonctionnalité en a besoin, ou quand une partie répond seule à une question. Découper plus coûte un saut sans rien gagner.

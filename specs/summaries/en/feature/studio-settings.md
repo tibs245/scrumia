@@ -3,7 +3,7 @@
 - `### setup` [7b684aed]: Setting a module up: Its choices, and where they are written.
 - `### tabs` [a5ddaa14]: What the screen shows: The four tabs and what you find in each.
 
-- `value` [2c19917c]: See which modules work on which folder, add one, set it up and find a command, without knowing the files.
+- `value` [2c19917c]: You see and set up the project's modules without needing to know its files.
 - `measure` [52532ea5]: Nothing measures it today: ask whether people still open the configuration by hand.
 - `installs-then-writes, failed-installation-writes-nothing` [0e3b204a]: Adding a module installs it, then writes it in the configuration. If the installation fails, nothing is written and the reason shows.
 - `one-line-at-a-time, unreadable-configuration-stays` [80a05ed9]: A change touches only its own lines. A file the studio does not understand is left as it is.

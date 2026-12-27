@@ -6,7 +6,7 @@
 
 - `value` [8061d335]: See a wrong or missing sentence, and correct it where you read it. No editor, no format to know, no agent to ask.
 - `origin` [7483afff]: Asked for by someone who reads the specs in the studio all day.
-- `measure` [00e0572e]: Nothing measures it today. The sign to watch: small corrections no longer go through an agent.
+- `measure` [00e0572e]: Not measured yet: we watch whether small corrections still go through an agent.
 - `drawings-and-journeys` [53ef3e28]: The drawing of a screen, its sizes, the names a shared brick asks for and the journeys are not edited here.
 - `only-what-changed-moves` [edb63291]: Saving touches only the lines you changed. Everything is saved together, or nothing is.
 - `nothing-broken-is-saved` [b5b8662d]: The page lists what is still missing. What would break the specs is refused, with the reason.

@@ -5,7 +5,7 @@
 - `### setting` [737fc116]: Bien écrire le réglage: Où se trouve le réglage, ses erreurs et les conseils.
 
 - `protects` [60dbea92]: Aucun changement faux ou jamais relu ne passe seul, et un agent ne peut pas desserrer ses propres limites.
-- `origin` [77c69692]: Un agent peut se tromper en ayant l'air d'avoir raison : seuls des cas écrits d'avance se passent d'une personne.
+- `origin` [12fd171e]: Un agent peut se tromper en ayant l'air d'avoir raison. Seuls des cas écrits d'avance passent sans une personne.
 - `trace-is-the-trackers` [8267b54e]: Hors sujet : la façon de lire l’avis et la liste des fichiers dans l’outil de suivi.
 - `four-conditions` [2b76c782]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
 - `condition-level` [ec073e6a]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.

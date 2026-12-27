@@ -3,8 +3,8 @@
 - `### source` [d715d338]: Where the principle comes from: The one web page the rules come from.
 - `### shipping` [de3014ff]: What the module ships: The refusals it adds and the files it holds.
 
-- `value` [3c16eaf3]: For whoever ships a component library: reusable parts that compose at the call site without leaking their internal state.
-- `measure` [73b46a4a]: Nothing counts today how many components a library exposes as one unit, rather than as scattered imports.
+- `value` [3c16eaf3]: Someone reusing a piece of interface can assemble it easily, without knowing how it works inside.
+- `measure` [73b46a4a]: Not measured today.
 - `the-pattern` [c83586a3]: The parent exposes its parts through one API. Children reach it through context or its equivalent, and sub-components stay beside it.
 - `same-principle-other-mechanism` [ff96321c]: The principle stays the same for React, Vue, Solid and Angular, only the mechanism changes.
 - `single-reference` [36c3b74c]: The patterns.dev page is the only source, and a principle it does not state stays out of the module.

@@ -1,6 +1,6 @@
 # À quelle fonctionnalité revient une règle sur la livraison du code [aed16c2f]
 
-- `protects` [809599bc]: Personne ne suit une copie dépassée d'une règle, et la façon de travailler survit à un changement d'outil.
+- `protects` [d44dfee3]: Personne ne suit une copie dépassée d'une règle. Changer d'outil de tickets ne fait pas perdre la façon de travailler.
 - `process-is-owned-by-dev-flow, process-governs` [f36ee604]: Seule la spécification du processus fixe comment un ticket devient une modification à relire. Si un outil diverge, la règle du processus l'emporte.
 - `tracker-traces-it` [bed5a3c8]: L'outil de suivi montre chaque étape du processus comme un élément concret sur son outil, et ne définit pas le processus.
 - `replacement-test` [889b0716]: Imaginez un outil sur fichiers, sans pull request ni tableau. Une règle qui tient est du processus, une règle vidée de sens est de l'outil.

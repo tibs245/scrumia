@@ -6,7 +6,7 @@
 - `### links` [a3663caf]: Les liens vers les modules: Comment on arrive sur la page d'un module.
 - `### build` [5982bace]: Ce que contrôle la construction: Les erreurs qui empêchent de fabriquer le site.
 
-- `value` [0d5449ba]: Un visiteur venu d'un lien, d'une recherche ou d'une mention trouve une page à lui, qui dit ce que fait le module, ce dont il dépend et comment l'installer. Un module introuvable ne s'adopte pas.
+- `value` [0aaa5844]: Un visiteur trouve une page par module : ce qu'il fait, ce qu'il demande, comment l'installer. Un module introuvable reste inutilisé.
 - `search-surface` [241e7610]: Une page par module et par langue permet aux moteurs de recherche de classer chaque module à part.
 - `measure` [fe3620f3]: Rien ne mesure aujourd'hui les visites ni le classement de chaque module dans les recherches.
 - `presents-does-not-define` [43b54b59]: Ce qu'est un module et ce qu'il doit relève de la fonctionnalité métier parente. Ici, on décide seulement de l'affichage, sans ajouter de règle.

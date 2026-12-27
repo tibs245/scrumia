@@ -7,8 +7,8 @@
 - `### stability` [66c93113]: La stabilité: Ce que les bugs récents disent d'une fonctionnalité.
 - `### module` [b3137e61]: Un module à part: On ne l'ajoute que si le projet le veut.
 
-- `follow` [5c5b7cbe]: Vous qui répondez d'un produit voyez quelles briques portent un risque grave, et quels manques vous acceptez sur une chose peu utilisée.
-- `measure` [1b6e5e20]: Le chiffre lui-même : les points pas encore regardés et les risques les plus hauts, avant et après une action.
+- `follow` [0a138cf7]: Vous voyez quelles parties du produit sont à risque, et quels manques vous acceptez.
+- `measure` [d3eb3042]: Mesuré : points non examinés et gros risques, avant puis après avoir agi.
 - `code-is-not-read` [f20be015]: On ne regarde pas ici si le code respecte les spécifications.
 - `never-required` [01336b6b]: Ces évaluations sont facultatives. Ce qu'une spécification doit dire est demandé ailleurs et ne change pas. Aucune réponse ni aucun risque élevé ne bloque ou ne crée de dette.
 - `nothing-asked-twice` [fa8a28b6]: Ce que les spécifications exigent déjà, comme une raison ou des tests, n'est pas un aspect. On le voit seulement avec l'état de la fonctionnalité.

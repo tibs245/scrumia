@@ -7,8 +7,8 @@
 - `### order` [82218083]: Une grille cohérente: Un ticket plus gros ou plus risqué n'a jamais un modèle plus faible.
 - `### record` [a3aa3d93]: Noter un écart: Qui écrit la note, quand et où.
 
-- `value` [8967bd5b]: Le modèle vient de deux étiquettes posées à l'affinage, pas d'un choix improvisé au départ. Ainsi un désaccord avec la grille peut être compté.
-- `measure` [ca3d62d2]: Un relevé des écarts se consulte par case : combien de fois une personne a choisi autrement, ou une découpe a été refusée, et dans quel sens. Qui lit ce compte, et à quel rythme, reste à trancher.
+- `value` [5ea6fef4]: Le modèle est choisi à l'avance avec des étiquettes sur le ticket, pas au dernier moment.
+- `measure` [aaa4bf80]: Les écarts avec le choix prévu sont notés ; qui les lit reste à décider.
 - `risk, cell` [6cf44e52]: Le risque, porté par une étiquette `risk/*`, dit ce que coûte une erreur. La case est le point où la taille et le risque se croisent.
 - `decision, grid` [8ab4da83]: La décision donne un modèle à utiliser, ou une découpe avec sa solution de repli. La grille a une case par couple taille et risque, déclarée par le projet.
 - `deviation, deviation-kind` [36edf1d8]: Un écart est un ticket qui n'a pas tourné comme la politique le préférait. Deux événements le font : un choix humain contraire, ou une découpe refusée.

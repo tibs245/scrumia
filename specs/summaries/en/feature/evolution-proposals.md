@@ -1,5 +1,5 @@
-- `value` [59241024]: Each idea stays readable with its reason, whether kept, postponed or declined. Ideas feed the roadmap instead of being built unasked, studied twice or lost.
-- `measure` [e74d688d]: Nothing measures it today. It would show in additions found in review that no ticket asked for, and in ideas proposed again after being declined.
+- `value` [59241024]: Each idea keeps its reason, accepted or not, so it is not lost or studied twice.
+- `measure` [e74d688d]: Not measured yet: we would watch for unasked additions and refused ideas coming back.
 - `not-the-specs` [9e3e0bf3]: Nothing in a proposal is a rule. The specs describe the product, and a proposal is only what they could become.
 - `who-reads-what` [bddd43da]: Builders see the title, state and reason of proposals on their brick, only to avoid building them. Idea-seekers read them all, declined ones included.
 - `two-on-one-fact` [368a40f0]: Two open proposals that write the same fact are both reported: one of them will have to go.

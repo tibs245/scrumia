@@ -3,8 +3,8 @@
 - `### showing` [4d30ea0e]: Voir les tickets: Comment les tickets sont triés, montrés et reliés aux fonctionnalités.
 - `### reading` [4f99c13b]: Interroger le suivi: Quand les tickets sont lus, comment, et ce que la page en dit.
 
-- `value` [e3665e0e]: Pour qui suit le travail, ce qui est prêt, en cours et terminé s'affiche à côté des spécifications, sans passer par le suivi.
-- `measure` [807556ef]: Pas encore mesuré : on demande si la personne ouvre encore le suivi pour savoir où en sont les choses.
+- `value` [37cc3fc4]: Vous voyez ce qui est prêt, en cours ou terminé à côté des spécifications, sans ouvrir l'outil de suivi.
+- `measure` [807556ef]: Pas encore mesuré : on demande si les gens ouvrent encore l'outil de suivi.
 - `shown-the-trackers-way` [aa30e78f]: Les colonnes portent les noms du suivi, dans l'ordre des réglages du projet, vides comprises. Une colonne plus récente apparaît dès qu'elle a un ticket. Vous passez des colonnes aux sprints en lisant.
 - `read-only` [9818d568]: Un ticket se change sur GitHub, pas ici. Il s'ouvre dans votre navigateur.
 - `only-when-opened` [5f4c613e]: Le suivi n'est interrogé qu'à l'ouverture des tickets ou à une relecture demandée, jamais avant. Aucune copie n'est gardée, car elle montrerait ceux d'hier comme ceux d'aujourd'hui.

@@ -3,8 +3,8 @@
 - `### discussions` [d2d5e0a2]: Open questions and tickets: What to do with something not yet decided.
 - `### reminder` [6456074a]: The reminder after writing: The short message shown after a note is saved.
 
-- `value` [0a2593cb]: Each learned fact goes to exactly one destination, chosen by a tree that can say when none is durable. Without it, an agent's local memory stays invisible to other agents and to people.
-- `measure` [6ea4b12b]: Measured on this repository, most agent memory entries would have had a better destination.
+- `value` [0a2593cb]: Each thing learned is stored in the right place, so other agents and people can find it.
+- `measure` [6ea4b12b]: Measured here: most notes kept by agents belonged somewhere else.
 - `destinations-defined-elsewhere, label-elsewhere` [603921aa]: Not covered here: what each place holds, and how the ticket label is spelled.
 - `no-personal-data-processed` [50a1fb99]: A preference about a person may appear in project files. That is how the project works, not handling of personal data.
 - `one-fact-one-destination` [763436c1]: A fact has exactly one destination. A second placement is a finding, and a pointer is not a placement.

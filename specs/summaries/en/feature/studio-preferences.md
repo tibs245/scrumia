@@ -2,8 +2,8 @@
 - `### look` [23cfe538]: How the screen looks: Letters, colours, symbols and movements.
 - `### words` [7e3e8672]: Your reading language: The language of the studio and of the project texts.
 
-- `value` [345ad856]: For anyone who reads specs for hours, or whom the usual typeface tires, one choice holds in every project without imposing it on others.
-- `measure` [49d0f5b4]: Nothing measures it today. The people who use the studio are asked whether they changed it.
+- `value` [345ad856]: If the usual font tires you, you change it once, for all your projects.
+- `measure` [49d0f5b4]: Not measured: we ask people whether they changed this setting.
 - `personal, applied-at-once` [1d09b7b0]: A choice holds for all your projects: it lives in your configuration folder, never in the repository, and applies at once.
 - `unreadable-is-said` [1b9f0758]: An unreadable settings file is reported and left as it is, never replaced by the defaults.
 - `typeface` [e033e795]: You choose the standard, monospace, OpenDyslexic or system typeface, each shown in its own typeface.

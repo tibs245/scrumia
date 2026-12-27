@@ -1,3 +1,3 @@
 - `protects` [6508b313]: Without it, the reader trusts a check or a rating that nobody made, and mistakes go through.
-- `origin` [3c05d8b2]: On one sprint, stand-in reviews approved work where the real roles found a blocker.
+- `origin` [3c05d8b2]: Once, reviews done without the real roles approved work that had a blocking fault.
 - `the-gap-is-said, a-stand-in-is-named` [38ebf66a]: When a value is missing, the answer says so. Any fallback is named as one, never presented as the real thing.

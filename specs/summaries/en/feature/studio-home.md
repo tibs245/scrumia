@@ -4,8 +4,8 @@
 - `### opening` [4c1a07f6]: Opening the window: What you see when the studio starts.
 
 - `parts-under-their-parent` [aad727a2]: The parts of a feature unfold under it. What an area shares comes last in its card, and what serves everyone has its own card.
-- `value` [3bd18e1f]: Anyone who opens the project finds what they came for, whatever their role. The tree shows what the product does, and one shortcut leads from anywhere to a feature, a rule or the right view.
-- `measure` [f041e852]: Nothing measures it today. It is judged by watching a newcomer find a feature they were told about.
+- `value` [3bd18e1f]: Whatever your role, you quickly find a feature or a rule of the project.
+- `measure` [f041e852]: Not measured: we watch a newcomer look for a feature.
 - `tree` [ca1d844f]: The window opens on every feature, one card per area in the project's order. A feature unfolds on its bricks, and those on their own bricks.
 - `no-area` [ffd9587a]: Features with no area share one card, at the end. Those still in the older format follow, marked as not yet converted.
 - `tags` [0d2c2ccf]: Marks say what a feature holds, computed from the specs. Those chosen above the tree keep only the features that carry all of them.
@@ -21,8 +21,9 @@
 - `to-do` [b65f4a7d]: What waits for you: open questions, choices an agent made alone, ideas ready or not sorted, and things that do not fit together.
 - `tickets-not-waited-for` [2f313cea]: Tickets are not in that list. They are on their own screen.
 - `quick-search` [2d105a55]: Ctrl K, or ⌘ K on a Mac, opens the search. At first it lists the screens. As you type, it finds features, links, bricks, decisions, ideas, paths and rules.
+- `searched-as-one-speaks, found-as-one-speaks` [dff357b3]: Type as you speak: accents, endings and small mistakes do not get in the way.
 - `keyboard-only` [acc2d319]: Arrow keys move through the answers, Enter opens the marked one, and Escape closes the search.
-- `whole-answers` [17b0d7a0]: From the search, one line leads to a page with everything close to the words typed.
+- `whole-answers` [fc2d03c6]: One line leads to everything close to the words typed. The sentences found are whole.
 - `close-in-meaning, found-in-other-words` [0405efde]: With a model, the search also finds what is said in other words or another language. The answers by words show at once, without waiting.
 - `nothing-found` [8d3e8942]: When nothing is found, you are told. In the window, you can create it instead.
 - `which-project` [e2f3ec5f]: Opened outside a project, the window asks for a folder.

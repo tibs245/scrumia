@@ -29,7 +29,8 @@
 
 ### safety: Never losing anything
 
-- `nothing-is-ever-lost` (essential) answers `reliability`, `errors`: No move forces, deletes, sets aside or rewrites anything. What cannot be done safely is refused before anything changes, and the sentence says what to do.
+- `nothing-is-ever-lost` (essential) answers `reliability`, `errors`: No move forces, sets aside or rewrites anything, and only what is kept elsewhere is ever deleted. What cannot be done safely is refused before anything changes, and the sentence says what to do.
+- `deleted-only-when-kept-elsewhere` (essential) answers `reliability`: A branch is deleted from this machine only once all it holds is on the server or in everyone's branch. A folder is taken away only once all is recorded in it, never while a tool or an agent holds it, and its branch stays. The files git ignores there are named first, since they go for good. Nothing is ever deleted on the server.
 - `everyones-branch-is-protected` answers `security`: On the branch everyone starts from, nothing is recorded or sent from here: the person is asked to start a branch, and what they changed comes along. Receiving stays possible there.
 - `the-projects-checks-hold` answers `reliability`, `errors`: The checks a project runs before recording or sending run here too. When one refuses, everything is as before and its reason is shown. They do not run when two sides are joined.
 
@@ -41,6 +42,11 @@
 - `files-by-their-title`: What is not recorded is listed file by file, a spec under its title, and the person chooses what goes in.
 - `start-from-a-title`: A branch starts from what one is going to work on, in plain words. Its name is made from them.
 - `draft-proposal`: The branch in use is proposed to the others as a draft, with a title and a text. Once done, its address takes the place of the form.
+- `always-in-sight` answers `accessibility`: On every screen, under the project in the menu, the branch in use stands in full on a ground of its own colour, with what is not recorded. Everyone's branch looks different and says so in words. A click offers to start a branch, to see them all, and to work on one of the latest.
+- `kind-in-the-name`: The person says what the branch is for: specs, a feature, a bug, the design, the documentation, a rework or upkeep. The name starts with the word the project's tickets use for it, `specs/` or `fix/` for instance. Rules, decisions and ideas are all specs.
+- `where-it-starts`: A branch starts from everyone's, or from the one in use to go on from it. The person chooses, and everyone's comes first.
+- `one-card-to-share`: Receiving, sending and proposing stand in one card, with the branch the work is for chosen once at its head: everyone's unless the person names another. Catching up and proposing both aim at that one.
+- `filled-to-be-corrected`: The sentence of a record is written from the titles of the files chosen, and a proposal from what the branch changes: the decisions, the specs, the lines its changelogs gain. They are in the language of the project, and the person corrects them before anything goes.
 
 ### conflicts
 
@@ -49,8 +55,10 @@
 
 ### comparing: Seeing what changed
 
-- `all-the-branches`: Every branch, here or elsewhere, the most recent first: who touched it last and when, how many decisions wait there, how many it took, how many specs it changes.
-- `what-a-branch-changes`: A branch is read without going to it: the decisions that wait, those it took, the rules it adds, rewords or removes, and the ideas. A brick the main branch changed too is marked.
+- `all-the-branches`: Every branch, here or elsewhere, in one tree: everyone's at the top, and each under the one it goes on from. A line says who touched it last and when, how far it is from everyone's, how many decisions wait there, how many it took, how many specs it changes.
+- `one-kind-at-a-time`: One control keeps only the specs, or any other kind there is, each with its count. Those with nothing left to bring are folded under the tree.
+- `folders-side-by-side`: A branch can be opened in a folder of its own, beside the project, to work on two at once. What is not recorded stays in the first folder. All the folders are listed with their branch and what is not recorded there, to be opened or taken away.
+- `what-a-branch-changes`: A branch is read without going to it: the decisions that wait, those it took, the rules it adds, rewords or removes, the ideas, the lines its changelogs gain and each of its records. A brick the main branch changed too is marked.
 - `marked-where-it-is-read` answers `accessibility`: On every screen, a brick, a line, a journey, a decision or an idea that is not everyone's yet wears a mark: a dashed one when it is written here and not recorded, a full one when it is recorded on this branch only, each with its words. What is new says so, what was changed too. Nothing wears a mark on a project without git.
 - `mostly-new-marks-less`: When more than half the bricks are new on the branch, only what is not recorded is marked: a mark worn by all tells nothing apart.
 - `see-only-what-changes`: On the features, the journeys, the contracts, the decisions and the ideas, one control keeps only what wears a mark, and says how many there are. It is there only when something changes.
@@ -62,6 +70,12 @@
 ## Criteria
 
 - `whole-way-round` (nominal) proves `one-move-at-a-time`, `draft-proposal`: Given changes on the main branch, when a branch is started, its changes recorded, sent and proposed, then the others have them, a draft exists, and the main branch did not move. Test: `studio/tests/window.js`.
+- `kept-work-is-not-deleted` (limit) proves `deleted-only-when-kept-elsewhere`, `nothing-is-ever-lost`: Given a branch whose work is nowhere else, when it is deleted, then it is refused; once sent, or joined to everyone's as one record, it is deleted. Test: `a_branch_is_deleted_only_when_all_it_holds_is_elsewhere`.
+- `folder-taken-away-safely` (limit) proves `folders-side-by-side`, `deleted-only-when-kept-elsewhere`: Given a folder with something not recorded, a file git ignores or a hold on it, when it is taken away, then it is refused and the reason is said; otherwise it goes and its branch stays. Test: `a_branch_opens_in_a_folder_of_its_own`.
+- `named-and-placed` (nominal) proves `kind-in-the-name`, `where-it-starts`, `all-the-branches`: Given a branch for specs and one for a bug started from it, when the branches are read, then their names say so and the second hangs under the first. Test: `a_branch_says_what_it_is_for_and_where_it_comes_from`, `studio/ui/tests/branches.test.ts`.
+- `in-sight-and-filled` (nominal) proves `always-in-sight`, `filled-to-be-corrected`: Given changed specs, when a branch is started, then the menu says its name, and the record and the proposal already hold a text. Test: `studio/tests/window.js`, `studio/ui/tests/branches.test.ts`.
+- `aimed-at-another` (nominal) proves `one-card-to-share`: Given a branch that goes on from another, when it is compared with that one, then only its own records and changelog lines are said, and it catches up with it. Test: `a_branch_is_compared_with_the_one_it_is_for`.
+- `nothing-left-is-folded` (nominal) proves `one-kind-at-a-time`: Given branches of two kinds, one already joined, when one kind is chosen, then only its branches are left and the joined one is folded. Test: `studio/ui/tests/branches.test.ts`.
 - `received-from-someone-else` (nominal) proves `one-move-at-a-time`: Given a branch someone else added to, when it is received, then their work is here. Test: `studio/tests/window.js`.
 - `conflict-changes-nothing` (limit) proves `conflicts-are-settled-elsewhere`, `nothing-is-ever-lost`: Given the same line written differently on both sides, when the branch is received, then the file is named and nothing changed. Test: `a_conflict_changes_nothing_and_names_the_files`.
 - `refused-check-leaves-all` (limit) proves `the-projects-checks-hold`, `nothing-is-ever-lost`: Given a project whose check refuses, when something is recorded, then nothing is, and what was chosen is as before. Test: `a_check_of_the_project_that_refuses_leaves_everything_as_it_was`.

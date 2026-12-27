@@ -2,9 +2,9 @@
 - `### figure` [981b7176]: What the drawing shows: The columns, the empty case and the real table.
 - `### look` [ad69e42e]: Colours, motion and shape: How it looks, moves and folds on a small screen.
 
-- `value` [9a88d859]: A reader must learn whether ScrumIA adapts to their project without being copied. The slots say what can be replaced. Without this section, a need that is not a slot makes them conclude nothing can be added.
-- `one-claim` [b0c79f31]: The section argues one idea the slots do not: a project extends ScrumIA without replacing or copying anything. Nothing is stored, so nothing can go stale.
-- `origin` [cbb41c0f]: The gap was counted: `extends` appeared twice on the whole home page, and never in the reference.
+- `value` [9a88d859]: A visitor learns they can also add to ScrumIA, not only replace parts. Otherwise they think their need is impossible.
+- `one-claim` [b0c79f31]: This section says one thing: your project can add to ScrumIA without replacing or copying anything.
+- `origin` [cbb41c0f]: The home page barely mentioned that you can add things, and the reference page never did.
 - `renders-a-rule-it-does-not-own` [c22d2e9f]: The figure shows the rules of registers, directives and contributions without defining them. If the mechanism changes, the figure is wrong.
 - `not-a-tutorial, beside-the-slots` [45db0ebd]: The section does not teach how to write a contribution. It points to the reference. It does not repeat the slots section, which says what can be replaced.
 - `locations-are-elsewhere` [9ecff344]: The three places a contributing module may live are left out on purpose, so the empty register is not pushed out. The reference gives them and the section points there.

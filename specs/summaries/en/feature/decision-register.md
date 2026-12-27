@@ -3,8 +3,8 @@
 - `### translating` [108f0d0d]: Reading in another language: A translation on request, only to help you read.
 - `### keeping` [3beabc4d]: Writing down and putting away: Who writes a decision, and what happens when it serves no more.
 
-- `value` [7f98af85]: You see in one place what waits for you and what was chosen without you, and can change it before more work relies on it. Agents see why something is done this way before proposing another way.
-- `measure` [c0e87e74]: Not measured yet. It would show in choices found in review that nobody wrote down, and in ideas argued again after being settled.
+- `value` [7f98af85]: You see what awaits your choice and what was decided without you. You change it before more is built on it.
+- `measure` [c0e87e74]: Not measured: we would watch for unwritten choices and reopened debates.
 - `an-agent-writes-its-choices, confirm-or-choose-otherwise` [8be3ea1e]: An agent settling a point alone writes it down, options set aside. You can confirm, choose otherwise or answer yourself, and confirming keeps its reasons.
 - `the-rule-goes-in-the-spec` [94aca431]: Once settled, the rule goes into the specification. The decision keeps the reason and the options set aside.
 - `archived-or-deleted` [b13f2e0b]: A decision that serves no more is archived: kept with its reasons, out of the lists. Deleting removes its file, unless a rule still cites it.

@@ -4,8 +4,8 @@
 - `### steps` [a1807ba0]: Le dessin des étapes: La ligne, ses marques et leur lisibilité.
 - `### checking` [43b63fdc]: Comment c'est vérifié: Comment on s'assure que le dessin tient.
 
-- `value` [bc681e59]: Le visiteur voit d'un coup d'œil sept étapes sur une seule ligne : trois par un humain, quatre par un agent. Sans lire un mot, il voit la forme du travail.
-- `measure` [a83e30a9]: Rien ne mesure aujourd'hui ni la profondeur de défilement ni le temps passé sur la section.
+- `value` [5f3598b2]: Sans lire un mot, le visiteur voit le partage du travail : trois étapes pour une personne, quatre pour un agent.
+- `measure` [7c7c912e]: Pas mesuré : ni le défilement ni le temps passé.
 - `what-it-does-not-own` [098d87ce]: Le parcours de développement possède les étapes, que cette section ne fait que montrer. La légende et les pages des modules relèvent d'autres fonctionnalités.
 - `drawn-by-its-component` [6580a167]: Le dessin de chaque étape suit la spécification du composant : ses deux variantes, la longueur du texte, et ce qui est interdit.
 - `the-section` [e77cec5e]: La section se trouve entre le haut de la page et la liste des emplacements. Rien ne s'y clique : on la lit seulement.

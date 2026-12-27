@@ -4,7 +4,7 @@
 - `### line` [098f57dc]: Ce que dit le commentaire: Les champs de la ligne, un par un.
 
 - `serves` [56dabe9a]: Quand quelqu'un s'écarte du choix de modèle, vous le retrouvez plus tard, avec la raison.
-- `origin` [566dc0e5]: Avant, seules les pull requests notaient ces écarts, et leur répétition n'a pas été comptée.
+- `origin` [4c7f090c]: Ces écarts n'étaient notés que sur les demandes de fusion. Personne n'a vu qu'ils se répétaient.
 - `what-is-recorded` [065640c8]: Ce qu'est un écart, et ce que sa note doit dire, est fixé ailleurs. Ici, on ne voit que sa forme sur GitHub.
 - `posted-before-the-work` [ed83dcb7]: Celui qui exécute le ticket le publie avant le début du travail, non à l'ouverture de la pull request.
 - `reason-is-mandatory` [27f0f0f6]: La ligne `Reason:` est obligatoire : un écart sans raison est signalé non conforme, pas compté comme expliqué.

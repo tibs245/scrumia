@@ -1,5 +1,5 @@
-- `value` [6ac0131f]: Writers and readers get only the sentences they need, a shared rule is written once, and a change shows which features it reaches.
-- `measure` [46061c29]: On another project, the same questions took 62 % fewer words, with answers graded the same. Partly from shorter text, and each case was tried once.
+- `value` [6ac0131f]: A shared rule is written once. Readers get just what they need and see what a change affects.
+- `measure` [46061c29]: One trial elsewhere: 62 % fewer words read, answers just as good.
 - `ask-then-open` [2b3ade01]: Asking for a brick lists what it includes with sizes, and you open only what you lack.
 - `one-feature-at-a-time` [cfbdb762]: Features convert one at a time, each in one format only, and old ones are still searched and listed beside the others.
 - `new-projects-start-composed` [889015b7]: A new project starts with bricks. One that has a directory per feature keeps it, and nothing is converted unless you ask.

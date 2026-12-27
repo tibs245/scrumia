@@ -5,8 +5,8 @@
 - `### order` [b839539c]: Keeping the grid sound: A bigger or riskier ticket never gets a weaker model.
 - `### record` [3d0716b4]: Writing down a departure: Who writes the note, when and where.
 
-- `value` [f035a58b]: The model comes from two labels set at refinement, not from a choice improvised at the start. So a disagreement with the grid can be counted.
-- `measure` [e7a1b22e]: A record of deviations is queried by cell: how often someone chose otherwise, or a split was refused, and in which direction. Who reads that count, and how often, is still open.
+- `value` [f035a58b]: The model is chosen in advance with labels on the ticket, not at the last moment.
+- `measure` [e7a1b22e]: Departures from the planned choice are recorded; who reads them is still undecided.
 - `risk, cell` [149da316]: Risk, carried by a `risk/*` label, says what an error costs. A cell is the point in the grid where size and risk cross.
 - `decision, grid` [6b7dd3ad]: The decision gives a model to run on, or a split with its fallback. The grid has one cell per size and risk pair, declared by the project.
 - `deviation, deviation-kind` [f07e2275]: A deviation is a ticket that did not run as the policy preferred. Two events make one: a human chose otherwise, or a split was refused.

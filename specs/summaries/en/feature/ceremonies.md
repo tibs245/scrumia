@@ -2,8 +2,8 @@
 - `### admitted` [890626b1]: What was kept or dropped: The occasions that passed the tests, and those that did not.
 - `### module` [3eb0ae66]: Why no module: Why these occasions have no module of their own.
 
-- `value` [4650e3ef]: Three tests stop an occasion beside the tickets from becoming busywork driven by the calendar. Its cost is uniform, its value is not.
-- `measure` [af3abf7e]: Nothing counts yet the candidates admitted or refused: the tests are applied by reading, not by a tool.
+- `value` [4650e3ef]: Nobody holds meetings just because the calendar says so. Three questions show whether a meeting is worth the time.
+- `measure` [af3abf7e]: Not measured today: the three questions are applied by reading.
 - `what-a-ceremony-is` [0a3170c0]: A ceremony is a named occasion beside the tickets that reads several runs. A candidate failing one test is dropped.
 - `not-a-gate, not-a-standup` [fdc38b87]: Neither a gate, which decides one change in flight, nor convening the roles, which is only a question, is a ceremony.
 - `test-one-not-a-calendar, test-two-input-exists` [e30250ca]: No ceremony triggers on time alone, and each reads records written before it starts.

@@ -6,8 +6,8 @@
 - `### entries` [efa2b7dd]: Ce que liste le fichier: Comment chaque choix, ou chaque absence, s'écrit dans le fichier.
 - `### noscript` [68065ea2]: Choisir sans script: Ce qui marche encore quand les scripts ne tournent pas.
 
-- `value` [b512c83a]: Le visiteur qui se demande si ScrumIA lui convient agit ici au lieu de lire. Il compose son choix, repart avec les commandes et le fichier de configuration, et changer un module devient un geste qu'il fait.
-- `measure` [25e9421a]: Rien ne mesure aujourd'hui jusqu'où le visiteur va dans les six emplacements, ni s'il copie un résultat.
+- `value` [28dd0e2e]: Le visiteur compose son propre choix et repart avec les commandes pour l'installer.
+- `measure` [c4a465f8]: Pas mesuré : on ne sait pas jusqu'où les visiteurs vont.
 - `what-it-does-not-own` [20cd97a2]: Hors champ : ni la composition de ce dépôt ni son parcours ne sont montrés ici. Cet écran applique les règles sans les recopier.
 - `not-executed-by-ci` [8981c406]: Le composeur n'est pas exécuté en intégration continue. Ce qui le vérifie à la place est décrit dans la fonctionnalité de socle.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [47f75fe9]: Chaque emplacement peut rester vide, et son prix est dit, sans jamais laisser croire que les agents tombent en panne. Pour le code, vous ne cochez rien. Un emplacement jamais proposé n'est jamais une absence choisie.

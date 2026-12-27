@@ -3,7 +3,7 @@
 - `### sprint-end` [c5b25dd7]: The end of sprint run: Everything is run once before the sprint is merged.
 
 - `protects` [2a7fd80c]: Without it, a team waits hours for useless tests, or skips the one that would have found the fault.
-- `origin` [f3234c1a]: Settled in September 2026: the first check asked for "tests" without saying which. The unit tests to run were chosen later.
+- `origin` [f3234c1a]: Before September 2026, "tests" were asked for without saying which ones.
 - `levels-defined-elsewhere` [567b3d4f]: What a test level is belongs to the app's testing module.
 - `three-moments, during-a-ticket` [e77c4097]: Levels run at three moments only. During a ticket, only the unit tests of the changed app run, continuously.
 - `at-gate-1` [2c2077fe]: At the first check and after each rebase, the unit tests of what changed and of what relies on it run.

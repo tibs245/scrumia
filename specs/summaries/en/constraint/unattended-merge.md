@@ -3,7 +3,7 @@
 - `### setting` [7ef98c7e]: Writing the setting well: Where the setting lives, its mistakes and the advice for it.
 
 - `protects` [93465c55]: No wrong or unexamined change goes through alone, and an agent cannot loosen its own limits.
-- `origin` [01e14d0a]: Agents can be wrong while looking right, so a person steps aside only for a written list of cases.
+- `origin` [01e14d0a]: An agent can be wrong while looking right. Only cases written in advance go through without a person.
 - `trace-is-the-trackers` [530d386b]: Out of scope: how the verdict and the file list are read on the tracker.
 - `four-conditions` [db534eeb]: An unattended merge needs four conditions, and none makes up for another. If one is missing, a person merges.
 - `condition-level` [6795b5f1]: The autonomy level must be autonomous. Guided and assisted always keep a person at gate 3.

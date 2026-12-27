@@ -3,8 +3,8 @@
 - `### answering` [c05375e8]: Answering a question: Choosing an answer, adding a note, and sending.
 - `### delivery` [7cf5e923]: How answers go back: When your answers reach the agent, and how long they stay.
 
-- `value` [6462298e]: For whoever drives long sessions with an agent. What is yours to decide waits for you, without blocking the work or getting lost in the conversation. The agent carries on without guessing for you.
-- `measure` [8412440b]: Nothing measures it today: it is judged by trying it.
+- `value` [6462298e]: Questions for you wait in one place, while the agent keeps working without guessing your answer.
+- `measure` [8412440b]: Not measured today: we judge it by trying it.
 - `band` [a0663b50]: A band says how many questions wait, and how many block. It goes away when nothing waits.
 - `blocking-first` [7ff536e9]: Questions that block come first. A filter sets them apart.
 - `recommended-is-preselected` [2101c4dc]: The recommended answer is already picked.

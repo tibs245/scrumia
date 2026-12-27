@@ -1,7 +1,7 @@
 # Le studio : la feuille de route des propositions [6f01d367]
 
-- `value` [26318054]: Vous qui décidez de la suite lisez chaque idée comme les phrases qu'elle changerait, voyez son coût et choisissez où la lire.
-- `measure` [e90b4828]: Aujourd'hui rien ne le mesure. On le jugera en s'en servant pour préparer un sprint.
+- `value` [ac93c52a]: Vous voyez ce que chaque idée changerait et ce qu'elle coûte, puis vous décidez.
+- `measure` [2fc75637]: Pas mesuré aujourd'hui : on jugera en préparant un sprint avec.
 - `board` [e6234291]: Des colonnes dans l'ordre d'une feuille de route : prochaine version, plus tard, à décider, refusé. Chaque carte dit pourquoi et si une question reste à régler.
 - `one-proposal` [15aafaa3]: Chaque changement montre le texte actuel et le texte proposé. Il indique ce qui bloque son approbation, les fonctionnalités à revérifier et les tickets qu'il ouvrirait.
 - `decide-here` [7788b44b]: Vous pouvez déplacer une proposition avec une raison, ou l'approuver. L'approbation reste fermée tant qu'un blocage subsiste, puis affiche les tickets.

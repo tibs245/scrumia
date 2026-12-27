@@ -5,8 +5,8 @@
 - `### stability` [3cac2e26]: Stability: What recent bugs say of a feature.
 - `### module` [1e312c0b]: A module of its own: It is added only if the project wants it.
 
-- `follow` [c5ed6883]: You who answer for a product see which bricks carry a serious risk, and which gaps you accept on something little used.
-- `measure` [319e61b9]: The figure itself: the points not looked at yet and the highest risks, before and after someone acts.
+- `follow` [c5ed6883]: You see which parts of your product are at risk, and which gaps you accept.
+- `measure` [319e61b9]: Measured: unexamined points and high risks, before and after someone acts.
 - `code-is-not-read` [f2f7ea4f]: Nobody checks here whether the code follows the specs.
 - `never-required` [c0e65d51]: These evaluations are optional. What a spec must say is asked elsewhere and does not change. No answer or high risk blocks anything or counts as debt.
 - `nothing-asked-twice` [b8c1c49d]: What specs already require, like a reason or tests, is not an aspect. It is shown only with the state of the feature.

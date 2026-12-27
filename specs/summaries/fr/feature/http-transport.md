@@ -5,8 +5,8 @@
 - `### registers` [adfc1eb9]: Ce que chaque étape reçoit: Quelles règles arrivent à l’écriture, à la relecture ou à la recherche.
 - `### adopting` [95ae7e94]: Adopter le module: Comment un projet prend le module et quelle version il suit.
 
-- `value` [440935ec]: Les valeurs par défaut de Ktor sont permissives, alors ce module énonce la forme que la bibliothèque attend, sous forme de refus, pour les serveurs, les clients ou les deux.
-- `measure` [b1aaaaf3]: Rien ne compte combien de projets livrent ces habitudes, car leur échec reste silencieux jusqu'à la charge.
+- `value` [e6001e81]: Ktor, un outil pour échanger sur le web, laisse passer des erreurs sans rien dire. La relecture les refuse.
+- `measure` [5f89d3ac]: Pas mesuré : ces erreurs ne se voient que sous forte charge.
 - `documentation-is-the-single-source` [25005b61]: Les règles suivent la documentation de Ktor, version 3.
 - `no-surface-of-its-own` [a991d83e]: Le module n’a pas d’écran. Il n’ajoute aucune exigence légale ou de sécurité au-delà de ce que Ktor documente.
 - `taken-alone` [a787f10a]: Un projet peut utiliser ce module seul, pour un serveur, une application ou un outil en ligne de commande.

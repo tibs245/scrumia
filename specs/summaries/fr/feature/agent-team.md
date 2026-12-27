@@ -5,8 +5,8 @@
 - `### person` [53d5007f]: Ce qui vous revient: Les cas où c'est à vous de décider.
 - `### running` [fe84e7b2]: Modèles et sessions: Quel modèle fait tourner les rôles, et comment les sessions se partagent le travail.
 
-- `value` [14b3bd63]: Vous savez qui est consulté et qui ne l'est pas. Chaque rôle est borné par ce qu'il refuse : un manager ne tranche pas une règle métier, et un désaccord reste visible.
-- `measure` [c6b49aec]: Rien ne compte aujourd’hui combien de fois un refus a tenu ou a été franchi. Seule une relecture de la spécification et des échanges le vérifie.
+- `value` [57f7dfa3]: Vous savez qui décide quoi : le manager, par exemple, ne choisit jamais les règles du métier.
+- `measure` [ea7d834f]: Pas mesuré : on le vérifie seulement en relisant les règles et les échanges.
 - `words-in-an-arbitration, verdict-line` [1b2d0568]: Un verdict est la réponse explicite d'un rôle : approuvé, avec réserves ou bloqué, signé sur le ticket.
 - `standing-roles, every-role-refuses-something` [dfd5c9db]: Quatre rôles permanents portent l'exécution, et chacun énonce son périmètre et son refus explicite.
 - `manager` [cce6a536]: Le manager tient le tableau, route les tickets et arbitre entre métier et tech. Il ne tranche ni règle métier, ni architecture, ni une fusion que vous n'avez pas permise d'avance.

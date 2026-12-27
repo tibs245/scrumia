@@ -4,8 +4,8 @@
 - `### look` [464e7f7a]: L'apparence de l'écran: Les lettres, les couleurs, les symboles et les mouvements.
 - `### words` [65bfc00f]: Votre langue de lecture: La langue du studio et celle des textes du projet.
 
-- `value` [0f21be68]: Pour qui lit des spécifications pendant des heures, ou que la police habituelle fatigue. Le choix se fait une fois et vaut dans chaque projet, sans s'imposer aux autres.
-- `measure` [36b5f318]: Rien ne le mesure aujourd'hui : on demande aux personnes qui utilisent le studio si elles l'ont changé.
+- `value` [ed83ba17]: Si la police habituelle vous fatigue, vous la changez une fois, pour tous vos projets.
+- `measure` [83f2ed78]: Pas mesuré : on demande aux personnes si elles ont changé ce réglage.
 - `personal, applied-at-once` [fd5c6478]: Un réglage vaut pour tous vos projets : il vit dans votre dossier de configuration, jamais dans le dépôt, et s'applique dès son choix.
 - `unreadable-is-said` [d5179e61]: Un fichier de réglages illisible est signalé et laissé tel quel, jamais remplacé par les valeurs par défaut.
 - `typeface` [341f6b1e]: Vous choisissez entre la police standard, à chasse fixe, OpenDyslexic ou celle du système, chacune s'affiche dans sa police.

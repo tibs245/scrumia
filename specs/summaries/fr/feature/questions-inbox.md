@@ -5,8 +5,8 @@
 - `### answering` [f2d762a2]: Répondre à une question: Choisir une réponse, ajouter une note et envoyer.
 - `### delivery` [fb8ed4b6]: Le retour des réponses: Quand vos réponses arrivent à l'agent, et combien de temps elles restent.
 
-- `value` [6243fd6e]: Pour qui conduit de longues sessions avec un agent. Ce qui est à vous de décider vous attend, sans bloquer le travail ni se perdre dans la conversation. L'agent continue sans deviner à votre place.
-- `measure` [405c9964]: Rien ne la mesure aujourd'hui : on la juge en l'essayant.
+- `value` [45bdf582]: Vos questions à trancher vous attendent à part, pendant que l'agent travaille sans deviner à votre place.
+- `measure` [88cebe20]: Pas mesuré aujourd'hui : on juge en l'essayant.
 - `band` [50e6b75e]: Un bandeau dit combien de questions attendent, et combien bloquent. Il disparaît quand rien n'attend.
 - `blocking-first` [f502dd40]: Les questions qui bloquent passent en premier. Un filtre les sépare des autres.
 - `recommended-is-preselected` [32ff788a]: La réponse recommandée est déjà choisie.

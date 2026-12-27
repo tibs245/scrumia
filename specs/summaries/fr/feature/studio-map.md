@@ -6,14 +6,15 @@
 - `### impact` [e1e394a3]: Avant de changer quelque chose: Ce qu'un changement toucherait, et quoi faire d'abord.
 - `### window` [78015a65]: La fenêtre et sa copie: D'où les fichiers sont lus, et la copie qui s'ouvre dans un navigateur.
 
-- `value` [bd0f2119]: Pour la personne qui conçoit le produit : elle voit de quoi sont faites les fonctionnalités, ce qu'une modification touche et ce qui tient mal ensemble, sans ouvrir les fichiers un par un.
-- `measure` [220f533a]: Aujourd'hui rien ne le mesure : on le juge à l'usage, sur une vraie session de conception.
+- `value` [b5c8aa65]: La personne qui conçoit voit ce qu'un changement touche, sans ouvrir les fichiers un par un.
+- `measure` [d4a4d79c]: Pas mesuré aujourd'hui : on juge sur un vrai travail de conception.
 - `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
 - `brick` [93feb0ae]: Une brique s'ouvre sur sa raison d'être, sa place dans l'arbre et sa fiche chiffrée, à côté de là où elle en est. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
 - `rules-and-their-criteria, criterion-leads-to-its-rule` [37933ad3]: Chaque règle montre quelles vérifications la prouvent, ou qu'aucune ne le fait. Chaque vérification ramène à ses règles.
 - `rule-page-shows-its-use` [5669714a]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Une partie est marquée dans l'arbre de son parent. Un parent mis à plat montre les règles de ses parties.
-- `one-rule-one-page` [89d56256]: Chaque règle et chaque critère a sa page : ce qu'il dit, ce qui le prouve ou ce qu'il prouve, et qui le suit.
+- `one-rule-one-page` [4cdcba5b]: Chaque règle et chaque critère a sa page : ce qu'il dit, pourquoi, ce qui le prouve ou ce qu'il prouve, et qui le suit.
+- `why-a-rule, rule-says-why` [219f1bf8]: Une règle dit pourquoi elle existe : la décision prise, ou le but de la fonctionnalité.
 - `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
 - `read-by-subject` [24fb17db]: Une page se lit par sujet : chaque groupe de règles montre son nom et une phrase, et s'ouvre. Un groupe n'est pas une fonctionnalité.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.

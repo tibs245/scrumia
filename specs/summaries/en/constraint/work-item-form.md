@@ -1,4 +1,4 @@
-- `protects` [44d976bc]: Without it, changing tracker means losing how tickets are written, and nobody knows what was asked at the start.
+- `protects` [44d976bc]: Without it, switching tracking tools would change the way tickets are written.
 - `origin` [05fe38a1]: The form used to live inside the tracker's module: a project could not change one without the other.
 - `tracker-renders` [5f2b374a]: The form says what a ticket contains. The tracker displays it with its own tools and defines none of it.
 - `kept-as-written` [0467fe37]: A ticket keeps what was required when it was opened, even if a rule later changes. Updating it is a choice, made on the tickets chosen.

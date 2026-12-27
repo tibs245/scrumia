@@ -2,9 +2,9 @@
 - `### building` [033492f0]: Building the ticket: Who decides what while the work is done.
 - `### checks` [d65c0a86]: Checks before merging: The automatic, role and human checks.
 
-- `value` [2b56a729]: For those whose next move depends on the path they take, decisions are cleanly split. The code rules, one branch per ticket, a commit before handing back control, the checks, are taken as they are by any tracker.
-- `what-it-refuses` [4fbfcd09]: It refuses a ticket with no verifiable acceptance criterion, a run whose work in progress is not committed before handing back control, and a tracker that repeats the process instead of following it.
-- `measure` [323c5924]: Nothing measures this yet: a commit before handing back control is read on the ticket and the branch, not on a dashboard.
+- `value` [2b56a729]: Everyone knows what they decide: a person chooses what to do, agents choose how to build it.
+- `what-it-refuses` [4fbfcd09]: It refuses a ticket with no checkable result, work not saved before a pause, and rules rewritten elsewhere.
+- `measure` [323c5924]: Not measured: it is checked by hand, ticket by ticket.
 - `not-the-model` [f965b0eb]: Out of scope: the model that runs a ticket, which the execution policy sets.
 - `not-the-ceremonies` [2feeb252]: Out of scope: the ceremonies, such as the retrospective or the debt audit, and their schedule. A check stays here, since it is a decision point.
 - `not-the-artefacts` [914d5611]: Out of scope: the objects the cycle is traced through, such as the pull request, the board column or the milestone. No tracker redefines the process.

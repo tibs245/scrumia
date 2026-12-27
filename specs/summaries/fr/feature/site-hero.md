@@ -4,9 +4,9 @@
 - `### actions` [7d99ae3e]: Boutons et chiffres: Les deux boutons et les trois nombres.
 - `### mascot` [ca6e75a3]: L'arrivée de la mascotte: Comment la petite mascotte apparaît.
 
-- `value` [30328c12]: Un nouveau visiteur doit comprendre simplement ce qu'est ScrumIA et avoir envie d'en savoir plus plutôt que de partir. Les autres sections ne sont lues que si ce début donne envie de descendre.
-- `search-result` [fbc886a3]: Le titre et l'accroche sont aussi ce qu'un moteur de recherche montre avant toute visite.
-- `measure` [ca669174]: Aujourd'hui, rien ne mesure les affichages dans la recherche ni le temps passé au-delà de la première vue.
+- `value` [3eeea4f9]: Un nouveau visiteur comprend vite ce qu'est ScrumIA, et reste au lieu de partir.
+- `search-result` [ddaa6943]: Les moteurs de recherche montrent aussi le titre et la phrase d'introduction, avant toute visite.
+- `measure` [3a8941be]: Pas mesuré aujourd'hui, ni dans les moteurs de recherche ni sur la page.
 - `only-the-hero` [fd9607b3]: Cette fonctionnalité ne fait que le haut de la page d'accueil. Ce qui suit, et l'en-tête, relèvent d'autres fonctionnalités.
 - `counts-are-computed` [8516c4bd]: Les trois chiffres sont comptés à chaque construction, jamais tapés à la main. Un chiffre qui ne compte rien fait échouer la construction.
 - `no-actor-colour` [683c3e82]: Le haut de page n'utilise que l'accent, le texte et les fonds, jamais les couleurs des humains ou des agents. Il ne devance pas la règle des couleurs d'acteurs.

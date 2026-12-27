@@ -1,8 +1,8 @@
 - `### posting` [42440b96]: The verdict comment: Its fixed form, who posts it and how it is read.
 - `### sprint-fast` [66514603]: In a fast sprint: One verdict for the whole sprint.
 
-- `serves` [acb21b80]: You can see whether a review really happened, without taking the executor's word.
-- `origin` [9549d213]: In one August 2026 sprint, the executor's report could not be trusted about reviews.
+- `serves` [acb21b80]: You can see whether a review really happened, without taking the agent's word.
+- `origin` [9549d213]: During one sprint, nobody could tell whether the reviews had really happened.
 - `the-gate-is-elsewhere` [984d3c57]: When a verdict is owed, the role review step says so. Here we only say where it sits and how it is read.
 - `fixed-format` [fcfcfcc7]: The format is fixed for every role and ticket. A verdict that does not follow it is read as absent.
 - `posted-by-the-role, reported-from-the-comment` [74d57234]: The reviewing role's agent posts the verdict at the end of its review, never the executor, and never the pull request body alone.

@@ -4,8 +4,8 @@
 - `### scopes` [5bb4ac93]: Nommer ce qui change: Comment nommer les parties qu’un commit touche.
 - `### history` [4f7bcc05]: Suivre et réécrire le passé: Retrouver le travail d’un ticket, et qui peut le réécrire.
 
-- `protects` [7da04713]: Sans elle, l'historique répond à moitié, les numéros de version sont faux, et une réécriture peut effacer du travail.
-- `origin` [2171ca12]: Un relevé des anciens commits : aucun ne disait ce qu'il touchait, et chercher un ticket en oubliait trois sur quatre.
+- `protects` [1bf171a9]: Sans elle, l'historique oublie une partie du travail, et une mauvaise manipulation peut en effacer.
+- `origin` [1ca682b2]: Sur 116 enregistrements de travail, aucun ne disait quelle partie du projet il touchait.
 - `scope-is-not-the-label` [4c0f5208]: L'étiquette `scope/*` d'un ticket mesure l'ampleur et choisit le modèle. Le périmètre d'un commit dit seulement ce qu'il touche : les deux ne se déduisent pas l'un de l'autre.
 - `spellings-are-the-trackers` [d5014a9c]: L'écriture de la référence et du mot de fermeture, et ce que l'outil exécute, relèvent de la fonctionnalité qui tient le suivi, et ne sont pas redites ici.
 - `worth-is-release-versionings` [40c3fb18]: Hors sujet : ce que vaut chaque type et chaque nom pour le numéro de version. Les règles de publication le fixent.

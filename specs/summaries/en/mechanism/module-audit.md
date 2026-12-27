@@ -1,4 +1,4 @@
-- `serves` [67caf79b]: It spots what only reading can show, such as a muddled file or a copied rule.
+- `serves` [67caf79b]: A module's author learns what a program cannot see, such as confusing text.
 - `origin` [fc787f11]: A program cannot grasp what a text means, so a reader was needed.
 - `takes-what-has-to-be-read` [19025e59]: The audit handles what needs reading: two subjects in one file, an index holding content, a copied rule, a link outside the module.
 - `a-skill-not-a-binary` [a1122226]: The audit is an agent skill, not a program: a closed checklist of questions, asked one at a time, on one file at a time.

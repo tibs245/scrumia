@@ -4,7 +4,7 @@
 - `### sessions` [fe94352d]: Une table par session: Quelle table vous retrouvez, et combien de temps elle est gardée.
 - `### pane` [c217b071]: Ce que montre le volet: La liste, son ordre et l'origine des statuts.
 
-- `value` [f7e65d59]: Pour qui pilote une longue session : une table de chaque ticket nommé, pour voir où chacun en est sans relire.
+- `value` [225021cb]: Après une longue session, vous voyez où en est chaque ticket cité, sans tout relire.
 - `measure` [0ec21ea6]: Pas encore mesuré : la valeur se vérifie en essayant la table dans une session.
 - `one-tool` [91415109]: L'agent enregistre chaque ticket avec un seul outil : numéro, prise en compte, statut et ce qui reste.
 - `reported-not-read, told-to-read-the-board` [3045f44b]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.

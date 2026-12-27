@@ -1,6 +1,6 @@
 # La liste des slots sur l'accueil [61a85520]
 
-- `value` [efeb9b73]: Si vous voulez savoir sur quoi ce dépôt tourne, la page répond à six questions sur ses modules, chacune avec ce qui y répond, ou avec l'aveu honnête que rien n'y répond. N'importe quel projet peut se dire modulaire. Montrer ce qu'il fait tourner permet de le vérifier.
+- `value` [541e8a57]: Le visiteur voit les modules que ScrumIA utilise lui-même, et peut vérifier que la promesse est vraie.
 - `measure` [cff32cb3]: Non mesuré aujourd'hui : l'ouverture d'une ligne et le temps de lecture ne sont pas suivis.
 - `slot-card-is-retired-elsewhere` [6dfc62e9]: Retirer l'ancienne carte de Claude Design n'est pas traité ici. Cela reste à faire là-bas.
 - `no-rule-of-its-own` [8210c55d]: Elle n'a pas de fonctionnalité métier parente : aucune fonctionnalité de l'application ne met en œuvre ce concept, et cette page se contente de le montrer.

@@ -1,4 +1,4 @@
-- `serves` [d6fa79e3]: The person who decides gets a chosen idea into the specs and tickets, without retyping it.
+- `serves` [d6fa79e3]: When an idea is accepted, its spec sentences and tickets are prepared without retyping.
 - `origin` [98ee1285]: Ideas kept only as tickets would need rewriting later, with nothing showing they had aged.
 - `what-approving-does` [b9bd3f7c]: Approving writes its changes into the bricks, deletes its file and opens its tickets. Git keeps the file, and each ticket explains how to restore it.
 - `only-a-person-approves, no-words-no-approval` [2357aee3]: Only a person approves. An agent proposes and gives its opinion, and has to quote your yes, which stays on the tickets.

@@ -6,8 +6,8 @@
 - `### moving` [1e491f32]: Déplacer un module: Un module change de place sans qu'aucun de ses fichiers change.
 - `### taken-name` [40ffd7f3]: Quand le nom est pris: Un déplacement sur un nom déjà pris est refusé, avec deux issues.
 
-- `value` [f1cc9363]: Une procédure utile à plusieurs endroits devient un module conforme, fait en une seule passe guidée. Sans elle, le module serait improvisé, donc jamais contrôlé.
-- `measure` [cc83430e]: Un module produit par la passe doit sortir sans défaut au contrôle, et une promotion ne réécrit aucun fichier.
+- `value` [489b7b46]: Vous avez une méthode utile ailleurs : un guide en fait un module conforme. Improvisé, il ne serait jamais contrôlé.
+- `measure` [e11ff4e0]: Objectif : aucun défaut au contrôle, et aucun fichier réécrit au déplacement.
 - `the-pass, clean-on-the-first-check` [3a838dc3]: La passe pose des questions, refuse, et peut ne rien créer. Son résultat passe le contrôle du premier coup, sinon elle n'est pas finie.
 - `states-none-of-the-standard` [586f9f63]: La passe applique les règles de structure décrites ailleurs, sans jamais les recopier.
 - `created-where-first-used` [96a024ed]: Un module se crée au plus près de son besoin, et on vous dit jusqu'où va ce besoin pour que vous puissiez contester.

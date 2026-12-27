@@ -5,8 +5,8 @@
 - `### footprint` [14ea88f1]: Ce que touche le ticket: Ce qu'il reprend, crée, retire et modifie.
 - `### whole-units` [54474e16]: Les travaux plus gros: Ce qui change pour un travail à découper d'abord.
 
-- `value` [ef00ada4]: Un formulaire assez court pour être rempli honnêtement, et assez complet pour que celui qui reprend le ticket n'ait rien à demander. Il évite les formulaires longs que personne ne remplit et les textes libres qu'il faut interroger.
-- `measure` [c89e3ac6]: Chacune des trois sections écrites se vérifie seule, donc la conformité d'un ticket se compte, sans dépendre du goût.
+- `value` [0b575ad2]: Un formulaire court, et assez complet pour que la personne qui prend le ticket n'ait rien à demander.
+- `measure` [52ce4560]: Mesurable : on vérifie séparément les trois parties rédigées du ticket.
 - `five-sections-in-order, no-section-omitted` [260a05a6]: Un ticket porte un titre et cinq sections dans cet ordre. Aucune n'est facultative : le contenu sous un titre dit s'il est sans réponse.
 - `no-heading-for-an-absent-subject` [eb8d0bc8]: Sécurité, conformité ou performance ne sont pas des titres : un projet concerné les apporte aux sections composées, les autres n'écrivent jamais « N/A ».
 - `title-states-the-outcome` [ef80a0b8]: Le titre dit ce qui sera vrai une fois le ticket fermé, pas la tâche. C'est la seule partie que voit la plupart des lecteurs.

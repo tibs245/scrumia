@@ -2,7 +2,7 @@
 
 - `serves` [5a176758]: Vous voyez ce qui a changé dans une fonctionnalité, quand, et si cela casse quelque chose.
 - `per-feature-only` [71d21679]: Seul l'ancien format, un dossier par fonctionnalité, a cette liste des changements. Les nouvelles spécifications gardent leur histoire dans Git.
-- `origin` [8622f5ff]: Les types de changement viennent de « Keep a Changelog », une convention publique pour tenir ce journal.
+- `origin` [8622f5ff]: La liste des types de changement vient d'une convention publique, « Keep a Changelog ».
 - `an-entry` [40876852]: Une entrée par changement notable, les plus récents d'abord : la date, un titre d'une ligne, le ticket qui porte le changement, sa catégorie et s'il casse l'existant.
 - `never-the-why, three-places-for-history` [844fc057]: Le journal ne dit jamais pourquoi, le ticket oui. Trois lieux : le journal pour quoi et quand, les commits pour qui, les tickets pour pourquoi et alternatives écartées.
 - `only-what-exists-when-written` [dafd65ab]: Une entrée ne nomme que ce qui existe à son écriture : le ticket oui, pas la pull request. Un champ vide reçoit un espace réservé qui a l'air rempli.

@@ -4,8 +4,8 @@
 - `### moving` [19942672]: Moving a module: A module changes place without any of its files changing.
 - `### taken-name` [6fe60d66]: When the name is taken: A move onto a used name is refused, with two ways out.
 
-- `value` [faeb8b80]: A procedure useful in several places becomes a compliant module, made in one guided pass. Without it, the module would be improvised, so never checked.
-- `measure` [91eb6d7f]: A module the pass produces should show no finding at the check, and a promotion rewrites no file.
+- `value` [faeb8b80]: You have a method useful elsewhere: a guide turns it into a proper module. Improvised, it would never be checked.
+- `measure` [91eb6d7f]: Target: no flaw at the check, and no file rewritten when moved.
 - `the-pass, clean-on-the-first-check` [7c56a49c]: The pass asks, refuses, and can end having created nothing. Its output passes the check first time, or the pass is unfinished.
 - `states-none-of-the-standard` [b9633a1f]: The pass applies the structure rules described elsewhere and never copies them.
 - `created-where-first-used` [c7d45679]: A module is created as close to its need as possible, and you are told how far that need reaches so you can disagree.

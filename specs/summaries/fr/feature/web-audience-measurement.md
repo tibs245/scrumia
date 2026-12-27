@@ -7,8 +7,8 @@
 - `### source` [92fcc49b]: Les textes suivis: D’où viennent les règles et quel texte prime.
 - `### shipping` [c3e6942c]: Ce que le module fournit: Ce que le module ajoute au projet et contient.
 
-- `value` [b7c0bbae]: Ce module compte les visites d'une application web publique sans bandeau de consentement, grâce à des interdictions et une liste de contrôle. Un seul ajout fait perdre la dispense en silence, sans que la politique le dise.
-- `measure` [cc008655]: Aujourd'hui, rien ne compte les applications mesurées qui remplissent toutes les conditions.
+- `value` [1b047690]: Vous comptez les visites sans bandeau de consentement. Des règles empêchent de perdre ce droit sans le voir, par un simple ajout.
+- `measure` [23bf0121]: Pas mesuré : personne ne compte les applications qui respectent tout.
 - `generic` [ba0ae577]: Le module reste général : l'outil choisi n'est qu'un exemple, et aucune règle ne demande un réglage propre à lui.
 - `closed-catalogue` [6e26dbe5]: Seuls les événements listés dans la spécification sont mesurés. Un événement du code absent de cette liste est un écart.
 - `one-module-owns-the-tracker` [a0107fc4]: Un seul module gère le traqueur. Les pages déclarent leurs événements par attribut, et rien d'autre ne touche à sa file d'attente.

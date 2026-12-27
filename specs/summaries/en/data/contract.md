@@ -1,7 +1,7 @@
 - `### writing` [6acea1ec]: Writing a contract: What a contract is and when it is written.
 - `### exchange` [05a304bf]: What is sent and answered: The fields, the reasons to say no and the examples.
 
-- `serves` [d6c655da]: The people who build two sides of an exchange start from the same page, and the same examples check both.
+- `serves` [d6c655da]: Two teams exchanging data start from the same page. The same examples check their work.
 - `origin` [2289c8a0]: What one app sent was only written in the code of the other.
 - `contract-file` [68b11470]: A contract is one file, for one thing that is asked for or announced.
 - `both-sides, effect` [e37c0758]: It says which app answers, which ones ask, and whether it only reads or changes something.

@@ -4,8 +4,8 @@
 - `### acceptance` [636e889c]: Who accepted the risk: Who takes the remaining risk, how, and until when.
 - `### checks` [cc6f8bac]: What automatic checks cover: What is tested without a person, and what is not.
 
-- `value` [f57f379f]: For every visitor, in both themes and both languages, the ground stays legible and complete. Every other feature of the site is read on it, so a broken structure hurts them all.
-- `measure` [20e983fd]: Nothing yet measures legibility or completeness.
+- `value` [f57f379f]: Every visitor reads a complete site, whatever their settings. If this base breaks, the whole site suffers.
+- `measure` [20e983fd]: Not measured: neither readability nor completeness.
 - `scope` [e40e996f]: Everything on the site except sections: the ground, header, footer and entry gate. What sits on that ground belongs to other features.
 - `technical-only, no-personal-data` [51d57d50]: No business rule, only what keeps the interface honest. No personal data is processed.
 - `where-the-decision-lives` [deab3e9c]: Day to day, the decision lives in the identity and the component spec. This text records the residual risk and its acceptance.

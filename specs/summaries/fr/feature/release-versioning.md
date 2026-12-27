@@ -5,8 +5,8 @@
 - `### breaking` [09dcf26d]: Les changements à traiter: Comment est signalé un changement qui vous demande d'agir.
 - `### studio-packages` [3222ca50]: Publier le studio: Comment le studio est préparé puis publié.
 
-- `value` [77386982]: Le numéro dit seul si une mise à jour oblige à agir, et combien de temps un nom renommé reste utilisable. Sans lui, il faut lire chaque changement ou découvrir la panne à l'usage.
-- `measure` [d4f96ca6]: Rien ne calcule les numéros depuis l'historique, ne vérifie les commits, ni ne compte les modules qui publient un changement sans changer de numéro. Ce constat se fait à la main, dans le journal et la fiche du module.
+- `value` [2f854846]: Le numéro de version dit si la mise à jour vous oblige à changer quelque chose.
+- `measure` [c1d27ff4]: Pas mesuré : les oublis de numéro de version se cherchent à la main.
 - `the-module-is-the-unit, no-module-no-bump, every-named-module-and-no-other` [54e8996f]: Seuls les modules nommés dans un commit bougent, au même niveau : ni le dépôt, ni une application, ni une spécification, ni un module voisin.
 - `what-a-release-is` [5f842c8c]: Une version publiée est un numéro bougé sur la marketplace, et non un commit ni une fusion. Plusieurs fusions passent entre deux versions.
 - `under-stated-is-a-defect` [691f7932]: Un projet qui prend une correction ou une mineure, puis casse, a trouvé un défaut du module, non une conséquence à prévoir.

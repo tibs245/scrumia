@@ -5,8 +5,8 @@
 - `### source` [cc9de169]: Documentation et version suivies: Quelle documentation les règles suivent, et pour quelle version.
 - `### shipping` [c3e6942c]: Ce que le module fournit: Ce que le module ajoute au projet et contient.
 
-- `value` [80058350]: Pour une application web avec saisies, les formulaires doivent se décrire par un schéma, enregistrer leurs champs et lire leur état par une seule bibliothèque. Mêler des requêtes directes sur la page fait perdre l'état sans prévenir et double les envois sur les clics rapides.
-- `measure` [8f7786ff]: Rien ne compte encore les formulaires qu'un projet livre par la bibliothèque.
+- `value` [059ec20a]: Vos formulaires gardent ce que l'utilisateur a saisi et ne partent pas deux fois quand il clique vite.
+- `measure` [681a726f]: Pas mesuré : personne ne compte les formulaires faits ainsi.
 - `react-only` [f172e3d3]: Le module ne sert que pour React. Ses règles ne valent pas pour les autres outils d’interface.
 - `documentation-is-the-single-source` [ef319f63]: Les règles suivent la documentation de React Hook Form, la bibliothèque de formulaires.
 - `solid-forms` [f7d64f2c]: Le module suit ce que documente la bibliothèque, pas les habitudes. Ses réponses sont faites pour React.

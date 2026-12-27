@@ -3,8 +3,8 @@
 - `### registers` [6e3cc111]: What each step receives: Which rules arrive when writing, reviewing or searching.
 - `### adopting` [8a4a051a]: Adopting the module: How a project takes the module and which version it follows.
 
-- `value` [3bd3f6a0]: Ktor's defaults are permissive, so this module states the shape the library asks for as refusals, for servers, clients or both.
-- `measure` [a9bb89c8]: Nothing counts how many projects ship these habits, because their failure stays silent until load.
+- `value` [3bd3f6a0]: Ktor, a tool for web exchanges, lets mistakes through without a word. Reviewers refuse them.
+- `measure` [a9bb89c8]: Not measured: these mistakes only show under heavy use.
 - `documentation-is-the-single-source` [e661f46d]: The rules follow the documentation of Ktor, version 3.
 - `no-surface-of-its-own` [341ad242]: The module has no screen. It adds no legal or security demand beyond what Ktor documents.
 - `taken-alone` [906a0794]: A project can use this module alone, for a server, an app or a command line tool.

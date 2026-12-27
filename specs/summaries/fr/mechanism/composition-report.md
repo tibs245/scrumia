@@ -1,6 +1,6 @@
 # Comment les modules choisis sont présentés [d70d85df]
 
-- `serves` [ba078164]: Vous voyez les modules vraiment déclarés, pas le souvenir d'un agent, et ceux qui ne sont pas installés.
+- `serves` [74e040e1]: Vous voyez les modules que le projet déclare vraiment, et ceux qui ne sont pas installés.
 - `unmet-dependencies-elsewhere` [476450a4]: Pas traité ici : un module installé auquel il manque ce dont il a besoin.
 - `read-never-remembered, checked-against-the-runtime` [fef0b138]: Les modules choisis par le projet et ses applications sont lus dans la configuration, jamais de mémoire, puis recoupés avec ce que la machine possède.
 - `each-source-in-its-place, every-scope-and-folder` [17833210]: Un module partagé ou local est cherché dans son propre dossier, pas parmi les installés. Les modules de chaque application sont vérifiés aussi.

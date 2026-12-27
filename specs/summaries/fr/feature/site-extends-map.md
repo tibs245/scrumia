@@ -4,9 +4,9 @@
 - `### figure` [e5fb1fac]: Ce que montre le dessin: Les colonnes, le cas vide et le vrai tableau.
 - `### look` [3ef64f53]: Couleurs, mouvement et forme: Son allure, son mouvement et son pli sur petit écran.
 
-- `value` [b9030a6e]: Ce lecteur doit savoir si ScrumIA s'adapte à son projet sans être copié. Les emplacements disent ce qui se remplace. Sans cette section, un besoin qui n'est pas un emplacement fait conclure que rien ne peut être ajouté.
-- `one-claim` [98083539]: La section défend une seule idée, que les emplacements ne disent pas : un projet étend ScrumIA sans rien remplacer ni copier. Rien n'étant stocké, rien ne peut devenir périmé.
-- `origin` [bc5417ed]: Le manque a été compté : `extends` apparaissait deux fois sur toute la page d'accueil, et jamais dans la référence.
+- `value` [1b0bf792]: Un visiteur comprend qu'il peut aussi ajouter à ScrumIA, pas seulement remplacer des parties. Sinon, il croit son besoin impossible.
+- `one-claim` [bc6be9c3]: Cette partie dit une seule chose : votre projet peut compléter ScrumIA sans rien remplacer ni copier.
+- `origin` [536424ed]: La page d'accueil parlait à peine de la possibilité d'ajouter, et la page de référence n'en parlait jamais.
 - `renders-a-rule-it-does-not-own` [a5d485ff]: Le schéma montre les règles des registres, consignes et contributions sans les définir. Si le mécanisme change, le schéma devient faux.
 - `not-a-tutorial, beside-the-slots` [eb5937ef]: La section n'apprend pas à écrire une contribution : elle renvoie à la référence. Elle ne répète pas la section des emplacements, qui dit ce qui se remplace.
 - `locations-are-elsewhere` [718702a2]: Les trois lieux possibles d'un module contributeur sont volontairement absents, pour ne pas chasser le registre vide. La référence les donne et la section y renvoie.

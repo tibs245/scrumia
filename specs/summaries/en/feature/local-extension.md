@@ -1,5 +1,5 @@
-- `value` [98975dd1]: A project may add a module of its own, kept in one of three declared places and found by one search. Without this, it would fork the whole marketplace, and the fork would stop receiving updates.
-- `measure` [acc02382]: Number of steps from a module on disk to its appearance in a register: the aim is one declaration and nothing more.
+- `value` [98975dd1]: A project adds its own rules without copying all of ScrumIA, and still gets updates.
+- `measure` [acc02382]: Measurable: a single declaration should be enough for a module to be picked up.
 - `most-needs-are-smaller-than-a-module, home-of-what-fits-no-shape` [0e1f4ac3]: Most additions are smaller than a module. What fits none of the three shapes belongs to this feature.
 - `extended-without-a-module` [05d1a80e]: A project with only local material is correctly extended, and nothing treats it as holding a malformed module. Its configuration folder is not a module.
 - `precedence-is-elsewhere` [076a735f]: Where a local directive sits against a module's, and which one wins, is set by the feature on module composition.

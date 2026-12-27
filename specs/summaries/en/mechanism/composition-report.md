@@ -1,4 +1,4 @@
-- `serves` [b5ef9f12]: You see the modules really declared, not an agent's memory of them, and which are missing.
+- `serves` [b5ef9f12]: You see which modules the project really declares, and which are not installed.
 - `unmet-dependencies-elsewhere` [ed7fdb61]: Not covered here: an installed module that lacks something it needs.
 - `read-never-remembered, checked-against-the-runtime` [436b42a1]: The modules a project and its apps chose are read from its configuration, never from memory, then checked against what the machine has.
 - `each-source-in-its-place, every-scope-and-folder` [e00318c8]: A shared or local module is looked for in its own folder, not among installed ones. The modules of each app are checked too.

@@ -5,8 +5,8 @@
 - `### source` [cc9de169]: Documentation et version suivies: Quelle documentation les règles suivent, et pour quelle version.
 - `### shipping` [c3e6942c]: Ce que le module fournit: Ce que le module ajoute au projet et contient.
 
-- `value` [18ae1bdf]: Pour qui construit une application web qui reçoit des données non fiables, les types restent vrais à l'exécution, avec des erreurs claires. TypeScript s'arrête à la frontière de confiance, et le schéma rend cette confiance explicite.
-- `measure` [6b49a4b8]: Rien ne compte aujourd'hui le nombre de frontières de confiance qu'un projet valide réellement.
+- `value` [35ba2fc8]: Une application web vérifie les données reçues. Une donnée inattendue donne une erreur claire au lieu de passer en silence.
+- `measure` [3d3a270a]: Pas mesuré : personne ne compte les données réellement vérifiées.
 - `schema-is-the-source-of-truth` [60e7f499]: Le type des données vient du schéma, la description des données attendues. Il n’est jamais écrit une seconde fois.
 - `anchored-at-the-boundary` [823ec04b]: Les données sont vérifiées là où elles entrent dans l’application, pas à chaque étape interne.
 - `errors-carry-a-message` [714f1e03]: Quand une personne lit l’erreur, elle dit quel champ est faux. Les vérifications internes n’en ont pas besoin.

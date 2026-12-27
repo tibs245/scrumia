@@ -3,7 +3,7 @@
 - `### writing` [76d4b64c]: Écrire un contrat: Ce qu'est un contrat et quand on l'écrit.
 - `### exchange` [e23ec5bb]: Envois et réponses: Les champs, les raisons de refuser et les exemples.
 
-- `serves` [969aa877]: Ceux qui construisent les deux côtés d'un échange partent de la même page, et les mêmes exemples vérifient les deux.
+- `serves` [1c01db7d]: Deux équipes qui échangent des données partent de la même page. Les mêmes exemples vérifient leur travail.
 - `origin` [881233fc]: Ce qu'une application envoyait n'était écrit que dans le code de l'autre.
 - `contract-file` [c82ced5c]: Un contrat est un fichier, pour une chose demandée ou annoncée.
 - `both-sides, effect` [dcb3ed7f]: Il dit quelle application répond, lesquelles demandent, et s'il ne fait que lire ou s'il change quelque chose.

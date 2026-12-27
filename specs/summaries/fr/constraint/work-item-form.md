@@ -1,6 +1,6 @@
 # Ce qui vaut pour un ticket, quelle que soit sa forme [259a050d]
 
-- `protects` [ec69d36d]: Sans elle, changer d'outil ferait perdre la forme des tickets, et on oublierait ce qui était demandé au départ.
+- `protects` [b5cf639a]: Sans elle, changer d'outil de suivi changerait la façon d'écrire les tickets.
 - `origin` [a2f18266]: Avant, la forme dépendait de l'outil de suivi : impossible de changer l'un sans l'autre.
 - `tracker-renders` [41b900ca]: La forme dit ce que contient un ticket. L'outil de suivi l'affiche avec ses propres moyens, sans rien y définir.
 - `kept-as-written` [9781d6a1]: Un ticket garde ce qui était exigé à son ouverture, même si une règle change. Le mettre à jour est un choix, fait sur les tickets voulus.

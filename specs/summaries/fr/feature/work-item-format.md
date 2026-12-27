@@ -5,8 +5,8 @@
 - `### gaps` [e96841e2]: Quand il manque quelque chose: Qui décide, et ce qui reste écrit.
 - `### writing` [a0db5512]: Comment les règles s’écrivent: Une règle par fichier, et quand elle s'applique.
 
-- `value` [4cc4c994]: Pour qui écrit ou reprend un ticket : des tickets lisibles de la même façon, quel que soit l'agent ou l'outil qui les tient.
-- `measure` [6638f91d]: À partir des verdicts des modules, on compte les tickets ouverts sans critère qui puisse échouer, et ceux lancés avec une alerte non résolue.
+- `value` [9f5d7a8a]: Les tickets se ressemblent, quel que soit l'agent ou l'outil. On les lit et les reprend sans surprise.
+- `measure` [eb894b52]: On compte les tickets sans résultat vérifiable ou lancés malgré une alerte.
 - `declared-by-a-module` [704d3475]: Le projet fixe la forme de ses tickets en choisissant un module qui la porte. L'outil de suivi l'affiche et lui demande son verdict.
 - `form-and-tracker-change-apart` [5fce025c]: Changer d'outil de suivi garde la même forme, et changer de forme garde le même outil.
 - `one-rule-per-file` [ddbc3392]: Chaque règle tient dans son propre fichier. Un projet en retire ou en ajoute sans en modifier aucune.

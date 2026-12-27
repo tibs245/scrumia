@@ -4,7 +4,7 @@
 - `### where-to-write` [149aebe5]: Which file gets what: How to choose the right file for a piece of information.
 - `### writing` [9a676def]: What to write or leave: What must be written and what is left out.
 
-- `value` [7e3cd3f7]: Anyone who writes or reads a spec needs targeted files with declared limits: a reader loads only what the task needs, and a missing file means something. Without that, every ticket becomes an investigation.
+- `value` [7e3cd3f7]: People and agents read only what their task needs. Without that, every ticket means digging to understand it.
 - `measure` [08eced24]: Not measured today: this project no longer has specs in this format.
 - `per-feature-format-only` [176c6e56]: This page is about the older format, one folder per feature. Newer specs use small files that include each other.
 - `targeted-files` [3f3f24a6]: A feature is a folder of targeted files, each covering one angle for a defined reader. It is not one document that grows without end.

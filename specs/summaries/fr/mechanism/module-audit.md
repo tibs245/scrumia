@@ -1,6 +1,6 @@
 # L'audit d'un module [8f3ca065]
 
-- `serves` [41bcabc9]: Il repère ce que seule une lecture montre, comme un fichier confus ou une règle recopiée.
+- `serves` [20ea262f]: L'auteur d'un module apprend ce qu'un programme ne voit pas, comme un texte confus.
 - `origin` [5603d552]: Un programme ne comprend pas le sens d'un texte, il fallait donc un lecteur.
 - `takes-what-has-to-be-read` [13334796]: L'audit traite ce qui demande une lecture : deux sujets dans un fichier, un index qui garde du contenu, une règle recopiée, un renvoi vers l'extérieur.
 - `a-skill-not-a-binary` [3c54aa3b]: L'audit est un savoir-faire de l'agent, pas un programme : une liste fermée de questions, posées une à une sur un seul fichier à la fois.

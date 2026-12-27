@@ -3,8 +3,8 @@
 - `### source` [8afdb88a]: Documentation and version followed: Which documentation the rules follow, and for which version.
 - `### shipping` [de3014ff]: What the module ships: What the module adds to a project and holds.
 
-- `value` [6aaf476b]: For a web app with user input, forms should describe themselves with a schema, register their inputs and read state through one library. Mixing in direct page queries silently drops state and double-submits on fast clicks.
-- `measure` [45595dec]: Nothing counts yet how many forms a project ships through the library.
+- `value` [6aaf476b]: Your forms keep what the user typed and are not sent twice when they click fast.
+- `measure` [45595dec]: Not measured: nobody counts the forms built this way.
 - `react-only` [669a0241]: The module is for React only. Its rules do not work with other tools for building screens.
 - `documentation-is-the-single-source` [45582fb8]: The rules follow the documentation of React Hook Form, the form library.
 - `solid-forms` [bb2a8a2c]: The module follows what the library documents, not community habits. Its answers are made for React.

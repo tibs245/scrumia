@@ -5,9 +5,9 @@
 - `### one-machine` [b7671caa]: Why only one machine: What the disk must offer, and what was rejected.
 - `### costs` [e42a92b0]: What this choice costs: What you lose by keeping the store apart.
 
-- `value` [604662d6]: These rules let a project with no tracking platform live entirely on disk.
-- `for-whom` [f044562b]: They serve the project lead, the agent writing from a worktree, and the operator who sets the store up once.
-- `measure` [ee13d8c5]: We measure the absence of any stale view between the worktrees of a sprint that share the store.
+- `value` [604662d6]: A project without a ticket platform, for example with no network, can still follow the whole method on its own computer.
+- `for-whom` [f044562b]: The project lead needs no platform. The agent writes tickets on the machine, and one person sets it up once.
+- `measure` [ee13d8c5]: We check that none of five parallel jobs ever reads out-of-date information.
 - `outside-the-repository` [5452b2bf]: The store lives outside the project folder, even as a file that git would ignore.
 - `one-store-for-all-worktrees, key-from-the-main-root` [333bf3c8]: All worktrees of a project share one store, whose key comes from the main root, unless an override replaces it.
 - `common-dir-not-toplevel` [f75cb5bd]: The main root comes from `git rev-parse --git-common-dir`, never from `--show-toplevel`, which gives the worktree.

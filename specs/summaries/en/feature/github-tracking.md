@@ -2,8 +2,8 @@
 - `### merge-reading` [534b8795]: What the merge check reads: The files and the verdict looked at before merging.
 - `### tracker` [216f6e8d]: What the tracker does: The part GitHub plays in the way of working.
 
-- `value` [13d60527]: For whoever runs or reviews a ticket, one place shows what is ready, running and shipped, beside the code. Status and code stay in step, with no copying by hand.
-- `measure` [483cc0ac]: Every state change is a timestamped event on the board or the ticket. Quality is queried, not estimated: time per column, tickets closed without a pull request, deviations per cell.
+- `value` [13d60527]: In the same place as the code, you see what is ready, running or shipped.
+- `measure` [483cc0ac]: Measured: every change of a ticket's state is dated, so it can be counted.
 - `out-of-scope-setup, out-of-scope-reachability` [ecc27d60]: Out of scope: creating the project and its columns, and access failures such as a missing login or permission.
 - `scoping-signal-not-searchable-yet` [09dc388f]: Out of scope: finding those notes across the project. Each one is only on its ticket.
 - `dev-flow-owns-the-process` [5cde01aa]: Out of scope: the way code is worked on, which the development flow sets.

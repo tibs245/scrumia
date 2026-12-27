@@ -1,6 +1,6 @@
 # Qui décide [a8131ece]
 
-- `serves` [e4ca6aae]: Vous savez à qui demander avant de construire sur une supposition, et la personne sollicitée voit ce qui est pour elle.
+- `serves` [a6837909]: Vous savez à qui demander avant de deviner, et cette personne voit les questions qui l'attendent.
 - `origin` [06db6341]: Demandé pour que des personnes extérieures puissent contribuer : rien ne disait quelle personne une question attendait.
 - `file` [74c48b93]: Un seul fichier liste qui décide, une ligne par personne.
 - `account` [c89d0a67]: Seul le compte GitHub est gardé, et la photo vient de lui.

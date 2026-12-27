@@ -2,8 +2,8 @@
 - `### steps` [6b2077fa]: How steps are drawn: The line, its marks and how they stay clear.
 - `### checking` [0cade787]: How it is checked: How one makes sure the drawing holds.
 
-- `value` [6743a9b3]: Visitors see seven steps on one line at a glance: three by a person, four by an agent. Without reading a word, they see the shape of the work.
-- `measure` [cac8ae11]: Nothing measures today how far people scroll or how long they stay on this section.
+- `value` [6743a9b3]: Without reading a word, visitors see how work is split: three steps for a person, four for an agent.
+- `measure` [cac8ae11]: Not measured: neither scrolling nor time spent.
 - `what-it-does-not-own` [89e946b7]: The development flow owns the steps, and this section only shows them. The module legend and module pages belong to other features.
 - `drawn-by-its-component` [157de9ab]: Each step is drawn to the component specification: two variants, a text length limit, and what is forbidden.
 - `the-section` [8e70f226]: The section sits between the top of the page and the list of slots. Nothing in it is a button: you only read it.

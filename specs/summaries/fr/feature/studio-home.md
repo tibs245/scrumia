@@ -6,8 +6,8 @@
 - `### opening` [cfcb25be]: Ouvrir la fenêtre: Ce que vous voyez au démarrage du studio.
 
 - `parts-under-their-parent` [af87b6d0]: Les parties d'une fonctionnalité se déplient sous elle. Ce qu'un domaine partage vient en bas de sa carte, et ce qui sert à tous a sa propre carte.
-- `value` [4990bc62]: Quiconque ouvre le projet trouve ce qu'il cherche, quel que soit son rôle. L'arbre montre ce que fait le produit, et un raccourci mène de partout à une fonctionnalité, une règle ou la vue utile.
-- `measure` [ecbff7c6]: Rien ne le mesure aujourd'hui. On le juge en regardant un nouveau trouver une fonctionnalité dont on lui a parlé.
+- `value` [95a17f5c]: Quel que soit votre rôle, vous trouvez vite une fonctionnalité ou une règle du projet.
+- `measure` [8b84dfc2]: Pas mesuré : on regarde un nouveau chercher une fonctionnalité.
 - `tree` [bca0536c]: La fenêtre s'ouvre sur toutes les fonctionnalités, une carte par domaine, dans l'ordre du projet. Une fonctionnalité se déplie sur ses briques, et celles-ci sur leurs propres briques.
 - `no-area` [898ff103]: Les fonctionnalités sans domaine partagent une même carte, à la fin. Celles encore à l'ancien format suivent, signalées comme non converties.
 - `tags` [0ddc62f3]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
@@ -23,8 +23,9 @@
 - `to-do` [31b22ee2]: Ce qui vous attend : les questions ouvertes, les choix faits seul par un agent, les idées prêtes ou non triées, et ce qui ne colle pas.
 - `tickets-not-waited-for` [5e86bce3]: Les tickets ne sont pas dans cette liste. Ils ont leur propre écran.
 - `quick-search` [06538b90]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche. Au début, elle liste les écrans. Quand vous tapez, elle trouve fonctionnalités, liens, briques, décisions, idées, parcours et règles.
+- `searched-as-one-speaks, found-as-one-speaks` [2a5b4c65]: Tapez comme vous parlez : les accents, les terminaisons et les petites fautes ne gênent pas.
 - `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
-- `whole-answers` [6a408a39]: Depuis la recherche, une ligne mène à une page avec tout ce qui est proche des mots tapés.
+- `whole-answers` [8ecfacba]: Une ligne mène à tout ce qui est proche des mots tapés. Les phrases trouvées sont entières.
 - `close-in-meaning, found-in-other-words` [937064fb]: Avec un modèle, la recherche trouve aussi ce qui est dit avec d'autres mots ou dans une autre langue. Les réponses par les mots s'affichent tout de suite, sans attendre.
 - `nothing-found` [d4a9c3b5]: Quand rien n'est trouvé, c'est dit. Dans la fenêtre, vous pouvez alors le créer.
 - `which-project` [4cb2565a]: Ouverte hors d'un projet, la fenêtre demande un dossier.

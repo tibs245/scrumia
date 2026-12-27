@@ -3,8 +3,8 @@
 - `### gaps` [de8d7013]: When something is missing: Who decides, and what stays written.
 - `### writing` [55b52383]: How rules are written: One rule per file, and when it applies.
 
-- `value` [9fa10b6f]: For whoever writes or picks up a ticket: tickets that read the same whichever agent or tool wrote them.
-- `measure` [049f30e7]: From module verdicts, we count open tickets with no criterion that can fail, and those started with an unresolved alert.
+- `value` [9fa10b6f]: Tickets look alike, whatever agent or tool made them. You read and pick them up without surprises.
+- `measure` [049f30e7]: We count tickets with no checkable result, or started despite a warning.
 - `declared-by-a-module` [de4a7c00]: The project sets the form of its tickets by choosing a module that holds it. The tracker displays it and asks that module for its verdict.
 - `form-and-tracker-change-apart` [cf028f8b]: Changing tracker keeps the same form, and changing form keeps the same tracker.
 - `one-rule-per-file` [33d1813f]: Each rule lives in its own file. A project removes or adds rules without editing any of them.

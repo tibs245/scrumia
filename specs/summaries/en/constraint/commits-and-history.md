@@ -2,8 +2,8 @@
 - `### scopes` [da7c0901]: Naming what changed: How to name the parts a commit touches.
 - `### history` [32cdb6b7]: Tracing and rewriting history: Finding a ticket’s work again, and who may rewrite it.
 
-- `protects` [0c6f68f3]: Without it, history gives incomplete answers, version numbers go wrong, and a rewrite can erase someone's work.
-- `origin` [f355aaf8]: A count of past commits: none named what it touched, and one ticket's search missed three of its four commits.
+- `protects` [0c6f68f3]: Without it, the history misses part of the work, and a careless change can erase some.
+- `origin` [f355aaf8]: Out of 116 saved changes, none said which part of the project it touched.
 - `scope-is-not-the-label` [0dd64515]: A ticket's `scope/*` label measures reach and picks the model. A commit's scope only says what it touches. Neither derives from the other.
 - `spellings-are-the-trackers` [61860917]: The spelling of the reference and closing word, and what the tool runs, belong to the tracker's feature and are not restated here.
 - `worth-is-release-versionings` [6acedcc3]: Out of scope: what each type and name is worth for a version number, which the release rules set.

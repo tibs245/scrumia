@@ -5,8 +5,8 @@
 - `### source` [c7a83462]: Texts the rules follow: Where the rules come from and which text wins.
 - `### shipping` [de3014ff]: What the module ships: What the module adds to a project and holds.
 
-- `value` [5fc54753]: This module counts visits to a public web app without a consent banner, using refusals and a checklist. One added event silently removes the exemption, while the privacy policy still says otherwise.
-- `measure` [96bc1672]: Today nothing counts the measured apps that meet every condition.
+- `value` [5fc54753]: You count visits without a consent banner. Rules stop one small addition from quietly taking that right away.
+- `measure` [96bc1672]: Not measured: nobody counts the apps that meet every condition.
 - `generic` [1c8e08bf]: The module stays general: the tool chosen is only an example, and no rule asks for a setting only that tool has.
 - `closed-catalogue` [43a15bcc]: Only the events listed in the specification are measured. An event in the code but missing from that list is a gap.
 - `one-module-owns-the-tracker` [8f38ab71]: One module owns the tracker. Pages declare their events by attribute, and nothing else touches its queue.

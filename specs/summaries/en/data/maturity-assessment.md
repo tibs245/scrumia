@@ -1,4 +1,4 @@
-- `serves` [7305ba56]: Whoever writes a spec writes the same way what was thought of, set aside or never looked at.
+- `serves` [7305ba56]: Everyone notes the same way what was planned, set aside or never looked at.
 - `reason` [63295d14]: An aspect ignored on purpose or not relevant says why. Not relevant counts as treated.
 - `levels` [ffe318f3]: A brick may give its impact and its usage, from 1 to 4. A person writes them, or an agent once they agree.
 - `marked-rule` [4760fa0b]: A rule can say which aspect it answers.

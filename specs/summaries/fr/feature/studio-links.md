@@ -1,7 +1,7 @@
 # Le studio : les liens du projet [3b866609]
 
-- `value` [df84b9e5]: Pour qui teste ou cherche une information, les adresses utiles sont à un raccourci.
-- `measure` [53a34986]: Rien ne le mesure encore : on demande aux personnes si elles gardent ces adresses dans un fichier ou une conversation à elles.
+- `value` [927b2d2c]: Vous ouvrez la version de test, le vrai site ou la documentation en un raccourci.
+- `measure` [7bdcaad1]: Pas mesuré : on demande si chacun garde encore ses propres listes d'adresses.
 - `where-they-come-from` [3f78e7ba]: Le projet nomme ses liens, et un module peut ajouter sa documentation officielle. Une adresse propre à une machine ne quitte jamais cette machine.
 - `web-addresses-only` [fbed6e5e]: Un lien doit être une adresse web. La fenêtre n'ouvre que des adresses qu'elle connaît, comme ces liens ou un ticket affiché.
 - `own-browser` [8d410108]: Un lien s'ouvre dans votre propre navigateur, où vous êtes connecté et où sont vos outils.

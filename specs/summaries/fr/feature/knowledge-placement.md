@@ -5,8 +5,8 @@
 - `### discussions` [af108d51]: Questions ouvertes et tickets: Que faire de ce qui n'est pas encore décidé.
 - `### reminder` [7a84412f]: Le rappel après écriture: Le court message affiché après qu'une note est enregistrée.
 
-- `value` [234b97f9]: Chaque fait appris va vers une seule destination, choisie par un arbre qui sait dire quand il n'en existe pas de durable. Sans cela, la mémoire d'un agent reste invisible des autres agents et des humains.
-- `measure` [c9cabe00]: Mesuré sur ce dépôt, la plupart des entrées de mémoire auraient eu une meilleure destination.
+- `value` [7ab09ce7]: Chaque chose apprise est rangée au bon endroit, pour que les autres agents et personnes la retrouvent.
+- `measure` [24652400]: Mesuré ici : la plupart des notes gardées par les agents étaient mal rangées.
 - `destinations-defined-elsewhere, label-elsewhere` [f45c92d8]: Pas traité ici : ce que contient chaque place, et l'écriture de l'étiquette du ticket.
 - `no-personal-data-processed` [3a7f8191]: Une préférence sur une personne peut figurer dans les fichiers du projet. C'est sa façon de travailler, pas un traitement de données personnelles.
 - `one-fact-one-destination` [37d834aa]: Un fait n'a qu'une destination : un second rangement est un constat, et un renvoi n'en est pas un.

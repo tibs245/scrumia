@@ -1,5 +1,5 @@
-- `protects` [ac8973a4]: Without it, two people take the same number unknowingly, and one identifier means two different things.
-- `origin` [ee80600c]: Former specs used a counter: two branches could take the same number, and git merged them without warning.
+- `protects` [ac8973a4]: Without it, two people take the same number, which then means two different things.
+- `origin` [ee80600c]: Before, two people could take the same number, and nobody was warned.
 - `a-name-says-what-it-is, the-path-is-the-name` [04a520b5]: A name in lowercase words joined by hyphens says what the brick is, with no number counter. Two branches creating it collide in git.
 - `old-identifiers-still-lead-there` [ec6bce37]: A converted fact keeps its former identifiers, and they still lead to it.
 - `old-identifier-resolves` [6ff847b1]: Asking for an old identifier of a converted fact returns its brick.

@@ -2,9 +2,9 @@
 - `### connecting` [21268f94]: How modules connect: How an agent learns what each module brings.
 - `### words` [9a5a5e1c]: The words used: What each word of the subject means.
 
-- `value` [48940fd9]: A project lists in one flat declaration the modules it runs, taking only what it needs instead of the whole method. Reference answers can then change without breaking its own choices.
-- `measure` [7b161a2d]: Nothing counts today how many projects run which modules: each composition is read in its own project, never added up.
-- `routing-first` [9a532c71]: The composition is first a routing tool: it shows an agent where its task's essentials are, so it reads little. Customising a module follows from that routing, and is not the goal.
+- `value` [48940fd9]: A project takes only the modules it needs, not the whole method.
+- `measure` [7b161a2d]: Not measured: nobody counts which modules projects use.
+- `routing-first` [9a532c71]: The list of modules shows the agent where to find essentials, so it reads little.
 - `documentation-and-data, no-capability-registry` [d27046e2]: Modules connect through documentation and data, never through a hidden lookup such as a registry of capabilities.
 - `claude-md-table, directive-table-later` [a9a8ad0d]: The `CLAUDE.md` table lists the plugged modules, written once. The directive table is computed on request, once the task is known.
 - `declared-not-copied, native-marketplace` [d43e5ab9]: A project takes a module by listing it, never by copying it. Claude Code's own store delivers the modules.

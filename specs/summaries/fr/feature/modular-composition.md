@@ -4,9 +4,9 @@
 - `### connecting` [13e294f9]: Comment les modules se relient: Comment un agent apprend ce que chaque module apporte.
 - `### words` [32d729ff]: Les mots employés: Ce que veut dire chaque mot du sujet.
 
-- `value` [df77fc41]: Un projet déclare dans une liste unique les modules qu'il fait tourner, et ne prend que ce dont il a besoin plutôt que toute la méthode. Les réponses de référence peuvent changer sans casser ses propres choix.
-- `measure` [63e41983]: Rien ne compte combien de projets font tourner quels modules : les modules choisis se lisent projet par projet, sans être additionnés.
-- `routing-first` [95e7e1a0]: Avant tout, les modules choisis orientent l'agent vers l'essentiel de sa tâche, pour qu'il lise peu. Adapter un module en découle, sans en être le but.
+- `value` [4347b94b]: Un projet prend seulement les modules dont il a besoin, pas toute la méthode.
+- `measure` [def9d724]: Pas mesuré : personne ne compte quels modules les projets utilisent.
+- `routing-first` [36c41284]: La liste des modules montre à l'agent où trouver l'essentiel, pour qu'il lise peu.
 - `documentation-and-data, no-capability-registry` [5f43e271]: Les modules se relient par la documentation et les données, jamais par une recherche cachée, comme un registre de capacités.
 - `claude-md-table, directive-table-later` [eddeec03]: Le tableau de `CLAUDE.md` liste les modules branchés, écrit une seule fois. Le tableau des consignes se calcule à la demande, une fois la tâche connue.
 - `declared-not-copied, native-marketplace` [4a2c6be7]: Un projet prend un module en l'inscrivant, sans jamais le copier. La boutique de Claude Code livre les modules.

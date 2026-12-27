@@ -5,8 +5,8 @@
 - `### translating` [97e301ca]: Lire en une autre langue: Une traduction à la demande, seulement pour aider à lire.
 - `### keeping` [392d2cb3]: Noter et ranger: Qui note une décision, et ce qu'elle devient quand elle ne sert plus.
 
-- `value` [b99fd1ad]: Vous voyez au même endroit ce qui vous attend et ce qui a été choisi sans vous, et pouvez changer avant que d'autres travaux s'appuient dessus. Les agents voient pourquoi une chose est ainsi avant de proposer autre chose.
-- `measure` [f3551b03]: Pas encore mesuré : on le verra si des choix non écrits sont trouvés en relecture, ou si des idées sont rediscutées après avoir été tranchées.
+- `value` [6dafdd55]: Vous voyez ce qui attend votre choix et ce qui a été décidé sans vous. Vous changez avant qu'on construise dessus.
+- `measure` [8ae7adbd]: Pas mesuré : on guette les choix jamais notés et les débats rouverts.
 - `an-agent-writes-its-choices, confirm-or-choose-otherwise` [0c07e3df]: Un agent qui tranche seul l'écrit, avec les options écartées. Vous pouvez confirmer, choisir autre chose ou répondre vous-même, et une confirmation garde ses raisons.
 - `the-rule-goes-in-the-spec` [ce9f5916]: Une fois tranchée, la règle entre dans la spécification. La décision garde la raison et les options écartées.
 - `archived-or-deleted` [e5701ddc]: Une décision qui ne sert plus est archivée : gardée avec ses raisons, hors des listes. La supprimer retire son fichier, sauf si une règle la cite encore.

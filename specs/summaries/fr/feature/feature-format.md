@@ -6,7 +6,7 @@
 - `### where-to-write` [6b8f9a01]: Quel fichier reçoit quoi: Comment choisir le bon fichier pour une information.
 - `### writing` [681fd36e]: Quoi écrire ou laisser: Ce qui doit être écrit, et ce qui reste dehors.
 
-- `value` [b097d1dc]: Quiconque écrit ou lit une spécification a besoin de fichiers ciblés, aux limites déclarées : on ne charge que ce qui sert la tâche, et une absence veut dire quelque chose. Sans cela, chaque ticket devient une enquête.
+- `value` [5d39726e]: Humains et agents lisent seulement ce que leur tâche demande. Sans cela, il faut fouiller pour comprendre chaque ticket.
 - `measure` [8c25b329]: Pas mesuré aujourd'hui : ce projet n'a plus de spécifications dans ce format.
 - `per-feature-format-only` [f0010827]: Cette page parle de l'ancien format, un dossier par fonctionnalité. Les nouvelles spécifications sont de petits fichiers qui s'incluent entre eux.
 - `targeted-files` [622c68a8]: Une fonctionnalité est un dossier de fichiers ciblés, chacun pour un seul angle et un lecteur défini. Ce n'est pas un document unique qui grossit sans fin.

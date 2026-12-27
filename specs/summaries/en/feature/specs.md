@@ -1,4 +1,4 @@
-- `value` [48f137c6]: One place says what the product does, why, and what was only thought of. Nobody builds from memory.
+- `value` [48f137c6]: One place says what the product does, why, and what is only an idea. Nobody builds by guesswork.
 - `measure` [28e621d5]: Nothing measures it yet: we count the questions agents ask although the answer is written.
 - `three-kinds-of-text` [85a4a490]: What holds, why it was chosen and what might come are kept in three separate texts.
 - `project-state` [72f40752]: Who works on what, and how far it is, belongs to the tickets.

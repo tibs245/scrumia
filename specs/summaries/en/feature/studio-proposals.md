@@ -1,5 +1,5 @@
-- `value` [5ae09839]: You, who decide what comes next, read each idea as the sentences it would change, see its cost, and choose where to read it.
-- `measure` [f43a0dbd]: Nothing measures it today. We will judge it by using it to prepare a sprint.
+- `value` [5ae09839]: You see what each idea would change and cost, then you decide.
+- `measure` [f43a0dbd]: Not measured today: we will judge by preparing a sprint with it.
 - `board` [9e2993f9]: Columns in the order of a roadmap: next version, later, to decide, declined. Each card gives its reason and whether a question must be settled first.
 - `one-proposal` [ffe60488]: Each change shows today's text and the proposed text. It lists what blocks approval, the features to check again, and the tickets it would open.
 - `decide-here` [8ee76528]: You move a proposal with a reason, or approve it. Approval stays closed while a block remains, then shows the tickets.

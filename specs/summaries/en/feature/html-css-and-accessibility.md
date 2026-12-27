@@ -2,8 +2,8 @@
 - `### source` [15723ede]: Sources and their licences: Where the rules come from and what must be quoted.
 - `### shipping` [de3014ff]: What the module ships: The refusals it adds and the files it holds.
 
-- `value` [5f692d0e]: For anyone publishing a web app: accessible interfaces, aligned with W3C and Mozilla guidance. A `div` acting as a button passes visual checks, fails assistive technology, and no design system catches it.
-- `measure` [d48ab7c4]: Today nothing counts the flags a project raises during implementation.
+- `value` [5f692d0e]: People using a screen reader can use the app, its buttons for example.
+- `measure` [d48ab7c4]: Not measured: problems flagged during development are not counted.
 - `the-principle` [67824cc2]: A semantic element beats ARIA when both mean the same. Widgets use the element fitting their purpose, and tests query like a screen reader.
 - `cited-pages, attribution-travels` [e1f37c67]: Each rule cites MDN or W3C pages, and the test rule Testing Library too. The licence notice each source requires follows the rule.
 - `rotted-citation` [10899caf]: A dead source is flagged by the audit, and the rule is rewritten on a live source instead of removed.

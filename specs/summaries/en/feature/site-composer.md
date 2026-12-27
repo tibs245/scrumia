@@ -4,8 +4,8 @@
 - `### entries` [10a28ec3]: What the file lists: How each choice, or each absence, is written in the file.
 - `### noscript` [d7af4157]: Choosing without a script: What still works when scripts do not run.
 
-- `value` [ecc87c1a]: The visitor wondering whether ScrumIA suits them acts here instead of reading. They compose their choice and leave with the install commands and configuration file, so changing a module becomes something they do.
-- `measure` [56c43a64]: Nothing measures today how far a visitor gets through the six slots, or whether they copy a result.
+- `value` [ecc87c1a]: Visitors build their own setup and leave with the commands to install it.
+- `measure` [56c43a64]: Not measured: we do not know how far visitors get.
 - `what-it-does-not-own` [dfee96f2]: Out of scope: this repository's own composition and its run are not shown here. This screen applies the rules without copying them.
 - `not-executed-by-ci` [4afcbc4d]: The composer does not run in continuous integration. What checks it instead is described in the site foundation feature.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [91707514]: Every slot can stay empty, and its cost is said, without ever suggesting that agents break. For the code slot, you tick nothing. A slot you were not asked about is never a chosen absence.

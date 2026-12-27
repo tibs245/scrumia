@@ -5,7 +5,7 @@
 - `### setup` [8b07ee12]: Régler un module: Ses choix, et où ils sont écrits.
 - `### tabs` [f7ba61a8]: Ce que montre l'écran: Les quatre onglets et ce qu'on trouve dans chacun.
 
-- `value` [7d956c68]: Voir quels modules travaillent sur quel dossier, en ajouter un, le régler et trouver une commande, sans connaître les fichiers.
+- `value` [781e84a2]: Vous voyez et réglez les modules du projet sans avoir à connaître ses fichiers.
 - `measure` [73edcd79]: Rien ne le mesure aujourd'hui : on demande si chacun ouvre encore la configuration à la main.
 - `installs-then-writes, failed-installation-writes-nothing` [0da55e16]: Ajouter un module l'installe, puis l'écrit dans la configuration. Si l'installation échoue, rien n'est écrit et la raison s'affiche.
 - `one-line-at-a-time, unreadable-configuration-stays` [934ec682]: Un changement ne touche que ses propres lignes. Un fichier que le studio ne comprend pas reste comme il est.

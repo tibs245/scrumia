@@ -1,6 +1,6 @@
 # Ce qu'une brique dit de sa maturité [6669dfcd]
 
-- `serves` [d8c4c645]: Qui écrit une spécification note de la même façon ce qui a été pensé, écarté ou jamais regardé.
+- `serves` [85226ef1]: Tout le monde note de la même façon ce qui a été prévu, écarté ou jamais regardé.
 - `reason` [3b8e2a9e]: Un aspect laissé de côté exprès ou sans objet dit pourquoi. Sans objet compte comme traité.
 - `levels` [caae3e69]: Une brique peut donner son impact et son usage, de 1 à 4. Une personne les écrit, ou un agent après son accord.
 - `marked-rule` [88f6f838]: Une règle peut dire à quel aspect elle répond.

@@ -3,9 +3,10 @@
 - `### conflicts` [82010aac]: When two sides clash: How you are warned and who settles it.
 - `### safety` [daea05c1]: Never losing anything: What is protected, so that no work can be lost.
 
-- `value` [eadcc081]: Without knowing git, you work apart, keep what you did, show it to the others and take in theirs, without fear of losing anything.
-- `measure` [5e3f3da5]: Nothing measures it today: watch someone who never used git share a decision.
-- `nothing-is-ever-lost` [c2558ec9]: Nothing is ever forced or deleted. What is not safe is refused, with what to do instead.
+- `value` [eadcc081]: Without knowing git, you work apart and share with others, without fear of losing anything.
+- `measure` [5e3f3da5]: Not measured: we would watch a git beginner share a decision.
+- `nothing-is-ever-lost` [0e7d7b87]: Nothing is ever forced. Only what also exists elsewhere is deleted. What is not safe is refused, with what to do.
+- `deleted-only-when-kept-elsewhere, kept-work-is-not-deleted` [4caa5074]: A branch or a folder is deleted only if its work exists elsewhere. Otherwise it is refused. Nothing is deleted on the server.
 - `one-move-at-a-time` [ffd1f179]: Four separate moves: receive, record, send, propose. The word of git is written beside each.
 - `everyones-branch-is-protected` [e12bec43]: Nothing is written on everyone's branch from here. You start your own, and your changes come along.
 - `conflicts-are-settled-elsewhere` [6dccd0ac]: When the same line was changed on both sides, the files are named and nothing moves. An agent settles it with you.
@@ -13,8 +14,15 @@
 - `where-you-are` [8b4ddc65]: The page opens on your branch, and says what each move would do now.
 - `files-by-their-title` [c15f5a32]: What is not recorded is listed by title, and you choose what goes in.
 - `start-from-a-title` [57e13386]: You say in plain words what you will work on. The name of the branch follows.
-- `all-the-branches` [8a3c051b]: Every branch shows who touched it last, its decisions and the specs it changes.
-- `what-a-branch-changes` [7826803c]: You read what a branch changes without going to it: decisions, rules, ideas.
+- `always-in-sight` [6d06047e]: Your branch always shows in colour in the menu. One click to change it or start one.
+- `kind-in-the-name` [9472d053]: You say what the branch is for: specs, a feature, a bug… Its name starts with that word, like `specs/`.
+- `where-it-starts, named-and-placed` [d8578b26]: A branch starts from everyone's, or from yours to go on.
+- `one-card-to-share, aimed-at-another` [fea61399]: Receiving, sending and proposing are in one card. There you choose the branch you aim at.
+- `filled-to-be-corrected, in-sight-and-filled` [0bffa923]: The texts to write are already filled from what changes. You only correct them.
+- `all-the-branches` [04304140]: The branches make a tree: each is under the one it started from. You see who touched it, its decisions and the specs it changes.
+- `one-kind-at-a-time, nothing-left-is-folded` [4da6cec3]: One button keeps only the specs, or another kind. Branches already joined are folded.
+- `folders-side-by-side, folder-taken-away-safely` [8c7b8acb]: A branch can open in a folder of its own, to work on two at once.
+- `what-a-branch-changes` [84f98be4]: You read what a branch changes without going to it: decisions, rules, ideas, changelogs and steps.
 - `draft-proposal` [f733f646]: You propose your branch to the others as a draft, with a title and a text.
 - `needs` [b51d7373]: It needs a recent git, and for proposing, GitHub's own command, signed in.
 - `whole-way-round` [3c767539]: From the start of a branch to its draft, the others get the changes and everyone's branch does not move.

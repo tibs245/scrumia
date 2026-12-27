@@ -4,9 +4,9 @@
 - `### checking` [2d6514d1]: Who checks which rule: How a program and a reader share the checking.
 - `### verdict` [91c9c73f]: What a verdict gives: What a check reports, and what it never touches.
 
-- `value` [7d78186a]: Whoever writes, audits or changes a module needs a stated shape, judged by a verdict that no careful reader must supply.
-- `measure` [145d1618]: We count the findings on this repository's own modules, and how many validator checks are already covered elsewhere.
-- `slow-not-silent` [3fb59166]: The failure is slow, not loud: an agent loads a whole skill for one sentence, and a defect ships because no reader caught it. A module can break every rule and still compose, so a check must run.
+- `value` [7d78186a]: Whoever writes or changes a module knows the expected shape. An automatic check verifies it, without relying on a careful reader.
+- `measure` [145d1618]: We count the flaws found in our modules and the duplicate checks.
+- `slow-not-silent` [3fb59166]: A badly made module still works, but costs time at every reading and lets mistakes through. So a check is needed.
 - `the-one-test` [9bdb1c7a]: A module is well made when an agent finds the right line without loading the rest, and no defect ships unnoticed.
 - `not-pluggability, not-what-a-change-costs` [a43761ca]: Out of scope: what a module owes to be pluggable, and what a change costs, belong to other features.
 - `one-concern-per-file, three-concerns-before-splitting` [7a2d4b6a]: One file answers one question. Split only from about three distinct concerns on a topic, never by line count.

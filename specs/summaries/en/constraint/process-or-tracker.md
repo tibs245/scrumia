@@ -1,4 +1,4 @@
-- `protects` [f53cb7fa]: Nobody follows an outdated copy of a rule, and changing tracker does not lose the way of working.
+- `protects` [f53cb7fa]: Nobody follows an outdated copy of a rule. Changing ticket tool does not lose the way of working.
 - `process-is-owned-by-dev-flow, process-governs` [9b596166]: Only the process spec sets how a ticket becomes a reviewable change, and where a tracker disagrees, the process rule governs.
 - `tracker-traces-it` [c4694f52]: The tracker shows each process step as a concrete artefact on its tool, and does not define the process.
 - `replacement-test` [da530c9c]: Imagine a file-based tracker with no pull request and no board. A rule that still holds is process, one that becomes meaningless is tracker.

@@ -5,8 +5,8 @@
 - `### source` [c31ea092]: D’où vient le principe: La seule page web dont viennent les règles.
 - `### shipping` [3aaedd0a]: Ce que le module fournit: Les refus qu’il ajoute et les fichiers qu’il contient.
 
-- `value` [5a0a9f12]: Pour qui livre une bibliothèque de composants : des pièces réutilisables qui se composent sans fuir leur état interne.
-- `measure` [dde02f7e]: Aujourd'hui, rien ne compte les composants exposés comme un ensemble plutôt qu'en imports séparés.
+- `value` [acf3cbd5]: La personne qui réutilise une pièce d'interface l'assemble facilement, sans connaître son fonctionnement interne.
+- `measure` [2cf40c30]: Pas mesuré aujourd'hui.
 - `the-pattern` [215e9ea0]: Le parent expose ses pièces par une seule API. Les enfants passent par le contexte ou son équivalent, et leurs sous-composants restent à côté de lui.
 - `same-principle-other-mechanism` [bd04c5b3]: Le principe reste le même pour React, Vue, Solid et Angular, seule la mécanique change.
 - `single-reference` [18fa7616]: La page patterns.dev est la seule source, et un principe qu'elle ne dit pas n'entre pas dans le module.

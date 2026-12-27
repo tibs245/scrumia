@@ -1,7 +1,7 @@
 - `### journey` [b483f636]: Following one journey: How one journey is drawn and told, step by step.
 - `### screens` [aeeb208d]: Seeing every screen: The map of all screens and the moves between them.
 
-- `value` [30c72bf4]: You who design the product follow someone from what they want to where they get it, and see where the way breaks.
+- `value` [30c72bf4]: You follow a user's way to their goal, and see where it breaks before they do.
 - `measure` [650962bf]: Two figures: the screens nothing leads to, and the steps no screen offers.
 - `computed-from-the-screens` [75a6b313]: The map is computed from what each screen says. Nobody draws it.
 - `journeys-first` [2d7af223]: The journeys come first: who takes them, and what is missing.

@@ -6,9 +6,9 @@
 - `### checking` [e41a9c09]: Qui vérifie quelle règle: Comment un programme et un lecteur se partagent la vérification.
 - `### verdict` [64b13412]: Ce que donne le verdict: Ce que le contrôle signale, et ce qu'il ne touche jamais.
 
-- `value` [36089792]: Qui écrit, audite ou modifie un module a besoin d'une forme énoncée, jugée par un verdict qui ne dépend pas d'un relecteur attentif.
-- `measure` [f23fd607]: On mesure le nombre de constats sur les modules du dépôt, et combien de contrôles du validateur sont déjà couverts ailleurs.
-- `slow-not-silent` [34b915b3]: La panne est lente, pas bruyante : un agent charge toute une compétence pour une phrase, et un défaut part faute de relecteur. Un module peut échouer à toutes les règles et pourtant se composer, d'où le besoin d'un contrôle.
+- `value` [c3cf6608]: Qui écrit ou modifie un module connaît la forme attendue. Un contrôle automatique la vérifie, sans dépendre d'un lecteur attentif.
+- `measure` [2991f3ad]: On compte les défauts trouvés dans nos modules et les contrôles en double.
+- `slow-not-silent` [8a213ab5]: Un module mal fait fonctionne quand même, mais coûte à chaque lecture et laisse passer des erreurs. Un contrôle est donc nécessaire.
 - `the-one-test` [88426423]: Un module est bien fait si un agent trouve la bonne ligne sans charger le reste, et si un défaut ne passe pas faute de relecteur.
 - `not-pluggability, not-what-a-change-costs` [9f0bcc9a]: Hors champ : ce qu'un module doit pour être branchable, et ce que coûte un changement, relèvent d'autres fonctionnalités.
 - `one-concern-per-file, three-concerns-before-splitting` [956c7f00]: Un fichier répond à une seule question. On ne le découpe qu'à partir d'environ trois sujets distincts, jamais au nombre de lignes.

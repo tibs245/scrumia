@@ -1,7 +1,7 @@
 # Des spécifications composées de briques [c6b026d4]
 
-- `value` [b6966e5f]: Vous recevez seulement les phrases utiles, une règle partagée s'écrit une seule fois, et un changement montre les fonctionnalités qu'il touche.
-- `measure` [2021b4c1]: Sur un autre projet, les mêmes questions ont demandé 62 % de mots en moins, pour des réponses notées de la même façon. En partie grâce à un texte plus court, et chaque cas n'a été essayé qu'une fois.
+- `value` [375580fc]: Une règle commune s'écrit une seule fois. Le lecteur reçoit juste le nécessaire et voit ce qu'un changement touche.
+- `measure` [77e1174e]: Un seul essai ailleurs : 62 % de mots lus en moins, réponses aussi bonnes.
 - `ask-then-open` [eb3bb8a0]: Quand vous demandez une brique, vous voyez ce qu'elle inclut, avec leur taille, et n'ouvrez que ce qui vous manque.
 - `one-feature-at-a-time` [000e4680]: Les fonctionnalités passent au nouveau format une à une, chacune dans un seul format, et les anciennes restent cherchées et listées à côté des autres.
 - `new-projects-start-composed` [39e6e235]: Un nouveau projet commence avec des briques. Celui qui a un dossier par fonctionnalité le garde, et rien n'est converti sans que vous le demandiez.

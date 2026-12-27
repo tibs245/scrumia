@@ -3,8 +3,8 @@
 - `### breaking` [103fc655]: Changes that ask for action: How a change that needs your action is marked.
 - `### studio-packages` [c162351f]: Publishing the studio: How the studio is packaged and released.
 
-- `value` [2b524d08]: The number alone says whether an update asks for action, and how long a renamed name stays usable. Without it, you read every change or find the breakage in use.
-- `measure` [39e33f14]: Nothing computes numbers from history, checks commits, or counts modules that shipped a change without moving their number. That gap is found by hand, in the changelog and the module manifest.
+- `value` [2b524d08]: The version number tells you whether the update forces you to change something.
+- `measure` [39e33f14]: Not measured: forgotten version numbers are looked for by hand.
 - `the-module-is-the-unit, no-module-no-bump, every-named-module-and-no-other` [c295bcb6]: Only the modules named in a commit move, at the same level: never the repository, an app, a specification or a neighbouring module.
 - `what-a-release-is` [58633019]: A published version is a number moved on the marketplace, not a commit or a merge. Several merges pass between two versions.
 - `under-stated-is-a-defect` [16845b21]: A project that takes a patch or a minor, then breaks, has found a module defect, not a consequence it should have expected.

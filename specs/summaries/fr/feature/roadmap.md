@@ -3,7 +3,7 @@
 - `### card` [2d38eb5b]: Ce que montre une carte: L'avancement, les couleurs et les boutons d'un sprint.
 - `### disagreement` [69712679]: Quand état et tickets divergent: Ce qui se passe si un sprint est dit fini et que ses tickets ne le sont pas.
 
-- `value` [ae392940]: Vous demandez à une session de prendre des lots de tickets en compte : l'agent les planifie en sprints, et vous lisez dans un volet ce que chacun contient et ce que vous pourrez vraiment essayer à sa fin.
+- `value` [893c981d]: Vous donnez des tickets à une session. L'agent les range en étapes, et vous voyez ce que vous pourrez essayer après chacune.
 - `measure` [3f8f1353]: Rien n'est mesuré aujourd'hui : on juge la valeur en essayant la feuille de route dans une session.
 - `only-what-was-recorded` [63fcc1e6]: La feuille ne lit que les colonnes du tableau, pas l'état des tickets : elle ne garde que ce que l'agent a noté, et le dit. Le suivi GitHub est facultatif.
 - `what-it-is-not` [d1e0f974]: Ce n'est ni le tableau ni un outil de planification : aucun plan n'est calculé.

@@ -1,4 +1,4 @@
-- `protects` [05c01fd5]: Without it, visitors take one slot for two different things, or an empty slot for an oversight.
+- `protects` [05c01fd5]: If one thing is drawn two ways, visitors think they see two things. A badly marked empty spot looks like a mistake.
 - `origin` [c566f80b]: A card once showed the same information; the designer removed it, so that only one drawing remains.
 - `what-a-slot-is-lives-elsewhere` [3232480a]: The site only draws slots: what they are and what an absence means are defined elsewhere.
 - `one-drawing` [8d808f02]: Only one component draws a slot. It refuses extra cards, "coming soon", counts, dashes-only signals and any script to open or close.

@@ -4,8 +4,8 @@
 - `### merge-reading` [0652d06d]: Ce que lit la fusion: Les fichiers et l’avis regardés avant de fusionner.
 - `### tracker` [985c089e]: Le rôle de GitHub: La part que GitHub prend dans la façon de travailler.
 
-- `value` [d2173722]: Pour qui pilote ou fait la relecture d’un ticket, un seul endroit montre ce qui est prêt, ce qui tourne et ce qui est livré, à côté du code. Le statut et le code ne se désynchronisent plus, sans recopie à la main.
-- `measure` [1dda2d50]: Chaque changement d’état est daté sur le tableau ou le ticket. La qualité se mesure donc, sans être estimée : temps par colonne, tickets fermés sans pull request, écarts selon la case où ils tombent.
+- `value` [50c527f8]: Au même endroit que le code, vous voyez ce qui est prêt, en cours ou livré.
+- `measure` [7f8733c6]: Mesuré : chaque changement d'état d'un ticket est daté, donc on peut compter.
 - `out-of-scope-setup, out-of-scope-reachability` [7cbd6057]: Hors champ : la création du projet et de ses colonnes, ainsi que les pannes d’accès au tableau, comme une connexion ou un droit manquant.
 - `scoping-signal-not-searchable-yet` [eeb7a5be]: Hors sujet : chercher ces remarques dans tout le projet. Chacune est seulement sur son ticket.
 - `dev-flow-owns-the-process` [258ceca7]: Hors sujet : la façon de travailler le code. Le parcours de développement la fixe.

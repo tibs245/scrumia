@@ -6,8 +6,8 @@
 - `### acceptance` [2a2778df]: Qui a accepté le risque: Qui prend le risque restant, comment, et jusqu'à quand.
 - `### checks` [c6dce455]: Ce que vérifient les outils: Ce qui est testé sans personne, et ce qui ne l'est pas.
 
-- `value` [42e0920c]: Pour chaque visiteur, dans les deux thèmes et les deux langues, le fond reste lisible et complet. Toutes les autres fonctionnalités du site s'y lisent, donc une structure cassée les touche toutes.
-- `measure` [a38ee9a8]: Rien ne mesure encore ni la lisibilité ni la complétude.
+- `value` [75f87f30]: Chaque visiteur lit un site complet, quels que soient ses réglages. Si cette base casse, tout le site en souffre.
+- `measure` [d21ef0e0]: Pas mesuré : ni la lisibilité ni le contenu complet.
 - `scope` [bd96be70]: Tout le site hors sections : fond, en-tête, pied de page et porte d'entrée. Le contenu posé dessus relève d'autres fonctionnalités.
 - `technical-only, no-personal-data` [6d3bddb3]: Aucune règle métier, seulement de quoi garder l'interface honnête. Aucune donnée personnelle n'est traitée.
 - `where-the-decision-lives` [07f9197b]: La décision au quotidien vit dans l'identité visuelle et la fiche du composant. Ce texte consigne le risque résiduel et son acceptation.

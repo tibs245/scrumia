@@ -4,7 +4,7 @@
 - `### links` [425fba16]: Links to each module: How you get from one page to a module's page.
 - `### build` [899c94f5]: What the build checks: The mistakes that stop the site from being made.
 
-- `value` [135c9d25]: A visitor who arrives by a link, a search or a mention finds a page of its own, saying what the module does, what it depends on and how to install it. A module nobody can find cannot be adopted.
+- `value` [135c9d25]: A visitor finds one page per module: what it does, needs and how to install it. A hidden module stays unused.
 - `search-surface` [4965c2f3]: One page per module and per language lets search engines rank each module on its own.
 - `measure` [0b8e8dc9]: Nothing measures today the visits or the search ranking of each module.
 - `presents-does-not-define` [f1f0135e]: What a module is and what it owes belongs to the parent business feature. Here we decide only how it is shown, adding no rule.

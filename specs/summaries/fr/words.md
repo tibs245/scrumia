@@ -96,12 +96,8 @@
   - 06 Construction
 - 07 Merge
   - 07 Fusion
-- 1 decision waits, 3 specs changed
-  - 1 décision attend, 3 specs modifiées
 - 1 of 2 done
   - 1 sur 2 faite
-- 1 record to send
-  - 1 enregistrement à envoyer
 - 1. First export
   - 1. Premier export
 - 1. Rules
@@ -442,8 +438,6 @@
   - Pas encore évalué
 - Nothing leads there
   - Rien n'y mène
-- Nothing new
-  - Rien de nouveau
 - Objective: a person can take their data away.
   - Objectif : une personne peut emporter ses données.
 - Offer several work item forms
@@ -522,8 +516,6 @@
   - Prêts, 2 tickets
 - Reason…
   - Raison…
-- Receive
-  - Recevoir
 - Record
   - Enregistrer
 - Record 1 file
@@ -568,10 +560,6 @@
   - Voir aussi :
 - See its relations
   - Voir ses relations
-- See what it changes: decisions, rules, ideas
-  - Voir ce qu'elle change : décisions, règles, idées
-- Send
-  - Envoyer
 - Send 2 answers
   - Envoyer 2 réponses
 - Send the receipt
@@ -812,8 +800,40 @@
   - Déroulé
 - Yes: it says why it exists
   - Oui : elle dit pourquoi elle existe
-- You are on clearer-inbox
-  - Vous êtes sur clearer-inbox
+- Menu: specs/clearer-inbox
+  - Menu : specs/clearer-inbox
+- , 2 files not recorded. Start a branch, see them all
+  - , 2 fichiers non enregistrés. Commencer une branche, les voir toutes
+- You are on specs/clearer-inbox
+  - Vous êtes sur specs/clearer-inbox
+- Change The questions inbox
+  - Modifier La boîte à questions
+- With the others: my work is for [main]
+  - Avec les autres : mon travail est pour [main]
+- Receive: nothing new
+  - Recevoir : rien de nouveau
+- Send: 1 record
+  - Envoyer : 1 enregistrement
+- All, Specs, Bug
+  - Tout, Spécifications, Bug
+- main, everyone's
+  - main, la branche de tous
+- | specs/clearer-inbox: 1 decision waits, 3 specs changed
+  - | specs/clearer-inbox : 1 décision attend, 3 spécifications modifiées
+- | | fix/its-colour: no spec changed
+  - | | fix/its-colour : aucune spécification modifiée
+- See what it changes: decisions, rules, ideas, changelogs, records
+  - Voir ce qu'elle change : décisions, règles, idées, changelogs, enregistrements
+- Folders side by side
+  - Dossiers côte à côte
+- shop: main
+  - shop : main
+- shop-fix-its-colour: fix/its-colour. Open, take away
+  - shop-fix-its-colour : fix/its-colour. Ouvrir, supprimer
+- Specs, Feature, Bug, Design
+  - Spécifications, Fonctionnalité, Bug, Design
+- From main, or from where you are
+  - Depuis main, ou depuis là où vous êtes
 - You brief
   - Vous demandez
 - You merge
@@ -858,8 +878,6 @@
   - design
 - discovery
   - exploration
-- everyone's
-  - à tout le monde
 - for what can be replaced; writing a contribution is the
   - pour ce qui peut être remplacé ; écrire un apport revient au
 - human touchpoints
@@ -870,8 +888,6 @@
   - écrire le code ·······
 - implementation
   - code
-- main
-  - main
 - main, on screen
   - main, à l'écran
 - modules shipped

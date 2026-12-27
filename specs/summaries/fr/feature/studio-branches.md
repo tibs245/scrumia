@@ -5,9 +5,10 @@
 - `### conflicts` [824b4760]: Quand deux versions s'opposent: Comment vous êtes prévenu et qui tranche.
 - `### safety` [78476469]: Ne rien perdre: Ce qui est protégé pour qu'aucun travail ne se perde.
 
-- `value` [7b61d4d5]: Sans connaître git, vous travaillez à part, gardez ce que vous avez fait, le montrez aux autres et recevez le leur, sans peur de perdre quelque chose.
-- `measure` [53ac5d75]: Rien ne le mesure aujourd'hui : on regarde quelqu'un qui n'a jamais utilisé git partager une décision.
-- `nothing-is-ever-lost` [684d18ed]: Rien n'est jamais forcé ni effacé. Ce qui n'est pas sûr est refusé, avec ce qu'il faut faire.
+- `value` [be9c4576]: Sans connaître git, vous travaillez à part et partagez avec les autres, sans peur de perdre quelque chose.
+- `measure` [87f2143d]: Pas mesuré : on regardera un débutant en git partager une décision.
+- `nothing-is-ever-lost` [262f41b3]: Rien n'est jamais forcé. On n'efface que ce qui existe aussi ailleurs. Ce qui n'est pas sûr est refusé, avec ce qu'il faut faire.
+- `deleted-only-when-kept-elsewhere, kept-work-is-not-deleted` [fc05e502]: Une branche ou un dossier ne se supprime que si son travail existe ailleurs. Sinon, c'est refusé. Rien n'est effacé sur le serveur.
 - `one-move-at-a-time` [0012ef18]: Quatre gestes séparés : recevoir, enregistrer, envoyer, proposer. Le mot de git est écrit à côté de chacun.
 - `everyones-branch-is-protected` [780100db]: Rien ne s'écrit d'ici sur la branche de tous. Vous commencez la vôtre, et vos changements suivent.
 - `conflicts-are-settled-elsewhere` [e98a86f5]: Quand la même ligne a changé des deux côtés, les fichiers sont nommés et rien ne bouge. Un agent règle cela avec vous.
@@ -15,8 +16,15 @@
 - `where-you-are` [8ca317eb]: La page s'ouvre sur votre branche, et dit ce que chaque geste ferait maintenant.
 - `files-by-their-title` [9781c753]: Ce qui n'est pas enregistré est listé par titre, et vous choisissez ce qui en fait partie.
 - `start-from-a-title` [265ffb8f]: Vous dites en mots simples sur quoi vous allez travailler. Le nom de la branche en découle.
-- `all-the-branches` [c5cfcde2]: Chaque branche montre qui l'a touchée en dernier, ses décisions et les spécifications qu'elle change.
-- `what-a-branch-changes` [c70f4ed7]: Vous lisez ce qu'une branche change sans y aller : décisions, règles, idées.
+- `always-in-sight` [7481c195]: Votre branche est toujours visible en couleur dans le menu. Un clic pour en changer ou en commencer une.
+- `kind-in-the-name` [b4fee8b2]: Vous dites à quoi sert la branche : spécifications, fonctionnalité, bug… Son nom commence par ce mot, comme `specs/`.
+- `where-it-starts, named-and-placed` [f3f326bc]: Une branche part de celle de tous, ou de la vôtre pour continuer.
+- `one-card-to-share, aimed-at-another` [09ba8fba]: Recevoir, envoyer et proposer sont dans une seule carte. Vous y choisissez la branche visée.
+- `filled-to-be-corrected, in-sight-and-filled` [001a4ae2]: Les textes à écrire sont déjà remplis d'après ce qui change. Vous n'avez qu'à corriger.
+- `all-the-branches` [bb3ee03e]: Les branches forment un arbre : chacune est sous celle dont elle part. On voit qui l'a touchée, ses décisions et les spécifications qu'elle change.
+- `one-kind-at-a-time, nothing-left-is-folded` [de364147]: Un bouton ne garde que les spécifications, ou un autre type. Les branches déjà réunies sont repliées.
+- `folders-side-by-side, folder-taken-away-safely` [c6607ede]: Une branche peut s'ouvrir dans son propre dossier, pour travailler sur deux à la fois.
+- `what-a-branch-changes` [e64c8158]: Vous lisez ce qu'une branche change sans y aller : décisions, règles, idées, changelogs et étapes.
 - `draft-proposal` [33196617]: Vous proposez votre branche aux autres en brouillon, avec un titre et un texte.
 - `needs` [7ba98a5d]: Il faut un git récent et, pour proposer, la commande de GitHub, connectée.
 - `whole-way-round` [07fbe251]: Du début d'une branche à son brouillon, les autres reçoivent les changements et la branche de tous ne bouge pas.

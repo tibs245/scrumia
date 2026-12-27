@@ -1,4 +1,4 @@
-- `value` [6799e36a]: For a visitor who wants to know what this repository runs on, the page answers six questions about its modules, each with what answers it or an honest admission that nothing does. Any project can claim to be modular. Showing what it runs makes the claim checkable.
+- `value` [6799e36a]: Visitors see which modules ScrumIA itself uses, and can check that the promise is true.
 - `measure` [6de215c1]: Not measured today: opening a row and reading time are not tracked.
 - `slot-card-is-retired-elsewhere` [20366c1e]: Removing the old card from Claude Design is not covered here. It is still to be done there.
 - `no-rule-of-its-own` [1ef73330]: It has no business parent: no app feature implements this concept, and this page only shows it.
