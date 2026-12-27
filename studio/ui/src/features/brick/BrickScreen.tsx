@@ -265,7 +265,7 @@ export function BrickScreen({ id }: { id: string }) {
                 key={l}
                 here={b}
                 list={l}
-                rank={LIST_NAMES.indexOf(l) - 1}
+                rank={shown.length > 1 ? LIST_NAMES.indexOf(l) - 1 : 0}
                 lines={lines.filter((x) => x.list === l)}
                 forms={l === "Contract" ? forms : []}
                 open={length === "full"}

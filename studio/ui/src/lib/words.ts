@@ -1300,6 +1300,7 @@ export const FR: Record<string, string> = {
     "Le plus proche de ce que vous écrivez. Lisez, puis gardez votre texte ou prenez celui qui existe.",
   "The others": "Les autres",
   // Groups, parts and proofs
+  "Made of {parts}, each on its own page": "Faite de {parts}, chacune sur sa page",
   "One criterion": "Un critère",
   "One rule": "Une règle",
   Gathered: "Regroupées",

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { isTested } from "~/features/ContractForms";
 import { crossing } from "~/features/journeyWays";
 import { ListMark } from "~/features/Lines";
 import { number, plural, t } from "~/lib/language";
@@ -39,7 +40,9 @@ export function Glance({
   const shares = [...m.sharing(b)];
   const others = isFeature ? shares.filter(([, by]) => !m.onlyConstraints(by)).map(([f]) => f) : m.reached(b);
   const loose = isFeature ? shares.length - others.length : 0;
-  const parts = once(included).length;
+  // A feature laid flat brings its parts with what they include: they are features, not shared bricks.
+  const parts = once(included).filter((x) => x.b.kind !== "feature").length;
+  const tested = new Set([b, ...included.map((x) => x.b)].flatMap((x) => x.facts.filter((f) => f.view === "Criteria" && isTested(f)))).size;
   const screen = m.screens.get(b.id);
   const journeys = crossing(m.journeys, b.id);
   return (
@@ -54,12 +57,13 @@ export function Glance({
             <Big>{number(howMany(l))}</Big> {t(LISTS[l][0])}
             {l === "Criteria" && (
               <Soft className={css({ flexBasis: "full", pl: "calc(1.85rem + var(--space-3))" })}>
-                {t("{n} name an automated test", { n: b.weight.tested })}
+                {t("{n} name an automated test", { n: tested })}
               </Soft>
             )}
           </li>
         ))}
       </ul>
+      {b.parts.length > 0 && <p>{t("Made of {parts}, each on its own page", { parts: plural(b.parts.length, "part") })}</p>}
       {parts > 0 && (
         <p>
           <a href={`#/relations/${b.id}`}>{t("Assembled from {bricks}", { bricks: plural(parts, "shared brick") })}</a>
