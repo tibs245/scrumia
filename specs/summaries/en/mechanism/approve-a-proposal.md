@@ -1,6 +1,7 @@
 - `serves` [d6fa79e3]: The person who decides gets a chosen idea into the specs and tickets, without retyping it.
 - `origin` [98ee1285]: Ideas kept only as tickets would need rewriting later, with nothing showing they had aged.
 - `what-approving-does` [b9bd3f7c]: Approving writes its changes into the bricks, deletes its file and opens its tickets. Git keeps the file, and each ticket explains how to restore it.
+- `only-a-person-approves, no-words-no-approval` [2357aee3]: Only a person approves. An agent proposes and gives its opinion, and has to quote your yes, which stays on the tickets.
 - `on-the-sprint-branch` [378aa60e]: Approval is done on the branch of the sprint that takes it, so the main branch keeps describing what is built.
 - `what-blocks-it` [d3d83c33]: A declined state, an open question, no criterion, a fact reworded since, an old-format feature, an unreadable file or a spec-breaking result blocks it: each is named, nothing is written.
 - `one-ticket-or-several` [3735d759]: A brick two others include gets its own ticket, first. A brick one other includes rides with its parent, and a feature always has its own.

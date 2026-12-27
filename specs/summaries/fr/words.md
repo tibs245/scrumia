@@ -332,6 +332,8 @@
   - Comment lit-on d'abord les règles d'une fonctionnalité ?
 - How does a project say that nothing merges without a person?
   - Comment un projet dit-il que rien ne fusionne sans une personne ?
+- Who may approve a proposal?
+  - Qui peut approuver une proposition ?
 - Whose account may sign the verdict that lets a change merge alone?
   - Quel compte peut signer l'avis qui laisse un changement fusionner seul ?
 - What does an agent do with a secret found while writing a ticket?
