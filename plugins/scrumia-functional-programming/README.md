@@ -31,7 +31,7 @@ None. The module is paradigm-level and reads no configuration: the rules are the
 
 ## What it expects to find
 
-An app that lists `scrumia-functional-programming` in its own `extends`. The module activates alone: no companion module is required for the rules to land. A project on Kotlin, JavaScript, Rust, Scala, F#, Haskell or Swift — or any other language the rules apply to — receives the full paradigm rule set on `implement`, `review` and `find-spec` from this module alone. A language-specific module (`scrumia-kotlin`, `scrumia-impl-reactjs`, `scrumia-impl-rust`, …) extends, never replaces: its rules are the language-specific reading of the same paradigm principles, and a rule that belongs there does not belong here.
+An app that lists `scrumia-functional-programming` in its own `modules`. The module activates alone: no companion module is required for the rules to land. A project on Kotlin, JavaScript, Rust, Scala, F#, Haskell or Swift — or any other language the rules apply to — receives the full paradigm rule set on `implement`, `review` and `find-spec` from this module alone. A language-specific module (`scrumia-kotlin`, `scrumia-impl-reactjs`, `scrumia-impl-rust`, …) extends, never replaces: its rules are the language-specific reading of the same paradigm principles, and a rule that belongs there does not belong here.
 
 ## Decisions
 

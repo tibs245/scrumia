@@ -16,6 +16,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `total-functions` tells a broken program from an input without an answer: `scrumia-effect`
   asks to stop on the first, and this module read as forbidding it.
 - `immutability` leaves a variable that only its own function reads to the language's module.
+### Changed
+- Wording: an app lists the module in its `modules`.
 
 ## [0.1.0] - 2026-08-22
 ### Added
