@@ -7,7 +7,7 @@
 - `seams-first, then-one-section-per-app` [a328a6a6]: The design opens with what crosses several apps. Then it has one section per app, on the files that app touches.
 - `model-the-project-names` [3f4c3a45]: The project picks the model that writes the page. Without a choice, the module's ceiling applies, and the presentation says so.
 - `bounded` [0d7daadf]: The design names surfaces, an order and shared decisions, never the inside of a ticket. One page, one meeting.
-- `the-rest-is-the-draft-pr` [7617d4b9]: What holds only for this sprint, its order and conditions included, goes in its draft pull request.
+- `the-rest-is-the-draft-pr` [15c30b94]: What holds only for this sprint, its order and conditions included, goes in its draft pull request. It opens before the first working copy; opening it only at the gather is a failure.
 - `validated-with-the-batch` [971b554f]: A person validates the batch and the design together, at the same moment. Launching stays their decision, and the design adds no gate.
 - `what-it-does-not-prevent` [05326770]: Known limit: a batch that removes a name used by another, in a new file, escapes the footprints. A final search stays the last net.
 - `sprint-design-stated-once` [f9001390]: The rule is written in one place only. Other texts point to it without repeating it.
@@ -15,7 +15,7 @@
 - `no-design-or-no-seams` [f7ff3e15]: A batch launched without a design, or with per-app sections and no seams, is a failure.
 - `decisions-before-the-first-cut` [55311b45]: Shared decisions are recorded on the sprint branch before the first working copy, and every ticket branch starts from there.
 - `decision-only-in-the-page` [51069eb6]: A decision present in the page but absent from the specifications is a failure.
-- `draft-pr-carries-the-order` [99cf65a1]: A draft pull request on the sprint branch carries the order, the merged lots and the conditions.
+- `draft-pr-carries-the-order` [de90fc43]: Before the first working copy, a draft pull request carries the order, the merged lots and the conditions, and closes no ticket yet.
 - `crossing-reports-and-decides-nothing` [6720acb7]: The footprint crossing reports a vanished surface or a removal still in use, and decides nothing.
 - `missing-footprint-is-said` [32ecfd3d]: A ticket without a footprint is reported as such, never skipped.
 - `inside-of-a-ticket-sent-back` [f39eb31e]: A line detailing the inside of a ticket, naming no surface, order or lot, goes back to the ticket.

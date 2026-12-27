@@ -6,6 +6,7 @@
 - impact: medium
 - domain: process
 - moment: development
+- about: mechanism/sprint-design.the-rest-is-the-draft-pr
 - about: mechanism/github-sprint-pull-request.opened-as-a-draft-at-design
 - about: mechanism/sprint-fast.checked-again-after-the-squash
 - settled: 2026-12-25

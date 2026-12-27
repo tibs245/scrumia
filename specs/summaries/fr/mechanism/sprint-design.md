@@ -9,7 +9,7 @@
 - `seams-first, then-one-section-per-app` [47785e01]: La conception ouvre sur ce qui traverse les applications. Puis elle prévoit une section par application, sur les fichiers qu'elle touche.
 - `model-the-project-names` [9609339e]: Le projet choisit le modèle qui écrit la page. Sans choix, le plafond du module s'applique, et la présentation le dit.
 - `bounded` [7b9f54f9]: La conception nomme des surfaces, un ordre et des décisions partagées, jamais l'intérieur d'un ticket. Une seule page, une seule réunion.
-- `the-rest-is-the-draft-pr` [d780acc1]: Ce qui ne vaut que pour ce sprint, ordre et conditions compris, va dans sa pull request en brouillon.
+- `the-rest-is-the-draft-pr` [779ce5a6]: Ce qui ne vaut que pour ce sprint, ordre et conditions compris, va dans sa pull request en brouillon. Elle s'ouvre avant la première copie de travail ; l'ouvrir seulement au bilan est un échec.
 - `validated-with-the-batch` [c463bf5c]: Une personne valide le lot et la conception ensemble, au même moment. Le lancement reste sa décision, et la conception n'ajoute aucun contrôle.
 - `what-it-does-not-prevent` [d2c7a948]: Limite connue : un lot qui retire un nom utilisé par un autre, dans un fichier neuf, échappe aux empreintes. Une recherche finale reste le dernier filet.
 - `sprint-design-stated-once` [24200ad2]: La règle n'est écrite qu'à un seul endroit. Les autres textes y renvoient sans la répéter.
@@ -17,7 +17,7 @@
 - `no-design-or-no-seams` [25aa1c37]: Un lot lancé sans conception, ou avec des sections par application sans jonctions, est un échec.
 - `decisions-before-the-first-cut` [812c53e2]: Les décisions partagées sont enregistrées sur la branche du sprint avant la première copie de travail, et chaque branche part de là.
 - `decision-only-in-the-page` [6d9783ff]: Une décision présente dans la page, mais absente des spécifications, est un échec.
-- `draft-pr-carries-the-order` [38f4a9c0]: Une pull request en brouillon, ouverte sur la branche du sprint, porte l'ordre, les lots fusionnés et les conditions.
+- `draft-pr-carries-the-order` [b37927d9]: Avant la première copie de travail, une pull request en brouillon porte l'ordre, les lots fusionnés et les conditions, et ne ferme encore aucun ticket.
 - `crossing-reports-and-decides-nothing` [ed13d191]: Le recoupement des empreintes signale une surface disparue ou un retrait encore utilisé, sans rien trancher.
 - `missing-footprint-is-said` [98420db4]: Un ticket sans empreinte est signalé comme tel, jamais ignoré.
 - `inside-of-a-ticket-sent-back` [3c05492c]: Une ligne qui détaille l'intérieur d'un ticket, sans nommer de surface, d'ordre ni de lot, retourne au ticket.
