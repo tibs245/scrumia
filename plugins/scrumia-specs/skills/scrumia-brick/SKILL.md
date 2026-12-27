@@ -39,6 +39,7 @@ This is the format a new project starts with. One that has features in the per-f
 - A rule or a criterion is cited by its name, in a ticket, a test or another brick: `feature/inbox.parallel-writes`. Renaming one means correcting what cites it.
 - `- part: feature/basket` in the head of a feature names one it is made of: see [Parents and parts](#parents-and-parts). `- generic: <why>` says a shared brick is meant for the whole product: see [Where a brick belongs](#where-a-brick-belongs).
 - `- implemented:`, `- draft:`, `- debt:` and `- obsolete:` in the head say what nobody can compute: see [How far a feature is](#how-far-a-feature-is).
+- `- impact:` and `- usage:` in the head, `` answers `security` `` on a rule and a last section `Assessment` are how the maturity of the specs is written. They are optional, whole: never add them unasked, never delete those you find, and never take what they lack for something missing. Where the project runs `scrumia-maturity`, that module says how.
 - Nothing else is allowed in the file. No ticket number, and nothing on what the rule used to be: git holds it.
 
 ## The criteria
@@ -69,14 +70,18 @@ Past six or seven rules, nobody reads a list. Gather those that answer one quest
 
 - `can-wait`: …
 
-## Criteria
+## Screen
 
 ### asking
+
+- `waits-in-sight`: …
+
+## Criteria
 
 - `answer-comes-back` (nominal) proves `can-wait`: …
 ```
 
-- The title is written once, where the group is first met. Later sections repeat the name alone, and keep the groups in the same order. What stands alone comes before the first group.
+- The title is written once, where the group is first met. Later sections repeat the name alone, and keep the groups in the same order. What stands alone comes before the first group. `Why` and `Criteria` have none: a criterion is read with the rules it proves.
 - A group is a subject the person would name, never a type: the sections already sort by type. Two lines at least, three to six groups.
 - Each group has its line in the summaries: `` - `### asking`: Asking a question: what an agent may ask, and how it waits. ``
 

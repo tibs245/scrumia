@@ -63,6 +63,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-spec state` says how far a feature is, from a draft to implemented or obsolete, what
   each step asks, how much of it holds, and what it owes. `scrumia-brick` says when to write `implemented`, `draft`,
   `debt` and `obsolete`, and `extends.json` contributes “A feature that is built says where” (#490).
+- A brick may carry an assessment of its maturity: `impact`, `usage`, the aspects a rule `answers`,
+  a section `Assessment` and who confirmed it. All of it is optional, and none changes what
+  `scrumia-spec check` and `scrumia-spec state` say. `scrumia-spec maturity` and
+  `scrumia-spec confirm` read and confirm it for the module `scrumia-maturity` (#490).
 
 ### Fixed
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own
