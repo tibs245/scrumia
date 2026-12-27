@@ -60,6 +60,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - A criterion names the rules it proves, `` proves `nothing-lost` ``. `scrumia-brick` and the two
   pages on criteria and on spec and code say how, and that a line saying only what a brick does not
   cover goes under `Scope`, marked `(out)`.
+- `scrumia-spec state` says how far a feature is, from a draft to implemented or obsolete, what
+  the next step lacks and what it owes. `scrumia-brick` says when to write `implemented`, `debt`
+  and `obsolete`, and `extends.json` contributes “A feature that is built says where” (#490).
 
 ### Fixed
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own
