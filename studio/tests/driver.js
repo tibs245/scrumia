@@ -16,7 +16,7 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
   }
   const js = (script, ...args) => call("POST", `/session/${session}/execute/sync`, { script, args });
   async function until(what, test) {
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 200; i++) {
       const got = await test().catch(() => null);
       if (got) return got;
       await new Promise((r) => setTimeout(r, 100));

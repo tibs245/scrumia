@@ -324,6 +324,8 @@ const reload = async () => {
   await js("document.querySelector('details[data-put-away]').open = true");
   await click("[data-archive]");
   await until("taken out, its file is as it was", async () => fs.readFileSync(file(`decisions/${shelved}.md`), "utf8") === asItWas);
+  // The same decision is answered below: the page has to show what the file says again.
+  await until("the page read it again", () => js("return document.querySelector('[data-archive]')?.textContent === 'Archive'"));
   await go("#/preferences");
   await click("input[name=language][value=fr]");
   await shows("Mon affichage");
