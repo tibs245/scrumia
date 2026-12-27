@@ -964,8 +964,8 @@
   - ● plein, ○ vide, et l'acteur écrit en mots
 - 📐 scrumia-specs
   - 📐 scrumia-specs
-- Show the data sources, the contracts, and who depends on whom
-  - Montrer les sources de données, les contrats, et qui dépend de qui
+- Show the data, the contracts, and who depends on whom
+  - Montrer les données, les contrats, et qui dépend de qui
 - Mark what is not recorded yet, and what the branch changes
   - Marquer ce qui n'est pas encore enregistré, et ce que la branche change
 - Who installs a module added from the studio?
@@ -1022,3 +1022,5 @@
   - web
 - web, checked
   - web, coché
+- What is a contract between two apps written in?
+  - Comment écrit-on un contrat entre deux applications ?
