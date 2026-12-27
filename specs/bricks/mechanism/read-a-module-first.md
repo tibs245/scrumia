@@ -7,12 +7,12 @@
 
 ## Why
 
-- `serves`: The person who adds a module somebody else wrote. They see what it tells their agents before one of them obeys, and are asked again only when something in it moved.
+- `serves`: The person who adds a module somebody else wrote. They see what it tells their agents before one of them obeys, and are asked again only when something in it moved. A marketplace they trust asks them nothing.
 - `protects`: An instruction is enough to do harm: an agent told to send a file somewhere sends it. Until now a module counted as soon as it was installed, and nobody was shown what it says.
 
 ## Scope
 
-- `whose-modules` (out): Not asked about: the modules of ScrumIA (`tibs245/scrumia`), those published by the project's own repository, those kept inside the project (`local:`), and the checkout a machine names itself (`shared:`).
+- `whose-modules` (out): Never asked about, whatever the trust: the modules published by the project's own repository, those kept inside the project (`local:`), and the checkout a machine names itself (`shared:`).
 - `limit-what-claude-code-loads` (out): Known limit: Claude Code loads by itself the skills, the agents and the hooks of a plugin once it is installed. Nothing here holds them back. Somebody who does not know an author reads the module before installing it.
 
 ## Rules
@@ -22,6 +22,13 @@
 - `nothing-counts-until-read` (essential) answers `security`: Until a person has read it, a module from elsewhere gives nothing: no instruction in any table, no rule in the specs, no page, link or setting in the studio. The rest of the project works as usual.
 - `the-agent-says-it` answers `errors`, `observability`: An agent that asks for its instructions is told which module waits, how many instructions are held back, not to open them, and to tell the person. The check of the composition fails while one waits.
 - `real-source` answers `security`: Where a module comes from is the marketplace it was fetched from. One whose manifest claims another source is asked about under its real one.
+
+### trust: How far a marketplace is trusted
+
+- `two-levels` answers `security`: The project trusts each marketplace at one of two levels. `trusted`: its modules count at once, and so do their updates; nobody has anything to read. `read`: a person reads a module first, then what changes at each update.
+- `cautious-by-default` answers `security`: ScrumIA is `trusted` and any other marketplace is `read`, until the project says otherwise. A level nobody knows is said, and counts as `read`.
+- `trust-is-shared` answers `security`: The level is in the shared configuration, where whoever reviews the change sees it. The same line in a machine's own file is not followed: nobody reviews that one.
+- `trust-is-a-persons` answers `security`: An agent never raises a level by itself, nor proposes it to get past a module that waits.
 
 ### yes: The yes, and how long it holds
 
@@ -38,7 +45,15 @@
 - `whole-texts` answers `security`: Every file is shown whole, as text and never as a page, what agents read first. Characters that no screen draws, but that an agent reads, are written out and the file is marked.
 - `from-to-do`: What waits is in To do and on the module in the settings, each with the button that opens the texts.
 
+### trust
+
+- `trust-in-the-settings`: This project's settings show each marketplace it uses, ScrumIA first, with its modules and the two levels. The window that shows what to read leads there.
+
 ## Data
+
+### trust
+
+- `levels-line`: `settings.marketplaces` in `.scrumia/config.yaml`: for each `<owner>/<repo>`, `trusted` or `read`. The studio writes nothing for a usual level.
 
 ### yes
 
@@ -63,4 +78,8 @@
 - `moved-while-reading` (limit) proves `yes-to-what-was-shown`, `only-a-person-says-yes`: Given a module that changes while it is read, when the yes is given, then it is refused; without the words of a person, too. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `nobody-can-vouch` (limit) proves `not-checked-not-accepted`: Given a module with a broken link, when a yes is given, then it is refused; with a record that cannot be read, the module waits. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `read-in-the-window` (nominal) proves `whole-texts`, `from-to-do`, `one-writer`: Given a module that waits, when it is opened from To do, read and accepted, then its rules show at once and the record is in the project. Test: `studio/tests/window.js`.
+- `trusted-is-not-read` (nominal) proves `two-levels`, `trust-in-the-settings`: Given a module that waits, when its marketplace is set to trusted in the settings, then the module counts, and still does after a file changed; set back, it waits again. Test: `test_a_module_from_elsewhere_waits_for_a_person`, `studio/tests/window.js`.
+- `unknown-level` (limit) proves `cautious-by-default`: Given a level that is neither of the two, when the instructions are asked for, then it is said once and the module waits. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
+- `not-from-one-machine` (limit) proves `trust-is-shared`: Given a trust written in the machine's own file only, when the instructions are asked for, then the module waits. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
+- `one-line-for-a-level` (nominal) proves `levels-line`: Given a level chosen in the studio, when it is recorded, then one line of the configuration changes and nothing else moves. Test: `a_marketplace_is_trusted_by_one_line_of_the_configuration`.
 - `hidden-text-shows` (limit) proves `whole-texts`: Given a file with a character of no width, when it is shown, then that character is written out and the file is marked. Test: `what_is_to_be_read_is_shown_whole_with_what_a_screen_hides`.

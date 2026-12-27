@@ -332,6 +332,8 @@
   - Comment lit-on d'abord les règles d'une fonctionnalité ?
 - How does a project say that nothing merges without a person?
   - Comment un projet dit-il que rien ne fusionne sans une personne ?
+- Is every outside module read again at each update?
+  - Faut-il relire chaque module extérieur à chaque mise à jour ?
 - Does a person read the instructions of an outside module first?
   - Une personne relit-elle d'abord les consignes d'un module extérieur ?
 - Who may approve a proposal?

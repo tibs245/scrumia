@@ -57,4 +57,4 @@
 
 ## Assessment
 
-- `security` (treated): Five bricks reach this one, and an installed module brings text that agents read. A person reads it first; what Claude Code loads by itself stays out of reach. Probability 2.
+- `security` (treated): Five bricks reach this one, and an installed module brings text that agents read. A person reads it first, unless the project trusts its marketplace; what Claude Code loads by itself stays out of reach. Probability 2.
