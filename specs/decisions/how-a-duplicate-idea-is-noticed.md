@@ -1,17 +1,23 @@
 # How is an idea that was already settled noticed?
 
 - situation: An agent has a good idea that you already turned down last month. What tells it so?
-- state: settled-by-agent
-- answer: words-then-reading
+- state: settled-by-person
+- answer: compare-the-meaning
 - impact: medium
 - domain: technical
 - moment: development
 - about: mechanism/submit-without-duplicate
-- settled: 2026-12-24
+- settled: 2026-12-27
+- said: Peux-tu prendre en compte et implémenter cette proposition : https://github.com/tibs245/scrumia/pull/498
+- other-words: What stops an assistant from suggesting again something we turned down last month?
+- other-words: Can a helper tell that a suggestion matches an old refusal, even with other wording?
+- other-words: Comment éviter qu'un agent repropose une proposition déjà écartée il y a un mois ?
+- other-words: Comment savoir si une suggestion a déjà été refusée, même formulée autrement ?
 
 ## Why
 
-- The machine only has to bring the few that look alike; telling whether it is the same question takes a reader, and the agent is one.
+- Measured on 100 reworded ideas, in English and French: comparing words found 25, the model kept on the machine found 83 among the first eight shown.
+- Nothing is lost without the model: the words are compared as before, and the answer says so.
 
 ## Context
 

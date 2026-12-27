@@ -4,6 +4,7 @@
 - `state, reason` [9f7420de]: Each has one state, `undecided`, `next`, `later` or `declined`, and a reason that is always required.
 - `questions` [24482394]: Each lists what a person still has to answer.
 - `changes, touches` [56b9685e]: Changes are written as the specs would read, and `touches` only names what a proposal concerns.
+- `other-words` [a458d69c]: Other ways to say the same idea, kept to notice it again. They are never written in the specs.
 - `written-against-a-wording` [a7cd3f9a]: A change rewording or removing a fact keeps a mark of the text it was written against, so a later rewording is noticed, not overwritten.
 - `declined-ones-stay` [1f14a57a]: Declined or postponed proposals stay in the folder, with their reason. In git history alone, nobody finds them, and the idea gets studied again.
 - `reason-required` [1b88121e]: Checking the specs flags as an error any proposal with no reason or an unknown state.

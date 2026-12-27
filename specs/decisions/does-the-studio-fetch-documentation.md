@@ -8,6 +8,10 @@
 - moment: design
 - about: feature/studio-documentation.on-the-machine-only
 - settled: 2026-12-25
+- other-words: Can the app display a library's online guide beside my specs, or only local files?
+- other-words: Will the tool fetch a library's official pages online, or only read saved copies?
+- other-words: Peut-on lire la doc officielle d'un framework sur son site, à côté des specs ?
+- other-words: Le studio va-t-il chercher sur internet le guide officiel d'une bibliothèque logicielle ?
 
 ## Why
 

@@ -8,6 +8,10 @@
 - moment: design
 - about: mechanism/module-contribution.parts-ship-with-the-studio
 - settled: 2026-12-25
+- other-words: Can a plugin ship its own screen code, or must the app add that screen first?
+- other-words: If a tracker plugin needs a view absent from the app, whose job is building it?
+- other-words: Un module peut-il embarquer son propre code d'affichage, ou faut-il l'ajouter à l'application ?
+- other-words: Qui développe un écran absent de l'outil quand un module en a besoin ?
 
 ## Why
 

@@ -9,6 +9,10 @@
 - about: feature/composed-specs
 - settled: 2026-12-27
 - said: Écrit à la main, comme un contrat dès la conception. De cette manière ce contrat peut servir pour la documentation et comme test / critère d'acceptance. On ne doit pas avoir de dépendances directes avec une technique ou technologie dans les specs. Les contrats doivent être indépendants.
+- other-words: Should a shop's order agreement be drafted manually or produced from the server code?
+- other-words: Do we need an OpenAPI-style file, or can a plain-words description serve both sides?
+- other-words: Faut-il rédiger à la main la description des échanges entre l'application et le serveur ?
+- other-words: Doit-on utiliser un format standard comme GraphQL, ou décrire les commandes en mots simples ?
 
 ## Why
 

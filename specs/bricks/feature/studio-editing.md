@@ -5,6 +5,7 @@
 - uses: data/brick
 - uses: data/summary
 - uses: data/contract
+- uses: mechanism/submit-without-duplicate
 - leads: feature/studio-map (what was written is saved and read)
 - leads: feature/studio-home (writing something new is given up)
 - reached: anywhere
@@ -28,6 +29,7 @@
 - `a-name-is-followed`: A rule that takes another name, or goes to another brick, is followed everywhere it was named: what replaces it, the summaries, the drawings, the journeys, the decisions and the ideas.
 - `a-module-is-read-only`: A brick that comes with a module has no Edit button: it is changed in its module.
 - `drafts-wait`: What is written and not saved waits while the person reads other pages, and is there when they come back. It does not outlive the window.
+- `already-written-is-shown`: What is new or reworded is compared with all that is written, while it is typed. It never holds up the saving: only the person knows whether two sentences say one thing.
 
 ## Screen
 
@@ -37,6 +39,7 @@
 - `three-steps-of-a-criterion`: A criterion is written in three fields, given, when and then, and a fourth for its test. One written another way stays one sentence.
 - `a-type-is-chosen`: A field of a contract or of a kind of data chooses its type in a list, and is asked the limits that type needs.
 - `link-by-searching`: One field finds what is already there by a few words: a constraint, a mechanism, a contract, a kind of data, or one of their rules or criteria. Choosing a rule links the brick that holds it. What is linked already is said, and cannot be chosen twice.
+- `already-written`: Just above the bar that saves, a section shows the closest first, three at once, each beside the sentence of the person it resembles. One opens it, or uses it instead: what was being written goes, and the link takes its place. The bar says how many there are, for whoever has not scrolled so far. Nothing close, and the section is not there.
 - `share-a-rule`: The same field finds the rules of the other features. Choosing one takes it out into a shared brick that both link to. The only criterion of a feature stays where it is.
 - `make-on-the-way`: When nothing fits, the last choices make what was typed: a constraint, a mechanism, a contract or a kind of data. It opens lower on the same page, already linked, already named, and asks only for what it cannot do without.
 - `start-from-nothing`: A Create button on the features, on the contracts and on the data, and the quick search, start a new one of any kind.
@@ -51,6 +54,7 @@
 
 - `one-sentence-rewritten` (nominal): Given a feature, when one sentence is rewritten and saved, then its file holds the new sentence and every other line is the same. Test: `studio/tests/editing.js`.
 - `linked-to-something-new` (nominal): Given words nothing answers, when a constraint is made from them and saved, then its file is there and the feature uses it. Test: `studio/tests/editing.js`.
+- `said-already` (nominal): Given a rule of another feature, when the same thing is typed in other words, then the section shows that rule, and using it instead shares it and leaves nothing written twice. Test: `studio/tests/editing.js`.
 - `rule-taken-out-and-shared` (nominal): Given a criterion of another feature, when it is chosen to be shared, then a new brick holds it, both features use that brick, and neither repeats it. Test: `studio/tests/editing.js`.
 - `contract-from-nothing` (nominal): Given nothing, when a contract is filled in field by field and saved, then its file holds each type with its limits. Test: `studio/tests/editing.js`.
 - `left-and-found-again` (limit): Given a sentence not saved, when another page is read, then the sentence is still there on the way back. Test: `studio/tests/editing.js`.

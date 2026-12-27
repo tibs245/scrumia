@@ -10,6 +10,10 @@
 - about: mechanism/role-review.state-not-required
 - settled: 2026-12-25
 - said: Cela dépends de l'impact et du niveau d'évidence je pense. Si c'est de l'UX basique, de la sécurité ou du tech c'est facilement déductible sans trop d'impact. Si cela impact le métier cela nécessite une relecture
+- other-words: Must a tiny fix affecting users get a colleague's look before merging?
+- other-words: Is a minor-change tag enough to skip a peer check, or should the content decide?
+- other-words: Un petit correctif touchant le métier doit-il être relu par un autre ?
+- other-words: Faut-il une seconde lecture pour une retouche rapide qui modifie le comportement visible ?
 
 ## Why
 

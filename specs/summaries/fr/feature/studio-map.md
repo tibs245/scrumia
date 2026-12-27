@@ -17,6 +17,7 @@
 - `numbered-sketch` [e2bbf862]: Le croquis accompagne les règles qu'il dessine, reliées par un numéro. Ses cadres distinguent une carte, une section et un détail. On le voit à chaque taille d'écran, ou en grand, sans rien autour.
 - `readers` [409224e5]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur.
 - `relations` [11361cee]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent.
+- `see-also, close-without-a-link` [f2693939]: En bas d'une page, « Voir aussi » nomme ce qui dit une chose proche ailleurs, quand rien ne les relie encore.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
 - `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
 - `local` [4d2d4f6f]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.

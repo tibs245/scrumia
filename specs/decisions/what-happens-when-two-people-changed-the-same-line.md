@@ -8,6 +8,10 @@
 - moment: design
 - about: feature/studio-branches.conflicts-are-settled-elsewhere
 - settled: 2026-12-26
+- other-words: When teammates rewrite one sentence together, must the app let someone choose the wording?
+- other-words: Does the app stop and warn when edits clash, or resolve the clash itself?
+- other-words: Quand deux collègues retouchent la même règle, qui tranche la version gardée ?
+- other-words: Faut-il que l'outil montre les deux textes et laisse choisir en cas de conflit ?
 
 ## Why
 

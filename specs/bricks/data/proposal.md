@@ -16,6 +16,7 @@
 - `questions`: What a person still has to answer.
 - `changes`: What it does to the specs: create a brick, include one, add, reword or remove a fact. It is written as the specs would read, not as an intention.
 - `touches`: What it concerns without rewording it: a brick a question is about, or a feature still in the older format.
+- `other-words`: Other ways the same idea could be said, used to notice it again and never written into the specs.
 
 ## Rules
 

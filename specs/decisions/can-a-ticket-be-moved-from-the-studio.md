@@ -9,6 +9,10 @@
 - about: feature/studio-board.read-only
 - settled: 2026-12-25
 - said: On peux orchestrer les 2 en parralléle ? (réponse à : le tableau des tickets, en lecture seule pour commencer ?)
+- other-words: Could I drag a card into another column straight from the screen?
+- other-words: Must I always open GitHub to change where an item sits?
+- other-words: Peut-on glisser une carte vers une autre colonne depuis l'écran ?
+- other-words: Faut-il toujours aller sur GitHub pour modifier l'emplacement d'un élément ?
 
 ## Why
 

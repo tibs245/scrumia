@@ -9,6 +9,10 @@
 - about: constraint/test-levels-by-moment.at-gate-1
 - about: constraint/test-levels-by-moment.gate-1-runs-unit-and-impacted
 - settled: 2026-12-25
+- other-words: If only one site changed, must every app's checks execute before a colleague looks?
+- other-words: Is it enough to verify just the application my edit affects during each rebase?
+- other-words: Pour une modification du site seul, faut-il lancer les contrôles des autres applications ?
+- other-words: Peut-on se limiter aux vérifications de l'application modifiée avant la relecture ?
 
 ## Why
 

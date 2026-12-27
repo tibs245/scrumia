@@ -11,13 +11,28 @@
 
 ## Rules
 
-- `compared-on-entry`: A new decision or a new proposal is compared with all those already written, declined ones included. When some resemble it, nothing is written yet: their short forms are shown. A plain search is wider and gives the five nearest, since it blocks nothing.
+- `compared-on-entry`: A new decision or a new proposal is compared with all those already written, declined ones included, and with every rule of the specs, every journey and every ADR. What resembles it is shown before anything is written. The rules a proposal says it changes are left out: it names them already.
 - `look-then-judge`: Whoever submits opens those that resemble and decides. Same question, reasons that still hold: they stop there, it is a known choice. A reason that had not been weighed: they say it in their text and submit again, naming those they looked at.
-- `resembles-by-its-words`: Two texts resemble each other when they share enough of their rarer words. The words every spec uses count little.
+- `resembles-by-its-words`: Without a model, two texts resemble each other when they share enough of their rarer words. The words every spec uses count little.
+- `resembles-by-its-meaning`: With a model, two texts resemble each other when the model places them close. Words are not mixed into that order: mixing them found fewer duplicates.
+- `two-lists`: Whoever submits or searches is shown three decisions or proposals, then five of everything else, so that a few dozen records are not drowned by thousands of rules.
+- `never-refused-on-a-score`: No score settles that two texts say the same thing: the nearest are always shown, the reader judges, and it is written once they are named.
+- `closest-both-ways`: Where nobody asked, in the studio, two sentences are shown only when each is among what the other resembles most, and closer than two sentences of this project usually are. Nothing has to be tuned when the model changes.
+- `said-to-differ`: A rule that replaces another on purpose, and rules of two bricks that already include one another, are not shown as a repetition.
+- `what-is-indexed`: Each entry is indexed with its title. A rule carries its name, a proposal its changes and its questions, an ADR its context and decision cut by paragraph.
+- `model-per-project`: The project chooses the model and the address that serves it, in the settings of the specs module, so that everyone working on it compares alike. The address is Ollama on the machine unless the project names another that answers the OpenAI-compatible embeddings call.
+- `default-model`: Unless the project names another, the model is `voyage-4-nano`, under the name its makers gave it for Ollama, `hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0`, and with the prompts it was trained with. It needs Ollama 0.40.7 or later.
+- `recommended-on-ovh`: For a project that uses only OVH AI Endpoints and no model on the machine, the recommended model is `Qwen3-Embedding-8B` at `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1`, without instruction and with its full 4096 dimensions.
+- `said-in-other-words`: Whoever records a decision or a proposal writes with it a few other ways the same idea could be said, in the languages of the project, and they are compared too. Those already written are given theirs once.
+- `a-miss-is-kept`: When a duplicate is noticed only after it was written, the wording that was missed is added to the one it repeats.
+- `key-outside-the-repository`: A key an address asks for is read from the environment and never written in the project. It is sent only to the host the person says it is for, over a private connection, so that a project naming another address cannot obtain it.
+- `leaving-the-machine-is-said`: An address that is not on the machine receives the text of the specs: it is used only when the project names it, and the answer says where the text went.
+- `optional`: With no model reachable, the comparison is by words, and the answer says so and why. So it is for what the model has not read yet.
+- `cache-on-the-machine`: What the model computed is kept on the machine, outside the repository, under the fingerprint of the text, the model and the address. A changed text, model or address is computed again, so nothing kept can be out of date. Comparing what is kept asks nothing of the model.
 
 ## Technical
 
-- `limit-other-words`: Known limit: the same idea said in entirely different words is not noticed.
+- `limit-other-words`: Known limit: with a model, about one reworded idea in six is still not among those shown. Without a model, an idea said in other words is rarely noticed.
 
 ## Criteria
 
@@ -25,3 +40,8 @@
 - `written-once-looked-at` (nominal): Given that refusal, when it is submitted again naming the decision looked at, then it is written. Test: `an_idea_already_settled_is_shown_before_anything_is_written`.
 - `unrelated-goes-through` (nominal): Given an idea that resembles nothing, when it is submitted, then it is written at once. Test: `an_idea_that_resembles_nothing_goes_through`.
 - `never-over-another` (limit): Given a name already taken, when something is submitted under it, then it is refused and the file is untouched. Test: `an_idea_that_resembles_nothing_goes_through`.
+- `other-words-are-shown` (nominal): Given a model and a settled decision, when the same idea is submitted in other words or in another language, then the decision is shown before anything is written. Test: `the_same_idea_in_other_words_or_another_language_is_shown`.
+- `without-a-model` (limit): Given no model reachable, when something is submitted, then it is compared by words and the answer says so. Test: `without_a_model_words_are_compared_and_the_answer_says_so`.
+- `model-changed` (limit): Given entries already computed, when the project names another model, then every entry is computed again and none of the former results is used. Test: `another_model_reads_everything_again_and_a_changed_text_alone`.
+- `rule-said-twice` (nominal): Given two rules that say one thing in two features, when repetitions are looked for, then the pair is named, and a rule replaced on purpose is not. Test: `a_rule_said_twice_is_found_and_one_replaced_on_purpose_is_not`.
+- `key-kept-from-others` (limit): Given a key for one host, when the project names the address of another, then the key is not sent. Test: `a_key_goes_to_the_host_it_is_for_and_nowhere_else`.

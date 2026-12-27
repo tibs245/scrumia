@@ -8,6 +8,10 @@
 - moment: design
 - about: feature/studio-links.own-browser
 - settled: 2026-12-25
+- other-words: Should a test site address launch in my regular browser or a built-in panel?
+- other-words: Do I keep my logins and extensions when a preview address is clicked?
+- other-words: Faut-il ouvrir la préversion dans le navigateur habituel plutôt que dans l'outil ?
+- other-words: Peut-on prévisualiser un site de test sans quitter l'application ?
 
 ## Why
 

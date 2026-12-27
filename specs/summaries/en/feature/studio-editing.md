@@ -8,12 +8,14 @@
 - `a-name-is-followed` [da6ce8c9]: A rule can change its name or its place: whatever named it follows.
 - `a-module-is-read-only` [71097b91]: What comes with a module is read here, and changed in the module.
 - `drafts-wait, left-and-found-again` [31f5d117]: You can go and read another page: what you were writing waits for you, until the window is closed.
+- `already-written-is-shown` [efbe772d]: While you write, the studio looks for what is already written. It never stops you from saving.
 - `where-it-opens` [d1bd7301]: An Edit button on each page, and on each unfolded rule. A shared rule says how many features it touches.
 - `one-line-at-a-time` [17d5d6ef]: One line for each sentence. You open the one you want to change.
 - `short-sentence-asked-again` [f81d68ef]: When you change the full sentence, the page asks whether the short one is still right.
 - `three-steps-of-a-criterion` [2c7b0a4c]: A criterion is written in three steps: given, when, then.
 - `a-type-is-chosen` [d17119c6]: You choose the type of a field in a list, then fill in its limits.
 - `link-by-searching` [64bd1ab5]: Type a few words to find a constraint, a contract, a rule or a criterion already there, and link it.
+- `already-written, said-already` [0a1ae5be]: Above the Save bar, you see what is close to your sentence. Open it, or use it instead of yours.
 - `share-a-rule, rule-taken-out-and-shared` [460e5b8b]: You can also take a rule from another feature: it becomes shared, written once for both.
 - `make-on-the-way, linked-to-something-new` [f3dc58a8]: Nothing fits? Create it on the spot, with the words you typed. It is already linked.
 - `start-from-nothing, contract-from-nothing` [97be0f2d]: The Create button starts a feature, a constraint, a contract, a mechanism or a kind of data.

@@ -10,6 +10,10 @@
 - about: data/brick.icon
 - settled: 2026-12-25
 - said: Les icones doivent être attribuables différement selon ce qu'il représente. Si toutes les contraine on le même icone cela n'aide pas à la lisibilité
+- other-words: Should every constraint card carry the same symbol, or its own symbol for its topic?
+- other-words: Would unique icons per item help people spot one among many, or just repeat the colour?
+- other-words: Chaque contrainte doit-elle avoir sa propre icône, ou toutes partager la même ?
+- other-words: Une même image pour toutes les contraintes aide-t-elle à repérer un élément précis ?
 
 ## Why
 

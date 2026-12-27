@@ -9,6 +9,10 @@
 - about: mechanism/find-a-module.withdrawn-declaration
 - about: mechanism/find-a-module.check-surface
 - settled: 2026-12-25
+- other-words: If a plugin disappears from the marketplace, will my project still pass its verification?
+- other-words: My project's tool vanished from the marketplace; will the next run quietly continue?
+- other-words: Que se passe-t-il si un paquet retiré du catalogue reste installé dans mon projet ?
+- other-words: Mon projet continue-t-il à fonctionner quand un module disparaît de la place de marché ?
 
 ## Why
 

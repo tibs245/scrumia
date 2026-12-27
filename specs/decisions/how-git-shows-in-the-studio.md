@@ -9,6 +9,10 @@
 - about: feature/studio-branches.one-move-at-a-time
 - settled: 2026-12-26
 - said: Bouton séparer je pense. Le bouton partager est plus un contexte / lien qui permettrai d'avoir un accés rapide à partager
+- other-words: Should sharing an answer be one button, or several separate steps with each shown?
+- other-words: Is one click to send an answer better than seeing each step separately?
+- other-words: Faut-il un seul bouton pour envoyer une réponse, ou plusieurs étapes visibles ?
+- other-words: Vaut-il mieux un bouton tout-en-un pour partager, ou des étapes bien séparées ?
 
 ## Why
 

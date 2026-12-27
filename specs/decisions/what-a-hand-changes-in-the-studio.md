@@ -9,6 +9,10 @@
 - about: feature/studio-editing
 - settled: 2026-12-27
 - said: Identifier la plupart des données éditables et permettre d'avoir des vues « édition » pour éditer à la main les détails de chaque partie. Pour les parties composables, il faudrait absolument un Combobox qui permet de rechercher et sélectionner une règle, contrainte, contrat, AC existant pour le lier. Et s'il n'existe pas, avoir une possibilité de la créer facilement et rapidement de manière ergonomique.
+- other-words: Could a person correct a typo on screen, skipping the files and any assistant?
+- other-words: Is there a form where each rule's fields are edited, linking existing items to it?
+- other-words: Peut-on corriger directement dans la page un mot erroné sans ouvrir de fichier ?
+- other-words: Faut-il passer par un fichier ou un assistant pour retoucher une règle affichée ?
 
 ## Why
 

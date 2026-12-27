@@ -11,6 +11,10 @@
 - about: feature/studio-preferences.reading-language
 - settled: 2026-12-26
 - said: Proposé d'avoir plusieurs traduction est effectivement un plus. Ce qui implique de maintenir à jour. Il faut configurer les langues des résumés disponible. Langue du projet principalement plus langue supplémentaire. Ici français
+- other-words: Can one repository offer its specs in several tongues, with a main one first?
+- other-words: Who decides which translations of the summaries exist, and who notices a missing one?
+- other-words: Un projet peut-il afficher ses résumés en plusieurs langues, avec une langue principale ?
+- other-words: Comment savoir quelle traduction des résumés est en retard sur les règles ?
 
 ## Why
 

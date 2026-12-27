@@ -9,6 +9,10 @@
 - about: feature/studio-home.tree
 - settled: 2026-12-24
 - said: vraiment la page d'accueil universelle, c'est, l'arbre, des features
+- other-words: Which screen should appear first when someone starts the app each morning?
+- other-words: Should the start page be a feature tree, a bare search box, or a list of pending work?
+- other-words: Quelle est la page d'accueil la plus utile pour tout le monde ?
+- other-words: Faut-il ouvrir sur l'arbre des fonctionnalités, une recherche, ou les tâches en attente ?
 
 ## Why
 

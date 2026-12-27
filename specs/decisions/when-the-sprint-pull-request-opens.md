@@ -9,6 +9,10 @@
 - about: mechanism/github-sprint-pull-request.opened-as-a-draft-at-design
 - about: mechanism/sprint-fast.checked-again-after-the-squash
 - settled: 2026-12-25
+- other-words: Should the combined review for a batch of tasks be created early as a draft?
+- other-words: Is it better to wait until every task is merged before creating the batch summary?
+- other-words: Faut-il créer la demande de fusion groupée dès le début, en brouillon ?
+- other-words: Attendre la fin de toutes les tâches avant d'ouvrir la vue d'ensemble, est-ce préférable ?
 
 ## Why
 

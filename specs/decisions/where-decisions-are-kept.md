@@ -10,6 +10,10 @@
 - about: feature/decision-register
 - settled: 2026-12-25
 - said: Garder dans le dépôt
+- other-words: Should each recorded choice sit as its own document inside the code repository?
+- other-words: Is it better to put every answer in the tickets, or in a file beside the code?
+- other-words: Faut-il consigner chaque choix dans un fichier versionné avec le code ?
+- other-words: Où archiver les réponses données pour que quelqu'un les retrouve plus tard ?
 
 ## Why
 

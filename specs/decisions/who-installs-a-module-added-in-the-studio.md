@@ -9,6 +9,10 @@
 - about: feature/studio-settings.installs-then-writes
 - settled: 2026-12-26
 - said: Construire les réglages (la maquette montrait : le bouton installe le module, puis ajoute une ligne à la configuration)
+- other-words: After I pick a plugin in settings, must I run something in the terminal myself?
+- other-words: Will the app fetch a chosen plugin and register it, or only show a command?
+- other-words: Une fois le module choisi dans les réglages, l'outil le télécharge-t-il lui-même ?
+- other-words: Faut-il taper soi-même une commande après avoir sélectionné un module ?
 
 ## Why
 

@@ -6,6 +6,7 @@
 - `state, reason` [88a881ee]: Chacune a un état, parmi `undecided`, `next`, `later` ou `declined`, et une raison toujours exigée.
 - `questions` [4b80626f]: Chacune liste ce qu'une personne doit encore trancher.
 - `changes, touches` [60a72fec]: Les modifications sont écrites comme les spécifications se liraient, et `touches` ne nomme que ce que la proposition concerne.
+- `other-words` [b53d8701]: D'autres façons de dire la même idée, gardées pour la reconnaître. Elles ne sont jamais écrites dans les spécifications.
 - `written-against-a-wording` [1db3d486]: Une modification qui reformule ou retire un fait garde une empreinte du texte d'origine, pour qu'une reformulation ultérieure se voie et ne s'écrase pas.
 - `declined-ones-stay` [9bad30ea]: Refusées ou reportées, les propositions restent dans le dossier, avec leur raison. Gardées seulement dans git, personne ne les trouve : l'idée est étudiée à nouveau.
 - `reason-required` [8fc21e8f]: La vérification des spécifications signale une erreur pour toute proposition sans raison ou à l'état inconnu.

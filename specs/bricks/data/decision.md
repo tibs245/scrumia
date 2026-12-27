@@ -20,6 +20,7 @@
 - `archived`: Optional: the day it was put away.
 - `sorted-by`: What it is about (bricks or rules), its impact if it is wrong (high, medium, low), its domain (product, UX, security, technical, data, legal, process), the moment it came up (design, development, review), and whether it blocks work.
 - `drawing`: Optional: a drawing of `specs/sketches/`, when seeing it says more than reading it.
+- `other-words`: Other ways the same question could be asked, used to notice it again and never shown as part of the answer.
 
 ## Rules
 

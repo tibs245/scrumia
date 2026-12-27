@@ -10,6 +10,10 @@
 - about: data/contract
 - settled: 2026-12-27
 - said: Bien prendre en compte une liste d'ENUM lié à leur contrainte. On peut s'inspirer de PgSQL pour être stricte. DATE, DATETIME, ENUM exact, taille des nombres, longueur des chaînes. Au niveau technique il pourra assouplir ou inversement selon la tech utilisée et les possibilités. Mais cela permet de s'accorder sur les différents types de données.
+- other-words: Should each field in an agreement state its maximum length, range and allowed choices?
+- other-words: Must every number and text field in an interface spec declare its size limits?
+- other-words: Faut-il préciser la longueur maximale et les bornes de chaque champ dans le contrat ?
+- other-words: Faut-il écrire la taille maximale des nombres et des textes, ou laisser chacun deviner ?
 
 ## Why
 

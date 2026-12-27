@@ -14,6 +14,7 @@
 - `quick-search` [e2bf1985]: Ctrl K, or ⌘ K on a Mac, opens the search from any screen. Empty, it offers the screens. Typing finds features, links, bricks, decisions, ideas and rules.
 - `keyboard-only` [acc2d319]: Arrow keys move through the answers, Enter opens the marked one, and Escape closes the search.
 - `whole-answers` [17b0d7a0]: From the search, one line leads to a page with everything close to the words typed.
+- `close-in-meaning, found-in-other-words` [0405efde]: With a model, the search also finds what is said in other words or another language. The answers by words show at once, without waiting.
 - `which-project` [e2f3ec5f]: Opened outside a project, the window asks for a folder.
 - `opens-on-the-tree, unfolds-on-its-bricks` [ab1eeaa9]: Every feature shows in the tree, older ones marked as not converted, and unfolding a feature shows its bricks, then theirs in turn.
 - `drawer-without-leaving` [dc53c34a]: A drawer opened from the keyboard shows its whole purpose, and Escape closes it with the focus back on the feature.

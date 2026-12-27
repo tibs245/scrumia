@@ -10,6 +10,10 @@
 - about: feature/decision-register.translate-on-request
 - settled: 2026-12-26
 - said: Concernant les décisions je pense que ce serais bénéfique mais de manière temporaire. Dans l'outils. La traduction étant que du confort mais un risque de qui-quopros lié à la traduction. De plus inutile que ce soit permanent.
+- other-words: Could a record be shown in French on demand without keeping a translated copy?
+- other-words: Is a translation kept in the project worth it, or just a temporary one for reading?
+- other-words: Peut-on afficher une version traduite à la demande, sans la garder dans le dépôt ?
+- other-words: Faut-il garder une copie française permanente des choix, ou la générer seulement quand on la lit ?
 
 ## Why
 

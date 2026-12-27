@@ -10,6 +10,10 @@
 - about: feature/studio-home.area-is-a-tag
 - settled: 2026-12-25
 - said: Couleur par nature et tag de couleur par domaine
+- other-words: Should the bright shade show a rule's type, with a faint label for its topic?
+- other-words: Is it better to tint each line by its subject alone, ignoring the type?
+- other-words: La couleur doit-elle indiquer le type d'élément, avec le domaine en petite étiquette ?
+- other-words: Faut-il colorier selon le sujet seulement, ou distinguer d'abord la nature de l'élément ?
 
 ## Why
 

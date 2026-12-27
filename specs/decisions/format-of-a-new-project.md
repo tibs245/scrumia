@@ -9,6 +9,10 @@
 - about: feature/composed-specs.new-projects-start-composed
 - settled: 2026-12-26
 - said: Oui bien sûr, il faut que tous les modules / plugins soient retravaillés pour être adaptés et mis à jour avec le nouveau format
+- other-words: Should a fresh repository start with small linked files or with a folder per feature?
+- other-words: Is it better to begin today with connected small files, or the old folder layout?
+- other-words: Faut-il partir sur de petits fichiers liés entre eux plutôt qu'un dossier par fonctionnalité ?
+- other-words: Quelle organisation choisir pour les spécifications : fichiers imbriqués ou dossiers séparés ?
 
 ## Why
 

@@ -8,6 +8,10 @@
 - moment: design
 - about: mechanism/module-contribution.bricks
 - settled: 2026-12-25
+- other-words: After a plugin update changes wording I depend on, will my copy change too?
+- other-words: Should I pin an older plugin edition until I choose to move forward?
+- other-words: Une mise à jour de plugin qui reformule une règle s'applique-t-elle automatiquement ?
+- other-words: Faut-il figer la version d'un plugin tant qu'on n'a pas décidé de la changer ?
 
 ## Why
 

@@ -34,6 +34,7 @@
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
 - `whole-answers`: The last of the rules found leads to a page with all that is close to the words typed, each with more of its text.
+- `close-in-meaning`: In the window and when a model is there, what says the same in other words, or in another language, joins the answers a moment later, under a heading of its own. The words never wait for it.
 - `which-project`: Opened outside any project, the window asks for a folder instead of showing an empty tree.
 
 ## Criteria
@@ -47,6 +48,7 @@
 - `picture-already-taken` (limit): Given a picture another brick carries, when it is asked for, then it is refused and that brick is named. Test: `a_picture_is_given_once_and_written_with_the_brick`.
 - `tags-narrow-the-tree` (nominal): Given features of which some have a contract, when that mark is chosen, then only those remain. Test: `studio/tests/page.js`.
 - `shortcut-to-a-feature` (a11y): Given any screen, when the person presses the shortcut, types part of a name and presses Enter, then that feature opens, without a mouse. Test: `studio/tests/page.js`.
+- `found-in-other-words` (nominal): Given a rule written in English and a model, when it is searched in French, then it is offered. Test: `studio/tests/editing.js`.
 - `shortcut-to-a-view` (nominal): Given the search just opened, when nothing is typed, then every screen is offered, and choosing one opens it. Test: `studio/tests/page.js`.
 - `no-answer-is-said` (limit): Given words nothing matches, when they are typed, then the search says so and Enter leads nowhere. Test: `studio/tests/page.js`.
 - `escape-gives-the-focus-back` (a11y): Given the search opened from a link that had the focus, when the person presses Escape, then the search closes and the link has the focus again. Test: `studio/tests/page.js`.

@@ -9,6 +9,10 @@
 - about: mechanism/github-ticket-lifecycle.to-done
 - about: mechanism/github-ticket-lifecycle.to-done-with-the-sprint
 - settled: 2026-12-25
+- other-words: After a pull is accepted, does the board column change without anyone touching it?
+- other-words: Is there an automation that shifts the item to a finished column once code lands?
+- other-words: Une fois le code fusionné, la carte passe-t-elle seule dans la colonne terminée ?
+- other-words: Faut-il déplacer manuellement la tâche achevée sur le tableau après validation ?
 
 ## Why
 

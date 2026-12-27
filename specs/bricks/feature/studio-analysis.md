@@ -28,9 +28,11 @@
 - `parts`: The same parts are listed under the bar with their words, their share and how many others include them. Each unfolds on its text, read with this feature's values.
 - `counted-checks`: It says why it exists, it has criteria, every criterion names a test, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The longest sentence to read is given beside them.
 - `all-features`: The table of all features compares them on the same scale, the heaviest first, each with its own bar. Before it, what stands out is said in a sentence: those that weigh more than twice the middle one, and those no automated test covers, each named. Under a feature, what it does not have yet is written out.
+- `said-twice`: On request, the screen lists the sentences that may say one thing, side by side, the closest first. It says that many are two different things: a person decides.
 
 ## Criteria
 
 - `weighed-with-its-values` (nominal): Given a feature that includes a brick with a parameter, when it is weighed, then the words are those of the text with its value in place. Test: `a_feature_weighs_what_it_includes_with_its_own_values`.
 - `manual-check-is-not-a-test` (limit): Given criteria of which one names a test and another says none is automated, when they are counted, then only the first counts. Test: `a_criterion_counts_as_tested_only_when_it_names_an_automated_test`.
 - `pointing-names-the-part` (nominal): Given the analysis of a feature and that of all, when the pointer is on a part of a bar, then its name, its words, its share and what it means show, and in the first its line is marked. Test: `studio/tests/page.js`.
+- `pair-is-named` (nominal): Given one rule written in two features in other words, when repetitions are looked for, then both sentences stand side by side. Test: `studio/tests/editing.js`.

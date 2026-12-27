@@ -8,6 +8,10 @@
 - moment: development
 - about: mechanism/claude-md-claims.no-file-no-claim
 - settled: 2026-12-25
+- other-words: Will the health check complain if the instructions document is still missing?
+- other-words: Must a brand-new repository have an instructions note before the tool accepts it?
+- other-words: Un dépôt sans fichier d'instructions pour l'agent bloque-t-il la vérification ?
+- other-words: Faut-il absolument écrire le fichier d'instructions avant de lancer le contrôle ?
 
 ## Why
 

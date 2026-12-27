@@ -9,6 +9,10 @@
 - about: mechanism/composition-preset
 - settled: 2026-12-25
 - said: Construire le pack
+- other-words: If I add the ready-made pack for a mobile app, will its helper pieces come along?
+- other-words: Is one starter bundle enough for a phone app, or must I add its extras manually?
+- other-words: Le paquet prêt à l'emploi pour application mobile installe-t-il seul ses modules annexes ?
+- other-words: Faut-il ajouter à la main les six compléments après avoir choisi le pack mobile ?
 
 ## Why
 

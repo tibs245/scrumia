@@ -37,6 +37,7 @@
 - `numbered-sketch`: The sketch stands beside the rules it draws, joined by a number, at the size of each screen it is made for: phone, half screen, whole screen. It is laid out at that width, then shrunk to the room there is. What a rule draws is filled where it stands, its number on the corner: nothing in the drawing moves for it. A thick plain frame is a card that holds others, a thin one with a pattern is a section, a dotted one a detail. What the person has without the feature is grey. One action shows it large, over the whole window with nothing beside it, whatever the size chosen.
 - `readers`: Ready-made readings choose the types for a product reader, a developer or a tester.
 - `relations`: One brick stands in the centre, what it includes on one side gathered by kind, the features it shares them with on the other gathered by area. A solid line includes directly, a dashed one through another brick. Pointing at a brick lights up its lines, choosing it opens the drawer, and any brick can be put in the centre.
+- `see-also`: In the window, the page of a brick ends with four at most of what says something close elsewhere while nothing links them. Nothing close, and it is not there.
 - `what-a-change-reaches`: The relations open on what changing this brick would touch: how many features and how many of them no test covers, which apps, which contracts. It is worked out from the specs, not from the code, and the page says so.
 - `circles-are-shown`: When apps each wait for the other, or kinds of data each hold the other, the circle is drawn with the way round, what it costs, and one way to undo it.
 - `advice-before-a-change`: What is worth doing first follows, each with its reason: write a missing test, finish the examples of a contract, change it on its own when several features are reached, keep the former answer for a while when several apps call it. Nothing is said when nothing is needed.
@@ -51,6 +52,7 @@
 ## Criteria
 
 - `every-brick-is-on-the-map` (nominal): Given a folder with composed specs, when the map is opened, then it shows every brick. Test: `studio/tests/window.js`.
+- `close-without-a-link` (nominal): Given a rule that another feature says in other words, when the page of either is read, then it names the other. Test: `studio/tests/editing.js`.
 - `the-copy-asks-nobody` (limit): Given a drawing that names an address outside, when the copy is read, then nothing is asked of it. Test: `studio/tests/page.js`.
 - `markup-stays-text` (limit): Given a fact holding markup, when the copy is written, then it shows as text and closes nothing. Test: `the_exported_page_carries_its_data_and_cannot_be_broken_by_it`.
 - `narrow-screen-fits` (a11y): Given a screen 390 pixels wide, when each screen is opened, then nothing scrolls sideways. Test: `studio/tests/page.js`.

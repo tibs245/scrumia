@@ -9,6 +9,10 @@
 - about: mechanism/news-for-agents
 - settled: 2026-12-24
 - drawing: sketches/news-for-agents.html
+- other-words: How can a helper catch up on what was modified since it began?
+- other-words: Is there a quick summary of recent edits that a parallel worker can request?
+- other-words: Comment un assistant qui travaille en parallèle est-il informé des modifications récentes ?
+- other-words: Comment prévenir les autres sessions en cours qu'une règle a changé ?
 
 ## Why
 

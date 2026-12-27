@@ -8,3 +8,7 @@
 - touches: feature/execution-policy
 - touches: constraint/work-item-form
 - touches: mechanism/retrospective
+- other-words: Who actually looks at logged deviations and gaps that nobody has been assigned to review?
+- other-words: At what count does a pile of logged exceptions become a warning worth acting on?
+- other-words: Qui consulte les écarts et les dérogations consignés, et à quelle occasion ?
+- other-words: À partir de combien d'exceptions faut-il déclencher une alerte sur les écarts notés ?

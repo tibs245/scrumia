@@ -3,6 +3,10 @@
 - state: undecided
 - reason: A known limit of the three session mods. Two windows on one project can lose a question, a ticket or a sprint. One shared brick changes, so all three follow.
 - question: Has it been seen in use, or is it only possible on paper?
+- other-words: Can data vanish when two open windows update one project simultaneously?
+- other-words: Could simultaneous saves from separate sessions overwrite a question or a sprint?
+- other-words: Deux fenêtres ouvertes sur un même projet peuvent-elles s'écraser mutuellement ?
+- other-words: Une question ou un ticket peut-il disparaître si l'on écrit en parallèle ?
 
 ## Changes
 

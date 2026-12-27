@@ -10,6 +10,7 @@
 - `by, archived` [5e0d0bd7]: Elle peut aussi dire quel compte a tranché, et le jour où elle a été archivée.
 - `sorted-by` [a692ccc7]: Chaque décision indique son sujet, son impact si elle est fausse, son domaine, le moment où elle est née et si elle bloque le travail.
 - `drawing` [c83b6d8f]: Un schéma est facultatif, pour quand le voir en dit plus que le lire.
+- `other-words` [e44e6cdf]: D'autres façons de poser la même question, gardées pour la reconnaître. Elles ne font pas partie de la réponse.
 - `short-form` [6bae1018]: En bref, une ligne calculée donne la question, la réponse, qui a tranché, quand et l'impact. Un agent ne voit rien de plus avant de l'ouvrir ; le studio montre une carte.
 - `priority-is-computed` [91f5ec3d]: Les questions ouvertes passent d'abord, puis celles qu'un agent a tranchées seul. Dans chaque groupe, le bloquant vient en tête, puis l'impact, puis le nombre de fonctionnalités touchées.
 - `person-in-their-words` [9630f580]: Une décision tranchée par une personne garde ses mots, dans la langue employée ; sans eux, un agent ne peut pas la lui attribuer. Choisie dans le studio sans raison donnée, elle dit seulement cela.

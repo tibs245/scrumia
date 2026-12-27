@@ -9,6 +9,7 @@
 - `parts` [ff683b5c]: Under the bar, each part unfolds on its text, with its words, its share and how many others include it.
 - `counted-checks` [82ab91c4]: Each check is yes or no, never by colour alone: why it exists, its criteria, a named test for each, a limit case, a drawn screen.
 - `all-features` [477d53e2]: All the features are compared on one scale, the heaviest first. What stands out is said before the table, and what each still lacks is written under it.
+- `said-twice, pair-is-named` [a7e96178]: One button looks for the sentences that may say the same thing, and puts them side by side. You decide.
 - `weighed-with-its-values` [12962778]: A feature that includes a brick with a parameter is weighed with the words of its text, the value in place.
 - `manual-check-is-not-a-test` [efb5d8ec]: When one criterion names a test and another says none is automated, only the first counts.
 - `pointing-names-the-part` [791ff54e]: Pointing at a part of a bar gives its name, its words, its share and what it means.

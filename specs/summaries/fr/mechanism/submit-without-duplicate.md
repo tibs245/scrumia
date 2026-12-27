@@ -2,9 +2,24 @@
 
 - `serves` [b453f71a]: Avant de proposer une idée, vous savez si elle est déjà tranchée ou refusée, et pourquoi.
 - `origin` [271d6511]: Les idées refusées n'étaient gardées nulle part : elles revenaient, et on les étudiait de nouveau.
-- `compared-on-entry` [e1faa5af]: Chaque nouvelle idée est comparée aux autres, refusées comprises. Si l'une lui ressemble, rien n'est écrit et leurs résumés s'affichent. Une recherche simple donne les cinq plus proches, sans bloquer.
+- `compared-on-entry` [8829efda]: Chaque nouvelle idée est comparée aux autres, refusées comprises, et aux règles, aux parcours et aux ADR. Ce qui lui ressemble s'affiche avant que rien ne soit écrit.
 - `look-then-judge` [3abe0b57]: Qui soumet ouvre les proches. Si question et raisons tiennent, c'est un choix connu : on s'arrête. Sinon il dit la raison non pesée et resoumet en nommant celles lues.
-- `resembles-by-its-words` [fbc0c58c]: Deux textes se ressemblent par leurs mots rares, les mots communs à toutes les spécifications comptant peu.
-- `limit-other-words` [e33742e5]: Limite connue : la même idée dite en termes tout autres n'est pas repérée.
+- `resembles-by-its-words` [72717ccc]: Sans modèle, deux textes se ressemblent par leurs mots rares, les mots communs à toutes les spécifications comptant peu.
+- `resembles-by-its-meaning` [1eeedb49]: Avec un modèle, deux textes qui veulent dire la même chose sont proches, quels que soient les mots ou la langue.
+- `two-lists` [0cb05f17]: Trois décisions ou idées sont montrées, puis cinq autres textes.
+- `never-refused-on-a-score` [d9e91665]: L'outil montre les plus proches ; c'est le lecteur qui juge si c'est la même chose.
+- `closest-both-ways, said-to-differ` [ea0d48b8]: Le studio montre deux phrases seulement si chacune est la plus proche de l'autre, et plus que d'habitude. Les règles qui se remplacent exprès, ou déjà liées, sont laissées de côté.
+- `what-is-indexed` [afa9a43c]: Chaque texte est comparé avec son titre, et un long document paragraphe par paragraphe.
+- `model-per-project, default-model` [740fd46c]: Le projet choisit le modèle et l'endroit où il tourne. Sinon, c'est `voyage-4-nano`, sur votre machine, avec Ollama.
+- `recommended-on-ovh` [d8110d60]: Sans modèle sur la machine, `Qwen3-Embedding-8B` chez OVH est celui conseillé.
+- `said-in-other-words, a-miss-is-kept` [c4153a33]: Chaque décision et chaque idée garde d'autres façons de la dire. Si un doublon est vu trop tard, les mots qui l'avaient manqué sont ajoutés.
+- `key-outside-the-repository` [bdd6cec0]: Une clé n'est jamais écrite dans le projet, et ne va qu'au service pour lequel elle est faite.
+- `leaving-the-machine-is-said` [c16eba86]: Un texte ne quitte la machine que si le projet a choisi un service ailleurs, et la réponse dit lequel.
+- `optional` [489c45d0]: Sans modèle, ce sont les mots qui sont comparés, et la réponse le dit.
+- `cache-on-the-machine` [d2c350c8]: Ce que le modèle a lu est gardé sur votre machine : seul ce qui change est relu.
+- `limit-other-words` [1964455c]: Limite connue : avec un modèle, environ une idée reformulée sur six n'est toujours pas montrée. Sans modèle, elle est rarement repérée.
 - `known-choice-is-shown, written-once-looked-at` [6c079922]: Une idée déjà tranchée est affichée avec sa réponse, son auteur et sa date, sans rien écrire. Soumise à nouveau en nommant la décision consultée, elle est écrite.
 - `unrelated-goes-through, never-over-another` [5f746372]: Une idée qui ne ressemble à rien est écrite aussitôt. Un nom déjà pris est refusé, le fichier restant intact.
+- `other-words-are-shown, without-a-model, model-changed` [f9eb6bce]: Une idée déjà tranchée s'affiche même dite autrement ou dans une autre langue. Sans modèle, la réponse dit que les mots ont été comparés. Avec un autre modèle, tout est relu.
+- `rule-said-twice` [b5e7dbeb]: Une règle écrite dans deux fonctionnalités est trouvée.
+- `key-kept-from-others` [cdd5daaf]: Un projet qui indique une autre adresse n'obtient pas votre clé.

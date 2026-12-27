@@ -16,6 +16,7 @@
 - `quick-search` [e282fa83]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche depuis n'importe quel écran. Vide, elle propose les écrans. En tapant, elle trouve fonctionnalités, liens, briques, décisions, idées et règles.
 - `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
 - `whole-answers` [6a408a39]: Depuis la recherche, une ligne mène à une page avec tout ce qui est proche des mots tapés.
+- `close-in-meaning, found-in-other-words` [937064fb]: Avec un modèle, la recherche trouve aussi ce qui est dit avec d'autres mots ou dans une autre langue. Les réponses par les mots s'affichent tout de suite, sans attendre.
 - `which-project` [4cb2565a]: Ouverte hors d'un projet, la fenêtre demande un dossier.
 - `opens-on-the-tree, unfolds-on-its-bricks` [7de9638e]: Chaque fonctionnalité figure dans l'arbre, les anciennes marquées comme non converties, et déplier une fonctionnalité montre ses briques, puis celles de chacune à leur tour.
 - `drawer-without-leaving` [6314350e]: Un tiroir ouvert au clavier montre tout son but, et Échap le ferme en rendant le focus à la fonctionnalité.

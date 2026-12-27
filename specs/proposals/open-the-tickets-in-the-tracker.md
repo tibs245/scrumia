@@ -3,6 +3,10 @@
 - state: undecided
 - reason: Approving prints the tickets and someone creates them by hand. Doing it at once would save a step, but writes to a shared place from a local tool.
 - question: Does the tool create them itself, or hand them to the tracker module, which already owns that?
+- other-words: Once a plan is accepted, should its tasks land on the board without manual entry?
+- other-words: Why must someone copy the approved task list into the board by hand?
+- other-words: Une fois la proposition validée, faut-il créer les tâches sans les recopier à la main ?
+- other-words: Peut-on envoyer la liste approuvée directement au tableau, sans étape manuelle ?
 
 ## Changes
 

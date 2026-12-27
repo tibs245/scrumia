@@ -4,6 +4,10 @@
 - reason: Seen from a page being built, know which feature and which rules each part comes from. It needs marks in the page, so work in every project, and whether marks are needed at all is not known.
 - question: Are marks in the page needed, or is knowing the address of a feature's page enough?
 - question: Local only, or staging as well?
+- other-words: Can I click an element on a preview and see which spec governs it?
+- other-words: Could a tester point at a button and read the rules it should follow?
+- other-words: Peut-on relier un élément affiché en test à la spécification qui le décrit ?
+- other-words: Faut-il des repères invisibles dans l'interface pour retrouver les règles d'un écran ?
 
 ## Changes
 

@@ -15,6 +15,7 @@
 - `numbered-sketch` [5005c32b]: The sketch stands with the rules it draws, joined by a number. Its frames tell a card from a section and from a detail. It shows at each size of screen, or large with nothing around it.
 - `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
 - `relations` [6ed20477]: One brick stands in the centre, with what it includes and the features sharing it.
+- `see-also, close-without-a-link` [767a9775]: At the foot of a page, “See also” names what says something close elsewhere, when nothing links them yet.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.
 - `narrow-screen` [b866a5b4]: On a narrow screen, lines disappear and columns stack. Everything stays reachable.
 - `local` [d42350ec]: It rereads a local folder at each reload, since an agent may write to it. The network serves only when asked: to read the tickets, or to translate a decision.

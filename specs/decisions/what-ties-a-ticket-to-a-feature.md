@@ -9,6 +9,10 @@
 - about: feature/studio-board.tied-by-name
 - settled: 2026-12-25
 - said: Oui tu peux relié au feature par le nom.
+- other-words: How does a page list the work items linked to a given topic?
+- other-words: Should each theme get a GitHub label, or should its name simply appear in the card?
+- other-words: Comment retrouver les tickets en cours liés à une fonctionnalité donnée ?
+- other-words: Faut-il une étiquette par thème sur GitHub, ou suffit-il d'écrire son nom dans le ticket ?
 
 ## Why
 

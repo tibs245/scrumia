@@ -9,6 +9,10 @@
 - about: feature/local-tracking.key-from-the-main-root
 - about: feature/local-tracking.key-override
 - settled: 2026-12-25
+- other-words: Is there a way to make two projects point at the same ticket store on purpose?
+- other-words: Could I redirect the saved tickets to another folder with an environment setting?
+- other-words: Peut-on indiquer une autre place de stockage pour les tickets grâce à une variable ?
+- other-words: Faut-il une variable d'environnement pour orienter les tests vers leur propre espace ?
 
 ## Why
 

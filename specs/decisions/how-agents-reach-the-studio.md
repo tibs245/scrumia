@@ -10,6 +10,10 @@
 - about: mechanism/news-for-agents
 - settled: 2026-12-26
 - said: Garder la commande
+- other-words: Is a plain terminal instruction enough, or should assistants get a built-in connector?
+- other-words: Must every assistant own a terminal, or could a small background service answer its questions?
+- other-words: Faut-il un serveur d'outils pour les assistants, ou suffit-il de la ligne de commande ?
+- other-words: Un assistant sans terminal peut-il lire les règles autrement que par une commande ?
 
 ## Why
 

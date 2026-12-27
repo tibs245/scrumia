@@ -8,6 +8,10 @@
 - moment: design
 - about: feature/studio-board.one-reader
 - settled: 2026-12-25
+- other-words: Should the interface query the project directly, or reuse the helper scripts?
+- other-words: Would the screen and the helper each pull tickets separately, or share one reader?
+- other-words: L'écran doit-il interroger GitHub directement, ou passer par l'outil déjà utilisé ?
+- other-words: Faut-il un second lecteur des tickets dans l'application, ou un seul partagé ?
 
 ## Why
 

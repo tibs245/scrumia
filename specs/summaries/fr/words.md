@@ -422,8 +422,6 @@
   - Rien n'y mène
 - Nothing new
   - Rien de nouveau
-- Notice a duplicate by its meaning, with a model the project chooses
-  - Reconnaître un doublon à son sens, avec un modèle au choix du projet
 - Objective: a person can take their data away.
   - Objectif : une personne peut emporter ses données.
 - Offer several work item forms

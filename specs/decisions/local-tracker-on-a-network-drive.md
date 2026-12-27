@@ -9,6 +9,10 @@
 - about: feature/local-tracking.one-machine-one-filesystem
 - about: feature/local-tracking.why-mkdir
 - settled: 2026-12-25
+- other-words: Can two teammates safely edit ticket files stored in a shared office folder?
+- other-words: Is it safe to keep the work list on a server share used by several people?
+- other-words: Peut-on stocker les tickets sur un partage réseau utilisé par plusieurs personnes ?
+- other-words: Deux collègues qui ouvrent les mêmes fichiers depuis un dossier partagé risquent-ils de tout perdre ?
 
 ## Why
 

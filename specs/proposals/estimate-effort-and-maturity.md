@@ -3,6 +3,10 @@
 - state: undecided
 - reason: Size alone does not say how much work a feature is, nor how solid its specification is. Counting gives indications; a grade needs a scale somebody chose.
 - question: Which maturity scale is meant: the one with traceability and reuse, whose reference is still to be found?
+- other-words: How could the studio show how big a feature is and how well it is written?
+- other-words: Can we score a spec's completeness without pretending to predict the days of work?
+- other-words: Comment indiquer la taille d'une fonctionnalité et la solidité de sa spécification ?
+- other-words: Peut-on juger la qualité d'un cahier des charges sans inventer une durée de travail ?
 
 ## Changes
 

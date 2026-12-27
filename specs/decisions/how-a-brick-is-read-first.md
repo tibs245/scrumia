@@ -11,6 +11,10 @@
 - about: feature/studio-map.length
 - settled: 2026-12-25
 - said: il faut que ce soit en liste et par ordre. Règle, Contrainte, Contrat (Données ?), Critère d'acceptance. Et l'origine si elle est custom ou si elle vient d'une plugins
+- other-words: Should the requirements of one page be grouped by kind or listed piece by piece?
+- other-words: Is it clearer to see each shared block as its own card, or sorted into lists by type?
+- other-words: Vaut-il mieux lister les règles par type, dans le même ordre, ou par bloc partagé ?
+- other-words: Comment présenter les exigences d'une fonctionnalité pour qu'on les retrouve toujours au même endroit ?
 
 ## Why
 

@@ -8,6 +8,7 @@
 - `by, archived` [f36412eb]: It may also say which account settled it, and the day it was archived.
 - `sorted-by` [56d217a4]: Each decision records its subject, its impact if wrong, its domain, when it came up, and whether it blocks work.
 - `drawing` [f45bbe3e]: A drawing is optional, for when seeing it says more than reading it.
+- `other-words` [a1ac9482]: Other ways to ask the same question, kept to notice it again. They are not part of the answer.
 - `short-form` [4bcd1a17]: The question, the answer, who settled it, when and the impact form one line, computed from the file. Agents see no more until they open it; the studio shows a card.
 - `priority-is-computed` [b6e8ecdc]: Open questions come first, then those an agent settled alone. Within each group, blocking items come first, then impact, then the number of features reached.
 - `person-in-their-words` [a215e345]: A decision settled by a person keeps their words, in the language they used; without them, an agent cannot say it is theirs. Chosen in the studio without a reason, it says just that.

@@ -9,6 +9,10 @@
 - about: constraint/unattended-merge.value-space-is-a-list
 - about: feature/dev-flow
 - settled: 2026-12-25
+- other-words: Which value in the settings file blocks every change from landing on its own?
+- other-words: Should a repository write an empty list or the word none to forbid automatic changes?
+- other-words: Comment indiquer dans le fichier de configuration qu'aucune modification ne doit partir seule ?
+- other-words: Faut-il écrire une liste vide ou le mot none pour interdire les fusions automatiques ?
 
 ## Why
 
