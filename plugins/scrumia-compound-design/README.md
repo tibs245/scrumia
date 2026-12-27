@@ -26,6 +26,10 @@ How a component library exposes a parent with parts — `<Tabs>` with `<Tabs.Tab
 | `docs/solid.md` | Translating the principle into Solid's `createContext` |
 | `docs/angular.md` | Translating the principle into Angular's service or `inject()` |
 
+## Source
+
+The single authority for the pattern is [patterns.dev — Compound Pattern](https://www.patterns.dev/react/compound-pattern/).
+
 ## Settings it reads
 
 None. The plugin documents a pattern; the implementation module of the app, when it has one, carries the framework-specific conventions it relies on.

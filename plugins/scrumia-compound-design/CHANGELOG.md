@@ -19,6 +19,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - The recommended examples toggle with a `<button>`, no longer with a clickable `<div>` that no
   keyboard reaches.
 - `README.md` no longer names two implementation modules that do not exist.
+### Changed
+- The README cites the pattern's source; the audit says its trace is read by hand, not by a script.
 
 ## [0.1.0] - 2026-08-14
 ### Added

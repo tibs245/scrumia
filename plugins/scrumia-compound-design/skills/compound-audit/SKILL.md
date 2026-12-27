@@ -25,7 +25,7 @@ For each rule, one finding or zero. Findings name the file, the rule by its name
 
 A child whose parent state passes through three or more prop levels. Two is fine; the threshold is the third. The first two levels are usually a parent's own composition — `<Tabs>` passing `value` to `<Tabs.List>` is internal. The third is the consumer-implied shape: `<Tabs.List>` passing `value` to `<Tabs.Trigger>`. Context (or `provide`/`inject`, or signals, or a service) is the medium for that reach.
 
-The detector traces the value's path: if it crosses a `<Context.Provider>` (React), a `provide()` call (Vue), a Solid `<Context.Provider>`, or an Angular injection token, the chain is justified. Otherwise, three or more levels is a finding.
+Trace the value's path by reading it; no script does it, so the finding is a judgment to verify. If it crosses a `<Context.Provider>` (React), a `provide()` call (Vue), a Solid `<Context.Provider>`, or an Angular injection token, the chain is justified. Otherwise, three or more levels is a finding.
 
 ### Rule 2 — sub-components-co-located
 
