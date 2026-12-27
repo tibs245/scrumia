@@ -25,9 +25,36 @@ It's not the only possible split. A solo project with no strong business stakes 
 
 ## Step 1 — Read the configuration
 
-`scrumia-init` is the writer of this schema — it seeds `settings.team` in `.scrumia/config.yaml` at Step 3 of its own `SKILL.md`, in exactly the shape below. This module only reads and adjusts it; if the two shapes ever disagree, `scrumia-init`'s template is the one to fix.
+`scrumia-init` is the writer of this schema — it seeds this configuration in `.scrumia/config.yaml` at Step 3 of its own `SKILL.md`, in exactly the shape below. This module only reads and adjusts it; if the two shapes ever disagree, `scrumia-init`'s template is the one to fix.
 
 ```yaml
+modules:
+  "tibs245/scrumia:scrumia-teams":
+    params:
+      execution:               # read by scrumia-pick-model — see Step 3
+        unlabeled: sonnet
+        unrated_risk: medium
+        labels:
+          scope_prefix: "scope/"
+          risk_prefix: "risk/"
+        # Capability order, weakest to strongest: sonnet < opus < fable — see Step 3.
+        # Opus is the ceiling a seeded cell may name; fable is opted into by hand.
+        matrix:
+          S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
+          M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
+          L:  { low: opus,          medium: opus,          high: opus,          critical: opus }
+          XL: { low: split_or_opus, medium: split_or_opus, high: split_or_opus,  critical: split_or_opus }
+      escalation:
+        to_human:                    # what always escalates to the human
+          - disagreement between roles
+          - missing business rule
+          - contract change consumed by another app
+      sprint:
+        max_tickets: 5               # beyond this, human review saturates
+        design:
+          model: opus                # writes the sprint design (scrumia-sprint Step 2b) — see Step 4b
+
+# Read by several modules, so it stays under settings:
 settings:
   team:
     roles:
@@ -37,31 +64,16 @@ settings:
         enabled: true
       - name: tech
         enabled: true
-    execution:               # read by scrumia-pick-model — see Step 3
-      unlabeled: sonnet
-      unrated_risk: medium
-      labels:
-        scope_prefix: "scope/"
-        risk_prefix: "risk/"
-      # Capability order, weakest to strongest: sonnet < opus < fable — see Step 3.
-      # Opus is the ceiling a seeded cell may name; fable is opted into by hand.
-      matrix:
-        S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
-        M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
-        L:  { low: opus,          medium: opus,          high: opus,          critical: opus }
-        XL: { low: split_or_opus, medium: split_or_opus, high: split_or_opus,  critical: split_or_opus }
-    escalation:
-      to_human:                    # what always escalates to the human
-        - disagreement between roles
-        - missing business rule
-        - contract change consumed by another app
-    sprint:
-      max_tickets: 5               # beyond this, human review saturates
-      design:
-        model: opus                # writes the sprint design (scrumia-sprint Step 2b) — see Step 4b
 ```
 
-If `settings.team` is absent, propose these values and write them. There is no `sprint.parallel` key: every sprint runs one isolated worktree per ticket unconditionally (`scrumia-sprint`, Step 3) — a setting nothing reads is worse than no setting, so it isn't offered.
+The blocks under `params:` are this module's own. Read each through the cascade, never out of the file — `settings.team.<block>` is where it sat before, and the resolver still reads it:
+
+```bash
+scrumia-extends --settings <this module's key> \
+  --legacy team.execution=execution --legacy team.escalation=escalation --legacy team.sprint=sprint
+```
+
+If these are absent, propose these values and write them. There is no `sprint.parallel` key: every sprint runs one isolated worktree per ticket unconditionally (`scrumia-sprint`, Step 3) — a setting nothing reads is worse than no setting, so it isn't offered.
 
 ## Step 2 — Adjust the roles
 

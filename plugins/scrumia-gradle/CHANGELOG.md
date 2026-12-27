@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 
 ### Fixed
 - `scrumia-gradle-audit` names a broken rule by its guide, no longer by a number that no spec holds.

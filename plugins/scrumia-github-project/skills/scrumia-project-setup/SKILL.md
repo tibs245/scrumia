@@ -21,17 +21,26 @@ The cost of the opposite choice is real: dependence on GitHub, nothing readable 
 
 ## Step 2 — Read the configuration
 
+This module's configuration sits under its own `params:` in `.scrumia/config.yaml`:
+
 ```yaml
-settings:
-  tracker:
-    project: "My project"     # name of the GitHub Project
-    columns:                  # the states of the flow
-      - Backlog
-      - Ready for dev
-      - To dev
-      - In progress
-      - In review
-      - Done
+modules:
+  "tibs245/scrumia:scrumia-github-project":
+    params:
+      project: "My project"     # name of the GitHub Project
+      columns:                  # the states of the flow
+        - Backlog
+        - Ready for dev
+        - To dev
+        - In progress
+        - In review
+        - Done
+```
+
+Read it through the cascade, never out of the file — `settings.tracker` is where it sat before, and the resolver still reads it:
+
+```bash
+scrumia-extends --settings <this module's key> --legacy tracker
 ```
 
 If absent, propose these values and write them. The columns reflect the real flow: a raw ticket lands in `Backlog`, leaves it once refined and scoped (`Ready for dev`), enters a sprint (`To dev`), then follows its execution.
@@ -80,7 +89,7 @@ A GitHub label description stops at 100 characters, and the owner reference spen
 
 Scope and risk are two axes, not one scale. A one-line change to a payment rule is `scope/S` and `risk/critical`; a large but mechanical rename is `scope/L` and `risk/low`. Collapsing them into a single "priority" is what makes small dangerous changes get executed casually.
 
-If the project already labels its tickets, keep its vocabulary and map it in `settings.team.execution.labels` (`scrumia-team-setup`, Step 3) rather than relabelling an existing backlog.
+If the project already labels its tickets, keep its vocabulary and map it in `execution.labels`, under the team module's own `params:` (`scrumia-team-setup`, Step 3), rather than relabelling an existing backlog.
 
 ## Step 3b — Set up what keeps the board readable
 
@@ -128,9 +137,9 @@ The Projects v2 API requires specific scopes. If `gh` doesn't have them, give th
 
 Once the project exists (created or found), resolve and persist what the other skills need to move a card — they must not re-discover these on every call:
 
-- `tracker.project_number` — the project's number, the entry point every other lookup starts from.
-- `tracker.board.field_id` — the Status field's ID.
-- `tracker.board.options.<column>` — one option ID per configured column.
+- `project_number` — the project's number, the entry point every other lookup starts from.
+- `board.field_id` — the Status field's ID.
+- `board.options.<column>` — one option ID per configured column.
 
 `scrumia-board columns` returns the field id and every option id in the shape above — run it and copy the result rather than composing `gh project field-list` by hand. Readers of these fields: `scrumia-ticket` (card moves at execution), `scrumia-status` (board read), `scrumia-refine` (`Backlog` → `Ready for dev`), all of them through `scrumia-board`. The syntax and the traps behind it are in [`scrumia-status`'s reference](${CLAUDE_SKILL_DIR}/../scrumia-status/references/projects-v2.md).
 
@@ -142,29 +151,30 @@ scrumia-board doctor
 
 It reports authentication, the `project` scope, and whether the board is actually reachable under the configured owner. A green `doctor` is the difference between "setup finished" and "setup will fail on the first ticket".
 
-Write them into `.scrumia/config.yaml` under `tracker:`, next to `project` and `columns`:
+Write them under this module's own `params:` in `.scrumia/config.yaml`, next to `project` and `columns`:
 
 ```yaml
-settings:
-  tracker:
-    project: "My project"
-    columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
-    project_number: 7
-    board:
-      field_id: "PVTSSF_xxxxx"
-      options:                      # one option id per column, exactly as the board spells it
-        Backlog: "xxxxxxx"
-        Ready for dev: "xxxxxxx"
-        To dev: "xxxxxxx"
-        In progress: "xxxxxxx"
-        In review: "xxxxxxx"
-        Done: "xxxxxxx"
-      flow:                         # which column plays which role — skills name the step, not the column
-        ready: "Ready for dev"
-        selected: "To dev"
-        in_progress: "In progress"
-        in_review: "In review"
-        done: "Done"
+modules:
+  "tibs245/scrumia:scrumia-github-project":
+    params:
+      project: "My project"
+      columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
+      project_number: 7
+      board:
+        field_id: "PVTSSF_xxxxx"
+        options:                      # one option id per column, exactly as the board spells it
+          Backlog: "xxxxxxx"
+          Ready for dev: "xxxxxxx"
+          To dev: "xxxxxxx"
+          In progress: "xxxxxxx"
+          In review: "xxxxxxx"
+          Done: "xxxxxxx"
+        flow:                         # which column plays which role — skills name the step, not the column
+          ready: "Ready for dev"
+          selected: "To dev"
+          in_progress: "In progress"
+          in_review: "In review"
+          done: "Done"
 ```
 
 `flow` is what lets ScrumIA adopt a board instead of imposing one. Skills ask to move a card to `in_progress`; the board may call that column `IN PROGRESS`, `Doing`, or anything else, and only this mapping has to know. On a board created by this skill the two sides look redundant — on an existing board they are not, and the redundancy costs five lines. A board with no column for a ticket picked for a sprint leaves `selected` out: picking one then moves no card.

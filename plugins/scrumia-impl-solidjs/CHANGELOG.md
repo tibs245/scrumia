@@ -22,6 +22,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 - `extends.json` — the six guides and four refusals are contributed to the `implement`,
   `review` and `audit` registers, so a skill applies them without naming this module.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Changed
 - **Breaking — the project override moves to `.scrumia/overrides/scrumia-impl-solidjs.md`,
@@ -32,6 +34,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   A project with an override file must move it; left where it is, it is not read.
 - `README.md` — addressed to whoever is deciding whether to run this module, not to the
   agent that already does: what it answers, what it refuses, what it ships.
+- Settings are read from this module's own `params:` through `scrumia-extends`, now a declared
+  dependency; `settings.implementation.scrumia-impl-solidjs` is still read (#490).
 
 ## [0.4.0] - 2026-08-10
 ### Added

@@ -3,9 +3,53 @@
     "icon": "notebook-pen",
     "colour": "teal"
   },
+  "about": {
+    "group": "work",
+    "says": "What the product does, in small files."
+  },
+  "commands": {
+    "feature": {
+      "says": "Describe or change a feature",
+      "group": "start",
+      "with": "<name>"
+    },
+    "scrumia-specs-find": {
+      "says": "Find the feature behind a question",
+      "group": "start",
+      "with": "<question>"
+    },
+    "scrumia-decision": {
+      "says": "Record a question and its answer",
+      "group": "start",
+      "with": "<question>"
+    },
+    "scrumia-specs-setup": {
+      "says": "Set up the specs",
+      "group": "setup"
+    }
+  },
+  "settings": {
+    "root": {
+      "says": "Folder of the specs",
+      "kind": "text",
+      "usual": "specs/bricks"
+    }
+  },
   "documentation": {
     "Writing composed specs": "skills/scrumia-brick/SKILL.md",
     "Criteria, specs and code": "rules",
     "One directory per feature: its files": "skills/scrumia-feature/references/catalog.md"
+  },
+  "words": {
+    "fr": {
+      "What the product does, in small files.": "Ce que fait le produit, en petits fichiers.",
+      "Describe or change a feature": "Décrire ou changer une fonctionnalité",
+      "<name>": "<nom>",
+      "Find the feature behind a question": "Trouver la fonctionnalité derrière une question",
+      "Record a question and its answer": "Noter une question et sa réponse",
+      "Set up the specs": "Installer les specs",
+      "Folder of the specs": "Dossier des specs",
+      "<question>": "<question>"
+    }
   }
 }

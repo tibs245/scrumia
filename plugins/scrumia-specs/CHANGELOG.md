@@ -34,6 +34,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-brick` says how to write where a screen leads (`leads`, `reached`) and the
   journeys people take through the screens (`specs/journeys/`), and to correct them when the
   navigation changes.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Fixed
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own

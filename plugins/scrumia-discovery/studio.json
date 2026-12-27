@@ -1,0 +1,29 @@
+{
+  "look": {
+    "icon": "lightbulb",
+    "colour": "gold"
+  },
+  "about": {
+    "group": "work",
+    "says": "Turn an idea into tickets."
+  },
+  "commands": {
+    "scrumia-brainstorm": {
+      "says": "Explore an idea",
+      "group": "start",
+      "with": "<idea>"
+    },
+    "scrumia-split": {
+      "says": "Split an idea into tickets",
+      "group": "start"
+    }
+  },
+  "words": {
+    "fr": {
+      "Turn an idea into tickets.": "Transformer une idée en tickets.",
+      "Explore an idea": "Explorer une idée",
+      "<idea>": "<idée>",
+      "Split an idea into tickets": "Découper une idée en tickets"
+    }
+  }
+}

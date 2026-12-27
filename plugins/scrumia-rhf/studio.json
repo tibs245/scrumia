@@ -3,10 +3,28 @@
     "icon": "text-cursor-input",
     "colour": "pink"
   },
+  "about": {
+    "group": "interface",
+    "says": "Write React forms."
+  },
+  "commands": {
+    "rhf-audit": {
+      "says": "Check the forms",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "links": {
     "React Hook Form documentation": "https://react-hook-form.com/docs"
   },
   "documentation": {
     "React Hook Form rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Write React forms.": "Écrire des formulaires React.",
+      "Check the forms": "Vérifier les formulaires",
+      "<folder>": "<dossier>"
+    }
   }
 }

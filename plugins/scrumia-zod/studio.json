@@ -3,10 +3,28 @@
     "icon": "shield-check",
     "colour": "blue"
   },
+  "about": {
+    "group": "quality",
+    "says": "Check the data that comes in."
+  },
+  "commands": {
+    "zod-audit": {
+      "says": "Check how data is verified",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "links": {
     "Zod documentation": "https://zod.dev"
   },
   "documentation": {
     "Zod rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Check the data that comes in.": "Vérifier les données qui entrent.",
+      "Check how data is verified": "Vérifier le contrôle des données",
+      "<folder>": "<dossier>"
+    }
   }
 }

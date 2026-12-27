@@ -101,6 +101,9 @@ modules:
     params:
       project: "My project"
       columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
+      autonomy:
+        level: guided
+        auto_merge: []
   "tibs245/scrumia:scrumia-teams":
     params:
       sprint:
@@ -126,9 +129,6 @@ apps:
       "tibs245/scrumia:scrumia-solid-principles": {}
 
 settings:
-  autonomy:
-    level: guided
-    auto_merge: []
   team:
     roles: [manager, business, tech]
 
@@ -155,7 +155,7 @@ A module that provides neither will be forked at the first disagreement, and the
 Three rules, no more:
 
 1. **Fill a slot** — an existing one, or a new one it defines and documents.
-2. **Document its settings** under `settings.<slot>`.
+2. **Document its settings** under its own `params:`, and name in its `studio.json` those a person can change from the studio.
 3. **Provide its `CLAUDE.md` line** — the sentence that tells an agent what it must know without reading the module.
 
 And one prohibition: **a module never assumes another is present**. If it needs an absent capability, it says so and proposes the next step, rather than failing.

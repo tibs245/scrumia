@@ -105,7 +105,7 @@ The outline:
 
 The PR carries the criterion-by-criterion mapping, the modified specs, the review verdicts, and the open reservations with their issues.
 
-**Agents do not merge**, except for a category explicitly listed in `settings.autonomy.auto_merge`.
+**Agents do not merge**, except for a category explicitly listed in `autonomy.auto_merge`, under the tracker module's own `params:`.
 
 ## The three gates
 

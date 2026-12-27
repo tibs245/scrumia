@@ -33,8 +33,10 @@ exact opposite of the reflex a habit would bring.
 
 ## Settings it reads
 
-Under `settings.implementation.scrumia-impl-reactjs` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`:
 `test_runner`, `e2e`, `coverage_threshold`, `react_compiler`.
+Read with `scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-reactjs`;
+`settings.implementation.scrumia-impl-reactjs`, where they sat before, is still read.
 
 ## What it expects to find
 

@@ -13,6 +13,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
   its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text and
   `label_colours`, the colour GitHub gives each label.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Changed
 - `scrumia-ticket` follows the writing rules of the format the project uses, and asks for no
@@ -28,6 +30,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.
+- The skills read this module's settings from its own `params:` through `scrumia-extends`;
+  `settings.tracker` and `settings.autonomy` are still read (#490).
 
 ### Fixed
 - The configuration is read where the `yq` installed is the one that does not know `-o=json`, as

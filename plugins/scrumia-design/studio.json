@@ -3,7 +3,55 @@
     "icon": "palette",
     "colour": "pink"
   },
+  "about": {
+    "group": "interface",
+    "says": "One set of colours and components."
+  },
+  "commands": {
+    "scrumia-design-audit": {
+      "says": "Check the interface against its colours and components",
+      "group": "quality",
+      "with": "<folder>"
+    },
+    "scrumia-design-setup": {
+      "says": "Set up the colours and the components",
+      "group": "setup"
+    },
+    "scrumia-design-sync": {
+      "says": "Send the design to Claude Design",
+      "group": "setup"
+    }
+  },
+  "settings": {
+    "root": {
+      "says": "Folder of the design",
+      "kind": "text",
+      "usual": "design"
+    },
+    "remote": {
+      "says": "Shared with Claude Design",
+      "kind": "choice",
+      "usual": "none",
+      "among": {
+        "none": "No",
+        "claude-design": "Yes"
+      }
+    }
+  },
   "documentation": {
     "Design system decisions": "skills/scrumia-design-system/decisions"
+  },
+  "words": {
+    "fr": {
+      "One set of colours and components.": "Un seul jeu de couleurs et de composants.",
+      "Check the interface against its colours and components": "Comparer l'interface à ses couleurs et composants",
+      "<folder>": "<dossier>",
+      "Set up the colours and the components": "Installer les couleurs et les composants",
+      "Send the design to Claude Design": "Envoyer le design à Claude Design",
+      "Folder of the design": "Dossier du design",
+      "No": "Non",
+      "Yes": "Oui",
+      "Shared with Claude Design": "Partagé avec Claude Design"
+    }
   }
 }

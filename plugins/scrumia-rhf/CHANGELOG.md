@@ -28,3 +28,5 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - The capability the plugin carries: declarative form management for
   React implementations, paired with schema-driven validation through
   a resolver.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).

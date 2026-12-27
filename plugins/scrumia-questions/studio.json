@@ -1,0 +1,22 @@
+{
+  "look": {
+    "icon": "inbox",
+    "colour": "teal"
+  },
+  "about": {
+    "group": "work",
+    "says": "Ask without stopping the work."
+  },
+  "commands": {
+    "questions": {
+      "says": "See the questions that wait",
+      "group": "start"
+    }
+  },
+  "words": {
+    "fr": {
+      "Ask without stopping the work.": "Poser une question sans arrêter le travail.",
+      "See the questions that wait": "Voir les questions en attente"
+    }
+  }
+}

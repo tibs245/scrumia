@@ -90,17 +90,30 @@ The `decisions/` folder explains **why** each refusal was adopted — not needed
 
 ## Settings
 
-Under `settings.implementation.scrumia-impl-solidjs` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`, beside the key of the app
+that lists it:
 
 ```yaml
-settings:
-  implementation:
-    scrumia-impl-solidjs:
-      test_runner: vitest       # the only supported value today; declared for replaceability
-      e2e: playwright           # playwright | null (no journey tests)
-      coverage_threshold: null  # number, or null: no enforced threshold
-      strict_mode: true         # TypeScript strict — turning it off is a project decision
+apps:
+  - name: web
+    modules:
+      "tibs245/scrumia:scrumia-impl-solidjs":
+        params:
+          test_runner: vitest       # the only supported value today; declared for replaceability
+          e2e: playwright           # playwright | null (no journey tests)
+          coverage_threshold: null  # number, or null: no enforced threshold
+          strict_mode: true         # TypeScript strict — turning it off is a project decision
 ```
+
+Read the effective values through the cascade, never out of the file:
+
+```bash
+scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-solidjs
+```
+
+`<this module's key>` is the one the project declares it under, `tibs245/scrumia:scrumia-impl-solidjs`
+from this marketplace. `settings.implementation.scrumia-impl-solidjs` is where these values sat
+before; the resolver still reads it, and `params:` wins over it.
 
 ## Project override
 

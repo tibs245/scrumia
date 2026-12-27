@@ -25,7 +25,7 @@ Every command prints JSON on stdout and diagnostics on stderr. `SCRUMIA_CONFIG` 
 
 ## Flow steps, not column names
 
-Skills name a step — `ready`, `selected`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `settings.tracker.board.flow`, and only `scrumia-board` consults it.
+Skills name a step — `ready`, `selected`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `board.flow`, under this module's own `params:`, and only `scrumia-board` consults it.
 
 This is what lets ScrumIA adopt an existing board. On a board created by `scrumia-project-setup` the two sides read the same and the mapping looks redundant; on a board that already exists, with columns called `TODO`, `Ready to Dev` and `IN PROGRESS`, it is the only reason the skills keep working without renaming anything.
 

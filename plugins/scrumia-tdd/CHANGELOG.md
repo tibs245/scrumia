@@ -8,6 +8,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Fixed
 - A criterion is cited by the identifier the specs contract gives, no longer by `AC-n` alone:
@@ -19,6 +21,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `guides/03-ac-mapping.md` shows how a criterion is cited in both spec formats, counts the criteria
   a feature includes, and accepts a link the spec writes itself by naming the test. The audit
   follows.
+- The command that reads this module's settings names `settings.practices.scrumia-tdd`, so a value
+  still written there is read; `scrumia-extends` is now a declared dependency (#490).
 
 ## [0.5.0] - 2026-09-14
 ### Added

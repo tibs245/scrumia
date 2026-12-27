@@ -67,17 +67,30 @@ The `decisions/` folder explains **why** each refusal was adopted — not needed
 
 ## Settings
 
-Under `settings.implementation.scrumia-impl-rust` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`, beside the key of the app
+that lists it:
 
 ```yaml
-settings:
-  implementation:
-    scrumia-impl-rust:
-      test_runner: cargo        # cargo | nextest
-      clippy: default           # default | pedantic
-      coverage_threshold: null  # a number, or null: no imposed threshold
-      msrv: null                # "1.79" to pin a minimum version
+apps:
+  - name: api
+    modules:
+      "tibs245/scrumia:scrumia-impl-rust":
+        params:
+          test_runner: cargo        # cargo | nextest
+          clippy: default           # default | pedantic
+          coverage_threshold: null  # a number, or null: no imposed threshold
+          msrv: null                # "1.79" to pin a minimum version
 ```
+
+Read the effective values through the cascade, never out of the file:
+
+```bash
+scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-rust
+```
+
+`<this module's key>` is the one the project declares it under, `tibs245/scrumia:scrumia-impl-rust`
+from this marketplace. `settings.implementation.scrumia-impl-rust` is where these values sat
+before; the resolver still reads it, and `params:` wins over it.
 
 ## Project override
 

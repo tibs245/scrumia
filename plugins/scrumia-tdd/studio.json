@@ -3,8 +3,47 @@
     "icon": "flask-conical",
     "colour": "pink"
   },
+  "about": {
+    "group": "quality",
+    "says": "Write the test before the code."
+  },
+  "commands": {
+    "scrumia-tdd-audit": {
+      "says": "Check the tests",
+      "group": "quality",
+      "with": "<folder>"
+    },
+    "scrumia-tdd-refactor": {
+      "says": "Protect old code with tests before changing it",
+      "group": "quality",
+      "with": "<code area>"
+    }
+  },
+  "settings": {
+    "ac_mapping": {
+      "says": "When a criterion must have its test",
+      "kind": "choice",
+      "usual": "strict",
+      "among": {
+        "strict": "At every commit",
+        "loose": "At review"
+      }
+    }
+  },
   "documentation": {
     "TDD guides": "skills/scrumia-tdd/guides",
     "TDD decisions": "skills/scrumia-tdd/decisions"
+  },
+  "words": {
+    "fr": {
+      "Write the test before the code.": "Écrire le test avant le code.",
+      "Check the tests": "Vérifier les tests",
+      "<folder>": "<dossier>",
+      "Protect old code with tests before changing it": "Protéger un ancien code par des tests avant d'y toucher",
+      "<code area>": "<partie du code>",
+      "At every commit": "À chaque enregistrement",
+      "At review": "À la relecture",
+      "When a criterion must have its test": "Quand un critère doit avoir son test"
+    }
   }
 }

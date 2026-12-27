@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 - `extends.json` — the five principles and the over-application refusal are contributed
   to the `implement`, `review` and `audit` registers.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 
 ### Changed
 - **Breaking — this module is now `scrumia-solid-principles`, renamed from `scrumia-practice-solid`.**
@@ -21,6 +23,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   `scrumia-extends --settings`, like every other module's.
 - `README.md` — addressed to whoever is deciding whether to run this module, not to the
   agent that already does: what it answers, what it refuses, what it ships.
+- The command that reads this module's settings names `settings.practices.scrumia-solid-principles`,
+  so a value still written there is read; `scrumia-extends` is now a declared dependency (#490).
 
 ### Deprecated
 - `settings.practices.scrumia-solid-principles` and `.scrumia/practices/scrumia-solid-principles.md` — read for now.

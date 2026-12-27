@@ -331,7 +331,7 @@ If the move fails, continue anyway and say so in the final report: a dead column
 
 ## Step 8 — Stop
 
-**You do not merge.** Final validation belongs to the human, except for a category explicitly listed in `autonomy.auto_merge` of `.scrumia/config.yaml` — and even then, CI must be green.
+**You do not merge.** Final validation belongs to the human, except for a category explicitly listed in `autonomy.auto_merge`, under this module's own `params:` in `.scrumia/config.yaml` and read with `scrumia-extends --settings <this module's key>` — and even then, CI must be green.
 
 **You do not clean up the worktree.** The worktree is the calling agent's — the orchestrator
 created it (or chose not to) and the orchestrator owns its lifecycle. This skill's contract

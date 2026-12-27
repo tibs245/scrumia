@@ -3,7 +3,16 @@
     "icon": "workflow",
     "colour": "violet"
   },
+  "about": {
+    "group": "quality",
+    "says": "Functions without surprises."
+  },
   "documentation": {
     "Functional programming rules": "skills/scrumia-functional-programming/rules"
+  },
+  "words": {
+    "fr": {
+      "Functions without surprises.": "Des fonctions sans surprise."
+    }
   }
 }

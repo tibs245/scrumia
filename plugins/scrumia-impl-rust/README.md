@@ -29,8 +29,10 @@ reviewer's judgement is what enforces it.
 
 ## Settings it reads
 
-Under `settings.implementation.scrumia-impl-rust` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`:
 `test_runner`, `clippy` profile, `coverage_threshold`, `msrv`.
+Read with `scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-rust`;
+`settings.implementation.scrumia-impl-rust`, where they sat before, is still read.
 
 ## What it expects to find
 

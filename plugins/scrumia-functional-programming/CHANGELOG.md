@@ -8,6 +8,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, in English and in French (#490).
 
 ### Fixed
 - The README and the vocabulary check say each rule in words, no longer by a number of this module's

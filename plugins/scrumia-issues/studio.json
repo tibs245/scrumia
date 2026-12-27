@@ -1,0 +1,22 @@
+{
+  "look": {
+    "icon": "list-checks",
+    "colour": "slate"
+  },
+  "about": {
+    "group": "work",
+    "says": "The tickets talked about in a session."
+  },
+  "commands": {
+    "issues": {
+      "says": "See the tickets of this session",
+      "group": "ticket"
+    }
+  },
+  "words": {
+    "fr": {
+      "The tickets talked about in a session.": "Les tickets dont une session a parlé.",
+      "See the tickets of this session": "Voir les tickets de cette session"
+    }
+  }
+}

@@ -8,6 +8,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
   its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Changed
 - The business and tech roles find the specs through the contract alone, whatever their format,
@@ -19,6 +21,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.
+- The skills read `execution`, `escalation` and `sprint` from this module's own `params:` through
+  `scrumia-extends`; `settings.team.roles` stays where it was (#490).
 
 ### Fixed
 - The configuration is read where the `yq` installed is the one that does not know `-o=json`, as

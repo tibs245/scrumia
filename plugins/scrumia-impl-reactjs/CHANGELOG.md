@@ -10,6 +10,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its guides apart in the studio.
 - `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
   its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Changed
 - **Breaking — the project override moves to `.scrumia/overrides/scrumia-impl-reactjs.md`,
@@ -18,6 +20,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   exists, so they collapse into one directory
   ([ADR-0024](https://github.com/tibs245/scrumia/blob/main/docs/adr/0024-no-category-of-module.md)).
   A project with an override file must move it; left where it is, it is not read.
+- Settings are read from this module's own `params:` through `scrumia-extends`, now a declared
+  dependency; `settings.implementation.scrumia-impl-reactjs` is still read (#490).
 
 ### Fixed
 - The example test cites a criterion by its name, `feature/checkout.empty-cart`, and the guide says

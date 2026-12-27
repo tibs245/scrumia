@@ -39,7 +39,7 @@ scrumia-pick-model <n>
 
 A ticket answering `split_or_model` doesn't enter the sprint as-is: try to split it first, and only carry it in on its fallback model if the work proves indivisible. A refusal decided here is a **deviation**: keep the reason the work could not be divided, and pass it to the execution in Step 4 so it lands on the ticket's own record. A ticket answering `split` goes back to refinement. Keep each ticket's returned model — Step 4 needs it.
 
-`settings.team.sprint.max_tickets` caps the batch — 5 by default. It's not a technical limit: beyond that, human review saturates and parallelism stops paying off.
+`sprint.max_tickets`, under this module's own `params:` in `.scrumia/config.yaml` and read with `scrumia-extends --settings <this module's key> --legacy team.sprint=sprint`, caps the batch — 5 by default. It's not a technical limit: beyond that, human review saturates and parallelism stops paying off.
 
 ## Step 2 — Load what this project batches against
 
@@ -59,7 +59,7 @@ One analysis of the batch, made once, before any worktree — so that executors 
 Convene the roles the batch's surfaces draw — tech always, business when a rule moves, design when a screen does — through `scrumia-standup`, with the batch, the crossing's report and the specs the footprints cite. **The model that writes the design is the project's, not the role's frontmatter**: resolve it through the cascade and pass it as the agent's model override —
 
 ```bash
-scrumia-extends --settings "<this module's key>" | jq -r '.sprint.design.model // empty'
+scrumia-extends --settings "<this module's key>" --legacy team.sprint=sprint | jq -r '.sprint.design.model // empty'
 ```
 
 An empty answer means no layer carries `sprint.design.model`: `opus` stands in, and the presentation of Step 3 says so — a model nobody configured must never read like a policy. The tech role's agent type writes the page on that model; the other roles drawn are convened on the same model, each on the seams its domain owns. Above `opus` (`fable`, at twice the price) is a value a project writes deliberately into its own configuration, never a default — `scrumia-team-setup` Step 4b.

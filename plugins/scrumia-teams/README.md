@@ -34,10 +34,13 @@ starts, and how many tickets a sprint can run at once without saturating human r
 
 ## Settings it reads
 
-Under `settings.team` in `.scrumia/config.yaml`: `roles`, `execution` (the model-policy
+Under this module's own `params:` in `.scrumia/config.yaml`: `execution` (the model-policy
 matrix by scope × risk, plus label prefixes and aliases), `escalation.to_human`,
 `sprint.max_tickets`, `sprint.design.model` (the exact model that writes a sprint's design,
-`opus` standing in when absent).
+`opus` standing in when absent). Each is read with
+`scrumia-extends --settings <this module's key> --legacy team.<block>=<block>`; `settings.team.<block>`,
+where they sat before, is still read. `roles` stays under `settings.team`: several modules
+read it.
 
 `scrumia-pick-model` resolves `execution` through the composition's settings cascade rather
 than reading the configuration file, so an override typed into `.scrumia/config.local.yaml`

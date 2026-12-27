@@ -28,8 +28,10 @@ component model like React's is exactly where a habit brought over from it break
 
 ## Settings it reads
 
-Under `settings.implementation.scrumia-impl-solidjs` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`:
 `test_runner`, `e2e`, `coverage_threshold`, `strict_mode`.
+Read with `scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-solidjs`;
+`settings.implementation.scrumia-impl-solidjs`, where they sat before, is still read.
 
 ## What it expects to find
 

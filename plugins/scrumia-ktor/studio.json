@@ -3,10 +3,28 @@
     "icon": "server",
     "colour": "ink"
   },
+  "about": {
+    "group": "code",
+    "says": "Web servers and calls in Kotlin."
+  },
+  "commands": {
+    "ktor-audit": {
+      "says": "Check the servers and the calls",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "links": {
     "Ktor documentation": "https://ktor.io/docs/welcome.html"
   },
   "documentation": {
     "Ktor rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Web servers and calls in Kotlin.": "Serveurs et appels web en Kotlin.",
+      "Check the servers and the calls": "Vérifier les serveurs et les appels",
+      "<folder>": "<dossier>"
+    }
   }
 }

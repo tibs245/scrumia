@@ -1,0 +1,31 @@
+{
+  "look": {
+    "icon": "gavel",
+    "colour": "slate"
+  },
+  "about": {
+    "group": "work",
+    "says": "Write the team's rules and their reasons."
+  },
+  "commands": {
+    "scrumia-rules-setup": {
+      "says": "Write down the habits of the team",
+      "group": "setup",
+      "with": "<subject>"
+    },
+    "scrumia-rules-update": {
+      "says": "Change a rule and say why",
+      "group": "setup",
+      "with": "<rule>"
+    }
+  },
+  "words": {
+    "fr": {
+      "Write the team's rules and their reasons.": "Écrire les règles de l'équipe et leurs raisons.",
+      "Write down the habits of the team": "Mettre par écrit les habitudes de l'équipe",
+      "<subject>": "<sujet>",
+      "Change a rule and say why": "Changer une règle et dire pourquoi",
+      "<rule>": "<règle>"
+    }
+  }
+}

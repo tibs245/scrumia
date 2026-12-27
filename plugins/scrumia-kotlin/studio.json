@@ -3,10 +3,28 @@
     "icon": "code",
     "colour": "violet"
   },
+  "about": {
+    "group": "code",
+    "says": "Write code in Kotlin."
+  },
+  "commands": {
+    "scrumia-kotlin-audit": {
+      "says": "Check the Kotlin code",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "links": {
     "Kotlin documentation": "https://kotlinlang.org/docs/"
   },
   "documentation": {
     "Kotlin rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Write code in Kotlin.": "Coder en Kotlin.",
+      "Check the Kotlin code": "Vérifier le code Kotlin",
+      "<folder>": "<dossier>"
+    }
   }
 }

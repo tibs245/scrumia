@@ -119,6 +119,35 @@ slate. A person may choose others for themselves.
 }
 ```
 
+A module also says what it is for, so that a person can choose it, set it up and find its
+commands without opening a file:
+
+| Key | Shape |
+|---|---|
+| `about` | `says`: one short sentence; `group`: `work`, `code`, `quality`, `interface` or `mobile` |
+| `commands` | name → `says`, what one wants to do with it; `group`: `start`, `ticket`, `review`, `quality` or `setup`; `with`: what follows the command, `<ticket>` |
+| `settings` | path under this module's `params:` → `says`; `kind`: `text`, `number`, `switch` or `choice`; `usual`: what holds when nothing is written; `among`, for a choice: value → sentence |
+| `words` | language → each sentence above in that language |
+
+Name only the settings a person can fill in with one value: a list or a table is changed in
+the file. A setting named here is one a skill really reads, through `scrumia-extends --settings`.
+
+```json
+{
+  "about": { "group": "quality", "says": "Write the test before the code." },
+  "commands": { "scrumia-tdd-audit": { "says": "Check the tests", "group": "quality", "with": "<folder>" } },
+  "settings": {
+    "ac_mapping": {
+      "says": "When a criterion must have its test",
+      "kind": "choice",
+      "usual": "strict",
+      "among": { "strict": "At every commit", "loose": "At review" }
+    }
+  },
+  "words": { "fr": { "Check the tests": "Vérifier les tests" } }
+}
+```
+
 A project asks for the same parts for itself, under `settings.studio` in
 `.scrumia/config.yaml`; an address that only holds on one machine goes in
 `.scrumia/config.local.yaml`, and a page exported from the studio leaves it out. A page

@@ -18,6 +18,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   off the Internet, a purge where the tool has no retention.
 - `exemption-conditions` — a section on "no cookie is not no tracker" and on
   pseudonymous against anonymous; Umami as the first worked example.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 
 ### Changed
 - `opt-out-that-lasts` — the refusal is a marker the tool respects (a storage key or a

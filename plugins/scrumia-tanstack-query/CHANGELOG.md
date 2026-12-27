@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   its links and its quick search.
 - `extends.json` — the query-key contract, `queryOptions` and the no-duplication refusal
   are contributed to the `implement` and `review` registers.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
 
 ### Changed
 - **Breaking — this module is now `scrumia-tanstack-query`, renamed from `scrumia-practice-tanstack-query`.**
@@ -26,6 +28,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   "Settings it reads" and no longer reproduces the YAML schema `scrumia-tanstack-query`'s
   own contract already carries; "Project override" folds into "What it expects to find".
   No content dropped, sections reordered to the required reading order.
+- The command that reads this module's settings names `settings.practices.scrumia-tanstack-query`,
+  so a value still written there is read; `scrumia-extends` is now a declared dependency (#490).
 
 ### Deprecated
 - `settings.practices.scrumia-tanstack-query` and `.scrumia/practices/scrumia-tanstack-query.md` — read for now.

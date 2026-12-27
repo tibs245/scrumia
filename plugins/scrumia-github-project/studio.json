@@ -3,11 +3,80 @@
     "icon": "ticket",
     "colour": "slate"
   },
+  "about": {
+    "group": "work",
+    "says": "Tickets, board and reviews on GitHub."
+  },
+  "commands": {
+    "status": {
+      "says": "See where the project stands",
+      "group": "start",
+      "with": "<milestone>"
+    },
+    "refine": {
+      "says": "Get a ticket ready",
+      "group": "ticket",
+      "with": "<ticket>"
+    },
+    "ticket": {
+      "says": "Do a ticket from start to end",
+      "group": "ticket",
+      "with": "<ticket>"
+    },
+    "review": {
+      "says": "Review a pull request",
+      "group": "review",
+      "with": "<pull request>"
+    },
+    "scrumia-project-setup": {
+      "says": "Set up the GitHub board",
+      "group": "setup"
+    }
+  },
+  "settings": {
+    "project": {
+      "says": "Name of the GitHub board",
+      "kind": "text"
+    },
+    "project_number": {
+      "says": "Number of the GitHub board",
+      "kind": "number"
+    },
+    "autonomy.level": {
+      "says": "How much the agents do without you",
+      "kind": "choice",
+      "usual": "guided",
+      "among": {
+        "guided": "You approve the tickets and the merges",
+        "assisted": "You approve the merges",
+        "autonomous": "Merges you allowed happen without you"
+      }
+    }
+  },
   "tickets": {
     "from": "github",
     "shown": "board"
   },
   "documentation": {
     "Working with roles on tickets": "rules"
+  },
+  "words": {
+    "fr": {
+      "Tickets, board and reviews on GitHub.": "Tickets, tableau et relectures sur GitHub.",
+      "See where the project stands": "Voir où en est le projet",
+      "Get a ticket ready": "Préparer un ticket",
+      "Do a ticket from start to end": "Réaliser un ticket de bout en bout",
+      "Review a pull request": "Relire une demande de fusion",
+      "<pull request>": "<demande de fusion>",
+      "Set up the GitHub board": "Installer le tableau GitHub",
+      "Name of the GitHub board": "Nom du tableau GitHub",
+      "Number of the GitHub board": "Numéro du tableau GitHub",
+      "You approve the tickets and the merges": "Vous validez les tickets et les fusions",
+      "You approve the merges": "Vous validez les fusions",
+      "Merges you allowed happen without you": "Les fusions permises se font sans vous",
+      "How much the agents do without you": "Ce que les agents font sans vous",
+      "<milestone>": "<jalon>",
+      "<ticket>": "<ticket>"
+    }
   }
 }

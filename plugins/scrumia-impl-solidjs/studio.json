@@ -3,8 +3,33 @@
     "icon": "gem",
     "colour": "blue"
   },
+  "about": {
+    "group": "code",
+    "says": "Write code in SolidJS."
+  },
+  "commands": {
+    "scrumia-solidjs-audit": {
+      "says": "Check the SolidJS code",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
+  "settings": {
+    "coverage_threshold": {
+      "says": "Least coverage asked for, in %",
+      "kind": "number"
+    }
+  },
   "documentation": {
     "SolidJS guides": "skills/scrumia-solidjs/guides",
     "SolidJS decisions": "skills/scrumia-solidjs/decisions"
+  },
+  "words": {
+    "fr": {
+      "Write code in SolidJS.": "Coder en SolidJS.",
+      "Check the SolidJS code": "Vérifier le code SolidJS",
+      "<folder>": "<dossier>",
+      "Least coverage asked for, in %": "Couverture minimale demandée, en %"
+    }
   }
 }

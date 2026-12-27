@@ -142,7 +142,7 @@ Escalate to the human when:
 - The ticket is `scope/L` or touches a contract consumed by other apps
 - A role gave an opinion with reservations
 
-Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy level (`settings.autonomy.level`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
+Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy level (`autonomy.level`, under this module's own `params:` in `.scrumia/config.yaml`, read with `scrumia-extends --settings <this module's key>`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
 
 ## Step 8 — Report back
 

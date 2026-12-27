@@ -3,11 +3,20 @@
     "icon": "refresh-cw",
     "colour": "ink"
   },
+  "about": {
+    "group": "code",
+    "says": "Name every failure a function can give."
+  },
   "links": {
     "Effect documentation": "https://effect.website/docs"
   },
   "documentation": {
     "Effect guides": "skills/scrumia-effect/guides",
     "Effect decisions": "skills/scrumia-effect/decisions"
+  },
+  "words": {
+    "fr": {
+      "Name every failure a function can give.": "Nommer chaque échec possible d'une fonction."
+    }
   }
 }

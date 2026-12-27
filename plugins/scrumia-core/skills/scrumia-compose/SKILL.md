@@ -89,7 +89,7 @@ limitation of the command — the rule is
 1. Check that the module is installed, **and reachable from the location its key names** —
    `scrumia-extends --modules` answers both at once. If not, give the install command, or
    name the directory the checkout is missing from, and stop.
-2. Read its documentation to learn the settings it expects under `settings`.
+2. Read its documentation to learn the settings it expects under its own `params:`.
 3. Update `.scrumia/config.yaml`. Leave out the modules it brings with it, which
    `--modules` shows as `comes with`: declare one only to configure it or to take it from
    elsewhere.
@@ -108,14 +108,14 @@ When something doesn't work, check in this order:
 3. **Is the slot empty?** A missing capability is not a failure. Just say which module would provide it.
 4. **Does the app have an implementation module, and what else?** Without an implementation module, the agent follows the conventions of neighboring code; with nothing else beside it, that module's conventions suffice — acceptable behavior, not an error.
 5. **Does the app have a `path`, and does its per-app `CLAUDE.md` stub (if any) match it?** No `path` means no per-app activation — an agent editing a file there can't resolve which app it belongs to. A stub naming modules that were since replaced is the same failure as a stale root section, one level down — and so is a stub claiming what a clone cannot reach, which needs its own `scrumia-extends --claims <that file>`: the root run never opened it.
-6. **Are the settings read by the right module?** Each module documents the keys it consumes under `settings`.
+6. **Are the settings read by the right module?** Each module documents the keys it consumes under its own `params:`.
 
 ## Write a module
 
 A module is an ordinary Claude Code plugin. What makes it a ScrumIA module comes down to three points:
 
 1. **It occupies a slot** — `specs`, `tracker`, `team`, `discovery`, `implementation`, `design`, or a new slot it defines and documents — or none, and refines what another module says.
-2. **It documents the settings it reads** under `settings.<slot>` in `.scrumia/config.yaml`.
+2. **It documents the settings it reads** under its own `params:` in `.scrumia/config.yaml`, read with `scrumia-extends --settings <module key>`; only what several modules read stays under `settings:`.
 3. **It provides the `CLAUDE.md` line that describes it** — one sentence that tells an agent what it needs to know, without forcing it to read the module.
 
 A module never assumes another module is present. If it needs a missing capability, it says so and proposes the next step instead of failing.

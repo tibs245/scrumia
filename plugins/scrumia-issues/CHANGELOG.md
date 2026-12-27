@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+
 ### Changed
 - The README drops a known limit: `scrumia-questions` no longer writes its numbers like
   tickets.

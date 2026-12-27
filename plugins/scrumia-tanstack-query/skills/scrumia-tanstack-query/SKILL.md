@@ -121,7 +121,7 @@ apps:
           adapter: react       # react | solid — which TanStack Query package this app imports
 ```
 
-Read the effective value through `scrumia-extends --settings`, never out of the file — historically this sat under `settings.practices`, which the resolver still reconciles for the deprecation window.
+Read the effective value through `scrumia-extends --settings <this module's key> --app <app> --legacy practices.scrumia-tanstack-query`, never out of the file — `settings.practices.scrumia-tanstack-query` is where it sat before, and the resolver still reads it for the deprecation window.
 
 ## Project override
 

@@ -16,7 +16,7 @@ truncating it at 30 items.
 - No state file in the repository. A `PreToolUse` hook blocks writing `sprint-status.md`,
   `backlog.md`, `todo.md` and their like — the board is the only source of truth.
 - No merge. `scrumia-ticket` and `scrumia-review` stop at an open PR, except what
-  `settings.autonomy.auto_merge` explicitly allows.
+  `autonomy.auto_merge` explicitly allows.
 - No composed `gh project` call from outside `scrumia-board`. A board read without its
   filters silently truncates; every consumer, inside this module or out, goes through the
   one script that applies them.
@@ -36,8 +36,8 @@ truncating it at 30 items.
 ## Settings it reads
 
 The project's owner and number, the board's field and column ids, and the flow-step →
-column mapping `scrumia-board move` resolves through — historically under
-`settings.tracker`, and this module's own `params:` once a project has migrated.
+column mapping `scrumia-board move` resolves through — under this module's own `params:`;
+`settings.tracker`, where they sat before, is still read.
 `scrumia-board` resolves them through the composition's settings cascade rather than
 reading the configuration file, so an override typed into `.scrumia/config.local.yaml`
 reaches it — in either shape, because the module names its retired nest when it asks and
@@ -46,8 +46,10 @@ between layers. When no layer carries the board's ids it says so and stops inste
 guessing.
 The one value it does stand in for is `owner`, which falls back to the repository's owner —
 a board owned by someone other than the repository needs it named. `scrumia-refine`,
-`scrumia-review` and `scrumia-ticket` also read `settings.autonomy.level` and
-`settings.autonomy.auto_merge`.
+`scrumia-review` and `scrumia-ticket` also read `autonomy.level` and `autonomy.auto_merge`,
+under the same `params:`, with `scrumia-extends --settings <this module's key>`;
+`settings.autonomy`, where they sat before, has the same shape and is still read, with no
+`--legacy`: naming that nest would drop the key from `params:` too.
 
 `scrumia-board doctor` is the exception, deliberately: it reports an unresolved composition
 as a failed check instead of stopping, because it is the command you run to find out what

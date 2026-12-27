@@ -110,17 +110,30 @@ the rule rests on (the `read` link in `extends.json` points at the React docs se
 
 ## Settings
 
-Under `settings.implementation.scrumia-impl-reactjs` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`, beside the key of the app
+that lists it:
 
 ```yaml
-settings:
-  implementation:
-    scrumia-impl-reactjs:
-      test_runner: vitest       # the only supported value today; declared for replaceability
-      e2e: playwright           # playwright | null (no journey tests)
-      coverage_threshold: null  # number, or null: no enforced threshold
-      react_compiler: false     # true when the project uses the React Compiler — see 02-state-and-derivations
+apps:
+  - name: web
+    modules:
+      "tibs245/scrumia:scrumia-impl-reactjs":
+        params:
+          test_runner: vitest       # the only supported value today; declared for replaceability
+          e2e: playwright           # playwright | null (no journey tests)
+          coverage_threshold: null  # number, or null: no enforced threshold
+          react_compiler: false     # true when the project uses the React Compiler — see 02-state-and-derivations
 ```
+
+Read the effective values through the cascade, never out of the file:
+
+```bash
+scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-reactjs
+```
+
+`<this module's key>` is the one the project declares it under, `tibs245/scrumia:scrumia-impl-reactjs`
+from this marketplace. `settings.implementation.scrumia-impl-reactjs` is where these values sat
+before; the resolver still reads it, and `params:` wins over it.
 
 ## Project override
 

@@ -3,10 +3,28 @@
     "icon": "blocks",
     "colour": "violet"
   },
+  "about": {
+    "group": "interface",
+    "says": "Components made of parts that fit together."
+  },
+  "commands": {
+    "compound-audit": {
+      "says": "Check how the components are built",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "links": {
     "Compound components": "https://www.patterns.dev/react/compound-pattern/"
   },
   "documentation": {
     "Compound component rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Components made of parts that fit together.": "Des composants faits de pièces qui s'assemblent.",
+      "Check how the components are built": "Vérifier la construction des composants",
+      "<folder>": "<dossier>"
+    }
   }
 }

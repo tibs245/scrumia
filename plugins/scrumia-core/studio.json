@@ -1,0 +1,46 @@
+{
+  "look": {
+    "icon": "puzzle",
+    "colour": "ink"
+  },
+  "about": {
+    "group": "work",
+    "says": "The base every other module stands on."
+  },
+  "commands": {
+    "next": {
+      "says": "See what to do next",
+      "group": "start"
+    },
+    "scrumia-init": {
+      "says": "Set up a project",
+      "group": "setup"
+    },
+    "scrumia-compose": {
+      "says": "See or change the modules",
+      "group": "setup"
+    },
+    "scrumia-place": {
+      "says": "Put something learned in its right place",
+      "group": "setup",
+      "with": "<what was learned>"
+    },
+    "scrumia-author": {
+      "says": "Write your own module",
+      "group": "setup",
+      "with": "<need>"
+    }
+  },
+  "words": {
+    "fr": {
+      "The base every other module stands on.": "La base sur laquelle les autres modules reposent.",
+      "See what to do next": "Voir quoi faire ensuite",
+      "Set up a project": "Préparer un projet",
+      "See or change the modules": "Voir ou changer les modules",
+      "Put something learned in its right place": "Ranger ce qu'on vient d'apprendre",
+      "<what was learned>": "<ce qu'on a appris>",
+      "Write your own module": "Écrire votre propre module",
+      "<need>": "<besoin>"
+    }
+  }
+}

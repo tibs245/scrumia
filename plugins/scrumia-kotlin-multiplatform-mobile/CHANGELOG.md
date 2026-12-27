@@ -11,6 +11,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - Installing and declaring this module now brings its six satellites, as its description
   promised: they are its manifest's `dependencies`. A project that lists the seven by hand
   keeps working, and its own declarations win.
+- `studio.json` — ScrumIA Studio says what this module is for, in English and in French (#490).
 
 ### Fixed
 - `README.md` links to the spec that states its two decisions, by an address that works once installed.

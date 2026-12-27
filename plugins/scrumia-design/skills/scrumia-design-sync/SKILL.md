@@ -9,19 +9,25 @@ The repo is the source of truth; the Claude Design project is where humans look 
 
 That constraint comes from the tool, and it is a healthy one: a design system gets reviewed, not overwritten. A wholesale replace is not a faster sync, it is a sync that skipped the review.
 
-Requires `settings.design.remote: claude-design` in `.scrumia/config.yaml`. If it is `none`, this skill does not apply — say so rather than linking a project the human never asked for.
+Requires `remote: claude-design` under this module's own `params:` in `.scrumia/config.yaml`. Read it through the cascade, never out of the file:
+
+```bash
+scrumia-extends --settings <this module's key> --legacy design
+```
+
+(`settings.design` is where it sat before; the resolver still reads it.) If it is `none` or nothing is written, the design is not shared and this skill does not apply — say so rather than linking a project the human never asked for.
 
 If the `/design-sync` skill is available in the session, use it: it is the general-purpose driver for the same tool. This skill is what ScrumIA adds on top — where the local files live, and which component the sync is actually about.
 
 ## Step 1 — Resolve the project
 
-Read `settings.design.project_id`. If it is set, confirm it with `get_project` and check `type` is `PROJECT_TYPE_DESIGN_SYSTEM` — that type is fixed at creation, so pushing to a regular project never makes it a design system.
+Read `project_id` from that same answer. If it is set, confirm it with `get_project` and check `type` is `PROJECT_TYPE_DESIGN_SYSTEM` — that type is fixed at creation, so pushing to a regular project never makes it a design system.
 
 If it is null:
 
 1. `list_projects` — it returns only projects the user can write to.
 2. If one obviously matches the repo, propose it. Never assume; the name matching is a hint, not a fact.
-3. If none matches, offer `create_project`, then write the returned `projectId` into `settings.design.project_id`.
+3. If none matches, offer `create_project`, then write the returned `projectId` as `project_id` under this module's own `params:`.
 
 An unlinked project at the end of this step stops the sync. Do not fall back to "just create one" without asking — the user may own the right project under an account this session cannot see.
 

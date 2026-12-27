@@ -49,6 +49,6 @@ apps:
           exempt_paths: []      # paths declared outside TDD (prototypes, generated/)
 ```
 
-Read the effective value through `scrumia-extends --settings`, never out of the file — historically this sat under `settings.practices`, which the resolver still reconciles for the deprecation window.
+Read the effective value through `scrumia-extends --settings <this module's key> --app <app> --legacy practices.scrumia-tdd`, never out of the file — `settings.practices.scrumia-tdd` is where it sat before, and the resolver still reads it for the deprecation window.
 
 `ac_mapping: strict` enforces Rule 1 at commit time — no criterion without a citing test. `ac_mapping: loose` defers the check to PR review, for projects that iterate faster than they can keep the citation current. `exempt_paths` names the paths carved out of this guide and of [04-where-tdd-stops](04-where-tdd-stops.md) — prefer a declared exemption there over a silent one here.

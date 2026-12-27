@@ -3,7 +3,25 @@
     "icon": "chart-line",
     "colour": "green"
   },
+  "about": {
+    "group": "interface",
+    "says": "Count visits without tracking people."
+  },
+  "commands": {
+    "web-audience-audit": {
+      "says": "Check how visits are counted",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
   "documentation": {
     "Audience measurement rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Count visits without tracking people.": "Compter les visites sans pister les gens.",
+      "Check how visits are counted": "Vérifier la mesure des visites",
+      "<folder>": "<dossier>"
+    }
   }
 }

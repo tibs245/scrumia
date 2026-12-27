@@ -206,7 +206,7 @@ A new module is justified when **a real project would want to fill that slot dif
 
 1. Create `plugins/scrumia-<name>/` with its `.claude-plugin/plugin.json`
 2. Fill a slot — existing, or new and documented
-3. Document the settings read under `settings.<slot>`
+3. Document the settings read under its own `params:`
 4. Provide its `CLAUDE.md` line
 5. Add the marketplace entry, then `claude plugin validate`
 

@@ -263,7 +263,7 @@ The gate-2 completeness check ([`signed-verdict-completes`](https://github.com/t
 from one read.
 
 Gate 3 stays human on the sprint's PR. `sprint-fast` is not a category that
-opens it unattended — `settings.autonomy.auto_merge` does not list it, and
+opens it unattended — the project's `auto_merge` list does not name it, and
 [`human-at-gate-3`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md) says so in the spec. The human at gate 3
 decides; the skill stops.
 

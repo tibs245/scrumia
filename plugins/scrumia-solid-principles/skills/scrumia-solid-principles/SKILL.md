@@ -94,7 +94,7 @@ apps:
                           # e.g. ["stripe", "pdf-engine"] — added on top of the standard boundaries
 ```
 
-Read the effective value through `scrumia-extends --settings`, never out of the file — historically this sat under `settings.practices`, which the resolver still reconciles for the deprecation window.
+Read the effective value through `scrumia-extends --settings <this module's key> --app <app> --legacy practices.scrumia-solid-principles`, never out of the file — `settings.practices.scrumia-solid-principles` is where it sat before, and the resolver still reads it for the deprecation window.
 
 ## Project override
 

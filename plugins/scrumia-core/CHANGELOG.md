@@ -15,6 +15,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-extends` — a declared module its marketplace no longer lists, as this machine
   last fetched it, is `withdrawn` and no longer `absent`: `--check` fails on it and names the
   module, its source and what to do. With no listing to read, nothing is claimed.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 ### Changed
 - `scrumia-init` writes the specs contract of the format the specs module set up: composed specs
   in a new project, unchanged in one that has a directory per feature.
@@ -28,6 +30,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   directory per feature: which file, section or shared part receives it is the specs module's.
 - The skills cite a rule of the standard by its name and by a link that opens from any
   project. The identifiers `scrumia-module check` prints do not change.
+- `scrumia-compose` says a module's settings sit under its own `params:`, no longer under `settings`
+  (#490).
 ### Fixed
 - The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
   Ubuntu's: it was said to be empty or invalid.
