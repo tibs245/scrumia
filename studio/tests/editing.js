@@ -184,6 +184,9 @@ const model = require("node:http").createServer(async (asked, answer) => {
   await type(adds("Contract"), "order");
   await until("what is there answers", () => js("return !!document.querySelector('[data-choice=\"data/order\"]') && document.querySelector('[data-choice=\"contract/place-an-order\"]')?.hasAttribute('data-disabled')"));
   await shot("search");
+  // The open list may lie over what is below it.
+  await js("document.querySelector(arguments[0]).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))", adds("Contract"));
+  await until("the list is closed", () => js("return !document.querySelector('[data-choice=\"data/order\"]')?.checkVisibility()"));
   await click("[data-add=Constraints]");
   await type(adds("Constraints"), "Fair prices");
   await click('[data-choice="+constraint"]');
