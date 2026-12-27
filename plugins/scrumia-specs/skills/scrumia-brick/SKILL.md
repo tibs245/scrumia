@@ -27,21 +27,65 @@ This is the format a new project starts with. One that has features in the per-f
 
 ## Criteria
 
-- `parallel-writes` (limit): Given two writes at the same moment, when both resolve, then both are there. Test: `two_writes_are_kept`.
+- `parallel-writes` (limit) proves `nothing-lost`: Given two writes at the same moment, when both resolve, then both are there. Test: `two_writes_are_kept`.
 ```
 
-- One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`; `in` or `out` under `Scope`), then the text.
+- One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`; `in` or `out` under `Scope`), for a criterion the rules it proves, then the text.
 - Sections, all optional: `Why`, `Scope`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`; and those of [contracts and data](#contracts-and-data). A feature needs a `Why` and one criterion, a constraint needs a `Why`.
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - A rule or a criterion is cited by its name, in a ticket, a test or another brick: `feature/inbox.parallel-writes`. Renaming one means correcting what cites it.
+- `- part: feature/basket` in the head of a feature names one it is made of: see [Parents and parts](#parents-and-parts). `- generic: <why>` says a shared brick is meant for the whole product: see [Where a brick belongs](#where-a-brick-belongs).
 - Nothing else is allowed in the file. No ticket number, and nothing on what the rule used to be: git holds it.
 
 ## The criteria
 
 They are written before the code, and become the tests. Each ends with `Test:` and the test that proves it; until one exists, `none automated` and how it is checked. What makes a criterion, and which cases to look for: [one test per criterion](../../rules/criteria-become-tests.md).
+
+Before its colon, each names the rules it proves, so that anyone can tell what a criterion is there for:
+
+```markdown
+- `answer-comes-back` (nominal) proves `can-wait`, `constraint/one-write-queue.nothing-lost`: Given a parked question, when the person answers, then the agent gets it. Test: `an_answer_reaches_the_agent`.
+```
+
+- A name alone is a rule of this file, `kind/name.rule` one it includes. Any section but `Why`, and never another criterion.
+- The rule has to become false when the criterion fails. One that proves nothing written: the rule is missing, or the criterion is of no use.
+- A rule no criterion proves is allowed. The check counts them: look whether that is what you want.
+- The examples of a contract name none.
+
+## Gathering the rules
+
+Past six or seven rules, nobody reads a list. Gather those that answer one question under a heading, the same one in every section that speaks of it:
+
+```markdown
+## Rules
+
+- `holds-alone`: …
+
+### asking: Asking a question
+
+- `can-wait`: …
+
+## Criteria
+
+### asking
+
+- `answer-comes-back` (nominal) proves `can-wait`: …
+```
+
+- The title is written once, where the group is first met. Later sections repeat the name alone, and keep the groups in the same order. What stands alone comes before the first group.
+- A group is a subject the person would name, never a type: the sections already sort by type. Two lines at least, three to six groups.
+- Each group has its line in the summaries: `` - `### asking`: Asking a question: what an agent may ask, and how it waits. ``
+
+## Parents and parts
+
+A feature with several screens, or more groups than one can hold in mind, is several features. Keep a parent above them:
+
+- The parent names each with `- part:`, says why the whole exists and where it stops, and holds only the rules that are true of the whole. It needs no criterion.
+- A part has one parent, in the same area. The person reads the short parent first, then opens a part, or lays it all flat: `scrumia-spec show <parent> --flat`.
+- Before adding a feature, look for the parent it goes under. Before adding a third neighbour with no parent, ask whether one is missing.
 
 ## Why a shared brick exists
 
@@ -121,7 +165,7 @@ When you build one side:
 
 ## Where a brick stops
 
-What a brick does not do goes under `Scope`, never among its rules: a rule asks for something, and this asks for nothing. Agents always read it; people find it folded.
+A line that only says what a brick does not cover goes under `Scope`, marked `(out)`, not under `Rules`: a rule asks for something, and this asks for nothing. Agents always read it; people find it folded.
 
 ```markdown
 ## Scope
@@ -221,6 +265,14 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 - A shared brick says only what is true for **every** feature that includes it. This is the mistake conversions make: a rule true for one feature, moved into the shared brick, becomes false for the others.
 - One reader, one feature: leave it where it is. Splitting further costs a jump and saves nothing.
 
+## Where a brick belongs
+
+What features share belongs as near to them as can be: to the only one that uses it, to the closest parent above several, or to their area. You never write that place: `scrumia-spec places` works it out from who includes what, so it follows when a feature moves or when one more uses the brick.
+
+- The check warns about a brick used in several areas. Read both uses. The same rule for everyone: `- generic: <why it is for the whole product>` in its head. Two things that only look alike: give each feature its own.
+- A brick placed under one feature alone is a piece of it. Keep it apart only if it is worth reading alone.
+- `generic` is for what is meant to be used anywhere from the start, whoever uses it today: writing it to silence the check hides the question.
+
 ## Converting a feature
 
 1. Each file has its place:
@@ -236,7 +288,7 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 | `qa.md` | `Criteria`; what is out of scope goes under `Scope` |
 | `CHANGELOG.md` | Nowhere: git holds it |
 
-2. Copy every rule and criterion, keeping its old identifier in square brackets: `` - `parked-in-order` (nominal) [AC-1, BR-q3]: … ``.
+2. Copy every rule and criterion, keeping its old identifier in square brackets: `` - `parked-in-order` (nominal) [AC-1, BR-q3] proves `in-order`: … ``.
 3. Move out what other bricks already say, or what two features now share.
 4. Have someone who did not write it compare both versions, rule by rule, looking for what was lost, weakened, invented or shared too far. Do not skip this: it finds something every time.
 5. Delete the older directory and repoint what cited it.
@@ -247,6 +299,7 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 scrumia-spec check
 scrumia-spec weigh <brick>
 scrumia-spec duplicates <brick>
+scrumia-spec places <brick>
 ```
 
 `duplicates` names the sentences of this brick that may say what another says already. Read both: most pairs are two different things. The same thing: keep one, as above.

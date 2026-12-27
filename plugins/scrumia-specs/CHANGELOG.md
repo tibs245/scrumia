@@ -38,6 +38,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   code: each field with a strict type and its limits, each reason to refuse, and examples that
   become the tests of both sides. `scrumia-spec contracts <openapi|graphql>` writes the standard
   file from them, and the setting `contracts` says which one the project uses.
+- `scrumia-brick` has each criterion name the rules it proves (`proves`), gathers rules under
+  headings that have a name, and makes a large feature of smaller ones (`- part:`), read short
+  or laid flat with `scrumia-spec show <feature> --flat`.
+- `scrumia-spec places` says where each shared brick belongs: as near as can be to the features
+  that use it. One used in several areas says why on a `- generic:` line, or the check asks (#490).
 - What is already written is noticed by its meaning, in other words or another language:
   `scrumia-spec near` before writing a rule, `duplicates` to look for repetitions, `submit` for
   a decision or an idea. The settings `compare.model` and `compare.address` choose the model,
@@ -52,6 +57,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   has its contract” to `review`.
 - `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
   English and in French (#490).
+- A criterion names the rules it proves, `` proves `nothing-lost` ``. `scrumia-brick` and the two
+  pages on criteria and on spec and code say how, and that a line saying only what a brick does not
+  cover goes under `Scope`, marked `(out)`.
 
 ### Fixed
 - `scrumia-feature` no longer sends every project to two scripts that only ScrumIA's own
