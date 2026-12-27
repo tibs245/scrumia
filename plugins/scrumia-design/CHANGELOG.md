@@ -15,6 +15,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   English and in French (#490).
 
 ### Changed
+- `scrumia-design-setup` registers the designer under the module's full key.
 - `README.md` — addressed to whoever is deciding whether to run this module, not to the
   agent that already does: what it answers, what it refuses, what it ships.
 - The designer reads what the specs say of a screen in either format: the `Screen` section of a

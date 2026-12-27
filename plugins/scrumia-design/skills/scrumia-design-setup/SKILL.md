@@ -86,10 +86,10 @@ This module ships `scrumia-designer`, and a role is only routable if it appears 
     roles:
       - name: designer
         enabled: true
-        from: scrumia-design    # names the providing module — see docs/adr/0014
+        from: tibs245/scrumia:scrumia-design    # the providing module's full key — see docs/adr/0014
 ```
 
-The `from:` key is what tells `scrumia-team-setup` this entry is not its own to remove. If `settings.team` is absent because no team module is plugged in, skip this step and say so: the role definition still works when invoked directly, it is only the automatic routing that is missing.
+A `from:` naming this module is what tells `scrumia-team-setup` the entry is not its own to remove. If `settings.team` is absent because no team module is plugged in, skip this step and say so: the role definition still works when invoked directly, it is only the automatic routing that is missing.
 
 ## Step 6 — Link the remote, if any
 

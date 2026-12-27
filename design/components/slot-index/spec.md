@@ -1,6 +1,6 @@
 # slot-index
 
-One composition, read top to bottom: seven rows, each a slot's question and
+One composition, read top to bottom: six rows, each a slot's question and
 what currently answers it.
 
 Replaces `slot-card` (#61). The card drew the same information as isolated
@@ -14,7 +14,7 @@ To show a composition — which capabilities exist and what fills them. Each
 row carries four things, in this order, and the order is the argument: the
 slot's name, its **question**, a dotted leader, and what fills it. The
 answer — the prose that used to sit on a card's face — opens on demand, in a
-native `<details name="slot">` so the seven rows behave as one accordion
+native `<details name="slot">` so the six rows behave as one accordion
 with no script reading or writing that state.
 
 | State | Class | Reads as |
@@ -26,7 +26,7 @@ with no script reading or writing that state.
 ## The choosable state (#56)
 
 An index can report a composition or take one. Reporting is the default;
-`.slots-choose` on the container turns the same seven rows into the choice.
+`.slots-choose` on the container turns the same six rows into the choice.
 Nothing about the anatomy changes — only what sits in the `<details>` body, and
 what colour the fill carries.
 
