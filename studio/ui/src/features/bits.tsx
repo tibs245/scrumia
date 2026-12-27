@@ -1,12 +1,12 @@
 import { type ComponentProps, type ReactNode, useLayoutEffect, useRef } from "react";
 import { css } from "styled-system/css";
+import { type Draft, idOf, isNew } from "~/features/draft";
 import { t } from "~/lib/language";
 import type { Model } from "~/lib/model";
 import type { Brick, Kind } from "~/lib/types";
 import { Input, Textarea } from "~/ui/controls";
 import { Framed, KIND, Mark, PLAIN, SAYS } from "~/ui/Marks";
-import type { Choice } from "./Choose";
-import { type Draft, idOf, isNew } from "./draft";
+import type { Choice } from "./edit/Choose";
 
 export const Labelled = ({
   says,

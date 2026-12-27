@@ -13,7 +13,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Read a large feature | Its parent first, short, with its parts in the tree. Open one, or lay them all flat on one page |
 | See what is above and below | **Its place in the tree**, at the top of every page: its parents, its parts, its groups of rules, what it relies on |
 | Read or change a group of rules | Its page, from the tree or from its name. **Edit** adds a rule, brings one in, moves it or takes it away |
-| Know how far a feature is | The four steps at the top of its page, with what the next one lacks and what it owes. Above the tree, keep only the drafts, or what is ready to build |
+| Know how far a feature is | The card beside its reason: the four steps from top to bottom, what each one asks and what is missing. Its buttons mark it as implemented, keep it as a draft or mark it obsolete. Its debt, its test coverage, its open bugs and its last change stand under them. Above the tree, keep only the drafts, or what is ready to build |
 | Know what a rule is for | The rule itself: its whole sentence, the criteria that prove it, everything that follows it, and where it belongs |
 | Know what a criterion checks | The criterion itself: its example, step by step, and the rules it proves |
 | Correct a sentence, or add one | The **Edit** button of the page, or of the rule itself |

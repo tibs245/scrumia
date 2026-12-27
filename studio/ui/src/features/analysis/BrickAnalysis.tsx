@@ -3,7 +3,6 @@ import { css } from "styled-system/css";
 import { Heading } from "~/features/Heading";
 import { RuleLink } from "~/features/Proof";
 import { RuleId, Sentence } from "~/features/Rule";
-import { StagePanel } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { language, plural, t } from "~/lib/language";
 import { at as addressOf, isProvable, type Model, useProject } from "~/lib/model";
@@ -86,7 +85,6 @@ function Weighed({ b }: { b: Brick }) {
   return (
     <>
       <Heading b={b} here="Analysis" />
-      <StagePanel b={b} />
       <Part sign="chart-column" title={t("{words} once everything is brought in", { words: plural(w.total, "word") })}>
         {isFeature && times > 0 && (
           <Soft measure>

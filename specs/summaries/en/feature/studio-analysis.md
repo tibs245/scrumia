@@ -7,13 +7,17 @@
 - `measure` [3fa226a1]: The figure itself: the word count of a feature, before and after you act on what it shows.
 - `counted-not-judged` [615b5126]: Every figure and every state is counted from files, so the same specs always give the same answer. No grade is given.
 - `five-states, next-step-says-what-lacks` [feefa5fa]: A feature is a draft, complete for the product, ready to build, implemented or obsolete. This is not the state of its ticket.
-- `complete-for-the-product` [650d65a6]: Complete for the product: its reason, its screens, its criteria and its answers are there. Nothing technical yet.
+- `complete-for-the-product` [44e57907]: Complete for the product: its reason, its screens, its criteria and its answers are there. Nothing technical yet.
 - `ready-to-be-built` [dce4e839]: Ready to build: what a developer needs is written, and no technical question is open.
 - `implemented-is-written` [7c387b01]: Implemented: it is built in at least one app. What its specs still lack becomes debt.
+- `held-back-is-written, kept-as-a-draft` [520fa0fb]: A person may keep a feature as a draft, saying what is still to settle.
 - `obsolete-is-written` [db6d3043]: Obsolete: it is still there, and somebody wrote why it goes.
 - `debt-is-counted, built-then-owed` [a4be4383]: Debt is counted in points: what was written as owed, what is missing, and what no test proves.
 - `a-parent-follows-its-parts, least-advanced-part` [887e87ef]: A feature made of others is as far as the least advanced of them.
-- `steps-then-what-lacks, step-is-marked` [17582604]: Its page shows the four steps and what the next one lacks. Each point leads where it can be settled.
+- `steps-then-what-lacks, step-is-marked, each-question-answered` [28bd7553]: A card shows the four steps from top to bottom. Each says how many of its questions are answered, and what is missing leads where it can be settled.
+- `state-changed-from-the-card, sent-away-and-kept` [1e11638d]: Buttons on the card mark it as implemented, send it back to draft, mark it obsolete or keep it.
+- `state-in-figures, last-change-is-recorded` [2922f571]: Under the steps: debt, test coverage, what the specs lack, what is in conflict and the last change.
+- `bugs-are-asked-for` [e88dfee5]: Open bugs are counted when one asks, because they are read on the network.
 - `states-counted` [8e58447f]: The analysis counts the features at each step and names those that owe the most.
 - `big-beside-the-others` [8c6a5e1d]: A size is compared with the middle feature of the project, not with a limit set in advance.
 - `a-named-test-is-not-a-run-test` [43260763]: Nobody checks that the test named really exists or passes.

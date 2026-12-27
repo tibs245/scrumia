@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
+import { Labelled, Sentences, Words } from "~/features/bits";
 import { t } from "~/lib/language";
-import { Labelled, Sentences, Words } from "./bits";
 
 type Steps = { given: string; when: string; seen: string; test: string };
 /** The three steps of a criterion and its test; null when it is written another way. */

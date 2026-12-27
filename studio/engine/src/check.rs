@@ -140,8 +140,8 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         if b.kind() == "feature" && b.generic.is_some() {
             out.push(error(&b.id, format!("{} says it is generic: only what features share can be", b.id)));
         }
-        if b.kind() != "feature" && !(b.implemented.is_empty() && b.debts.is_empty()) {
-            out.push(error(&b.id, format!("{} says where it is built, or a debt: only a feature does", b.id)));
+        if b.kind() != "feature" && !(b.implemented.is_empty() && b.debts.is_empty() && b.draft.is_none()) {
+            out.push(error(&b.id, format!("{} says where it is built, a debt or that it is a draft: only a feature does", b.id)));
         }
         for app in &b.implemented {
             let known =

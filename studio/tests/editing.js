@@ -206,6 +206,28 @@ const model = require("node:http").createServer(async (asked, answer) => {
   const gathered = read(count);
   assert.match(gathered, /- implemented: api, mobile, web\n/);
   assert.match(gathered, /### shelf: On the shelf\n\n- `the-shelf-is-right`[^\n]+\n- `shelf-counted-twice-keeps`[^\n]+\n/);
+  // The card of its state changes it at once: said to be built, sent away, kept.
+  const stage = (at) => until(`it is ${at}`, () => js(`return !!document.querySelector('[data-stage="${at}"]')`));
+  await go("#/brick/feature/count-the-shelves");
+  await stage("implemented");
+  assert.equal(await js("return document.querySelectorAll('[data-say=implemented]').length"), 0, "once built, nothing moves it elsewhere");
+  // Whoever takes the line away in its file finds the button again.
+  fs.writeFileSync(file(count), gathered.replace(/- implemented: .*\n/, ""));
+  await js("window.dispatchEvent(new Event('focus'))");
+  await until("it is not built any more", () => js("return !!document.querySelector('[data-say=implemented]')"));
+  await click("[data-say=implemented]");
+  for (const app of ["api", "mobile", "web"]) await click(`[data-place=${app}]`);
+  await shot("stage");
+  await click("[data-save-stage]");
+  await stage("implemented");
+  await click("[data-say=obsolete]");
+  await type("[data-saying=obsolete] textarea", "A camera counts them.");
+  await click("[data-save-stage]");
+  await stage("obsolete");
+  assert.ok(read(count).includes("- obsolete: A camera counts them.\n"));
+  await click("[data-clear=obsolete]");
+  await stage("implemented");
+  assert.equal(read(count), gathered);
   // From its own page it is edited, and one comes back to it.
   await go("#/group/feature/count-the-shelves.shelf");
   await click("[data-edit]");

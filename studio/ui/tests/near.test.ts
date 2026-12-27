@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from "vitest";
-import { askedOf, blank, draftOf, idOf, line, takenInstead } from "~/features/edit/draft";
+import { askedOf, blank, draftOf, idOf, line, takenInstead } from "~/features/draft";
 import { speak } from "~/lib/language";
 import { brick, fact, project } from "./project";
 

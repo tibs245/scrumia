@@ -2,6 +2,7 @@
 
 use scrumia_spec::fresh::{self, Where};
 use scrumia_spec::{branch, edit, link, projects, workspace, Project};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -526,7 +527,8 @@ fn what_is_not_recorded_counts_on_the_current_branch() {
 fn what_is_not_everyones_yet_is_marked() {
     let p = Place::new();
     let ana = p.ana();
-    let marks = || fresh::read(&ana, &Project::open(&ana).unwrap());
+    // When each was last recorded has its own test.
+    let marks = || fresh::Fresh { changed: BTreeMap::new(), ..fresh::read(&ana, &Project::open(&ana).unwrap()) };
     assert_eq!(marks(), fresh::Fresh::default());
     workspace::start_branch(&ana, "Ring").unwrap();
     write(&ana, "specs/bricks/feature/bell.md", &INBOX.replace("Inbox", "Bell"));
@@ -545,6 +547,22 @@ fn what_is_not_everyones_yet_is_marked() {
     git(&ana, &["push", "-q", "origin", "HEAD:main"]);
     git(&ana, &["fetch", "-q"]);
     assert_eq!(marks(), fresh::Fresh::default());
+}
+
+#[test]
+fn the_last_change_of_a_brick_is_the_one_that_was_recorded() {
+    let p = Place::new();
+    let ana = p.ana();
+    let changed = || fresh::read(&ana, &Project::open(&ana).unwrap()).changed;
+    let before = changed();
+    assert!(before["constraint/queue"] > 0);
+    write(&ana, RULE, &QUEUE.replace("Two processes", "Three processes"));
+    write(&ana, "specs/bricks/feature/bell.md", &INBOX.replace("Inbox", "Bell"));
+    assert_eq!(changed(), before, "what is not recorded has no date yet");
+    commit(&ana, "queue");
+    let after = changed();
+    assert!(after.contains_key("feature/bell") && after["constraint/queue"] >= before["constraint/queue"]);
+    assert_eq!(after["feature/inbox"], before["feature/inbox"]);
 }
 
 #[test]

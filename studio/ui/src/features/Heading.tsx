@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { css } from "styled-system/css";
+import { StageTag } from "~/features/Stage";
 import { rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
@@ -64,6 +65,11 @@ export function Heading({ b, here }: { b: Brick; here: "Read" | "Relations" | "A
             <b>{kindWord(b.kind)}</b>
             <AreaTag area={m.area(b.area)} />
             <code>{b.id}</code>
+            {b.standing && (
+              <span className={css({ display: "inline-flex", borderRadius: "pill", bg: "surface" })}>
+                <StageTag s={b.standing} />
+              </span>
+            )}
             <BrickFresh id={b.id} />
           </Row>
           <H1 lang="">

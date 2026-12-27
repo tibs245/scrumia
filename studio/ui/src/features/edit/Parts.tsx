@@ -1,6 +1,24 @@
 import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
 import { AreaSheet } from "~/features/AreaForm";
+import { brickChoice, Labelled, madeChoices, making, newly, Title, Words } from "~/features/bits";
+import {
+  blank,
+  type Draft,
+  group,
+  idOf,
+  isCoded,
+  isNew,
+  kept,
+  type Line,
+  line,
+  ORDER,
+  placesToBuild,
+  put,
+  shareRule,
+  slug,
+  toldIn,
+} from "~/features/draft";
 import { ADDS, EFFECTS, PARTS } from "~/features/editedViews";
 import { ListMark } from "~/features/Lines";
 import { cx } from "~/lib/cx";
@@ -17,10 +35,8 @@ import { Mark } from "~/ui/Marks";
 import { Pictures } from "~/ui/Pick";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { Count, H2, Soft, Spec } from "~/ui/text";
-import { brickChoice, Labelled, madeChoices, making, newly, Title, Words } from "./bits";
 import { type Choice, Choose } from "./Choose";
 import { useDesk } from "./desk";
-import { blank, type Draft, group, idOf, isCoded, isNew, kept, type Line, line, ORDER, put, shareRule, slug, toldIn } from "./draft";
 import { LineRow, LinkedRow, linesIn } from "./Rows";
 import { TypePicker } from "./TypePicker";
 import { NO_TYPE } from "./types";
@@ -371,7 +387,7 @@ function Stands({ d }: { d: Draft }) {
   const m = useProject();
   const { all, go } = useDesk();
   const set = (more: Partial<Draft>) => go(put(all, d, { ...d, ...more }));
-  const apps = [...new Set([...m.data.folders.flatMap((f) => f.name ?? []), ...(m.bricks.get(d.id)?.implemented ?? []), ...d.implemented])];
+  const apps = placesToBuild(m, [...(m.bricks.get(d.id)?.implemented ?? []), ...d.implemented]);
   return (
     <Part
       sign="milestone"
@@ -428,6 +444,14 @@ function Stands({ d }: { d: Draft }) {
               {t("Add a debt")}
             </Button>
           </div>
+        )}
+        {d.kind === "feature" && (
+          <Labelled
+            says={t("It is kept as a draft")}
+            note={t("Left empty, what is written decides. Otherwise say what is still to settle.")}
+          >
+            <Words value={d.draft ?? ""} onType={(text) => set({ draft: text || null })} data-draft="" />
+          </Labelled>
         )}
         <Labelled
           says={t("It is meant to go")}

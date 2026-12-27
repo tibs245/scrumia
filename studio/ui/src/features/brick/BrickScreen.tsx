@@ -5,7 +5,6 @@ import { Heading } from "~/features/Heading";
 import { ListMark, SortedList } from "~/features/Lines";
 import { SeeAlso } from "~/features/Near";
 import { ToRead } from "~/features/Rule";
-import { StagePanel } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } from "~/lib/model";
@@ -23,6 +22,7 @@ import { Glance } from "./Glance";
 import { Place } from "./Place";
 import { Reasons, reasonsOf } from "./Reasons";
 import { Sketch } from "./Sketch";
+import { StageCard } from "./StageCard";
 import { Subjects } from "./Subjects";
 import { linesOf, subjectsOf, told } from "./sorting";
 
@@ -159,16 +159,18 @@ export function BrickScreen({ id }: { id: string }) {
   return (
     <>
       <Heading b={b} here="Read" />
-      <StagePanel b={b} />
       <div
         className={cx(
           css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignItems: "start" }),
           css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }),
         )}
       >
-        <Place b={b} />
         <Stack gap={5}>
           {reason && <Why b={b} />}
+          <Place b={b} />
+        </Stack>
+        <Stack gap={5}>
+          <StageCard key={b.id} b={b} />
           {b.kind === "contract" ? (
             <ContractAside b={b} />
           ) : formed ? (

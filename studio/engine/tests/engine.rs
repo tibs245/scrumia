@@ -364,6 +364,31 @@ fn once_built_what_is_missing_is_owed() {
 }
 
 #[test]
+fn each_step_says_all_it_asks() {
+    let asked = |s: &standing::Standing, step| {
+        let all: Vec<_> = s.checks.iter().filter(|c| c.before == step).collect();
+        (all.iter().filter(|c| c.lack.is_none()).count(), all.len())
+    };
+    let whole = stands("", "", &[]);
+    let (met, all) = asked(&whole, Stage::Complete);
+    assert_eq!(met, all);
+    let unproved = stands(" (limit)", "", &[]);
+    assert_eq!(asked(&unproved, Stage::Complete), (all - 1, all), "asked all the same, and answered no");
+    assert_eq!(asked(&whole, Stage::Implemented), (0, 1));
+    assert_eq!(asked(&stands("- uses", "- implemented: web\n- uses", &[]), Stage::Implemented), (1, 1));
+    // Every point that is missing is one of the questions.
+    assert!(unproved.lacks.iter().all(|x| unproved.checks.iter().any(|c| c.lack == Some(x.what))));
+}
+
+#[test]
+fn a_person_can_hold_a_feature_back_as_a_draft() {
+    let held = stands("- uses", "- draft: The price is not agreed.\n- uses", &[]);
+    assert_eq!((held.stage, held.lacks[0].about.as_slice()), (Stage::Draft, &["The price is not agreed.".to_string()][..]));
+    let shared = project(&[("specs/bricks/constraint/one.md", "# One\n\n- draft: Not yet.\n\n## Rules\n\n- `a`: One.\n")]);
+    assert!(check::all(&shared).iter().any(|f| f.error && f.message.contains("only a feature does")));
+}
+
+#[test]
 fn a_feature_made_of_others_is_as_far_as_the_least_of_them() {
     let shop = "# Shop\n\n- part: feature/till\n- part: feature/desk\n\n## Why\n\n- `value`: One buys.\n";
     let at = |till: &str, desk: &str| {
@@ -385,7 +410,11 @@ fn a_feature_made_of_others_is_as_far_as_the_least_of_them() {
 fn only_a_feature_is_built() {
     let queue = QUEUE.replace("- params: store", "- params: store\n- implemented: web");
     assert!(errors(&project(&[("specs/bricks/constraint/queue.md", &queue)])).iter().any(|e| e.contains("constraint/queue")));
-    let text = TILL.replacen("- uses", "- implemented: web, plugins/one\n- obsolete: Gone soon.\n- debt: One.\n- debt: Two.\n- uses", 1);
+    let text = TILL.replacen(
+        "- uses",
+        "- implemented: web, plugins/one\n- draft: Not yet.\n- obsolete: Gone soon.\n- debt: One.\n- debt: Two.\n- uses",
+        1,
+    );
     let b = brick::parse("feature/till", &text).0;
     assert_eq!(b.debts, ["One.", "Two."]);
     assert_eq!(brick::parse("feature/till", &brick::render(&b)), (b, vec![]));

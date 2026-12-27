@@ -3,7 +3,7 @@ import { t } from "~/lib/language";
 import { isTyped, type Model } from "~/lib/model";
 import { createStore } from "~/lib/store";
 import type { Args, Asking, Brick, Fact, Kind, Move, View } from "~/lib/types";
-import { isWhole, NO_TYPE, type Typed, typedOf, typeText } from "./types";
+import { isWhole, NO_TYPE, type Typed, typedOf, typeText } from "./edit/types";
 
 /** One sentence of a brick, while somebody writes it. */
 export type Line = {
@@ -54,6 +54,7 @@ export type Draft = {
   /** Why it is meant for the whole product; null when nobody says so. */
   generic: string | null;
   implemented: string[];
+  draft: string | null;
   obsolete: string | null;
   debts: string[];
   named: Named[];
@@ -129,6 +130,7 @@ export function draftOf(m: Model, b: Brick): Draft {
     parts: b.parts,
     generic: b.generic,
     implemented: b.implemented,
+    draft: b.draft,
     obsolete: b.obsolete,
     debts: b.debts,
     named,
@@ -179,6 +181,7 @@ export const blank = (kind: Kind, title = "", more: Partial<Draft> = {}): Draft 
   parts: [],
   generic: null,
   implemented: [],
+  draft: null,
   obsolete: null,
   debts: [],
   named: [],
@@ -284,6 +287,7 @@ export function sent(m: Model, d: Draft) {
     parts: d.parts,
     generic: d.generic?.trim() || null,
     implemented: d.implemented,
+    draft: d.draft?.trim() || null,
     obsolete: d.obsolete?.trim() || null,
     debts: d.debts.map((x) => x.trim()).filter(Boolean),
     groups: groups.map((g) => ({ name: g.id, title: g.title })),
@@ -470,3 +474,6 @@ export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: s
   const there = all.some((d) => d.id === from.id) ? all.map((d) => (d.id === from.id ? without : d)) : [...all, without];
   return [...there.map((d) => (d.who === taker ? { ...d, uses: [...d.uses, use] } : d)), shared];
 }
+
+/** Where a feature may be said to be built: the apps of the project, and what was already said. */
+export const placesToBuild = (m: Model, said: string[]) => [...new Set([...m.data.folders.flatMap((f) => f.name ?? []), ...said])];

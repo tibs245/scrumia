@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { type Draft, lacks, put } from "~/features/draft";
 import { PARTS } from "~/features/editedViews";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -12,7 +13,6 @@ import { Sheet } from "~/ui/Sheet";
 import { Prose, Soft } from "~/ui/text";
 import { AlreadyThere, type useAlready } from "./AlreadyThere";
 import { type At, useDesk } from "./desk";
-import { type Draft, lacks, put } from "./draft";
 import { GroupForm } from "./GroupForm";
 import { LineForm } from "./LineForm";
 import { Parts } from "./Parts";

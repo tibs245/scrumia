@@ -67,7 +67,7 @@
 - `what-a-criterion-proves`: Under these fields, the rules it proves are chosen by searching among those of the page, those of the bricks it includes too. A rule shows the criteria that prove it, and starts a new one that already names it.
 - `groups-and-parts`: A line chooses its group in a list or starts a new one, which asks for a name and one sentence. A feature chooses the ones it is made of by searching, among those that have no parent yet. A shared brick may say why it is for the whole product.
 - `a-group-is-written-whole`: The groups of a brick are listed on its page, and each opens with all it holds. There one gives it a name and a sentence, adds a line, brings in one already written, edits one or takes it away. Undone, a group leaves its rules in place; it can also go with them. An empty one is not kept, and says so.
-- `only-what-cannot-be-computed`: A feature asks where it is built, among the apps of the project, what is owed, one sentence each, and whether it is to go and why. The rest of its state is worked out.
+- `only-what-cannot-be-computed`: A feature asks where it is built, among the apps of the project, what is owed, one sentence each, whether it is kept as a draft, and whether it is to go and why. The rest of its state is worked out.
 - `a-type-is-chosen`: A field of a contract or of a kind of data chooses its type in a list, and is asked the limits that type needs.
 
 ### creating: Creating and removing

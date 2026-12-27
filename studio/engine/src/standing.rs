@@ -24,11 +24,22 @@ pub struct Point {
     pub about: Vec<String>,
 }
 
+/// One question a step asks, whatever the answer: what is there counts as much as what is missing.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Checked {
+    pub before: Stage,
+    pub says: &'static str,
+    /// What is missing, as its point says it; none when the answer is yes.
+    pub lack: Option<&'static str>,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Standing {
     pub stage: Stage,
     /// Where it is built: its own word, or that of its parts.
     pub apps: Vec<String>,
+    /// All that is asked of it, step by step.
+    pub checks: Vec<Checked>,
     /// What holds it back, until it is built.
     pub lacks: Vec<Point>,
     /// What is still owed once it is built.
@@ -53,6 +64,7 @@ pub fn all(p: &Project, findings: &[Finding]) -> BTreeMap<String, Standing> {
         } else {
             BTreeSet::new()
         },
+        travelled: navigation::is_used(p),
     };
     let mut out = BTreeMap::new();
     for b in navigation::features(p).filter(|b| b.module().is_none()) {
@@ -66,6 +78,8 @@ struct Known<'a> {
     broken: BTreeSet<&'a str>,
     doubtful: BTreeSet<&'a str>,
     lost: BTreeSet<&'a str>,
+    /// Whether the project says how one goes from a screen to another.
+    travelled: bool,
 }
 
 impl Known<'_> {
@@ -87,21 +101,25 @@ impl Known<'_> {
 
     fn of(&self, b: &Brick, parts: &[(&str, &Standing)]) -> Standing {
         let gathers = !b.parts.is_empty() && !b.facts.iter().any(|f| f.view == View::Criteria);
-        let mut lacks = self.lacks(b, gathers);
-        for (before, what) in [
-            (Stage::Complete, "Some of the features it is made of are still drafts"),
-            (Stage::Ready, "Some of its parts are not ready to be built"),
-        ] {
-            let late = parts.iter().filter(|(_, s)| s.stage < before).map(|(id, _)| id.to_string());
-            // A draft is said once, at the first step it holds back.
-            let already: Vec<String> = lacks.iter().filter(|x| x.what.starts_with("Some of")).flat_map(|x| x.about.clone()).collect();
-            lacks.extend(point(before, what, late.filter(|id| !already.contains(id))));
+        let (mut checks, mut lacks) = self.asked(b, gathers);
+        if !parts.is_empty() {
+            for (before, says, what) in [
+                (Stage::Complete, "None of the features it is made of is a draft", "Some of the features it is made of are still drafts"),
+                (Stage::Ready, "Its parts are ready to be built", "Some of its parts are not ready to be built"),
+            ] {
+                let late: Vec<String> = parts.iter().filter(|(_, s)| s.stage < before).map(|(id, _)| id.to_string()).collect();
+                checks.push(Checked { before, says, lack: (!late.is_empty()).then_some(what) });
+                // A draft is said once, at the first step it holds back.
+                let already: Vec<String> = lacks.iter().filter(|x| x.what.starts_with("Some of")).flat_map(|x| x.about.clone()).collect();
+                lacks.extend(point(before, what, late.into_iter().filter(|id| !already.contains(id))));
+            }
         }
         let built = parts.iter().filter(|(_, s)| s.stage == Stage::Implemented).count();
         let whole = built == parts.len();
+        let there = whole && if gathers { built > 0 } else { !b.implemented.is_empty() };
         let stage = if b.obsolete.is_some() {
             Stage::Obsolete
-        } else if whole && if gathers { built > 0 } else { !b.implemented.is_empty() } {
+        } else if there {
             Stage::Implemented
         } else {
             match lacks.iter().map(|x| x.before).min() {
@@ -110,6 +128,12 @@ impl Known<'_> {
                 None => Stage::Ready,
             }
         };
+        let (says, what) = if gathers {
+            ("Each of its parts is implemented", "Some of its parts are not implemented")
+        } else {
+            ("It says where it is built", "Nothing says where it is built")
+        };
+        checks.push(Checked { before: Stage::Implemented, says, lack: (!there).then_some(what) });
         let mut apps = b.implemented.clone();
         for a in parts.iter().flat_map(|(_, s)| &s.apps) {
             if !apps.contains(a) {
@@ -134,6 +158,7 @@ impl Known<'_> {
         Standing {
             stage,
             apps,
+            checks,
             lacks,
             owed: debt.iter().map(|x| x.n).sum(),
             debt,
@@ -141,12 +166,13 @@ impl Known<'_> {
         }
     }
 
-    /// What keeps it from being whole for the product, then from being ready to be built.
-    fn lacks(&self, b: &Brick, gathers: bool) -> Vec<Point> {
+    /// What makes it whole for the product, then ready to be built: each question it is asked,
+    /// and what is missing where the answer is no. What it has nothing to do with is not asked.
+    fn asked(&self, b: &Brick, gathers: bool) -> (Vec<Checked>, Vec<Point>) {
         let p = self.p;
         let of = |v: View| b.facts.iter().filter(move |f| f.view == v);
         let has = |v: View| of(v).next().is_some();
-        let me = |missing: bool| missing.then(|| b.id.clone());
+        let me = |missing: bool| if missing { vec![b.id.clone()] } else { vec![] };
         let included: Vec<String> = p.assemble(&b.id).into_iter().map(|i| i.id).filter(|id| *id != b.id).collect();
         let open = |product: bool| {
             let is = move |d: Domain| matches!(d, Domain::Product | Domain::Ux | Domain::Legal | Domain::Process) == product;
@@ -158,34 +184,48 @@ impl Known<'_> {
         let instructed = technical(b) || included.iter().any(|id| p.bricks.get(id).is_some_and(technical));
         let unsaid = of(View::Criteria).filter(|f| !f.text.contains("Test:")).map(|f| rule(b, f));
         let (complete, ready) = (Stage::Complete, Stage::Ready);
-        let mut out = vec![
-            point(complete, "It does not say why it exists", me(!has(View::Why))),
-            point(complete, "Something in it is broken: the check says what", me(self.broken.contains(b.id.as_str()))),
-            point(complete, "Its screen is not drawn", me(has(View::Screen) && b.sketch.is_none())),
-            point(complete, "Nothing says how one gets to its screen", me(self.lost.contains(b.id.as_str()))),
-            point(complete, "A question about the product is still open", open(true)),
-            point(
-                ready,
-                "What it relies on has something to correct",
-                included.iter().filter(|id| self.doubtful.contains(id.as_str())).cloned(),
-            ),
-            point(ready, "It relies on something that is to go", included.iter().filter(|id| p.bricks[*id].obsolete.is_some()).cloned()),
-            point(ready, "A technical question is still open", open(false)),
-        ];
+        let relied = || included.iter().cloned();
+        let mut out: Vec<(Stage, &'static str, &'static str, Vec<String>)> = vec![];
+        let mut ask = |before, says, what, about: Vec<String>| out.push((before, says, what, about));
+        if b.draft.is_some() {
+            ask(complete, "Nobody holds it back as a draft", "Somebody holds it back as a draft", b.draft.iter().cloned().collect());
+        }
+        ask(complete, "It says why it exists", "It does not say why it exists", me(!has(View::Why)));
         if !gathers {
             // One it includes may cover it.
             let near = included.iter().filter_map(|id| p.bricks.get(id)).flat_map(|x| &x.facts).chain(&b.facts);
             let limits = near.filter(|f| f.view == View::Criteria).any(|f| f.case.as_deref() == Some("limit"));
-            out.extend([
-                point(complete, "No criterion says when it is done", me(!has(View::Criteria))),
-                point(complete, "No criterion covers what goes wrong, or a limit", me(has(View::Criteria) && !limits)),
-                point(ready, "No constraint, contract, data or technical note says how to build it", me(!instructed)),
-                point(ready, "Criteria that do not say how they are checked", unsaid),
-            ]);
+            ask(complete, "Criteria say when it is done", "No criterion says when it is done", me(!has(View::Criteria)));
+            if has(View::Criteria) {
+                let (says, what) = ("A criterion covers what goes wrong, or a limit", "No criterion covers what goes wrong, or a limit");
+                ask(complete, says, what, me(!limits));
+            }
         }
-        let mut out: Vec<Point> = out.into_iter().flatten().collect();
-        out.sort_by_key(|x| x.before);
-        out
+        if has(View::Screen) {
+            ask(complete, "Its screen is drawn", "Its screen is not drawn", me(b.sketch.is_none()));
+        }
+        if self.travelled && (has(View::Screen) || self.lost.contains(b.id.as_str())) {
+            let lost = me(self.lost.contains(b.id.as_str()));
+            ask(complete, "One knows how to get to its screen", "Nothing says how one gets to its screen", lost);
+        }
+        ask(complete, "No question about the product is open", "A question about the product is still open", open(true).collect());
+        ask(complete, "Nothing in it is broken", "Something in it is broken: the check says what", me(self.broken.contains(b.id.as_str())));
+        if !gathers {
+            let what = "No constraint, contract, data or technical note says how to build it";
+            ask(ready, "Something says how to build it", what, me(!instructed));
+            ask(ready, "Each criterion says how it is checked", "Criteria that do not say how they are checked", unsaid.collect());
+        }
+        ask(ready, "No technical question is open", "A technical question is still open", open(false).collect());
+        if !included.is_empty() {
+            let wrong = relied().filter(|id| self.doubtful.contains(id.as_str())).collect();
+            ask(ready, "What it relies on is sound", "What it relies on has something to correct", wrong);
+            let going = relied().filter(|id| p.bricks[id].obsolete.is_some()).collect();
+            ask(ready, "What it relies on is here to stay", "It relies on something that is to go", going);
+        }
+        let checks =
+            out.iter().map(|(before, says, what, about)| Checked { before: *before, says, lack: (!about.is_empty()).then_some(*what) });
+        let checks = checks.collect();
+        (checks, out.into_iter().filter_map(|(before, _, what, about)| point(before, what, about)).collect())
     }
 
     /// What is owed by one that is built, beside what its specs lack.

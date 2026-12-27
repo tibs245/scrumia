@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Draft } from "./draft";
+import type { Draft } from "~/features/draft";
 
 /** What is opened over the page: a whole brick, one of its lines, or one of its groups. */
 export type At = { who: string; key?: number; group?: number };

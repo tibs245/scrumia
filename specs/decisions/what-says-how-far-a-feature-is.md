@@ -28,7 +28,7 @@
 
 - `five-computed-states`: Draft, complete for the product, ready to build, implemented, obsolete, and a debt counted beside them.
   - for: Always true, and it says what the next step lacks.
-  - against: Where it is built and whether it goes still have to be written.
+  - against: Where it is built, whether it is held back and whether it goes still have to be written.
 - `chosen-by-hand`: A state picked in a list for each feature.
   - for: Nothing to work out.
   - against: Nobody corrects it when the specs change.

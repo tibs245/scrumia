@@ -190,6 +190,7 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
         ("Provided by", b.provided.join(", ")),
         ("Called by", b.called.join(", ")),
         ("Implemented in", b.implemented.join(", ")),
+        ("Held back as a draft", b.draft.clone().unwrap_or_default()),
         ("To go, build nothing new on it", b.obsolete.clone().unwrap_or_default()),
         ("Known debt", b.debts.join(" ")),
     ] {
@@ -369,6 +370,12 @@ pub fn state(c: &Call) -> Done {
         return json(s);
     }
     say!("{id}: {}{}", s.stage, owed(s.owed));
+    for stage in [Stage::Complete, Stage::Ready, Stage::Implemented] {
+        let asked: Vec<_> = s.checks.iter().filter(|c| c.before == stage).collect();
+        if !asked.is_empty() {
+            say!("  {stage}: {} of {}", asked.iter().filter(|c| c.lack.is_none()).count(), asked.len());
+        }
+    }
     for x in s.lacks.iter().chain(&s.debt) {
         let step = if s.stage == Stage::Implemented { "debt".into() } else { format!("before {}", x.before) };
         say!("  [{step}] {} ({}): {}", x.what, x.n, x.about.join(", "));

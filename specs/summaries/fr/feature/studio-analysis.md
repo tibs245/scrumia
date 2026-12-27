@@ -9,13 +9,17 @@
 - `measure` [6672ed28]: Le chiffre lui-même : le nombre de mots d'une fonctionnalité, avant et après que vous agissez sur ce qu'il montre.
 - `counted-not-judged` [65f4c5b6]: Chaque chiffre et chaque état vient du comptage des fichiers : mêmes spécifications, même réponse. Aucune note n'est donnée.
 - `five-states, next-step-says-what-lacks` [1ef5a093]: Une fonctionnalité est en brouillon, complète côté produit, prête à développer, implémentée ou obsolète. Ce n'est pas l'état de son ticket.
-- `complete-for-the-product` [99244418]: Complète côté produit : sa raison, ses écrans, ses critères et ses réponses sont là. Rien de technique encore.
+- `complete-for-the-product` [2707cd21]: Complète côté produit : sa raison, ses écrans, ses critères et ses réponses sont là. Rien de technique encore.
 - `ready-to-be-built` [08384249]: Prête à développer : ce qu'il faut au développeur est écrit, et aucune question technique n'est ouverte.
 - `implemented-is-written` [6e625770]: Implémentée : elle est réalisée dans au moins une application. Ce qui manque encore à ses spécifications devient de la dette.
+- `held-back-is-written, kept-as-a-draft` [edee9783]: Une personne peut garder une fonctionnalité en brouillon, en disant ce qui reste à trancher.
 - `obsolete-is-written` [acc83746]: Obsolète : elle existe encore, et quelqu'un a écrit pourquoi elle disparaît.
 - `debt-is-counted, built-then-owed` [9ba03000]: La dette se compte en points : ce qui a été écrit comme dû, ce qui manque, et ce qu'aucun test ne prouve.
 - `a-parent-follows-its-parts, least-advanced-part` [15e5a1a1]: Une fonctionnalité faite de plusieurs autres en est au point de la moins avancée.
-- `steps-then-what-lacks, step-is-marked` [239a4826]: Sa page montre les quatre étapes et ce qui manque pour la suivante. Chaque point mène là où il se règle.
+- `steps-then-what-lacks, step-is-marked, each-question-answered` [76b0e9f2]: Une carte montre les quatre étapes de haut en bas. Chacune dit combien de ses questions ont leur réponse, et ce qui manque mène là où il se règle.
+- `state-changed-from-the-card, sent-away-and-kept` [7bfef7ba]: Les boutons de la carte la marquent comme implémentée, la remettent en brouillon, la marquent obsolète ou la gardent.
+- `state-in-figures, last-change-is-recorded` [02eabc71]: Sous les étapes : la dette, la couverture de tests, ce qui manque aux specs, ce qui est en conflit et la dernière modification.
+- `bugs-are-asked-for` [37ba9a8c]: Les bugs ouverts se comptent à la demande, parce qu'ils se lisent sur le réseau.
 - `states-counted` [32802a56]: L'analyse compte les fonctionnalités à chaque étape et nomme celles qui ont le plus de dette.
 - `big-beside-the-others` [93cc2b87]: Une taille se compare à la fonctionnalité du milieu du projet, non à une limite fixée d'avance.
 - `a-named-test-is-not-a-run-test` [45a38179]: Personne ne vérifie que le test nommé existe vraiment ou qu'il réussit.

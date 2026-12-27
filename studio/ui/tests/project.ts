@@ -36,6 +36,7 @@ export const brick = (id: string, facts: Fact[], more: Partial<Brick> = {}): Bri
   provided: [],
   called: [],
   implemented: [],
+  draft: null,
   obsolete: null,
   debts: [],
   standing: null,
@@ -76,6 +77,6 @@ export const project = (bricks: Brick[], more: Partial<Studio> = {}) =>
     offers: [],
     folders: [],
     circles: [],
-    fresh: { bricks: {}, journeys: {}, decisions: {}, proposals: {} },
+    fresh: { bricks: {}, journeys: {}, decisions: {}, proposals: {}, changed: {} },
     ...more,
   });

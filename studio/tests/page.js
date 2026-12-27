@@ -387,6 +387,12 @@ async function soon(read, expected, says) {
     assert.ok(await page.locator(`[data-in-tree] a[href="#/brick/${parent.id}"]`).isVisible());
     // How far it is, and what it owes.
     await page.locator(`[data-stage="${parted.standing.stage}"] [aria-current=step]`).waitFor();
+    const checks = parted.standing.checks.filter((x) => x.before === "complete");
+    const step = page.locator("[data-step=complete]");
+    await step.getByText(`${checks.filter((x) => !x.lack).length} of ${checks.length} checked`).waitFor();
+    await step.locator("details:not([open]) > summary").click();
+    await soon(() => step.locator("[data-met]").count(), checks.filter((x) => !x.lack).length, "each question of a step is answered");
+    for (const what of ["coins", "flask-conical", "swords", "history"]) await page.locator(`[data-stage] [data-measure=${what}]`).waitFor();
     // A group has its page, with its rules, and leads to each of them.
     const grouped = data.bricks.find((b) => b.id === "feature/studio-map");
     const [{ name: first }] = grouped.groups;

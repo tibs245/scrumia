@@ -1,4 +1,6 @@
 import { css } from "styled-system/css";
+import { Labelled, Sentences, Words } from "~/features/bits";
+import { blank, type Draft, group, idOf, isCoded, type Line, nameFrom, put, slug, toldIn } from "~/features/draft";
 import { CASES } from "~/features/editedViews";
 import { languageName, plural, t, worded } from "~/lib/language";
 import { isProvable, useProject } from "~/lib/model";
@@ -9,11 +11,9 @@ import { Mark } from "~/ui/Marks";
 import { VIEW_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H3, Prose, Soft } from "~/ui/text";
-import { Labelled, Sentences, Words } from "./bits";
 import { type Choice, Choose } from "./Choose";
 import { Criterion } from "./Criterion";
 import { useDesk } from "./desk";
-import { blank, type Draft, group, idOf, isCoded, type Line, nameFrom, put, slug, toldIn } from "./draft";
 import { TypePicker } from "./TypePicker";
 
 /** The rules of the shared bricks it includes that one of its own can take the place of. */

@@ -94,6 +94,7 @@ pub struct BrickView<'a> {
     pub provided: &'a [String],
     pub called: &'a [String],
     pub implemented: &'a [String],
+    pub draft: Option<&'a str>,
     pub obsolete: Option<&'a str>,
     pub debts: &'a [String],
     /// How far it is; none for a shared brick, which is as far as those that use it.
@@ -206,6 +207,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 provided: &b.provided,
                 called: &b.called,
                 implemented: &b.implemented,
+                draft: b.draft.as_deref(),
                 obsolete: b.obsolete.as_deref(),
                 debts: &b.debts,
                 standing: standings.get(&b.id).cloned(),

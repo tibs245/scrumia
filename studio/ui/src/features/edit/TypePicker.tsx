@@ -1,4 +1,6 @@
 import { css } from "styled-system/css";
+import { brickChoice, Labelled, madeChoices, making, Words } from "~/features/bits";
+import { type Draft, idOf } from "~/features/draft";
 import { nameOf } from "~/features/fieldTypes";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -7,9 +9,7 @@ import { Button, Group, Select } from "~/ui/controls";
 import { Row, Stack } from "~/ui/layout";
 import { Mark } from "~/ui/Marks";
 import { Soft, Spec } from "~/ui/text";
-import { brickChoice, Labelled, madeChoices, making, Words } from "./bits";
 import { Choose } from "./Choose";
-import { type Draft, idOf } from "./draft";
 import { ALONE, hasLimits, type Typed } from "./types";
 
 const KINDS: Exclude<Typed["is"], "">[] = [

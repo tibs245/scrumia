@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
+import { blank, draftOf, idOf, isChanged, lacks, line, nameFrom, put, sent, shareRule, tidy } from "~/features/draft";
 import { criterionText, stepsOf } from "~/features/edit/Criterion";
-import { blank, draftOf, idOf, isChanged, lacks, line, nameFrom, put, sent, shareRule, tidy } from "~/features/edit/draft";
 import { NO_TYPE, typedOf, typeText } from "~/features/edit/types";
 import { speak } from "~/lib/language";
 import { brick, fact, project } from "./project";

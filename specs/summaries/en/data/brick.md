@@ -23,7 +23,7 @@
 - `a-shared-brick-says-why` [4cbd659d]: What a shared brick protects or serves is always written, for a contract too. Where it comes from is written when it is known, never guessed.
 - `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
-- `built-debt-and-end-are-said, built-where-it-exists` [dfc5747e]: A feature says where it is built, what it still owes, and whether it is to go. Its state is worked out from the rest.
+- `built-debt-and-end-are-said, built-where-it-exists` [78374ef0]: A feature says where it is built, what it still owes, and whether it is kept as a draft or is to go. Its state is worked out from the rest.
 - `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
 - `read-and-written-unchanged` [1a48d8a4]: A well-formed brick, read then written, comes back identical.
 - `area-on-a-shared-brick-refused` [8343f862]: A shared brick that names an area is an error.

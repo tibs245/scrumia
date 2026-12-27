@@ -43,7 +43,7 @@
 - `scope-apart-from-rules`: What a brick covers and what it leaves to others goes under Scope, marked `in` or `out`: a rule asks for something, a scope says where to stop. An agent is always given it, whatever part it asks for. It names who owns what is left out, and is written only where somebody would plausibly go wrong.
 - `groups`: Rules that go together stand under a heading, `### <name>: <title>` where the group is first met in the file, then `### <name>` in the other sections. The groups keep one order in the whole file, after the lines that stand alone.
 - `no-ticket`: A brick cites no ticket: the tracker holds those.
-- `built-debt-and-end-are-said`: How far a feature is gets computed. Only three things are written, because nobody can guess them: where it is built, among the apps of the configuration or the folders of the repository; each thing it owes, one sentence a line; and, for any brick, that it is to go. A shared brick is not built on its own: the features that use it are.
+- `built-debt-and-end-are-said`: How far a feature is gets computed. Only four things are written, because nobody can guess them: where it is built, among the apps of the configuration or the folders of the repository; each thing it owes, one sentence a line; what is still to settle when somebody keeps it as a draft; and, for any brick, that it is to go. A shared brick is not built on its own: the features that use it are.
 
 ### proving: Criteria and what they prove
 

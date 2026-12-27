@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
+import { askedOf, type Draft, takenInstead } from "~/features/draft";
 import { HowFound, nearCard, Said } from "~/features/Near";
 import { type Nearly, nearly } from "~/features/nearly";
 import { t } from "~/lib/language";
@@ -11,7 +12,6 @@ import { Button, LinkButton } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Part, Row, Stack } from "~/ui/layout";
 import { Prose, Soft } from "~/ui/text";
-import { askedOf, type Draft, takenInstead } from "./draft";
 
 type Found = { key: string; x: Nearly; mine: string };
 /** One line for each thing found, under the sentence it is closest to. Of a whole brick, one line for each brick. */

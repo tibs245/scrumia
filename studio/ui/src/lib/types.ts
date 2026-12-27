@@ -48,6 +48,8 @@ export type Point = { before: Stage; what: string; n: number; about: string[] };
 export type Standing = {
   stage: Stage;
   apps: string[];
+  /** All that each step asks, answered; `lack` names the point that is missing. */
+  checks: { before: Stage; says: string; lack: string | null }[];
   lacks: Point[];
   debt: Point[];
   owed: number;
@@ -99,6 +101,8 @@ export type Brick = {
   /** For a feature, the apps or the folders where it is built. */
   implemented: string[];
   /** Why it is to go, and what takes its place. */
+  /** Why somebody holds it back as a draft. */
+  draft: string | null;
   obsolete: string | null;
   /** What is known not to hold in what is built. */
   debts: string[];
@@ -238,6 +242,8 @@ export type Fresh = {
   journeys: Record<string, Where>;
   decisions: Record<string, Where>;
   proposals: Record<string, Where>;
+  /** When each brick was last recorded with a change, in seconds. */
+  changed: Record<string, number>;
 };
 export type Studio = {
   views: View[];
@@ -370,5 +376,5 @@ export type BranchView = {
 };
 export type PullRequest = { number: number; title: string; url: string; draft: boolean; state: string };
 
-/** A brick as the engine is asked to write it: `features/edit/draft.ts` makes it, and what carries it reads no more than this. */
+/** A brick as the engine is asked to write it: `features/draft.ts` makes it, and what carries it reads no more than this. */
 export type Sent = { id: string; mark: string | null; [line: string]: unknown };

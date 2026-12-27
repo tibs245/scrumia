@@ -224,8 +224,6 @@
   - Couleur ( ) (o) ( )
 - Colour (o) ( ) ( )
   - Couleur (o) ( ) ( )
-- Complete for the product
-  - Complète côté produit
 - Compose
   - Composer
 - Compose your team
@@ -286,8 +284,6 @@
   - Domaine
 - Done
   - Fait
-- Draft
-  - Brouillon
 - Draft 2
   - Brouillon 2
 - EN / FR
@@ -358,8 +354,6 @@
   - Impact
 - Impact: changing it later breaks them.
   - Impact : le changer plus tard les casserait.
-- Implemented
-  - Implémentée
 - Implemented 57
   - Implémentée 57
 - In full
@@ -416,8 +410,6 @@
   - Manager, métier, technique, plus un designer. Chaque limite est une ligne de refus…
 - Map
   - Carte
-- Missing: where it is built
-  - Il manque : où elle est réalisée
 - Module
   - Module
 - My display
@@ -512,10 +504,6 @@
   - Lire ce que nous demandons de noter
 - Read the ticket statuses from the board in the issues table
   - Lire l'état des tickets sur le tableau dans la table des tickets
-- Read: the feature itself, in the other tab
-  - Lire : la fonctionnalité elle-même, dans l'autre onglet
-- Ready to build
-  - Prête à développer
 - Ready, 2 tickets
   - Prêts, 2 tickets
 - Reason…
@@ -1208,3 +1196,31 @@
   - une seule commande est passée
 - the button is pressed twice
   - on appuie deux fois sur le bouton
+- &gt; 7 of 7 checked
+  - &gt; Vérifié : 7 sur 7
+- ( ) Implemented
+  - ( ) Implémentée
+- ( o ) Ready to build
+  - ( o ) Prête à développer
+- (v) Complete for the product
+  - (v) Complète côté produit
+- (v) Draft
+  - (v) Brouillon
+- Count them
+  - Les compter
+- Debt: 4 points
+  - Dette : 4 points
+- How far it is
+  - Où elle en est
+- Mark as implemented
+  - Marquer comme implémentée
+- Mark as obsolete
+  - Marquer comme obsolète
+- Open bugs:
+  - Bugs ouverts :
+- Read: why the feature exists, then its place in the tree
+  - Lire : pourquoi la fonctionnalité existe, puis sa place dans l'arbre
+- Specs in conflict: none
+  - Specs en conflit : aucune
+- Test coverage: 80 %
+  - Couverture de tests : 80 %

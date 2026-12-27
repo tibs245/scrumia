@@ -1,12 +1,15 @@
 //! What is not everyone's yet: written here and not recorded, or recorded on this branch only.
 
 use crate::branch::{self, View};
+use crate::git::git;
 use crate::project::Project;
 use crate::word::words;
 use crate::workspace::Repo;
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::Path;
+
+const BRICKS: &str = "specs/bricks";
 
 words!(Where { Unsaved = "unsaved", Branch = "branch" });
 
@@ -16,6 +19,8 @@ pub struct Fresh {
     pub journeys: BTreeMap<String, Where>,
     pub decisions: BTreeMap<String, Where>,
     pub proposals: BTreeMap<String, Where>,
+    /// When each brick was last recorded with a change, in seconds.
+    pub changed: BTreeMap<String, u64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -29,7 +34,23 @@ pub struct Mark {
 
 /// Outside git, or before anything is recorded, nothing can be told apart: no mark at all.
 pub fn read(root: &Path, now: &Project) -> Fresh {
-    seen(root, now).unwrap_or_default()
+    Fresh { changed: changed(root, now).unwrap_or_default(), ..seen(root, now).unwrap_or_default() }
+}
+
+/// One reading of the history for them all, the latest first.
+fn changed(root: &Path, now: &Project) -> Result<BTreeMap<String, u64>, String> {
+    let said = git(root, &["-c", "core.quotePath=false", "log", "--format=%x00%ct", "--name-only", "--relative", "--", BRICKS])?;
+    let mut out = BTreeMap::new();
+    for one in said.split('\0') {
+        let mut lines = one.lines();
+        let Some(when) = lines.next().and_then(|n| n.parse().ok()) else { continue };
+        for id in lines.filter_map(|at| at.strip_prefix(BRICKS)?.strip_prefix('/')?.strip_suffix(".md")) {
+            if now.bricks.contains_key(id) {
+                out.entry(id.to_string()).or_insert(when);
+            }
+        }
+    }
+    Ok(out)
 }
 
 fn seen(root: &Path, now: &Project) -> Result<Fresh, String> {

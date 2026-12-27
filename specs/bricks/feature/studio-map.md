@@ -29,7 +29,7 @@
 
 ### page: Reading one brick
 
-- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its constraints, its contract and its criteria, names the features it works with, and lists the decisions and the ideas about it. Its place in the tree stands there too, open, and how far it is. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
+- `brick`: It opens on what it is about: why it exists, beside how far it is, then its place in the tree, open. A card counts its rules, its constraints, its contract and its criteria, names the features it works with, and lists the decisions and the ideas about it. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
 - `counts-agree`: The figures of the card, of the choices and of the heads of the lists are the same, under the same names. A line that sums up several rules says how many.
 - `every-rule`: All the rules that hold for the feature are on its page, those of the bricks it includes too, read with this feature's values. Each line of a list carries the picture of its brick; opened, it names that brick and how many features a change would reach.
 - `rules-and-their-criteria`: Each rule says how many criteria prove it, or that none does, and opens on them. Each criterion says under its sentence which rules it proves, and leads to them. Neither has to be guessed from its place in the list.

@@ -152,6 +152,7 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                         (&old.area, &mut mine.area, &theirs.area),
                         (&old.sketch, &mut mine.sketch, &theirs.sketch),
                         (&old.shape, &mut mine.shape, &theirs.shape),
+                        (&old.draft, &mut mine.draft, &theirs.draft),
                         (&old.obsolete, &mut mine.obsolete, &theirs.obsolete),
                     ] {
                         if was == mine {

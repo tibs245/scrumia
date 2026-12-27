@@ -1,5 +1,21 @@
 import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
+import { kindSign } from "~/features/bits";
+import {
+  blank,
+  type Draft,
+  draftOf,
+  drop,
+  idOf,
+  isChanged,
+  isNew,
+  keep,
+  lacks,
+  line as newLine,
+  sent,
+  tidy,
+  works,
+} from "~/features/draft";
 import { cx } from "~/lib/cx";
 import { rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
@@ -21,9 +37,7 @@ import { Missing } from "~/ui/Missing";
 import { Tag } from "~/ui/Tag";
 import { H1, None, Prose, Soft, Spec } from "~/ui/text";
 import { AlreadyThere, Reminder, useAlready } from "./AlreadyThere";
-import { kindSign } from "./bits";
 import { type Desk, DeskContext, useDesk } from "./desk";
-import { blank, type Draft, draftOf, drop, idOf, isChanged, isNew, keep, lacks, line as newLine, sent, tidy, works } from "./draft";
 import { EditSheet, type Opened, Reaches } from "./EditSheet";
 import { Parts } from "./Parts";
 

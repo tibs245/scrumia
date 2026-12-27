@@ -1,4 +1,6 @@
 import { css } from "styled-system/css";
+import { Labelled, Words } from "~/features/bits";
+import { type Draft, isCoded, type Line, line, type Named, ORDER, put, toldIn } from "~/features/draft";
 import { PARTS } from "~/features/editedViews";
 import { languageName, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -7,10 +9,8 @@ import { Icon } from "~/ui/Icon";
 import { lot, Panel, Row, Stack } from "~/ui/layout";
 import { VIEW_ICON } from "~/ui/states";
 import { H3, Soft } from "~/ui/text";
-import { Labelled, Words } from "./bits";
 import { Choose } from "./Choose";
 import { useDesk } from "./desk";
-import { type Draft, isCoded, type Line, line, type Named, ORDER, put, toldIn } from "./draft";
 import { without } from "./LineForm";
 import { LineRow, linesIn, sentenceOf } from "./Rows";
 

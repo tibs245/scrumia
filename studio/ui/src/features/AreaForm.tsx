@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { Labelled, Sentences, Words } from "~/features/edit/bits";
-import { toldIn } from "~/features/edit/draft";
+import { Labelled, Sentences, Words } from "~/features/bits";
+import { toldIn } from "~/features/draft";
 import { languageName, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { useWriteArea } from "~/lib/queries";

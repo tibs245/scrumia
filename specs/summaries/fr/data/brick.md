@@ -25,7 +25,7 @@
 - `a-shared-brick-says-why` [96cde55f]: Une brique partagée dit toujours ce qu'elle protège ou à quoi elle sert, un contrat aussi. Elle dit d'où elle vient quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
-- `built-debt-and-end-are-said, built-where-it-exists` [3d5f5e18]: Une fonctionnalité dit où elle est réalisée, ce qui reste dû, et si elle doit disparaître. Son état se calcule à partir du reste.
+- `built-debt-and-end-are-said, built-where-it-exists` [d8954bd9]: Une fonctionnalité dit où elle est réalisée, ce qui reste dû, et si elle est gardée en brouillon ou doit disparaître. Son état se calcule à partir du reste.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.
 - `read-and-written-unchanged` [05ce227f]: Une brique bien formée, lue puis réécrite, ressort identique.
 - `area-on-a-shared-brick-refused` [a8cee51f]: Une brique partagée qui nomme un domaine est une erreur.

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { css, cva } from "styled-system/css";
+import { Labelled, Words } from "~/features/bits";
+import { type Draft, idOf, isCoded, isNew, type Line, put } from "~/features/draft";
 import { Short } from "~/features/fieldTypes";
 import { cx } from "~/lib/cx";
 import { plural, t, worded } from "~/lib/language";
@@ -13,9 +15,7 @@ import { kindWord, Mark, OriginTag } from "~/ui/Marks";
 import { CASE } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Prose, Soft, Spec, Unseen } from "~/ui/text";
-import { Labelled, Words } from "./bits";
 import { useDesk } from "./desk";
-import { type Draft, idOf, isCoded, isNew, type Line, put } from "./draft";
 import { LineForm, useReworded, without } from "./LineForm";
 import { shapeOf } from "./types";
 

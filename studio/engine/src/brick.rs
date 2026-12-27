@@ -109,6 +109,8 @@ pub struct Brick {
     pub called: Vec<String>,
     /// For a feature, the apps or the folders where it is built.
     pub implemented: Vec<String>,
+    /// Why somebody holds it back as a draft, though nothing is missing.
+    pub draft: Option<String>,
     /// Why it is to go, and what takes its place: it is there, and nothing new relies on it.
     pub obsolete: Option<String>,
     /// What is known not to hold in what is built, one sentence each.
@@ -349,6 +351,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "provided" => !brick.provided.is_empty(),
         "called" => !brick.called.is_empty(),
         "implemented" => !brick.implemented.is_empty(),
+        "draft" => brick.draft.is_some(),
         "obsolete" => brick.obsolete.is_some(),
         _ => false,
     };
@@ -410,13 +413,15 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "provided" => brick.provided = apps(value)?,
         "called" => brick.called = apps(value)?,
         "implemented" => brick.implemented = apps(value)?,
+        "draft" if value.trim().is_empty() => return Err("say what is still to settle: `- draft: …`".into()),
+        "draft" => brick.draft = Some(value.trim().into()),
         "obsolete" if value.trim().is_empty() => return Err("say why it is to go: `- obsolete: …`".into()),
         "obsolete" => brick.obsolete = Some(value.trim().into()),
         "debt" if value.trim().is_empty() => return Err("say what does not hold: `- debt: …`".into()),
         "debt" => brick.debts.push(value.trim().into()),
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided, called, implemented, obsolete or debt"
+                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided, called, implemented, draft, obsolete or debt"
             ))
         }
     }
@@ -491,6 +496,7 @@ pub fn render(brick: &Brick) -> String {
             head += &format!("- {key}: {}\n", apps.join(", "));
         }
     }
+    head += &line("draft", &brick.draft);
     head += &line("obsolete", &brick.obsolete);
     for d in &brick.debts {
         head += &format!("- debt: {d}\n");

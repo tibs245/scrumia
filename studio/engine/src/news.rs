@@ -93,9 +93,9 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
         if before.bricks.contains_key(id) && now.bricks.contains_key(id) && head(before) != head(now) {
             changed.push("its type, its effect or its apps changed".into());
         }
-        let stands = |p: &Project| p.bricks.get(id).map(|b| (b.implemented.clone(), b.obsolete.clone(), b.debts.clone()));
+        let stands = |p: &Project| p.bricks.get(id).map(|b| (b.implemented.clone(), b.draft.clone(), b.obsolete.clone(), b.debts.clone()));
         if before.bricks.contains_key(id) && now.bricks.contains_key(id) && stands(before) != stands(now) {
-            changed.push("where it is built, what it owes or whether it is to go changed".into());
+            changed.push("where it is built, what it owes, or whether it is held back or to go changed".into());
         }
         changed.extend(moves(before.bricks.get(id), now.bricks.get(id)));
         if !changed.is_empty() {
