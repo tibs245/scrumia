@@ -3,6 +3,7 @@
 - icon: blocks
 - area: Specs and studio
 - uses: data/brick
+- uses: data/contract
 - uses: constraint/one-place-per-rule
 - uses: constraint/computed-never-stored
 - uses: mechanism/cross-two-branches

@@ -19,3 +19,5 @@
 - `unrecorded-is-not-left-behind` [3f0520e3]: You cannot change branch while something is not recorded.
 - `read-without-going` [d10b4bc6]: Reading a branch from another leaves the files here untouched.
 - `only-the-chosen-files` [f8618a0e]: Only the files you choose are recorded.
+- `marked-where-it-is-read, mark-says-where-it-stands, no-mark-on-everything` [3b1854cc]: What is not everyone's yet wears a mark wherever it is read: not recorded, or recorded on this branch only. On a branch where almost all is new, only what is not recorded is marked.
+- `see-only-what-changes, filter-keeps-the-marked` [c98b54e6]: One control keeps only what changes.

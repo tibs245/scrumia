@@ -1,0 +1,14 @@
+- `serves` [d6c655da]: The people who build two sides of an exchange start from the same page, and the same examples check both.
+- `origin` [2289c8a0]: What one app sent was only written in the code of the other.
+- `contract-file` [68b11470]: A contract is one file, for one thing that is asked for or announced.
+- `both-sides, effect` [e37c0758]: It says which app answers, which ones ask, and whether it only reads or changes something.
+- `sends-and-receives, refusals` [b8305387]: It says what is sent, what comes back, and each reason to refuse.
+- `examples` [46e42120]: Its examples become the tests of both sides.
+- `kind-of-data` [2cab5353]: A kind of data is a set of fields, an exact list, or one value that is the same everywhere.
+- `written-before-the-code` [0d5d9b7f]: It is written by hand when the feature is designed, and the code follows.
+- `names-no-technology` [309073c0]: It names no technology. The one that is used is a setting of the project, and changing it changes no contract.
+- `standard-file-comes-out, openapi-keeps-the-limits, graphql-says-the-same` [4346a72f]: An OpenAPI or GraphQL file comes out of the contracts, with their limits. It is never read back.
+- `something-can-exist-first, never-first-refused` [2b6be85d]: Two kinds of data that each need the other first are an error: neither could ever be made.
+- `nothing-left-to-guess` [5fea8489]: What a contract lacks is an error. A refusal without an example is a warning.
+- `no-file-from-a-wrong-contract` [bd03bc68]: No file comes out of a contract with an error.
+- `two-branches-other-limits` [74ec7f84]: Two branches that give other limits to the same field are pointed out.

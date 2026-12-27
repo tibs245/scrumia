@@ -66,3 +66,5 @@
 - `choose-modules reads-on-first feature/site-slot-index.the-section` [c280ec57]: Voit ce que ce projet lui-même répond à chaque question.
 - `choose-modules nothing-fits.when` [42241a9d]: Aucun module ne couvre un des besoins
 - `choose-modules nothing-fits feature/site-composer.empty-is-an-offered-option` [b9ea416c]: Laisse le besoin vide, et lit ce que cette absence coûte.
+- `feature/studio-contracts > feature/studio-map` [9ac6bc72]: on lit un contrat ou une donnée en entier
+- `feature/studio-contracts > feature/studio-settings` [6aaee22d]: on choisit avec quoi les contrats sont réalisés

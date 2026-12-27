@@ -16,7 +16,7 @@
 - `old-summary-is-said` [507fcad1]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
 - `numbered-sketch` [e2bbf862]: Le croquis accompagne les règles qu'il dessine, reliées par un numéro. Ses cadres distinguent une carte, une section et un détail. On le voit à chaque taille d'écran, ou en grand, sans rien autour.
 - `readers` [409224e5]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur.
-- `relations` [308abca6]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent. Une phrase dit combien de fonctionnalités une modification peut toucher.
+- `relations` [11361cee]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
 - `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
 - `local` [4d2d4f6f]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.
@@ -37,3 +37,6 @@
 - `counts-agree, same-figures` [72e28677]: La fiche et les têtes de liste montrent les mêmes chiffres, sous les mêmes noms.
 - `read-again-on-return` [14005963]: Revenir sur la fenêtre relit le projet, même si elle était seulement à côté d'une autre.
 - `drawing-alone` [7e13c048]: Vu en grand, un dessin prend toute la fenêtre. Échap ramène à la page.
+- `what-a-change-reaches, impact-is-counted` [6da99849]: La page dit d'abord ce qu'un changement toucherait : fonctionnalités, celles sans test, applications et contrats. Cela vient des specs, pas du code.
+- `circles-are-shown, circle-said-once` [796131ba]: Des applications ou des données qui dépendent les unes des autres en boucle sont montrées une fois, avec une façon d'en sortir.
+- `advice-before-a-change, advice-has-its-reason` [a9fe1c75]: Vient ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.

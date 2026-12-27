@@ -1,0 +1,9 @@
+- `value` [95d594f0]: One sees what is exchanged, what is refused and who is concerned, before any code is written.
+- `measure` [f9c880c7]: Not measured yet. Two people could each build one side without speaking to each other.
+- `all-contracts` [8d5d6eff]: One card for each contract says who calls whom, and whether its examples have their tests.
+- `contract-page` [174b3b68]: A contract reads from top to bottom: why, who, what is sent, what comes back, why it is refused, then examples.
+- `field-line, limits-are-in-sight` [3bd2e894]: Each field shows its type and its limits in plain words.
+- `drawn-data, data-of-an-area, held-stands-after-holder` [8005e964]: The data are drawn with what ties them, and one area can be seen alone.
+- `on-the-feature` [db404576]: A feature shows, folded, the contracts and data it relies on.
+- `built-with` [2dcbae5e]: The page says what the contracts are built with, and writes the file for that technology.
+- `an-example-is-read-once` [b9290212]: An example is shown once, not twice.
