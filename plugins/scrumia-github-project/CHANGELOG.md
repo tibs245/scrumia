@@ -4,8 +4,6 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
-- `scrumia-ticket` takes up again the work of a ticket put back by a stopped sprint, instead of
-  starting over (#490).
 - `scrumia-ticket`, `scrumia-refine` and `scrumia-review` hide a secret or a customer's details in
   what they write, then tell you where it was. One in a diff blocks the merge.
 - `scrumia-board move <n> selected` — the step of a ticket picked for a sprint. It goes to the
