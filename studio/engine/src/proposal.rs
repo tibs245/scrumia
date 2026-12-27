@@ -74,6 +74,9 @@ pub struct Ticket {
     /// Bricks of the same proposal whose ticket has to land first.
     pub after: Vec<String>,
     pub recheck: Vec<String>,
+    /// What the person said when an agent approved for them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub said: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -373,6 +376,7 @@ pub fn tickets(project: &Project, p: &Proposal) -> Result<Vec<Ticket>, String> {
             let changes: Vec<&Change> = p.changes.iter().filter(|c| bricks.contains(c.brick())).collect();
             let included: BTreeSet<String> = next.assemble(&owner).into_iter().map(|i| i.id).collect();
             Ticket {
+                said: None,
                 title: format!("{} ({})", p.title, next.bricks.get(&owner).map_or(owner.as_str(), |b| &b.title)),
                 proposal: p.id.clone(),
                 criteria: changes
@@ -430,6 +434,9 @@ pub fn ticket_body(t: &Ticket) -> String {
     out += &list("Criteria to satisfy", &t.criteria, "None in this ticket: the proposal's criteria are in its other tickets.");
     out += &list(LANDS_FIRST, &t.after, "Nothing.");
     out += &list(TO_RECHECK, &t.recheck, "None beyond the brick itself.");
+    if let Some(said) = &t.said {
+        out += &format!("\n## Approved by a person\n\nIn their words: {said}\n");
+    }
     out += "\n## To complete by hand\n\nCode files touched, size, risk, and the order against tickets of other proposals.\n";
     out + &format!(
         "\nFrom proposal `{}`, deleted when it was approved: `git log --diff-filter=D -- {}` gives it back.\n",

@@ -470,6 +470,25 @@ fn approving_writes_the_specs_and_deletes_the_proposal() {
 }
 
 #[test]
+fn an_agent_approves_only_with_the_words_of_a_person() {
+    let t = Tree::new(&[(LOCK, &good())]);
+    let approve = |said: &[&str]| {
+        let out =
+            Command::new(env!("CARGO_BIN_EXE_scrumia-spec")).args(["approve", "lock"]).args(said).arg("--root").arg(&t.0).output().unwrap();
+        (out.status.success(), String::from_utf8_lossy(&[out.stdout, out.stderr].concat()).into_owned())
+    };
+    let before = t.read("specs/bricks/constraint/queue.md");
+    for nothing in [&[][..], &["--said", "  "]] {
+        let (done, told) = approve(nothing);
+        assert!(!done && told.contains("only a person approves"), "{told}");
+        assert!(t.0.join(LOCK).exists() && t.read("specs/bricks/constraint/queue.md") == before);
+    }
+    let (done, told) = approve(&["--said", "Yes, take it."]);
+    assert!(done && told.contains("In their words: Yes, take it."), "{told}");
+    assert!(!t.0.join(LOCK).exists());
+}
+
+#[test]
 fn what_blocks_an_approval_is_said_and_nothing_is_written() {
     let stale = good().replace(&brick::fingerprint("Two processes are not protected."), "00000000");
     let cases = [

@@ -80,7 +80,15 @@ pub fn tickets(c: &Call) -> Done {
 }
 
 pub fn approve(c: &Call) -> Done {
-    print_tickets(&act::approve(&c.root, c.a.word(1, "a proposal")?, None)?, c.a.json)
+    let id = c.a.word(1, "a proposal")?;
+    // The studio has a person's click; an agent has only what the person told it.
+    let said = c.a.option("--said").unwrap_or("").split_whitespace().collect::<Vec<_>>().join(" ");
+    if said.is_empty() {
+        return Err("only a person approves a proposal: ask them, then give their words with `--said \"<what they said>\"`".into());
+    }
+    let mut tickets = act::approve(&c.root, id, None)?;
+    tickets.iter_mut().for_each(|t| t.said = Some(said.clone()));
+    print_tickets(&tickets, c.a.json)
 }
 
 fn print_tickets(tickets: &[proposal::Ticket], as_json: bool) -> Result<(), String> {

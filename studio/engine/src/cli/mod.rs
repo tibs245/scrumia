@@ -54,7 +54,8 @@ Propose
   stamp <id>                     record the wording a new proposal was written against
   decide <id> <state> <reason…>  move a proposal, with the reason
   tickets <id>                   the tickets it would open
-  approve <id>                   write it into the specs, delete it, print its tickets
+  approve <id> --said <their words>
+                                 once a person said yes: write it into the specs, delete it, print its tickets
 
 Draw
   icons [<words…>]               the pictures no brick carries yet, by name
