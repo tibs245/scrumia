@@ -128,6 +128,19 @@ const reload = async () => {
   assert.ok(await js("return document.querySelector('[data-text=\"bricks/constraint/limit.md\"]').open"), "a text closes while it is read");
   await shot("read-a-module");
   assert.ok(!fs.existsSync(path.join(project, ".scrumia/read-modules.json")));
+  // Trusted, its marketplace asks for nothing; taken back, the module waits again.
+  await click("[data-stay]");
+  await go("#/project");
+  await click("[data-marketplace='acme/market'] [data-trusted=true]");
+  await until("the trust is written", async () => /marketplaces:\n\s+"?acme\/market"?: "?trusted/.test(fs.readFileSync(path.join(project, ".scrumia/config.yaml"), "utf8")));
+  await until("nothing waits", () => js("return document.querySelector('[data-marketplace=\"acme/market\"] [data-trusted=true]').ariaPressed === 'true' && document.querySelector('[data-module=net]').innerText.includes('Ready')"));
+  await js("document.querySelector('[data-marketplace]').scrollIntoView({ block: 'center' })");
+  await shot("marketplaces");
+  await click("[data-marketplace='acme/market'] [data-trusted=false]");
+  await until("the trust is taken back", async () => !fs.readFileSync(path.join(project, ".scrumia/config.yaml"), "utf8").includes("trusted"));
+  await go("#/todo");
+  await click("[data-read-module=net]");
+  await shows("Look for anything you would not ask for yourself.");
   await click("[data-accept-module]");
   await until("the yes is kept", async () => fs.existsSync(path.join(project, ".scrumia/read-modules.json")));
   await until("nothing is left to read", () => js("return !document.querySelector('[data-read-module]') && !document.querySelector('[data-sheet]')"));

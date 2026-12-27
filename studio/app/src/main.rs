@@ -477,6 +477,11 @@ fn set_up_module(
 }
 
 #[tauri::command(async)]
+fn trust_marketplace(root: State<Root>, name: String, trusted: bool) -> Result<(), String> {
+    act::trust_marketplace(&root.get()?, &name, trusted)
+}
+
+#[tauri::command(async)]
 fn install_module(root: State<Root>, module: String) -> Result<(), String> {
     install::install(&root.get()?, &module)
 }
@@ -582,6 +587,7 @@ fn main() {
             trust,
             unread_modules,
             accept_module,
+            trust_marketplace,
             decide,
             approve,
             preferences,

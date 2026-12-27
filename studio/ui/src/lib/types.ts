@@ -269,6 +269,8 @@ export type Studio = {
   offers: Offer[];
   /** The whole project first, then each of its folders. */
   folders: Folder[];
+  /** Where modules come from. Those of a trusted one are never read first. */
+  marketplaces: { name: string; modules: string[]; trusted: boolean }[];
   circles: Circle[];
   /** What a module offers to look at beyond what the specs ask; none without that module. */
   maturity: Measured | null;

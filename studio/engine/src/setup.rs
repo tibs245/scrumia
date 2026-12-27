@@ -33,6 +33,19 @@ pub struct Declared {
     pub values: BTreeMap<String, Value>,
 }
 
+/// A place modules come from, and how far the project trusts it.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Marketplace {
+    pub name: String,
+    pub modules: Vec<String>,
+    /// Nobody has to read what its modules say. Otherwise, each change is read.
+    pub trusted: bool,
+}
+
+const MARKETPLACES: &str = "marketplaces";
+const TRUSTED: &str = "trusted";
+const READ: &str = "read";
+
 fn text(root: &Path) -> Result<String, String> {
     match std::fs::read_to_string(root.join(CONFIG)) {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(String::new()),
@@ -129,6 +142,56 @@ fn step<'a>(folder: Option<&'a str>, key: &'a str) -> Vec<At<'a>> {
 }
 fn by_hand(e: String) -> String {
     format!("{CONFIG} was not changed. {e}")
+}
+
+/// ScrumIA first, then those the project uses or names. Its own is not there: what it says is
+/// reviewed with the rest of the project. With them, what the configuration says wrong.
+pub fn marketplaces(root: &Path, composition: &Composition) -> Result<(Vec<Marketplace>, Vec<String>), String> {
+    let config = parsed(&text(root)?)?;
+    let own = config["project"]["repo"].as_str().unwrap_or_default();
+    let said = &config["settings"][MARKETPLACES];
+    let named = said.as_object().into_iter().flatten().map(|(name, _)| name.as_str());
+    let mut names: Vec<&str> = composition.origins.keys().map(String::as_str).chain(named).filter(|n| *n != SOURCE && *n != own).collect();
+    names.sort_unstable();
+    names.dedup();
+    if own != SOURCE {
+        names.insert(0, SOURCE);
+    }
+    let mut wrong = vec![];
+    if !said.is_null() && !said.is_object() {
+        wrong.push(format!("`settings.marketplaces` in {CONFIG} is not a list of marketplaces: the modules are read."));
+    }
+    let one = |name: &str| {
+        let trusted = match &said[name] {
+            Value::Null => name == SOURCE && wrong.is_empty(),
+            Value::String(v) if v == TRUSTED => true,
+            Value::String(v) if v == READ => false,
+            _ => {
+                wrong.push(format!(
+                    "`settings.marketplaces` in {CONFIG} says neither `trusted` nor `read` for `{name}`: its modules are read."
+                ));
+                false
+            }
+        };
+        let modules = composition.origins.get(name).into_iter().flatten().cloned().collect();
+        Marketplace { name: name.into(), modules, trusted }
+    };
+    let all = names.into_iter().map(one).collect();
+    Ok((all, wrong))
+}
+
+/// How far a marketplace is trusted, written in the shared configuration for the whole team.
+pub fn trusted(root: &Path, name: &str, trusted: bool) -> Result<Edits, String> {
+    let is_name = |p: &str| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c));
+    if name.split('/').count() < 2 || !name.split('/').all(is_name) {
+        return Err(format!("`{name}` is not the name of a marketplace: it is written `owner/name`."));
+    }
+    let before = text(root)?;
+    let level = Value::from(if trusted { TRUSTED } else { READ });
+    // What goes without saying is not written.
+    let kept = (trusted != (name == SOURCE)).then_some(&level);
+    let now = yaml::changed(&before, &[At::Key("settings"), At::Key(MARKETPLACES), At::Key(name)], kept).map_err(by_hand)?;
+    Ok(if now == before { Edits::default() } else { Edits::one(CONFIG.into(), now) })
 }
 
 /// The module in these folders and in no other. Only a module of ScrumIA: any other is declared by hand.

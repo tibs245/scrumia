@@ -1498,7 +1498,14 @@ fn a_project_without_modules_is_asked_nothing() {
     assert_eq!(c, Composition::default());
     let parts = module::parts(&t.0, &c, &module::project_settings(&t.0, true));
     // What could be added is offered all the same.
-    assert_eq!(parts, Parts { offers: offer::official().to_vec(), folders: parts.folders.clone(), ..Parts::default() });
+    let kept = Parts {
+        offers: offer::official().to_vec(),
+        folders: parts.folders.clone(),
+        marketplaces: parts.marketplaces.clone(),
+        ..Parts::default()
+    };
+    assert_eq!(parts, kept);
+    assert_eq!(parts.marketplaces.len(), 1, "ScrumIA, where the first one comes from");
     assert!(parts.folders.iter().all(|f| f.modules.is_empty()));
 }
 
@@ -1531,6 +1538,33 @@ fn a_module_nobody_has_read_does_not_count() {
     assert!(said.error && said.message.contains("nobody has read") && said.message.contains("`feature/pay`"), "{}", said.message);
     assert_eq!(module::parts(&t.0, &c, &Ok(Default::default())).unread, ["net"]);
     assert_eq!(module::read_rows(&row(false).to_string()).modules.len(), 1);
+}
+
+#[test]
+fn a_marketplace_is_trusted_by_one_line_of_the_configuration() {
+    let config = "project:\n  repo: acme/shop   # ours\nmodules:\n  \"acme/market:net\": {}\n";
+    let t = Tree::new(&[(".scrumia/config.yaml", config)]);
+    let row = |key: &str, from: &str, module: &str| json!({"key": key, "source": key, "from": from, "module": module, "state": "resolved", "roots": [{"root": t.0}]});
+    let c = module::read_rows(&json!([row("tibs245/scrumia", "acme/market", "net"), row("acme/shop", "acme/shop", "own")]).to_string());
+    let all = || {
+        let (all, wrong) = setup::marketplaces(&t.0, &c).unwrap();
+        (all.into_iter().map(|m| (m.name, m.modules.join(" "), m.trusted)).collect::<Vec<_>>(), wrong.len())
+    };
+    let says = |scrumia: bool, market: bool| {
+        vec![("tibs245/scrumia".to_string(), String::new(), scrumia), ("acme/market".into(), "net".into(), market)]
+    };
+    assert_eq!(all(), (says(true, false), 0), "under the marketplace it was fetched from, and never the project's own");
+    act::trust_marketplace(&t.0, "acme/market", true).unwrap();
+    act::trust_marketplace(&t.0, "tibs245/scrumia", false).unwrap();
+    assert_eq!(all(), (says(false, true), 0));
+    assert!(t.read(".scrumia/config.yaml").starts_with(config), "nothing else moves");
+    act::trust_marketplace(&t.0, "acme/market", false).unwrap();
+    act::trust_marketplace(&t.0, "tibs245/scrumia", true).unwrap();
+    assert_eq!(all(), (says(true, false), 0));
+    assert!(!t.read(".scrumia/config.yaml").contains("trusted"), "what goes without saying is not written");
+    assert!(act::trust_marketplace(&t.0, "local", true).is_err());
+    fs::write(t.0.join(".scrumia/config.yaml"), format!("{config}settings:\n  marketplaces:\n    acme/market: yes\n")).unwrap();
+    assert_eq!(all(), (says(true, false), 1), "a level nobody knows trusts nothing, and is said");
 }
 
 #[test]

@@ -264,6 +264,8 @@ export const useTranslate = (o?: Options<(string | null)[], { to: string; texts:
 export const useNews = (o?: Options<string, void>) => useWrite(() => ask("changes"), [], o);
 export const useForgetProject = (o?: Options<void, { root: string }>) => useWrite((x) => ask("forget", x), ["projects"], o);
 
+export const useTrustMarketplace = (o?: Options<void, { name: string; trusted: boolean }>) =>
+  useWrite((x) => ask("trust_marketplace", x), COMPOSED, o);
 export const useAcceptModule = (o?: Options<void, { key: string; mark: string }>) => useWrite((x) => ask("accept_module", x), COMPOSED, o);
 export const useTrust = (o?: Options<void, void>) => useWrite(() => ask("trust"), ["projects"], o);
 export const useLeaveClosed = (o?: Options<void, void>) => useWrite(() => ask("leave_closed"), ["projects"], o);

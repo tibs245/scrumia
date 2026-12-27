@@ -26,6 +26,12 @@ export const TOLD: Record<string, string> = {
     "`{m}` est installé en deux versions, et aucune n'est choisie\u00a0: ce qu'il apporte ne s'affiche pas.",
   "`{m}` comes from elsewhere, and nobody has read what it tells your agents: it does not count until you have.":
     "`{m}` vient d'ailleurs, et personne n'a lu ce qu'il dit à vos agents\u00a0: il ne compte pas tant que vous ne l'avez pas lu.",
+  "`settings.marketplaces` in {CONFIG} is not a list of marketplaces: the modules are read.":
+    "`settings.marketplaces` dans {CONFIG} n'est pas une liste de marketplaces\u00a0: les modules sont à lire.",
+  "`settings.marketplaces` in {CONFIG} says neither `trusted` nor `read` for `{name}`: its modules are read.":
+    "`settings.marketplaces` dans {CONFIG} ne dit ni `trusted` ni `read` pour `{name}`\u00a0: ses modules sont à lire.",
+  "`{name}` is not the name of a marketplace: it is written `owner/name`.":
+    "`{name}` n'est pas le nom d'une marketplace\u00a0: il s'écrit `owner/name`.",
   "Nothing was kept: this module has changed since it was shown. Read it again.":
     "Rien n'a été gardé\u00a0: ce module a changé depuis qu'il a été affiché. Relisez-le.",
   "What waits to be read could not be listed: {e}": "Ce qui attend d'être lu n'a pas pu être listé\u00a0: {e}",

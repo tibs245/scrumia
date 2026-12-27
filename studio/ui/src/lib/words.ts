@@ -1626,4 +1626,18 @@ export const FR: Record<string, string> = {
   "What this module tells your agents": "Ce que ce module dit à vos agents",
   "I have read them, my agents may follow them": "Je les ai lues, mes agents peuvent les suivre",
   "Nothing is left to read in this module.": "Il n'y a plus rien à lire dans ce module.",
+  Trusted: "De confiance",
+  "Your agents follow its modules, updates included. Nothing to read.":
+    "Vos agents suivent ses modules, mises à jour comprises. Rien à lire.",
+  "You read its modules first, then what changes at each update.":
+    "Vous lisez d'abord ses modules, puis ce qui change à chaque mise à jour.",
+  "Recorded in the project.": "Enregistré dans le projet.",
+  "Trust in {name}": "Confiance en {name}",
+  "No module of it is used here.": "Aucun de ses modules ne sert ici.",
+  "Trust in the marketplaces": "Confiance dans les marketplaces",
+  "A marketplace is where modules come from. What you choose here holds for the whole team.":
+    "Une marketplace est l'endroit d'où viennent des modules. Ce que vous choisissez ici vaut pour toute l'équipe.",
+  "If you know its author well, {settings}: its updates will not be asked about.":
+    "Si vous connaissez bien son auteur, {settings} : on ne vous demandera plus rien pour ses mises à jour.",
+  "trust its marketplace": "faites confiance à sa marketplace",
 };

@@ -9,11 +9,11 @@ use crate::maturity::Chosen;
 use crate::offer::{self, Offer};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
-use crate::setup::{self, Folder};
+use crate::setup::{self, Folder, Marketplace};
 use crate::word::words;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -74,6 +74,8 @@ impl Missing {
 pub struct Composition {
     pub modules: Vec<Module>,
     pub missing: Vec<Missing>,
+    /// The modules by the marketplace they were fetched from, or would be.
+    pub origins: BTreeMap<String, BTreeSet<String>>,
     pub problems: Vec<String>,
 }
 
@@ -91,6 +93,7 @@ pub struct Parts {
     /// What can be added, and what each module here says of itself.
     pub offers: Vec<Offer>,
     pub folders: Vec<Folder>,
+    pub marketplaces: Vec<Marketplace>,
     /// What may be looked at beyond what the specs ask, when a module brings it.
     pub maturity: Option<Chosen>,
     /// Asked apart: it reads two moments of the project.
@@ -123,6 +126,9 @@ struct Row {
     state: String,
     #[serde(default)]
     unread: bool,
+    /// The marketplace that was fetched, whatever the key says.
+    #[serde(default)]
+    from: Option<String>,
     roots: Vec<Place>,
 }
 #[derive(Deserialize)]
@@ -159,6 +165,10 @@ pub fn read_rows(answer: &str) -> Composition {
         }
     };
     for row in rows {
+        let from = row.from.as_ref().unwrap_or(&row.source);
+        if from.contains('/') {
+            out.origins.entry(from.clone()).or_default().insert(row.module.clone());
+        }
         let why = match (row.state.as_str(), row.roots.first()) {
             ("resolved" | "shadow", Some(_)) if row.unread => Gone::Unread,
             ("resolved" | "shadow", Some(at)) => {
@@ -260,6 +270,10 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
         // The tool that lists the modules reads the same file, and said so.
         Err(e) if out.problems.is_empty() => out.problems.push(e),
         Err(_) => {}
+    }
+    if let Ok((all, wrong)) = setup::marketplaces(root, composition) {
+        out.marketplaces = all;
+        out.problems.extend(wrong);
     }
     out
 }

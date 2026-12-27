@@ -31,6 +31,7 @@ type Commands = {
   trust: () => void;
   unread_modules: () => Unread[];
   /** A yes to what `unread_modules` showed; its mark says which. */
+  trust_marketplace: (x: { name: string; trusted: boolean }) => void;
   accept_module: (x: { key: string; mark: string }) => void;
   open: (x: { path: string }) => boolean;
   forget: (x: { root: string }) => void;

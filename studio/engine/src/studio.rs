@@ -19,7 +19,7 @@ use crate::person::{self, Person};
 use crate::project::{Home, Project};
 use crate::proposal::{self, Ticket, Written};
 use crate::schema::{self, Circle};
-use crate::setup::Folder;
+use crate::setup::{Folder, Marketplace};
 use crate::shape::{self, Field, Shape};
 use crate::sketch::{self, Sketch};
 use crate::standing::{self, Standing};
@@ -59,6 +59,7 @@ pub struct Studio<'a> {
     pub unread: &'a [String],
     pub offers: &'a [Offer],
     pub folders: &'a [Folder],
+    pub marketplaces: &'a [Marketplace],
     /// Optional, whole: no finding, no step and no debt comes from it.
     pub maturity: Option<Measured<'a>>,
     pub circles: Vec<Circle>,
@@ -183,6 +184,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         unread: &parts.unread,
         offers: &parts.offers,
         folders: &parts.folders,
+        marketplaces: &parts.marketplaces,
         maturity: parts.maturity.as_ref().map(|c| maturity::measure(p, c)),
         circles: schema::circles(p),
         fresh: &parts.fresh,

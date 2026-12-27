@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { plural, t } from "~/lib/language";
+import { tabAt } from "~/features/offers";
+import { plural, rich, t } from "~/lib/language";
 import { unreadQueries, useAcceptModule } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import { reason } from "~/lib/told";
@@ -9,6 +10,7 @@ import type { Unread } from "~/lib/types";
 import { Button } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Row } from "~/ui/layout";
+import { Go } from "~/ui/links";
 import { Pre } from "~/ui/Pre";
 import { Sheet } from "~/ui/Sheet";
 import { Tag } from "~/ui/Tag";
@@ -37,7 +39,7 @@ function Text({ x, known, open }: { x: Unread["texts"][number]; known: boolean; 
   );
 }
 
-function Shown({ x }: { x: Unread }) {
+function Shown({ x, onLeave }: { x: Unread; onLeave: () => void }) {
   return (
     <>
       <p>
@@ -46,6 +48,15 @@ function Shown({ x }: { x: Unread }) {
           : t("Somebody else wrote these files. Your agents will follow what they say. Look for anything you would not ask for yourself.")}
       </p>
       {!x.sound && <p>{t("One of its files cannot be checked, so nobody can say yes. Its author has to repair it.")}</p>}
+      <Soft small>
+        {rich("If you know its author well, {settings}: its updates will not be asked about.", {
+          settings: (
+            <Go href={tabAt("installed")} onClick={onLeave}>
+              {t("trust its marketplace")}
+            </Go>
+          ),
+        })}
+      </Soft>
       <Soft small>{plural(x.texts.length, "file to read", "files to read")}</Soft>
       <ul className={css({ display: "grid", gap: "2" })}>
         {x.texts.map((s) => (
@@ -98,7 +109,7 @@ export function ReadModule({ module }: { module: string }) {
         }
       >
         {x ? (
-          <Shown x={x} />
+          <Shown x={x} onLeave={() => setOpen(false)} />
         ) : read.error ? (
           <p>{reason(read.error)}</p>
         ) : (

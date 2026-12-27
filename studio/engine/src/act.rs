@@ -50,6 +50,10 @@ pub fn set_up_module(root: &Path, module: &str, folder: Option<&str>, values: &M
     setup::set_up(root, module, folder, values)?.save(root)
 }
 
+pub fn trust_marketplace(root: &Path, name: &str, trusted: bool) -> Result<(), String> {
+    setup::trusted(root, name, trusted)?.save(root)
+}
+
 /// The whole list, as it is to be from now on.
 pub fn say_who_decides(root: &Path, all: &[Person]) -> Result<(), String> {
     person::written(all)?.save(root)

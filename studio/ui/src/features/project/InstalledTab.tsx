@@ -7,6 +7,7 @@ import { LinkButton } from "~/ui/controls";
 import { Cards, Part, Row } from "~/ui/layout";
 import { OriginTag } from "~/ui/Marks";
 import { Soft } from "~/ui/text";
+import { Marketplaces } from "./Marketplaces";
 import { ModuleCard, Said, State } from "./ModuleCard";
 import { Beside, cards } from "./ModuleSheet";
 import { CONFIG, isToSetUp, mainSetting } from "./modules";
@@ -91,6 +92,7 @@ export function InstalledTab({ opened }: { opened: string | null }) {
           )}
         </Part>
       ))}
+      <Marketplaces />
       <Soft small>{rich("Kept in {file}.", { file: <code>{CONFIG}</code> })}</Soft>
     </Beside>
   );
