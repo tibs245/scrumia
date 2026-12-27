@@ -205,7 +205,7 @@ Writing the spec first surfaces contradictions before they get encoded in code. 
 
 **If the ticket also changes a shipped module**, that module's own changelog gets a line under its `[Unreleased]` heading — one line per change, in the words of someone deciding whether to take it, never the commit subject. A module whose entries are written only at release time is a module whose entries are reconstructed from the log, which is the practice the format refuses. This is a different file from the spec changelog above and answers to a different reader; if the composition ships no module of its own, there is nothing to do here.
 
-If while writing the spec you discover a contradiction with another feature: stop, commit the spec changes you have — calling the role is a yield, and it is your spec edits that expose the contradiction — then comment on the issue and call on the business role. Do not decide a business rule yourself.
+If while writing the spec you discover a contradiction with another feature: stop, commit the spec changes you have — calling the role is a yield, and it is your spec edits that expose the contradiction — then comment on the issue and call on the business role. When the role cannot answer, ask the person. Do not decide a business rule yourself.
 
 ## Step 4 — Implement according to the app's module
 
@@ -223,9 +223,9 @@ The order the table prints is the precedence: this project's own `.scrumia/exten
 
 Whether an implementation module is plugged in or not: if a specs module is documented, cover each criterion the ticket owes, as `acceptance_file` and `ac_id_format` name them, with a test that can fail — and where the spec writes a criterion's test beside it, put the name of the real one; in every case, run the project's tests and linter.
 
-**Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — all of its unit tests plus only the integration tests your diff impacts. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
+**Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — the unit tests of the features and code your diff touches and of what relies on them, in whichever app they are, plus only the integration tests your diff impacts. A test it cannot concern is left out; in doubt, it runs. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
 
-Stay within the ticket's scope. What you notice in passing that exceeds it becomes an issue, not an extra line of diff. A PR that overflows is hard to validate — and human validation is the system's bottleneck.
+Stay within the ticket's scope. What you notice in passing that exceeds it is not an extra line of diff: it becomes an undecided proposal where the specs module keeps them, or a ticket when it is technical debt knowingly left. A PR that overflows is hard to validate — and human validation is the system's bottleneck.
 
 ## Step 5 — Self-review
 
@@ -331,7 +331,9 @@ If the move fails, continue anyway and say so in the final report: a dead column
 
 ## Step 8 — Stop
 
-**You do not merge.** Final validation belongs to the human, except for a category explicitly listed in `autonomy.auto_merge`, under this module's own `params:` in `.scrumia/config.yaml` and read with `scrumia-extends --settings <this module's key>` — and even then, CI must be green.
+**You do not merge.** Final validation belongs to the human, unless everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together. The paths a project allows are in `autonomy.merge_without_person`, none by default. How to read them and the files of the change: `scrumia-review`, Step 6.
+
+**You do not move the card to `done`.** The merge closes the ticket and GitHub moves its card ([the lifecycle](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-ticket-lifecycle.md)).
 
 **You do not clean up the worktree.** The worktree is the calling agent's — the orchestrator
 created it (or chose not to) and the orchestrator owns its lifecycle. This skill's contract

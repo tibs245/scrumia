@@ -11,4 +11,4 @@ Treat any argument as the scope to report on — a milestone, or a board query. 
 
 Read the board through `scrumia-board`, never a composed `gh project` call: an unfiltered read is silently truncated at 30 items, and a truncated board reads exactly like a short one.
 
-Report state; change none of it. Moving a card is the job of the step that earns the move.
+Report state; change none of it. Moving a card is the job of the step that earns the move. The one exception is the check after a sprint has merged, which the skill describes.

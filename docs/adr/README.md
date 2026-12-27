@@ -10,7 +10,7 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0002](0002-standing-roles.md) | Three standing roles, without depending on agent teams | accepted |
 | [0003](0003-cross-cutting-architecture.md) | `archi.md` in the EPIC + project ADRs | accepted |
 | [0004](0004-feature-splitting.md) | Feature splitting criterion | accepted |
-| [0005](0005-validation-gates.md) | Validation gates and autonomy levels | accepted |
+| [0005](0005-validation-gates.md) | Validation gates and autonomy levels | accepted — amended by [0029](0029-what-merges-alone-is-two-lists-of-paths.md) |
 | [0006](0006-ticket-routing.md) | Ticket routing by measurable scope | superseded by [0015](0015-scope-measures-reach.md) |
 | [0007](0007-single-base-repo.md) | A single base repo | accepted |
 | [0008](0008-state-lives-in-github.md) | State lives in GitHub | accepted |
@@ -34,6 +34,7 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0026](0026-session-mods-are-plugins-of-their-own.md) | A session mod is a plugin of its own, without a slot | accepted |
 | [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | proposed — tried on the `scrumia-2027` branch |
 | [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | proposed — amends [0008](0008-state-lives-in-github.md) |
+| [0029](0029-what-merges-alone-is-two-lists-of-paths.md) | What merges without a person is two lists of paths | accepted — amends [0005](0005-validation-gates.md) |
 
 ## Scope of the decisions
 
@@ -43,6 +44,7 @@ Not all carry the same weight. Some commit the whole project, others commit only
 |---|---|
 | **The project** | 0001 (distribution), 0007 (single repo), 0009 (composition) |
 | **The `team` module** | 0002 (standing roles), 0005 (gates), 0015 (routing, superseding 0006) |
+| **The `tracker` module**, and every project that lets a merge go without a person | 0029 (two lists of paths, amending 0005) |
 | **The `specs` module** | 0003 (cross-cutting architecture), 0004 (splitting) |
 | **The `tracker` module** | 0008 (state outside the repo), 0013 (one slot, for now) |
 | **The `design` module** | 0014 (a role ships with its capability) |

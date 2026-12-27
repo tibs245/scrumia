@@ -9,7 +9,8 @@ What 1.0 changes for a project that already runs ScrumIA, what you must do, and 
 | Has specs in `features/` | **Nothing at once.** They keep working. Move them [when you want to](#moving-the-specs) |
 | Has a file in `.scrumia/impl/` or `.scrumia/practices/` | [Move it](#overrides-change-folder) |
 | Names a module `scrumia-practice-…` | [Rename it](#three-modules-changed-name) |
-| Has `auto_merge: all` or `auto_merge: docs-only` | [List what may merge](#automatic-merge-is-a-list) |
+| Has `auto_merge` | [Say what may merge, as paths](#what-may-merge-without-you-is-two-lists-of-paths) |
+| Tracks its tickets on GitHub | [Turn one automation on](#github-moves-the-merged-cards) |
 | Uses `scrumia-roadmap` | [One refusal to know](#a-sprint-that-contradicts-its-tickets-is-refused) |
 | None of these | Update, and read each module's changelog |
 
@@ -75,9 +76,23 @@ Do the same with `.scrumia/practices/` when you have it. **For the implementatio
 
 Projects on 0.6.1 already have the new names. Coming from 0.6.0, correct `.scrumia/config.yaml` and `.claude/settings.json`, then install the new ones: nothing redirects from the former name.
 
-## Automatic merge is a list
+## What may merge without you is two lists of paths
 
-`auto_merge` holds the kinds of change that may merge without a person, each with the paths it allows. `[]`, the default, allows none. `none` still means that. `all` and `docs-only` are refused, and the merge waits for you.
+`auto_merge` is no longer read, whatever it holds. Until you write what replaces it, every merge waits for you. Where nothing was allowed, remove the line: nothing else changes.
+
+```yaml
+autonomy:
+  level: autonomous
+  merge_without_person:
+    allow: ["docs/**"]
+    never: []
+```
+
+`allow` says what may merge without you, `never` what may not, and `never` wins. [What to write in them](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
+
+## GitHub moves the merged cards
+
+No skill moves a card to `Done` at the merge any more. GitHub does, when its automation is on: on the project's page, the menu, **Workflows**, then **Item closed**, set to `Done`. `scrumia-board doctor` says whether it is on.
 
 ## A sprint that contradicts its tickets is refused
 

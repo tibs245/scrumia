@@ -15,8 +15,19 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   `label_colours`, the colour GitHub gives each label.
 - `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
   English and in French (#490).
+- `scrumia-board doctor` says whether GitHub moves the card of a merged ticket on its own, and
+  where to turn that on. `scrumia-project-setup` asks for it.
+- `scrumia-board read` gives `state_reason`, what a ticket was closed for.
+- `scrumia-status` checks every ticket of a sprint once it has merged, and corrects what GitHub's
+  automation missed.
+- A page of advice on what to let merge without a person, shown in the documentation of ScrumIA
+  Studio.
 
 ### Changed
+- A ticket closed as duplicate counts as not planned: it is not delivered.
+- The ticket and epic templates carry the five sections of the work item standard.
+- `scrumia-project-setup` creates the `process/sprint-fast` label.
+- An idea found while working on a ticket becomes an undecided proposal, or a ticket for technical debt.
 - `scrumia-ticket` follows the writing rules of the format the project uses, and asks for no
   changelog entry where the specs contract names none.
 - `scrumia-ticket`, `scrumia-refine`, `scrumia-review` and `scrumia-status` read the specs the
@@ -24,9 +35,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   includes count: their criteria are to be tested, and changing one reaches every feature that
   includes it.
 - The ticket template cites `feature/checkout.vat-by-country`, no longer `AC-1`.
-- **Breaking** — `scrumia-review` — `auto_merge` is read as a list of named categories. `none` still means
-  nothing merges; `all` and `docs-only` are refused and the merge stays with the human.
-- `scrumia-status` — moves to `done` the card of a ticket whose pull request is merged.
+- **Breaking** — `autonomy.merge_without_person`, two lists of paths, `allow` and `never`, replaces
+  `auto_merge`, which is no longer read and allows nothing. By default nothing merges without a
+  person.
+- No skill moves a card to `done` at the merge: GitHub's own automation does, once turned on.
+- `scrumia-board read` — a ticket closed as not planned is under `closed_without_pr` even when its
+  card is in `Done`.
+- `scrumia-ticket` — gate 1 runs the unit tests of what the change touches and of what relies on
+  it, no longer all those of the app.
+- `scrumia-review` — asks for `Closes` in a pull request into the default branch only.
 - Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
   by a rule or common practice, no business impact) draws no role review, even when it edits a
   spec; a business impact always draws one, and so does a doubt.

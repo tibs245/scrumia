@@ -161,5 +161,5 @@ scrumia-board move <n> ready
 ## What you don't do
 
 - You don't implement anything.
-- You don't decide a missing business rule: you escalate it.
+- You don't decide a missing business rule: you ask the business role first, and the person when it cannot answer.
 - You don't close the parent ticket when you split it — it tracks its children.

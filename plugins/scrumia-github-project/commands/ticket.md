@@ -11,4 +11,4 @@ The argument is the ticket to execute. Ask which one if none was given.
 
 Before starting, ask the execution policy which model this ticket runs on — `scrumia-pick-model <n>` — and act on its `instruction` rather than re-reading the matrix yourself. A second reading of the policy drifts from the first.
 
-Stop at the open PR. The merge is the human's, except for what `autonomy.auto_merge` explicitly allows.
+Stop at the open PR. The merge is the human's, except on the paths `autonomy.merge_without_person` allows, none by default.

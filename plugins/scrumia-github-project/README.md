@@ -15,8 +15,9 @@ truncating it at 30 items.
 
 - No state file in the repository. A `PreToolUse` hook blocks writing `sprint-status.md`,
   `backlog.md`, `todo.md` and their like — the board is the only source of truth.
-- No merge. `scrumia-ticket` and `scrumia-review` stop at an open PR, except what
-  `autonomy.auto_merge` explicitly allows.
+- No merge. `scrumia-ticket` and `scrumia-review` stop at an open PR, except on
+  the paths `autonomy.merge_without_person` allows, none by default
+  ([what to write there](guides/what-may-merge-without-a-person.md)).
 - No composed `gh project` call from outside `scrumia-board`. A board read without its
   filters silently truncates; every consumer, inside this module or out, goes through the
   one script that applies them.
@@ -29,7 +30,7 @@ truncating it at 30 items.
 | `scrumia-refine` | Brings a backlog ticket to "ready for dev": acceptance criteria, scope and risk labels, a split if it is oversized. |
 | `scrumia-ticket` | Executes one ticket end to end — isolated worktree, spec first, implementation, tests, review, PR. Never merges. |
 | `scrumia-review` | Reviews an open PR by routing to the reviewers its diff actually calls for. |
-| `scrumia-status` | A read-only snapshot of the board, the features and the gaps between them — computed live, nothing stored. |
+| `scrumia-status` | A snapshot of the board, the features and the gaps between them — computed live, nothing stored. Once a sprint has merged, it also corrects the tickets GitHub left behind. |
 | `scrumia-board` | Published on `PATH`. The only way any skill or human talks to the tracker: `move`, `find`, `read`, `ready`, `epic`, `doctor` — and `issues`, which searches issues in every state and deliberately never touches the board, because something already settled has left it. |
 | `/refine`, `/ticket`, `/review`, `/status` | Slash commands — each loads the matching skill above and passes its arguments through. |
 
@@ -46,14 +47,15 @@ between layers. When no layer carries the board's ids it says so and stops inste
 guessing.
 The one value it does stand in for is `owner`, which falls back to the repository's owner —
 a board owned by someone other than the repository needs it named. `scrumia-refine`,
-`scrumia-review` and `scrumia-ticket` also read `autonomy.level` and `autonomy.auto_merge`,
+`scrumia-review` and `scrumia-ticket` also read `autonomy.level` and `autonomy.merge_without_person`,
 under the same `params:`, with `scrumia-extends --settings <this module's key>`;
-`settings.autonomy`, where they sat before, has the same shape and is still read, with no
+`settings.autonomy`, where they sat before, has the same keys and is still read, with no
 `--legacy`: naming that nest would drop the key from `params:` too.
 
 `scrumia-board doctor` is the exception, deliberately: it reports an unresolved composition
 as a failed check instead of stopping, because it is the command you run to find out what
-is broken.
+is broken. It also says whether GitHub moves the card of a merged ticket on its own, and
+where to turn that on.
 
 ## What it expects to find
 

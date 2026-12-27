@@ -114,7 +114,7 @@ These gaps are invisible to a reviewer who only looks at the code:
 - A behavior changed with no entry in the file named by `changelog`, unless the contract says there is none
 - A rule shared by several features changed for the need of one, with the others not read
 - A spec modified without code, or the reverse, when the ticket asked for both
-- A missing `Closes #<n>`
+- A missing `Closes #<n>` in a PR into the default branch, once per ticket it delivers; one that is there in a PR into a `sprint/*` branch, which carries `Refs: #<n>` only
 - A `gh search` command written into a spec, skill or script, not run against a negative control before approval — this failure mode returns full recall with exit 0, so eyeballing the rows proves nothing
 - A restated rule sitting beside a citation of its source that duplicates the source's *trigger* or *obligation* rather than its *reason* — the test is whether the two copies could ever command different behavior, not whether the wording overlaps; a duplicated reason is allowed, since a citation with no inline summary degrades to nothing once the link can't be followed
 
@@ -157,4 +157,19 @@ reopen.
 
 A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
-**Do not merge.** Do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them — unless `autonomy.auto_merge`, under this module's own `params:` in `.scrumia/config.yaml`, explicitly says otherwise. Read it with `scrumia-extends --settings <this module's key>` before deciding: it is a list of named categories, each with the paths it allows, and the empty list, its default, merges nothing. A word in its place is not a list: `none` reads as the empty list, and anything else, `all` and `docs-only` included, is malformed, so say it and leave the merge to the human. What a merge without a human requires, all of it together, is [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md)'s: reservations or a block always fall back to the human, whatever the setting says. If you merged into the default branch, move the card of each ticket the PR closes: `scrumia-board move <n> done`.
+**Do not merge**, and do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them. The one way out is a change for which everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together: level, paths, CI and verdict. Reservations or a block always fall back to the human, whatever the setting says.
+
+Only at the `autonomous` level is there something to check. Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
+
+```bash
+at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
+SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key> | jq .autonomy
+git log -c --no-renames --format= --name-only origin/<default>..<head of the PR> | sort -u
+```
+
+- `merge_without_person` holds `allow` and `never`, each a list of path patterns. Absent, or with nothing in `allow`: the human merges.
+- Anything else in it, a misspelt `nevr` or a single word included: say that it is malformed, and the human merges.
+- `auto_merge` is still there: say that it is no longer read, that `merge_without_person` replaces it, and lead to [what to write there](../../guides/what-may-merge-without-a-person.md). It allows nothing.
+- The paths that wait without being written are in the rule. Check them too.
+
+If you do merge, move no card: the merge closes the tickets, and GitHub moves them.

@@ -1,23 +1,15 @@
 name: Ticket
-description: A piece of work to execute — cites the feature it belongs to and the acceptance criteria it satisfies.
+description: A piece of work to execute — a need, the criteria that finish it, and what it touches.
 title: "[Ticket] "
 labels:
   - scrumia
 body:
-  - type: input
-    id: parent-feature
-    attributes:
-      label: Parent feature
-      description: The feature this ticket belongs to, named as the Specs contract in CLAUDE.md says.
-      placeholder: e.g. feature/checkout, or features/app/web/checkout where each feature is a directory
-    validations:
-      required: true
-
   - type: textarea
-    id: context
+    id: need
     attributes:
-      label: Context
-      description: What this ticket is about and why. Link the discussion or the parent epic if there is one.
+      label: Need
+      description: "One sentence, one user, one capability. A user may be an agent, a role or a module. The title states what is true once the issue is closed."
+      placeholder: "As a <user>, I want <capability> so that <outcome>."
     validations:
       required: true
 
@@ -25,21 +17,42 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria
-      description: The acceptance criteria this ticket satisfies, cited from the parent feature and what it includes by the identifiers the Specs contract in CLAUDE.md defines. New criteria belong in the spec first, not only here.
+      description: Each one can be shown false. Where the project has specs, cite them too by the identifiers the Specs contract in CLAUDE.md defines. New criteria belong in the spec first, not only here.
       placeholder: |
-        e.g. (following the project's Specs contract)
-        feature/checkout.vat-by-country: ...
-        constraint/one-write-queue.parallel-writes: ...
+        e.g. The user can retrieve their invoice for a closed month.
+        feature/checkout.vat-by-country
     validations:
       required: true
 
   - type: textarea
-    id: scope
+    id: definition-of-done
     attributes:
-      label: Scope
-      description: Anticipated apps and files touched. Keeps the ticket sizeable and the diff reviewable.
-      placeholder: |
-        Apps: web
-        Files: src/auth/login.ts
+      label: Definition of Done
+      description: Leave empty when opening. Written when the ticket is judged ready to start, then ticked during the run.
+    validations:
+      required: false
+
+  - type: textarea
+    id: definition-of-ready
+    attributes:
+      label: Definition of Ready
+      description: Leave empty when opening. Written when the ticket is judged ready to start, as the record of that decision.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional information
+      description: The parent feature, named as the Specs contract in CLAUDE.md says, and the footprint. An empty footprint entry says "none". Link the discussion or the parent epic if there is one.
+      value: |
+        Parent feature:
+
+        #### Footprint
+
+        - Reuses:
+        - Creates:
+        - Retires:
+        - Surfaces:
     validations:
       required: true

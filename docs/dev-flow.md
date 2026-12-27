@@ -99,13 +99,15 @@ The outline:
 
 > **Modules** — `scrumia-teams` orchestrates, `scrumia-impl-*` says how to code in each app, `scrumia-github-project` carries the PRs.
 
-**Why the spec before the code**: writing the spec first surfaces the contradictions before they get encoded — where fixing them costs the least. If a contradiction with another feature appears, the run stops and calls on the business role. It never settles a rule on its own.
+**Why the spec before the code**: writing the spec first surfaces the contradictions before they get encoded — where fixing them costs the least. If a contradiction with another feature appears, the run stops and calls on the business role, then on the person when the role cannot answer. It never settles a rule on its own.
 
 ## 7. The human validates and merges
 
 The PR carries the criterion-by-criterion mapping, the modified specs, the review verdicts, and the open reservations with their issues.
 
-**Agents do not merge**, except for a category explicitly listed in `autonomy.auto_merge`, under the tracker module's own `params:`.
+**Agents do not merge**, except on the paths you allow in `autonomy.merge_without_person`, under the tracker module's own `params:`, and only when [everything that merge asks for](../specs/bricks/constraint/unattended-merge.md) holds. By default, nothing is allowed. [What to write there](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
+
+The merge closes the tickets, and GitHub's own project automation moves their cards to `Done`. Once a sprint has merged, an agent reads its tickets again and corrects what was missed.
 
 ## The three gates
 
@@ -115,7 +117,7 @@ The cost of validation follows the risk.
 |---|---|---|
 | **1 — Automatic** | CI, linter, tests | Always. Blocking, no human. |
 | **2 — Agent** | The roles | Routed by the diff's actual scope, not by the announced label. |
-| **3 — Human** | You | The merge. Except for an explicitly delegated category. |
+| **3 — Human** | You | The merge. Except on the paths you allowed. |
 
 When two roles diverge, the disagreement is passed on as is — that is exactly the case that calls for human arbitration, and smoothing it into an average opinion would destroy it.
 

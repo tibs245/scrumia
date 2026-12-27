@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scrumia-board's cmd_read, cmd_issues, cmd_move and cmd_overlap — the criteria are named per check. `gh`
+# Tests scrumia-board's cmd_read, cmd_issues, cmd_move, cmd_doctor and cmd_overlap — the criteria are named per check. `gh`
 # is stubbed with a fixture: no network call, no dependency on the live board.
 
 set -uo pipefail
@@ -328,6 +328,60 @@ check "selected falls back on To dev where the board has it and names no step" \
 OUT=$(selected 'Backlog: "b", Doing: "d"' 'in_progress: "Doing"')
 check "selected on a board without such a column is refused and moves nothing" \
   "$(jq -r .error <<<"$OUT" | grep -q "known: Backlog, Doing" && [ ! -s "$MOVES_LOG" ] && echo true || echo false)" "got: $OUT"
+
+# --- a ticket closed as not planned is no merge, even in Done ---
+DROPPED="$WORKDIR/dropped"; mkdir -p "$DROPPED/.scrumia"
+cp "$WORKDIR/gh" "$DROPPED/gh"; cp "$WORKDIR/.scrumia/config.yaml" "$DROPPED/.scrumia/config.yaml"
+cat > "$DROPPED/item-list.json" <<'JSON'
+{"totalCount": 3, "items": [
+  {"content": {"number": 701, "type": "Issue"}, "title": "Merged", "status": "Done", "labels": []},
+  {"content": {"number": 702, "type": "Issue"}, "title": "Given up", "status": "Done", "labels": []},
+  {"content": {"number": 703, "type": "Issue"}, "title": "Said twice", "status": "Done", "labels": []}
+]}
+JSON
+cat > "$DROPPED/states.json" <<'JSON'
+{"data": {"repository": {
+  "n701": {"number": 701, "state": "CLOSED", "stateReason": "COMPLETED"},
+  "n702": {"number": 702, "state": "CLOSED", "stateReason": "NOT_PLANNED"},
+  "n703": {"number": 703, "state": "CLOSED", "stateReason": "DUPLICATE"}
+}}}
+JSON
+OUT=$(PATH="$DROPPED:$PATH" FIXTURE_DIR="$DROPPED" SCRUMIA_CONFIG="$DROPPED/.scrumia/config.yaml" "$BOARD_SH" read --all 2>/dev/null)
+check "a ticket closed as not planned or as a duplicate leaves Done, and a merged one stays" \
+  "$([ "$(jq -c '[.columns[].items[].number]' <<<"$OUT")" = '[701]' ] && echo true || echo false)" "got: $(jq -c '[.columns[].items[].number]' <<<"$OUT")"
+check "it is reported under closed_without_pr, counted, with the reason it was closed for" \
+  "$([ "$(jq -c '[.closed_without_pr_count, .closed_without_pr[0].number, .closed_without_pr[0].state_reason, .closed_without_pr[0].status]' <<<"$OUT")" = '[2,702,"NOT_PLANNED","Done"]' ] && echo true || echo false)" "got: $(jq -c '.closed_without_pr' <<<"$OUT")"
+check "the duplicate is reported beside it, with its own reason" \
+  "$([ "$(jq -c '[.closed_without_pr[1].number, .closed_without_pr[1].state_reason]' <<<"$OUT")" = '[703,"DUPLICATE"]' ] && echo true || echo false)" "got: $(jq -c '.closed_without_pr' <<<"$OUT")"
+
+# --- cmd_doctor: the automation that puts a closed ticket in Done ---
+DOCTOR="$WORKDIR/doctor"; mkdir -p "$DOCTOR/.scrumia"
+cp "$WORKDIR/.scrumia/config.yaml" "$DOCTOR/.scrumia/config.yaml"
+cat > "$DOCTOR/gh" <<'STUB'
+#!/usr/bin/env bash
+case "$1 $2" in
+  "auth status")  echo "  - Token scopes: 'project', 'repo'" ;;
+  "project view") echo '{}' ;;
+  "api graphql")  [ -n "$WORKFLOWS" ] || { echo "HTTP 502" >&2; exit 1; }
+                  printf '{"data":{"repositoryOwner":{"projectV2":{"workflows":{"nodes":%s}}}}}' "$WORKFLOWS" ;;
+  *) echo "unstubbed gh call: $*" >&2; exit 1 ;;
+esac
+STUB
+chmod +x "$DOCTOR/gh"
+doctor() { PATH="$DOCTOR:$PATH" WORKFLOWS="$1" SCRUMIA_CONFIG="$DOCTOR/.scrumia/config.yaml" "$BOARD_SH" doctor 2>/dev/null; }
+said() { jq -c '[.ok, .automation.item_closed]' <<<"$OUT"; }
+OUT=$(doctor '[{"name":"Item closed","enabled":true},{"name":"Pull request merged","enabled":false}]')
+check "doctor says that closed tickets reach Done on their own" \
+  "$([ "$(said)" = '[true,"on"]' ] && [ "$(jq '.automation.detail' <<<"$OUT")" = null ] && echo true || echo false)" "got: $OUT"
+OUT=$(doctor '[{"name":"Item closed","enabled":false},{"name":"Pull request merged","enabled":true}]')
+check "doctor says the automation is off, and where to turn it on" \
+  "$([ "$(said)" = '[true,"off"]' ] && jq -r '.automation.detail' <<<"$OUT" | grep -q 'Workflows.*Item closed' && echo true || echo false)" "got: $OUT"
+OUT=$(doctor '[]')
+check "a project that never had that workflow reads as off" \
+  "$([ "$(said)" = '[true,"off"]' ] && echo true || echo false)" "got: $OUT"
+OUT=$(doctor '')
+check "an automation that cannot be read is said, and fails nothing" \
+  "$([ "$(said)" = '[true,"unreadable"]' ] && [ "$(jq '.automation.detail' <<<"$OUT")" != null ] && echo true || echo false)" "got: $OUT"
 
 # --- cmd_overlap: footprints cite specs by name or by path, whichever format the project has ---
 CROSS="$WORKDIR/cross"; mkdir -p "$CROSS/.scrumia" "$CROSS/specs/bricks/feature" "$CROSS/features/business/pay" "$CROSS/src"

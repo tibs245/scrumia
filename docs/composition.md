@@ -103,7 +103,7 @@ modules:
       columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
       autonomy:
         level: guided
-        auto_merge: []
+        merge_without_person: { allow: [], never: [] }
   "tibs245/scrumia:scrumia-teams":
     params:
       sprint:

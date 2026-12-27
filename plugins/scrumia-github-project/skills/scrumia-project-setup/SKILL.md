@@ -43,6 +43,8 @@ Read it through the cascade, never out of the file — `settings.tracker` is whe
 scrumia-extends --settings <this module's key> --legacy tracker
 ```
 
+Where `autonomy.auto_merge` is still there, say that it is no longer read and that every merge waits for a person until `merge_without_person` replaces it, and lead to [what to write there](../../guides/what-may-merge-without-a-person.md). Never fill `allow` for the user.
+
 If absent, propose these values and write them. The columns reflect the real flow: a raw ticket lands in `Backlog`, leaves it once refined and scoped (`Ready for dev`), enters a sprint (`To dev`), then follows its execution.
 
 ## Step 3 — Create the labels
@@ -53,7 +55,8 @@ If absent, propose these values and write them. The columns reflect the real flo
 | `scope/S` `scope/M` `scope/L` `scope/XL` | How far the change reaches, set at refinement | `scrumia-pick-model`, and `scrumia-manager` at entry (routes who is asked); the PR review is routed by the diff, not by this label |
 | `risk/low` `risk/medium` `risk/high` `risk/critical` | What it costs to get this wrong | `scrumia-pick-model` |
 | `needs-<role>` | Escalation requested to a role — one per active role in `settings.team.roles`, including those a non-team module provides (`needs-design`) | `scrumia-manager` |
-| `epic` | Marks a unit of value; its children are **native sub-issues** | `scrumia-status`, `scrumia-board epic` |
+| `epic` | Marks a unit of value; its children are **native sub-issues** | no script — a marker for a person scanning the board |
+| `process/sprint-fast` | Marks a ticket of a `sprint-fast` sprint, whose gate-2 verdict sits on the sprint's pull request | the gather and the retrospective |
 | `discussion` | Marks an issue holding something unresolved rather than work to start | `scrumia-board read`, which **subtracts** it on behalf of `scrumia-status` and the next-step reading |
 
 `gh label create <name> --color <hex> --description <text>`, ignoring duplicate errors.
@@ -81,11 +84,12 @@ gh label create "risk/low"      --color 0e8a16 --description "Reversible in a co
 gh label create "risk/medium"   --color fbca04 --description "Visible to users, but a revert restores the previous state"
 gh label create "risk/high"     --color d93f0b --description "Money, personal data, auth, or a contract other apps consume"
 gh label create "risk/critical" --color b60205 --description "Irreversible: destructive migration, payment, outbound notification"
+gh label create "process/sprint-fast" --color bfd4f2 --description "Reviewed once for the whole sprint: the verdict is on the sprint's pull request"
 ```
 
-The `scope/*` wording turns on **a rule's blast radius, not a file's location**: a rule read beyond its feature is a contract another app depends on, a vocabulary another feature reads, an invariant another feature enforces. A ticket that edits files under the specs root and changes no such rule is not `scope/L` on that clause, however many spec files its diff lists. The test is the execution policy's to state — [`specs/bricks/data/scope-label.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/scope-label.md) here, or whichever feature owns the axis in the project being set up — and each description carries the tier condition [ADR-0015](https://github.com/tibs245/scrumia/blob/main/docs/adr/0015-scope-measures-reach.md) states, word for word, followed by the path of the feature that owns the test. Substitute that path when another feature owns it; do not re-word the condition to make room. A longer path than this project's needs the owning feature's name instead of its full path — `scope/L` above sits at exactly 100 characters, so anything longer is rejected with a 422 and `gh label create` fails mid-setup. The reference has to stay findable, not stay long. Read the descriptions back with `gh label list` once seeded: nothing else catches an over-budget one.
+The `scope/*` wording turns on **a rule's blast radius, not a file's location**: a rule read beyond its feature is a contract another app depends on, a vocabulary another feature reads, an invariant another feature enforces. A ticket that edits files under the specs root and changes no such rule is not `scope/L` on that clause, however many spec files its diff lists. The test is the execution policy's to state — [`specs/bricks/data/scope-label.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/scope-label.md) here, or whichever feature owns the axis in the project being set up — and each `scope/*` description carries the tier condition [ADR-0015](https://github.com/tibs245/scrumia/blob/main/docs/adr/0015-scope-measures-reach.md) states, word for word, followed by the path of the feature that owns the test. Substitute that path when another feature owns it; do not re-word the condition to make room. A longer path than this project's needs the owning feature's name instead of its full path — `scope/L` above sits at 97 characters, and past 100 the description is rejected with a 422 and `gh label create` fails mid-setup. The reference has to stay findable, not stay long. Read the descriptions back with `gh label list` once seeded: nothing else catches an over-budget one.
 
-A GitHub label description stops at 100 characters, and the owner reference spends 38 of them. That budget is why the conditions are written as tightly as they are — and why the same tight wording is what the refinement skill's table, the manager's routing table and ADR-0015 all carry. The narrowest surface sets the wording for every surface, so that a labeller reading one of them is reading the same sentence as a labeller reading any other. Re-run this step after the test changes; nothing else propagates it to GitHub.
+A GitHub label description stops at 100 characters, and the owner reference spends 35 of them. That budget is why the conditions are written as tightly as they are — and why the same tight wording is what the refinement skill's table, the manager's routing table and ADR-0015 all carry. The narrowest surface sets the wording for every surface, so that a labeller reading one of them is reading the same sentence as a labeller reading any other. Re-run this step after the test changes; nothing else propagates it to GitHub.
 
 Scope and risk are two axes, not one scale. A one-line change to a payment rule is `scope/S` and `risk/critical`; a large but mechanical rename is `scope/L` and `risk/low`. Collapsing them into a single "priority" is what makes small dangerous changes get executed casually.
 
@@ -105,8 +109,8 @@ None of this is cosmetic: `gh project item-list` silently returns only its first
 
 The plugin ships ready-made ones — don't author them by hand. Copy them from the plugin's own `templates/` directory into `.github/ISSUE_TEMPLATE/`:
 
-- [`templates/ISSUE_TEMPLATE/ticket.yml`](${CLAUDE_SKILL_DIR}/../../templates/ISSUE_TEMPLATE/ticket.yml) — a piece of work to execute. Fields: parent feature, context, targeted acceptance criteria (identifiers in the format named by `ac_id_format` in the Specs contract), scope (anticipated apps and files). Default label: `scrumia`.
-- [`templates/ISSUE_TEMPLATE/epic.yml`](${CLAUDE_SKILL_DIR}/../../templates/ISSUE_TEMPLATE/epic.yml) — a unit of value to scope. Fields: problem, expected value, anticipated apps, open questions. Labels: `scrumia`, `epic`, `scope/XL`.
+- [`templates/ISSUE_TEMPLATE/ticket.yml`](${CLAUDE_SKILL_DIR}/../../templates/ISSUE_TEMPLATE/ticket.yml) — a piece of work to execute. Fields: Need, Acceptance criteria (cited by the identifiers in the format named by `ac_id_format` in the Specs contract), Definition of Done, Definition of Ready, Additional information (parent feature and footprint). Default label: `scrumia`.
+- [`templates/ISSUE_TEMPLATE/epic.yml`](${CLAUDE_SKILL_DIR}/../../templates/ISSUE_TEMPLATE/epic.yml) — a unit of value to scope. The same five fields, read at its scale, with the open questions under Additional information. Labels: `scrumia`, `epic`, `scope/XL`.
 
 ```bash
 mkdir -p .github/ISSUE_TEMPLATE
@@ -151,6 +155,12 @@ scrumia-board doctor
 
 It reports authentication, the `project` scope, and whether the board is actually reachable under the configured owner. A green `doctor` is the difference between "setup finished" and "setup will fail on the first ticket".
 
+**Then have the person turn on the automation that moves merged cards.** No skill moves a card to `Done` at the merge: the merge closes the ticket, and GitHub moves its card when its automation is on. No command can turn it on, so give the steps:
+
+> On the project's page: the menu at the top right, **Workflows**, **Item closed**. Set **Status** to `Done`, or to the column that plays that role, then turn it on.
+
+Run `scrumia-board doctor` again: `automation.item_closed` says `on`, `off` or `unreadable`. It does not see which column the automation sets, so ask the person to check it. Left off, tell them what it costs: merged tickets stay in review until the check after the sprint.
+
 Write them under this module's own `params:` in `.scrumia/config.yaml`, next to `project` and `columns`:
 
 ```yaml
@@ -189,4 +199,4 @@ These IDs are stable once the board exists. Re-running this step compares them a
 
 ## Step 7 — Report back
 
-What was created, what already existed, what remains to be done by hand for lack of permissions.
+What was created, what already existed, what remains to be done by hand for lack of permissions, and whether the automation that moves merged cards is on.

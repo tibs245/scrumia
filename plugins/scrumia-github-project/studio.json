@@ -58,7 +58,8 @@
     "shown": "board"
   },
   "documentation": {
-    "Working with roles on tickets": "rules"
+    "Working with roles on tickets": "rules",
+    "What may merge without a person": "guides/what-may-merge-without-a-person.md"
   },
   "words": {
     "fr": {
