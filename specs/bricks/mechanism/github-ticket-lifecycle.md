@@ -1,6 +1,7 @@
 # A ticket's life on the GitHub board
 
 - icon: refresh-cw
+- uses: mechanism/sprint-branch
 
 ## Why
 
@@ -27,13 +28,10 @@
 - `to-in-progress`: `To dev` to `In progress`: execution starts on the ticket. Step `in_progress`.
 - `to-in-review`: `In progress` to `In review`: the pull request opens. Step `in_review`.
 - `to-done`: `In review` to `Done`, no sprint running: the pull request merges into the default branch. Step `done`. Merging does not by itself move the card: the skill that merges, or the next reading of the board that finds the pull request merged, moves it.
-- `dwell-in-review`: `In review` to `In review`: the pull request merged into the sprint branch while the sprint is not validated. No step: that intermediate state is read off the pull request, not off the card.
-- `to-done-with-the-sprint`: `In review` to `Done`, in a sprint: the sprint's own pull request merges into the default branch. Step `done`, moved in the same way.
+- `to-done-with-the-sprint`: `In review` to `Done`, in a sprint: the sprint's own pull request merges into the default branch. Step `done`, moved in the same way. Until then no step moves the card: `mechanism/sprint-branch` says why it stays.
 
 ## Criteria
 
 - `new-card-has-no-status` (nominal) [AC-1]: Given a ticket created with `gh issue create --project` or `gh project item-add`, when its card is read before anyone sets a status, then it is reported in its own `(no status)` group, not folded into `Backlog`. Test: none automated. Create a card and read the board before placing it.
 - `selected-shows-on-the-board` (nominal): Given a ticket picked for a sprint, when its card is moved by the step `selected`, then it sits in the column the configuration names for it, else in `To dev`. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
 - `no-column-for-the-selection` (limit): Given a board with neither, when the same move is asked for, then it is refused with the known columns, and no card moves. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
-- `in-review-until-the-sprint-merges` (nominal) [AC-41]: Given a ticket whose pull request has merged into `sprint/<slug>` while the sprint's own is still open, when the card's Status is read, then it is `in_review`: the intermediate state is read off the pull request (merged, base = the sprint branch), and no skill moves the card to `done` at this point. Test: none automated. Read the card between the two merges.
-- `done-when-the-sprint-merges` (nominal) [AC-41]: Given the same ticket, when the sprint's pull request merges into the default branch, then the card's Status is `done`, by the same transition any merged pull request triggers, once per ticket, and never when the ticket's own pull request merges into the sprint branch. Test: none automated. Read the cards after the sprint's merge.

@@ -15,7 +15,5 @@
 - `selected-shows-on-the-board` [45e5d748]: A picked ticket shows in the column your project chose, or in To dev.
 - `to-in-progress, to-in-review` [65cd173a]: The ticket moves to In progress when its work starts, then to In review when its pull request opens.
 - `to-done` [5947fa5c]: In review to Done, outside a sprint: merging alone does not move the card. The merging skill, or the next board reading, does.
-- `dwell-in-review` [3b531306]: A pull request merged into the sprint branch, before validation, is read from it, not from the card.
-- `to-done-with-the-sprint` [41220b41]: In review to Done, within a sprint: the sprint's pull request merges into the default branch, and the card follows.
+- `to-done-with-the-sprint` [6bb058aa]: In review to Done, within a sprint: the card waits, then follows when the sprint's pull request merges into the default branch.
 - `new-card-has-no-status` [d4aad2c9]: A card created without status appears in its own no-status group, not in Backlog.
-- `in-review-until-the-sprint-merges, done-when-the-sprint-merges` [47b06a81]: A card stays in review until the sprint merges, then moves to Done.

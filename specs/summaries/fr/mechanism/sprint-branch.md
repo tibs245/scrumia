@@ -8,7 +8,7 @@
 - `named-after-its-final-intent` [6275565e]: Une branche de ticket porte le type de ce qu'elle livre à la fusion, pas celui de sa première phase, dès son premier commit.
 - `one-branch-one-pr` [2dc432ad]: Les phases de spécification et d'implémentation d'un ticket partagent une branche, fermée par une seule pull request. Il n'y a ni seconde branche ni passage de l'une à l'autre.
 - `ticket-pr-targets-the-sprint` [b9538b52]: La pull request d'un ticket vise la branche du sprint, et son texte porte la référence du ticket sans mot de fermeture.
-- `closed-by-the-sprint-pr` [c68e07e3]: Un ticket n'est fermé qu'une fois, par la pull request du sprint. Un mot de fermeture dans une pull request de ticket le fermerait trop tôt.
+- `closed-by-the-sprint-pr` [1e78411a]: Un ticket n'est fermé qu'une fois, par la pull request du sprint. Un mot de fermeture dans une pull request de ticket le fermerait trop tôt.
 - `review-against-the-sprint` [f7ef4f2d]: La relecture compare le travail à la branche du sprint, pas à la branche principale, pour ne pas voir les changements des autres tickets.
 - `merge-commit-never-squash` [b6fede45]: Le sprint se fusionne par un commit de fusion, jamais par écrasement, sans quoi les références des tickets disparaissent. Seul ce commit ferme le sprint.
 - `not-rewritten-under-live-branches` [b9109ba6]: La branche du sprint n'est jamais réécrite tant qu'une branche de ticket en dépend. Une seule exception, décrite dans une autre spécification, est permise.
@@ -23,14 +23,14 @@
 - `example-of-a-phase-prefix` [9ffbcf7d]: Un exemple qui nomme la branche d'après sa première phase mène à une seconde branche ou à un renommage, et c'est un défaut.
 - `one-branch-counted` [499838d4]: Un ticket compte une seule branche et une seule pull request, même avec deux phases. Une pull request par phase est non conforme.
 - `skill-asking-a-second-branch` [e6dbc135]: Une consigne qui demande une seconde branche pour l'implémentation, après des modifications de spécification, échoue à ce critère.
-- `base-and-refs-only` [963ce268]: La pull request d'un ticket vise la branche du sprint, et son texte porte la référence sans aucun mot de fermeture.
-- `closing-keyword-in-a-ticket-pr` [6920d283]: Une pull request de ticket qui contient un mot de fermeture ferme le ticket avant que son travail n'atteigne la branche principale, et le critère échoue.
+- `base-and-refs-only` [485264db]: La pull request d'un ticket vise la branche du sprint, et son texte porte la référence sans aucun mot de fermeture.
+- `closing-keyword-in-a-ticket-pr` [c5614317]: Une pull request de ticket qui contient un mot de fermeture ferme le ticket avant que son travail n'atteigne la branche principale, et le critère échoue.
 - `early-fix-stays-out-of-the-diff` [30f12704]: La relecture d'un ticket ne contient pas une correction faite plus tôt sur la branche du sprint, seulement le travail du ticket.
 - `default-base-misroutes` [556b5e57]: Une relecture qui compare à la branche principale route sur les changements d'autres tickets, et le critère échoue.
 - `merged-then-gone` [febca09f]: Une fois le sprint fusionné, la fusion est un commit de fusion, et la branche du sprint disparaît en local comme sur le serveur.
 - `squash-loses-references` [63fb9027]: Un sprint fusionné par écrasement ne garde la référence que sur un commit, voire aucun, et les autres tickets disparaissent de l'historique.
-- `not-done-before-the-sprint-lands` [e6f1a1cc]: Un ticket fusionné dans la branche du sprint reste en relecture tant que le sprint n'est pas fusionné dans la branche principale.
-- `done-with-the-sprint` [282331ea]: Quand la pull request du sprint entre dans la branche principale, la carte passe à terminé par la transition habituelle.
+- `not-done-before-the-sprint-lands` [aef30581]: Un ticket fusionné dans la branche du sprint reste en relecture tant que le sprint n'est pas fusionné dans la branche principale.
+- `done-with-the-sprint` [7502b300]: Quand la pull request du sprint entre dans la branche principale, la carte passe à terminé par la transition habituelle.
 - `direct-ticket-unchanged` [ff9da159]: Un ticket lancé à la main hors sprint vise la branche principale, porte un mot de fermeture, et s'exécute sans exiger de branche de sprint.
 - `unresolved-sprint-falls-back` [579c773d]: Si la branche du sprint est introuvable, la base du ticket reste la pointe de la branche principale.
 - `both-skills-cite-it` [0798e38b]: Les deux savoir-faire citent la règle sans la reformuler, et elle n'est énoncée qu'une fois.

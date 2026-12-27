@@ -17,7 +17,5 @@
 - `selected-shows-on-the-board` [909262e3]: Un ticket choisi se voit dans la colonne prévue par votre projet, sinon dans To dev.
 - `to-in-progress, to-in-review` [01926930]: Le ticket passe à In progress quand son exécution démarre, puis à In review quand sa pull request s’ouvre.
 - `to-done` [08fcf68d]: In review vers Done, hors sprint : la fusion ne déplace pas la carte seule. Le savoir-faire qui fusionne, ou la lecture suivante, le fait.
-- `dwell-in-review` [fd61bcf1]: Une pull request fusionnée dans la branche du sprint, avant sa validation, se lit sur elle et non sur la carte.
-- `to-done-with-the-sprint` [1b73b18b]: In review vers Done, dans un sprint : la pull request du sprint fusionne dans la branche par défaut, et la carte suit.
+- `to-done-with-the-sprint` [5757c0ce]: In review vers Done, dans un sprint : la carte attend, puis suit quand la pull request du sprint fusionne dans la branche par défaut.
 - `new-card-has-no-status` [881d28d3]: Une carte créée sans statut figure dans son propre groupe « sans statut », pas dans Backlog.
-- `in-review-until-the-sprint-merges, done-when-the-sprint-merges` [ddaf3e31]: Une carte reste en revue jusqu’à la fusion du sprint, puis passe à Done.

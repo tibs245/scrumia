@@ -6,7 +6,7 @@
 - `named-after-its-final-intent` [48f12dad]: A ticket branch carries the type of what it delivers at merge, not that of its first phase, from its first commit.
 - `one-branch-one-pr` [3e17c6e8]: The specification and implementation phases of a ticket share one branch, closed by one pull request. There is no second branch and no handover between them.
 - `ticket-pr-targets-the-sprint` [c020df57]: A ticket's pull request targets the sprint branch, and its text carries the ticket reference without any closing keyword.
-- `closed-by-the-sprint-pr` [a573344e]: A ticket is closed only once, by the sprint's pull request. A closing word in a ticket pull request would close it too early.
+- `closed-by-the-sprint-pr` [33a39b9b]: A ticket is closed only once, by the sprint's pull request. A closing word in a ticket pull request would close it too early.
 - `review-against-the-sprint` [ab56484c]: The review compares the work to the sprint branch, not the default branch, so it does not see other tickets' changes.
 - `merge-commit-never-squash` [7124981b]: The sprint merges through a merge commit, never a squash, or the ticket references disappear. Only that commit closes the sprint.
 - `not-rewritten-under-live-branches` [0a90a71d]: The sprint branch is never rewritten while a ticket branch depends on it. One exception, described in another specification, is allowed.
@@ -21,14 +21,14 @@
 - `example-of-a-phase-prefix` [1e7f1eb0]: An example that names the branch after its first phase leads to a second branch or a rename, and that is a defect.
 - `one-branch-counted` [5e832e6b]: A ticket counts one branch and one pull request, even with two phases. A pull request per phase does not conform.
 - `skill-asking-a-second-branch` [574b9e4f]: An instruction that asks for a second branch for the implementation, after specification edits, fails this criterion.
-- `base-and-refs-only` [a76f1d44]: A ticket's pull request targets the sprint branch, and its text carries the reference with no closing keyword at all.
-- `closing-keyword-in-a-ticket-pr` [0c19643c]: A ticket pull request containing a closing keyword closes the ticket before its work reaches the default branch, and the criterion fails.
+- `base-and-refs-only` [5b65a0d7]: A ticket's pull request targets the sprint branch, and its text carries the reference with no closing keyword at all.
+- `closing-keyword-in-a-ticket-pr` [641cc550]: A ticket pull request containing a closing keyword closes the ticket before its work reaches the default branch, and the criterion fails.
 - `early-fix-stays-out-of-the-diff` [67a24b80]: A ticket's review does not contain a fix made earlier on the sprint branch, only the ticket's own work.
 - `default-base-misroutes` [b44742fa]: A review that compares to the default branch routes on other tickets' changes, and the criterion fails.
 - `merged-then-gone` [6c0af4f8]: Once the sprint has merged, the merge is a merge commit, and the sprint branch disappears locally and on the server.
 - `squash-loses-references` [d04aa729]: A sprint merged by squash keeps the reference on one commit at most, or none, and other tickets vanish from the history.
-- `not-done-before-the-sprint-lands` [803d838b]: A ticket merged into the sprint branch stays in review until the sprint merges into the default branch.
-- `done-with-the-sprint` [486f7b4b]: When the sprint's pull request enters the default branch, the card moves to done through the usual transition.
+- `not-done-before-the-sprint-lands` [9c30c992]: A ticket merged into the sprint branch stays in review until the sprint merges into the default branch.
+- `done-with-the-sprint` [d189580d]: When the sprint's pull request enters the default branch, the card moves to done through the usual transition.
 - `direct-ticket-unchanged` [fd518572]: A ticket started by hand outside a sprint targets the default branch, carries a closing word, and runs without requiring a sprint branch.
 - `unresolved-sprint-falls-back` [75952b38]: If the sprint branch cannot be found, the ticket's base stays the default branch's tip.
 - `both-skills-cite-it` [ed7b9fce]: Both skills cite the rule without restating it, and it is stated only once.
