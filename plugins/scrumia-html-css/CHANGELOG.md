@@ -20,3 +20,5 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Fixed
 - `html-css-audit` names a broken rule by its own name, no longer by a number of this module's spec
   that the reader does not have.
+### Changed
+- The audit opens the element reference lists; the README says what a rule file and its sources are.
