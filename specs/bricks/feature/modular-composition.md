@@ -12,6 +12,7 @@
 - uses: constraint/module-lanes
 - uses: constraint/kotlin-language-lane
 - uses: mechanism/composition-preset
+- implemented: plugins/scrumia-core
 
 ## Why
 

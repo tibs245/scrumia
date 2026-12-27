@@ -7,6 +7,7 @@
 - uses: constraint/site-absence-in-words (thing = "A register a module opens and nobody contributes to", words = "no contribution")
 - reached: start
 - sketch: sketches/site-module-pages.html
+- implemented: site
 
 ## Why
 

@@ -45,6 +45,8 @@ pub struct Project {
     pub deciders: Vec<Person>,
     /// The folders of the project, as its configuration names them. Empty in a past moment.
     pub apps: Vec<String>,
+    /// The folders named as holding a feature, and that are not there.
+    pub nowhere: Vec<String>,
     /// The modules it declares or uses that are not here.
     pub missing: Vec<module::Missing>,
     /// What could not be read, as (file, message).
@@ -176,6 +178,8 @@ impl Project {
     fn own(root: &Path) -> Result<Self, String> {
         let mut p = Self::from_files(&Self::files(root)?);
         p.apps = crate::setup::apps(root);
+        let built = p.bricks.values().flat_map(|b| &b.implemented).filter(|a| a.contains('/'));
+        p.nowhere = built.filter(|a| !root.join(a).is_dir()).cloned().collect();
         Ok(p)
     }
 

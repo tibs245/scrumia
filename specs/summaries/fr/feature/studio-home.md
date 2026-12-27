@@ -10,7 +10,8 @@
 - `measure` [ecbff7c6]: Rien ne le mesure aujourd'hui. On le juge en regardant un nouveau trouver une fonctionnalité dont on lui a parlé.
 - `tree` [bca0536c]: La fenêtre s'ouvre sur toutes les fonctionnalités, une carte par domaine, dans l'ordre du projet. Une fonctionnalité se déplie sur ses briques, et celles-ci sur leurs propres briques.
 - `no-area` [898ff103]: Les fonctionnalités sans domaine partagent une même carte, à la fin. Celles encore à l'ancien format suivent, signalées comme non converties.
-- `tags` [47d05a96]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
+- `tags` [0ddc62f3]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
+- `kept-by-state, drafts-alone` [e53528b6]: On peut ne garder que les brouillons, ou que ce qui est prêt à développer. Une fonctionnalité non implémentée le dit dans l'arbre.
 - `marks-of-a-brick` [9d347376]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
 - `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
 - `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.

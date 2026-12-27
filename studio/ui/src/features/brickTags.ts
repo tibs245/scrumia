@@ -11,6 +11,7 @@ export const TAGS: Record<string, Mark> = {
   contract: { name: "Contract", icon: "braces", has: (m, b) => b.facts.some((f) => f.view === "Contract") || holds(m, b, "contract") },
   data: { name: "Data", icon: "database", has: (m, b) => b.facts.some((f) => f.view === "Data") || holds(m, b, "data") },
   untested: { name: "No automated test", icon: "flask-conical", has: (_, b) => !b.weight.tested },
+  debt: { name: "Debt", icon: "coins", has: (_, b) => (b.standing?.owed ?? 0) > 0 },
   idea: { name: "Ideas waiting", icon: "lightbulb", waits: true, has: (m, b) => m.ideas(b).length > 0 },
   ask: { name: "Decisions waiting", icon: "circle-question-mark", waits: true, has: (m, b) => m.pending(b).length > 0 },
 };

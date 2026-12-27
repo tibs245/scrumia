@@ -107,6 +107,12 @@ pub struct Brick {
     /// For a contract, the apps that answer it and those that ask it.
     pub provided: Vec<String>,
     pub called: Vec<String>,
+    /// For a feature, the apps or the folders where it is built.
+    pub implemented: Vec<String>,
+    /// Why it is to go, and what takes its place: it is there, and nothing new relies on it.
+    pub obsolete: Option<String>,
+    /// What is known not to hold in what is built, one sentence each.
+    pub debts: Vec<String>,
     /// In the order they are read. The same one may hold rules of several sections.
     pub groups: Vec<Group>,
     pub facts: Vec<Fact>,
@@ -342,6 +348,8 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "effect" => brick.effect.is_some(),
         "provided" => !brick.provided.is_empty(),
         "called" => !brick.called.is_empty(),
+        "implemented" => !brick.implemented.is_empty(),
+        "obsolete" => brick.obsolete.is_some(),
         _ => false,
     };
     if twice {
@@ -401,9 +409,14 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "effect" => brick.effect = Some(Effect::read("an effect", value.trim())?),
         "provided" => brick.provided = apps(value)?,
         "called" => brick.called = apps(value)?,
+        "implemented" => brick.implemented = apps(value)?,
+        "obsolete" if value.trim().is_empty() => return Err("say why it is to go: `- obsolete: …`".into()),
+        "obsolete" => brick.obsolete = Some(value.trim().into()),
+        "debt" if value.trim().is_empty() => return Err("say what does not hold: `- debt: …`".into()),
+        "debt" => brick.debts.push(value.trim().into()),
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided or called"
+                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided, called, implemented, obsolete or debt"
             ))
         }
     }
@@ -473,10 +486,14 @@ pub fn render(brick: &Brick) -> String {
     }
     head += &line("type", &brick.shape);
     head += &line("effect", &brick.effect.map(|e| e.to_string()));
-    for (key, apps) in [("provided", &brick.provided), ("called", &brick.called)] {
+    for (key, apps) in [("provided", &brick.provided), ("called", &brick.called), ("implemented", &brick.implemented)] {
         if !apps.is_empty() {
             head += &format!("- {key}: {}\n", apps.join(", "));
         }
+    }
+    head += &line("obsolete", &brick.obsolete);
+    for d in &brick.debts {
+        head += &format!("- debt: {d}\n");
     }
     if !head.is_empty() {
         out += &format!("\n{head}");

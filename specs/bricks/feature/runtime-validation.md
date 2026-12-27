@@ -8,6 +8,7 @@
 - uses: constraint/taught-and-audited (topic = "validation", problems = "the recurring validation problems a web app meets: form input, API response shape, query-string parsing, environment variables, message-payload contracts (a trade-off is, for example, parsing cost against trust gain)", question = "is this boundary actually validated?", learned = "the patterns", slip = "a missing parse")
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
+- implemented: plugins/scrumia-zod
 
 ## Why
 

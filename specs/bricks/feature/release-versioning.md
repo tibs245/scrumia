@@ -3,6 +3,7 @@
 - icon: rocket
 - area: Modules
 - uses: mechanism/withdraw-a-published-name
+- implemented: plugins/scrumia-core, tools
 
 ## Why
 

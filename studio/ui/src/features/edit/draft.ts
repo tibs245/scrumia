@@ -53,6 +53,9 @@ export type Draft = {
   parts: string[];
   /** Why it is meant for the whole product; null when nobody says so. */
   generic: string | null;
+  implemented: string[];
+  obsolete: string | null;
+  debts: string[];
   named: Named[];
   overwrites: { target: string; by: number }[];
   leads: Move[];
@@ -125,6 +128,9 @@ export function draftOf(m: Model, b: Brick): Draft {
     uses: b.uses,
     parts: b.parts,
     generic: b.generic,
+    implemented: b.implemented,
+    obsolete: b.obsolete,
+    debts: b.debts,
     named,
     overwrites: b.overwrites.flatMap((o) => {
       const by = keyOf(o.by);
@@ -172,6 +178,9 @@ export const blank = (kind: Kind, title = "", more: Partial<Draft> = {}): Draft 
   uses: [],
   parts: [],
   generic: null,
+  implemented: [],
+  obsolete: null,
+  debts: [],
   named: [],
   overwrites: [],
   leads: [],
@@ -274,6 +283,9 @@ export function sent(m: Model, d: Draft) {
     area: d.area,
     parts: d.parts,
     generic: d.generic?.trim() || null,
+    implemented: d.implemented,
+    obsolete: d.obsolete?.trim() || null,
+    debts: d.debts.map((x) => x.trim()).filter(Boolean),
     groups: groups.map((g) => ({ name: g.id, title: g.title })),
     uses: d.uses,
     overwrites: d.overwrites.flatMap((o) => (names.has(o.by) ? [{ target: o.target, by: names.get(o.by)! }] : [])),

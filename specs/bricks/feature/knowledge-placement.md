@@ -2,6 +2,7 @@
 
 - icon: library
 - area: Specs and studio
+- implemented: plugins/scrumia-core, plugins/scrumia-github-project
 
 ## Why
 

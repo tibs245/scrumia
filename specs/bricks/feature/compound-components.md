@@ -7,6 +7,7 @@
 - uses: constraint/taught-and-audited (topic = "component composition", problems = "the recurring compound problems a component library meets: tabs with controlled state, accordions with exclusive open sections, menus with keyboard navigation, listboxes with selection state, comboboxes with async data (a trade-off is, for example, flexibility against surface area)", question = "is this compound composed correctly?", learned = "the principle", slip = "a leaked internal")
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
+- implemented: plugins/scrumia-compound-design
 
 ## Why
 

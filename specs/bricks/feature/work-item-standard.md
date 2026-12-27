@@ -3,6 +3,7 @@
 - icon: clipboard-check
 - area: How work moves
 - uses: constraint/work-item-form
+- implemented: plugins/scrumia-github-project
 
 ## Why
 

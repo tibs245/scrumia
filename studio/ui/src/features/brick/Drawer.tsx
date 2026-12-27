@@ -5,6 +5,7 @@ import { tagsOf } from "~/features/brickTags";
 import { FormInside } from "~/features/ContractForms";
 import { allSteps, crossing } from "~/features/journeyWays";
 import { ToRead } from "~/features/Rule";
+import { DebtTag, StageTag } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { number, t, worded } from "~/lib/language";
 import { hasForm, isForm, once, useProject } from "~/lib/model";
@@ -163,6 +164,12 @@ function Inside({ b }: { b: Brick }) {
           )}
           <PromptButton about={{ of: "brick", b }} />
         </Row>
+        {b.standing && (
+          <Row>
+            <StageTag s={b.standing} />
+            {b.standing.owed > 0 && <DebtTag n={b.standing.owed} />}
+          </Row>
+        )}
         <IconPicker b={b} />
         {why ? (
           <p lang="" data-why="">

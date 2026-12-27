@@ -87,13 +87,14 @@ export const Group = ({
   shown,
   children,
   className,
-}: {
+  ...p
+}: Omit<ComponentProps<"div">, "role"> & {
   label: string;
   shown?: boolean;
   children: ReactNode;
   className?: string;
 }) => (
-  <div role="group" aria-label={label} className={cx(row, css({ rowGap: "2", columnGap: "2" }), className)}>
+  <div role="group" aria-label={label} className={cx(row, css({ rowGap: "2", columnGap: "2" }), className)} {...p}>
     {shown && <b>{label}</b>}
     {children}
   </div>

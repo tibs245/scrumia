@@ -5,6 +5,7 @@
 - uses: data/proposal
 - uses: mechanism/approve-a-proposal
 - uses: constraint/unplanned-additions
+- implemented: plugins/scrumia-specs, studio
 
 ## Why
 

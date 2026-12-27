@@ -33,6 +33,7 @@ async function soon(read, expected, says) {
     const turn = i + (name === "wide" ? 0 : 2);
     const some = data.bricks.filter((_, n) => n % 4 === turn);
     routes.push(...some.flatMap((b) => [b.facts.find((f) => !["Why", "Scope", "Criteria"].includes(f.view)), b.facts.find((f) => f.view === "Criteria")].filter(Boolean).map((f) => `rule/${b.id}.${f.name}`)));
+    routes.push(...some.flatMap((b) => b.groups.slice(0, 1).map((g) => `group/${b.id}.${g.name}`)));
     for (const route of routes) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(20);
@@ -47,6 +48,7 @@ async function soon(read, expected, says) {
         const id = decodeURIComponent(rest.join("/"));
         // Whatever was searched for has its page.
         if (screen === "find" && id) return false;
+        if (screen === "group") return !window.SNAPSHOT.bricks.some((b) => b.groups.some((g) => `${b.id}.${g.name}` === id));
         if (screen === "rule") return !window.SNAPSHOT.bricks.some((b) => id.startsWith(`${b.id}.`) && b.facts.some((f) => `${b.id}.${f.name}` === id));
         return !({ brick: window.SNAPSHOT.bricks, relations: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages, journey: window.SNAPSHOT.journeys, area: window.SNAPSHOT.areas.map((a) => ({ id: a.name })) }[screen] || []).some((x) => x.id === id);
       }), settings);
@@ -264,6 +266,8 @@ async function soon(read, expected, says) {
       const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
       await soon(() => row.locator(":scope > ul > li").evaluateAll((all) => all.map((x) => x.dataset.id).sort()), uses.sort());
       const nested = row.locator(":scope > ul > li:has(button[data-fold])").first();
+      // Still unfolding, a slow machine presses beside it.
+      await soon(() => row.locator(":scope > ul").evaluate((all) => all.style.height), "auto");
       await nested.locator("button[data-fold]").first().click();
       await nested.locator(":scope > ul > li").first().waitFor();
 
@@ -360,6 +364,12 @@ async function soon(read, expected, says) {
     await go("#/");
     const branch = page.locator(`[data-tree] > * > ul > [data-id="${parent.id}"]`);
     await branch.waitFor();
+    // Kept by how far they are: the drafts alone, then all again.
+    const drafts = data.bricks.filter((b) => b.standing?.stage === "draft").map((b) => b.id);
+    await page.locator("[data-keep-stage=draft]").click();
+    await soon(async () => (await page.locator("[data-tree] [data-id^='feature/']").evaluateAll((all) => all.map((x) => x.dataset.id))).sort(), drafts.sort());
+    await page.locator("[data-keep-stage=draft]").click();
+    await branch.waitFor();
     assert.equal(await page.locator(`[data-tree] [data-id="${child}"]`).count(), 0, "a part stands under its parent only");
     await branch.locator("[data-fold]").first().click();
     await branch.locator(`[data-id="${child}"]`).waitFor();
@@ -369,9 +379,27 @@ async function soon(read, expected, says) {
     const inPage = (id, f) => page.locator("[data-fact]", { hasText: `${id}.${f}` });
     assert.equal(await inPage(child, spoken.name).count(), 0, "the general view stays short");
     await page.locator(`li[data-part="${child}"] a`).first().click();
-    await page.locator(`[data-in-tree="${parent.id}"] summary`).click();
+    await page.locator(`[data-in-tree="${child}"]`).waitFor();
     await soon(() => page.locator("[data-in-tree] [aria-current=page]").count(), 1, "a part shows where it stands in the tree");
-    await page.locator("[data-in-tree] a").first().click();
+    // Nothing to unfold: what is above it and what it is made of are in sight.
+    const parted = data.bricks.find((b) => b.id === child);
+    await soon(() => page.locator("[data-in-tree] [data-group]").count(), parted.groups.length);
+    assert.ok(await page.locator(`[data-in-tree] a[href="#/brick/${parent.id}"]`).isVisible());
+    // How far it is, and what it owes.
+    await page.locator(`[data-stage="${parted.standing.stage}"] [aria-current=step]`).waitFor();
+    // A group has its page, with its rules, and leads to each of them.
+    const grouped = data.bricks.find((b) => b.id === "feature/studio-map");
+    const [{ name: first }] = grouped.groups;
+    const held = grouped.facts.filter((f) => f.group === first);
+    await go(`#/brick/${grouped.id}`);
+    await page.locator(`[data-in-tree] [data-group="${first}"] a`).click();
+    await page.locator(`[data-in-group="${first}"]`).waitFor();
+    const shown = await page.locator(`[data-in-group="${first}"]`).textContent();
+    assert.ok(held.every((f) => shown.includes(`${grouped.id}.${f.name}`)), "every rule of the group is on its page");
+    await go(`#/rule/${grouped.id}.${held[0].name}`);
+    await page.locator(`[data-in-tree] [data-group="${first}"]`).waitFor();
+    await go(`#/brick/${child}`);
+    await page.locator(`[data-in-tree] a[href="#/brick/${parent.id}"]`).click();
     await soon(() => page.evaluate(() => location.hash), `#/brick/${parent.id}`);
     await page.locator("[data-flat]").click();
     await inPage(child, spoken.name).first().waitFor({ state: "attached" });

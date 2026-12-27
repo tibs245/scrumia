@@ -22,5 +22,7 @@ export const go = (href: string) => {
 export const hrefOf = (at: string) => `#/${at.split("/").map(encodeURIComponent).join("/")}`;
 export const sharedAt = (link: string) => `#/shared/${encodeURIComponent(link)}`;
 export const pageAt = (id: string) => `#/page/${encodeURIComponent(id)}`;
+/** The page of one group of rules, under the brick that holds it. */
+export const groupAt = (id: string, group: string) => `#/group/${id}.${group}`;
 export const branchAt = (name: string) => `#/branch/${encodeURIComponent(name)}`;
 export const areaAt = (name: string) => `#/area/${encodeURIComponent(name)}`;

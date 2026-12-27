@@ -2,7 +2,7 @@ import { t } from "~/lib/language";
 import type { Model } from "~/lib/model";
 import type { Brick } from "~/lib/types";
 import { PLACES } from "~/places";
-import { areaAt, type Route } from "~/router";
+import { areaAt, groupAt, type Route } from "~/router";
 import { KIND } from "~/ui/Marks";
 import { placeOf, screenAt } from "./screens";
 
@@ -18,11 +18,18 @@ export type Crumb = { label: string; href?: string; written?: boolean };
 export function trail(m: Model, route: Route): Crumb[] {
   const { screen } = route;
   // One line of a brick stands on the page of that brick, read or edited.
-  const rest = screen === "edit" || screen === "rule" ? route.rest.split(".")[0]! : route.rest;
+  const rest = ["edit", "rule", "group"].includes(screen) ? route.rest.split(".")[0]! : route.rest;
   const [home, on] = [placeOf(route), screenAt(route)];
   const top: Crumb[] = [home ? { label: t(PLACES[home].name), href: PLACES[home].href } : { label: on?.title?.() ?? t("Search") }];
   const brick = m.bricks.get(rest);
   const proves = brick?.facts.some((f) => `${rest}.${f.name}` === route.rest && f.view === "Criteria");
+  // A rule is read in its group: the group is on the way to it.
+  const last = route.rest.slice(rest.length + 1);
+  const group = screen === "group" ? last : screen === "rule" ? brick?.facts.find((f) => f.name === last)?.group : null;
+  const gathered: Crumb[] =
+    brick && group
+      ? [{ label: m.groupWords(brick, group)[0], href: screen === "group" ? undefined : groupAt(brick.id, group), written: true }]
+      : [];
   if (brick && (screen === "brick" || on?.tab)) {
     const above = brick.part_of ? wholes(m, brick) : [];
     const area = m.area(brick.area);
@@ -34,7 +41,8 @@ export function trail(m: Model, route: Route): Crumb[] {
       under,
       ...above,
       { label: m.title(rest), href: `#/brick/${rest}`, written: true },
-      ...(on?.tab ? [{ label: screen === "rule" && proves ? t("One criterion") : t(on.tab) }] : []),
+      ...gathered,
+      ...(on?.tab && screen !== "group" ? [{ label: screen === "rule" && proves ? t("One criterion") : t(on.tab) }] : []),
     ];
   }
   const page = screen === "page" && m.data.pages.find((p) => p.id === rest);

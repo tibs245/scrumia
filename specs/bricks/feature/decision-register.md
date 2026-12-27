@@ -10,6 +10,7 @@
 - reached: anywhere
 - sketch: sketches/decision-register.html
 - sizes: half, computer
+- implemented: plugins/scrumia-specs, studio
 
 ## Why
 

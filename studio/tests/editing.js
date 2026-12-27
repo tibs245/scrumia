@@ -186,6 +186,44 @@ const model = require("node:http").createServer(async (asked, answer) => {
   const left = read(again);
   assert.ok(left.includes("- uses: constraint/shared-by-two\n") && !left.includes(text));
 
+  // Rules are gathered by hand: a group is made, a rule is brought in, another is written there.
+  const count = "bricks/feature/count-the-shelves.md";
+  await go("#/edit/feature/count-the-shelves");
+  await click("[data-new-group]");
+  await type(sheet("[data-group-title]"), "On the shelf");
+  await type("[data-editing=group] input[role=combobox]", "shelf wins");
+  await click("[data-choices][data-state=open] [data-choice]");
+  await click(sheet("[data-add-view=Rules]"));
+  await type(sheet("[data-text]"), "A shelf counted twice keeps the last count.");
+  await click(sheet("[data-back-in]"));
+  await until("back to the group", () => js("return document.querySelectorAll('[data-editing=group] [data-line]').length >= 2"));
+  await shot("group");
+  await done();
+  // Only what nobody can work out is said by hand.
+  await click('[data-built="web"]');
+  await click("[data-add-debt]");
+  await saved();
+  const gathered = read(count);
+  assert.match(gathered, /- implemented: api, mobile, web\n/);
+  assert.match(gathered, /### shelf: On the shelf\n\n- `the-shelf-is-right`[^\n]+\n- `shelf-counted-twice-keeps`[^\n]+\n/);
+  // From its own page it is edited, and one comes back to it.
+  await go("#/group/feature/count-the-shelves.shelf");
+  await click("[data-edit]");
+  await click(`${sheet("[data-line=shelf-counted-twice-keeps]")} [data-edit-line]`);
+  await type(sheet("[data-text]"), "A shelf counted twice keeps the later count.");
+  await click(sheet("[data-done]"));
+  await until("back to the group", () => js("return !!document.querySelector('[data-editing=group]')"));
+  await done();
+  await saved();
+  await until("back on the group", () => js("return location.hash === '#/group/feature/count-the-shelves.shelf'"));
+  assert.ok(read(count).includes("keeps the later count"));
+  // Undone, its rules stay.
+  await click("[data-edit]");
+  await click(sheet("[data-ungroup]"));
+  await until("the group is gone", () => js("return !document.querySelector('[data-editing=group]')"));
+  await saved();
+  assert.ok(!read(count).includes("###") && read(count).includes("keeps the later count"));
+
   // A contract from nothing: its type, its limits and its example are asked for one by one.
   await go("#/new");
   await shot("new");

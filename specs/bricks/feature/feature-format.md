@@ -3,6 +3,7 @@
 - icon: file-text
 - area: Specs and studio
 - uses: data/spec-changelog
+- implemented: plugins/scrumia-specs
 
 ## Why
 

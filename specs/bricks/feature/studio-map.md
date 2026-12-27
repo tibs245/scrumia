@@ -14,6 +14,7 @@
 - reached: anywhere
 - sketch: sketches/studio-map.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 
@@ -28,13 +29,15 @@
 
 ### page: Reading one brick
 
-- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its constraints, its contract and its criteria, names the features it works with, and lists the decisions and the ideas about it. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
+- `brick`: It opens on what it is about: why it exists, beside a card that counts its rules, its constraints, its contract and its criteria, names the features it works with, and lists the decisions and the ideas about it. Its place in the tree stands there too, open, and how far it is. Its relations, what it weighs and its tickets are in other tabs, because they answer other questions.
 - `counts-agree`: The figures of the card, of the choices and of the heads of the lists are the same, under the same names. A line that sums up several rules says how many.
 - `every-rule`: All the rules that hold for the feature are on its page, those of the bricks it includes too, read with this feature's values. Each line of a list carries the picture of its brick; opened, it names that brick and how many features a change would reach.
 - `rules-and-their-criteria`: Each rule says how many criteria prove it, or that none does, and opens on them. Each criterion says under its sentence which rules it proves, and leads to them. Neither has to be guessed from its place in the list.
 - `one-rule-one-page`: A rule, a constraint or a criterion opens on a page of its own: its whole sentence, the feature or the brick it is in, the criteria that prove it or the rules it proves, and every feature that follows it, whether that is one or the whole product.
-- `read-by-subject`: A page is read by subject: each group folds its rules, screens and criteria under its name and one sentence, so the page is short first and opens where the person looks. The lists by type stay one press away.
-- `general-view-then-flat`: A feature made of others shows the tree of its parts, each with what it is for, unfolding on what it includes. The page of a part shows its place in that tree. Laid flat, it shows all that its parts hold on one page, each line naming the part it comes from.
+- `read-by-subject`: A page is read by subject: each group folds its rules, screens and criteria under its name and one sentence, so the page is short first and opens where the person looks. The lists by type stay one press away. A group is not a feature: the page says so.
+- `general-view-then-flat`: A feature made of others shows its parts in the tree, each with what it is for, unfolding on what it includes. Laid flat, it shows all that its parts hold on one page, each line naming the part it comes from.
+- `place-in-the-tree`: Every page about a brick, a group or a rule shows the tree around it, open: its area and the features above it, itself marked, then what is under it, parts, groups and shared bricks. Each leads to its page. A shared brick shows who uses it. More than a few of them fold under one line.
+- `one-group-one-page`: A group opens on a page of its own: its name, its sentence, its place in the tree, then all it holds by type with what proves it. In the window, one edits it from there.
 - `where-it-belongs`: A shared brick says where it belongs: the one feature that uses it, the closest above several, an area, or the whole product with the reason.
 - `why-a-shared-brick`: A constraint opens on what it protects, a mechanism or a kind of data on what it serves, each with where it comes from, before what it asks for. The drawer says it first, and so does one of its rules when it is opened from a feature. An origin nobody wrote down is said to be missing.
 - `replaced-rules-are-hidden`: A rule that another one replaces for this feature is left out, and not counted. One choice, off until asked for, shows them crossed out in their place, each with the rule that replaces it. The rule that replaces says so, and the shared one says where it gives way.
@@ -96,4 +99,5 @@
 - `circle-said-once` (limit) proves `circles-are-shown`: Given apps that call one another round, when the circles are looked for, then each is given once, with the way round. Test: `a_circle_is_said_once_with_the_way_round`.
 - `constraint-is-a-loose-tie` (limit) proves `ties-are-told-apart`: Given two features that only include the same constraint, when the relations of one are opened, then the other is listed apart, with the name of that constraint. Test: `studio/tests/page.js`.
 - `criterion-leads-to-its-rule` (nominal) proves `rules-and-their-criteria`: Given a criterion that proves a rule, when their feature is read, then the rule says how many prove it and opens on that criterion, and the criterion leads to the rule; a rule that none proves says so. Test: `studio/tests/page.js`.
-- `rule-page-shows-its-use` (nominal) proves `one-rule-one-page`, `read-by-subject`, `general-view-then-flat`, `where-it-belongs`: Given a rule of a constraint several features include, when it is opened from a subject of one of them, then its page names its criteria and all these features. Given a part, when its place in the tree is opened, then it is marked there and leads to its parent. Given a parent feature, when it is laid flat, then the rules of its parts are on its page, and a brick only they share says it belongs there. Test: `studio/tests/page.js`.
+- `rule-page-shows-its-use` (nominal) proves `one-rule-one-page`, `read-by-subject`, `general-view-then-flat`, `where-it-belongs`: Given a rule of a constraint several features include, when it is opened from a subject of one of them, then its page names its criteria and all these features. Given a part, when its page opens, then it is marked in the tree there, which leads to its parent. Given a parent feature, when it is laid flat, then the rules of its parts are on its page, and a brick only they share says it belongs there. Test: `studio/tests/page.js`.
+- `tree-and-group-in-sight` (nominal) proves `place-in-the-tree`, `one-group-one-page`: Given a feature with groups, when its page opens, then the tree shows its parent and its groups with nothing to unfold, and choosing a group opens a page with every rule it holds. Test: `studio/tests/page.js`.

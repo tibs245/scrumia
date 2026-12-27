@@ -5,6 +5,7 @@ import { Heading } from "~/features/Heading";
 import { ListMark, SortedList } from "~/features/Lines";
 import { SeeAlso } from "~/features/Near";
 import { ToRead } from "~/features/Rule";
+import { StagePanel } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } from "~/lib/model";
@@ -19,7 +20,7 @@ import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Soft, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
-import { InTree, MadeOf } from "./MadeOf";
+import { Place } from "./Place";
 import { Reasons, reasonsOf } from "./Reasons";
 import { Sketch } from "./Sketch";
 import { Subjects } from "./Subjects";
@@ -158,24 +159,26 @@ export function BrickScreen({ id }: { id: string }) {
   return (
     <>
       <Heading b={b} here="Read" />
+      <StagePanel b={b} />
       <div
         className={cx(
           css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", alignItems: "start" }),
-          reason && css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }),
+          css({ "@container main (min-width: 861px)": { gridTemplateColumns: "minmax(0, 3fr) minmax(280px, 2fr)" } }),
         )}
       >
-        {reason && <Why b={b} />}
-        {b.kind === "contract" ? (
-          <ContractAside b={b} />
-        ) : formed ? (
-          <DataAside b={b} />
-        ) : (
-          <Glance b={b} included={included} wide={!reason} howMany={howMany} />
-        )}
+        <Place b={b} />
+        <Stack gap={5}>
+          {reason && <Why b={b} />}
+          {b.kind === "contract" ? (
+            <ContractAside b={b} />
+          ) : formed ? (
+            <DataAside b={b} />
+          ) : (
+            <Glance b={b} included={included} howMany={howMany} />
+          )}
+        </Stack>
       </div>
       {formed && (b.kind === "contract" ? <ContractForm b={b} /> : <DataForm b={b} />)}
-      {b.part_of && <InTree b={b} />}
-      {b.parts.length > 0 && <MadeOf b={b} />}
       <div
         hidden={formed && !present.some((l) => l !== "Why") && !b.parts.length}
         className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", _hidden: { display: "none" } })}

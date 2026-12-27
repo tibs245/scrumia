@@ -184,6 +184,8 @@
   - En brouillon, après la conception
 - Ask, and this project's own composition answers:
   - Demandez, et la composition de ce projet répond :
+- Asking a question, 6 rules
+  - Poser une question, 6 règles
 - At the end
   - À la fin
 - Behind everything, a cold light and a faint grid that stay still while the page scrolls
@@ -222,6 +224,8 @@
   - Couleur ( ) (o) ( )
 - Colour (o) ( ) ( )
   - Couleur (o) ( ) ( )
+- Complete for the product
+  - Complète côté produit
 - Compose
   - Composer
 - Compose your team
@@ -282,14 +286,16 @@
   - Domaine
 - Done
   - Fait
+- Draft
+  - Brouillon
+- Draft 2
+  - Brouillon 2
 - EN / FR
   - EN / FR
 - English
   - English
 - Essential
   - Essentiel
-- Estimate effort and maturity
-  - Estimer l'effort et la maturité
 - Exploring an idea
   - Explorer une idée
 - Extends
@@ -340,6 +346,8 @@
   - Que montre le studio de git ?
 - How we work
   - Notre façon de travailler
+- How work moves
+  - Comment le travail avance
 - Human
   - Humain
 - Human steps above the line, agent steps below
@@ -350,6 +358,10 @@
   - Impact
 - Impact: changing it later breaks them.
   - Impact : le changer plus tard les casserait.
+- Implemented
+  - Implémentée
+- Implemented 57
+  - Implémentée 57
 - In full
   - En entier
 - In progress
@@ -374,6 +386,8 @@
   - Le suivi local est-il pris en charge sur un disque réseau ?
 - Is there a retrospective when nothing was recorded?
   - Y a-t-il une rétrospective quand rien n'a été noté ?
+- Its place in the tree
+  - Sa place dans l'arbre
 - Its skills
   - Ses skills
 - Kept in ~/.config/scrumia/preferences.json
@@ -402,6 +416,8 @@
   - Manager, métier, technique, plus un designer. Chaque limite est une ligne de refus…
 - Map
   - Carte
+- Missing: where it is built
+  - Il manque : où elle est réalisée
 - Module
   - Module
 - My display
@@ -498,6 +514,8 @@
   - Lire l'état des tickets sur le tableau dans la table des tickets
 - Read: the feature itself, in the other tab
   - Lire : la fonctionnalité elle-même, dans l'autre onglet
+- Ready to build
+  - Prête à développer
 - Ready, 2 tickets
   - Prêts, 2 tickets
 - Reason…
@@ -556,6 +574,8 @@
   - Envoyer 2 réponses
 - Send the receipt
   - Envoyer le reçu
+- Session panels
+  - Les panneaux de la session
 - Set in .scrumia/config.yaml
   - Réglé dans .scrumia/config.yaml
 - Settle a question and share the answer
@@ -572,6 +592,8 @@
   - Partage des briques avec…
 - Show the original
   - Voir l'original
+- Show what the effort is made of
+  - Montrer de quoi est fait l'effort
 - Six slots, six decisions
   - Six emplacements, six décisions
 - Skip to content
@@ -738,6 +760,8 @@
   - Ce qu'il dit
 - What remains
   - Ce qui reste
+- What says how far a feature is?
+  - Qu'est-ce qui dit où en est une fonctionnalité ?
 - What the person sees
   - Ce que voit la personne
 - What ties a ticket to a feature?

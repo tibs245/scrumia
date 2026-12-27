@@ -140,6 +140,19 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         if b.kind() == "feature" && b.generic.is_some() {
             out.push(error(&b.id, format!("{} says it is generic: only what features share can be", b.id)));
         }
+        if b.kind() != "feature" && !(b.implemented.is_empty() && b.debts.is_empty()) {
+            out.push(error(&b.id, format!("{} says where it is built, or a debt: only a feature does", b.id)));
+        }
+        for app in &b.implemented {
+            let known =
+                if app.contains('/') { !project.nowhere.contains(app) } else { project.apps.is_empty() || project.apps.contains(app) };
+            if !known {
+                out.push(error(
+                    &b.id,
+                    format!("{} is implemented in `{app}`, which is neither an app of the configuration nor a folder", b.id),
+                ));
+            }
+        }
         if let Some(h) = homes.get(b.id.as_str()).filter(|h| h.area.is_none() && b.generic.is_none() && b.module().is_none()) {
             let n = h.by.len();
             out.push(warning(

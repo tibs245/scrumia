@@ -8,6 +8,7 @@
 - reached: anywhere
 - sketch: sketches/studio-analysis.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 
@@ -20,7 +21,7 @@
 
 ## Rules
 
-- `counted-not-judged`: Every figure comes from counting the files, so the same specs always give the same figures. No grade is given.
+- `counted-not-judged`: Every figure and every state comes from counting the files, so the same specs always give the same answer. No grade is given.
 
 ### one: What one feature weighs
 
@@ -29,6 +30,16 @@
 ### checks: What can be checked
 
 - `tested-is-named`: A criterion counts as tested when it names an automated test.
+
+### state: How far a feature is
+
+- `five-states`: A feature is a draft, complete for the product, ready to be built, implemented or obsolete. It is the state of the feature, not that of a ticket: a ticket can be under way on a feature that is implemented.
+- `complete-for-the-product`: It says why it exists, its screen is drawn and one knows how to get there, it has criteria and one covers a limit or what goes wrong, no question about the product is open, and nothing in it is broken. Nothing technical is asked for yet.
+- `ready-to-be-built`: A constraint, a contract, a kind of data or a technical note says how to build it, each criterion says how it is checked, no technical question is open, and all it relies on is sound and here to stay.
+- `implemented-is-written`: It is implemented when its file names an app or a folder where it is built. What its specs still lack does not send it back: it becomes debt.
+- `obsolete-is-written`: It is obsolete when its file says why it goes. It owes nothing any more, and does not hold back the feature it is a part of.
+- `debt-is-counted`: The debt of an implemented feature is a number of points: what was written as owed, what its specs lack, its rules that no criterion proves, its criteria checked by hand. A parent adds up what its parts owe.
+- `a-parent-follows-its-parts`: A feature made of others is as far as the least advanced of them, and implemented when all are.
 
 ## Screen
 
@@ -43,8 +54,13 @@
 
 - `counted-checks`: It says why it exists, it has criteria, every criterion names a test, every rule is proved by a criterion, one covers a limit case, its screen is drawn: each is yes or no, never by colour alone. The rules that nothing proves are named. The longest sentence to read is given beside them.
 
+### state
+
+- `steps-then-what-lacks`: The page of a feature shows the four steps in order, the one it is at marked, then what is missing for the next. Each point leads to the rule, the brick or the question it is about. The debt is folded, with its points. Obsolete, it says why, in place of the steps.
+
 ### compare: All features side by side
 
+- `states-counted`: How many features are at each step, then the five that owe the most, each with its points.
 - `all-features`: The table of all features compares them on the same scale, the heaviest first, each with its own bar. Before it, what stands out is said: how many weigh more than twice the middle one, with the heaviest named; the shared brick whose size times the features it reaches is the largest; the features with criteria and no automated test, each named. Under a feature, what it does not have yet is written out.
 - `said-twice`: In the window and on request, the screen lists the sentences that may say one thing, side by side, the closest first. It says that many are two different things: a person decides.
 
@@ -55,3 +71,7 @@
 - `pointing-names-the-part` (nominal) proves `every-part-explains-itself`: Given the analysis of a feature and that of all, when the pointer is on a part of a bar, then its name, its words, its share and what it means show, and in the first its line is marked. Test: `studio/tests/page.js`.
 - `pair-is-named` (nominal) proves `said-twice`: Given one rule written in two features in other words, when repetitions are looked for, then both sentences stand side by side. Test: `studio/tests/editing.js`.
 - `unproved-rules-are-counted` (limit) proves `counted-checks`: Given a feature with three rules of which its criteria prove two, one of them in a brick it includes, when it is weighed, then two of three are proved. Test: `a_criterion_says_which_rule_it_proves`.
+- `next-step-says-what-lacks` (limit) proves `five-states`, `complete-for-the-product`, `ready-to-be-built`: Given a feature with no criterion for a limit, when its state is asked for, then it is a draft and this is what is missing; given one with nothing on how to build it, then it is complete for the product. Test: `a_feature_says_how_far_it_is_and_what_the_next_step_lacks`.
+- `built-then-owed` (nominal) proves `implemented-is-written`, `obsolete-is-written`, `debt-is-counted`: Given a feature that names an app and one debt, when its state is asked for, then it is implemented and owes one point; said to go, then it is obsolete and owes nothing. Test: `once_built_what_is_missing_is_owed`.
+- `least-advanced-part` (limit) proves `a-parent-follows-its-parts`: Given a parent with one part built and one not, when its state is asked for, then it is not implemented; the second said to go, then it is. Test: `a_feature_made_of_others_is_as_far_as_the_least_of_them`.
+- `step-is-marked` (nominal) proves `steps-then-what-lacks`: Given the page of a feature, when it opens, then one step is marked as the present one. Test: `studio/tests/page.js`.

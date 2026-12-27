@@ -1,15 +1,17 @@
 import { type ReactNode, useMemo } from "react";
 import { css } from "styled-system/css";
 import { SaidTwice } from "~/features/Near";
+import { DebtTag } from "~/features/Stage";
 import { cx } from "~/lib/cx";
 import { number, plural, rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
-import type { Brick } from "~/lib/types";
+import type { Brick, Stage } from "~/lib/types";
 import { go } from "~/router";
 import { Icon } from "~/ui/Icon";
 import { Lead, Panel, Part, Titled } from "~/ui/layout";
 import { BrickLink } from "~/ui/links";
 import { KindSymbol } from "~/ui/Marks";
+import { STAGES } from "~/ui/states";
 import { Big, H2, Soft } from "~/ui/text";
 import { byOrigin, ORIGINS, originName, originSays } from "./origins";
 import { share, WeightBar } from "./WeightBar";
@@ -158,6 +160,38 @@ function Weighed({ b, scale }: { b: Brick; scale: number }) {
   );
 }
 
+const MOST = 5;
+/** How many features are at each step, then those that owe the most. One made of others would count their debt twice. */
+function HowFar({ all }: { all: Brick[] }) {
+  const stages = Object.keys(STAGES) as Stage[];
+  const owing = all.filter((b) => !b.parts.length && (b.standing?.owed ?? 0) > 0).sort((a, b) => b.standing!.owed - a.standing!.owed);
+  return (
+    <Part sign="milestone" title={t("How far each feature is")} says={t("Worked out from the specs: nobody types it.")}>
+      <ul className={css({ display: "flex", flexWrap: "wrap", columnGap: "8", rowGap: "3" })} data-how-far="">
+        {stages.map((x) => (
+          <li key={x} className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+            <Icon name={STAGES[x][1]} className={css({ fontSize: "lg", color: "accent" })} />
+            <Big>{number(all.filter((b) => b.standing?.stage === x).length)}</Big> {t(STAGES[x][0])}
+          </li>
+        ))}
+      </ul>
+      {owing.length > 0 && (
+        <div className={css({ display: "grid", gap: "2" })}>
+          <b>{t("The most debt")}</b>
+          <ol className={css({ display: "grid", gap: "2" })}>
+            {owing.slice(0, MOST).map((b) => (
+              <li key={b.id} className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "3" })} data-owing-most={b.id}>
+                <BrickLink id={b.id} />
+                <DebtTag n={b.standing!.owed} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </Part>
+  );
+}
+
 export function AnalysisScreen() {
   const m = useProject();
   const all = useMemo(() => [...m.features].sort((a, b) => b.weight.total - a.weight.total), [m]);
@@ -186,6 +220,7 @@ export function AnalysisScreen() {
           ))}
         </ul>
       </Panel>
+      <HowFar all={all} />
       <SaidTwice />
       <Part sign="chart-column" title={t("From the heaviest to the lightest")} n={all.length}>
         <Legend explained />

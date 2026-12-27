@@ -6,7 +6,7 @@
 
 - `serves` [a5cc970c]: Writers and readers of specs find each piece of information in the same place.
 - `origin` [9c6475db]: Shared rules were written several times, and fixing one copy left the others.
-- `file, head` [00f7faee]: A brick is one Markdown file of one of five kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch and its sizes. A contract adds who answers and who asks.
+- `file, head` [2bb9897b]: A brick is one Markdown file of one of five kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch and its sizes. A contract adds who answers and who asks.
 - `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
 - `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
 - `areas` [0e4ee092]: The project lists its areas in display order, one line each with icon, name, colour and scope. Without that list, areas show by name.
@@ -23,6 +23,7 @@
 - `a-shared-brick-says-why` [4cbd659d]: What a shared brick protects or serves is always written, for a contract too. Where it comes from is written when it is known, never guessed.
 - `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
 - `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
+- `built-debt-and-end-are-said, built-where-it-exists` [dfc5747e]: A feature says where it is built, what it still owes, and whether it is to go. Its state is worked out from the rest.
 - `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
 - `read-and-written-unchanged` [1a48d8a4]: A well-formed brick, read then written, comes back identical.
 - `area-on-a-shared-brick-refused` [8343f862]: A shared brick that names an area is an error.

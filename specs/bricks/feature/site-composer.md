@@ -8,6 +8,7 @@
 - uses: constraint/site-both-languages
 - leads: feature/site-extends-map (one scrolls down)
 - sketch: sketches/site-composer.html
+- implemented: site
 
 ## Why
 

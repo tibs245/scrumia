@@ -8,6 +8,7 @@
 - uses: constraint/site-both-languages
 - leads: feature/site-slot-index (one scrolls down)
 - sketch: sketches/site-run-horizon.html
+- implemented: site
 
 ## Why
 

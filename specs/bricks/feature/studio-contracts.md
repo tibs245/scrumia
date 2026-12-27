@@ -10,6 +10,7 @@
 - reached: anywhere
 - sketch: sketches/studio-contracts.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 

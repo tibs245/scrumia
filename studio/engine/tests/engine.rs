@@ -6,6 +6,7 @@ use scrumia_spec::model::Model;
 use scrumia_spec::module::{self, Composition, Gone, Missing, Module, Parts};
 use scrumia_spec::near::Written;
 use scrumia_spec::proposal::{self, Change};
+use scrumia_spec::standing::{self, Stage};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
     act, brick, check, cross, decision, documentation, edit, icon, news, offer, person, preferences, search, setup, sketch, studio,
@@ -321,6 +322,73 @@ fn two_rules_overwriting_the_same_one_have_to_be_settled() {
     );
     add(&mut p, "");
     assert!(errors(&p).is_empty(), "{:?}", errors(&p));
+}
+
+const TILL: &str = "# Till\n\n- uses: constraint/queue (store = \"the till\")\n\n## Why\n\n- `value`: One pays.\n\n## Rules\n\n- `once`: One press counts.\n\n## Criteria\n\n- `pays` (limit) proves `once`: Given a basket, when paid twice, then one order. Test: `pays_once`.\n";
+
+/// The state of one feature, once its text is changed.
+fn stands(from: &str, to: &str, extra: &[(&str, &str)]) -> standing::Standing {
+    assert!(TILL.contains(from));
+    let till = TILL.replacen(from, to, 1);
+    let mut files = vec![("specs/bricks/feature/till.md", till.as_str())];
+    files.extend(extra);
+    let p = project(&files);
+    standing::all(&p, &[]).remove("feature/till").unwrap()
+}
+
+#[test]
+fn a_feature_says_how_far_it_is_and_what_the_next_step_lacks() {
+    let first = |s: &standing::Standing| s.lacks.first().map(|x| (x.before, x.what));
+    let whole = stands("", "", &[]);
+    assert_eq!((whole.stage, first(&whole)), (Stage::Ready, None));
+    let unproved = stands(" (limit)", "", &[]);
+    assert_eq!(first(&unproved), Some((Stage::Complete, "No criterion covers what goes wrong, or a limit")));
+    assert_eq!(unproved.stage, Stage::Draft);
+    let bare = stands("- uses: constraint/queue (store = \"the till\")\n\n", "", &[]);
+    assert_eq!(first(&bare), Some((Stage::Ready, "No constraint, contract, data or technical note says how to build it")));
+    assert_eq!(bare.stage, Stage::Complete);
+}
+
+#[test]
+fn once_built_what_is_missing_is_owed() {
+    let head = |more: &str| stands("- uses", &format!("{more}\n- uses"), &[]);
+    let built = head("- implemented: web");
+    assert_eq!((built.stage, built.owed, built.apps), (Stage::Implemented, 0, vec!["web".to_string()]));
+    let owing = head("- implemented: web\n- debt: It forgets the last basket.");
+    assert_eq!((owing.owed, owing.debt[0].about.as_slice()), (1, &["It forgets the last basket.".to_string()][..]));
+    assert_eq!(stands("- uses", "- implemented: web\n- uses", &[]).lacks, vec![]);
+    let by_hand = stands("Test: `pays_once`", "Test: none automated", &[]);
+    assert_eq!((by_hand.stage, by_hand.owed), (Stage::Ready, 0), "nothing is owed before it is built");
+    let gone = head("- implemented: web\n- obsolete: The market pays now.");
+    assert_eq!((gone.stage, gone.owed), (Stage::Obsolete, 0));
+}
+
+#[test]
+fn a_feature_made_of_others_is_as_far_as_the_least_of_them() {
+    let shop = "# Shop\n\n- part: feature/till\n- part: feature/desk\n\n## Why\n\n- `value`: One buys.\n";
+    let at = |till: &str, desk: &str| {
+        let built = |on: &str| TILL.replacen("- uses", &format!("{on}- uses"), 1);
+        let p = project(&[
+            ("specs/bricks/feature/shop.md", shop),
+            ("specs/bricks/feature/till.md", &built(till)),
+            ("specs/bricks/feature/desk.md", &built(desk).replace("# Till", "# Desk")),
+        ]);
+        let s = standing::all(&p, &[]).remove("feature/shop").unwrap();
+        (s.stage, s.parts)
+    };
+    assert_eq!(at("- implemented: web\n", ""), (Stage::Ready, Some((1, 2))));
+    assert_eq!(at("- implemented: web\n", "- implemented: web\n"), (Stage::Implemented, Some((2, 2))));
+    assert_eq!(at("- implemented: web\n", "- obsolete: No desk any more.\n"), (Stage::Implemented, Some((1, 1))));
+}
+
+#[test]
+fn only_a_feature_is_built() {
+    let queue = QUEUE.replace("- params: store", "- params: store\n- implemented: web");
+    assert!(errors(&project(&[("specs/bricks/constraint/queue.md", &queue)])).iter().any(|e| e.contains("constraint/queue")));
+    let text = TILL.replacen("- uses", "- implemented: web, plugins/one\n- obsolete: Gone soon.\n- debt: One.\n- debt: Two.\n- uses", 1);
+    let b = brick::parse("feature/till", &text).0;
+    assert_eq!(b.debts, ["One.", "Two."]);
+    assert_eq!(brick::parse("feature/till", &brick::render(&b)), (b, vec![]));
 }
 
 #[test]

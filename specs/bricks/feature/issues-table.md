@@ -9,6 +9,7 @@
 - uses: constraint/one-write-queue (store = "the table", things = "tickets recorded or detected", owner = "session")
 - reached: anywhere
 - sketch: sketches/issues-table.html
+- implemented: plugins/scrumia-issues
 
 ## Why
 

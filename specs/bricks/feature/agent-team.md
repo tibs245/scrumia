@@ -6,6 +6,7 @@
 - uses: mechanism/convene-a-role
 - uses: mechanism/consult-a-role
 - uses: constraint/no-silent-substitute (missing = "a role a question or a review needs")
+- implemented: plugins/scrumia-teams, plugins/scrumia-design
 
 ## Why
 

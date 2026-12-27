@@ -4,6 +4,7 @@
 - area: Specs and studio
 - leads: feature/studio-map (the prompt is about a feature)
 - reached: anywhere
+- implemented: studio
 
 ## Why
 

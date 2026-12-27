@@ -6,7 +6,9 @@ use scrumia_spec::decision::State;
 use scrumia_spec::index::Patience;
 use scrumia_spec::near::{How, Near, OTHERS, RECORDS};
 use scrumia_spec::project::{fill, Included};
-use scrumia_spec::{contract, decision, icon, language, navigation, news, person, proposal, search, summary, weight, wording, Project};
+use scrumia_spec::{
+    contract, decision, icon, language, navigation, news, person, proposal, search, standing, summary, weight, wording, Project,
+};
 
 pub fn find(c: &Call) -> Done {
     let project = &c.offered()?;
@@ -187,6 +189,9 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
         ("Effect", b.effect.map(|e| e.to_string()).unwrap_or_default()),
         ("Provided by", b.provided.join(", ")),
         ("Called by", b.called.join(", ")),
+        ("Implemented in", b.implemented.join(", ")),
+        ("To go, build nothing new on it", b.obsolete.clone().unwrap_or_default()),
+        ("Known debt", b.debts.join(" ")),
     ] {
         if !what.is_empty() {
             say!("{says}: {what}");
@@ -329,6 +334,53 @@ fn weigh_all(project: &Project) {
             w.tested,
             w.criteria
         );
+    }
+}
+
+/// The features by state, or one of them with every point it lacks or owes.
+pub fn state(c: &Call) -> Done {
+    use standing::Stage;
+    let project = &c.project()?;
+    let all = standing::all(project, &scrumia_spec::check::all(project));
+    let Some(wanted) = c.a.words.get(1) else {
+        if c.a.json {
+            return json(&all);
+        }
+        for stage in Stage::ALL {
+            let some: Vec<_> = all.iter().filter(|(_, s)| s.stage == *stage).collect();
+            if !some.is_empty() {
+                say!("{stage} ({})", some.len());
+            }
+            for (id, s) in some {
+                let left: usize = s.lacks.iter().map(|x| x.n).sum();
+                let more = match (stage, left) {
+                    (Stage::Implemented, _) => format!("  in {}{}", s.apps.join(", "), owed(s.owed)),
+                    (_, 0) => String::new(),
+                    (_, n) => format!("  {n} still missing"),
+                };
+                say!("  {id}{more}");
+            }
+        }
+        return Ok(());
+    };
+    let id = one(project, wanted)?;
+    let s = all.get(&id).ok_or_else(|| format!("{id} is shared: it is as far as the features that use it"))?;
+    if c.a.json {
+        return json(s);
+    }
+    say!("{id}: {}{}", s.stage, owed(s.owed));
+    for x in s.lacks.iter().chain(&s.debt) {
+        let step = if s.stage == Stage::Implemented { "debt".into() } else { format!("before {}", x.before) };
+        say!("  [{step}] {} ({}): {}", x.what, x.n, x.about.join(", "));
+    }
+    Ok(())
+}
+
+fn owed(n: usize) -> String {
+    if n > 0 {
+        format!(", debt {n}")
+    } else {
+        String::new()
     }
 }
 

@@ -8,6 +8,7 @@
 - uses: constraint/site-both-languages
 - leads: feature/site-composer (one scrolls down)
 - sketch: sketches/site-slot-index.html
+- implemented: site
 
 ## Why
 

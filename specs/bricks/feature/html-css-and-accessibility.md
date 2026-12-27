@@ -7,6 +7,7 @@
 - uses: constraint/taught-and-audited (topic = "features for accessibility", problems = "the recurring accessibility problems a web app meets: navigation landmarks, form labelling, focus management, modal focus trapping, live regions, error messaging", question = "is this component accessible?", learned = "the rules", slip = "a violation")
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
+- implemented: plugins/scrumia-html-css
 
 ## Why
 

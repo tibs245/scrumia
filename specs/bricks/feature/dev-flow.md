@@ -12,6 +12,7 @@
 - uses: mechanism/sprint-branch
 - uses: mechanism/sprint-design
 - uses: mechanism/sprint-fast
+- implemented: plugins/scrumia-discovery, plugins/scrumia-teams, plugins/scrumia-github-project
 
 ## Why
 

@@ -5,6 +5,7 @@
 - uses: contract/place-an-order
 - uses: contract/announce-a-payment
 - reached: start
+- implemented: web, mobile
 
 ## Why
 

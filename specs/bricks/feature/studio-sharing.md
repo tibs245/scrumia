@@ -9,6 +9,7 @@
 - reached: anywhere
 - sketch: sketches/studio-sharing.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 

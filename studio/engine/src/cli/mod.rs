@@ -39,6 +39,7 @@ Read
        views: product, dev, screen, test
   list                           every brick, one line each
   weigh [<brick>]                words once everything it includes is brought in
+  state [<feature>]              how far each feature is, what its next step lacks, what it still owes
   dependents <brick>             what a change to it reaches, and through what
   places [<brick>]               where each shared brick belongs, worked out from what uses it
   contracts <openapi|graphql>    the contracts and their data, written for that technology
@@ -186,6 +187,7 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
         "list" => read::list(c),
         "show" => read::show(c),
         "weigh" => read::weigh(c),
+        "state" => read::state(c),
         "dependents" => read::dependents(c),
         "places" => read::places(c),
         "contracts" => read::contracts(c),

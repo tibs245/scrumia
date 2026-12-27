@@ -13,6 +13,7 @@ import { Prose, Soft } from "~/ui/text";
 import { AlreadyThere, type useAlready } from "./AlreadyThere";
 import { type At, useDesk } from "./desk";
 import { type Draft, lacks, put } from "./draft";
+import { GroupForm } from "./GroupForm";
 import { LineForm } from "./LineForm";
 import { Parts } from "./Parts";
 import { linesIn } from "./Rows";
@@ -53,18 +54,21 @@ export function EditSheet({
   const seen = opened.flatMap((at) => {
     const d = all.find((x) => x.who === at.who);
     const l = d?.lines.find((x) => x.key === at.key && !x.gone);
-    return d && (l || !at.key) ? [{ at, d, l }] : [];
+    const g = d?.named.find((x) => x.key === at.group);
+    return d && (l || !at.key) && (g || !at.group) ? [{ at, d, l, g }] : [];
   });
   const last = seen.at(-1);
   if (!last) return null;
-  const { at, d, l } = last;
+  const { at, d, l, g } = last;
   const some = l ? (linesIn(d, d.lines).find((x) => x.includes(l)) ?? [l]) : [];
   const left = seen.slice(0, -1).map((x) => x.at);
   const name = d.toldTitle || d.title || t("Without a name yet");
-  const missing = lacks(m, d).filter((x) => (l ? some.some((y) => y.key === x.at) : true));
+  const missing = lacks(m, d).filter((x) =>
+    l ? some.some((y) => y.key === x.at) : !g || d.lines.some((y) => y.key === x.at && y.within === g.key),
+  );
   const here = (key: string) => {
     const [what, n] = [key.split(" ")[0], Number(key.split(" ")[1])];
-    if (what === "brick") return !l && all[n] === d;
+    if (what === "brick") return !l && !g && all[n] === d;
     return (l ? some : d.lines).some((x) => x.key === n);
   };
   const before = seen.at(-2);
@@ -74,9 +78,14 @@ export function EditSheet({
       onClose={() => onClose([])}
       hue={hueOf(d.kind)}
       sign={<Mark b={d} size="big" />}
-      over={<b>{l ? name : kindWord(d.kind)}</b>}
-      title={l ? t(PARTS[l.view][3]) : <Prose>{name}</Prose>}
-      back={before && { says: t("Back to “{name}”", { name: before.d.title }), go: () => onClose(left) }}
+      over={<b>{l || g ? name : kindWord(d.kind)}</b>}
+      title={l ? t(PARTS[l.view][3]) : g ? t("A group of rules") : <Prose>{name}</Prose>}
+      back={
+        before && {
+          says: t("Back to “{name}”", { name: before.g?.toldTitle || before.g?.title || before.d.title }),
+          go: () => onClose(left),
+        }
+      }
       foot={
         <Stack gap={2}>
           {missing.length > 0 && (
@@ -98,9 +107,13 @@ export function EditSheet({
         </Stack>
       }
     >
-      <div key={`${at.who} ${at.key}`} className={css({ display: "contents" })} data-editing={l ? "line" : "brick"}>
+      <div
+        key={`${at.who} ${at.key} ${at.group}`}
+        className={css({ display: "contents" })}
+        data-editing={l ? "line" : g ? "group" : "brick"}
+      >
         <Reaches id={d.id} />
-        {l ? <LineForm d={d} some={some} onChange={(now) => go(put(all, d, now))} /> : <Parts d={d} />}
+        {l ? <LineForm d={d} some={some} onChange={(now) => go(put(all, d, now))} /> : g ? <GroupForm d={d} g={g} /> : <Parts d={d} />}
         <AlreadyThere some={already.some.filter((x) => here(x.key))} how={already.how} all={all} onAll={go} />
       </div>
     </Sheet>

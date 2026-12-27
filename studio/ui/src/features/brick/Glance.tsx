@@ -24,17 +24,7 @@ const Told = ({ title, some, children }: { title: string; some: boolean; childre
 /** The figures of a page are those of its lists, under the same names. */
 const COUNTED: ListName[] = ["Rules", "Constraints", "Contract", "Criteria"];
 
-export function Glance({
-  b,
-  included,
-  wide,
-  howMany,
-}: {
-  b: Brick;
-  included: Included[];
-  wide: boolean;
-  howMany: (l: ListName) => number;
-}) {
+export function Glance({ b, included, howMany }: { b: Brick; included: Included[]; howMany: (l: ListName) => number }) {
   const m = useProject();
   const isFeature = b.kind === "feature";
   const shares = [...m.sharing(b)];
@@ -73,7 +63,7 @@ export function Glance({
         <Belongs b={b} />
       </Told>
       <Told title={t("From here one goes to")} some={Boolean(screen?.to.length)}>
-        <Links wide={wide}>
+        <Links>
           {screen?.to.map((x, i) => (
             <li key={i}>
               <BrickLink id={x.id} />
@@ -85,7 +75,7 @@ export function Glance({
         </Links>
       </Told>
       <Told title={t("Journeys that cross it")} some={journeys.length > 0}>
-        <Links wide={wide}>
+        <Links>
           {journeys.map((j) => (
             <li key={j.id}>
               <Go href={`#/journey/${j.id}`}>
@@ -103,7 +93,7 @@ export function Glance({
       </Told>
       {others.length ? (
         <Told title={isFeature ? t("Shares bricks with") : t("Features it reaches")} some>
-          <BrickLinks ids={others} wide={wide} />
+          <BrickLinks ids={others} />
         </Told>
       ) : (
         <Soft>

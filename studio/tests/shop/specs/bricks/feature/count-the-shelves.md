@@ -4,6 +4,8 @@
 - area: Stock
 - uses: data/article
 - reached: anywhere
+- implemented: api, mobile
+- debt: The count of a shelf is not yet kept when the network is lost.
 
 ## Why
 

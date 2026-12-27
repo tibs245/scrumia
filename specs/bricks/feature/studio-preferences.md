@@ -5,6 +5,7 @@
 - reached: anywhere
 - sketch: sketches/studio-preferences.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 

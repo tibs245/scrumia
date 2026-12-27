@@ -5,6 +5,7 @@
 - uses: data/scope-label
 - uses: constraint/no-record-proves-nothing (record = "deviations", claim = "a run that followed the policy")
 - uses: constraint/no-silent-substitute (missing = "a label, a cell or a setting the policy needs")
+- implemented: plugins/scrumia-teams, plugins/scrumia-github-project
 
 ## Why
 

@@ -2,11 +2,21 @@
 
 - `### one` [47b84dc3]: Le poids d'une fonctionnalité: Combien de mots il y a à lire, et d'où ils viennent.
 - `### checks` [2a14ff23]: Ce qui se vérifie: Des questions simples, à oui ou non, sur une fonctionnalité.
+- `### state` [585cee4a]: L'état d'une fonctionnalité: Du premier brouillon jusqu'à sa disparition, et ce qui reste dû.
 - `### compare` [9cb22947]: Toutes les fonctionnalités côte à côte: Lesquelles sont lourdes, et ce qui est peut-être écrit deux fois.
 
 - `value` [ab681620]: Vous qui concevez le produit voyez la taille réelle d'une fonctionnalité, avec les règles communes qu'elle emporte, ce qui prend le plus de place, et s'il faut la découper ou la resserrer avant qu'un agent la reprenne.
 - `measure` [6672ed28]: Le chiffre lui-même : le nombre de mots d'une fonctionnalité, avant et après que vous agissez sur ce qu'il montre.
-- `counted-not-judged` [c0fd2ba6]: Chaque chiffre vient du comptage des fichiers, donc mêmes spécifications, mêmes chiffres. Aucune note n'est donnée.
+- `counted-not-judged` [65f4c5b6]: Chaque chiffre et chaque état vient du comptage des fichiers : mêmes spécifications, même réponse. Aucune note n'est donnée.
+- `five-states, next-step-says-what-lacks` [1ef5a093]: Une fonctionnalité est en brouillon, complète côté produit, prête à développer, implémentée ou obsolète. Ce n'est pas l'état de son ticket.
+- `complete-for-the-product` [99244418]: Complète côté produit : sa raison, ses écrans, ses critères et ses réponses sont là. Rien de technique encore.
+- `ready-to-be-built` [08384249]: Prête à développer : ce qu'il faut au développeur est écrit, et aucune question technique n'est ouverte.
+- `implemented-is-written` [6e625770]: Implémentée : elle est réalisée dans au moins une application. Ce qui manque encore à ses spécifications devient de la dette.
+- `obsolete-is-written` [acc83746]: Obsolète : elle existe encore, et quelqu'un a écrit pourquoi elle disparaît.
+- `debt-is-counted, built-then-owed` [9ba03000]: La dette se compte en points : ce qui a été écrit comme dû, ce qui manque, et ce qu'aucun test ne prouve.
+- `a-parent-follows-its-parts, least-advanced-part` [15e5a1a1]: Une fonctionnalité faite de plusieurs autres en est au point de la moins avancée.
+- `steps-then-what-lacks, step-is-marked` [239a4826]: Sa page montre les quatre étapes et ce qui manque pour la suivante. Chaque point mène là où il se règle.
+- `states-counted` [32802a56]: L'analyse compte les fonctionnalités à chaque étape et nomme celles qui ont le plus de dette.
 - `big-beside-the-others` [93cc2b87]: Une taille se compare à la fonctionnalité du milieu du projet, non à une limite fixée d'avance.
 - `a-named-test-is-not-a-run-test` [45a38179]: Personne ne vérifie que le test nommé existe vraiment ou qu'il réussit.
 - `tested-is-named` [be8991c8]: Une vérification compte comme testée quand elle donne le nom d'un test automatique.

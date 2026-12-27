@@ -10,6 +10,7 @@
 - uses: constraint/one-write-queue (owner = "project", store = "the inbox", things = "questions parked")
 - reached: anywhere
 - sketch: sketches/questions-inbox.html
+- implemented: plugins/scrumia-questions
 
 ## Why
 

@@ -72,12 +72,13 @@ export function linesIn(d: Draft, lines: Line[]): Line[][] {
 }
 export const sentenceOf = (d: Draft, l: Line) => d.groups.find((g) => g.keys.includes(l.key))?.text || l.short || l.text;
 
-export function LineRow({ d, some, big }: { d: Draft; some: Line[]; big?: boolean }) {
+export function LineRow({ d, some, big, alone }: { d: Draft; some: Line[]; big?: boolean; alone?: boolean }) {
   const { all, go, open } = useDesk();
   const l = some[0]!;
   const reworded = useReworded(d, l);
   const change = (now: Draft) => go(put(all, d, now));
   const says = sentenceOf(d, l);
+  const within = alone ? undefined : d.named.find((g) => g.key === l.within);
   const names = some.map((x) => x.name || "new").join(" ");
   if (l.gone)
     return (
@@ -124,6 +125,12 @@ export function LineRow({ d, some, big }: { d: Draft; some: Line[]; big?: boolea
           {some.length > 1 && (
             <small className={css({ color: "text-soft" })}>
               {l.view === "Criteria" ? plural(some.length, "criterion", "criteria") : plural(some.length, "rule")}
+            </small>
+          )}
+          {within && (
+            <small className={css({ display: "inline-flex", alignItems: "center", gap: "1", color: "text-soft" })} lang="">
+              <Icon name="layers" />
+              {within.toldTitle || within.title || t("Without a name yet")}
             </small>
           )}
           {reworded && <Tag tone="waits">{t("Short sentence to check")}</Tag>}

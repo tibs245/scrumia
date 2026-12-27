@@ -8,6 +8,7 @@
 - uses: data/module-manifest
 - uses: mechanism/module-check
 - uses: mechanism/module-audit
+- implemented: tools
 
 ## Why
 

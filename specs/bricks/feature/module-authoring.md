@@ -7,6 +7,7 @@
 - uses: data/module-location
 - uses: data/local-material
 - uses: data/module-manifest
+- implemented: plugins/scrumia-core, tools
 
 ## Why
 

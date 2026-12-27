@@ -8,6 +8,7 @@
 - uses: constraint/one-write-queue (store = "the roadmap", things = "sprints recorded", owner = "project")
 - reached: anywhere
 - sketch: sketches/roadmap.html
+- implemented: plugins/scrumia-roadmap
 
 ## Why
 

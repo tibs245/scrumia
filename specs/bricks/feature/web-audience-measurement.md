@@ -4,6 +4,7 @@
 - area: Writing code
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
+- implemented: plugins/scrumia-web-audience
 
 ## Why
 

@@ -10,6 +10,7 @@
 - leads: feature/studio-home (writing something new is given up)
 - reached: anywhere
 - sketch: sketches/studio-editing.html
+- implemented: studio
 
 ## Why
 
@@ -65,6 +66,8 @@
 - `three-steps-of-a-criterion`: A criterion is written in three fields, given, when and then, and a fourth for its test. One written another way stays one sentence.
 - `what-a-criterion-proves`: Under these fields, the rules it proves are chosen by searching among those of the page, those of the bricks it includes too. A rule shows the criteria that prove it, and starts a new one that already names it.
 - `groups-and-parts`: A line chooses its group in a list or starts a new one, which asks for a name and one sentence. A feature chooses the ones it is made of by searching, among those that have no parent yet. A shared brick may say why it is for the whole product.
+- `a-group-is-written-whole`: The groups of a brick are listed on its page, and each opens with all it holds. There one gives it a name and a sentence, adds a line, brings in one already written, edits one or takes it away. Undone, a group leaves its rules in place; it can also go with them. An empty one is not kept, and says so.
+- `only-what-cannot-be-computed`: A feature asks where it is built, among the apps of the project, what is owed, one sentence each, and whether it is to go and why. The rest of its state is worked out.
 - `a-type-is-chosen`: A field of a contract or of a kind of data chooses its type in a list, and is asked the limits that type needs.
 
 ### creating: Creating and removing
@@ -82,6 +85,7 @@
 ## Criteria
 
 - `groups-and-parts-are-kept` (nominal) proves `groups-and-parts`: Given a feature whose rule is put in a new group and to which a part is added, when it is saved, then its file has the heading of the group and the line of the part, and nothing else moved. Test: `a_group_and_what_a_feature_is_made_of_are_written_from_the_screen`.
+- `group-made-by-hand` (nominal) proves `a-group-is-written-whole`, `only-what-cannot-be-computed`: Given a feature without groups, when one is made, a rule brought in and another written there, and an app chosen, then the file holds the group with both rules and the app; when the group is undone, then its rules are still there. Test: `studio/tests/editing.js`.
 - `one-sentence-rewritten` (nominal) proves `only-what-changed-moves`: Given a feature, when one sentence is rewritten and saved, then its file holds the new sentence and every other line is the same. Test: `studio/tests/editing.js`.
 - `cancelled` (limit) proves `kept-until-saved`: Given a line opened over the page and rewritten, when Cancel is pressed, then the page says what it said before and nothing waits to be saved. Test: `studio/tests/editing.js`.
 - `shared-brick-whole` (nominal) proves `opens-over-the-page`: Given a feature linked to a constraint, when a rule of the constraint is rewritten without leaving the page of the feature, then saving that page writes the file of the constraint. Test: `studio/tests/editing.js`.

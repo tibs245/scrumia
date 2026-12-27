@@ -8,7 +8,8 @@
 - `measure` [f041e852]: Nothing measures it today. It is judged by watching a newcomer find a feature they were told about.
 - `tree` [ca1d844f]: The window opens on every feature, one card per area in the project's order. A feature unfolds on its bricks, and those on their own bricks.
 - `no-area` [ffd9587a]: Features with no area share one card, at the end. Those still in the older format follow, marked as not yet converted.
-- `tags` [e5a0b57e]: Marks say what a feature holds, computed from the specs. Those chosen above the tree keep only the features that carry all of them.
+- `tags` [0d2c2ccf]: Marks say what a feature holds, computed from the specs. Those chosen above the tree keep only the features that carry all of them.
+- `kept-by-state, drafts-alone` [9a87fc96]: One can keep only the drafts, or only what is ready to build. A feature that is not implemented says so in the tree.
 - `marks-of-a-brick` [29542778]: Wherever a brick is named, a mark shows its kind by colour and frame, and its own picture. No two bricks share a picture.
 - `area-is-a-tag` [e9a791c9]: An area shows as a pale tag with its icon and name. What waits for a person stays blue, and colour is never alone.
 - `change-a-picture` [2e5f0e17]: The drawer offers another picture for a brick, among those no other brick carries, saved with it for everyone. The browser copy offers none.

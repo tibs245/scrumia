@@ -9,6 +9,7 @@ import { failed, say } from "~/lib/say";
 import { useStore } from "~/lib/store";
 import { told } from "~/lib/told";
 import type { Brick, Kind } from "~/lib/types";
+import { groupAt } from "~/router";
 import { cameFrom, goBack, instead } from "~/steps";
 import { Button, LinkButton } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
@@ -60,6 +61,10 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
       keep(at, [{ ...d, lines: [...d.lines, one] }]);
       return [{ who: d.who, key: one.key, before: all }];
     }
+    if (name?.startsWith("@")) {
+      const g = d.named.find((x) => x.name === name.slice(1));
+      return g ? [{ who: d.who, group: g.key, before: all }] : [];
+    }
     const key = name && d.lines.find((l) => l.name === name)?.key;
     return key ? [{ who: d.who, key, before: all }] : [];
   });
@@ -70,7 +75,9 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const leave = (id: string) => {
     keep(at, null);
     const page = m.bricks.has(id) || id !== d.id ? `#/brick/${id}` : "#/";
-    if (cameFrom() === page) goBack();
+    // Back to the group one came from, as long as it is still there.
+    const from = line?.startsWith("@") && d.named.some((g) => g.name === line.slice(1)) ? groupAt(id, line.slice(1)) : page;
+    if (cameFrom() === page || cameFrom() === from) goBack();
     else instead(page);
   };
   const write = useWriteBricks({

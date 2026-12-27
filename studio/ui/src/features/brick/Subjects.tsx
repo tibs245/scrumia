@@ -4,6 +4,8 @@ import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Line, type ListName, useProject } from "~/lib/model";
 import type { Brick } from "~/lib/types";
+import { live } from "~/lib/window";
+import { groupAt } from "~/router";
 import { turning } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { lot } from "~/ui/layout";
@@ -42,18 +44,35 @@ const counted = (lines: Line[], drawn: number) => {
   return [rules && plural(rules, "rule"), checks && plural(checks, "criterion", "criteria")].filter(Boolean).join(" · ");
 };
 
+/** The lines of a subject, each type of information under its name. */
+export function Told({ here, b, lines, open }: { here: Brick; b: Brick; lines: Line[]; open: boolean }) {
+  const lists = LIST_NAMES.flatMap((l): [ListName, Line[]][] => {
+    const some = lines.filter((x) => x.list === l).sort((x, y) => Number(y.key) - Number(x.key));
+    return some.length ? [[l, some]] : [];
+  });
+  return lists.map(([l, some]) => (
+    <div key={l}>
+      {(lists.length > 1 || l === "Criteria") && (
+        <p className={part}>
+          <ListMark list={l} />
+          {t(LISTS[l][0])}
+        </p>
+      )}
+      {some.map((x) => (
+        <LineShown key={`${x.b.id}.${x.facts[0]!.name} ${open} ${Boolean(x.text)}`} here={here} line={x} open={open} plain={x.b === b} />
+      ))}
+    </div>
+  ));
+}
+
 function One({ here, s, alone, open }: { here: Brick; s: Subject; alone: boolean; open: boolean }) {
   const m = useProject();
   const own = s.b.kind === "feature";
   const [name, says] = s.group
     ? m.groupWords(s.b, s.group)
     : own
-      ? [alone ? t("What it does itself") : t("And also"), ""]
+      ? [alone ? t("Its own rules") : t("In no group"), ""]
       : [m.title(s.b.id), reasonsOf(s.b).map((f) => m.summed(s.b, f)?.text ?? "")[0] ?? ""];
-  const lists = LIST_NAMES.flatMap((l): [ListName, Line[]][] => {
-    const some = s.lines.filter((x) => x.list === l).sort((x, y) => Number(y.key) - Number(x.key));
-    return some.length ? [[l, some]] : [];
-  });
   return (
     <details className={lot} open={open || (own && alone)} data-subject={s.key.trim()}>
       <summary className={head}>
@@ -75,29 +94,33 @@ function One({ here, s, alone, open }: { here: Brick; s: Subject; alone: boolean
           <small className={css({ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" })}>{counted(s.lines, s.drawn)}</small>
         </span>
       </summary>
-      {lists.map(([l, some]) => (
-        <div key={l}>
-          {(lists.length > 1 || l === "Criteria") && (
-            <p className={part}>
-              <ListMark list={l} />
-              {t(LISTS[l][0])}
-            </p>
-          )}
-          {some.map((x) => (
-            <LineShown
-              key={`${x.b.id}.${x.facts[0]!.name} ${open} ${Boolean(x.text)}`}
-              here={here}
-              line={x}
-              open={open}
-              plain={x.b === s.b}
-            />
-          ))}
-        </div>
-      ))}
-      {(s.drawn > 0 || !own) && (
-        <p className={css({ py: "3", px: "4", borderTop: "1px solid", borderTopColor: "border", color: "text-soft", fontSize: "sm" })}>
+      <Told here={here} b={s.b} lines={s.lines} open={open} />
+      {(s.drawn > 0 || !own || s.group) && (
+        <p
+          className={css({
+            display: "flex",
+            flexWrap: "wrap",
+            columnGap: "5",
+            rowGap: "2",
+            py: "3",
+            px: "4",
+            borderTop: "1px solid",
+            borderTopColor: "border",
+            color: "text-soft",
+            fontSize: "sm",
+          })}
+        >
           {s.drawn > 0 && t("{rules} read beside the drawing.", { rules: plural(s.drawn, "more rule") })}{" "}
-          {!own && <a href={m.href(s.b.id)}>{t("Open its page")}</a>}
+          {s.group ? (
+            <>
+              <a href={groupAt(s.b.id, s.group)} data-open-group={s.group}>
+                {t("Open this group")}
+              </a>
+              {live && !s.b.module && <a href={`#/edit/${s.b.id}.@${s.group}`}>{t("Add, edit or take away rules")}</a>}
+            </>
+          ) : (
+            !own && <a href={m.href(s.b.id)}>{t("Open its page")}</a>
+          )}
         </p>
       )}
     </details>
@@ -112,7 +135,7 @@ export function Subjects({ here, roots, all, open }: { here: Brick; roots: Brick
     ...roots.map((r): [string, React.ReactNode, Subject[]] => [
       r.id,
       r === here ? (
-        t("What it does itself")
+        t("Its own rules")
       ) : (
         <a key={r.id} href={m.href(r.id)} lang="">
           <Prose>{m.title(r.id)}</Prose>
@@ -126,7 +149,12 @@ export function Subjects({ here, roots, all, open }: { here: Brick; roots: Brick
     .filter(([, , some]) => some.length)
     .map(([key, title, some]) => (
       <section key={key} className={css({ display: "grid", gap: "3" })} data-subjects={key}>
-        <H3 className={css({ color: "text-soft" })}>{title}</H3>
+        <div>
+          <H3 className={css({ color: "text-soft" })}>{title}</H3>
+          {key === here.id && here.groups.length > 0 && (
+            <Soft small>{t("Written here and gathered by subject. A group is not a feature: it only keeps rules together.")}</Soft>
+          )}
+        </div>
         {some.map((s) => (
           <One key={`${s.key} ${open}`} here={here} s={s} alone={!s.b.groups.length && roots.length === 1} open={open} />
         ))}

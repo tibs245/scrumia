@@ -7,6 +7,7 @@
 - uses: data/local-material
 - uses: mechanism/find-a-module
 - uses: mechanism/claude-md-claims
+- implemented: plugins/scrumia-core
 
 ## Why
 

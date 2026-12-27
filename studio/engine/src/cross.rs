@@ -152,6 +152,7 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                         (&old.area, &mut mine.area, &theirs.area),
                         (&old.sketch, &mut mine.sketch, &theirs.sketch),
                         (&old.shape, &mut mine.shape, &theirs.shape),
+                        (&old.obsolete, &mut mine.obsolete, &theirs.obsolete),
                     ] {
                         if was == mine {
                             mine.clone_from(theirs);
@@ -164,6 +165,8 @@ fn merge(base: &Project, a: &Project, b: &Project) -> Project {
                     }
                     lines(&old.provided, &mut mine.provided, &theirs.provided);
                     lines(&old.called, &mut mine.called, &theirs.called);
+                    lines(&old.implemented, &mut mine.implemented, &theirs.implemented);
+                    lines(&old.debts, &mut mine.debts, &theirs.debts);
                 }
                 if before.is_none_or(|o| o.params != theirs.params) {
                     mine.params = theirs.params.clone();

@@ -34,6 +34,8 @@
 - `narrow-and-french` [eb373451]: The pages that write hold on a narrow window, in French and in large letters.
 - `what-a-criterion-proves` [cc421d5b]: Under a criterion, you choose the rules it checks. Each rule shows its criteria.
 - `groups-and-parts` [e32b49ec]: A line chooses its group, a feature chooses its parts, and a shared brick may say it is meant for everyone.
+- `a-group-is-written-whole, group-made-by-hand` [a65a71d2]: A group opens whole: name it, add a rule, bring one in, edit one or take it away. Undone, it leaves its rules in place.
+- `only-what-cannot-be-computed` [57dddd6b]: One says where a feature is built, what is owed and whether it is to go. The rest of its state is worked out.
 - `criterion-started-from-its-rule` [0f675d05]: A criterion begun from a rule already says it checks that rule.
 - `proof-follows-its-rule` [6baf0d68]: When a rule changes name or goes away, its criteria are corrected.
 - `fits-any-window` [6267ad0d]: The writing pages fit a narrow window and large letters, fully in your language.

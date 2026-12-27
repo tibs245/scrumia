@@ -106,3 +106,8 @@ test("what a criterion proves and the group of a rule are sent under the names t
   // A group that holds nothing any more is gone with its last rule.
   expect(sent(shop, { ...d, lines: d.lines.map((l) => ({ ...l, within: null })) }).groups).toEqual([]);
 });
+
+test("where a feature is built, what it owes and its end are sent without the empty lines", () => {
+  const d = { ...draftOf(m, basket), implemented: ["web"], debts: [" Forgets the last one. ", " "], obsolete: "  " };
+  expect(sent(m, d)).toMatchObject({ implemented: ["web"], debts: ["Forgets the last one."], obsolete: null });
+});

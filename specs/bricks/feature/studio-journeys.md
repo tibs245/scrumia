@@ -8,6 +8,7 @@
 - reached: anywhere
 - sketch: sketches/studio-journeys.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 

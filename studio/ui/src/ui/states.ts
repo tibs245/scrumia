@@ -1,5 +1,5 @@
 import type { ListName } from "~/lib/model";
-import type { Decision, Marked, ProposalState, View } from "~/lib/types";
+import type { Decision, Marked, ProposalState, Stage, View } from "~/lib/types";
 
 /** The words, pictures and hues of what the specs may say, in one place: every screen shows them alike. */
 export const VIEW_ICON: Record<View, string> = {
@@ -54,6 +54,18 @@ export const IMPACT: Record<string, [name: string, level: number, hue: string]> 
   high: ["High impact", 3, "red"],
   medium: ["Medium impact", 2, "gold"],
   low: ["Low impact", 1, "slate"],
+};
+/** How far a feature is: its name, its picture, and what it means. */
+export const STAGES: Record<Stage, [name: string, icon: string, says: string]> = {
+  draft: ["Draft", "circle-dashed", "Not complete yet: something is still missing to understand it."],
+  complete: [
+    "Complete for the product",
+    "badge-check",
+    "Its rules, its relations and its screens are all said. Nothing technical is promised yet.",
+  ],
+  ready: ["Ready to build", "hammer", "Its constraints, its contracts and what a developer needs are there too."],
+  implemented: ["Implemented", "circle-check", "Complete, and built in at least one app."],
+  obsolete: ["Obsolete", "archive", "It is still there, and meant to go."],
 };
 export const CASE: Record<string, string> = { limit: "limit case", a11y: "accessibility", in: "Covered", out: "Not here" };
 

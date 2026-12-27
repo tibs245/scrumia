@@ -9,6 +9,7 @@
 - leads: feature/site-run-horizon (one scrolls down)
 - reached: start
 - sketch: sketches/site-hero.html
+- implemented: site
 
 ## Why
 

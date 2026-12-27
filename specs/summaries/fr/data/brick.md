@@ -8,7 +8,7 @@
 
 - `serves` [46117ae6]: Qui écrit ou lit les spécifications trouve chaque information toujours au même endroit.
 - `origin` [9a5e7fc3]: La même règle était écrite plusieurs fois : en corriger une laissait les autres fausses.
-- `file, head` [c4094897]: Une brique est un fichier Markdown de l'une des cinq sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles. Un contrat ajoute qui répond et qui demande.
+- `file, head` [79399e60]: Une brique est un fichier Markdown de l'une des cinq sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles. Un contrat ajoute qui répond et qui demande.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.
@@ -25,6 +25,7 @@
 - `a-shared-brick-says-why` [96cde55f]: Une brique partagée dit toujours ce qu'elle protège ou à quoi elle sert, un contrat aussi. Elle dit d'où elle vient quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
+- `built-debt-and-end-are-said, built-where-it-exists` [3d5f5e18]: Une fonctionnalité dit où elle est réalisée, ce qui reste dû, et si elle doit disparaître. Son état se calcule à partir du reste.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.
 - `read-and-written-unchanged` [05ce227f]: Une brique bien formée, lue puis réécrite, ressort identique.
 - `area-on-a-shared-brick-refused` [a8cee51f]: Une brique partagée qui nomme un domaine est une erreur.

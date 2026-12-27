@@ -7,10 +7,11 @@ import { plural, t, worded } from "~/lib/language";
 import { at as addressOf, isProvable, listOf, type Rule, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { live } from "~/lib/window";
+import { groupAt } from "~/router";
 import { LinkButton } from "~/ui/controls";
 import { FreshMark } from "~/ui/Fresh";
 import { band, beside, lot, Panel, Part, Row, Stack } from "~/ui/layout";
-import { BrickLink, BrickLinks } from "~/ui/links";
+import { BrickLinks } from "~/ui/links";
 import { OriginTag } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { DecisionLinks } from "~/ui/Standing";
@@ -18,6 +19,7 @@ import { CASE, LISTS } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H1, H2, None, Prose, Soft } from "~/ui/text";
 import { Belongs } from "./Belongs";
+import { Place } from "./Place";
 import { Reasons, reasonsOf } from "./Reasons";
 
 const lines = css({ display: "grid", "& > li + li": { borderTop: "1px solid", borderTopColor: "border" }, "& > li": { py: "3", px: "4" } });
@@ -113,6 +115,7 @@ export function RuleScreen({ at }: { at: string }) {
           </LinkButton>
         )}
       </div>
+      <Place b={b} group={f.group ?? undefined} rule={r} />
       <Panel>
         <Row>
           <H2>{checks ? t("The example, step by step") : t("Word for word")}</H2>
@@ -124,15 +127,6 @@ export function RuleScreen({ at }: { at: string }) {
           <Sentence f={f} />
         </div>
         <RuleId id={b.id} f={f} />
-        <Row>
-          <Soft>{t("Read in")}</Soft>
-          <BrickLink id={b.id} />
-          {f.group && (
-            <Soft>
-              <span lang="">{m.groupWords(b, f.group)[0]}</span>
-            </Soft>
-          )}
-        </Row>
       </Panel>
       {(checks || isProvable(f)) && (
         <Part
@@ -161,7 +155,13 @@ export function RuleScreen({ at }: { at: string }) {
       )}
       <Uses r={r} />
       {siblings.length > 0 && (
-        <Part sign="layers" title={m.groupWords(b, f.group!)[0]} n={siblings.length} says={t("Read with it, in the same group.")}>
+        <Part
+          sign="layers"
+          title={m.groupWords(b, f.group!)[0]}
+          n={siblings.length}
+          says={t("Read with it, in the same group.")}
+          action={<a href={groupAt(b.id, f.group!)}>{t("Open this group")}</a>}
+        >
           <Listed all={siblings} />
         </Part>
       )}

@@ -21,6 +21,7 @@ use crate::schema::{self, Circle};
 use crate::setup::Folder;
 use crate::shape::{self, Field, Shape};
 use crate::sketch::{self, Sketch};
+use crate::standing::{self, Standing};
 use crate::summary::{self, AreaWords, LineView};
 use crate::weight::{self, Weight};
 use serde::Serialize;
@@ -92,6 +93,11 @@ pub struct BrickView<'a> {
     pub effect: Option<Effect>,
     pub provided: &'a [String],
     pub called: &'a [String],
+    pub implemented: &'a [String],
+    pub obsolete: Option<&'a str>,
+    pub debts: &'a [String],
+    /// How far it is; none for a shared brick, which is as far as those that use it.
+    pub standing: Option<Standing>,
     /// By language, as the summaries: none in the one it is written in.
     pub titles: BTreeMap<&'a str, &'a str>,
     pub summaries: BTreeMap<&'a str, Vec<LineView<'a>>>,
@@ -145,6 +151,8 @@ fn words(p: &Project) -> BTreeMap<&str, BTreeMap<&str, &str>> {
 pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
     let homes = p.homes();
     let (wrong, sorted) = (proposal::already_wrong(p), decision::by_priority(p));
+    let found = check::all(p);
+    let standings = standing::all(p, &found);
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
         kinds: KINDS,
@@ -156,7 +164,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         deciders: &p.deciders,
         languages: summary::languages(p),
         legacy: &p.legacy,
-        findings: check::all(p).into_iter().chain(asked).collect(),
+        findings: found.into_iter().chain(asked).collect(),
         journeys: navigation::journeys(p),
         screens: navigation::screens(p),
         links: &parts.links,
@@ -197,6 +205,10 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 effect: b.effect,
                 provided: &b.provided,
                 called: &b.called,
+                implemented: &b.implemented,
+                obsolete: b.obsolete.as_deref(),
+                debts: &b.debts,
+                standing: standings.get(&b.id).cloned(),
                 titles: summary::titles(p, b),
                 summaries: summary::of(p, b),
                 sketch: sketch::sketch(p, &b.id),

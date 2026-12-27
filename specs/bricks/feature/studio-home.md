@@ -11,6 +11,7 @@
 - reached: start
 - sketch: sketches/studio-home.html
 - sizes: half, computer
+- implemented: studio
 
 ## Why
 
@@ -30,7 +31,8 @@
 - `tree`: The window opens on every feature, one card per area with its icon, its colour and what it covers, in the order the project gives. The cards take the whole width. A line holds a brick's mark, its name and what it holds, never a cut sentence. A feature unfolds on the bricks it includes, and those on theirs; one control unfolds them all, another hides the marks.
 - `parts-under-their-parent`: A feature made of others stands once, and unfolds on them, then on what it includes and what they share. What an area shares is folded at the end of its card, and what serves the whole product has a card of its own, last.
 - `no-area`: Features that name no area have a card of their own, last. Those still in the older format follow, as not converted yet.
-- `tags`: Marks say what a feature holds: a screen, accessibility, a contract, data, no automated test, ideas waiting, decisions waiting. They are computed from the specs. The same marks, with their names and their counts, sit above the tree and keep only the features that have all those chosen.
+- `tags`: Marks say what a feature holds: a screen, accessibility, a contract, data, no automated test, debt, ideas waiting, decisions waiting. They are computed from the specs. The same marks, with their names and their counts, sit above the tree and keep only the features that have all those chosen.
+- `kept-by-state`: How far the features are, by name and by count, sits above the tree too: choosing one or several states keeps the features at any of them. In the tree, a feature says its state when it is not implemented, and a parent how many of its parts are.
 - `marks-of-a-brick`: Wherever a brick is named, it carries a mark: the colour and the shape of the frame say its kind, the picture inside says which brick it is. No two bricks of a project share a picture. The head of a page or a card about one brick wears the colour of its kind.
 - `area-is-a-tag`: The area shows as a pale tag with its icon and its name. What waits for a person stays blue. Colour is never alone: a shape, a picture or a word says the same.
 - `change-a-picture`: The drawer offers another picture for a brick, among those nobody carries. The choice is written with the brick, so everyone sees it. The copy that opens in a browser offers none.
@@ -69,6 +71,7 @@
 - `picture-for-everyone` (nominal) proves `change-a-picture`: Given a brick in the window, when another picture is chosen for it, then its file holds the new one and nothing else changed. Test: `studio/tests/window.js`.
 - `picture-already-taken` (limit) proves `change-a-picture`, `marks-of-a-brick`: Given a picture another brick carries, when it is asked for, then it is refused and that brick is named. Test: `a_picture_is_given_once_and_written_with_the_brick`.
 - `tags-narrow-the-tree` (nominal) proves `tags`: Given features of which some have a contract, when that mark is chosen, then only those remain. Test: `studio/tests/page.js`.
+- `drafts-alone` (nominal) proves `kept-by-state`: Given features at several states, when the drafts are chosen, then only they remain; chosen again, all are back. Test: `studio/tests/page.js`.
 - `shortcut-to-a-feature` (a11y) proves `quick-search`, `keyboard-only`: Given any screen, when the person presses the shortcut, types part of a name and presses Enter, then that feature opens, without a mouse. Test: `studio/tests/page.js`.
 - `found-in-other-words` (nominal) proves `close-in-meaning`: Given a rule written in English and a model, when it is searched in French, then it is offered. Test: `studio/tests/editing.js`.
 - `shortcut-to-a-view` (nominal) proves `quick-search`: Given the search just opened, when nothing is typed, then every screen is offered, and choosing one opens it. Test: `studio/tests/page.js`.

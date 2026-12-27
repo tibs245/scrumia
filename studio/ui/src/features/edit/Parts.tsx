@@ -4,7 +4,7 @@ import { AreaSheet } from "~/features/AreaForm";
 import { ADDS, EFFECTS, PARTS } from "~/features/editedViews";
 import { ListMark } from "~/features/Lines";
 import { cx } from "~/lib/cx";
-import { languageName, t } from "~/lib/language";
+import { languageName, plural, t } from "~/lib/language";
 import { type ListName, listOf, type Model, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import type { Brick, Fact, Kind, View } from "~/lib/types";
@@ -20,7 +20,7 @@ import { Count, H2, Soft, Spec } from "~/ui/text";
 import { brickChoice, Labelled, madeChoices, making, newly, Title, Words } from "./bits";
 import { type Choice, Choose } from "./Choose";
 import { useDesk } from "./desk";
-import { blank, type Draft, groupsOf, idOf, isCoded, isNew, kept, type Line, line, ORDER, put, shareRule, slug, toldIn } from "./draft";
+import { blank, type Draft, group, idOf, isCoded, isNew, kept, type Line, line, ORDER, put, shareRule, slug, toldIn } from "./draft";
 import { LineRow, LinkedRow, linesIn } from "./Rows";
 import { TypePicker } from "./TypePicker";
 import { NO_TYPE } from "./types";
@@ -304,45 +304,138 @@ function Whole({ d }: { d: Draft }) {
   );
 }
 
-/** The names under which its rules are gathered, and the sentence each is announced by. */
+/** The names under which its rules are gathered: each opens on what it holds. */
 function Gathered({ d }: { d: Draft }) {
-  const m = useProject();
-  const { all, go } = useDesk();
-  const some = groupsOf(d);
-  const language = toldIn(m);
-  const translated = d.toldTitle != null;
-  if (!some.length) return null;
-  const set = (key: number, more: Partial<Draft["named"][number]>) =>
-    go(put(all, d, { ...d, named: d.named.map((g) => (g.key === key ? { ...g, ...more } : g)) }));
+  const { all, go, open } = useDesk();
+  const held = (key: number) => kept(d).filter((l) => l.within === key).length;
   return (
     <Part
       sign="layers"
       title={t("Its groups")}
-      n={some.length}
-      says={t("The names its rules are gathered under. Each rule says which one it is in.")}
+      n={d.named.length}
+      says={t("Rules that go together, under one name. Open one to add, edit, move or take away what it holds.")}
     >
       <div className={lot} data-groups="">
-        {some.map((g) => (
-          <div key={g.key} className={cx(chip, css({ py: "4" }))}>
-            <Labelled says={translated && m.main ? t("Its name, in {language}", { language: languageName(m.main) }) : t("Its name")}>
-              <Words value={g.title} onType={(title) => set(g.key, { title })} />
-            </Labelled>
-            {translated && (
-              <Labelled says={t("Its name, in {language}", { language: languageName(m.reader()) })}>
-                <Words value={g.toldTitle} onType={(toldTitle) => set(g.key, { toldTitle })} />
-              </Labelled>
+        {d.named.map((g) => (
+          <button
+            key={g.key}
+            type="button"
+            className={cx(
+              chip,
+              css({
+                display: "flex",
+                alignItems: "center",
+                gap: "3",
+                width: "full",
+                border: "0",
+                color: "inherit",
+                bg: "transparent",
+                textAlign: "left",
+                cursor: "pointer",
+                "& + &": { borderTop: "1px solid", borderTopColor: "border" },
+                _hover: { bg: "surface-sunken" },
+              }),
             )}
-            {language && (
-              <Labelled
-                says={t("In short, in {language}", { language: languageName(language) })}
-                note={t("One sentence: what one finds in it.")}
-              >
-                <Words value={g.says} onType={(says) => set(g.key, { says })} />
-              </Labelled>
-            )}
-          </div>
+            onClick={() => open({ who: d.who, group: g.key })}
+            data-edit-group={g.name}
+          >
+            <Icon name="layers" className={css({ color: "text-soft" })} />
+            <span className={css({ flex: "1", minWidth: "0" })} lang="">
+              <b>{g.toldTitle || g.title || t("Without a name yet")}</b>
+              {g.says && <Soft small>{g.says}</Soft>}
+            </span>
+            <small>{held(g.key) ? plural(held(g.key), "line") : t("Empty, it will not be kept")}</small>
+            <Icon name="pencil" className={css({ color: "text-soft" })} />
+          </button>
         ))}
+        <div className={adding}>
+          <Button
+            look="soft"
+            icon="plus"
+            onClick={() => {
+              const made = group();
+              go(put(all, d, { ...d, named: [...d.named, made] }), { who: d.who, group: made.key });
+            }}
+            data-new-group=""
+          >
+            {t("A new group")}
+          </Button>
+        </div>
       </div>
+    </Part>
+  );
+}
+
+/** What nobody can work out from the specs: where it is built, what is owed, and whether it is to go. */
+function Stands({ d }: { d: Draft }) {
+  const m = useProject();
+  const { all, go } = useDesk();
+  const set = (more: Partial<Draft>) => go(put(all, d, { ...d, ...more }));
+  const apps = [...new Set([...m.data.folders.flatMap((f) => f.name ?? []), ...(m.bricks.get(d.id)?.implemented ?? []), ...d.implemented])];
+  return (
+    <Part
+      sign="milestone"
+      title={t("How far it is")}
+      says={t("The rest is worked out from what is written. Only this has to be said by someone.")}
+    >
+      <Panel className={css({ gap: "5" })} data-stands="">
+        {d.kind === "feature" && !d.parts.length && apps.length > 0 && (
+          <Group label={t("Built in")} shown>
+            {apps.map((app) => {
+              const on = d.implemented.includes(app);
+              return (
+                <Button
+                  key={app}
+                  look="chip"
+                  icon={on ? "check" : undefined}
+                  on={on}
+                  onClick={() => set({ implemented: on ? d.implemented.filter((x) => x !== app) : [...d.implemented, app] })}
+                  data-built={app}
+                >
+                  {app}
+                </Button>
+              );
+            })}
+          </Group>
+        )}
+        {d.kind === "feature" && (
+          <div className={css({ display: "grid", gap: "2" })}>
+            <b>{t("What is owed")}</b>
+            <Soft small>{t("What does not hold yet in what is built, one sentence each. The rest of the debt is counted alone.")}</Soft>
+            {d.debts.map((x, i) => (
+              <div key={i} className={css({ display: "flex", gap: "2" })}>
+                <Words
+                  value={x}
+                  aria-label={t("What is owed")}
+                  onType={(text) => set({ debts: d.debts.map((y, n) => (n === i ? text : y)) })}
+                  data-owing=""
+                />
+                <Button
+                  look="bare"
+                  icon="trash-2"
+                  aria-label={t("Take it away")}
+                  onClick={() => set({ debts: d.debts.filter((_, n) => n !== i) })}
+                />
+              </div>
+            ))}
+            <Button
+              look="soft"
+              icon="plus"
+              className={css({ justifySelf: "start" })}
+              onClick={() => set({ debts: [...d.debts, ""] })}
+              data-add-debt=""
+            >
+              {t("Add a debt")}
+            </Button>
+          </div>
+        )}
+        <Labelled
+          says={t("It is meant to go")}
+          note={t("Left empty, it stays. Otherwise say why, and what takes its place: it is then marked obsolete.")}
+        >
+          <Words value={d.obsolete ?? ""} onType={(text) => set({ obsolete: text || null })} data-obsolete="" />
+        </Labelled>
+      </Panel>
     </Part>
   );
 }
@@ -602,9 +695,10 @@ export function Parts({ d }: { d: Draft }) {
           )}
         </Row>
       )}
-      <Gathered d={d} />
+      {d.kind !== "contract" && <Gathered d={d} />}
       {d.kind === "feature" && <Whole d={d} />}
       {d.kind === "feature" && (d.leads.length > 0 || d.reached || m.screens.size > 0) && <Ways d={d} />}
+      {!isNew(d) && <Stands d={d} />}
     </Stack>
   );
 }

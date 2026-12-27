@@ -8,6 +8,7 @@
 - uses: constraint/computed-never-stored
 - uses: mechanism/cross-two-branches
 - uses: mechanism/module-contribution
+- implemented: plugins/scrumia-specs, studio
 
 ## Why
 
@@ -24,6 +25,7 @@
 - `parts-by-need`: A reader may ask for the part that serves them: `product`, `dev`, `screen` or `test`. A program gets the same answer with `--json`, no more poured in than for a person.
 - `general-then-flat`: A feature made of others is read in two ways: its own few lines with the list of its parts, then, on request, laid flat, with each part after the other and what several include given once.
 - `places-on-request`: One command lists where every shared brick belongs, from the most local to what serves the whole product, with the features that use it.
+- `state-on-request`: One command says how far each feature is, or one of them with what the next step lacks and what it owes. The studio shows the same answer: `feature/studio-analysis` says how it is worked out.
 - `drawings-and-titles-translated`: The sentences of the drawings and the titles of decisions and ideas are translated once, in `specs/summaries/<language>/words.md`, since they show on many screens. What is missing there is read in the main language, and `scrumia-spec languages` lists it.
 - `one-door`: Agents read the specs through the `scrumia-spec` command, whether the studio is open or not. They write the brick files, then run `scrumia-spec check`. The window and the checks of a pull request use the same engine, so all of them get the same answer.
 

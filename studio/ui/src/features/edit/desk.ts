@@ -1,8 +1,8 @@
 import { createContext, useContext } from "react";
 import type { Draft } from "./draft";
 
-/** What is opened over the page: a whole brick, or one of its lines. */
-export type At = { who: string; key?: number };
+/** What is opened over the page: a whole brick, one of its lines, or one of its groups. */
+export type At = { who: string; key?: number; group?: number };
 export type Desk = {
   all: Draft[];
   /** Everything being written, in one go, and what to open next if anything. */

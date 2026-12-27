@@ -1,6 +1,6 @@
 import type { ListName } from "./model";
 import { createStore, useStore } from "./store";
-import type { Kind } from "./types";
+import type { Kind, Stage } from "./types";
 
 /** What is shown and hidden while reading: it holds from one brick to the next, until the window closes. */
 export const reading = createStore({
@@ -9,6 +9,8 @@ export const reading = createStore({
   length: "short" as "short" | "titles" | "full",
   kindsOff: new Set<Kind>(),
   tags: new Set<string>(),
+  /** How far the features shown are; every one of them when none is chosen. */
+  stages: new Set<Stage>(),
   /** By subject or by type of information; by subject wherever there are several, until someone chooses. */
   by: null as "subject" | "type" | null,
   /** A feature made of others is read with all of them at once. */

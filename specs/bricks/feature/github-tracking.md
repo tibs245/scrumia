@@ -11,6 +11,7 @@
 - uses: constraint/record-on-the-issue (record = "gate 2's scoping signal")
 - uses: mechanism/github-reference-and-close
 - uses: mechanism/github-sprint-pull-request
+- implemented: plugins/scrumia-github-project
 
 ## Why
 

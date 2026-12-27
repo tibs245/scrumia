@@ -6,6 +6,7 @@
 - sketch: sketches/studio-settings.html
 - sizes: half, computer
 - uses: mechanism/module-contribution
+- implemented: studio
 
 ## Why
 

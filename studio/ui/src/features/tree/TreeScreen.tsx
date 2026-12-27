@@ -8,7 +8,7 @@ import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
-import type { Area, Brick } from "~/lib/types";
+import type { Area, Brick, Stage } from "~/lib/types";
 import { ICONS, live } from "~/lib/window";
 import { areaAt } from "~/router";
 import { instead } from "~/steps";
@@ -18,6 +18,7 @@ import { FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon, Sign } from "~/ui/Icon";
 import { lot, Row, Titled } from "~/ui/layout";
 import { Framed, PLAIN } from "~/ui/Marks";
+import { STAGES } from "~/ui/states";
 import { Count, H2, None, Soft, Spec } from "~/ui/text";
 
 const inked = css({ color: "color-mix(in oklab, var(--hue) 80%, var(--text))" });
@@ -113,27 +114,39 @@ function Shared({ title, all }: { title: string; all: Brick[] }) {
   );
 }
 
+const TreeTitle = () => (
+  <span className={css({ display: "inline-flex", alignItems: "center", gap: "3" })}>
+    <Icon name="list-tree" />
+    {t("What the product does")}
+  </span>
+);
+
 /** The whole product, or one of its areas. */
 export function TreeScreen({ only }: { only?: string }) {
   const m = useProject();
-  const { tags, marks, unfold } = useReading();
+  const { tags, stages, marks, unfold } = useReading();
   const all = m.features.filter((b) => !only || b.area === only);
   const freshAt = (b: Brick) => m.data.fresh.bricks[b.id]?.at;
   const { n: moved, only: freshOnly } = useFresh(only ? all : m.data.bricks, freshAt);
-  const kept = all.filter((b) => [...tags].every((k) => TAGS[k]!.has(m, b)) && (!freshOnly || freshAt(b)));
-  const shared = freshOnly && !only && !tags.size ? m.data.bricks.filter((b) => b.kind !== "feature" && freshAt(b)) : [];
+  const filtered = tags.size > 0 || stages.size > 0;
+  const isAt = (b: Brick, stage: Stage) => b.standing?.stage === stage;
+  const kept = all.filter(
+    (b) =>
+      (!stages.size || [...stages].some((x) => isAt(b, x))) && [...tags].every((k) => TAGS[k]!.has(m, b)) && (!freshOnly || freshAt(b)),
+  );
+  const shared = freshOnly && !only && !filtered ? m.data.bricks.filter((b) => b.kind !== "feature" && freshAt(b)) : [];
   // A part is read under its feature. Once some are filtered out, each is shown where it can be seen.
-  const nested = !tags.size && !freshOnly;
+  const nested = !filtered && !freshOnly;
   const whole = nested;
   const groups = byArea(m, nested ? kept.filter((b) => !b.part_of || !kept.some((x) => x.id === b.part_of)) : kept);
-  const legacy = only || tags.size || freshOnly ? [] : m.data.legacy;
+  const legacy = only || filtered || freshOnly ? [] : m.data.legacy;
   const area = only ? m.area(only) : null;
   const [editing, setEditing] = useState(false);
   return (
     <>
-      <Titled title={area ? <Spec>{m.areaWords(area)[0]}</Spec> : t("What the product does")}>
+      <Titled title={area ? <Spec>{m.areaWords(area)[0]}</Spec> : <TreeTitle />}>
         <Soft role="status">
-          {tags.size || freshOnly
+          {filtered || freshOnly
             ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") })
             : `${plural(all.length + legacy.length, "feature")}. ${t("This is their tree: choose one to know more, or unfold it to see what it is made of.")}`}
         </Soft>
@@ -160,6 +173,23 @@ export function TreeScreen({ only }: { only?: string }) {
           />
         )}
         <FreshOnly n={moved} only={freshOnly} />
+        <Group label={t("How far it is")} shown data-stages="">
+          {(Object.keys(STAGES) as Stage[])
+            .filter((x) => all.some((b) => isAt(b, x)))
+            .map((x) => (
+              <Button
+                key={x}
+                look="chip"
+                icon={STAGES[x][1]}
+                on={stages.has(x)}
+                onClick={() => read({ stages: flipped(stages, x) })}
+                data-keep-stage={x}
+              >
+                {t(STAGES[x][0])}
+                <small>{all.filter((b) => isAt(b, x)).length}</small>
+              </Button>
+            ))}
+        </Group>
         <Group label={t("Keep only")} shown>
           {Object.entries(TAGS).map(([k, x]) => (
             <Button
@@ -252,7 +282,7 @@ export function TreeScreen({ only }: { only?: string }) {
       ) : (
         <None>
           {t("No feature has all these marks.")}{" "}
-          <Button icon="x" onClick={() => read({ tags: new Set() })}>
+          <Button icon="x" onClick={() => read({ tags: new Set(), stages: new Set() })}>
             {t("Clear the filters")}
           </Button>
         </None>

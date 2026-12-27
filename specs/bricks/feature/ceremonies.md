@@ -4,6 +4,7 @@
 - area: How work moves
 - uses: mechanism/retrospective
 - uses: mechanism/debt-audit
+- implemented: plugins/scrumia-teams
 
 ## Why
 

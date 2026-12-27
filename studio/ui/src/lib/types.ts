@@ -41,6 +41,18 @@ export type Fact = {
 /** Rules of one brick read together, under one name. */
 export type Group = { name: string; title: string };
 export type SummaryLine = { facts: string[]; text: string; old?: boolean };
+export type Stage = "draft" | "complete" | "ready" | "implemented" | "obsolete";
+/** One thing missing, the step it holds back, and the rules, bricks or decisions it is about. */
+export type Point = { before: Stage; what: string; n: number; about: string[] };
+/** `studio/engine/src/standing.rs` works it out. */
+export type Standing = {
+  stage: Stage;
+  apps: string[];
+  lacks: Point[];
+  debt: Point[];
+  owed: number;
+  parts: [built: number, all: number] | null;
+};
 export type Move = { id: string; by: string };
 export type Weight = {
   total: number;
@@ -84,6 +96,14 @@ export type Brick = {
   /** The apps that answer a contract, and those that call it. */
   provided: string[];
   called: string[];
+  /** For a feature, the apps or the folders where it is built. */
+  implemented: string[];
+  /** Why it is to go, and what takes its place. */
+  obsolete: string | null;
+  /** What is known not to hold in what is built. */
+  debts: string[];
+  /** How far a feature is; none for a shared brick. */
+  standing: Standing | null;
   titles: Record<string, string>;
   summaries: Record<string, SummaryLine[]>;
   sketch: { html: string; rules: string[]; sizes: Size[] } | null;

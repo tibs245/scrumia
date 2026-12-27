@@ -36,6 +36,8 @@
 - `narrow-and-french` [b12a43eb]: Les pages d'édition tiennent dans une fenêtre étroite, en français et en lettres larges.
 - `what-a-criterion-proves` [6a5719c9]: Sous un critère, vous choisissez les règles qu'il vérifie. Chaque règle montre ses critères.
 - `groups-and-parts` [8d9ee09b]: Une ligne choisit son groupe, une fonctionnalité choisit ses parties, et une brique partagée peut dire qu'elle sert à tous.
+- `a-group-is-written-whole, group-made-by-hand` [690f869f]: Un groupe s'ouvre en entier : on le nomme, on y ajoute, amène, modifie ou retire une règle. Défait, il laisse ses règles en place.
+- `only-what-cannot-be-computed` [ff3bfe4d]: On dit où une fonctionnalité est réalisée, ce qui reste dû et si elle doit disparaître. Le reste de son état se calcule.
 - `criterion-started-from-its-rule` [8971e35a]: Un critère commencé depuis une règle dit déjà qu'il la vérifie.
 - `proof-follows-its-rule` [08948250]: Quand une règle change de nom ou disparaît, ses critères sont corrigés.
 - `fits-any-window` [059c070c]: Les pages d'écriture tiennent dans une fenêtre étroite ou avec de grandes lettres, entièrement dans votre langue.

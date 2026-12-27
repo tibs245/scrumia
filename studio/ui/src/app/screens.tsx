@@ -4,6 +4,7 @@ import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
 import { BranchesScreen } from "~/features/branches/BranchesScreen";
 import { BranchScreen } from "~/features/branches/BranchScreen";
 import { BrickScreen } from "~/features/brick/BrickScreen";
+import { GroupScreen } from "~/features/brick/GroupScreen";
 import { RuleScreen } from "~/features/brick/RuleScreen";
 import { ContractsScreen, DataScreen } from "~/features/contracts/DataScreen";
 import { DecisionScreen } from "~/features/decisions/DecisionScreen";
@@ -74,6 +75,7 @@ export const SCREENS: Record<string, Screen> = {
   },
   brick: { place: "features", draw: (rest) => <BrickScreen id={rest} />, about: ofBrick },
   rule: { place: "features", draw: (rest) => <RuleScreen at={rest} />, tab: "One rule", about: ofRule },
+  group: { place: "features", draw: (rest) => <GroupScreen at={rest} />, tab: "A group of rules" },
   edit: {
     place: "features",
     draw: (rest) => <EditScreen at={rest} />,

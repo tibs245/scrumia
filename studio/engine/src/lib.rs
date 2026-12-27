@@ -39,6 +39,7 @@ pub mod search;
 pub mod setup;
 pub mod shape;
 pub mod sketch;
+pub mod standing;
 pub mod studio;
 pub mod submit;
 pub mod summary;

@@ -8,6 +8,7 @@
 - uses: constraint/taught-and-audited (topic = "forms", problems = "the recurring form problems a web app meets: dynamic field arrays, conditional fields, multi-step wizards, async validation, server-side errors surfaced into the form, focus management between fields, submission state (a trade-off is, for example, controlled against uncontrolled cost)", question = "is this form using the library's API end-to-end?", learned = "the patterns", slip = "a mixed paradigm")
 - uses: constraint/contributions-name-no-consumer
 - uses: constraint/own-emoji-and-prose
+- implemented: plugins/scrumia-rhf
 
 ## Why
 
