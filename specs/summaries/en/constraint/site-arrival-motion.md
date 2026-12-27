@@ -1,4 +1,5 @@
 - `protects` [3c0c58b9]: Visitors with a poor connection, an old browser or no scripts never face an empty page.
-- `nothing-waits-for-a-script` [b3d77d7a]: No element stays hidden while waiting for a script. Without scripts, on an old browser or with reduced motion, everything shows from the first frame.
+- `controls-that-need-script` [3f6a53b6]: Not covered here: a button or field that only works with script stays hidden without it. The composer says which ones.
+- `nothing-waits-for-a-script` [03854340]: No content stays hidden while waiting for a script. Without scripts, on an old browser or with less movement requested, everything shows at once.
 - `gate-before-first-paint` [4d664932]: The marker is set before first paint, and only if the browser can observe elements. It is not set when reduced motion is requested.
-- `hidden-state-expires` [89b53b3f]: The marker does not guarantee that the animation file arrives. So the hiding style reveals itself after a delay, and any future hiding rule must do the same.
+- `hidden-state-expires` [75940034]: The marker does not guarantee that the animation file arrives. So the hiding style reveals itself after a delay, and any future hiding rule must do the same.

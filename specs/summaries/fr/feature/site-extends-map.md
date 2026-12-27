@@ -1,30 +1,35 @@
 # La section des extensions sur l'accueil [43a674e6]
 
+- `### place` [cd544565]: La place de la section: Sa position dans la page et ses trois temps.
+- `### figure` [e5fb1fac]: Ce que montre le dessin: Les colonnes, le cas vide et le vrai tableau.
+- `### look` [3ef64f53]: Couleurs, mouvement et forme: Son allure, son mouvement et son pli sur petit écran.
+
 - `value` [b9030a6e]: Ce lecteur doit savoir si ScrumIA s'adapte à son projet sans être copié. Les emplacements disent ce qui se remplace. Sans cette section, un besoin qui n'est pas un emplacement fait conclure que rien ne peut être ajouté.
 - `one-claim` [98083539]: La section défend une seule idée, que les emplacements ne disent pas : un projet étend ScrumIA sans rien remplacer ni copier. Rien n'étant stocké, rien ne peut devenir périmé.
-- `measure` [bc5417ed]: Le manque a été compté : `extends` apparaissait deux fois sur toute la page d'accueil, et jamais dans la référence.
-- `shown-not-asserted` [1f789160]: L'argument passe par le mécanisme montré, jamais par une simple affirmation.
+- `origin` [bc5417ed]: Le manque a été compté : `extends` apparaissait deux fois sur toute la page d'accueil, et jamais dans la référence.
 - `renders-a-rule-it-does-not-own` [a5d485ff]: Le schéma montre les règles des registres, consignes et contributions sans les définir. Si le mécanisme change, le schéma devient faux.
 - `not-a-tutorial, beside-the-slots` [eb5937ef]: La section n'apprend pas à écrire une contribution : elle renvoie à la référence. Elle ne répète pas la section des emplacements, qui dit ce qui se remplace.
+- `locations-are-elsewhere` [718702a2]: Les trois lieux possibles d'un module contributeur sont volontairement absents, pour ne pas chasser le registre vide. La référence les donne et la section y renvoie.
+- `shown-not-asserted` [1f789160]: L'argument passe par le mécanisme montré, jamais par une simple affirmation.
 - `no-count-that-rots` [a558fe68]: Aucun nombre de registres, de modules ou de consignes n'est écrit à la main : il est produit avec la page, ou omis.
-- `after-the-composer` [5b05edc2]: La section vient après le composeur et avant les modules, et n'est jamais fondue dans les emplacements.
+- `after-the-composer` [37feb80b]: La section vient après le composeur et avant la liste des modules.
+- `not-next-to-the-slots` [764228fc]: Elle ne se place pas entre les emplacements et le composeur, et n'est pas rangée dans les emplacements.
 - `three-beats` [afbdc50a]: La section tient en trois temps : une phrase, le schéma, puis un vrai tableau qui garde le schéma honnête.
-- `three-column-table` [8c183010]: Le tableau liste les consignes réellement portées par un registre, avec ce qu'elles disent et leur module, sans chemin de fichier.
 - `three-facts-in-the-figure` [583001b8]: Le schéma a trois colonnes : déclare, registre, contribue. Un savoir-faire déclare un registre sans dire qui le remplit, et plusieurs modules y contribuent sans le nommer.
 - `no-edge-between-the-outer-columns` [562d667b]: Rien ne relie le savoir-faire aux modules, sauf le registre : l'absence de trait entre eux est le dessin exact.
 - `empty-register-is-real` [74aa13ac]: Le registre vide montré existe dans ce dépôt et personne n'y contribue, comme `sprint` : c'est ce qui le distingue d'un catalogue de plugins.
 - `computed-by-position` [28e3d2d5]: Le tableau est calculé à la demande et n'est stocké nulle part. Sa place, sous la commande qui le produit, le montre.
+- `prose-says-it-too` [1d2972b1]: Tout ce que montre le schéma figure aussi dans le texte, et sa description décrit le mécanisme, non les formes.
+- `three-column-table` [8c183010]: Le tableau liste les consignes réellement portées par un registre, avec ce qu'elles disent et leur module, sans chemin de fichier.
+- `accent-on-the-invocation` [80e5beec]: Les colonnes restent en couleur de texte. La couleur d'accent ne sert qu'à la commande, le point où repose l'argument.
+- `mechanism-takes-no-actor-colour` [cdc0b359]: Un registre, un savoir-faire, un module ou un fichier est un mécanisme, non un acteur : aucune couleur d'acteur ne s'y applique.
 - `motion-carries-the-order` [3ffb9478]: Les colonnes arrivent l'une après l'autre, puis le tableau après la commande : le mouvement porte l'ordre, et sans lui on perd seulement ce repère.
-- `locations-are-elsewhere` [718702a2]: Les trois lieux possibles d'un module contributeur sont volontairement absents, pour ne pas chasser le registre vide. La référence les donne et la section y renvoie.
 - `nothing-opens-or-closes` [89edac7a]: Rien ne se déplie ni ne bascule : pas de détail, pas d'onglet, et aucun état au-delà du chargement de la page.
 - `html-not-svg` [bed9dd5e]: Le schéma est en HTML et CSS, non en SVG : le SVG en ligne sert déjà au personnage, et l'autre schéma est en HTML.
-- `turns-never-scrolls` [8732814f]: Sur petit écran, le schéma devient une liste verticale, chaque registre suivi de ses contributions, sans rien couper. Seul le tableau peut défiler.
-- `mechanism-takes-no-actor-colour` [cdc0b359]: Un registre, un savoir-faire, un module ou un fichier est un mécanisme, non un acteur : aucune couleur d'acteur ne s'y applique.
-- `accent-on-the-invocation` [80e5beec]: Les colonnes restent en couleur de texte. La couleur d'accent ne sert qu'à la commande, le point où repose l'argument.
-- `prose-says-it-too` [1d2972b1]: Tout ce que montre le schéma figure aussi dans le texte, et sa description décrit le mécanisme, non les formes.
+- `turns-never-scrolls` [880a6765]: Sur petit écran, le schéma devient une liste verticale, chaque registre suivi de ses contributions, sans rien couper. Seul le tableau peut défiler.
 - `no-mechanism-of-its-own` [af417943]: Cette section est construite comme les autres, par la même construction du site, sans mécanisme propre.
 - `mechanism-shown` [39682164]: Le schéma montre un savoir-faire qui déclare un registre, plusieurs modules qui y contribuent et un tableau de consignes réelles. Rien n'est affirmé sans ce mécanisme.
-- `every-name-is-real, no-hard-written-count` [6f189b5c]: Chaque module, registre ou consigne montré existe dans la composition du dépôt, et aucun compte n'est écrit en dur.
+- `every-name-is-real, no-hard-written-count` [5464935f]: Chaque module, registre ou consigne montré existe dans la composition du dépôt, et aucun compte n'est écrit en dur.
 - `empty-register-appears` [98bad515]: Un registre du dépôt sans contribution apparaît, dit en mots comme un état légitime, et n'est ni omis ni seulement tracé en creux.
 - `reaches-reference-and-slots` [bd92d509]: La section renvoie à la référence pour apprendre à écrire une contribution, et un chemin relie ici la section des emplacements, dans les deux sens.
 - `legible-without-script` [0d8054a4]: Sans JavaScript, le message, le schéma et le tableau restent présents et lisibles, sans rien à actionner.

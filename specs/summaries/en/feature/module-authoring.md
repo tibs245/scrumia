@@ -1,22 +1,30 @@
+- `### guided-pass` [3e57721b]: The guided steps: How creating and changing a module go, from start to end.
+- `### no-module` [74aaf8f2]: When nothing is created: The cases where a new module is refused.
+- `### location` [650244cc]: Where a module starts: A module starts close to its need.
+- `### moving` [19942672]: Moving a module: A module changes place without any of its files changing.
+- `### taken-name` [6fe60d66]: When the name is taken: A move onto a used name is refused, with two ways out.
+
 - `value` [faeb8b80]: A procedure useful in several places becomes a compliant module, made in one guided pass. Without it, the module would be improvised, so never checked.
 - `measure` [91eb6d7f]: A module the pass produces should show no finding at the check, and a promotion rewrites no file.
 - `the-pass, clean-on-the-first-check` [7c56a49c]: The pass asks, refuses, and can end having created nothing. Its output passes the check first time, or the pass is unfinished.
 - `states-none-of-the-standard` [b9633a1f]: The pass applies the structure rules described elsewhere and never copies them.
-- `created-where-first-used` [26f100c3]: A module is created where its need is narrowest, and moves only if that need shows up elsewhere.
-- `not-the-marketplace-first` [04d25f9a]: Publishing before a second use costs a version and a delay on every fix. Starting inside the project costs nothing.
+- `created-where-first-used` [c7d45679]: A module is created as close to its need as possible, and you are told how far that need reaches so you can disagree.
+- `not-the-marketplace-first` [fcefcfae]: Publishing too early makes every fix costly. Before publishing, you are told what it commits you to: version numbers and a notice period.
 - `promotion-moves-never-reshapes` [82bd9d17]: A promotion moves the module and what declares it, rewriting none of its files. It is neither a release nor a version change, though either may follow.
 - `the-manifest-does-not-move` [e4e3ee02]: The module's manifest stays identical through a promotion, version included. The marketplace entry derives from it, never the reverse.
 - `honest-from-creation` [26cc7042]: Created in a project, a module keeps the manifest it would have anywhere, minus only the fields false here. Promotion adds nothing on the way.
 - `demotion` [fe7eaef7]: A module serving one project moves back into it. Adopters are told through the versioning rule, or the gap is named.
-- `editing-is-the-same-pass, names-the-commit-signal` [97b2358f]: Editing runs the same pass and check as creating, with no shortcut. The pass names the commit's type and scope, and announces no level.
+- `editing-is-the-same-pass, names-the-commit-signal` [ddbe2e19]: Changing a module follows the same steps and the same check, and old problems are shown apart. The change is labelled, without saying how big it is.
 - `below-the-threshold, enumerates-no-destination` [a30cd36a]: One standing rule, or fewer than about three distinct concerns, makes no module. The pass points to the placement tree and never copies it.
-- `no-slot-for-a-module` [dbcb640f]: No new slot unless a real project would fill it differently. Otherwise, one more capability, or a module filling no slot.
-- `refusals-not-guidance` [0ed191f5]: These rules are written as refusals, because an agent asked for a module will create one.
-- `writes-nothing-for-nothing` [7c2b0b7c]: When there is nothing to write, the pass writes nothing. A placeholder counts as a finding.
+- `no-slot-for-a-module` [90ea02a5]: No new slot unless a real project would fill it differently. Otherwise, one more capability, or a module filling no slot.
+- `refusals-not-guidance` [438a0d99]: These rules are written as refusals, because an agent asked for a module will create one.
 - `who-checks-the-manifest` [3c93a61e]: The check enforces the manifest's schema fields. The audit confirms that a named publication exists.
-- `no-promotion-onto-a-name-in-use` [a7845a48]: A promotion onto a taken name is refused before anything moves, naming the module in place, its source and the names it would capture.
+- `no-promotion-onto-a-name-in-use` [8e9ed9df]: A module cannot be moved where the name is already taken. Nothing is changed.
+- `refusal-names-the-collision` [66f13f9d]: The refusal says which module holds the name, where it comes from and which commands would be mixed up.
 - `two-ways-out, carried-at-the-moment-of-the-move` [c6f5ead5]: Two ways remain: rename within the versioning window, or choose another destination. Only a name still taken at the moment of the move counts.
-- `no-mechanics-here` [e905c441]: No mechanism here: the check and the search outside the marketplace are described elsewhere, and the pass is an agent skill.
+- `no-mechanics-here` [5be6021d]: Out of scope: how the check works, and how a module outside the marketplace is found.
+- `a-skill` [8ea6f1dc]: The guided steps are a set of instructions for the agent, shipped with the core module.
+- `slot-defined-elsewhere` [f32e500d]: Out of scope: what a slot is, which is explained with the choice of modules.
 - `first-run-clean` [ad7a64b5]: If the need has at least three distinct concerns and no module answers it, a full pass yields a module accepted with no edit.
 - `this-projects-need` [42be7c72]: A need that belongs to this project alone yields a module inside it, with the inferred reach stated so it can be contested.
 - `one-persons-need` [137c0477]: One person's need across projects yields a module in the shared checkout, reached through the standard resolution, not a path the pass writes.

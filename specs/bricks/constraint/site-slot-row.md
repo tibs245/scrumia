@@ -19,3 +19,4 @@
 - `anatomy`: A row is a sign, a name, a question, a dotted leader and a fill, in that order; the fill says what answers the question. There is one row per slot, six in all: `specs`, `tracker`, `team`, `discovery`, `implementation`, `design`.
 - `empty-row`: An empty row has a muted name and a dashed leader beside its words.
 - `native-accordion`: Rows are `<details name="{group}">`: opening one closes the last one of the same group, entirely through the browser. No script tracks which row is open.
+- `keyboard-opens-every-row`: A row opens by keyboard, with Enter or Space on its summary, and shows a visible focus ring in both themes.

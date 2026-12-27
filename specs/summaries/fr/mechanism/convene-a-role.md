@@ -1,5 +1,9 @@
 # Réunir les rôles [2aadf5aa]
 
+- `### roster` [45c52159]: Qui peut être appelé: D'où vient la liste des rôles et qui y figure.
+- `### findings` [0059069e]: Quand les listes divergent: Les problèmes qu'on vous signale au lieu de les cacher.
+- `### bringing-up` [38562985]: Réunir votre équipe: Ce qui se passe quand vous appelez l'équipe, ou la réglez à nouveau.
+
 - `serves` [c4eef41f]: Vous savez quels relecteurs le projet a vraiment, et aucun ne manque sans que vous le sachiez.
 - `origin` [00ae3705]: Le module de design a apporté son propre rôle, que le responsable n'aurait pas vu avec une seule liste.
 - `contribution` [c45d73ae]: Chaque module déclare dans sa fiche les rôles qu'il offre au projet, et leur union forme la liste.
@@ -21,3 +25,4 @@
 - `convened-when-all-three-agree` [9bf87a17]: Un rôle n'est convoqué que si ses trois indications concordent. Sans module d'origine, il est signalé.
 - `module-absent-is-a-gap` [7b0404b5]: Un rôle activé dont le module manque est signalé comme lacune, avec la commande d'installation à lancer.
 - `restart-is-named` [8cafe0af]: Un module de rôles juste installé ou mis à jour exige un redémarrage : sans lui, la réponse le dit.
+- `reconfiguration-keeps-foreign-roles` [1e59ed2a]: Régler à nouveau l'équipe laisse tel quel un rôle venu d'un autre module, et l'affiche actif.

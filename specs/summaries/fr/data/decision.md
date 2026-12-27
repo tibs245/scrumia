@@ -1,5 +1,10 @@
 # Une décision [f1e503ca]
 
+- `### content` [bf3dfe99]: Contenu d'une décision: La question, la situation, la réponse et les options.
+- `### settling` [a02be407]: Qui a tranché: Qui peut décider, et comment sa réponse est notée.
+- `### sorting` [e21523d0]: Ce qui passe en premier: De quoi parle une décision et à quel point elle presse.
+- `### keeping` [7ca9ae70]: Où elle est gardée: Le fichier, sa ligne courte et la mise aux archives.
+
 - `serves` [d1d210d0]: Vous et les agents retrouvez pourquoi un choix a été fait, par qui, et ce qui a été écarté.
 - `origin` [779bd695]: Un premier outil oubliait chaque question une fois répondue. On les garde donc dans le projet.
 - `file, question` [e3c34d6c]: Une décision est un seul fichier dont le titre est la question, qui finit par un point d'interrogation.
@@ -19,3 +24,4 @@
 - `incomplete-is-refused` [4caafecf]: Une décision incomplète est une erreur : une seule option, pas de situation ni de contexte, une réponse hors options ou sans pourquoi.
 - `agent-never-signs-for-a-person` [376baa4a]: Une décision donnée comme tranchée par une personne sans ses mots, ou tranchée par un agent sur un sujet juridique, de sécurité ou à fort impact, est une erreur.
 - `about-something-real` [ea6cbc84]: Une décision portant sur une règle qui n'existe plus est une erreur.
+- `about-what-exists` [d8c927f2]: Une décision encore utile ne nomme que des règles qui existent.

@@ -1,13 +1,25 @@
 # Le studio : lire une brique et ses relations [b197f0a0]
 
+- `### page` [c41ea20a]: Lire une brique: Ce que montre la page d'une fonctionnalité ou d'une brique partagée.
+- `### sorting` [ef1a15fe]: Choisir quoi lire: L'ordre des listes, et comment en montrer plus ou moins.
+- `### ties` [6c74513a]: Les liens d’une brique: Les dessins qui montrent quelles briques vont ensemble.
+- `### impact` [e1e394a3]: Avant de changer quelque chose: Ce qu'un changement toucherait, et quoi faire d'abord.
+- `### window` [78015a65]: La fenêtre et sa copie: D'où les fichiers sont lus, et la copie qui s'ouvre dans un navigateur.
+
 - `value` [bd0f2119]: Pour la personne qui conçoit le produit : elle voit de quoi sont faites les fonctionnalités, ce qu'une modification touche et ce qui tient mal ensemble, sans ouvrir les fichiers un par un.
 - `measure` [220f533a]: Aujourd'hui rien ne le mesure : on le juge à l'usage, sur une vraie session de conception.
 - `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
 - `brick` [e6d712dc]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
+- `rules-and-their-criteria, criterion-leads-to-its-rule` [37933ad3]: Chaque règle montre quelles vérifications la prouvent, ou qu'aucune ne le fait. Chaque vérification ramène à ses règles.
+- `rule-page-shows-its-use` [5294f855]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Un parent mis à plat montre les règles de ses parties.
+- `one-rule-one-page` [89d56256]: Chaque règle et chaque critère a sa page : ce qu'il dit, ce qui le prouve ou ce qu'il prouve, et qui le suit.
 - `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
+- `read-by-subject` [e3852971]: Une page se lit par sujet : chaque groupe montre son nom et une phrase, et s'ouvre sur ses règles et ses critères.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
+- `general-view-then-flat` [69df0651]: Une fonctionnalité parente montre ses parties et à quoi sert chacune. Mise à plat, elle montre tout leur contenu sur une seule page.
 - `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
+- `where-it-belongs` [4953e147]: Une brique partagée dit où est sa place, d'une seule fonctionnalité à tout le produit.
 - `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
 - `types-stand-out` [1fde74cd]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
 - `origin` [05b0b278]: Une règle apportée par un module le nomme, avec sa couleur et son image. Les autres sont de ce projet.
@@ -20,8 +32,9 @@
 - `see-also, close-without-a-link` [f2693939]: En bas d'une page, « Voir aussi » nomme ce qui dit une chose proche ailleurs, quand rien ne les relie encore.
 - `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
 - `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
-- `local` [4d2d4f6f]: Elle relit un dossier local à chaque rechargement, car un agent peut le modifier. Le réseau ne sert que sur demande : lire les tickets, ou traduire une décision.
-- `copy` [b0feb9eb]: La même interface peut être écrite en un seul fichier, qui s'ouvre dans un navigateur, en lecture seule, et n'interroge aucune adresse.
+- `local` [5dbd1a3c]: La fenêtre relit un dossier de votre ordinateur quand vous revenez dessus. Elle n'utilise le réseau que pour ce qui le demande. Un modèle situé sur un autre ordinateur reçoit les textes qu'il compare, et vous en êtes prévenu.
+- `code-not-read` [e5cb2b1d]: Cette vue d'un changement vient des specs. Le code n'est pas regardé.
+- `copy` [b2b8915b]: Les mêmes écrans peuvent être enregistrés en un seul fichier, ouvert dans un navigateur. Il ne change rien et n'appelle aucune adresse.
 - `every-brick-is-on-the-map` [82d2fca9]: Sur un dossier de spécifications en briques, la carte montre chaque brique.
 - `markup-stays-text` [2300a086]: Un fait contenant du balisage s'affiche comme texte dans la copie en un fichier, sans pouvoir casser la page.
 - `narrow-screen-fits` [7eb0ddca]: Sur un écran de 390 pixels, aucun écran ne défile latéralement.
@@ -38,6 +51,6 @@
 - `counts-agree, same-figures` [72e28677]: La fiche et les têtes de liste montrent les mêmes chiffres, sous les mêmes noms.
 - `read-again-on-return` [14005963]: Revenir sur la fenêtre relit le projet, même si elle était seulement à côté d'une autre.
 - `drawing-alone` [7e13c048]: Vu en grand, un dessin prend toute la fenêtre. Échap ramène à la page.
-- `what-a-change-reaches, impact-is-counted` [6da99849]: La page dit d'abord ce qu'un changement toucherait : fonctionnalités, celles sans test, applications et contrats. Cela vient des specs, pas du code.
+- `what-a-change-reaches, impact-is-counted` [622b007b]: La page dit ce qu'un changement toucherait : les fonctionnalités, celles sans test, les applications et les contrats.
 - `circles-are-shown, circle-said-once` [796131ba]: Des applications ou des données qui dépendent les unes des autres en boucle sont montrées une fois, avec une façon d'en sortir.
-- `advice-before-a-change, advice-has-its-reason` [a9fe1c75]: Vient ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.
+- `advice-before-a-change, advice-has-its-reason` [f571b5b4]: Elle dit ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.

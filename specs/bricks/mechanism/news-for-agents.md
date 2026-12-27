@@ -17,5 +17,5 @@
 
 ## Criteria
 
-- `only-what-changed` (nominal): Given a decision settled and a rule reworded since a commit, when the message is asked for, then it names both, and neither the rule's text nor the unchanged ones. Test: `the_message_names_what_changed_and_nothing_else`.
-- `only-what-concerns` (nominal): Given a change in a brick a feature does not include, when the message is narrowed to that feature, then it says that nothing changed. Test: `the_message_names_what_changed_and_nothing_else`.
+- `only-what-changed` (nominal) proves `names-only`, `computed`: Given a decision settled and a rule reworded since a commit, when the message is asked for, then it names both, and neither the rule's text nor the unchanged ones. Test: `the_message_names_what_changed_and_nothing_else`.
+- `only-what-concerns` (nominal) proves `narrowed-to-a-feature`, `nothing-is-said`: Given a change in a brick a feature does not include, when the message is narrowed to that feature, then it says that nothing changed. Test: `the_message_names_what_changed_and_nothing_else`.

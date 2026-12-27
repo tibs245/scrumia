@@ -1,0 +1,3 @@
+- `value` [fd69dd5e]: Each agent has a role with limits and a model chosen beforehand, so a sprint costs what was expected.
+- `measure` [9665ccd9]: Nothing measures it yet: we read the exceptions noted during a sprint.
+- `work-itself` [d9524cb7]: The steps of the work are described in the way from an idea to merged code.

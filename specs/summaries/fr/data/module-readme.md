@@ -1,5 +1,9 @@
 # La page de présentation d'un module [0a9d5388]
 
+- `### always-there` [0f8c18ef]: Les parties toujours présentes: Les quatre choses que dit chaque page de module.
+- `### when-needed` [ec443685]: Les parties selon le besoin: Quatre parties présentes seulement si le module a quelque chose à dire.
+- `### writing` [0ffb022b]: L'écrire et la juger: Pour qui est la page, son ordre et sa longueur.
+
 - `serves` [adf14003]: Avant d'adopter un module, vous voyez ce qu'il fait et ce qu'il refuse.
 - `name-and-paragraph, what-it-answers, what-it-refuses, what-it-ships` [8c1ab873]: Toujours présents : le nom suivi d'un paragraphe, la question à laquelle il répond, ce qu'il refuse, ce qu'il livre.
 - `settings-it-reads, what-it-expects-to-find` [a49ff920]: Les réglages lus et les besoins extérieurs sont facultatifs : leur absence dit qu'il n'en a aucun.

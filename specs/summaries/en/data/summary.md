@@ -1,8 +1,13 @@
+- `### writing` [5ecea8e7]: How a summary reads: What a summary says and how it is written.
+- `### languages` [7c15501d]: Reading in several languages: The languages of the project and what is translated.
+- `### upkeep` [14837a92]: Knowing what is late: How an old or missing summary is found.
+
 - `serves` [7da56b18]: You understand what a rule asks in plain words, possibly in your own language.
 - `origin` [1bb64f5a]: The languages are listed per project because two were fixed, and gaps went unnoticed.
 - `languages` [ff8a50f5]: The project lists the languages it is read in, and marks the one its specs are written in. One more line adds a language.
 - `file` [8a393ff2]: Each brick has one summary file per language.
 - `line` [791db208]: One line sums up one rule, or several that say the same thing. The order of the lines is the reading order.
+- `group-line` [8b1e7186]: A group has a line of its own: its name, and one sentence on what its rules do together.
 - `translated-title` [fc14d8e8]: A translation also gives the title of the brick.
 - `areas-translated` [b7b09710]: The names of the areas, and what they cover, are translated too.
 - `navigation-translated` [85ec0d33]: The journeys and the ways between screens are translated too.
@@ -22,3 +27,4 @@
 - `out-of-place-refused` [f15e4014]: A summary of an unknown brick, in an unlisted language, or that sums up a rule twice, is refused.
 - `navigation-whole` [273e0247]: A sentence of a journey that changed, or has no translation, is named.
 - `no-rule-in-another-language` [7fab403d]: When everything is summed up in your language, you never meet another one while reading short.
+- `sums-up-what-exists` [429f2ddf]: A summary is of something that exists, in a listed language, and tells each rule once.

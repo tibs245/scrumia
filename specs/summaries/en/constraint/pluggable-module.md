@@ -1,3 +1,7 @@
+- `### owed` [edbebdb8]: What every module owes: The three things a module needs to be plugged in.
+- `### neighbours` [53443c39]: Relying on other modules: How a module names and uses another one.
+- `### links` [ce9761e9]: Links that must work: No link may break once the module is installed.
+
 - `protects` [2ed354d9]: Without it, a project that picks its own modules gets agents that silently follow dead links or improvise.
 - `origin` [9cfb6462]: Twenty references worked here but led nowhere once installed, and the automatic check saw nothing.
 - `three-things` [bdd7990e]: A module owes three things, no more: a `SKILL.md`, never assuming another module is present, and references that stay inside it.
@@ -7,11 +11,11 @@
 - `cited-by-name` [d6e4af9d]: A module cites another by name, never by a relative path. Nothing turns that name into a module at runtime.
 - `reaches-nothing-outside, another-module-s-file` [a36e0998]: Every reference stays inside its module, or it does not resolve. A file of another module is reached by its published name, never by a path.
 - `running-a-name-is-not-resolving` [29811ef3]: Running a published name is not resolving at runtime: the name is written, fixed, and easy to search for.
+- `own-configuration-elsewhere` [c59f425a]: Out of scope: a module that cannot read its own settings is a different case, and it stops.
 - `document-of-no-module` [78db5736]: A document belonging to no module is copied in, or cited by its absolute public address.
-- `own-home-rule-restated` [bd73f5f5]: A feature rule of the home repository is restated before its citation, which then serves only as a reference.
+- `own-home-rule-restated` [f8b35bfd]: A rule from the module's own project is written out before the link to it, since others may not have that text.
 - `resolves-in-either-layout` [be206e86]: From the installed root, every reference stays inside. Neither a green validator nor a session in the home repository proves anything.
 - `named-gap-then-continues` [506a4458]: A missing capability is reported in a precise message, and the work carries on in degraded mode, with no error and no guessed layout.
-- `no-degraded-mode-without-settings` [799afdc2]: When the missing piece is the resolver the module's settings pass through, there is no degraded mode, and the skill stops.
 - `reaches-another-by-name` [9e9d5c7f]: A skill reaching another module's capability names that module, never by a path or a runtime call.
-- `restated-for-a-consumer` [eb78c3d8]: For a consumer, a cited feature rule of the home repository is restated in full. The citation is only a reference.
-- `restated-at-home-too` [c0edac56]: Even in the home repository, the rule is restated in plain words, and it agrees with the cited text.
+- `restated-for-a-consumer` [e99078c9]: Someone using the module elsewhere reads the rule in full, without needing the link.
+- `restated-at-home-too` [c0edac56]: Even in the module's own project, the rule is written out, and it matches the linked text.

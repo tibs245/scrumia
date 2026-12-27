@@ -9,5 +9,5 @@
 
 ## Rules
 
-- `extends-the-implementation-modules` [BR-1]: The module extends {modules}. A project running any of them gains the module's {gained}; a project running none pays no cost.
+- `extends-the-implementation-modules` [BR-1]: The module is written for {modules}. The app's module list decides what applies: an app that lists the module gains its {gained}, and any other app pays nothing.
 - `taken-directly` [BR-2]: The module can be taken directly as an implementation module by {others}. The scoping to a framework is a default, not a requirement.

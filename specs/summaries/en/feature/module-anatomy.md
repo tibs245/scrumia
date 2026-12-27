@@ -1,3 +1,9 @@
+- `### files` [5a8b2649]: Splitting a module into files: When one file should become several, and what an index holds.
+- `### contents` [064a5914]: What a module must hold: What a module ships, and what it must never ship.
+- `### documents` [0a7444c1]: Documents a module carries: Which documents travel with the module, and which may stay outside.
+- `### checking` [2d6514d1]: Who checks which rule: How a program and a reader share the checking.
+- `### verdict` [91c9c73f]: What a verdict gives: What a check reports, and what it never touches.
+
 - `value` [7d78186a]: Whoever writes, audits or changes a module needs a stated shape, judged by a verdict that no careful reader must supply.
 - `measure` [145d1618]: We count the findings on this repository's own modules, and how many validator checks are already covered elsewhere.
 - `slow-not-silent` [3fb59166]: The failure is slow, not loud: an agent loads a whole skill for one sentence, and a defect ships because no reader caught it. A module can break every rule and still compose, so a check must run.
@@ -8,15 +14,15 @@
 - `carries-the-docs-it-needs, the-modules-copy-runs` [bca4d6fa]: A document a skill needs ships inside the module, and the module's copy is the one that runs.
 - `lost-when-unreachable, the-act-not-the-form` [a7e44008]: A document carrying a rule or method ships with the module, except an external source nobody can vendor, cited with its licence.
 - `one-authority-two-surfaces, both-may-reach-one-rule` [0f252670]: A program decides what it can judge without reading for meaning, and the audit reads the rest. A rule may be shared, never asked twice.
-- `who-judges-an-outward-reference` [a4bc4976]: The audit judges whether an outward reference is operative or only its origin. The check should flag it, but that part is a debt.
+- `who-judges-an-outward-reference` [51b0cb1a]: The check sees that a link leaves the module. The audit reads whether the module needs what it points to, or only its reason.
 - `a-consumer-adds-only-its-own` [a6652fd0]: A consumer adds only what the checks do not cover, and repeats nothing they do cover.
 - `kept-until-taken` [89c1a857]: A rule a check could decide stays with the consumer, named as such, until the check takes it.
 - `nothing-is-written` [eed8700d]: The checks write nothing: no repair, no created file. Module creation does that, with a human in front.
 - `nothing-is-ranked, a-finding` [1469b221]: A finding names the module, the file and the rule, with no severity. It does not mean the check itself failed.
 - `absences-are-rules-too, never-inside-a-module` [c04b3177]: Absences are checked like presences: no duplicated rule, broken link, missing script, or published name that cannot run.
-- `shipped-data-is-checked` [247d9005]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
-- `a-role-ships-its-agent` [2d812c89]: A module declaring a standing role ships that role's agent. A role enabled without its agent is a finding.
-- `no-screen-no-privilege` [510c0df6]: There is no interface, no personal data and no privileged access. The checks read only the module's own tree and write nothing.
+- `shipped-data-is-checked` [07573a0a]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
+- `a-role-ships-its-agent` [00af483a]: A module that declares a standing role also delivers the agent for that role.
+- `unshipped-role-elsewhere` [88a8cd20]: Out of scope: a role turned on that no module delivers is reported when the team is gathered.
 - `four-runs-write-nothing` [f4bf75b5]: Four runs over a faulty module create, repair and reformat nothing, and each second run reports what the first did.
 - `the-gate-delegates, what-the-gate-keeps` [d9a59d12]: The marketplace gate takes each shared rule from a check, never verifies it twice, and keeps only what no check applies.
 - `one-shape-for-both` [2ab2396a]: Findings from the check and from the audit share one shape: module, file, rule and one line, with no sign of their origin.

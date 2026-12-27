@@ -15,6 +15,10 @@
 - `value`: For whoever wants someone to look at a decision, a feature or a branch: they give one address, instead of explaining where to click.
 - `measure`: Not instrumented today; read by asking whether people still describe the way to a page.
 
+## Scope
+
+- `not-opened-by-a-click` (out): The system does not open a link by itself yet: that needs the studio to be installed rather than run from its sources.
+
 ## Rules
 
 - `nothing-is-sent-by-sharing` (essential): Sharing only gives an address: it records and sends nothing. When what is on screen is not entirely sent, that is said before the link is copied.
@@ -29,11 +33,12 @@
 
 ## Technical
 
-- `form`: `scrumia://<repository>?in=<folder>&branch=<branch>&at=<page>`. The system does not open it by itself yet: that needs the studio to be installed rather than run from its sources.
+- `form`: `scrumia://<repository>?in=<folder>&branch=<branch>&at=<page>`.
 
 ## Criteria
 
-- `found-on-another-machine` (nominal): Given two copies of a project, when a link made in one is followed in the other, then the project, the branch and what is new are named and nothing moved. Test: `a_link_finds_the_project_and_the_branch_on_another_machine`.
-- `there-and-back` (nominal): Given a decision shared from a branch, when its link is pasted on another branch and the person chooses to go there, then the decision opens. Test: `studio/tests/window.js`.
-- `no-secret-in-a-link` (limit): Given a remote that holds a key, when a link is made, then the key is not in it. Test: `a_project_has_one_name_however_it_is_reached_and_no_secret`.
-- `unknown-project-is-said` (limit): Given a project never opened here, when its link is followed, then its address and the way to open its folder show. Test: `studio/tests/window.js`.
+- `found-on-another-machine` (nominal) proves `followed-without-moving-anything`, `the-project-by-its-repository`: Given two copies of a project, when a link made in one is followed in the other, then the project, the branch and what is new are named and nothing moved. Test: `a_link_finds_the_project_and_the_branch_on_another_machine`.
+- `there-and-back` (nominal) proves `what-stands-between`, `pasted-in-the-search`: Given a decision shared from a branch, when its link is pasted on another branch and the person chooses to go there, then the decision opens. Test: `studio/tests/window.js`.
+- `no-secret-in-a-link` (limit) proves `the-project-by-its-repository`: Given a remote that holds a key, when a link is made, then the key is not in it. Test: `a_project_has_one_name_however_it_is_reached_and_no_secret`.
+- `unknown-project-is-said` (limit) proves `what-stands-between`: Given a project never opened here, when its link is followed, then its address and the way to open its folder show. Test: `studio/tests/window.js`.
+- `unsent-is-said` (limit) proves `nothing-is-sent-by-sharing`: Given something on screen that is not sent, when its link is asked for, then that is said before the link is copied, and nothing is sent. Test: none automated. Share a page while a change is not sent.

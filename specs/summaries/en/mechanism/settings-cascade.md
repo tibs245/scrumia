@@ -1,14 +1,20 @@
+- `### layers` [95f33b3c]: Which value wins: The three places a setting can be written, and which one counts.
+- `### empty-values` [ee3fed7f]: Keys left empty: What an empty key, block or list does.
+- `### failing` [06a1dcca]: When settings are missing: What a module does when it cannot find its settings.
+- `### old-shape` [eed730ef]: The old way of writing: How old settings files are still read for a while.
+
 - `serves` [887e059c]: You set the project, one module or just your machine, and know which value wins.
 - `origin` [f4539b90]: Settings sat in two places, and nothing said which one won.
-- `three-layers` [bcd1e31c]: Three layers stack, the last one winning: shared settings, the module's own parameters, then local settings, never committed.
+- `three-layers` [63db6d20]: Three places stack, the last one winning: shared settings, then the module's own settings, which an app can change for itself, then your local file, never saved in Git.
 - `order-decides` [c720011f]: Layer order decides, and no way of writing a value overrides it. The order is written where the layers are, so it is checkable.
 - `own-key-in-params` [eb1f0ba4]: A key one module reads belongs in its parameters. Shared settings hold only what no module owns.
 - `per-machine-layer` [18106cdf]: The local layer lets one machine hold its own value. Two machines can then read different values from the same modules: ask the tool.
-- `value-never-absence, what-a-higher-layer-keeps` [5200f75c]: A key written bare carries no value, so the layer beneath answers. An empty block keeps everything below, and an empty list replaces it.
+- `value-never-absence, what-a-higher-layer-keeps` [ca734e34]: A key written with no value changes nothing: the value below stays. An empty block keeps everything below, and an empty list replaces it.
 - `no-other-subtraction` [36301e63]: No layer otherwise removes what lies beneath it: a key truly absent must be deleted from the layer carrying it.
 - `read-through-the-cascade` [94aa4fe3]: A module reads its settings through the cascade, never straight from the file, which would ignore the local layers.
 - `names-its-retired-nest` [82afc6b3]: A module still reading an old section names it to the resolver, which reconciles only what it was told.
 - `unresolved-stops` [2e41f10c]: A module that cannot resolve its settings names what is missing, suggests a fix, and stops, never using defaults.
+- `a-diagnostic-reports` [826cc4c9]: A command made to find problems does not stop: it lists the missing settings as one more problem.
 - `defaults-said-out-loud` [0090b4b3]: A module may hold a default for a minor setting and says so when it applies. Never for what it exists to resolve.
 - `unresolvable-is-never-cleared` [03c158f7]: A configuration becomes unresolvable only when no layer carries its block, never because one was cleared.
 - `provenance-names-what-answered` [5c43777e]: A layer left with only bare keys is not named among the layers that answered.
@@ -21,7 +27,7 @@
 - `shared-key-stays-in-the-base` [a56c5b3b]: A key several modules read stays in shared settings, and all of them see it without moving it.
 - `raw-read-misses-overrides` [0a3d138f]: A module reading the file itself sees only the shared value, and misses both the module and local overrides.
 - `unresolved-says-so` [df586167]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
-- `diagnostic-still-runs` [5bcbd839]: A diagnostic command still runs when settings cannot resolve, and reports that failure as one of its checks.
+- `diagnostic-still-runs` [3f29334c]: A check-up command still runs when the settings cannot be read, and reports the problem.
 - `shape-never-outranks-layer` [3aa0ce8b]: The higher layer wins whatever shape it uses.
 - `both-shapes-in-one-layer` [095b3f11]: Within one layer, the current shape wins key by key, and the old shape only fills what remains.
 - `finished-migration-resolves` [695a12d3]: A module naming a retired section that no layer carries still resolves, carrying nothing from it.

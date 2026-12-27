@@ -1,3 +1,8 @@
+- `### choosing` [5b33c084]: Choosing a form: How a project picks the shape of its tickets.
+- `### judging` [006dd14e]: Judging a ticket: Who says whether a ticket is good enough.
+- `### gaps` [de8d7013]: When something is missing: Who decides, and what stays written.
+- `### writing` [55b52383]: How rules are written: One rule per file, and when it applies.
+
 - `value` [9fa10b6f]: For whoever writes or picks up a ticket: tickets that read the same whichever agent or tool wrote them.
 - `measure` [049f30e7]: From module verdicts, we count open tickets with no criterion that can fail, and those started with an unresolved alert.
 - `declared-by-a-module` [de4a7c00]: The project sets the form of its tickets by choosing a module that holds it. The tracker displays it and asks that module for its verdict.
@@ -9,12 +14,10 @@
 - `someone-must-decide` [03bae574]: The form never refuses work, it reports the gap. The gap must be filled, or a person must authorise going on.
 - `authorisation-is-human-and-specific, verdict-and-answer-recorded` [436b961f]: An authorisation comes from a person, for one gap on one ticket. The verdict and the answer stay recorded on the ticket.
 - `nobody-there-stops-the-work` [8a73dc17]: With nobody to decide, the work stops and passes the gap on. It never goes on by itself.
-- `no-forced-knowledge` [79c78079]: The form does not write the start and done conditions itself, since it would have to know every possible rule.
 - `condition-answerable-without-the-rule` [26fb8c79]: Each rule says when it applies, from what the reader already knows: the project's modules, a setting, the ticket.
 - `unrecognised-condition-is-silent` [8dfa2f44]: A condition nobody recognises leaves its rule unapplied, with no error and no visible gap.
 - `bounded-by-title-body-labels` [87df3752]: A form asks only for a title, a body and labels. A richer form is allowed, but it says so and only suits some tools.
-- `a-second-form-sits-beside` [8ea3aac7]: This repository's form is one instance of this standard. A second form sits beside it without repeating what both must meet.
-- `no-legal-note-here` [afe8b657]: Out of scope: this standard handles no personal data. Only a module's rule can ask for a legal notice.
+- `a-second-form-sits-beside` [e2b405c7]: What this repository's own form holds is said elsewhere. A second form would sit beside it without repeating what both must meet.
 - `no-app` [50e82eb5]: No app carries this feature: a form module does, and the tracker module uses it.
 - `survives-a-change-of-tracker, tracker-states-no-form` [9e06131c]: After a tracker change, new tickets keep the same sections, and the tracker states none of its own.
 - `file-with-two-rules-is-a-defect` [f2779b48]: A file stating two rules is reported as a defect, never accepted as a group.

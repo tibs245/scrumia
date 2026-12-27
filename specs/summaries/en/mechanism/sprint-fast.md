@@ -1,28 +1,35 @@
+- `### running` [886a7cfd]: Running a fast sprint: When to choose it and how tickets merge.
+- `### review` [c4d946d9]: The one global review: One review for the whole batch, and its verdict.
+- `### fixes` [8f6669a0]: Fixing and merging: How the findings are fixed before a person merges.
+
 - `serves` [924ced0d]: For a small batch, you skip one review per ticket and still review it all.
+- `normal-sprint-unchanged` [6071468c]: Out of scope: the normal sprint, which keeps one review and one verdict per ticket.
 - `when-it-is-chosen` [75082849]: A small batch of tickets chooses the fast sprint when a role review per ticket costs more than it protects.
-- `first-steps-are-the-sprints, normal-sprint-unchanged` [085d0229]: Steps 1 to 3 are those of the normal sprint, which keeps its review per ticket and verdict per issue.
-- `merged-on-ci-alone, labelled` [8b881f4a]: Each ticket merges on green CI alone, and carries a label that marks its verdict as held at sprint level.
+- `first-steps-are-the-sprints` [b75d408a]: The first three steps are those of the normal sprint.
+- `merged-on-ci-alone, labelled` [90b18c97]: Each ticket merges on green CI alone. The orchestrator labels every ticket before the start, so its verdict is looked for on the sprint's pull request.
+- `sprint-fast-stated-once` [9b5fca2d]: Text copied from the normal sprint into the fast sprint's skill is refused, because the rule is already stated here.
 - `one-global-review, aggregate-is-read-too` [8692e5c1]: One global review runs once every ticket is merged, drawing every reviewer the tickets need and reading the combined diff.
-- `fixes-are-fixups` [b1fe552f]: Fixes are fixup commits on fix branches cut from the sprint branch, never on the sprint branch itself.
-- `orchestrator-autosquashes-once` [e6269919]: Only the orchestrator collects the fixups and squashes the sprint branch, once.
-- `fixup-keeps-the-scope` [53e53ee8]: A fixup keeps the scope of the commit it corrects, because the squash keeps that commit's subject.
-- `no-autosquash-under-live-work, autosquash-is-bounded` [8a377ff2]: The squash waits while a ticket still has an open worktree or a live branch, and runs only after execution.
-- `checked-again-after-the-squash` [cb874250]: After the squash, CI and the global review run again in full before the sprint's pull request is marked ready.
-- `human-at-gate-3` [c6bdaea5]: A person merges the sprint's pull request, whatever the autonomy level: gate 3 stays human.
-- `closes-once-per-ticket` [2adeabf8]: Once ready, the sprint's pull request closes each ticket once, and no ticket pull request uses a closing keyword.
-- `verdict-on-the-sprint-pr` [dec64669]: The gate-2 verdict is written once, signed by its role, on the sprint's pull request, and every ticket reads it there.
+- `pending-global-review` [710405af]: A merged ticket still waiting for the global review is shown as waiting, never as approved.
+- `verdict-on-the-sprint-pr` [6d1234c1]: The role writes its verdict once, signed, on the sprint's pull request, after the global review. It is copied onto no ticket.
 - `sprint-verdict-or-not-run` [c533ac54]: A ticket counts as run at gate 2 only if the sprint's pull request carries the verdict. Otherwise it is not run, never approved.
 - `a-stated-override` [ef30f3b8]: A person chose to replace the business role's per-ticket verdict with a sprint-level one, recorded here so nobody mistakes it for a divergence.
-- `sprint-fast-stated-once` [9b5fca2d]: Text copied from the normal sprint into the fast sprint's skill is refused, because the rule is already stated here.
+- `fixes-are-fixups` [b1fe552f]: Fixes are fixup commits on fix branches cut from the sprint branch, never on the sprint branch itself.
+- `orchestrator-autosquashes-once` [2cbf7fb2]: The orchestrator alone collects the fixes and tidies the sprint branch history, once.
+- `fixup-keeps-the-scope` [53e53ee8]: A fixup keeps the scope of the commit it corrects, because the squash keeps that commit's subject.
+- `no-autosquash-under-live-work, autosquash-is-bounded` [13f8e2fe]: The squash waits while a ticket still has an open worktree or a live branch, and runs only after execution.
+- `checked-again-after-the-squash` [cb874250]: After the squash, CI and the global review run again in full before the sprint's pull request is marked ready.
+- `human-at-gate-3` [a32b1701]: A person merges the sprint's pull request, whatever the autonomy level: gate 3 stays human.
 - `green-merges-without-a-verdict, red-does-not-merge` [b8356cc5]: Merging needs only green CI: a ticket with green CI merges without a verdict of its own, and red CI is refused.
 - `pending-is-not-approved` [da0a94c6]: A merged ticket with no global review yet is reported as pending global review, never as approved.
 - `union-of-reviewers` [8ec62e7e]: Each ticket draws its reviewers, pooled for the global review. One business-impact ticket draws the business role for the whole review.
 - `small-ticket-adds-no-reviewer` [1d127d43]: A small, obvious ticket adds no reviewer, and a missing required reviewer stays missing.
 - `contradiction-between-tickets` [76a23ee4]: Two tickets that each pass alone but contradict each other are reported by the global review as a finding.
 - `sprint-verdict-serves-every-ticket, no-sprint-verdict-is-not-run` [faa98a3b]: Every ticket is run at gate 2 if the sprint PR has a signed verdict, and not run, with its cause, if it has none.
+- `missed-label-reads-as-not-run` [107f1d9c]: A ticket missed by the labelling is read as a normal one, and its review reported not run.
+- `verdict-posted-by-the-role` [53980b68]: After the global review, the verdict on the sprint's pull request is posted by the role itself.
 - `fixup-has-its-targets-scope, wider-fix-is-its-own-commit` [b53dc4b7]: A fixup carries its target's scope, and a fix that widens that scope is a commit of its own.
-- `rerun-before-the-pr-opens` [ea6aaa5a]: The sprint PR opens only after CI and the global review pass again on the squashed state.
-- `human-merges-the-sprint` [815f8e4e]: A sprint PR that has cleared its checks and holds a verdict is merged by a person, whatever the auto-merge setting.
+- `rerun-before-the-pr-is-ready` [b6fdf461]: The sprint pull request is marked ready only after the checks and the global review pass again.
+- `human-merges-the-sprint` [fc5d25af]: A sprint PR that has cleared its checks and holds a verdict is merged by a person, whatever the auto-merge setting.
 - `normal-sprint-untouched` [88e1fe67]: The normal sprint's skill keeps its per-ticket path, per-issue verdict and gate 2 completeness check exactly as they are.
 - `absent-sprint-verdict-blocks-gate-3, sprint-verdict-meets-condition-4` [c9f12229]: Without a verdict on the sprint PR, gate 3 does not open unattended. With one, every ticket meets condition 4.
 - `label-on-every-ticket` [1dc77fbd]: Each ticket carries the fast sprint's label before it starts.

@@ -1,16 +1,22 @@
 # Comment se calculent les réglages d'un module [3d3c42bd]
 
+- `### layers` [5a09029c]: Quelle valeur gagne: Les trois endroits où écrire un réglage, et lequel compte.
+- `### empty-values` [be8d508d]: Les clés laissées vides: L'effet d'une clé, d'un bloc ou d'une liste vide.
+- `### failing` [ae529b66]: Quand les réglages manquent: Ce que fait un module qui ne trouve pas ses réglages.
+- `### old-shape` [93de86dd]: L'ancienne façon d'écrire: Comment les anciens fichiers de réglages sont encore lus un temps.
+
 - `serves` [978a2d27]: Vous réglez le projet, un module ou votre seule machine, et vous savez quelle valeur l'emporte.
 - `origin` [ac868512]: Les réglages étaient rangés à deux endroits, sans dire lequel gagnait.
-- `three-layers` [4de1e42f]: Trois couches se superposent, la dernière gagnant : réglages communs, paramètres du module, puis réglages locaux, jamais versionnés.
+- `three-layers` [25fda8ce]: Trois niveaux s'empilent, le dernier gagne : les réglages communs, puis ceux du module, qu'une application peut changer pour elle, puis votre fichier local, jamais enregistré dans Git.
 - `order-decides` [c62fa470]: L'ordre des couches décide, et rien dans l'écriture d'une valeur ne le change. Il est écrit là où sont les couches, donc vérifiable.
 - `own-key-in-params` [a1d698ed]: Une clé lue par un seul module va dans ses paramètres. Les réglages communs ne portent que ce qui n'appartient à aucun module.
 - `per-machine-layer` [c93dce4f]: La couche locale laisse une machine garder sa propre valeur. Deux machines peuvent donc lire des valeurs différentes, pour les mêmes modules : interrogez l'outil.
-- `value-never-absence, what-a-higher-layer-keeps` [b25d5b1e]: Une clé écrite sans valeur ne compte pas, et la couche dessous répond. Un bloc vide garde tout ce qui est dessous, une liste vide le remplace.
+- `value-never-absence, what-a-higher-layer-keeps` [0a95874a]: Une clé écrite sans valeur ne change rien : la valeur du dessous reste. Un bloc vide garde tout ce qui est dessous, et une liste vide le remplace.
 - `no-other-subtraction` [8d83d769]: Aucune autre couche ne retire ce qui est dessous : une clé vraiment absente doit être supprimée dans la couche qui la porte.
 - `read-through-the-cascade` [8b1eb4b3]: Un module lit ses réglages par la cascade, jamais directement dans le fichier, ce qui ignorerait les couches locales.
 - `names-its-retired-nest` [f4f5d159]: Un module qui lit encore une ancienne rubrique la signale au résolveur, qui ne réconcilie que ce qui lui a été signalé.
 - `unresolved-stops` [08e2bcc1]: Un module qui ne peut résoudre ses réglages nomme ce qui manque, suggère une solution, et s'arrête, sans jamais recourir aux défauts.
+- `a-diagnostic-reports` [0ec6f650]: Une commande faite pour trouver les problèmes ne s'arrête pas : elle note les réglages manquants comme un problème de plus.
 - `defaults-said-out-loud` [98a47158]: Un module peut avoir un défaut pour un réglage accessoire, et le dit quand il s'applique. Jamais pour ce qu'il sert à résoudre.
 - `unresolvable-is-never-cleared` [cfec48bf]: Une configuration devient irrésoluble seulement si aucune couche ne porte son bloc, jamais parce qu'on l'a vidé.
 - `provenance-names-what-answered` [d9d202c8]: Une couche qui ne porte plus que des clés nues n'est pas citée parmi celles qui ont répondu.
@@ -23,7 +29,7 @@
 - `shared-key-stays-in-the-base` [436ac409]: Une clé que plusieurs modules lisent reste dans les réglages communs, et tous la voient sans qu'il faille la déplacer.
 - `raw-read-misses-overrides` [a1e7e813]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
 - `unresolved-says-so` [6f0b1708]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
-- `diagnostic-still-runs` [909b658d]: Une commande de diagnostic tourne même si les réglages ne se résolvent pas, et range cet échec parmi ses vérifications.
+- `diagnostic-still-runs` [b8e20f5c]: Une commande de contrôle tourne encore quand les réglages sont illisibles, et signale le problème.
 - `shape-never-outranks-layer` [465c4739]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
 - `both-shapes-in-one-layer` [383c3c01]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.
 - `finished-migration-resolves` [3050881d]: Un module qui nomme une ancienne rubrique, que nulle couche ne porte, se résout quand même, sans rien en tirer.

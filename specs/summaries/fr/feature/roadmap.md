@@ -1,9 +1,12 @@
 # La feuille de route [e99586ac]
 
+- `### card` [2d38eb5b]: Ce que montre une carte: L'avancement, les couleurs et les boutons d'un sprint.
+- `### disagreement` [69712679]: Quand état et tickets divergent: Ce qui se passe si un sprint est dit fini et que ses tickets ne le sont pas.
+
 - `value` [ae392940]: Vous demandez à une session de prendre des lots de tickets en compte : l'agent les planifie en sprints, et vous lisez dans un volet ce que chacun contient et ce que vous pourrez vraiment essayer à sa fin.
 - `measure` [3f8f1353]: Rien n'est mesuré aujourd'hui : on juge la valeur en essayant la feuille de route dans une session.
 - `only-what-was-recorded` [63fcc1e6]: La feuille ne lit que les colonnes du tableau, pas l'état des tickets : elle ne garde que ce que l'agent a noté, et le dit. Le suivi GitHub est facultatif.
-- `what-it-is-not` [f117d5b5]: Ce n'est ni le tableau ni un planificateur : aucun plan n'est calculé, et un statut affiché est le dernier noté.
+- `what-it-is-not` [d1e0f974]: Ce n'est ni le tableau ni un outil de planification : aucun plan n'est calculé.
 - `progress` [af1b80c2]: La progression est le nombre de tickets terminés sur le total, d'après les seuls statuts que l'agent a notés.
 - `possibly-stale` [469cc96b]: Un sprint que l'agent n'a pas noté dans la session en cours est marqué possiblement périmé, même après un rechargement.
 - `state-against-tickets` [78a031fb]: Un état qui contredit ses tickets est refusé, sauf si l'agent écrit que l'état l'emporte, avec `overwrite: "tickets"`.

@@ -1,7 +1,9 @@
 - `serves` [b5ef9f12]: You see the modules really declared, not an agent's memory of them, and which are missing.
-- `read-never-remembered, checked-against-the-runtime` [15604ccb]: The modules a project chose are read from its configuration, never from memory, then checked against what is installed.
+- `unmet-dependencies-elsewhere` [ed7fdb61]: Not covered here: an installed module that lacks something it needs.
+- `read-never-remembered, checked-against-the-runtime` [436b42a1]: The modules a project and its apps chose are read from its configuration, never from memory, then checked against what the machine has.
+- `each-source-in-its-place, every-scope-and-folder` [e00318c8]: A shared or local module is looked for in its own folder, not among installed ones. The modules of each app are checked too.
 - `closes-by-running-the-script` [f2083476]: Skills that show the modules end by running the status script, without retyping its table.
 - `reporting-is-not-resolving` [23322674]: Nothing calls the script to find out who provides what, and it never resolves a name for an agent.
 - `two-streams` [78a38c5e]: The script writes the configuration to standard output, unchanged, and the state of your machine to standard error.
-- `four-signals` [61d027d9]: A declared module counts as absent when its entry is missing, disabled, from another project, or its folder is gone.
-- `absent-module-named` [1cf5a190]: Out of scope: the dependencies of a present module. An absent module is reported on standard error only, with its source and install command.
+- `four-signals` [35cc14f5]: A declared module counts as absent when its entry is missing, disabled, from another project, or its folder is gone.
+- `absent-module-named` [59ef5a18]: When a declared module is missing, you get a short note with its source and how to install it. The main output does not change.

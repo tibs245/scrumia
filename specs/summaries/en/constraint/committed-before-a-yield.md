@@ -1,7 +1,7 @@
 - `protects` [670fdc08]: Work done before a pause is not lost, and the reviewer sees what was really done.
 - `origin` [38db7eaa]: The tool running the agents may delete their working folder during a pause.
 - `commit-before-yield` [21cc7a4a]: Before any pause that hands the next move to someone else, a run commits its work to the ticket's branch.
-- `no-list-of-yields` [03033edd]: The rule covers every pause, even ones that no list names yet.
+- `no-list-of-yields` [4e41117d]: The rule covers every pause, even ones that no list names yet.
 - `the-branch-carries-the-work` [54984617]: The branch, not the working copy, carries the work, since a copy can vanish during a pause. Uncommitted work cannot be counted on.
 - `uncommitted-is-not-reviewed` [75aabd74]: A reviewer reads the branch, so uncommitted work is not under review.
 - `review-reads-a-commit` [45dd8e92]: When a review starts, the work is already on the ticket's branch, so the reviewer reads a commit.

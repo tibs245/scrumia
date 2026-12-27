@@ -1,5 +1,9 @@
 # Le studio : la documentation sous la main [99961713]
 
+- `### pages` [24227f66]: Les pages affichées: D'où viennent les pages et combien il peut y en avoir.
+- `### safety` [d0ace816]: Ce qui est protégé: Ce qui n'est jamais lu, lancé ou emporté.
+- `### reading` [0c8c2e3f]: Trouver et lire une page: Comment atteindre une page et passer de l'une à l'autre.
+
 - `value` [6e7a65a2]: Pour qui construit ou relit le projet, les bonnes pratiques sont à une recherche près, et non dans le dossier d'un module.
 - `measure` [d5ece033]: Pas encore mesuré : on demande aux personnes si elles ouvrent les guides de leurs modules depuis cette section.
 - `sources` [1343a652]: La section réunit les guides des modules et les fichiers nommés, chaque page disant sa source.

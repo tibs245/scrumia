@@ -1,0 +1,3 @@
+- `value` [c3694f5a]: During a long session, what waits for you, where each ticket stands and what comes next stay in sight.
+- `measure` [80e55438]: Nothing measures it yet: we ask people whether they still scroll back to know where things stand.
+- `one-session` [95129f91]: These panels follow one conversation on one machine. The state seen by all is in the tickets.

@@ -1,15 +1,19 @@
 # Des modules à assembler [06f4658b]
 
+- `### adopting` [0c2008a6]: Prendre un module: Comment un projet obtient un module, et d'où il vient.
+- `### connecting` [13e294f9]: Comment les modules se relient: Comment un agent apprend ce que chaque module apporte.
+- `### words` [32d729ff]: Les mots employés: Ce que veut dire chaque mot du sujet.
+
 - `value` [df77fc41]: Un projet déclare dans une liste unique les modules qu'il fait tourner, et ne prend que ce dont il a besoin plutôt que toute la méthode. Les réponses de référence peuvent changer sans casser ses propres choix.
 - `measure` [63e41983]: Rien ne compte combien de projets font tourner quels modules : les modules choisis se lisent projet par projet, sans être additionnés.
 - `routing-first` [95e7e1a0]: Avant tout, les modules choisis orientent l'agent vers l'essentiel de sa tâche, pour qu'il lise peu. Adapter un module en découle, sans en être le but.
 - `documentation-and-data, no-capability-registry` [5f43e271]: Les modules se relient par la documentation et les données, jamais par une recherche cachée, comme un registre de capacités.
 - `claude-md-table, directive-table-later` [eddeec03]: Le tableau de `CLAUDE.md` liste les modules branchés, écrit une seule fois. Le tableau des consignes se calcule à la demande, une fois la tâche connue.
-- `declared-not-copied, native-marketplace` [15aced86]: Un projet adopte un module en le déclarant dans ses réglages, jamais en le copiant. La distribution passe par la marketplace de Claude Code, sans installeur maison.
-- `one-repo-one-marketplace, external-sources` [fba4b0f6]: Les modules de ScrumIA viennent d'un dépôt unique, qui sert aussi de marketplace : un changement, une pull request. Un module tiers peut déclarer sa propre source.
-- `role-ships-with-its-capability` [255f1ad1]: Un module peut fournir le rôle permanent qui veille sur sa capacité, et ce rôle rejoint la liste unique des rôles.
-- `versioning-elsewhere, module-contracts-elsewhere` [5d601599]: Hors champ : les versions, la migration et les réglages propres à chaque module. Cette fonctionnalité établit seulement qu'un module peut être branché dans un projet.
-- `summary-accuracy-unchecked` [18af83ec]: Hors champ : rien ne peut dire si le résumé d'une consigne correspond encore à son fragment, et aucun contrôle n'est prévu.
+- `declared-not-copied, native-marketplace` [4a2c6be7]: Un projet prend un module en l'inscrivant, sans jamais le copier. La boutique de Claude Code livre les modules.
+- `one-repo-one-marketplace` [36687a3f]: Les modules de ScrumIA viennent d'un dépôt unique, qui sert aussi de marketplace : un changement, une pull request. Un module tiers peut déclarer sa propre source.
+- `role-ships-with-its-capability` [7ab039ad]: Un module peut apporter le rôle qui veille sur son sujet. Ce rôle rejoint la liste unique des rôles, avec le nom du module.
+- `versioning-elsewhere, module-contracts-elsewhere` [109d3029]: Hors champ : les versions, la migration et les réglages propres à chaque module. Cette fonctionnalité établit seulement qu'un module peut être branché dans un projet.
+- `summary-accuracy-unchecked` [f175c5e3]: Hors champ : rien ne peut dire si le résumé d'une consigne correspond encore à son fragment, et aucun contrôle n'est prévu.
 - `no-interface` [abf3660f]: Cette fonctionnalité n'a pas d'écran propre : les pages du site présentent les modules choisis, sans les mettre en œuvre.
 - `schema-ships-with-the-skill` [ca53b8b4]: La référence champ par champ des fichiers de données est livrée avec l'outil installé, et non ici, pour rester fidèle à sa version.
 - `slot` [8ce8dce8]: Un emplacement est une question que le projet tranche une à une, et non une unité du mécanisme.

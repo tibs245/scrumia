@@ -1,3 +1,7 @@
+- `### kept` [2f219c3a]: Where your choices stay: Your choices are yours, and follow you from project to project.
+- `### look` [23cfe538]: How the screen looks: Letters, colours, symbols and movements.
+- `### words` [7e3e8672]: Your reading language: The language of the studio and of the project texts.
+
 - `value` [345ad856]: For anyone who reads specs for hours, or whom the usual typeface tires, one choice holds in every project without imposing it on others.
 - `measure` [49d0f5b4]: Nothing measures it today. The people who use the studio are asked whether they changed it.
 - `personal, applied-at-once` [1d09b7b0]: A choice holds for all your projects: it lives in your configuration folder, never in the repository, and applies at once.
@@ -13,9 +17,9 @@
 - `file` [e5e86fec]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
 - `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
 - `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
-- `widest-typeface-fits` [a0dd30d5]: With OpenDyslexic on a 390-pixel screen, the main screens never scroll sideways.
+- `every-typeface-fits, widest-typeface-fits` [b53895dd]: Whatever the typeface, the screens fit: you never scroll sideways, even on a phone.
 - `both-languages-whole` [a0c19604]: With the interface in French, no sentence of the studio stays in English on any screen.
 - `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.
 - `read-in-another-language` [1c228021]: Changing the language of the texts does not change the interface, and the search finds the words of that language.
 - `night-colours-are-their-own` [e898efe6]: The heads and the drawings do not keep their day colours at night.
-- `no-word-cut` [6f4c226e]: With OpenDyslexic, no word is cut in two, whatever the width.
+- `no-word-cut` [6f4c226e]: With OpenDyslexic, words stay whole at any width.

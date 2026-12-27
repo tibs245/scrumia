@@ -1,5 +1,10 @@
 # Recevoir une idée sans l'étudier deux fois [3a356d2a]
 
+- `### submitting` [657360dd]: Avant de noter une idée: Ce qui est montré d'abord, et quand l'idée est écrite.
+- `### comparing` [4c2bee58]: Comparer deux textes: Comment le studio repère des textes qui disent la même chose.
+- `### model` [55c5307a]: Choisir un modèle: Quel modèle compare les textes, et ce qui se passe sans lui.
+- `### privacy` [cd409c77]: Clés et textes privés: Où votre clé et vos textes peuvent aller.
+
 - `serves` [b453f71a]: Avant de proposer une idée, vous savez si elle est déjà tranchée ou refusée, et pourquoi.
 - `origin` [271d6511]: Les idées refusées n'étaient gardées nulle part : elles revenaient, et on les étudiait de nouveau.
 - `compared-on-entry` [8829efda]: Chaque nouvelle idée est comparée aux autres, refusées comprises, et aux règles, aux parcours et aux ADR. Ce qui lui ressemble s'affiche avant que rien ne soit écrit.
@@ -19,7 +24,8 @@
 - `cache-on-the-machine` [d2c350c8]: Ce que le modèle a lu est gardé sur votre machine : seul ce qui change est relu.
 - `limit-other-words` [1964455c]: Limite connue : avec un modèle, environ une idée reformulée sur six n'est toujours pas montrée. Sans modèle, elle est rarement repérée.
 - `known-choice-is-shown, written-once-looked-at` [6c079922]: Une idée déjà tranchée est affichée avec sa réponse, son auteur et sa date, sans rien écrire. Soumise à nouveau en nommant la décision consultée, elle est écrite.
-- `unrelated-goes-through, never-over-another` [5f746372]: Une idée qui ne ressemble à rien est écrite aussitôt. Un nom déjà pris est refusé, le fichier restant intact.
+- `never-over-another-file, never-over-another` [26ceae90]: Un nom déjà pris est refusé, et le fichier reste tel quel.
+- `unrelated-goes-through` [c2c48529]: Sans modèle, une idée qui ne ressemble à rien est écrite aussitôt.
 - `other-words-are-shown, without-a-model, model-changed` [f9eb6bce]: Une idée déjà tranchée s'affiche même dite autrement ou dans une autre langue. Sans modèle, la réponse dit que les mots ont été comparés. Avec un autre modèle, tout est relu.
 - `rule-said-twice` [b5e7dbeb]: Une règle écrite dans deux fonctionnalités est trouvée.
 - `key-kept-from-others` [cdd5daaf]: Un projet qui indique une autre adresse n'obtient pas votre clé.

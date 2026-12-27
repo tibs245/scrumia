@@ -1,13 +1,20 @@
 # Le format d'une fonctionnalité [5b1b4c30]
 
+- `### files` [8a86a10d]: Les fichiers d'une fonctionnalité: Les fichiers que porte une fonctionnalité, et qui le décide.
+- `### levels` [3c155e0b]: Métier et application: Ce qui parle du produit, et ce qui parle d'une application.
+- `### nesting` [a0b37e58]: Des fonctionnalités emboîtées: Quand l'une est rangée dans l'autre, et comment les relier.
+- `### where-to-write` [6b8f9a01]: Quel fichier reçoit quoi: Comment choisir le bon fichier pour une information.
+- `### writing` [681fd36e]: Quoi écrire ou laisser: Ce qui doit être écrit, et ce qui reste dehors.
+
 - `value` [b097d1dc]: Quiconque écrit ou lit une spécification a besoin de fichiers ciblés, aux limites déclarées : on ne charge que ce qui sert la tâche, et une absence veut dire quelque chose. Sans cela, chaque ticket devient une enquête.
-- `measure` [4edc1954]: Mesuré par le nombre d'anomalies que relève le contrôle de validation sur les spécifications, que l'intégration continue maintient à zéro.
+- `measure` [8c25b329]: Pas mesuré aujourd'hui : ce projet n'a plus de spécifications dans ce format.
+- `per-feature-format-only` [f0010827]: Cette page parle de l'ancien format, un dossier par fonctionnalité. Les nouvelles spécifications sont de petits fichiers qui s'incluent entre eux.
 - `targeted-files` [622c68a8]: Une fonctionnalité est un dossier de fichiers ciblés, chacun pour un seul angle et un lecteur défini. Ce n'est pas un document unique qui grossit sans fin.
 - `business-stratum` [177272c8]: Le niveau métier dit quoi et pourquoi, sans écran, API ni choix technique. Il sert de référence à l'autre niveau.
 - `app-stratum, app-to-app-stays-in-its-app` [ef391d98]: Le niveau application dit comment une seule application réalise sa part du métier, jamais deux. Une fonctionnalité peut citer une autre application sans la couvrir.
 - `app-without-a-parent` [e4fee39d]: Sans parent métier, une fonctionnalité d'application n'est admise que si elle est purement technique, et son index doit le dire. Sinon, écrivez d'abord le métier.
 - `references-go-up-or-across` [5f6bed3b]: Les renvois vont de l'application vers le métier, ou vers une autre application. Un index métier peut pointer vers sa réalisation, sans que ses règles en dépendent.
-- `referenced-never-copied, value-of-the-share` [9c511773]: Chaque règle n'existe qu'à un endroit, dans la fonctionnalité métier qui la possède. L'application y renvoie, ne garde que son propre cas et sa valeur, sans copie.
+- `referenced-never-copied` [bb1c5ea5]: Chaque règle est écrite une seule fois, dans la fonctionnalité métier qui la possède. Le fichier de l'application y renvoie et ne garde que son cas et sa valeur, jamais une copie.
 - `what-licenses-nesting` [988ceb99]: Imbriquer exige que le parent fixe ce que doit tenir toute réponse, l'enfant en étant une. Une dépendance ou une mention reste côte à côte, reliée.
 - `a-parent-is-a-full-feature` [2ea08bef]: Un parent porte tous ses fichiers obligatoires, avec un contenu propre. Aucun dossier qui ne sert qu'à contenir des enfants n'est admis, à quelque profondeur que ce soit.
 - `depth-bounded-by-structure` [ccb2fb40]: La profondeur tient à la structure, pas à un chiffre : un enfant d'enfant est légitime si chaque niveau a son contenu et une contrainte que le parent n'énonce pas.
@@ -26,12 +33,12 @@
 - `a-consumer-delegates` [145864a1]: Un consommateur confie l'écriture au savoir-faire du module, sans toucher à ses fichiers ni déduire l'ensemble de CLAUDE.md. Tant que le contrat ne le porte pas, il reste inconnu.
 - `four-mandatory-files` [64da7357]: Le module scrumia-specs déclare ses deux catégories ensemble, dans son catalogue. Quatre fichiers sont obligatoires partout : index.md, qa.md, CHANGELOG.md, business.md. Les autres sont testés sur leur contenu.
 - `closed-questions, declined-subjects-reported` [2309d99b]: Chaque sujet optionnel porte des questions fermées, avec une réponse par défaut. L'auteur signale les sujets écartés et la réponse qui les écarte.
-- `project-may-fix-a-subject` [af7e3dbd]: Un projet aux obligations stables peut régler chaque sujet : toujours requis, selon le contexte ou désactivé. Un sujet requis mais vide le dit, avec une date.
+- `project-may-fix-a-subject` [5c783464]: Un projet peut régler chaque sujet facultatif sur `always` (toujours), `context` (selon le cas) ou `never` (jamais). Un sujet obligatoire sans rien à dire le précise, avec une date.
+- `risks-on-one-scale` [29aac530]: Tous les risques sont notés avec la même échelle. Un risque accepté porte sa note, la raison, qui l'a accepté et quand le revoir.
 - `no-inline-history` [739d7aab]: Une spécification ne garde que sa version actuelle : ni « auparavant », ni section barrée.
 - `archi-only-in-a-cross-app-epic` [7ec75883]: `archi.md` n'existe que dans un grand chantier touchant deux applications ou plus, et décrit leurs échanges. Ni dans une application, ni hors des fonctionnalités.
 - `archi-dies-with-its-epic` [1a5b67a0]: `archi.md` est supprimé à la clôture du grand chantier, pas seulement délaissé. Ce qui doit lui survivre devient une décision d'architecture du projet.
-- `splitting-is-elsewhere, enforcement-is-tooling` [a4994634]: Hors champ : quand scinder une fonctionnalité, avec ses repères chiffrés, et les contrôles automatiques. Ceux-ci relèvent de la fonctionnalité qui les réalise, sans garantie ici.
-- `no-surface-of-its-own` [87e31795]: Le format est une convention documentaire : aucune donnée personnelle, paiement ni contenu réglementé, aucun risque de sécurité, aucune interface ni bibliothèque, et jamais deux applications touchées.
+- `splitting-is-elsewhere, enforcement-is-tooling` [03dad472]: Pas traité ici : quand découper une fonctionnalité, et un outil qui supprime les fichiers vides ou repère une règle écrite deux fois.
 - `enacted-by` [934cf346]: Aucune fonctionnalité d'application ne l'applique : le module scrumia-specs s'en charge, avec un outil pour créer et un autre pour parcourir.
 - `the-operational-catalogue` [ea9c212d]: Le catalogue opérationnel du module tient les angles, les catégories, les tests d'appartenance et la règle de décision. Chaque angle garde ses limites et sa liste de relecture à côté.
 - `created-because-it-has-content, no-file-saying-nothing` [285b00c3]: Un fichier optionnel existe seulement s'il porte un contenu concret. Sans sujet, aucun fichier, pas même un « sans objet ».

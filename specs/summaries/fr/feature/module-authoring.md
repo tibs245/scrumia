@@ -1,24 +1,32 @@
 # Créer un module [5fab3790]
 
+- `### guided-pass` [fb150a6d]: Les étapes guidées: Comment se passent la création et la modification d'un module, du début à la fin.
+- `### no-module` [812ed138]: Quand rien n'est créé: Les cas où un nouveau module est refusé.
+- `### location` [e930a31f]: Où commence un module: Un module commence au plus près de son besoin.
+- `### moving` [1e491f32]: Déplacer un module: Un module change de place sans qu'aucun de ses fichiers change.
+- `### taken-name` [40ffd7f3]: Quand le nom est pris: Un déplacement sur un nom déjà pris est refusé, avec deux issues.
+
 - `value` [f1cc9363]: Une procédure utile à plusieurs endroits devient un module conforme, fait en une seule passe guidée. Sans elle, le module serait improvisé, donc jamais contrôlé.
 - `measure` [cc83430e]: Un module produit par la passe doit sortir sans défaut au contrôle, et une promotion ne réécrit aucun fichier.
 - `the-pass, clean-on-the-first-check` [3a838dc3]: La passe pose des questions, refuse, et peut ne rien créer. Son résultat passe le contrôle du premier coup, sinon elle n'est pas finie.
 - `states-none-of-the-standard` [586f9f63]: La passe applique les règles de structure décrites ailleurs, sans jamais les recopier.
-- `created-where-first-used` [86c05c48]: Un module se crée à l'endroit le plus étroit qui couvre son besoin, et se déplace si ce besoin apparaît ailleurs.
-- `not-the-marketplace-first` [c9bdcf00]: Publier avant un second usage coûte une version et un délai à chaque correction. Commencer dans le projet ne coûte rien.
+- `created-where-first-used` [96a024ed]: Un module se crée au plus près de son besoin, et on vous dit jusqu'où va ce besoin pour que vous puissiez contester.
+- `not-the-marketplace-first` [9959fa3b]: Publier trop tôt rend chaque correction coûteuse. Avant de publier, on vous dit à quoi cela engage : des numéros de version et un délai de préavis.
 - `promotion-moves-never-reshapes` [7f2d961c]: La promotion déplace le module et ses déclarations, sans réécrire ses fichiers. Ce n'est ni une publication ni une hausse de version, mais l'une ou l'autre peut suivre.
 - `the-manifest-does-not-move` [87814dc2]: La fiche du module reste identique lors d'une promotion, version comprise. La fiche de la marketplace en découle, jamais l'inverse.
 - `honest-from-creation` [384274f1]: Créé dans un projet, un module garde la fiche qu'il aurait partout, sans les seuls champs faux ici. La promotion n'ajoute rien au passage.
 - `demotion` [5094fa89]: Un module servant à un seul projet y revient. Les adoptants sont prévenus par la règle de versions, ou le vide est signalé.
-- `editing-is-the-same-pass, names-the-commit-signal` [49ccdfe3]: Modifier suit la même passe et le même contrôle, sans raccourci. La passe nomme le type et la portée du commit, sans annoncer de niveau.
+- `editing-is-the-same-pass, names-the-commit-signal` [ca7f0224]: Modifier un module suit les mêmes étapes et le même contrôle, et les anciens défauts sont montrés à part. Le changement est étiqueté, sans dire son ampleur.
 - `below-the-threshold, enumerates-no-destination` [b6d5199a]: Une règle permanente, ou moins d'environ trois préoccupations distinctes, ne fait pas de module. La passe renvoie vers l'arbre de placement, sans le recopier.
-- `no-slot-for-a-module` [d922bd7e]: Pas d'emplacement nouveau sauf si un vrai projet le remplirait autrement. Sinon, une capacité en plus, ou un module sans emplacement.
-- `refusals-not-guidance` [b9874053]: Ces règles sont écrites comme des refus, car un agent à qui l'on demande un module en créera un.
-- `writes-nothing-for-nothing` [05ab551a]: Quand il n'y a rien à écrire, la passe n'écrit rien. Un espace réservé compte comme un défaut.
+- `no-slot-for-a-module` [58c174bc]: Pas d'emplacement nouveau sauf si un vrai projet le remplirait autrement. Sinon, une capacité en plus, ou un module sans emplacement.
+- `refusals-not-guidance` [77e6a70f]: Ces règles sont écrites comme des refus, car un agent à qui l'on demande un module en créera un.
 - `who-checks-the-manifest` [3f69ae7e]: Le contrôle impose les champs du schéma de la fiche. L'audit vérifie qu'une publication nommée existe.
-- `no-promotion-onto-a-name-in-use` [3633e996]: Une promotion sur un nom déjà occupé est refusée avant tout déplacement, en nommant le module en place, sa source et les noms qu'il capturerait.
+- `no-promotion-onto-a-name-in-use` [c5ee6a18]: Un module ne peut pas être déplacé là où son nom est déjà pris. Rien n'est modifié.
+- `refusal-names-the-collision` [f760fd86]: Le refus dit quel module porte le nom, d'où il vient et quelles commandes seraient confondues.
 - `two-ways-out, carried-at-the-moment-of-the-move` [00d28268]: Deux voies restent : renommer avec le délai de versions, ou changer de destination. Seul un nom encore porté au moment du déplacement compte.
-- `no-mechanics-here` [3dae802e]: Aucun mécanisme ici : le contrôle et la recherche hors marketplace sont décrits ailleurs, la passe est un savoir-faire de l'agent.
+- `no-mechanics-here` [fe95c328]: Hors champ : le fonctionnement du contrôle, et la façon de trouver un module hors de la marketplace.
+- `a-skill` [74758e2d]: Les étapes guidées sont un mode d'emploi pour l'agent, livré avec le module noyau.
+- `slot-defined-elsewhere` [f8b2de4a]: Hors champ : ce qu'est un emplacement, expliqué avec le choix des modules.
 - `first-run-clean` [5485d606]: Si le besoin a au moins trois sujets distincts et qu'aucun module n'y répond, une passe complète donne un module accepté sans retouche.
 - `this-projects-need` [e445432a]: Un besoin propre au projet donne un module dans le projet, et la portée déduite est annoncée pour être contredite.
 - `one-persons-need` [da147667]: Le besoin d'une personne sur ses projets donne un module dans le dossier partagé, atteint par la résolution prévue, sans chemin propre à la passe.

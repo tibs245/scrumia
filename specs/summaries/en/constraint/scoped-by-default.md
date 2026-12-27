@@ -1,3 +1,3 @@
 - `protects` [e4828b94]: Teams outside the usual setup can still use the module, and the others are not bothered by it.
-- `extends-the-implementation-modules` [ccf19aea]: The module extends the implementation modules concerned. A project using one gains what the module brings, and one using none pays nothing.
+- `extends-the-implementation-modules` [a8a71e29]: The module is made for certain implementation modules. An app gets what it brings only if it lists it, and other apps pay nothing.
 - `taken-directly` [441cf1d0]: A project without these frameworks can use it directly as an implementation module. Limiting it to one framework is only a default, not a requirement.

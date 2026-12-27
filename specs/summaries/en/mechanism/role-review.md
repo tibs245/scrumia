@@ -1,25 +1,30 @@
+- `### need` [8246dc4f]: When a review is needed: Which changes get a second reader.
+- `### outcome` [2715bcb1]: What gets written down: The three possible results of the check.
+- `### verdict` [7d0fc37f]: Who writes the verdict: The reviewer writes it, and a missing one starts the review.
+- `### gap` [34d63b86]: When the label was wrong: The warning sent when a change was bigger than announced.
+
 - `serves` [540f9d4a]: Before merging, you know a second reader checked the change, or that nobody did.
-- `origin` [d5752afc]: Validation was split into stages: you are not asked about everything, yet agents are still checked.
+- `origin` [de74f18b]: Checks were split into stages so you are not asked about everything. A role reading its own work was tried and missed a lot.
 - `routed-by-the-diff` [cfa00ff3]: Gate 2 is routed by what the change really does, not by the label alone. A gap between the two reports nothing on its own.
 - `small-and-obvious-needs-none` [4c48bc1f]: No role review when the ticket is size S, at low or medium risk, with no business impact, and a rule or a practice already gives the answer.
 - `business-impact-is-reviewed` [e244f025]: Any business change, whether a rule, a term, an amount or a legal commitment, is read by the business role with tech, even if small.
 - `in-doubt-it-is-reviewed` [0522d249]: If any of the three conditions is in doubt, the review happens. The executor may ask for it, but never goes without it alone.
-- `when-the-gap-is-a-signal` [edcc3973]: A gap becomes a scoping signal if the scope questions, asked of what was touched, would give a higher size than the label.
-- `signal-goes-to-the-manager` [5e112e71]: The signal goes to the manager, who set the label and routes on it.
-- `signal-is-recorded` [8bf7f89c]: The signal is recorded on the work, not merely mentioned, because the retrospective reads traces, not conversations.
+- `when-the-gap-is-a-signal` [0eef9fa3]: A gap becomes a scoping signal if the scope questions, asked of what was touched, would give a higher size than the label.
+- `signal-goes-to-the-manager` [fa5fcfe8]: The warning goes to the manager, who chose the size label.
+- `signal-is-recorded` [eaa62701]: The warning is written on the work item, not just said, so it can be counted later.
 - `nothing-owed-on-receipt` [6b1133bb]: What the manager owes on receiving the signal is written nowhere, on purpose, and is not inferred from receiving it.
-- `signal-venue-is-the-trackers` [07b91942]: Where the signal is recorded is up to the tracker. Without a tracker, the obligation remains in full.
+- `signal-venue-is-the-trackers` [f8415585]: Where the warning is kept is decided by the tracking tool.
 - `outcome-is-recorded` [8ced4073]: A ticket is complete at gate 2 only when its review outcome is recorded: run, not required, or not run.
 - `state-run` [788c9439]: "Run": the review took place with the role, and a verdict is attached. How the role was reached does not matter.
 - `state-not-required` [15911fd1]: "Not required": the change is small and obvious. The gathering derives it from the labels and the diff, never from the executor.
 - `state-not-run` [90d32b56]: "Not run": a required review did not take place with its role. Its cause is mandatory, and it is the only failure state.
 - `skip-is-a-cause` [f7861faf]: "Skipped" and "unreachable" are causes of "not run", not states.
-- `self-review-is-not-run` [d1d36db6]: A review done by the executor itself does not count as a role review, and stays "not run".
+- `self-review-is-not-run` [3cb442c0]: A review done by the executor itself does not count as a role review, and stays "not run".
 - `same-decision-whatever-the-cause` [a14b562b]: Faced with a required and missing review, the human takes the same decision at merge, whatever the cause.
-- `the-role-records-it` [f3ed15cb]: The verdict is written by the role's agent, on the ticket, never by the executor, since a record written by the same run vanishes with it.
-- `attributable-or-absent` [099fd144]: A verdict that does not name its role counts as absent, so "not run". The executor's report is not a record.
-- `orchestrator-net` [62896407]: If a role's verdict is missing at gate 3, the orchestrator triggers the review itself, on a verifiable absence.
-- `who-says-the-rest` [6f9eb9d7]: The words of a verdict, its line and its carrier are defined elsewhere. Without a tracker, the obligation remains, and an absence counts as "not run".
+- `the-role-records-it` [a37a92e8]: The role writes its own verdict on the ticket. In a fast sprint, it writes it on the sprint's pull request.
+- `attributable-or-absent` [e4323763]: An unsigned verdict counts as missing, and the ticket is not complete.
+- `orchestrator-net` [2fb2d31c]: If a role's verdict is missing at gate 3, the orchestrator triggers the review itself, on a verifiable absence.
+- `who-says-the-rest` [4c57d800]: The words of a verdict and where it sits are set elsewhere.
 - `small-label-business-diff` [34ba0273]: A size S ticket whose diff changes something for the business is reviewed by the business role, with tech, whatever the label.
 - `obvious-spec-edit-needs-none` [5427ac2c]: A size S ticket at low risk that adds a label required by the accessibility rules is reviewed by no role.
 - `small-but-risky-is-reviewed` [ff3ed3b1]: A size S ticket at high risk, such as a change to sign-in, is reviewed, even if it looks obvious.
@@ -32,3 +37,6 @@
 - `asserted-not-required-refused` [cc1927b8]: A ticket where the executor declares "not required" while the labels, the diff or a doubt call for a review is non-compliant.
 - `unsigned-verdict-is-absent` [37ba7802]: A verdict on the ticket that does not carry the role's signature is treated as absent, so "not run".
 - `net-returns-blocked` [017ca983]: A blocking verdict posted on the pull request leaves it open, returns the card to in progress, and has the gathering flag the ticket.
+- `executor-writes-no-record` [341aebda]: The agent who did the work never writes the verdict, not even to say there was no review.
+- `blocked-keeps-it-open` [d5ba4cff]: A blocking verdict keeps the change waiting, sends the card back to work and warns you.
+- `absence-triggers-the-review` [46930a9a]: With no signed comment, the review is started, whatever the agent said.

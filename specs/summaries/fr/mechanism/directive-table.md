@@ -1,5 +1,10 @@
 # Comment un agent sait quelles consignes appliquer [349cab31]
 
+- `### reading` [67d15f4d]: Lire le tableau: Ce que l'agent reçoit, et dans quel ordre.
+- `### registers` [04c28503]: Ouvrir une liste: Qui crée une liste de consignes, et qui peut y ajouter.
+- `### contributing` [dcc4b732]: Écrire une consigne: Ce qu'un module écrit pour ajouter ses consignes.
+- `### computing` [a038b941]: Comment il est calculé: Le tableau se construit à chaque demande, et rien n'est gardé.
+
 - `serves` [0d969e63]: L'agent reçoit en un seul tableau les consignes à suivre, au lieu de deviner ou de suivre une vieille copie.
 - `origin` [e6bd6794]: Une règle avait été recopiée cinq fois, et les agents suivaient les copies.
 - `skill-states-its-goal-and-stops` [6e200828]: Un savoir-faire principal dit son but et s'arrête. Ce qu'il applique vient des modules, en un tableau, jamais recomposé par l'agent.
@@ -13,10 +18,11 @@
 - `required-is-a-promise` [930dbd42]: Obligatoire est une promesse : chaque unité de travail concernée lui obéit, sinon l'agent apprend à ignorer la colonne.
 - `each-register-its-own-row` [f5a74211]: Un module apporte à chaque registre séparément : une même ligne partout montre qu'il n'a pas décidé à quoi chacun sert.
 - `pipeline` [b6e2059d]: Quatre étapes sans rien garder : trouver les modules, garder ceux de l'application, réunir les apports demandés, ajouter ceux du projet, tout ordonner.
-- `rank` [19e5aa37]: La portée vient de l'endroit où un module est nommé, jamais de ce qu'il dit de lui-même. L'ordre est fixe, donc reproductible.
+- `rank` [f5fccae7]: Les lignes du projet passent en premier, puis celles de l'application, puis celles de tout le projet. Les obligatoires d'abord, et le tableau ne change pas d'une fois à l'autre.
 - `no-grain-field` [40b28346]: Aucun champ ne laisse un module se dire technique ou transversal, affirmation invérifiable. Le projet tranche en écrivant sa propre ligne.
-- `resolved-at-every-call, writes-nothing-anywhere` [7b98fe5d]: Chaque appel relit les fichiers des modules et n'écrit rien : ni cache, ni fichier temporaire, ni verrou.
-- `keyed-files-and-a-flat-one` [148b711f]: Les apports sont groupés une fois sous le nom de leur registre, où une faute laisserait une consigne orpheline. Les dépendances restent une liste à plat.
+- `resolved-at-every-call, writes-nothing-anywhere` [e4eac34c]: Chaque demande relit les fichiers des modules et n'écrit rien du tout.
+- `keyed-files-and-a-flat-one` [7779be27]: Les consignes sont rangées sous le nom de leur liste. Les commandes dont un module a besoin sont écrites une par ligne.
+- `extends-not-jsonl` [2a57fcdd]: Écrire une consigne par ligne a été refusé : le nom de la liste serait bien plus répété, pour presque aucune place gagnée.
 - `bash-and-jq-only` [9109d1cf]: L'outil n'exige que `bash` et `jq`, lit le YAML avec un outil déjà présent, et n'ajoute aucune troisième dépendance.
 - `bash-three-two` [97168f92]: Sur macOS, l'ancien `bash` 3.2 lit mal une parenthèse fermante dans un motif `case` : le code utilise donc un test de suffixe.
 - `empty-register-answers` [136f10c8]: Sans apport, un registre donne un tableau vide, annoncé comme tel, et le savoir-faire poursuit sans erreur.

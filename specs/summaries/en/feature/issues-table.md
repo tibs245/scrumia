@@ -1,7 +1,11 @@
+- `### recording` [231e2964]: How tickets are recorded: What the agent writes down, and where it reads it.
+- `### sessions` [8b39dd76]: One table per session: Which table you find again, and how long it is kept.
+- `### pane` [4fd0a2d6]: What the pane shows: The list, its order and where statuses come from.
+
 - `value` [e0c74f20]: For whoever runs a long session: one table of each ticket named, to see where each one stands without rereading.
 - `measure` [33bad05f]: Not measured yet: the value is checked by trying the table in a session.
 - `one-tool` [3fcfdfa4]: The agent records each ticket with one tool: number, whether it was covered, status and what remains.
-- `reported-not-read, told-to-read-the-board` [5df1ba8d]: The agent must read the status on the board, then report it. The module never rereads the board and checks nothing.
+- `reported-not-read, told-to-read-the-board` [c90d2950]: The agent must read the status on the board, then report it. The module never rereads the board and checks nothing.
 - `tied-to-the-session-id` [84a594a6]: The table follows the session's id. After `/clear`, or a resume under a new id, it starts empty.
 - `thirty-sessions` [e5055e63]: The thirty most recently touched sessions keep their table. Older ones are dropped.
 - `what-it-is-not` [ee5c1c36]: It is not the tracking module: the table moves no ticket on the board. From other modules, it reads only the columns.
@@ -26,3 +30,4 @@
 - `failed-read-retried` [f005fa80]: A failed read is not kept: the next read reads the columns again, and the pane names them.
 - `named-done-column` [c6fb6724]: A ticket in the column `board.flow.done` names is no longer open. Without columns, the keys of `board.options` serve, the last one being done.
 - `open-tickets-first` [621283e8]: In the pane, open tickets come before the others, each group in number order, under the summary line.
+- `known-ticket-listed-once` [2b57e381]: A ticket already in the table is never listed a second time.

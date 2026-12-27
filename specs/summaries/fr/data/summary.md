@@ -1,10 +1,15 @@
 # Le résumé d'une brique [64391ba7]
 
+- `### writing` [909f883d]: Écrire un résumé: Ce qu'un résumé dit et comment il s'écrit.
+- `### languages` [837dfae5]: Lire en plusieurs langues: Les langues du projet et ce qui est traduit.
+- `### upkeep` [dbce7925]: Repérer les retards: Comment un résumé ancien ou absent est repéré.
+
 - `serves` [1a9165a9]: Vous comprenez ce que demande une règle avec des mots simples, peut-être dans votre langue.
 - `origin` [843d4daf]: Deux langues étaient imposées à tous, et personne ne voyait les phrases manquantes. D'où la liste.
 - `languages` [48fd2f40]: Le projet liste les langues dans lesquelles on le lit, et marque celle de ses spécifications. Une ligne de plus ajoute une langue.
 - `file` [65a61e31]: Chaque brique a un fichier de résumé par langue.
 - `line` [754a8e20]: Une ligne résume une règle, ou plusieurs qui disent la même chose. L'ordre des lignes est l'ordre de lecture.
+- `group-line` [bb99e724]: Un groupe a sa propre ligne : son nom, et une phrase sur ce que ses règles font ensemble.
 - `translated-title` [578e2051]: Une traduction donne aussi le titre de la brique.
 - `areas-translated` [967faffd]: Les noms des domaines, et ce qu'ils couvrent, sont traduits aussi.
 - `navigation-translated` [f093e1b6]: Les parcours et les passages entre écrans sont traduits aussi.
@@ -24,3 +29,4 @@
 - `out-of-place-refused` [93ee675c]: Un résumé est refusé si sa brique n'existe pas, si sa langue n'est pas listée ou s'il résume deux fois une règle.
 - `navigation-whole` [97181718]: Une phrase de parcours qui a changé, ou sans traduction, est nommée.
 - `no-rule-in-another-language` [559157e4]: Quand tout est résumé dans votre langue, vous n'en croisez pas d'autre en lecture courte.
+- `sums-up-what-exists` [c746fe2a]: Un résumé porte sur ce qui existe, dans une langue prévue, et dit chaque règle une seule fois.

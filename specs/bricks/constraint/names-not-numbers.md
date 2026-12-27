@@ -15,4 +15,4 @@
 
 ## Criteria
 
-- `old-identifier-resolves` (nominal): Given a fact converted from an older identifier, when that identifier is asked for, then its brick answers. Test: `an_old_identifier_still_finds_its_brick`.
+- `old-identifier-resolves` (nominal) proves `old-identifiers-still-lead-there`: Given a fact converted from an older identifier, when that identifier is asked for, then its brick answers. Test: `an_old_identifier_still_finds_its_brick`.

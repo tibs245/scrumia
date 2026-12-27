@@ -1,17 +1,23 @@
+- `### around` [aceab9ec]: Place and legend: Where the section sits and the words under the line.
+- `### steps` [6b2077fa]: How steps are drawn: The line, its marks and how they stay clear.
+- `### checking` [0cade787]: How it is checked: How one makes sure the drawing holds.
+
 - `value` [6743a9b3]: Visitors see seven steps on one line at a glance: three by a person, four by an agent. Without reading a word, they see the shape of the work.
 - `measure` [cac8ae11]: Nothing measures today how far people scroll or how long they stay on this section.
 - `what-it-does-not-own` [89e946b7]: The development flow owns the steps, and this section only shows them. The module legend and module pages belong to other features.
-- `the-section` [ac7801b4]: The section sits between the welcome banner and the chosen modules. Nothing in it is a button: you read it, you do not act on it.
-- `one-hairline` [b3ab5ce5]: The run is one thin line, with human steps above it and agent steps below. It is not seven boxes.
 - `drawn-by-its-component` [157de9ab]: Each step is drawn to the component specification: two variants, a text length limit, and what is forbidden.
-- `rail-on-a-narrow-screen` [31cd492b]: On a narrow screen, the line becomes a column with the same seven marks in the same order.
+- `the-section` [8e70f226]: The section sits between the top of the page and the list of slots. Nothing in it is a button: you only read it.
 - `legend-in-digits` [d6de7a3e]: The legend sits close to the run. It gives the count in digits, "3 of 7" and "4 of 7", never by position.
 - `three-moments` [1d9f0ac7]: Below the legend, the three human steps are also written out in sentences.
-- `wider-than-the-page` [5ecb8475]: Only the run extends past the page width, and only into the screen margins, never into the page margins.
+- `one-hairline` [b3ab5ce5]: The run is one thin line, with human steps above it and agent steps below. It is not seven boxes.
+- `two-lines-per-step` [bfe8e902]: Each step has a one line title and at most two lines of result. If it does not fit, the words are shortened.
 - `split-without-colour` [df266f75]: The split reads without colour: each step names its actor. Marks are filled or hollow, not two colours.
-- `measured-in-a-browser, reduced-motion-is-read-not-run` [a4e6eb1a]: An automatic check measures the pages in a browser, and fails when it finds none. Reduced motion is verified by reading the styles.
-- `two-lines-at-most` [4188d8de]: In both languages and at every width, titles fit one line and outcomes fit two, without widening the page.
+- `one-flare` [bff64c2c]: Only the three human steps glow once as they appear. Agent steps never glow.
+- `rail-on-a-narrow-screen` [31cd492b]: On a narrow screen, the line becomes a column with the same seven marks in the same order.
+- `wider-than-the-page` [5ecb8475]: Only the run extends past the page width, and only into the screen margins, never into the page margins.
+- `measured-in-a-browser, reduced-motion-is-read-not-run` [c2ec2a00]: A tool run by hand measures the page in a browser, and fails when it finds none. Reduced movement is checked by reading the styles.
+- `two-lines-at-most` [4188d8de]: From a phone to a very wide screen, in both languages, no title or result spills onto an extra line.
 - `three-of-seven-at-a-glance` [f7264a1f]: On a wide enough screen, three marks stand above the line and four below, with no sideways scrolling.
 - `readable-without-colour` [9832520e]: Without colour, each step stays readable: its actor is written out, the human mark is filled, the agent mark a hollow ring.
-- `one-animated-flare` [1e97638b]: One animated glow exists on the page, for the three human steps on arrival. Agent steps never glow.
+- `one-animated-flare` [1e97638b]: Looking through the whole home page, you find a single animated glow, on the human marks.
 - `at-rest-without-motion` [8adac099]: With reduced motion or without JavaScript, no mark glows, and each step is readable from the first frame.

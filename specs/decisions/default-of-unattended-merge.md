@@ -6,7 +6,8 @@
 - impact: medium
 - domain: technical
 - moment: design
-- about: constraint/unattended-merge.value-space-is-a-list
+- about: constraint/unattended-merge.nothing-allowed-by-default
+- about: constraint/unattended-merge.two-lists-of-paths
 - about: feature/dev-flow
 - settled: 2026-12-27
 - said: Chosen in the studio: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497
@@ -17,7 +18,7 @@
 
 ## Why
 
-- A person chose it: Chosen in the studio: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497
+- Categories were hard to read and could not say "everything except". Two lists of paths say what may merge and what never may, and nothing may without them.
 
 ## Context
 
@@ -35,4 +36,4 @@
 - `both`: Either one; `none` is read as an empty list.
   - for: No project breaks.
   - against: The tolerance stays for ever.
-- `own-answer`: Modification plus importante : Voir : https://github.com/tibs245/scrumia/pull/497
+- `own-answer`: By leaving `merge_without_person` out, or its `allow` empty: that is the default. The setting holds two lists of paths, `allow` and `never`.

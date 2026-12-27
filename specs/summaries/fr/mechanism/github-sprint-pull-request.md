@@ -2,8 +2,10 @@
 
 - `serves` [2792f424]: Pendant un sprint, vous voyez son plan à un seul endroit, et ses tickets se ferment ensemble.
 - `origin` [46413216]: Le plan du sprint devait être écrit quelque part avant le premier ticket : la pull request s'ouvre donc tôt.
-- `sprint-closes-every-ticket` [2bc2a009]: La pull request du sprint porte une ligne de fermeture par ticket, et les tickets se ferment à sa fusion. Celle d'un ticket ne ferme rien.
-- `opened-as-a-draft-at-design` [67066dd9]: Sur GitHub, la pull request du sprint s'ouvre en brouillon depuis la branche du sprint. Quand, et avec quoi dedans, c'est la conception du sprint qui le dit.
+- `ticket-prs-are-the-sprint-branchs` [367e0815]: Hors sujet : la pull request de chaque ticket, décrite par les règles de la branche du sprint.
+- `design-says-when` [6b06c18b]: Hors sujet : quand le brouillon s’ouvre et ce qu’il dit, fixés par la préparation du sprint.
+- `sprint-closes-every-ticket` [7be71e65]: La pull request du sprint porte une ligne de fermeture par ticket. Les tickets ferment quand elle fusionne.
+- `opened-as-a-draft-at-design` [1826d0bf]: Sur GitHub, la pull request du sprint s’ouvre en brouillon depuis la branche du sprint.
 - `completed-at-the-gather` [a839027f]: Au bilan, les fermetures s’ajoutent à ce même brouillon, qui devient prêt à relire, sans nouveau numéro.
 - `one-close-per-ticket, close-doubled-or-missing` [30964d47]: La pull request du sprint porte une fermeture par ticket, ni doublée ni oubliée.
 - `same-pull-request-at-the-gather` [7ce5489c]: Au bilan, c’est ce même brouillon qui reçoit les fermetures et passe prêt : aucune seconde pull request n’est ouverte.

@@ -2,7 +2,7 @@
 
 - `serves` [41bcabc9]: Il repère ce que seule une lecture montre, comme un fichier confus ou une règle recopiée.
 - `origin` [5603d552]: Un programme ne comprend pas le sens d'un texte, il fallait donc un lecteur.
-- `takes-what-has-to-be-read` [f036450b]: L'audit retient ce qu'il faut juger : un fichier qui répond à deux questions, un index qui garde du contenu, une règle recopiée au lieu d'être renvoyée.
+- `takes-what-has-to-be-read` [13334796]: L'audit traite ce qui demande une lecture : deux sujets dans un fichier, un index qui garde du contenu, une règle recopiée, un renvoi vers l'extérieur.
 - `a-skill-not-a-binary` [3c54aa3b]: L'audit est un savoir-faire de l'agent, pas un programme : une liste fermée de questions, posées une à une sur un seul fichier à la fois.
 - `no-rule-of-its-own` [4b0e4ea5]: Chaque question reprend une règle de la norme sous forme fermée, et l'audit n'en ajoute aucune. Le reste relève de la vérification de procédure.
 - `cheap-or-never-run` [8980b7ba]: Les questions sont assez simples pour le modèle le moins cher, sinon l'audit ne tournerait qu'une fois, à l'écriture de la norme.

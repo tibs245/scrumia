@@ -1,19 +1,25 @@
+- `### analysis` [5f207c26]: Looking at the batch: Who studies the tickets together, and when.
+- `### page` [d0c4afbc]: What the design says: What the short design page contains.
+- `### keeping` [4aec8807]: Where decisions are kept: Where the choices are written so everyone finds them.
+
 - `serves` [622016bd]: You see where tickets will collide before launch, and agents follow the same decisions.
 - `origin` [4ab00b53]: On a real project, work that passed separately broke once merged together.
+- `what-it-does-not-prevent` [4f02a6d6]: Out of scope: a removed name used again in a file created during the sprint. No footprint can see it.
 - `one-analysis-before-the-sprint` [34bccf6d]: The sprint design is made once, between the batch and the launch, by the roles concerned. Executors apply it without redoing it.
-- `on-the-branch-before-any-worktree, durable-decisions-are-spec-edits` [b2452210]: Durable decisions are specification edits, made on the sprint branch before any working copy is cut.
-- `the-spec-is-the-record` [aa3b38ad]: A decision written only in the page is not made: the specification is the record.
-- `footprints-are-the-input, crossed-by-a-tool` [ad07bc72]: Every ticket carries a footprint. The tool crosses them with today's code and flags clashes: it computes, the design decides.
-- `seams-first, then-one-section-per-app` [a328a6a6]: The design opens with what crosses several apps. Then it has one section per app, on the files that app touches.
+- `footprints-are-the-input, crossed-by-a-tool` [2e3a6583]: Every ticket carries a footprint. The tool crosses them with today's code and flags clashes: it computes, the design decides.
 - `model-the-project-names` [3f4c3a45]: The project picks the model that writes the page. Without a choice, the module's ceiling applies, and the presentation says so.
-- `bounded` [0d7daadf]: The design names surfaces, an order and shared decisions, never the inside of a ticket. One page, one meeting.
-- `the-rest-is-the-draft-pr` [15c30b94]: What holds only for this sprint, its order and conditions included, goes in its draft pull request. It opens before the first working copy; opening it only at the gather is a failure.
 - `validated-with-the-batch` [971b554f]: A person validates the batch and the design together, at the same moment. Launching stays their decision, and the design adds no gate.
-- `what-it-does-not-prevent` [05326770]: Known limit: a batch that removes a name used by another, in a new file, escapes the footprints. A final search stays the last net.
+- `seams-first, then-one-section-per-app` [a328a6a6]: The design opens with what crosses several apps. Then it has one section per app, on the files that app touches.
+- `bounded` [0d7daadf]: The design names surfaces, an order and shared decisions, never the inside of a ticket. One page, one meeting.
 - `sprint-design-stated-once` [f9001390]: The rule is written in one place only. Other texts point to it without repeating it.
+- `durable-decisions-are-spec-edits` [fd5cf4ce]: Lasting decisions are written in the specs, on the sprint branch, before any working copy is made.
+- `the-spec-is-the-record` [aa3b38ad]: A decision written only in the page is not made: the specification is the record.
+- `the-rest-is-the-draft-pr` [ab7f7294]: What holds only for this sprint, such as its order, goes in the sprint’s pull request.
+- `draft-before-the-first-worktree` [b573e0b9]: That pull request opens as a draft before the first working copy. Opening it only at the end is a failure.
+- `retired-names-are-grepped` [59d87b87]: The list of removed names is searched in the merged code, as a last net.
 - `shown-with-the-batch` [1131668e]: At validation, the batch and the design are shown together, with the seams first.
 - `no-design-or-no-seams` [f7ff3e15]: A batch launched without a design, or with per-app sections and no seams, is a failure.
-- `decisions-before-the-first-cut` [55311b45]: Shared decisions are recorded on the sprint branch before the first working copy, and every ticket branch starts from there.
+- `decisions-before-the-first-cut` [25360900]: Shared decisions are recorded on the sprint branch before the first working copy, and every ticket branch starts from there.
 - `decision-only-in-the-page` [51069eb6]: A decision present in the page but absent from the specifications is a failure.
 - `draft-pr-carries-the-order` [de90fc43]: Before the first working copy, a draft pull request carries the order, the merged lots and the conditions, and closes no ticket yet.
 - `crossing-reports-and-decides-nothing` [6720acb7]: The footprint crossing reports a vanished surface or a removal still in use, and decides nothing.

@@ -1,28 +1,37 @@
+- `### tree` [88b18026]: The tree of features: What the first screen shows, and what you can learn about one feature there.
+- `### search` [ba2bf144]: Searching from anywhere: How to find anything with one shortcut.
+- `### moving` [daab540f]: Finding your way around: The menu, the way back and the small movements on screen.
+- `### opening` [4c1a07f6]: Opening the window: What you see when the studio starts.
+
+- `parts-under-their-parent` [aad727a2]: The parts of a feature unfold under it. What an area shares comes last in its card, and what serves everyone has its own card.
 - `value` [3bd18e1f]: Anyone who opens the project finds what they came for, whatever their role. The tree shows what the product does, and one shortcut leads from anywhere to a feature, a rule or the right view.
 - `measure` [f041e852]: Nothing measures it today. It is judged by watching a newcomer find a feature they were told about.
 - `tree` [ca1d844f]: The window opens on every feature, one card per area in the project's order. A feature unfolds on its bricks, and those on their own bricks.
-- `no-area` [ffd9587a]: Features with no area each get a card of their own, last. Those still in the older format follow, marked as not yet converted.
+- `no-area` [ffd9587a]: Features with no area share one card, at the end. Those still in the older format follow, marked as not yet converted.
 - `tags` [e5a0b57e]: Marks say what a feature holds, computed from the specs. Those chosen above the tree keep only the features that carry all of them.
 - `marks-of-a-brick` [29542778]: Wherever a brick is named, a mark shows its kind by colour and frame, and its own picture. No two bricks share a picture.
 - `area-is-a-tag` [e9a791c9]: An area shows as a pale tag with its icon and name. What waits for a person stays blue, and colour is never alone.
 - `change-a-picture` [2e5f0e17]: The drawer offers another picture for a brick, among those no other brick carries, saved with it for everyone. The browser copy offers none.
-- `drawer` [1ad15121]: Choosing a brick opens a drawer with its purpose in plain words, contents, size, decisions, waiting ideas and links. On a wide window it sits beside the screen, which stays usable.
-- `views` [11d3df9e]: The menu gathers the screens by what you come for. What holds for all your projects is apart. It folds to its pictures.
+- `drawer` [dbd49451]: Choosing a brick opens a side panel: what it is for, what it holds, its decisions, ideas and links. On a small window, it covers the page and keeps the keyboard until closed.
+- `views` [6639b4ac]: The menu groups the screens by what you come to do. A screen with nothing to show is not there. The menu can be folded.
 - `where-one-stands, the-way-back-is-written` [ecbb076b]: A line at the top says where you are and leads back, step by step.
 - `movement-that-explains` [2ddf8426]: Short movements help the eye follow what changed. They can be turned off.
 - `opening` [841ca8cd]: The logo keeps you company while the project is read, then opens onto it. A click ends it at once.
-- `to-do` [a628706a]: What waits for a person gathers open questions, choices an agent made alone, ideas ready or unsorted, and inconsistencies. Tickets are not in it.
-- `quick-search` [e2bf1985]: Ctrl K, or ⌘ K on a Mac, opens the search from any screen. Empty, it offers the screens. Typing finds features, links, bricks, decisions, ideas and rules.
+- `to-do` [b65f4a7d]: What waits for you: open questions, choices an agent made alone, ideas ready or not sorted, and things that do not fit together.
+- `tickets-not-waited-for` [2f313cea]: Tickets are not in that list. They are on their own screen.
+- `quick-search` [2d105a55]: Ctrl K, or ⌘ K on a Mac, opens the search. At first it lists the screens. As you type, it finds features, links, bricks, decisions, ideas, paths and rules.
 - `keyboard-only` [acc2d319]: Arrow keys move through the answers, Enter opens the marked one, and Escape closes the search.
 - `whole-answers` [17b0d7a0]: From the search, one line leads to a page with everything close to the words typed.
 - `close-in-meaning, found-in-other-words` [0405efde]: With a model, the search also finds what is said in other words or another language. The answers by words show at once, without waiting.
+- `nothing-found` [8d3e8942]: When nothing is found, you are told. In the window, you can create it instead.
 - `which-project` [e2f3ec5f]: Opened outside a project, the window asks for a folder.
 - `opens-on-the-tree, unfolds-on-its-bricks` [ab1eeaa9]: Every feature shows in the tree, older ones marked as not converted, and unfolding a feature shows its bricks, then theirs in turn.
 - `drawer-without-leaving` [dc53c34a]: A drawer opened from the keyboard shows its whole purpose, and Escape closes it with the focus back on the feature.
+- `parts-unfold` [e41dab34]: Unfolding a feature shows its parts under it, and nowhere else.
 - `picture-for-everyone, picture-already-taken` [cc117ffd]: Choosing another picture changes only that brick's file. A picture another brick already carries is refused, and that brick is named.
 - `tags-narrow-the-tree` [2275e9eb]: Choosing a mark keeps only the features that have it.
 - `shortcut-to-a-feature, shortcut-to-a-view` [d6a30d56]: Without a mouse, the shortcut opens a feature from part of its name typed, and offers every screen while nothing is typed.
-- `no-answer-is-said` [9bc2a6cc]: Words that match nothing get a message saying so, and Enter leads nowhere.
+- `no-answer-is-said` [435fb013]: In the copy opened in a browser, typing words that find nothing shows a message, and Enter does nothing.
 - `escape-gives-the-focus-back` [277ecb39]: Escape closes the search and gives the focus back to the link that opened it.
 - `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.
 - `menu-folded-by-choice` [4ec0ae80]: A folded menu stays folded the next time.

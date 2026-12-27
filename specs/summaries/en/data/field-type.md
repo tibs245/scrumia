@@ -1,3 +1,6 @@
+- `### types` [2ab2ed6e]: The types one can write: Text, numbers, choices, dates and other data.
+- `### limits` [f6ef674d]: Limits both sides keep: What must be said so that nobody has to guess.
+
 - `serves` [ee85e376]: Whoever builds one side knows the size of each number, the length of each text and every possible value, without asking.
 - `origin` [5dd34f7f]: From a field named quantity, nobody could tell a small number from a large one or a decimal one.
 - `line` [108a8f75]: A field is one line: its name, its type with its limits, and what it is.
@@ -12,3 +15,4 @@
 - `no-file-nor-pattern` [25713330]: No type says a file, nor the shape of a text such as an email. A sentence and an example do.
 - `each-type-with-its-limits` [190d7d42]: Every type is read with its limits.
 - `told-in-words` [afae84cf]: The studio says a type in a few words, in the person's language.
+- `said-in-words` [55cd0efa]: The studio says each type and its limits in a few words of your language.

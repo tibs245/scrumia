@@ -1,7 +1,9 @@
 - `serves` [6722a164]: Whoever runs or works in a sprint sees its plan in one place, and its tickets close together.
 - `origin` [3f9655ac]: A sprint's design needed a home before the first ticket, so this pull request opens early.
-- `sprint-closes-every-ticket` [e748a8e3]: The sprint's pull request carries one closing line per ticket, and the tickets close when it merges. A ticket's own pull request closes nothing.
-- `opened-as-a-draft-at-design` [f2162d42]: On GitHub, the sprint's pull request opens as a draft from the sprint branch. When, and with what in it, is told by the design of a sprint.
+- `ticket-prs-are-the-sprint-branchs` [0708408d]: Out of scope: each ticket’s own pull request, which the sprint branch rules describe.
+- `design-says-when` [cf606150]: Out of scope: when the draft opens and what it says, which the sprint design sets.
+- `sprint-closes-every-ticket` [38be5b65]: The sprint’s pull request carries one closing line per ticket. The tickets close when it merges.
+- `opened-as-a-draft-at-design` [cad233b0]: On GitHub, the sprint’s pull request opens as a draft from the sprint branch.
 - `completed-at-the-gather` [e93276cc]: At the gather, the closing lines join that same draft, which becomes ready for review, with no new number.
 - `one-close-per-ticket, close-doubled-or-missing` [25d697f5]: The sprint's pull request carries one close per ticket, neither doubled nor missing.
 - `same-pull-request-at-the-gather` [0e43970f]: At the gather, that same draft receives the closes and becomes ready: no second pull request is opened.

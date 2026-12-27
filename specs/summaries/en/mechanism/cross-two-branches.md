@@ -5,3 +5,4 @@
 - `what-it-cannot-see` [c9c2cd3e]: Two facts that contradict only in meaning go unseen, so a person or an agent must read for them.
 - `found-on-real-branches, separate-facts-are-quiet` [4d95b8eb]: Two branches rewording the same fact fail the crossing. Branches writing separate facts cross with nothing reported.
 - `found-though-git-merges` [c759bc26]: A parameter added on one branch, and a brick included anew without it on the other, is a contradiction even if the merge is clean.
+- `two-branches-other-limits` [74ec7f84]: Two branches that give other limits to the same field are pointed out.

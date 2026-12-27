@@ -1,9 +1,14 @@
 # Le registre des questions et des décisions [fa856251]
 
+- `### reading` [29d823f5]: Lire les questions: La liste des questions et la présentation de chacune.
+- `### deciding` [5b62bdd0]: Donner sa réponse: Comment confirmer ou choisir, et à qui la question est posée.
+- `### translating` [97e301ca]: Lire en une autre langue: Une traduction à la demande, seulement pour aider à lire.
+- `### keeping` [392d2cb3]: Noter et ranger: Qui note une décision, et ce qu'elle devient quand elle ne sert plus.
+
 - `value` [b99fd1ad]: Vous voyez au même endroit ce qui vous attend et ce qui a été choisi sans vous, et pouvez changer avant que d'autres travaux s'appuient dessus. Les agents voient pourquoi une chose est ainsi avant de proposer autre chose.
 - `measure` [f3551b03]: Pas encore mesuré : on le verra si des choix non écrits sont trouvés en relecture, ou si des idées sont rediscutées après avoir été tranchées.
 - `an-agent-writes-its-choices, confirm-or-choose-otherwise` [0c07e3df]: Un agent qui tranche seul l'écrit, avec les options écartées. Vous pouvez confirmer, choisir autre chose ou répondre vous-même, et une confirmation garde ses raisons.
-- `the-rule-goes-in-the-spec` [5a4e7fb6]: Une fois tranchée, la règle entre dans la spécification. La décision garde son pourquoi et les options écartées. Un choix de structure du projet reste une décision d'architecture.
+- `the-rule-goes-in-the-spec` [ce9f5916]: Une fois tranchée, la règle entre dans la spécification. La décision garde la raison et les options écartées.
 - `archived-or-deleted` [e5701ddc]: Une décision qui ne sert plus est archivée : gardée avec ses raisons, hors des listes. La supprimer retire son fichier, sauf si une règle la cite encore.
 - `shown-with-the-feature` [d30a1ecb]: Lire une fonctionnalité liste en bref les décisions qui la concernent et celles de ce qu'elle inclut.
 - `translation-only-helps-reading` [1e90d411]: Les décisions restent dans la langue du projet. Une traduction est faite pour vous quand vous la demandez, puis oubliée. Ce qui est enregistré, c'est l'original, ou vos propres mots.
@@ -17,7 +22,7 @@
 - `translate-on-request` [e205a396]: Un bouton traduit les décisions en attente, ou celle qui est ouverte. L'original est à un clic, et reste écrit sous chaque option. Vos propres mots ne sont jamais traduits.
 - `message-for-agents` [03bac189]: Depuis la liste, une seule action rédige le message qui prévient les agents au travail de ce qui a changé.
 - `who-is-asked` [8f734a99]: Une question montre à qui elle s'adresse, avec sa photo, et une réponse montre qui l'a donnée. Vous voyez celles qui sont pour vous.
-- `named-in-the-settings` [c1418dd1]: Ceux qui décident sont nommés dans les réglages du projet : compte GitHub, sujets, et à partir de quel impact.
+- `named-in-the-settings` [912703d5]: Vous ajoutez ou changez les personnes qui décident dans les réglages du projet, onglet de l'équipe.
 - `put-away-from-its-page` [4b48a103]: On archive ou on supprime en bas d'une décision. Supprimer demande une confirmation.
 - `waits-until-confirmed` [55c2220a]: Une décision tranchée seule par un agent figure parmi ce qui attend la personne, jusqu'à ce qu'elle la confirme ou choisisse autre chose.
 - `own-answer` [e35935d7]: Une réponse que la personne écrit, sans retenir d'option, est gardée avec ses mots, comme tranchée par elle.
@@ -29,3 +34,4 @@
 - `named-then-asked` [62db20e1]: Une personne ajoutée dans les réglages apparaît sur les questions qui sont pour elle.
 - `archived-waits-no-more` [490aa113]: Une décision archivée quitte ce qui attend, et peut en ressortir telle quelle.
 - `cited-is-not-deleted` [f1b36a73]: Une décision encore citée par une règle n'est pas supprimée : le studio dit laquelle.
+- `architecture-choices` [8a10bde3]: Un choix sur la construction de tout le projet s'écrit ailleurs, dans son propre document.

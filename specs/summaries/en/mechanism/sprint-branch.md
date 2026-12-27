@@ -1,19 +1,25 @@
+- `### sprint-line` [c1cc527c]: The branch of the sprint: Where the sprint’s tickets gather, and how it ends.
+- `### ticket-branches` [fe5f9c90]: Each ticket has its branch: Where it starts and how it is named.
+- `### ticket-merge` [cce86a99]: Review, merge and closing: What happens to a ticket until the sprint lands.
+
 - `serves` [dc744f4b]: A sprint's tickets gather apart from the main code, and each is reviewed alone.
+- `the-types-are-the-adrs` [f096a7d2]: Out of scope: the list of branch types, which a repository decision sets.
+- `the-autosquash-is-sprint-fasts` [d462455b]: Out of scope: the one allowed rewrite, which the fast sprint sets.
 - `one-integration-branch` [71f92582]: Each sprint has its own integration branch, cut from the default branch and pushed before the first working copy. Two sprints never share a branch.
-- `deleted-on-merge` [2ba99982]: The sprint branch is deleted once it merges into the default branch, so it cannot serve as the next sprint's base by accident.
 - `slug` [780d298a]: The branch name comes from the milestone title in lowercase, each run of special characters becoming one dash. Every tool must compute it the same way.
+- `deleted-on-merge` [2ba99982]: The sprint branch is deleted once it merges into the default branch, so it cannot serve as the next sprint's base by accident.
+- `merge-commit-never-squash` [6d119279]: The sprint merges with a merge commit, never a squash, so the ticket references stay.
+- `not-rewritten-under-live-branches` [02b3aa15]: The sprint branch is never rewritten while a ticket branch depends on it.
+- `sprint-branch-stated-once` [f6d51324]: This rule is written only here. The skills that cite it do not repeat it, since two copies could diverge.
 - `cut-from-the-sprint-branch` [897acd02]: Each ticket branch starts from the sprint branch, never from the default branch, and its starting point is always given explicitly.
-- `named-after-its-final-intent` [48f12dad]: A ticket branch carries the type of what it delivers at merge, not that of its first phase, from its first commit.
+- `named-after-its-final-intent` [b1912cb7]: A ticket branch carries the type of what it delivers at merge, not that of its first phase, from its first commit.
 - `one-branch-one-pr` [3e17c6e8]: The specification and implementation phases of a ticket share one branch, closed by one pull request. There is no second branch and no handover between them.
+- `outside-a-sprint` [75bc81c8]: A ticket started outside a sprint works as before: with no sprint branch, it starts from the default branch. It never requires a sprint branch.
 - `ticket-pr-targets-the-sprint` [c020df57]: A ticket's pull request targets the sprint branch, and its text carries the ticket reference without any closing keyword.
 - `closed-by-the-sprint-pr` [33a39b9b]: A ticket is closed only once, by the sprint's pull request. A closing word in a ticket pull request would close it too early.
 - `review-against-the-sprint` [ab56484c]: The review compares the work to the sprint branch, not the default branch, so it does not see other tickets' changes.
-- `merge-commit-never-squash` [7124981b]: The sprint merges through a merge commit, never a squash, or the ticket references disappear. Only that commit closes the sprint.
-- `not-rewritten-under-live-branches` [0a90a71d]: The sprint branch is never rewritten while a ticket branch depends on it. One exception, described in another specification, is allowed.
 - `card-waits-in-review` [b948769f]: A ticket's card stays in review until the sprint merges, then moves to done. This state is read on the pull request, never on the board.
-- `outside-a-sprint` [75bc81c8]: A ticket started outside a sprint works as before: with no sprint branch, it starts from the default branch. It never requires a sprint branch.
-- `sprint-branch-stated-once` [f6d51324]: This rule is written only here. The skills that cite it do not repeat it, since two copies could diverge.
-- `pushed-before-the-first-worktree` [d08aa49e]: Before the first working copy of a sprint, its branch exists locally and on the server, with the default branch's tip as its only commit.
+- `pushed-before-the-first-worktree` [d0ce9195]: Before the first working copy, the sprint branch exists on your computer and on the server, cut from the default branch.
 - `no-sprint-branch-on-the-remote` [21f98ffa]: A first working copy made without a sprint branch on the server is spotted before any pull request, since its base stays the default branch.
 - `merge-base-is-the-sprint-tip` [19882ecb]: When a ticket branch is cut, its common base with the sprint branch is the tip of that sprint branch.
 - `missing-start-point-shows` [86951951]: A working copy made without a starting point has the default branch's tip as its common base, and the criterion fails.

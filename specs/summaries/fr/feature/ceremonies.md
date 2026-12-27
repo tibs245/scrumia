@@ -1,16 +1,20 @@
 # Les cérémonies [72155aad]
 
+- `### admission` [9c5f97ed]: Ce qui mérite un rendez-vous: Les trois tests qu'un rendez-vous doit réussir.
+- `### admitted` [c9e2785a]: Retenus ou écartés: Les rendez-vous qui ont réussi les tests, et les autres.
+- `### module` [eb384663]: Pourquoi aucun module: Pourquoi ces rendez-vous n'ont pas de module à eux.
+
 - `value` [ab41b575]: Trois tests empêchent qu'une occasion à côté des tickets devienne une corvée dictée par le calendrier. Son coût est uniforme, sa valeur ne l'est pas.
 - `measure` [172c2f9e]: Rien ne compte encore les candidats admis ou refusés : les tests sont appliqués en lisant, sans outil.
 - `what-a-ceremony-is` [741eec74]: Une cérémonie est une occasion nommée à côté des tickets, qui relit plusieurs passages. Un candidat qui échoue à un test est abandonné.
 - `not-a-gate, not-a-standup` [7211995e]: Ni un contrôle, qui décide d'un changement en cours, ni une convocation des rôles, qui n'est qu'une question, n'est une cérémonie.
-- `test-one-not-a-calendar, test-two-input-exists` [848daf65]: Aucune cérémonie ne se déclenche à la seule date, et chacune lit des documents écrits avant son début.
+- `test-one-not-a-calendar, test-two-input-exists` [34a29be0]: Aucune cérémonie ne se déclenche à la seule date, et chacune lit des documents écrits avant son début.
 - `test-three-its-own-artefact` [1d8774e9]: Une cérémonie sans document propre, consultable après coup, est abandonnée. Une pull request ne compte pas, car le chemin des tickets la produit déjà.
-- `all-three-tests, two-are-admitted` [54a9281c]: Seule une occasion passant les trois tests est admise. La rétrospective et l'audit de dette le sont.
+- `two-are-admitted` [105ccc91]: Deux sont retenus : la rétrospective et l'audit de dette.
 - `the-class-is-judged-not-the-run` [d63c0121]: Les tests jugent la cérémonie, non un passage. Un passage qui ne trouve rien reste valable, à condition de laisser une trace.
 - `sync-or-async-with-its-reason` [10f86586]: Chaque cérémonie choisit synchrone ou asynchrone, avec sa raison. L'asynchrone est attendu : une entrée écrite n'exige personne en même temps.
-- `refactor-session-dropped` [2cb5f343]: La session de refactorisation échoue au troisième test : sa sortie est une pull request, déjà produite par le chemin des tickets.
-- `refactor-skills-kept` [e98c3b83]: L'occasion est abandonnée, pas les savoir-faire `scrumia-tdd-refactor` et `scrumia-solid-refactor`, qui traitent chacun une constatation nommée, où qu'elle soit écrite.
+- `refactor-session-dropped` [0d0f1475]: La séance de remise au propre du code échoue au troisième test : elle ne laisse qu'un changement qu'un ticket produit déjà.
+- `refactor-skills-kept` [5760009f]: Les outils `scrumia-tdd-refactor` et `scrumia-solid-refactor` restent, chacun pour un défaut nommé. Aucun ticket n'est exigé.
 - `no-work-called-a-session` [085f1862]: Le mot « session » ne sert jamais à nommer un travail : appeler un ticket une session lui a fait éviter son critère d'acceptation.
 - `sprint-gather-not-admitted` [179a2ffb]: Le bilan de clôture de `scrumia-sprint` n'est pas admis : il recopie des enregistrements déjà écrits et ne survit à rien.
 - `batch-approval-is-a-gate` [78b8f46b]: La validation du lot par l'humain est un contrôle, non une cérémonie : elle décide d'un travail en cours.
@@ -19,9 +23,9 @@
 - `reason-two-cannot-degrade` [c6909a4a]: Deuxième motif : un module ne peut supposer un autre emplacement rempli, or sans le suivi, une cérémonie n'a plus rien à faire.
 - `reason-three-slotless-is-no-way-out` [2147ea32]: Troisième motif : se passer d'emplacement n'est pas une issue, car rien ne justifie un troisième genre de module.
 - `refusal-has-no-adr-yet` [e17b5fee]: Ce refus n'énonce ni coût ni condition de réouverture, et n'a pas encore sa décision écrite : cette brique en tient lieu.
-- `where-a-skill-would-land` [d130f210]: Un futur automatisme serait un savoir-faire de plus, rangé dans le module qui détient les connaissances, non là où son résultat est classé.
+- `where-a-skill-would-land` [21034dba]: Si on l'automatise un jour, l'outil ira dans le module qui a le savoir, pas là où le résultat est rangé.
 - `out-of-scope` [f2ce550b]: Hors champ : les contrôles, le contenu d'un enregistrement d'écart et son lieu sur le suivi, et la construction des cérémonies comme savoir-faire.
-- `no-surface-of-its-own` [a38d9263]: Aucune interface ni code propre : seuls les enregistrements du projet sont lus, et rien de ce que voit un utilisateur ne change.
+- `no-surface-of-its-own` [724b7c63]: Ces rendez-vous n'ont ni écran ni code à eux et n'utilisent que les traces du projet.
 - `trigger-input-artefact-stated` [50cb44ac]: Chaque cérémonie admise énonce son déclencheur, ce qu'elle lit et ce qu'elle laisse : les trois.
 - `asynchrony-stated-with-its-reason` [61e0d88a]: Chaque cérémonie admise dit si elle est synchrone ou asynchrone, et pourquoi.
 - `every-two-weeks-refused` [64be549c]: Une cérémonie « toutes les deux semaines », sans fait enregistré derrière, est refusée au premier test. Le calendrier ne sert que de borne pour regarder.
@@ -29,3 +33,5 @@
 - `named-finding-is-not-refused` [f0e9c979]: Un savoir-faire de refactorisation ouvert sur une constatation nommée n'est jamais refusé, où que la constatation soit écrite.
 - `module-refused-on-a-named-reason` [8830bd86]: Un module ou un emplacement `ceremonies` proposé est refusé, en nommant lequel des trois motifs il échoue.
 - `new-question-reopens-the-answer` [543ed752]: Une capacité qui pose une question nouvelle, et garde du travail sans suivi, n'est refusée par aucun des trois motifs. Son module est rouvert, non tranché par précédent.
+- `refactoring-is-a-ticket` [b16b88d4]: Remettre le code au propre est un travail, il lui faut un ticket. Si personne ne l'a écrit, l'audit de dette le fait.
+- `what-each-would-need` [ea76d3a8]: L'audit de dette aurait besoin du savoir des spécifications, et la rétrospective de celui de l'équipe.

@@ -1,15 +1,20 @@
+- `### one` [fa40b308]: What one feature weighs: How many words there are to read, and where they come from.
+- `### checks` [a59f96f3]: What can be checked: Simple yes or no questions about a feature.
+- `### compare` [6c5f435c]: All features side by side: Which ones are heavy, and what may be written twice.
+
 - `value` [5b7a05c8]: You who design the product see how big a feature really is with its shared rules, what takes the most room, and whether to split or tighten it before an agent takes it on.
 - `measure` [3fa226a1]: The figure itself: the word count of a feature, before and after you act on what it shows.
 - `counted-not-judged` [f199c39c]: Every figure is counted from files, so the same specs always give the same figures. No grade is given.
 - `big-beside-the-others` [8c6a5e1d]: A size is compared with the middle feature of the project, not with a limit set in advance.
-- `a-named-test-is-not-a-run-test` [24bfa28c]: A criterion counts as tested when it names an automated test. Whether that test exists or passes is not checked.
+- `a-named-test-is-not-a-run-test` [43260763]: Nobody checks that the test named really exists or passes.
+- `tested-is-named` [8d15a3a0]: A check counts as tested when it gives the name of an automatic test.
 - `total` [5f3ebb92]: The first figure shown is the word count of everything together, and how many times it equals the middle feature.
-- `bar` [dd12d27e]: One bar for the whole, one part per brick, to scale. Each colour is a kind: its own text, constraints, data, mechanisms.
+- `bar` [0eaf83db]: One bar shows the whole, with one piece for each brick, to scale. The colour of a piece tells its kind.
 - `every-part-explains-itself` [6e6c3b28]: Point at a part and it says what it is, how much it weighs and whom a change would reach.
 - `parts` [ff683b5c]: Under the bar, each part unfolds on its text, with its words, its share and how many others include it.
-- `counted-checks` [82ab91c4]: Each check is yes or no, never by colour alone: why it exists, its criteria, a named test for each, a limit case, a drawn screen.
-- `all-features` [477d53e2]: All the features are compared on one scale, the heaviest first. What stands out is said before the table, and what each still lacks is written under it.
-- `said-twice, pair-is-named` [a7e96178]: One button looks for the sentences that may say the same thing, and puts them side by side. You decide.
+- `counted-checks, unproved-rules-are-counted` [c6656b03]: Each question is answered yes or no, in words as well as colour. Rules that nothing proves are counted and named.
+- `all-features` [9934aeee]: All features are listed, heaviest first. Above the list, you read what stands out. Under each one, what it lacks.
+- `said-twice, pair-is-named` [89a626eb]: In the window, a button looks for sentences that may say the same thing and shows them side by side. You decide.
 - `weighed-with-its-values` [12962778]: A feature that includes a brick with a parameter is weighed with the words of its text, the value in place.
 - `manual-check-is-not-a-test` [efb5d8ec]: When one criterion names a test and another says none is automated, only the first counts.
 - `pointing-names-the-part` [791ff54e]: Pointing at a part of a bar gives its name, its words, its share and what it means.

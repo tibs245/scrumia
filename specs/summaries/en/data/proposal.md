@@ -1,3 +1,6 @@
+- `### content` [4fa79bca]: What a proposal holds: The idea, its reason, its questions and what it would change.
+- `### fate` [7e01d5f7]: What becomes of it: Its state, and what is kept when it is put off or refused.
+
 - `serves` [645b1c14]: An idea not yet approved is kept with its reason, and not built unasked.
 - `origin` [7223ba5a]: Refused ideas had no place, so they came back, got built anyway, or were lost.
 - `file` [5b243705]: Each proposal is one Markdown file, kept in the proposals folder.
@@ -9,3 +12,4 @@
 - `declined-ones-stay` [1f14a57a]: Declined or postponed proposals stay in the folder, with their reason. In git history alone, nobody finds them, and the idea gets studied again.
 - `reason-required` [1b88121e]: Checking the specs flags as an error any proposal with no reason or an unknown state.
 - `decision-keeps-the-changes` [1e808e4f]: Changing a proposal's state and reason leaves its changes untouched.
+- `deciding-keeps-the-changes` [2d4cd58e]: Changing its state or reason leaves what it would change as it was.

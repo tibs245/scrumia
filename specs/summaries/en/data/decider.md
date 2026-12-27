@@ -4,7 +4,8 @@
 - `account` [f0130635]: Only the GitHub account is kept, and their picture comes from it.
 - `from` [9c8fd83c]: Each person says from which impact they are asked: every question, medium and high, or high only.
 - `asked-by-domain-and-impact` [54720a09]: A question goes to those who decide on its domain, if it weighs enough for them. This is worked out on reading.
-- `informs-and-locks-nothing` [301ad2bb]: It says whom to ask and locks nothing: anyone may still answer.
+- `informs-and-locks-nothing` [64614cb9]: It says whom to ask and locks nothing: anyone may still answer.
 - `nobody-named` [3cbcdb60]: When nobody is named, a question waits for anyone.
 - `asked-of-the-right-ones` [05ddb6ec]: A light question is not sent to someone who only wants the heavy ones.
 - `unreadable-line-is-said` [e9963ac3]: An unknown domain, an account written twice or something that is no account is an error.
+- `rights` [a7643c64]: This list gives no rights. GitHub settles what each person may change.

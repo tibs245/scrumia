@@ -3,7 +3,7 @@
 - `in-session` [87b67f5c]: Yes if the session worked on the ticket, no if it was only named. The module alone writes "?" for a ticket not yet assessed.
 - `status` [9e73f997]: A column of the tracker, or `Unknown`.
 - `remaining` [0117fceb]: What is left to do, in a sentence that shows the state, or "nothing". Never empty.
-- `title` [1ad98ed4]: A short title, optional.
+- `title` [59e2d14d]: A short title, optional.
 - `mandatory-parts` [8631cb76]: Each call needs the number, the in-session mark, the status and what remains. The title is optional.
 - `one-row-per-ticket` [cbc0302e]: Recording a ticket already present updates its row. A ticket never appears twice.
 - `not-assessed` [46b33efc]: A ticket nobody has assessed shows "?", status `Unknown` and "Not assessed yet". It stays until the agent records it.

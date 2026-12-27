@@ -1,15 +1,21 @@
+- `### planning` [ac1dcc99]: Sprints and epics: How tickets are grouped and their progress counted.
+- `### merge-reading` [534b8795]: What the merge check reads: The files and the verdict looked at before merging.
+- `### tracker` [216f6e8d]: What the tracker does: The part GitHub plays in the way of working.
+
 - `value` [13d60527]: For whoever runs or reviews a ticket, one place shows what is ready, running and shipped, beside the code. Status and code stay in step, with no copying by hand.
 - `measure` [483cc0ac]: Every state change is a timestamped event on the board or the ticket. Quality is queried, not estimated: time per column, tickets closed without a pull request, deviations per cell.
-- `milestone-is-a-sprint` [2e149a23]: One milestone bounds one sprint: without one, the ready tickets are the whole column, not a sprint.
-- `epic-has-native-sub-issues, epic-progress-from-github` [5d516fb4]: An epic is made of real GitHub sub-issues, not of its label. GitHub alone computes its progress, from the state of those children.
-- `scoping-signal-posted-when-found, scoping-signal-not-searchable-yet` [6120e83a]: The scoping signal is posted on the ticket once the gap is found. With no fixed shape or token, it is findable only on its ticket.
-- `gate-3-reads-the-full-file-set` [0a33dfb2]: Gate 3 counts every file the branch touched, even if reverted since, but not labels or commit messages.
-- `gate-3-reads-the-branch` [4b675b25]: Gate 3 reads the file list on the pull request, never from the working copy, which may have moved on.
-- `gate-3-reads-the-signed-verdict` [7d7997c6]: Gate 3 reads the role's signature, not the count of comments. Found on the ticket, or on the sprint's pull request in `sprint-fast`.
-- `gate-3-ignores-the-labels` [222caa2f]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
-- `the-slot-does-three-things` [02e21a44]: The tracking module handles tickets, the board and the code cycle, by choice and not by necessity.
-- `dev-flow-governs-the-cycle` [d2593041]: The code cycle's steps belong to the development flow, which governs. Here only the GitHub object of each step counts.
+- `out-of-scope-setup, out-of-scope-reachability` [ecc27d60]: Out of scope: creating the project and its columns, and access failures such as a missing login or permission.
+- `scoping-signal-not-searchable-yet` [09dc388f]: Out of scope: finding those notes across the project. Each one is only on its ticket.
+- `dev-flow-owns-the-process` [5cde01aa]: Out of scope: the way code is worked on, which the development flow sets.
 - `no-other-tracker-with-github-pull-requests` [aa0f183c]: Today, no ticket tool other than GitHub can pair with GitHub pull requests.
-- `out-of-scope-setup, out-of-scope-reachability` [10c67620]: Out of scope: creating the project and its columns, and access failures such as a missing login or permission.
+- `milestone-is-a-sprint` [2e149a23]: One milestone bounds one sprint: without one, the ready tickets are the whole column, not a sprint.
+- `epic-has-native-sub-issues, epic-progress-from-github` [ad3c306c]: An epic is made of real GitHub sub-issues, not of its label. GitHub alone computes its progress, from the state of those children.
+- `gate-3-reads-the-full-file-set` [370e702c]: Gate 3 counts every file the branch touched, even if reverted since, but not labels or commit messages.
+- `gate-3-reads-the-branch` [4b675b25]: Gate 3 reads the file list on the pull request, never from the working copy, which may have moved on.
+- `gate-3-reads-the-signed-verdict` [c1673745]: Gate 3 reads the role's signature, not the count of comments. Found on the ticket, or on the sprint's pull request in `sprint-fast`.
+- `gate-3-ignores-the-labels` [84381ff8]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
+- `the-slot-does-three-things` [02e21a44]: The tracking module handles tickets, the board and the code cycle, by choice and not by necessity.
+- `each-step-has-its-github-artefact` [9f243219]: Each step of the work becomes a GitHub object: the proposal is a pull request, progress is a column move.
+- `scoping-signal-posted-when-found` [dd8f8520]: The note about a badly sized ticket is posted on the ticket as soon as it is found.
 - `implemented-by` [0951e200]: The GitHub module shipped with ScrumIA implements this, not an application of this project.
 - `milestone-scopes-ready` [1b175559]: Reading the ready tickets of one milestone returns only those carrying it.

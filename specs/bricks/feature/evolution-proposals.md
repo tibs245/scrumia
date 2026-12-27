@@ -19,5 +19,5 @@
 
 ## Criteria
 
-- `builder-is-told` (nominal): Given an unapproved proposal on a brick a feature includes, when someone shows that feature, then the proposal's title, state and reason follow, under words that say not to build it. Test: `whoever_builds_a_brick_is_told_what_was_not_approved`, `showing_a_brick_lists_what_it_includes_without_pouring_it_in`.
-- `declined-is-found` (nominal): Given a declined proposal, when a question describes the same idea, then the proposal is found with its state. Test: `a_question_finds_bricks_proposals_and_old_specs`.
+- `builder-is-told` (nominal) proves `who-reads-what`: Given an unapproved proposal on a brick a feature includes, when someone shows that feature, then the proposal's title, state and reason follow, under words that say not to build it. Test: `whoever_builds_a_brick_is_told_what_was_not_approved`, `showing_a_brick_lists_what_it_includes_without_pouring_it_in`.
+- `declined-is-found` (nominal) proves `data/proposal.declined-ones-stay`, `who-reads-what`: Given a declined proposal, when a question describes the same idea, then the proposal is found with its state. Test: `a_question_finds_bricks_proposals_and_old_specs`.

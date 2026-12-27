@@ -1,11 +1,18 @@
+- `### files` [bf73d2ed]: The files of a feature: Which files a feature has and who decides it.
+- `### levels` [f65155ea]: Business and app levels: What is said about the product, and what about one app.
+- `### nesting` [91241e79]: Features inside features: When a feature sits inside another and how they are linked.
+- `### where-to-write` [149aebe5]: Which file gets what: How to choose the right file for a piece of information.
+- `### writing` [9a676def]: What to write or leave: What must be written and what is left out.
+
 - `value` [7e3cd3f7]: Anyone who writes or reads a spec needs targeted files with declared limits: a reader loads only what the task needs, and a missing file means something. Without that, every ticket becomes an investigation.
-- `measure` [9e36f222]: Measured by the number of problems the validation check finds in the specs, which CI keeps at zero.
+- `measure` [08eced24]: Not measured today: this project no longer has specs in this format.
+- `per-feature-format-only` [176c6e56]: This page is about the older format, one folder per feature. Newer specs use small files that include each other.
 - `targeted-files` [3f3f24a6]: A feature is a folder of targeted files, each covering one angle for a defined reader. It is not one document that grows without end.
 - `business-stratum` [15bdba82]: The business level says what and why, with no screen, API or tech choice. It is the reference for the other level.
 - `app-stratum, app-to-app-stays-in-its-app` [512f2c6d]: The app level says how one single app delivers its share, never two. A feature may cite another app without covering it.
 - `app-without-a-parent` [3cd49c1a]: Without a business parent, an app feature is allowed only if purely technical, and its index must say so. Otherwise, write the business feature first.
 - `references-go-up-or-across` [06b5cc45]: References go from an app to the business, or to another app. A business index may point to its implementation, without its rules depending on it.
-- `referenced-never-copied, value-of-the-share` [5f62e161]: Each rule lives in one place only, in the business feature that owns it. The app refers to it, keeps only its own case and its value, never a copy.
+- `referenced-never-copied` [b1cd37b9]: Each rule is written once, in the business feature that owns it. The app file points to it and keeps only its own case and its value, never a copy.
 - `what-licenses-nesting` [7346f1b5]: Nesting requires a parent that sets what any answer must hold, the child being one such answer. A dependency or a mention stays side by side, linked.
 - `a-parent-is-a-full-feature` [e445bdbf]: A parent carries all its mandatory files, each with its own content. No folder that only holds children is allowed, at any depth.
 - `depth-bounded-by-structure` [d760a222]: Depth follows structure, not a number: a child of a child is valid if each level has its own content and a constraint the parent does not state.
@@ -24,12 +31,12 @@
 - `a-consumer-delegates` [aae4be43]: A consumer hands the writing to the module's own skill, without touching its files or inferring the set from CLAUDE.md. Until the contract declares it, the set stays unknown.
 - `four-mandatory-files` [b81bbe97]: The scrumia-specs module declares its two categories together, in its catalogue. Four files are mandatory everywhere: index.md, qa.md, CHANGELOG.md and business.md. The rest are tested on their content.
 - `closed-questions, declined-subjects-reported` [a7f41239]: Each optional subject carries closed questions, each with a default answer. The author reports the subjects set aside and the answer that set them aside.
-- `project-may-fix-a-subject` [234070cd]: A project with steady obligations may set each subject: always required, by context or off. A required but empty subject says so, with a date.
+- `project-may-fix-a-subject` [24743137]: A project may set each optional subject to `always`, `context` or `never`. A required subject with nothing to say states it, with a date.
+- `risks-on-one-scale` [d8efc114]: All risks use one same scale. A risk you accept has its rating, the reason, who accepted it and when to look again.
 - `no-inline-history` [818ffd69]: A spec keeps only its current version: no "formerly" wording, no struck-through section.
 - `archi-only-in-a-cross-app-epic` [4d1ab597]: `archi.md` exists only in an epic touching two or more apps, and describes how they exchange. Not in an app feature, not outside the features.
 - `archi-dies-with-its-epic` [886a786f]: `archi.md` is deleted when the epic closes, not merely left unmaintained. What must outlive the epic becomes a project architecture decision.
-- `splitting-is-elsewhere, enforcement-is-tooling` [77566da6]: Out of scope: when to split a feature, with its numeric guardrails, and automated checks. The feature that implements those checks owns them, with no guarantee here.
-- `no-surface-of-its-own` [77333d80]: The format is a documentation convention: no personal data, payment or regulated content, no security risk, no interface or library, and never two apps touched.
+- `splitting-is-elsewhere, enforcement-is-tooling` [83ae2d9a]: Not covered here: when to split a feature, and any tool that deletes empty files or finds a rule written twice.
 - `enacted-by` [0334960e]: No app feature applies the format. The scrumia-specs module does, with one tool to create features and one to walk them.
 - `the-operational-catalogue` [82360775]: The module's operational catalogue holds the angles, the categories, the membership tests and the decision rule. Each angle keeps its limits and review checklist beside it.
 - `created-because-it-has-content, no-file-saying-nothing` [33974066]: An optional file exists only when it carries concrete content. Without a subject, no file at all, not even a N/A one.

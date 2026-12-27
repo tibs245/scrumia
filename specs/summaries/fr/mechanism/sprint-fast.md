@@ -1,30 +1,37 @@
 # Un sprint relu une seule fois, à la fin [2401231c]
 
+- `### running` [320d04fc]: Lancer un sprint rapide: Quand le choisir et comment les tickets fusionnent.
+- `### review` [821608d6]: La relecture unique: Une seule relecture pour tout le lot, et son avis.
+- `### fixes` [775e1e15]: Corriger puis fusionner: Comment les défauts sont corrigés avant qu’une personne fusionne.
+
 - `serves` [20547084]: Pour un petit lot, vous évitez une relecture par ticket sans perdre la relecture de l'ensemble.
+- `normal-sprint-unchanged` [0d48c889]: Hors sujet : le sprint normal, qui garde une relecture et un avis par ticket.
 - `when-it-is-chosen` [d53ef847]: Un petit lot de tickets choisit le sprint rapide quand une relecture par rôle et par ticket coûte plus qu'elle ne protège.
-- `first-steps-are-the-sprints, normal-sprint-unchanged` [3c6eef93]: Les étapes 1 à 3 sont celles du sprint normal, qui garde sa relecture et son verdict pour chaque ticket.
-- `merged-on-ci-alone, labelled` [7068433c]: Chaque ticket est fusionné dès que son CI est vert, et porte une étiquette qui marque son verdict comme tenu au niveau du sprint.
+- `first-steps-are-the-sprints` [369e5bb2]: Les trois premières étapes sont celles du sprint normal.
+- `merged-on-ci-alone, labelled` [ce9d4267]: Chaque ticket est fusionné dès que son CI est vert. L'orchestrateur étiquette chaque ticket avant le départ, pour qu'on cherche son verdict sur la pull request du sprint.
+- `sprint-fast-stated-once` [e4e8fb38]: Un texte copié du sprint normal vers le savoir-faire du sprint rapide est refusé, car la règle est déjà écrite ici.
 - `one-global-review, aggregate-is-read-too` [d6322dae]: Une relecture globale a lieu quand tous les tickets sont fusionnés : elle réunit les relecteurs requis et lit les modifications combinées.
-- `fixes-are-fixups` [ff63d886]: Les corrections sont des commits fixup, sur des branches de correction issues de la branche du sprint, jamais sur elle.
-- `orchestrator-autosquashes-once` [acff3d7d]: Seul l'orchestrateur rassemble les correctifs et regroupe les commits de la branche du sprint, une seule fois.
-- `fixup-keeps-the-scope` [a7ad5a6f]: Un commit fixup garde la portée du commit qu'il corrige, car le regroupement conserve le titre de celui-ci.
-- `no-autosquash-under-live-work, autosquash-is-bounded` [8b6d6f51]: Le regroupement attend tant qu'un ticket a une copie de travail ouverte ou une branche active, et ne se fait qu'après l'exécution.
-- `checked-again-after-the-squash` [cf1ea021]: Après le regroupement, le CI et la relecture globale sont refaits en entier avant que la pull request du sprint soit marquée prête.
-- `human-at-gate-3` [977f76a3]: Une personne fusionne la pull request du sprint, quel que soit le niveau d'autonomie : le contrôle 3 reste humain.
-- `closes-once-per-ticket` [ce8ab0d9]: Une fois prête, la pull request du sprint ferme chaque ticket une seule fois, et aucune pull request de ticket ne le ferme.
-- `verdict-on-the-sprint-pr` [1e66fc1e]: Le verdict du contrôle 2 est écrit une fois, signé par son rôle, sur la pull request du sprint. Chaque ticket le lit là.
+- `pending-global-review` [2707b2fb]: Un ticket fusionné qui attend la relecture globale est montré en attente, jamais approuvé.
+- `verdict-on-the-sprint-pr` [51202520]: Le rôle écrit son verdict une fois, signé, sur la pull request du sprint, après la revue globale. Il n'est recopié sur aucun ticket.
 - `sprint-verdict-or-not-run` [c53f5e93]: Un ticket est effectué au contrôle 2 seulement si la pull request du sprint porte le verdict. Sinon il n'est pas effectué, et jamais approuvé.
 - `a-stated-override` [96c6bd3e]: Un choix humain remplace le verdict par ticket du rôle métier par un verdict de sprint. Noté ici, ce n'est pas une divergence.
-- `sprint-fast-stated-once` [e4e8fb38]: Un texte copié du sprint normal vers le savoir-faire du sprint rapide est refusé, car la règle est déjà écrite ici.
+- `fixes-are-fixups` [ff63d886]: Les corrections sont des commits fixup, sur des branches de correction issues de la branche du sprint, jamais sur elle.
+- `orchestrator-autosquashes-once` [7c18ae44]: Seul l’orchestrateur rassemble les corrections et range l’historique de la branche, une fois.
+- `fixup-keeps-the-scope` [a7ad5a6f]: Un commit fixup garde la portée du commit qu'il corrige, car le regroupement conserve le titre de celui-ci.
+- `no-autosquash-under-live-work, autosquash-is-bounded` [4a94c6fd]: Le regroupement attend tant qu'un ticket a une copie de travail ouverte ou une branche active, et ne se fait qu'après l'exécution.
+- `checked-again-after-the-squash` [cf1ea021]: Après le regroupement, le CI et la relecture globale sont refaits en entier avant que la pull request du sprint soit marquée prête.
+- `human-at-gate-3` [6b75125f]: Une personne fusionne la pull request du sprint, quel que soit le niveau d'autonomie : le contrôle 3 reste humain.
 - `green-merges-without-a-verdict, red-does-not-merge` [8a1fe3c6]: La fusion ne demande que le CI vert : un ticket au CI vert fusionne sans verdict propre, et un ticket au CI rouge est refusé.
 - `pending-is-not-approved` [fe2b144b]: Un ticket fusionné sans relecture globale encore faite est signalé « en attente de relecture globale », jamais approuvé.
 - `union-of-reviewers` [aca84350]: Chaque ticket appelle ses relecteurs, cumulés pour la relecture globale. Un ticket à impact métier appelle le rôle métier pour toute la relecture.
 - `small-ticket-adds-no-reviewer` [4b9ce86a]: Un ticket petit et évident n'ajoute aucun relecteur, et un relecteur requis manquant reste manquant.
 - `contradiction-between-tickets` [5bde1e5c]: Deux tickets qui passent chacun seul mais se contredisent sont signalés par la relecture globale comme un constat.
 - `sprint-verdict-serves-every-ticket, no-sprint-verdict-is-not-run` [dffe6eff]: Chaque ticket est effectué au contrôle 2 si la pull request du sprint porte un verdict signé, sinon il n'est pas effectué, avec sa cause.
+- `missed-label-reads-as-not-run` [398d2bb4]: Un ticket oublié à l'étiquetage est lu comme un ticket normal, et sa revue est dite non lancée.
+- `verdict-posted-by-the-role` [231879e0]: Après la revue globale, le verdict sur la pull request du sprint est posté par le rôle lui-même.
 - `fixup-has-its-targets-scope, wider-fix-is-its-own-commit` [3795d710]: Un commit fixup porte la portée de sa cible, et une correction qui élargit cette portée est un commit à part.
-- `rerun-before-the-pr-opens` [5b084d6b]: La pull request du sprint ne s'ouvre qu'après un nouveau passage réussi du CI et de la relecture globale sur l'état regroupé.
-- `human-merges-the-sprint` [40fa00ae]: Une pull request de sprint qui a passé les contrôles et porte un verdict est fusionnée par une personne, quel que soit le réglage automatique.
+- `rerun-before-the-pr-is-ready` [b78f1e8b]: La pull request du sprint n’est prête qu’après un nouveau passage des contrôles et de la relecture.
+- `human-merges-the-sprint` [25f5ce6b]: Une pull request de sprint qui a passé les contrôles et porte un verdict est fusionnée par une personne, quel que soit le réglage automatique.
 - `normal-sprint-untouched` [6313f439]: Le savoir-faire du sprint normal garde son chemin par ticket, son verdict par ticket et sa vérification du contrôle 2 tels quels.
 - `absent-sprint-verdict-blocks-gate-3, sprint-verdict-meets-condition-4` [aadb40bb]: Sans verdict sur la pull request du sprint, le contrôle 3 ne s'ouvre pas sans surveillance. Avec un verdict, chaque ticket remplit la condition 4.
 - `label-on-every-ticket` [70303a1f]: Avant son démarrage, chaque ticket porte l'étiquette du sprint rapide.

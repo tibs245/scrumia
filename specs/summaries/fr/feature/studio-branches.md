@@ -1,11 +1,16 @@
 # Le studio : travailler sur une branche et la partager [cd0fb401]
 
+- `### sharing` [8562a5c0]: Partager son travail: Quatre gestes séparés, d'une nouvelle branche à une proposition.
+- `### comparing` [f7011cc5]: Voir les changements: Ce que change chaque branche, et les marques sur ce qui n'est pas encore partagé.
+- `### conflicts` [824b4760]: Quand deux versions s'opposent: Comment vous êtes prévenu et qui tranche.
+- `### safety` [78476469]: Ne rien perdre: Ce qui est protégé pour qu'aucun travail ne se perde.
+
 - `value` [7b61d4d5]: Sans connaître git, vous travaillez à part, gardez ce que vous avez fait, le montrez aux autres et recevez le leur, sans peur de perdre quelque chose.
 - `measure` [53ac5d75]: Rien ne le mesure aujourd'hui : on regarde quelqu'un qui n'a jamais utilisé git partager une décision.
 - `nothing-is-ever-lost` [684d18ed]: Rien n'est jamais forcé ni effacé. Ce qui n'est pas sûr est refusé, avec ce qu'il faut faire.
 - `one-move-at-a-time` [0012ef18]: Quatre gestes séparés : recevoir, enregistrer, envoyer, proposer. Le mot de git est écrit à côté de chacun.
 - `everyones-branch-is-protected` [780100db]: Rien ne s'écrit d'ici sur la branche de tous. Vous commencez la vôtre, et vos changements suivent.
-- `conflicts-are-settled-elsewhere` [8a39c5e4]: Quand deux personnes ont changé la même ligne, les fichiers sont nommés et rien ne bouge. Le choix se fait avec un autre outil.
+- `conflicts-are-settled-elsewhere` [e98a86f5]: Quand la même ligne a changé des deux côtés, les fichiers sont nommés et rien ne bouge. Un agent règle cela avec vous.
 - `the-projects-checks-hold` [92fca667]: Les contrôles du projet valent ici aussi. Si l'un refuse, tout reste comme avant.
 - `where-you-are` [8ca317eb]: La page s'ouvre sur votre branche, et dit ce que chaque geste ferait maintenant.
 - `files-by-their-title` [9781c753]: Ce qui n'est pas enregistré est listé par titre, et vous choisissez ce qui en fait partie.
@@ -21,5 +26,8 @@
 - `unrecorded-is-not-left-behind` [9c9152df]: On ne change pas de branche tant que quelque chose n'est pas enregistré.
 - `read-without-going` [fb56bf0d]: Lire une branche depuis une autre ne touche pas aux fichiers d'ici.
 - `only-the-chosen-files` [7bb39172]: Seuls les fichiers choisis sont enregistrés.
-- `marked-where-it-is-read, mark-says-where-it-stands, no-mark-on-everything` [5980d735]: Ce qui n'est pas encore à tout le monde porte une marque partout où on le lit : pas enregistré, ou enregistré seulement sur cette branche. Sur une branche où presque tout est nouveau, seul ce qui n'est pas enregistré est marqué.
+- `mostly-new-marks-less, no-mark-on-everything` [01b5f8a8]: Sur une branche où presque tout est nouveau, seul ce qui n'est pas enregistré est marqué.
+- `marked-where-it-is-read, mark-says-where-it-stands` [fe36e4c4]: Ce qui n'est pas encore à tout le monde porte une marque partout : pas enregistré, ou seulement sur cette branche.
 - `see-only-what-changes, filter-keeps-the-marked` [ae47ca8c]: Un bouton ne garde que ce qui change.
+- `warned-of-a-conflict, clash-is-said-before-joining, no-clash-no-banner` [98adacf8]: Un bandeau vous prévient avant de réunir, seulement si deux versions s'opposent. Il dit avec qui et sur quels fichiers.
+- `request-for-an-agent` [226afa00]: Un bouton copie la demande pour un agent : montrer les deux textes, choisir avec vous, puis vérifier.

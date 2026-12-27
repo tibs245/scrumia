@@ -1,5 +1,9 @@
 # Le studio : l'affichage de chacun [15508a63]
 
+- `### kept` [a2c43e61]: Où restent vos choix: Vos choix sont à vous, et vous suivent d'un projet à l'autre.
+- `### look` [464e7f7a]: L'apparence de l'écran: Les lettres, les couleurs, les symboles et les mouvements.
+- `### words` [65bfc00f]: Votre langue de lecture: La langue du studio et celle des textes du projet.
+
 - `value` [0f21be68]: Pour qui lit des spécifications pendant des heures, ou que la police habituelle fatigue. Le choix se fait une fois et vaut dans chaque projet, sans s'imposer aux autres.
 - `measure` [36b5f318]: Rien ne le mesure aujourd'hui : on demande aux personnes qui utilisent le studio si elles l'ont changé.
 - `personal, applied-at-once` [fd5c6478]: Un réglage vaut pour tous vos projets : il vit dans votre dossier de configuration, jamais dans le dépôt, et s'applique dès son choix.
@@ -15,9 +19,9 @@
 - `file` [5cb9df88]: Vos réglages sont dans `preferences.json`, dans votre dossier de configuration. Une clé que cette version ne connaît pas est conservée.
 - `kept-between-openings, one-folder-for-all-projects` [6fa71338]: Le choix de police survit à la réouverture, dans votre dossier de configuration, et le projet n'en garde rien.
 - `unreadable-file-left-alone` [92639b70]: Un fichier de réglages invalide refuse tout choix, avec sa raison, et reste inchangé.
-- `widest-typeface-fits` [695ca772]: Avec OpenDyslexic sur un écran de 390 pixels, les écrans principaux ne défilent jamais de côté.
+- `every-typeface-fits, widest-typeface-fits` [ba67b271]: Quelle que soit la police, les écrans tiennent : vous ne faites jamais défiler de côté, même sur un téléphone.
 - `both-languages-whole` [fbf35c9b]: Avec l'interface en français, aucune phrase du studio ne reste en anglais, sur aucun écran.
 - `colours-swap` [5b5176c4]: Quand un type prend la couleur d'un autre, cet autre reprend son ancienne couleur.
 - `read-in-another-language` [729b8def]: Changer la langue des textes ne change pas l'interface, et la recherche trouve les mots de cette langue.
 - `night-colours-are-their-own` [bc6e5b74]: La nuit, les bandeaux et les croquis ne gardent pas leurs couleurs du jour.
-- `no-word-cut` [0ffae020]: Avec OpenDyslexic, aucun mot n'est coupé en deux, quelle que soit la largeur.
+- `no-word-cut` [14b7705b]: Avec OpenDyslexic, les mots restent entiers, quelle que soit la largeur.

@@ -1,12 +1,17 @@
+- `### renaming` [a15f9c12]: Renaming or removing something: The steps before an old name stops working.
+- `### whole-module` [e2163e77]: Withdrawing a whole module: What happens when a module leaves for good.
+- `### warnings` [440f924c]: How the project is warned: The moments when you are told.
+
 - `serves` [35f87bfc]: A module's author can rename or remove things, and projects using it are warned in time.
 - `origin` [f8ad6687]: Nothing said what a new version number promised a project already using a module.
-- `unpublished-is-free` [3b68a46a]: A module may rename or remove what it does not publish. What it publishes keeps working under the old name for a window counted in published versions, never commits.
+- `dependency-check-elsewhere` [c10a0f37]: Not covered here: what the dependency check says about a withdrawn module.
+- `unpublished-is-free` [e677c210]: A module may rename or remove what it does not share. What it shares keeps its old name for a number of published versions.
 - `release-n-renames` [fad7597a]: At version N, both names work and the new one is preferred. The changelog files the old one under `Deprecated` and says when it goes, without a number.
 - `release-n-plus-one-keeps, release-n-plus-two-may-remove` [311c04fd]: At N+1, both names still work. The old one may go at N+2 or later, with a breaking signal.
 - `withdrawing-the-module-itself` [ad90fb99]: A withdrawn module gets one version of notice. Its last version carries the breaking signal and announces the withdrawal.
 - `told-at-update, told-at-install` [15b6fee7]: The changelog warns at marketplace update and at install, two separate steps, never continuously.
-- `told-at-first-use` [982c3baf]: A project that skipped a version and reads a name now gone fails at first use. The message names the module, the version and the replacement.
-- `withdrawal-told-by-absence` [9bfd0054]: For a withdrawn module, its absence serves as the notice, at update and at install, and the changelog is read once.
+- `told-at-first-use` [287b35d2]: If you skipped a version and use a name that is gone, it fails the first time. The message gives the module, the version and the new name.
+- `withdrawal-told-by-absence` [88dcf66a]: A withdrawn module is announced in its change list, read once. After that, its absence is the notice.
 - `never-is-not-an-answer` [a3d7ea13]: A project is always told of a major or a withdrawal. Reading the changelog is part of taking an update.
 - `withdrawal-checked-by-hand` [83524fd2]: No automatic check verifies a withdrawal: the signal, the changelog and the manifest are reviewed by hand.
 - `removed-too-early` [4d84d3b0]: An old name removed at N or N+1 is refused: the window lasts two published versions.

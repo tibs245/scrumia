@@ -4,13 +4,13 @@
 - `one-key-for-a-stack` [7142c635]: Une sélection toute prête réunit des modules sans les dupliquer. Son module central apporte les règles qui n'existent que lorsque la pile est là.
 - `ships-like-any-module` [451187c5]: Elle se livre comme tout module : sa référence, ses consignes, son README, son journal et une ligne de cette spécification.
 - `brings-its-satellites` [4b698be0]: Elle liste dans ses dépendances les modules qu'elle amène. L'installer installe ces modules, et la déclarer les déclare.
-- `pivot-does-not-run` [833484be]: Son module central n'ouvre aucun registre, ne fournit aucun rôle, ne publie aucun exécutable et ne s'exécute pas.
+- `pivot-does-not-run` [121e0fb1]: Le module central n'ouvre aucun registre, n'a ni commande ni rôle, et ne s'exécute pas.
 - `dissociated-by-paths` [e91c7cf8]: Les seuls fichiers montrent la séparation : aucun module amené ne désigne le module central, et celui-ci n'en désigne aucun.
 - `kotlin-multiplatform-preset` [e6ae7bef]: La première sélection vise les projets Kotlin Multiplatform Mobile. Ils reçoivent les règles du module central et des six modules amenés, déclarées une seule fois.
-- `satellites-own` [0bf00695]: Chaque module amené garde son sujet : le langage Kotlin, l'outil Gradle, HTTP, l'interface Material 3, les effets et le paradigme fonctionnel.
-- `pivot-owns-the-kmp-shaped` [97b3cc9d]: Le module central ne possède que ce qui est propre à Kotlin Multiplatform : les `expect` et `actual`, les jeux de sources, CocoaPods et l'interop Swift.
-- `pivot-or-satellites-alone` [b8e832ab]: Aucun module amené n'exige le module central, et aucun ordre n'est imposé. Un module amené garde toutes ses règles sans lui.
-- `pivot-registers` [7c88ba77]: Le module central apporte des règles aux registres `implement`, `review` et `find-spec`, jamais à `init`. La liste des registres reste la même.
+- `satellites-own` [06675b04]: Le module central ne traite pas : le langage Kotlin, Gradle, HTTP, les écrans Material 3, les effets et le style fonctionnel.
+- `pivot-owns-the-kmp-shaped` [08220493]: Le module central couvre seulement ce qui est propre à Kotlin Multiplatform : le code commun et le code par plateforme, iOS et Android, et la construction du projet.
+- `pivot-or-satellites-alone` [6d0fc71f]: Aucun module amené n'a besoin du module central, et aucun ordre n'est imposé. Sans lui, un module amené garde toutes ses règles.
+- `pivot-registers` [2d75fb48]: Le module central ajoute des règles à `implement`, `review` et `find-spec`, jamais à `init`.
 - `pivot-rows-beside-the-satellites` [5440c3cd]: Le tableau d'implémentation liste les règles du module central, puis celles de chaque module amené, dans l'ordre déclaré.
 - `one-line-is-enough` [58c32eb2]: Une application qui ne déclare que la sélection voit les règles des six modules amenés sous leur nom. Les autres tableaux ne changent pas.
 - `one-install-is-enough` [e76c39d4]: Dans un projet qui n'a rien installé, installer la sélection installe et active aussi les six modules amenés.

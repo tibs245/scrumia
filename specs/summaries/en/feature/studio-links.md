@@ -1,9 +1,10 @@
 - `value` [d9d57cce]: For whoever tests or looks something up, the useful addresses are one shortcut away.
 - `measure` [ce47b6e7]: Nothing measures it yet: we ask people whether they still keep these addresses in a file or a chat of their own.
 - `where-they-come-from` [fa62e145]: The project names its links, and a module can add its official documentation. An address held on one machine never leaves that machine.
-- `web-addresses-only` [65901baa]: A link is a web address, and anything else is refused and reported. The window opens only the links and the tickets on screen.
+- `web-addresses-only` [3a41f90d]: A link must be a web address. The window opens only addresses it knows, such as these links or a ticket on screen.
 - `own-browser` [1d94a440]: A link opens in your own browser, where you are signed in and have your tools.
 - `environment-is-named` [bb466cb1]: Each link shows its name and its whole address, so production is never opened in place of staging.
+- `searched-too` [c2c5f1bf]: You can find a link by typing its name in the search.
 - `no-link-no-screen` [79387f8a]: Without any link, the screen does not exist, in the menu or in the search.
 - `setting` [5a88de9f]: Each link has a name and an address, for the project or for one machine. An empty address removes the link on that machine.
 - `found-by-the-quick-search, opens-outside` [d576f7cb]: Quick search finds the project's public site, and a module link opens its address in the browser.

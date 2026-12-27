@@ -9,15 +9,21 @@
 - `serves`: Whoever tunes the model choice can find every time a person overrode it, or an executor refused a split, with the reason, instead of relying on memory.
 - `origin`: Pull request descriptions were once the only record of a deviation, and a sprint that overrode the same choice again and again never counted it.
 
+## Scope
+
+- `what-is-recorded` (out): What counts as a deviation, and what its record must carry, are `feature/execution-policy`'s. Here is only its form on GitHub.
+- `nobody-reads-on-a-schedule` (out): Who reads these records once they accumulate, and on what occasion, is open: nothing reads them on a schedule, and this brick appoints nobody.
+
 ## Rules
 
-- `what-is-recorded`: A deviation is a human overriding the model the policy chose, or an executor refusing a split and taking the cell's fallback. `feature/execution-policy` requires it to be recorded once, durably, in one venue for both kinds, fielded rather than in prose, and findable by its cell; this is what that becomes on GitHub.
-- `posted-before-the-work`: Whoever runs the ticket posts it before the work starts, not at pull request time. `feature/execution-policy` says why that moment.
+### writing: Writing the record
+
+- `posted-before-the-work`: Whoever runs the ticket posts it before the work starts, not at pull request time.
 - `reason-is-mandatory`: `Reason:` is not optional. A `Deviation:` line with no reason under it is non-compliant: it is reported as such, not counted as a deviation somebody explained.
-- `issues-only`: The search reaches issues only, so a deviation posted on a pull request is not merely misfiled, it is invisible.
-- `nobody-reads-on-a-schedule`: Nothing reads these records on a schedule. Who reads them once they accumulate, and on what occasion, is open: this spec makes the record and the search possible and appoints nobody.
 
 ## Data
+
+### line: What the comment says
 
 - `shape`: Two lines: `Deviation: <kind> — cell <scope>/<risk> — policy <decision> — ran <model> — by <who>`, then `Reason: <why, in as many lines as it takes>`.
 - `kind`: `override` when a human chose against the policy's answer; `split_refused` when a `split_or_<model>` cell preferred a split and the work proved indivisible.
@@ -28,8 +34,10 @@
 
 ## Technical
 
+### line
+
 - `cells-do-not-collide`: `L/low` does not match `XL/low`: adjacency is preserved, so the `cell` token alone tells one cell from another.
 
 ## Criteria
 
-- `no-reason-not-counted` (limit) [AC-9]: Given an issue carrying a `Deviation:` comment whose `Reason:` line is absent or empty, when the ticket's deviation record is read, then it is reported as non-compliant and not counted as an explained deviation: an entry that parses is not an entry that says why. Test: none automated. Read the record of an issue whose comment has no reason.
+- `no-reason-not-counted` (limit) [AC-9] proves `reason-is-mandatory`: Given an issue carrying a `Deviation:` comment whose `Reason:` line is absent or empty, when the ticket's deviation record is read, then it is reported as non-compliant and not counted as an explained deviation: an entry that parses is not an entry that says why. Test: none automated. Read the record of an issue whose comment has no reason.

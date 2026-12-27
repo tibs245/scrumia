@@ -1,3 +1,8 @@
+- `### layout` [b195c941]: Layout of a ticket: The title, the five sections, and when they are filled.
+- `### need` [3cfea0fe]: Need and acceptance criteria: Who wants what, and how to know it is done.
+- `### footprint` [777b0377]: What the ticket touches: What it reuses, creates, removes and changes.
+- `### whole-units` [36a531fe]: Bigger units of work: What changes for a piece that must first be split.
+
 - `value` [522791f1]: A form short enough to fill honestly, and complete enough that whoever picks up the ticket needs nothing more. It avoids long forms that people fill with N/A, and free text whose author must be interviewed.
 - `measure` [0921155a]: Each of the three written sections can be checked on its own, so a ticket's conformity is counted, not judged by taste.
 - `five-sections-in-order, no-section-omitted` [451cb7bb]: A ticket has a title and five sections in this order. None is optional: the text under a heading shows whether it is unanswered.
@@ -6,15 +11,13 @@
 - `need-is-one-user-story, user-may-be-an-agent` [9f456331]: The need is one sentence: a user, a capability, an outcome. The user may be an agent, a role or a module, named as such.
 - `criterion-can-fail, criteria-cite-the-spec` [1c4dd9c9]: Each criterion can be shown false. If the project has specifications, the ticket cites their identifiers, which hold the authority.
 - `parent-feature-named` [5b2bc88a]: Additional information names the parent feature, using the specs module's vocabulary, never a path typed from memory.
-- `footprint-in-four-entries, reuses-must-resolve` [2c8cf7fc]: Additional information gives the footprint in four lists, an empty list being said empty. Every reuse cited must exist, or the ticket is not ready.
+- `footprint-in-four-entries, reuses-must-resolve` [db9f86a6]: Additional information gives the footprint in four lists, an empty list being said empty. Every reuse cited must exist, or the ticket is not ready.
 - `surface-vocabulary-from-the-project` [ccc5cacc]: The project sets what a surface means, such as what must run alone or block its users, in its sprint register.
-- `nothing-derivable` [bbcc0449]: Nothing a tool computes is written in the ticket, such as a branch name or an identifier.
+- `nothing-derivable` [3b519aa0]: Nothing else a tool works out is written in the ticket either, such as an identifier or a column.
 - `composed-when-judged-ready` [1c63e01c]: The two composed sections are filled when the ticket is judged ready to start, not when written, and they then go into the ticket.
 - `unit-of-value-answers-higher` [d6e2ce24]: A unit of value keeps the five sections, its need naming who gains, and settles its composed sections before any split.
 - `open-questions-on-a-unit-of-value` [a56877b8]: Open questions live only in a unit of value. In a piece of work, an unanswered question means it must not start.
 - `unit-of-value-has-no-criteria` [7cc0c2e6]: A unit of value has no criteria of its own: they sit in the feature it serves, and its progress follows its children.
-- `not-prescribed` [9e453e61]: Out of scope: the form does not set what a classification means, where the ticket sits, how changes ship or how it is shown.
-- `no-legal-rubric` [8be366d1]: Out of scope: the form handles no personal data and imposes no legal checklist.
 - `reuses` [f73d5066]: The ticket cites the rule, interface or decision it reuses.
 - `creates, retires` [93e05aca]: It says what it creates and for whom, and what it retires.
 - `surfaces` [163c5f7a]: It lists the apps, folders and files it touches.

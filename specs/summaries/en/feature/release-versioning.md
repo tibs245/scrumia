@@ -1,3 +1,8 @@
+- `### number` [1c3b51dd]: What the number promises: What a new version number asks of you.
+- `### from-commits` [401db512]: How commits set it: How the number is worked out from the saved changes.
+- `### breaking` [103fc655]: Changes that ask for action: How a change that needs your action is marked.
+- `### studio-packages` [c162351f]: Publishing the studio: How the studio is packaged and released.
+
 - `value` [2b524d08]: The number alone says whether an update asks for action, and how long a renamed name stays usable. Without it, you read every change or find the breakage in use.
 - `measure` [39e33f14]: Nothing computes numbers from history, checks commits, or counts modules that shipped a change without moving their number. That gap is found by hand, in the changelog and the module manifest.
 - `the-module-is-the-unit, no-module-no-bump, every-named-module-and-no-other` [c295bcb6]: Only the modules named in a commit move, at the same level: never the repository, an app, a specification or a neighbouring module.
@@ -10,10 +15,10 @@
 - `type-against-the-surface` [8e418db9]: The type follows what the module publishes, not the files touched. Changing an agent's instructions is never neutral.
 - `breaking-signal-is-owed` [857ed4d4]: A change that makes a project act carries the breaking signal, whatever its type: it is owed, not optional.
 - `act-means-to-keep-working` [3d52fe71]: Making a project act means breaking an old project, even when its commits stay valid and its settings stay intact.
-- `the-commit-is-authoritative` [cccd1e8c]: The commit's breaking signal decides, because the number derives from it. A specs changelog that contradicts it must be reconciled.
+- `the-commit-is-authoritative` [6a4d592b]: The commit's warning of a breaking change is what counts, because the number comes from it.
+- `changelog-and-signal-agree` [786e94f0]: A change list of a spec must tell the same story as the commit. If they differ, the review before the merge settles it.
 - `enforced-by-nothing` [4209d827]: Nothing yet checks commits: compliance is a habit, and whoever edits a manifest sets its number.
-- `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [5dd71807]: Out of scope: the automatic release step, left open, and the content of commits or the changelog format, handled elsewhere.
-- `no-surface-of-its-own` [64073781]: A version number holds no personal data, no risk and no interface.
+- `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [6385f712]: Not covered here: an automatic release step, still open, what a commit must contain, and how a change list is written.
 - `studio-packaged-on-three-systems, a-person-publishes` [e874808d]: Tagging a version packages the studio for Linux, macOS and Windows in a draft, which a person publishes.
 - `packages-not-signed` [3a7c20b7]: The packages are not signed yet: macOS and Windows warn the first time.
 - `published-surface` [188699f5]: What a module publishes: its settings, its contract block, the names of its skills, the scripts others call, and its instructions to agents.

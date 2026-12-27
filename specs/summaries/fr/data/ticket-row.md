@@ -5,7 +5,7 @@
 - `in-session` [d9710689]: Oui si la session a traité le ticket, non s'il n'était que nommé. Le module seul écrit « ? » pour un ticket non évalué.
 - `status` [ba9513d9]: Une colonne du suivi, ou `Unknown`.
 - `remaining` [335fbb6f]: Ce qui reste à faire, en une phrase qui permet de voir l'état, ou « rien ». Jamais vide.
-- `title` [7e5f4ae9]: Un court titre, facultatif.
+- `title` [6c298746]: Un court titre, facultatif.
 - `mandatory-parts` [e75c7a20]: Dans chaque appel, le numéro, la prise en compte, le statut et ce qui reste sont obligatoires. Le titre ne l'est pas.
 - `one-row-per-ticket` [b1676aca]: Enregistrer un ticket déjà présent met à jour sa ligne. Un ticket n'apparaît jamais deux fois.
 - `not-assessed` [1754cad9]: Un ticket que personne n'a évalué affiche « ? », le statut `Unknown` et « Pas encore évalué ». Il reste dans la table jusqu'à ce que l'agent l'enregistre.

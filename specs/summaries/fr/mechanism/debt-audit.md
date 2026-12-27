@@ -3,8 +3,8 @@
 - `serves` [a3ed6233]: Une partie du projet vieillit sans qu'on y passe ? Vous la faites examiner et obtenez des tickets à planifier.
 - `origin` [5be700b6]: Un module prévu pour ce genre de rendez-vous a été refusé, mais l'audit lui-même a été gardé.
 - `a-human-call-on-a-named-area, the-area-comes-first` [1c3e9d1c]: Une personne le déclenche sur un périmètre nommé à l'avance : un audit du projet entier produit une liste que personne ne trie.
-- `for-what-no-ticket-walks-past` [2bbf9660]: Une dette rencontrée sur le chemin d'un ticket est déjà déposée par l'étape 4 de `scrumia-ticket`. Cette occasion traite le reste.
-- `what-it-reads, runs-the-shipped-audits` [497fd9fd]: Elle relit le périmètre avec les audits des modules branchés, sans rien corriger. L'écart entre spécification et code se relit surtout à la main.
+- `for-what-no-ticket-walks-past` [a1cdb6e8]: Les problèmes croisés pendant un ticket sont déjà notés à ce moment. Ce contrôle couvre le reste.
+- `what-it-reads, runs-the-shipped-audits` [ccf6173e]: Elle relit le périmètre avec les audits des modules branchés, sans rien corriger. L'écart entre spécification et code se relit surtout à la main.
 - `filing-is-its-own-step` [eb41865d]: Les audits s'arrêtent à une liste qui meurt avec la session. La transformer en tickets est l'étape propre de cette occasion.
 - `situated-and-unlabelled` [af76e884]: Chaque ticket donne le fichier ou le périmètre, le défaut et sa gravité, sans étiquette `scope/*` ni `risk/*`.
 - `files-never-fixes` [bb75bb89]: L'audit de dette dépose des tickets et ne change jamais de code : une correction passe par un ticket avec un critère d'acceptation.

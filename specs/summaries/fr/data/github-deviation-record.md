@@ -1,12 +1,14 @@
 # La trace d'un écart sur GitHub [4e93fd64]
 
+- `### writing` [529f9796]: Écrire la note: Quand la note est écrite et ce qu'elle doit contenir.
+- `### line` [098f57dc]: Ce que dit le commentaire: Les champs de la ligne, un par un.
+
 - `serves` [56dabe9a]: Quand quelqu'un s'écarte du choix de modèle, vous le retrouvez plus tard, avec la raison.
 - `origin` [566dc0e5]: Avant, seules les pull requests notaient ces écarts, et leur répétition n'a pas été comptée.
-- `what-is-recorded` [2c4ce5d7]: Un écart est une décision humaine contre la politique, ou un refus de découpage. Il se consigne une fois, au même endroit, en champs, et se retrouve par sa cellule.
-- `posted-before-the-work` [6220f3d4]: Celui qui exécute le ticket le publie avant le début du travail, non à l'ouverture de la pull request.
+- `what-is-recorded` [065640c8]: Ce qu'est un écart, et ce que sa note doit dire, est fixé ailleurs. Ici, on ne voit que sa forme sur GitHub.
+- `posted-before-the-work` [ed83dcb7]: Celui qui exécute le ticket le publie avant le début du travail, non à l'ouverture de la pull request.
 - `reason-is-mandatory` [27f0f0f6]: La ligne `Reason:` est obligatoire : un écart sans raison est signalé non conforme, pas compté comme expliqué.
-- `issues-only` [73425326]: La recherche ne voit que les tickets : un écart publié sur une pull request est invisible.
-- `nobody-reads-on-a-schedule` [c5bd5b83]: Rien ne relit ces écarts à date fixe, et personne n'est désigné pour le faire.
+- `nobody-reads-on-a-schedule` [fc767d0b]: Personne n'est chargé de lire ces notes, et aucune date n'est prévue.
 - `shape` [fb4e9ac6]: La ligne `Deviation:` donne le type, la cellule, la politique, le modèle exécuté et l'auteur. La ligne `Reason:` suit, et peut tenir sur plusieurs lignes.
 - `kind` [dfa6a6db]: `override` désigne un choix humain contraire à la politique. `split_refused` désigne un découpage préféré par la cellule, mais qui s'est révélé impossible.
 - `cell` [1f359b7b]: La cellule reprend la portée et le risque dans le vocabulaire des axes. Sans étiquette de portée, elle commence par `unlabeled`.

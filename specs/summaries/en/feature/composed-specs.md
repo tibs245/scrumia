@@ -5,11 +5,15 @@
 - `new-projects-start-composed` [889015b7]: A new project starts with bricks. One that has a directory per feature keeps it, and nothing is converted unless you ask.
 - `conversion-is-reviewed` [e6a94c92]: Each conversion keeps every rule and criterion, and someone who did not write it compares both versions before the old one goes.
 - `parts-by-need` [198c9ddd]: A reader may ask only for the part they need: product, developer, screen or test. A program gets the same answer in its own format.
+- `general-then-flat` [43d34f27]: A feature made of others is read short, with the list of its parts, or laid flat with everything they hold.
 - `drawings-and-titles-translated` [0174c4eb]: The words of the drawings and the titles of decisions and ideas are translated once for everyone. What is missing is read in the main language.
-- `one-door` [d4ff8379]: Agents use one command, even with the studio closed. The studio and the checks give the same answers as it does.
+- `places-on-request` [358071b7]: One command says where each shared brick belongs, and which features use it.
+- `one-door` [6339c070]: Agents read with one command, even with the studio closed. They write the files, then run its check. The studio and the checks give the same answers.
 - `includes-are-listed` [6861c54c]: Showing a feature lists its bricks with sizes, not their text, and naming one shows its text with this feature's values.
 - `reach-is-given-with-its-path` [4d184335]: When dependents of a brick are asked for, each comes with the path that leads to it, even through another brick.
 - `empty-project-is-sound` [73d82d25]: Specs just set up, still empty, pass the check.
 - `both-formats-are-searched` [0a3b4a27]: A question about a rule in an old-format feature gets the answer from its section.
 - `broken-composition-refused` [626c06b5]: The check fails on a brick that includes a missing one, forgets a parameter, or includes itself.
 - `untranslated-sentence-is-said` [69924c61]: A sentence added to a drawing and not translated is reported.
+- `reach-is-said` [73de62ff]: Asking who uses a brick also shows the path to each one.
+- `flat-gives-the-parts` [c501a85a]: Read laid flat, a feature gives the rules of its parts after its own.

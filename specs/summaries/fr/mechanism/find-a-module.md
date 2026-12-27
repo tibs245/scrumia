@@ -1,27 +1,36 @@
 # De la déclaration d'un module à son dossier [9fd35b0f]
 
+- `### finding` [101ff47f]: Où chercher les modules: Les trois endroits où un module peut se trouver, et comment ils sont lus.
+- `### machine-paths` [3eacbd7b]: Les chemins de cette machine: Où votre machine note les chemins que le projet ne doit pas porter.
+- `### matching` [d7033ed2]: Relier un nom à une copie: Comment un nom déclaré mène au bon dossier.
+- `### two-answers` [91c4e9dd]: Quand deux copies répondent: Ce qui se passe quand un nom trouve plusieurs copies.
+- `### broken` [a488f5a4]: Disparu ou illisible: Ce qui se passe quand un module ou la configuration ne peut pas être lu.
+- `### reports` [ee16bf75]: Ce qui est signalé: Ce que les outils vous disent sur chaque module.
+
 - `serves` [f6ccba83]: Chaque module déclaré mène à la bonne copie, et vous savez d'où elle vient ou pourquoi elle manque.
 - `origin` [f2de04c2]: Avec des modules rangés à plusieurs endroits, deux machines pouvaient lancer un code différent.
+- `key-grammar-elsewhere, layers-elsewhere` [288e1189]: Pas traité ici : comment une clé s'écrit, et quelle valeur d'un réglage l'emporte.
+- `withdrawal-notice-elsewhere, installed-check-elsewhere` [4c1b7c1a]: Pas traité ici non plus : l'annonce avant le retrait d'un module, et le contrôle de ce qui est installé.
 - `one-pass-three-tiers, a-stated-place-never-a-search` [8dacef8c]: Les trois lieux sont lus en une passe, et aucun ne remplace un autre. Chaque lieu ne lit qu'un dossier par entrée, sans fouiller.
-- `location-in-the-key, no-path-outside-the-project` [10788358]: La clé porte le module et sa source, sans autre champ à contredire. Aucun fichier versionné ne nomme de chemin hors du projet, ni n'omet le lieu.
+- `location-in-the-key, no-path-outside-the-project` [95afaae3]: La clé porte le module et sa provenance, sans autre champ qui puisse la contredire. Aucun fichier enregistré ne nomme un chemin hors du projet, ni ne tait l'endroit.
 - `the-machines-half` [03517632]: Le lieu `shared` est donné par la variable `SCRUMIA_SHARED_DIR` du fichier local, jamais versionné. Un clone sans lui signale des absences, et c'est le bon départ.
-- `a-path-not-a-setting` [44f38ff6]: Les chemins et valeurs de cette machine vivent dans deux fichiers locaux, exclus de Git. La variable de dossier partagé n'est pas un réglage.
+- `a-path-not-a-setting` [399df647]: Les chemins et les valeurs de cette machine vont dans deux fichiers locaux, tous deux hors de Git. Le chemin du dossier partagé n'est pas un réglage.
 - `the-environment-wins, whoever-resolves-loads-it` [fc85a0f5]: Une variable déjà posée dans l'environnement l'emporte sur le fichier. Tout lecteur qui transforme une déclaration en lieu charge ce fichier.
 - `an-empty-file-is-reported` [8f7b78e9]: Un fichier local qui ne pose rien, ou qui nomme un dossier absent, est signalé et non ignoré.
-- `declares-not-runs` [545a8c0c]: Un affichage qui ne fait que répéter les déclarations ne prouve aucune présence : son titre dit « déclarés », jamais « en marche ».
+- `declares-not-runs` [6302ac1c]: Un écran qui répète seulement ce qui est écrit ne prouve aucune présence : son titre dit « déclarés », jamais « actifs ».
 - `one-module-two-routes, the-declaration-already-chose` [a3a8c0ca]: Deux chemins vers les mêmes fichiers forment un seul module, et une copie dans un lieu non déclaré n'est pas un rival.
 - `location-is-reported` [71e89a53]: Chaque module signale d'où il vient, pour qu'une copie locale divergente ne tourne pas en silence.
 - `brought-modules` [a38e6e5f]: Un module apporte ses dépendances, à même source et portée. La déclaration du projet l'emporte, et une dépendance vers un autre marché n'apporte aucune déclaration.
 - `shadow` [2580cad4]: Une déclaration sans lieu, répondue par plusieurs lieux, prend le lieu le plus étroit, et le rapport le dit à chaque fois, avec la correction.
 - `conflict, a-conflict-blocks-one-module` [e89fe452]: Deux modules pour une même clé forment un conflit : aucun n'est utilisé, et seule cette déclaration est bloquée. Seule la vérification des dépendances échoue alors.
-- `withdrawn-declaration` [e04498dc]: Une déclaration dont le module a quitté sa source est retirée, et la vérification des dépendances échoue.
+- `withdrawn-declaration` [3d5e18a9]: Un module qui a quitté sa source est retiré : la vérification échoue et dit quel module, d'où il venait et quoi faire.
 - `an-unreadable-configuration-stops` [d84c2d23]: Une configuration illisible est une erreur sur toutes les sorties. Une composition vide, elle, est légitime.
 - `modules-surface` [03b7db79]: La liste des modules montre le lieu de chaque module résolu, le lieu attendu d'un absent, le marché d'un module retiré, et toutes les racines d'un conflit ou d'une `shadow`.
 - `brought-is-shown` [b335eaf1]: Un module apporté par un autre est montré avec la clé qui l'apporte, et compté à part.
 - `register-table` [0aac94fd]: Un tableau de registre montre les modules résolus et les `shadow`, sans les absents ni les conflits, et ne fait jamais échouer.
 - `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
 - `location-in-json` [79d63268]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
-- `modules-in-json, no-outside-consumer-yet` [f336fa4d]: Le JSON n'est pas un contrat d'API, car aucun outil extérieur ne le lit encore. Il donne un objet par déclaration, avec la liste de ses racines.
+- `modules-in-json, no-outside-consumer-yet` [9cf752f3]: La sortie en données brutes donne une entrée par module déclaré, avec tous ses dossiers. Aucun outil extérieur ne la lit encore, elle ne promet donc rien.
 - `marketplace-tier, module-dir-override` [4aa11a0f]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, et `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
 - `shared-tier` [a43bd102]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
 - `local-tier` [646caa99]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.
@@ -38,7 +47,6 @@
 - `in-project-module-reaches-the-table` [bfa3bd64]: Un module propre au projet, déclaré `local:`, apporte la même consigne, et seul le lieu affiché diffère.
 - `every-module-shows-its-location` [fb5f698c]: La liste montre pour chaque module son lieu et son dossier. Un module absent est une absence déclarée, jamais une case vide.
 - `brought-once-and-overridden` [56ae6509]: Un module apporté par d'autres n'apparaît qu'une fois, et c'est la déclaration du projet qui s'affiche.
-- `same-verdict-from-two-locations` [d050d2f9]: Un module local qui produirait des constats publié reçoit les mêmes verdicts, quel que soit le lieu d'où on le vérifie.
 - `two-modules-one-key` [bf50dcf3]: Un conflit nomme les deux dossiers, n'en utilise aucun, bloque ses seules consignes, et la vérification échoue une seule fois. Les autres déclarations restent résolues.
 - `one-directory-two-paths` [817bae04]: Un module atteint par deux chemins vers un même dossier est un seul module, utilisé, dont le lieu n'est signalé qu'une fois.
 - `checkout-beside-its-published-copy` [8aca4410]: Une copie partagée déclarée est utilisée, sans conflit. Le module publié installé à côté n'est pas exécuté.

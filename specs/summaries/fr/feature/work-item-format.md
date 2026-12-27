@@ -1,5 +1,10 @@
 # Le format d'un ticket [b0df998a]
 
+- `### choosing` [cbd6757c]: Choisir une forme: Comment un projet choisit la forme de ses tickets.
+- `### judging` [1b75bb67]: Juger un ticket: Qui dit si un ticket est assez bon.
+- `### gaps` [e96841e2]: Quand il manque quelque chose: Qui décide, et ce qui reste écrit.
+- `### writing` [a0db5512]: Comment les règles s’écrivent: Une règle par fichier, et quand elle s'applique.
+
 - `value` [4cc4c994]: Pour qui écrit ou reprend un ticket : des tickets lisibles de la même façon, quel que soit l'agent ou l'outil qui les tient.
 - `measure` [6638f91d]: À partir des verdicts des modules, on compte les tickets ouverts sans critère qui puisse échouer, et ceux lancés avec une alerte non résolue.
 - `declared-by-a-module` [704d3475]: Le projet fixe la forme de ses tickets en choisissant un module qui la porte. L'outil de suivi l'affiche et lui demande son verdict.
@@ -11,12 +16,10 @@
 - `someone-must-decide` [29ceaf2e]: La forme ne refuse jamais un travail, elle signale le manque. Il doit être comblé, ou une personne doit autoriser la suite.
 - `authorisation-is-human-and-specific, verdict-and-answer-recorded` [0bc70220]: Une autorisation vient d'une personne, pour un manque précis sur un ticket. Verdict et réponse restent notés sur le ticket.
 - `nobody-there-stops-the-work` [87509972]: Sans personne pour décider, le travail s'arrête et remonte le manque. Il ne continue jamais tout seul.
-- `no-forced-knowledge` [cbe713d2]: La forme n'écrit pas elle-même les conditions de démarrage et de fin, car elle devrait connaître toutes les règles possibles.
 - `condition-answerable-without-the-rule` [d62be95e]: Chaque règle dit quand elle s'applique, à partir de ce que le lecteur sait déjà : les modules du projet, un réglage, le ticket.
 - `unrecognised-condition-is-silent` [f34de66c]: Une condition que personne ne reconnaît laisse la règle inappliquée, sans erreur ni trou visible.
 - `bounded-by-title-body-labels` [b7184fee]: Une forme ne demande que titre, texte et étiquettes. Une forme plus riche est permise, mais elle le dit et ne vaut que pour certains outils.
-- `a-second-form-sits-beside` [4cc69ccf]: La forme de ce dépôt est une instance de ce standard. Une seconde forme se place à côté, sans répéter ce que les deux doivent respecter.
-- `no-legal-note-here` [c6e3047e]: Hors champ : ce standard ne traite aucune donnée personnelle. Une règle d'un module peut seule demander une mention légale.
+- `a-second-form-sits-beside` [7aaa26f9]: Ce que contient la forme de ce dépôt est dit ailleurs. Une seconde forme se placerait à côté, sans répéter ce que les deux doivent respecter.
 - `no-app` [f0967aa3]: Aucune application ne porte cette fonctionnalité : un module de forme s'en charge, et l'outil de suivi le consomme.
 - `survives-a-change-of-tracker, tracker-states-no-form` [fee1df79]: Après un changement d'outil de suivi, les nouveaux tickets gardent les mêmes sections, et l'outil n'en énonce aucune.
 - `file-with-two-rules-is-a-defect` [3c3ab64c]: Un fichier qui énonce deux règles est signalé comme défaut, jamais accepté comme groupe.

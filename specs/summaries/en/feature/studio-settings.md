@@ -1,16 +1,21 @@
+- `### modules` [88e1efa5]: Adding a module: What happens to your files when you add one.
+- `### setup` [7b684aed]: Setting a module up: Its choices, and where they are written.
+- `### tabs` [a5ddaa14]: What the screen shows: The four tabs and what you find in each.
+
 - `value` [2c19917c]: See which modules work on which folder, add one, set it up and find a command, without knowing the files.
 - `measure` [52532ea5]: Nothing measures it today: ask whether people still open the configuration by hand.
 - `installs-then-writes, failed-installation-writes-nothing` [0e3b204a]: Adding a module installs it, then writes it in the configuration. If the installation fails, nothing is written and the reason shows.
 - `one-line-at-a-time, unreadable-configuration-stays` [80a05ed9]: A change touches only its own lines. A file the studio does not understand is left as it is.
-- `official-ones-only` [b09b185c]: Only the modules of ScrumIA are added and set up here. The others show, and are changed in the file.
+- `official-ones-only` [b09b185c]: Only ScrumIA modules are added and set up on this screen. The others are changed in the file.
 - `nothing-is-sent` [524cd254]: What you change stays in the project until you share it.
 - `only-what-a-module-names` [203f4e84]: You see the settings a module names, and no other value of the file.
 - `usual-value-when-empty, set-up-from-the-drawer` [c2f73266]: Empty a setting, and its usual value comes back.
 - `four-tabs` [f6b9756e]: Four tabs: installed, browse, guide, team and languages.
 - `installed-by-folder, state-of-each` [3758dc8b]: The modules of the whole project, then of each folder, with what each does and whether this machine has it.
 - `one-module-in-a-drawer` [93275299]: Choose a module: its settings, its commands, its pages and its folders open beside.
+- `names-its-file` [d64e8585]: When something must be changed in a file, the screen gives its name.
 - `browse-by-need` [0747981f]: The modules of ScrumIA, grouped by what you look for.
 - `guide-by-step` [a29dcd9b]: The steps of the work in order, each with the command to copy.
 - `installed-by-claude-code` [47d20f0a]: Claude Code installs the module, for this project. The team receives the same one.
-- `packed-with-the-studio, said-in-both-languages` [a6fc97b4]: The modules come with the studio, in English and in French. Browsing them needs no network.
+- `packed-with-the-studio, said-in-both-languages` [1a36140d]: What the modules say about themselves comes with the studio, in English and French. No network is needed to browse them.
 - `placed-in-a-folder` [07c53307]: Added to one folder, a module works on that folder only.

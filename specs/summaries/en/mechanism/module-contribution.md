@@ -1,3 +1,7 @@
+- `### bringing` [74a05ec1]: What a module may bring: Its rules, its settings and its look.
+- `### parts` [43f55a05]: Parts of the studio: What a module can switch on, and what it can never do.
+- `### missing` [9b9219c4]: When a module is missing: What you are told, and what must be repaired.
+
 - `serves` [0fa9a149]: A module brings its rules, links and screens to your project, with no unknown code running.
 - `origin` [9e83fa91]: The owner asked for simple settings on parts the studio already has.
 - `parts-ship-with-the-studio` [8d605029]: A part's code belongs to the studio and runs only when asked. A module never brings code, and a missing part is added for everyone.
@@ -5,12 +9,12 @@
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
-- `data-only` [888f07a5]: What a module brings is read, never run, except three known commands: the one that lists the modules, the one that reads the tickets, and the one that installs a module when you ask.
-- `missing-module-names-who-loses` [f240e5ea]: A missing module is told in one line, with the reason and every feature that loses its rules. What needs repair comes before everything else that waits.
+- `data-only` [565d5cd6]: What a module brings is read, never run. To find and install modules, the studio runs two known commands only.
+- `missing-module-names-who-loses` [881a08f4]: A missing module is told in one line, with why and which features lose rules. If the list cannot be read, none is blamed.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
 - `says-of-itself` [18432eb6]: A module says what it is for, its commands and its settings, in each language.
-- `look` [8c974e2a]: Each module gives its icon and colour, which set its rules, guides and links apart. Without them, it shows in grey.
+- `look` [8a4dd673]: Each module gives an icon and a colour. Without them, or if unknown, it shows in grey.
 - `same-answer-as-the-agents` [f33746ef]: Modules and settings are read by the agents' command, so they never disagree. A window opened by hand reads them another way, and updates when the configuration changes.
 - `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.
 - `unknown-part-is-said` [09c56055]: A module asking for a part this studio lacks is named with it, and everything else shows.
@@ -19,3 +23,5 @@
 - `unread-list-blames-none` [25aa7181]: When the list of modules cannot be read, no module is said to be missing.
 - `included-by-name` [5da9aaa4]: A brick shipped by a module is read from that module and weighed with the feature that includes it by name.
 - `look-that-cannot-be-drawn-is-said` [e1023507]: An unknown icon or colour in a module's look is reported with that module, which shows in grey.
+- `unknown-part-named` [c1be7252]: A module asking for something the studio does not have is named. The rest still shows.
+- `missing-module-to-repair` [9f1172ef]: It needs repair when a feature loses rules or the module is withdrawn. Repairs come first.

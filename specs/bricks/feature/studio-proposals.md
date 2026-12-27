@@ -24,7 +24,7 @@
 
 ## Criteria
 
-- `decided-in-the-window` (nominal): Given the window open on a project, when the person moves a proposal with a reason, then its file holds both. Test: `studio/tests/window.js`.
-- `approved-in-the-window` (nominal): Given a proposal nothing blocks, when the person approves it, then the bricks hold its changes, its file is gone, and the tickets are shown. Test: `studio/tests/window.js`.
-- `rewritten-meanwhile` (limit): Given a proposal rewritten since it was shown, when the person approves it, then nothing is written and they are told. Test: `only_the_text_that_was_read_can_be_decided_on`.
-- `blocked-in-the-window` (limit): Given a proposal with an open question, when it is opened, then the question shows and approval is closed. Test: `studio/tests/window.js`.
+- `decided-in-the-window` (nominal) proves `decide-here`: Given the window open on a project, when the person moves a proposal with a reason, then its file holds both. Test: `studio/tests/window.js`.
+- `approved-in-the-window` (nominal) proves `decide-here`, `mechanism/approve-a-proposal.what-approving-does`: Given a proposal nothing blocks, when the person approves it, then the bricks hold its changes, its file is gone, and the tickets are shown. Test: `studio/tests/window.js`.
+- `rewritten-meanwhile` (limit) proves `decided-on-what-was-read`: Given a proposal rewritten since it was shown, when the person approves it, then nothing is written and they are told. Test: `only_the_text_that_was_read_can_be_decided_on`.
+- `blocked-in-the-window` (limit) proves `decide-here`, `one-proposal`, `mechanism/approve-a-proposal.what-blocks-it`: Given a proposal with an open question, when it is opened, then the question shows and approval is closed. Test: `studio/tests/window.js`.

@@ -1,4 +1,4 @@
 - `protects` [d710c436]: Without it, code gets refused over an opinion or an outdated habit, and nobody can check who is right.
 - `cited-or-not-shipped, never-a-source` [d2e391e7]: A rule without a recognised source is not shipped, and an opinion piece or forum answer never counts as a source.
 - `removed-when-no-longer-stated` [f7417b76]: A rule the source no longer states is removed, never reworded.
-- `one-file-per-behaviour` [f8d59dd6]: This specification describes what the module does, not good practices: those live in the module's rules, one file each, each cited.
+- `one-file-per-behaviour` [05102e93]: Out of scope: the list of good practices lives with the module's rules, one per file, each with its source.

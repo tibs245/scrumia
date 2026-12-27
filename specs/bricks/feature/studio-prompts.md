@@ -30,6 +30,6 @@
 
 ## Criteria
 
-- `prompt-names-the-page` (nominal): Given the page of a feature, when its prompts are opened, then the text holds its identifier and the command that reads it; when another request or another part is chosen, then the text follows. Test: `studio/tests/page.js`.
-- `no-replaced-rule-in-a-prompt` (limit): Given a feature that overwrites a shared rule, when the rules are written in the prompt, then the rule that replaces is there and the replaced one is not. Test: `studio/tests/page.js`.
-- `exception-prompt` (nominal): Given a shared rule opened from a feature, when the prompt to replace it is chosen, then the line `overwrite` names that rule. Test: `studio/tests/page.js`.
+- `prompt-names-the-page` (nominal) proves `names-what-is-on-screen`, `what-to-ask`, `which-part`: Given the page of a feature, when its prompts are opened, then the text holds its identifier and the command that reads it; when another request or another part is chosen, then the text follows. Test: `studio/tests/page.js`.
+- `no-replaced-rule-in-a-prompt` (limit) proves `replaced-rules-left-out`, `reads-rather-than-copies`: Given a feature that overwrites a shared rule, when the rules are written in the prompt, then the rule that replaces is there and the replaced one is not. Test: `studio/tests/page.js`.
+- `exception-prompt` (nominal) proves `an-exception-is-prepared`: Given a shared rule opened from a feature, when the prompt to replace it is chosen, then the line `overwrite` names that rule. Test: `studio/tests/page.js`.

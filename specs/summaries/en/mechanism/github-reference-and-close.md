@@ -1,7 +1,7 @@
 - `serves` [cb54a8d0]: Later, anyone can find all the commits of a ticket and know what closed it.
 - `origin` [ae0616aa]: A history search for one ticket returned mostly other work and missed most of its own.
-- `reference-on-every-commit` [0307da9d]: Every commit on the branch carries a `Refs:` line to its ticket: it closes nothing and serves to find the commits.
-- `one-close-in-the-body, github-closes-not-a-skill` [703eccfd]: The pull request that delivers the change carries one `Closes`: GitHub closes the ticket at merge, and no skill closes it itself.
+- `reference-on-every-commit` [f8179bb4]: Every commit on the branch carries a `Refs:` line to its ticket: it closes nothing and serves to find the commits.
+- `one-close-in-the-body, github-closes-not-a-skill` [f244b467]: The pull request that delivers the change carries one `Closes`, and GitHub closes the ticket at merge. No skill closes it, except the check after a sprint for a ticket left open.
 - `no-keyword-in-a-commit` [66476756]: No commit carries a closing word, which works even from the default branch: repeated, it blurs which artefact closed the ticket.
 - `subject-line-trap` [4c9ddf22]: In a subject, a closing word followed by a number closes that ticket, even by mistake, `fix` included. Another ticket is cited in `Refs:`.
 - `closing-keywords` [cae18eef]: The closing words are `close`, `fix` and `resolve`, with forms such as `closes` or `closed`.

@@ -1,3 +1,8 @@
+- `### reading` [c380deca]: Reading the table: What the agent receives, and in which order.
+- `### registers` [bc8d8e82]: Opening a list: Who creates a list of instructions, and who may add to it.
+- `### contributing` [eeb37a14]: Writing an instruction: What a module writes to add its instructions.
+- `### computing` [c5c62bb5]: How it is computed: The table is built on each request, and nothing is kept.
+
 - `serves` [827bd304]: The agent gets every instruction to follow in one table, instead of guessing or using a stale copy.
 - `origin` [b4023038]: One rule had been copied five times, and agents followed the copies.
 - `skill-states-its-goal-and-stops` [a5f3cbeb]: A main skill states its goal and stops. What it applies comes from modules as one table, never recomposed by the agent.
@@ -11,10 +16,11 @@
 - `required-is-a-promise` [d6efad21]: Required is a promise: every unit of work in scope obeys it, or agents learn to ignore the column.
 - `each-register-its-own-row` [e26fdf27]: A module contributes to each register separately: one same row everywhere means it has not decided.
 - `pipeline` [f3fbb456]: Four steps, storing nothing: find the modules, keep those the app runs, collect the asked rows, add the project's, order all.
-- `rank` [01e3f8d2]: Scope comes from where a module is named, never from what it says of itself. The order is fixed, so repeated runs match.
+- `rank` [e34fbce3]: The project's own lines come first, then those of the app, then those for everything. Required lines come first, so two runs give the same table.
 - `no-grain-field` [76eb9738]: No field lets a module call itself technical or cross-cutting: that claim cannot be checked. The project decides by writing its own row.
-- `resolved-at-every-call, writes-nothing-anywhere` [8b39265b]: Each call reads the module files afresh and writes nothing: no cache, no temporary file, no lock.
-- `keyed-files-and-a-flat-one` [e9867ad8]: Contributions are grouped once under their register name, so one typo cannot orphan one. Dependencies stay a flat list.
+- `resolved-at-every-call, writes-nothing-anywhere` [169afced]: Each request reads the module files again and writes nothing at all.
+- `keyed-files-and-a-flat-one` [2178c2d4]: Instructions are grouped under the name of their list. The commands a module needs are written one per line.
+- `extends-not-jsonl` [7db204b6]: Writing one instruction per line was refused: the list name would be repeated much more, for almost no space saved.
 - `bash-and-jq-only` [641f64fb]: The tool needs only `bash` and `jq`, reads YAML with a tool already present, and adds no third dependency.
 - `bash-three-two` [439bf9dd]: On macOS, the old `bash` 3.2 misreads a closing parenthesis in a case pattern, so the code uses a suffix test.
 - `empty-register-answers` [28998e4b]: With no contribution, a register gives an empty table, stated as such, and the skill goes on without error.

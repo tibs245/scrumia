@@ -1,22 +1,29 @@
 # Vérifier ce qu'affirme CLAUDE.md [e98b9e94]
 
+- `### files` [52b04146]: Les fichiers lus: Les fichiers CLAUDE.md qui sont vérifiés.
+- `### matching` [2a5fd77d]: Comment un nom est trouvé: Comment la vérification cherche le nom d'un module dans un fichier.
+- `### failing` [d82f3687]: Quand la vérification échoue: Les cas qui bloquent, et pourquoi.
+- `### verdicts` [287b0221]: La réponse par module: La réponse donnée par la vérification, cas par cas.
+
 - `serves` [86617b88]: Si vous copiez un projet, son `CLAUDE.md` ne vous promet pas un module que seul l'auteur possède.
+- `section-shape-elsewhere` [e5ac8b31]: Pas traité ici : la présentation de la liste des modules dans CLAUDE.md.
 - `one-file-per-scope` [0a9dd6b3]: Chaque déclaration est comparée au `CLAUDE.md` de sa portée, racine ou application. Le lecteur d'une application est celui de son fichier.
 - `a-named-file-alone, a-named-file-must-be-there` [ae7ab886]: Un fichier que vous nommez est lu seul. Manquant ou illisible, c'est une erreur : lu comme vide, il effacerait toutes les affirmations.
 - `the-key-states-the-source` [700ef345]: Un nom seul promet une capacité. Pour un module hors d'atteinte, le fichier cite la clé, ou ne l'affirme pas.
 - `only-shared-can-be-claimed` [37b1b755]: Seul un dossier partagé peut être une absence propre au lecteur. Un module absent pour l'auteur aussi se répare, sans être corrigé dans la phrase.
-- `never-reads-english, matched-at-its-edges` [367b4ae2]: La vérification cherche le nom ou la clé comme texte, en entier, n'importe où dans le fichier. Elle ne juge jamais la phrase.
+- `never-reads-english, matched-at-its-edges` [0b226795]: La vérification cherche le nom ou la clé en entier, n'importe où dans le fichier. Elle ne juge jamais la phrase autour.
 - `bound-under-another-key` [acc93b23]: Un module lié par une autre déclaration reste présent, quoi que fasse celle-ci.
 - `fails-on-the-sentence-only` [58999ab0]: Seule la vérification peut échouer, et elle vise le fichier, jamais l'absence.
 - `silent-for-its-author` [81e9a744]: Sur la machine de l'auteur, rien n'est signalé. Le clone reçoit la réponse, car son lecteur n'est pas l'auteur.
 - `no-file-no-claim` [910a487d]: Sans `CLAUDE.md` nulle part, rien n'est affirmé, et ce n'est pas un échec. Dès qu'il en existe un, chaque portée est vérifiée.
 - `honoured, unclaimed` [27cd8c93]: Une déclaration `resolved` ou `shadow` donne une capacité présente, que le fichier la cite ou non.
-- `comes-with-another` [173b13d0]: Une déclaration apportée par un autre module, absente ou en conflit, n'exige aucune phrase : personne ne l'a écrite, et rien n'échoue.
-- `not-claimed` [6b3de956]: Une déclaration écrite par le projet, absente ou en conflit, et non citée dans son fichier, fait échouer la vérification.
+- `comes-with-another` [172c63f2]: Un module amené par un autre, et absent ici, n'a besoin d'aucune phrase : personne ne l'a écrit, et rien n'échoue.
+- `not-claimed` [ad5c17a1]: Un module que vous avez déclaré, absent ici et non cité dans son fichier, fait échouer la vérification.
 - `unsourced` [d067b6df]: Déclaration absente ou en conflit, sans source reconnue, citée seulement par son module. Il faut mettre la source dans la clé.
 - `named-as-absent` [eaf57b4a]: Déclaration absente ou en conflit dont le fichier cite la clé : le lecteur voit ce qui manque et d'où cela viendrait.
 - `reachable` [7e57944d]: Déclaration absente ou en conflit venant d'un marché ou du projet, citée seulement par son module : c'est le module qui manque.
-- `claimed` [cc72eeea]: Déclaration absente d'un dossier partagé, citée par son seul module : affirmation à un lecteur qui ne peut l'atteindre. Échec à la racine, pas pour une application.
+- `withdrawn-claim` [1145fe49]: Un module retiré par sa source, et cité dans le fichier, n'échoue pas ici : la vérification des dépendances dit quoi faire.
+- `claimed` [bbda7748]: Un module d'un dossier partagé, absent ici et cité sans sa provenance : le lecteur ne peut pas l'obtenir. Cela échoue pour le fichier principal ou un fichier que vous désignez, pas pour celui d'une application.
 - `limit-quoted-configuration` [e3039ba9]: Limite connue : un fichier qui recopie les `modules:` du projet rend toutes les clés visibles, et la vérification se désarme sans bruit.
 - `limit-undeclared-module` [80612cbe]: Limite connue : une affirmation sur un module que la configuration ne déclare plus est invisible ici.
 - `bare-name-on-a-clone, key-named-on-a-clone` [c93c015a]: Sur un clone, un nom nu fait échouer et donne l'origine du module. Cité par sa clé, le même module passe sans échec.

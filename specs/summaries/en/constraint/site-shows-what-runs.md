@@ -1,3 +1,4 @@
 - `protects` [948a64c5]: Without it, a visitor has only a promise to go on. Here, they can check for themselves.
 - `origin` [94ebc9a9]: A founding choice of the site's identity: show how it works rather than praise it.
+- `offered-is-not-run` [5b437151]: The composer and the module pages also show modules that this project does not use.
 - `nothing-illustrative` [81f4d4ad]: Every module, slot, register or directive shown really runs in this repository. Nothing is made up to illustrate a case.

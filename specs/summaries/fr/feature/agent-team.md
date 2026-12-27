@@ -1,5 +1,10 @@
 # L'équipe d'agents [ba2279a6]
 
+- `### who` [ffbbc0bc]: Qui fait quoi: Les quatre rôles, ce que chacun décide et refuse.
+- `### asked` [784dc740]: Qui consulter, et quand: Quel rôle est sollicité pour quel ticket.
+- `### person` [53d5007f]: Ce qui vous revient: Les cas où c'est à vous de décider.
+- `### running` [fe84e7b2]: Modèles et sessions: Quel modèle fait tourner les rôles, et comment les sessions se partagent le travail.
+
 - `value` [14b3bd63]: Vous savez qui est consulté et qui ne l'est pas. Chaque rôle est borné par ce qu'il refuse : un manager ne tranche pas une règle métier, et un désaccord reste visible.
 - `measure` [c6b49aec]: Rien ne compte aujourd’hui combien de fois un refus a tenu ou a été franchi. Seule une relecture de la spécification et des échanges le vérifie.
 - `words-in-an-arbitration, verdict-line` [1b2d0568]: Un verdict est la réponse explicite d'un rôle : approuvé, avec réserves ou bloqué, signé sur le ticket.
@@ -9,25 +14,24 @@
 - `tech` [c4774284]: Le tech garde l'architecture, les contrats d'API et la qualité du code. Il laisse les règles métier au métier.
 - `designer` [9e8b0516]: Le designer garde l'identité visuelle et la lisibilité. Il ne décide ni le message, ni l'architecture, ni une valeur déjà fixée par le design.
 - `empty-slot-no-role` [82718926]: Un rôle dont l'emplacement est vide n'existe pas : il n'aurait que son goût à défendre.
-- `manager-comes-first` [de04fe03]: Le manager agit en premier sur chaque ticket, lui donne une seule étiquette de périmètre et prépare chaque sprint.
-- `business-needs-a-business-rule, tech-from-scope-m` [6105d645]: Le métier s'active sur un ticket L qui change une règle métier, le tech dès un ticket M ou L.
-- `label-at-entry-diff-at-exit` [33b9668e]: L'étiquette décide qui est consulté à l'entrée. Le diff réel décide qui relit à la sortie.
-- `three-always-escalate, arbitration-does-not-average` [b6aaa5ed]: Un désaccord, une règle métier absente ou un contrat partagé modifié remontent toujours à vous, quel que soit le mode, sans compromis.
+- `manager-comes-first` [371ad3a3]: Le manager agit en premier sur chaque ticket et lui donne une seule étiquette de taille.
+- `business-needs-a-business-rule, tech-from-scope-m` [615166fb]: Le métier rejoint un ticket L qui change une règle métier, et la technique tout ticket M ou L.
+- `three-always-escalate, arbitration-does-not-average` [d7f331c8]: Un désaccord, une règle métier absente que le rôle métier ne peut pas régler ou un contrat partagé modifié remontent toujours à vous, quel que soit le mode, sans compromis.
 - `role-off-goes-to-the-human, manager-off-still-escalates` [4e2bcb6f]: Si le métier ou le tech est coupé, sa question vous revient. Si le manager est coupé, l'escalade vous atteint quand même.
-- `model-in-the-agent, opus-is-the-ceiling` [5893c004]: Le modèle de chaque rôle est écrit dans son fichier d'agent, et tous tournent sur opus, sans fable par défaut.
-- `two-sessions-for-two-sprints` [f63b8dab]: Préparer le sprint suivant pendant l'exécution demande une seconde session, et les deux ne se parlent que par le tableau.
+- `model-in-the-agent, opus-is-the-ceiling` [482f76ef]: Le modèle de chaque rôle est écrit dans son fichier d'agent, et tous tournent sur opus, sans fable par défaut.
+- `two-sessions-for-two-sprints` [2c653cb8]: Préparer le sprint suivant pendant l'exécution demande une seconde session, et les deux ne se parlent que par le tableau.
 - `last-writer-wins` [6badd227]: L'état partagé n'a ni verrou ni réservation : la dernière écriture reste, sans erreur, et chaque session relit avant de décider.
-- `out-of-scope` [8b0ed093]: Hors champ : la grille du choix de modèle, les verrous sur les écritures concurrentes, et les données personnelles, de paiement ou de contenu.
-- `verdict-posted-by-the-role` [5cdbd209]: Le verdict est écrit par le rôle lui-même, pas par l'exécutant.
-- `the-gate-is-elsewhere` [ebc1f1c5]: Quelles revues sont requises, et où se garde un verdict, est fixé ailleurs.
+- `out-of-scope` [0a2dcde3]: Ne sont pas traités ici : le choix du modèle d'un ticket, le blocage des écritures simultanées, les données personnelles, de paiement ou des utilisateurs.
+- `the-gate-is-elsewhere` [a2693618]: Quels changements sont relus, qui publie l'avis et où il est gardé sont fixés ailleurs.
 - `where-the-roles-live, who-calls-them` [456a722a]: Les rôles sont des définitions d'agent, appelées par la relecture du ticket, jamais par son étape initiale.
 - `business-asked-on-its-trigger, contract-only-leaves-business-out` [567f27c0]: Un ticket L qui change une règle métier appelle le métier à l'entrée, pas un simple contrat entre applications.
 - `manager-delegates-the-substance` [9e19b395]: Le manager ne répond jamais lui-même à une question d'architecture ou de dépendance : il la confie au tech.
-- `disagreement-reaches-the-human, autonomous-still-escalates` [7293cb01]: Un désaccord entre rôles vous revient avec les deux positions, sans compromis, même en mode autonome.
+- `disagreement-reaches-the-human, autonomous-still-escalates` [3aa00bcf]: Un désaccord entre rôles vous revient avec les deux positions, sans compromis, même en mode autonome.
 - `unlabeled-stays-out-of-the-sprint` [ec3ad5f4]: Un ticket sans étiquette de périmètre est exclu du sprint, comme non classé.
 - `one-session-cannot-prepare-the-next` [a5399590]: Une session qui exécute un sprint ne prépare pas le suivant : une seconde session s'en charge, par le tableau.
-- `foreign-role-survives-a-reconfiguration` [4f249c41]: Un rôle venu d'un autre module reste actif et intact après une reconfiguration.
+- `foreign-role-survives-a-reconfiguration` [4d33bfc5]: Un rôle venu d'un autre module reste actif et intact après une reconfiguration.
 - `disabled-tech-is-not-replaced, empty-design-slot-offers-no-designer` [2feea62a]: Un rôle désactivé n'est jamais remplacé. Sans designer, la lacune est dite au lieu d'être comblée au goût.
 - `review-not-run-as-the-role-says-so` [004cac2e]: Si l'agent d'un rôle ne peut être appelé, le verdict le dit, et un agent général ne passe jamais pour ce rôle.
-- `last-write-stands, stale-write-accepted` [db71563d]: Sur une même carte, la dernière écriture reste sans erreur, même faite sur une lecture périmée.
-- `verdict-names-its-role` [96bfe1d2]: Le commentaire est signé par le rôle, avec le préfixe `Verdict:`, l'un des trois résultats et le ticket.
+- `last-write-stands, stale-write-accepted` [e8b946b1]: Deux sessions écrivent sur une même carte : la seconde écriture est acceptée, même si elle repose sur une lecture ancienne.
+- `unscoped-stays-out` [c2df4f44]: Pour un sprint, le manager prend les tickets prêts et écarte ceux sans étiquette de taille.
+- `business-asked-by-the-manager` [9700eaeb]: Le manager peut aussi consulter le métier sur une règle floue ou une question juridique, hors de tout ticket.

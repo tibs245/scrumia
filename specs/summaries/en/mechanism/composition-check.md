@@ -1,18 +1,23 @@
+- `### commands` [55e79408]: Commands a module runs: How a command called by a module is checked.
+- `### registers` [3a2744d7]: Adding to a register: What happens when a module adds rules to a shared list.
+- `### verdicts` [a519f31d]: What makes a check fail: Which problems block, and which are only said.
+
 - `serves` [fb97bd0d]: It tells you a command is missing or a contribution is lost, instead of staying silent.
 - `origin` [14cb0e57]: Before, a broken call could only be found by reading the modules' text.
-- `declares-what-it-runs` [7738dfd2]: Each name a module runs carries the source that publishes it, and a name nobody publishes, or published elsewhere, is reported.
+- `refusals-elsewhere` [15a5947d]: Not covered here: problems with where modules are found, and false sentences in CLAUDE.md.
+- `declares-what-it-runs` [d266ed4e]: Each module lists the commands it runs, and who provides each one.
 - `absent-is-not-silent` [51e96fe2]: An absent name is never read as "this module adds nothing": a module awaiting a restart would then pass for having no rules.
 - `opening-is-the-promise` [6d73de5a]: Opening a register is a promise to consult it: opened and never asked for, it is reported. Consulting one unopened needs no declaration.
 - `source-is-a-claim` [c2eafc16]: A name shared by several sources is reported: the declared source only verifies it, never chooses which command runs.
 - `register-names-carry-no-source` [d78e7272]: A register has no source: it is a concept local to the modules a project chooses, not a name the whole system shares.
 - `strict-where-authored` [f4504169]: Strict where code is written, tolerant where it is used: a third party's laxness never blocks a project, and this repository ships none.
-- `reporting-never-fails` [f6c595d1]: Reporting the modules a project chooses never fails: a register nothing extends gives a table, and that is a success.
+- `reporting-never-fails` [ef39ebdf]: Only showing what a project runs never fails.
 - `limit-check-not-automatic` [5b4bd18d]: Known limit: the check does not run on its own in a consuming project, so a module enabled without restart adds nothing, silently.
 - `limit-grep-matches-a-string` [a1884526]: Known limit: the search that checks a call matches a string, so renaming the tool or using a variable defeats it.
 - `error-in-both` [4d22e938]: The project check and the validator both flag as an error a name nothing publishes, or published by another source.
 - `error-in-the-project-check` [dbf5aec6]: Only the project check makes an error of a contribution to a register nobody opens, or of two modules opening one register.
 - `error-in-the-validator` [95a9da50]: Only the validator reports a module's own defects as errors: a path leaving the module, a missing file, a register wrongly linked.
-- `softer-in-the-project` [d012022e]: The project check reports, without blocking, a name with no source or a publisher with no repository, which the validator judges more strictly.
+- `softer-in-the-project` [f40ce935]: A command with no stated source passes in your project but is refused when the module is written. A provider with no source is only noted.
 - `nothing-for-an-empty-register` [2a003d40]: A register nothing feeds raises no error: an empty table is an answer.
 - `orphan-contribution-is-an-error` [d3f67821]: Contributing to a register nobody opens is an error: a typo would make the whole contribution unread without any signal.
 - `publisher-on-check-only` [a57eb2d2]: Which module publishes a command is read from its executables, and only at check time.

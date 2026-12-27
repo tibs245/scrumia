@@ -1,12 +1,17 @@
+- `### list` [5ce1a8ef]: Your list of projects: How projects get on your list and what it keeps.
+- `### switching` [92f17b2b]: Changing project: Knowing which project you look at, and going to another.
+- `### safety` [9f9283fc]: Opening a folder safely: What protects your computer when you open a project.
+
 - `value` [83fbb665]: You who follow several projects pass from one to the other in one window, and always know where you are.
 - `measure` [3869883d]: Nothing measures it today: ask whether people still open one window per project.
 - `the-list-is-personal` [1aaf7f08]: The list of projects is yours alone. Taking one off it leaves its folder as it is.
+- `what-a-project-is` [fbef9ab0]: A folder is a project if it has specs or ScrumIA settings. Any other folder is refused.
 - `two-kinds-of-settings` [5d8a2b49]: What the team shares and what you choose for yourself are never on the same screen.
 - `nothing-of-the-former-one` [9299ec18]: When another project opens, nothing of the former stays on screen.
 - `project-and-branch-always-shown` [c43ef6eb]: One wide button at the top of the menu names the project and its branch. It lists your projects, adds one, and leads to the branches.
 - `added-by-choosing-its-folder` [79395e7e]: You add a project by choosing its folder, or by pasting its address.
 - `known-projects` [39d66185]: One card per project, with its branch and its folder.
-- `settings-of-the-project` [1f07869b]: The settings of the project have their own screen.
+- `settings-of-the-project` [cf1c36ad]: The settings of the project have their own screen.
 - `file` [42b02bd0]: The list is one file, beside your preferences.
 - `last-one-first` [d218b062]: The last project opened is first, and each is there once.
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.

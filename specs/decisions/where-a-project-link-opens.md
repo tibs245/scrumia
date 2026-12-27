@@ -16,7 +16,7 @@
 
 ## Why
 
-- A person chose it: Chosen in the studio: In your usual browser.
+- You are already signed in there, and your debugging tools are there.
 
 ## Context
 

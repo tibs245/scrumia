@@ -1,5 +1,8 @@
 # Le studio : les chemins entre les écrans [aa9c89ba]
 
+- `### journey` [0a2c42d5]: Suivre un parcours: Comment un parcours est dessiné et raconté, étape par étape.
+- `### screens` [ad955f45]: Voir tous les écrans: La carte de tous les écrans et les passages entre eux.
+
 - `value` [5004ec28]: Vous qui concevez le produit suivez quelqu'un de ce qu'il veut jusqu'à ce qu'il l'obtienne, et voyez où le chemin se coupe.
 - `measure` [d91002ec]: Deux chiffres : les écrans où rien ne mène, et les étapes qu'aucun écran n'offre.
 - `computed-from-the-screens` [e90103d9]: Le plan se calcule à partir de ce que dit chaque écran. Personne ne le dessine.

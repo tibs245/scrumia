@@ -1,0 +1,5 @@
+- `value` [27dff4a1]: Everyone who works on the product reads it, changes it and answers its questions from one window.
+- `measure` [541f609e]: Nothing measures it yet: we ask people whether they still open the files to find a rule.
+- `reading-and-writing` [b90e1b40]: You read the specs, write them and work on them with others here.
+- `no-agent-inside` [61af507a]: No agent runs in the window. It prepares requests that you give to your own agent.
+- `format-is-elsewhere` [6aad8087]: How a spec is written is described with the specs, not here.

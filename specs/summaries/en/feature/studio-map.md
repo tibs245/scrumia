@@ -1,11 +1,23 @@
+- `### page` [07f2371c]: Reading one brick: What the page of a feature or a shared brick shows.
+- `### sorting` [1933099a]: Choosing what to read: The order of the lists, and how to show more or less.
+- `### ties` [30bda93f]: What goes with a brick: The drawings that show which bricks go together.
+- `### impact` [8816d22d]: Before changing something: What a change would touch, and what to do first.
+- `### window` [5fa65bda]: The window and its copy: Where the files are read from, and the copy you can open in a browser.
+
 - `value` [9f3e2efd]: For the person who designs the product: they see what features are made of, what a change reaches and what does not hold together, without opening files one by one.
 - `measure` [2fefaf28]: Nothing measures it today: it is judged in use, in a real design session.
 - `map` [ec271317]: Shared bricks sit left, features right. Reaching a brick, by pointer or keyboard, lights up what is tied to it, directly or not.
 - `brick` [a1345d52]: A brick opens on its subject, a card of figures and what it shares. Relations, weight and tickets have other tabs.
 - `every-rule` [eba04a2d]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
+- `rules-and-their-criteria, criterion-leads-to-its-rule` [0f801b65]: Each rule shows which checks prove it, or that none does. Each check leads back to its rules.
+- `rule-page-shows-its-use` [ef919c6f]: The page of a shared rule names its criteria and all the features that follow it. A parent laid flat shows the rules of its parts.
+- `one-rule-one-page` [69019885]: Each rule and each criterion has its page: what it says, what proves it or what it proves, and who follows it.
 - `why-a-shared-brick` [1d0be6ac]: Each shared brick first says what it protects or serves, and where it comes from. Then comes what it asks for.
+- `read-by-subject` [ed7bc6c3]: A page is read by subject: each group shows its name and one sentence, and opens on its rules and criteria.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [e24dc8e1]: A rule replaced for this feature is hidden. One choice shows it crossed out, with the one that replaces it.
+- `general-view-then-flat` [25b2dfb3]: A parent feature shows its parts and what each is for. Laid flat, it shows everything they hold on one page.
 - `scope-is-folded` [e72c81e5]: The scope stays folded: one click opens it.
+- `where-it-belongs` [48881039]: A shared brick says where it belongs, from a single feature to the whole product.
 - `lists-in-order` [eb32a35f]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.
 - `types-stand-out` [bb56463a]: Each type shows its colour, frame and picture at the head of its list, with its name, what it answers and its line count.
 - `origin` [a145d283]: A rule brought by a module names it, with its colour and picture. The others are this project's.
@@ -18,8 +30,9 @@
 - `see-also, close-without-a-link` [767a9775]: At the foot of a page, “See also” names what says something close elsewhere, when nothing links them yet.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.
 - `narrow-screen` [b866a5b4]: On a narrow screen, lines disappear and columns stack. Everything stays reachable.
-- `local` [d42350ec]: It rereads a local folder at each reload, since an agent may write to it. The network serves only when asked: to read the tickets, or to translate a decision.
-- `copy` [1962ab56]: The same interface can be written as one file that opens in a browser, read only, and asks nothing of any address.
+- `local` [64228c07]: The window reads a folder on your computer again when you come back to it. It uses the network only for what needs it. A model on another computer receives the texts it compares, and you are told.
+- `code-not-read` [a2fa9988]: This view of a change comes from the specs. The code is not looked at.
+- `copy` [2d05d506]: The same screens can be saved as one file, opened in a browser. It changes nothing and calls no address.
 - `every-brick-is-on-the-map` [eaa7a127]: On a folder of composed specs, the map shows every brick.
 - `markup-stays-text` [9da465a6]: A fact holding markup shows as plain text in the one-file copy, and cannot break the page.
 - `narrow-screen-fits` [36544fd1]: On a 390-pixel screen, no screen scrolls sideways.
@@ -36,6 +49,6 @@
 - `counts-agree, same-figures` [97370e74]: The card and the heads of the lists show the same figures, under the same names.
 - `read-again-on-return` [63498821]: Coming back to the window reads the project again, even when it was only beside another.
 - `drawing-alone` [e61b3468]: Shown large, a drawing takes the whole window. Escape brings the page back.
-- `what-a-change-reaches, impact-is-counted` [6d12cb45]: The page first says what a change would touch: features, those without a test, apps and contracts. It comes from the specs, not from the code.
+- `what-a-change-reaches, impact-is-counted` [afd59453]: The page says what a change would touch: features, those without a test, apps and contracts.
 - `circles-are-shown, circle-said-once` [b328cc32]: Apps or data that depend on each other in a circle are shown once, with a way to undo it.
-- `advice-before-a-change, advice-has-its-reason` [f0baa19b]: What is worth doing before the change follows, each with its reason.
+- `advice-before-a-change, advice-has-its-reason` [eee91c03]: It then says what is better done before the change, each time with the reason.

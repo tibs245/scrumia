@@ -1,3 +1,7 @@
+- `### pages` [8307c765]: Which pages are shown: Where the pages come from and how many there can be.
+- `### safety` [e6ca9c43]: What stays protected: What is never read, run or taken away.
+- `### reading` [9754285f]: Finding and reading pages: How to reach a page and move between pages.
+
 - `value` [b906b1ad]: For whoever builds or reviews, the project's good practices are one search away, not buried in a module's folder.
 - `measure` [7152a174]: Not measured yet: people are asked whether they open their modules' guides from this section.
 - `sources` [1d3e463d]: The section gathers the guides of the modules and the files named, each page saying its source.

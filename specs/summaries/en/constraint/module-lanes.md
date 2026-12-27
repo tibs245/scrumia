@@ -1,13 +1,18 @@
+- `### refining` [4331d8f0]: Adding good practice: A module that improves another one is a module like the rest.
+- `### paradigm` [cf99f49c]: Rules for every language: Some modules hold only rules true in any language.
+- `### typed-effects` [0be529e6]: Describing side effects: What the effects module covers, and what it leaves to others.
+- `### screens` [54011273]: Web and Android design: Two design modules, one for each kind of screen.
+
 - `protects` [7f596fe7]: Without a clear owner, two modules disagree on one subject, and a team follows advice made for another language.
 - `origin` [0ead21f6]: Practices copied into each language's module were bound to diverge, so they got modules of their own.
 - `refining-module-is-ordinary` [56266be6]: A module that refines another is declared like any other, beside the implementation module. No setting sets it apart.
-- `refining-module-owes` [2c423acb]: It refines a named point of the contract and works alone. It ships three skills, documents its settings, and never ranks itself.
+- `refining-module-owes` [e7c05347]: It refines a named point of the contract, works alone and gives rules for writing code. It may add more tools, says what settings it reads, and never ranks itself.
 - `paradigm-in-every-language` [41dcb514]: A paradigm module keeps only rules that hold in every language. A rule specific to one language is misplaced: it moves to that language's module, before merge.
 - `paradigm-stands-alone` [b3beae8c]: A paradigm module works alone, with no other module needed for its rules. It merges independently of the others.
 - `paradigm-names-no-language` [ef3364dc]: A paradigm module never names a type, keyword or library of one language. Doing so is drift, reported as a misplaced rule.
 - `typed-effects` [5a6b5b10]: The effects module makes explicit that a function describes a side effect without running it. That holds whichever approach is chosen, which adds to it rather than replacing it.
 - `typed-effects-boundary` [3d5a72b5]: The effects module is declared like the others. Its README sends paradigm, concurrency and HTTP status topics to other modules.
-- `typed-effects-approaches` [d08655c4]: A project using one approach treats no rule of the others as essential. The modules the project chooses decide which approaches apply.
+- `typed-effects-approaches` [842c0792]: Taking the effect module brings the rules of all four approaches. Each rule matters only for code that uses its approach.
 - `typed-effects-library-agnostic` [5f770ecf]: The reference implementation is cited by web address, never imported: the module depends on no library.
 - `web-design-lane` [7b03a9f5]: The web design module supplies identity, tokens and components to web interfaces. Its tokens are CSS variables. Its decisions cover only the web.
 - `material-design-lane` [69b7420b]: The Material 3 module covers Android and Kotlin Multiplatform: tokens, components, themes, accessibility. It sets the touch, contrast and description thresholds.

@@ -1,3 +1,7 @@
+- `### always-there` [3af525e5]: Sections always present: The four things every module page says.
+- `### when-needed` [f41e909a]: Sections only when needed: Four parts that appear only when the module has something to say.
+- `### writing` [25bafbe7]: Writing and judging it: Who the page is for, its order and its length.
+
 - `serves` [65aa1724]: Before adopting a module, you can see what it does and what it refuses.
 - `name-and-paragraph, what-it-answers, what-it-refuses, what-it-ships` [aee1f2ae]: Always present: the name with a paragraph, the question it answers, what it refuses, and what it ships.
 - `settings-it-reads, what-it-expects-to-find` [62f94f64]: Settings read and outside needs are optional: their absence says the module has none.

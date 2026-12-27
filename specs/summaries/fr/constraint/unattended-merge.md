@@ -1,24 +1,40 @@
 # Ce qu'exige une fusion sans humain [d4ec3116]
 
+- `### conditions` [d8247590]: Quand personne n’est requis: Les quatre choses qui doivent toutes être vraies.
+- `### paths` [70aa19d1]: Les fichiers autorisés: Deux listes disent quels fichiers peuvent passer seuls.
+- `### setting` [737fc116]: Bien écrire le réglage: Où se trouve le réglage, ses erreurs et les conseils.
+
 - `protects` [60dbea92]: Aucun changement faux ou jamais relu ne passe seul, et un agent ne peut pas desserrer ses propres limites.
 - `origin` [77c69692]: Un agent peut se tromper en ayant l'air d'avoir raison : seuls des cas écrits d'avance se passent d'une personne.
+- `trace-is-the-trackers` [8267b54e]: Hors sujet : la façon de lire l’avis et la liste des fichiers dans l’outil de suivi.
 - `four-conditions` [2b76c782]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
 - `condition-level` [ec073e6a]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.
-- `condition-every-path, eligible-change` [988f0647]: Chaque fichier modifié doit relever d'une catégorie active. Un seul fichier hors catégorie exclut tout le changement.
+- `condition-every-path, eligible-change` [5b2a8842]: Chaque fichier changé doit être autorisé et non interdit. Un seul autre fichier envoie tout le changement à une personne.
 - `condition-ci-green` [1dba7c91]: Les vérifications automatiques doivent être vertes. Une seule rouge bloque toujours la fusion.
 - `condition-verdict-on-record, silence-is-no-verdict` [83a85456]: Un avis favorable, attribué à un relecteur, doit figurer au dossier. Un avis absent, même si un contrôle n'a pas tourné, vaut un refus.
-- `named-categories-only, no-all` [fc4ac1c5]: Seules les catégories nommées pour tout le projet peuvent fusionner sans personne. Il n'existe ni « tout », ni règle générale, ni valeur par défaut.
-- `list-is-closed` [b3afd5a4]: Une catégorie absente de la liste ne compte pas du tout. La liste est lue sur la branche principale au moment du contrôle.
-- `list-is-explicit` [872e684d]: Chaque catégorie énumère ses fichiers, et rien ne se déduit de l'absence d'autres fichiers.
-- `malformed-list-is-reported` [eeff0838]: Une liste qui ne respecte pas ces règles est signalée, jamais réduite en silence.
-- `paths-no-category-admits, never-widens-itself, what-that-protects` [414f71ea]: Aucune catégorie n'admet le produit, les spécifications, les décisions ni la configuration du projet, qui ne peut donc pas s'élargir elle-même.
-- `where-each-part-lives` [12164ed1]: Les conditions sont écrites ici, une seule fois. La liste vit dans la configuration du projet, et la trace dans le suivi.
-- `all-four-hold` [5a258827]: Un changement dont les quatre conditions sont réunies fusionne sans personne.
+- `criteria-read-the-rule` [dca9d3d7]: Ces exemples se jugent sur ce que dit la règle, même si aucun outil ne fait encore le contrôle.
+- `two-lists-of-paths` [8b91010a]: Le projet tient deux listes de fichiers : ceux qui peuvent fusionner seuls, et ceux qui ne le peuvent jamais.
+- `never-wins` [37cc28d3]: La liste des interdits l’emporte toujours sur la liste des autorisés.
+- `nothing-allowed-by-default` [737ec335]: Sans liste d’autorisés, rien ne fusionne sans une personne.
+- `everything-is-written` [4284fc67]: Pour autoriser tout le reste, le projet doit l’écrire. Rien ne le fait par défaut.
+- `protected-paths` [f7de35dc]: Certains fichiers attendent toujours une personne : le produit, les specs, les décisions et les réglages du projet.
+- `never-widens-itself` [266e2483]: Aucun changement ne peut s’accorder plus de liberté : les réglages de contrôle attendent toujours une personne.
+- `read-off-the-default-branch` [7d8f9f41]: Les listes sont lues sur la branche principale, jamais dans le changement jugé.
+- `where-each-part-lives` [cd9c8b39]: Les conditions sont écrites ici, une seule fois. Les deux listes sont dans les réglages du projet.
+- `malformed-setting-is-reported` [535d3355]: Un réglage mal écrit est signalé, et rien ne fusionne seul.
+- `former-setting-allows-nothing` [4a3753ad]: L’ancien réglage n’est plus lu. Le projet apprend ce qui le remplace.
+- `advice-is-documentation` [f6d1e8c2]: Les conseils pour remplir les listes sont sur une seule page de documentation. Les autres textes y renvoient.
+- `advice-content` [8f88234c]: Le conseil : commencez petit. Avec une liste large, interdisez les parties sensibles, les contrôles et les consignes des agents.
+- `all-four-hold` [b430b2b0]: Un changement qui remplit les quatre conditions fusionne sans personne.
 - `one-is-not-enough, no-verdict-blocks` [53871b82]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
 - `lower-level-keeps-the-human` [eb4d8a8b]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
-- `empty-list-merges-nothing` [9cb606ba]: Avec une liste de catégories vide, rien ne fusionne sans personne.
-- `criteria-read-the-rule` [d7e13e96]: Les derniers critères se vérifient sur le texte de la règle, même si rien ne lance encore le contrôle.
-- `value-space-is-a-list, nothing-offers-all` [a2b78a49]: Le réglage est une liste de catégories nommées, vide s'il n'y en a aucune, jamais une valeur unique. Aucune source n'offre « tout », ni de synonyme.
-- `mixed-change-not-eligible` [36b96de5]: Un changement qui mêle un fichier couvert et un fichier hors catégorie ne fusionne pas sans personne.
-- `scrumia-paths-never-eligible` [fd5420e5]: Un changement qui touche à la configuration du projet ne fusionne jamais sans personne.
-- `defined-once` [02c19985]: Les conditions sont définies une seule fois, et les autres textes renvoient ici.
+- `value-space-is-a-list` [789cec77]: Le réglage est toujours montré comme deux listes, jamais comme un seul mot.
+- `defined-once` [a1924c5a]: On trouve les conditions à un seul endroit, et les autres textes y renvoient.
+- `no-allow-merges-nothing` [0cfe85b0]: Un projet sans liste d’autorisés ne fusionne rien seul.
+- `everything-but-a-folder` [c938736c]: Si tout est autorisé sauf un dossier, un changement hors de ce dossier fusionne seul.
+- `one-forbidden-file-holds-all` [f7c834b8]: Un seul fichier interdit suffit à faire attendre tout le changement.
+- `path-outside-allow-waits` [3a61b783]: Un seul fichier hors de la liste autorisée fait attendre tout le changement.
+- `moved-out-still-waits` [9740679a]: Déplacer un fichier interdit ailleurs ne le libère pas.
+- `protected-path-waits` [7fb2d522]: Un changement des réglages du projet attend une personne, même si tout est autorisé.
+- `misspelt-list-waits` [34345a5c]: Une liste au nom mal écrit est signalée, et rien ne fusionne seul.
+- `former-setting-waits` [4348066a]: Avec seulement l’ancien réglage, une personne fusionne et le nouveau réglage est indiqué.

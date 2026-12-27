@@ -1,2 +1,3 @@
 - `protects` [b20b379e]: Without it, visitors confuse two modules, or find one with no explanation in their language.
-- `emoji-and-prose` [af27242a]: The module has an emoji no other module uses, and its text exists in both French and English.
+- `an-emoji-of-its-own-and-both-languages` [29f30ceb]: Each module has a picture of its own, and a text in English and in French.
+- `emoji-and-prose` [af27242a]: Checked in the list of modules and in the text files of the site, in both languages.

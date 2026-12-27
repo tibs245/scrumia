@@ -18,7 +18,7 @@
 
 ## Why
 
-- A person chose it: Chosen in the studio: Tous ceux des fonctionnalités / scope touché. On essaye de testé tout ceux pertinents. En évitant de faire des tests non concernés.
+- What runs is what the change can concern: a whole app is too much for a small change, and too little when another app relies on what changed.
 
 ## Context
 
@@ -33,4 +33,4 @@
 - `all-apps`: All those of the project.
   - for: Nothing breaks elsewhere unseen.
   - against: Slower with each app added, for a rare catch.
-- `own-answer`: Tous ceux des fonctionnalités / scope touché. On essaye de testé tout ceux pertinents. En évitant de faire des tests non concernés.
+- `own-answer`: Those of the features and code the change touches, and of what relies on them. A test it cannot concern is left out.

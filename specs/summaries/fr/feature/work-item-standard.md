@@ -1,5 +1,10 @@
 # La forme commune des tickets [8b55a3ce]
 
+- `### layout` [34611db8]: La mise en page d'un ticket: Le titre, les cinq sections, et quand elles sont remplies.
+- `### need` [2cfb8941]: Besoin et critères: Qui veut quoi, et comment savoir que c'est fini.
+- `### footprint` [14ea88f1]: Ce que touche le ticket: Ce qu'il reprend, crée, retire et modifie.
+- `### whole-units` [54474e16]: Les travaux plus gros: Ce qui change pour un travail à découper d'abord.
+
 - `value` [ef00ada4]: Un formulaire assez court pour être rempli honnêtement, et assez complet pour que celui qui reprend le ticket n'ait rien à demander. Il évite les formulaires longs que personne ne remplit et les textes libres qu'il faut interroger.
 - `measure` [c89e3ac6]: Chacune des trois sections écrites se vérifie seule, donc la conformité d'un ticket se compte, sans dépendre du goût.
 - `five-sections-in-order, no-section-omitted` [260a05a6]: Un ticket porte un titre et cinq sections dans cet ordre. Aucune n'est facultative : le contenu sous un titre dit s'il est sans réponse.
@@ -8,15 +13,13 @@
 - `need-is-one-user-story, user-may-be-an-agent` [0c9e0e5a]: Le besoin tient en une phrase : un utilisateur, une capacité, un résultat. Il peut s'agir d'un agent, d'un rôle ou d'un module, nommé comme tel.
 - `criterion-can-fail, criteria-cite-the-spec` [ca836178]: Chaque critère peut être démenti par un constat. Si le projet a des spécifications, le ticket cite leurs identifiants, qui font foi.
 - `parent-feature-named` [89167202]: Les informations complémentaires nomment la fonctionnalité parente, par le vocabulaire du module de spécifications, jamais par un chemin écrit de mémoire.
-- `footprint-in-four-entries, reuses-must-resolve` [ea21df00]: Les informations complémentaires donnent l'empreinte en quatre listes, une liste vide étant dite vide. Toute réutilisation citée doit exister, sinon le ticket n'est pas prêt.
+- `footprint-in-four-entries, reuses-must-resolve` [11c68f02]: Les informations complémentaires donnent l'empreinte en quatre listes, une liste vide étant dite vide. Toute réutilisation citée doit exister, sinon le ticket n'est pas prêt.
 - `surface-vocabulary-from-the-project` [d7f6a461]: Le projet fixe ce qu'une surface veut dire, par exemple ce qui doit tourner seul ou bloquer ceux qui l'utilisent, dans son registre sprint.
-- `nothing-derivable` [112ace7e]: Rien de ce qu'un outil calcule n'est écrit dans le ticket, comme une branche ou un identifiant.
+- `nothing-derivable` [a012d8d2]: Rien d'autre qu'un outil calcule n'est écrit non plus, comme un identifiant ou une colonne.
 - `composed-when-judged-ready` [2dc04c0a]: Les deux sections composées se remplissent quand le ticket est jugé prêt à commencer, pas à sa rédaction, et sont écrites dans le ticket.
 - `unit-of-value-answers-higher` [83aebbf2]: Une unité de valeur garde les cinq sections, son besoin nommant qui gagne, et règle ses sections composées avant tout découpage.
 - `open-questions-on-a-unit-of-value` [5525016b]: Les questions ouvertes ne vivent que dans une unité de valeur. Dans une pièce de travail, une question sans réponse empêche de démarrer.
 - `unit-of-value-has-no-criteria` [f80f5ec8]: Une unité de valeur n'a aucun critère propre : ils sont dans la fonctionnalité servie, et son avancement suit ses enfants.
-- `not-prescribed` [2c3c9511]: Hors champ : le formulaire ne fixe ni le sens d'un niveau de classement, ni l'emplacement du ticket, ni la livraison du changement, ni l'affichage.
-- `no-legal-rubric` [68e16f70]: Hors champ : le formulaire ne traite aucune donnée personnelle et n'impose aucune grille d'évaluation juridique.
 - `reuses` [ff98ff2e]: Le ticket cite la règle, l'interface ou la décision qu'il réutilise.
 - `creates, retires` [dd58452e]: Il dit ce qu'il crée et pour qui, ainsi que ce qu'il retire.
 - `surfaces` [52f634bc]: Il liste les applications, dossiers et fichiers qu'il touche.

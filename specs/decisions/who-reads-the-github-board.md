@@ -6,7 +6,7 @@
 - impact: medium
 - domain: technical
 - moment: design
-- about: feature/studio-board.one-reader
+- about: feature/studio-board.its-own-reader
 - settled: 2026-12-27
 - by: tibs245
 - said: Chosen in the studio: By itself, straight from GitHub.
@@ -17,7 +17,7 @@
 
 ## Why
 
-- A person chose it: Chosen in the studio: By itself, straight from GitHub.
+- Nothing else to install: a person who only has the studio sees the tickets.
 
 ## Context
 

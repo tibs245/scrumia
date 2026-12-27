@@ -1,3 +1,6 @@
+- `### journey` [9f82722e]: Writing a journey: Who goes through, for what, step by step, and the detours.
+- `### screens` [617ba5f7]: Moves between the screens: Which screens lead to which, and what is missing.
+
 - `serves` [6d452ddc]: The designer writes what someone comes to do, and spots a missing step early.
 - `file` [b63e8af3]: A journey is a small file: who the person is, what they came for, then what they do step by step.
 - `step` [7e5ea05e]: Each step names the screen where it happens. A journey has at least two.
@@ -13,3 +16,4 @@
 - `a-detour-names-its-steps` [a99b62a2]: A detour that names a step that does not exist is refused.
 - `detour-placed-or-refused` [b8b45266]: A detour without a name, a reason, a step or a place to start from is refused.
 - `detour-leaves-and-comes-back` [0be8c343]: A detour says where it leaves, and where it comes back or that it ends there.
+- `missing-passage-is-said` [5d4bcd46]: A step you cannot reach from the screen before is pointed out.

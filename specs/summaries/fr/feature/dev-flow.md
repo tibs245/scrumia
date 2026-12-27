@@ -1,31 +1,33 @@
 # De l'idée au code fusionné [4150adb9]
 
+- `### from-idea` [382958b6]: De l’idée au ticket: Comment une idée est jugée puis devient un ticket.
+- `### building` [6361f922]: Réaliser le ticket: Qui décide quoi pendant le travail.
+- `### checks` [d36842bf]: Les contrôles avant fusion: Les contrôles automatiques, des rôles et humains.
+
 - `value` [7e2d8865]: Pour ceux dont la prochaine action dépend de la voie suivie, les décisions sont réparties nettement. Les règles de code, une branche par ticket, un commit avant de rendre la main, les contrôles, sont reprises telles quelles par tout outil de suivi.
 - `what-it-refuses` [746613de]: Il refuse un ticket sans critère d'acceptation vérifiable, une exécution dont le travail en cours n'est pas commité avant de rendre la main, et un outil de suivi qui refait le processus au lieu de le suivre.
 - `measure` [3708cf3b]: Rien ne le mesure encore : le commit avant de rendre la main se lit sur le ticket et sur la branche, pas sur un tableau de bord.
+- `not-the-model` [fa3134ff]: Hors champ : le modèle qui exécute un ticket, réglé par la politique d'exécution.
+- `not-the-ceremonies` [686dd314]: Hors champ : les cérémonies, comme la rétrospective ou l'audit de dette, et leur calendrier. Un contrôle reste ici, car c'est un point de décision.
+- `not-the-artefacts` [9d4fd9cb]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil de suivi ne redéfinit le processus.
+- `not-the-roles` [696326b1]: Hors champ : qui sont les rôles permanents et ce que chacun possède, le manager compris.
 - `two-paths` [75174313]: Deux voies restent séparées : le remue-méninges, mené par l'humain, mène à un ticket, et l'exécution, menée par l'agent, mène à une pull request que l'humain valide.
-- `the-ticket-is-the-boundary` [be3e1e75]: Le ticket marque la frontière : il existe dès qu'il porte un critère vérifiable et nomme sa fonctionnalité.
-- `feature-to-be-created` [230dc835]: Un ticket qui crée sa fonctionnalité la nomme, et ses critères portent l'intention. Il n'est refusé que s'il ne nomme rien, même si ce nom n'existe pas encore.
 - `human-decides-in-brainstorming` [e4df112b]: Au remue-méninges, l'humain décide si l'idée avance, sa portée, sa priorité et toute règle métier inventée en chemin.
-- `agent-challenges` [79a3cf9d]: L'agent challenge le problème, les cas limites, les hypothèses et le risque juridique, sans jamais décider à la place de l'humain.
+- `agent-challenges` [a20b1ebd]: L’agent met en doute le problème, les cas limites, les suppositions et le risque juridique.
 - `no-discovery-module` [0af2c48f]: Sans module de découverte, l'humain cadre l'idée à la main et le dit, au lieu d'improviser. C'est un chemin dégradé, pas cassé.
 - `gate-0` [4f63d960]: Avant tout ticket, un premier contrôle juge l'idée : l'agent propose, l'humain décide. Il bloque sur un refus, un réacheminement ou des questions restées ouvertes.
 - `five-criteria` [19e8a9fc]: Ce contrôle vérifie cinq points : problème réel, solution adaptée, fonctionnalité nommée ou exception d'amorçage, aucune règle contredite, critère vérifiable.
 - `four-outcomes` [b89019fb]: Le contrôle se termine de quatre façons : refusée avec son motif, réacheminée, en attente de réponses, ou prête à devenir des tickets.
+- `the-ticket-is-the-boundary` [be3e1e75]: Le ticket marque la frontière : il existe dès qu'il porte un critère vérifiable et nomme sa fonctionnalité.
+- `feature-to-be-created` [230dc835]: Un ticket qui crée sa fonctionnalité la nomme, et ses critères portent l'intention. Il n'est refusé que s'il ne nomme rien, même si ce nom n'existe pas encore.
 - `agents-decide-the-implementation` [b56960f5]: En exécution, les agents décident de la mise en œuvre, dans la portée du ticket.
 - `roles-decide-what-they-own` [edb57319]: Chaque rôle permanent décide dans son périmètre : le tech de l'architecture et de la qualité, le métier de la cohérence des règles métier.
-- `missing-rule-escalates` [3cb4dc4b]: Ni le tech ni le métier ne tranchent une règle métier manquante : l'exécution s'arrête et remonte à l'humain.
-- `the-merge-is-the-humans, gate-3` [38dca5f2]: La fusion revient toujours à l'humain, sauf pour une catégorie désignée, en niveau autonome, dont tous les fichiers entrent, si CI et verdict sont conformes.
+- `missing-rule-escalates` [aa701b53]: Une règle métier manquante arrête l'exécution. Le rôle métier est interrogé d'abord, puis vous s'il ne peut pas répondre. Le rôle technique ne la tranche jamais.
 - `gate-1` [10b3dc7c]: Le contrôle 1, automatique, lance la CI, le linter et les tests. Il bloque sur un résultat rouge, aux niveaux de test prévus pour ce moment.
 - `gate-2` [a0949db4]: Le contrôle 2, fait par les rôles, dépend de la portée réelle du diff. Il bloque sur un verdict bloquant.
-- `autonomy-level` [367fe629]: Le niveau d'autonomie règle la part de l'humain. Le niveau guidé ajoute une validation avant le départ. Seul le niveau autonome peut fusionner sans lui, pour une catégorie désignée.
+- `gate-3` [c047b64a]: Une personne fusionne, sauf si les quatre conditions pour fusionner seul sont toutes vraies.
+- `autonomy-level` [e259b2d3]: Le niveau d’autonomie règle la part de la personne. Le niveau guidé ajoute un accord avant de commencer. Aucun niveau ne supprime le contrôle de fusion.
 - `enacted-by-the-plugins` [f1005d4b]: Aucun code de l'application ne porte ce flux : les modules choisis par le projet l'appliquent directement.
-- `not-the-model` [fa3134ff]: Hors champ : le modèle qui exécute un ticket, réglé par la politique d'exécution.
-- `not-the-ceremonies` [686dd314]: Hors champ : les cérémonies, comme la rétrospective ou l'audit de dette, et leur calendrier. Un contrôle reste ici, car c'est un point de décision.
-- `not-the-artefacts` [9d4fd9cb]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil de suivi ne redéfinit le processus.
-- `not-the-version-worth` [4899c86d]: Hors champ : la valeur du type et de la portée d'un commit, c'est-à-dire le saut de version qu'ils donnent. Ici, le commit ne fait que les porter.
-- `not-the-roles` [696326b1]: Hors champ : qui sont les rôles permanents et ce que chacun possède, le manager compris.
-- `not-the-test-levels` [f52e95cc]: Hors champ : la nature des niveaux de test, leur écriture et le report du bout en bout. Ici, seul le moment de chaque niveau est dit.
 - `agent-proposes-human-decides` [1a09591d]: L'agent propose un verdict sur une idée, mais aucun agent ne la ferme ni ne la réachemine sans la décision de l'humain.
 - `refusal-keeps-its-reason` [f3324f4a]: Un refus cite la règle contredite, et son motif reste noté pour un nouvel examen.
 - `incomplete-idea-is-pending` [0e7341b9]: Une idée sans critère vérifiable, ou sans fonctionnalité, passe en attente et non en refus, et l'agent dit ce qui manque.
@@ -33,6 +35,6 @@
 - `ready-idea-becomes-tickets` [830052ce]: Une idée prête devient un ou plusieurs tickets, chacun nommant sa fonctionnalité et portant ses critères.
 - `no-criterion-no-execution` [b8b7f919]: Un ticket sans critère qui peut échouer est refusé à l'exécution, avec un commentaire précisant ce qui manque. Rien ne s'exécute sur une intention devinée.
 - `feature-it-produces-is-enough` [47a157a9]: Un ticket qui produit la fonctionnalité qu'il nomme s'exécute, même si elle n'existe pas encore.
-- `missing-rule-stops-the-run` [dd6f0fc5]: Une règle métier manquante ou contredite arrête l'exécution, qui commente le ticket et interroge le métier, sans trancher seule.
+- `missing-rule-stops-the-run` [37e9b584]: Une règle métier manquante ou contredite arrête l'exécution, qui commente le ticket, interroge le métier, puis vous, sans trancher seule.
 - `scoped-by-hand-and-said` [8abef742]: Sans module de découverte, l'humain cadre l'idée à la main, et ce vide est dit, jamais improvisé.
 - `guided-asks-before-execution` [1a7de7b4]: En niveau guidé, l'humain valide le passage à l'exécution avant qu'un agent ne démarre.

@@ -6,6 +6,8 @@
 - impact: medium
 - domain: process
 - moment: development
+- about: mechanism/github-ticket-lifecycle.moved-by-the-platform
+- about: mechanism/github-ticket-lifecycle.checked-after-each-sprint
 - about: mechanism/github-ticket-lifecycle.to-done
 - about: mechanism/github-ticket-lifecycle.to-done-with-the-sprint
 - settled: 2026-12-27
@@ -18,7 +20,7 @@
 
 ## Why
 
-- A person chose it: GitHub project automation if possible with annotation on Commit and PR => Closes XXXX. And agent check and updates all tickets after each sprint
+- It works for merges made by hand too, with no code here. An automation that is off says nothing, so an agent checks every ticket after each sprint.
 
 ## Context
 

@@ -1,5 +1,9 @@
 # Comment un projet déclare ses modules [95f43e09]
 
+- `### naming` [45b51f0a]: Écrire le nom d'un module: La forme de la liste du projet.
+- `### running` [9438c801]: Quels modules tournent où: Seuls les modules de la liste agissent, chacun dans sa partie du projet.
+- `### origin-of-name` [661ea8e2]: Trouver sa provenance: Comment on trouve l'origine d'un nom, et que faire en cas de doute.
+
 - `serves` [651019ea]: Chacun peut lire quels modules un projet utilise, et d'où vient chacun.
 - `origin` [2e6a3bb3]: Une simple liste de noms ne disait pas d'où venait un module.
 - `modules-mapping` [dad82b2a]: Un projet liste ses modules dans une seule table, chaque clé nommant une source et un module. Chaque application peut avoir sa propre table.
@@ -7,9 +11,10 @@
 - `keyed-by-source` [cae82093]: Un module est toujours déclaré par sa source et son nom : un nom seul ne déclare rien, et aucun autre champ ne répète l'origine.
 - `source-is-established` [30bd7eb0]: Quiconque écrit une clé prend la source dans ce qui rend le module résolvable, jamais dans sa place de marché ni dans un module homonyme.
 - `install-marketplace-is-a-cross-check` [b1864d9b]: La place de marché par laquelle un module a été installé ne sert qu'à vérifier : pour un fork, elle écrirait une clé qui ne mène à rien.
-- `ambiguous-name-not-written` [992cccbc]: Un nom indécis, ou revendiqué par plusieurs endroits, est signalé et laissé à votre décision. Une seule exécution peut retenir le niveau le plus précis, sans l'enregistrer.
+- `ambiguous-name-not-written` [7f659873]: Un nom dont l'origine est inconnue ou douteuse est signalé et n'est pas écrit. Une personne tranche.
+- `one-call-may-settle` [81f950e1]: Le temps d'une exécution, la copie la plus proche peut être choisie, et on vous le dit à chaque fois. Ce choix n'est jamais enregistré.
 - `not-ordered` [5f3b242b]: La table n'a pas d'ordre : le dernier inscrit ne l'emporte pas.
-- `named-nowhere-is-inert` [591896d3]: Un module installé mais nommé dans aucune table ne fait rien : seuls les noms de la table décident de ce qui tourne.
+- `named-nowhere-is-inert` [a3779a51]: Un module installé ne fait rien s'il n'est ni dans la liste ni exigé par un module de la liste.
 - `key-names-who-runs` [5aba1020]: Une clé dit qui fait tourner un module, jamais ce qu'il apporte : le fichier propre au module le dit.
 - `per-app` [08bf0e2a]: Les outils d'une application se déclarent dans sa propre table, et n'atteignent aucune autre application.
 - `installed-but-unnamed` [2eb7af0c]: Un module activé mais nommé dans aucune table, générale ou par application, n'ajoute aucune consigne et ne produit ni erreur ni avertissement.

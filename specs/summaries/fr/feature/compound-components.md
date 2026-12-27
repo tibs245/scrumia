@@ -1,28 +1,33 @@
 # Les composants à assembler [051b87e0]
 
+- `### composing` [877133d9]: Comment un composant se construit: Comment un composant partage ses pièces avec le code qui l’utilise.
+- `### auditing` [6c9532f6]: Ce que l’audit signale: Comment on repère une valeur transmise trop loin.
+- `### source` [c31ea092]: D’où vient le principe: La seule page web dont viennent les règles.
+- `### shipping` [3aaedd0a]: Ce que le module fournit: Les refus qu’il ajoute et les fichiers qu’il contient.
+
 - `value` [5a0a9f12]: Pour qui livre une bibliothèque de composants : des pièces réutilisables qui se composent sans fuir leur état interne.
 - `measure` [dde02f7e]: Aujourd'hui, rien ne compte les composants exposés comme un ensemble plutôt qu'en imports séparés.
 - `the-pattern` [215e9ea0]: Le parent expose ses pièces par une seule API. Les enfants passent par le contexte ou son équivalent, et leurs sous-composants restent à côté de lui.
 - `same-principle-other-mechanism` [bd04c5b3]: Le principe reste le même pour React, Vue, Solid et Angular, seule la mécanique change.
 - `single-reference` [18fa7616]: La page patterns.dev est la seule source, et un principe qu'elle ne dit pas n'entre pas dans le module.
 - `rotted-citation` [10e4691c]: Une citation morte est réécrite à partir de la page patterns.dev qui répond encore.
-- `solid-composition` [65062234]: Le parent possède ses pièces, le contexte porte l'échange, non des props en cascade, et l'API publique est un seul symbole. Le principe documenté fait foi, non une convention.
+- `solid-composition` [e29451a5]: Le parent possède ses pièces, et non le code qui l’utilise. Le principe documenté fait foi, pas une habitude.
 - `anchored-in-the-public-surface` [c2c2c672]: Ce qu'une bibliothèque expose comme un ensemble est ce que ses clients importent, sous-composants compris. L'audit repère qui importe une pièce à part.
-- `nothing-in-review` [842bd000]: Le module n'ajoute rien à la relecture, qui reste celle de tout composant.
-- `no-exception-to-composing` [61c0745c]: Être indépendant du framework ne dispense le module d'aucune règle de composition des modules.
+- `nothing-in-review` [b135c30c]: Le module n’ajoute rien à la relecture. Un composant composé se relit comme les autres.
+- `no-exception-to-composing` [e06db041]: La façon de composer un module est décrite ailleurs. Celui-ci suit les mêmes règles que tous les autres.
 - `no-surface-of-its-own` [4161af4f]: Le module n'a ni interface, ni donnée personnelle, ni accès privilégié qui lui soit propre.
 - `compound-component` [08802bd7]: Un composé est un parent qui expose ses pièces par une seule API, et non une liste de composants à importer séparément.
 - `context-equivalent` [31cc36c7]: L'équivalent du contexte est ce qu'un framework offre pour rendre une valeur accessible aux descendants sans props.
-- `one-register` [c86ca99c]: Le module ajoute ses refus au seul registre d'implémentation, pour chaque module dont le framework gère le contexte.
-- `contribution-fields` [07bd4de2]: Chaque contribution porte un nom, le type `refusal`, un résumé d'une ligne et un renvoi vers sa règle. Elle n'est pas obligatoire.
-- `layout` [5701bcb5]: Le module tient en un dossier : règles, documentation par framework, savoir-faire d'audit, fiche du module, lisez-moi et journal des changements.
+- `one-register` [9e2792dc]: Le module ajoute trois refus, utilisés seulement pendant l’écriture du code.
+- `contribution-fields` [b000f673]: Chacun des trois refus a son fichier de règle et reste toujours obligatoire.
+- `layout` [0d6ea9e6]: Le module tient en un dossier : règles, pages par outil, audit, fiches de description et journal des changements.
 - `audit-follows-the-framework` [b77e83bc]: Les documents disent le même principe dans chaque idiome, et l'audit emploie celui du fichier relu.
 - `context-detector` [ab3f8312]: Un détecteur suit une valeur de sa définition à son usage. Un fournisseur de contexte la justifie, sinon trois niveaux de props sont un constat.
 - `detector-is-heuristic` [af0b7a15]: Ce détecteur est une heuristique que l'audit annonce comme telle. Un cas qu'il manque se relit à la main.
 - `no-version-pin` [dee23915]: La citation ne fige aucune version, seule l'adresse doit répondre. Une adresse morte est un constat de l'audit.
-- `context-over-prop-chains` [c20b59d4]: Un composé qui transmet l'état du parent par trois niveaux de props ou plus reçoit un constat.
+- `context-over-prop-chains` [1a8a5463]: Un composé qui transmet l'état du parent par trois niveaux de props ou plus reçoit un constat.
 - `two-levels-pass` [fb7ee911]: Deux niveaux de props ne donnent aucun constat : le seuil est le troisième.
-- `parts-travel-with-the-parent` [062d2dff]: Un sous-composant exporté à part de son parent reçoit un constat.
+- `parts-travel-with-the-parent` [fc3ef8f0]: Un sous-composant exporté à part de son parent reçoit un constat.
 - `three-frameworks-documented` [a9e848ed]: Trois des quatre frameworks au moins doivent être documentés, chacun avec son exemple. Un seul framework cité sous quatre noms ne suffit pas.
 - `reference-cited` [45a948d7]: Le README cite la page patterns.dev du principe, et un README qui ne la cite pas reçoit un constat.
 - `passes-the-gate` [33968bd7]: Le module passe la vérification du dépôt, y figure une seule fois, et n'apparaît dans aucun tableau de relecture.

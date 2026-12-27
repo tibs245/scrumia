@@ -1,3 +1,7 @@
+- `### naming` [461be381]: Writing a module's name: What the project's list looks like.
+- `### running` [d123c7b9]: Which modules run where: Only listed modules act, each in its own part of the project.
+- `### origin-of-name` [d474a469]: Finding where it comes from: How the origin of a name is found, and what happens in doubt.
+
 - `serves` [cfcf032c]: Anyone can read which modules a project runs, and where each comes from.
 - `origin` [dedaccdc]: A plain list of names could not say where a module came from.
 - `modules-mapping` [168814a6]: A project lists its modules in one map, each key naming a source and a module. Each app may have a map of its own.
@@ -5,9 +9,10 @@
 - `keyed-by-source` [878d38ba]: A module is always declared by its source and name: a bare name declares nothing, and no other field repeats the origin.
 - `source-is-established` [643150a7]: Whatever writes a key takes the source from what makes the module resolve, never from its marketplace or a same-named module.
 - `install-marketplace-is-a-cross-check` [6a809f75]: The marketplace a module was installed through is a cross-check only: for a fork, it would write a key that resolves to nothing.
-- `ambiguous-name-not-written` [0d4f5025]: A name nothing settles, or several places claim, is reported and left for a person to decide. One run may pick the narrowest place. Nothing is stored.
+- `ambiguous-name-not-written` [c167bc82]: A name whose origin is unknown or doubtful is reported and not written down. A person decides.
+- `one-call-may-settle` [49c9929b]: For a single run, the closest copy may be picked, and you are told each time. That choice is never saved.
 - `not-ordered` [720c6b0d]: The map has no order, and the last entry does not win.
-- `named-nowhere-is-inert` [c2946777]: A module installed but named in no map does nothing: only the names in the map decide what runs.
+- `named-nowhere-is-inert` [05cec9eb]: An installed module does nothing if it is neither listed nor needed by a listed one.
 - `key-names-who-runs` [714d61c5]: A key says who runs a module, never what it offers, which the module's own file states.
 - `per-app` [2e9be0be]: What an app is built with is declared in that app's own map, and it reaches no other app.
 - `installed-but-unnamed` [1021cf14]: A module enabled but named in no map, project-wide or per app, adds no directive and raises neither error nor warning.

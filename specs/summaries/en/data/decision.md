@@ -1,3 +1,8 @@
+- `### content` [c0200a52]: What a decision holds: The question, the situation, the answer and the options.
+- `### settling` [dccce823]: Who settled it: Who may decide, and how their answer is recorded.
+- `### sorting` [3443e285]: Which one comes first: What a decision is about and how urgent it is.
+- `### keeping` [5d98ffd5]: Where it is kept: The file, its short line and what happens once put away.
+
 - `serves` [41741b3e]: People and agents find why something was chosen, by whom, and what was set aside.
 - `origin` [716dec4f]: A first tool forgot each question once answered, so they are now kept in the project.
 - `file, question` [d5d3e003]: A decision is a single file whose title is its question, which ends with a question mark.
@@ -17,3 +22,4 @@
 - `incomplete-is-refused` [d699aaf3]: A decision with one option, no situation or context, an answer outside its options, or no why, is an error.
 - `agent-never-signs-for-a-person` [faa86605]: A decision settled by a person without their words, or by an agent on a legal, security or high-impact matter, is an error.
 - `about-something-real` [0c334e9f]: A decision about a rule that no longer exists is an error.
+- `about-what-exists` [f5becc58]: A decision still in use names only rules that exist.

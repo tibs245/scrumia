@@ -1,6 +1,7 @@
 # A contribution names no consumer
 
 - icon: venetian-mask
+- generic: Any module may add rules or parts, whatever it is about, and none may know who reads them.
 
 ## Why
 

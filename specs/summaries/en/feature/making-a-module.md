@@ -1,0 +1,3 @@
+- `value` [ba31e6c3]: A module has a known shape, a check that says what is wrong, and a version number one can trust.
+- `measure` [9f04b772]: Nothing measures it yet: we look at what the check finds on modules sent for review.
+- `using-one` [dc54aed6]: Using a module in a project is described apart.

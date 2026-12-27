@@ -1,5 +1,10 @@
 # La boîte à questions [ffacb269]
 
+- `### parking` [6cf02519]: Mettre une question de côté: L'agent garde sa question pour plus tard et continue.
+- `### waiting` [cea8a5d0]: Voir ce qui attend: Le bandeau, l'ordre de la liste et le retrait d'une question.
+- `### answering` [f2d762a2]: Répondre à une question: Choisir une réponse, ajouter une note et envoyer.
+- `### delivery` [fb8ed4b6]: Le retour des réponses: Quand vos réponses arrivent à l'agent, et combien de temps elles restent.
+
 - `value` [6243fd6e]: Pour qui conduit de longues sessions avec un agent. Ce qui est à vous de décider vous attend, sans bloquer le travail ni se perdre dans la conversation. L'agent continue sans deviner à votre place.
 - `measure` [405c9964]: Rien ne la mesure aujourd'hui : on la juge en l'essayant.
 - `band` [50e6b75e]: Un bandeau dit combien de questions attendent, et combien bloquent. Il disparaît quand rien n'attend.
@@ -17,7 +22,7 @@
 - `shared-by-the-project` [7c974a9b]: Deux fenêtres du même projet partagent la boîte.
 - `dropped-after-thirty-days` [f83190d8]: Une question livrée disparaît après 30 jours. Une question en attente, jamais.
 - `numbers-without-a-hash` [44bec21f]: On écrit « question 3 », sans dièse, pour ne pas la prendre pour un ticket.
-- `what-it-is-not` [727d32ba]: Ce n'est ni un outil de tickets, ni un chat.
+- `what-it-is-not` [85ee1444]: Ce n'est ni un outil de tickets, ni une conversation, et rien n'y garde la trace des décisions.
 - `names` [b86d64a0]: Le module s'appelle `scrumia-questions`, et son outil `ask_later`.
 - `tests` [f6e38780]: Chaque critère nomme le test qui le prouve.
 - `told-what-to-do-next` [202693bd]: L'agent sait s'il doit attendre ou continuer.

@@ -8,8 +8,10 @@
 - `share-button` [631d8c0c]: Un bouton en haut de chaque page montre le lien et le copie.
 - `pasted-in-the-search` [c4013ed7]: Collez le lien dans la recherche, puis appuyez sur Entrée.
 - `what-stands-between` [4563c221]: La page s'ouvre tout de suite, ou l'écran dit ce qui manque et propose de le régler.
-- `form` [b6c1fafc]: Un clic sur le lien n'ouvre pas encore le studio : il se colle.
+- `not-opened-by-a-click` [84417b20]: Cliquer sur un lien n'ouvre pas encore le studio : vous le collez.
+- `form` [a94de07d]: Le lien dit quel projet, quel dossier, quelle branche et quelle page.
 - `found-on-another-machine` [3b0585bc]: Un lien fait sur une machine retrouve le projet et la branche sur une autre.
 - `there-and-back` [864259eb]: Une décision partagée depuis une branche se rouvre grâce à son lien.
 - `no-secret-in-a-link` [a9a19b31]: Une clé gardée dans l'adresse du dépôt n'entre jamais dans le lien.
 - `unknown-project-is-said` [585ef36d]: Un projet jamais ouvert ici est nommé, avec son adresse.
+- `unsent-is-said` [87a2357f]: Si quelque chose n'est pas encore envoyé, vous l'apprenez avant de copier le lien.

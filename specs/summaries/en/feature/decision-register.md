@@ -1,7 +1,12 @@
+- `### reading` [03980515]: Reading the questions: The list of questions and how each one is shown.
+- `### deciding` [e159421e]: Giving your answer: How you confirm or choose, and who is asked.
+- `### translating` [108f0d0d]: Reading in another language: A translation on request, only to help you read.
+- `### keeping` [3beabc4d]: Writing down and putting away: Who writes a decision, and what happens when it serves no more.
+
 - `value` [7f98af85]: You see in one place what waits for you and what was chosen without you, and can change it before more work relies on it. Agents see why something is done this way before proposing another way.
 - `measure` [c0e87e74]: Not measured yet. It would show in choices found in review that nobody wrote down, and in ideas argued again after being settled.
 - `an-agent-writes-its-choices, confirm-or-choose-otherwise` [8be3ea1e]: An agent settling a point alone writes it down, options set aside. You can confirm, choose otherwise or answer yourself, and confirming keeps its reasons.
-- `the-rule-goes-in-the-spec` [ada619f0]: Once settled, the rule goes into the specification. The decision keeps its why and the options set aside. A structural choice for the whole project remains an architecture decision.
+- `the-rule-goes-in-the-spec` [94aca431]: Once settled, the rule goes into the specification. The decision keeps the reason and the options set aside.
 - `archived-or-deleted` [b13f2e0b]: A decision that serves no more is archived: kept with its reasons, out of the lists. Deleting removes its file, unless a rule still cites it.
 - `shown-with-the-feature` [9664b5cc]: Reading a feature briefly lists the decisions about it and about what it includes.
 - `translation-only-helps-reading` [a443bb72]: Decisions are kept in the project's language. A translation is made for you when you ask, then forgotten. What is recorded is the original, or your own words.
@@ -15,7 +20,7 @@
 - `translate-on-request` [12339f19]: One button translates the decisions that wait, or the open one. The original is one click away, and stays written under each option. Your own words are never translated.
 - `message-for-agents` [8decc18b]: From the list, one action writes the message that tells agents at work what changed.
 - `who-is-asked` [340beed9]: A question shows whom it is for, with their picture, and an answer shows who gave it. You see which ones are for you.
-- `named-in-the-settings` [57509b78]: Those who decide are named in the project settings: GitHub account, subjects, and from which impact.
+- `named-in-the-settings` [0ffe4b89]: You add or change who decides in the project settings, on the team tab.
 - `put-away-from-its-page` [33d563b3]: You archive or delete at the foot of a decision. Deleting asks for a confirmation.
 - `waits-until-confirmed` [867f19d3]: A decision an agent settled alone is among what waits for the person, until they confirm it or choose otherwise.
 - `own-answer` [81af1d85]: An answer the person writes without picking an option is kept in their words, as settled by them.
@@ -27,3 +32,4 @@
 - `named-then-asked` [056e932a]: Someone added in the settings is shown on the questions that are for them.
 - `archived-waits-no-more` [73843b53]: An archived decision leaves what waits, and can be taken out as it was.
 - `cited-is-not-deleted` [8592fa0b]: A decision a rule still cites is not deleted: the studio says which one.
+- `architecture-choices` [9a61da6a]: A choice about how the whole project is built is written elsewhere, in its own record.

@@ -1,9 +1,15 @@
 # Le contrôle automatique d'un module [0cbfe635]
 
+- `### judged` [8a7efb24]: Ce qui est jugé: Ce que le contrôle lit, et ce qu'il cherche.
+- `### running` [d63ae4ee]: Lancer le contrôle: Comment on demande le contrôle, à la main ou par un autre outil.
+- `### answer` [25ae4e27]: Ce que contient la réponse: Ce que dit chaque constat, et où lire le résultat.
+- `### exit-codes` [34265ab4]: Le sens des codes: Cinq issues, chacune avec son numéro.
+
 - `serves` [906b7043]: Vous apprenez tout de suite qu'un lien est cassé ou qu'un script manque dans votre module.
 - `origin` [45f6eca1]: Un module est surtout du texte : rien ne signalait ses erreurs.
-- `decides-from-the-tree` [2a5ead5a]: Le contrôle ne juge que ce qu'un programme peut trancher seul : fichiers présents, données lisibles, liens valides, rien hors du module.
-- `reads-nothing-else, what-it-cannot-see` [286ef556]: Il ne lit que l'arbre du module, jamais les modules choisis par le projet. Une règle sur les spécifications ou entre deux modules lui échappe.
+- `decides-from-the-tree` [2aeccc4f]: Il juge ce qu'un programme voit seul : fichiers présents et lisibles, liens et commandes qui marchent, rien qui sorte du module.
+- `reads-nothing-else` [eee27977]: Il ne lit que le dossier du module, jamais la liste des modules choisis par le projet.
+- `what-it-cannot-see` [cd7755e2]: Hors champ : les règles sur les spécifications, ou sur deux modules ensemble, sont vérifiées ailleurs.
 - `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.
 - `not-a-linter-nor-the-gate, not-the-compositions-question` [780dfc83]: Hors champ : le contrôle n'est ni un linter, ni la porte du marché, et ne dit pas si un module doit être choisi.
 - `reported-with-the-rule-and-its-url` [25e2e79e]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
@@ -16,15 +22,15 @@
 - `the-envelope` [00d02c34]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.
 - `state-is-authoritative` [7f39aab1]: Seul `state` donne le résultat : un appelant ne le déduit jamais de l'absence de constats.
 - `only-the-process-boundary` [32a35449]: Le contrôle ne s'utilise que par son code de sortie et son JSON, jamais comme bibliothèque.
-- `reached-in-ci` [64a4b6af]: En CI, la porte du marché atteint le contrôle par la variable `SCRUMIA_MODULE_DIR`, jamais par un nom sur PATH.
+- `reached-in-ci` [dafc88f1]: Sur le serveur automatique, la porte de la boutique lance le contrôle directement depuis les fichiers du projet.
 - `one-module-per-run` [83638ba2]: Le contrôle tourne sur un module à la fois, la boucle est chez l'appelant, et un code 4 ou 1 n'est jamais compté comme constat.
 - `five-outcomes` [70172245]: Le contrôle distingue cinq issues : conforme, fautif, pas un module, mauvais appel et échec, et le JSON les nomme.
-- `finds-something-on-malformed-modules` [aa54c594]: Sur les modules livrés non conformes, le contrôle trouve des constats, et chacun nomme un module et un fichier qui existent.
+- `finds-something-on-malformed-modules` [fe126412]: Un module fautif exprès reçoit des constats, et chacun nomme un module et un fichier qui existent.
 - `the-owner-is-checked` [4d733dea]: Le module qui porte le contrôle est vérifié comme les autres, avec un constat de même forme et sans exemption.
 - `a-path-leaving-the-module` [caf5501f]: Un chemin relatif qui sort du module donne un constat nommant le fichier, la référence et la règle de composition.
 - `permitted-references` [c0bbb048]: Un appel par nom publié et une citation par adresse absolue ne donnent aucun constat.
 - `missing-link-and-script` [470fb10c]: Un lien relatif ou un script absent du module donne un constat distinct pour chacun, nommant le fichier qui le cite.
-- `published-name-that-cannot-run, dangling-name-said-as-such` [ca55655b]: Un nom publié inutilisable donne un constat, et un lien cassé est dit ne résoudre nulle part, distinct de « non exécutable ».
+- `published-name-that-cannot-run, dangling-name-said-as-such` [91415f98]: Un nom publié inutilisable donne un constat, et un lien cassé est dit ne résoudre nulle part, distinct de « non exécutable ».
 - `no-extension-data` [f8e3fe04]: Un module sans données d'extension et sans consigne ne reçoit aucun constat de déclaration manquante.
 - `malformed-extension-data, unknown-source-not-judged` [99029289]: Une donnée d'extension mal formée, ou nommant un registre inutilisé ou un nom sans source, donne un constat. Une source n'est jamais jugée.
 - `not-a-module-refused` [1b775ce1]: Un dossier sans fiche de module sort avec le code 4, sans aucun constat.

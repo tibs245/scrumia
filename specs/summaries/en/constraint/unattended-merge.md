@@ -1,22 +1,38 @@
+- `### conditions` [99037be6]: When no person is needed: The four things that must all be true.
+- `### paths` [bc2b2f92]: Which files may merge: Two lists say which files may pass alone.
+- `### setting` [7ef98c7e]: Writing the setting well: Where the setting lives, its mistakes and the advice for it.
+
 - `protects` [93465c55]: No wrong or unexamined change goes through alone, and an agent cannot loosen its own limits.
 - `origin` [01e14d0a]: Agents can be wrong while looking right, so a person steps aside only for a written list of cases.
+- `trace-is-the-trackers` [530d386b]: Out of scope: how the verdict and the file list are read on the tracker.
 - `four-conditions` [db534eeb]: An unattended merge needs four conditions, and none makes up for another. If one is missing, a person merges.
 - `condition-level` [6795b5f1]: The autonomy level must be autonomous. Guided and assisted always keep a person at gate 3.
-- `condition-every-path, eligible-change` [d07e55e1]: Every changed file must match an active category. One file outside them rules out the whole change.
+- `condition-every-path, eligible-change` [4186d226]: Every changed file must be allowed and not forbidden. One other file sends the whole change to a person.
 - `condition-ci-green` [d4d52c33]: The automatic checks must be green. A single red one always blocks the merge.
 - `condition-verdict-on-record, silence-is-no-verdict` [a4f6c92f]: A favorable verdict, attributed to a reviewer, must be on record. A missing verdict, even if a check did not run, is a refusal.
-- `named-categories-only, no-all` [371d4f81]: Only categories named for the whole project may merge without a person. There is no 'all', no general rule, and no default.
-- `list-is-closed` [5d128dcb]: A category missing from the list does not count at all. The list is read from the default branch when the check runs.
-- `list-is-explicit` [6ac5b473]: Each category lists its files, and nothing is inferred from the absence of other files.
-- `malformed-list-is-reported` [db48843c]: A list that breaks these rules is reported, never quietly narrowed.
-- `paths-no-category-admits, never-widens-itself, what-that-protects` [05137d63]: No category admits the product, the specifications, the decisions or the project's configuration, which cannot widen itself.
-- `where-each-part-lives` [8af45a28]: The conditions are written here, once. The list lives in the project's configuration, and the trace in the tracker.
-- `all-four-hold` [f30eb49a]: A change with all four conditions met merges without a person.
+- `criteria-read-the-rule` [8a7b1291]: These examples are judged on what the rule says, even if nothing runs the check yet.
+- `two-lists-of-paths` [d738afdd]: The project keeps two lists of file patterns: those that may merge alone, and those that never may.
+- `never-wins` [4dd289c6]: The forbidden list always beats the allowed list.
+- `nothing-allowed-by-default` [6915982a]: With no allowed list, nothing merges without a person.
+- `everything-is-written` [e3b9abbd]: To allow everything else, a project must write it. Nothing does it by default.
+- `protected-paths` [50b64d0d]: Some files always wait for a person: the product, the specs, the decisions and the project’s own settings.
+- `never-widens-itself` [bb1d9a79]: No change can give itself more freedom: the settings that guard merging always wait for a person.
+- `read-off-the-default-branch` [b4c1e9fe]: The lists are read from the main branch, never from the change being judged.
+- `where-each-part-lives` [0a3f2a4e]: The conditions are written here, once. The two lists live in the project’s settings.
+- `malformed-setting-is-reported` [f9d59ca2]: A badly written setting is reported, and nothing merges alone.
+- `former-setting-allows-nothing` [5585643a]: The old setting is no longer read. The project is told what replaces it.
+- `advice-is-documentation` [63d5558f]: Advice on filling the lists is written on one documentation page, which other texts point to.
+- `advice-content` [2b351844]: The advice: start small. With a wide list, forbid sensitive parts, the checks and the agents’ instructions.
+- `all-four-hold` [4dfc48b4]: A change that meets all four conditions merges without a person.
 - `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
 - `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
-- `empty-list-merges-nothing` [e036b4e3]: With an empty list of categories, nothing merges without a person.
-- `criteria-read-the-rule` [aa7009cb]: The last criteria are checked on the text of the rule, even if nothing yet runs the check.
-- `value-space-is-a-list, nothing-offers-all` [efe4a5bc]: The setting is a list of named categories, empty when there are none, never a single value. No source offers all, or any synonym.
-- `mixed-change-not-eligible` [275e013e]: A change mixing one covered file and one outside any category does not merge without a person.
-- `scrumia-paths-never-eligible` [eb1fac52]: A change touching the project's configuration never merges without a person.
-- `defined-once` [7820acc9]: The conditions are defined once here, and other texts point back to them.
+- `value-space-is-a-list` [b034fb02]: The setting is always shown as two lists, never as a single word.
+- `defined-once` [c151e86f]: Readers find the conditions in one place, and other texts point to it.
+- `no-allow-merges-nothing` [afe26266]: A project with no allowed list merges nothing alone.
+- `everything-but-a-folder` [09fbb937]: With everything allowed but one folder, a change outside that folder merges alone.
+- `one-forbidden-file-holds-all` [0559f8ef]: One forbidden file is enough to make the whole change wait.
+- `path-outside-allow-waits` [4af7715d]: One file outside the allowed list makes the whole change wait.
+- `moved-out-still-waits` [19172d39]: Moving a forbidden file elsewhere does not free it.
+- `protected-path-waits` [ba667435]: A change to the project’s settings waits for a person, even when everything is allowed.
+- `misspelt-list-waits` [cdb630a8]: A misspelt list name is reported, and nothing merges alone.
+- `former-setting-waits` [055755f8]: With only the old setting, a person merges and the new setting is named.

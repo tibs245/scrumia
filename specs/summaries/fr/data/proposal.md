@@ -1,5 +1,8 @@
 # Une proposition [f017a7e2]
 
+- `### content` [c3c2e8dc]: Contenu d'une proposition: L'idée, sa raison, ses questions et ce qu'elle changerait.
+- `### fate` [602caa2b]: Ce qu'elle devient: Son état, et ce qui reste quand elle est reportée ou refusée.
+
 - `serves` [7b9d24f1]: Une idée pas encore validée reste notée avec sa raison, et personne ne la construit sans accord.
 - `origin` [cb4a5deb]: Une idée refusée n'avait aucune place : elle revenait, se faisait quand même ou se perdait.
 - `file` [17e87c3c]: Chaque proposition est un seul fichier Markdown, rangé dans le dossier des propositions.
@@ -11,3 +14,4 @@
 - `declined-ones-stay` [9bad30ea]: Refusées ou reportées, les propositions restent dans le dossier, avec leur raison. Gardées seulement dans git, personne ne les trouve : l'idée est étudiée à nouveau.
 - `reason-required` [8fc21e8f]: La vérification des spécifications signale une erreur pour toute proposition sans raison ou à l'état inconnu.
 - `decision-keeps-the-changes` [49042269]: Changer l'état et la raison d'une proposition laisse ses modifications intactes.
+- `deciding-keeps-the-changes` [d1d494e5]: Changer son état ou sa raison laisse intact ce qu'elle changerait.

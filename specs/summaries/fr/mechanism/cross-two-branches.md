@@ -7,3 +7,4 @@
 - `what-it-cannot-see` [ab69d53a]: Deux faits qui se contredisent seulement par le sens passent inaperçus : une personne ou un agent doit les lire.
 - `found-on-real-branches, separate-facts-are-quiet` [992521f2]: Deux branches qui reformulent le même fait font échouer le croisement. Des branches qui écrivent des faits distincts se croisent sans rien signaler.
 - `found-though-git-merges` [c19a5a37]: Un paramètre ajouté sur une branche, et une brique réinclue sans lui sur l'autre, forment une contradiction même si la fusion passe.
+- `two-branches-other-limits` [395c1cc9]: Deux branches qui donnent d'autres limites au même champ sont signalées.

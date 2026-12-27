@@ -16,7 +16,7 @@
 
 ## Why
 
-- A person chose it: Chosen in the studio: The conflit is managed with agent directly on chat during the git rebase / git merge. If we have the branche in conflits we can show a warning message / banner with prompt to ask resolution of conflits
+- Choosing between two texts needs to know what each protects, and an agent can say it in conversation. The studio only has to warn early and give the words to ask for it.
 
 ## Context
 
@@ -30,4 +30,4 @@
 - `choose-here`: The studio shows both texts and lets one choose.
   - for: Everything stays in one place.
   - against: Much more to build and to get right.
-- `own-answer`: The conflit is managed with agent directly on chat during the git rebase / git merge. If we have the branche in conflits we can show a warning message / banner with prompt to ask resolution of conflits
+- `own-answer`: It is settled in conversation with an agent, while it joins the two branches. The studio warns of the conflict and gives the request to copy.

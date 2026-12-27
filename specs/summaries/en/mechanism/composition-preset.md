@@ -2,13 +2,13 @@
 - `one-key-for-a-stack` [a3b74383]: A preset joins modules without duplicating them. Its central module brings the rules that exist only when the stack does.
 - `ships-like-any-module` [62405622]: It ships like any module: a reference, its directives, a README, a changelog, and a line in this specification.
 - `brings-its-satellites` [fe83d176]: It lists the modules it brings in its dependencies. Installing it installs them, and declaring it declares them.
-- `pivot-does-not-run` [b39910b5]: The central module opens no register, ships no role, publishes no executable and does not run.
+- `pivot-does-not-run` [b920a004]: The central module opens no register, has no command and no role, and does not run.
 - `dissociated-by-paths` [0e4df0be]: File paths alone show the split: no brought module names the central one, and it names none of them.
 - `kotlin-multiplatform-preset` [fd07a2cd]: The first preset targets Kotlin Multiplatform Mobile projects. They receive its rules and those of the six brought modules, declared once.
-- `satellites-own` [2a27c534]: Each brought module keeps its own subject: the Kotlin language, the Gradle tool, HTTP, the Material 3 interface, effects, and functional style.
-- `pivot-owns-the-kmp-shaped` [58bbc06a]: The central module owns only what is specific to Kotlin Multiplatform: `expect` and `actual`, source sets, CocoaPods and Swift interop.
-- `pivot-or-satellites-alone` [764d1aa1]: No brought module requires the central one, and no order is imposed. A brought module keeps all its rules without it.
-- `pivot-registers` [8ddfa774]: The central module adds rules to `implement`, `review` and `find-spec`, never to `init`. The list of registers stays the same.
+- `satellites-own` [2a27c534]: Not covered by the central module: the Kotlin language, Gradle, HTTP, the Material 3 screens, effects and functional style.
+- `pivot-owns-the-kmp-shaped` [e82f0fed]: The central module covers only what is special to Kotlin Multiplatform: shared and per-platform code, iOS and Android, and the build set-up.
+- `pivot-or-satellites-alone` [386500fc]: No brought module needs the central one, and no order is required. A brought module keeps all its rules without it.
+- `pivot-registers` [a7bc63ae]: The central module adds rules to `implement`, `review` and `find-spec`, never to `init`.
 - `pivot-rows-beside-the-satellites` [bfdeb78f]: The implementation table lists the central module's rules, then each brought module's, in the declared order.
 - `one-line-is-enough` [4ccf14ac]: An app declaring only the preset sees its six brought modules' rules under their names. Other tables do not change.
 - `one-install-is-enough` [dff1cfb6]: In a project with nothing installed, installing the preset also installs and enables the six brought modules.

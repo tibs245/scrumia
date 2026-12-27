@@ -1,5 +1,8 @@
 # Un champ et son type [18bbb12d]
 
+- `### types` [14c2ab11]: Les types possibles: Textes, nombres, choix, dates et autres données.
+- `### limits` [7da7c45a]: Les limites communes: Ce qu'il faut dire pour que personne ne devine.
+
 - `serves` [b9961158]: Qui construit un côté connaît la taille de chaque nombre, la longueur de chaque texte et chaque valeur possible, sans avoir à demander.
 - `origin` [cc6e63e9]: D'un champ nommé quantité, personne ne pouvait dire si c'était un petit nombre, un grand ou un nombre à virgule.
 - `line` [619e0147]: Un champ tient en une ligne : son nom, son type avec ses limites, et ce que c'est.
@@ -14,3 +17,4 @@
 - `no-file-nor-pattern` [4d644465]: Aucun type ne dit un fichier, ni la forme d'un texte comme une adresse mail. Une phrase et un exemple le disent.
 - `each-type-with-its-limits` [9649dedb]: Chaque type est lu avec ses limites.
 - `told-in-words` [4a88edd3]: Le studio dit un type en quelques mots, dans la langue de la personne.
+- `said-in-words` [8ef4cca6]: Le studio dit chaque type et ses limites en quelques mots de votre langue.

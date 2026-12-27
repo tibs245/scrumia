@@ -1,19 +1,26 @@
 # Où ranger chaque connaissance [11433ad4]
 
+- `### choosing` [75f1561e]: Choisir une destination: Où doit aller une chose que l'on vient d'apprendre.
+- `### memory` [8cea7b06]: Ce que garde la mémoire: Ce qui peut rester dans les notes privées d'un agent.
+- `### discussions` [af108d51]: Questions ouvertes et tickets: Que faire de ce qui n'est pas encore décidé.
+- `### reminder` [7a84412f]: Le rappel après écriture: Le court message affiché après qu'une note est enregistrée.
+
 - `value` [234b97f9]: Chaque fait appris va vers une seule destination, choisie par un arbre qui sait dire quand il n'en existe pas de durable. Sans cela, la mémoire d'un agent reste invisible des autres agents et des humains.
 - `measure` [c9cabe00]: Mesuré sur ce dépôt, la plupart des entrées de mémoire auraient eu une meilleure destination.
+- `destinations-defined-elsewhere, label-elsewhere` [f45c92d8]: Pas traité ici : ce que contient chaque place, et l'écriture de l'étiquette du ticket.
+- `no-personal-data-processed` [3a7f8191]: Une préférence sur une personne peut figurer dans les fichiers du projet. C'est sa façon de travailler, pas un traitement de données personnelles.
 - `one-fact-one-destination` [37d834aa]: Un fait n'a qu'une destination : un second rangement est un constat, et un renvoi n'en est pas un.
-- `six-destinations, chooses-defines-none` [a892efbd]: Six destinations existent : module, projet, fonctionnalité, ticket, modification, mémoire de l'agent. L'arbre choisit entre elles sans en définir aucune.
+- `six-destinations, chooses-defines-none` [88488e4f]: Il y a six places : module, projet, fonctionnalité, ticket, le changement lui-même et la mémoire de l'agent. Le guide ne fait qu'en choisir une.
+- `product-before-project` [9ffe8069]: Les questions viennent dans l'ordre : module, fonctionnalité, projet, ticket, changement, puis mémoire. On interroge le produit avant le projet.
 - `acting-now-is-a-destination` [78b9a7fd]: Agir tout de suite est une destination comme les autres, décidée avec les mêmes informations que le rangement.
 - `handover-test, travels-not-path` [b1f4de95]: La mémoire de l'agent ne garde que ce qu'un collègue n'utiliserait pas, quel que soit le dossier qui le contient.
 - `what-memory-holds` [2bd6dd8a]: La mémoire garde procédures, préférences, réflexes et réglages de cette machine. Ni documentation, ni règle métier, ni règle de module n'y entrent.
 - `misplaced-entry-reported` [12c03b44]: Une entrée utile à un collègue est un échec de rangement, signalé avec sa bonne destination.
-- `search-every-state, discussion-label` [713bdbbc]: Une discussion cherche dans tous les états avant de créer un ticket, jamais au tableau. Ce ticket porte une étiquette que les bilans excluent.
+- `search-every-state, discussion-label` [97d474ca]: Avant d'ouvrir un ticket pour une question ouverte, cherchez dans tous les tickets, même fermés. Le nouveau ticket porte une étiquette pour ne pas compter comme du travail.
 - `reminds-never-blocks` [c158750a]: L'arbre ne fait que rappeler, après une écriture : il ne bloque, ne refuse ni ne redirige rien. Son rappel nomme l'entrée écrite.
 - `why-not-refuse` [935b0f76]: Certains rappels seront ignorés, c'est le prix d'un arrêt évité. Un module peut refuser un état écrit dans le dépôt, car sa place est décidée.
 - `an-index-is-not-an-entry, speaks-only-in-a-composition` [de33d030]: Un index de mémoire n'appelle aucune question. Sans modules choisis par le projet, le rappel reste muet et l'arbre répond seulement sur demande.
 - `absent-destination-named` [14b06317]: Si une destination manque, l'arbre nomme la lacune, n'invente aucun substitut et n'écrit pas l'état du projet dans le dépôt pour compenser.
-- `no-personal-data-processed` [8a002fd9]: Le travail du projet va là où il écrit déjà. Une préférence sur une personne peut y figurer : ce n'est pas une donnée personnelle traitée.
 - `placement, entry` [3caa8dd2]: Un rangement affecte un fait à une destination, que son propriétaire écrit. Une entrée est une chose notée en mémoire, pas l'index.
 - `discussion` [603f7f40]: Une discussion est un désaccord, une idée ou un événement non tranché, pas encore une règle. Elle va dans un ticket.
 - `where-it-lives` [cc700b92]: L'arbre est un savoir-faire de l'agent, appelable seul et cité là où l'on apprend. Un déclencheur pose la question après les écritures non interceptées.

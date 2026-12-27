@@ -1,10 +1,12 @@
+- `### writing` [f1c50e29]: Writing the record: When the note is written and what it must contain.
+- `### line` [36894e1f]: What the comment says: The fields of the line, one by one.
+
 - `serves` [882bb91d]: When someone departs from the model choice, you can find it later, with its reason.
 - `origin` [16e3a968]: Once, only pull requests noted these gaps, and repeated ones went uncounted.
-- `what-is-recorded` [18903199]: A deviation is a human decision against the policy, or a refused split. It is recorded once, in one place, in fields, and found by its cell.
-- `posted-before-the-work` [16771250]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
+- `what-is-recorded` [ea64322d]: What a departure is, and what its note must say, is set elsewhere. Here is only how it looks on GitHub.
+- `posted-before-the-work` [9744388f]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
 - `reason-is-mandatory` [7fde75fb]: The `Reason:` line is mandatory: a deviation without a reason is flagged as non-compliant, not counted as explained.
-- `issues-only` [0199f63e]: The search sees tickets only, so a deviation posted on a pull request is invisible.
-- `nobody-reads-on-a-schedule` [c8050f03]: Nothing reads these deviations on a set date, and nobody is assigned to do it.
+- `nobody-reads-on-a-schedule` [39124ae1]: Nobody is asked to read these notes, and no date is set.
 - `shape` [4049d0f5]: The `Deviation:` line gives the kind, cell, policy, model run and author. The `Reason:` line follows and may span several lines.
 - `kind` [c6334b0d]: `override` means a human decision against the policy. `split_refused` means a split the cell preferred, which proved impossible.
 - `cell` [861c018e]: The cell takes the scope and risk in the axes' own vocabulary. Without a scope label, it starts with `unlabeled`.

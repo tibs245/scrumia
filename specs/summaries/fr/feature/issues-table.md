@@ -1,9 +1,13 @@
 # Le tableau des tickets [e571ac48]
 
+- `### recording` [adb04cb7]: Comment les tickets sont notés: Ce que l'agent écrit, et où il le lit.
+- `### sessions` [fe94352d]: Une table par session: Quelle table vous retrouvez, et combien de temps elle est gardée.
+- `### pane` [c217b071]: Ce que montre le volet: La liste, son ordre et l'origine des statuts.
+
 - `value` [f7e65d59]: Pour qui pilote une longue session : une table de chaque ticket nommé, pour voir où chacun en est sans relire.
 - `measure` [0ec21ea6]: Pas encore mesuré : la valeur se vérifie en essayant la table dans une session.
 - `one-tool` [91415109]: L'agent enregistre chaque ticket avec un seul outil : numéro, prise en compte, statut et ce qui reste.
-- `reported-not-read, told-to-read-the-board` [d368ce5e]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.
+- `reported-not-read, told-to-read-the-board` [3045f44b]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.
 - `tied-to-the-session-id` [a8c934b7]: La table suit l'identifiant de la session. Après `/clear` ou une reprise sous un nouvel identifiant, elle repart vide.
 - `thirty-sessions` [4d3258ac]: Les trente sessions touchées le plus récemment gardent leur table. Les plus anciennes sont effacées.
 - `what-it-is-not` [91d5a073]: Ce n'est pas le module de suivi : la table ne déplace aucun ticket sur le tableau. Des autres modules, elle ne lit que les colonnes.
@@ -28,3 +32,4 @@
 - `failed-read-retried` [69da4a68]: Une lecture échouée n'est pas gardée : la lecture suivante relit les colonnes, et le volet les nomme.
 - `named-done-column` [b85405e3]: Un ticket dans la colonne que `board.flow.done` désigne n'est plus ouvert. Sans colonnes, ce sont les clés de `board.options`, la dernière étant terminée.
 - `open-tickets-first` [4cafbccb]: Dans le volet, les tickets ouverts passent avant les autres, chaque groupe par numéro, sous la ligne de résumé.
+- `known-ticket-listed-once` [e8e80281]: Un ticket déjà dans la table n'y apparaît jamais une deuxième fois.

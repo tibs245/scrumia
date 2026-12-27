@@ -1,3 +1,8 @@
+- `### parking` [0f578676]: Parking a question: The agent sets a question aside and carries on.
+- `### waiting` [8fa1fa2e]: Seeing what waits: The band, the order of the list, and removing a question.
+- `### answering` [c05375e8]: Answering a question: Choosing an answer, adding a note, and sending.
+- `### delivery` [7cf5e923]: How answers go back: When your answers reach the agent, and how long they stay.
+
 - `value` [6462298e]: For whoever drives long sessions with an agent. What is yours to decide waits for you, without blocking the work or getting lost in the conversation. The agent carries on without guessing for you.
 - `measure` [8412440b]: Nothing measures it today: it is judged by trying it.
 - `band` [a0663b50]: A band says how many questions wait, and how many block. It goes away when nothing waits.
@@ -15,7 +20,7 @@
 - `shared-by-the-project` [941f353f]: Two windows on the same project share the inbox.
 - `dropped-after-thirty-days` [5253b0a0]: A delivered question goes away after 30 days. A waiting one never does.
 - `numbers-without-a-hash` [e5933d82]: It is written "question 3", without a hash, so that nobody takes it for a ticket.
-- `what-it-is-not` [02e484dd]: It is neither a ticket tool nor a chat.
+- `what-it-is-not` [61b7bc33]: It is neither a ticket tool nor a chat, and it keeps no record of what was decided.
 - `names` [bcb9264d]: The module is called `scrumia-questions`, and its tool `ask_later`.
 - `tests` [6c0cc0f0]: Each criterion names the test that proves it.
 - `told-what-to-do-next` [d88a3a26]: The agent knows whether to wait or go on.

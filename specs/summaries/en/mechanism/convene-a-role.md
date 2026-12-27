@@ -1,3 +1,7 @@
+- `### roster` [a092a63f]: Who can be called: Where the list of roles comes from and who is on it.
+- `### findings` [ca974981]: When the lists disagree: The problems that are reported to you instead of being hidden.
+- `### bringing-up` [d7690026]: Bringing the team up: What happens when you ask for the team, or set it up again.
+
 - `serves` [cd21430a]: You learn which reviewers the project really has, and none goes missing unnoticed.
 - `origin` [d0e8f4f9]: The design module brought its own role, which a single list in the settings would have hidden.
 - `contribution` [9f140e30]: Each module lists in its manifest the roles it offers the project, and their union forms the list.
@@ -19,3 +23,4 @@
 - `convened-when-all-three-agree` [9b072f9f]: A role is convened only if its three indications agree. Without an origin module, it is reported.
 - `module-absent-is-a-gap` [ccf72c1c]: An enabled role whose module is missing is reported as a gap, with the install command to run.
 - `restart-is-named` [3488275e]: A roles module just installed or updated needs a restart: without it, the answer says so.
+- `reconfiguration-keeps-foreign-roles` [a563a8bb]: Setting up the team again leaves a role from another module as it was, and shows it as active.

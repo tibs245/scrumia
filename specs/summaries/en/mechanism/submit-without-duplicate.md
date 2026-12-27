@@ -1,3 +1,8 @@
+- `### submitting` [b6c330da]: Before writing an idea: What is shown first, and when it gets written.
+- `### comparing` [e3773992]: How two texts compare: How the studio finds texts that say the same thing.
+- `### model` [57ce2deb]: Choosing and running a model: Which model compares the texts, and what happens without one.
+- `### privacy` [38f7cb58]: Keys and private text: Where your key and your text may go.
+
 - `serves` [d46dd6e6]: Before suggesting an idea, you learn whether it was already settled or refused, and why.
 - `origin` [a4964eff]: Refused ideas were kept nowhere, so they came back and were studied again.
 - `compared-on-entry` [63926456]: Each new idea is compared with all others, declined ones included, and with the rules, the journeys and the ADRs. What resembles it shows before anything is written.
@@ -17,7 +22,8 @@
 - `cache-on-the-machine` [31de6dbb]: What the model read is kept on your machine: only what changed is read again.
 - `limit-other-words` [862f53d3]: Known limit: with a model, about one reworded idea in six is still not shown. Without one, it is rarely noticed.
 - `known-choice-is-shown, written-once-looked-at` [468a0399]: A settled idea shows its answer, who settled it and when, and nothing is written. Resubmitted with the decision looked at, it is written.
-- `unrelated-goes-through, never-over-another` [cb69ca32]: An idea resembling nothing is written at once. A name already taken is refused, the file left intact.
+- `never-over-another-file, never-over-another` [4cf99f61]: A name already taken is refused, and the file stays as it was.
+- `unrelated-goes-through` [4ca8e371]: Without a model, an idea that looks like nothing is written at once.
 - `other-words-are-shown, without-a-model, model-changed` [ec25f37c]: An idea already settled shows even in other words or another language. Without a model, the answer says words were compared. With another model, all is read again.
 - `rule-said-twice` [231aaffe]: One rule written in two features is found.
 - `key-kept-from-others` [f863f7ab]: A project that names another address does not get your key.
