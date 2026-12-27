@@ -1,9 +1,10 @@
 # One advisor for every step of a project
 
-- state: undecided
-- reason: Whoever starts with ScrumIA has to know which of some thirty skills to call, and nothing says how to choose a setting. `scrumia-init` writes defaults without explaining them, `scrumia-compose` handles modules, `/next` reads the board only. One door listens to a need or a problem at any step, explains, and recommends what to do next and with whom. `/next` stays beside it: it reads the board and answers without being told anything. It copies nothing: each module already declares its commands, its settings and its documentation in its `studio.json`.
+- state: next
+- reason: Whoever starts with ScrumIA has to know which of some thirty skills to call, and nothing says how to choose a setting. `scrumia-init` writes defaults without explaining them, `scrumia-compose` handles modules, `/next` reads the board only. One door listens to a need or a problem at any step, explains, and recommends what to do next and with whom. `/next` stays beside it: it reads the board and answers without being told anything. It copies nothing: each module already declares its commands, its settings and its documentation in its `studio.json`. Its first page of advice is the one `say-by-paths-what-may-merge` asks for: both share it, and it is written once.
 - touches: mechanism/module-contribution
 - touches: mechanism/consult-a-role
+- touches: constraint/unattended-merge
 
 ## Changes
 
@@ -17,7 +18,7 @@
 - add `feature/advisor.advice-is-not-imposed` in Rules: A good practice is given with its reason and with what is risked without it. The person who decides otherwise is not blocked, and is not told again in the same exchange.
 - add `feature/advisor.starts-from-the-project` in Rules: Before advising, it reads the composition and, where a tracker module is present, the board. It asks the person only what it could not read.
 - add `feature/advisor.answers-from-the-documentation` in Rules: A question on a practice or a setting is answered from the documentation the installed modules declare, and the answer names the page. When no page covers it, the advisor says so, and gives its own view as such.
-- add `feature/advisor.keeps-no-copy` in Rules: It reads the commands, settings and documentation of the installed modules each time, and carries no list of them. A module added tomorrow is known without changing the advisor.
+- add `feature/advisor.keeps-no-copy` in Rules: It reads the commands, settings and documentation of the installed modules each time, and carries no list of them. A good practice is written once, in the documentation of the module whose subject it is: the advisor opens that page, and a practice that is missing is added there, never in the advisor. A module added tomorrow is known without changing the advisor.
 - add `feature/advisor.hands-over-to-one` in Rules: It hands over to one expert, a skill or a standing role, says why that one, and passes on what the person already said so they do not repeat it. A role is called on the condition of `mechanism/consult-a-role`, and on no other.
 - add `feature/advisor.does-not-do-the-work` in Rules: It writes no spec, no code, no ticket and no setting itself: the expert does. It starts one that writes only once the person has agreed.
 - add `feature/advisor.missing-expert-is-said` in Rules: When no installed module covers the need, it says so and names the module that would, when it knows of one. It never plays the expert in its place.
