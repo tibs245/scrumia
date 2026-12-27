@@ -12,12 +12,12 @@
 - `brick` [e6d712dc]: Une brique s'ouvre sur son sujet, sa fiche chiffrée et ce qu'elle partage. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
 - `rules-and-their-criteria, criterion-leads-to-its-rule` [37933ad3]: Chaque règle montre quelles vérifications la prouvent, ou qu'aucune ne le fait. Chaque vérification ramène à ses règles.
-- `rule-page-shows-its-use` [5294f855]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Un parent mis à plat montre les règles de ses parties.
+- `rule-page-shows-its-use` [747547ea]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Une partie est marquée dans l'arbre de son parent. Un parent mis à plat montre les règles de ses parties.
 - `one-rule-one-page` [89d56256]: Chaque règle et chaque critère a sa page : ce qu'il dit, ce qui le prouve ou ce qu'il prouve, et qui le suit.
 - `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
 - `read-by-subject` [e3852971]: Une page se lit par sujet : chaque groupe montre son nom et une phrase, et s'ouvre sur ses règles et ses critères.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
-- `general-view-then-flat` [69df0651]: Une fonctionnalité parente montre ses parties et à quoi sert chacune. Mise à plat, elle montre tout leur contenu sur une seule page.
+- `general-view-then-flat` [536f7ae4]: Une fonctionnalité parente montre l'arbre de ses parties et à quoi sert chacune. Une partie montre sa place dans cet arbre. Mise à plat, elle montre tout leur contenu sur une seule page.
 - `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
 - `where-it-belongs` [4953e147]: Une brique partagée dit où est sa place, d'une seule fonctionnalité à tout le produit.
 - `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.

@@ -18,7 +18,7 @@ import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
-import { MadeOf } from "./MadeOf";
+import { InTree, MadeOf } from "./MadeOf";
 import { Reasons, reasonsOf } from "./Reasons";
 import { Sketch } from "./Sketch";
 import { Subjects } from "./Subjects";
@@ -254,6 +254,7 @@ export function BrickScreen({ id }: { id: string }) {
           )}
         </details>
         <Stack gap={6}>
+          {b.part_of && <InTree b={b} />}
           {b.parts.length > 0 && <MadeOf b={b} />}
           {(bySubject ? shown.filter((l) => l === "Screen" && draws) : shown).map((l) =>
             l === "Screen" && draws ? (

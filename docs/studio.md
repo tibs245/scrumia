@@ -10,7 +10,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 |---|---|
 | Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
 | Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
-| Read a large feature | Its parent first, short, with what it is made of. Open a part, or lay it all flat on one page |
+| Read a large feature | Its parent first, short, with the tree of its parts. Open a part, which shows its place in that tree, or lay it all flat on one page |
 | Know what a rule is for | The rule itself: its whole sentence, the criteria that prove it, everything that follows it, and where it belongs |
 | Know what a criterion checks | The criterion itself: its example, step by step, and the rules it proves |
 | Correct a sentence, or add one | The **Edit** button of the page, or of the rule itself |

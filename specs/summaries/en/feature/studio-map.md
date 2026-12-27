@@ -10,12 +10,12 @@
 - `brick` [a1345d52]: A brick opens on its subject, a card of figures and what it shares. Relations, weight and tickets have other tabs.
 - `every-rule` [eba04a2d]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
 - `rules-and-their-criteria, criterion-leads-to-its-rule` [0f801b65]: Each rule shows which checks prove it, or that none does. Each check leads back to its rules.
-- `rule-page-shows-its-use` [ef919c6f]: The page of a shared rule names its criteria and all the features that follow it. A parent laid flat shows the rules of its parts.
+- `rule-page-shows-its-use` [daff3c7f]: The page of a shared rule names its criteria and all the features that follow it. A part is marked in the tree of its parent. A parent laid flat shows the rules of its parts.
 - `one-rule-one-page` [69019885]: Each rule and each criterion has its page: what it says, what proves it or what it proves, and who follows it.
 - `why-a-shared-brick` [1d0be6ac]: Each shared brick first says what it protects or serves, and where it comes from. Then comes what it asks for.
 - `read-by-subject` [ed7bc6c3]: A page is read by subject: each group shows its name and one sentence, and opens on its rules and criteria.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [e24dc8e1]: A rule replaced for this feature is hidden. One choice shows it crossed out, with the one that replaces it.
-- `general-view-then-flat` [25b2dfb3]: A parent feature shows its parts and what each is for. Laid flat, it shows everything they hold on one page.
+- `general-view-then-flat` [de0220c3]: A parent feature shows the tree of its parts and what each is for. A part shows its place in that tree. Laid flat, it shows everything they hold on one page.
 - `scope-is-folded` [e72c81e5]: The scope stays folded: one click opens it.
 - `where-it-belongs` [48881039]: A shared brick says where it belongs, from a single feature to the whole product.
 - `lists-in-order` [eb32a35f]: Lists follow a fixed order: rules, constraints, contract and data, acceptance criteria, technical. The essential comes first. A drawn rule is read beside the sketch.

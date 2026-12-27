@@ -1,16 +1,41 @@
 import { css } from "styled-system/css";
+import { Branch } from "~/features/Branch";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { read, useReading } from "~/lib/reading";
 import type { Brick } from "~/lib/types";
 import { Button, Group } from "~/ui/controls";
-import { Cards, Part, Row, surface } from "~/ui/layout";
-import { Go } from "~/ui/links";
-import { Mark } from "~/ui/Marks";
-import { H3, Prose, Soft } from "~/ui/text";
+import { Fold } from "~/ui/Fold";
+import { Part, surface } from "~/ui/layout";
+import { Prose } from "~/ui/text";
 import { reasonsOf } from "./Reasons";
 
-/** The features one is made of: each in a few words, or all of them read at once on this page. */
+/** What a part is for, and how much it holds, under its name. */
+function About({ b }: { b: Brick }) {
+  const m = useProject();
+  const why = reasonsOf(b)[0];
+  return (
+    <div
+      className={css({
+        display: "grid",
+        gap: "1",
+        pl: "calc(var(--space-6) + 1.85rem + 2 * var(--space-2))",
+        pb: "3",
+        color: "text-soft",
+        fontSize: "sm",
+      })}
+    >
+      {why && (
+        <p lang="" className={css({ maxWidth: "78ch" })}>
+          <Prose>{m.summed(b, why)?.text ?? why.text}</Prose>
+        </p>
+      )}
+      <small>{[plural(b.weight.rules, "rule"), plural(b.weight.criteria, "criterion", "criteria")].join(" · ")}</small>
+    </div>
+  );
+}
+
+/** The features one is made of, as a tree: each in a few words, or all of them read at once on this page. */
 export function MadeOf({ b }: { b: Brick }) {
   const m = useProject();
   const { flat } = useReading();
@@ -19,45 +44,41 @@ export function MadeOf({ b }: { b: Brick }) {
     <Part
       sign="list-tree"
       title={t("What it is made of")}
-      says={t("Each opens on its own page. Laid flat, all their rules are read here at once.")}
+      says={t(
+        "The tree of its parts: press one to open its page, or the arrow for what it includes. Laid flat, all their rules are read here at once.",
+      )}
       n={parts.length}
     >
       <Group label={t("How to read it")}>
         <Button look="chip" icon="list-tree" on={!flat} onClick={() => read({ flat: false })}>
-          {t("Overview")}
+          {t("As a tree")}
         </Button>
         <Button look="chip" icon="list" on={flat} onClick={() => read({ flat: true })} data-flat="">
           {t("Laid flat, with every rule")}
         </Button>
       </Group>
-      <Cards>
-        {parts.map((x) => {
-          const why = reasonsOf(x)[0];
-          const under = m.flat(x).length - 1;
-          return (
-            <article key={x.id} className={`${surface} ${css({ p: "4", display: "grid", gap: "2" })}`} data-part={x.id}>
-              <Row className={css({ flexWrap: "nowrap" })}>
-                <Mark b={x} />
-                <H3 lang="">
-                  <Go href={m.href(x.id)}>
-                    <Prose>{m.titleUnder(x.id)}</Prose>
-                  </Go>
-                </H3>
-              </Row>
-              {why && (
-                <Soft small lang="">
-                  <Prose>{m.summed(x, why)?.text ?? why.text}</Prose>
-                </Soft>
-              )}
-              <small className={css({ color: "text-soft" })}>
-                {[under && plural(under, "part"), plural(x.weight.rules, "rule"), plural(x.weight.criteria, "criterion", "criteria")]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </small>
-            </article>
-          );
-        })}
-      </Cards>
+      <ul className={`${surface} ${css({ p: "3" })}`}>
+        {parts.map((x) => (
+          <Branch key={x.id} b={x} under={b} on={{ here: b.id, about: (one) => <About b={one} /> }} />
+        ))}
+      </ul>
     </Part>
+  );
+}
+
+/** On the page of a part: the whole tree it stands in, with the place of this one. */
+export function InTree({ b }: { b: Brick }) {
+  const m = useProject();
+  let top = b;
+  for (let n = 0; top.part_of && n < 9; n++) top = m.bricks.get(top.part_of) ?? { ...top, part_of: null };
+  if (top === b) return null;
+  return (
+    <section className={`${surface} ${css({ py: "2", px: "3" })}`} data-in-tree={top.id}>
+      <Fold title={t("Its place in the tree")}>
+        <ul>
+          <Branch b={top} on={{ here: b.id }} />
+        </ul>
+      </Fold>
+    </section>
   );
 }

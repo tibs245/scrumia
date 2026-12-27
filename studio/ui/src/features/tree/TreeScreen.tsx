@@ -1,135 +1,24 @@
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { css } from "styled-system/css";
 import { AreaSheet } from "~/features/AreaForm";
-import { TAGS, tagsOf } from "~/features/brickTags";
+import { Branch, fold, line, name } from "~/features/Branch";
+import { TAGS } from "~/features/brickTags";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Area, Brick } from "~/lib/types";
 import { ICONS, live } from "~/lib/window";
-import { openDrawer } from "~/openedDrawer";
 import { areaAt } from "~/router";
 import { instead } from "~/steps";
 import { Button, Group, LinkButton } from "~/ui/controls";
-import { Fold, turning } from "~/ui/Fold";
-import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
+import { Fold } from "~/ui/Fold";
+import { FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon, Sign } from "~/ui/Icon";
 import { lot, Row, Titled } from "~/ui/layout";
-import { Framed, Mark, PLAIN, SaidKind } from "~/ui/Marks";
-import { Count, H2, None, Prose, Soft, Spec, Unseen } from "~/ui/text";
-
-const line = css({
-  display: "flex",
-  alignItems: "center",
-  gap: "2",
-  minHeight: "10",
-  borderRadius: "sm",
-  _hover: { bg: "surface-sunken" },
-});
-const fold = css({
-  flex: "none",
-  width: "6",
-  minHeight: "8",
-  display: "grid",
-  placeItems: "center",
-  p: "0",
-  border: "0",
-  bg: "transparent",
-  color: "text-soft",
-  cursor: "pointer",
-});
-const name = css({
-  flex: "1",
-  minWidth: "0",
-  py: "1",
-  px: "0",
-  border: "0",
-  bg: "transparent",
-  textAlign: "left",
-  lineHeight: "snug",
-  textDecoration: "none",
-  cursor: "pointer",
-  _hover: { textDecoration: "underline", textUnderlineOffset: "3px" },
-});
-const under = css({ mt: "0", mb: "2", ml: "3", pl: "3", borderLeft: "2px solid", borderLeftColor: "border", overflow: "hidden" });
-
-/** One line of the tree. What is under it is built when it opens, so a broken loop of inclusions cannot hang the page. */
-function Branch({ b, top, under: whole }: { b: Brick; top?: boolean; under?: Brick }) {
-  const m = useProject();
-  const { marks, unfold } = useReading();
-  const [open, setOpen] = useState(Boolean(top && unfold));
-  const made = b.parts.flatMap((id) => m.bricks.get(id) ?? []);
-  const used = m.uses(b);
-  // What its parts share belongs to it, even when it does not use it itself.
-  const shared = made.length ? m.data.bricks.filter((x) => x.home?.at === b.id && !x.generic && !used.includes(x)) : [];
-  const parts = [...made, ...used, ...shared];
-  const title = whole && b.part_of === whole.id ? m.titleUnder(b.id) : m.title(b.id);
-  return (
-    <li data-id={b.id}>
-      <div className={line}>
-        {parts.length ? (
-          <button
-            type="button"
-            className={fold}
-            data-fold=""
-            aria-label={made.length ? t("What {name} is made of", { name: title }) : t("What {name} includes", { name: title })}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <Icon name="chevron-right" className={turning} />
-          </button>
-        ) : (
-          <span className={fold} />
-        )}
-        <Mark b={b} />
-        <button
-          type="button"
-          className={cx(name, css({ fontWeight: top ? "medium" : "body" }))}
-          aria-haspopup="dialog"
-          onClick={() => openDrawer(b.id)}
-        >
-          {!top && <SaidKind kind={b.kind} />}
-          <Spec>
-            <Prose>{title}</Prose>
-          </Spec>
-        </button>
-        {made.length > 0 && <small className={css({ flex: "none", color: "text-soft" })}>{plural(made.length, "part")}</small>}
-        <BrickFresh id={b.id} small />
-        {top && marks && (
-          <span className={css({ flex: "none", display: "flex", gap: "2", pr: "2", color: "text-soft", fontSize: "sm" })}>
-            {tagsOf(m, b).map(([k, x]) => (
-              <span
-                key={k}
-                title={t(x.name)}
-                className={cx(css({ position: "relative", display: "grid" }), x.waits && css({ color: "human" }))}
-              >
-                <Icon name={x.icon} />
-                <Unseen>{t(x.name)}</Unseen>
-              </span>
-            ))}
-          </span>
-        )}
-      </div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.ul
-            className={under}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          >
-            {parts.map((p) => (
-              <Branch key={p.id} b={p} under={b} top={top && made.includes(p)} />
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </li>
-  );
-}
+import { Framed, PLAIN } from "~/ui/Marks";
+import { Count, H2, None, Soft, Spec } from "~/ui/text";
 
 const inked = css({ color: "color-mix(in oklab, var(--hue) 80%, var(--text))" });
 function AreaCard({
@@ -246,7 +135,7 @@ export function TreeScreen({ only }: { only?: string }) {
         <Soft role="status">
           {tags.size || freshOnly
             ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") })
-            : `${plural(all.length + legacy.length, "feature")}. ${t("Choose one to know more, or unfold it to see what it is made of.")}`}
+            : `${plural(all.length + legacy.length, "feature")}. ${t("This is their tree: choose one to know more, or unfold it to see what it is made of.")}`}
         </Soft>
         {live && (
           <Row>

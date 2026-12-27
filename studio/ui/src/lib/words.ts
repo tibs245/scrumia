@@ -136,8 +136,8 @@ export const FR: Record<string, string> = {
 
   // Features
   "What the product does": "Ce que fait le produit",
-  "Choose one to know more, or unfold it to see what it is made of.":
-    "Choisissez-en une pour en savoir plus, ou dépliez-la pour voir de quoi elle est faite.",
+  "This is their tree: choose one to know more, or unfold it to see what it is made of.":
+    "Voici leur arbre : choisissez-en une pour en savoir plus, ou dépliez-la pour voir de quoi elle est faite.",
   "Keep only": "Ne garder que",
   Show: "Afficher",
   Marks: "Repères",
@@ -1307,10 +1307,11 @@ export const FR: Record<string, string> = {
   "By subject": "Par sujet",
   "By type": "Par type",
   "What it is made of": "De quoi elle est faite",
-  "Each opens on its own page. Laid flat, all their rules are read here at once.":
-    "Chacune s'ouvre sur sa page. Mises à plat, toutes leurs règles se lisent ici d'un coup.",
+  "The tree of its parts: press one to open its page, or the arrow for what it includes. Laid flat, all their rules are read here at once.":
+    "L'arbre de ses parties : choisissez-en une pour ouvrir sa page, ou la flèche pour voir ce qu'elle inclut. Mises à plat, toutes leurs règles se lisent ici d'un coup.",
+  "Its place in the tree": "Sa place dans l'arbre",
   "How to read it": "Comment la lire",
-  Overview: "Vue générale",
+  "As a tree": "En arbre",
   "Laid flat, with every rule": "À plat, avec toutes les règles",
   "What it proves": "Ce qu'il prouve",
   "What proves it": "Ce qui la prouve",
