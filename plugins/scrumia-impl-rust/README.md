@@ -36,7 +36,7 @@ Read with `scrumia-extends --settings <this module's key> --app <app> --legacy i
 
 ## What it expects to find
 
-An app that lists `scrumia-impl-rust` in its own `extends`; within it, `.rs` files and
+An app that lists `scrumia-impl-rust` in its own `modules`; within it, `.rs` files and
 `Cargo.toml` are what the guides apply to. An optional
 `.scrumia/overrides/scrumia-impl-rust.md` records a project's house exceptions without forking
 the module.
