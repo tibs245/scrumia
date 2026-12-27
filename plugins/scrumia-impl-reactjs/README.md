@@ -40,7 +40,7 @@ Read with `scrumia-extends --settings <this module's key> --app <app> --legacy i
 
 ## What it expects to find
 
-An app that lists `scrumia-impl-reactjs` in its own `extends`; within it, `src/**/*.tsx`
+An app that lists `scrumia-impl-reactjs` in its own `modules`; within it, `src/**/*.tsx`
 and `src/**/*.ts` are what the guides apply to. An optional
 `.scrumia/overrides/scrumia-impl-reactjs.md` records a project's house exceptions without
 forking the module.

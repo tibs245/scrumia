@@ -14,6 +14,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   English and in French (#490).
 
 ### Changed
+- Wording: an app lists the module in its `modules`.
 - **Breaking — the project override moves to `.scrumia/overrides/scrumia-impl-reactjs.md`,
   from `.scrumia/impl/scrumia-impl-reactjs.md`.** `.scrumia/impl/` and
   `.scrumia/practices/` only ever differed by a category of module that no longer
