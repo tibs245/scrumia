@@ -5,11 +5,11 @@ use crate::word::words;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
-pub const KINDS: [&str; 4] = ["constraint", "data", "mechanism", "feature"];
+pub const KINDS: [&str; 5] = ["constraint", "contract", "data", "mechanism", "feature"];
 words!(
     /// The section a fact is written in.
     View {
-        Why = "Why", Scope = "Scope", Rules = "Rules", Screen = "Screen", Contract = "Contract", Data = "Data", Technical = "Technical", Criteria = "Criteria"
+        Why = "Why", Scope = "Scope", Sends = "Sends", Receives = "Receives", Refusals = "Refusals", Fields = "Fields", Values = "Values", Rules = "Rules", Screen = "Screen", Contract = "Contract", Data = "Data", Technical = "Technical", Criteria = "Criteria"
     }
 );
 
@@ -22,6 +22,11 @@ impl View {
 words!(
     /// A width a screen is made for, in the order of their room.
     Size { Phone = "phone", Half = "half", Computer = "computer" }
+);
+
+words!(
+    /// Whether asking twice is the same as asking once: a contract that only reads changes nothing.
+    Effect { Reads = "reads", Changes = "changes" }
 );
 
 /// How a screen is reached without another one leading to it: where people arrive, or from
@@ -79,6 +84,13 @@ pub struct Brick {
     pub sketch: Option<String>,
     /// The widths its screen is made for; empty when it does not say, which is every one.
     pub sizes: Vec<Size>,
+    /// For a kind of data that is one value: its type.
+    pub shape: Option<String>,
+    /// For a contract, whether it only reads.
+    pub effect: Option<Effect>,
+    /// For a contract, the apps that answer it and those that ask it.
+    pub provided: Vec<String>,
+    pub called: Vec<String>,
     pub facts: Vec<Fact>,
 }
 
@@ -249,6 +261,10 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "reached" => brick.reached.is_some(),
         "sketch" => brick.sketch.is_some(),
         "sizes" => !brick.sizes.is_empty(),
+        "type" => brick.shape.is_some(),
+        "effect" => brick.effect.is_some(),
+        "provided" => !brick.provided.is_empty(),
+        "called" => !brick.called.is_empty(),
         _ => false,
     };
     if twice {
@@ -284,11 +300,29 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
                 return Err(format!("`sizes` lists each once, in this order: {}", Size::list()));
             }
         }
+        "type" => {
+            crate::shape::read(value.trim())?;
+            brick.shape = Some(value.trim().to_string());
+        }
+        "effect" => brick.effect = Some(Effect::read("an effect", value.trim())?),
+        "provided" => brick.provided = apps(value)?,
+        "called" => brick.called = apps(value)?,
         other => {
-            return Err(format!("unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached, sketch or sizes"))
+            return Err(format!(
+                "unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached, sketch, sizes, type, effect, provided or called"
+            ))
         }
     }
     Ok(())
+}
+
+fn apps(value: &str) -> Result<Vec<String>, String> {
+    let all: Vec<String> = value.split(',').map(|a| a.trim().to_string()).collect();
+    match all.iter().enumerate().find(|(n, a)| a.is_empty() || all[..*n].contains(a)) {
+        Some((_, a)) if a.is_empty() => Err("an app without a name".into()),
+        Some((_, a)) => Err(format!("the app `{a}` is written twice")),
+        None => Ok(all),
+    }
 }
 
 fn fact(view: View, item: &str) -> Result<Fact, String> {
@@ -334,6 +368,13 @@ pub fn render(brick: &Brick) -> String {
     head += &line("sketch", &brick.sketch);
     if !brick.sizes.is_empty() {
         head += &format!("- sizes: {}\n", brick.sizes.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
+    }
+    head += &line("type", &brick.shape);
+    head += &line("effect", &brick.effect.map(|e| e.to_string()));
+    for (key, apps) in [("provided", &brick.provided), ("called", &brick.called)] {
+        if !apps.is_empty() {
+            head += &format!("- {key}: {}\n", apps.join(", "));
+        }
     }
     if !head.is_empty() {
         out += &format!("\n{head}");

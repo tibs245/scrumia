@@ -138,7 +138,7 @@ fn a_brick_that_would_be_read_two_ways_is_refused() {
 }
 
 #[test]
-fn a_file_outside_the_four_kinds_is_an_error() {
+fn a_file_outside_the_kinds_is_an_error() {
     let p = project(&[("specs/bricks/rule/x.md", "# X\n")]);
     assert!(errors(&p).iter().any(|e| e.contains("specs/bricks/rule/x.md")));
 }

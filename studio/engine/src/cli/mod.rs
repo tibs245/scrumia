@@ -29,6 +29,7 @@ Read
   list                           every brick, one line each
   weigh [<brick>]                words once everything it includes is brought in
   dependents <brick>             what a change to it reaches, and through what
+  contracts <openapi|graphql>    the contracts and their data, written for that technology
 
 Find one's way
   journeys [<name>]              who goes through the screens, and what for; with a name, step by step
@@ -154,6 +155,7 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
         "show" => read::show(c),
         "weigh" => read::weigh(c),
         "dependents" => read::dependents(c),
+        "contracts" => read::contracts(c),
         "journeys" => read::journeys(c),
         "sitemap" => read::sitemap(c),
         "proposals" => read::proposals(c),

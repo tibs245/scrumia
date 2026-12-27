@@ -3,10 +3,11 @@
 
 use crate::area::Area;
 use crate::board::Tickets;
-use crate::brick::{Fact, Move, Overwrite, Use, View, KINDS};
+use crate::brick::{Effect, Fact, Move, Overwrite, Use, View, KINDS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
+use crate::fresh::Fresh;
 use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
@@ -15,7 +16,9 @@ use crate::offer::Offer;
 use crate::person::{self, Person};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
+use crate::schema::{self, Circle};
 use crate::setup::Folder;
+use crate::shape::{self, Field, Shape};
 use crate::sketch::{self, Sketch};
 use crate::summary::{self, AreaWords, LineView};
 use crate::weight::{self, Weight};
@@ -24,7 +27,7 @@ use std::collections::BTreeMap;
 
 #[derive(Serialize)]
 pub struct Studio<'a> {
-    pub kinds: [&'static str; 4],
+    pub kinds: [&'static str; KINDS.len()],
     pub views: &'static [View],
     pub bricks: Vec<BrickView<'a>>,
     /// Words of the middle feature, to say what "big" is here.
@@ -51,6 +54,8 @@ pub struct Studio<'a> {
     pub modules: &'a [String],
     pub offers: &'a [Offer],
     pub folders: &'a [Folder],
+    pub circles: Vec<Circle>,
+    pub fresh: &'a Fresh,
 }
 
 #[derive(Serialize)]
@@ -68,6 +73,13 @@ pub struct BrickView<'a> {
     pub leads: &'a [Move],
     pub reached: Option<&'a str>,
     pub facts: &'a [Fact],
+    /// Its lines that carry a type, read.
+    pub fields: Vec<Field<'a>>,
+    /// The type of a kind of data that is one value.
+    pub shape: Option<Shape>,
+    pub effect: Option<Effect>,
+    pub provided: &'a [String],
+    pub called: &'a [String],
     /// By language, as the summaries: none in the one it is written in.
     pub titles: BTreeMap<&'a str, &'a str>,
     pub summaries: BTreeMap<&'a str, Vec<LineView<'a>>>,
@@ -141,6 +153,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         modules: &parts.modules,
         offers: &parts.offers,
         folders: &parts.folders,
+        circles: schema::circles(p),
+        fresh: &parts.fresh,
         bricks: p
             .bricks
             .values()
@@ -158,6 +172,11 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 leads: &b.leads,
                 reached: b.reached.as_deref(),
                 facts: &b.facts,
+                fields: shape::fields(b),
+                shape: b.shape.as_deref().and_then(|s| shape::read(s).ok()).map(|t| t.shape),
+                effect: b.effect,
+                provided: &b.provided,
+                called: &b.called,
                 titles: summary::titles(p, b),
                 summaries: summary::of(p, b),
                 sketch: sketch::sketch(p, &b.id),

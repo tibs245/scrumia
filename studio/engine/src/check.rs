@@ -144,6 +144,9 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                 format!("{} does not say why it exists: add a Why that names {says}, and its `origin` when it is known", b.id),
             ));
         }
+        out.extend(
+            crate::schema::findings(project, b).into_iter().map(|(wrong, m)| if wrong { error(&b.id, m) } else { warning(&b.id, m) }),
+        );
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);
             if f.view == View::Criteria && b.module().is_none() && !f.text.contains("Test:") {
@@ -156,6 +159,8 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
             }
             let known: &[&str] = if f.view == View::Scope { &SCOPE } else { &CASES };
             match &f.case {
+                // Its type, read elsewhere.
+                _ if crate::shape::TYPED.contains(&f.view) => {}
                 Some(c) if !known.contains(&c.as_str()) => {
                     out.push(error(&b.id, format!("{here} is marked `{c}`: expected one of {}", known.join(", "))))
                 }
@@ -167,13 +172,15 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                 out.push(error(&b.id, format!("{here} cites a ticket: the tracker holds those")));
             }
             // Short sentences repeat by accident; a long one that repeats is a missing brick.
-            if f.text.split_whitespace().count() >= 8 {
+            // The same field of two kinds of data says the same thing, and there is nothing to share.
+            if f.text.split_whitespace().count() >= 8 && !crate::shape::TYPED.contains(&f.view) {
                 if let Some(first) = texts.insert(f.text.to_lowercase(), here.clone()) {
                     out.push(error(&b.id, format!("{here} repeats {first} word for word: share a brick")));
                 }
             }
         }
     }
+    out.extend(crate::schema::repeated(project).into_iter().map(|(id, m)| warning(&id, m)));
     out
 }
 

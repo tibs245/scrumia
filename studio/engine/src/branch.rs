@@ -17,7 +17,7 @@ const ADDED: &str = "added";
 const CHANGED: &str = "changed";
 const REMOVED: &str = "removed";
 
-#[derive(Debug, PartialEq, Serialize)]
+#[derive(Debug, Default, PartialEq, Serialize)]
 pub struct View {
     pub name: String,
     pub against: String,
@@ -94,11 +94,20 @@ pub fn read(root: &Path, name: Option<&str>) -> Result<View, String> {
 }
 
 pub fn compare(name: &str, against: &str, before: &Project, main: &Project, now: &Project) -> View {
-    let decisions = decisions(before, now);
     let known = check::all(main);
     View {
         name: name.into(),
         against: against.into(),
+        problems: check::all(now).into_iter().filter(|f| !known.contains(f)).collect(),
+        contradictions: cross::cross(before, main, now).into_iter().filter(|c| c.contradiction).map(|c| c.message).collect(),
+        ..changed(before, now)
+    }
+}
+
+/// What one moment says that the other did not, without judging it.
+pub fn changed(before: &Project, now: &Project) -> View {
+    let decisions = decisions(before, now);
+    View {
         bricks: bricks(before, now),
         waiting: decisions
             .iter()
@@ -107,8 +116,7 @@ pub fn compare(name: &str, against: &str, before: &Project, main: &Project, now:
             .collect(),
         decisions,
         proposals: proposals(before, now),
-        problems: check::all(now).into_iter().filter(|f| !known.contains(f)).collect(),
-        contradictions: cross::cross(before, main, now).into_iter().filter(|c| c.contradiction).map(|c| c.message).collect(),
+        ..View::default()
     }
 }
 

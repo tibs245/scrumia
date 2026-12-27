@@ -1,0 +1,8 @@
+project: shop
+apps:
+  - name: api
+    path: api
+  - name: web
+    path: web
+  - name: mobile
+    path: mobile

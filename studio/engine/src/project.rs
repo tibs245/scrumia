@@ -42,6 +42,8 @@ pub struct Project {
     /// The sentences of the drawings and the titles, by language.
     pub wordings: BTreeMap<String, wording::Words>,
     pub deciders: Vec<Person>,
+    /// The folders of the project, as its configuration names them. Empty in a past moment.
+    pub apps: Vec<String>,
     /// The modules it declares or uses that are not here.
     pub missing: Vec<module::Missing>,
     /// What could not be read, as (file, message).
@@ -155,7 +157,9 @@ impl Project {
         for dir in FOLDERS {
             walk(root, &root.join(dir), &mut files)?;
         }
-        Ok(Self::from_files(&files))
+        let mut p = Self::from_files(&files);
+        p.apps = crate::setup::apps(root);
+        Ok(p)
     }
 
     pub fn at_revision(root: &Path, revision: &str) -> Result<Self, String> {
@@ -174,6 +178,11 @@ impl Project {
         revisions.iter().map(|r| Ok(read(r)?.completed_by(|| modules.get_or_init(|| module::compose(root)).clone()))).collect()
     }
 
+    /// A revision without the bricks of its modules: enough to say what the project itself changed.
+    pub fn recorded(root: &Path, revision: &str) -> Result<Self, String> {
+        Self::own_at(root, revision)
+    }
+
     fn completed(self, root: &Path) -> Self {
         self.completed_by(|| module::compose(root))
     }
@@ -186,7 +195,15 @@ impl Project {
                 None
             }
         });
-        if self.bricks.values().flat_map(|b| &b.uses).chain(proposed).any(|u| module::split(&u.id).is_some()) {
+        if self
+            .bricks
+            .values()
+            .flat_map(|b| &b.uses)
+            .chain(proposed)
+            .map(|u| u.id.clone())
+            .chain(self.bricks.values().flat_map(crate::shape::named))
+            .any(|id| module::split(&id).is_some())
+        {
             let composition = compose();
             module::bring(&mut self, &composition);
             if self.bricks.values().flat_map(|b| &b.uses).any(|u| !self.bricks.contains_key(&u.id)) {
@@ -216,6 +233,9 @@ impl Project {
                 let args = u.args.iter().map(|(k, v)| (k.clone(), substitute(v, &next.args))).collect();
                 stack.push((Included { id: u.id.clone(), args }, through.clone()));
             }
+            for id in crate::shape::named(b).into_iter().rev().filter(|id| !through.contains(id)) {
+                stack.push((Included { id, args: Args::new() }, through.clone()));
+            }
             out.push(next);
         }
         out
@@ -239,7 +259,8 @@ impl Project {
     }
 
     pub fn direct_dependents(&self, id: &str) -> Vec<&str> {
-        self.bricks.values().filter(|b| b.uses.iter().any(|u| u.id == id)).map(|b| b.id.as_str()).collect()
+        let is = |b: &&Brick| b.uses.iter().any(|u| u.id == id) || crate::shape::named(b).iter().any(|n| n == id);
+        self.bricks.values().filter(is).map(|b| b.id.as_str()).collect()
     }
 
     /// Everything a change to this brick reaches, with the path that leads there.
