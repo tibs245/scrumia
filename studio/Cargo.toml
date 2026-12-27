@@ -25,6 +25,8 @@ todo = "warn"
 serde = { version = "1", features = ["derive"] }
 # Commands, settings and links show in the order a module writes them.
 serde_json = { version = "1", features = ["preserve_order"] }
+# An accent can be written in two ways, which the model takes for two different words.
+unicode-normalization = "0.1"
 serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize"] }
 # The one thing that speaks to a model: over TLS, trusting what the machine trusts.
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }

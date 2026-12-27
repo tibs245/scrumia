@@ -141,7 +141,10 @@ impl Call {
     /// Everything written, to be compared. The progress is told apart from the answer.
     pub fn written(&self, project: &Project, patience: Patience) -> Written {
         let told = |done: usize, all: usize| {
-            let _ = writeln!(std::io::stderr(), "The model has read {done} of {all} sentences.");
+            // A line for each batch would fill the memory of the agent that called.
+            if done % 500 < scrumia_spec::model::AT_ONCE {
+                let _ = writeln!(std::io::stderr(), "The model has read {done} of {all} sentences.");
+            }
         };
         Written::read(&self.root, project, Model::of(&self.root), patience, told)
     }

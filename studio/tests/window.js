@@ -79,13 +79,19 @@ const settings = path.join(project, "settings");
 let session, js, until, click, type, press, shows, go, shot;
 const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
 
+/** The page before answers until it is gone: what is done to it meanwhile is lost. */
+const reload = async () => {
+  await js("window.before = true; location.reload()");
+  await until("the page is loaded again", () => js("return !window.before && !!document.querySelector('main h1')"));
+};
+
 (async () => {
   session = await require("./driver.js")(binary, {
     project,
     shots,
     port: Number(process.env.STUDIO_TEST_PORT ?? 4460),
     prefix: "window",
-    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, CLAUDE_CONFIG_DIR: path.join(project, "machine") },
+    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, SCRUMIA_COMPARE: "words", CLAUDE_CONFIG_DIR: path.join(project, "machine") },
   });
   ({ js, until, click, type, press, shows, go, shot } = session);
 
@@ -123,20 +129,20 @@ const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', 
   await click("input[value=opendyslexic]");
   const kept = path.join(settings, "scrumia/preferences.json");
   await until("the choice is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8")).font === "opendyslexic");
-  await js("location.reload()");
+  await reload();
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
   // The look a module ships reaches the window, with its summary, and a person may prefer another colour.
   const origin = () => js("return document.querySelector('[data-sorted] [data-origin]')?.dataset.hue");
   await go("#/brick/feature/window-test");
   await shows("Nobody waits long.");
-  assert.equal(await origin(), "gold");
+  await until("the module's own colour shows", async () => (await origin()) === "gold");
   await go("#/preferences");
   await click('section[aria-label=net] [data-hue=pink]');
   await until("the module's colour is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8"))["module:net:colour"] === "pink");
   await go("#/brick/feature/window-test");
   await shows("Nobody waits long.");
-  assert.equal(await origin(), "pink");
+  await until("the colour the person prefers shows", async () => (await origin()) === "pink");
 
   assert.ok(!Object.keys(fs.readdirSync(project, { recursive: true }).filter((f) => f.endsWith("preferences.json") && !f.startsWith("settings"))).length, "a personal choice is written in the project");
   assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
@@ -432,13 +438,14 @@ const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', 
   await shows("This folder holds no project");
   await paste(other);
   await click("form [type=submit]");
-  await until("the other project is on screen", () => js("return document.querySelector('#project')?.textContent.startsWith('other')"));
+  await until("the other project is on screen", () => js("return location.hash === '#/' && document.querySelector('#project')?.textContent.startsWith('other')"));
   // A folder that would have this machine run its own commands is asked about, once.
   const theirs = path.join(project, "theirs");
   fs.cpSync(path.join(other, "specs"), path.join(theirs, "specs"), { recursive: true });
   git(theirs, "init", "-b", "main");
   git(theirs, "config", "filter.theirs.clean", "anything");
-  const shown = (name) => until(`${name} is on screen`, () => js("return document.querySelector('#project')?.textContent.startsWith(arguments[0])", name));
+  // A project opened leads to its features: going elsewhere before that would be undone.
+  const shown = (name, at = "#/") => until(`${name} is on screen`, () => js("return location.hash === arguments[1] && document.querySelector('#project')?.textContent.startsWith(arguments[0])", name, at));
   for (const [answer, then] of [["[data-stay]", "other"], ["[data-trust]", "theirs"]]) {
     await go("#/projects");
     await paste(theirs);
@@ -447,7 +454,7 @@ const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', 
     if (then === "other") await shot("trust");
     await click(answer);
     await until("the question is gone", () => js("return !document.querySelector('[role=alertdialog]')"));
-    await shown(then);
+    await shown(then, then === "other" ? "#/projects" : "#/");
   }
   await go("#/projects");
   await paste(other);

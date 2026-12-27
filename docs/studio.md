@@ -63,7 +63,19 @@ Out of the box, the studio and the command compare words. They miss the same ide
 ollama pull hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0
 ```
 
-That is all: the first time, it reads the specs behind the screen, and only what changes after that. The search gains by it too, at no cost: the answers by words show at once, those close in meaning join them a moment later. “See also” and the analysis only compare what was already read.
+That is all: the first time, it reads the specs behind the screen, and only what changes after that. A thousand sentences take about a minute without a graphics card. The search gains by it too, at no cost: the answers by words show at once, those close in meaning join them a moment later. “See also” and the analysis only compare what was already read.
+
+The model sets aside up to 6 GB of memory while it works, and gives it back five minutes later. On a small machine, make a lighter one, which takes 1.6 GB and answers the same:
+
+```bash
+printf 'FROM hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0\nPARAMETER num_ctx 8192\nPARAMETER num_batch 8192\n' > Modelfile
+```
+
+```bash
+ollama create voyage-4-nano-light -f Modelfile
+```
+
+Then name it for this machine alone, in `.scrumia/config.local.yaml`, under the same keys as below: `model: voyage-4-nano-light`.
 
 A project can choose another model, or a service, in its settings. Whoever works on it then compares alike:
 

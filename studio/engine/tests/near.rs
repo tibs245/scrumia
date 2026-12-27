@@ -4,7 +4,7 @@
 //! words mean the same; it is asked over the network as a real one would be.
 
 use scrumia_spec::index::Patience;
-use scrumia_spec::model::Model;
+use scrumia_spec::model::{Model, Side};
 use scrumia_spec::near::{Asked, Kind, Near, Written};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{act, Project};
@@ -61,7 +61,7 @@ fn played(good: usize, status: u16) -> Played {
             assert!(input.len() <= 25, "more than a service accepts");
             let (status, said) = if n < good {
                 count.fetch_add(input.len(), Ordering::SeqCst);
-                all.lock().unwrap().push(head.clone());
+                all.lock().unwrap().push(format!("{head}{}", input.join("\n")));
                 // Given back to front: the number of each says whose it is.
                 let data: Vec<Value> = input.iter().enumerate().map(|(i, t)| json!({ "index": i, "embedding": place(t) })).rev().collect();
                 (200, json!({ "data": data }).to_string())
@@ -250,4 +250,11 @@ fn a_key_goes_to_the_host_it_is_for_and_nowhere_else() {
     assert_eq!(of("http://[::1]:80/v1").elsewhere(), None);
     assert_eq!(Model::read(&Value::Null), Model::default());
     assert!(Model::default().elsewhere().is_none());
+}
+
+#[test]
+fn an_accent_written_in_two_ways_is_one_word_to_the_model() {
+    let played = played(usize::MAX, 200);
+    played.model.place(Side::Question, &["cafe\u{301}"]).unwrap();
+    assert!(played.heard.lock().unwrap().iter().any(|all| all.contains("caf\u{e9}")));
 }

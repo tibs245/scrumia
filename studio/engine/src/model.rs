@@ -7,6 +7,7 @@ use serde_json::Value;
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
+use unicode_normalization::UnicodeNormalization;
 use ureq::tls::{RootCerts, TlsConfig};
 
 /// Published by its makers for Ollama, under Apache 2.0.
@@ -109,7 +110,7 @@ impl Model {
 
     /// Where the model places each text, at most `AT_ONCE` of them, each brought to a length of one.
     pub fn place(&self, side: Side, texts: &[&str]) -> Result<Vec<Vec<f32>>, String> {
-        let input: Vec<String> = texts.iter().map(|t| self.said(side, t)).collect();
+        let input: Vec<String> = texts.iter().map(|t| self.said(side, t).nfc().collect()).collect();
         let body = serde_json::json!({ "model": self.name, "input": input }).to_string();
         let mut waits = 0;
         loop {
