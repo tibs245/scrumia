@@ -5,7 +5,7 @@ import { ReadModule } from "~/features/ReadModule";
 import { cx } from "~/lib/cx";
 import { language, plural, rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
-import { useInstallModule, usePlaceModule, useUpdateModule } from "~/lib/queries";
+import { useInstallModule, usePlaceModule } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { ModuleState, Offer } from "~/lib/types";
 import { live } from "~/lib/window";
@@ -20,6 +20,7 @@ import { H2, H3, Soft } from "~/ui/text";
 import { Said, State } from "./ModuleCard";
 import { ModuleSettings } from "./ModuleSettings";
 import { CONFIG, isToSetUp, moveOf, type Place, placeName, STATE } from "./modules";
+import { Version } from "./Updates";
 
 export const cards = css({ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", alignItems: "stretch" });
 /** Always there to be heard, and no hole in the page while it says nothing. */
@@ -102,7 +103,6 @@ export function Beside({ tab, opened, intro, children }: { tab: Tab; opened: str
 function Mending({ module, state }: { module: string; state: ModuleState }) {
   const done = (text: string) => ({ onSuccess: () => say(text), onError: failed });
   const install = useInstallModule(done(t("Installed on this machine.")));
-  const update = useUpdateModule(done(t("Updated on this machine.")));
   const says = STATE[state][3];
   return (
     <Stack gap={2}>
@@ -117,19 +117,12 @@ function Mending({ module, state }: { module: string; state: ModuleState }) {
           </Button>
         </div>
       )}
-      {live && state === "update" && (
-        <div>
-          <Button icon="download" disabled={update.isPending} onClick={() => update.mutate({ module })} data-update="">
-            {t("Update it")}
-          </Button>
-        </div>
-      )}
       {live && state === "unread" && (
         <div>
           <ReadModule module={module} />
         </div>
       )}
-      <Waiting on={install.isPending || update.isPending} />
+      <Waiting on={install.isPending} />
     </Stack>
   );
 }
@@ -312,6 +305,7 @@ function ModuleSheet({ tab, module }: { tab: Tab; module: string }) {
           {o ? told(o, o.says) : short(module)}
         </H2>
         {held[0] && <Mending module={module} state={held.find((x) => x.state !== "ready")?.state ?? "ready"} />}
+        {held[0] && <Version x={held[0]} />}
         <ToSetUp module={module} />
         {o && inside.length > 0 && <ModuleSettings o={o} inside={inside} />}
         {inside.length > 0 && where}

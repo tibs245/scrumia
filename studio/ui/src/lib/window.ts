@@ -59,7 +59,9 @@ type Commands = {
   /** A null takes the line away: the usual value holds again. */
   set_up_module: (x: { module: string; folder: string | null; values: Record<string, SettingValue | null> }) => void;
   install_module: (x: { module: string }) => void;
-  update_module: (x: { module: string }) => void;
+  update_modules: (x: { modules: string[] }) => void;
+  /** Asks the marketplaces what they publish now. Installs nothing. */
+  look_for_updates: () => void;
   pick_folder: () => string | null;
   /** Into the file the person names. False when they close the window. */
   write_contracts: (x: { form: string }) => boolean;

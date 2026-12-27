@@ -22,7 +22,7 @@ const offer = (module: string, commands: Offer["commands"]): Offer => ({
 const folder = (name: string | null, ...modules: string[]): Folder => ({
   name,
   path: name,
-  modules: modules.map((module) => ({ module, official: true, state: "ready", written: true, values: {} })),
+  modules: modules.map((module) => ({ module, official: true, state: "ready", version: null, available: null, written: true, values: {} })),
 });
 const OFFERS = [
   offer("scrumia-core", [command("/scrumia-init", "setup"), command("/next", "start")]),

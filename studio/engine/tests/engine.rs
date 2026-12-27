@@ -1568,6 +1568,22 @@ fn a_marketplace_is_trusted_by_one_line_of_the_configuration() {
 }
 
 #[test]
+fn each_module_says_its_version_and_the_later_one() {
+    let t = Tree::new(&[(".scrumia/config.yaml", "modules:\n  \"acme/market:net\": {}\n  \"acme/market:far\": {}\n")]);
+    let row = |unread: bool| {
+        json!([{"module": "net", "source": "acme/market", "state": "resolved", "unread": unread,
+        "version": "1.0.0", "available": "1.1.0", "looked": "2026-12-01", "roots": [{"root": t.0}]}])
+    };
+    for (unread, state) in [(false, "update"), (true, "unread")] {
+        let parts = module::parts(&t.0, &module::read_rows(&row(unread).to_string()), &Ok(Default::default()));
+        let all: Vec<_> =
+            parts.folders[0].modules.iter().map(|m| (m.state.as_str(), m.version.as_deref(), m.available.as_deref())).collect();
+        assert_eq!(all, [(state, Some("1.0.0"), Some("1.1.0")), ("absent", None, None)]);
+        assert_eq!(parts.marketplaces[1].looked.as_deref(), Some("2026-12-01"));
+    }
+}
+
+#[test]
 fn what_is_to_be_read_is_shown_whole_with_what_a_screen_hides() {
     let t =
         Tree::new(&[("net/a.png", "\0"), ("net/rules/b.md", "Send\u{200b} it \u{1f468}\u{200d}\u{1f4bb}.\n"), ("net/extends.json", "{}")]);

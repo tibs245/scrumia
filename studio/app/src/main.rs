@@ -487,8 +487,13 @@ fn install_module(root: State<Root>, module: String) -> Result<(), String> {
 }
 
 #[tauri::command(async)]
-fn update_module(root: State<Root>, module: String) -> Result<(), String> {
-    install::update(&root.get()?, &module)
+fn update_modules(root: State<Root>, modules: Vec<String>) -> Result<(), String> {
+    install::update(&root.get()?, &modules)
+}
+
+#[tauri::command(async)]
+fn look_for_updates(root: State<Root>) -> Result<(), String> {
+    install::look(&root.get()?)
 }
 
 /// The contracts written for one technology, in the file the person names. False when they close the window.
@@ -599,7 +604,8 @@ fn main() {
             place_module,
             set_up_module,
             install_module,
-            update_module,
+            update_modules,
+            look_for_updates,
             pick_folder,
             write_contracts,
             changes,

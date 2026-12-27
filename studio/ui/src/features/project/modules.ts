@@ -4,6 +4,7 @@ import { isSetUp } from "~/lib/maturity";
 import type { Model } from "~/lib/model";
 import type { Folder, ModuleState, Offer, Setting, SettingValue } from "~/lib/types";
 
+export type Placed = Folder["modules"][number];
 export const CONFIG = ".scrumia/config.yaml";
 type Group = Exclude<Offer["group"], "other">;
 export const GROUP: Record<Group, [name: string, icon: string]> = {

@@ -27,7 +27,7 @@ const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, a
 put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\n  "acme/market:left": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\napps:\n  - name: web   # the shop itself\n    path: web\n');
 put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n    documentation:\n      Notes of this machine: notes\n");
 put("notes/mine.md", "# Kept here\n\nOnly on this machine.\n");
-put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
+put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "version": "1.0.0", "repository": "https://github.com/acme/market" }');
 put("modules/net/studio.json", '{ "links": { "Net guide": "https://example.org/guide" }, "documentation": { "Net guides": "guides", "Elsewhere": "../../specs" }, "look": { "icon": "anchor", "colour": "gold" }, "hologram": {} }');
 put("modules/net/summaries/en/constraint/limit.md", "- `ten`: Nobody waits long.\n");
 put("modules/net/guides/retry.md", "# Trying again\n\nSee [the limit](more/limit.md#ten), or [the site](https://elsewhere.example.org/).\n\n<img src=x onerror=\"window.broken = 1\">\n\n| Case | Tries |\n|---|---|\n| `net` | **three** |\n");
@@ -36,8 +36,9 @@ put("modules/net/bricks/constraint/limit.md", "# A limit on time\n\n## Rules\n\n
 put("specs/bricks/feature/window-test.md", "# Included by the window test\n\n- area: Specs and studio\n- uses: net:constraint/limit\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
 // What the marketplace of this machine still publishes: one module it lacks, not the other.
-put("machine/plugins/known_marketplaces.json", JSON.stringify({ market: { source: { source: "github", repo: "acme/market" }, installLocation: path.join(project, "machine/market") } }));
-put("machine/market/.claude-plugin/marketplace.json", '{ "name": "market", "plugins": [{ "name": "net" }, { "name": "gone" }] }');
+put("machine/plugins/known_marketplaces.json", JSON.stringify({ market: { source: { source: "github", repo: "acme/market" }, installLocation: path.join(project, "machine/market"), lastUpdated: "2026-12-01T08:00:00Z" } }));
+put("machine/market/.claude-plugin/marketplace.json", '{ "name": "market", "plugins": [{ "name": "net", "source": "./net" }, { "name": "gone" }] }');
+put("machine/market/net/.claude-plugin/plugin.json", '{ "name": "net", "version": "1.0.0" }');
 put("specs/bricks/feature/window-lost.md", "# Loses a rule in the window test\n\n- area: Specs and studio\n- uses: left:constraint/calm\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 // A GitHub that is only this server: it wants the key `gh` holds, and gives two pages.
 const plugins = path.join(__dirname, "../../plugins");
@@ -68,6 +69,9 @@ if [ "$1" = "-p" ]; then tee "${project}/translated" | sed -e 's/^\\["/["FR /' -
 echo "$*" >> "${project}/installed"
 case "$2 $3" in
   "marketplace list") if [ -f "${project}/market-known" ]; then echo '[{"name":"ours","repo":"tibs245/scrumia"}]'; else echo "[]"; fi;;
+  "list --json") echo '[{"id":"net@market","enabled":true,"scope":"project","installPath":"${project}/modules/net"}]';;
+  "marketplace update") sed -i.old 's/1\\.0\\.0/1.1.0/' "${project}/machine/market/net/.claude-plugin/plugin.json"; sed -i.old 's/2026-12-01/2026-12-20/' "${project}/machine/plugins/known_marketplaces.json";;
+  "update net@market") sed -i.old 's/1\\.0\\.0/1.1.0/' "${project}/modules/net/.claude-plugin/plugin.json"; rm "${project}/modules/net/.claude-plugin/plugin.json.old"; echo "Wait twice as long." > "${project}/modules/net/more.md"; echo "{}" > "${project}/machine/plugins/installed_plugins.json";;
   "marketplace add") touch "${project}/market-known";;
   "install scrumia-rhf@ours") echo "no room left" >&2; exit 1;;
   "install scrumia-"*) name="\${3%@*}"; ln -s "${path.join(__dirname, "../../plugins")}/$name" "${project}/modules/$name";;
@@ -331,6 +335,27 @@ const reload = async () => {
   await click('[data-sheet=scrumia-tdd] [data-folder=web]');
   await click("[data-sheet=scrumia-tdd] [data-place]");
   await until("the module is taken off", async () => configured() === asIs.replace(web, `${web}    modules: {}\n`));
+  // A later version is looked for, then installed; only what changed is read before it counts.
+  await go("#/project");
+  await shows("No update known");
+  await click("[data-look]");
+  await until("the later version shows", () => js("return document.querySelector('[data-updates]')?.dataset.updates === '1' && document.querySelector('[data-module=net]').innerText.includes('1.0.0, 1.1.0 is available')"));
+  await go("#/project/installed/net");
+  await shows("1.1.0 is available");
+  await shows("Once updated, it waits until you have read what changed.");
+  await new Promise((done) => setTimeout(done, 500));
+  await shot("update");
+  await click("[data-sheet=net] [data-update]");
+  await shows("Version 1.1.0");
+  await click("[data-sheet=net] [data-read-module=net]");
+  await until("only what changed is there", () => js("return [...document.querySelectorAll('[data-text]')].map((x) => x.dataset.text).join() === 'more.md,.claude-plugin/plugin.json'"));
+  await shows("Wait twice as long.");
+  await shot("read-an-update");
+  await click("[data-accept-module]");
+  await until("it counts again", () => js("return document.querySelector('[data-module=net]').innerText.includes('Ready')"));
+  const asked = fs.readFileSync(path.join(project, "installed"), "utf8").trim().split("\n");
+  assert.ok(!asked.slice(0, -3).some((x) => x.startsWith("plugin update")), "looking installs nothing");
+  assert.deepEqual(asked.slice(-3), ["list --json", "marketplace update market", "update net@market --scope project"].map((x) => `plugin ${x}`));
   // Someone is named, then asked, then signs what they settle.
   await go("#/project/team");
   await click("[data-add-decider]");

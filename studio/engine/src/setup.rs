@@ -28,6 +28,10 @@ pub struct Declared {
     pub module: String,
     pub official: bool,
     pub state: State,
+    /// The one on this machine, when it says one.
+    pub version: Option<String>,
+    /// A later one can be had.
+    pub available: Option<String>,
     /// False when an older form of the configuration declares it, which is not written here.
     pub written: bool,
     pub values: BTreeMap<String, Value>,
@@ -38,6 +42,8 @@ pub struct Declared {
 pub struct Marketplace {
     pub name: String,
     pub modules: Vec<String>,
+    /// The day this machine last asked it what it publishes.
+    pub looked: Option<String>,
     /// Nobody has to read what its modules say. Otherwise, each change is read.
     pub trusted: bool,
 }
@@ -68,9 +74,18 @@ fn is_later(than: &str, version: &str) -> bool {
     numbers(version) > numbers(than)
 }
 
-fn state(module: &str, source: &str, composition: &Composition, offer: Option<&Offer>) -> State {
-    if let Some(m) = composition.modules.iter().find(|m| m.name == module) {
-        let late = source == SOURCE && offer.is_some_and(|o| !m.version.is_empty() && is_later(&m.version, &o.version));
+/// The version here, and the later one its marketplace offers. This studio knows the modules
+/// of ScrumIA it was built with, whatever the machine last asked.
+fn versions(module: &str, source: &str, composition: &Composition, offer: Option<&Offer>) -> (Option<String>, Option<String>) {
+    let found = composition.versions.get(module);
+    let here = found.map(|v| &v.here).or_else(|| composition.modules.iter().find(|m| m.name == module).map(|m| &m.version));
+    let Some(here) = here.filter(|v| !v.is_empty()) else { return (None, None) };
+    let packed = || offer.filter(|o| source == SOURCE && is_later(here, &o.version)).map(|o| o.version.clone());
+    (Some(here.clone()), found.and_then(|v| v.next.clone()).or_else(packed))
+}
+
+fn state(module: &str, composition: &Composition, late: bool) -> State {
+    if composition.modules.iter().any(|m| m.name == module) {
         return if late { State::Update } else { State::Ready };
     }
     match composition.missing.iter().find(|m| m.module == module).map(|m| m.why) {
@@ -92,10 +107,13 @@ fn declared(all: &Value, composition: &Composition, offers: &[Offer]) -> Vec<Dec
         let offer = offers.iter().find(|o| o.module == module);
         let values = offer.into_iter().flat_map(|o| &o.settings);
         let values = values.filter_map(|s| Some((s.key.clone(), at(&what["params"], &s.key).filter(|v| s.takes(v).is_ok())?.clone())));
+        let (version, available) = versions(module, source, composition, offer);
         Some(Declared {
             module: module.into(),
             official: source == SOURCE && offer::official_one(module).is_ok(),
-            state: state(module, source, composition, offer),
+            state: state(module, composition, available.is_some()),
+            version,
+            available,
             written: true,
             values: values.collect(),
         })
@@ -123,10 +141,13 @@ pub fn folders(root: &Path, composition: &Composition, offers: &[Offer]) -> Resu
     for m in &composition.modules {
         if !apps.iter().chain([&whole]).any(|f| f.modules.iter().any(|d| d.module == m.name)) {
             let offer = offers.iter().find(|o| o.module == m.name);
+            let (version, available) = versions(&m.name, &m.source, composition, offer);
             whole.modules.push(Declared {
                 module: m.name.clone(),
                 official: offer::is_official(m),
-                state: state(&m.name, &m.source, composition, offer),
+                state: state(&m.name, composition, available.is_some()),
+                version,
+                available,
                 written: false,
                 values: BTreeMap::new(),
             });
@@ -174,7 +195,7 @@ pub fn marketplaces(root: &Path, composition: &Composition) -> Result<(Vec<Marke
             }
         };
         let modules = composition.origins.get(name).into_iter().flatten().cloned().collect();
-        Marketplace { name: name.into(), modules, trusted }
+        Marketplace { name: name.into(), modules, looked: composition.looked.get(name).cloned(), trusted }
     };
     let all = names.into_iter().map(one).collect();
     Ok((all, wrong))

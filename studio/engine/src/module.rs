@@ -76,7 +76,20 @@ pub struct Composition {
     pub missing: Vec<Missing>,
     /// The modules by the marketplace they were fetched from, or would be.
     pub origins: BTreeMap<String, BTreeSet<String>>,
+    /// What is on this machine, by module, those waiting to be read included.
+    pub versions: BTreeMap<String, Version>,
+    /// The day Claude Code last asked each marketplace what it publishes.
+    pub looked: BTreeMap<String, String>,
     pub problems: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Version {
+    pub root: PathBuf,
+    /// Empty when nothing says it.
+    pub here: String,
+    /// A later one its marketplace offers.
+    pub next: Option<String>,
 }
 
 /// What the modules and the project ask of the studio.
@@ -129,6 +142,12 @@ struct Row {
     /// The marketplace that was fetched, whatever the key says.
     #[serde(default)]
     from: Option<String>,
+    #[serde(default)]
+    version: String,
+    #[serde(default)]
+    available: Option<String>,
+    #[serde(default)]
+    looked: Option<String>,
     roots: Vec<Place>,
 }
 #[derive(Deserialize)]
@@ -168,11 +187,19 @@ pub fn read_rows(answer: &str) -> Composition {
         let from = row.from.as_ref().unwrap_or(&row.source);
         if from.contains('/') {
             out.origins.entry(from.clone()).or_default().insert(row.module.clone());
+            if let Some(day) = &row.looked {
+                out.looked.insert(from.clone(), day.clone());
+            }
+        }
+        if let ("resolved" | "shadow", Some(at)) = (row.state.as_str(), row.roots.first()) {
+            let here = if row.version.is_empty() { version(&at.root) } else { row.version.clone() };
+            out.versions.insert(row.module.clone(), Version { root: at.root.clone(), here, next: row.available.clone() });
         }
         let why = match (row.state.as_str(), row.roots.first()) {
             ("resolved" | "shadow", Some(_)) if row.unread => Gone::Unread,
             ("resolved" | "shadow", Some(at)) => {
-                let found = Module { version: version(&at.root), name: row.module, source: row.source, root: at.root.clone() };
+                let found =
+                    Module { version: out.versions[&row.module].here.clone(), name: row.module, source: row.source, root: at.root.clone() };
                 // One module declared by two apps is one module.
                 if !out.modules.iter().any(|m| m.name == found.name && m.root == found.root) {
                     out.modules.push(found);

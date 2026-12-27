@@ -250,7 +250,8 @@ export const usePlaceModule = (o?: Options<void, { module: string; folders: (str
 export const useSetUpModule = (o?: Options<void, { module: string; folder: string | null; values: Record<string, SettingValue | null> }>) =>
   useWrite((x) => ask("set_up_module", x), COMPOSED, o);
 export const useInstallModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("install_module", x), COMPOSED, o);
-export const useUpdateModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("update_module", x), COMPOSED, o);
+export const useUpdateModules = (o?: Options<void, { modules: string[] }>) => useWrite((x) => ask("update_modules", x), COMPOSED, o);
+export const useLookForUpdates = (o?: Options<void, void>) => useWrite(() => ask("look_for_updates"), COMPOSED, o);
 export const useWriteContracts = (o?: Options<boolean, { form: string }>) => useWrite((x) => ask("write_contracts", x), ["workspace"], o);
 export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string; mark: string }>) =>
   useWrite((x) => ask("decide", x), SPECS, o);

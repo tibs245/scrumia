@@ -924,7 +924,6 @@ export const FR: Record<string, string> = {
   "Install it": "L'installer",
   "Update it": "Le mettre à jour",
   "Installed on this machine.": "Installé sur cette machine.",
-  "Updated on this machine.": "Mis à jour sur cette machine.",
   "Installing. This may take a minute.": "Installation en cours. Cela peut prendre une minute.",
   "What it brings": "Ce qu'il apporte",
   "{n} rule the agents follow": "{n} règle que les agents suivent",
@@ -1640,4 +1639,18 @@ export const FR: Record<string, string> = {
   "If you know its author well, {settings}: its updates will not be asked about.":
     "Si vous connaissez bien son auteur, {settings} : on ne vous demandera plus rien pour ses mises à jour.",
   "trust its marketplace": "faites confiance à sa marketplace",
+  "{here}, {next} is available": "{here}, {next} est disponible",
+  "Updated on this machine. A session of Claude Code that was already open has to be started again to follow it.":
+    "Mis à jour sur cette machine. Une session de Claude Code déjà ouverte doit être relancée pour le suivre.",
+  "Version {version}": "Version {version}",
+  "{version} is available": "{version} est disponible",
+  "Once updated, it waits until you have read what changed.": "Une fois mis à jour, il attend que vous ayez lu ce qui a changé.",
+  "The marketplaces were asked again.": "Les marketplaces ont été consultées.",
+  "{n} update available": "{n} mise à jour disponible",
+  "{n} updates available": "{n} mises à jour disponibles",
+  "No update known": "Aucune mise à jour connue",
+  "last looked for on {day}": "dernière recherche le {day}",
+  "Look for updates": "Chercher des mises à jour",
+  "Update all": "Tout mettre à jour",
+  "Asking the marketplaces…": "Consultation des marketplaces…",
 };

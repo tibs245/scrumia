@@ -227,6 +227,9 @@ export type Folder = {
     module: string;
     official: boolean;
     state: ModuleState;
+    version: string | null;
+    /** A later version can be had. */
+    available: string | null;
     /** False when it was read from an older form of the configuration, which the studio does not write. */
     written: boolean;
     /** The value written for each of its settings; absent when none is. */
@@ -270,7 +273,7 @@ export type Studio = {
   /** The whole project first, then each of its folders. */
   folders: Folder[];
   /** Where modules come from. Those of a trusted one are never read first. */
-  marketplaces: { name: string; modules: string[]; trusted: boolean }[];
+  marketplaces: { name: string; modules: string[]; looked: string | null; trusted: boolean }[];
   circles: Circle[];
   /** What a module offers to look at beyond what the specs ask; none without that module. */
   maturity: Measured | null;

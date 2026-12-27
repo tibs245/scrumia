@@ -2,17 +2,15 @@ import { css } from "styled-system/css";
 import { offerOf, tabAt, told } from "~/features/offers";
 import { rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
-import type { Folder } from "~/lib/types";
 import { LinkButton } from "~/ui/controls";
-import { Cards, Part, Row } from "~/ui/layout";
+import { Cards, Part, Row, Stack } from "~/ui/layout";
 import { OriginTag } from "~/ui/Marks";
 import { Soft } from "~/ui/text";
 import { Marketplaces } from "./Marketplaces";
 import { ModuleCard, Said, State } from "./ModuleCard";
 import { Beside, cards } from "./ModuleSheet";
-import { CONFIG, isToSetUp, mainSetting } from "./modules";
-
-type Placed = Folder["modules"][number];
+import { CONFIG, isToSetUp, mainSetting, type Placed } from "./modules";
+import { Updates, versionOf } from "./Updates";
 
 const OlderForm = () => <Soft small>{t("Written in an older form: change it in its file.")}</Soft>;
 
@@ -26,6 +24,7 @@ function Whole({ x, open }: { x: Placed; open: boolean }) {
       <Row className={css({ color: "text-soft" })}>
         <Said icon="settings-2">{isToSetUp(m, x.module) ? t("To set up") : (set ?? t("Nothing to set"))}</Said>
         {m.data.pages.some((p) => p.module === x.module) && <Said icon="book-open">{t("Guides")}</Said>}
+        {x.version && <Said icon="tag">{versionOf(x)}</Said>}
       </Row>
       {!x.written && <OlderForm />}
     </ModuleCard>
@@ -58,7 +57,12 @@ export function InstalledTab({ opened }: { opened: string | null }) {
     <Beside
       tab="installed"
       opened={opened}
-      intro={<Soft measure>{t("What is on, and for which folders. A click opens its settings.")}</Soft>}
+      intro={
+        <Stack gap={3}>
+          <Soft measure>{t("What is on, and for which folders. A click opens its settings.")}</Soft>
+          <Updates />
+        </Stack>
+      }
     >
       {folders.map((f) => (
         <Part
