@@ -210,6 +210,12 @@ def load_modules() -> list[dict]:
     return modules
 
 
+def label(labels: dict, key: str) -> str:
+    if key not in labels:
+        ERRORS.append(f"common.json: missing '{key}'")
+    return labels.get(key, "")
+
+
 def module_specials(module: dict, labels: dict[str, str]) -> dict[str, str]:
     """Manifest facts, injected as specials so no page can restate them by hand.
 
@@ -272,9 +278,9 @@ def module_connections_html(name: str, regs: dict, dirs: dict, link_specials: di
         return ""
 
     rows = []
-    dir_opens = labels.get("conn_dir_opens", "")
-    dir_contributes = labels.get("conn_dir_contributes", "")
-    no_contrib = labels.get("conn_no_contribution", "")
+    dir_opens = label(labels, "conn_dir_opens")
+    dir_contributes = label(labels, "conn_dir_contributes")
+    no_contrib = label(labels, "conn_no_contribution")
     for reg in opens:
         contributors = sorted({d["module"] for d in dirs.get(reg, [])})
         if not contributors:
@@ -294,12 +300,12 @@ def module_connections_html(name: str, regs: dict, dirs: dict, link_specials: di
                     f"<td>{cell}</td></tr>" for reg, direction, cell in rows)
     return (
         '<section id="plugs-into">\n'
-        f'  <h2>{html.escape(labels.get("mod_h_plugs_into", ""))}</h2>\n'
+        f'  <h2>{html.escape(label(labels, "mod_h_plugs_into"))}</h2>\n'
         '  <div class="table-wrap">\n'
         '    <table>\n'
-        f'      <thead><tr><th>{html.escape(labels.get("th_conn_register", ""))}</th>'
-        f'<th>{html.escape(labels.get("th_conn_direction", ""))}</th>'
-        f'<th>{html.escape(labels.get("th_conn_module", ""))}</th></tr></thead>\n'
+        f'      <thead><tr><th>{html.escape(label(labels, "th_conn_register"))}</th>'
+        f'<th>{html.escape(label(labels, "th_conn_direction"))}</th>'
+        f'<th>{html.escape(label(labels, "th_conn_module"))}</th></tr></thead>\n'
         f'      <tbody>{body}</tbody>\n'
         '    </table>\n'
         '  </div>\n'
@@ -327,7 +333,7 @@ def module_pairs_html(lang: str, module: dict, page_strings: dict, labels: dict,
                        for o in pairs_with)
     return (
         '<section id="pairs-with">\n'
-        f'  <h2>{html.escape(labels.get("mod_h_pairs", ""))}</h2>\n'
+        f'  <h2>{html.escape(label(labels, "mod_h_pairs"))}</h2>\n'
         f'  <p>{situation} {links}.</p>\n'
         '</section>'
     ), {"pairs_with"}

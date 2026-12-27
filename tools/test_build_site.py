@@ -77,7 +77,11 @@ def make_fixture(root: Path, plugins=("alpha", "beta"), extra=None, prose=None, 
     for lang in ("en", "fr"):
         d = site / "i18n" / lang
         (d / "modules").mkdir(parents=True)
-        (d / "common.json").write_text(json.dumps({"mod_no_slot": "none"}), encoding="utf-8")
+        strings = {"mod_no_slot": "none", "mod_h_pairs": "Goes well with", "mod_h_plugs_into": "Plugs into",
+                   "conn_dir_opens": "opens", "conn_dir_contributes": "contributes",
+                   "conn_no_contribution": "no contribution", "th_conn_register": "Register",
+                   "th_conn_direction": "Direction", "th_conn_module": "Module"}
+        (d / "common.json").write_text(json.dumps(strings), encoding="utf-8")
         for p in plugins:
             # Every real module carries a tagline — module.html reads it, and so does
             # the composer's additions shelf for the ones filling no slot.
@@ -415,6 +419,10 @@ def test_ac13_module_page_shows_what_it_goes_well_with() -> None:
 
     link_specials = {"@modlink_x": "modules/x.html", "@modlink_y": "modules/y.html"}
     labels = {"mod_h_pairs": "Goes well with"}
+    bs.ERRORS.clear()
+    bs.module_pairs_html("en", {"name": "a", "pairs_with": ["x"]}, {"pairs_with": "With"}, {}, {"@modlink_x": "modules/x.html"})
+    check("a label missing from common.json fails the build", any("mod_h_pairs" in e for e in bs.ERRORS), str(bs.ERRORS))
+    bs.ERRORS.clear()
 
     out, preused = bs.module_pairs_html("en", {"name": "a", "pairs_with": []}, {}, labels, link_specials)
     check("a module with nothing to say carries no such section", out == "" and preused == set())

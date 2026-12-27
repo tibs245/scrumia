@@ -202,7 +202,7 @@
 
 <section id="slots">
   <h2>Slots</h2>
-  <p class="section-intro">A slot is a question. A module is one answer. Below is this repo's real composition, read from <code>.scrumia/config.yaml</code> — nothing is faked in their place.</p>
+  <p class="section-intro">A slot is a question. A module is one answer, and a slot left empty on purpose is a real answer too. Below is this repo's real composition, read from <code>.scrumia/config.yaml</code> — nothing is faked in their place.</p>
 
   <!-- name="slot" groups the six rows into one native accordion: opening one
        closes the last, with no script reading or writing that state. -->
@@ -259,19 +259,18 @@
       <p class="slot-answer"><code>scrumia-discovery</code> is installed here. An idea gets a scoping pass before it becomes a ticket: <code>scrumia-brainstorm</code> opens the question, <code>scrumia-split</code> cuts what comes out of it into issues.</p>
     </details>
 
-    <!-- One of six is genuinely empty in this repo's own composition —
-         see .scrumia/config.yaml. Nothing below is a hypothetical. -->
-    <details class="slot slot-empty" name="slot">
+    <!-- Per app, from .scrumia/config.yaml: only the studio carries implementation modules. -->
+    <details class="slot" name="slot">
       <summary>
         <h3 class="slot-row">
           <span class="slot-sign" aria-hidden="true">+</span>
           <span class="label-register slot-name" data-size="sm">implementation</span>
           <span class="slot-q">How is code written, per app?</span>
           <span class="slot-lead" aria-hidden="true"></span>
-          <span class="slot-fill">nothing installed</span>
+          <span class="slot-fill">scrumia-impl-reactjs · scrumia-impl-rust</span>
         </h3>
       </summary>
-      <p class="slot-answer">This product ships markdown. Its two code apps — a static site and a validation script — carry no implementation module, so the instruction is to follow the neighbouring code instead of inventing a doctrine.</p>
+      <p class="slot-answer">Per app. The studio runs scrumia-impl-reactjs, scrumia-tanstack-query, scrumia-compound-design and scrumia-html-css for its interface, scrumia-impl-rust for the rest, and scrumia-tdd, scrumia-solid-principles and scrumia-functional-programming for both. The static site and the scripts carry none: there the instruction is to follow the neighbouring code.</p>
     </details>
 
     <details class="slot" name="slot">
@@ -1132,16 +1131,16 @@ tibs245/scrumia
   tibs245/scrumia:scrumia-specs
     root=specs/bricks
   tibs245/scrumia:scrumia-github-project
-    autonomy={"level":"guided","auto_merge":[]}, project=ScrumIA,
-    project_number=6, columns=["Backlog","Ready for dev","To dev","In
-    progress","In review","Done"],
+    autonomy={"level":"guided","merge_without_person":{"allow":[],"never":[]}},
+    project=ScrumIA, project_number=6, columns=["Backlog","Ready for dev","To
+    dev","In progress","In review","Done"],
     board={"field_id":"PVTSSF_lAHOAD9HXc4Bfw4JzhaBcjo","options":{"Backlog":"7f19f379","Ready
     for dev":"0b9c70dd","To dev":"9678ee59","In progress":"08535749","In
     review":"3eb1c894","Done":"4daf8741"},"flow":{"ready":"Ready for
     dev","selected":"To dev","in_progress":"In progress","in_review":"In
     review","done":"Done"}}
   tibs245/scrumia:scrumia-teams
-    execution={"unlabeled":"sonnet","unrated_risk":"medium","labels":{"scope_prefix":"scope/","risk_prefix":"risk/"},"matrix":{"S":{"low":"sonnet","medium":"sonnet","high":"sonnet","critical":"opus"},"M":{"low":"sonnet","medium":"opus","high":"opus","critical":"opus"},"L":{"low":"opus","medium":"opus","high":"opus","critical":"opus"},"XL":{"low":"split_or_opus","medium":"split_or_opus","high":"split_or_opus","critical":"split_or_opus"}}},
+    execution={"unlabeled":"sonnet","unrated_risk":"medium","labels":{"scope_prefix":"scope/","risk_prefix":"risk/"},"order":["sonnet","opus","fable"],"ceiling":"opus","matrix":{"S":{"low":"sonnet","medium":"sonnet","high":"sonnet","critical":"opus"},"M":{"low":"sonnet","medium":"opus","high":"opus","critical":"opus"},"L":{"low":"opus","medium":"opus","high":"opus","critical":"opus"},"XL":{"low":"split_or_opus","medium":"split_or_opus","high":"split_or_opus","critical":"split_or_opus"}}},
     escalation={"to_human":["disagreement between roles","missing business
     rule","contract change consumed by another app"]}, sprint={"max_tickets":5}
   tibs245/scrumia:scrumia-discovery
@@ -1162,7 +1161,6 @@ tibs245/scrumia
 
   What each module contributes, and to which register: scrumia-extends --list.
   Change any of this with /scrumia-core:scrumia-compose.
-
 </pre>
   </div>
 

@@ -772,7 +772,7 @@ section > h2::before {
    claim would otherwise render as the section's least confident-looking fact. */
 .ext-contributes li code { font-size: var(--text-sm); }
 /* .conn-none (AC-12's own empty case) draws the identical absence — one rule, not two. */
-.ext-contributes-none, .conn-none { color: var(--text-faint); font-family: var(--font-mono); font-size: var(--text-sm); }
+.ext-contributes-none, .conn-none { color: var(--text-faint); font-family: var(--font-mono); font-size: var(--text-sm); text-decoration: underline dashed var(--border); text-underline-offset: 0.3em; }
 
 .ext-facts { margin: 0 0 var(--space-6); padding-left: var(--space-5); color: var(--text-soft); max-width: var(--measure); }
 .ext-facts li { margin: 0 0 var(--space-2); line-height: var(--leading-snug); }
@@ -840,9 +840,8 @@ pre {
 }
 pre .c { color: var(--text-faint); }
 pre .k { color: var(--accent); }
-/* A module name inside a config file marks an actor, not a link: coral, not the
-   accent, or every generated composition would be full of things that point. */
-pre .m { color: var(--agent); }
+/* A module is not an agent at work: coral would say it is, and the accent that it is a link. */
+pre .m { color: var(--text); font-weight: var(--weight-strong); }
 code {
   font-family: var(--font-mono); font-size: 0.88em; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -1230,7 +1229,7 @@ footer a:hover { color: var(--accent); }
    the un-hiding of last resort is in the stylesheet that did the hiding. */
 .js .summon > * {
   opacity: 0;
-  animation: unhide 0s linear 6s forwards;
+  animation: unhide 0s linear var(--dur-fallback) forwards;
 }
 .js .summon.is-in > * {
   animation: summon var(--dur-3) var(--ease-summon) both;
@@ -1254,7 +1253,7 @@ footer a:hover { color: var(--accent); }
    what keeps the stagger travelling along the horizon rather than down it. */
 .js .run-track.summon > .step > * {
   opacity: 0;
-  animation: unhide 0s linear 6s forwards;
+  animation: unhide 0s linear var(--dur-fallback) forwards;
 }
 /* A step is a pass-through in both layouts — display:contents on the horizon, a
    plain box on the rail — so it never arrives itself. Without this the rail would

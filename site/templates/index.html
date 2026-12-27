@@ -190,16 +190,15 @@
       <p class="slot-answer">{{slot_discovery_a}}</p>
     </details>
 
-    <!-- One of six is genuinely empty in this repo's own composition —
-         see .scrumia/config.yaml. Nothing below is a hypothetical. -->
-    <details class="slot slot-empty" name="slot">
+    <!-- Per app, from .scrumia/config.yaml: only the studio carries implementation modules. -->
+    <details class="slot" name="slot">
       <summary>
         <h3 class="slot-row">
           <span class="slot-sign" aria-hidden="true">+</span>
           <span class="label-register slot-name" data-size="sm">implementation</span>
           <span class="slot-q">{{slot_impl_q}}</span>
           <span class="slot-lead" aria-hidden="true"></span>
-          <span class="slot-fill">{{slot_empty_fill}}</span>
+          <span class="slot-fill">scrumia-impl-reactjs · scrumia-impl-rust</span>
         </h3>
       </summary>
       <p class="slot-answer">{{slot_impl_a}}</p>

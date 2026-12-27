@@ -57,5 +57,5 @@
   "wait_p": "The former version keeps its own branch while projects move. Name it in <code>.claude/settings.json</code>, and take <code>ref</code> out the day you move.",
   "cta_guide": "The full guide",
   "cta_specs": "The specs module",
-  "format_example": "# The questions inbox\n\n- uses: constraint/one-write-queue\n\n## Rules\n\n- `can-wait`: A question that can wait never stops the work.\n\n## Criteria\n\n- `answer-comes-back` (nominal): Given a parked question, when the person answers, then the agent gets the answer."
+  "format_example": "# The questions inbox\n\n- uses: constraint/one-write-queue\n\n## Rules\n\n- `can-wait`: A question that can wait never stops the work.\n\n## Criteria\n\n- `answer-comes-back` (nominal) proves `can-wait`: Given a parked question, when the person answers, then the agent gets the answer."
 }
