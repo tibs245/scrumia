@@ -127,6 +127,14 @@ already — so the old spelling is deprecated under the same two-release window.
 A module properly withdrawn under that window is no longer carried at the moment of
 the next promotion, and the rule does not refuse it.
 
+### Every file is reread before it reaches more people
+
+Look for a secret, for what points at a customer, and for what only concerns the project it
+comes from: an internal address, a person's name, a client's. Take it out here, in a change
+of its own, then move: the move itself rewrites nothing. Tell the person what you found and
+where, never its value, and that a secret has to be changed: the history of this project
+keeps it ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ### Moving it between locations rewrites nothing
 
 A module moves when the reach of its need turns out to be wider or narrower than where it

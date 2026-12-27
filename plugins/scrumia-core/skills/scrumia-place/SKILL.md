@@ -29,6 +29,8 @@ It runs **after** the fact. An agent writing to its own memory is not intercepte
 or redirected mid-action; the question arrives next, and one of its answers is that the
 write was right.
 
+**No secret in what you place, wherever it goes.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ## Step 1 — Say the fact in one sentence
 
 Write what was learned as a rule someone who was not there could act on. "Reads of the

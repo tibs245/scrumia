@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-place` hides a secret or a customer's details in what it places, and `scrumia-author`
+  rereads every file of a module before it reaches more people.
 - `scrumia-module-audit` asks whether a file restates another module's rule, and whether it needs something outside the module to apply one.
 - `scrumia-module check` — a blank `homepage` or `repository`, and a `convene` role that reads no agent the module ships, are findings.
 - `scrumia-extend` — a module may ship `studio.json`, the parts of ScrumIA Studio it
