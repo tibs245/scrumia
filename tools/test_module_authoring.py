@@ -402,7 +402,7 @@ spec = (ROOT / "specs" / "bricks" / "feature" / "module-authoring.md").read_text
 
 def carrying(identifier: str) -> str:
     return "\n".join(line for line in spec.splitlines()
-                     if identifier in line.partition("]:")[0].partition("[")[2].split(", "))
+                     if identifier in line.partition(": ")[0].partition("[")[2].partition("]")[0].split(", "))
 
 
 br9 = carrying("BR-9")
