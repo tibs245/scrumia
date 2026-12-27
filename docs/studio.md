@@ -10,6 +10,10 @@ It works on files in the repository. No server, no account, nothing leaves the m
 |---|---|
 | Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
 | Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
+| Correct a sentence, or add one | The **Edit** button of the page, or of the rule itself |
+| Reuse a rule instead of writing it twice | While editing: type a few words of it, choose it, or create it on the spot |
+| Start a feature, a constraint, a contract | **Create**, above the tree, or type its name in the search |
+| Go back | **Previous**, at the top: it names the page you came from |
 | Agree on what two apps send each other | **Contracts and data**: each field with its type and its limits, the reasons to refuse, the examples that become tests |
 | See what a change reaches | **Relations**: the features, the apps, the contracts, what goes round in a circle, and what to do first |
 | Tell what is not everyone's yet | The marks “Not recorded” and “New on this branch”, wherever you read, and the button that keeps nothing else |
@@ -22,6 +26,8 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
 | Send your work without knowing git | **Share**: a line of work, a record, a proposal to review |
+
+What you save goes into the files of the project. Others see it once you record and send it, from **Share**. A drawing and a journey are not edited there yet: ask an agent.
 
 A drawing can be seen as a phone, half a screen or a whole one, and alone over the whole window.
 

@@ -26,6 +26,8 @@
   "use7_where": "Partager : il enregistre, envoie et demande une relecture",
   "use8_want": "Vous accorder sur ce que deux applications s'envoient",
   "use8_where": "Les contrats : chaque champ avec son type et ses limites, et les exemples qui deviennent des tests",
+  "use9_want": "Corriger une phrase, ou écrire une nouvelle fonctionnalité",
+  "use9_where": "Modifier, sur la page elle-même : cherchez une règle qui existe et reliez-la, ou créez-la sur place",
   "journeys_title": "Tous les chemins sur un écran",
   "journeys_p": "Ce qu'une personne traverse pour obtenir ce qu'elle est venue chercher : le bon chemin, ceux qui tournent mal, et les détours. Chacun a sa couleur et son trait. Un clic ouvre le détail d'un écran.",
   "shot_journeys_alt": "Les parcours : des écrans en cartes, reliés par des traits de couleur et des pointillés.",

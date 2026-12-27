@@ -38,6 +38,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   code: each field with a strict type and its limits, each reason to refuse, and examples that
   become the tests of both sides. `scrumia-spec contracts <openapi|graphql>` writes the standard
   file from them, and the setting `contracts` says which one the project uses.
+- The specs can also be written by hand in ScrumIA Studio, sentence by sentence: the files keep the
+  format `scrumia-brick` describes, and what would no longer hold is refused.
 - `extends.json` contributes “Both sides keep to the contract” to `implement`, and “An exchange
   has its contract” to `review`.
 - `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
