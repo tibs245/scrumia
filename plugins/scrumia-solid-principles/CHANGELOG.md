@@ -4,6 +4,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `rules/closest-common-place.md` — a file lives beside the only thing that uses it, else in the
+  closest folder shared by all that do, else in one meant for everyone.
+- `scrumia-place` — names each file kept away from that place, and where it belongs. The settings
+  `generic` and `assembles` name the folders this does not hold for (#490).
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
