@@ -9,6 +9,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   a `specs/bricks` directory sees no difference.
 - `scrumia-proposal` says what to do with something no ticket asked for, and keeps ideas as
   proposals: undecided, next version, later or declined, each with its reason.
+- `scrumia-spec approve` asks for the words of the person who said yes (`--said`): an agent may
+  propose and advise, never approve.
 - `scrumia-spec` on PATH launches the engine that searches, assembles, checks and crosses
   those specs. The engine is compiled and installed apart; without it the command says how.
 - `extends.json` contributes the unplanned-addition rule to `implement` and `review`, and

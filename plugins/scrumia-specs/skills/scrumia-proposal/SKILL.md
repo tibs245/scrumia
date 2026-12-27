@@ -54,10 +54,14 @@ Take the first line that applies.
 
 ## Approving, when a sprint takes it
 
-On the sprint's branch, once the person has said so:
+**Only a person approves.** Say what the proposal changes and what you think of it, ask, and
+wait. A sprint that takes it, a role that finds it good, or a wide autonomy is not their yes.
+In the studio, their click is one.
+
+On the sprint's branch, once they have said so:
 
 1. `scrumia-spec proposal <name>` says what still blocks it.
-2. `scrumia-spec approve <name>` writes its changes into the bricks, deletes the proposal, and prints the tickets.
+2. `scrumia-spec approve <name> --said "<their words>"` writes its changes into the bricks, deletes the proposal, and prints the tickets, which carry those words. Never write words they did not say.
 3. Complete each ticket by hand (code files, size, risk, order against others), then create them the way the tracker module does.
 4. Commit the bricks and the deletion together. The tickets say how to find the proposal again in git.
 
