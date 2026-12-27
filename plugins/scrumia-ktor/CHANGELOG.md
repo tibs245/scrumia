@@ -4,6 +4,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `http-client-lifecycle` refuses a client without a time limit, and
+  `observability-is-the-call-logging-plugin` refuses a person, a token or a body in a log. The
+  audit looks for both.
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and

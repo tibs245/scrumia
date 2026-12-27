@@ -68,7 +68,7 @@ Each occurrence should be inside a top-level `val` (or a single
 `createClient {}` for tests). A `HttpClient(` inside a function body, a
 `runBlocking`, or an `init {}` of a class that is constructed per call, is a
 finding. So is a `client` with no `expectSuccess` property set anywhere in
-its construction block.
+its construction block, and one that installs no `HttpTimeout`.
 
 ## 4 — Is authentication a named provider?
 
@@ -147,6 +147,15 @@ grep -RInE "println\(|System\.out|CallLogging|OpenTelemetry" --include="*.kt" sr
 A `println` or `System.out` inside a handler is a finding. So is a
 `CallLogging` without a `filter { call -> ... }` (the probe at INFO is
 load-bearing), and an MDC put in a handler that is never cleared.
+
+Then what the logs hold, on both sides:
+
+```bash
+grep -RInE "LogLevel\.(BODY|ALL|HEADERS)|sanitizeHeader|MDC\.put|queryString" --include="*.kt" src
+```
+
+`BODY` or `ALL` outside a test, `HEADERS` with no `sanitizeHeader` for
+`Authorization`, and a name, an e-mail or a token written to a log are findings.
 
 ## 9 — Is the HTTP status kept out of effect semantics?
 
