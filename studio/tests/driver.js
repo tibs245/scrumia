@@ -24,10 +24,11 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     await shot("failed").catch(() => {});
     throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
   }
-  /** A screen that is still arriving refuses a click: it is asked again until it takes it,
+  /** A screen that is still arriving refuses a click, and a button not ready yet swallows it: it is asked again until it takes it,
    * and one that still moves would have the click land beside. */
   const click = (css) => until(`a click on ${css}`, async () => {
     const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
+    if (await js("return arguments[0].matches(':disabled')", el)) return false;
     if (!(await js(`const at = () => JSON.stringify(arguments[0].getBoundingClientRect()); arguments[0].scrollIntoView({ block: "nearest" }); const was = at(); return new Promise((r) => setTimeout(() => r(was === at() && !document.getAnimations().some((a) => a.playState === "running" && a.effect.target?.contains(arguments[0]))), 60))`, el))) return false;
     await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
     return true;
