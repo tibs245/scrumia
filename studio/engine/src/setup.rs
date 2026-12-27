@@ -13,7 +13,7 @@ use std::path::Path;
 
 words!(
     /// Whether what a project declares can be used on this machine.
-    State { Ready = "ready", Update = "update", Absent = "absent", Withdrawn = "withdrawn", Conflict = "conflict" }
+    State { Ready = "ready", Update = "update", Absent = "absent", Withdrawn = "withdrawn", Conflict = "conflict", Unread = "unread" }
 );
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -63,6 +63,7 @@ fn state(module: &str, source: &str, composition: &Composition, offer: Option<&O
     match composition.missing.iter().find(|m| m.module == module).map(|m| m.why) {
         Some(Gone::Withdrawn) => State::Withdrawn,
         Some(Gone::Conflict) => State::Conflict,
+        Some(Gone::Unread) => State::Unread,
         _ => State::Absent,
     }
 }

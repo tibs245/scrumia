@@ -218,7 +218,7 @@ export type Setting = {
   usual: string | null;
   among: { value: string; says: string }[];
 };
-export type ModuleState = "ready" | "update" | "absent" | "withdrawn" | "conflict";
+export type ModuleState = "ready" | "update" | "absent" | "withdrawn" | "conflict" | "unread";
 export type Folder = {
   /** None for the whole project. */
   name: string | null;
@@ -264,6 +264,8 @@ export type Studio = {
   pages: Page[];
   looks: Look[];
   modules: string[];
+  /** From elsewhere, and nobody has read yet what they tell the agents. */
+  unread: string[];
   offers: Offer[];
   /** The whole project first, then each of its folders. */
   folders: Folder[];
@@ -362,6 +364,16 @@ export type Asking = { key: string; text: string; criterion?: boolean; whole?: b
 
 /** What git would run in a folder and that nobody said yes to. `open` when it is the project on screen. */
 export type Doubt = { root: string; known: boolean; open: boolean; scripts: Script[] };
+/** `studio/engine/src/unread.rs`: what a module from elsewhere says, new or changed since a person read it. */
+export type Unread = {
+  key: string;
+  module: string;
+  known: boolean;
+  /** False when one of its files cannot be checked: nobody can say yes. */
+  sound: boolean;
+  mark: string;
+  texts: { name: string; text: string; shown: boolean; changed: boolean; hides: boolean }[];
+};
 export type Script = { name: string; was: string | null; now: string; shown: boolean };
 export type KnownProject = { root: string; name: string; branch: string | null; here: boolean; open: boolean };
 export type Changed = { path: string; what: What; specs: boolean };

@@ -5,7 +5,7 @@ import { mayLeave } from "./unsaved";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
-  studio: { all: ["studio"] as const },
+  studio: { all: ["studio"] as const, unread: ["studio", "unread"] as const },
   preferences: { all: ["preferences"] as const },
   projects: { all: ["projects"] as const, waiting: ["projects", "waiting"] as const },
   workspace: { all: ["workspace"] as const },
@@ -46,6 +46,11 @@ export function readAgainOnReturn() {
     };
   });
 }
+
+/** Read again each time it is opened: a module may be updated at any moment. */
+export const unreadQueries = {
+  all: () => queryOptions({ queryKey: keys.studio.unread, queryFn: () => ask("unread_modules"), staleTime: 0, gcTime: 0, enabled: live }),
+};
 
 /** An agent may be writing the same files: what comes from them is read again when the person comes back. */
 export const studioQueries = {
@@ -259,6 +264,7 @@ export const useTranslate = (o?: Options<(string | null)[], { to: string; texts:
 export const useNews = (o?: Options<string, void>) => useWrite(() => ask("changes"), [], o);
 export const useForgetProject = (o?: Options<void, { root: string }>) => useWrite((x) => ask("forget", x), ["projects"], o);
 
+export const useAcceptModule = (o?: Options<void, { key: string; mark: string }>) => useWrite((x) => ask("accept_module", x), COMPOSED, o);
 export const useTrust = (o?: Options<void, void>) => useWrite(() => ask("trust"), ["projects"], o);
 export const useLeaveClosed = (o?: Options<void, void>) => useWrite(() => ask("leave_closed"), ["projects"], o);
 

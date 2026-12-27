@@ -37,7 +37,7 @@ fn version(root: &Path) -> String {
 
 words!(
     /// Why a module is not here.
-    Gone { Withdrawn = "withdrawn", Absent = "absent", Conflict = "conflict", Undeclared = "undeclared" }
+    Gone { Withdrawn = "withdrawn", Absent = "absent", Conflict = "conflict", Undeclared = "undeclared", Unread = "unread" }
 );
 
 #[derive(Clone, Debug, PartialEq)]
@@ -57,6 +57,9 @@ impl Missing {
             }
             Gone::Absent => format!("`{m}` is not installed on this machine: what it adds does not show."),
             Gone::Conflict => format!("`{m}` is installed in two versions and neither is chosen: what it adds does not show."),
+            Gone::Unread => {
+                format!("`{m}` comes from elsewhere, and nobody has read what it tells your agents: it does not count until you have.")
+            }
             Gone::Undeclared => format!("`{m}` is not declared in `{CONFIG}`, and rules of it are used here."),
         };
         if without.is_empty() {
@@ -79,6 +82,8 @@ pub struct Composition {
 pub struct Parts {
     /// The modules the project runs, by name.
     pub modules: Vec<String>,
+    /// Those that wait for a person to read them, by name.
+    pub unread: Vec<String>,
     pub links: Vec<Link>,
     pub tickets: Option<Tickets>,
     pub pages: Vec<Page>,
@@ -116,6 +121,8 @@ struct Row {
     #[serde(default)]
     source: String,
     state: String,
+    #[serde(default)]
+    unread: bool,
     roots: Vec<Place>,
 }
 #[derive(Deserialize)]
@@ -153,6 +160,7 @@ pub fn read_rows(answer: &str) -> Composition {
     };
     for row in rows {
         let why = match (row.state.as_str(), row.roots.first()) {
+            ("resolved" | "shadow", Some(_)) if row.unread => Gone::Unread,
             ("resolved" | "shadow", Some(at)) => {
                 let found = Module { version: version(&at.root), name: row.module, source: row.source, root: at.root.clone() };
                 // One module declared by two apps is one module.
@@ -210,6 +218,7 @@ pub fn repository(root: &Path) -> String {
 pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
     let mut out = Parts {
         modules: composition.modules.iter().map(|m| m.name.clone()).collect(),
+        unread: composition.missing.iter().filter(|m| m.why == Gone::Unread).map(|m| m.module.clone()).collect(),
         problems: composition.problems.clone(),
         offers: offer::official().to_vec(),
         ..Parts::default()
@@ -430,7 +439,7 @@ pub fn bring(project: &mut Project, composition: &Composition) {
     project.unreadable.extend(reached);
 }
 
-fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, String> {
+pub(crate) fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, String> {
     const TOOL: &str = "scrumia-extends";
     let out = run(TOOL, "`scrumia-core`", root, args, env)?;
     if !out.status.success() {

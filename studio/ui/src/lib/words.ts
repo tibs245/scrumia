@@ -1607,4 +1607,23 @@ export const FR: Record<string, string> = {
   "For the whole product": "Pour tout le produit",
   "What several areas rely on.": "Ce sur quoi plusieurs domaines s'appuient.",
   "It is a part of": "Elle fait partie de",
+  "To read": "À lire",
+  "It comes from elsewhere. Your agents follow it once you have read what it tells them.":
+    "Il vient d'ailleurs. Vos agents le suivent une fois que vous avez lu ce qu'il leur dit.",
+  "Hidden characters": "Caractères cachés",
+  "This file holds characters that no screen shows, but that an agent reads. They are written here as [U+…].":
+    "Ce fichier contient des caractères qu'aucun écran ne montre, mais qu'un agent lit. Ils sont écrits ici sous la forme [U+…].",
+  "You read this module before. Here is what is new or has changed since.":
+    "Vous avez déjà lu ce module. Voici ce qui est nouveau ou a changé depuis.",
+  "Somebody else wrote these files. Your agents will follow what they say. Look for anything you would not ask for yourself.":
+    "Quelqu'un d'autre a écrit ces fichiers. Vos agents suivront ce qu'ils disent. Cherchez ce que vous ne demanderiez pas vous-même.",
+  "One of its files cannot be checked, so nobody can say yes. Its author has to repair it.":
+    "Un de ses fichiers ne peut pas être vérifié, donc personne ne peut dire oui. Son auteur doit le réparer.",
+  "{n} file to read": "{n} fichier à lire",
+  "{n} files to read": "{n} fichiers à lire",
+  "Read. Your agents follow this module from now on.": "C'est lu. Vos agents suivent ce module à partir de maintenant.",
+  "Read its instructions": "Lire ses consignes",
+  "What this module tells your agents": "Ce que ce module dit à vos agents",
+  "I have read them, my agents may follow them": "Je les ai lues, mes agents peuvent les suivre",
+  "Nothing is left to read in this module.": "Il n'y a plus rien à lire dans ce module.",
 };

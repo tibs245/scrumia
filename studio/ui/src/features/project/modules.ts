@@ -19,6 +19,7 @@ export const STATE: Record<ModuleState, [name: string, icon: string, colour: "ok
   update: ["Update", "download", "accent"],
   absent: ["Not on this machine", "triangle-alert", "human", "Until it is installed, what it brings does not show."],
   withdrawn: ["Withdrawn", "circle-x", "human", "It is not published any more."],
+  unread: ["To read", "eye", "human", "It comes from elsewhere. Your agents follow it once you have read what it tells them."],
   conflict: ["Two versions", "triangle-alert", "human", "Neither is chosen, so what it brings does not show."],
 };
 

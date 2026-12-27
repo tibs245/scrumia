@@ -2,15 +2,17 @@ import { type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
 import { DecisionCard } from "~/features/DecisionCard";
 import { briefly, ofIdea, Translator, useInWords } from "~/features/decisionTexts";
+import { ReadModule } from "~/features/ReadModule";
 import { cx } from "~/lib/cx";
 import { number, t } from "~/lib/language";
 import { useProject, waiting, waitingCount } from "~/lib/model";
 import { chose } from "~/lib/preferences";
 import { told } from "~/lib/told";
 import type { Decision, Finding, Proposal } from "~/lib/types";
+import { live } from "~/lib/window";
 import { CardLink } from "~/ui/Card";
 import { Button, Group } from "~/ui/controls";
-import { Cards, measure, Part } from "~/ui/layout";
+import { Cards, measure, Part, Row } from "~/ui/layout";
 import { H1, H3, Prose, Soft } from "~/ui/text";
 
 const Some = ({ sign, title, hint, n, children }: { sign: string; title: string; hint?: string; n: number; children: ReactNode }) =>
@@ -49,6 +51,11 @@ export function Problems({ all }: { all: Finding[] }) {
           <span lang="">
             <Prose>{told(f.message)}</Prose>
           </span>
+          {live && m.data.unread.includes(f.about) && (
+            <Row className={css({ mt: "2" })}>
+              <ReadModule module={f.about} />
+            </Row>
+          )}
           {m.bricks.has(f.about) && (
             <>
               {" "}

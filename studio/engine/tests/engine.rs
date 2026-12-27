@@ -10,7 +10,7 @@ use scrumia_spec::standing::{self, Stage};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
     act, brick, check, cross, decision, documentation, edit, icon, news, offer, person, preferences, search, setup, sketch, studio,
-    summary, translate, weight, wording, Project,
+    summary, translate, unread, weight, wording, Project,
 };
 use serde_json::{json, Value};
 use std::fs;
@@ -1517,6 +1517,39 @@ fn a_module_not_found_here_is_said_once() {
     );
     assert_eq!(c.modules.iter().map(|m| (m.name.as_str(), m.root.as_path())).collect::<Vec<_>>(), [("a", Path::new("/x/a"))]);
     assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("b", Gone::Absent), ("c", Gone::Conflict)]);
+}
+
+#[test]
+fn a_module_nobody_has_read_does_not_count() {
+    let (t, _) = with_a_module();
+    let row = |unread: bool| json!([{"module": "net", "source": "acme/market", "state": "resolved", "unread": unread, "roots": [{"root": t.0.join("net")}]}]);
+    let c = module::read_rows(&row(true).to_string());
+    assert!(c.modules.is_empty());
+    let p = Project::open_with(&t.0, &c).unwrap();
+    assert!(!p.bricks.contains_key("net:mechanism/retry"), "agents would be served its text");
+    let said = check::all(&p).into_iter().find(|f| f.about == "net").unwrap();
+    assert!(said.error && said.message.contains("nobody has read") && said.message.contains("`feature/pay`"), "{}", said.message);
+    assert_eq!(module::parts(&t.0, &c, &Ok(Default::default())).unread, ["net"]);
+    assert_eq!(module::read_rows(&row(false).to_string()).modules.len(), 1);
+}
+
+#[test]
+fn what_is_to_be_read_is_shown_whole_with_what_a_screen_hides() {
+    let t =
+        Tree::new(&[("net/a.png", "\0"), ("net/rules/b.md", "Send\u{200b} it \u{1f468}\u{200d}\u{1f4bb}.\n"), ("net/extends.json", "{}")]);
+    let moved = |path: &str, is: &str| json!({"path": path, "is": is});
+    let rows = json!([{"key": "acme/market:net", "module": "net", "root": t.0.join("net"), "known": true, "files": {}, "mark": "m",
+        "changed": [moved("a.png", "new"), moved("rules/b.md", "changed"), moved("extends.json", "new")]}]);
+    let all = unread::read_rows(&rows.to_string()).unwrap();
+    let texts: Vec<_> = all[0].texts.iter().map(|x| (x.name.as_str(), x.text.as_str(), x.shown, x.changed, x.hides)).collect();
+    assert_eq!(
+        texts,
+        [
+            ("extends.json", "{}", true, false, false),
+            ("rules/b.md", "Send[U+200B] it \u{1f468}\u{200d}\u{1f4bb}.\n", true, true, true),
+            ("a.png", "", false, false, false),
+        ]
+    );
 }
 
 #[test]

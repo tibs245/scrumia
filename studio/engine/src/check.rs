@@ -255,7 +255,9 @@ fn modules(project: &Project) -> Vec<Finding> {
         let own = |id: &str| module::split(id).is_some_and(|(x, _)| x == m.module);
         let used = project.bricks.values().flat_map(|b| &b.uses).map(|u| u.id.clone()).filter(|id| own(id)).collect();
         let without = project.dependent_features(&used);
-        Finding { error: !used.is_empty() || m.why == Gone::Withdrawn, about: module::CONFIG.into(), message: m.said(&without) }
+        // The window leads from there to what has to be read.
+        let about = if m.why == Gone::Unread { m.module.clone() } else { module::CONFIG.into() };
+        Finding { error: !used.is_empty() || m.why == Gone::Withdrawn, about, message: m.said(&without) }
     };
     project.missing.iter().map(of).collect()
 }

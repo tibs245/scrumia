@@ -24,6 +24,11 @@ export const TOLD: Record<string, string> = {
     "`{m}` n'est pas installé sur cette machine\u00a0: ce qu'il apporte ne s'affiche pas.",
   "`{m}` is installed in two versions and neither is chosen: what it adds does not show.":
     "`{m}` est installé en deux versions, et aucune n'est choisie\u00a0: ce qu'il apporte ne s'affiche pas.",
+  "`{m}` comes from elsewhere, and nobody has read what it tells your agents: it does not count until you have.":
+    "`{m}` vient d'ailleurs, et personne n'a lu ce qu'il dit à vos agents\u00a0: il ne compte pas tant que vous ne l'avez pas lu.",
+  "Nothing was kept: this module has changed since it was shown. Read it again.":
+    "Rien n'a été gardé\u00a0: ce module a changé depuis qu'il a été affiché. Relisez-le.",
+  "What waits to be read could not be listed: {e}": "Ce qui attend d'être lu n'a pas pu être listé\u00a0: {e}",
   "`{m}` is not declared in `{CONFIG}`, and rules of it are used here.":
     "`{m}` n'est pas déclaré dans `{CONFIG}`, alors que ses règles servent ici.",
   "{who} {own} from the module {m}, which is not here": "{who} {own} du module {m}, qui n'est pas là",

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { css } from "styled-system/css";
 import { foldersOf, isBase, offerOf, short, type Tab, tabAt, told } from "~/features/offers";
+import { ReadModule } from "~/features/ReadModule";
 import { cx } from "~/lib/cx";
 import { language, plural, rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -121,6 +122,11 @@ function Mending({ module, state }: { module: string; state: ModuleState }) {
           <Button icon="download" disabled={update.isPending} onClick={() => update.mutate({ module })} data-update="">
             {t("Update it")}
           </Button>
+        </div>
+      )}
+      {live && state === "unread" && (
+        <div>
+          <ReadModule module={module} />
         </div>
       )}
       <Waiting on={install.isPending || update.isPending} />

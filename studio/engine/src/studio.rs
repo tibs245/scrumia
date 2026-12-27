@@ -55,6 +55,8 @@ pub struct Studio<'a> {
     pub pages: &'a [Page],
     pub looks: &'a [Look],
     pub modules: &'a [String],
+    /// They wait for a person to read them.
+    pub unread: &'a [String],
     pub offers: &'a [Offer],
     pub folders: &'a [Folder],
     /// Optional, whole: no finding, no step and no debt comes from it.
@@ -178,6 +180,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         pages: &parts.pages,
         looks: &parts.looks,
         modules: &parts.modules,
+        unread: &parts.unread,
         offers: &parts.offers,
         folders: &parts.folders,
         maturity: parts.maturity.as_ref().map(|c| maturity::measure(p, c)),

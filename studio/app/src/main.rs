@@ -9,6 +9,7 @@ use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::near::{self, How, Near, Written};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
+use scrumia_spec::unread;
 use scrumia_spec::{
     act, branch, contract, documentation, fresh, hand, install, link, news, offer, preferences, projects, proposal, search, studio,
     translate, workspace, Project,
@@ -101,7 +102,7 @@ impl Asked {
         // What Claude Code installed is written there: a module added or updated is seen at once.
         let own = std::env::var_os("CLAUDE_CONFIG_DIR").map(PathBuf::from);
         let own = own.or_else(|| std::env::home_dir().map(|h| h.join(".claude"))).unwrap_or_default().join("plugins");
-        let stamp: Stamp = [module::CONFIG, ".scrumia/config.local.yaml", ".scrumia/.env.local"]
+        let stamp: Stamp = [module::CONFIG, ".scrumia/config.local.yaml", ".scrumia/.env.local", ".scrumia/read-modules.json"]
             .map(|f| root.join(f))
             .into_iter()
             .chain(["installed_plugins.json", "known_marketplaces.json"].map(|f| own.join(f)))
@@ -300,6 +301,17 @@ fn trust(waiting: State<Waiting>) -> Result<(), String> {
     }
     *waiting = None;
     Ok(())
+}
+
+#[tauri::command(async)]
+fn unread_modules(root: State<Root>) -> Result<Vec<unread::Unread>, String> {
+    unread::all(&root.get()?)
+}
+
+/// The person read it: what it says counts from now on, for the agents too.
+#[tauri::command(async)]
+fn accept_module(root: State<Root>, key: String, mark: String) -> Result<(), String> {
+    unread::accept(&root.get()?, &key, &mark)
 }
 
 #[tauri::command]
@@ -568,6 +580,8 @@ fn main() {
             waiting,
             leave_closed,
             trust,
+            unread_modules,
+            accept_module,
             decide,
             approve,
             preferences,

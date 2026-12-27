@@ -117,6 +117,22 @@ const reload = async () => {
   ({ js, until, click, type, press, shows, go, shot } = session);
 
   await shows("What the product does");
+  // A module somebody else wrote counts for nothing until the person has read what it says.
+  await go("#/todo");
+  await shows("net comes from elsewhere, and nobody has read what it tells your agents");
+  await click("[data-read-module=net]");
+  await shows("Look for anything you would not ask for yourself.");
+  await js("document.querySelector('[data-text=\"bricks/constraint/limit.md\"]').open = true");
+  await shows("Ten seconds at most.");
+  await new Promise((done) => setTimeout(done, 1500));
+  assert.ok(await js("return document.querySelector('[data-text=\"bricks/constraint/limit.md\"]').open"), "a text closes while it is read");
+  await shot("read-a-module");
+  assert.ok(!fs.existsSync(path.join(project, ".scrumia/read-modules.json")));
+  await click("[data-accept-module]");
+  await until("the yes is kept", async () => fs.existsSync(path.join(project, ".scrumia/read-modules.json")));
+  await until("nothing is left to read", () => js("return !document.querySelector('[data-read-module]') && !document.querySelector('[data-sheet]')"));
+  await go("#/");
+  await shows("What the product does");
   // What is a part of another feature is read under it.
   const nested = fs.readdirSync(file("bricks/feature")).flatMap((f) => fs.readFileSync(file(`bricks/feature/${f}`), "utf8").match(/^- part: .+$/gm) ?? []).length;
   assert.ok(nested > 20);

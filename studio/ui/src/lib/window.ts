@@ -15,6 +15,7 @@ import type {
   Sent,
   SettingValue,
   Studio,
+  Unread,
   Workspace,
 } from "./types";
 
@@ -28,6 +29,9 @@ type Commands = {
   leave_closed: () => void;
   /** A yes to what `waiting` showed. */
   trust: () => void;
+  unread_modules: () => Unread[];
+  /** A yes to what `unread_modules` showed; its mark says which. */
+  accept_module: (x: { key: string; mark: string }) => void;
   open: (x: { path: string }) => boolean;
   forget: (x: { root: string }) => void;
   workspace: () => Workspace;
