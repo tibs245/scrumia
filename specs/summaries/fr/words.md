@@ -336,6 +336,8 @@
   - Faut-il relire chaque module extérieur à chaque mise à jour ?
 - Does a person read the instructions of an outside module first?
   - Une personne relit-elle d'abord les consignes d'un module extérieur ?
+- What becomes of the unfinished tickets when a sprint is stopped?
+  - Que deviennent les tickets pas finis quand on arrête un sprint ?
 - Who may approve a proposal?
   - Qui peut approuver une proposition ?
 - Whose account may sign the verdict that lets a change merge alone?

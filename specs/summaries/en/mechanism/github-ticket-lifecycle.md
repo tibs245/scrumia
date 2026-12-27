@@ -19,6 +19,7 @@
 - `to-ready` [cd9579c9]: Refinement moves the ticket to Ready for dev once its four conditions are met.
 - `to-to-dev` [e41ee4cb]: When you launch a sprint, its tickets move to To dev. One taken out before it starts goes back.
 - `to-in-progress, to-in-review` [65cd173a]: The ticket moves to In progress when its work starts, then to In review when its pull request opens.
+- `back-to-ready` [a0e166f2]: When a person stops a sprint, an unfinished ticket goes back to the tickets ready to start.
 - `to-done` [77f7a819]: Outside a sprint, the merge closes the ticket and GitHub moves its card to Done.
 - `to-done-with-the-sprint` [7c558eba]: In a sprint, the card waits. GitHub moves it when the whole sprint reaches the main branch.
 - `new-card-has-no-status` [d4aad2c9]: A card created without status appears in its own no-status group, not in Backlog.

@@ -21,6 +21,7 @@
 - `to-ready` [2d7e20a6]: Le raffinage fait passer le ticket dans Ready for dev quand ses quatre conditions sont réunies.
 - `to-to-dev` [53935934]: Quand vous lancez un sprint, ses tickets passent dans To dev. Un ticket retiré avant de démarrer revient en arrière.
 - `to-in-progress, to-in-review` [01926930]: Le ticket passe à In progress quand son exécution démarre, puis à In review quand sa pull request s’ouvre.
+- `back-to-ready` [bcc82f28]: Quand une personne arrête un sprint, un ticket pas fini retourne parmi les tickets prêts à commencer.
 - `to-done` [fa7acd2f]: Hors sprint, la fusion ferme le ticket et GitHub met sa carte dans Done.
 - `to-done-with-the-sprint` [4085467a]: Dans un sprint, la carte attend. GitHub la déplace quand tout le sprint arrive sur la branche principale.
 - `new-card-has-no-status` [881d28d3]: Une carte créée sans statut figure dans son propre groupe « sans statut », pas dans Backlog.

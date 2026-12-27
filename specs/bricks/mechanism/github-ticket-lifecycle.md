@@ -48,6 +48,7 @@
 - `to-to-dev`: `Ready for dev` to `To dev`: a ticket is selected into a sprint's batch, once the person has launched it and before any of its tickets starts. Step `selected`, moved by the skill that runs the sprint. A ticket taken out of the batch before it starts goes back by the step `ready`.
 - `to-in-progress`: `To dev` to `In progress`: execution starts on the ticket. Step `in_progress`.
 - `to-in-review`: `In progress` to `In review`: the pull request opens. Step `in_review`.
+- `back-to-ready`: `To dev`, `In progress` or `In review` to `Ready for dev`: a person stops the sprint, and the ticket is not finished (`mechanism/stop-a-sprint`). Step `ready`, after the word left on the ticket when work had started.
 
 ### done
 

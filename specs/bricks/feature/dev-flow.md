@@ -13,6 +13,7 @@
 - uses: mechanism/sprint-branch
 - uses: mechanism/sprint-design
 - uses: mechanism/sprint-fast
+- uses: mechanism/stop-a-sprint
 - implemented: plugins/scrumia-discovery, plugins/scrumia-teams, plugins/scrumia-github-project
 - impact: 4
 - usage: 4
