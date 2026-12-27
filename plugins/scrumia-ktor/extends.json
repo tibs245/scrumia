@@ -62,7 +62,7 @@
   ],
   "find-spec": [
     { "name": "Spec keys this module answers to", "type": "map", "when": "optional",
-      "summary": "Eleven keys: routing-tree, content-negotiation, httpclient-lifecycle, authentication-providers, test-application, engine-main, streaming-protocol, call-logging, status-to-typed-error, principal-extraction, client-configuration",
+      "summary": "Seventeen keys: routing-tree, route-prefix, content-negotiation, serializer-config, httpclient-lifecycle, client-configuration, response-validation, authentication-providers, principal-extraction, test-application, test-client, engine-main, config-external, streaming-protocol, call-logging, tracing-bridge, status-to-typed-error",
       "read": "rules/ktorspec-finding-keys.md" }
   ]
 }
