@@ -4,6 +4,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- A module from another marketplace than ScrumIA's, or than the project's own, gives no
+  directive until a person has read it. `scrumia-extends --unread` lists the files to read, new or
+  changed, `--check` fails while one waits, and `scrumia-accept-module` keeps the person's yes in
+  `.scrumia/read-modules.json`, to commit. A project that already runs such a module reads it once.
 - `scrumia-place` hides a secret or a customer's details in what it places, and `scrumia-author`
   rereads every file of a module before it reaches more people.
 - `scrumia-module-audit` asks whether a file restates another module's rule, and whether it needs something outside the module to apply one.
