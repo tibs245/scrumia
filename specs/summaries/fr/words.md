@@ -334,6 +334,8 @@
   - Comment un projet dit-il que rien ne fusionne sans une personne ?
 - Whose account may sign the verdict that lets a change merge alone?
   - Quel compte peut signer l'avis qui laisse un changement fusionner seul ?
+- What does an agent do with a secret found while writing a ticket?
+  - Que fait un agent d'un secret trouvé en écrivant un ticket ?
 - What happens when a script of a trusted folder changes?
   - Que se passe-t-il quand un script d'un dossier approuvé change ?
 - How does an agent at work learn that a rule or an answer changed?

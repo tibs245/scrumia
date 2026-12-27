@@ -2,6 +2,7 @@
 
 - icon: library
 - area: Specs and studio
+- uses: constraint/no-secret-in-what-is-shared
 - implemented: plugins/scrumia-core, plugins/scrumia-github-project
 - impact: 3
 - usage: 3

@@ -5,6 +5,7 @@
 - uses: constraint/committed-before-a-yield
 - uses: constraint/process-or-tracker
 - uses: constraint/commits-and-history
+- uses: constraint/no-secret-in-what-is-shared
 - uses: constraint/test-levels-by-moment
 - uses: constraint/unattended-merge
 - uses: mechanism/role-review

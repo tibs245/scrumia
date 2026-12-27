@@ -3,6 +3,7 @@
 - icon: notebook-pen
 - area: How work moves
 - uses: constraint/work-item-form
+- uses: constraint/no-secret-in-what-is-shared
 - implemented: plugins/scrumia-github-project
 - impact: 3
 - usage: 3

@@ -4,6 +4,7 @@
 - area: Modules
 - uses: constraint/one-module-standard
 - uses: constraint/absence-is-a-statement
+- uses: constraint/no-secret-in-what-is-shared
 - uses: data/module-location
 - uses: data/local-material
 - uses: data/module-manifest

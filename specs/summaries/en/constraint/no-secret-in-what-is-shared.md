@@ -1,0 +1,18 @@
+- `### writing` [e680edec]: While writing: What an agent hides, and what it tells you.
+- `### leaving` [3b97c349]: When a module leaves its project: The last look before more people read it.
+
+- `protects` [076678f9]: A key copied into a ticket can be used by anyone who reads it, and cannot be taken back.
+- `origin` [dde5c976]: Nothing stopped an agent from pasting an error message, key included, into a ticket.
+- `what-is-hidden` [c43f5ada]: Hidden: passwords, keys, and whatever points at a customer.
+- `hidden-before-it-is-written` [660c0eab]: Before anything others read is written, the secret is replaced by what it is, such as `<payment key>`.
+- `the-work-goes-on` [ff5dae4b]: The agent does not stop: it writes the rest.
+- `the-person-is-told` [34d04bcc]: It then tells you where the secret was, so that you can change it. It never repeats it.
+- `already-shared-is-changed` [9ae05f6f]: A secret already shared has to be changed: erasing it is not enough. The agent erases nothing on its own.
+- `a-secret-in-a-change-blocks-it` [f0d11846]: A secret found in a pull request blocks its merge, and has to be changed.
+- `reread-before-it-leaves` [0772fae8]: Before a module goes to more people, all its files are reread: secrets, customers, details of the project.
+- `taken-out-first` [d133013a]: What is found is taken out first, then the module leaves.
+- `error-with-a-key` [a169681f]: A ticket about an error shows no key, and you are told where it was.
+- `customer-in-a-log` [4fc70b06]: The e-mail of a customer does not appear in a comment.
+- `key-already-in-a-ticket` [41448cc6]: A key seen in an old ticket: you are told to change it, and the ticket stays as it is.
+- `key-in-a-diff` [071bafcb]: A key added to a file stops the pull request; the review says where it is, without showing it.
+- `module-with-an-internal-address` [01fad051]: An internal address is taken out of a module before it is published.
