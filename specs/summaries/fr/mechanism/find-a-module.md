@@ -30,7 +30,7 @@
 - `register-table` [0aac94fd]: Un tableau de registre montre les modules résolus et les `shadow`, sans les absents ni les conflits, et ne fait jamais échouer.
 - `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
 - `location-in-json` [79d63268]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
-- `modules-in-json, no-outside-consumer-yet` [9cf752f3]: La sortie en données brutes donne une entrée par module déclaré, avec tous ses dossiers. Aucun outil extérieur ne la lit encore, elle ne promet donc rien.
+- `modules-in-json, no-outside-consumer-yet` [975e7503]: La sortie en données brutes donne une entrée par module déclaré, avec ses dossiers, sa version et la plus récente. Seul le studio la lit, elle ne promet donc rien aux autres.
 - `marketplace-tier, module-dir-override` [4aa11a0f]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, et `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
 - `shared-tier` [a43bd102]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
 - `local-tier` [646caa99]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.

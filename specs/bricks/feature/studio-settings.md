@@ -17,7 +17,7 @@
 
 ## Scope
 
-- `official-ones-only` (out): Only the modules of ScrumIA are added, updated and set up here. Another one is shown where it is declared, and changed in the file.
+- `official-ones-only` (out): Only the modules of ScrumIA are added and set up here; those of any marketplace are updated. Another one is shown where it is declared, and changed in the file.
 
 ## Rules
 
@@ -26,6 +26,14 @@
 - `installs-then-writes` answers `reliability`, `errors`: Adding a module installs it on this machine, for this project, then writes its line in the configuration. `scrumia-core`, without which no module is found, comes with the first one. When the installation fails nothing is written, and what Claude Code answered is shown.
 - `one-line-at-a-time` answers `errors`: A change touches the lines it concerns and no other: comments, order and spacing stay. A configuration written in a way the studio does not understand is refused and left as it is.
 - `nothing-is-sent`: What is changed stays in the files of the project until the person shares it.
+
+### versions: Versions and updates
+
+- `version-and-later-one` answers `observability`: Each module says its version, and the later one its marketplace offers. One that states no version is told by the commit it was read from. An older one is never offered.
+- `looked-for-on-demand`: Later versions are looked for when the person asks. The screen says the day of the last time, by the studio or by Claude Code. Looking installs nothing.
+- `updated-by-a-person` answers `security`: Nothing is updated without a click, on one module or on all that are late. An update never raises the trust: from a marketplace to read, the module then waits until what changed was read.
+- `one-failure-stops-no-other` answers `errors`: When several are updated and one fails, the others are, and the one that failed is named with the reason.
+- `limit-before-reading` (essential) answers `security`: An update is installed before it is read. Claude Code loads by itself its skills and its hooks from the next session, read or not; only what ScrumIA hands out waits.
 
 ### setup: Setting a module up
 
@@ -52,6 +60,10 @@
 
 - `installed-by-claude-code`: `claude plugin install`, at the scope of the project: it writes `.claude/settings.json`, which the team shares.
 
+### versions
+
+- `updated-by-claude-code`: `claude plugin marketplace update` for the marketplaces this project uses and no other, then `claude plugin update` at the scope the module was installed in. A command a marketplace would have run is never accepted on the person's behalf.
+
 ### tabs
 
 - `packed-with-the-studio`: What the modules of ScrumIA say of themselves is packed when the studio is built, in English and in French. Browsing asks the network for nothing.
@@ -61,6 +73,9 @@
 - `placed-in-a-folder` (nominal) proves `installs-then-writes`, `one-line-at-a-time`: Given a module this machine lacks, when it is added to one folder, then it is installed, and the configuration gains its line in that folder and nothing else moves. Test: `studio/tests/window.js`, `a_module_is_placed_by_the_line_that_names_it_and_nothing_else_moves`.
 - `set-up-from-the-drawer` (nominal) proves `one-module-in-a-drawer`, `usual-value-when-empty`: Given an installed module with a setting, when it is changed and then emptied, then the file carries it and then no longer does. Test: `studio/tests/window.js`, `a_setting_is_written_in_its_place_and_emptied_goes_back_to_its_usual_value`.
 - `failed-installation-writes-nothing` (limit) proves `installs-then-writes`: Given a module Claude Code refuses to install, when it is added, then the configuration is as it was and the reason shows. Test: `studio/tests/window.js`.
+- `late-then-updated` (nominal) proves `version-and-later-one`, `looked-for-on-demand`, `updated-by-a-person`, `updated-by-claude-code`: Given a module of another marketplace, when updates are looked for and one is found, then nothing is installed until the button is pressed; the module then shows its new version, and waits with only the changed files to read. Test: `studio/tests/window.js`.
+- `versions-in-order` (limit) proves `version-and-later-one`: Given 1.9.0 here, when the marketplace offers 1.10.0, then it is offered, and 1.8.0 would not be. Test: `tools/test_scrumia_extends.py` > `test_a_later_version_is_seen_in_the_marketplace`.
+- `waits-and-late` (limit) proves `version-and-later-one`: Given a module that waits to be read, when a later version exists, then both are said. Test: `each_module_says_its_version_and_the_later_one`.
 - `unreadable-configuration-stays` (limit) proves `one-line-at-a-time`: Given a configuration written on one line, when a module is added, then the change is refused and the file is as it was. Test: `a_file_the_studio_does_not_understand_is_left_alone`.
 - `state-of-each` (limit) proves `installed-by-folder`: Given modules that are ready, late, absent and withdrawn, when the settings are read, then each says its own state. Test: `folders_say_what_runs_where_and_whether_this_machine_has_it`.
 - `said-in-both-languages` (nominal) proves `packed-with-the-studio`, `mechanism/module-contribution.says-of-itself`: Given the modules of ScrumIA, when they are packed, then each says what it is for, its commands and its settings, in English and in French. Test: `every_module_of_scrumia_says_what_it_is_for_in_both_languages`.

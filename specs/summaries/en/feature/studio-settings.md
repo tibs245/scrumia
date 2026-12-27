@@ -1,4 +1,5 @@
 - `### modules` [88e1efa5]: Adding a module: What happens to your files when you add one.
+- `### versions` [e7c97837]: Versions and updates: How you know a module is late, and what happens when you update it.
 - `### setup` [7b684aed]: Setting a module up: Its choices, and where they are written.
 - `### tabs` [a5ddaa14]: What the screen shows: The four tabs and what you find in each.
 
@@ -6,8 +7,14 @@
 - `measure` [52532ea5]: Nothing measures it today: ask whether people still open the configuration by hand.
 - `installs-then-writes, failed-installation-writes-nothing` [0e3b204a]: Adding a module installs it, then writes it in the configuration. If the installation fails, nothing is written and the reason shows.
 - `one-line-at-a-time, unreadable-configuration-stays` [80a05ed9]: A change touches only its own lines. A file the studio does not understand is left as it is.
-- `official-ones-only` [b09b185c]: Only ScrumIA modules are added and set up on this screen. The others are changed in the file.
+- `official-ones-only` [d05745aa]: Only ScrumIA modules are added and set up on this screen. Every module can be updated.
 - `nothing-is-sent` [524cd254]: What you change stays in the project until you share it.
+- `version-and-later-one, versions-in-order, waits-and-late` [36e3a92b]: Each module shows its version, and the later one when there is one.
+- `looked-for-on-demand` [bb0d2e27]: You look for updates when you want. The screen says when that was last done.
+- `updated-by-a-person, late-then-updated` [e09d7b78]: Nothing is updated without your click. If its marketplace is to read, you then read what changed.
+- `one-failure-stops-no-other` [a72d429e]: If one update fails, the others are done, and you are told which one failed.
+- `limit-before-reading` [d3595115]: The update is installed before you read it. Claude Code can already load some of it by itself.
+- `updated-by-claude-code` [fc014539]: Claude Code does the update, for this project.
 - `only-what-a-module-names` [203f4e84]: You see the settings a module names, and no other value of the file.
 - `usual-value-when-empty, set-up-from-the-drawer` [c2f73266]: Empty a setting, and its usual value comes back.
 - `four-tabs` [f6b9756e]: Four tabs: installed, browse, guide, team and languages.
