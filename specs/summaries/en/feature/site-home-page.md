@@ -1,3 +1,3 @@
 - `value` [f0fd236d]: In one minute, the page says what ScrumIA is, shows a run and lets you compose a project.
 - `measure` [e1a0ef58]: Nothing measures it yet: we ask a newcomer to say what ScrumIA does.
-- `order-of-the-sections` [66ce68ed]: First the hero, then the run, the index of slots, the composer and the extensions.
+- `order-of-the-sections` [d31496ba]: First the hero, then the run, the index of slots, the composer, the extensions, the modules and how to install.

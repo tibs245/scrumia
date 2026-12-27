@@ -30,7 +30,7 @@
 - `aspects` answers `maintainability`: Each aspect is switched on or off by the project: `contracts`, `duplication`, `security`, `observability`, `performance`, `reliability`, `maintainability`, `personal-data` (with GDPR), `accessibility` and `errors`. A project adds its own with a name and the sentence that says what it asks. Setting the module up writes them all on.
 - `switched-off`: An aspect switched off is neither asked, counted nor shown. What the specs already say of it stays in them.
 - `areas`: A project chooses the areas that are measured, the ones its features already hang from. With none chosen, all are. A shared brick is measured when a measured feature includes it.
-- `set-aside`: An aspect left out is either ignored on purpose (a proof of concept, too costly, no infrastructure yet) or not relevant (useless, beside the subject, risk too low), with its reason. One that is not relevant counts as treated. A line without its reason is refused, like any line outside the format.
+- `set-aside`: An aspect left out is either ignored on purpose (a proof of concept, too costly, no infrastructure yet) or not relevant (useless, beside the subject, risk too low), with its reason. Whoever writes the line judges the risk: no number decides it. One that is not relevant counts as treated. A line without its reason is refused, like any line outside the format.
 - `included-answers`: An aspect answered by an included brick counts as answered and names that brick. The risks of an included brick are shown apart, under its name.
 - `no-rule-on-an-aspect-set-aside`: A rule that answers an aspect the same brick says ignored or not relevant is shown as incoherent, on the page of the feature and by the command. The check says nothing of it.
 

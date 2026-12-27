@@ -12,7 +12,7 @@
 - `one-rule-per-file` [ddbc3392]: Chaque règle tient dans son propre fichier. Un projet en retire ou en ajoute sans en modifier aucune.
 - `judgement-ships-with-the-form` [ea267deb]: La forme décrit comment écrire un ticket et décide s'il la respecte, dans un seul module.
 - `judged-by-one-text` [e8646ef0]: Démarrer un ticket et l'exécuter répondent à la même question, écrite une seule fois.
-- `severity-from-the-caller` [1e3d3e71]: La forme signale ce qui manque, et l'appelant décide si cela l'arrête. L'affinage peut refuser de promouvoir un ticket que l'exécution lance avec une alerte.
+- `severity-from-the-caller` [231c91dd]: La forme signale ce qui manque, et l'appelant décide si cela l'arrête. L'affinage peut refuser un ticket que l'exécution lance quand une personne l'a accepté.
 - `someone-must-decide` [29ceaf2e]: La forme ne refuse jamais un travail, elle signale le manque. Il doit être comblé, ou une personne doit autoriser la suite.
 - `authorisation-is-human-and-specific, verdict-and-answer-recorded` [0bc70220]: Une autorisation vient d'une personne, pour un manque précis sur un ticket. Verdict et réponse restent notés sur le ticket.
 - `nobody-there-stops-the-work` [87509972]: Sans personne pour décider, le travail s'arrête et remonte le manque. Il ne continue jamais tout seul.
@@ -30,3 +30,4 @@
 - `nobody-to-decide` [b80ddc5d]: Sans personne disponible pour répondre, le travail s'arrête et remonte, sans autorisation déduite du silence.
 - `record-outlives-the-run` [c7973aa7]: Une exécution interrompue avant tout autre produit laisse le verdict et l'autorisation lisibles sur le ticket.
 - `too-rich-form-says-so` [19a98bfa]: Une forme qui demande plus que titre, texte et étiquettes dit quels outils la portent. Le projet en est averti à son assemblage.
+- `without-a-form, declared-and-not-read` [20fc7cb1]: Sans forme choisie, le minimum d'un ticket reste demandé, et le compte rendu le dit. Une forme illisible est soumise à une personne.

@@ -13,3 +13,4 @@
 - `one-component-draws-a-slot` [c18c76c1]: Dans le dossier du design, un seul élément dessine un emplacement, et l'ancienne carte a disparu.
 - `keyboard-in-both-themes` [2edc92de]: Au clavier seul, Entrée ou Espace ouvrent chaque ligne, et un contour visible entoure la ligne choisie, en thème clair comme en thème sombre.
 - `intro-names-the-rule-not-the-count` [bfbc22ab]: En lisant la phrase d'ouverture dans les deux langues, vous trouvez le sens d'un emplacement et aucun nombre.
+- `follows-the-configuration, row-that-lies` [9ff46c87]: La liste ne peut pas être périmée : le site ne se construit pas si elle diffère de la vraie configuration.

@@ -10,7 +10,7 @@
 - `one-rule-per-file` [33d1813f]: Each rule lives in its own file. A project removes or adds rules without editing any of them.
 - `judgement-ships-with-the-form` [37f72c4b]: The form says how to write a ticket and decides whether it meets that, in one module.
 - `judged-by-one-text` [bdee5b5c]: Starting a ticket and executing it answer the same question, written once.
-- `severity-from-the-caller` [5b3d4ecb]: The form reports what is missing, and the caller decides whether it stops. Refinement may refuse to promote a ticket that execution starts with an alert.
+- `severity-from-the-caller` [f0177f30]: The form reports what is missing, and the caller decides whether it stops. Refinement may refuse a ticket that execution starts once a person agreed.
 - `someone-must-decide` [03bae574]: The form never refuses work, it reports the gap. The gap must be filled, or a person must authorise going on.
 - `authorisation-is-human-and-specific, verdict-and-answer-recorded` [436b961f]: An authorisation comes from a person, for one gap on one ticket. The verdict and the answer stay recorded on the ticket.
 - `nobody-there-stops-the-work` [8a73dc17]: With nobody to decide, the work stops and passes the gap on. It never goes on by itself.
@@ -28,3 +28,4 @@
 - `nobody-to-decide` [0f83dd46]: With nobody available to answer, the work stops and escalates, with no authorisation inferred from silence.
 - `record-outlives-the-run` [d9f2eaef]: An execution interrupted before any other output leaves the verdict and authorisation readable on the ticket.
 - `too-rich-form-says-so` [7b106a77]: A form asking for more than a title, body and labels states which tools carry it. The project is warned when assembled.
+- `without-a-form, declared-and-not-read` [38a4913a]: Without a form, the least a ticket needs is still asked, and the report says so. A form that cannot be read is put to a person.

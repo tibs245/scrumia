@@ -16,7 +16,7 @@
 - `drawer` [dbd49451]: Choosing a brick opens a side panel: what it is for, what it holds, its decisions, ideas and links. On a small window, it covers the page and keeps the keyboard until closed.
 - `views` [6639b4ac]: The menu groups the screens by what you come to do. A screen with nothing to show is not there. The menu can be folded.
 - `where-one-stands, the-way-back-is-written` [ecbb076b]: A line at the top says where you are and leads back, step by step.
-- `movement-that-explains` [2ddf8426]: Short movements help the eye follow what changed. They can be turned off.
+- `movement-that-explains` [b4cfbe38]: Short movements, half a second at most, help the eye follow what changed. They can be turned off.
 - `opening` [841ca8cd]: The logo keeps you company while the project is read, then opens onto it. A click ends it at once.
 - `to-do` [b65f4a7d]: What waits for you: open questions, choices an agent made alone, ideas ready or not sorted, and things that do not fit together.
 - `tickets-not-waited-for` [2f313cea]: Tickets are not in that list. They are on their own screen.

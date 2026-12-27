@@ -21,3 +21,4 @@
 - `readable-without-colour` [9832520e]: Without colour, each step stays readable: its actor is written out, the human mark is filled, the agent mark a hollow ring.
 - `one-animated-flare` [1e97638b]: Looking through the whole home page, you find a single animated glow, on the human marks.
 - `at-rest-without-motion` [8adac099]: With reduced motion or without JavaScript, no mark glows, and each step is readable from the first frame.
+- `follows-the-flow, flow-changed` [08d11170]: When the real path of a ticket changes, this drawing changes with it, in both languages.

@@ -33,3 +33,5 @@
 - `real-port-test, protocol-that-does-not-fit` [eb3df315]: L'audit signale un test sur un vrai port, une websocket à sens unique et un flux d'événements qui ne peut pas reprendre.
 - `passes-the-anatomy-check` [77cd32c2]: Le module passe le contrôle de structure sans aucun constat, et la validation du dépôt se termine sans erreur.
 - `paths-stay-inside, stated-in-one-feature` [7112f945]: Chaque emplacement lu par les registres reste dans ce module, et une recherche dans les spécifications ne trouve les règles Ktor que dans cette fonctionnalité.
+- `every-wait-has-an-end, client-without-a-limit` [876bd177]: Chaque appel à un autre serveur dit combien de temps il attend. Après, c'est une panne à traiter.
+- `nobody-in-the-logs, token-in-a-log` [6763e54a]: Les journaux ne contiennent ni nom, ni adresse mail, ni clé.

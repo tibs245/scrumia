@@ -16,7 +16,7 @@
 - `honest-install-claim, unknown-module-never-installed` [7c79f44a]: Aucune commande ne lit le fichier généré : le site décrit les vraies étapes. Pour un module inconnu, il ne donne aucune commande et le signale.
 - `assembling-not-filling-a-form` [d8039aa0]: Le composeur se dessine comme un assemblage : six lignes d'index qu'on règle en choisissant, et non un formulaire à remplir.
 - `choosable-is-a-third-state` [dc6c2299]: Le composeur ne dessine aucun emplacement propre, mais ajoute à chaque ligne un état « choisissable ».
-- `implementation-is-per-app` [b02c6409]: Seule l'implémentation se répète, en cases à cocher par application. Les autres modules sont proposés une fois, sans distinction entre remplir et affiner.
+- `implementation-is-per-app` [3ea05f8c]: Seule l'implémentation se répète, en cases à cocher par application. Les cinq autres emplacements prennent un module chacun, et ce qui n'en remplit aucun est proposé une fois, à part.
 - `told-apart-by-colour` [dd39c9e0]: Les remplissages du sommaire restent en gris atténué. Ceux du composeur, qui notent les choix, sont en couleur humaine.
 - `consequence-said-three-times` [3d307387]: Un emplacement déclaré vide dit son coût trois fois : dans l'option, dans la ligne, et en commentaire du fichier, seul à survivre au collage.
 - `keyboard-reaches-everything` [638dce70]: Tout se choisit et se copie avec le clavier seul. Un contour visible montre où vous êtes, dans les deux thèmes.
@@ -43,3 +43,4 @@
 - `choosing-without-javascript, free-entry-absent-without-script` [3bd7fb29]: Sans script, choisir une option met à jour le remplissage, et le champ libre n'apparaît pas. Avec script, il est la dernière option et ne s'ouvre qu'une fois coché.
 - `fills-read-as-decisions` [c20a83f9]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
 - `extended-past-the-six` [9a9fdf91]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
+- `refusal-says-how-to-write-it, refused-key-explained` [657cf10c]: Un nom de module refusé dit pourquoi, et montre comment l'écrire.

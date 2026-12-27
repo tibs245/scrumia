@@ -6,3 +6,4 @@
 - `read-one-ticket, search-the-project` [d04f6cd3]: For one ticket, read its comments. Across the project, search their text for two terms that must both be present.
 - `pull-requests-too, limit-is-asked-for, on-both-carriers` [f3fe9216]: Tickets and pull requests are searched apart, and past the first 30 results. Otherwise some are missing, with no warning.
 - `found-without-opening-tickets` [db53f044]: A record is found by its tokens without scanning the board. A term matching nothing returns nothing. A search returning the whole repository fails.
+- `full-page-is-not-the-end, limit-reached` [74a1072d]: When a search is full, the report says that some results may be missing.

@@ -31,3 +31,5 @@
 - `real-port-test, protocol-that-does-not-fit` [dc7d4623]: The audit flags a test on a real port, a one-way websocket and an event stream that cannot resume.
 - `passes-the-anatomy-check` [b19bb2f2]: The module passes the structural check with no findings, and repository validation exits cleanly.
 - `paths-stay-inside, stated-in-one-feature` [91194cd9]: Every location the registers read stays inside this module, and a search of the specs finds the Ktor rules only in this feature.
+- `every-wait-has-an-end, client-without-a-limit` [7924eaf0]: Every call to another server says how long it waits. After that, it is a failure to handle.
+- `nobody-in-the-logs, token-in-a-log` [25059637]: Logs hold no name, no e-mail and no key.

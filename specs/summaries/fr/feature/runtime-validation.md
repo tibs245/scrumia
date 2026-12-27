@@ -9,7 +9,7 @@
 - `measure` [6b49a4b8]: Rien ne compte aujourd'hui le nombre de frontières de confiance qu'un projet valide réellement.
 - `schema-is-the-source-of-truth` [60e7f499]: Le type des données vient du schéma, la description des données attendues. Il n’est jamais écrit une seconde fois.
 - `anchored-at-the-boundary` [823ec04b]: Les données sont vérifiées là où elles entrent dans l’application, pas à chaque étape interne.
-- `errors-carry-a-message` [18f19b3a]: Quand une personne lit l’erreur, elle dit quel champ est faux. Les vérifications internes n’en ont pas besoin.
+- `errors-carry-a-message` [714f1e03]: Quand une personne lit l’erreur, elle dit quel champ est faux. Les vérifications internes n’en ont pas besoin.
 - `documentation-is-the-single-source` [cf1a8979]: Les règles suivent la documentation de Zod, la bibliothèque de vérification.
 - `solid-validation` [8c65a7fa]: Le module vérifie les données comme la bibliothèque le documente, et non selon la mode ou l’habitude.
 - `no-dependency-on-forms` [d017e4b8]: Les formulaires relèvent d’une autre fonctionnalité. Zod peut servir sans eux.

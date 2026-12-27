@@ -11,7 +11,7 @@
 - `for-whom` [4b317317]: Elles servent le chef de projet, l'agent qui écrit depuis une copie de travail et l'opérateur qui installe le magasin une fois.
 - `measure` [7a77a7af]: On mesure l'absence de vue périmée entre les copies de travail d'un sprint qui partagent le magasin.
 - `outside-the-repository` [c7fdad64]: Le magasin vit hors du dossier du projet, même sous forme d'un fichier que git ignorerait.
-- `one-store-for-all-worktrees, key-from-the-main-root` [6915cc15]: Toutes les copies de travail d'un projet partagent un seul magasin, dont la clé vient de la racine principale, sauf remplacement.
+- `one-store-for-all-worktrees, key-from-the-main-root` [3e21f06b]: Toutes les copies de travail d'un projet partagent un seul magasin, dont la clé vient de la racine principale, sauf remplacement.
 - `common-dir-not-toplevel` [1729cb1b]: La racine principale se lit avec `git rev-parse --git-common-dir`, jamais avec `--show-toplevel`, qui donne la copie de travail.
 - `project-name-is-not-the-key` [27d4d9e8]: La clé ne vient pas du nom `<owner>/<repo>` : deux dépôts de même nom se distinguent par leur chemin.
 - `path-in-the-local-config, path-not-derived` [b0f9dfc7]: Le chemin est noté dans `.scrumia/config.local.yaml`, ignoré par git, et n'est jamais déduit du nom, de `HOME` ou d'une variable.
@@ -28,7 +28,6 @@
 - `out-of-scope-other-machines` [5ae4b9e3]: Hors champ : le partage entre plusieurs machines et la réplication, qui relèvent d'une autre fonctionnalité.
 - `no-screen-no-personal-data` [b2cffc6e]: Hors champ : le magasin n'a aucun écran, et ne contient aucune donnée personnelle, seulement vos textes.
 - `store, path-key` [7e9e84fc]: Le magasin est le dossier hors du dépôt qui reçoit les données du suivi. Une seule clé, `tracker.store`, porte son chemin.
-- `config-local` [6ecefbe1]: `CONFIG_LOCAL` désigne le dossier du fichier local, réglé par `--config`, sinon le dossier `.scrumia` du projet.
 - `key-derivation, hash-is-not-security` [737f3474]: La clé est un condensé SHA-256 du chemin canonique de la racine principale, sur 16 caractères. Une collision se signale : l'outil ne choisit pas.
 - `key-override` [3a8081c5]: La variable `SCRUMIA_TRACKER_KEY`, si elle est posée, remplace la clé dérivée, pour un test ou un partage voulu.
 - `taking-the-lock, why-mkdir` [4b93be2e]: Le verrou est un `mkdir` repris un nombre borné de fois, puis retiré à la sortie. Les lecteurs réseau ne sont pas pris en charge.
@@ -40,7 +39,7 @@
 - `setup-step` [05108c8a]: Sur une nouvelle machine, l'opérateur crée le dossier une seule fois, son chemin venant de `scrumia-extends --print-tracker-key`.
 - `no-app` [b6bcb565]: Aucune application n'implémente cette fonctionnalité : le magasin en tient lieu.
 - `outside-and-addressed-from-the-local-file` [603d1bee]: La spécification dit que rien du suivi n'entre dans le dépôt, et que le fichier local, seul, donne le chemin.
-- `five-worktrees-one-store, a-write-is-seen-everywhere` [758cb40b]: Cinq copies de travail dérivent le même magasin, et une écriture faite dans l'une est lue par les autres.
+- `five-worktrees-one-store, a-write-is-seen-everywhere` [f63650c6]: Cinq copies de travail dérivent le même magasin, et une écriture faite dans l'une est lue par les autres.
 - `absent-store-is-named, existing-store-is-offered` [5b008fe7]: Sans magasin, la spécification nomme le chemin attendu. Un magasin trouvé ailleurs n'est rattaché qu'après votre accord, les deux chemins affichés.
 - `writing-discipline-is-stated` [0de5a60b]: La spécification pose le verrou en `mkdir` atomique, écarte `flock` et les fichiers verrous, et déclare la perte de mise à jour empêchée.
 - `precondition-and-costs-are-stated` [6b040028]: La spécification pose la condition d'une seule machine et liste les coûts : clone, sauvegarde, déplacement, suppression et même nom.

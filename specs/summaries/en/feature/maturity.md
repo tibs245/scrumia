@@ -14,7 +14,7 @@
 - `aspects` [096c8aea]: The project switches each aspect on or off: contracts, things said twice, security, watching it run, speed, reliability, ease of upkeep, personal data, accessibility and error handling. It may add its own.
 - `switched-off` [8e9ae6fa]: An aspect switched off is not asked, counted or shown. What the specs say of it stays.
 - `areas` [7bb78f59]: The project may measure only some areas. A shared brick is measured if a measured feature includes it.
-- `set-aside` [9387fa79]: An aspect left out is ignored on purpose or not relevant, and always says why. Not relevant counts as treated.
+- `set-aside` [a2669c64]: An aspect left out is ignored on purpose or not relevant, and always says why. Not relevant counts as treated.
 - `included-answers` [c9669c26]: A shared brick can answer for a feature, and is named. Its risks are shown apart.
 - `no-rule-on-an-aspect-set-aside` [50fceaa1]: A rule on an aspect the same brick sets aside is shown as a contradiction. The check of the specs says nothing.
 - `counted-then-read-again` [95df2cbf]: The studio counts, an agent points out what is unclear or said twice, and a person confirms.

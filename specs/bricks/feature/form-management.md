@@ -28,6 +28,7 @@
 
 - `anchored-in-every-form` [BR-5]: Forms are anchored in the application's own code, not in a separate audit pass. Every form declares a resolver, so validation is one schema. Every input is registered through the library rather than managed by hand. Every state read goes through the library's API, not the DOM.
 - `controlled-is-a-regression`: A controlled input is considered a regression unless it is genuinely necessary.
+- `sent-once` answers `reliability`: While a form is being sent, its button is disabled, read from `isSubmitting`, and the handler returns its promise, without which the library believes it is over. The server still refuses what it already received.
 - `solid-forms` [BR-4]: The module helps web development carry solid notions of form design, grounded in the library's documented API and not in a community convention. The answers are React-shaped because React Hook Form is.
 
 ### source: Documentation and version followed
@@ -76,6 +77,7 @@
 - `source-and-version-cited` (nominal) [AC-4] proves `constraint/pinned-to-a-major-version.pin-beside-the-citation`: Given the plugin's README, when it is read for the form-library citation, then `https://react-hook-form.com` is present with the major version the rules were written against beside it; a citation without the version is a finding. Test: none automated. The README is read.
 - `passes-the-gate` (nominal) [AC-5] proves `two-registers`: Given the plugin's tree, with an `extends.json` contributing to `implement` and `review` scoped to `scrumia-impl-reactjs` only, when the marketplace gate runs from the repository root, then it passes and names the plugin once in its listing. Test: `tools/validate.py`.
 - `nothing-where-not-listed` (limit) [AC-5, BR-1] proves `two-registers`: Given an app whose module list does not include `scrumia-rhf`, such as a SolidJS app, when its directive table is printed, then no directive of this plugin appears in it. Test: none automated. The table is read.
+- `pressed-twice` (limit) proves `sent-once`: Given a form that sends something and whose button stays active meanwhile, when the audit runs, then it reports a finding under `state-through-library`. Test: none automated. The audit is run on such a form.
 
 ## Assessment
 

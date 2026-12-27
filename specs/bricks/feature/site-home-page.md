@@ -17,7 +17,7 @@
 
 ## Scope
 
-- `order-of-the-sections` (in): Its sections come in this order: the hero, the run in seven steps, the index of slots, the composer, the extensions.
+- `order-of-the-sections` (in): Its sections come in this order: the hero, the run in seven steps, the index of slots, the composer, the extensions, the modules, the installation.
 
 ## Assessment
 

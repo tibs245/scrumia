@@ -18,7 +18,7 @@
 - `read-by-subject` [24fb17db]: Une page se lit par sujet : chaque groupe de règles montre son nom et une phrase, et s'ouvre. Un groupe n'est pas une fonctionnalité.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
 - `general-view-then-flat` [875ff9e9]: Une fonctionnalité parente montre ses parties et à quoi sert chacune. Mise à plat, elle montre tout leur contenu sur une seule page.
-- `place-in-the-tree, tree-and-group-in-sight` [e6f52287]: Chaque page montre l'arbre autour de ce qu'on lit : ce qui est au-dessus, l'élément lui-même, puis ce qui est en dessous. Rien à déplier.
+- `place-in-the-tree, tree-and-group-in-sight` [644f344d]: Chaque page montre l'arbre autour de ce qu'on lit : ce qui est au-dessus, l'élément lui-même, puis ce qui est en dessous. Rien à déplier.
 - `one-group-one-page` [4f192b63]: Un groupe de règles a sa propre page, avec tout ce qu'il contient et ce qui le prouve. Dans la fenêtre, on le modifie depuis là.
 - `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
 - `where-it-belongs` [4953e147]: Une brique partagée dit où est sa place, d'une seule fonctionnalité à tout le produit.
@@ -56,3 +56,5 @@
 - `what-a-change-reaches, impact-is-counted` [622b007b]: La page dit ce qu'un changement toucherait : les fonctionnalités, celles sans test, les applications et les contrats.
 - `circles-are-shown, circle-said-once` [796131ba]: Des applications ou des données qui dépendent les unes des autres en boucle sont montrées une fois, avec une façon d'en sortir.
 - `advice-before-a-change, advice-has-its-reason` [f571b5b4]: Elle dit ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.
+- `half-written-file, broken-meanwhile` [f1a3675c]: Un fichier qu'un agent a laissé à moitié écrit ne vide pas la fenêtre : le reste s'affiche, et « À faire » dit quel fichier corriger.
+- `read-at-once, thousand-bricks` [25c25a11]: Même un très grand projet est lu en moins d'une seconde.

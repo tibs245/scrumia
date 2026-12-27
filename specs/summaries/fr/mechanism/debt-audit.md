@@ -6,7 +6,7 @@
 - `for-what-no-ticket-walks-past` [a1cdb6e8]: Les problèmes croisés pendant un ticket sont déjà notés à ce moment. Ce contrôle couvre le reste.
 - `what-it-reads, runs-the-shipped-audits` [ccf6173e]: Elle relit le périmètre avec les audits des modules branchés, sans rien corriger. L'écart entre spécification et code se relit surtout à la main.
 - `filing-is-its-own-step` [eb41865d]: Les audits s'arrêtent à une liste qui meurt avec la session. La transformer en tickets est l'étape propre de cette occasion.
-- `situated-and-unlabelled` [af76e884]: Chaque ticket donne le fichier ou le périmètre, le défaut et sa gravité, sans étiquette `scope/*` ni `risk/*`.
+- `situated-and-unlabelled` [886a197c]: Chaque ticket donne le fichier ou le périmètre, le défaut et ce qu'il coûte de le laisser, sans étiquette `scope/*` ni `risk/*`.
 - `files-never-fixes` [bb75bb89]: L'audit de dette dépose des tickets et ne change jamais de code : une correction passe par un ticket avec un critère d'acceptation.
 - `asynchronous` [e7098f68]: Elle est asynchrone : elle lit des documents et écrit des tickets, les rôles jugent par écrit, et l'humain trie une liste.
 - `issues-and-no-code` [b036877b]: Un audit de dette sur un périmètre nommé dépose des tickets situés et ne modifie aucun code.

@@ -42,7 +42,7 @@
 - `gate-0` [AC-1]: Before an idea becomes a ticket it passes gate 0, content validation (ADR-0005): an agent proposes a verdict and the human decides on that proposal in all cases. It blocks on a refusal, a re-route or pending clarity.
 - `five-criteria` [AC-1]: Gate 0 checks that the problem is real; that the solution solves it; that it belongs to a named feature, or is a stated bootstrap exception; that it contradicts no existing rule; that it carries at least one verifiable acceptance criterion. An idea that restates an existing rule is re-routed by the replacement test of `constraint/process-or-tracker`, not refused.
 - `four-outcomes` [AC-1, AC-2, AC-3, AC-4, AC-5]: Gate 0 ends in one of four outcomes: refused (reason recorded), routed (belongs elsewhere), pending (questions remain open), ready (becomes one or more tickets).
-- `the-ticket-is-the-boundary` [AC-3, AC-6]: A ticket is the boundary between the two paths: it exists once it carries at least one verifiable acceptance criterion and names the feature it belongs to.
+- `the-ticket-is-the-boundary` [AC-3, AC-6]: A ticket is the boundary between the two paths: it exists once it carries at least one verifiable acceptance criterion and names the feature it belongs to. A unit of value is split and never executed, so it needs no criterion of its own.
 - `feature-to-be-created` [AC-18]: A ticket whose deliverable is the parent feature itself, the bootstrap case, names that feature the same way; its acceptance criteria carry the intent, since the feature is what the ticket produces. On the feature's account a ticket is refused only when it names none, not when the named one does not yet exist.
 
 ### building: Building the ticket

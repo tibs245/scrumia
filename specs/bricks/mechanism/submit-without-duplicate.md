@@ -26,7 +26,7 @@
 
 - `resembles-by-its-words`: Without a model, two texts resemble each other when they share enough of their rarer words. The words every spec uses count little.
 - `resembles-by-its-meaning`: With a model, two texts resemble each other when the model places them close. Words are not mixed into that order: mixing them found fewer duplicates.
-- `closest-both-ways`: Where nobody asked, in the studio, two sentences are shown only when each is among what the other resembles most, and closer than two sentences of this project usually are. Nothing has to be tuned when the model changes.
+- `closest-both-ways`: Where nobody asked, in the studio, two sentences are shown only when each is among what the other resembles most, and closer than a sentence of this project usually is to its nearest one (half of them are closer). Nothing has to be tuned when the model changes.
 - `said-to-differ`: A rule that replaces another on purpose, and rules of two bricks that already include one another, are not shown as a repetition.
 - `what-is-indexed`: Each entry is indexed with its title. A rule carries its name, a proposal its changes and its questions, an ADR its context and decision cut by paragraph.
 - `said-in-other-words`: Whoever records a decision or a proposal writes with it a few other ways the same idea could be said, in the languages of the project, and they are compared too. Those already written are given theirs once.

@@ -35,7 +35,7 @@
 
 ### no-module: When nothing is created
 
-- `below-the-threshold` [BR-6]: No module is created for a need below the threshold: one standing rule, and everything between that and roughly three distinct concerns, a two-concern need being the commonest input. The pass names the shape of local material that fits, chosen through `feature/knowledge-placement`'s tree, and creates nothing. A module built below it is a wrapper installed, versioned and maintained for the ceremony of being one.
+- `below-the-threshold` [BR-6]: No module is created for a need below the threshold: one standing rule, and any need of fewer than three distinct concerns, two being the commonest. A concern is distinct when it could change, or be left out, without the others. The pass names the shape of local material that fits, chosen through `feature/knowledge-placement`'s tree, and creates nothing. A module built below it is a wrapper installed, versioned and maintained for the ceremony of being one.
 - `enumerates-no-destination` [BR-6] answers `duplication`: The pass lists neither the shapes nor the destinations of the tree itself: it is sent to them, because a list copied into it is the one that drifts.
 - `no-slot-for-a-module` [BR-7]: A new slot is not invented to hold a new module. It is justified only when a real project would fill it differently; otherwise the need is one more capability in an existing module, or a module filling no slot, which is accepted and is what `scrumia-core` and `scrumia-rules` do.
 - `refusals-not-guidance` [BR-6, BR-7]: `below-the-threshold` and `no-slot-for-a-module` are refusals, not advice: an agent runs the pass, and an agent asked to create a module will create one.

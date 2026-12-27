@@ -28,7 +28,7 @@
 
 - `schema-is-the-source-of-truth` answers `duplication`: The type is inferred from the schema, never declared a second time beside it.
 - `anchored-at-the-boundary` [BR-5] answers `security`: Validation is applied where untrusted data enters the application, not on every internal call and not as an ad-hoc defensive layer. Schemas describe trust boundaries, not internal function arguments.
-- `errors-carry-a-message` answers `errors`: A schema whose failure a person reads declares a message for each field. A schema used only internally need not.
+- `errors-carry-a-message` answers `errors`: A schema whose failure a person reads declares a message for each field, on the field itself or in one table of messages the whole schema uses. A schema used only internally need not.
 - `solid-validation` [BR-4]: The module helps web development carry solid notions of runtime validation, reasoned about in terms of the type system the schema produces. They are grounded in the library's documented API and not in a community convention. Not fashionable, not "defensive", not framework-specific.
 
 ### source: Documentation and version followed

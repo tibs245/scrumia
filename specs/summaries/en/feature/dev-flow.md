@@ -16,7 +16,7 @@
 - `gate-0` [5791d77b]: Before any ticket, a first check judges the idea: the agent proposes, the human decides. It blocks on a refusal, a rerouting or questions still open.
 - `five-criteria` [26fb5b32]: This check covers five points: a real problem, a suitable solution, a named feature or a stated bootstrap exception, no contradicted rule, a verifiable criterion.
 - `four-outcomes` [99cb1f82]: The check ends in four ways: refused with its reason, rerouted, pending with open questions, or ready to become tickets.
-- `the-ticket-is-the-boundary` [de99ebb7]: The ticket marks the boundary: it exists once it carries a verifiable criterion and names its feature.
+- `the-ticket-is-the-boundary` [2d4404cb]: The ticket marks the boundary: it exists once it carries a verifiable criterion and names its feature. A larger one, made to be split, needs no criterion.
 - `feature-to-be-created` [3e9c2a3c]: A ticket that creates its feature names it, and its criteria carry the intent. It is refused only if it names nothing, even when that name does not exist yet.
 - `agents-decide-the-implementation` [189c2809]: In execution, agents decide the implementation, within the ticket's scope.
 - `roles-decide-what-they-own` [cc53d230]: Each standing role decides within its own scope: tech on architecture and quality, business on the consistency of business rules.

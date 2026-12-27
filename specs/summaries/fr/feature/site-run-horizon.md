@@ -23,3 +23,4 @@
 - `readable-without-colour` [a67964e5]: Sans les couleurs, chaque étape reste lisible : son acteur est écrit en toutes lettres, l'humain en plein, l'agent en rond creux.
 - `one-animated-flare` [add0b281]: En parcourant toute la page d'accueil, on ne trouve qu'une seule lueur animée, sur les marques humaines.
 - `at-rest-without-motion` [d9c035c7]: Sans mouvement réduit ou sans JavaScript, aucun repère ne brille : chaque étape est lisible dès le premier affichage.
+- `follows-the-flow, flow-changed` [32c4bfb2]: Quand le vrai parcours d'un ticket change, ce schéma change avec lui, dans les deux langues.

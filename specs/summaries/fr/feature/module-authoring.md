@@ -17,7 +17,7 @@
 - `honest-from-creation` [384274f1]: Créé dans un projet, un module garde la fiche qu'il aurait partout, sans les seuls champs faux ici. La promotion n'ajoute rien au passage.
 - `demotion` [5094fa89]: Un module servant à un seul projet y revient. Les adoptants sont prévenus par la règle de versions, ou le vide est signalé.
 - `editing-is-the-same-pass, names-the-commit-signal` [ca7f0224]: Modifier un module suit les mêmes étapes et le même contrôle, et les anciens défauts sont montrés à part. Le changement est étiqueté, sans dire son ampleur.
-- `below-the-threshold, enumerates-no-destination` [b6d5199a]: Une règle permanente, ou moins d'environ trois préoccupations distinctes, ne fait pas de module. La passe renvoie vers l'arbre de placement, sans le recopier.
+- `below-the-threshold, enumerates-no-destination` [2d0bce8d]: Une règle permanente, ou moins de trois sujets distincts, ne fait pas de module. La passe renvoie vers l'arbre de placement, sans le recopier.
 - `no-slot-for-a-module` [58c174bc]: Pas d'emplacement nouveau sauf si un vrai projet le remplirait autrement. Sinon, une capacité en plus, ou un module sans emplacement.
 - `refusals-not-guidance` [77e6a70f]: Ces règles sont écrites comme des refus, car un agent à qui l'on demande un module en créera un.
 - `who-checks-the-manifest` [3f69ae7e]: Le contrôle impose les champs du schéma de la fiche. L'audit vérifie qu'une publication nommée existe.

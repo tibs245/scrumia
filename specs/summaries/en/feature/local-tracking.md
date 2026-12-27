@@ -9,7 +9,7 @@
 - `for-whom` [f044562b]: They serve the project lead, the agent writing from a worktree, and the operator who sets the store up once.
 - `measure` [ee13d8c5]: We measure the absence of any stale view between the worktrees of a sprint that share the store.
 - `outside-the-repository` [5452b2bf]: The store lives outside the project folder, even as a file that git would ignore.
-- `one-store-for-all-worktrees, key-from-the-main-root` [d8138542]: All worktrees of a project share one store, whose key comes from the main root, unless an override replaces it.
+- `one-store-for-all-worktrees, key-from-the-main-root` [333bf3c8]: All worktrees of a project share one store, whose key comes from the main root, unless an override replaces it.
 - `common-dir-not-toplevel` [f75cb5bd]: The main root comes from `git rev-parse --git-common-dir`, never from `--show-toplevel`, which gives the worktree.
 - `project-name-is-not-the-key` [07b5c767]: The key does not come from the `<owner>/<repo>` name: two repositories with one name differ by their path.
 - `path-in-the-local-config, path-not-derived` [f10319a9]: The path is recorded in `.scrumia/config.local.yaml`, ignored by git, and is never derived from a name, `HOME` or a variable.
@@ -26,7 +26,6 @@
 - `out-of-scope-other-machines` [2390537b]: Out of scope: sharing one store across several machines, and any replication, which belong to another feature.
 - `no-screen-no-personal-data` [a9fcb266]: Out of scope: the store has no screen, and holds no personal data, only your own text.
 - `store, path-key` [d15982cd]: The store is the directory outside the repository that receives tracking data. One key, `tracker.store`, holds its path.
-- `config-local` [00a430b4]: `CONFIG_LOCAL` is the folder of the local file, set by `--config`, otherwise the project's `.scrumia` folder.
 - `key-derivation, hash-is-not-security` [f1a0067b]: The key is a SHA-256 digest of the canonical main root, cut to 16 characters. A collision is reported, and the tool does not pick a winner.
 - `key-override` [767ca473]: The variable `SCRUMIA_TRACKER_KEY`, when set, replaces the derived key, for a test or a deliberate share.
 - `taking-the-lock, why-mkdir` [3607ffcd]: The lock is a `mkdir` retried a bounded number of times, and removed on exit. Network drives are not supported.
@@ -38,7 +37,7 @@
 - `setup-step` [4d0d5cbd]: On a new machine the operator creates the folder once, its path coming from `scrumia-extends --print-tracker-key`.
 - `no-app` [f991898a]: No application implements this feature: the store stands in for it.
 - `outside-and-addressed-from-the-local-file` [b995ab42]: The spec says no tracking data is written in the repository, and that the local file alone gives the path.
-- `five-worktrees-one-store, a-write-is-seen-everywhere` [3cda70de]: Five worktrees derive the same store, and a write made in one is read by the others.
+- `five-worktrees-one-store, a-write-is-seen-everywhere` [6ede3255]: Five worktrees derive the same store, and a write made in one is read by the others.
 - `absent-store-is-named, existing-store-is-offered` [6986beea]: With no store, the spec names the expected path. A store found elsewhere is attached only after your agreement, with both paths shown.
 - `writing-discipline-is-stated` [e8b5fb61]: The spec sets the lock as an atomic `mkdir`, rejects `flock` and lock files, and says lost updates are prevented.
 - `precondition-and-costs-are-stated` [40ec1bc2]: The spec states the one-machine condition and lists the costs: clone, backup, move, delete and same name.

@@ -41,6 +41,8 @@
 - `never-over-somebody-else` answers `reliability`, `errors`: What an agent or a person changed in the files since the page was opened is not written over. The page says so, and offers to start again from what they say now.
 - `a-name-is-followed`: A rule that takes another name, or goes to another brick, is followed everywhere it was named: what replaces it, the summaries, the drawings, the journeys, the decisions and the ideas.
 - `drafts-wait`: What is written and not saved waits while the person reads other pages, and is there when they come back. It does not outlive the window.
+- `nothing-lost-in-silence` answers `reliability`: Closing the window or opening another project, with something written and not saved, asks first and names the pages it is on. Staying is the first answer. What was written in one project never shows in another.
+- `limit-quit-on-mac`: Known limit: on a Mac, quitting the whole application from its menu or with its shortcut does not ask.
 
 ## Screen
 
@@ -50,6 +52,7 @@
 - `one-line-at-a-time`: The page where a brick is written is laid out as the one where it is read: the same coloured head, the same lists in the same order, the same sentences at the same size. A sentence that speaks for several rules is one line there too. The parts the brick does not have are offered by name below.
 - `opens-over-the-page`: Pressing a line opens it over the page, in a large window that takes the whole screen when it is narrow. All there is to that line can be read and changed there. A shared brick opens with its whole page, and one of its lines opens over it, with a way back.
 - `fits-any-window` answers `accessibility`: The pages that write fit a narrow window and the widest letters, and are whole in the language of the interface.
+- `without-a-mouse` answers `accessibility`: Every page that writes can be used with the keyboard alone: a line is reached, opened, changed, closed and saved. Closing it gives the keyboard back to the line it came from.
 
 ### linking
 
@@ -101,10 +104,12 @@
 - `narrow-and-french` (a11y) proves `fits-any-window`: Given a narrow window, French and the widest letters, when the pages that write are opened, then nothing leaves the screen sideways and nothing is left in English. Test: `studio/tests/editing.js`.
 - `criterion-started-from-its-rule` (nominal) proves `what-a-criterion-proves`: Given a rule that nothing proves, when a criterion is started from it and saved, then the file says that this criterion proves this rule. Test: `studio/tests/editing.js`.
 - `proof-follows-its-rule` (nominal) proves `a-name-is-followed`: Given a rule renamed, moved or deleted in the studio, when it is recorded, then the criteria that proved it name it as it is now, or no more. Test: `a_criterion_follows_the_rules_it_proves`.
+- `leaving-asks` (limit) proves `nothing-lost-in-silence`: Given a sentence not saved, when the window is closed, then it says what would be lost; staying, the sentence is there; the same when another project is opened. Test: `studio/tests/editing.js`.
+- `written-with-the-keyboard` (a11y) proves `without-a-mouse`: Given a feature, when a sentence is reached, changed and saved with the keyboard alone, then its file holds the new sentence. Test: `studio/tests/editing.js`.
 
 ## Assessment
 
 - `reliability` (treated): Agents may write the same files while a person is editing them. Probability 2.
-- `accessibility` (treated): The rules cover narrow windows and large letters, not the keyboard or a screen reader. Probability 3.
+- `accessibility` (treated): No rule speaks of what a screen reader says. Probability 2.
 - `observability` (irrelevant): The person is at the screen when a save is refused and reads why at once.
 - `personal-data` (irrelevant): Only the text of the specs is written, and nothing about a person is kept.

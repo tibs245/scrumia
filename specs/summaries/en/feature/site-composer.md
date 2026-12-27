@@ -14,7 +14,7 @@
 - `honest-install-claim, unknown-module-never-installed` [8a1f90c5]: No command reads the generated file: the site describes the real steps. For an unknown module, it gives no command and says so.
 - `assembling-not-filling-a-form` [dfaa9062]: The composer is drawn as an assembly: six index rows set by choosing, not a form to fill.
 - `choosable-is-a-third-state` [d88115ac]: The composer draws no slot of its own, but adds a "choosable" state to each row.
-- `implementation-is-per-app` [faffcc41]: Only implementation repeats, as checkboxes per application. Other modules are offered once, with no split between filling and refining.
+- `implementation-is-per-app` [05785266]: Only implementation repeats, as checkboxes per application. The five other slots take one module each, and what fills no slot is offered once, apart.
 - `told-apart-by-colour` [84fe53b4]: Fills in the overview stay muted grey. Those in the composer, which record choices, use the human colour.
 - `consequence-said-three-times` [9552a550]: A declared slot left empty states its cost three times: in the option, in the row, and as a file comment, the only one that survives pasting.
 - `keyboard-reaches-everything` [f8ba1d4d]: Everything can be chosen and copied with the keyboard alone. A visible outline shows where you are, in both themes.
@@ -41,3 +41,4 @@
 - `choosing-without-javascript, free-entry-absent-without-script` [e5a1993f]: Without script, choosing an option updates the fill, and the free field does not appear. With script, it is the last option and opens only once checked.
 - `fills-read-as-decisions` [53262cc1]: Fills in the overview and in the composer have different colours, in light and dark themes.
 - `extended-past-the-six` [a960e7f0]: Past the six, modules that fill no slot are offered as additions, without a row. Choosing one updates both results, and choosing none stays complete.
+- `refusal-says-how-to-write-it, refused-key-explained` [f60a0d13]: A module name that is refused says why, and shows how to write it.

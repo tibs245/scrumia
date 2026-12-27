@@ -9,7 +9,7 @@
 - `measure` [c6b49aec]: Rien ne compte aujourd’hui combien de fois un refus a tenu ou a été franchi. Seule une relecture de la spécification et des échanges le vérifie.
 - `words-in-an-arbitration, verdict-line` [1b2d0568]: Un verdict est la réponse explicite d'un rôle : approuvé, avec réserves ou bloqué, signé sur le ticket.
 - `standing-roles, every-role-refuses-something` [dfd5c9db]: Quatre rôles permanents portent l'exécution, et chacun énonce son périmètre et son refus explicite.
-- `manager` [f55144fc]: Le manager tient le tableau, route les tickets et arbitre entre métier et tech. Il ne tranche ni règle métier, ni architecture, ni fusion finale.
+- `manager` [cce6a536]: Le manager tient le tableau, route les tickets et arbitre entre métier et tech. Il ne tranche ni règle métier, ni architecture, ni une fusion que vous n'avez pas permise d'avance.
 - `business` [8430f1e1]: Le métier garde les règles métier et leurs critères d'acceptation. Il laisse l'architecture au tech et les priorités au manager.
 - `tech` [c4774284]: Le tech garde l'architecture, les contrats d'API et la qualité du code. Il laisse les règles métier au métier.
 - `designer` [9e8b0516]: Le designer garde l'identité visuelle et la lisibilité. Il ne décide ni le message, ni l'architecture, ni une valeur déjà fixée par le design.

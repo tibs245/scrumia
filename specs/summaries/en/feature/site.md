@@ -2,3 +2,4 @@
 - `measure` [738473dd]: Nothing is measured: the site follows no visitor.
 - `two-languages` [8b8af9e6]: Every page exists in English and in French.
 - `the-guides` [ebf5da45]: The day-to-day guides are in the repository, not on the site.
+- `seen-once-published, page-that-does-not-answer` [a5d36ff6]: Once published, the site is opened to check that it answers. If not, whoever published it is told.

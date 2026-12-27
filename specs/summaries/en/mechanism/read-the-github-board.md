@@ -13,7 +13,7 @@
 - `settled-is-searched-in-issues` [06dbdea4]: Finished work leaves the board readings, so a search there finds nothing and seems to say it was never raised.
 - `closed-without-pr-group` [3e691eee]: A ticket closed without its work being merged, a duplicate included, leaves its column for a separate group, counted apart.
 - `three-groups` [b33f0778]: Columns, closed-without-pull-request and discussions split the answer without overlap, and the totals do not change. Whoever reads only the columns gets the work alone.
-- `short-read-confirmed` [6137439e]: A filtered, non-empty read is repeated, with pauses, until two successive results agree, within a limit of attempts. Its output does not change.
+- `short-read-confirmed` [ff7e5c32]: A filtered, non-empty read is repeated, twice more at most, until two results in a row agree. Each difference is a warning.
 - `state-in-one-call` [2745dbaa]: The state of the tickets is requested in one batched call, not one call per item.
 - `empty-filtered-read-is-suspect` [cebaa587]: An empty filtered read on a non-empty board is marked suspect. "Nothing to do" is never concluded without that signal.
 - `short-read-after-a-write` [f242ea7d]: A read taken just after cards moved, and too short, is told apart from a read at rest and is not presented as complete.

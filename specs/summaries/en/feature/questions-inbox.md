@@ -16,7 +16,7 @@
 - `beside-the-prompt` [81bf0db7]: Your answers leave with your next message. Your text is never changed.
 - `whose-words` [10969b3b]: What the agent wrote never passes for your words.
 - `what-to-do-next` [ce1129e4]: If the question blocks, the agent leaves what depends on it alone.
-- `what-an-answer-carries` [632a1387]: An answer comes back with its question, your notes and its ticket.
+- `what-an-answer-carries` [2a41cca9]: An answer comes back with its question, your notes and its ticket. The agent writes the decision on that ticket.
 - `shared-by-the-project` [941f353f]: Two windows on the same project share the inbox.
 - `dropped-after-thirty-days` [5253b0a0]: A delivered question goes away after 30 days. A waiting one never does.
 - `numbers-without-a-hash` [e5933d82]: It is written "question 3", without a hash, so that nobody takes it for a ticket.
@@ -31,3 +31,4 @@
 - `removed, dropped-from-delivery, dropped-from-asking` [27add4c8]: A question removed or too old goes away, and no other.
 - `band-counts, number-is-not-a-ticket` [171aa906]: The band counts right, and "question 3" is not taken for a ticket.
 - `tried-by-a-person` [d49c0977]: A person tried it for real.
+- `not-kept-is-said, question-not-kept, inbox-not-read` [723409f4]: If a question or an answer could not be kept on your machine, you are told, and nothing already there is erased.

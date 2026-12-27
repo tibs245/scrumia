@@ -23,3 +23,4 @@
 - `source-and-version-cited` [99698422]: Le README cite le site de la bibliothèque avec sa version majeure à côté. Une citation sans version est signalée.
 - `passes-the-gate` [eb7170a2]: Le contrôle de validation du dépôt passe, et il ne cite le module qu'une fois.
 - `nothing-where-not-listed` [4e7a9e6a]: Une application qui ne liste pas ce module n'en reçoit aucune consigne.
+- `sent-once, pressed-twice` [c15c4996]: Appuyer deux fois n'envoie pas un formulaire deux fois.

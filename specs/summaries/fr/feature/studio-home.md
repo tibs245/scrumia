@@ -18,7 +18,7 @@
 - `drawer` [f5058cdb]: Choisir une brique ouvre un panneau : à quoi elle sert, ce qu'elle contient, ses décisions, ses idées et ses liens. Sur une petite fenêtre, il couvre la page et garde le clavier jusqu'à sa fermeture.
 - `views` [09eb73d6]: Le menu range les écrans selon ce que vous venez faire. Un écran qui n'a rien à montrer n'y est pas. Le menu peut se replier.
 - `where-one-stands, the-way-back-is-written` [d5ed96e9]: Une ligne en haut dit où vous êtes et permet de revenir, étape par étape.
-- `movement-that-explains` [6924eb98]: De courts mouvements aident l'œil à suivre ce qui change. On peut les couper.
+- `movement-that-explains` [099daad4]: De courts mouvements, une demi-seconde au plus, aident l'œil à suivre ce qui change. On peut les couper.
 - `opening` [418deb7b]: Le logo fait patienter pendant la lecture du projet, puis s'ouvre sur lui. Un clic l'arrête aussitôt.
 - `to-do` [31b22ee2]: Ce qui vous attend : les questions ouvertes, les choix faits seul par un agent, les idées prêtes ou non triées, et ce qui ne colle pas.
 - `tickets-not-waited-for` [5e86bce3]: Les tickets ne sont pas dans cette liste. Ils ont leur propre écran.

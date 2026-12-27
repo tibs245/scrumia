@@ -53,7 +53,7 @@
 - `views`: A menu on the left leads to every screen, gathered by what one comes for: understand, decide, move forward, the project, then, apart, what holds for all one's projects. Journeys, contracts and data, tickets, documentation and links are there when the project or a module brings some. Tickets, branches and projects are in the window only. On a narrow screen the menu folds. On a wide one the person folds it to its pictures, and finds it so the next time.
 - `where-one-stands`: Under a screen of the menu, one line gives the way back from the menu to here, each step a link, and the menu marks the first of them. A brick shows its area, whatever way one came.
 - `previous`: On every page reached from another, a Previous button names the page one came from and goes back to it, where it was scrolled and with the drawer that was open. A page that leaves for another on its own, as when a decision is deleted, is not one of the steps. Opened directly, a page offers the one above it instead.
-- `movement-that-explains` answers `accessibility`: A screen appears, a drawer slides, a list unfolds, briefly, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
+- `movement-that-explains` answers `accessibility`: A screen appears, a drawer slides, a list unfolds, in half a second at most, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
 
 ### opening: Opening the window
 

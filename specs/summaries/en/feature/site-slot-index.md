@@ -11,3 +11,4 @@
 - `one-component-draws-a-slot` [059cb6c1]: In the design folder, one single element draws a slot, and the old card is gone.
 - `keyboard-in-both-themes` [a53732fe]: With the keyboard alone, Enter or Space opens every row, and a visible focus ring shows in light and dark themes.
 - `intro-names-the-rule-not-the-count` [24515183]: Reading the opening sentence in both languages, you find the meaning of a slot and no number.
+- `follows-the-configuration, row-that-lies` [09992150]: The list cannot go out of date: the site is not built when it differs from the real configuration.

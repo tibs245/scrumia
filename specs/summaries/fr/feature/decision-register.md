@@ -35,3 +35,4 @@
 - `archived-waits-no-more` [490aa113]: Une décision archivée quitte ce qui attend, et peut en ressortir telle quelle.
 - `cited-is-not-deleted` [f1b36a73]: Une décision encore citée par une règle n'est pas supprimée : le studio dit laquelle.
 - `architecture-choices` [8a10bde3]: Un choix sur la construction de tout le projet s'écrit ailleurs, dans son propre document.
+- `translation-that-fails, no-translator` [4473801e]: Si la traduction échoue, vous gardez l'original et vous lisez pourquoi.

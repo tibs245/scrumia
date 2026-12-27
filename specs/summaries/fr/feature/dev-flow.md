@@ -18,7 +18,7 @@
 - `gate-0` [4f63d960]: Avant tout ticket, un premier contrôle juge l'idée : l'agent propose, l'humain décide. Il bloque sur un refus, un réacheminement ou des questions restées ouvertes.
 - `five-criteria` [19e8a9fc]: Ce contrôle vérifie cinq points : problème réel, solution adaptée, fonctionnalité nommée ou exception d'amorçage, aucune règle contredite, critère vérifiable.
 - `four-outcomes` [b89019fb]: Le contrôle se termine de quatre façons : refusée avec son motif, réacheminée, en attente de réponses, ou prête à devenir des tickets.
-- `the-ticket-is-the-boundary` [be3e1e75]: Le ticket marque la frontière : il existe dès qu'il porte un critère vérifiable et nomme sa fonctionnalité.
+- `the-ticket-is-the-boundary` [c1370029]: Le ticket marque la frontière : il existe dès qu'il porte un critère vérifiable et nomme sa fonctionnalité. Un plus grand, fait pour être découpé, n'a pas besoin de critère.
 - `feature-to-be-created` [230dc835]: Un ticket qui crée sa fonctionnalité la nomme, et ses critères portent l'intention. Il n'est refusé que s'il ne nomme rien, même si ce nom n'existe pas encore.
 - `agents-decide-the-implementation` [b56960f5]: En exécution, les agents décident de la mise en œuvre, dans la portée du ticket.
 - `roles-decide-what-they-own` [edb57319]: Chaque rôle permanent décide dans son périmètre : le tech de l'architecture et de la qualité, le métier de la cohérence des règles métier.

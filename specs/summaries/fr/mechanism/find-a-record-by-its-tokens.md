@@ -8,3 +8,4 @@
 - `read-one-ticket, search-the-project` [cdfc4631]: Pour un ticket, on lit ses commentaires. Pour tout le projet, on cherche dans leur texte deux termes qui doivent être présents ensemble.
 - `pull-requests-too, limit-is-asked-for, on-both-carriers` [bf5a6f7e]: On cherche dans les tickets, puis dans les pull requests, et au-delà des 30 premiers résultats. Sinon il en manque, sans avertissement.
 - `found-without-opening-tickets` [bd839ffe]: Un enregistrement se retrouve par ses marqueurs sans parcourir le tableau. Un terme absent ne renvoie rien. Une recherche de tout le dépôt échoue.
+- `full-page-is-not-the-end, limit-reached` [d9d6ff79]: Quand une recherche est pleine, le compte rendu dit qu'il peut manquer des résultats.

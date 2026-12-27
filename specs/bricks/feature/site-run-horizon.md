@@ -27,6 +27,7 @@
 ### around: Place and legend
 
 - `the-section`: `#flow` stands between the hero and `#slots`. It is read, not acted on: nothing in it is a control. It is reached by scrolling or by the `#flow` anchor.
+- `follows-the-flow` answers `maintainability`: The steps are those of `feature/dev-flow`. A change to that path, or to who acts on it, corrects this section in both languages in the same pull request.
 - `legend-in-digits`: `.run-legend` stands directly under the run on the horizon and above it on the rail. It states the ratio in digits, `3 of 7` and `4 of 7`, never by a position such as "above the line", because the rail has no line to be above.
 - `three-moments`: Under the legend, the same three human steps are named in prose.
 
@@ -53,6 +54,7 @@
 - `readable-without-colour` (a11y) [AC-3] proves `split-without-colour`: Given a reader who cannot distinguish the human blue from the agent coral, or a greyscale print, when any step is read, then `.step-who` names the actor in words on both variants (an agent step is labelled `agent`, never left blank), the human mark is filled where the agent mark is a ring, and no step depends on its side of the line to be understood. Test: `tools/check_run_horizon.py`.
 - `one-animated-flare` (nominal) [AC-4] proves `one-flare`: Given the whole home page, when every `@keyframes` of `site/assets/style.css` is inspected, then exactly one animates a `box-shadow` and it is `bloom`; the only selector spending it contains `.step-human`, so the three human marks pulse on arrival, one idiom in three instances for the same state change (this step waits for you); the agent marks never bloom; and the standing lights (the primary control's glow, the limb's rim light, Hop's lit eye) are not animated, so are not flares. Test: `tools/check_run_horizon.py`.
 - `at-rest-without-motion` (a11y) [AC-4] proves `constraint/site-arrival-motion.nothing-waits-for-a-script`, `reduced-motion-is-read-not-run`: Given a reader with `prefers-reduced-motion: reduce` or with JavaScript disabled, when the run loads, then no mark blooms, every step is readable from the first frame and the marks are in their resting state. Test: none automated. Verified by reading the selectors of the `prefers-reduced-motion` block in `site/assets/style.css`.
+- `flow-changed` (limit) proves `follows-the-flow`: Given a pull request that adds a step to the path of a ticket, when it is reviewed, then the section shows that step in both languages, or the review asks for it. Test: none automated. Read the diff.
 
 ## Assessment
 

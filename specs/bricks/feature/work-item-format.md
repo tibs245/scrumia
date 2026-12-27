@@ -29,13 +29,14 @@
 
 - `judgement-ships-with-the-form` [BR-3] answers `duplication`: The form says how an issue is written and also decides whether a given issue meets it, both in one module: a check written apart from its rules is a second rendering, and it drifts.
 - `judged-by-one-text` [BR-3] answers `duplication`: Whether an issue may be started and whether it may be executed are one question asked at two moments, written once. Written twice, one gate accepts what the other refuses.
-- `severity-from-the-caller` [BR-3]: The form returns what it found; whether that stops the caller is the caller's decision. Refinement may refuse to promote an issue on the verdict under which execution proceeds with an alert: nobody is waiting on the first, the second is a run in flight.
+- `severity-from-the-caller` [BR-3]: The form returns what it found; whether that stops the caller is the caller's decision. Refinement may refuse to promote an issue on the verdict under which execution goes on once a person has authorised the gap: nobody is waiting on the first, the second is a run in flight.
 
 ### gaps: When something is missing
 
 - `someone-must-decide` [BR-4] answers `errors`: A form never refuses work outright: it raises what is missing and requires an explicit decision before the work goes on. Either the gap is fixed, or someone with the standing to do so authorises proceeding without it. Continuing on neither is not an answer.
 - `authorisation-is-human-and-specific` [BR-4] answers `security`: An authorisation is a human's, about this gap, on this work item, and recorded as such. It is not a mode switched on once, nor a level of autonomy covering everything in advance.
 - `nobody-there-stops-the-work` [BR-4]: Where there is nobody to decide, the work stops and escalates; alerting and proceeding would enforce nothing exactly where nothing is watching. The accepted price is that unattended work stops on gaps a person would wave through in seconds: the remedy is to fix the gap, not to widen the authorisation.
+- `without-a-form` answers `reliability`, `errors`: With no module in the `work-item-form` position, the tracker's own minimum stands (a criterion that can fail, a feature named) and the report says no form was read. A form that is declared and cannot be read is a gap like any other: someone decides.
 - `verdict-and-answer-recorded` [BR-4] answers `observability`: The verdict and the answer to it are recorded where the work item lives and outlive the run. That makes it countable how often a gap was waved through rather than closed, and which one: the sign that a rule is being routed around.
 
 ### writing: How rules are written
@@ -61,6 +62,7 @@
 - `nobody-to-decide` (limit) [AC-11] proves `nobody-there-stops-the-work`: Given a verdict reporting a missing element and a run with no human available to answer, when the work would otherwise go on, then it stops and escalates, and no authorisation is inferred from the silence, a level of autonomy or a mode set earlier. Test: none automated. Run unattended on an issue with a gap.
 - `record-outlives-the-run` (limit) [AC-12] proves `verdict-and-answer-recorded`: Given a run that starts work on an issue under an authorised gap, when it is interrupted before producing any other artefact, then the verdict and the authorisation are still readable against that issue, which can be counted as authorised rather than fixed. Test: none automated. Interrupt a run and read the issue.
 - `too-rich-form-says-so` (limit) [AC-14] proves `bounded-by-title-body-labels`: Given a form requiring something a title, a body and labels cannot express, when it is read, then it states which trackers can carry it, and a project composing it with one that cannot is told at composition time, not on the first issue. Test: none automated. Compose such a form with a strict tracker.
+- `declared-and-not-read` (limit) proves `without-a-form`: Given a project that declares a form module this machine lacks, when a ticket is to be executed, then the run asks before going on; in a project that declares none, it goes on and its report says so. Test: none automated. Run a ticket in both projects.
 
 ## Assessment
 

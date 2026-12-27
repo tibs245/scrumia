@@ -40,3 +40,6 @@
 - `proof-follows-its-rule` [6baf0d68]: When a rule changes name or goes away, its criteria are corrected.
 - `fits-any-window` [6267ad0d]: The writing pages fit a narrow window and large letters, fully in your language.
 - `groups-and-parts-are-kept` [c1957ac7]: A new group and a new part are written in the file, and nothing else moves.
+- `nothing-lost-in-silence, leaving-asks` [63adb6f3]: Closing the studio, or opening another project, warns you when something you wrote is not saved.
+- `limit-quit-on-mac` [ec7abe0c]: On a Mac, quitting the whole application does not warn yet.
+- `without-a-mouse, written-with-the-keyboard` [2b04d2f3]: Everything can be written and saved with the keyboard alone.

@@ -15,7 +15,7 @@
 - `settled-is-searched-in-issues` [5194c383]: Le travail fini sort des lectures du tableau : une recherche n'y trouve rien, et semble dire que le sujet n'a jamais été soulevé.
 - `closed-without-pr-group` [4e426c35]: Un ticket fermé sans que son travail soit intégré, un doublon compris, quitte sa colonne et rejoint un groupe à part, compté séparément.
 - `three-groups` [2d04869c]: Colonnes, fermés sans pull request et discussions se partagent la réponse sans recouvrement, et les totaux ne changent pas. Qui ne lit que les colonnes obtient le travail seul.
-- `short-read-confirmed` [e24204ca]: Une lecture filtrée et non vide est refaite, avec des pauses, jusqu'à ce que deux résultats successifs concordent, dans une limite de tentatives. Sa sortie ne change pas.
+- `short-read-confirmed` [b90b6ed5]: Une lecture filtrée et non vide est refaite, deux fois de plus au maximum, jusqu'à ce que deux résultats de suite concordent. Chaque écart est signalé.
 - `state-in-one-call` [1ab9bde6]: L'état des tickets est demandé en un seul appel groupé, et non un appel par élément.
 - `empty-filtered-read-is-suspect` [a3c25113]: Un filtre sans résultat sur un tableau non vide est marqué suspect. « Rien à faire » ne se conclut jamais sans ce signal.
 - `short-read-after-a-write` [de8e3826]: Une lecture faite juste après des déplacements de cartes, trop courte, se distingue d'une lecture au repos et n'est pas présentée comme complète.

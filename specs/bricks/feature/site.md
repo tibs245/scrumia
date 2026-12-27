@@ -18,6 +18,14 @@
 - `two-languages` (in): Every page exists in English and in French.
 - `the-guides` (out): How to use ScrumIA from day to day is in the documentation of the repository, not on these pages.
 
+## Rules
+
+- `seen-once-published` answers `observability`: Publishing ends by reading the live home page in both languages. When it does not answer, the publication is marked as failed, and GitHub writes to whoever started it. Nothing watches the site between two publications.
+
+## Criteria
+
+- `page-that-does-not-answer` (limit) proves `seen-once-published`: Given a publication after which the French home page answers an error, when the workflow ends, then it has failed. Test: none automated. Read `.github/workflows/pages.yml`.
+
 ## Assessment
 
 - `contracts` (irrelevant): This brick only groups the parts of a static site: nothing is sent between two apps.

@@ -15,7 +15,7 @@
 - `honest-from-creation` [26cc7042]: Created in a project, a module keeps the manifest it would have anywhere, minus only the fields false here. Promotion adds nothing on the way.
 - `demotion` [fe7eaef7]: A module serving one project moves back into it. Adopters are told through the versioning rule, or the gap is named.
 - `editing-is-the-same-pass, names-the-commit-signal` [ddbe2e19]: Changing a module follows the same steps and the same check, and old problems are shown apart. The change is labelled, without saying how big it is.
-- `below-the-threshold, enumerates-no-destination` [a30cd36a]: One standing rule, or fewer than about three distinct concerns, makes no module. The pass points to the placement tree and never copies it.
+- `below-the-threshold, enumerates-no-destination` [88b17f16]: One standing rule, or fewer than three distinct concerns, makes no module. The pass points to the placement tree and never copies it.
 - `no-slot-for-a-module` [90ea02a5]: No new slot unless a real project would fill it differently. Otherwise, one more capability, or a module filling no slot.
 - `refusals-not-guidance` [438a0d99]: These rules are written as refusals, because an agent asked for a module will create one.
 - `who-checks-the-manifest` [3c93a61e]: The check enforces the manifest's schema fields. The audit confirms that a named publication exists.

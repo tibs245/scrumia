@@ -44,7 +44,7 @@
 
 ### complete
 
-- `short-read-confirmed` [AC-4] answers `reliability`: A filtered, non-empty read confirms its own `totalCount` before returning: it issues the same query again, backing off between checks, until two consecutive reads agree or a small retry budget runs out. This is internal to `scrumia-board` and changes no output field.
+- `short-read-confirmed` [AC-4] answers `reliability`: A filtered, non-empty read confirms its own `totalCount` before returning: it issues the same query again, backing off between checks, until two consecutive reads agree, twice more at most. Each disagreement is a warning on its error output, so a count that never settled is not taken for a sure one. This is internal to `scrumia-board` and changes no output field.
 
 ### set-aside
 

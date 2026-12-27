@@ -33,3 +33,4 @@
 - `archived-waits-no-more` [73843b53]: An archived decision leaves what waits, and can be taken out as it was.
 - `cited-is-not-deleted` [8592fa0b]: A decision a rule still cites is not deleted: the studio says which one.
 - `architecture-choices` [9a61da6a]: A choice about how the whole project is built is written elsewhere, in its own record.
+- `translation-that-fails, no-translator` [0789ea81]: If the translation fails, you keep the original and read why.

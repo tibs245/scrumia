@@ -42,3 +42,6 @@
 - `proof-follows-its-rule` [08948250]: Quand une règle change de nom ou disparaît, ses critères sont corrigés.
 - `fits-any-window` [059c070c]: Les pages d'écriture tiennent dans une fenêtre étroite ou avec de grandes lettres, entièrement dans votre langue.
 - `groups-and-parts-are-kept` [755af062]: Un nouveau groupe et une nouvelle partie sont écrits dans le fichier, et rien d'autre ne bouge.
+- `nothing-lost-in-silence, leaving-asks` [98338cda]: Fermer le studio, ou ouvrir un autre projet, vous prévient si un texte n'est pas enregistré.
+- `limit-quit-on-mac` [d7d9937e]: Sur Mac, quitter toute l'application ne prévient pas encore.
+- `without-a-mouse, written-with-the-keyboard` [d34bb083]: On peut tout écrire et tout enregistrer au clavier seul.

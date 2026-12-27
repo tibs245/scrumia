@@ -13,7 +13,7 @@
 - `resembles-by-its-meaning` [1eeedb49]: Avec un modèle, deux textes qui veulent dire la même chose sont proches, quels que soient les mots ou la langue.
 - `two-lists` [0cb05f17]: Trois décisions ou idées sont montrées, puis cinq autres textes.
 - `never-refused-on-a-score` [d9e91665]: L'outil montre les plus proches ; c'est le lecteur qui juge si c'est la même chose.
-- `closest-both-ways, said-to-differ` [ea0d48b8]: Le studio montre deux phrases seulement si chacune est la plus proche de l'autre, et plus que d'habitude. Les règles qui se remplacent exprès, ou déjà liées, sont laissées de côté.
+- `closest-both-ways, said-to-differ` [1ef5147a]: Le studio montre deux phrases seulement si chacune est la plus proche de l'autre, et plus que d'habitude. Les règles qui se remplacent exprès, ou déjà liées, sont laissées de côté.
 - `what-is-indexed` [afa9a43c]: Chaque texte est comparé avec son titre, et un long document paragraphe par paragraphe.
 - `model-per-project, default-model` [740fd46c]: Le projet choisit le modèle et l'endroit où il tourne. Sinon, c'est `voyage-4-nano`, sur votre machine, avec Ollama.
 - `recommended-on-ovh` [d8110d60]: Sans modèle sur la machine, `Qwen3-Embedding-8B` chez OVH est celui conseillé.

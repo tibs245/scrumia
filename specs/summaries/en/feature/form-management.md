@@ -21,3 +21,4 @@
 - `source-and-version-cited` [790249d9]: The README cites the library's website with its major version beside it. A citation without the version is a finding.
 - `passes-the-gate` [afffae4f]: The repository's validation check passes, and it lists the plugin once.
 - `nothing-where-not-listed` [b24fbc85]: An app that does not list this module gets none of its directives.
+- `sent-once, pressed-twice` [2fb688c3]: A form cannot be sent twice by pressing twice.

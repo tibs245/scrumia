@@ -27,6 +27,11 @@
 
 - `code-not-read` (out): What a change reaches is worked out from the specs: the code is not looked at.
 
+## Rules
+
+- `half-written-file` answers `errors`: A file that cannot be read, or not whole, never empties the window: all the rest is shown, and To do names that file and what is wrong in it. It is right again by itself once the file is.
+- `read-at-once` answers `performance`: A project of a thousand bricks is read in less than a second on an ordinary computer.
+
 ## Screen
 
 ### page: Reading one brick
@@ -38,7 +43,7 @@
 - `one-rule-one-page`: A rule, a constraint or a criterion opens on a page of its own: its whole sentence, the feature or the brick it is in, the criteria that prove it or the rules it proves, and every feature that follows it, whether that is one or the whole product.
 - `read-by-subject`: A page is read by subject: each group folds its rules, screens and criteria under its name and one sentence, so the page is short first and opens where the person looks. The lists by type stay one press away. A group is not a feature: the page says so.
 - `general-view-then-flat`: A feature made of others shows its parts in the tree, each with what it is for, unfolding on what it includes. Laid flat, it shows all that its parts hold on one page, each line naming the part it comes from.
-- `place-in-the-tree`: Every page about a brick, a group or a rule shows the tree around it, open: its area and the features above it, itself marked, then what is under it, parts, groups and shared bricks. Each leads to its page. A shared brick shows who uses it. More than a few of them fold under one line.
+- `place-in-the-tree`: Every page about a brick, a group or a rule shows the tree around it, open: its area and the features above it, itself marked, then what is under it, parts, groups and shared bricks. Each leads to its page. A shared brick shows who uses it. More than eight of them fold under one line.
 - `one-group-one-page`: A group opens on a page of its own: its name, its sentence, its place in the tree, then all it holds by type with what proves it. In the window, one edits it from there.
 - `where-it-belongs`: A shared brick says where it belongs: the one feature that uses it, the closest above several, an area, or the whole product with the reason.
 - `why-a-shared-brick`: A constraint opens on what it protects, a mechanism or a kind of data on what it serves, each with where it comes from, before what it asks for. The drawer says it first, and so does one of its rules when it is opened from a feature. An origin nobody wrote down is said to be missing.
@@ -103,6 +108,8 @@
 - `criterion-leads-to-its-rule` (nominal) proves `rules-and-their-criteria`: Given a criterion that proves a rule, when their feature is read, then the rule says how many prove it and opens on that criterion, and the criterion leads to the rule; a rule that none proves says so. Test: `studio/tests/page.js`.
 - `rule-page-shows-its-use` (nominal) proves `one-rule-one-page`, `read-by-subject`, `general-view-then-flat`, `where-it-belongs`: Given a rule of a constraint several features include, when it is opened from a subject of one of them, then its page names its criteria and all these features. Given a part, when its page opens, then it is marked in the tree there, which leads to its parent. Given a parent feature, when it is laid flat, then the rules of its parts are on its page, and a brick only they share says it belongs there. Test: `studio/tests/page.js`.
 - `tree-and-group-in-sight` (nominal) proves `place-in-the-tree`, `one-group-one-page`: Given a feature with groups, when its page opens, then the tree shows its parent and its groups with nothing to unfold, and choosing a group opens a page with every rule it holds. Test: `studio/tests/page.js`.
+- `broken-meanwhile` (limit) proves `half-written-file`: Given a project on screen, when an agent leaves one of its files half written, then the features are still there and To do names the file; when the file is finished, then To do says nothing of it. Test: `studio/tests/window.js`.
+- `thousand-bricks` (limit) proves `read-at-once`: Given a project of a thousand bricks, when it is checked by the released engine, then the answer comes within a second. Test: none automated. Time `scrumia-spec check` on such a project.
 
 ## Assessment
 

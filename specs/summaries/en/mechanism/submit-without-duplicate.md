@@ -11,7 +11,7 @@
 - `resembles-by-its-meaning` [904f6906]: With a model, texts that mean the same are close, whatever the words or the language.
 - `two-lists` [20b6f989]: Three decisions or ideas are shown, then five of the rest.
 - `never-refused-on-a-score` [638f038d]: The tool shows the nearest; the reader judges whether it is the same thing.
-- `closest-both-ways, said-to-differ` [c1b6ca8c]: The studio shows two sentences only when each is the closest to the other, and more than usual. Rules that replace one another on purpose, or are linked already, are left out.
+- `closest-both-ways, said-to-differ` [373aeaba]: The studio shows two sentences only when each is the closest to the other, and more than usual. Rules that replace one another on purpose, or are linked already, are left out.
 - `what-is-indexed` [3d6567b7]: Each text is compared with its title, and a long document paragraph by paragraph.
 - `model-per-project, default-model` [3d9604db]: The project chooses the model and where it runs. Unless it says otherwise, it is `voyage-4-nano`, on your own machine, with Ollama.
 - `recommended-on-ovh` [cd91ace1]: Without a model on the machine, `Qwen3-Embedding-8B` at OVH is the one advised.

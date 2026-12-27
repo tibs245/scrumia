@@ -16,7 +16,7 @@
 - `read-by-subject` [bb435ed7]: A page is read by subject: each group of rules shows its name and one sentence, and opens. A group is not a feature.
 - `replaced-rules-are-hidden, replaced-rule-crossed-out` [e24dc8e1]: A rule replaced for this feature is hidden. One choice shows it crossed out, with the one that replaces it.
 - `general-view-then-flat` [8585081b]: A parent feature shows its parts and what each is for. Laid flat, it shows everything they hold on one page.
-- `place-in-the-tree, tree-and-group-in-sight` [6cbf9129]: Every page shows the tree around what one reads: what is above it, itself, then what is under it. Nothing to unfold.
+- `place-in-the-tree, tree-and-group-in-sight` [0ff62523]: Every page shows the tree around what one reads: what is above it, itself, then what is under it. Nothing to unfold.
 - `one-group-one-page` [4e303501]: A group of rules has its own page, with all it holds and what proves it. In the window, it is edited from there.
 - `scope-is-folded` [e72c81e5]: The scope stays folded: one click opens it.
 - `where-it-belongs` [48881039]: A shared brick says where it belongs, from a single feature to the whole product.
@@ -54,3 +54,5 @@
 - `what-a-change-reaches, impact-is-counted` [afd59453]: The page says what a change would touch: features, those without a test, apps and contracts.
 - `circles-are-shown, circle-said-once` [b328cc32]: Apps or data that depend on each other in a circle are shown once, with a way to undo it.
 - `advice-before-a-change, advice-has-its-reason` [eee91c03]: It then says what is better done before the change, each time with the reason.
+- `half-written-file, broken-meanwhile` [f891d4db]: A file an agent left half written does not empty the window: the rest is shown, and To do says which file is wrong.
+- `read-at-once, thousand-bricks` [dc853798]: Even a very large project is read in less than a second.

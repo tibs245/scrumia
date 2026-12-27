@@ -13,13 +13,13 @@
 - `closed-catalogue` [6e26dbe5]: Seuls les événements listés dans la spécification sont mesurés. Un événement du code absent de cette liste est un écart.
 - `one-module-owns-the-tracker` [a0107fc4]: Un seul module gère le traqueur. Les pages déclarent leurs événements par attribut, et rien d'autre ne touche à sa file d'attente.
 - `cleaned-addresses` [d46a6b9c]: L'adresse envoyée est le modèle du chemin, sans requête ni fragment. Le référent est réduit à son origine.
-- `production-only, browser-signals` [46fec241]: Rien n’est mesuré hors du site en ligne. Rien n’est chargé ni envoyé si le navigateur demande de ne pas être suivi, ce qui est vérifié avant chaque envoi.
+- `production-only, browser-signals` [4c2439ce]: Rien n'est mesuré hors du site en ligne. Rien ne démarre et rien n'est envoyé si le navigateur demande de ne pas être suivi, ce qui est vérifié avant chaque envoi.
 - `objection-that-lasts` [b55f8e49]: Une personne peut refuser depuis la politique de confidentialité, et le refus dure plus longtemps que la mesure. S’il est illisible, rien n’est envoyé.
 - `control-accessibility-elsewhere` [01a563da]: Rendre le bouton de refus utilisable par tous relève d’une autre fonctionnalité. Seule l’annonce de son état est traitée ici.
 - `checklist-of-closed-questions` [1e1499f4]: Les conditions de la dispense forment une liste de questions fermées. Suivre les campagnes est hors dispense et s'écrit comme une interdiction.
 - `which-regulator` [1690b402]: Le module nomme l'autorité française de protection des données dont il s'inspire. Un projet sous une autre autorité remplace la liste et garde la structure.
 - `sent-directly` [01b330fe]: Le module envoie lui-même ses données sur le domaine du site, avec les seules clés prévues, sans charger le script de l'outil.
-- `proxy-opens-one-route` [8bdc9565]: Le proxy ne relaie que la route de collecte, sous conditions. Il écrit lui-même l'adresse du visiteur et ne journalise pas cette route.
+- `proxy-opens-one-route` [b46aca12]: Le proxy ne relaie que la route de collecte, et seulement de petites requêtes venues du site. Il écrit lui-même l'adresse du visiteur et ne journalise pas cette route.
 - `after-the-page` [31b3befb]: La mesure démarre quand la page est chargée et au repos. Aucune de ses pannes n'atteint la page, et un test le prouve.
 - `tool-and-database-apart` [ff061794]: L'outil a sa propre base, lue par aucun rôle de l'application, et n'appelle rien à l'extérieur. Son administration reste hors d'Internet.
 - `no-cookie-is-not-no-tracker` [3378c931]: « Pas de cookie » ne vaut pas « pas de traceur » : les données stockées avec un identifiant calculé sont pseudonymes, jamais anonymes.
@@ -46,3 +46,4 @@
 - `failure-reaches-the-page` [32882b20]: Un module sans les trois tests d'échec de l'envoi est signalé. Un module qui démarre après le chargement et les passe ne l'est pas.
 - `shared-database` [e54190d5]: Un outil logé dans la base de l'application, lu par un de ses rôles, ou sans conservation ni purge, est signalé.
 - `generic-and-passes-the-gate` [0caaf0b6]: Les deux contrôles passent, aucun fichier ne nomme un projet ou un ticket, et les outils cités ne sont que des exemples.
+- `silence-is-noticed, visit-found-after-a-release` [12d26ef6]: Après chaque mise en ligne, quelqu'un vérifie qu'une visite est bien comptée. Une semaine sans aucune visite est une panne.

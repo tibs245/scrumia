@@ -16,7 +16,7 @@
 - `aspects` [dfa446ab]: Le projet allume ou éteint chaque aspect : contrats, redites, sécurité, surveillance, vitesse, fiabilité, facilité d'entretien, données personnelles, accessibilité et gestion d'erreurs. Il peut ajouter les siens.
 - `switched-off` [f8f728ec]: Un aspect éteint n'est ni demandé, ni compté, ni montré. Ce que les spécifications en disent reste.
 - `areas` [0685b9d7]: Le projet peut ne mesurer que certains domaines. Une brique partagée est mesurée si une fonctionnalité mesurée l'inclut.
-- `set-aside` [dd4d5b4e]: Un aspect écarté est laissé de côté exprès ou sans objet, et dit toujours pourquoi. Sans objet compte comme traité.
+- `set-aside` [c3ca3759]: Un aspect écarté est laissé de côté exprès ou sans objet, et dit toujours pourquoi. Sans objet compte comme traité.
 - `included-answers` [d302d406]: Une brique partagée peut répondre pour une fonctionnalité, et elle est nommée. Ses risques sont montrés à part.
 - `no-rule-on-an-aspect-set-aside` [1f32898c]: Une règle sur un aspect que la même brique écarte est montrée comme une contradiction. La vérification des spécifications n'en dit rien.
 - `counted-then-read-again` [606443e3]: Le studio compte, un agent signale ce qui est flou ou dit deux fois, et une personne confirme.

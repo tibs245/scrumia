@@ -11,13 +11,13 @@
 - `closed-catalogue` [43a15bcc]: Only the events listed in the specification are measured. An event in the code but missing from that list is a gap.
 - `one-module-owns-the-tracker` [8f38ab71]: One module owns the tracker. Pages declare their events by attribute, and nothing else touches its queue.
 - `cleaned-addresses` [eea6be7c]: The address sent is the page path's template, without query or fragment. The referrer is reduced to its origin.
-- `production-only, browser-signals` [8908d958]: Nothing is measured outside the live site. Nothing is loaded or sent when the browser asks not to be tracked, and this is checked before each send.
+- `production-only, browser-signals` [b93eb384]: Nothing is measured outside the live site. Nothing starts and nothing is sent when the browser asks not to be tracked, and this is checked before each send.
 - `objection-that-lasts` [9211a323]: A person can refuse from the privacy policy, and the refusal lasts longer than the measurement. If it cannot be read, nothing is sent.
 - `control-accessibility-elsewhere` [621a21c2]: Making the refusal button usable by everyone belongs to another feature. Only the announcement of its state is covered here.
 - `checklist-of-closed-questions` [ddd64197]: The exemption conditions are a checklist of closed questions. Campaign tracking falls outside the exemption and is written as a prohibition.
 - `which-regulator` [39d9adad]: The module names the French data-protection authority it draws on. A project under another authority replaces the checklist and keeps the structure.
 - `sent-directly` [d54df5d8]: The module sends its own data to the site's domain, with only the listed keys, and without loading the tool's script.
-- `proxy-opens-one-route` [0223ca27]: The proxy relays only the collection route, under stated conditions. It writes the visitor's address itself and keeps no log of that route.
+- `proxy-opens-one-route` [623e43a7]: The proxy relays only the collection route, and only for small requests coming from the site. It writes the visitor's address itself and keeps no log of that route.
 - `after-the-page` [d58f9e23]: Measurement starts after the page has loaded and gone idle. No failure reaches the page, and a test proves it.
 - `tool-and-database-apart` [7c219393]: The tool has its own database, read by no application role, and makes no outside call. Its administration stays off the Internet.
 - `no-cookie-is-not-no-tracker` [0e272f58]: "No cookie" does not mean "no tracker". Data stored with a computed identifier is pseudonymous, never anonymous.
@@ -44,3 +44,4 @@
 - `failure-reaches-the-page` [6b6b72d1]: A module without the three tests for a failed send is reported. A module that starts after load and passes them is not.
 - `shared-database` [6e0dcbc4]: A tool stored in the application's database, read by one of its roles, or with no retention or purge, is reported.
 - `generic-and-passes-the-gate` [cfd039e7]: Both checks pass, no file names a project or a ticket, and the tools named are only examples.
+- `silence-is-noticed, visit-found-after-a-release` [bb0b0b68]: Someone checks after each release that a visit is counted. A week with none is a failure.

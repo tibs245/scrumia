@@ -18,7 +18,7 @@
 - `beside-the-prompt` [f7f0d249]: Vos réponses partent avec votre prochain message. Votre texte n'est jamais modifié.
 - `whose-words` [02639682]: Ce que l'agent a écrit ne passe jamais pour vos mots.
 - `what-to-do-next` [48f6cd50]: Si la question bloque, l'agent ne touche pas à ce qui en dépend.
-- `what-an-answer-carries` [01ad7fbf]: Une réponse revient avec sa question, vos notes et son ticket.
+- `what-an-answer-carries` [69ef1be8]: Une réponse revient avec sa question, vos notes et son ticket. L'agent écrit la décision sur ce ticket.
 - `shared-by-the-project` [7c974a9b]: Deux fenêtres du même projet partagent la boîte.
 - `dropped-after-thirty-days` [f83190d8]: Une question livrée disparaît après 30 jours. Une question en attente, jamais.
 - `numbers-without-a-hash` [44bec21f]: On écrit « question 3 », sans dièse, pour ne pas la prendre pour un ticket.
@@ -33,3 +33,4 @@
 - `removed, dropped-from-delivery, dropped-from-asking` [f215d3dd]: Une question retirée ou trop ancienne disparaît, et pas une autre.
 - `band-counts, number-is-not-a-ticket` [30e64ca0]: Le bandeau compte juste, et « question 3 » n'est pas prise pour un ticket.
 - `tried-by-a-person` [356356ad]: Une personne l'a essayée pour de vrai.
+- `not-kept-is-said, question-not-kept, inbox-not-read` [4cc7ac6e]: Si une question ou une réponse n'a pas pu être gardée sur votre machine, on vous le dit, et rien de ce qui y était n'est effacé.

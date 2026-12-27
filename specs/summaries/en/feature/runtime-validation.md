@@ -7,7 +7,7 @@
 - `measure` [e18da40f]: Nothing counts today how many trust boundaries a project actually validates.
 - `schema-is-the-source-of-truth` [b41bc1be]: The data type comes from the schema, the description of the expected data. It is never written a second time.
 - `anchored-at-the-boundary` [29848d6e]: Data is checked where it enters the application, not at every internal step.
-- `errors-carry-a-message` [bd0d4445]: When a person reads the error, it says which field is wrong. Internal checks do not need this.
+- `errors-carry-a-message` [248f14b6]: When a person reads the error, it says which field is wrong. Internal checks do not need this.
 - `documentation-is-the-single-source` [e7162e09]: The rules follow the documentation of Zod, the checking library.
 - `solid-validation` [236a50e7]: The module checks data as the library documents it, not as fashion or habit says.
 - `no-dependency-on-forms` [0537b64d]: Forms belong to another feature. Zod can be used without them.

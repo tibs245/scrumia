@@ -7,7 +7,7 @@
 - `measure` [49e54dab]: Nothing counts today how often a role's refusal held or was crossed. Only a reading of the spec and the exchanges checks it.
 - `words-in-an-arbitration, verdict-line` [ae93914a]: A verdict is a role's explicit answer: approved, with reservations, or blocked, signed on the ticket.
 - `standing-roles, every-role-refuses-something` [20155de4]: Four standing roles carry the work, and each states its scope and its explicit refusal.
-- `manager` [38b4271b]: The manager keeps the board, routes tickets and settles business against tech. It never decides a business rule, the architecture, or the final merge.
+- `manager` [e29e6a89]: The manager keeps the board, routes tickets and settles business against tech. It never decides a business rule, the architecture, or a merge you did not allow beforehand.
 - `business` [8af72b45]: Business owns business rules and their acceptance criteria. It leaves the architecture to tech and the priorities to the manager.
 - `tech` [07570e44]: Tech owns the architecture, API contracts and code quality. It leaves business rules to business.
 - `designer` [fab52679]: The designer owns visual identity and legibility. It never decides the message, the architecture, or a value the design already sets.

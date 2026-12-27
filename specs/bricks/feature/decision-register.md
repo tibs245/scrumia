@@ -37,6 +37,7 @@
 
 - `translation-only-helps-reading`: A decision is written in the language of the project alone. A translation is made for the person who asks, by the `claude` command of their machine, and forgotten once they decide or the window closes. No file holds it, and what is recorded is the original or the person's own words.
 - `doubtful-translation-refused`: A sentence whose numbers or names in backticks changed stays in the original. When the sentences do not match one for one, the whole translation is refused.
+- `translation-that-fails` answers `errors`: When the translation cannot be made, the original stays on the page, a line says why in plain words, and it can be asked again.
 
 ### keeping: Writing down and putting away
 
@@ -81,6 +82,7 @@
 - `named-then-asked` (nominal) proves `who-is-asked`, `data/decider.asked-by-domain-and-impact`: Given someone added in the settings for every domain, when a question that waits is opened, then it shows it is asked of them. Test: `studio/tests/window.js`.
 - `archived-waits-no-more` (nominal) proves `archived-or-deleted`: Given a decision that waits, when it is archived, then it leaves what waits and its file stays; taken out of the archive, the file is as it was. Test: `studio/tests/window.js`.
 - `cited-is-not-deleted` (limit) proves `archived-or-deleted`: Given a decision a brick cites, when it is deleted, then it is refused and names the brick. Test: `a_decision_put_away_asks_nothing_and_one_that_is_cited_is_not_deleted`.
+- `no-translator` (limit) proves `translation-that-fails`: Given a computer without Claude Code, when a translation is asked for, then the original is still there and a line says that Claude Code is missing. Test: none automated. Tried on such a computer.
 
 ## Assessment
 
