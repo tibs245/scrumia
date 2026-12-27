@@ -128,6 +128,8 @@ A ticket that repairs what a rule or a criterion already promises carries the la
 
 A bug reported without a feature: find which one with the specs module, write its name in the issue. If none fits, say so on the issue; a feature nobody described is the first thing missing.
 
+Only where the project composes `scrumia-maturity`, whose row is then in the table of Step 2: propose the two lines `Impact:` and `Probability:`, each from 1 to 4, on the scale that row points to. They are optional. A bug without them is refined and counted like any other, so their absence keeps nothing in `Backlog`.
+
 ## Step 6b — Write the footprint
 
 The footprint replaces the free-text scope: four entries under *Additional information*, under a `Footprint` heading, one bullet each, items separated by `;`:

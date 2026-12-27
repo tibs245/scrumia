@@ -39,6 +39,7 @@ scrumia-board <command> [args]
   issues --search <terms> [--limit N]
                                 Search issues in every state — not the board
   bugs [<feature>]              Open issues labelled as bugs, counted by the feature they name
+  bugs --recent [<feature>]     Bugs created in the last 120 hours, open or closed
 
 `read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text and the labels' colours too.
 `overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
@@ -46,7 +47,9 @@ scrumia-board <command> [args]
 why it takes no --state flag and always covers open and closed alike. --limit defaults to
 30 and the answer reports truncated when it is reached.
 `bugs` takes any label that says bug (`bug`, `type: bug`). Those that name no feature are under
-`unnamed`: they count for none until someone says which.
+`unnamed`: they count for none until someone says which. With --recent, each also carries
+`impact` and `probability`, read from its lines `Impact: 1-4` and `Probability: 1-4`, null without
+one; a bug closed as not planned or as a duplicate is left out.
 `read` lifts items labelled "discussion" out of `columns` into `discussions`: they are
 not work waiting to be started. They are still returned and still counted.
 A ticket closed outside the done column, or closed as not planned or as a duplicate
@@ -620,37 +623,63 @@ cmd_issues() {
      issues: map({number, title, state, url, labels: [.labels[].name]})}' <<<"$out"
 }
 
+RECENT_HOURS=120
+
 # The issues, not the board: a bug somebody reported and nobody carded is still a bug. What a
 # ticket only waits for, or asks to check again, is not where the bug is.
 cmd_bugs() {
-  [ $# -le 1 ] || usage
-  local wanted="${1:-}" all="[]" page=1 out truncated=false
+  local wanted="" since="" query="state=open" all="[]" page=1 out truncated=false
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      # Computed by jq: `date` takes a past day in two ways, GNU's and BSD's.
+      --recent) since=$(jq -nr --argjson h "$RECENT_HOURS" 'now - $h * 3600 | floor | todate')
+                query="state=all&sort=created&direction=desc" ;;
+      -*) usage ;;
+      *) [ -z "$wanted" ] || usage; wanted="$1" ;;
+    esac
+    shift
+  done
   while :; do
-    out=$(gh api "repos/$REPO/issues?state=open&per_page=100&page=$page" 2>&1) || die "issue list failed: $out"
+    out=$(gh api "repos/$REPO/issues?$query&per_page=100&page=$page" 2>&1) || die "issue list failed: $out"
     all=$(jq -s 'add' <(printf '%s' "$all") <(printf '%s' "$out")) || die "issue list failed: not JSON"
     [ "$(jq length <<<"$out")" -eq 100 ] || break
+    # Newest first: once one is too old, so are all the next.
+    [ -z "$since" ] || jq -e --arg since "$since" '.[-1].created_at >= $since' >/dev/null <<<"$out" || break
     [ $page -lt 20 ] || { truncated=true; break; }
     page=$((page + 1))
   done
 
-  jq --arg wanted "$wanted" --argjson truncated "$truncated" '
+  jq --arg wanted "$wanted" --arg since "$since" --argjson truncated "$truncated" '
     def named:
       [foreach (split("\n")[] | rtrimstr("\r")) as $line (false;
          if ($line | startswith("## ")) then ($line[3:] | IN("Has to land first", "Features to check again")) else . end;
          select(not) | $line)]
       | [.[] | scan("(?<![a-zA-Z0-9_-])(?:features/[a-z0-9-]+|feature)/([a-z0-9]+(?:-[a-z0-9]+)*)") | "feature/" + .[0]]
       | unique;
+    # `**Impact**: 3`, `- Impact : 3`. Anything outside 1-4 is no level.
+    def level($word):
+      [split("\n")[] | gsub("[*_`\r]"; "") | capture("^\\s*(?:- )?\\s*" + $word + "\\s*:\\s*(?<n>[1-4])\\s*$"; "i") | .n | tonumber][0];
     (if $wanted == "" or ($wanted | startswith("feature/")) then $wanted else "feature/" + $wanted end) as $wanted
     # GitHub lists pull requests among the issues.
     | map(select(.pull_request | not) | select(any(.labels[].name; test("(^|[^a-z])bugs?([^a-z]|$)"; "i")))
-          | {number, title, url: .html_url, features: ((.title + "\n" + (.body // "")) | named)})
+          | . + {features: ((.title + "\n" + (.body // "")) | named)})
     | map(select($wanted == "" or (.features | index($wanted)))) as $bugs
-    | {ok: true, surface: "issues", states: "open", count: ($bugs | length),
-       truncated: $truncated,
-       by_feature: ([$bugs[] | .number as $n | .features[] | select($wanted == "" or . == $wanted) | {feature: ., n: $n}]
-         | group_by(.feature) | map({feature: .[0].feature, count: length, tickets: map(.n)}) | sort_by(-.count, .feature)),
-       unnamed: [$bugs[] | select(.features == []) | .number],
-       bugs: $bugs}' <<<"$all"
+    | def unnamed: map(select(.features == []) | .number);
+      if $since == "" then
+        {ok: true, surface: "issues", states: "open", count: ($bugs | length),
+         truncated: $truncated,
+         by_feature: ([$bugs[] | .number as $n | .features[] | select($wanted == "" or . == $wanted) | {feature: ., n: $n}]
+           | group_by(.feature) | map({feature: .[0].feature, count: length, tickets: map(.n)}) | sort_by(-.count, .feature)),
+         unnamed: ($bugs | unnamed),
+         bugs: ($bugs | map({number, title, url: .html_url, features}))}
+      else
+        # Closed as not planned or as a duplicate: it was no bug, or it is counted already.
+        ($bugs | map(select(.created_at >= $since and (.state_reason | IN("not_planned", "duplicate") | not)))) as $recent
+        | {ok: true, surface: "issues", states: "all", since: $since, truncated: $truncated,
+           bugs: ($recent | map({number, title, url: .html_url, state, created_at, features,
+                                 impact: ((.body // "") | level("impact")), probability: ((.body // "") | level("probability"))})),
+           unnamed: ($recent | unnamed)}
+      end' <<<"$all"
 }
 
 command -v gh >/dev/null 2>&1 || die "gh not found — install the GitHub CLI"

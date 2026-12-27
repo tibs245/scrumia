@@ -23,6 +23,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-board bugs [<feature>]` counts the open bugs by the feature they name, and lists those
   that name none. `scrumia-refine` gives the label, `scrumia-status` reports the count, and
   `scrumia-project-setup` creates `bug` where it is missing (#490).
+- `scrumia-board bugs --recent [<feature>]` gives the bugs created in the last 120 hours, open or
+  closed, with their `Impact:` and `Probability:` lines. `scrumia-refine` proposes those two lines
+  where the project composes `scrumia-maturity`.
 - A page of advice on what to let merge without a person, shown in the documentation of ScrumIA
   Studio.
 

@@ -454,6 +454,52 @@ jq '. + [range(6; 101) | {number: ., title: "Other", labels: [], body: ""}]' "$B
 OUT=$(bugs pay | jq -c '[.by_feature[0].tickets, .truncated]')
 check "a full page is followed by the next one" "$([ "$OUT" = '[[1,2,101],false]' ] && echo true || echo false)" "got: $OUT"
 
+# --- the bugs of the last 120 hours ---
+RECENT_DIR="$WORKDIR/recent"; mkdir -p "$RECENT_DIR"
+cat > "$RECENT_DIR/gh" <<'STUB'
+#!/usr/bin/env bash
+asked="repos/acme/widgets/issues?state=all&sort=created&direction=desc&per_page=100&page="
+case "$1 $2" in
+  "api $asked"*) page="$FIXTURE_DIR/page-${2#"$asked"}.json"; [ -f "$page" ] || { echo "page not expected: $2" >&2; exit 1; }; cat "$page" ;;
+  *) echo "unstubbed gh call: $*" >&2; exit 1 ;;
+esac
+STUB
+chmod +x "$RECENT_DIR/gh"
+recent() { FIXTURE_DIR="$RECENT_DIR" PATH="$RECENT_DIR:$PATH" SCRUMIA_CONFIG="$WORKDIR/.scrumia/config.yaml" "$BOARD_SH" bugs "$@"; }
+jq -n '
+  def ago($h): now - $h * 3600 | floor | todate;
+  def bug($n; $h; $more): {number: $n, title: "feature/pay", html_url: "u\($n)", state: "open", state_reason: null,
+                           created_at: ago($h), labels: [{name: "bug"}], body: ""} + $more;
+  [bug(9; 1; {body: "**Impact** : 3\r\n- Probability:  2 \r\nPaid twice"}),
+   bug(8; 2; {state: "closed", state_reason: "completed", body: "Impact: 5\nProbability: high"}),
+   bug(7; 3; {state: "closed", state_reason: "not_planned"}),
+   bug(6; 4; {state: "closed", state_reason: "duplicate"}),
+   bug(5; 5; {title: "It is slow", body: null}),
+   bug(4; 6; {labels: [{name: "debug"}]}),
+   bug(3; 7; {pull_request: {}}),
+   bug(2; 119; {title: "feature/basket", body: "The impact: 4 of them. Impact: 1-4"}),
+   bug(1; 121; {})]' > "$RECENT_DIR/page-1.json"
+OUT=$(recent --recent | jq -c '[.states, .truncated, .unnamed, [.bugs[] | [.number, .state, .features[0], .impact, .probability]]]')
+check "the bugs of the last 120 hours, open or closed, with their levels" \
+  "$([ "$OUT" = '["all",false,[5],[[9,"open","feature/pay",3,2],[8,"closed","feature/pay",null,null],[5,"open",null,null,null],[2,"open","feature/basket",null,null]]]' ] && echo true || echo false)" "got: $OUT"
+OUT=$(recent --recent basket | jq -c '[.unnamed, [.bugs[].number]]')
+check "one feature can be asked for among the recent ones" "$([ "$OUT" = '[[],[2]]' ] && echo true || echo false)" "got: $OUT"
+OUT=$(recent --recent | jq -r '.since as $s | (now - ($s | fromdate) | . / 3600 | round), (.bugs | all(.created_at >= $s))' | paste -sd' ' -)
+check "the answer says since when it looked" "$([ "$OUT" = "120 true" ] && echo true || echo false)" "got: $OUT"
+
+jq '.[0] as $b | [range(200; 100; -1) | $b + {number: .}]' "$RECENT_DIR/page-1.json" > "$RECENT_DIR/full.json"
+cp "$RECENT_DIR/page-1.json" "$RECENT_DIR/page-2.json"; mv "$RECENT_DIR/full.json" "$RECENT_DIR/page-1.json"
+OUT=$(recent --recent | jq -c '[(.bugs | length), .truncated]')
+check "a full page of recent tickets is followed by the next one" "$([ "$OUT" = '[104,false]' ] && echo true || echo false)" "got: $OUT"
+# The stub fails on a page it does not hold: asking for one more than needed would show here.
+rm "$RECENT_DIR/page-2.json"
+jq '.[-1].created_at = "2020-01-01T00:00:00Z"' "$RECENT_DIR/page-1.json" > "$RECENT_DIR/old.json" && mv "$RECENT_DIR/old.json" "$RECENT_DIR/page-1.json"
+OUT=$(recent --recent | jq -c '[.ok, (.bugs | length)]')
+check "reading stops at the first ticket that is too old" "$([ "$OUT" = '[true,99]' ] && echo true || echo false)" "got: $OUT"
+rm "$RECENT_DIR/page-1.json"
+OUT=$(recent --recent | jq -c '[.ok, has("bugs")]')
+check "tickets that cannot be read are a failure, not an empty list" "$([ "$OUT" = '[false,false]' ] && echo true || echo false)" "got: $OUT"
+
 echo
 
 # --- the hook against state files ---

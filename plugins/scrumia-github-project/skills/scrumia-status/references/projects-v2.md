@@ -17,10 +17,13 @@ Read by: whoever maintains `scrumia-board`. Called by: `scrumia-ticket`, `scrumi
 | `scrumia-board epic <issue>` | An epic and its native sub-issues |
 | `scrumia-board issues --search <terms>` | Issues in every state — **not** the board |
 | `scrumia-board bugs [<feature>]` | Open issues labelled as bugs, counted by the feature they name — **not** the board |
+| `scrumia-board bugs --recent [<feature>]` | Bugs created in the last 120 hours, open or closed, with their impact and probability — **not** the board |
 
 Every command prints JSON on stdout and diagnostics on stderr. `SCRUMIA_CONFIG` overrides the config path.
 
 `issues` leaves Projects v2 alone, as `bugs` does, and the distinction is the point rather than an implementation detail: a board read is scoped to live work — `Done` filtered out by default, and a discussion issue never carded at all — so a board search for something already settled comes back empty and reads as "never raised". It takes no `--state` flag — a search reaching only what is open cannot answer the question it exists for — and its answer carries `surface` and `states` so a board read can never be mistaken for it. It needs `project.repo` and nothing the board contributes, so it still answers on a project whose board ids are unresolved.
+
+`bugs --recent` answers one question: what has just broken, whether or not it is mended. It reads the issues of every state, newest first, one page of 100 at a time, and stops at the first one that is too old. It leaves out a bug closed as not planned or as a duplicate: it was no bug, or it is counted already. `impact` and `probability` come from the lines `Impact: 1-4` and `Probability: 1-4` of the ticket, and are null where there is none. When the tickets cannot be read it answers `ok: false` with the reason, never an empty list.
 
 `read` lifts items labelled `discussion` out of `columns` into a `discussions` group, counted in `discussion_count`: an issue holding something unresolved is not work waiting to be started. It is separated, never dropped — `count` and `total_matching` still include it, and it is listed — because a read returning fewer items than the board holds is the filtered read that lies. The subtraction sits here rather than in each reading's prose so that neither the status nor the next-step reading can forget it on its own.
 
