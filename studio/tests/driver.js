@@ -37,9 +37,8 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
   async function type(css, text) {
     const el = await until(`an empty field ${css}`, async () => {
       const found = Object.values(await call("POST", `/session/${session}/element`, { using: "css selector", value: css }))[0];
-      await call("POST", `/session/${session}/element/${found}/clear`, {});
-      // Typed before the emptied field is drawn, the text would follow the former one.
-      const left = await js("return new Promise((r) => setTimeout(() => r(document.querySelector(arguments[0]).value), 60))", css);
+      // The driver's own `clear` is not heard by React, which puts the former text back at its next drawing.
+      const left = await js("const f = document.querySelector(arguments[0]); Object.getOwnPropertyDescriptor(Object.getPrototypeOf(f), 'value').set.call(f, ''); f.dispatchEvent(new Event('input', { bubbles: true })); return new Promise((r) => setTimeout(() => r(document.querySelector(arguments[0]).value), 60))", css);
       return left === "" && found;
     });
     await call("POST", `/session/${session}/element/${el}/value`, { text });
