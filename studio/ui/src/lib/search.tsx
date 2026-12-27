@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { pageAt } from "~/app/router";
+import { pageAt } from "~/router";
 import { Icon } from "~/ui/Icon";
 import { Mark } from "~/ui/Marks";
 import { type Model, useProject } from "./model";

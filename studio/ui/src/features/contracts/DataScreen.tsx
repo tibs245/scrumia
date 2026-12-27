@@ -1,14 +1,17 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { css } from "styled-system/css";
-import { openDrawer } from "~/features/brick/drawn";
-import { Tabs } from "~/features/brick/Heading";
-import { type Bound, type Edge, Linked } from "~/features/relations/Linked";
+import { Apps, BuiltWith, Circles } from "~/features/ContractAside";
+import { isTested } from "~/features/ContractForms";
+import { inOneLine, Short } from "~/features/fieldTypes";
+import { Tabs } from "~/features/Heading";
+import { type Bound, type Edge, Linked } from "~/features/Linked";
 import { cx } from "~/lib/cx";
 import { plural, t, worded } from "~/lib/language";
 import { namedBy, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import type { Brick } from "~/lib/types";
 import { live } from "~/lib/window";
+import { openDrawer } from "~/openedDrawer";
 import { CardLink } from "~/ui/Card";
 import { Button, Group, LinkButton } from "~/ui/controls";
 import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
@@ -17,10 +20,7 @@ import { Cards, Lead, Part, Row, Stack, Titled } from "~/ui/layout";
 import { Mark } from "~/ui/Marks";
 import { Tag } from "~/ui/Tag";
 import { H3, None, Prose, Soft, Spec } from "~/ui/text";
-import { Apps, BuiltWith, Circles } from "./Aside";
-import { isTested } from "./Forms";
 import { contractsOf, dataOf, valuesOf } from "./known";
-import { inOneLine, Short } from "./types";
 
 const DataTabs = ({ here }: { here: "data" | "contracts" }) => {
   const m = useProject();

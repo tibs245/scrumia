@@ -59,6 +59,13 @@ pub struct Move {
     pub by: String,
 }
 
+/// Rules of one brick read together, under one name.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Group {
+    pub name: String,
+    pub title: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Fact {
     pub name: String,
@@ -66,6 +73,10 @@ pub struct Fact {
     pub case: Option<String>,
     /// Identifiers this fact had in the per-feature format.
     pub was: Vec<String>,
+    /// For a criterion, the rules it proves: a name of this brick, or `kind/name.rule` for one it includes.
+    pub proves: Vec<String>,
+    /// The group of its brick it is read in.
+    pub group: Option<String>,
     pub text: String,
 }
 
@@ -77,6 +88,8 @@ pub struct Brick {
     pub icon: Option<String>,
     /// The branch of the tree a feature hangs from.
     pub area: Option<String>,
+    /// The features this one is made of, in the order they are read. It gathers them and includes none.
+    pub parts: Vec<String>,
     pub params: Vec<String>,
     pub uses: Vec<Use>,
     pub overwrites: Vec<Overwrite>,
@@ -85,6 +98,8 @@ pub struct Brick {
     pub sketch: Option<String>,
     /// The widths its screen is made for; empty when it does not say, which is every one.
     pub sizes: Vec<Size>,
+    /// Why it is meant for the whole product, whoever uses it today.
+    pub generic: Option<String>,
     /// For a kind of data that is one value: its type.
     pub shape: Option<String>,
     /// For a contract, whether it only reads.
@@ -92,6 +107,8 @@ pub struct Brick {
     /// For a contract, the apps that answer it and those that ask it.
     pub provided: Vec<String>,
     pub called: Vec<String>,
+    /// In the order they are read. The same one may hold rules of several sections.
+    pub groups: Vec<Group>,
     pub facts: Vec<Fact>,
 }
 
@@ -105,6 +122,10 @@ impl Brick {
     }
     pub fn fact(&self, name: &str) -> Option<&Fact> {
         self.facts.iter().find(|f| f.name == name)
+    }
+    /// What a criterion of this brick proves, each rule by its whole name.
+    pub fn proved_by<'a>(&'a self, f: &'a Fact) -> impl Iterator<Item = String> + 'a {
+        f.proves.iter().map(|p| if p.contains('.') { p.clone() } else { format!("{}.{p}", self.id) })
     }
     pub fn words(&self) -> usize {
         self.facts.iter().map(|f| f.text.split_whitespace().count()).sum()
@@ -143,6 +164,32 @@ pub(crate) fn parenthesised(s: &str) -> (Option<&str>, &str) {
     match s.strip_prefix('(').and_then(|r| r.split_once(')')) {
         Some((inside, rest)) => (Some(inside.trim()), rest.trim_start()),
         None => (None, s),
+    }
+}
+
+/// Reads an optional `` proves `rule`, `kind/name.rule` `` then the rest.
+pub(crate) fn proved(s: &str) -> Result<(Vec<String>, &str), String> {
+    let Some(mut rest) = s.trim_start().strip_prefix("proves ") else { return Ok((vec![], s)) };
+    let mut all: Vec<String> = vec![];
+    loop {
+        let (at, after) = backticked(rest.trim_start()).ok_or("`proves` names rules between backticks, separated by commas")?;
+        if all.iter().any(|x| x == at) {
+            return Err(format!("`{at}` is proved twice by the same criterion"));
+        }
+        all.push(at.into());
+        match after.strip_prefix(',') {
+            Some(next) => rest = next,
+            None => return Ok((all, after)),
+        }
+    }
+}
+
+pub fn render_proved(proves: &[String]) -> String {
+    let all: Vec<_> = proves.iter().map(|p| format!("`{p}`")).collect();
+    if all.is_empty() {
+        String::new()
+    } else {
+        format!(" proves {}", all.join(", "))
     }
 }
 
@@ -213,6 +260,7 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
     let mut problems = vec![];
     // None before the first section; then what it is, or nothing when no section is called so.
     let mut view: Option<Option<View>> = None;
+    let mut within: Option<String> = None;
     for (n, line) in source.lines().enumerate().map(|(n, l)| (n + 1, l.trim_end())) {
         if line.is_empty() {
             continue;
@@ -224,9 +272,15 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
                 problems.push(format!("line {n}: a second title"));
             }
         } else if let Some(name) = line.strip_prefix("## ") {
+            within = None;
             let read = View::section(name.trim());
             view = Some(read.as_ref().ok().copied());
             problems.extend(read.err().map(|e| format!("line {n}: {e}")));
+        } else if let Some(item) = line.strip_prefix("### ") {
+            match group(&mut brick, view.flatten(), item) {
+                Ok(name) => within = Some(name),
+                Err(e) => problems.push(format!("line {n}: {e}")),
+            }
         } else if let Some(item) = line.strip_prefix("- ") {
             match view {
                 None => {
@@ -239,7 +293,7 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
                     Ok(f) if brick.fact(&f.name).is_some() => {
                         problems.push(format!("line {n}: `{}` is written twice", f.name));
                     }
-                    Ok(f) => brick.facts.push(f),
+                    Ok(f) => brick.facts.push(Fact { group: within.clone(), ..f }),
                     Err(e) => problems.push(format!("line {n}: {e}")),
                 },
             }
@@ -253,6 +307,27 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
     (brick, problems)
 }
 
+/// `name: What it is called`, or its name alone once it is known.
+fn group(brick: &mut Brick, view: Option<View>, item: &str) -> Result<String, String> {
+    let (name, title) = item.split_once(':').map_or((item.trim(), ""), |(n, t)| (n.trim(), t.trim()));
+    if !is_name(name) {
+        return Err(format!("a group is `### <name>: <what it is called>`, not `### {item}`"));
+    }
+    match view {
+        Some(View::Why | View::Criteria) | None => {
+            return Err(format!("`{name}` gathers nothing here: a criterion is read with what it proves, a reason with its brick"))
+        }
+        Some(_) => {}
+    }
+    match brick.groups.iter().find(|g| g.name == name) {
+        Some(g) if title.is_empty() || g.title == title => {}
+        Some(g) => return Err(format!("the group `{name}` is already called \"{}\"", g.title)),
+        None if title.is_empty() => return Err(format!("say what the group is called: `### {name}: …`")),
+        None => brick.groups.push(Group { name: name.into(), title: title.into() }),
+    }
+    Ok(name.into())
+}
+
 fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
     let (key, value) = item.split_once(':').ok_or_else(|| format!("unreadable: {item}"))?;
     let twice = match key.trim() {
@@ -262,6 +337,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "reached" => brick.reached.is_some(),
         "sketch" => brick.sketch.is_some(),
         "sizes" => !brick.sizes.is_empty(),
+        "generic" => brick.generic.is_some(),
         "type" => brick.shape.is_some(),
         "effect" => brick.effect.is_some(),
         "provided" => !brick.provided.is_empty(),
@@ -276,6 +352,16 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "icon" => brick.icon = Some(value.trim().to_string()),
         "area" if value.trim().is_empty() => return Err("`area` names nothing".into()),
         "area" => brick.area = Some(value.trim().to_string()),
+        "part" => {
+            let id = value.trim();
+            if !is_feature(id) || id.contains(':') {
+                return Err(format!("`{id}` is not a feature of this project: a part is feature/<name>"));
+            }
+            if brick.parts.iter().any(|p| p == id) {
+                return Err(format!("the part {id} is written twice"));
+            }
+            brick.parts.push(id.into());
+        }
         "params" => brick.params = value.split(',').map(|p| p.trim().to_string()).collect(),
         "uses" => brick.uses.push(parse_use(value)?),
         "overwrite" => {
@@ -295,6 +381,13 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "reached" if ![START, ANYWHERE].contains(&value.trim()) => return Err(format!("`reached` is `{START}` or `{ANYWHERE}`")),
         "reached" => brick.reached = Some(value.trim().to_string()),
         "sketch" => brick.sketch = Some(value.trim().to_string()),
+        "generic" => {
+            let why = value.trim();
+            if why.is_empty() {
+                return Err("say why it is for the whole product: `- generic: …`".into());
+            }
+            brick.generic = Some(why.into());
+        }
         "sizes" => {
             brick.sizes = value.split(',').map(|s| Size::read("a size", s.trim())).collect::<Result<_, _>>()?;
             if !brick.sizes.is_sorted_by(|a, b| a < b) {
@@ -310,7 +403,7 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "called" => brick.called = apps(value)?,
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected icon, area, params, uses, overwrite, leads, reached, sketch, sizes, type, effect, provided or called"
+                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided or called"
             ))
         }
     }
@@ -336,23 +429,30 @@ fn fact(view: View, item: &str) -> Result<Fact, String> {
         Some((ids, rest)) => (ids.split(',').map(|i| i.trim().to_string()).collect(), rest),
         None => (vec![], rest),
     };
+    let (proves, rest) = proved(rest)?;
+    if !proves.is_empty() && view != View::Criteria {
+        return Err(format!("`{name}` says what it proves: only a criterion does"));
+    }
     let text = rest.trim_start().strip_prefix(':').map(str::trim).unwrap_or("");
     if text.is_empty() {
         return Err(format!("`{name}` has no text after a colon"));
     }
-    Ok(Fact { name: name.into(), view, case: case.map(Into::into), was, text: text.into() })
+    Ok(Fact { name: name.into(), view, case: case.map(Into::into), was, proves, group: None, text: text.into() })
 }
 
 pub(crate) fn render_fact(f: &Fact) -> String {
     let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
     let was = if f.was.is_empty() { String::new() } else { format!(" [{}]", f.was.join(", ")) };
-    format!("- `{}`{case}{was}: {}\n", f.name, f.text)
+    format!("- `{}`{case}{was}{}: {}\n", f.name, render_proved(&f.proves), f.text)
 }
 
 pub fn render(brick: &Brick) -> String {
     let mut out = format!("# {}\n", brick.title);
     let line = |key: &str, value: &Option<String>| value.as_ref().map(|v| format!("- {key}: {v}\n")).unwrap_or_default();
     let mut head = line("icon", &brick.icon) + &line("area", &brick.area);
+    for p in &brick.parts {
+        head += &format!("- part: {p}\n");
+    }
     if !brick.params.is_empty() {
         head += &format!("- params: {}\n", brick.params.join(", "));
     }
@@ -367,6 +467,7 @@ pub fn render(brick: &Brick) -> String {
     }
     head += &line("reached", &brick.reached);
     head += &line("sketch", &brick.sketch);
+    head += &line("generic", &brick.generic);
     if !brick.sizes.is_empty() {
         head += &format!("- sizes: {}\n", brick.sizes.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
     }
@@ -380,11 +481,24 @@ pub fn render(brick: &Brick) -> String {
     if !head.is_empty() {
         out += &format!("\n{head}");
     }
+    let mut called: Vec<&str> = vec![];
     for view in View::ALL {
-        let facts: Vec<_> = brick.facts.iter().filter(|f| f.view == *view).collect();
-        if !facts.is_empty() {
-            out += &format!("\n## {view}\n\n");
-            out.extend(facts.into_iter().map(render_fact));
+        let of = |g: Option<&str>| {
+            brick.facts.iter().filter(|f| f.view == *view && f.group.as_deref() == g).map(render_fact).collect::<String>()
+        };
+        let loose = of(None);
+        let gathered: Vec<_> = brick.groups.iter().map(|g| (g, of(Some(&g.name)))).filter(|(_, facts)| !facts.is_empty()).collect();
+        if loose.is_empty() && gathered.is_empty() {
+            continue;
+        }
+        out += &format!("\n## {view}\n");
+        if !loose.is_empty() {
+            out += &format!("\n{loose}");
+        }
+        for (g, facts) in gathered {
+            let title = if called.contains(&g.name.as_str()) { String::new() } else { format!(": {}", g.title) };
+            called.push(&g.name);
+            out += &format!("\n### {}{title}\n\n{facts}", g.name);
         }
     }
     out
@@ -446,5 +560,28 @@ pub fn in_order(former: &str, now: &str) -> String {
         blocks.push(head.join("\n"));
     }
     blocks.extend(sorted(&was_sections, sections).into_iter().map(|s| s.trim_end().to_string()));
-    blocks.join("\n\n") + "\n"
+    named_once(&(blocks.join("\n\n") + "\n"))
+}
+
+/// A group has its title where it is met first, whatever the order of the sections.
+fn named_once(text: &str) -> String {
+    let of = |l: &str| l.strip_prefix("### ").map(|g| g.split(':').next().unwrap_or(g).trim().to_string());
+    let mut said: BTreeMap<String, &str> = BTreeMap::new();
+    for l in text.lines().filter(|l| l.contains(':')) {
+        if let Some(name) = of(l) {
+            said.entry(name).or_insert(l);
+        }
+    }
+    let mut out = String::new();
+    for l in text.lines() {
+        match of(l) {
+            Some(name) => match said.remove(&name) {
+                Some(full) => out.push_str(full),
+                None => out.push_str(&format!("### {name}")),
+            },
+            None => out.push_str(l),
+        }
+        out.push('\n');
+    }
+    out
 }

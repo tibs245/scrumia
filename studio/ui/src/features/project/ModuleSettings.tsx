@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
+import { told } from "~/features/offers";
 import { rich, t } from "~/lib/language";
 import { useSetUpModule } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
@@ -9,7 +10,6 @@ import { Button, Input, Select } from "~/ui/controls";
 import { Stack } from "~/ui/layout";
 import { H3, Soft } from "~/ui/text";
 import { CONFIG, changesOf, saidOf } from "./modules";
-import { told } from "./offers";
 
 const usually = (o: Offer, s: Setting) => (s.usual == null ? null : t("Usually: {value}", { value: saidOf(o, s, s.usual) }));
 

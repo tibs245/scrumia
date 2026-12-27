@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from "vitest";
-import { arrive, cameFrom, instead, startAgain, whatWasLeft } from "~/app/steps";
+import { arrive, cameFrom, instead, startAgain, whatWasLeft } from "~/steps";
 
 const heard = () => new Promise((done) => addEventListener("hashchange", done, { once: true }));
 /** As the page does: told by the browser, one page at a time. */

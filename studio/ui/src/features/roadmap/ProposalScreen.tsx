@@ -1,7 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { Fragment, type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
-import { ofIdea, Translator, useInWords } from "~/features/decisions/translation";
+import { ofIdea, Translator, useInWords } from "~/features/decisionTexts";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { useApprove, useMoveProposal } from "~/lib/queries";

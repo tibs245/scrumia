@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { css } from "styled-system/css";
-import { go, pageAt } from "~/app/router";
+import { foldersOf, isBase, offerOf, short, type Tab, tabAt, told } from "~/features/offers";
 import { cx } from "~/lib/cx";
 import { language, plural, rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -8,6 +8,7 @@ import { useInstallModule, usePlaceModule, useUpdateModule } from "~/lib/queries
 import { failed, say } from "~/lib/say";
 import type { ModuleState, Offer } from "~/lib/types";
 import { live } from "~/lib/window";
+import { go, pageAt } from "~/router";
 import { Button, LinkButton } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
@@ -18,7 +19,6 @@ import { H2, H3, Soft } from "~/ui/text";
 import { State } from "./ModuleCard";
 import { ModuleSettings } from "./ModuleSettings";
 import { CONFIG, moveOf, type Place, placeName, STATE } from "./modules";
-import { foldersOf, isBase, offerOf, short, type Tab, tabAt, told } from "./offers";
 
 export const cards = css({ gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", alignItems: "stretch" });
 /** Always there to be heard, and no hole in the page while it says nothing. */

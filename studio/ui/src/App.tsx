@@ -6,13 +6,8 @@ import { cx } from "~/lib/cx";
 import { Breadcrumb } from "./app/Breadcrumb";
 import { Menu } from "./app/Menu";
 import { Opening } from "./app/Opening";
-import { type Route, routeOf, useHash } from "./app/router";
-import { Search, toggleSearch } from "./app/Search";
 import { pageOf, reachable, screenOf } from "./app/screens";
-import { goBack, whatWasLeft } from "./app/steps";
 import { Drawer, useBeside } from "./features/brick/Drawer";
-import { closeDrawer, drawn, openDrawer } from "./features/brick/drawn";
-import { WhichProject } from "./features/project/ProjectsScreen";
 import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
@@ -21,6 +16,11 @@ import { preferenceQueries, studioQueries } from "./lib/queries";
 import { say, status } from "./lib/say";
 import { useStore } from "./lib/store";
 import { reason } from "./lib/told";
+import { closeDrawer, drawn, openDrawer } from "./openedDrawer";
+import { WhichProject } from "./ProjectsScreen";
+import { type Route, routeOf, useHash } from "./router";
+import { Search, toggleSearch } from "./Search";
+import { goBack, whatWasLeft } from "./steps";
 import { Prose } from "./ui/text";
 
 const page = css({

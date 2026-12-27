@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
-import { Heading } from "~/features/brick/Heading";
+import { Heading } from "~/features/Heading";
 import { cx } from "~/lib/cx";
 import { language, plural, rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { ticketQueries } from "~/lib/queries";
 import { createStore, useStore } from "~/lib/store";
+import { reason } from "~/lib/told";
 import type { Board, Brick, Ticket } from "~/lib/types";
 import { Card, CardLink } from "~/ui/Card";
 import { Button, decideBox, Group } from "~/ui/controls";
@@ -159,7 +160,7 @@ export function TicketsScreen({ id }: { id: string }) {
         {error && !isFetching && (
           <div className={decideBox} role="alert">
             <H2>{t("The tickets could not be read")}</H2>
-            <p>{String(error)}</p>
+            <p>{reason(error)}</p>
             {board && <Soft>{t("What follows is from the last time.")}</Soft>}
           </div>
         )}

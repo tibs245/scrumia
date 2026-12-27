@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
-import { isHere, tabAt } from "~/features/project/offers";
 import { plural, rich, t } from "~/lib/language";
 import { type Model, namedBy, useProject } from "~/lib/model";
 import { useWriteContracts } from "~/lib/queries";
@@ -14,6 +13,7 @@ import { BrickLinks } from "~/ui/links";
 import { PaleTag } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
 import { H3, Soft } from "~/ui/text";
+import { isHere, tabAt } from "./offers";
 
 /** An app has no colour of its own: its place in the project gives one, the same on every screen. */
 const HUES = ["slate", "violet", "pink", "green", "teal"];

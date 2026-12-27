@@ -4,7 +4,7 @@ import { Portal } from "@ark-ui/react/portal";
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useDeferredValue, useMemo, useRef, useState } from "react";
 import { css } from "styled-system/css";
-import { nearly } from "~/features/near/nearly";
+import { nearly } from "~/features/nearly";
 import { closest, asked as words } from "~/lib/closeness";
 import { short, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";

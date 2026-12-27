@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import { css } from "styled-system/css";
-import { pageAt } from "~/app/router";
 import { cx } from "~/lib/cx";
 import { type Model, useProject } from "~/lib/model";
 import type { Page } from "~/lib/types";
+import { pageAt } from "~/router";
 import { outside } from "~/ui/links";
 import { pre } from "~/ui/Pre";
 import { Id } from "~/ui/text";

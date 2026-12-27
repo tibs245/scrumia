@@ -399,6 +399,9 @@ pub struct Answer<'a> {
     pub by: Option<&'a str>,
 }
 
+/// How the studio begins what it writes for somebody who gave no words of their own.
+const CHOSEN: &str = "Chosen in the studio:";
+
 /// A person settles it.
 pub fn settled(project: &Project, id: &str, answer: Answer, today: &str) -> Result<Decision, String> {
     let Answer { option, own, said, by } = answer;
@@ -430,7 +433,10 @@ pub fn settled(project: &Project, id: &str, answer: Answer, today: &str) -> Resu
     }
     if d.answer.as_deref() != Some(option) || replaced {
         // The reasons argued for another answer.
-        d.why = vec![format!("A person chose it: {said}")];
+        let reasons = d.options.iter().find(|o| o.name == option).map(|o| o.gains.join("; ")).filter(|r| !r.is_empty());
+        // The studio writes this when the person only chose: the reason is then the one of the option.
+        let given = reasons.filter(|_| said.starts_with(CHOSEN)).unwrap_or_else(|| said.clone());
+        d.why = vec![format!("A person chose it: {given}")];
     }
     d.answer = Some(option.into());
     d.state = State::ByPerson;

@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
-import { cameFrom, goBack, instead } from "~/app/steps";
 import { cx } from "~/lib/cx";
 import { rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
@@ -10,6 +9,7 @@ import { failed, say } from "~/lib/say";
 import { useStore } from "~/lib/store";
 import { told } from "~/lib/told";
 import type { Brick, Kind } from "~/lib/types";
+import { cameFrom, goBack, instead } from "~/steps";
 import { Button, LinkButton } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
@@ -22,7 +22,7 @@ import { H1, None, Prose, Soft, Spec } from "~/ui/text";
 import { AlreadyThere, Reminder, useAlready } from "./AlreadyThere";
 import { kindSign } from "./bits";
 import { type Desk, DeskContext, useDesk } from "./desk";
-import { blank, type Draft, draftOf, drop, idOf, isChanged, isNew, keep, lacks, sent, tidy, works } from "./draft";
+import { blank, type Draft, draftOf, drop, idOf, isChanged, isNew, keep, lacks, line as newLine, sent, tidy, works } from "./draft";
 import { EditSheet, type Opened, Reaches } from "./EditSheet";
 import { Parts } from "./Parts";
 
@@ -52,7 +52,15 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const [d, ...others] = all as [Draft, ...Draft[]];
   const [refused, setRefused] = useState<string[]>([]);
   const [opened, setOpened] = useState<Opened[]>(() => {
-    const key = line && d.lines.find((l) => l.name === line)?.key;
+    const [name, more] = line?.split("/") ?? [];
+    const about = more && d.lines.find((l) => l.name === name);
+    // Started from a rule: the criterion that proves it is there to be written, and gone if nobody does.
+    if (about && !work) {
+      const one = newLine("Criteria", { proves: [about.key] });
+      keep(at, [{ ...d, lines: [...d.lines, one] }]);
+      return [{ who: d.who, key: one.key, before: all }];
+    }
+    const key = name && d.lines.find((l) => l.name === name)?.key;
     return key ? [{ who: d.who, key, before: all }] : [];
   });
   const changed = all.filter((x) => isChanged(m, x));

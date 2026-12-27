@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { pageAt } from "~/app/router";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import type { Page } from "~/lib/types";
+import { pageAt } from "~/router";
 import { CardLink } from "~/ui/Card";
 import { Input } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";

@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { missingMoves } from "~/features/journeyWays";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -11,7 +12,6 @@ import { Tag } from "~/ui/Tag";
 import { H3, None, Soft, Spec } from "~/ui/text";
 import { Diagram, Key } from "./Diagram";
 import { ScreensMap } from "./ScreensMap";
-import { missingMoves } from "./ways";
 
 const Lane = ({ j }: { j: Journey }) => (
   <article data-journey={j.id} className={cx(surface, css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "3", p: "4" }))}>

@@ -2,19 +2,20 @@ import { useQuery } from "@tanstack/react-query";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 import { css } from "styled-system/css";
-import { branchAt } from "~/app/router";
+import { StartBranch, SwitchTo } from "~/features/StartBranch";
 import { dayOf, plural, rich, t } from "~/lib/language";
 import { branchQueries, workspaceQueries } from "~/lib/queries";
 import { reason } from "~/lib/told";
 import type { Branch, Workspace } from "~/lib/types";
+import { branchAt } from "~/router";
 import { Card } from "~/ui/Card";
 import { LinkButton } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { Cards, Lead, Part, Row, Titled } from "~/ui/layout";
 import { Tag } from "~/ui/Tag";
 import { H3, None, Soft } from "~/ui/text";
+import { Clashes } from "./Clashes";
 import { Moves } from "./Moves";
-import { StartBranch, SwitchTo } from "./StartBranch";
 
 /** What a branch changes in the specs, in three figures. Read once it comes on screen: a project may have many. */
 function InShort({ name }: { name: string }) {
@@ -125,6 +126,7 @@ export function BranchesScreen() {
   return (
     <>
       {title}
+      <Clashes w={w} />
       <Moves key={w.branch} w={w} mine={all.data?.find((b) => b.current)} />
       <Part sign="git-branch" title={t("All the branches")} n={all.data?.length} says={t("As last received. The most recent first.")}>
         {all.error && <None>{reason(all.error)}</None>}

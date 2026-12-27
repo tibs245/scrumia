@@ -1,5 +1,5 @@
 import { css } from "styled-system/css";
-import { ofIdea, Translator, useInWords } from "~/features/decisions/translation";
+import { ofIdea, Translator, useInWords } from "~/features/decisionTexts";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { CardLink } from "~/ui/Card";

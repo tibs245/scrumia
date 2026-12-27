@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { offerOf, tabAt, told } from "~/features/offers";
 import { rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import type { Folder } from "~/lib/types";
@@ -9,7 +10,6 @@ import { Soft } from "~/ui/text";
 import { ModuleCard, Said, State } from "./ModuleCard";
 import { Beside, cards } from "./ModuleSheet";
 import { CONFIG, mainSetting } from "./modules";
-import { offerOf, tabAt, told } from "./offers";
 
 type Placed = Folder["modules"][number];
 

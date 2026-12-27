@@ -1,18 +1,20 @@
 import { css } from "styled-system/css";
+import { CASES } from "~/features/editedViews";
 import { languageName, plural, t, worded } from "~/lib/language";
-import { useProject } from "~/lib/model";
-import { Button, Group } from "~/ui/controls";
+import { isProvable, useProject } from "~/lib/model";
+import { Button, Group, Select } from "~/ui/controls";
+import { Icon } from "~/ui/Icon";
 import { Panel, Row, Stack } from "~/ui/layout";
 import { Mark } from "~/ui/Marks";
+import { VIEW_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H3, Prose, Soft } from "~/ui/text";
 import { Labelled, Sentences, Words } from "./bits";
 import { type Choice, Choose } from "./Choose";
 import { Criterion } from "./Criterion";
 import { useDesk } from "./desk";
-import { blank, type Draft, idOf, isCoded, type Line, nameFrom, put, slug, toldIn } from "./draft";
+import { blank, type Draft, group, idOf, isCoded, type Line, nameFrom, put, slug, toldIn } from "./draft";
 import { TypePicker } from "./TypePicker";
-import { CASES } from "./views";
 
 /** The rules of the shared bricks it includes that one of its own can take the place of. */
 function useReplaceable(d: Draft): Choice[] {
@@ -51,6 +53,7 @@ function More({ d, l, onChange }: { d: Draft; l: Line; onChange: (d: Draft) => v
           {t("Move down")}
         </Button>
       </Group>
+      {!["Why", "Scope", "Criteria"].includes(l.view) && <Within d={d} l={l} onChange={onChange} />}
       {!isCoded(l.view) && (
         <Labelled says={t("The name it is cited by")} note={t("Chosen from its words. Where it is already cited, a new name follows.")}>
           <Words
@@ -166,7 +169,10 @@ function Whole({ d, l, onChange }: Writing & { l: Line }) {
       )}
       {l.type && <TypePicker field value={l.type} all={all} onChange={(type) => set({ type })} onMakeData={makeData} />}
       {l.view === "Criteria" ? (
-        <Criterion text={l.text} onType={(text) => set({ text })} />
+        <>
+          <Criterion text={l.text} onType={(text) => set({ text })} />
+          {d.kind !== "contract" && <Proves d={d} l={l} onChange={onChange} />}
+        </>
       ) : (
         <Labelled says={isCoded(l.view) ? t("What it means") : t("The whole sentence")}>
           <Sentences value={l.text} onType={(text) => set({ text })} data-text="" />
@@ -182,6 +188,110 @@ function Whole({ d, l, onChange }: Writing & { l: Line }) {
         </Group>
       )}
     </>
+  );
+}
+
+/** What a criterion shows to be respected: its own rules, and those of what it includes. */
+function Proves({ d, l, onChange }: Writing & { l: Line }) {
+  const m = useProject();
+  const { all } = useDesk();
+  const asked = (x: Line) => !x.gone && !isCoded(x.view) && !["Why", "Scope", "Criteria"].includes(x.view) && (x.text || x.short);
+  const near = d.uses.flatMap((u): Choice[] => {
+    const draft = all.find((x) => idOf(x) === u.id);
+    const b = m.bricks.get(u.id);
+    // One being written goes by names that may still change: it is chosen once saved.
+    if (!b || draft?.lines.some((x) => x.gone || x.from)) return [];
+    return b.facts.filter(isProvable).map((f) => ({
+      value: `${b.id}.${f.name}`,
+      name: (m.summed(b, f)?.text ?? f.text).replaceAll("`", ""),
+      sign: <Mark b={b} />,
+      group: m.title(b.id),
+      around: `${f.name} ${f.text}`,
+    }));
+  });
+  const own = d.lines.filter(asked).map(
+    (x): Choice => ({
+      value: String(x.key),
+      name: (d.groups.find((g) => g.keys.includes(x.key))?.text || x.short || x.text).replaceAll("`", ""),
+      sign: <Icon name={VIEW_ICON[x.view]} />,
+      group: t("Its own rules"),
+      around: `${x.name} ${x.text}`,
+    }),
+  );
+  const choices = [...own, ...near];
+  const set = (proves: Line["proves"]) => onChange({ ...d, lines: d.lines.map((x) => (x === l ? { ...l, proves } : x)) });
+  const held = l.proves.filter((p) => typeof p === "string" || d.lines.some((x) => x.key === p && !x.gone));
+  return (
+    <Stack gap={2} data-proves="">
+      <b>{t("What it proves")}</b>
+      {held.length > 0 ? (
+        <ul className={css({ display: "grid", gap: "1" })}>
+          {held.map((p) => (
+            <li key={p} className={css({ display: "flex", alignItems: "center", gap: "3" })}>
+              {choices.find((x) => x.value === String(p))?.sign}
+              <span lang="" className={css({ flex: "1", minWidth: "0" })}>
+                {choices.find((x) => x.value === String(p))?.name ?? p}
+              </span>
+              <Button
+                look="bare"
+                icon="unlink"
+                aria-label={t("Unlink")}
+                title={t("Unlink")}
+                onClick={() => set(held.filter((x) => x !== p))}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Soft small>{t("Choose the rule that would be broken if this example failed.")}</Soft>
+      )}
+      <Choose
+        within
+        says={t("Add a rule it proves")}
+        hint={t("Add a rule it proves")}
+        all={choices.filter((x) => !held.some((p) => String(p) === x.value))}
+        onPick={(value) => set([...held, /^\d+$/.test(value) ? Number(value) : value])}
+      />
+    </Stack>
+  );
+}
+
+/** The group a rule is read in, or a new one. */
+function Within({ d, l, onChange }: Writing & { l: Line }) {
+  const put = (within: number | null, named = d.named) =>
+    onChange({ ...d, named, lines: d.lines.map((x) => (x === l ? { ...l, within } : x)) });
+  const now = d.named.find((g) => g.key === l.within);
+  return (
+    <Stack gap={2}>
+      <Select
+        label={t("The group it is read in")}
+        value={l.within ?? ""}
+        onChange={(e) => {
+          const { value } = e.currentTarget;
+          if (value !== "+") return put(value ? Number(value) : null);
+          const made = group();
+          put(made.key, [...d.named, made]);
+        }}
+        data-within=""
+      >
+        <option value="">{t("None")}</option>
+        {d.named.map((g) => (
+          <option key={g.key} value={g.key}>
+            {g.toldTitle || g.title || t("Without a name yet")}
+          </option>
+        ))}
+        <option value="+">{t("A new group…")}</option>
+      </Select>
+      {now && !now.name && (
+        <Labelled says={t("What the group is called")} note={t("Two to five plain words: what one finds there.")}>
+          <Words
+            value={now.title}
+            onType={(title) => onChange({ ...d, named: d.named.map((g) => (g === now ? { ...g, title } : g)) })}
+            data-group-title=""
+          />
+        </Labelled>
+      )}
+    </Stack>
   );
 }
 

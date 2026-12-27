@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
+import { Labelled, Sentences, Words } from "~/features/edit/bits";
+import { toldIn } from "~/features/edit/draft";
 import { languageName, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { useWriteArea } from "~/lib/queries";
@@ -10,8 +12,6 @@ import { Icon } from "~/ui/Icon";
 import { Row } from "~/ui/layout";
 import { Hues, Pictures } from "~/ui/Pick";
 import { Sheet } from "~/ui/Sheet";
-import { Labelled, Sentences, Words } from "./bits";
-import { toldIn } from "./draft";
 
 /** The colours the engine takes for an area. */
 export const COLOURS = ["violet", "gold", "pink", "green", "slate"];

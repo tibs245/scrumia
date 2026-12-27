@@ -1,6 +1,7 @@
 # An article
 
 - icon: coffee
+- generic: What is sold is counted, shown and ordered: every part speaks of the same thing.
 
 ## Why
 

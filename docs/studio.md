@@ -10,6 +10,9 @@ It works on files in the repository. No server, no account, nothing leaves the m
 |---|---|
 | Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
 | Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
+| Read a large feature | Its parent first, short, with what it is made of. Open a part, or lay it all flat on one page |
+| Know what a rule is for | The rule itself: its whole sentence, the criteria that prove it, everything that follows it, and where it belongs |
+| Know what a criterion checks | The criterion itself: its example, step by step, and the rules it proves |
 | Correct a sentence, or add one | The **Edit** button of the page, or of the rule itself |
 | Reuse a rule instead of writing it twice | While editing: at the end of its list, type a few words of it, choose it, or create it on the spot |
 | Not write the same thing twice | Above the **Save** bar: what is close to your sentence. **See also**, at the foot of a page. **Analysis**, to look for all of it at once |
@@ -26,6 +29,8 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Pass to another project, or add one | The button at the top of the menu |
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
+| Know that two branches will clash | **Branches**, which warns before you join them, and prepares the request for your agent |
+| Read the tickets | **Tickets**, straight from GitHub: it needs `gh` signed in on the machine, or a `GH_TOKEN` |
 | Send your work without knowing git | **Share**: a line of work, a record, a proposal to review |
 
 What you save goes into the files of the project. Others see it once you record and send it, from **Share**. A drawing and a journey are not edited there yet: ask an agent.

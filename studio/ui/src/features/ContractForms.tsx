@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
-import { Sentence, ToRead } from "~/features/brick/Rule";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -11,7 +10,8 @@ import { Part, Row, Stack, surface } from "~/ui/layout";
 import { VIEW_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Id, Prose, Soft } from "~/ui/text";
-import { Flags, ShapeShown } from "./types";
+import { Flags, ShapeShown } from "./fieldTypes";
+import { Sentence, ToRead } from "./Rule";
 
 const rows = cx(
   surface,

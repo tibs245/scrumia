@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
+import { isTested } from "~/features/ContractForms";
 import { layers, tiesOf } from "~/features/contracts/DataScreen";
-import { isTested } from "~/features/contracts/Forms";
-import { inOneLine } from "~/features/contracts/types";
+import { inOneLine } from "~/features/fieldTypes";
 import { adviceOf, impactOf } from "~/features/relations/Impact";
 import { applyPreferences } from "~/lib/preferences";
 import { told } from "~/lib/told";
@@ -50,7 +50,7 @@ test("each data stands to the right of what holds it, and a circle ends", () => 
 const criterion = (name: string, test: string) => fact(name, `Given a, when b, then c. Test: ${test}`, { view: "Criteria" });
 const part = (id: string) => ({ id, args: {}, words: 0 });
 const weighing = (id: string, parts: string[], criteria: number, tested: number) => ({
-  weight: { total: 0, parts: [id, ...parts].map(part), criteria, tested, checks: [], longest: null },
+  weight: { total: 0, parts: [id, ...parts].map(part), criteria, tested, rules: 0, proved: 0, checks: [], longest: null },
 });
 
 test("what a change meets is worked out from the contracts and the tests", () => {

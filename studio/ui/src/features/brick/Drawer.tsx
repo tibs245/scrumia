@@ -1,9 +1,10 @@
 import { Dialog } from "@ark-ui/react/dialog";
 import { type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { css, cva } from "styled-system/css";
-import { FormInside } from "~/features/contracts/Forms";
-import { allSteps, crossing } from "~/features/journeys/ways";
-import { PromptButton } from "~/features/prompt/Prompt";
+import { tagsOf } from "~/features/brickTags";
+import { FormInside } from "~/features/ContractForms";
+import { allSteps, crossing } from "~/features/journeyWays";
+import { ToRead } from "~/features/Rule";
 import { cx } from "~/lib/cx";
 import { number, t, worded } from "~/lib/language";
 import { hasForm, isForm, once, useProject } from "~/lib/model";
@@ -11,6 +12,7 @@ import { hueOf } from "~/lib/preferences";
 import { useStore } from "~/lib/store";
 import type { Brick, Fact } from "~/lib/types";
 import { live } from "~/lib/window";
+import { closeDrawer, DRAWER, drawn } from "~/openedDrawer";
 import { Button, LinkButton } from "~/ui/controls";
 import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
@@ -19,11 +21,10 @@ import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
 import { H2, H3, Prose, Spec } from "~/ui/text";
-import { closeDrawer, DRAWER, drawn } from "./drawn";
+import { Belongs } from "./Belongs";
 import { IconPicker } from "./IconPicker";
+import { PromptButton } from "./Prompt";
 import { Reasons, reasonsOf } from "./Reasons";
-import { ToRead } from "./Rule";
-import { tagsOf } from "./tags";
 
 const room = matchMedia("(min-width: 1240px)");
 const watch = (tell: () => void) => {
@@ -204,6 +205,15 @@ function Inside({ b }: { b: Brick }) {
             </div>
           ))}
         </dl>
+        <Listed title={t("What it is made of")} some={b.parts.length > 0}>
+          <BrickLinks ids={b.parts} />
+        </Listed>
+        <Listed title={t("It is a part of")} some={Boolean(b.part_of)}>
+          <BrickLink id={b.part_of ?? ""} />
+        </Listed>
+        <Listed title={t("Where it belongs")} some={!isFeature}>
+          <Belongs b={b} />
+        </Listed>
         <Listed title={t("Leads to")} some={Boolean(b.leads?.length)}>
           <Links>
             {m.screens.get(b.id)?.to.map((x) => (

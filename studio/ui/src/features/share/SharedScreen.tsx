@@ -1,17 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useEffect } from "react";
-import { branchAt, hrefOf } from "~/app/router";
+import { SwitchTo } from "~/features/StartBranch";
 import { plural, rich, t } from "~/lib/language";
 import { browse, linkQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import { reason } from "~/lib/told";
 import type { Followed } from "~/lib/types";
+import { AddProject } from "~/ProjectsScreen";
+import { branchAt, hrefOf } from "~/router";
 import { Button } from "~/ui/controls";
 import { Part, Row, Titled } from "~/ui/layout";
 import { Go } from "~/ui/links";
 import { Id, None, Soft } from "~/ui/text";
-import { SwitchTo } from "../branches/StartBranch";
-import { AddProject } from "../project/ProjectsScreen";
 
 const Named = ({ children }: { children: ReactNode }) => <b lang="">{children}</b>;
 const AsItIsHere = ({ f }: { f: Followed }) => <Go href={hrefOf(f.at)}>{t("Open the page as it is here")}</Go>;

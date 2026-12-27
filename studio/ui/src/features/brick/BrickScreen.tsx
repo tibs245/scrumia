@@ -1,7 +1,10 @@
 import { css } from "styled-system/css";
-import { ContractAside, DataAside } from "~/features/contracts/Aside";
-import { ContractForm, DataForm } from "~/features/contracts/Forms";
-import { SeeAlso } from "~/features/near/Near";
+import { ContractAside, DataAside } from "~/features/ContractAside";
+import { ContractForm, DataForm } from "~/features/ContractForms";
+import { Heading } from "~/features/Heading";
+import { ListMark, SortedList } from "~/features/Lines";
+import { SeeAlso } from "~/features/Near";
+import { ToRead } from "~/features/Rule";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } from "~/lib/model";
@@ -15,12 +18,11 @@ import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
-import { Heading } from "./Heading";
-import { ListMark, SortedList } from "./Lines";
+import { MadeOf } from "./MadeOf";
 import { Reasons, reasonsOf } from "./Reasons";
-import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
-import { linesOf, told } from "./sorting";
+import { Subjects } from "./Subjects";
+import { linesOf, subjectsOf, told } from "./sorting";
 
 /** What each reader sets aside. */
 const READINGS: Record<string, ListName[]> = {
@@ -88,14 +90,21 @@ const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: R
 
 export function BrickScreen({ id }: { id: string }) {
   const m = useProject();
-  const { hidden, off, length: asked, rail: railOpen, replaced } = useReading();
+  const { hidden, off, length: asked, rail: railOpen, replaced, by, flat } = useReading();
   const railShown = railOpen ?? roomy.matches;
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
   // What is exchanged and kept has a form of its own: its lines are read there, not among the rules.
   const formed = hasForm(b) || b.kind === "contract";
   // What a contract or a kind of data names opens from its field, and its relations list them all.
-  const included = m.included(b).filter((x) => !formed || !(hasForm(x.b) || x.b.kind === "contract"));
+  const roots = flat ? m.flat(b).map((x) => x.b) : [b];
+  // Laid flat, what several of its parts include is told once.
+  const brought = roots.flatMap((r) => [...(r === b ? [] : [{ b: r, args: {}, via: b.id }]), ...m.included(r)]);
+  const included = brought
+    .filter(
+      (x, i) => roots.length === 1 || brought.findIndex((y) => y.b === x.b && JSON.stringify(y.args) === JSON.stringify(x.args)) === i,
+    )
+    .filter((x) => !formed || !(hasForm(x.b) || x.b.kind === "contract"));
   const why = reasonsOf(b);
   // A rule the drawing shows is read beside it, not a second time in its list.
   const draws = b.sketch && !hidden.has("Screen") && !off.has(originOf(b)) ? b.sketch : null;
@@ -128,6 +137,9 @@ export function BrickScreen({ id }: { id: string }) {
   const length = asked === "short" && !summed ? "titles" : asked;
   const reason = (why.length > 0 || b.kind === "constraint") && !hidden.has("Why");
   const shown = LIST_NAMES.slice(1).filter((l) => present.includes(l) && !hidden.has(l) && ((l === "Screen" && draws) || howMany(l)));
+  const kept = lines.filter((x) => !hidden.has(x.list));
+  const subjects = subjectsOf(m, kept, roots, draws?.rules ?? []);
+  const bySubject = !formed && (by ? by === "subject" : subjects.length > 1);
   const hide = (l: ListName) => () => read({ hidden: flipped(hidden, l) });
 
   return (
@@ -150,7 +162,7 @@ export function BrickScreen({ id }: { id: string }) {
       </div>
       {formed && (b.kind === "contract" ? <ContractForm b={b} /> : <DataForm b={b} />)}
       <div
-        hidden={formed && !present.some((l) => l !== "Why")}
+        hidden={formed && !present.some((l) => l !== "Why") && !b.parts.length}
         className={cx(
           css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", alignItems: "start", _hidden: { display: "none" } }),
           railShown &&
@@ -186,6 +198,19 @@ export function BrickScreen({ id }: { id: string }) {
               </Button>
             ))}
           </Group>
+          {!formed && subjects.length > 1 && (
+            <>
+              <H3 className={railTitle}>{t("Gathered")}</H3>
+              <Group label={t("Gathered")} className={css({ px: "2" })}>
+                <Button className={small} on={bySubject} onClick={() => read({ by: "subject" })} data-by="subject">
+                  {t("By subject")}
+                </Button>
+                <Button className={small} on={!bySubject} onClick={() => read({ by: "type" })} data-by="type">
+                  {t("By type")}
+                </Button>
+              </Group>
+            </>
+          )}
           <H3 className={railTitle}>{t("Reading length")}</H3>
           <Group label={t("Reading length")} className={css({ px: "2" })}>
             {(Object.keys(LENGTHS) as (keyof typeof LENGTHS)[])
@@ -229,10 +254,11 @@ export function BrickScreen({ id }: { id: string }) {
           )}
         </details>
         <Stack gap={6}>
-          {shown.map((l) =>
+          {b.parts.length > 0 && <MadeOf b={b} />}
+          {(bySubject ? shown.filter((l) => l === "Screen" && draws) : shown).map((l) =>
             l === "Screen" && draws ? (
               <Part key={l} sign={LISTS.Screen[1]} title={t(LISTS.Screen[0])} says={t(LISTS.Screen[2])}>
-                <Sketch b={b} sketch={draws} included={included} />
+                <Sketch b={b} sketch={draws} included={included} alone={bySubject} />
               </Part>
             ) : (
               <SortedList
@@ -246,7 +272,21 @@ export function BrickScreen({ id }: { id: string }) {
               />
             ),
           )}
-          {!shown.length && <None>{t("Nothing here for this reading. Choose a type of information to show.")}</None>}
+          {bySubject && <Subjects here={b} roots={roots} all={subjects} open={length === "full"} />}
+          {bySubject && forms.length > 0 && !hidden.has("Contract") && (
+            <SortedList here={b} list="Contract" rank={0} lines={[]} forms={forms} open={length === "full"} />
+          )}
+          {bySubject && shown.includes("Scope") && (
+            <SortedList
+              here={b}
+              list="Scope"
+              rank={0}
+              lines={lines.filter((x) => x.list === "Scope")}
+              forms={[]}
+              open={length === "full"}
+            />
+          )}
+          {!shown.length && !b.parts.length && <None>{t("Nothing here for this reading. Choose a type of information to show.")}</None>}
         </Stack>
       </div>
       <SeeAlso id={b.id} />

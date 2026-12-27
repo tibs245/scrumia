@@ -1,7 +1,9 @@
 //! A proposal is a change to the specs that nobody has taken yet, with what was decided
 //! about it. Approving one writes its changes into the bricks and deletes it.
 
-use crate::brick::{self, backticked, fingerprint, is_id, is_name, parenthesised, parse_use, render_use, Brick, Fact, Use, View};
+use crate::brick::{
+    self, backticked, fingerprint, is_id, is_name, parenthesised, parse_use, proved, render_proved, render_use, Brick, Fact, Use, View,
+};
 use crate::edit::Edits;
 use crate::project::Project;
 use crate::word::words;
@@ -180,7 +182,11 @@ fn change(item: &str) -> Result<Change, String> {
             let end = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
             let view = View::section(&rest[..end])?;
             let (case, rest) = parenthesised(rest[end..].trim_start());
-            Change::Add { brick, fact: Fact { name, view, case: case.map(Into::into), was: vec![], text: text(rest)? } }
+            let (proves, rest) = proved(rest)?;
+            Change::Add {
+                brick,
+                fact: Fact { name, view, case: case.map(Into::into), was: vec![], proves, group: None, text: text(rest)? },
+            }
         }
         "change" => {
             let (seen, rest) = seen(rest);
@@ -206,7 +212,7 @@ pub fn render(p: &Proposal) -> String {
             Change::Use { brick, target } => format!("- use `{brick}` -> {}\n", render_use(target)),
             Change::Add { brick, fact } => {
                 let case = fact.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
-                format!("- add `{brick}.{}` in {}{case}: {}\n", fact.name, fact.view, fact.text)
+                format!("- add `{brick}.{}` in {}{case}{}: {}\n", fact.name, fact.view, render_proved(&fact.proves), fact.text)
             }
             Change::Change { brick, name, seen, text } => format!("- change `{brick}.{name}`{}: {text}\n", at(seen)),
             Change::Remove { brick, name, seen } => format!("- remove `{brick}.{name}`{}\n", at(seen)),
@@ -280,6 +286,11 @@ pub fn apply(project: &Project, p: &Proposal) -> Result<Project, String> {
                 if let Change::Change { text, .. } = c {
                     b.facts[at].text = text.clone();
                 } else {
+                    // What proved it proves nothing of it any more; one that proved nothing else is said by the check.
+                    let name = b.facts[at].name.clone();
+                    for f in &mut b.facts {
+                        f.proves.retain(|p| *p != name);
+                    }
                     b.facts.remove(at);
                 }
             }

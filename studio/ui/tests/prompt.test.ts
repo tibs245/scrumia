@@ -15,6 +15,8 @@ const page = brick("feature/page", [fact("all-at-once", "Here, all at once."), f
     ],
     criteria: 1,
     tested: 0,
+    rules: 0,
+    proved: 0,
     checks: [],
     longest: null,
   },
@@ -46,4 +48,14 @@ test("what the person has to complete comes last", () => {
 test("a value at the start of a sentence takes its capital, and an unknown name stays", () => {
   expect(fill("{who} waits for {what}.", { who: "the page" })).toBe("The page waits for {what}.");
   expect(fill("{who} waits.")).toBe("{who} waits.");
+});
+
+test("a feature made of others brings the rules of its parts, once", () => {
+  const next = { ...page, id: "feature/next", title: "feature/next", facts: [fact("own", "Its own.")], overwrites: [] };
+  const top = brick("feature/top", [fact("whole", "Of the whole.")], { parts: [page.id, next.id] });
+  const m = project([shared, page, next, top]);
+  const about = { of: "brick", b: top } as const;
+  const whole = promptOf(m, about, tasks(about)[0]!, "all", true);
+  for (const said of ["Of the whole.", "Here, all at once.", "Its own."]) expect(whole.split(said)).toHaveLength(2);
+  expect(promptOf(m, about, tasks(about)[0]!, "all", false)).toContain("scrumia-spec show feature/top --flat --full");
 });

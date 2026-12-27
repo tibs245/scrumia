@@ -1,7 +1,6 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Sent } from "~/features/edit/draft";
 import { applyPreferences } from "./preferences";
-import type { AreaSent, Asking, Compared, Decider, How, Near, SettingValue, Studio } from "./types";
+import type { AreaSent, Asking, Compared, Decider, How, Near, Sent, SettingValue, Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {

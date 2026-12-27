@@ -103,8 +103,14 @@ pub fn show(c: &Call) -> Done {
             .into_iter()
             .map(|p| serde_json::json!({"id": p.id, "title": p.title, "state": p.state, "reason": p.reason}))
             .collect();
+        let parts: Vec<_> = project
+            .flat(&id)
+            .into_iter()
+            .skip(1)
+            .map(|(x, depth)| serde_json::json!({"id": x, "title": project.bricks[&x].title, "depth": depth, "whole": a.flat.then(|| &project.bricks[&x])}))
+            .collect();
         return json(
-            &serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}),
+            &serde_json::json!({"shown": shown.iter().map(brick).collect::<Vec<_>>(), "part_of": project.part_of(&id), "parts": parts, "also_included": left.iter().map(named).collect::<Vec<_>>(), "not_approved_do_not_build": ideas}),
         );
     }
     let mut left = vec![];
@@ -122,6 +128,7 @@ pub fn show(c: &Call) -> Done {
             say!("  {:<44} {:>4} words  {}", i.id, b.words(), b.title);
         }
     }
+    parts(project, &id, a.flat, &views);
     let decided = decision::of(project, &id);
     if !decided.is_empty() {
         say!("\nDecided or still open (scrumia-spec decision <name>):");
@@ -137,6 +144,35 @@ pub fn show(c: &Call) -> Done {
         }
     }
     Ok(())
+}
+
+/// The features it is made of: named, or read one after the other when asked for flat.
+fn parts(project: &Project, id: &str, flat: bool, views: &[View]) {
+    if let Some(whole) = project.part_of(id) {
+        say!("A part of {whole}: {}", project.bricks[whole].title);
+    }
+    let all: Vec<_> = project.flat(id).into_iter().skip(1).collect();
+    if all.is_empty() {
+        return;
+    }
+    if !flat {
+        say!("Made of (read them all with --flat):");
+    }
+    for (part, depth) in &all {
+        if flat {
+            say!();
+            let i = Included { id: part.clone(), args: Default::default() };
+            print_brick(project, &i, &project.assemble(part), views);
+        } else {
+            let b = &project.bricks[part];
+            say!("  {:<44} {:>4} words  {}", format!("{}{part}", "  ".repeat(depth - 1)), b.words(), b.title);
+        }
+    }
+    if flat {
+        let own: Vec<String> = all.iter().flat_map(|(p, _)| project.assemble(p)).map(|i| i.id).collect();
+        let shared: std::collections::BTreeSet<_> = own.iter().filter(|i| !i.starts_with("feature/")).collect();
+        say!("They also include: {}", shared.into_iter().map(String::as_str).collect::<Vec<_>>().join(", "));
+    }
 }
 
 fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[View]) {
@@ -162,9 +198,16 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
         if !facts.is_empty() || !moves.is_empty() {
             say!("{v}");
         }
+        let mut within = None;
         for f in facts {
+            if f.group != within {
+                within.clone_from(&f.group);
+                if let Some(g) = b.groups.iter().find(|g| Some(&g.name) == within.as_ref()) {
+                    say!("[{}]", g.title);
+                }
+            }
             let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
-            say!("- {}{case}{}: {}", f.name, instead(&f.name), fill(&f.text, &i.args));
+            say!("- {}{case}{}{}: {}", f.name, brick::render_proved(&f.proves).replace('`', ""), instead(&f.name), fill(&f.text, &i.args));
         }
         for m in moves {
             say!("- {m}");
@@ -298,6 +341,38 @@ pub fn dependents(c: &Call) -> Done {
     }
     for (d, path) in all {
         say!("{d}  (through {})", path.join(" -> "));
+    }
+    Ok(())
+}
+
+/// What each shared brick is nearest to, from the most local to what serves everyone.
+pub fn places(c: &Call) -> Done {
+    let project = &c.offered()?;
+    let homes = project.homes();
+    let wanted = c.a.words.get(1).map(|w| one(project, w)).transpose()?;
+    let kept = homes.iter().filter(|(id, _)| wanted.as_ref().is_none_or(|w| w == *id));
+    if c.a.json {
+        let all: std::collections::BTreeMap<_, _> = kept.collect();
+        say!("{}", serde_json::to_string_pretty(&all).map_err(|e| e.to_string())?);
+        return Ok(());
+    }
+    let mut by: std::collections::BTreeMap<(u8, String), Vec<String>> = std::collections::BTreeMap::new();
+    for (id, h) in kept {
+        let generic = project.bricks[*id].generic.as_deref();
+        let at = match (generic, &h.at, &h.area) {
+            (Some(_), ..) => (2, "For the whole product, on purpose".into()),
+            (_, Some(f), _) => (0, f.clone()),
+            (_, _, Some(a)) => (1, format!("Area {a}")),
+            _ => (3, "Used in several areas, and nobody said it is meant to be".into()),
+        };
+        by.entry(at).or_default().push(match (generic, h.by.len()) {
+            (Some(why), _) => format!("  {id}: {why}"),
+            (None, 1) => format!("  {id}: used here only"),
+            (None, n) => format!("  {id}: used by {n} features, {}", h.by.join(", ")),
+        });
+    }
+    for ((_, at), all) in by {
+        say!("{at}\n{}\n", all.join("\n"));
     }
     Ok(())
 }

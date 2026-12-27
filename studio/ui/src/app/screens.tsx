@@ -4,6 +4,7 @@ import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
 import { BranchesScreen } from "~/features/branches/BranchesScreen";
 import { BranchScreen } from "~/features/branches/BranchScreen";
 import { BrickScreen } from "~/features/brick/BrickScreen";
+import { RuleScreen } from "~/features/brick/RuleScreen";
 import { ContractsScreen, DataScreen } from "~/features/contracts/DataScreen";
 import { DecisionScreen } from "~/features/decisions/DecisionScreen";
 import { DecisionsScreen } from "~/features/decisions/DecisionsScreen";
@@ -14,10 +15,9 @@ import { FindScreen } from "~/features/find/FindScreen";
 import { FormerScreen } from "~/features/find/FormerScreen";
 import { JourneyScreen } from "~/features/journeys/JourneyScreen";
 import { JourneysScreen } from "~/features/journeys/JourneysScreen";
+import { placeIn } from "~/features/offers";
 import { PreferencesScreen } from "~/features/preferences/PreferencesScreen";
 import { LinksScreen } from "~/features/project/LinksScreen";
-import { placeIn } from "~/features/project/offers";
-import { ProjectsScreen } from "~/features/project/ProjectsScreen";
 import { SettingsScreen } from "~/features/project/SettingsScreen";
 import { MapScreen } from "~/features/relations/MapScreen";
 import { RelationsScreen } from "~/features/relations/RelationsScreen";
@@ -32,8 +32,9 @@ import type { Model } from "~/lib/model";
 import type { Subject } from "~/lib/prompt";
 import { RECORDS, type RecordKind } from "~/lib/records";
 import { live } from "~/lib/window";
-import { isThere, type PlaceName } from "./places";
-import type { Route } from "./router";
+import { ProjectsScreen } from "~/ProjectsScreen";
+import { isThere, type PlaceName } from "~/places";
+import type { Route } from "~/router";
 
 /** One address of the studio, whole: a new screen is a line here, and a line in the places if the menu names it. */
 type Screen = {
@@ -55,6 +56,10 @@ const ofBrick = (m: Model, id: string): Subject | undefined => {
   const b = m.bricks.get(id);
   return b && { of: "brick", b };
 };
+const ofRule = (m: Model, at: string): Subject | undefined => {
+  const r = m.rule(at);
+  return r && { of: "rule", ...r, here: r.b };
+};
 const ofRecord = (kind: RecordKind) => ({ name: RECORDS[kind].name, about: RECORDS[kind].about });
 
 export const SCREENS: Record<string, Screen> = {
@@ -68,6 +73,7 @@ export const SCREENS: Record<string, Screen> = {
     },
   },
   brick: { place: "features", draw: (rest) => <BrickScreen id={rest} />, about: ofBrick },
+  rule: { place: "features", draw: (rest) => <RuleScreen at={rest} />, tab: "One rule", about: ofRule },
   edit: {
     place: "features",
     draw: (rest) => <EditScreen at={rest} />,

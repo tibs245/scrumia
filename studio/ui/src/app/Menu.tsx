@@ -10,14 +10,14 @@ import { useProject, waitingCount } from "~/lib/model";
 import { projectQueries, useAddProject, useOpenProject, usePrefer, workspaceQueries } from "~/lib/queries";
 import { failed } from "~/lib/say";
 import { live } from "~/lib/window";
+import { FOR_ALL, isThere, MENU, PLACES, type PlaceName } from "~/places";
+import { go, type Route } from "~/router";
+import { openSearch } from "~/Search";
+import { startAgain } from "~/steps";
 import { Button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { Unseen } from "~/ui/text";
-import { FOR_ALL, isThere, MENU, PLACES, type PlaceName } from "./places";
-import { go, type Route } from "./router";
-import { openSearch } from "./Search";
 import { placeOf } from "./screens";
-import { startAgain } from "./steps";
 
 const side = css({
   display: "flex",
@@ -85,7 +85,7 @@ const lit = css({ position: "absolute", inset: "0", borderRadius: "sm", bg: "acc
 const above = css({ position: "relative" });
 const wide = css({ position: "relative", flex: "1", minWidth: "0" });
 
-function PlaceLink({ name, here, count }: { name: PlaceName; here: boolean; count?: number }) {
+function PlaceLink({ name, here, count, warns }: { name: PlaceName; here: boolean; count?: number; warns?: string }) {
   const { href, icon, note, name: label } = PLACES[name];
   return (
     <a className={item()} href={href} title={`${t(label)}. ${t(note)}`} aria-current={here ? "page" : undefined}>
@@ -94,6 +94,12 @@ function PlaceLink({ name, here, count }: { name: PlaceName; here: boolean; coun
       <span className={wide} data-what="">
         {t(label)}
       </span>
+      {warns && (
+        <span className={css({ position: "relative", color: "human" })} data-warns="" title={warns}>
+          <Icon name="triangle-alert" />
+          <Unseen>{warns}</Unseen>
+        </span>
+      )}
       {count ? (
         <span className={css({ position: "relative", color: "human", fontWeight: "strong" })} data-count="">
           {number(count)}
@@ -253,6 +259,7 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
   const here = placeOf(route);
   const work = useQuery(workspaceQueries.all());
   const counts: Partial<Record<PlaceName, number>> = { todo: waitingCount(m), branches: work.data?.changed.length ?? 0 };
+  const clash = work.data?.clashes.length ? t("Two versions disagree: open the branches to see where.") : undefined;
   const more = css({ display: { base: "none", md: "grid" }, gap: "tight" });
   const shown = css({ display: "grid", gap: "tight" });
   return (
@@ -327,7 +334,7 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
             {places
               .filter((p) => isThere(p, m))
               .map((p) => (
-                <PlaceLink key={p} name={p} here={here === p} count={counts[p]} />
+                <PlaceLink key={p} name={p} here={here === p} count={counts[p]} warns={p === "branches" ? clash : undefined} />
               ))}
           </div>
         </div>

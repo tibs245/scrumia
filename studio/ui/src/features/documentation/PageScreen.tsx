@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { pageAt } from "~/app/router";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { pageQueries } from "~/lib/queries";
 import type { Page } from "~/lib/types";
+import { pageAt } from "~/router";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { Stack } from "~/ui/layout";

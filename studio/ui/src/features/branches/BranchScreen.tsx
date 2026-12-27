@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
+import { SwitchTo } from "~/features/StartBranch";
 import { plural, rich, t, worded } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { branchQueries, workspaceQueries } from "~/lib/queries";
@@ -16,7 +17,6 @@ import { Standing } from "~/ui/Standing";
 import { CHANGED, STATE, STATE_ICON, VIEW_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H3, None, Prose, Soft, Spec } from "~/ui/text";
-import { SwitchTo } from "./StartBranch";
 
 const WhatTag = ({ what }: { what: What }) => <Tag icon={CHANGED[what][1]}>{t(CHANGED[what][0])}</Tag>;
 

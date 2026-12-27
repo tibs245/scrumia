@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { css } from "styled-system/css";
+import { column, type Edge, Linked, node } from "~/features/Linked";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
@@ -7,7 +8,6 @@ import type { Kind } from "~/lib/types";
 import { Lead, Titled } from "~/ui/layout";
 import { KindSymbol, kindWord, Mark, SaidKind } from "~/ui/Marks";
 import { H2, Prose, Spec } from "~/ui/text";
-import { column, type Edge, Linked, node } from "./Linked";
 import { RelationTabs } from "./RelationsScreen";
 
 const COLUMNS: Kind[][] = [["constraint"], ["contract", "data", "mechanism"], ["feature"]];

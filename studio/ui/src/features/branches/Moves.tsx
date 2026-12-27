@@ -16,7 +16,8 @@ import { Part, Row } from "~/ui/layout";
 import { outside } from "~/ui/links";
 import { CHANGED } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
-import { H3, Id, Soft, Spec } from "~/ui/text";
+import { H3, Soft } from "~/ui/text";
+import { FileNamed } from "./FileNamed";
 
 /** One move: what it does in plain words, the word git has for it, and whether there is anything to do. */
 function Move({
@@ -55,17 +56,13 @@ function Move({
   );
 }
 
-const BRICK = /(?:^|\/)specs\/bricks\/(.+)\.md$/;
-/** A spec by the name people know it by, any other file by its place. */
 function Named({ c, m }: { c: Changed; m: Model }) {
-  const id = BRICK.exec(c.path)?.[1];
   const [what, icon] = CHANGED[c.what];
   return (
     <span className={css({ display: "flex", alignItems: "baseline", gap: "2", flexWrap: "wrap", minWidth: "0" })}>
       <Icon name={icon} />
       <span className={css({ color: "text-soft" })}>{t(what)}</span>
-      {id && m.bricks.has(id) && <Spec>{m.title(id)}</Spec>}
-      <Id>{c.path}</Id>
+      <FileNamed path={c.path} m={m} />
     </span>
   );
 }

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
+import { DecisionCard } from "~/features/DecisionCard";
+import { briefly, Translator } from "~/features/decisionTexts";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { useNews } from "~/lib/queries";
@@ -12,8 +14,6 @@ import { Cards, Part, Row, Titled } from "~/ui/layout";
 import { Pre } from "~/ui/Pre";
 import { DOMAIN, IMPACT, SETTLED } from "~/ui/states";
 import { None, Soft } from "~/ui/text";
-import { DecisionCard } from "./DecisionCard";
-import { briefly, Translator } from "./translation";
 
 /** Kept while the window is open: one comes back to the list from each decision. */
 const narrowed = createStore({ state: "", domain: "", impact: "" });

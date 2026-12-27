@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
-import { Apps, Circles } from "~/features/contracts/Aside";
-import { isTested } from "~/features/contracts/Forms";
+import { Apps, Circles } from "~/features/ContractAside";
+import { isTested } from "~/features/ContractForms";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, once, useProject } from "~/lib/model";

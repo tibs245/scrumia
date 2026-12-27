@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { laid, missingMoves } from "~/features/journeys/ways";
+import { laid, missingMoves } from "~/features/journeyWays";
 import type { Detour, Journey, Step } from "~/lib/types";
 
 const step = (at: string, offered = true): Step => ({ at, rule: null, text: at, offered, by: null });

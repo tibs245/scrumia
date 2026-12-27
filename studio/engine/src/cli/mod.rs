@@ -35,10 +35,12 @@ Read
                                  it too, for a minute and a half at most
   show <brick> [--view <v>]      a brick, and the list of what it includes with sizes
        --with <id,id> | --full     add some of the included bricks, or all of them
+       --flat                      read the features it is made of too, one after the other
        views: product, dev, screen, test
   list                           every brick, one line each
   weigh [<brick>]                words once everything it includes is brought in
   dependents <brick>             what a change to it reaches, and through what
+  places [<brick>]               where each shared brick belongs, worked out from what uses it
   contracts <openapi|graphql>    the contracts and their data, written for that technology
 
 Find one's way
@@ -87,16 +89,18 @@ pub struct Args {
     pub options: Vec<(String, String)>,
     pub json: bool,
     pub full: bool,
+    pub flat: bool,
 }
 
 impl Args {
     pub fn parse() -> Result<Self, String> {
-        let mut a = Args { words: vec![], options: vec![], json: false, full: false };
+        let mut a = Args { words: vec![], options: vec![], json: false, full: false, flat: false };
         let mut it = std::env::args().skip(1);
         while let Some(w) = it.next() {
             match w.as_str() {
                 "--json" => a.json = true,
                 "--full" => a.full = true,
+                "--flat" => a.flat = true,
                 "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--by" | "--since" | "--for" | "--language" => {
                     let v = it.next().ok_or(format!("{w} needs a value"))?;
                     a.options.push((w, v));
@@ -183,6 +187,7 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
         "show" => read::show(c),
         "weigh" => read::weigh(c),
         "dependents" => read::dependents(c),
+        "places" => read::places(c),
         "contracts" => read::contracts(c),
         "journeys" => read::journeys(c),
         "sitemap" => read::sitemap(c),

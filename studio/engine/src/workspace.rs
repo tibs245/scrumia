@@ -23,6 +23,24 @@ pub struct Workspace {
     pub ahead: usize,
     pub behind: usize,
     pub changed: Vec<Changed>,
+    pub clashes: Vec<Clash>,
+}
+
+/// Two sides that wrote the same lines differently. Nobody is needed until they are joined, and it is known before.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Clash {
+    /// The branch it is with; none once joining has begun, in a tool or by an agent.
+    pub with: Option<String>,
+    /// Whether what clashes was sent by others on this same branch.
+    pub shared: bool,
+    pub files: Vec<String>,
+}
+
+/// What joining the branch in use with another would give.
+enum Fit {
+    Tree(String),
+    Clash(Vec<String>),
+    Unknown,
 }
 
 crate::word::words!(What { Added = "added", Reworded = "changed", Removed = "removed" });
@@ -294,21 +312,56 @@ impl Repo {
 
     /// Both sides put together outside the folder, unless a file would need a person.
     fn together(&self, theirs: &str, from: &str) -> Result<String, String> {
-        let out = call(&self.top, &["merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", "HEAD", theirs], None)?;
-        let said = String::from_utf8_lossy(&out.stdout);
-        let mut parts = said.split('\0').filter(|p| !p.is_empty());
-        match (out.status.code(), parts.next()) {
-            (Some(0), Some(tree)) => Ok(tree.into()),
-            (Some(1), Some(_)) => {
-                let mut all: Vec<&str> = parts.collect();
-                all.dedup();
+        match self.fit(theirs)? {
+            Fit::Tree(tree) => Ok(tree),
+            Fit::Clash(all) => {
+                let all: Vec<&str> = all.iter().map(String::as_str).collect();
                 Err(format!("Nothing was changed: here and on {from}, the same lines were written differently in {}: {}. Someone has to choose between them, with a tool that shows both.", files(all.len()), names(&all)))
             }
-            _ if self.base("HEAD", theirs).is_none() => {
+            Fit::Unknown if self.base("HEAD", theirs).is_none() => {
                 Err(format!("Nothing was changed: this branch and {from} have no beginning in common."))
             }
-            _ => Err("Nothing was changed: git could not tell whether both sides fit together. It needs version 2.38 or newer.".into()),
+            Fit::Unknown => {
+                Err("Nothing was changed: git could not tell whether both sides fit together. It needs version 2.38 or newer.".into())
+            }
         }
+    }
+
+    fn fit(&self, theirs: &str) -> Result<Fit, String> {
+        let out = call(&self.top, &["merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", "HEAD", theirs], None)?;
+        let said = String::from_utf8_lossy(&out.stdout);
+        let mut parts = said.split('\0').filter(|p| !p.is_empty()).map(String::from);
+        Ok(match (out.status.code(), parts.next()) {
+            (Some(0), Some(tree)) => Fit::Tree(tree),
+            (Some(1), Some(_)) => {
+                let mut all: Vec<String> = parts.collect();
+                all.dedup();
+                Fit::Clash(all)
+            }
+            _ => Fit::Unknown,
+        })
+    }
+
+    /// Whom the branch in use can no longer be joined with, as last heard of. Nothing is touched.
+    fn clashes(&self) -> Result<Vec<Clash>, String> {
+        let begun = self.git(&["diff", "--name-only", "--diff-filter=U", "-z"])?;
+        let begun: Vec<String> = begun.split('\0').filter(|p| !p.is_empty()).map(String::from).collect();
+        if !begun.is_empty() {
+            return Ok(vec![Clash { with: None, shared: false, files: begun }]);
+        }
+        let Some((on, here)) = self.branch.as_ref().and_then(|b| Some((b, self.here.get(b)?))) else { return Ok(vec![]) };
+        let sent = self.origin.get(on).map(|o| (on, o.id.as_str(), true));
+        let main = self.main.as_ref().filter(|m| *m != on).and_then(|m| Some((m, self.tip(m)?, false)));
+        let mut out = vec![];
+        for (with, theirs, shared) in sent.into_iter().chain(main) {
+            if self.holds(theirs, &here.id) || self.holds(&here.id, theirs) {
+                continue;
+            }
+            if let Fit::Clash(files) = self.fit(theirs)? {
+                out.push(Clash { with: Some(with.clone()), shared, files });
+            }
+        }
+        Ok(out)
     }
 
     fn join(&self, tree: &str, theirs: &str, from: &str) -> Result<String, String> {
@@ -351,6 +404,7 @@ pub fn workspace(root: &Path) -> Result<Workspace, String> {
     }
     out.git = true;
     out.changed = repo.changed()?;
+    out.clashes = repo.clashes()?;
     (out.branch, out.main, out.remote) = (repo.branch, repo.main, repo.remote);
     Ok(out)
 }

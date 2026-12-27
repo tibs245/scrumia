@@ -27,7 +27,19 @@ export type Shape =
   | { is: "list"; of: Shape; min: number; max: number };
 export type Field = Shape & { name: string; view: View; text: string; optional: boolean; unique: boolean };
 export type Args = Record<string, string>;
-export type Fact = { name: string; view: View; case: string | null; was: string[]; text: string };
+export type Fact = {
+  name: string;
+  view: View;
+  case: string | null;
+  was: string[];
+  /** What a criterion proves: a rule of its brick by its name, another by its whole one. */
+  proves: string[];
+  /** The group of its brick it is read in. */
+  group: string | null;
+  text: string;
+};
+/** Rules of one brick read together, under one name. */
+export type Group = { name: string; title: string };
 export type SummaryLine = { facts: string[]; text: string; old?: boolean };
 export type Move = { id: string; by: string };
 export type Weight = {
@@ -35,6 +47,9 @@ export type Weight = {
   parts: { id: string; args: Args; words: number }[];
   criteria: number;
   tested: number;
+  /** All that a criterion may prove, and what one does. */
+  rules: number;
+  proved: number;
   checks: { what: string; met: boolean; of?: [number, number] | null }[];
   longest: [string, number] | null;
 };
@@ -47,6 +62,16 @@ export type Brick = {
   title: string;
   icon: string | null;
   area: string | null;
+  /** The features it is made of, in the order they are read, and the one it is a part of. */
+  parts: string[];
+  part_of: string | null;
+  /** Why it is meant for the whole product, whoever uses it today. */
+  generic: string | null;
+  /** Where it belongs, worked out from the features that use it. */
+  home: { by: string[]; at: string | null; area: string | null } | null;
+  groups: Group[];
+  /** By language: what each group is called, and what it holds. */
+  group_words: Record<string, Record<string, [name: string, says: string]>>;
   params: string[];
   uses: { id: string; args: Args }[];
   overwrites: { target: string; by: string }[];
@@ -267,7 +292,10 @@ export type Workspace = {
   ahead: number;
   behind: number;
   changed: Changed[];
+  clashes: Clash[];
 };
+/** Two sides that wrote the same lines differently. `with` is null once joining them has begun elsewhere. */
+export type Clash = { with: string | null; shared: boolean; files: string[] };
 /** Where a shared link leads on this machine. */
 export type Followed = {
   project: string;
@@ -321,3 +349,6 @@ export type BranchView = {
   contradictions: string[];
 };
 export type PullRequest = { number: number; title: string; url: string; draft: boolean; state: string };
+
+/** A brick as the engine is asked to write it: `features/edit/draft.ts` makes it, and what carries it reads no more than this. */
+export type Sent = { id: string; mark: string | null; [line: string]: unknown };

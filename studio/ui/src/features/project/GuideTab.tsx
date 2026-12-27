@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { css, cva } from "styled-system/css";
+import { tabAt, told } from "~/features/offers";
 import { cx } from "~/lib/cx";
 import { number, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -10,7 +11,6 @@ import { Part, Row, Stack, surface } from "~/ui/layout";
 import { OriginTag } from "~/ui/Marks";
 import { Soft } from "~/ui/text";
 import { type Command, commandsOf, copied, GROUPS, type Group, groupsIn, pick, STEPS } from "./guide";
-import { tabAt, told } from "./offers";
 
 const line = css({
   display: "grid",

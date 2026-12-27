@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { missingMoves, WAYS, type Way } from "~/features/journeyWays";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { fill, useProject } from "~/lib/model";
@@ -12,7 +13,6 @@ import { BrickLink } from "~/ui/links";
 import { Missing } from "~/ui/Missing";
 import { H3, Prose, Soft, Spec } from "~/ui/text";
 import { Diagram, Key, WayName } from "./Diagram";
-import { missingMoves, WAYS, type Way } from "./ways";
 
 /** What is done to leave one screen for the next. */
 const Between = ({ s }: { s: Pick<Taken, "offered" | "by"> }) => (

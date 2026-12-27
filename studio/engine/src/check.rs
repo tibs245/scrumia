@@ -1,7 +1,7 @@
 //! What is wrong with the specs as they stand. An error stops CI; a warning is a question
 //! for whoever wrote the brick.
 
-use crate::brick::{View, START};
+use crate::brick::{Fact, View, START};
 use crate::module::{self, Gone, Missing};
 use crate::navigation;
 use crate::project::Project;
@@ -28,6 +28,11 @@ fn warning(about: &str, message: String) -> Finding {
     Finding { error: false, about: about.into(), message }
 }
 
+/// Neither a reason nor another criterion: those are not things that can turn out false.
+pub fn can_be_proved(f: &Fact) -> bool {
+    !matches!(f.view, View::Why | View::Criteria)
+}
+
 pub fn all(project: &Project) -> Vec<Finding> {
     let mut out: Vec<Finding> = project.unreadable.iter().map(|(f, m)| error(f, format!("{f}: {m}"))).collect();
     out.extend(modules(project));
@@ -50,6 +55,7 @@ pub fn all(project: &Project) -> Vec<Finding> {
 pub fn bricks(project: &Project) -> Vec<Finding> {
     let mut out = vec![];
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
+    let homes = project.homes();
     for b in project.bricks.values().filter(|b| project.is_reached(&b.id)) {
         for u in &b.uses {
             let Some(target) = project.bricks.get(&u.id) else {
@@ -128,8 +134,38 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         if let Some(a) = b.area.as_ref().filter(|a| !project.areas.is_empty() && !project.areas.iter().any(|x| x.name == **a)) {
             out.push(error(&b.id, format!("{} is in the area `{a}`, which {} does not list", b.id, crate::area::PATH)));
         }
+        if b.kind() != "feature" && !b.parts.is_empty() {
+            out.push(error(&b.id, format!("{} has parts: only a feature is made of others", b.id)));
+        }
+        if b.kind() == "feature" && b.generic.is_some() {
+            out.push(error(&b.id, format!("{} says it is generic: only what features share can be", b.id)));
+        }
+        if let Some(h) = homes.get(b.id.as_str()).filter(|h| h.area.is_none() && b.generic.is_none() && b.module().is_none()) {
+            let n = h.by.len();
+            out.push(warning(
+                &b.id,
+                format!("{} is used by {n} features of several areas: say on purpose that it is for the whole product (`- generic: <why>`), or give each what is its own", b.id),
+            ));
+        }
+        for part in &b.parts {
+            let Some(x) = project.bricks.get(part) else {
+                out.push(error(&b.id, missing(project, &format!("{} is made of", b.id), part)));
+                continue;
+            };
+            if let Some(first) = project.part_of(part).filter(|first| *first != b.id) {
+                out.push(error(&b.id, format!("{part} is a part of {first} and of {}: it has one place", b.id)));
+            }
+            if x.area != b.area {
+                out.push(error(part, format!("{part} is a part of {}, and is not in the same area", b.id)));
+            }
+            if project.flat(part).iter().any(|(id, _)| *id == b.id) {
+                out.push(error(&b.id, format!("{} is a part of itself, through {part}", b.id)));
+            }
+        }
         if b.kind() == "feature" {
-            for view in [View::Why, View::Criteria] {
+            // One that only gathers others proves nothing itself: its parts do.
+            let views = if b.parts.is_empty() { &[View::Why, View::Criteria][..] } else { &[View::Why] };
+            for &view in views {
                 if !b.facts.iter().any(|f| f.view == view) {
                     out.push(error(&b.id, format!("{} has no {view}", b.id)));
                 }
@@ -147,6 +183,7 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
         out.extend(
             crate::schema::findings(project, b).into_iter().map(|(wrong, m)| if wrong { error(&b.id, m) } else { warning(&b.id, m) }),
         );
+        let has_rules = together.iter().any(|i| project.bricks[&i.id].facts.iter().any(can_be_proved));
         for f in &b.facts {
             let here = format!("{}.{}", b.id, f.name);
             if f.view == View::Criteria && b.module().is_none() && !f.text.contains("Test:") {
@@ -167,6 +204,20 @@ pub fn bricks(project: &Project) -> Vec<Finding> {
                 None if f.view == View::Scope => out
                     .push(error(&b.id, format!("{here} says neither `(in)` nor `(out)`: a scope tells what is covered from what is not"))),
                 _ => {}
+            }
+            for at in b.proved_by(f) {
+                let (id, name) = at.split_once('.').unwrap_or((&at, ""));
+                let rule = project.bricks.get(id).filter(|_| together.iter().any(|i| i.id == id)).and_then(|x| x.fact(name));
+                if !rule.is_some_and(can_be_proved) {
+                    out.push(error(&b.id, format!("{here} proves `{at}`, which is no rule of {} nor of what it includes", b.id)));
+                }
+            }
+            // The examples of a contract show the contract itself.
+            if f.view == View::Criteria && f.proves.is_empty() && b.module().is_none() && b.kind() != "contract" && has_rules {
+                out.push(warning(
+                    &b.id,
+                    format!("{here} does not say which rule it proves: write `` proves `rule` `` before its colon, or `kind/name.rule` for one it includes"),
+                ));
             }
             if cites_ticket(&f.text) {
                 out.push(error(&b.id, format!("{here} cites a ticket: the tracker holds those")));

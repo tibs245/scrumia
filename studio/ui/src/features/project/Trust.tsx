@@ -1,10 +1,10 @@
 import { Dialog } from "@ark-ui/react/dialog";
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { startAgain } from "~/app/steps";
 import { t } from "~/lib/language";
 import { projectQueries, useLeaveClosed, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
+import { startAgain } from "~/steps";
 import { Button } from "~/ui/controls";
 import { Row } from "~/ui/layout";
 import { H2, Id, Prose } from "~/ui/text";

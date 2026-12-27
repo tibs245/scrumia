@@ -1,8 +1,8 @@
 import { css } from "styled-system/css";
-import { openSearch } from "~/app/Search";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { opens, signOf, useAnswers } from "~/lib/search";
+import { openSearch } from "~/Search";
 import { CardLink } from "~/ui/Card";
 import { Button } from "~/ui/controls";
 import { Cards } from "~/ui/layout";

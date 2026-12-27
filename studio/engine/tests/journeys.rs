@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-const BODY: &str = "## Why\n\n- `value`: For whoever comes.\n\n## Screen\n\n- `shown`: The list of {what}.\n\n## Criteria\n\n- `seen`: Given one, when it opens, then {what} show. Test: `x`.\n";
+const BODY: &str = "## Why\n\n- `value`: For whoever comes.\n\n## Screen\n\n- `shown`: The list of {what}.\n\n## Criteria\n\n- `seen` proves `shown`: Given one, when it opens, then {what} show. Test: `x`.\n";
 const PATH: &str = "specs/journeys/newcomer.md";
 const NEWCOMER: &str = "# Someone new finds a rule\n\n- who: A developer who joined this week\n- goal: Know what the inbox must do\n\n## Steps\n\n- `feature/home`: Recognises the name.\n- `feature/map.shown`: Reads the rules in order.\n";
 

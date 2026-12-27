@@ -1299,4 +1299,106 @@ export const FR: Record<string, string> = {
   "The closest to what you are writing. Read them, then keep yours or use theirs.":
     "Le plus proche de ce que vous écrivez. Lisez, puis gardez votre texte ou prenez celui qui existe.",
   "The others": "Les autres",
+  // Groups, parts and proofs
+  "One criterion": "Un critère",
+  "One rule": "Une règle",
+  Gathered: "Regroupées",
+  "By subject": "Par sujet",
+  "By type": "Par type",
+  "What it is made of": "De quoi elle est faite",
+  "Each opens on its own page. Laid flat, all their rules are read here at once.":
+    "Chacune s'ouvre sur sa page. Mises à plat, toutes leurs règles se lisent ici d'un coup.",
+  "How to read it": "Comment la lire",
+  Overview: "Vue générale",
+  "Laid flat, with every rule": "À plat, avec toutes les règles",
+  "What it proves": "Ce qu'il prouve",
+  "What proves it": "Ce qui la prouve",
+  "All about this criterion": "Tout sur ce critère",
+  "All about this rule": "Tout sur cette règle",
+  "Where it is followed": "Où elle s'applique",
+  "Shared, followed once": "Partagée, suivie une seule fois",
+  Shared: "Partagée",
+  "Followed nowhere yet": "Suivie nulle part pour l'instant",
+  "It belongs to this feature: changing it changes nothing elsewhere.":
+    "Elle appartient à cette fonctionnalité : la changer ne change rien ailleurs.",
+  "Written once, in “{name}”. Changing it changes {features}.": "Écrite une seule fois, dans « {name} ». La changer change {features}.",
+  "Another rule takes its place in": "Une autre règle prend sa place dans",
+  "The example, step by step": "L'exemple, étape par étape",
+  "Word for word": "Mot pour mot",
+  "Read in": "À lire dans",
+  "If this example fails, one of these rules is broken.": "Si cet exemple échoue, une de ces règles n'est pas respectée.",
+  "The examples one checks to know that it is respected.": "Les exemples que l'on vérifie pour savoir si elle est respectée.",
+  "Write a criterion for it": "Écrire un critère pour elle",
+  "It does not say what it proves yet.": "Il ne dit pas encore ce qu'il prouve.",
+  "No criterion proves it yet.": "Aucun critère ne la prouve pour l'instant.",
+  "Read with it, in the same group.": "À lire avec elle, dans le même groupe.",
+  "What it does itself": "Ce qu'elle fait elle-même",
+  "And also": "Et aussi",
+  "{rules} read beside the drawing.": "{rules} à lire à côté du dessin.",
+  "What they all rely on": "Ce sur quoi elles s'appuient toutes",
+  "What it relies on": "Ce sur quoi elle s'appuie",
+  "Its own rules": "Ses propres règles",
+  "Choose the rule that would be broken if this example failed.":
+    "Choisissez la règle qui ne serait plus respectée si cet exemple échouait.",
+  "Add a rule it proves": "Ajouter une règle qu'il prouve",
+  "The group it is read in": "Le groupe où on la lit",
+  "A new group…": "Un nouveau groupe…",
+  "What the group is called": "Le nom du groupe",
+  "Two to five plain words: what one finds there.": "Deux à cinq mots simples : ce qu'on y trouve.",
+  "The features one finds under it, in the order they are read.":
+    "Les fonctionnalités que l'on trouve dessous, dans l'ordre où on les lit.",
+  "Add a feature it is made of": "Ajouter une fonctionnalité qui la compose",
+  "Its groups": "Ses groupes",
+  "The names its rules are gathered under. Each rule says which one it is in.":
+    "Les noms sous lesquels ses règles sont rassemblées. Chaque règle dit dans lequel elle est.",
+  "One sentence: what one finds in it.": "Une phrase : ce qu'on y trouve.",
+  "Say what it proves": "Dire ce qu'il prouve",
+  "Name the group": "Donner un nom au groupe",
+  "What {name} is made of": "De quoi est faite {name}",
+  "{n} more rule": "{n} autre règle",
+  "{n} more rules": "{n} autres règles",
+  "Every rule is proved by a criterion": "Chaque règle est prouvée par un critère",
+  "Rules no criterion proves": "Règles qu'aucun critère ne prouve",
+  // Two versions that disagree
+  "On this project, the branch `{mine}` and {theirs} wrote the same lines differently in these files:":
+    "Sur ce projet, la branche `{mine}` et {theirs} ont écrit les mêmes lignes autrement dans ces fichiers :",
+  "what others sent to it (`{name}`)": "ce que d'autres y ont envoyé (`{name}`)",
+  "On this project, two versions are being joined, and these files are left to settle:":
+    "Sur ce projet, deux versions sont en train d'être réunies, et il reste ces fichiers à régler :",
+  "Do not choose alone. For each place, show me the two texts side by side, and say in plain words what each protects.":
+    "Ne choisis pas seul. Pour chaque endroit, montre-moi les deux textes côte à côte, et dis en mots simples ce que chacun protège.",
+  "Then propose one text, or both when they do not contradict each other, and wait for my answer.":
+    "Propose ensuite un seul texte, ou les deux s'ils ne se contredisent pas, et attends ma réponse.",
+  "Join the two sides with what I chose, without rewriting or forcing anything.":
+    "Réunis les deux côtés avec ce que j'ai choisi, sans rien réécrire ni forcer.",
+  "Then finish joining the two sides.": "Termine ensuite la réunion des deux côtés.",
+  "At the end, run the checks of the project (`scrumia-spec check` for the specs) and tell me what changed.":
+    "À la fin, lance les vérifications du projet (`scrumia-spec check` pour les spécifications) et dis-moi ce qui a changé.",
+  "The request is copied. Paste it to your agent.": "La demande est copiée. Collez-la à votre agent.",
+  "Copying was refused here.": "La copie a été refusée ici.",
+  "Two versions disagree": "Deux versions s'opposent",
+  "Joining them has begun. Someone still has to choose in {files}.": "Leur réunion a commencé. Il reste à choisir dans {files}.",
+  "You and someone else wrote the same lines differently on {name}.":
+    "Vous et quelqu'un d'autre avez écrit les mêmes lignes autrement sur {name}.",
+  "Your branch and {name} wrote the same lines differently.": "Votre branche et {name} ont écrit les mêmes lignes autrement.",
+  "Copy the request for an agent": "Copier la demande pour un agent",
+  "It will show you both texts and wait for your choice. Nothing is lost meanwhile.":
+    "Il vous montrera les deux textes et attendra votre choix. Rien n'est perdu en attendant.",
+  "Two versions disagree: open the branches to see where.": "Deux versions s'opposent : ouvrez les branches pour voir où.",
+  // Where a shared brick belongs
+  "Where it belongs": "Sa place",
+  "To the whole product, on purpose.": "Pour tout le produit, c'est voulu.",
+  "Nowhere yet: nothing uses it.": "Nulle part pour l'instant : rien ne l'utilise.",
+  "It is the only one that uses it.": "Elle est la seule à l'utiliser.",
+  "It is the closest above the {features} that use it.": "C'est la plus proche au-dessus des {features} qui l'utilisent.",
+  "To the area {area}: {features} use it there.": "Dans le domaine {area} : {features} l'y utilisent.",
+  "Used by {features} of several areas, and nobody said it is meant for all.":
+    "Utilisée par {features} de plusieurs domaines, et personne n'a dit que c'est voulu.",
+  "For the whole product, on purpose": "Pour tout le produit, volontairement",
+  "Left empty, it belongs to the closest feature above all that use it. Otherwise say why it is for everyone.":
+    "Laissé vide, elle se range dans la fonctionnalité la plus proche de toutes celles qui l'utilisent. Sinon, dites pourquoi elle sert à tous.",
+  "Shared in this area": "Partagé dans ce domaine",
+  "For the whole product": "Pour tout le produit",
+  "What several areas rely on.": "Ce sur quoi plusieurs domaines s'appuient.",
+  "It is a part of": "Elle fait partie de",
 };

@@ -32,11 +32,15 @@ fn shown(files: &Files, id: &str) -> Value {
     let view = serde_json::to_value(studio::view(&p, &Default::default())).unwrap();
     let b = view["bricks"].as_array().unwrap().iter().find(|b| b["id"] == id).unwrap().clone();
     let source = &p.bricks[id];
-    let facts: Vec<_> = source.facts.iter().map(|f| json!({ "name": f.name, "view": f.view, "case": f.case, "text": f.text })).collect();
+    let facts: Vec<_> = source
+        .facts
+        .iter()
+        .map(|f| json!({ "name": f.name, "view": f.view, "case": f.case, "group": f.group, "proves": f.proves, "text": f.text }))
+        .collect();
     json!({
         "id": id, "mark": b["mark"], "title": b["title"], "icon": b["icon"], "area": b["area"], "uses": b["uses"],
         "overwrites": b["overwrites"], "leads": b["leads"], "reached": b["reached"], "shape": source.shape,
-        "effect": b["effect"], "provided": b["provided"], "called": b["called"], "facts": facts,
+        "effect": b["effect"], "provided": b["provided"], "called": b["called"], "facts": facts, "parts": b["parts"], "groups": b["groups"],
     })
 }
 fn drafts(all: &[Value]) -> Vec<Draft> {
@@ -75,7 +79,9 @@ fn no_brick_of_this_repository_moves_when_it_is_written_back() {
     let files = Project::files(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))).unwrap();
     for (id, b) in &Project::from_files(&files).bricks {
         let was = &files[&format!("specs/bricks/{id}.md")];
-        assert_eq!(&brick::in_order(was, &brick::render(b)), was, "{id}");
+        let now = brick::in_order(was, &brick::render(b));
+        let moved = now.lines().zip(was.lines()).find(|(a, b)| a != b);
+        assert!(now == *was, "{id}: {moved:?}");
     }
 }
 
@@ -149,6 +155,42 @@ fn a_rule_renamed_is_followed_wherever_it_is_named() {
     let next = after(&files, &write(&files, &[inbox]).unwrap());
     assert!(next["specs/sketches/inbox.html"].contains("data-rule=\"oldest\""));
     assert!(next[JOURNEY].contains("- `feature/inbox.oldest`: Reads"));
+}
+
+#[test]
+fn a_criterion_follows_the_rules_it_proves() {
+    let text = "# Pay\n\n- uses: constraint/queue (store = \"it\")\n\n## Why\n\n- `value`: To leave.\n\n## Rules\n\n- `once`: One payment.\n- `total`: The total shows.\n\n## Criteria\n\n- `paid` proves `once`, `total`, `constraint/queue.two`: Given a basket, then once. Test: none automated.\n";
+    let files = files(&[("specs/bricks/feature/pay.md", text)]);
+    let mut pay = shown(&files, "feature/pay");
+    pay["facts"].as_array_mut().unwrap().remove(2);
+    pay["facts"][1]["name"] = json!("one-payment");
+    pay["facts"][1]["from"] = json!("feature/pay.once");
+    let mut queue = shown(&files, "constraint/queue");
+    queue["facts"][2]["name"] = json!("one-process");
+    queue["facts"][2]["from"] = json!("constraint/queue.two");
+    let next = after(&files, &write(&files, &[pay, queue]).unwrap());
+    assert!(next["specs/bricks/feature/pay.md"].contains("- `paid` proves `one-payment`, `constraint/queue.one-process`: Given"));
+}
+
+#[test]
+fn a_group_and_what_a_feature_is_made_of_are_written_from_the_screen() {
+    let files = files(&[]);
+    let mut b = shown(&files, "feature/inbox");
+    b["groups"] = json!([{ "name": "order", "title": "What comes first" }]);
+    b["facts"][1]["group"] = json!("order");
+    b["parts"] = json!(["feature/roadmap"]);
+    let edits = write(&files, std::slice::from_ref(&b)).unwrap();
+    let said = &edits.written.iter().find(|(f, _)| f.ends_with("feature/inbox.md")).unwrap().1;
+    assert!(said.contains("- part: feature/roadmap\n"), "{said}");
+    // What is in no group is read first: a rule after a title would belong to it.
+    assert!(
+        said.contains("- `counted`: The number of questions is shown.\n\n### order: What comes first\n\n- `oldest-first`: The"),
+        "{said}"
+    );
+    let now = after(&files, &edits);
+    assert_eq!(write(&now, &[shown(&now, "feature/inbox")]).unwrap(), Edits::default(), "written once, it stays as it is");
+    let p = Project::from_files(&now);
+    assert_eq!(p.part_of("feature/roadmap"), Some("feature/inbox"));
 }
 
 #[test]

@@ -3,7 +3,7 @@
 
 use crate::area::Area;
 use crate::board::Tickets;
-use crate::brick::{Effect, Fact, Move, Overwrite, Use, View, KINDS};
+use crate::brick::{Effect, Fact, Group, Move, Overwrite, Use, View, KINDS};
 use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
@@ -15,7 +15,7 @@ use crate::module::{Link, Look, Parts};
 use crate::navigation::{self, JourneyView, Screen};
 use crate::offer::Offer;
 use crate::person::{self, Person};
-use crate::project::Project;
+use crate::project::{Home, Project};
 use crate::proposal::{self, Ticket, Written};
 use crate::schema::{self, Circle};
 use crate::setup::Folder;
@@ -70,6 +70,15 @@ pub struct BrickView<'a> {
     pub title: &'a str,
     pub icon: Option<&'a str>,
     pub area: Option<&'a str>,
+    /// The features it is made of, and the one it is a part of.
+    pub parts: &'a [String],
+    pub part_of: Option<&'a str>,
+    pub groups: &'a [Group],
+    /// By language: what each group is called, and what it holds.
+    pub group_words: BTreeMap<&'a str, BTreeMap<&'a str, [&'a str; 2]>>,
+    pub generic: Option<&'a str>,
+    /// Where it belongs today; none for a feature, and for what nothing uses.
+    pub home: Option<Home>,
     pub params: &'a [String],
     pub uses: &'a [Use],
     pub overwrites: &'a [Overwrite],
@@ -134,6 +143,7 @@ fn words(p: &Project) -> BTreeMap<&str, BTreeMap<&str, &str>> {
 }
 
 pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
+    let homes = p.homes();
     let (wrong, sorted) = (proposal::already_wrong(p), decision::by_priority(p));
     let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
     Studio {
@@ -170,6 +180,12 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
                 title: &b.title,
                 icon: b.icon.as_deref(),
                 area: b.area.as_deref(),
+                parts: &b.parts,
+                part_of: p.part_of(&b.id),
+                groups: &b.groups,
+                group_words: summary::groups(p, b),
+                generic: b.generic.as_deref(),
+                home: homes.get(b.id.as_str()).cloned(),
                 params: &b.params,
                 uses: &b.uses,
                 overwrites: &b.overwrites,

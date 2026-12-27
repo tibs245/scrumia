@@ -1,11 +1,12 @@
-//! The tickets of the project, read where they live. `scrumia-board` is the one reader of
-//! a GitHub board: a second one here would forget what that one learnt (hidden pages, a
-//! late index), and the two would disagree.
+//! The tickets of the project, read where they live. The studio asks the tracker itself: only
+//! the configuration of the module says which board, and what its columns are called.
 
 use crate::brick;
+use crate::github::{Content, GitHub, Item};
 use crate::module::{self, is_web};
 use crate::proposal::{LANDS_FIRST, TO_RECHECK};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
+use serde_json::Value;
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -40,102 +41,114 @@ pub struct Column {
     pub tickets: Vec<Ticket>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Ticket {
     /// A draft has no number and no address.
     pub number: Option<u64>,
     pub title: String,
-    #[serde(default)]
     pub status: Option<String>,
-    #[serde(default)]
     pub labels: Vec<String>,
-    #[serde(default)]
     pub milestone: Option<String>,
-    #[serde(default)]
     pub due: Option<String>,
-    #[serde(default)]
     pub url: Option<String>,
     /// The bricks it names as its own work.
-    #[serde(skip_deserializing)]
     pub bricks: Vec<String>,
-    #[serde(default, skip_serializing)]
-    body: String,
 }
 
-#[derive(Deserialize)]
-struct Answer {
-    count: usize,
-    total_matching: usize,
-    #[serde(default)]
-    order: Vec<String>,
-    columns: Vec<Group>,
-    closed_without_pr: Vec<Ticket>,
-    discussions: Vec<Ticket>,
-    #[serde(default)]
-    label_colours: BTreeMap<String, String>,
+/// The label of an issue that only holds a talk: it is no work, wherever it stands.
+const DISCUSSION: &str = "discussion";
+
+/// Which board, as the module's own settings say it.
+#[derive(Debug, PartialEq)]
+pub struct Place {
+    pub owner: String,
+    pub number: u64,
+    pub columns: Vec<String>,
+    pub done: String,
 }
-#[derive(Deserialize)]
-struct Group {
-    status: String,
-    items: Vec<Ticket>,
+
+impl Place {
+    /// `key` is the module that brings the tickets, `<source>:<module>`.
+    pub fn of(root: &Path, key: &str) -> Result<Self, String> {
+        Self::read(&module::params(root, key)?, &module::repository(root))
+    }
+    pub fn read(params: &Value, repository: &str) -> Result<Self, String> {
+        let number = &params["project_number"];
+        let number = number.as_u64().or_else(|| number.as_str()?.trim().parse().ok());
+        let number = number.ok_or(
+            "The configuration does not say which board: it lacks `project_number`, the number at the end of the board's address.",
+        )?;
+        // A board of one person can follow the repository of an organization.
+        let owner = params["owner"].as_str().or_else(|| repository.split('/').next()).unwrap_or_default().trim();
+        if owner.is_empty() {
+            return Err("The configuration does not say whose board it is: it lacks `project.repo`.".into());
+        }
+        let columns = params["columns"].as_array().into_iter().flatten().filter_map(|c| c.as_str().map(Into::into)).collect();
+        let done = params["board"]["flow"]["done"].as_str().unwrap_or("Done").into();
+        Ok(Self { owner: owner.into(), number, columns, done })
+    }
 }
 
 /// Reaches the network: only ever called when the person opens the tickets.
-pub fn read(root: &Path, finished: bool) -> Result<Board, String> {
-    let args: &[&str] = if finished { &["read", "--bodies", "--all"] } else { &["read", "--bodies"] };
-    let out = module::run("scrumia-board", "The module that reads the tickets", root, args, &[])?;
-    let answer = String::from_utf8_lossy(&out.stdout);
-    match parse(&answer, finished) {
-        Err(_) if out.status.code() == Some(2) => {
-            Err("The module that reads the tickets is older than this studio: update `scrumia-github-project`.".into())
-        }
-        Err(_) if answer.trim().is_empty() => Err(String::from_utf8_lossy(&out.stderr).trim().to_string()),
-        other => other,
-    }
+pub fn read(github: &GitHub, place: &Place, finished: bool) -> Result<Board, String> {
+    let (items, total) = github.items(&place.owner, place.number)?;
+    Ok(sorted(items, total, place, finished))
 }
 
-pub fn parse(answer: &str, finished: bool) -> Result<Board, String> {
-    let value: serde_json::Value = serde_json::from_str(answer).map_err(|e| format!("The answer of the tracker could not be read: {e}"))?;
-    if value["ok"] != true {
-        return Err(value["error"].as_str().unwrap_or("The tracker did not say why.").to_string());
-    }
-    let a: Answer = serde_json::from_value(value).map_err(|e| format!("The answer of the tracker could not be read: {e}"))?;
-    let clean = |all: Vec<Ticket>| -> Vec<Ticket> {
-        all.into_iter()
-            .map(|t| Ticket {
-                bricks: named(&format!("{}\n{}", t.title, t.body)),
-                body: String::new(),
-                url: t.url.filter(|u| is_web(u)),
-                ..t
-            })
-            .collect()
-    };
+fn sorted(items: Vec<Item>, total: usize, place: &Place, finished: bool) -> Board {
+    let same = |a: &str, b: &str| a.eq_ignore_ascii_case(b);
     // Finished tickets were not asked for: an empty column would say there are none.
-    let mut columns: Vec<Column> = a
-        .order
-        .into_iter()
-        .filter(|name| finished || !name.eq_ignore_ascii_case("done"))
-        .map(|name| Column { name, tickets: vec![] })
-        .collect();
-    for g in a.columns {
-        let tickets = clean(g.items);
-        match columns.iter_mut().find(|c| c.name.eq_ignore_ascii_case(&g.status)) {
-            Some(c) => c.tickets.extend(tickets),
-            // A column added on the tracker since the project was set up still shows.
-            None => columns.push(Column { name: g.status, tickets }),
+    let column = |name: &String| Column { name: name.clone(), tickets: vec![] };
+    let columns = place.columns.iter().filter(|name| finished || !same(name, &place.done)).map(column).collect();
+    let mut out = Board { columns, total, finished, ..Board::default() };
+    for item in items {
+        let status = item.status().map(String::from);
+        let done = status.as_deref().is_some_and(|s| same(s, &place.done));
+        if done && !finished {
+            out.total = out.total.saturating_sub(1);
+            continue;
+        }
+        let Some(c) = item.content else { continue };
+        out.read += 1;
+        // It ends in a style: only a colour goes through.
+        let colour = |c: &str| c.len() == 6 && c.bytes().all(|b| b.is_ascii_hexdigit());
+        out.colours.extend(c.labels.nodes.iter().filter(|l| colour(&l.color)).map(|l| (l.name.clone(), l.color.clone())));
+        // GitHub puts every closed ticket in the last column, given up or delivered.
+        let given_up = matches!(c.state_reason.as_deref(), Some("NOT_PLANNED" | "DUPLICATE"));
+        let closed = c.state.as_deref() == Some("CLOSED") && (!done || given_up);
+        let talk = c.labels.nodes.iter().any(|l| l.name == DISCUSSION);
+        let t = ticket(c, status);
+        // A talk is closed once settled: asked second, it would read as work given up.
+        if talk {
+            out.discussions.push(t);
+        } else if closed {
+            out.closed.push(t);
+        } else {
+            let name = t.status.clone().unwrap_or_else(|| NO_COLUMN.into());
+            match out.columns.iter_mut().find(|c| same(&c.name, &name)) {
+                Some(c) => c.tickets.push(t),
+                // A column added on the tracker since the project was set up still shows.
+                None => out.columns.push(Column { name, tickets: vec![t] }),
+            }
         }
     }
-    // It ends in a style: only a colour goes through.
-    let colours = a.label_colours.into_iter().filter(|(_, c)| c.len() == 6 && c.bytes().all(|b| b.is_ascii_hexdigit())).collect();
-    Ok(Board {
-        columns,
-        colours,
-        closed: clean(a.closed_without_pr),
-        discussions: clean(a.discussions),
-        read: a.count,
-        total: a.total_matching,
-        finished,
-    })
+    out
+}
+
+const NO_COLUMN: &str = "(no status)";
+
+fn ticket(c: Content, status: Option<String>) -> Ticket {
+    let (milestone, due) = c.milestone.map_or((None, None), |m| (Some(m.title), m.due_on));
+    Ticket {
+        bricks: named(&format!("{}\n{}", c.title, c.body)),
+        number: c.number,
+        title: c.title,
+        status,
+        labels: c.labels.nodes.into_iter().map(|l| l.name).collect(),
+        milestone,
+        due,
+        url: c.url.filter(|u| is_web(u)),
+    }
 }
 
 /// `feature/roadmap`, also inside a path, and `features/<area>/roadmap` as older tickets

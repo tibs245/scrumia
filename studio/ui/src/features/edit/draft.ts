@@ -16,6 +16,10 @@ export type Line = {
   view: View;
   case: string | null;
   type: Typed | null;
+  /** What a criterion proves: the lines written beside it, and the whole names of rules written elsewhere. */
+  proves: (number | string)[];
+  /** The named group it is read in. */
+  within: number | null;
   text: string;
   /** The rule it was, before a name or a brick changed. */
   from: string | null;
@@ -29,6 +33,10 @@ export type Line = {
 };
 /** One short sentence about several rules. */
 export type Group = { keys: number[]; text: string; read: boolean };
+let keys = 0;
+/** Rules read together under one name, and what is said of them in the language read. */
+export type Named = { key: number; name: string; title: string; toldTitle: string; says: string };
+export const group = (title = ""): Named => ({ key: ++keys, name: "", title, toldTitle: "", says: "" });
 export type Draft = {
   /** Whom it is about while it is written: its title may change, this does not. */
   who: string;
@@ -41,6 +49,11 @@ export type Draft = {
   icon: string | null;
   area: string | null;
   uses: { id: string; args: Args }[];
+  /** The features it is made of. */
+  parts: string[];
+  /** Why it is meant for the whole product; null when nobody says so. */
+  generic: string | null;
+  named: Named[];
   overwrites: { target: string; by: number }[];
   leads: Move[];
   reached: string | null;
@@ -53,7 +66,6 @@ export type Draft = {
 };
 export const isNew = (d: Draft) => d.mark == null;
 
-let keys = 0;
 export const line = (view: View, more: Partial<Line> = {}): Line => ({
   key: ++keys,
   name: "",
@@ -62,6 +74,8 @@ export const line = (view: View, more: Partial<Line> = {}): Line => ({
   view,
   case: null,
   type: isTyped({ view } as Fact) ? NO_TYPE : null,
+  proves: [],
+  within: null,
   text: "",
   from: null,
   gone: false,
@@ -78,6 +92,8 @@ const own = (m: Model, b: Brick) => b.summaries[toldIn(m) ?? ""] ?? [];
 
 export function draftOf(m: Model, b: Brick): Draft {
   const told = own(m, b);
+  const said = b.group_words[toldIn(m) ?? ""] ?? {};
+  const named = b.groups.map((g): Named => ({ ...g, key: ++keys, toldTitle: said[g.name]?.[0] ?? "", says: said[g.name]?.[1] ?? "" }));
   const lines = b.facts.map((f) => {
     const about = told.find((l) => l.facts.includes(f.name));
     const typed = b.fields.find((x) => x.name === f.name);
@@ -86,12 +102,16 @@ export function draftOf(m: Model, b: Brick): Draft {
       auto: false,
       fresh: false,
       text: f.text,
+      within: named.find((g) => g.name === f.group)?.key ?? null,
       case: isTyped(f) ? null : f.case,
       type: isTyped(f) ? typedOf(typed ?? null, typed) : null,
       short: about && about.facts.length > 1 ? null : (about?.text ?? ""),
     });
   });
   const keyOf = (name: string) => lines.find((l) => l.name === name)?.key;
+  b.facts.forEach((f, i) => {
+    lines[i]!.proves = f.proves.map((p) => keyOf(p) ?? p);
+  });
   const translated = toldIn(m) != null && toldIn(m) !== m.main;
   return {
     who: b.id,
@@ -103,6 +123,9 @@ export function draftOf(m: Model, b: Brick): Draft {
     icon: b.icon,
     area: b.area,
     uses: b.uses,
+    parts: b.parts,
+    generic: b.generic,
+    named,
     overwrites: b.overwrites.flatMap((o) => {
       const by = keyOf(o.by);
       return by ? [{ target: o.target, by }] : [];
@@ -147,6 +170,9 @@ export const blank = (kind: Kind, title = "", more: Partial<Draft> = {}): Draft 
   icon: null,
   area: null,
   uses: [],
+  parts: [],
+  generic: null,
+  named: [],
   overwrites: [],
   leads: [],
   reached: null,
@@ -210,6 +236,18 @@ export function namesOf(d: Draft): Map<number, string> {
 }
 export const idOf = (d: Draft) => d.id || (slug(d.title) ? `${d.kind}/${slug(d.title)}` : "");
 
+/** The groups that hold something, each under the name it is cited by. */
+export function groupsOf(d: Draft): (Named & { id: string })[] {
+  const taken = d.named.map((g) => g.name).filter(Boolean);
+  return d.named
+    .filter((g) => kept(d).some((l) => l.within === g.key))
+    .map((g) => {
+      const id = g.name || nameFrom(g.title || g.toldTitle, taken);
+      if (!g.name) taken.push(id);
+      return { ...g, title: g.title || g.toldTitle, id };
+    });
+}
+
 /** As `studio/engine/src/hand.rs` reads it. */
 export function sent(m: Model, d: Draft) {
   const names = namesOf(d);
@@ -221,6 +259,7 @@ export function sent(m: Model, d: Draft) {
     ...all.filter((l) => l.short?.trim()).map((l) => ({ keys: [l.key], text: l.short!, read: l.read })),
     ...d.groups.map((g) => ({ ...g, keys: keysNow(g) })).filter((g) => g.keys.length && g.text.trim()),
   ];
+  const groups = groupsOf(d);
   const former = new Map(d.lines.map((l) => [l.key, l.from?.split(".")[1] ?? l.name]));
   // In the order its file has them, the new ones last.
   const place = (x: { keys: number[] }) => {
@@ -233,6 +272,9 @@ export function sent(m: Model, d: Draft) {
     title: d.title,
     icon: d.icon,
     area: d.area,
+    parts: d.parts,
+    generic: d.generic?.trim() || null,
+    groups: groups.map((g) => ({ name: g.id, title: g.title })),
     uses: d.uses,
     overwrites: d.overwrites.flatMap((o) => (names.has(o.by) ? [{ target: o.target, by: names.get(o.by)! }] : [])),
     leads: d.leads,
@@ -245,23 +287,26 @@ export function sent(m: Model, d: Draft) {
       name: names.get(l.key)!,
       view: l.view,
       case: l.type ? typeText(l.type) : l.case,
+      proves: l.proves.flatMap((p) => (typeof p === "string" ? p : (names.get(p) ?? []))),
+      group: groups.find((g) => g.key === l.within)?.id ?? null,
       text: l.text,
       from: l.from,
     })),
     told:
-      language == null || !(told.length || d.toldTitle?.trim() || order.length)
+      language == null || !(told.length || d.toldTitle?.trim() || order.length || groups.some((g) => g.says.trim()))
         ? null
         : {
             language,
             title: d.toldTitle?.trim() || null,
+            groups: groups
+              .filter((g) => g.says.trim())
+              .map((g) => ({ name: g.id, title: language === m.main ? g.title : g.toldTitle || g.title, text: g.says })),
             lines: told
               .sort((a, b) => place(a) - place(b))
               .map((x) => ({ facts: x.keys.map((k) => names.get(k)!), text: x.text, read: x.read })),
           },
   };
 }
-export type Sent = ReturnType<typeof sent>;
-
 /** Whether anything differs from what the files say. The keys of the lines are nobody's business. */
 export function isChanged(m: Model, d: Draft) {
   const b = m.bricks.get(d.id);
@@ -284,11 +329,14 @@ export function lacks(m: Model, d: Draft): Lack[] {
     if (l.view === "Criteria" && /^Given ,|, when ,|, then \./.test(l.text)) add(t("Fill in the three steps"), l.key);
     if ((l.type || l.view === "Values" || l.view === "Refusals") && !slug(l.name)) add(t("Give it a short name"), l.key);
     if (l.type && !isWhole(l.type)) add(t("Say what type it is, with its limits"), l.key);
+    // Asked of what is written from now on: an older criterion must not hold back the correction of a word.
+    if (l.fresh && l.view === "Criteria" && d.kind !== "contract" && !l.proves.length) add(t("Say what it proves"), l.key);
     if (l.view === "Scope" && !l.case) add(t("Say whether it is covered here"), l.key);
   }
+  for (const g of groupsOf(d)) if (!g.title.trim()) add(t("Name the group"), all.find((l) => l.within === g.key)?.key ?? null);
   if ((d.kind === "feature" || isNew(d)) && !of("Why").length) add(t("Say why it exists"));
   if (d.kind === "feature") {
-    if (!of("Criteria").length) add(t("Write one acceptance criterion at least"));
+    if (!of("Criteria").length && !d.parts.length) add(t("Write one acceptance criterion at least"));
   }
   if (d.kind === "contract") {
     if (!d.effect) add(t("Say whether it only reads, or changes something"));
@@ -312,6 +360,7 @@ export function put(all: Draft[], was: Draft, now: Draft): Draft[] {
   return next.map((d) => ({
     ...d,
     uses: d.uses.map((u) => ({ ...u, id: to(u.id) })),
+    parts: d.parts.map(to),
     lines: d.lines.map((l) => (l.type?.of === old ? { ...l, type: { ...l.type, of: id } } : l)),
   }));
 }
@@ -395,7 +444,7 @@ export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: s
   const shared = blank(kind, title, {
     lines: [
       first("Why", { name: kind === "constraint" ? "protects" : "serves", auto: false }),
-      { ...at, key: ++keys, here: false, from: at.from ?? `${from.id}.${f.name}`, short: at.short ?? "" },
+      { ...at, key: ++keys, here: false, within: null, proves: [], from: at.from ?? `${from.id}.${f.name}`, short: at.short ?? "" },
     ],
   });
   const use = { id: idOf(shared), args: {} };

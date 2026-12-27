@@ -4,6 +4,7 @@
 use crate::brick::{Args, Fact, View};
 use crate::project::{fill, Project};
 use serde::Serialize;
+use std::collections::BTreeSet;
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Weight {
@@ -13,6 +14,9 @@ pub struct Weight {
     pub criteria: usize,
     /// Criteria that name an automated test. The name is not looked up in the code.
     pub tested: usize,
+    /// What it asks for, and how much of it a criterion proves.
+    pub rules: usize,
+    pub proved: usize,
     /// The longest fact, as (identifier, words).
     pub longest: Option<(String, usize)>,
     pub checks: Vec<Check>,
@@ -57,6 +61,14 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
     }
     let criteria: Vec<_> = facts.iter().filter(|(_, f, _)| f.view == View::Criteria).collect();
     let tested = criteria.iter().filter(|(_, f, _)| names_a_test(f)).count();
+    let asks = |v: View| matches!(v, View::Rules | View::Screen | View::Contract | View::Data | View::Technical);
+    let rules: BTreeSet<_> = facts.iter().filter(|(_, f, _)| asks(f.view)).map(|(at, _, _)| at.clone()).collect();
+    let shown: BTreeSet<String> = criteria
+        .iter()
+        .filter_map(|(at, f, _)| Some(p.bricks.get(at.split_once('.')?.0)?.proved_by(f).collect::<Vec<_>>()))
+        .flatten()
+        .collect();
+    let proved = rules.iter().filter(|r| shown.contains(*r)).count();
     let mut checks = vec![
         // Its own: what a brick it includes protects is not why the feature is there.
         Check {
@@ -70,12 +82,17 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
             what: "Every criterion names an automated test".into(),
             of: Some((tested, criteria.len())),
         },
+        Check { met: proved == rules.len(), what: "Every rule is proved by a criterion".into(), of: Some((proved, rules.len())) },
         Check {
             met: criteria.iter().any(|(_, f, _)| f.case.as_deref() == Some("limit")),
             what: "At least one criterion covers a limit case".into(),
             of: None,
         },
     ];
+    // One that only gathers others is proved by them.
+    if criteria.is_empty() && p.bricks.get(id).is_some_and(|b| !b.parts.is_empty()) {
+        checks.truncate(1);
+    }
     if p.bricks.get(id).is_some_and(|b| b.facts.iter().any(|f| f.view == View::Screen)) {
         checks.push(Check { met: p.bricks[id].sketch.is_some(), what: "Its screen is drawn".into(), of: None });
     }
@@ -83,6 +100,8 @@ pub fn weigh(p: &Project, id: &str) -> Weight {
         total: parts.iter().map(|x| x.words).sum(),
         criteria: criteria.len(),
         tested,
+        rules: rules.len(),
+        proved,
         longest: facts.iter().max_by_key(|(_, _, n)| *n).map(|(id, _, n)| (id.clone(), *n)),
         parts,
         checks,

@@ -9,6 +9,10 @@
 
 - `value`: The shop knows what is left.
 
+## Rules
+
+- `the-shelf-is-right`: When the shop and the screen disagree, what is on the shelf wins.
+
 ## Criteria
 
-- `corrected` (nominal): Given 5 written and 4 on the shelf, when 4 is entered, then 4 is what customers see. Test: `corrects_the_stock`.
+- `corrected` (nominal) proves `the-shelf-is-right`: Given 5 written and 4 on the shelf, when 4 is entered, then 4 is what customers see. Test: `corrects_the_stock`.

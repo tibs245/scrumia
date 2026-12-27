@@ -1,4 +1,4 @@
-import { drawn } from "~/features/brick/drawn";
+import { drawn } from "./openedDrawer";
 
 /** The pages really gone through, kept by the browser with each one: a reload still knows the way back. */
 type Step = { at: number; from: string | null };

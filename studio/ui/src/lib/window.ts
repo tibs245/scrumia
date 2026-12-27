@@ -1,4 +1,3 @@
-import type { Sent } from "~/features/edit/draft";
 import type {
   AreaSent,
   Asking,
@@ -13,6 +12,7 @@ import type {
   KnownProject,
   Near,
   PullRequest,
+  Sent,
   SettingValue,
   Studio,
   Workspace,

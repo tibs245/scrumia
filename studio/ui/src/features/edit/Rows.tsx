@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { css, cva } from "styled-system/css";
-import { Short } from "~/features/contracts/types";
+import { Short } from "~/features/fieldTypes";
 import { cx } from "~/lib/cx";
 import { plural, t, worded } from "~/lib/language";
 import { isForm, useProject } from "~/lib/model";

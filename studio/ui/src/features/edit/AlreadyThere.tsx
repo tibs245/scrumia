@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { HowFound, nearCard, Said } from "~/features/near/Near";
-import { type Nearly, nearly } from "~/features/near/nearly";
+import { HowFound, nearCard, Said } from "~/features/Near";
+import { type Nearly, nearly } from "~/features/nearly";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { nearQueries } from "~/lib/queries";

@@ -9,6 +9,10 @@ export const reading = createStore({
   length: "short" as "short" | "titles" | "full",
   kindsOff: new Set<Kind>(),
   tags: new Set<string>(),
+  /** By subject or by type of information; by subject wherever there are several, until someone chooses. */
+  by: null as "subject" | "type" | null,
+  /** A feature made of others is read with all of them at once. */
+  flat: false,
   /** Rules another one replaces are left out, until asked for. */
   replaced: false,
   marks: true,

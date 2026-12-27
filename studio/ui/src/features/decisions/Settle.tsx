@@ -1,5 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { css } from "styled-system/css";
+import { forgetWords, offered, useInWords, wholly } from "~/features/decisionTexts";
 import { t } from "~/lib/language";
 import { answerOf, useProject } from "~/lib/model";
 import { chose } from "~/lib/preferences";
@@ -9,7 +10,6 @@ import type { Decision } from "~/lib/types";
 import { Button, decideBox, Input, radio, Select, Textarea } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { H2, Prose } from "~/ui/text";
-import { forgetWords, offered, useInWords, wholly } from "./translation";
 
 const OWN = "own-answer";
 const answered = css({ display: "flex", alignItems: "center", gap: "3" });

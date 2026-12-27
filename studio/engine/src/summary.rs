@@ -28,6 +28,8 @@ pub struct Line {
 pub struct Summary {
     /// The title in this language, and the fingerprint of the one it translates.
     pub title: Option<(Option<String>, String)>,
+    /// What each group of rules is called, and what it holds in one sentence.
+    pub groups: Vec<AreaWords>,
     pub lines: Vec<Line>,
 }
 
@@ -79,6 +81,13 @@ pub fn parse(source: &str) -> (Summary, Vec<String>) {
             out.title = Some(marked_title(title));
             continue;
         }
+        if let Some(w) = group(text) {
+            if out.groups.iter().any(|g| g.area == w.area) {
+                problems.push(format!("line {}: the group `{}` is summed up twice", n + 1, w.area));
+            }
+            out.groups.push(w);
+            continue;
+        }
         match one(text) {
             Some(l) => {
                 for f in l.facts.iter().filter(|f| !seen.insert((*f).clone())) {
@@ -116,6 +125,14 @@ fn one(line: &str) -> Option<Line> {
     let (names, read, text) = entry(line)?;
     let facts: Vec<String> = names.split(',').map(|n| n.trim().to_string()).collect();
     facts.iter().all(|f| is_name(f)).then(|| Line { facts, read, text: text.into() })
+}
+
+/// `` - `### sharing` [mark]: Its name: what it holds ``, written as the heading it is in the brick.
+fn group(line: &str) -> Option<AreaWords> {
+    let (name, read, said) = entry(line)?;
+    let area = name.strip_prefix("### ").filter(|n| is_name(n))?;
+    let (name, text) = said.split_once(": ")?;
+    Some(AreaWords { area: area.into(), read, name: name.trim().into(), text: text.trim().into() })
 }
 
 pub fn parse_areas(source: &str) -> (Vec<AreaWords>, Vec<String>) {
@@ -177,7 +194,12 @@ fn mark(read: &Option<String>) -> String {
 
 pub(crate) fn render(s: &Summary) -> String {
     let title = s.title.as_ref().map(|(read, t)| format!("# {t}{}\n\n", mark(read))).unwrap_or_default();
-    title + &s.lines.iter().map(|l| format!("- `{}`{}: {}\n", l.facts.join(", "), mark(&l.read), l.text)).collect::<String>()
+    let groups = s.groups.iter().map(|w| format!("- `### {}`{}: {}: {}\n", w.area, mark(&w.read), w.name, w.text)).collect::<String>();
+    let apart = if groups.is_empty() || s.lines.is_empty() { "" } else { "\n" };
+    title
+        + &groups
+        + apart
+        + &s.lines.iter().map(|l| format!("- `{}`{}: {}\n", l.facts.join(", "), mark(&l.read), l.text)).collect::<String>()
 }
 
 pub(crate) fn render_area(w: &AreaWords) -> String {
@@ -207,6 +229,23 @@ fn is_old(p: &Project, b: &Brick, lang: &str, l: &Line) -> bool {
 
 fn title_is_old(b: &Brick, s: &Summary) -> bool {
     s.title.as_ref().is_some_and(|(read, _)| *read != Some(fingerprint(&b.title)))
+}
+
+/// What a group is called, and in a translation the sentence it follows; none once it is gone.
+pub(crate) fn group_mark(b: &Brick, name: &str, main: Option<&Summary>) -> Option<String> {
+    let g = b.groups.iter().find(|g| g.name == name)?;
+    let said = main.and_then(|m| m.groups.iter().find(|w| w.area == name)).map_or("", |w| w.text.as_str());
+    Some(fingerprint(&format!("{}\n{said}", g.title)))
+}
+
+fn group_is_old(p: &Project, b: &Brick, lang: &str, w: &AreaWords) -> bool {
+    b.module().is_none() && (w.read.is_none() || w.read != group_mark(b, &w.area, followed(p, &b.id, lang)))
+}
+
+/// What each group is called and holds, by language.
+pub fn groups<'a>(p: &'a Project, b: &Brick) -> BTreeMap<&'a str, BTreeMap<&'a str, [&'a str; 2]>> {
+    let said = |s: &'a Summary| s.groups.iter().map(|w| (w.area.as_str(), [w.name.as_str(), w.text.as_str()])).collect::<BTreeMap<_, _>>();
+    p.summaries.get(&b.id).into_iter().flatten().filter(|(_, s)| !s.groups.is_empty()).map(|(l, s)| (l.as_str(), said(s))).collect()
 }
 
 pub(crate) fn area_mark(a: &Area) -> String {
@@ -249,7 +288,13 @@ pub fn states(p: &Project) -> Vec<State> {
                     continue;
                 };
                 let whole = silent(b, found).is_empty() && (language.main || found.title.is_some());
-                put(&b.id, whole, title_is_old(b, found) || found.lines.iter().any(|l| is_old(p, b, &language.code, l)));
+                put(
+                    &b.id,
+                    whole,
+                    title_is_old(b, found)
+                        || found.lines.iter().any(|l| is_old(p, b, &language.code, l))
+                        || found.groups.iter().any(|w| group_is_old(p, b, &language.code, w)),
+                );
             }
             if !language.main && !p.areas.is_empty() {
                 let words = p.area_words.get(&language.code).map(Vec::as_slice).unwrap_or_default();
@@ -298,8 +343,10 @@ fn navigation_late(p: &Project, lang: &str) -> (Vec<String>, Vec<String>) {
 }
 
 /// The rules a summary says nothing of.
-fn silent<'a>(b: &'a Brick, s: &Summary) -> Vec<&'a str> {
-    b.facts.iter().map(|f| f.name.as_str()).filter(|n| !s.lines.iter().any(|l| l.facts.iter().any(|x| x == n))).collect()
+fn silent(b: &Brick, s: &Summary) -> Vec<String> {
+    let groups = b.groups.iter().filter(|g| !s.groups.iter().any(|w| w.area == g.name)).map(|g| format!("### {}", g.name));
+    let rules = b.facts.iter().map(|f| f.name.clone()).filter(|n| !s.lines.iter().any(|l| l.facts.contains(n)));
+    groups.chain(rules).collect()
 }
 
 /// As (is it an error, about, message). An old or missing one breaks nothing, so it is a question.
@@ -338,7 +385,21 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
                 out.push((false, id.clone(), format!("the {lang} title of {id} has to be read again: the brick is called `{}`. Correct it, then `scrumia-spec reread {id}`", b.title)));
             }
             if listed.is_some() && !silent(b, s).is_empty() {
-                out.push((false, id.clone(), format!("the {lang} summary of {id} says nothing of {}", ticks(&silent(b, s)))));
+                out.push((
+                    false,
+                    id.clone(),
+                    format!(
+                        "the {lang} summary of {id} says nothing of {}",
+                        ticks(&silent(b, s).iter().map(String::as_str).collect::<Vec<_>>())
+                    ),
+                ));
+            }
+            for w in s.groups.iter().filter(|w| group_is_old(p, b, lang, w)) {
+                out.push((
+                    false,
+                    id.clone(),
+                    format!("the {lang} words of the group `{}` of {id} have to be read again: its name changed, or the sentence it translates, or it is gone. Correct them, then `scrumia-spec reread {id}`", w.area),
+                ));
             }
             for l in s.lines.iter().filter(|l| is_old(p, b, lang, l)) {
                 let gone: Vec<_> = l.facts.iter().map(String::as_str).filter(|f| b.fact(f).is_none()).collect();
@@ -482,7 +543,13 @@ pub fn reread(p: &Project, id: &str, only: Option<&str>) -> Result<Edits, String
                     .ok_or_else(|| format!("{file}: `{}` names a rule {id} does not have", l.facts.join(", ")))
             };
             let title = s.title.as_ref().map(|(_, t)| (Some(fingerprint(&b.title)), t.clone()));
-            out.push((file.clone(), render(&Summary { title, lines: s.lines.iter().map(read).collect::<Result<_, _>>()? })));
+            let group = |w: &AreaWords| {
+                group_mark(b, &w.area, followed(p, id, lang))
+                    .map(|m| AreaWords { read: Some(m), ..w.clone() })
+                    .ok_or_else(|| format!("{file}: `{}` names a group {id} does not have", w.area))
+            };
+            let groups = s.groups.iter().map(group).collect::<Result<_, _>>()?;
+            out.push((file.clone(), render(&Summary { title, groups, lines: s.lines.iter().map(read).collect::<Result<_, _>>()? })));
         }
     }
     Ok(Edits { written: out, removed: vec![] })

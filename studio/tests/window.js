@@ -14,6 +14,11 @@ fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { re
 fs.mkdirSync(path.join(project, "features/business/older"), { recursive: true });
 fs.writeFileSync(path.join(project, "features/business/older/index.md"), "# Older feature\n\n**Status**: active\n\n## In brief\n\nStill one directory of files.\n");
 const file = (p) => path.join(project, "specs", p);
+// Its own choices left to confirm: a real one is confirmed some day.
+for (const name of ["how-agents-learn-what-changed", "how-a-brick-is-read-first", "unit-tests-at-gate-1"]) {
+  const chosen = file(`decisions/${name}.md`);
+  fs.writeFileSync(chosen, fs.readFileSync(chosen, "utf8").replace("- state: settled-by-person", "- state: settled-by-agent").replace(/^- (said|by): .*\n/gm, ""));
+}
 // Its own proposal: a real one is approved some day, and leaves.
 fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n\n- state: next\n- reason: Something to approve.\n\n## Changes\n\n- add `feature/questions-inbox.added-by-the-test` in Rules: The test wrote this.\n- remove `mechanism/ticket-detection.limit-colours`\n- add `feature/questions-inbox.done-by-the-test` in Criteria (nominal): Given this test, when it approves, then this line is written.\n");
 execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
@@ -34,14 +39,27 @@ put("bin/xdg-open", `#!/bin/sh\nprintf %s "$1" > "${project}/opened"\n`, 0o755);
 put("machine/plugins/known_marketplaces.json", JSON.stringify({ market: { source: { source: "github", repo: "acme/market" }, installLocation: path.join(project, "machine/market") } }));
 put("machine/market/.claude-plugin/marketplace.json", '{ "name": "market", "plugins": [{ "name": "net" }, { "name": "gone" }] }');
 put("specs/bricks/feature/window-lost.md", "# Loses a rule in the window test\n\n- area: Specs and studio\n- uses: left:constraint/calm\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
-// The real reader of the board, on a GitHub that is only a file.
+// A GitHub that is only this server: it wants the key `gh` holds, and gives two pages.
 const plugins = path.join(__dirname, "../../plugins");
 fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, "modules/scrumia-github-project"));
-const card = (number, title, status, { body, ...more } = {}) => ({ content: { number, body, type: "Issue", url: `https://github.com/acme/shop/issues/${number}` }, title, status, labels: [], ...more });
-const cards = (...items) => put("items.json", JSON.stringify({ totalCount: items.length, items }));
-cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }), card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }), card(9, "Given up", "Backlog"), card(10, "Sort the drawer", "Backlog"));
-put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN", labels: { nodes: [{ name: "scope/S", color: "c2e0c6" }] } }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
-put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\ncase "$1 $2" in "pr list") cat "${project}/proposed" 2>/dev/null || echo "[]"; exit 0;; "pr create") echo '[{"number":3,"title":"A clearer inbox","url":"https://github.com/acme/shop/pull/3","isDraft":true,"state":"OPEN"}]' > "${project}/proposed"; echo "https://github.com/acme/shop/pull/3"; exit 0;; esac\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
+const card = (number, title, status, { labels = [], ...more } = {}) => ({ isArchived: false, fieldValueByName: { name: status }, content: { __typename: "Issue", number, title, url: `https://github.com/acme/shop/issues/${number}`, body: "", state: "OPEN", stateReason: null, milestone: null, labels: { nodes: labels }, ...more } });
+let cards = [];
+const heard = [];
+const github = require("node:http").createServer(async (asked, answer) => {
+  const { variables } = JSON.parse((await asked.toArray()).join(""));
+  heard.push([asked.headers.authorization, variables]);
+  const from = Number(variables.after ?? 0);
+  const items = { totalCount: cards.length, pageInfo: { hasNextPage: from + 3 < cards.length, endCursor: String(from + 3) }, nodes: cards.slice(from, from + 3) };
+  answer.end(JSON.stringify({ data: { repositoryOwner: { projectV2: { items } } } }));
+});
+cards = [
+  card(7, "Pay in two clicks", "In progress", { labels: [{ name: "scope/S", color: "c2e0c6" }], milestone: { title: "Sprint 2", dueOn: "2027-01-22T00:00:00Z" } }),
+  card(8, "Send the receipt", "Backlog", { body: "Brick: `feature/questions-inbox`", milestone: { title: "Sprint 1", dueOn: "2027-01-08T00:00:00Z" } }),
+  card(9, "Given up", "Backlog", { state: "CLOSED", stateReason: "NOT_PLANNED" }),
+  card(10, "Sort the drawer", "Backlog"),
+];
+put("gh-key", "key-of-the-test\n");
+put("bin/gh", `#!/bin/sh\ncase "$1 $2" in "auth token") cat "${project}/gh-key" 2>/dev/null || { echo "no oauth token found" >&2; exit 1; };; "pr list") cat "${project}/proposed" 2>/dev/null || echo "[]";; "pr create") echo '[{"number":3,"title":"A clearer inbox","url":"https://github.com/acme/shop/pull/3","isDraft":true,"state":"OPEN"}]' > "${project}/proposed"; echo "https://github.com/acme/shop/pull/3";; esac\n`, 0o755);
 // A translator that marks each sentence, and says what it was given.
 // It installs what is beside this test, all but one, and writes down what it was asked.
 put("bin/claude", `#!/bin/sh
@@ -73,7 +91,7 @@ const address = "https://example.org/acme/shop";
 git(project, "remote", "add", "origin", address);
 git(project, "config", `url.${origin_}.insteadOf`, address);
 git(project, "fetch", "origin");
-const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
+const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
 let session, js, until, click, type, press, shows, go, shot;
@@ -86,18 +104,24 @@ const reload = async () => {
 };
 
 (async () => {
+  await new Promise((done) => github.listen(0, "127.0.0.1", done));
+  // No key of whoever runs this test may be found, nor sent.
+  const keyless = { GH_TOKEN: "", GITHUB_TOKEN: "", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: os.devNull, SCRUMIA_GITHUB_PLAYED: `http://127.0.0.1:${github.address().port}/graphql` };
   session = await require("./driver.js")(binary, {
     project,
     shots,
     port: Number(process.env.STUDIO_TEST_PORT ?? 4460),
     prefix: "window",
-    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, SCRUMIA_COMPARE: "words", CLAUDE_CONFIG_DIR: path.join(project, "machine") },
+    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, ...keyless, SCRUMIA_COMPARE: "words", CLAUDE_CONFIG_DIR: path.join(project, "machine") },
   });
   ({ js, until, click, type, press, shows, go, shot } = session);
 
   await shows("What the product does");
-  const features = fs.readdirSync(file("bricks/feature")).length;
-  assert.equal(await js("return document.querySelectorAll('[data-tree] [data-area] > ul > li').length"), features + 1);
+  // What is a part of another feature is read under it.
+  const nested = fs.readdirSync(file("bricks/feature")).flatMap((f) => fs.readFileSync(file(`bricks/feature/${f}`), "utf8").match(/^- part: .+$/gm) ?? []).length;
+  assert.ok(nested > 20);
+  const features = fs.readdirSync(file("bricks/feature")).length - nested;
+  assert.equal(await js("return document.querySelectorAll('[data-tree] [data-area] > ul > li[data-id]:not([data-id^=\"constraint/\"], [data-id^=\"mechanism/\"], [data-id^=\"data/\"])').length"), features + 1);
   await shows("Not converted yet");
   await shot("tree");
   // The real engine answers the quick search here; the exported copy has its own.
@@ -145,6 +169,7 @@ const reload = async () => {
   // The look a module ships reaches the window, with its summary, and a person may prefer another colour.
   const origin = () => js("return document.querySelector('[data-sorted] [data-origin]')?.dataset.hue");
   await go("#/brick/feature/window-test");
+  await press("By type");
   await shows("Nobody waits long.");
   await until("the module's own colour shows", async () => (await origin()) === "gold");
   await go("#/preferences");
@@ -155,13 +180,14 @@ const reload = async () => {
   await until("the colour the person prefers shows", async () => (await origin()) === "pink");
 
   assert.ok(!Object.keys(fs.readdirSync(project, { recursive: true }).filter((f) => f.endsWith("preferences.json") && !f.startsWith("settings"))).length, "a personal choice is written in the project");
-  assert.ok(!fs.existsSync(path.join(project, "asked")), "the network is reached before anyone asks for the tickets");
+  assert.equal(heard.length, 0, "the network is reached before anyone asks for the tickets");
   await go("#/tickets");
   await shows("Pay in two clicks");
   const lanes = () => js("return [...document.querySelectorAll('[data-lanes] > div')].map((s) => s.querySelector('h2').textContent + ' ' + [...s.querySelectorAll('[data-ticket] small')].map((t) => t.textContent).join(', '))");
   assert.deepEqual(await lanes(), ["Backlog (2) #8 · Sprint 1, #10", "In progress (1) #7 · Sprint 2"]);
   await until("the closed ones apart", () => js("return [...document.querySelectorAll('main section > header')].some((x) => x.textContent === 'Closed without being finished1')"));
   await shows("Read at");
+  assert.deepEqual(heard, [null, "3"].map((after) => ["Bearer key-of-the-test", { owner: "acme", number: 1, after }]));
   assert.equal(await js("document.documentElement.dataset.theme = 'light'; const c = getComputedStyle(document.querySelector('[data-ticket] [data-label]')).backgroundColor; delete document.documentElement.dataset.theme; return c"), "rgb(194, 224, 198)");
   await shot("tickets");
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'By sprint').click()");
@@ -178,10 +204,11 @@ const reload = async () => {
   await shows("No ticket names it.");
   await go("#/tickets");
   await shows("Pay in two clicks");
-  fs.renameSync(path.join(project, "items.json"), path.join(project, "gone.json"));
+  fs.rmSync(path.join(project, "gh-key"));
   await js("[...document.querySelectorAll('button')].find((b) => b.textContent === 'Read again').click()");
   await shows("The tickets could not be read");
-  await shows("gh is not signed in");
+  await shows("This machine holds no key for GitHub");
+  assert.equal(heard.length % 2, 0, "something was sent without a key");
   await shows("Send the receipt");
   await shot("tickets-unread");
 
@@ -391,6 +418,26 @@ const reload = async () => {
   await press("Send and propose");
   await shows("Proposed as a draft.");
   await shot("proposed");
+  // Both reword one line: receiving changes nothing, and the page says who disagrees and what to ask an agent.
+  const line = (at, said) => fs.writeFileSync(path.join(at, "specs/areas.md"), fs.readFileSync(path.join(at, "specs/areas.md"), "utf8").replace(/^- .*$/m, (l) => `${l} ${said}`));
+  line(colleague, "One way.");
+  git(colleague, "commit", "-am", "One way");
+  git(colleague, "push");
+  line(project, "Another way.");
+  git(project, "commit", "-am", "Another way");
+  await press("Receive");
+  await until("the clash is said", () => js("return document.querySelector('[data-clash=une-boite-plus-claire]')?.textContent.includes('specs/areas.md')"));
+  assert.ok(await js("return !!document.querySelector('nav [data-warns]')"));
+  assert.equal(git(project, "log", "-1", "--format=%s"), "Another way");
+  await shot("clash");
+  await press("Copy the request for an agent");
+  await shows("The request is copied");
+  // Settled elsewhere, the banner goes by itself.
+  assert.throws(() => git(project, "pull", "--no-rebase", "origin", "une-boite-plus-claire"));
+  await until("what is left to settle is said", () => js("dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange')); return document.body.innerText.includes('Joining them has begun')"));
+  git(project, "checkout", "--theirs", "specs/areas.md");
+  git(project, "commit", "-am", "Settled");
+  await until("the banner is gone", () => js("dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange')); return !document.querySelector('[data-clash], [data-warns]')"));
   // What the branch changes is read in the words of the specs, with what waits for a person.
   await click('a[href="#/branch/une-boite-plus-claire"]');
   await shows("Specs changed");
@@ -485,5 +532,7 @@ const reload = async () => {
   .catch((e) => { console.error(e); process.exitCode = 1; })
   .finally(async () => {
     await session?.end();
+    github.close();
+    github.closeAllConnections();
     fs.rmSync(project, { recursive: true, force: true });
   });

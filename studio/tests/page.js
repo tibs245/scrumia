@@ -16,7 +16,7 @@ async function soon(read, expected, says) {
   const errors = [];
   const sizes = { wide: { width: 1280, height: 860 }, narrow: { width: 390, height: 844 } };
   // One page per size and theme, each with its own storage, all at once.
-  await Promise.all(Object.entries(sizes).flatMap(([name, viewport]) => ["light", "dark"].map(async (colorScheme) => {
+  await Promise.all(Object.entries(sizes).flatMap(([name, viewport]) => ["light", "dark"].map(async (colorScheme, i) => {
     const page = await browser.newPage({ viewport, colorScheme });
     page.setDefaultTimeout(8000);
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -29,6 +29,10 @@ async function soon(read, expected, says) {
     const settings = ["project", "project/browse", "project/guide", "project/team", ...data.offers.map((o) => `project/browse/${o.module}`), ...new Set(data.folders.flatMap((f) => f.modules.map((x) => `project/installed/${x.module}`)))];
     assert.ok(settings.length > 30, "export with scrumia-extends on PATH, or the modules are not tried");
     const routes = ["links", "documentation", ...settings, "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    // A rule and a criterion of each brick: every rule has its page, a quarter of them for each size and theme.
+    const turn = i + (name === "wide" ? 0 : 2);
+    const some = data.bricks.filter((_, n) => n % 4 === turn);
+    routes.push(...some.flatMap((b) => [b.facts.find((f) => !["Why", "Scope", "Criteria"].includes(f.view)), b.facts.find((f) => f.view === "Criteria")].filter(Boolean).map((f) => `rule/${b.id}.${f.name}`)));
     for (const route of routes) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(20);
@@ -43,6 +47,7 @@ async function soon(read, expected, says) {
         const id = decodeURIComponent(rest.join("/"));
         // Whatever was searched for has its page.
         if (screen === "find" && id) return false;
+        if (screen === "rule") return !window.SNAPSHOT.bricks.some((b) => id.startsWith(`${b.id}.`) && b.facts.some((f) => `${b.id}.${f.name}` === id));
         return !({ brick: window.SNAPSHOT.bricks, relations: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages, journey: window.SNAPSHOT.journeys, area: window.SNAPSHOT.areas.map((a) => ({ id: a.name })) }[screen] || []).some((x) => x.id === id);
       }), settings);
       assert.deepEqual(dead, [], `${route} leads nowhere`);
@@ -126,6 +131,10 @@ async function soon(read, expected, says) {
       await page.evaluate(() => (location.hash = "#/brick/constraint/one-write-queue"));
       await page.locator("main [data-reason=protects]", { hasText: reason }).waitFor();
       await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+      // Its own subject is folded: the lists by type show every rule at once.
+      const listed = page.getByRole("button", { name: "By type" });
+      if (!(await listed.isVisible())) await page.getByText("Show and hide", { exact: true }).click();
+      await listed.click();
       const met = page.locator("[data-fact]", { has: page.locator('[data-rule-id^="constraint/one-write-queue."]') }).first();
       await met.locator("summary").click();
       await met.locator("[data-reason=protects]", { hasText: reason }).waitFor();
@@ -194,6 +203,8 @@ async function soon(read, expected, says) {
       const hasContract = data.bricks.filter((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Contract")).length;
       await soon(() => page.locator("[data-tree] [data-area] > ul > li").count(), hasContract);
       await page.getByRole("button", { name: /^Contract/ }).click();
+      // Under the feature it is a part of.
+      await page.locator('[data-id="feature/session-panels"] [data-fold]').first().click();
       await page.getByRole("button", { name: "The questions inbox", exact: true }).click();
       const drawer = page.getByRole("dialog", { name: "The questions inbox" });
       await drawer.getByText(inbox.summaries.en.find((l) => l.facts.includes("value")).text).waitFor();
@@ -226,9 +237,10 @@ async function soon(read, expected, says) {
         await page.locator(`[data-answer=${state}]`).waitFor();
         return page.evaluate(() => ["[data-answer]", "[data-picked]"].map((c) => getComputedStyle(document.querySelector(c)).borderTopColor));
       };
-      const [person, agent] = [await look("settled-by-person"), await look("settled-by-agent")];
+      const person = await look("settled-by-person");
       assert.equal(person[0], person[1], "the answer and the option chosen are framed alike");
-      assert.ok(!agent.includes(person[0]), "an agent's choice does not look settled");
+      // Once a person confirmed them all, none is left here: the decision is then lent this state, below.
+      if (data.decisions.some((d) => d.state === "settled-by-agent")) assert.ok(!(await look("settled-by-agent")).includes(person[0]), "an agent's choice does not look settled");
       const colours = async (colorScheme) => {
         await page.emulateMedia({ colorScheme });
         await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
@@ -240,6 +252,7 @@ async function soon(read, expected, says) {
       await page.emulateMedia({ colorScheme: null });
       await page.evaluate(() => (location.hash = "#/"));
 
+      await page.locator('[data-id="feature/session-panels"] [data-fold]').first().click();
       const row = page.locator('[data-tree] li[data-id="feature/questions-inbox"]');
       await row.locator("button[data-fold]").first().click();
       const uses = [...new Set(data.bricks.find((b) => b.id === "feature/questions-inbox").uses.map((u) => u.id))];
@@ -261,6 +274,8 @@ async function soon(read, expected, says) {
       await page.keyboard.type("questions inb");
       await page.keyboard.press("Enter");
       await page.locator("h1", { hasText: "The questions inbox" }).waitFor();
+      // The search closed hands the keyboard to the page it led to: a link focused before that would lose it.
+      await soon(() => page.evaluate(() => document.activeElement.id), "main");
       await page.getByRole("link", { name: "Analysis", exact: true }).first().focus();
       await page.keyboard.press("Control+k");
       await page.keyboard.type("zzqx");
@@ -294,6 +309,7 @@ async function soon(read, expected, says) {
       await page.getByText("Nothing here for this reading.").waitFor();
       // What is hidden here is hidden on the next brick, and one control brings it back.
       await page.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
+      await page.getByRole("button", { name: "By type" }).click();
       const rules = page.locator("main h2", { hasText: "Rules" });
       await page.locator("main h2", { hasText: "Acceptance criteria" }).waitFor();
       await soon(() => rules.count(), 0);
@@ -331,10 +347,41 @@ async function soon(read, expected, says) {
     const wears = (kind) => page.locator(`section[aria-label="${kind}"] header`).getAttribute("data-hue");
     await page.getByRole("group", { name: "Colour, Feature" }).getByRole("button", { name: "Red" }).click();
     await soon(async () => [await wears("Feature"), await wears("Constraint")], ["red", "teal"]);
+    // From the general view down to one rule, what proves it, and who follows it.
+    const go = (hash) => page.evaluate((h) => { location.hash = h; }, hash);
+    const parent = data.bricks.find((b) => b.id === "feature/session-panels");
+    const [, child] = parent.parts;
+    await go("#/");
+    const branch = page.locator(`[data-tree] > * > ul > [data-id="${parent.id}"]`);
+    await branch.waitFor();
+    assert.equal(await page.locator(`[data-tree] [data-id="${child}"]`).count(), 0, "a part stands under its parent only");
+    await branch.locator("[data-fold]").first().click();
+    await branch.locator(`[data-id="${child}"]`).waitFor();
+    await go(`#/brick/${parent.id}`);
+    await soon(() => page.locator("article[data-part]").count(), parent.parts.length);
+    const spoken = data.bricks.find((b) => b.id === child).facts.find((f) => f.view === "Rules");
+    const inPage = (id, f) => page.locator("[data-fact]", { hasText: `${id}.${f}` });
+    assert.equal(await inPage(child, spoken.name).count(), 0, "the general view stays short");
+    await page.locator("[data-flat]").click();
+    await inPage(child, spoken.name).first().waitFor({ state: "attached" });
+    await page.getByRole("button", { name: "Overview" }).click();
+    const [law, rule] = ["constraint/one-write-queue", "nothing-lost"];
+    const home = data.bricks.find((b) => b.id === law).home;
+    assert.deepEqual([home.at, home.by.length], [parent.id, 3], "what the three panels share belongs above them");
+    await go(`#/rule/${law}.${rule}`);
+    await page.locator(`[data-uses="${home.by.length}"]`).waitFor();
+    await page.locator(`[data-belongs="${parent.id}"]`).first().waitFor();
+    const proof = data.bricks.flatMap((b) => b.facts.filter((f) => f.view === "Criteria" && (b.id === law ? f.proves.includes(rule) : f.proves.includes(`${law}.${rule}`))).map((f) => `${b.id}.${f.name}`))[0];
+    await page.locator(`main a[href="#/rule/${proof}"]`).first().click();
+    await page.getByRole("heading", { name: "What it proves" }).waitFor();
+    await page.locator(`main a[href="#/rule/${law}.${rule}"]`).first().waitFor();
     // A brick included several times is read once, and opens on each of its readings.
     await page.evaluate(() => { location.hash = "#/brick/feature/github-tracking"; });
     await page.getByRole("heading", { name: "GitHub tracking" }).waitFor();
     const echoes = page.locator("[data-sorted] [data-fact]", { hasText: "Comment on the issue" });
+    const byType = page.getByRole("button", { name: "By type" });
+    if (!(await byType.isVisible())) await page.getByText("Show and hide", { exact: true }).click();
+    await byType.click();
     await soon(() => echoes.count(), 1);
     assert.ok(await echoes.locator("[data-told]").count() > 1);
     await page.evaluate(() => { location.hash = "#/preferences"; });
@@ -411,12 +458,27 @@ async function soon(read, expected, says) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.addInitScript(() => { let kept; Object.defineProperty(window, "SNAPSHOT", { get: () => kept, set: (v) => { v.bricks.find((b) => b.id === "constraint/one-write-queue").module = "scrumia-design"; kept = v; } }); });
   await page.goto(`file://${page_}#/brick/feature/questions-inbox`);
+  await page.getByRole("button", { name: "By type" }).click();
   const from = page.locator("[data-sorted] [data-origin='scrumia-design']");
   await from.first().waitFor();
   assert.equal(await from.first().getAttribute("data-hue"), await page.evaluate(() => window.SNAPSHOT.looks.find((l) => l.module === "scrumia-design").colour));
   await page.getByRole("button", { name: /^scrumia-design/ }).click();
   await soon(() => from.count(), 0);
   assert.ok(await page.locator("[data-sorted] [data-fact]").count());
+
+  // What an agent chose alone never looks like what a person settled, whatever this project has left to confirm.
+  const lent = await browser.newPage();
+  lent.on("pageerror", (e) => errors.push(String(e)));
+  await lent.addInitScript(() => { let kept; Object.defineProperty(window, "SNAPSHOT", { get: () => kept, set: (v) => { const all = v.decisions.filter((d) => d.state === "settled-by-person" && !d.archived); all[0].state = "settled-by-agent"; window.pair = all.slice(0, 2).map((d) => d.id); kept = v; } }); });
+  await lent.goto(`file://${page_}`);
+  const frames = [];
+  for (const [n, state] of ["settled-by-agent", "settled-by-person"].entries()) {
+    await lent.evaluate((k) => (location.hash = `#/decision/${window.pair[k]}`), n);
+    await lent.locator(`[data-answer=${state}]`).waitFor();
+    frames.push(await lent.evaluate(() => getComputedStyle(document.querySelector("[data-answer]")).borderTopColor));
+  }
+  assert.notEqual(frames[0], frames[1], "an agent's choice looks settled");
+  await lent.close();
 
   // A feature that replaces a shared rule by one of its own: none of this project's does, so one is lent to it.
   const other = await browser.newPage({ viewport: sizes.wide });
@@ -426,6 +488,7 @@ async function soon(read, expected, says) {
   await other.goto(`file://${page_}#/brick/feature/questions-inbox`);
   const replaced = other.locator("[data-replaced]");
   const its = other.locator("[data-rule-id='constraint/one-write-queue.nothing-lost']");
+  await other.getByRole("button", { name: "By type" }).click();
   await other.locator("[data-sorted]").first().waitFor();
   assert.deepEqual([await replaced.count(), await its.count()], [0, 0], "a replaced rule is still followed");
   await other.locator("[data-fact]", { has: other.locator("[data-rule-id='feature/questions-inbox.park-instead-of-block']") }).first().locator("[data-instead]", { hasText: "constraint/one-write-queue.nothing-lost" }).waitFor({ state: "attached" });

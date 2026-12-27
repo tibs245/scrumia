@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
-import { DecisionCard } from "~/features/decisions/DecisionCard";
-import { briefly, ofIdea, Translator, useInWords } from "~/features/decisions/translation";
+import { DecisionCard } from "~/features/DecisionCard";
+import { briefly, ofIdea, Translator, useInWords } from "~/features/decisionTexts";
 import { cx } from "~/lib/cx";
 import { number, t } from "~/lib/language";
 import { useProject, waiting, waitingCount } from "~/lib/model";

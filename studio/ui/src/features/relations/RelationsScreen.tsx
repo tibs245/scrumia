@@ -1,21 +1,21 @@
 import { type ReactNode, useMemo } from "react";
 import { css } from "styled-system/css";
-import { openSearch } from "~/app/Search";
-import { openDrawer } from "~/features/brick/drawn";
-import { Heading, Tabs } from "~/features/brick/Heading";
+import { Heading, Tabs } from "~/features/Heading";
+import { type Bound, column, type Edge, Linked, node } from "~/features/Linked";
 import { cx } from "~/lib/cx";
 import { plural, rich, t } from "~/lib/language";
 import { type Model, once, useProject } from "~/lib/model";
 import { hueOf, KINDS } from "~/lib/preferences";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Brick, Kind } from "~/lib/types";
+import { openDrawer } from "~/openedDrawer";
+import { openSearch } from "~/Search";
 import { Button } from "~/ui/controls";
 import { band, grow, Row } from "~/ui/layout";
 import { AreaTag, KindSymbol, kindWord, Mark, SaidKind } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { H2, H3, Prose, Soft, Spec, Unseen } from "~/ui/text";
 import { Advised, Impact } from "./Impact";
-import { type Bound, column, type Edge, Linked, node } from "./Linked";
 
 export const RelationTabs = ({ here }: { here: "one" | "map" }) => (
   <Tabs

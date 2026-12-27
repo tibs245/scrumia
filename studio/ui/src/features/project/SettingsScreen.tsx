@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { placeIn, type Tab, tabAt } from "~/features/offers";
 import { number, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { Icon } from "~/ui/Icon";
@@ -7,7 +8,6 @@ import { Count } from "~/ui/text";
 import { BrowseTab } from "./BrowseTab";
 import { GuideTab } from "./GuideTab";
 import { InstalledTab } from "./InstalledTab";
-import { placeIn, type Tab, tabAt } from "./offers";
 import { TeamTab } from "./TeamTab";
 
 const TABS: Record<Tab, [name: string, icon: string]> = {

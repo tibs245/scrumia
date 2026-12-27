@@ -197,6 +197,12 @@ pub fn params(root: &Path, key: &str) -> Result<Value, String> {
     settings(root, &["--settings", key], &[])
 }
 
+/// `<owner>/<name>`, empty when the project does not say. It names the repository: no layer changes it.
+pub fn repository(root: &Path) -> String {
+    let config = std::fs::read_to_string(root.join(CONFIG)).ok().and_then(|text| crate::yaml::read(&text).ok()).unwrap_or_default();
+    config["project"]["repo"].as_str().unwrap_or_default().into()
+}
+
 /// Everything asked of the studio, the project's own first.
 pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String, Value>, String>) -> Parts {
     let mut out = Parts {

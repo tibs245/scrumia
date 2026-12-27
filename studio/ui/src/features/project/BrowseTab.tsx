@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
+import { isHere, told } from "~/features/offers";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { Button, Group, Input } from "~/ui/controls";
@@ -9,7 +10,6 @@ import { None } from "~/ui/text";
 import { ModuleCard, Said } from "./ModuleCard";
 import { Beside, cards, quietly } from "./ModuleSheet";
 import { byName, type Chosen, found, GROUP } from "./modules";
-import { isHere, told } from "./offers";
 
 /** All that ScrumIA publishes, whether this project uses it or not. */
 export function BrowseTab({ opened }: { opened: string | null }) {

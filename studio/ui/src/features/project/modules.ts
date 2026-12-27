@@ -1,6 +1,6 @@
+import { short, told } from "~/features/offers";
 import { t } from "~/lib/language";
 import type { Folder, ModuleState, Offer, Setting, SettingValue } from "~/lib/types";
-import { short, told } from "./offers";
 
 export const CONFIG = ".scrumia/config.yaml";
 type Group = Exclude<Offer["group"], "other">;

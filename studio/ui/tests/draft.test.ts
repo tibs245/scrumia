@@ -46,6 +46,8 @@ test("a rule taken from another feature leaves it, and both use where it went", 
     name: "total",
     view: "Rules",
     case: null,
+    proves: [],
+    group: null,
     text: "The total shows.",
     from: "feature/basket.total",
   });
@@ -85,4 +87,22 @@ test("a type is written as the specs read it", () => {
   expect(typeText(typed)).toBe("decimal, 0 to 10, 1 decimal, optional");
   expect(typeText(typedOf({ is: "list", of: { is: "data", id: "data/line" }, min: 1, max: 9 }))).toBe("list of data/line, 1 to 9");
   expect(typeText(typedOf({ is: "choice", among: ["a", "b"] }, { unique: true }))).toBe("one of a | b, unique");
+});
+
+test("what a criterion proves and the group of a rule are sent under the names they go by now", () => {
+  const paid = fact("paid", "Given a card, when one pays, then once.", { view: "Criteria", proves: ["once", "constraint/queue.two"] });
+  const pay = brick("feature/pay", [fact("once", "One payment.", { group: "card" }), paid], {
+    groups: [{ name: "card", title: "Paying by card" }],
+    group_words: { en: { card: ["Paying by card", "Once only."] } },
+  });
+  const shop = project([pay]);
+  const d = draftOf(shop, pay);
+  const [rule] = d.lines;
+  const now = { ...d, lines: d.lines.map((l) => (l === rule ? { ...l, name: "only-once", from: "feature/pay.once" } : l)) };
+  const out = sent(shop, now);
+  expect(out.facts[1]!.proves).toEqual(["only-once", "constraint/queue.two"]);
+  expect([out.facts[0]!.group, out.groups]).toEqual(["card", [{ name: "card", title: "Paying by card" }]]);
+  expect(out.told!.groups).toEqual([{ name: "card", title: "Paying by card", text: "Once only." }]);
+  // A group that holds nothing any more is gone with its last rule.
+  expect(sent(shop, { ...d, lines: d.lines.map((l) => ({ ...l, within: null })) }).groups).toEqual([]);
 });

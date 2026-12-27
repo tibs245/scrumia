@@ -13,6 +13,7 @@ use crate::person::{self, Person};
 use crate::proposal::{self, Change, Proposal};
 use crate::summary::{self, AreaWords, Phrase, Summaries};
 use crate::wording;
+use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Path, PathBuf};
 
@@ -55,6 +56,17 @@ pub struct Project {
 pub struct Included {
     pub id: String,
     pub args: Args,
+}
+
+/// Where a shared brick belongs, worked out from the features that use it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Home {
+    /// The features that use it, itself or through another brick.
+    pub by: Vec<String>,
+    /// The closest feature above them all, which is the feature itself when it is alone.
+    pub at: Option<String>,
+    /// The area they share; none when it serves several.
+    pub area: Option<String>,
 }
 
 impl Project {
@@ -261,6 +273,61 @@ impl Project {
     pub fn in_force(&self, id: &str, together: &[Included]) -> Vec<&Fact> {
         let gone = self.overwritten(together);
         self.bricks.get(id).into_iter().flat_map(|b| &b.facts).filter(|f| !gone.contains_key(&format!("{id}.{}", f.name))).collect()
+    }
+
+    /// The feature that names it among its parts.
+    pub fn part_of(&self, id: &str) -> Option<&str> {
+        self.bricks.values().find(|b| b.parts.iter().any(|p| p == id)).map(|b| b.id.as_str())
+    }
+
+    /// The area it hangs from, then the features from the top down to it.
+    fn way_to(&self, feature: &str) -> Vec<&str> {
+        let mut way = vec![];
+        let mut at = self.bricks.get(feature);
+        // One that is its own part, even through others, is an error said elsewhere.
+        while let Some(b) = at.filter(|b| !way.contains(&b.id.as_str())) {
+            way.push(b.id.as_str());
+            at = self.part_of(&b.id).and_then(|p| self.bricks.get(p));
+        }
+        way.reverse();
+        way
+    }
+
+    /// Where each shared brick belongs today: as near as can be to all that use it. Nobody writes it, so
+    /// nothing is to be moved when that changes.
+    pub fn homes(&self) -> BTreeMap<&str, Home> {
+        let features = self.bricks.values().filter(|b| b.kind() == "feature");
+        let mut out: BTreeMap<&str, Home> = BTreeMap::new();
+        for f in features {
+            for i in self.assemble(&f.id).iter().filter(|i| i.id != f.id) {
+                let Some((id, _)) = self.bricks.get_key_value(&i.id) else { continue };
+                let by = &mut out.entry(id).or_default().by;
+                if by.last() != Some(&f.id) {
+                    by.push(f.id.clone());
+                }
+            }
+        }
+        for h in out.values_mut() {
+            let ways: Vec<Vec<&str>> = h.by.iter().map(|f| self.way_to(f)).collect();
+            let together = |n: &usize| ways.iter().all(|w| w.get(*n).is_some() && w.get(*n) == ways[0].get(*n));
+            h.at = (0..).take_while(together).last().map(|n| ways[0][n].to_string());
+            let mut areas = h.by.iter().map(|f| self.bricks[f].area.clone());
+            let first = areas.next().flatten();
+            h.area = first.filter(|a| areas.all(|x| x.as_ref() == Some(a)));
+        }
+        out
+    }
+
+    /// Itself, then its parts and theirs, each with how deep it stands. One that is its own part is an error said elsewhere.
+    pub fn flat(&self, id: &str) -> Vec<(String, usize)> {
+        fn go(p: &Project, id: &str, depth: usize, out: &mut Vec<(String, usize)>) {
+            let Some(b) = p.bricks.get(id).filter(|_| !out.iter().any(|(x, _)| x == id)) else { return };
+            out.push((id.into(), depth));
+            b.parts.iter().for_each(|x| go(p, x, depth + 1, out));
+        }
+        let mut out = vec![];
+        go(self, id, 0, &mut out);
+        out
     }
 
     pub fn direct_dependents(&self, id: &str) -> Vec<&str> {

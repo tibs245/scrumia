@@ -2,7 +2,6 @@ import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { css } from "styled-system/css";
-import { startAgain } from "~/app/steps";
 import { t } from "~/lib/language";
 import { projectQueries, useAddProject, useForgetProject, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
@@ -14,6 +13,7 @@ import { Icon } from "~/ui/Icon";
 import { Cards, Lead, measure, Part, Row, Stack, Titled } from "~/ui/layout";
 import { Tag } from "~/ui/Tag";
 import { H3, Id, Soft } from "~/ui/text";
+import { startAgain } from "./steps";
 
 /** The folder is shown rather than typed; its address stays possible, for whoever has it at hand. */
 export function AddProject({ onOpened }: { onOpened?: () => void }) {

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { hrefOf, routeOf } from "~/app/router";
 import { blocks, contents, spans } from "~/features/documentation/parse";
+import { hrefOf, routeOf } from "~/router";
 
 test("an address comes back as it was given", () => {
   expect(routeOf(hrefOf("area/Le projet & ses règles"))).toEqual({ screen: "area", rest: "Le projet & ses règles" });

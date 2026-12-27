@@ -3,11 +3,11 @@
 //! nothing is written when the specs would come out of it broken.
 
 use crate::area::{self, Area};
-use crate::brick::{self, Brick, Effect, Fact, Move, Overwrite, Use, View};
+use crate::brick::{self, Brick, Effect, Fact, Group, Move, Overwrite, Use, View};
 use crate::edit::Edits;
 use crate::project::{Files, Project};
 use crate::proposal::as_seen;
-use crate::summary::{self, Line, Summary};
+use crate::summary::{self, AreaWords, Line, Summary};
 use crate::{check, module, shape};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -22,6 +22,8 @@ pub struct Draft {
     pub title: String,
     pub icon: Option<String>,
     pub area: Option<String>,
+    pub parts: Vec<String>,
+    pub groups: Vec<Group>,
     pub uses: Vec<Use>,
     pub overwrites: Vec<Overwrite>,
     pub leads: Vec<Move>,
@@ -30,6 +32,7 @@ pub struct Draft {
     pub effect: Option<Effect>,
     pub provided: Vec<String>,
     pub called: Vec<String>,
+    pub generic: Option<String>,
     pub facts: Vec<Sentence>,
     /// The short reading, in the language of whoever writes.
     pub told: Option<Told>,
@@ -41,6 +44,9 @@ pub struct Sentence {
     pub name: String,
     pub view: View,
     pub case: Option<String>,
+    /// For a criterion, the rules it proves.
+    pub proves: Vec<String>,
+    pub group: Option<String>,
     pub text: String,
     /// The rule it was, `kind/name.rule`, when it changed name or comes from another brick.
     pub from: Option<String>,
@@ -51,7 +57,16 @@ pub struct Sentence {
 pub struct Told {
     pub language: String,
     pub title: Option<String>,
+    pub groups: Vec<GroupTold>,
     pub lines: Vec<Short>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct GroupTold {
+    pub name: String,
+    pub title: String,
+    pub text: String,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -124,13 +139,33 @@ fn built(p: &Project, d: &Draft) -> Result<Brick, String> {
     let mut facts: Vec<Fact> = d
         .facts
         .iter()
-        .map(|s| Fact { name: s.name.clone(), view: s.view, case: written(&s.case), was: was(s), text: flat(&s.text) })
+        .map(|s| Fact {
+            name: s.name.clone(),
+            view: s.view,
+            case: written(&s.case),
+            was: was(s),
+            proves: s.proves.clone(),
+            group: s.group.clone(),
+            text: flat(&s.text),
+        })
         .collect();
+    let mut groups: Vec<Group> = d.groups.iter().map(|g| Group { name: g.name.clone(), title: flat(&g.title) }).collect();
+    groups.retain(|g| facts.iter().any(|f| f.group.as_ref() == Some(&g.name)));
+    // Read back, they come in the order the file names them.
     facts.sort_by_key(|f| f.view);
+    groups.sort_by_key(|g| facts.iter().position(|f| f.group.as_ref() == Some(&g.name)));
+    let rank = |f: &Fact| f.group.as_ref().map(|g| groups.iter().position(|x| x.name == *g));
+    if let Some(f) = facts.iter().find(|f| rank(f) == Some(None)) {
+        return Err(format!("{}.{} is in a group that does not exist", d.id, f.name));
+    }
+    facts.sort_by_key(|f| (f.view, rank(f)));
     Ok(Brick {
         title: flat(&d.title),
         icon: d.icon.clone(),
         area: d.area.clone(),
+        parts: d.parts.clone(),
+        generic: d.generic.clone(),
+        groups,
         uses: d.uses.iter().map(|u| Use { id: u.id.clone(), args: u.args.iter().map(|(k, v)| (k.clone(), flat(v))).collect() }).collect(),
         overwrites: d.overwrites.clone(),
         leads: d.leads.iter().map(|m| Move { id: m.id.clone(), by: flat(&m.by) }).collect(),
@@ -208,7 +243,23 @@ fn renamed_here(p: &Project, b: &mut Brick, gone: &Gone) -> Vec<(String, String)
             }
         }
     }
+    let names: BTreeSet<String> = b.facts.iter().map(|f| f.name.clone()).collect();
     for f in &mut b.facts {
+        // A criterion follows the rules it proves, wherever they went, and lets go of those that are no more.
+        f.proves = std::mem::take(&mut f.proves)
+            .into_iter()
+            .filter(|at| !gone.dropped.contains(&format!("{}.{at}", b.id)))
+            .map(|at| match gone.moved.get(&format!("{}.{at}", b.id)) {
+                Some((id, now)) if !names.contains(&at) => {
+                    if *id == b.id {
+                        now.clone()
+                    } else {
+                        format!("{id}.{now}")
+                    }
+                }
+                _ => at,
+            })
+            .collect();
         f.text = all.iter().fold(std::mem::take(&mut f.text), |t, (was, now)| t.replace(was, now));
     }
     all
@@ -233,6 +284,9 @@ pub fn written(p: &Project, files: &Files, drafts: &[Draft]) -> Result<Edits, St
             for l in &mut s.lines {
                 l.text = here.iter().fold(std::mem::take(&mut l.text), |t, (was, now)| t.replace(was, now));
             }
+        }
+        for s in summaries.entry(d.id.clone()).or_default().values_mut() {
+            s.groups.retain(|w| b.groups.iter().any(|g| g.name == w.area));
         }
         let text = text_of(&b)?;
         let text = files.get(&path(&d.id)).map_or_else(|| text.clone(), |was| brick::in_order(was, &text));
@@ -263,6 +317,9 @@ pub fn written(p: &Project, files: &Files, drafts: &[Draft]) -> Result<Edits, St
             for (l, _) in s.lines.iter_mut().zip(&lines).filter(|(_, compared)| **compared) {
                 l.read = summary::wording(b, l, summary::followed(&seen, &id, &lang));
             }
+            for w in s.groups.iter_mut().filter(|w| w.read.is_none()) {
+                w.read = summary::group_mark(b, &w.area, summary::followed(&seen, &id, &lang));
+            }
         }
     }
     for (id, languages) in &summaries {
@@ -271,7 +328,7 @@ pub fn written(p: &Project, files: &Files, drafts: &[Draft]) -> Result<Edits, St
             if p.summaries.get(id).and_then(|x| x.get(lang)) == Some(s) {
                 continue;
             }
-            if s.lines.is_empty() && s.title.is_none() {
+            if s.lines.is_empty() && s.title.is_none() && s.groups.is_empty() {
                 next.remove(&file);
             } else {
                 next.insert(file, summary::render(s));
@@ -312,6 +369,16 @@ fn tell(s: &mut Summary, told: &Told, b: &Brick, former: Option<&Brick>) -> Vec<
         let same = s.title.as_ref().filter(|(_, t)| *t == title && former.is_some_and(|f| f.title != b.title));
         let read = same.map_or_else(|| Some(brick::fingerprint(&b.title)), |(read, _)| read.clone());
         s.title = Some((read, title));
+    }
+    let groups = std::mem::take(&mut s.groups);
+    for g in told.groups.iter().filter(|g| b.groups.iter().any(|x| x.name == g.name)) {
+        let (name, text) = (flat(&g.title).replace(": ", ", "), flat(&g.text));
+        if !name.is_empty() && !text.is_empty() {
+            let same = groups.iter().find(|w| w.area == g.name && w.name == name && w.text == text);
+            let title = |b: &Brick| b.groups.iter().find(|x| x.name == g.name).map(|x| x.title.clone());
+            let read = same.filter(|_| former.and_then(title) == title(b)).and_then(|w| w.read.clone());
+            s.groups.push(AreaWords { area: g.name.clone(), read, name, text });
+        }
     }
     let before = std::mem::take(&mut s.lines);
     let mut compared = vec![];
@@ -455,12 +522,8 @@ pub fn area(p: &Project, files: &Files, d: &AreaDraft) -> Result<Edits, String> 
     if let Some(told) = d.told.as_ref().filter(|t| !flat(&t.name).is_empty() && !flat(&t.text).is_empty()) {
         let file = format!("{}{}/{}.md", summary::FOLDER, told.language, summary::AREAS);
         let mut words = summary::parse_areas(next.get(&file).map_or("", String::as_str)).0;
-        let said = summary::AreaWords {
-            area: now.name.clone(),
-            read: Some(summary::area_mark(&now)),
-            name: flat(&told.name),
-            text: flat(&told.text),
-        };
+        let said =
+            AreaWords { area: now.name.clone(), read: Some(summary::area_mark(&now)), name: flat(&told.name), text: flat(&told.text) };
         match words.iter_mut().find(|w| w.area == now.name) {
             // The area changed and its words did not: they have to be read again.
             Some(w) if w.name == said.name && w.text == said.text => {}

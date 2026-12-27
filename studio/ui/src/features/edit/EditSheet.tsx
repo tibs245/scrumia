@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { PARTS } from "~/features/editedViews";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
@@ -15,7 +16,6 @@ import { type Draft, lacks, put } from "./draft";
 import { LineForm } from "./LineForm";
 import { Parts } from "./Parts";
 import { linesIn } from "./Rows";
-import { PARTS } from "./views";
 
 /** With what everything said when it was opened, to go back to it. */
 export type Opened = At & { before: Draft[] };

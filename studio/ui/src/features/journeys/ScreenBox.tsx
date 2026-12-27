@@ -1,9 +1,9 @@
 import type { ComponentProps } from "react";
 import { css } from "styled-system/css";
-import { openDrawer } from "~/features/brick/drawn";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
+import { openDrawer } from "~/openedDrawer";
 import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Mark } from "~/ui/Marks";

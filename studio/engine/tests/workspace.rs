@@ -402,6 +402,44 @@ fn a_conflict_changes_nothing_and_names_the_files() {
 }
 
 #[test]
+fn a_clash_is_known_before_joining() {
+    let p = Place::new();
+    let (ana, bob) = (p.ana(), p.clone_of("bob"));
+    let clashes = |at: &Path| workspace::workspace(at).unwrap().clashes;
+    git(&ana, &["switch", "-qc", "a"]);
+    write(&ana, RULE, &QUEUE.replace("One write", "A write"));
+    commit(&ana, "ana");
+    git(&ana, &["push", "-q", "-u", "origin", "a"]);
+    // Two rules of the same file: both sides fit together.
+    write(&bob, RULE, &QUEUE.replace("# One queue", "# A queue"));
+    commit(&bob, "bob");
+    git(&bob, &["push", "-q"]);
+    git(&ana, &["fetch", "-q"]);
+    assert_eq!(clashes(&ana), []);
+    write(&bob, RULE, &QUEUE.replace("One write", "Each write"));
+    commit(&bob, "bob again");
+    git(&bob, &["push", "-q"]);
+    git(&ana, &["fetch", "-q"]);
+    let before = (head(&ana), status(&ana));
+    let with = |name: Option<&str>, shared| workspace::Clash { with: name.map(Into::into), shared, files: vec![RULE.into()] };
+    assert_eq!(clashes(&ana), [with(Some("main"), false)]);
+    assert_eq!((head(&ana), status(&ana)), before);
+    // Someone rewords it on this very branch too.
+    git(&bob, &["fetch", "-q"]);
+    git(&bob, &["switch", "-q", "a"]);
+    write(&bob, RULE, &QUEUE.replace("One write", "Any write"));
+    commit(&bob, "bob on a");
+    git(&bob, &["push", "-q"]);
+    write(&ana, RULE, &QUEUE.replace("One write", "Every write"));
+    commit(&ana, "ana again");
+    git(&ana, &["fetch", "-q"]);
+    assert_eq!(clashes(&ana), [with(Some("a"), true), with(Some("main"), false)]);
+    // Joining has begun elsewhere: what is left to settle is said, whoever it is with.
+    assert!(!Command::new("git").current_dir(&ana).args(["merge", "-q", "origin/main"]).output().unwrap().status.success());
+    assert_eq!(clashes(&ana), [with(None, false)]);
+}
+
+#[test]
 fn a_branch_catches_up_with_everyones() {
     let p = Place::new();
     let (ana, bob) = (p.ana(), p.clone_of("bob"));

@@ -10,6 +10,11 @@ export type ListName = "Why" | "Screen" | "Rules" | "Constraints" | "Contract" |
 export type Line = { b: Brick; args: Args[]; facts: Fact[]; text?: string; old?: boolean; list: ListName; key: boolean; by?: Rule };
 /** One rule of one brick. */
 export type Rule = { b: Brick; f: Fact };
+/** The name it is cited by, everywhere. */
+export const at = ({ b, f }: Rule) => `${b.id}.${f.name}`;
+export const ruleHref = (r: Rule) => `#/rule/${at(r)}`;
+/** What a criterion may prove: what is asked for, and never why, nor what is left to others. */
+export const isProvable = (f: Fact) => !["Why", "Scope", "Criteria"].includes(f.view) && !isForm(f);
 
 /** Same rule as the engine: a sentence that starts with a parameter keeps its capital. */
 export function fill(text: string, args: Args = {}) {
@@ -54,6 +59,12 @@ export function modelOf(data: Studio) {
   const title = (id: string) => {
     const b = bricks.get(id);
     return b ? (b.titles[reader()] ?? b.title) : (data.legacy.find((l) => l.id === id)?.title ?? id);
+  };
+  /** Under the feature it is a part of, a title does not say that feature again: “The studio: the tree” is “The tree”. */
+  const titleUnder = (id: string) => {
+    const [own, above] = [title(id), bricks.get(id)?.part_of];
+    const left = above && own.startsWith(title(above)) ? own.slice(title(above).length).match(/^\s*:\s*(.+)$/)?.[1] : undefined;
+    return left ? left[0]!.toUpperCase() + left.slice(1) : own;
   };
   /** A summary missing in the language asked for is read in the main one, else in whichever was written. */
   const summary = (b: Brick): SummaryLine[] =>
@@ -119,6 +130,22 @@ export function modelOf(data: Studio) {
     const f = b?.facts.find((x) => x.name === name);
     return b && f && { b, f };
   };
+  /** The rules a criterion proves. */
+  const proven = ({ b, f }: Rule): Rule[] => f.proves.flatMap((p) => rule(p.includes(".") ? p : `${b.id}.${p}`) ?? []);
+  const proofs = new Map<string, Rule[]>();
+  for (const b of data.bricks)
+    for (const f of b.facts)
+      if (f.proves.length) for (const r of proven({ b, f })) proofs.set(at(r), [...(proofs.get(at(r)) ?? []), { b, f }]);
+  /** Itself, then the features it is made of and theirs, each with how deep it stands. */
+  const flat = (b: Brick, depth = 0, seen = new Set<string>()): { b: Brick; depth: number }[] => {
+    if (seen.has(b.id)) return [];
+    seen.add(b.id);
+    return [{ b, depth }, ...b.parts.flatMap((id) => flat(bricks.get(id) ?? b, depth + 1, seen))];
+  };
+  /** What a group is called and what it holds, as the reader says it. */
+  const groupWords = (b: Brick, name: string): [string, string] =>
+    b.group_words[reader()]?.[name] ??
+    (main ? b.group_words[main]?.[name] : undefined) ?? [b.groups.find((g) => g.name === name)?.title ?? name, ""];
   /** Among all that is read with a brick, the rules replaced there, each with the one that takes its place. */
   const overwritten = (b: Brick) =>
     new Map(
@@ -167,6 +194,7 @@ export function modelOf(data: Studio) {
     drawing,
     reader,
     title,
+    titleUnder,
     summary,
     summed,
     uses,
@@ -175,6 +203,11 @@ export function modelOf(data: Studio) {
     overwritten,
     exceptions,
     rule,
+    proven,
+    /** The criteria that prove a rule, wherever they are written. */
+    proofs: (r: Rule) => proofs.get(at(r)) ?? [],
+    flat,
+    groupWords,
     sharing,
     contracts,
     circles,

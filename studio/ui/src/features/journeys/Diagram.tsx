@@ -1,5 +1,6 @@
 import { Fragment, useId, useMemo, useRef } from "react";
 import { css } from "styled-system/css";
+import { type Aside, type Line, laid, type Stop, WAYS, type Way } from "~/features/journeyWays";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -9,7 +10,6 @@ import { Icon } from "~/ui/Icon";
 import { Spec } from "~/ui/text";
 import { type Box, path, usePlaces } from "~/ui/wires";
 import { ScreenBox, screenName } from "./ScreenBox";
-import { type Aside, type Line, laid, type Stop, WAYS, type Way } from "./ways";
 
 /** A sample of the line itself, so that the key reads without its colour. */
 function Sample({ way }: { way: Way }) {

@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
-import { Heading } from "~/features/brick/Heading";
-import { RuleId, Sentence } from "~/features/brick/Rule";
+import { Heading } from "~/features/Heading";
+import { RuleLink } from "~/features/Proof";
+import { RuleId, Sentence } from "~/features/Rule";
 import { cx } from "~/lib/cx";
 import { language, plural, t } from "~/lib/language";
-import { type Model, useProject } from "~/lib/model";
+import { at as addressOf, isProvable, type Model, useProject } from "~/lib/model";
 import { colourOf } from "~/lib/preferences";
 import type { Brick } from "~/lib/types";
-import { turning } from "~/ui/Fold";
+import { Fold, turning } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { Part, Row, Stack } from "~/ui/layout";
 import { KindSymbol, kindWord, Mark, SAYS } from "~/ui/Marks";
@@ -73,6 +74,10 @@ function Weighed({ b }: { b: Brick }) {
   const w = b.weight;
   const times = m.data.middle ? w.total / m.data.middle : 0;
   const isFeature = b.kind === "feature";
+  const unproved = w.parts
+    .flatMap((p) => m.bricks.get(p.id) ?? [])
+    .flatMap((x) => x.facts.filter(isProvable).map((f) => ({ b: x, f })))
+    .filter((r) => !m.proofs(r).length);
   const show = (key: string) => {
     setOpen(new Set([...open, key]));
     document.querySelector(`[data-row="${key}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -175,6 +180,17 @@ function Weighed({ b }: { b: Brick }) {
               </li>
             ))}
           </ul>
+          {unproved.length > 0 && (
+            <Fold title={`${t("Rules no criterion proves")} (${unproved.length})`} data-unproved={unproved.length}>
+              <ul className={css({ display: "grid", gap: "2", pt: "2" })}>
+                {unproved.map((r) => (
+                  <li key={addressOf(r)}>
+                    <RuleLink r={r} />
+                  </li>
+                ))}
+              </ul>
+            </Fold>
+          )}
           {w.longest && (
             <Soft>
               {t("Longest sentence to read:")} <code>{w.longest[0]}</code>, {plural(w.longest[1], "word")}.

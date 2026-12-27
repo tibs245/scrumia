@@ -195,6 +195,24 @@ export const TOLD: Record<string, string> = {
   "{} cannot be reached: {e}": "{0} est injoignable\u00a0: {e}",
   "The answer of the model could not be read.": "La réponse du modèle n'a pas pu être lue.",
   "The model answers with another size than before.": "Le modèle ne répond plus avec la même taille qu'avant.",
+  "The configuration does not say which board: it lacks `project_number`, the number at the end of the board's address.":
+    "La configuration ne dit pas quel tableau : il manque `project_number`, le numéro à la fin de l'adresse du tableau.",
+  "The configuration does not say whose board it is: it lacks `project.repo`.":
+    "La configuration ne dit pas à qui est le tableau : il manque `project.repo`.",
+  "No module of this project brings tickets.": "Aucun module de ce projet n'apporte de tickets.",
+  "This machine holds no key for GitHub. Sign in once with GitHub's own command: gh auth login --scopes read:project. Or give a key that may read projects in the variable GH_TOKEN.":
+    "Cette machine n'a pas de clé pour GitHub. Connectez-vous une fois avec la commande de GitHub : gh auth login --scopes read:project. Ou donnez une clé qui peut lire les projets dans la variable GH_TOKEN.",
+  "The answer of GitHub could not be read.": "La réponse de GitHub n'a pas pu être lue.",
+  "GitHub cannot be reached: {e}": "GitHub est injoignable : {e}",
+  "GitHub refused the key of this machine: it is too old, or was withdrawn. Sign in again: gh auth login --scopes read:project.":
+    "GitHub a refusé la clé de cette machine : elle est trop vieille, ou a été retirée. Reconnectez-vous : gh auth login --scopes read:project.",
+  "GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.":
+    "GitHub demande d'attendre : cette clé a trop demandé, ou n'a pas le droit de demander. Réessayez dans quelques minutes.",
+  "GitHub did not answer: it said {other}.": "GitHub n'a pas répondu : il a dit {other}.",
+  "The key of this machine may not read projects: it lacks the right `read:project`. To give it: gh auth refresh --scopes read:project.":
+    "La clé de cette machine ne peut pas lire les projets : il lui manque le droit `read:project`. Pour le lui donner : gh auth refresh --scopes read:project.",
+  "GitHub shows no board number {number} for `{owner}` to this key. Look at the number in the configuration, and at whether the key may read projects.":
+    "GitHub ne montre à cette clé aucun tableau numéro {number} pour `{owner}`. Vérifiez le numéro dans la configuration, et que la clé peut lire les projets.",
 };
 
 const HOLE = /\{(\w*)\}/;

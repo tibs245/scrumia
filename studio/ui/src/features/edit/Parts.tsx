@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
-import { ListMark } from "~/features/brick/Lines";
+import { AreaSheet } from "~/features/AreaForm";
+import { ADDS, EFFECTS, PARTS } from "~/features/editedViews";
+import { ListMark } from "~/features/Lines";
 import { cx } from "~/lib/cx";
 import { languageName, t } from "~/lib/language";
 import { type ListName, listOf, type Model, useProject } from "~/lib/model";
@@ -15,15 +17,13 @@ import { Mark } from "~/ui/Marks";
 import { Pictures } from "~/ui/Pick";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { Count, H2, Soft, Spec } from "~/ui/text";
-import { AreaSheet } from "./AreaForm";
 import { brickChoice, Labelled, madeChoices, making, newly, Title, Words } from "./bits";
 import { type Choice, Choose } from "./Choose";
 import { useDesk } from "./desk";
-import { blank, type Draft, idOf, isCoded, isNew, kept, type Line, line, ORDER, put, shareRule, slug, toldIn } from "./draft";
+import { blank, type Draft, groupsOf, idOf, isCoded, isNew, kept, type Line, line, ORDER, put, shareRule, slug, toldIn } from "./draft";
 import { LineRow, LinkedRow, linesIn } from "./Rows";
 import { TypePicker } from "./TypePicker";
 import { NO_TYPE } from "./types";
-import { ADDS, EFFECTS, PARTS } from "./views";
 
 const NEW_AREA = "+";
 
@@ -76,6 +76,14 @@ function Identity({ d }: { d: Draft }) {
           if (name) set({ area: name });
         }}
       />
+      {d.kind !== "feature" && (
+        <Labelled
+          says={t("For the whole product, on purpose")}
+          note={t("Left empty, it belongs to the closest feature above all that use it. Otherwise say why it is for everyone.")}
+        >
+          <Words value={d.generic ?? ""} onType={(text) => set({ generic: text || null })} data-generic="" />
+        </Labelled>
+      )}
       {d.kind === "contract" && <Sides d={d} set={set} />}
       <Pictures
         title={d.icon ? t("Change its icon") : t("Choose its icon")}
@@ -250,6 +258,91 @@ function Ways({ d }: { d: Draft }) {
         <option value="start">{t("first, when they open the product")}</option>
         <option value="anywhere">{t("from everywhere, by the menu")}</option>
       </Select>
+    </Part>
+  );
+}
+
+/** A feature made of others: each is read on its own page, and this one says how they hold together. */
+function Whole({ d }: { d: Draft }) {
+  const m = useProject();
+  const { all, go } = useDesk();
+  const set = (parts: string[]) => go(put(all, d, { ...d, parts }));
+  // One has one place, and none is a part of itself.
+  const above = new Set<string>([d.id]);
+  for (let x = m.bricks.get(d.id)?.part_of; x && !above.has(x); x = m.bricks.get(x)?.part_of) above.add(x);
+  const options = m.features
+    .filter((b) => !b.module && !b.part_of && !above.has(b.id) && !d.parts.includes(b.id))
+    .map((b) => brickChoice(m, b, t("Features")));
+  return (
+    <Part
+      sign="list-tree"
+      title={t("What it is made of")}
+      n={d.parts.length}
+      says={t("The features one finds under it, in the order they are read.")}
+    >
+      <div className={lot} data-parts="">
+        {d.parts.map((id) => (
+          <div key={id} className={cx(chip, css({ display: "flex", alignItems: "center" }))}>
+            {m.bricks.has(id) && <Mark b={m.bricks.get(id)!} />}
+            <Spec className={css({ flex: "1", minWidth: "0" })}>{m.title(id)}</Spec>
+            <Button look="bare" icon="unlink" onClick={() => set(d.parts.filter((x) => x !== id))}>
+              {t("Unlink")}
+            </Button>
+          </div>
+        ))}
+        <div className={adding}>
+          <Choose
+            within
+            says={t("Add a feature it is made of")}
+            hint={t("Add a feature it is made of")}
+            all={options}
+            onPick={(id) => set([...d.parts, id])}
+          />
+        </div>
+      </div>
+    </Part>
+  );
+}
+
+/** The names under which its rules are gathered, and the sentence each is announced by. */
+function Gathered({ d }: { d: Draft }) {
+  const m = useProject();
+  const { all, go } = useDesk();
+  const some = groupsOf(d);
+  const language = toldIn(m);
+  const translated = d.toldTitle != null;
+  if (!some.length) return null;
+  const set = (key: number, more: Partial<Draft["named"][number]>) =>
+    go(put(all, d, { ...d, named: d.named.map((g) => (g.key === key ? { ...g, ...more } : g)) }));
+  return (
+    <Part
+      sign="layers"
+      title={t("Its groups")}
+      n={some.length}
+      says={t("The names its rules are gathered under. Each rule says which one it is in.")}
+    >
+      <div className={lot} data-groups="">
+        {some.map((g) => (
+          <div key={g.key} className={cx(chip, css({ py: "4" }))}>
+            <Labelled says={translated && m.main ? t("Its name, in {language}", { language: languageName(m.main) }) : t("Its name")}>
+              <Words value={g.title} onType={(title) => set(g.key, { title })} />
+            </Labelled>
+            {translated && (
+              <Labelled says={t("Its name, in {language}", { language: languageName(m.reader()) })}>
+                <Words value={g.toldTitle} onType={(toldTitle) => set(g.key, { toldTitle })} />
+              </Labelled>
+            )}
+            {language && (
+              <Labelled
+                says={t("In short, in {language}", { language: languageName(language) })}
+                note={t("One sentence: what one finds in it.")}
+              >
+                <Words value={g.says} onType={(says) => set(g.key, { says })} />
+              </Labelled>
+            )}
+          </div>
+        ))}
+      </div>
     </Part>
   );
 }
@@ -509,6 +602,8 @@ export function Parts({ d }: { d: Draft }) {
           )}
         </Row>
       )}
+      <Gathered d={d} />
+      {d.kind === "feature" && <Whole d={d} />}
       {d.kind === "feature" && (d.leads.length > 0 || d.reached || m.screens.size > 0) && <Ways d={d} />}
     </Stack>
   );

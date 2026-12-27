@@ -115,7 +115,7 @@ const named = (m: Model, s: Subject) => {
 const command = (s: Subject, part: PartName) => {
   switch (s.of) {
     case "brick":
-      return `scrumia-spec show ${s.b.id} --full${part === "all" ? "" : ` --view ${part}`}`;
+      return `scrumia-spec show ${s.b.id} ${s.b.parts.length ? "--flat " : ""}--full${part === "all" ? "" : ` --view ${part}`}`;
     case "rule":
       return `scrumia-spec show ${s.here.id} --full`;
     case "decision":
@@ -129,10 +129,20 @@ const command = (s: Subject, part: PartName) => {
 
 /** Every rule that holds for a brick, with its values: one replaced here is left out, or it would be followed. */
 function rules(m: Model, b: Brick, part: PartName) {
-  const gone = m.overwritten(b);
-  return [{ b, args: {} }, ...m.included(b)]
-    .flatMap(({ b: x, args }) => {
-      const held = x.facts.filter((f) => VIEWS[part].includes(f.view) && !gone.has(`${x.id}.${f.name}`));
+  // What several parts of a feature include is told once.
+  const seen = new Set<string>();
+  return m
+    .flat(b)
+    .flatMap(({ b: root }) => {
+      const gone = m.overwritten(root);
+      return [{ b: root, args: {} }, ...m.included(root)].map((x) => ({ ...x, gone }));
+    })
+    .flatMap(({ b: x, args, gone }) => {
+      const held = x.facts.filter((f) => {
+        const said = `${x.id}.${f.name} ${JSON.stringify(args)}`;
+        if (!VIEWS[part].includes(f.view) || gone.has(`${x.id}.${f.name}`) || seen.has(said)) return false;
+        return seen.add(said);
+      });
       return held.length
         ? [`## ${x.title} (${x.id})`, ...held.map((f) => `- ${f.name}${isTyped(f) ? ` (${f.case})` : ""}: ${fill(f.text, args)}`), ""]
         : [];

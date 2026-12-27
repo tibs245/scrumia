@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
-import { isThere, MENU, PLACES, type PlaceName } from "~/app/places";
-import { routeOf } from "~/app/router";
 import { placeOf, reachable, SCREENS } from "~/app/screens";
 import { trail } from "~/app/trail";
+import { isThere, MENU, PLACES, type PlaceName } from "~/places";
+import { routeOf } from "~/router";
 import { brick, project } from "./project";
 
 const map = brick("feature/map", [], { title: "The map", area: "studio" });

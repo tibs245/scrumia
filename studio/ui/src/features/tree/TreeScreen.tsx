@@ -1,19 +1,19 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { areaAt } from "~/app/router";
-import { instead } from "~/app/steps";
-import { openDrawer } from "~/features/brick/drawn";
-import { TAGS, tagsOf } from "~/features/brick/tags";
-import { AreaSheet } from "~/features/edit/AreaForm";
+import { AreaSheet } from "~/features/AreaForm";
+import { TAGS, tagsOf } from "~/features/brickTags";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Area, Brick } from "~/lib/types";
 import { ICONS, live } from "~/lib/window";
+import { openDrawer } from "~/openedDrawer";
+import { areaAt } from "~/router";
+import { instead } from "~/steps";
 import { Button, Group, LinkButton } from "~/ui/controls";
-import { turning } from "~/ui/Fold";
+import { Fold, turning } from "~/ui/Fold";
 import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon, Sign } from "~/ui/Icon";
 import { lot, Row, Titled } from "~/ui/layout";
@@ -56,12 +56,16 @@ const name = css({
 const under = css({ mt: "0", mb: "2", ml: "3", pl: "3", borderLeft: "2px solid", borderLeftColor: "border", overflow: "hidden" });
 
 /** One line of the tree. What is under it is built when it opens, so a broken loop of inclusions cannot hang the page. */
-function Branch({ b, top }: { b: Brick; top?: boolean }) {
+function Branch({ b, top, under: whole }: { b: Brick; top?: boolean; under?: Brick }) {
   const m = useProject();
   const { marks, unfold } = useReading();
   const [open, setOpen] = useState(Boolean(top && unfold));
-  const parts = m.uses(b);
-  const title = m.title(b.id);
+  const made = b.parts.flatMap((id) => m.bricks.get(id) ?? []);
+  const used = m.uses(b);
+  // What its parts share belongs to it, even when it does not use it itself.
+  const shared = made.length ? m.data.bricks.filter((x) => x.home?.at === b.id && !x.generic && !used.includes(x)) : [];
+  const parts = [...made, ...used, ...shared];
+  const title = whole && b.part_of === whole.id ? m.titleUnder(b.id) : m.title(b.id);
   return (
     <li data-id={b.id}>
       <div className={line}>
@@ -70,7 +74,7 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
             type="button"
             className={fold}
             data-fold=""
-            aria-label={t("What {name} includes", { name: title })}
+            aria-label={made.length ? t("What {name} is made of", { name: title }) : t("What {name} includes", { name: title })}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
@@ -91,6 +95,7 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
             <Prose>{title}</Prose>
           </Spec>
         </button>
+        {made.length > 0 && <small className={css({ flex: "none", color: "text-soft" })}>{plural(made.length, "part")}</small>}
         <BrickFresh id={b.id} small />
         {top && marks && (
           <span className={css({ flex: "none", display: "flex", gap: "2", pr: "2", color: "text-soft", fontSize: "sm" })}>
@@ -117,7 +122,7 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
             transition={{ duration: 0.18 }}
           >
             {parts.map((p) => (
-              <Branch key={p.id} b={p} />
+              <Branch key={p.id} b={p} under={b} top={top && made.includes(p)} />
             ))}
           </motion.ul>
         )}
@@ -195,6 +200,30 @@ function byArea(m: Model, kept: Brick[]) {
     .filter((x) => x.all.length);
 }
 
+/** The shared bricks of an area that belong to none of its features, or those of no area. */
+const belonging = (m: Model, area: string | null) =>
+  m.data.bricks
+    .filter(
+      (b) =>
+        b.kind !== "feature" &&
+        (area ? !b.generic && !b.home?.at && b.home?.area === area : b.generic || (b.home && !b.home.at && !b.home.area)),
+    )
+    .sort((a, b) => m.title(a.id).localeCompare(m.title(b.id)));
+function Shared({ title, all }: { title: string; all: Brick[] }) {
+  if (!all.length) return null;
+  return (
+    <li>
+      <Fold title={`${title} (${all.length})`} data-shared="">
+        <ul>
+          {all.map((b) => (
+            <Branch key={b.id} b={b} />
+          ))}
+        </ul>
+      </Fold>
+    </li>
+  );
+}
+
 /** The whole product, or one of its areas. */
 export function TreeScreen({ only }: { only?: string }) {
   const m = useProject();
@@ -204,7 +233,10 @@ export function TreeScreen({ only }: { only?: string }) {
   const { n: moved, only: freshOnly } = useFresh(only ? all : m.data.bricks, freshAt);
   const kept = all.filter((b) => [...tags].every((k) => TAGS[k]!.has(m, b)) && (!freshOnly || freshAt(b)));
   const shared = freshOnly && !only && !tags.size ? m.data.bricks.filter((b) => b.kind !== "feature" && freshAt(b)) : [];
-  const groups = byArea(m, kept);
+  // A part is read under its feature. Once some are filtered out, each is shown where it can be seen.
+  const nested = !tags.size && !freshOnly;
+  const whole = nested;
+  const groups = byArea(m, nested ? kept.filter((b) => !b.part_of || !kept.some((x) => x.id === b.part_of)) : kept);
   const legacy = only || tags.size || freshOnly ? [] : m.data.legacy;
   const area = only ? m.area(only) : null;
   const [editing, setEditing] = useState(false);
@@ -274,14 +306,27 @@ export function TreeScreen({ only }: { only?: string }) {
                 title={title}
                 text={text}
                 href={a && !only ? areaAt(n) : undefined}
-                items={items.length}
+                items={kept.filter((b) => (b.area ?? "") === n).length}
               >
                 {items.map((b) => (
                   <Branch key={`${b.id} ${unfold}`} b={b} top />
                 ))}
+                {whole && <Shared title={t("Shared in this area")} all={belonging(m, n)} />}
               </AreaCard>
             );
           })}
+          {whole && !only && belonging(m, null).length > 0 && (
+            <AreaCard
+              area={{ icon: "layers", colour: "slate" }}
+              title={t("For the whole product")}
+              text={t("What several areas rely on.")}
+              items={belonging(m, null).length}
+            >
+              {belonging(m, null).map((b) => (
+                <Branch key={b.id} b={b} />
+              ))}
+            </AreaCard>
+          )}
           {shared.length > 0 && (
             <AreaCard
               area={{ icon: "puzzle", colour: "slate" }}

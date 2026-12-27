@@ -918,7 +918,7 @@ fn a_criterion_counts_as_tested_only_when_it_names_an_automated_test() {
     let w = weight::weigh(&project(&[("specs/bricks/feature/inbox.md", &text)]), "feature/inbox");
     assert_eq!((w.criteria, w.tested), (3, 1));
     let unmet: Vec<_> = w.checks.iter().filter(|c| !c.met).map(|c| c.what.as_str()).collect();
-    assert_eq!(unmet, ["Every criterion names an automated test"]);
+    assert_eq!(unmet, ["Every criterion names an automated test", "Every rule is proved by a criterion"]);
 }
 
 #[test]
@@ -1465,23 +1465,6 @@ fn a_module_brings_tickets_and_the_project_chooses_how_they_show() {
 }
 
 #[test]
-fn a_board_keeps_the_trackers_columns_and_says_what_it_lacks() {
-    let ticket = |n: u64, url: &str| json!({"number": n, "title": "T", "labels": [], "url": url});
-    let answer = json!({"ok": true, "count": 3, "total_matching": 9, "order": ["Backlog", "Doing", "Done"], "columns": [{"status": "New one", "items": [ticket(1, "javascript:alert(1)")]}, {"status": "doing", "items": [ticket(2, "https://example.org/2")]}], "closed_without_pr": [ticket(3, "https://example.org/3")], "discussions": [], "label_colours": {"bug": "d73a4a", "odd": "red;}"}});
-    let b = board::parse(&answer.to_string(), false).unwrap();
-    assert_eq!(
-        b.columns.iter().map(|c| (c.name.as_str(), c.tickets.len())).collect::<Vec<_>>(),
-        [("Backlog", 0), ("Doing", 1), ("New one", 1)]
-    );
-    // Finished tickets not asked for are not shown as an empty column.
-    assert_eq!(board::parse(&answer.to_string(), true).unwrap().columns[2].name, "Done");
-    assert_eq!((b.read, b.total), (3, 9));
-    assert_eq!(b.colours.keys().collect::<Vec<_>>(), ["bug"], "what is not a colour is left out");
-    assert!(b.holds("https://example.org/2") && b.holds("https://example.org/3") && !b.holds("javascript:alert(1)"));
-    assert_eq!(board::parse(r#"{"ok":false,"error":"gh is not signed in"}"#, false).unwrap_err(), "gh is not signed in");
-}
-
-#[test]
 fn pages_are_read_inside_their_own_folder_only() {
     let t = Tree::new(&[
         (
@@ -1725,4 +1708,138 @@ fn every_module_of_scrumia_says_what_it_is_for_in_both_languages() {
         }
         assert!(offer::holds(o.readme.as_deref().unwrap()) && offer::holds(&o.pages["fr"]));
     }
+}
+
+#[test]
+fn a_criterion_says_which_rule_it_proves() {
+    let with = |criteria: &str| {
+        project(&[
+            ("specs/bricks/constraint/fair.md", "# Fair\n\n## Why\n\n- `protects`: The customer.\n\n## Rules\n\n- `price`: The price shown is the price paid.\n"),
+            ("specs/bricks/feature/pay.md", &format!("# Pay\n\n- uses: constraint/fair\n\n## Why\n\n- `value`: To leave.\n\n## Rules\n\n- `once`: One payment.\n- `total`: The total shows.\n\n## Criteria\n\n{criteria}")),
+        ])
+    };
+    let said =
+        |p: &Project| check::bricks(p).into_iter().filter(|f| f.about == "feature/pay").map(|f| (f.error, f.message)).collect::<Vec<_>>();
+    let line = "- `paid` (nominal) proves `once`, `constraint/fair.price`: Given a basket, when paid, then once. Test: none automated.\n";
+    let p = with(line);
+    assert_eq!(said(&p), vec![]);
+    assert!(brick::render(&p.bricks["feature/pay"]).ends_with(line), "written as it was read");
+    let w = weight::weigh(&p, "feature/pay");
+    assert_eq!((w.proved, w.rules), (2, 3), "a rule of an included brick is proved from here too");
+    assert!(said(&with(&line.replace("`once`", "`twice`"))).iter().any(|(e, m)| *e && m.contains("feature/pay.twice")));
+    assert!(said(&with(&line.replace("`once`", "`value`"))).iter().any(|(e, _)| *e), "a reason is not proved");
+    assert!(said(&with(&line.replace(" proves `once`, `constraint/fair.price`", "")))
+        .iter()
+        .any(|(e, m)| !*e && m.contains("which rule it proves")));
+}
+
+#[test]
+fn a_feature_gathers_its_parts_and_each_has_one_place() {
+    let part = |name: &str, head: &str| {
+        (
+            format!("specs/bricks/feature/{name}.md"),
+            format!("# {name}\n\n- area: Shop\n{head}\n## Why\n\n- `value`: For whoever buys {name}.\n"),
+        )
+    };
+    let seen = |all: Vec<(String, String)>| {
+        let p = Project::from_files(&all.into_iter().collect());
+        let said: Vec<String> = check::bricks(&p).into_iter().filter(|f| f.error).map(|f| f.message).collect();
+        (p, said)
+    };
+    let (p, said) = seen(vec![
+        part("shop", "- part: feature/pay\n- part: feature/find\n"),
+        part("pay", "- part: feature/card\n"),
+        part("find", ""),
+        part("card", ""),
+    ]);
+    assert_eq!(said, ["feature/card has no Criteria", "feature/find has no Criteria"], "one that only gathers others is proved by them");
+    assert_eq!(
+        p.flat("feature/shop"),
+        [("feature/shop".into(), 0), ("feature/pay".into(), 1), ("feature/card".into(), 2), ("feature/find".into(), 1)]
+    );
+    assert_eq!(p.part_of("feature/card"), Some("feature/pay"));
+    assert!(p.dependents("feature/card").is_empty(), "gathering is not including");
+    let text = brick::render(&p.bricks["feature/shop"]);
+    assert!(text.contains("- part: feature/pay\n- part: feature/find\n"));
+
+    let (_, said) = seen(vec![
+        part("shop", "- part: feature/pay\n- part: feature/gone\n"),
+        part("pay", "- part: feature/shop\n"),
+        part("find", "- part: feature/pay\n"),
+    ]);
+    for wrong in ["feature/gone", "has one place", "a part of itself"] {
+        assert!(said.iter().any(|m| m.contains(wrong)), "{wrong}: {said:?}");
+    }
+}
+
+#[test]
+fn rules_are_gathered_in_groups_that_have_a_name() {
+    let text = "# Pay\n\n## Why\n\n- `value`: To leave.\n\n## Rules\n\n- `loose`: Alone.\n\n### card: Paying by card\n\n- `once`: One payment.\n\n## Screen\n\n### card\n\n- `shown`: The last digits show.\n\n## Criteria\n\n- `paid` proves `once`: Given a card, then once. Test: `x`.\n";
+    let (b, problems) = brick::parse("feature/pay", text);
+    assert_eq!(problems, Vec::<String>::new());
+    assert_eq!(b.fact("shown").unwrap().group.as_deref(), Some("card"));
+    assert_eq!((b.fact("loose").unwrap().group.as_deref(), b.fact("paid").unwrap().group.as_deref()), (None, None));
+    assert_eq!(brick::render(&b), text);
+    for (was, now, why) in [
+        ("### card: Paying by card", "### card", "what the group is called"),
+        ("## Criteria\n", "## Criteria\n\n### proofs: Proofs\n", "gathers nothing here"),
+        ("### card\n", "### card: Otherwise\n", "already called"),
+    ] {
+        let (_, problems) = brick::parse("feature/pay", &text.replacen(was, now, 1));
+        assert!(problems.iter().any(|p| p.contains(why)), "{why}: {problems:?}");
+    }
+
+    let french = |words: &str| {
+        let p = project(&[
+            ("specs/languages.md", "# The languages of the project\n\n- en English (main)\n- fr Français\n"),
+            ("specs/bricks/feature/pay.md", text),
+            ("specs/summaries/fr/feature/pay.md", &format!("# Payer\n\n{words}- `value, loose, once, shown, paid`: Tout.\n")),
+        ]);
+        let said: Vec<_> = check::all(&p).into_iter().filter(|f| f.about == "feature/pay").map(|f| f.message).collect();
+        (p, said)
+    };
+    assert!(french("").1.iter().any(|m| m.contains("says nothing of `### card`")));
+    let (p, said) = french("- `### card`: Payer par carte: Une seule fois, avec les derniers chiffres.\n\n");
+    assert!(said.iter().any(|m| m.contains("the group `card`")), "never compared");
+    let read = scrumia_spec::summary::reread(&p, "feature/pay", None).unwrap();
+    assert!(read.written[0].1.contains("- `### card` ["));
+}
+
+#[test]
+fn a_shared_brick_belongs_to_the_closest_feature_above_all_that_use_it() {
+    let feature = |head: &str| {
+        format!("# F\n\n{head}\n## Why\n\n- `value`: V.\n\n## Criteria\n\n- `c` (limit): Given a, when b, then c. Test: none automated, read by hand.\n")
+    };
+    let rule = "# R\n\n## Why\n\n- `protects`: P.\n\n## Rules\n\n- `r`: Always.\n";
+    let files = |card: &str, other: &str, shared: &str| {
+        Tree::new(&[
+            ("specs/bricks/feature/shop.md", &feature("- area: Shop\n- part: feature/basket\n- part: feature/card\n")),
+            ("specs/bricks/feature/basket.md", &feature("- area: Shop\n- uses: constraint/money\n- uses: constraint/alone\n")),
+            ("specs/bricks/feature/card.md", &feature(card)),
+            ("specs/bricks/feature/stock.md", &feature(other)),
+            ("specs/bricks/constraint/money.md", shared),
+            ("specs/bricks/constraint/alone.md", rule),
+        ])
+    };
+    let home = |t: &Tree, id: &str| {
+        let p = Project::open(&t.0).unwrap();
+        let h = p.homes()[id].clone();
+        let said = check::all(&p).iter().filter(|f| f.about == id && f.message.contains("several areas")).count();
+        (h.by.len(), h.at, h.area, said)
+    };
+    let shop = || Some("Shop".to_string());
+    let t = files("- area: Shop\n- uses: constraint/money\n", "- area: Stock\n", rule);
+    assert_eq!(home(&t, "constraint/alone"), (1, Some("feature/basket".into()), shop(), 0));
+    assert_eq!(home(&t, "constraint/money"), (2, Some("feature/shop".into()), shop(), 0));
+    // Another feature needs it: it goes up by itself, and nobody moved a file.
+    let t = files("- area: Shop\n", "- area: Shop\n- uses: constraint/money\n", rule);
+    assert_eq!(home(&t, "constraint/money"), (2, None, shop(), 0));
+    let t = files("- area: Shop\n", "- area: Stock\n- uses: constraint/money\n", rule);
+    assert_eq!(home(&t, "constraint/money"), (2, None, None, 1));
+    let t = files(
+        "- area: Shop\n",
+        "- area: Stock\n- uses: constraint/money\n",
+        &rule.replace("# R\n", "# R\n\n- generic: Every price is written alike.\n"),
+    );
+    assert_eq!(home(&t, "constraint/money"), (2, None, None, 0));
 }

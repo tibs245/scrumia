@@ -1,25 +1,41 @@
 import { t } from "~/lib/language";
 import type { Model } from "~/lib/model";
+import type { Brick } from "~/lib/types";
+import { PLACES } from "~/places";
+import { areaAt, type Route } from "~/router";
 import { KIND } from "~/ui/Marks";
-import { PLACES } from "./places";
-import { areaAt, type Route } from "./router";
 import { placeOf, screenAt } from "./screens";
 
+/** The features it is a part of, the widest first. */
+function wholes(m: Model, b: Brick): Crumb[] {
+  const out: Crumb[] = [];
+  for (let x = b; x.part_of && out.length < 9; x = m.bricks.get(x.part_of) ?? { ...x, part_of: null })
+    out.unshift({ label: m.title(x.part_of), href: `#/brick/${x.part_of}`, written: true });
+  return out;
+}
 export type Crumb = { label: string; href?: string; written?: boolean };
 /** From the place in the menu down to what is on screen. The last one is where the person stands. */
 export function trail(m: Model, route: Route): Crumb[] {
   const { screen } = route;
-  // One line of a brick is edited on the page of that brick.
-  const rest = screen === "edit" ? route.rest.split(".")[0]! : route.rest;
+  // One line of a brick stands on the page of that brick, read or edited.
+  const rest = screen === "edit" || screen === "rule" ? route.rest.split(".")[0]! : route.rest;
   const [home, on] = [placeOf(route), screenAt(route)];
   const top: Crumb[] = [home ? { label: t(PLACES[home].name), href: PLACES[home].href } : { label: on?.title?.() ?? t("Search") }];
   const brick = m.bricks.get(rest);
+  const proves = brick?.facts.some((f) => `${rest}.${f.name}` === route.rest && f.view === "Criteria");
   if (brick && (screen === "brick" || on?.tab)) {
+    const above = brick.part_of ? wholes(m, brick) : [];
     const area = m.area(brick.area);
     const under: Crumb = area
       ? { label: m.areaWords(area)[0], href: areaAt(area.name), written: true }
       : { label: t(KIND[brick.kind][1]), href: brick.kind === "contract" ? "#/contracts" : "#/map" };
-    return [...top, under, { label: m.title(rest), href: `#/brick/${rest}`, written: true }, ...(on?.tab ? [{ label: t(on.tab) }] : [])];
+    return [
+      ...top,
+      under,
+      ...above,
+      { label: m.title(rest), href: `#/brick/${rest}`, written: true },
+      ...(on?.tab ? [{ label: screen === "rule" && proves ? t("One criterion") : t(on.tab) }] : []),
+    ];
   }
   const page = screen === "page" && m.data.pages.find((p) => p.id === rest);
   if (page)

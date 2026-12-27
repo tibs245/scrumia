@@ -1,14 +1,13 @@
 //! The model that places two sentences close when they mean the same. It runs on the machine
 //! unless the project names another address; nothing here is needed to read or write the specs.
 
+use crate::net;
 use crate::offer::SOURCE;
 use serde::Deserialize;
 use serde_json::Value;
 use std::path::Path;
-use std::sync::Arc;
 use std::time::Duration;
 use unicode_normalization::UnicodeNormalization;
-use ureq::tls::{RootCerts, TlsConfig};
 
 /// Published by its makers for Ollama, under Apache 2.0.
 pub const USUAL: &str = "hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0";
@@ -132,26 +131,9 @@ impl Model {
         }
     }
 
-    // 2026-12-27: `ring` lacks the post-quantum exchange, which the usual provider pays for with cmake.
-    #[allow(deprecated)]
     fn send(&self, body: &str) -> Result<(u16, Option<u64>, String), String> {
         let here = self.elsewhere().is_none();
-        let mut config = ureq::Agent::config_builder()
-            .http_status_as_error(false)
-            // The key would follow.
-            .max_redirects(0)
-            .timeout_connect(Some(if here { Duration::from_millis(700) } else { Duration::from_secs(5) }))
-            .timeout_global(Some(Duration::from_secs(120)))
-            .tls_config(
-                TlsConfig::builder()
-                    .root_certs(RootCerts::PlatformVerifier)
-                    .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
-                    .build(),
-            );
-        if here {
-            config = config.proxy(None);
-        }
-        let agent: ureq::Agent = config.build().into();
+        let agent = net::agent(here, Duration::from_secs(120));
         let mut asked = agent.post(format!("{}/embeddings", self.address)).content_type("application/json");
         if let Some(key) = self.key() {
             asked = asked.header("authorization", format!("Bearer {key}"));

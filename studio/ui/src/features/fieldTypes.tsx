@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { valuesOf } from "~/features/contracts/known";
 import { language, plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import type { Field, Shape } from "~/lib/types";
@@ -6,7 +7,6 @@ import { Icon } from "~/ui/Icon";
 import { BrickLink } from "~/ui/links";
 import { Tag } from "~/ui/Tag";
 import { Spec } from "~/ui/text";
-import { valuesOf } from "./known";
 
 const ICON: Record<Shape["is"], string> = {
   text: "case-sensitive",

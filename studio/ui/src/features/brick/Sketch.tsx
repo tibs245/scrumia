@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { fact, said } from "~/features/Lines";
+import { Proofs } from "~/features/Proof";
+import { RuleId, Sentence, ToRead } from "~/features/Rule";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { fill, type Included, originOf, useProject } from "~/lib/model";
@@ -14,8 +17,6 @@ import { Framed, Mark } from "~/ui/Marks";
 import { CASE } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Count, H3, Prose, Soft } from "~/ui/text";
-import { fact, said } from "./Lines";
-import { RuleId, Sentence, ToRead } from "./Rule";
 
 const wide = matchMedia("(min-width: 861px)");
 function Drawn({ from, f, args, n }: { from: Brick; f: Fact; args?: Args; n?: number }) {
@@ -67,6 +68,7 @@ function Drawn({ from, f, args, n }: { from: Brick; f: Fact; args?: Args; n?: nu
       </summary>
       <div className={css({ display: "grid", gap: "2", maxWidth: "74ch", pb: "4", pr: "4", pl: "calc(var(--space-4) + 1.75rem)" })}>
         <Sentence f={f} args={args} />
+        <Proofs r={{ b: from, f }} />
         <RuleId id={from.id} f={f} />
       </div>
     </details>
@@ -89,10 +91,13 @@ export function Sketch({
   b,
   sketch: { html, rules, sizes },
   included,
+  alone,
 }: {
   b: Brick;
   sketch: NonNullable<Brick["sketch"]>;
   included: Included[];
+  /** Only what it draws: the rest of the screen is read elsewhere on the page. */
+  alone: boolean;
 }) {
   const m = useProject();
   const { off } = useReading();
@@ -128,13 +133,13 @@ export function Sketch({
         <Lot hue={hue} sign={sign} title={t("What the drawing shows")} n={drawn.length}>
           {drawn}
         </Lot>
-        <Lot hue={hue} sign={sign} title={t("The rest of the screen")} n={left(b).length}>
+        <Lot hue={hue} sign={sign} title={t("The rest of the screen")} n={alone ? 0 : left(b).length}>
           {left(b).map((f) => (
             <Drawn key={f.name} from={b} f={f} />
           ))}
         </Lot>
         {included
-          .filter((x) => !off.has(originOf(x.b)))
+          .filter((x) => !alone && !off.has(originOf(x.b)))
           .map(({ b: x, args }, i) => (
             <Lot
               key={`${x.id} ${i}`}

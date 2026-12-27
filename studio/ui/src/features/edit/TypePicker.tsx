@@ -1,5 +1,5 @@
 import { css } from "styled-system/css";
-import { nameOf } from "~/features/contracts/types";
+import { nameOf } from "~/features/fieldTypes";
 import { t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import type { Shape } from "~/lib/types";

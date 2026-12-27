@@ -11,7 +11,7 @@ import { Row } from "~/ui/layout";
 import { ANSWERED, DOMAIN, IMPACT } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H3, Prose, Soft } from "~/ui/text";
-import { useInWords } from "./translation";
+import { useInWords } from "./decisionTexts";
 
 const Bars = ({ n }: { n: number }) => (
   <span className={css({ display: "inline-flex", alignItems: "end", gap: "2px", height: "0.8em" })} aria-hidden="true">

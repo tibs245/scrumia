@@ -1,11 +1,11 @@
 import { type ReactNode, useMemo } from "react";
 import { css } from "styled-system/css";
-import { go } from "~/app/router";
-import { SaidTwice } from "~/features/near/Near";
+import { SaidTwice } from "~/features/Near";
 import { cx } from "~/lib/cx";
 import { number, plural, rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import type { Brick } from "~/lib/types";
+import { go } from "~/router";
 import { Icon } from "~/ui/Icon";
 import { Lead, Panel, Part, Titled } from "~/ui/layout";
 import { BrickLink } from "~/ui/links";

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { instead } from "~/app/steps";
 import { t } from "~/lib/language";
 import { useArchive, useDeleteDecision } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { Decision } from "~/lib/types";
+import { instead } from "~/steps";
 import { Button } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Row, Stack } from "~/ui/layout";

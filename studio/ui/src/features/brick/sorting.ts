@@ -26,9 +26,10 @@ export function linesOf(
           .filter((l) => l.facts.length === 1 || holds(l.facts))
           .flatMap(({ facts: names, text, old }) => {
             const known = names.flatMap((n) => left.get(n) ?? []);
-            const facts = known.filter((f) => listOf(x, f) === listOf(x, known[0]!));
-            for (const f of facts) left.delete(f.name);
-            return facts.length ? [{ facts, text: fill(text, args[0]), old }] : [];
+            const same = known.filter((f) => listOf(x, f) === listOf(x, known[0]!));
+            for (const f of same) left.delete(f.name);
+            // One sentence may speak of rules of two groups: it is then read in each.
+            return [...Map.groupBy(same, (f) => f.group).values()].map((facts) => ({ facts, text: fill(text, args[0]), old }));
           });
     const alone: { facts: Fact[]; text?: string; old?: boolean }[] = [...left.values()].map((f) => ({ facts: [f] }));
     return [...short, ...alone].map((l) => ({
@@ -44,3 +45,30 @@ export function linesOf(
 
 /** How many things these lines say: one that sums up several counts for each of them. */
 export const told = (lines: Line[]) => lines.reduce((n, l) => n + l.facts.length, 0);
+
+/** Lines read together because they speak of the same thing: a group of a brick, or a shared brick whole. */
+export type Subject = { key: string; b: Brick; group: string | null; lines: Line[]; drawn: number };
+/** What a feature does itself comes first, group by group, then each shared brick; where it stops is told apart. */
+export function subjectsOf(m: Model, lines: Line[], roots: Brick[], drawn: string[]): Subject[] {
+  const out = new Map<string, Subject>();
+  const at = (b: Brick, group: string | null) => {
+    const key = `${b.id} ${group ?? ""}`;
+    const known = out.get(key) ?? { key, b, group: group ?? null, lines: [], drawn: 0 };
+    out.set(key, known);
+    return known;
+  };
+  const known = new Set(lines.map((l) => l.b));
+  for (const b of roots) for (const g of [...b.groups.map((x) => x.name), null]) at(b, g);
+  for (const l of lines) {
+    if (l.list === "Scope") continue;
+    // A criterion is read under what it proves.
+    const about = l.facts[0]!.view === "Criteria" ? m.proven({ b: l.b, f: l.facts[0]! }).find((r) => known.has(r.b)) : undefined;
+    const [b, f] = about ? [about.b, about.f] : [l.b, l.facts[0]!];
+    at(b, roots.includes(b) ? f.group : null).lines.push(l);
+  }
+  for (const id of drawn) {
+    const r = m.rule(id);
+    if (r && (known.has(r.b) || r.f.group)) at(r.b, roots.includes(r.b) ? r.f.group : null).drawn++;
+  }
+  return [...out.values()].filter((x) => x.lines.length || (x.drawn && x.group));
+}

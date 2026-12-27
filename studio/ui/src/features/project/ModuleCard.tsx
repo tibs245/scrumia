@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { type Tab, tabAt } from "~/features/offers";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import type { ModuleState } from "~/lib/types";
@@ -8,7 +9,6 @@ import { Icon } from "~/ui/Icon";
 import { Row } from "~/ui/layout";
 import { OriginTag } from "~/ui/Marks";
 import { STATE } from "./modules";
-import { type Tab, tabAt } from "./offers";
 
 const tint = { ok: css({ color: "ok" }), accent: css({ color: "accent" }), human: css({ color: "human" }) };
 const said = css({ display: "inline-flex", alignItems: "center", gap: "2" });

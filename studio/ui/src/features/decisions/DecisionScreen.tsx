@@ -1,4 +1,6 @@
 import { css, cva } from "styled-system/css";
+import { About } from "~/features/DecisionCard";
+import { Translator, useInWords, wholly } from "~/features/decisionTexts";
 import { cx } from "~/lib/cx";
 import { dayOf, plural, t } from "~/lib/language";
 import { answerOf, useProject } from "~/lib/model";
@@ -16,10 +18,8 @@ import { Missing } from "~/ui/Missing";
 import { ANSWERED, SETTLED_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H1, H3, Prose, Soft, Unseen } from "~/ui/text";
-import { About } from "./DecisionCard";
 import { PutAway } from "./PutAway";
 import { Settle } from "./Settle";
-import { Translator, useInWords, wholly } from "./translation";
 
 const verdict = cva({
   base: { display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: "1", columnGap: "2", color: "human" },

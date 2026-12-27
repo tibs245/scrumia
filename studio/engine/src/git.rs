@@ -83,7 +83,7 @@ pub fn commands(root: &Path) -> Vec<String> {
     out
 }
 
-fn answer(c: &mut Command, input: Option<&[u8]>) -> std::io::Result<Output> {
+pub(crate) fn answer(c: &mut Command, input: Option<&[u8]>) -> std::io::Result<Output> {
     let Some(input) = input else { return c.output() };
     let mut child = c.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
     let to = child.stdin.take();

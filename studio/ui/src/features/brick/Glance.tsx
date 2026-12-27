@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
-import { crossing } from "~/features/journeys/ways";
+import { crossing } from "~/features/journeyWays";
+import { ListMark } from "~/features/Lines";
 import { number, plural, t } from "~/lib/language";
 import { type Included, type ListName, once, useProject } from "~/lib/model";
 import type { Brick } from "~/lib/types";
@@ -9,7 +10,7 @@ import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
 import { DecisionLinks, ProposalLinks } from "~/ui/Standing";
 import { LISTS } from "~/ui/states";
 import { Big, H2, Soft, Spec } from "~/ui/text";
-import { ListMark } from "./Lines";
+import { Belongs } from "./Belongs";
 
 const Told = ({ title, some, children }: { title: string; some: boolean; children: ReactNode }) =>
   some && (
@@ -64,6 +65,9 @@ export function Glance({
           <a href={`#/relations/${b.id}`}>{t("Assembled from {bricks}", { bricks: plural(parts, "shared brick") })}</a>
         </p>
       )}
+      <Told title={t("Where it belongs")} some={!isFeature}>
+        <Belongs b={b} />
+      </Told>
       <Told title={t("From here one goes to")} some={Boolean(screen?.to.length)}>
         <Links wide={wide}>
           {screen?.to.map((x, i) => (

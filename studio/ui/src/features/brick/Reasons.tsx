@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { ToRead } from "~/features/Rule";
 import { t, worded } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import type { Brick } from "~/lib/types";
 import { Icon } from "~/ui/Icon";
 import { Prose, Unseen } from "~/ui/text";
-import { ToRead } from "./Rule";
 
 /** What a shared brick says of itself before what it asks for. */
 const ABOUT: Record<string, [title: string, icon: string]> = {

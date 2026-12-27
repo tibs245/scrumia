@@ -122,3 +122,5 @@ export const band = cva({
 });
 export const lot = cx(surface, css({ breakInside: "avoid", overflow: "hidden", minWidth: "0" }));
 export const grow = css({ flex: "1", minWidth: "0" });
+/** The words of a head: on a phone the button goes under them, or it would leave them no room. */
+export const beside = css({ flex: { base: "1 1 calc(100% - 7rem)", md: "1" }, minWidth: "0" });

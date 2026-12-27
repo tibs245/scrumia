@@ -1,7 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use scrumia_spec::board::{self, Board};
+use scrumia_spec::board::{self, Board, Place};
 use scrumia_spec::decision;
+use scrumia_spec::github::GitHub;
 use scrumia_spec::index::Patience;
 use scrumia_spec::model::Model;
 use scrumia_spec::module::{self, Composition, Parts};
@@ -212,10 +213,11 @@ fn duplicates(root: State<Root>, asked: State<Asked>, reading: State<Reading>) -
 #[tauri::command(async)]
 fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: bool) -> Result<serde_json::Value, String> {
     let root = root.get()?;
-    if asked.parts(&root)?.tickets.is_none() {
-        return Err("No module of this project brings tickets.".into());
-    }
-    let board = board::read(&root, finished)?;
+    let brought = asked.parts(&root)?.tickets.and_then(|t| t.module);
+    let modules = asked.get(&root)?.0.modules;
+    let module = modules.iter().find(|m| Some(&m.name) == brought.as_ref()).ok_or("No module of this project brings tickets.")?;
+    let place = Place::of(&root, &format!("{}:{}", module.source, module.name))?;
+    let board = board::read(&GitHub::of_this_machine(), &place, finished)?;
     let answer = serde_json::to_value(&board).map_err(|e| e.to_string())?;
     *seen.board.lock().map_err(|e| e.to_string())? = Some(board);
     Ok(answer)

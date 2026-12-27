@@ -1,16 +1,16 @@
 import { css } from "styled-system/css";
-import { PromptButton } from "~/features/prompt/Prompt";
+import { PromptButton } from "~/features/brick/Prompt";
 import { Share } from "~/features/share/Share";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { live } from "~/lib/window";
+import { PLACES } from "~/places";
+import { type Route, routeOf } from "~/router";
+import { cameFrom, goBack } from "~/steps";
 import { button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
-import { PLACES } from "./places";
-import { type Route, routeOf } from "./router";
 import { reachable, screenAt } from "./screens";
-import { cameFrom, goBack } from "./steps";
 import { type Crumb, trail } from "./trail";
 
 const line = css({

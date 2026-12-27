@@ -1,16 +1,16 @@
 import { useEffect } from "react";
 import { css } from "styled-system/css";
-import { isThere, type PlaceName } from "~/app/places";
 import { rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { read } from "~/lib/reading";
 import type { Brick } from "~/lib/types";
 import { live } from "~/lib/window";
+import { isThere, type PlaceName } from "~/places";
 import { LinkButton } from "~/ui/controls";
 import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
-import { band, grow, Row, Stack } from "~/ui/layout";
+import { band, beside, Row, Stack } from "~/ui/layout";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
 import { H1, Prose, Soft } from "~/ui/text";
 
@@ -59,7 +59,7 @@ export function Heading({ b, here }: { b: Brick; here: "Read" | "Relations" | "A
     <Stack>
       <div className={band({ size: "page" })} data-hue={hueOf(b.kind)} data-band="">
         <Mark b={b} size="huge" />
-        <Stack gap={2} className={grow}>
+        <Stack gap={2} className={beside}>
           <Row>
             <b>{kindWord(b.kind)}</b>
             <AreaTag area={m.area(b.area)} />

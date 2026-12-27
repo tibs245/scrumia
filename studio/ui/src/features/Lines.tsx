@@ -1,6 +1,7 @@
 import { css } from "styled-system/css";
-import { FormInside } from "~/features/contracts/Forms";
-import { PromptButton } from "~/features/prompt/Prompt";
+import { PromptButton } from "~/features/brick/Prompt";
+import { Reasons, reasonsOf } from "~/features/brick/Reasons";
+import { told } from "~/features/brick/sorting";
 import { cx } from "~/lib/cx";
 import { plural, rich, t, worded } from "~/lib/language";
 import { fill, type Line, type ListName, type Rule, useProject } from "~/lib/model";
@@ -16,16 +17,16 @@ import { Framed, kindWord, Mark, OriginTag, type Size } from "~/ui/Marks";
 import { CASE, LISTS } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Count, H2, Id, Prose, Soft } from "~/ui/text";
-import { Reasons, reasonsOf } from "./Reasons";
+import { FormInside } from "./ContractForms";
+import { Proofs } from "./Proof";
 import { RuleId, Sentence, ToRead } from "./Rule";
-import { told } from "./sorting";
 
 export const fact = css({ borderTop: "1px solid", borderTopColor: "border", "[data-band] + &": { borderTop: "0" } });
 export const said = css({ flex: "1", minWidth: "0" });
 const line = css({
   display: "flex",
   alignItems: "center",
-  flexWrap: { base: "wrap", md: "nowrap" },
+  flexWrap: "wrap",
   columnGap: { base: "2", md: "3" },
   rowGap: "1",
   minHeight: "10",
@@ -37,14 +38,14 @@ const line = css({
   _hover: { bg: "surface-sunken" },
 });
 const words = css({ display: "grid", gap: "1", maxWidth: "78ch" });
-/** By a narrow window what is known of a line goes under its text, not beside it. */
+/** Where the room is short, what is known of a line goes under its text: beside it, the words would be broken. */
 const notes = css({
   display: "flex",
   flexWrap: "wrap",
   justifyContent: "flex-end",
   alignItems: "center",
   gap: "2",
-  ml: { base: "4.5rem", md: "0" },
+  ml: { base: "4.5rem", md: "auto" },
   _empty: { display: "none" },
   "& small": { color: "text-soft" },
 });
@@ -66,19 +67,30 @@ function Named({ b, f }: Rule) {
   );
 }
 
-function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }: { here: Brick; line: Line; open: boolean }) {
+export function LineShown({
+  here,
+  line: { b, args, facts, text, old, key, by },
+  open,
+  plain,
+}: {
+  here: Brick;
+  line: Line;
+  open: boolean;
+  plain?: boolean;
+}) {
   const m = useProject();
   const first = facts[0]!;
   const checks = first.view === "Criteria";
   const replaces = b.overwrites.filter((o) => facts.some((f) => f.name === o.by)).flatMap((o) => m.rule(o.target) ?? []);
   const exceptions = by ? [] : [...new Set(facts.flatMap((f) => m.exceptions(`${b.id}.${f.name}`)))].filter((x) => x !== here);
   const reach = m.reached(b).length;
+  const proofs = new Set(facts.flatMap((f) => m.proofs({ b, f }).map((x) => x.f))).size;
   return (
     <details className={fact} open={open} data-fact="" data-replaced={by ? "" : undefined}>
       <summary className={line}>
         <Icon name="chevron-right" className={cx(turning, css({ color: "text-soft", fontSize: "base" }))} />
-        <Mark b={b} />
-        <span lang="" className={cx(said, css({ flexBasis: { base: "calc(100% - 5.5rem)", md: "0" } }))} data-said="">
+        {!plain && <Mark b={b} />}
+        <span lang="" className={cx(said, css({ flexBasis: { base: "calc(100% - 5.5rem)", md: "15em" } }))} data-said="">
           {by ? (
             <del className={css({ color: "text-soft" })}>{text ? <Prose>{text}</Prose> : worded(first.name)}</del>
           ) : text ? (
@@ -94,6 +106,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
           {key && !by && <Tag tone="key">{t("Essential")}</Tag>}
           <ToRead old={old} />
           {facts.length > 1 && <small>{checks ? plural(facts.length, "criterion", "criteria") : plural(facts.length, "rule")}</small>}
+          {proofs > 0 && <small>{plural(proofs, "criterion", "criteria")}</small>}
           {checks && facts.every((f) => /Test: none/.test(f.text)) && <Tag>{t("no automated test")}</Tag>}
           {(!text || first.view === "Scope") && first.case && CASE[first.case] && <Tag>{t(CASE[first.case]!)}</Tag>}
         </span>
@@ -108,6 +121,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
             {same(f, args).map((a, i) => (
               <Sentence key={i} f={f} args={a} />
             ))}
+            <Proofs r={{ b, f }} />
             <RuleId id={b.id} f={f} />
           </div>
         ))}
@@ -138,7 +152,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
                 {t("Edit")}
               </LinkButton>
             )}
-            <PromptButton about={{ of: "rule", b, f: first, here }} />
+            <PromptButton about={{ of: "rule", b, f: first, here: b.kind === "feature" ? b : here }} />
           </Row>
         )}
         {b !== here && reasonsOf(b).length > 0 && (

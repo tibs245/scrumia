@@ -19,11 +19,11 @@ export const Standing = ({ d }: { d: Pick<Decision, "state"> }) =>
   ) : (
     <span className={css({ color: "human" })}>{t(SETTLED[d.state])}</span>
   );
-export function DecisionLinks({ of }: { of: Brick }) {
+export function DecisionLinks({ of }: { of: Brick | Decision[] }) {
   const m = useProject();
   return (
     <Links>
-      {m.decisions(of).map((d) => (
+      {(Array.isArray(of) ? of : m.decisions(of)).map((d) => (
         <Split key={d.id} end={<Standing d={d} />}>
           <Go lang="" href={`#/decision/${d.id}`}>
             <Prose>{m.worded(d.title)}</Prose>
