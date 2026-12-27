@@ -1,5 +1,8 @@
 {
   "implement": [
+    { "name": "Both sides keep to the contract", "type": "norm", "when": "context",
+      "summary": "What two apps send each other follows its contract, types and limits included; its examples are the tests of both",
+      "read": "skills/scrumia-brick/SKILL.md" },
     { "name": "The spec is written first", "type": "norm", "when": "required",
       "summary": "Load the feature that owns the rule before writing code, and update it when the rule moves",
       "read": "skills/scrumia-specs-find/SKILL.md" },
@@ -14,6 +17,9 @@
       "read": "skills/scrumia-decision/SKILL.md" }
   ],
   "review": [
+    { "name": "An exchange has its contract", "type": "norm", "when": "context",
+      "summary": "A field, a limit or a refusal the code adds and the contract does not say is a finding, on either side",
+      "read": "skills/scrumia-brick/SKILL.md" },
     { "name": "Spec and code moved together", "type": "norm", "when": "required",
       "summary": "A behaviour changed with no spec entry, or a spec changed with no code, is the gap a diff-only reviewer cannot see",
       "read": "rules/spec-and-code-move-together.md" },
