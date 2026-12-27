@@ -4,6 +4,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `/sprint-stop` and the skill `scrumia-sprint-stop` — a sprint can be stopped before its end:
+  unfinished tickets go back to the ready column with a word saying where their work is, and a
+  later sprint takes that work up again (#490).
 - `extends.json` — Manager, Business and Tech are listed by `scrumia-extends convene`, which listed only the roles other modules ship.
 - `scrumia-pick-model` warns on a grid that descends `execution.order` or declares none, and gives no model for a cell that descends it or passes the new `execution.ceiling`.
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and

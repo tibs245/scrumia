@@ -17,6 +17,8 @@ A `sprint-fast` sprint is the normal sprint with two changes:
 The rule is stated once in [`specs/bricks/mechanism/sprint-fast.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md). This skill cites it and owns the steps that differ from
 `scrumia-sprint` — Steps 1–3 of the normal sprint are not restated here.
 
+**When the person asks to stop, at any step**, load `scrumia-sprint-stop`.
+
 ## Steps 1–3 are the normal sprint's — cite, don't restate
 
 Steps 1–3 of [`plugins/scrumia-teams/skills/scrumia-sprint/SKILL.md`](https://github.com/tibs245/scrumia/blob/main/plugins/scrumia-teams/skills/scrumia-sprint/SKILL.md)

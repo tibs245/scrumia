@@ -7,6 +7,8 @@ description: Prepares a sprint with the team then consumes it as dynamic workflo
 
 A sprint is a batch of tickets that can move forward **in parallel without stepping on each other**. Selection matters more than launching.
 
+**When the person asks to stop, at any step**, load `scrumia-sprint-stop`: unfinished tickets go back to the ready column, and nothing is erased.
+
 ## Step 1 — Build the batch
 
 Take the tickets ready for development from the tracker module: acceptance criteria written, scope set, dependencies resolved. When the tracker is `scrumia-github-project`:
@@ -150,6 +152,8 @@ Every ticket branch cut in Step 4b starts at or after this commit, which is what
 ```bash
 git worktree add .worktrees/<branch> -b <branch> sprint/<milestone-slug>
 ```
+
+**A ticket put back by a stopped sprint already has a branch.** Look for its `Paused:` word first, and hand over the branch that *Taking a ticket up again* in `scrumia-sprint-stop` names, instead of cutting an empty one.
 
 The branch name follows the project's commit-type vocabulary from
 [`docs/adr/0017-version-bump-and-commit-signal.md`](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The type vocabulary*
