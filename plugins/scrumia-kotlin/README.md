@@ -62,7 +62,7 @@ project's composition.
 
 ## What it expects to find
 
-An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in its own `extends`. Within
+An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in its own `modules`. Within
 such an app, `.kt` files are what the rules apply to. The module ships no `bin/` and
 no `dependencies.jsonl` — it is compose-only, and its only job is contributing rules
 to the composition.

@@ -17,6 +17,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-kotlin-audit` names a broken rule by its file, no longer by a number of this module's
   spec that the reader does not have.
 - The `find-spec` entry names no path of the home repository, which an installed module lacks.
+### Changed
+- Wording: an app lists the module in its `modules`.
 
 ## [0.2.0] - 2026-08-22
 ### Added
