@@ -10,8 +10,9 @@ The anatomy standard —
 — is one authority applied through two surfaces. The procedural check —
 `scrumia-module check` — takes what a program can decide from a module's tree alone. This
 skill takes the half that has to be read to be judged: whether a file answers one concern,
-whether an index still carries content, and whether the README's optional sections match
-what the module actually needs.
+whether an index still carries content, whether a paragraph restates another module's rule,
+whether an outward reference carries what the module needs or only its reason, and whether
+the README's optional sections match what the module actually needs.
 
 It is a checklist, not a review. Every question below is closed, names exactly one rule,
 and is answered from one file — never by holding the rest of the module in context. That
@@ -41,7 +42,7 @@ If the module carries no README, stop: that is already `scrumia-module check`'s 
 ## Step 2 — Walk every file the module ships, one at a time
 
 For every file the module ships — each skill's `SKILL.md`, its `references/` or guide
-files, scripts, commands, the README itself — ask the six questions below, of that one
+files, scripts, commands, the README itself — ask the questions below, of that one
 file. Nothing here classifies a file first ("is this prose, or does it act, or is it a
 decision record?") before deciding which questions apply to it: every file gets every
 question, and most answer no to most of them.
@@ -106,6 +107,24 @@ snapshots the URL, and what it points at tomorrow is tomorrow's audit's question
 - Finding: `{ module, file: ".claude-plugin/plugin.json", rule: "module-anatomy/BR-13", message: "field \`<name>\` does not resolve today → \`<value>\`" }`
 - No finding: the field is absent (conformant) or fetched cleanly today.
 
+### Q8 — Does a paragraph restate another module's rule instead of pointing at it? (`module-anatomy/BR-7`)
+
+A rule this module attributes to another one — "the tracker moves the card when…" — written
+out here is a second copy that goes stale without anyone being told. Naming the other module
+and the command or register that answers is a pointer, and raises nothing.
+
+- Finding: `{ module, file, rule: "module-anatomy/BR-7", message: "restates <the rule> of <module>" }`
+- No finding: the file states its own rules, or only points at another module's.
+
+### Q9 — Does the file need something that lives outside the module in order to apply a rule? (`module-anatomy/BR-12`)
+
+A link or a bare path in prose both count. A file that states the rule and points outward only
+for the reason behind it raises nothing; so does an external source cited with its licence,
+which nobody can vendor.
+
+- Finding: `{ module, file, rule: "module-anatomy/BR-12", message: "applies a rule it does not state, held at <reference>" }`
+- No finding: the rule is stated here, and what is outside only explains it.
+
 ## Step 3 — Compare the record against the README
 
 This step is bookkeeping, not a new question: it combines yes/no answers already produced
@@ -138,7 +157,7 @@ guardrail, not a threshold — judge what the extra lines are doing, never the c
 
 ## Report
 
-Report every finding from Steps 2, 3 and 4 in one list, each row carrying `module`, `file`,
+Report every finding from Steps 2 (Q1, Q2, Q7, Q8, Q9), 3 and 4 in one list, each row carrying `module`, `file`,
 `rule`, and one line of what was not met — the same four fields `scrumia-module check
 --json`'s `findings` array carries, so a consumer merges this list with the procedural
 check's without knowing which surface produced which row. Match its conventions exactly:

@@ -152,6 +152,14 @@ class Checker:
                 f"and this manifest omits it — {CANONICAL}"
                 "specs/bricks/data/module-manifest.md",
             )
+        for key in ("homepage", "repository"):
+            if key in keys and not str(self.manifest[key] or "").strip():
+                self.report(
+                    ".claude-plugin/plugin.json",
+                    "module-anatomy/BR-13",
+                    f"field `{key}` is blank, and a publication the module does not have carries no field — {CANONICAL}"
+                    "specs/bricks/data/module-manifest.md",
+                )
 
     # ---------------------------------------------------------------- the README
 
@@ -423,6 +431,8 @@ class Checker:
                     self.report(path, "modular-composition/BR-7", f"`{register}` → {label} reads outside the module → {frag} — {CONTAINMENT_HINT}")
                 elif not target.exists():
                     self.report(path, "module-anatomy/BR-8", f"`{register}` → {label} reads a file this module does not ship → {frag}")
+                elif register == "convene" and not frag.startswith("agents/"):
+                    self.report(path, "module-anatomy/BR-9", f"`convene` → {label} declares a standing role and reads no agent this module ships → {frag}")
 
         self.check_dependencies()
         self.check_studio()

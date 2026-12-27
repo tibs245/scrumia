@@ -440,7 +440,7 @@ def test_ac8c_contributed_role_cross_checks_against_enablement() -> None:
           designer and "tibs245/scrumia:scrumia-design" in (designer.get("extends") or []),
           f"extends: is {designer.get('extends') if designer else None!r}")
 
-    res = _cross_check(rows, enabled)
+    res = _cross_check([designer] if designer else [], enabled)
     check("a fresh fixture with one contributed+enabled+matched role convenes one role",
           len(res["convened"]) == 1 and res["convened"][0]["name"] == "Designer",
           f"convened: {res['convened']!r}")

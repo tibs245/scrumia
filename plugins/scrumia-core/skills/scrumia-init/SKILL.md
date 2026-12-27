@@ -88,7 +88,9 @@ modules:
     params:
       autonomy:
         level: guided        # guided | assisted | autonomous — gates ticket-transition approval
-        auto_merge: []       # named categories of change that may merge without a human; empty: none may
+        merge_without_person:  # path patterns; nothing in allow: a human merges everything, and never wins
+          allow: []
+          never: []
       project: "<board name>"
       # The board's number, columns and field/option ids are the tracker module's to add
       # in Step 4 — it reads the board, so it is the only thing that can. Where it writes
@@ -107,6 +109,7 @@ modules:
         # names carry no ordering and an inverted grid still parses and still runs.
         # Opus is the ceiling a seeded grid may name: fable bills at twice opus per
         # token, so a human opts into it per ticket rather than a cell doing it for them.
+        order: [sonnet, opus, fable]   # weakest first; scrumia-pick-model warns on a grid that descends it
         matrix:              # scope × risk → the model to run on, or split_or_<model> when the work is oversized
           S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
           M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
@@ -115,7 +118,7 @@ modules:
       escalation:
         to_human:
           - disagreement between roles
-          - missing business rule
+          - missing business rule          # once the business role, asked first, cannot answer
           - contract change consumed by another app
       sprint:
         max_tickets: 5       # caps the batch — beyond it, human review saturates
@@ -145,10 +148,13 @@ settings:
     roles:
       - name: manager
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: business
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: tech
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
 ```
 
 **Every key is `<source>:<module>`, and a bare name is not one.** Three sources exist: a marketplace as `<owner>/<repo>`, `shared` for a directory of checkouts this machine holds, `local` for a module inside the project. A name with no source makes the file mean whatever happens to be installed, which is the failure the qualified key removes — the readers report it and resolve nothing for it, so writing one produces a file that parses and composes nothing.

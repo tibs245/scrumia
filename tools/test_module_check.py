@@ -383,6 +383,18 @@ def test_ac10_extension_data(tmp: Path) -> None:
     check("a qualified name whose source this tree cannot see raises nothing",
           envelope["findings"] == [], messages(envelope))
 
+    role = lambda read: json.dumps({"convene": [{"name": "r", "summary": "s", "read": read}]})
+    _, envelope = verdict(module(tmp / "ac10role", **{
+        "README.md": README, "extends.json": role("README.md"),
+    }))
+    check("a standing role that reads no agent the module ships is a finding",
+          rules(envelope) == ["module-anatomy/BR-9"], messages(envelope))
+    _, envelope = verdict(module(tmp / "ac10agent", **{
+        "README.md": README, "extends.json": role("agents/r.md"), "agents__r.md": "# r\n",
+    }))
+    check("a standing role that ships its agent raises nothing",
+          envelope["findings"] == [], messages(envelope))
+
     # The rules-hierarchy arrangement: the entry point routes, a reference file runs it.
     _, envelope = verdict(module(tmp / "ac10g", **{
         "README.md": README,
@@ -463,6 +475,16 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     _, envelope = verdict(root)
     check("`types`, the schema field naming a mod's own contract, raises nothing",
           envelope["state"] == "clean" and envelope["findings"] == [],
+          messages(envelope))
+
+    root = tmp / "ac22blank"
+    (root / ".claude-plugin").mkdir(parents=True)
+    fixture(json.dumps({"name": "fixture", "version": "0.1.0",
+                        "description": "The fixture module.", "homepage": " "}), name="ac22blank")
+    (root / "README.md").write_text(README, encoding="utf-8")
+    _, envelope = verdict(root)
+    check("a blank homepage is a finding: an unpublished module carries no field",
+          rules(envelope) == ["module-anatomy/BR-13"] and "homepage" in messages(envelope),
           messages(envelope))
 
     # The failure mode the rule exists against: keys no schema defines.

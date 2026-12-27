@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-module-audit` asks whether a file restates another module's rule, and whether it needs something outside the module to apply one.
+- `scrumia-module check` — a blank `homepage` or `repository`, and a `convene` role that reads no agent the module ships, are findings.
 - `scrumia-extend` — a module may ship `studio.json`, the parts of ScrumIA Studio it
   configures (`links` and `documentation`), and `bricks/`, spec bricks a project includes by
   name. Its `look` gives the module an icon and a colour of its own there.
@@ -18,11 +20,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
   French (#490).
 ### Changed
+- The installed check looks up `shared:` and `local:` modules by their folder, and covers the modules of each app.
+- `scrumia-init` — the business role is asked about a missing business rule before the person; a role's `from:` is the module's full key; the seeded grid declares its capability order.
 - `scrumia-init` writes the specs contract of the format the specs module set up: composed specs
   in a new project, unchanged in one that has a directory per feature.
 - `scrumia-extend` and `scrumia-compose` say how a module brings others, and not to declare
   those again.
-- `scrumia-init` seeds `auto_merge: []` instead of `none`.
+- `scrumia-init` seeds `merge_without_person`, with nothing allowed, instead of `auto_merge`.
+- `/next` recommends `status` when a merged sprint still has tickets open or out of the done
+  column.
 - `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
 - `scrumia-init` looks for specs a project already has before it writes where they live, and
   takes the table's line from the specs module's setup, whichever format that is.

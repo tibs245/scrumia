@@ -24,6 +24,7 @@ There is no state file in the repo to read, and there must not be: duplicated st
 | Nothing ready, backlog full | `refine` — take tickets to ready |
 | Tickets ready, no file conflict between them | `sprint` — run the batch |
 | A PR open | `review` |
+| A sprint merged, and tickets of it still open or not in the done column | `status` — it checks them and corrects what the platform missed |
 | A rule missing, a ticket ambiguous, a disagreement | `standup` — put it to the roles |
 | Behaviour undecided before any code | `feature` — specify it first |
 
