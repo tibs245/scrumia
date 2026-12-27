@@ -162,6 +162,7 @@ function remove($: EngineInterface, id: number) {
 const deliveryNote = (ready: Question[]) =>
   [
     '[scrumia-questions] The person answered questions you parked. The question texts are yours; the answers and notes are theirs.',
+    'When a question names a ticket, write the decision on it.',
     ...ready.map(
       one =>
         `- question ${one.id}${one.ticket ? ` (${one.ticket})` : ''} ${one.question}\n  Answer: ${one.answer!.text}${one.answer!.notes ? `\n  Additional notes: ${one.answer!.notes}` : ''}`,

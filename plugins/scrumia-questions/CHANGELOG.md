@@ -8,6 +8,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   French (#490).
 
 ### Changed
+- An answered question that names a ticket asks for the decision to be written on it.
 - A question's number is written `question 3`, no longer with a hash: the tickets table of
   `scrumia-issues` took it for a ticket that does not exist.
 
