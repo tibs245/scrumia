@@ -2,14 +2,18 @@ import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, 
 import { applyPreferences } from "./preferences";
 import type { AreaSent, Asking, Compared, Decider, How, Near, Sent, SettingValue, Studio } from "./types";
 import { mayLeave } from "./unsaved";
-import { ask, type Kept, live, type Opened } from "./window";
+import { ask, type Kept, live, type Opened, type Starting } from "./window";
 
 const keys = {
   studio: { all: ["studio"] as const, unread: ["studio", "unread"] as const },
   preferences: { all: ["preferences"] as const },
   projects: { all: ["projects"] as const, waiting: ["projects", "waiting"] as const },
   workspace: { all: ["workspace"] as const },
-  branches: { all: ["branches"] as const, detail: (name: string) => ["branches", name] as const },
+  branches: {
+    all: ["branches"] as const,
+    folders: ["branches", "", "folders"] as const,
+    detail: (name: string, against = "") => ["branches", name, against] as const,
+  },
   pullRequest: { all: ["pull-request"] as const },
   tickets: { all: ["tickets"] as const, list: (finished: boolean) => ["tickets", finished] as const },
   pages: { all: ["pages"] as const, detail: (id: string) => ["pages", id] as const },
@@ -72,8 +76,14 @@ export const workspaceQueries = {
 };
 export const branchQueries = {
   all: () => queryOptions({ queryKey: keys.branches.all, queryFn: () => ask("branches"), staleTime: 0, enabled: live }),
-  detail: (name: string) =>
-    queryOptions({ queryKey: keys.branches.detail(name), queryFn: () => ask("branch", { name }), staleTime: 0, enabled: live }),
+  folders: () => queryOptions({ queryKey: keys.branches.folders, queryFn: () => ask("folders"), staleTime: 0, enabled: live }),
+  detail: (name: string, against?: string) =>
+    queryOptions({
+      queryKey: keys.branches.detail(name, against),
+      queryFn: () => ask("branch", { name, against }),
+      staleTime: 0,
+      enabled: live,
+    }),
 };
 /** Reach the network: asked only by a screen the person opened. */
 export const pullRequestQueries = {
@@ -297,13 +307,20 @@ export function useAddProject(o: { onSuccess?: () => void; onError?: (e: unknown
 }
 const forgetProject = (client: QueryClient) => client.resetQueries({ predicate: (q) => q.queryKey[0] !== keys.preferences.all[0] });
 
-export const useStartBranch = (o?: Options<string, { title: string }>) => useWrite((x) => ask("start_branch", x), EVERYTHING, o);
+export const useStartBranch = (o?: Options<string, Starting>) => useWrite((x) => ask("start_branch", x), EVERYTHING, o);
+const FOLDERS: Key[] = ["branches", "projects"];
+export const useStartApart = (o?: Options<string, Starting>) => useWrite((x) => ask("start_apart", x), FOLDERS, o);
+export const useAddFolder = (o?: Options<string, { name: string }>) => useWrite((x) => ask("add_folder", x), FOLDERS, o);
+export const useRemoveFolder = (o?: Options<string, { folder: string; seen: string[] }>) =>
+  useWrite((x) => ask("remove_folder", x), FOLDERS, o);
+export const useDeleteBranch = (o?: Options<string, { name: string }>) => useWrite((x) => ask("delete_branch", x), FOLDERS, o);
 export const useSwitchBranch = (o?: Options<string, { name: string }>) => useWrite((x) => ask("switch_branch", x), EVERYTHING, o);
 export const useRecord = (o?: Options<string, { message: string; paths: string[] }>) => useWrite((x) => ask("record", x), EVERYTHING, o);
 export const useSend = (o?: Options<string, void>) => useWrite(() => ask("send"), EVERYTHING, o);
 export const useReceive = (o?: Options<string, void>) => useWrite(() => ask("receive"), EVERYTHING, o);
-export const useCatchUp = (o?: Options<string, void>) => useWrite(() => ask("catch_up"), EVERYTHING, o);
-export const usePropose = (o?: Options<string, { title: string; body: string }>) => useWrite((x) => ask("propose", x), EVERYTHING, o);
+export const useCatchUp = (o?: Options<string, { with?: string }>) => useWrite((x) => ask("catch_up", x), EVERYTHING, o);
+export const usePropose = (o?: Options<string, { title: string; body: string; into?: string }>) =>
+  useWrite((x) => ask("propose", x), EVERYTHING, o);
 export const browse = (address: string) => ask("browse", { address });
 
 export function usePrefer(o: Options<void, Record<string, string>> = {}) {

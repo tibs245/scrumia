@@ -3,24 +3,25 @@ import { PARTS } from "~/features/editedViews";
 import { ListMark } from "~/features/Lines";
 import { RuleLink } from "~/features/Proof";
 import { RuleId, Sentence, ToRead } from "~/features/Rule";
+import { WhyRule } from "~/features/WhyRule";
 import { plural, t, worded } from "~/lib/language";
 import { at as addressOf, isProvable, listOf, type Rule, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { live } from "~/lib/window";
 import { groupAt } from "~/router";
 import { LinkButton } from "~/ui/controls";
+import { Fold } from "~/ui/Fold";
 import { FreshMark } from "~/ui/Fresh";
 import { band, beside, lot, Panel, Part, Row, Stack } from "~/ui/layout";
 import { BrickLinks } from "~/ui/links";
 import { OriginTag } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
-import { DecisionLinks } from "~/ui/Standing";
 import { CASE, LISTS } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H1, H2, None, Prose, Soft } from "~/ui/text";
 import { Belongs } from "./Belongs";
 import { Place } from "./Place";
-import { Reasons, reasonsOf } from "./Reasons";
+import { Reasons } from "./Reasons";
 
 const lines = css({ display: "grid", "& > li + li": { borderTop: "1px solid", borderTopColor: "border" }, "& > li": { py: "3", px: "4" } });
 const Listed = ({ all }: { all: Rule[] }) => (
@@ -94,7 +95,6 @@ export function RuleScreen({ at }: { at: string }) {
     checks ? m.proven(r) : m.proofs(r),
     f.group ? b.facts.filter((x) => x.group === f.group && x !== f).map((x) => ({ b, f: x })) : [],
   ];
-  const decisions = m.data.decisions.filter((d) => d.about.includes(at));
   return (
     <>
       <div className={band({ size: "page" })} data-hue={hueOf(LISTS[list][3])} data-band="">
@@ -115,6 +115,17 @@ export function RuleScreen({ at }: { at: string }) {
           </LinkButton>
         )}
       </div>
+      {!checks && (
+        <Panel>
+          <H2>{t("Why it exists")}</H2>
+          <WhyRule r={r} />
+          {b.kind !== "feature" && b.facts.some((x) => x.view === "Why" && x.name === "origin") && (
+            <Fold title={t("Where it comes from")}>
+              <Reasons b={b} />
+            </Fold>
+          )}
+        </Panel>
+      )}
       <Place b={b} group={f.group ?? undefined} rule={r} />
       <Panel>
         <Row>
@@ -163,17 +174,6 @@ export function RuleScreen({ at }: { at: string }) {
           action={<a href={groupAt(b.id, f.group!)}>{t("Open this group")}</a>}
         >
           <Listed all={siblings} />
-        </Part>
-      )}
-      {b.kind !== "feature" && reasonsOf(b).length > 0 && (
-        <Panel>
-          <H2>{t("Why it exists")}</H2>
-          <Reasons b={b} />
-        </Panel>
-      )}
-      {decisions.length > 0 && (
-        <Part sign="scale" title={t("Decisions behind it")} n={decisions.length}>
-          <DecisionLinks of={decisions} />
         </Part>
       )}
     </>

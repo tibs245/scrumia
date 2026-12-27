@@ -4,11 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { css, cva } from "styled-system/css";
+import { isJoined, KINDS, kindOf } from "~/features/kinds";
+import { openStart } from "~/features/StartBranch";
 import { cx } from "~/lib/cx";
-import { number, t } from "~/lib/language";
+import { number, plural, t } from "~/lib/language";
 import { useProject, waitingCount } from "~/lib/model";
-import { projectQueries, useAddProject, useOpenProject, usePrefer, workspaceQueries } from "~/lib/queries";
-import { failed } from "~/lib/say";
+import { branchQueries, projectQueries, useAddProject, useOpenProject, usePrefer, useSwitchBranch, workspaceQueries } from "~/lib/queries";
+import { failed, say } from "~/lib/say";
 import { live } from "~/lib/window";
 import { FOR_ALL, isThere, MENU, PLACES, type PlaceName } from "~/places";
 import { go, type Route } from "~/router";
@@ -16,6 +18,7 @@ import { openSearch } from "~/Search";
 import { startAgain } from "~/steps";
 import { Button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
+import { choice, sheet } from "~/ui/menu";
 import { Unseen } from "~/ui/text";
 import { placeOf } from "./screens";
 
@@ -110,32 +113,6 @@ function PlaceLink({ name, here, count, warns }: { name: PlaceName; here: boolea
   );
 }
 
-const sheet = css({
-  minWidth: "260px",
-  maxWidth: "min(380px, 92vw)",
-  maxHeight: "70vh",
-  overflowY: "auto",
-  p: "2",
-  bg: "surface-raised",
-  border: "1px solid",
-  borderColor: "border-strong",
-  borderRadius: "md",
-  boxShadow: "2",
-  outline: "none",
-  zIndex: 5,
-});
-const choice = css({
-  display: "flex",
-  alignItems: "center",
-  gap: "3",
-  minHeight: "10",
-  py: "1",
-  px: "3",
-  borderRadius: "sm",
-  cursor: "pointer",
-  textDecoration: "none",
-  _highlighted: { bg: "accent-surface", color: "accent" },
-});
 const where = css({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr)",
@@ -148,7 +125,7 @@ const where = css({
 const ADD = "add";
 const apartInside = css({ mt: "2", borderTop: "1px solid", borderTopColor: "border", borderTopRadius: "0" });
 
-/** The project on screen and its branch are always in sight, and one click from the others. */
+/** The project on screen is always in sight, and one click from the others. */
 function Switcher() {
   const projects = useQuery(projectQueries.all());
   const work = useQuery(workspaceQueries.all());
@@ -187,12 +164,6 @@ function Switcher() {
         <Icon name="folder" />
         <span className={where} data-open="">
           <b>{work.data?.name ?? "…"}</b>
-          {work.data?.branch && (
-            <small className={css({ display: "flex", alignItems: "center", gap: "1" })}>
-              <Icon name="git-branch" />
-              {work.data.branch}
-            </small>
-          )}
         </span>
         <span data-open="">
           <Icon name="chevrons-up-down" />
@@ -229,11 +200,111 @@ function Switcher() {
               <Icon name="folders" />
               {t("Manage my projects")}
             </Ark.Item>
-            {work.data?.git && (
-              <Ark.Item value="#/branches" className={choice}>
-                <Icon name="git-branch" />
-                {t("See the branches")}
-              </Ark.Item>
+          </Ark.Content>
+        </Ark.Positioner>
+      </Portal>
+    </Ark.Root>
+  );
+}
+
+const under = css({ fontSize: "sm" });
+const START = "start";
+const LATEST = 6;
+/** The branch one works on wears a colour of its own: blue for one's own, the colour of what waits for a person on everyone's. */
+const onBranch = cva({
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "2",
+    width: "full",
+    minHeight: "10",
+    py: "2",
+    px: "3",
+    border: "2px solid",
+    borderRadius: "md",
+    textAlign: "left",
+    cursor: "pointer",
+    lineHeight: "snug",
+    _hover: { borderColor: "text" },
+    "& b": { overflowWrap: "anywhere" },
+  },
+  variants: {
+    whose: {
+      mine: { bg: "accent", color: "accent-ink", borderColor: "accent" },
+      everyones: { bg: "surface", color: "human", borderColor: "human" },
+    },
+  },
+});
+
+/** What one is about to change, never to be looked for, and one click from another branch or a new one. */
+function OnBranch() {
+  const work = useQuery(workspaceQueries.all());
+  const [open, setOpen] = useState(false);
+  const all = useQuery({ ...branchQueries.all(), enabled: open });
+  const change = useSwitchBranch({ onSuccess: say, onError: failed });
+  const w = work.data;
+  if (!w?.git) return null;
+  const everyones = w.branch === w.main;
+  const n = w.changed.length;
+  // Changing branch leaves nothing behind: until all is recorded, only a new one can be started.
+  const others = (all.data ?? []).filter((b) => !b.current && !b.folder && (b.main || !isJoined(b))).slice(0, LATEST);
+  return (
+    <Ark.Root
+      ids={{ trigger: "on-branch" }}
+      open={open}
+      onOpenChange={(e) => setOpen(e.open)}
+      positioning={{ placement: "bottom-start" }}
+      onSelect={({ value }) => {
+        if (value === START) openStart();
+        else if (value.startsWith("#")) go(value);
+        else change.mutate({ name: value });
+      }}
+    >
+      <Ark.Trigger
+        className={onBranch({ whose: everyones || !w.branch ? "everyones" : "mine" })}
+        title={w.branch ?? undefined}
+        data-whose={everyones ? "everyones" : "mine"}
+      >
+        <Icon name="git-branch" />
+        <span className={where} data-what="">
+          <Unseen>{t("You work on")} </Unseen>
+          <b lang="">{w.branch ?? t("On no branch")}</b>
+          {everyones && <span className={under}>{t("Everyone's branch")}</span>}
+          {n > 0 && (
+            <span className={under} data-unrecorded="">
+              {plural(n, "file not recorded", "files not recorded")}
+            </span>
+          )}
+        </span>
+        <span data-open="">
+          <Icon name="chevrons-up-down" />
+        </span>
+      </Ark.Trigger>
+      <Portal>
+        <Ark.Positioner>
+          <Ark.Content className={sheet}>
+            <Ark.Item value={START} className={choice} data-start="">
+              <Icon name="git-branch-plus" />
+              <b>{t("Start a branch")}</b>
+            </Ark.Item>
+            <Ark.Item value="#/branches" className={choice}>
+              <Icon name="list-tree" />
+              {t("See the branches")}
+            </Ark.Item>
+            {others.length > 0 && (
+              <Ark.ItemGroup className={apartInside}>
+                <Ark.ItemGroupLabel className={cx(title, css({ pt: "2" }))}>
+                  {n > 0 ? t("Record your changes to work on another one") : t("Work on another one")}
+                </Ark.ItemGroupLabel>
+                {others.map((b) => (
+                  <Ark.Item key={b.name} value={b.name} className={choice} disabled={n > 0} data-to-branch={b.name}>
+                    <Icon name={b.main ? "users" : (KINDS[kindOf(b.name) ?? ""]?.[1] ?? "git-branch")} />
+                    <span className={cx(where, css({ overflowWrap: "anywhere" }))} lang="">
+                      {b.name}
+                    </span>
+                  </Ark.Item>
+                ))}
+              </Ark.ItemGroup>
             )}
           </Ark.Content>
         </Ark.Positioner>
@@ -300,7 +371,10 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
           className={css({ display: { base: "none", md: "inline-flex" }, color: "text-soft" })}
         />
       </div>
-      <Switcher />
+      <div className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "2" })}>
+        <Switcher />
+        <OnBranch />
+      </div>
       <button
         type="button"
         id="search"

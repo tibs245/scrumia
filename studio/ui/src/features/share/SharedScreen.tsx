@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useEffect } from "react";
-import { SwitchTo } from "~/features/StartBranch";
+import { SwitchTo } from "~/features/SwitchTo";
 import { plural, rich, t } from "~/lib/language";
 import { browse, linkQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
 import { failed, say } from "~/lib/say";

@@ -456,12 +456,17 @@ const reload = async () => {
 
   // What was decided and approved above is not recorded yet: it goes from here to the others, one move at a time.
   await go("#/branches");
-  await shows("Start a branch first, below");
+  await shows("Start a branch first");
+  const onBranch = () => js("const at = document.querySelector('#on-branch'); return [at?.dataset.whose, at?.textContent]");
+  assert.equal((await onBranch())[0], "everyones");
+  await click("main [data-start]");
   await type("#branch-title", "Une boîte plus claire");
+  await shot("start-branch");
   await press("Start this branch");
-  await shows("You are now on the new branch une-boite-plus-claire");
+  await shows("You are now on the new branch specs/une-boite-plus-claire");
   await shows("Everything recorded is sent.");
-  await until("the title is ready for another branch", () => js("return document.getElementById('branch-title').value === ''"));
+  await until("the branch is in sight", async () => { const [whose, said] = await onBranch(); return whose === "mine" && said.includes("specs/une-boite-plus-claire"); });
+  await until("a sentence is proposed for the record", () => js("return document.getElementById('message')?.value.length > 10"));
   await shot("branches");
   await type("#message", "Say what the test wrote");
   await until("the files to record are counted", () => js("const b = [...document.querySelectorAll('button')].find((b) => /^Record \\d+ files$/.test(b.textContent)); b?.click(); return !!b"));
@@ -471,10 +476,10 @@ const reload = async () => {
   assert.equal(git(project, "log", "-1", "--format=%s by %an"), "Say what the test wrote by The tester");
   await press("Send");
   await shows("is sent: others can see it");
-  assert.equal(git(origin_, "rev-parse", "une-boite-plus-claire"), git(project, "rev-parse", "HEAD"));
+  assert.equal(git(origin_, "rev-parse", "specs/une-boite-plus-claire"), git(project, "rev-parse", "HEAD"));
   // Someone else adds to it, and it comes here.
   const colleague = path.join(project, "colleague");
-  git(project, "clone", "-b", "une-boite-plus-claire", origin_, colleague);
+  git(project, "clone", "-b", "specs/une-boite-plus-claire", origin_, colleague);
   fs.appendFileSync(path.join(colleague, "specs/areas.md"), "\n");
   git(colleague, "commit", "-am", "From elsewhere");
   git(colleague, "push");
@@ -482,9 +487,10 @@ const reload = async () => {
   await press("Receive");
   await shows("Received 1 recorded change from");
   assert.equal(git(project, "log", "-1", "--format=%s"), "From elsewhere");
-  await js("[...document.querySelectorAll('summary')].find((x) => x.textContent === 'Propose a draft').click()");
+  await until("a draft can be proposed", () => js("const at = [...document.querySelectorAll('summary')].find((x) => x.textContent === 'Propose a draft'); at?.click(); return !!at"));
+  await until("the proposal says what changes", () => js("return document.querySelector(\"[data-move='pull request'] textarea\")?.value.startsWith('## ')"));
   await type("[data-move='pull request'] input", "A clearer inbox");
-  await press("Send and propose");
+  await press("Send and propose to main");
   await shows("Proposed as a draft.");
   await shot("proposed");
   // Both reword one line: receiving changes nothing, and the page says who disagrees and what to ask an agent.
@@ -495,20 +501,20 @@ const reload = async () => {
   line(project, "Another way.");
   git(project, "commit", "-am", "Another way");
   await press("Receive");
-  await until("the clash is said", () => js("return document.querySelector('[data-clash=une-boite-plus-claire]')?.textContent.includes('specs/areas.md')"));
+  await until("the clash is said", () => js("return document.querySelector('[data-clash=\"specs/une-boite-plus-claire\"]')?.textContent.includes('specs/areas.md')"));
   assert.ok(await js("return !!document.querySelector('nav [data-warns]')"));
   assert.equal(git(project, "log", "-1", "--format=%s"), "Another way");
   await shot("clash");
   await press("Copy the request for an agent");
   await shows("The request is copied");
   // Settled elsewhere, the banner goes by itself.
-  assert.throws(() => git(project, "pull", "--no-rebase", "origin", "une-boite-plus-claire"));
+  assert.throws(() => git(project, "pull", "--no-rebase", "origin", "specs/une-boite-plus-claire"));
   await until("what is left to settle is said", () => js("dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange')); return document.body.innerText.includes('Joining them has begun')"));
   git(project, "checkout", "--theirs", "specs/areas.md");
   git(project, "commit", "-am", "Settled");
   await until("the banner is gone", () => js("dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange')); return !document.querySelector('[data-clash], [data-warns]')"));
   // What the branch changes is read in the words of the specs, with what waits for a person.
-  await click('a[href="#/branch/une-boite-plus-claire"]');
+  await click('[data-branch="specs/une-boite-plus-claire"] a');
   await shows("Specs changed");
   await shows("Decisions taken");
   await js("document.querySelector('[data-changed=\"feature/questions-inbox\"] summary').click()");
@@ -519,7 +525,7 @@ const reload = async () => {
   await go(`#/${shared}`);
   await click("[data-share]");
   const link = await until("the link is made", () => js("return document.querySelector('[data-link]')?.textContent"));
-  assert.equal(link, `scrumia://example.org/acme/shop?branch=une-boite-plus-claire&at=${shared}`);
+  assert.equal(link, `scrumia://example.org/acme/shop?branch=specs/une-boite-plus-claire&at=${shared}`);
   await shot("share");
   await press("Copy the link");
   await shows("The link is copied.");
@@ -534,7 +540,7 @@ const reload = async () => {
   await shot("shared");
   await press("Work on this one");
   await until("the page shared is open", () => js("return location.hash === arguments[0]", `#/${shared}`));
-  assert.equal(git(project, "branch", "--show-current"), "une-boite-plus-claire");
+  assert.equal(git(project, "branch", "--show-current"), "specs/une-boite-plus-claire");
   await go(`#/shared/${encodeURIComponent("scrumia://example.org/acme/other?at=todo")}`);
   await shows("Get other first");
   await shows("https://example.org/acme/other");
@@ -543,11 +549,29 @@ const reload = async () => {
   await click('[data-branch=main] button');
   await shows("You are now on main");
   assert.doesNotMatch(fs.readFileSync(file("bricks/feature/questions-inbox.md"), "utf8"), /added-by-the-test/);
+  // Both at once: the branch in a folder of its own, which goes and leaves the branch.
+  const beside = `${project}-specs-une-boite-plus-claire`;
+  await click('[data-branch="specs/une-boite-plus-claire"] [data-more]');
+  await until("the folder is offered", () => js("const at = [...document.querySelectorAll('[role=menu][data-state=open] [role=menuitem]')].find((x) => x.textContent === 'Open it in a folder of its own'); at?.click(); return !!at"));
+  await until("the branch is on screen, in its folder", async () => (await js("return location.hash")) === "#/" && (await onBranch())[1]?.includes("specs/une-boite-plus-claire"));
+  assert.equal(git(beside, "branch", "--show-current"), "specs/une-boite-plus-claire");
+  assert.equal(git(project, "branch", "--show-current"), "main");
+  await go("#/branches");
+  await until("both folders are listed", () => js("return document.querySelectorAll('[data-folder]').length === 2"));
+  await shot("folders");
+  await click(`[data-folder="${path.basename(project)}"] button`);
+  await until("the first folder is back", async () => (await onBranch())[0] === "everyones");
+  await go("#/branches");
+  await until("the other one can go", () => js("const at = [...document.querySelectorAll('[data-folder] button')].find((x) => x.textContent === 'Take away'); at?.click(); return !!at"));
+  await click("[data-take-away]");
+  await shows("is still there, with all that was recorded");
+  assert.ok(!fs.existsSync(beside));
+  assert.ok(git(project, "branch", "--list", "specs/une-boite-plus-claire"));
   await go("#/preferences");
   await click("input[name=language][value=fr]");
   await go("#/branches");
   await shows("Vous êtes sur main");
-  await go("#/branch/une-boite-plus-claire");
+  await go("#/branch/specs%2Fune-boite-plus-claire");
   await shows("Spécifications modifiées");
   for (const at of ["#/projects", "#/project", "#/journeys"]) { await go(at); await until(at, () => js("return !!document.querySelector('h1')")); }
   assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
@@ -585,7 +609,8 @@ const reload = async () => {
   // Changed since, it is asked about before anything runs, and the project stays on screen.
   git(theirs, "config", "filter.theirs.clean", "something else");
   await go("#/branches");
-  await until("a branch can be started", () => js("return !!document.querySelector('#branch-title')"));
+  await until("a branch can be started", () => js("return !!document.querySelector('main [data-start]')"));
+  await click("main [data-start]");
   for (const answer of ["[data-stay]", "[data-trust]"]) {
     await type("#branch-title", "After the script");
     await click("form:has(#branch-title) [type=submit]");

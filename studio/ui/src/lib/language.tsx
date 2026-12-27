@@ -8,6 +8,16 @@ export const speak = (language: Language) => {
   spoken = language;
 };
 export const language = () => spoken;
+/** What is written into the project is in its language, whatever the one on screen. */
+export function inLanguage<T>(other: string | null | undefined, write: () => T): T {
+  const mine = spoken;
+  spoken = other === "fr" ? "fr" : "en";
+  try {
+    return write();
+  } finally {
+    spoken = mine;
+  }
+}
 
 declare global {
   interface Window {

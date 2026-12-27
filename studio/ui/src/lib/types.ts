@@ -143,6 +143,8 @@ export type Decision = {
   context: string[];
   options: { name: string; text: string; gains: string[]; costs: string[] }[];
   drawn: string | null;
+  /** How else people ask it: only the search reads them. */
+  other_words: string[];
   reach: string[];
 };
 export type ProposalState = "next" | "later" | "undecided" | "declined";
@@ -422,6 +424,25 @@ export type Branch = {
   behind: number;
   when: string;
   who: string;
+  /** Everyone's branch holds all it says. */
+  joined: boolean;
+  /** The branch it was started from, when that one is not everyone's. */
+  from: string | null;
+  /** The other folder it is open in. */
+  folder: string | null;
+};
+/** One folder of the project: git keeps several side by side, each on its own branch. */
+export type SideFolder = {
+  root: string;
+  branch: string | null;
+  current: boolean;
+  /** All the others hang on it. */
+  first: boolean;
+  held: boolean;
+  gone: boolean;
+  changed: number;
+  /** What git ignores there, and so keeps nowhere. */
+  unkept: string[];
 };
 export type BranchDecision = {
   id: string;
@@ -449,8 +470,14 @@ export type BranchView = {
   proposals: { id: string; title: string; state: ProposalState; what: What }[];
   problems: Finding[];
   contradictions: string[];
+  ahead: number;
+  behind: number;
+  /** What was recorded, the latest first. */
+  records: { title: string; who: string; when: string }[];
+  /** The lines added to each changelog. */
+  changelogs: { path: string; added: string[] }[];
 };
-export type PullRequest = { number: number; title: string; url: string; draft: boolean; state: string };
+export type PullRequest = { number: number; title: string; url: string; draft: boolean; state: string; into: string | null };
 
 /** A brick as the engine is asked to write it: `features/draft.ts` makes it, and what carries it reads no more than this. */
 export type Sent = { id: string; mark: string | null; [line: string]: unknown };

@@ -10,6 +10,7 @@ use scrumia_spec::near::{self, How, Near, Written};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
 use scrumia_spec::unread;
+use scrumia_spec::workspace::Branching;
 use scrumia_spec::{
     act, branch, contract, documentation, fresh, hand, install, link, news, offer, preferences, projects, proposal, search, studio,
     translate, workspace, Project,
@@ -351,13 +352,43 @@ fn branches(root: State<Root>) -> Result<Vec<workspace::Branch>, String> {
 }
 
 #[tauri::command(async)]
-fn branch(root: State<Root>, name: String) -> Result<branch::View, String> {
-    branch::read(&root.get()?, Some(&name))
+fn branch(root: State<Root>, name: String, against: Option<String>) -> Result<branch::View, String> {
+    branch::read(&root.get()?, Some(&name), against.as_deref())
 }
 
 #[tauri::command(async)]
-fn start_branch(root: State<Root>, waiting: State<Waiting>, title: String) -> Result<String, String> {
-    workspace::start_branch(&trusted(&root, &waiting)?, &title)
+fn start_branch(root: State<Root>, waiting: State<Waiting>, kind: String, title: String, from: Option<String>) -> Result<String, String> {
+    let root = trusted(&root, &waiting)?;
+    let done = workspace::start_branch(&root, &kind, &title, from.as_deref());
+    // Another start may have brought other scripts: asked at once, before they can run.
+    waiting.look(&root, true)?;
+    done
+}
+
+#[tauri::command(async)]
+fn delete_branch(root: State<Root>, waiting: State<Waiting>, name: String) -> Result<String, String> {
+    workspace::delete_branch(&trusted(&root, &waiting)?, &name)
+}
+
+#[tauri::command(async)]
+fn folders(root: State<Root>) -> Result<Vec<workspace::Folder>, String> {
+    workspace::folders(&root.get()?)
+}
+
+/// The folder made, to be opened like any project.
+#[tauri::command(async)]
+fn add_folder(root: State<Root>, waiting: State<Waiting>, name: String) -> Result<PathBuf, String> {
+    workspace::add_folder(&trusted(&root, &waiting)?, Branching::Known(&name))
+}
+
+#[tauri::command(async)]
+fn start_apart(root: State<Root>, waiting: State<Waiting>, kind: String, title: String, from: Option<String>) -> Result<PathBuf, String> {
+    workspace::add_folder(&trusted(&root, &waiting)?, Branching::New { kind: &kind, title: &title, from: from.as_deref() })
+}
+
+#[tauri::command(async)]
+fn remove_folder(root: State<Root>, waiting: State<Waiting>, folder: PathBuf, seen: Vec<String>) -> Result<String, String> {
+    workspace::remove_folder(&trusted(&root, &waiting)?, &folder, &seen)
 }
 
 #[tauri::command(async)]
@@ -389,17 +420,24 @@ fn receive(root: State<Root>, waiting: State<Waiting>) -> Result<String, String>
 }
 
 #[tauri::command(async)]
-fn catch_up(root: State<Root>, waiting: State<Waiting>) -> Result<String, String> {
+fn catch_up(root: State<Root>, waiting: State<Waiting>, with: Option<String>) -> Result<String, String> {
     let root = trusted(&root, &waiting)?;
-    let done = workspace::catch_up(&root);
+    let done = workspace::catch_up(&root, with.as_deref());
     // What arrived may have brought other scripts: asked at once, before they can run.
     waiting.look(&root, true)?;
     done
 }
 
 #[tauri::command(async)]
-fn propose(root: State<Root>, waiting: State<Waiting>, seen: State<Seen>, title: String, body: String) -> Result<String, String> {
-    let address = workspace::propose(&trusted(&root, &waiting)?, "gh", &title, &body)?;
+fn propose(
+    root: State<Root>,
+    waiting: State<Waiting>,
+    seen: State<Seen>,
+    title: String,
+    body: String,
+    into: Option<String>,
+) -> Result<String, String> {
+    let address = workspace::propose(&trusted(&root, &waiting)?, "gh", &title, &body, into.as_deref())?;
     seen.pull(&address)?;
     Ok(address)
 }
@@ -620,6 +658,11 @@ fn main() {
             branches,
             branch,
             start_branch,
+            delete_branch,
+            folders,
+            add_folder,
+            start_apart,
+            remove_folder,
             switch_branch,
             record,
             send,

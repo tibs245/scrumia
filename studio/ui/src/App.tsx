@@ -10,6 +10,7 @@ import { pageOf, reachable, screenOf } from "./app/screens";
 import { Drawer, useBeside } from "./features/brick/Drawer";
 import { Leaving } from "./features/edit/Leaving";
 import { Trust } from "./features/project/Trust";
+import { StartBranch } from "./features/StartBranch";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
 import { chose } from "./lib/preferences";
@@ -17,6 +18,7 @@ import { preferenceQueries, studioQueries } from "./lib/queries";
 import { say, status } from "./lib/say";
 import { useStore } from "./lib/store";
 import { reason } from "./lib/told";
+import { live } from "./lib/window";
 import { closeDrawer, drawn, openDrawer } from "./openedDrawer";
 import { WhichProject } from "./ProjectsScreen";
 import { type Route, routeOf, useHash } from "./router";
@@ -89,6 +91,7 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
         <Drawer />
       </div>
       <Search />
+      {live && <StartBranch />}
     </ProjectContext>
   );
 }

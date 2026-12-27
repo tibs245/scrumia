@@ -68,6 +68,38 @@ export const TOLD: Record<string, string> = {
   "Nothing was sent: someone sent changes to `{on}` since. Receive them first, then send.":
     "Rien n'a été envoyé\u00a0: quelqu'un a envoyé des modifications sur `{on}` entre-temps. Recevez-les d'abord, puis envoyez.",
   "Give the branch a title with letters or digits.": "Donnez à la branche un titre avec des lettres ou des chiffres.",
+  "`{kind}` is no kind of branch.": "`{kind}` n'est pas un type de branche.",
+  "There is already something at {}: move it away first.": "Il y a déjà quelque chose à cet endroit, {0} : déplacez-le d'abord.",
+  "No folder was made.": "Aucun dossier n'a été créé.",
+  "The name of this folder cannot be read.": "Le nom de ce dossier est illisible.",
+  "This is no folder of the project any more.": "Ce dossier ne fait plus partie du projet.",
+  "The folder was not taken away.": "Le dossier n'a pas été supprimé.",
+  "The folder was not taken away: {why}": "Le dossier n'a pas été supprimé : {why}",
+  "all the others hang on it.": "tous les autres en dépendent.",
+  "it is the one on screen. Open another one first.": "c'est celui qui est à l'écran. Ouvrez-en un autre d'abord.",
+  "someone asked git to keep it, perhaps an agent at work there.":
+    "quelqu'un a demandé à git de le garder, peut-être un agent qui y travaille.",
+  "{} not recorded there. Open it and record first.": "{0} non enregistré(s) dedans. Ouvrez-le et enregistrez d'abord.",
+  "it is on no branch, so what was recorded there would be lost. Open it and start a branch first.":
+    "il n'est sur aucune branche, donc ce qui y est enregistré serait perdu. Ouvrez-le et commencez une branche d'abord.",
+  "files that git ignores appeared there. Look at the list again.": "des fichiers que git ignore y sont apparus. Relisez la liste.",
+  "The folder is gone. `{branch}` is still there, with all that was recorded.":
+    "Le dossier est supprimé. `{branch}` est toujours là, avec tout ce qui est enregistré.",
+  "`{name}` is not on this machine: there is nothing to delete here.":
+    "`{name}` n'est pas sur cette machine : il n'y a rien à supprimer ici.",
+  "`{name}` is everyone's branch: it stays.": "`{name}` est la branche commune : elle reste.",
+  "You are on `{name}`: work on another branch first.": "Vous êtes sur `{name}` : passez d'abord sur une autre branche.",
+  "`{name}` is open in another folder, {}: take that folder away first.":
+    "`{name}` est ouverte dans un autre dossier, {1} : supprimez d'abord ce dossier.",
+  "`{name}` was not deleted: it holds work that is nowhere else. Work on it and send it first.":
+    "`{name}` n'a pas été supprimée : elle contient du travail qui n'existe nulle part ailleurs. Allez dessus et envoyez-le d'abord.",
+  "The branch was not deleted.": "La branche n'a pas été supprimée.",
+  "`{name}` is no longer on this machine. It is still on the server.":
+    "`{name}` n'est plus sur cette machine. Elle est toujours sur le serveur.",
+  "`{name}` is deleted: everyone's branch holds all it said.": "`{name}` est supprimée : la branche commune contient déjà tout.",
+  "`{on}` cannot be proposed to itself: choose another branch.":
+    "`{on}` ne peut pas être proposée à elle-même : choisissez une autre branche.",
+  "`{main}` was never sent: nothing can be proposed to it yet.": "`{main}` n'a jamais été envoyée : on ne peut encore rien lui proposer.",
   "There is already a branch called `{other}`: choose another title, or switch to it.":
     "Une branche s'appelle déjà `{other}`\u00a0: choisissez un autre titre, ou passez sur elle.",
   "You are now on the new branch `{name}`.{followed}": "Vous êtes maintenant sur la nouvelle branche `{name}`.{followed}",
@@ -269,7 +301,7 @@ export function told(text: string): string {
     return fr.replace(/\{(\w+)\}/g, (_, n: string) => (/^\d+$/.test(n) ? parts[Number(n)] : parts[names.indexOf(n)]) ?? "");
   }
   // What failed is named first, then what git said of it.
-  const [, what, rest] = /^((?:Nothing|No branch|The branch) [^.]+\.) (.+)$/s.exec(text) ?? [];
+  const [, what, rest] = /^((?:Nothing|No branch|The branch|No folder|The folder) [^.]+\.) (.+)$/s.exec(text) ?? [];
   if (what && rest && TOLD[what]) return `${TOLD[what]} ${told(rest)}`;
   // The field is named first, then what is wrong with its type.
   const [, field, wrong] = /^([\w:-]+\/[\w-]+\.[\w-]+): (.+)$/s.exec(text) ?? [];

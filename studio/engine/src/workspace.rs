@@ -1,12 +1,13 @@
 //! The project as someone who does not know git works in it: where they are, what is not
-//! recorded, and the few moves that share it. No move here forces, deletes, sets aside or
-//! rewrites anything: what cannot be done safely is refused, and the sentence says what to do.
+//! recorded, and the few moves that share it. No move here forces, sets aside or rewrites
+//! anything, and only what is kept elsewhere is ever deleted: what cannot be done safely is
+//! refused, and the sentence says what to do.
 
 use crate::git::{brings_scripts, call, git, quiet, run};
 use crate::module::is_web;
 use crate::projects;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -43,6 +44,21 @@ enum Fit {
     Unknown,
 }
 
+/// One thing recorded, under the sentence that was given for it.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Record {
+    pub title: String,
+    pub who: String,
+    pub when: String,
+}
+
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Changelog {
+    /// From the top of the repository.
+    pub path: String,
+    pub added: Vec<String>,
+}
+
 crate::word::words!(What { Added = "added", Reworded = "changed", Removed = "removed" });
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -64,7 +80,33 @@ pub struct Branch {
     pub behind: usize,
     pub when: String,
     pub who: String,
+    /// Everyone's branch holds all it says, its records or one that gathered them.
+    pub joined: bool,
+    /// The branch it was started from, when that one is not everyone's.
+    pub from: Option<String>,
+    /// The other folder it is open in.
+    pub folder: Option<PathBuf>,
 }
+
+/// One folder of the project: git keeps several side by side, each on its own branch.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Folder {
+    /// Where the project is in it, to be opened.
+    pub root: PathBuf,
+    pub branch: Option<String>,
+    pub current: bool,
+    /// The one all the others hang on: it is never taken away.
+    pub first: bool,
+    /// Someone asked git to keep it, an agent at work for instance.
+    pub held: bool,
+    pub gone: bool,
+    pub changed: usize,
+    /// What git was told to ignore, and so keeps nowhere: it would go with the folder.
+    pub unkept: Vec<String>,
+}
+
+/// What a branch is for, said by the word its name starts with. `docs/adr/0017` keeps the list.
+pub const KINDS: [&str; 7] = ["specs", "feat", "fix", "design", "docs", "refactor", "chore"];
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 pub struct PullRequest {
@@ -74,6 +116,9 @@ pub struct PullRequest {
     #[serde(rename(deserialize = "isDraft"))]
     pub draft: bool,
     pub state: String,
+    /// The branch it is for.
+    #[serde(rename(deserialize = "baseRefName"), default)]
+    pub into: Option<String>,
 }
 
 /// The last thing recorded on a branch.
@@ -108,6 +153,18 @@ pub fn current(root: &Path) -> Option<String> {
 }
 
 impl Repo {
+    fn empty() -> Self {
+        Repo {
+            top: PathBuf::new(),
+            prefix: String::new(),
+            branch: None,
+            main: None,
+            remote: false,
+            here: BTreeMap::new(),
+            origin: BTreeMap::new(),
+        }
+    }
+
     /// None outside a git repository.
     fn find(root: &Path) -> Result<Option<Self>, String> {
         let out = call(root, &["rev-parse", "--show-toplevel", "--show-prefix"], None)?;
@@ -208,7 +265,7 @@ impl Repo {
     }
 
     /// What `mine` has that `theirs` lacks, and the other way round.
-    fn apart(&self, mine: &str, theirs: &str) -> Result<(usize, usize), String> {
+    pub(crate) fn apart(&self, mine: &str, theirs: &str) -> Result<(usize, usize), String> {
         if mine == theirs {
             return Ok((0, 0));
         }
@@ -252,6 +309,75 @@ impl Repo {
             .into_iter()
             .filter_map(|(path, state)| Some(Changed { path: path.into(), what: what(state)?, specs: path.starts_with(&specs) }))
             .collect())
+    }
+
+    /// The files and folders git was told to ignore, a folder counting for all it holds.
+    fn unkept(&self) -> Result<Vec<String>, String> {
+        let said = self.git(&["--no-optional-locks", "status", "--porcelain=v1", "-z", "--ignored=traditional"])?;
+        Ok(said.split('\0').filter_map(|l| l.strip_prefix("!! ")).map(Into::into).collect())
+    }
+
+    /// The other folder a branch is open in.
+    fn elsewhere(&self, name: &str) -> Option<&PathBuf> {
+        self.here.get(name).filter(|_| self.branch.as_deref() != Some(name)).and_then(|t| t.folder.as_ref())
+    }
+
+    /// Whether joining `id` to `main` would change nothing: its records were joined under another name.
+    fn adds_nothing(&self, id: &str, main: &str) -> bool {
+        let tree = |args: &[&str]| self.git(args).ok().map(|t| t.trim().trim_end_matches('\0').to_string());
+        tree(&["merge-tree", "--write-tree", main, id]).is_some_and(|t| Some(t) == tree(&["rev-parse", &format!("{main}^{{tree}}")]))
+    }
+
+    /// The branch one wants to reach, as others last sent it; everyone's when none is named.
+    pub(crate) fn toward<'a>(&'a self, name: Option<&'a str>) -> Result<(&'a str, &'a str), String> {
+        let name = name.or(self.main.as_deref()).ok_or(NO_MAIN)?;
+        checked(&self.top, name)?;
+        Ok((name, self.tip(name).ok_or_else(|| unknown(name))?))
+    }
+
+    /// What was recorded after `base`, the latest first, without what only joined two sides.
+    pub(crate) fn records(&self, base: &str, id: &str) -> Result<Vec<Record>, String> {
+        let said = self.git(&["log", "-z", "--no-merges", "--max-count=200", "--format=%s%x1f%an%x1f%cI", &format!("{base}..{id}")])?;
+        Ok(said
+            .split('\0')
+            .filter_map(|l| {
+                let [title, who, when] = l.split('\u{1f}').collect::<Vec<_>>()[..] else { return None };
+                Some(Record { title: title.into(), who: who.into(), when: when.trim().into() })
+            })
+            .collect())
+    }
+
+    /// What was added to the changelogs since `base`; to the files as they stand without an `id`.
+    pub(crate) fn changelogs(&self, base: &str, id: Option<&str>) -> Result<Vec<Changelog>, String> {
+        let mut args = vec![
+            "diff",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--no-color",
+            "--no-renames",
+            "--unified=0",
+            "--src-prefix=a/",
+            "--dst-prefix=b/",
+            base,
+        ];
+        args.extend(id);
+        args.extend(["--", ":(top,icase,glob)**/changelog.md", ":(top,icase,glob)**/changelog"]);
+        let mut out: Vec<Changelog> = vec![];
+        let said = self.git(&args)?;
+        let mut inside = false;
+        for line in said.lines() {
+            if line.starts_with("diff --git ") {
+                inside = false;
+            } else if let (false, Some(path)) = (inside, line.strip_prefix("+++ b/")) {
+                out.push(Changelog { path: path.trim_end().into(), added: vec![] });
+            } else if line.starts_with("@@") {
+                inside = true;
+            } else if let (true, Some(text), Some(last)) = (inside, line.strip_prefix('+'), out.last_mut()) {
+                last.added.push(text.into());
+            }
+        }
+        out.retain(|c| c.added.iter().any(|l| !l.trim().is_empty()));
+        Ok(out)
     }
 
     /// The branch to act on, once nothing begun elsewhere stands in the way.
@@ -441,29 +567,232 @@ pub fn branches(root: &Path) -> Result<Vec<Branch>, String> {
                 behind,
                 when: tip.when.clone(),
                 who: tip.who.clone(),
+                joined: repo.main.as_ref() != Some(name) && (ahead == 0 || main.is_some_and(|m| repo.adds_nothing(id, m))),
+                from: None,
+                folder: repo.elsewhere(name).cloned(),
             },
         ));
+    }
+    let from = started(&repo)?;
+    for (_, b) in &mut all {
+        b.from = from.get(&b.name).cloned();
     }
     all.sort_by_key(|(seconds, b)| (!b.main, std::cmp::Reverse(*seconds), b.name.clone()));
     Ok(all.into_iter().map(|(_, b)| b).collect())
 }
 
-pub fn start_branch(root: &Path, title: &str) -> Result<String, String> {
-    let repo = Repo::open(root)?;
+/// For each branch, the nearest one whose last record it goes on from. One question to git, whatever their number.
+fn started(repo: &Repo) -> Result<BTreeMap<String, String>, String> {
+    let Some(main) = repo.main.as_ref().and_then(|m| repo.tip(m)) else { return Ok(BTreeMap::new()) };
+    let names = || repo.here.keys().chain(repo.origin.keys()).filter(|n| repo.main.as_ref() != Some(n));
+    let tips: BTreeMap<&String, &str> = names().filter_map(|n| Some((n, repo.seen(n)?))).collect();
+    if tips.is_empty() {
+        return Ok(BTreeMap::new());
+    }
+    let mut asked = String::new();
+    tips.values().for_each(|id| asked += &format!("{id}\n"));
+    asked += &format!("^{main}\n");
+    let said = repo.act_with(
+        false,
+        &["rev-list", "--first-parent", "--parents", "--stdin"],
+        Some(asked.as_bytes()),
+        "The branches could not be read.",
+    )?;
+    let parent: BTreeMap<&str, &str> = said
+        .lines()
+        .filter_map(|l| {
+            let mut ids = l.split(' ');
+            Some((ids.next()?, ids.next()?))
+        })
+        .collect();
+    let mut at: BTreeMap<&str, &String> = BTreeMap::new();
+    tips.iter().filter(|(_, id)| parent.contains_key(**id)).for_each(|(name, id)| {
+        at.entry(id).or_insert(name);
+    });
+    let from = |id: &str| std::iter::successors(parent.get(id), |id| parent.get(**id)).find_map(|id| at.get(id));
+    Ok(tips.iter().filter_map(|(name, id)| Some(((*name).clone(), (*from(id)?).clone()))).collect())
+}
+
+/// The name a branch gets from its kind and what one is going to work on.
+fn named(repo: &Repo, kind: &str, title: &str) -> Result<String, String> {
+    if !kind.is_empty() && !KINDS.contains(&kind) {
+        return Err(format!("`{kind}` is no kind of branch."));
+    }
     let name = slug(title);
     if name.is_empty() {
         return Err("Give the branch a title with letters or digits.".into());
     }
+    let name = if kind.is_empty() { name } else { format!("{kind}/{name}") };
     checked(&repo.top, &name)?;
     // `x` and `x/y` cannot both exist, and some machines confuse `X` with `x`.
-    let taken = |other: &&String| other.eq_ignore_ascii_case(&name) || other.to_lowercase().starts_with(&format!("{name}/"));
+    let taken = |other: &&String| {
+        let other = other.to_lowercase();
+        other == name || other.starts_with(&format!("{name}/")) || name.starts_with(&format!("{other}/"))
+    };
     if let Some(other) = repo.here.keys().chain(repo.origin.keys()).chain(&repo.branch).find(taken) {
         return Err(format!("There is already a branch called `{other}`: choose another title, or switch to it."));
     }
-    repo.act(&["switch", "--quiet", "--no-track", "-c", &name], None, "No branch was started.")?;
+    Ok(name)
+}
+
+/// Starts from the branch in use, or from `from`. What is not recorded comes along, when it fits there.
+pub fn start_branch(root: &Path, kind: &str, title: &str, from: Option<&str>) -> Result<String, String> {
+    let repo = Repo::open(root)?;
+    let name = named(&repo, kind, title)?;
+    let failed = "No branch was started.";
+    match from.filter(|f| repo.branch.as_deref() != Some(f)) {
+        None => repo.act(&["switch", "--quiet", "--no-track", "-c", &name], None, failed)?,
+        Some(from) => {
+            let to = repo.tip(from).ok_or_else(|| unknown(from))?;
+            repo.go(to, &["switch", "--quiet", "--no-track", "--no-overwrite-ignore", "-c", &name, to], failed)?
+        }
+    };
     let changed = repo.changed()?.len();
     let followed = if changed > 0 { format!(" {} not recorded yet came along.", files(changed)) } else { String::new() };
     Ok(format!("You are now on the new branch `{name}`.{followed}"))
+}
+
+/// Every folder of the project, the first one first.
+pub fn folders(root: &Path) -> Result<Vec<Folder>, String> {
+    let repo = Repo::open(root)?;
+    let said = repo.git(&["worktree", "list", "--porcelain", "-z"])?;
+    let same = |a: &Path, b: &Path| a == b || a.canonicalize().is_ok_and(|a| b.canonicalize().is_ok_and(|b| a == b));
+    said.split("\0\0")
+        .filter(|one| !one.trim_matches('\0').is_empty())
+        .enumerate()
+        .map(|(n, one)| {
+            let of = |key: &str| {
+                one.split('\0')
+                    .find_map(|l| l.strip_prefix(key).filter(|rest| rest.is_empty() || rest.starts_with(' ')))
+                    .map(str::trim_start)
+            };
+            let top = PathBuf::from(of("worktree").unwrap_or_default());
+            let gone = !top.is_dir();
+            let there = Repo { top: top.clone(), ..Repo::empty() };
+            let bare = of("bare").is_some();
+            Ok(Folder {
+                root: if repo.prefix.is_empty() { top.clone() } else { top.join(repo.prefix.trim_end_matches('/')) },
+                branch: of("branch").and_then(|b| b.strip_prefix("refs/heads/")).map(Into::into),
+                current: same(&top, &repo.top),
+                first: n == 0,
+                held: of("locked").is_some(),
+                gone,
+                changed: if gone || bare { 0 } else { there.changed()?.len() },
+                unkept: if gone || bare || n == 0 { vec![] } else { there.unkept()? },
+            })
+        })
+        .collect()
+}
+
+/// Opens a branch in a folder of its own, beside the project, and gives where the project is in it.
+/// With a title, the branch is a new one, started from `from`.
+pub fn add_folder(root: &Path, branch: Branching) -> Result<PathBuf, String> {
+    let repo = Repo::open(root)?;
+    let failed = "No folder was made.";
+    let name = match branch {
+        Branching::Known(name) => {
+            checked(&repo.top, name)?;
+            name.to_string()
+        }
+        Branching::New { kind, title, .. } => named(&repo, kind, title)?,
+    };
+    if let Some(folder) = repo.here.get(&name).and_then(|t| t.folder.as_ref()) {
+        return Err(format!("`{name}` is already open in another folder, {}: open that folder instead.", folder.display()));
+    }
+    let first = folders(root)?.into_iter().next().ok_or(failed)?;
+    let mut top = first.root;
+    // Back from the project to the top of the repository.
+    Path::new(&repo.prefix).components().for_each(|_| {
+        top.pop();
+    });
+    let called = top.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let place = top.with_file_name(format!("{called}-{}", slug(&name)));
+    if place.exists() {
+        let taken = format!("There is already something at {}: move it away first.", place.display());
+        return Err(format!("{failed} {taken}"));
+    }
+    let at = place.to_str().ok_or("The name of this folder cannot be read.")?;
+    let theirs = format!("refs/remotes/origin/{name}");
+    let to = match branch {
+        Branching::New { from, .. } => match from.or(repo.branch.as_deref()) {
+            Some(from) => repo.tip(from).ok_or_else(|| unknown(from))?.to_string(),
+            None => "HEAD".into(),
+        },
+        Branching::Known(_) => repo.tip(&name).ok_or_else(|| unknown(&name))?.to_string(),
+    };
+    let args: Vec<&str> = match branch {
+        Branching::New { .. } => vec!["worktree", "add", "--quiet", "--no-track", "-b", &name, at, &to],
+        Branching::Known(_) if repo.here.contains_key(&name) => vec!["worktree", "add", "--quiet", at, &name],
+        Branching::Known(_) => vec!["worktree", "add", "--quiet", "--track", "-b", &name, at, &theirs],
+    };
+    repo.go(&to, &args, failed)?;
+    Ok(place.join(&repo.prefix))
+}
+
+#[derive(Clone, Copy)]
+pub enum Branching<'a> {
+    Known(&'a str),
+    New { kind: &'a str, title: &'a str, from: Option<&'a str> },
+}
+
+/// Takes a folder away. Its branch stays, with all that was recorded. `seen` is what the person was
+/// told would go with it: a file git ignores that came since is not lost unknown to them.
+pub fn remove_folder(root: &Path, folder: &Path, seen: &[String]) -> Result<String, String> {
+    let repo = Repo::open(root)?;
+    let one = folders(root)?.into_iter().find(|f| f.root == folder).ok_or("This is no folder of the project any more.")?;
+    let refuse = |why: &str| Err(format!("The folder was not taken away: {why}"));
+    if one.first {
+        return refuse("all the others hang on it.");
+    }
+    if one.current {
+        return refuse("it is the one on screen. Open another one first.");
+    }
+    if one.held {
+        return refuse("someone asked git to keep it, perhaps an agent at work there.");
+    }
+    if one.changed > 0 {
+        return refuse(&format!("{} not recorded there. Open it and record first.", files(one.changed)));
+    }
+    let Some(branch) = one.branch.as_ref() else {
+        return refuse("it is on no branch, so what was recorded there would be lost. Open it and start a branch first.");
+    };
+    if one.unkept.iter().any(|f| !seen.contains(f)) {
+        return refuse("files that git ignores appeared there. Look at the list again.");
+    }
+    let mut top = one.root.clone();
+    Path::new(&repo.prefix).components().for_each(|_| {
+        top.pop();
+    });
+    let at = top.to_str().ok_or("The name of this folder cannot be read.")?;
+    repo.act(&["worktree", "remove", at], None, "The folder was not taken away.")?;
+    Ok(format!("The folder is gone. `{branch}` is still there, with all that was recorded."))
+}
+
+/// Deletes the copy here of a branch, once all it holds is on the server or in everyone's branch.
+pub fn delete_branch(root: &Path, name: &str) -> Result<String, String> {
+    let repo = Repo::open(root)?;
+    checked(&repo.top, name)?;
+    let here = repo.here.get(name).ok_or_else(|| format!("`{name}` is not on this machine: there is nothing to delete here."))?;
+    if repo.main.as_deref() == Some(name) {
+        return Err(format!("`{name}` is everyone's branch: it stays."));
+    }
+    if repo.branch.as_deref() == Some(name) {
+        return Err(format!("You are on `{name}`: work on another branch first."));
+    }
+    if let Some(folder) = &here.folder {
+        return Err(format!("`{name}` is open in another folder, {}: take that folder away first.", folder.display()));
+    }
+    let sent = repo.origin.get(name).is_some_and(|o| repo.holds(&here.id, &o.id));
+    let main = repo.main.as_ref().and_then(|m| repo.tip(m));
+    if !sent && !main.is_some_and(|m| repo.holds(&here.id, m) || repo.adds_nothing(&here.id, m)) {
+        return Err(format!("`{name}` was not deleted: it holds work that is nowhere else. Work on it and send it first."));
+    }
+    repo.act(&["branch", "--quiet", "-D", "--", name], None, "The branch was not deleted.")?;
+    Ok(if repo.origin.contains_key(name) {
+        format!("`{name}` is no longer on this machine. It is still on the server.")
+    } else {
+        format!("`{name}` is deleted: everyone's branch holds all it said.")
+    })
 }
 
 pub fn switch_branch(root: &Path, name: &str) -> Result<String, String> {
@@ -513,7 +842,7 @@ pub fn record(root: &Path, message: &str, paths: &[String]) -> Result<String, St
     let list = |all: &[&str]| all.iter().map(|p| format!("{p}\0")).collect::<String>().into_bytes();
     let all: Vec<&str> = changed.iter().map(|c| c.path.as_str()).filter(|c| paths.iter().any(|p| p == c)).collect();
     let known = call(&repo.top, &["ls-files", "-z"], None)?.stdout;
-    let known: std::collections::BTreeSet<&[u8]> = known.split(|b| *b == 0).collect();
+    let known: BTreeSet<&[u8]> = known.split(|b| *b == 0).collect();
     let new: Vec<&str> = changed
         .iter()
         .filter(|c| c.what == What::Added && all.contains(&c.path.as_str()) && !known.contains(c.path.as_bytes()))
@@ -562,23 +891,29 @@ pub fn receive(root: &Path) -> Result<String, String> {
     repo.bring(&theirs, &format!("`{on}` on `origin`"))
 }
 
-/// Brings what everyone shares since this branch began.
-pub fn catch_up(root: &Path) -> Result<String, String> {
+/// Brings what everyone shares since this branch began, or what is on the branch named.
+pub fn catch_up(root: &Path, with: Option<&str>) -> Result<String, String> {
     let repo = Repo::open(root)?;
     repo.on()?;
     repo.shared()?;
     repo.fetch()?;
     // The first fetch of a project may be what makes its main branch known.
-    let main = Repo::open(root)?.main.unwrap_or_default();
+    let main = with.map(Into::into).or(Repo::open(root)?.main).unwrap_or_default();
+    if with.is_some() {
+        checked(&repo.top, &main)?;
+    }
     let theirs = format!("refs/remotes/origin/{main}");
     if main.is_empty() || repo.git(&["rev-parse", "-q", "--verify", &theirs]).is_err() {
-        return Err("`origin` has no main branch to catch up with.".into());
+        return Err(match with {
+            Some(name) => unknown(name),
+            None => "`origin` has no main branch to catch up with.".into(),
+        });
     }
     repo.bring(&theirs, &format!("`{main}` on `origin`"))
 }
 
 /// Opens a draft pull request with `gh`, the command of GitHub, and gives its address.
-pub fn propose(root: &Path, gh: &str, title: &str, body: &str) -> Result<String, String> {
+pub fn propose(root: &Path, gh: &str, title: &str, body: &str, into: Option<&str>) -> Result<String, String> {
     let repo = Repo::open(root)?;
     let on = repo.apart_from_main("propose")?;
     let title = title.trim();
@@ -586,7 +921,13 @@ pub fn propose(root: &Path, gh: &str, title: &str, body: &str) -> Result<String,
         return Err("Give the proposal a title.".into());
     }
     repo.shared()?;
-    let main = repo.main.as_deref().ok_or(NO_MAIN)?;
+    let main = repo.toward(into)?.0;
+    if main == on {
+        return Err(format!("`{on}` cannot be proposed to itself: choose another branch."));
+    }
+    if into.is_some() && !repo.origin.contains_key(main) {
+        return Err(format!("`{main}` was never sent: nothing can be proposed to it yet."));
+    }
     let (Some(here), Some(shared)) = (repo.here.get(on), repo.tip(main)) else {
         return Err("Nothing is recorded yet, so there is nothing to propose.".into());
     };
@@ -629,7 +970,8 @@ pub fn pull_request(root: &Path, gh: &str) -> Result<Option<PullRequest>, String
 }
 
 fn asked(repo: &Repo, gh: &str, on: &str) -> Result<Option<PullRequest>, String> {
-    let said = github(repo, gh, &["pr", "list", &format!("--head={on}"), "--state=open", "--json=number,title,url,isDraft,state"])?;
+    let said =
+        github(repo, gh, &["pr", "list", &format!("--head={on}"), "--state=open", "--json=number,title,url,isDraft,state,baseRefName"])?;
     let all: Vec<PullRequest> = serde_json::from_str(&said).map_err(|e| format!("The answer of GitHub could not be read: {e}"))?;
     Ok(all.into_iter().find(|p| is_web(&p.url)))
 }

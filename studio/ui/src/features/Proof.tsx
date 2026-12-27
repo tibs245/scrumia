@@ -4,6 +4,7 @@ import { t, worded } from "~/lib/language";
 import { isProvable, type Rule, ruleHref, useProject } from "~/lib/model";
 import { Icon } from "~/ui/Icon";
 import { Prose } from "~/ui/text";
+import { WhyRule } from "./WhyRule";
 
 const list = css({ display: "grid", gap: "1", mt: "1", pl: "3", borderLeft: "2px solid", borderLeftColor: "border", fontSize: "sm" });
 const quiet = css({ display: "inline-flex", gap: "2", minHeight: "6", lineHeight: "snug", _hover: { color: "accent" } });
@@ -27,6 +28,12 @@ export function Proofs({ r }: { r: Rule }) {
   const all = checks ? m.proven(r) : m.proofs(r);
   return (
     <>
+      {isProvable(r.f) && (
+        <div>
+          <b className={css({ fontSize: "sm" })}>{t("Why it exists")}</b>
+          <WhyRule r={r} />
+        </div>
+      )}
       {all.length > 0 && (
         <div data-proofs="">
           <b className={css({ fontSize: "sm" })}>{checks ? t("What it proves") : t("What proves it")}</b>

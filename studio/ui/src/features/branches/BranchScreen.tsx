@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { SwitchTo } from "~/features/StartBranch";
-import { plural, rich, t, worded } from "~/lib/language";
+import { SwitchTo } from "~/features/SwitchTo";
+import { dayOf, plural, rich, t, worded } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { branchQueries, workspaceQueries } from "~/lib/queries";
 import { reason, told } from "~/lib/told";
@@ -17,6 +17,7 @@ import { Standing } from "~/ui/Standing";
 import { CHANGED, STATE, STATE_ICON, VIEW_ICON } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { H3, None, Prose, Soft, Spec } from "~/ui/text";
+import { Changelogs } from "./Moves";
 
 const WhatTag = ({ what }: { what: What }) => <Tag icon={CHANGED[what][1]}>{t(CHANGED[what][0])}</Tag>;
 
@@ -217,6 +218,25 @@ export function BranchScreen({ name }: { name: string }) {
               <Changes key={b.id} b={b} />
             ))}
           </Stack>
+        </Part>
+      )}
+      {v.changelogs.length > 0 && (
+        <Part sign="scroll-text" title={t("What the changelogs gain")} n={v.changelogs.length}>
+          <Changelogs all={v.changelogs} />
+        </Part>
+      )}
+      {v.records.length > 0 && (
+        <Part sign="git-commit-horizontal" title={t("Its records")} n={v.records.length} says={t("Step by step, the latest first.")}>
+          <ul className={lot}>
+            {v.records.map((r, i) => (
+              <li key={i} className={css({ py: "2", px: "4", "& + &": { borderTop: "1px solid", borderTopColor: "border" } })}>
+                <span lang="">{r.title}</span>{" "}
+                <small className={css({ color: "text-soft" })}>
+                  <span lang="">{r.who}</span>, {dayOf(r.when)}
+                </small>
+              </li>
+            ))}
+          </ul>
         </Part>
       )}
       {v.proposals.length > 0 && (

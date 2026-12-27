@@ -1,25 +1,35 @@
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
+import { openStart } from "~/features/StartBranch";
 import { plural, rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
-import { pullRequestQueries, useCatchUp, usePropose, useReceive, useRecord, useSend } from "~/lib/queries";
+import { branchQueries, pullRequestQueries, useCatchUp, usePropose, useReceive, useRecord, useSend } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import { reason } from "~/lib/told";
-import type { Branch, Changed, Workspace } from "~/lib/types";
+import type { Branch, BranchView, Changed, Workspace } from "~/lib/types";
 import { Card } from "~/ui/Card";
-import { Button, Input, Textarea } from "~/ui/controls";
+import { Button, Input, Select, Textarea } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { Part, Row } from "~/ui/layout";
 import { outside } from "~/ui/links";
 import { CHANGED } from "~/ui/states";
-import { Tag } from "~/ui/Tag";
-import { H3, Soft } from "~/ui/text";
+import { H3, Id, Prose, Soft } from "~/ui/text";
 import { FileNamed } from "./FileNamed";
+import { bodyFor, messageFor, titleFor, whole } from "./writing";
 
-/** One move: what it does in plain words, the word git has for it, and whether there is anything to do. */
+const head = css({ display: "flex", alignItems: "center", gap: "2" });
+const Git = ({ children }: { children: string }) => (
+  <small
+    className={css({ color: "text-faint", fontFamily: "mono", fontSize: "xs", fontWeight: "body" })}
+    title={t("The word git has for it")}
+  >
+    {children}
+  </small>
+);
+/** One move: whether there is anything to do, then what it does in plain words, with the word git has for it. */
 function Move({
   icon,
   name,
@@ -27,33 +37,51 @@ function Move({
   says,
   state,
   waits,
+  action,
   children,
 }: {
   icon: string;
   name: string;
   git: string;
   says: string;
-  state: string;
+  state: ReactNode;
   waits?: boolean;
+  action?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <Card data-move={git}>
-      <H3 className={css({ display: "flex", alignItems: "center", gap: "2" })}>
-        <Icon name={icon} />
-        {name}
-        <small
-          className={css({ ml: "auto", color: "text-faint", fontFamily: "mono", fontSize: "xs", fontWeight: "body" })}
-          title={t("The word git has for it")}
-        >
-          {git}
-        </small>
-      </H3>
+    <section className={css({ display: "grid", gap: "2", pt: "3", borderTop: "1px solid", borderTopColor: "border" })} data-move={git}>
+      <div className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "3" })}>
+        <div className={css({ flex: "1 1 240px" })}>
+          <H3 className={head}>
+            <Icon name={icon} />
+            {name}
+            <Git>{git}</Git>
+          </H3>
+          <p className={waits ? css({ color: "human", fontWeight: "strong" }) : css({ color: "text-soft" })}>{state}</p>
+        </div>
+        {action}
+      </div>
       <Soft small>{says}</Soft>
-      <p className={waits ? css({ color: "human", fontWeight: "strong" }) : undefined}>{state}</p>
       {children}
-    </Card>
+    </section>
   );
+}
+
+/** What the changelogs gain, for who will read them after. */
+export function Changelogs({ all }: { all: BranchView["changelogs"] }) {
+  return all.map((c) => (
+    <div key={c.path} className={css({ display: "grid", gap: "1" })} data-changelog={c.path}>
+      <Id>{c.path}</Id>
+      <div className={css({ borderLeft: "3px solid", borderLeftColor: "accent", pl: "3", maxWidth: "76ch" })} lang="">
+        {whole(c.added).map((l, i) => (
+          <p key={i} className={/^#/.test(l) ? css({ fontWeight: "strong" }) : undefined}>
+            <Prose>{l.replace(/^#+ /, "").replace(/^(\s*)[-*] /, "$1• ")}</Prose>
+          </p>
+        ))}
+      </div>
+    </div>
+  ));
 }
 
 function Named({ c, m }: { c: Changed; m: Model }) {
@@ -73,18 +101,18 @@ function Record({ w }: { w: Workspace }) {
   // The specs are what one works on here; the rest may be someone else's work under way, so it is left for them to choose.
   const [specs, others] = [w.changed.filter((c) => c.specs), w.changed.filter((c) => !c.specs)];
   const form = useForm({
-    defaultValues: { message: "", left: [] as string[], taken: [] as string[] },
-    onSubmit: ({ value }) =>
-      record.mutate(
-        {
-          message: value.message,
-          paths: [...specs.filter((c) => !value.left.includes(c.path)), ...others.filter((c) => value.taken.includes(c.path))].map(
-            (c) => c.path,
-          ),
-        },
-        { onSuccess: () => form.reset() },
-      ),
+    // Nothing written yet: the sentence proposed follows what is chosen.
+    defaultValues: { message: null as string | null, left: [] as string[], taken: [] as string[] },
+    onSubmit: ({ value }) => {
+      const files = chosen(value);
+      record.mutate({ message: value.message ?? messageFor(m, files), paths: files.map((c) => c.path) }, { onSuccess: () => form.reset() });
+    },
   });
+  // The files move while one writes: only those still there count.
+  const chosen = ({ left, taken }: { left: string[]; taken: string[] }) => [
+    ...specs.filter((c) => !left.includes(c.path)),
+    ...others.filter((c) => taken.includes(c.path)),
+  ];
   const list = (all: Changed[], field: "left" | "taken") => (
     <form.Field name={field}>
       {(f) => (
@@ -120,44 +148,99 @@ function Record({ w }: { w: Workspace }) {
       {others.length > 0 && (
         <Fold title={t("{files} outside the specs", { files: plural(others.length, "file") })}>{list(others, "taken")}</Fold>
       )}
-      <label htmlFor="message">
-        <b>{t("What changed, in a few words")}</b>
-      </label>
-      <form.Field name="message">
-        {(f) => <Input id="message" required value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />}
-      </form.Field>
-      <form.Subscribe
-        selector={({ values }) =>
-          // The files move while one writes: only those still there count.
-          specs.filter((c) => !values.left.includes(c.path)).length + others.filter((c) => values.taken.includes(c.path)).length
-        }
-      >
-        {(n) => (
-          <div>
-            <Button type="submit" look="go" disabled={record.isPending || !n}>
-              {n ? t("Record {files}", { files: plural(n, "file") }) : t("Choose a file")}
-            </Button>
-          </div>
-        )}
+      <form.Subscribe selector={({ values }) => values}>
+        {(values) => {
+          const files = chosen(values);
+          return (
+            <>
+              <label htmlFor="message">
+                <b>{t("What changed, in a few words")}</b>
+              </label>
+              <Textarea
+                id="message"
+                rows={2}
+                required
+                value={values.message ?? messageFor(m, files)}
+                onChange={(e) => form.setFieldValue("message", e.target.value)}
+              />
+              {values.message === null && files.length > 0 && (
+                <Soft small>{t("Written from the files chosen. Change it as you like.")}</Soft>
+              )}
+              <div>
+                <Button type="submit" look="go" disabled={record.isPending || !files.length}>
+                  {files.length ? t("Record {files}", { files: plural(files.length, "file") }) : t("Choose a file")}
+                </Button>
+              </div>
+            </>
+          );
+        }}
       </form.Subscribe>
     </form>
   );
 }
 
-function Propose({ mine }: { mine?: Branch }) {
-  const open = useQuery(pullRequestQueries.all());
+const written = css({ display: "grid", gap: "1" });
+/** Filled with what the branch says of itself, for the person to correct. Drawn once that is read. */
+function Draft({ v, into }: { v: BranchView; into: string }) {
+  const m = useProject();
   const propose = usePropose({ onSuccess: () => say(t("The draft is proposed.")), onError: failed });
-  const form = useForm({ defaultValues: { title: "", body: "" }, onSubmit: ({ value }) => propose.mutate(value) });
+  const form = useForm({
+    defaultValues: { title: titleFor(v), body: bodyFor(m, v) },
+    onSubmit: ({ value }) => propose.mutate({ ...value, into }),
+  });
+  return (
+    <form
+      className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "3" })}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void form.handleSubmit();
+      }}
+    >
+      <Soft small>{t("Written from what the branch changes. Correct it as you like.")}</Soft>
+      <form.Field name="title">
+        {(f) => (
+          <label className={written}>
+            <b>{t("Its title")}</b>
+            <Input required value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />
+          </label>
+        )}
+      </form.Field>
+      <form.Field name="body">
+        {(f) => (
+          <label className={written}>
+            <b>{t("What the reader has to know")}</b>
+            <Textarea rows={10} value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />
+          </label>
+        )}
+      </form.Field>
+      <div>
+        <Button type="submit" look="go" disabled={propose.isPending}>
+          {t("Send and propose to {branch}", { branch: into })}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function Propose({ v, into }: { v?: BranchView; into: string }) {
+  const open = useQuery(pullRequestQueries.all());
   const pr = open.data;
-  const says = t("Shows your work to the others for reading. As a draft, nothing is merged.");
+  const asked = {
+    icon: "git-pull-request-draft",
+    name: t("Propose"),
+    git: "pull request",
+    says: t("Shows your work to the others for reading. As a draft, nothing is merged."),
+  };
   if (pr)
     return (
       <Move
-        icon="git-pull-request-draft"
-        name={t("Propose")}
-        git="pull request"
-        says={says}
-        state={pr.draft ? t("Proposed as a draft.") : t("Proposed, ready to be read.")}
+        {...asked}
+        state={
+          <>
+            {pr.draft ? t("Proposed as a draft.") : t("Proposed, ready to be read.")}{" "}
+            {pr.into && rich("It is for {branch}.", { branch: <b lang="">{pr.into}</b> })}
+          </>
+        }
       >
         <p>
           <a {...outside(pr.url)} lang="">
@@ -168,59 +251,117 @@ function Propose({ mine }: { mine?: Branch }) {
     );
   return (
     <Move
-      icon="git-pull-request-draft"
-      name={t("Propose")}
-      git="pull request"
-      says={says}
+      {...asked}
       state={
-        open.isLoading ? t("Asking GitHub…") : mine?.ahead ? t("Not proposed yet.") : t("Nothing to propose yet: record something first.")
+        open.isLoading ? t("Asking GitHub…") : v?.ahead ? t("Not proposed yet.") : t("Nothing to propose yet: record something first.")
       }
     >
       {open.error && <Soft small>{reason(open.error)}</Soft>}
-      {!open.isLoading && Boolean(mine?.ahead) && (
+      {!open.isLoading && v && v.ahead > 0 && (
         <Fold title={t("Propose a draft")}>
-          <form
-            className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "3" })}
-            onSubmit={(e) => {
-              e.preventDefault();
-              void form.handleSubmit();
-            }}
-          >
-            <form.Field name="title">
-              {(f) => (
-                <label className={css({ display: "grid", gap: "1" })}>
-                  <b>{t("Its title")}</b>
-                  <Input required value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />
-                </label>
-              )}
-            </form.Field>
-            <form.Field name="body">
-              {(f) => (
-                <label className={css({ display: "grid", gap: "1" })}>
-                  <b>{t("What the reader has to know")}</b>
-                  <Textarea rows={4} value={f.state.value} onChange={(e) => f.handleChange(e.target.value)} />
-                </label>
-              )}
-            </form.Field>
-            <div>
-              <Button type="submit" look="go" disabled={propose.isPending}>
-                {t("Send and propose")}
-              </Button>
-            </div>
-          </form>
+          <Draft key={`${v.name} ${into} ${v.records.length}`} v={v} into={into} />
         </Fold>
       )}
     </Move>
   );
 }
 
-/** The four moves in the order one makes them, on the branch the person is on. */
-export function Moves({ w, mine }: { w: Workspace; mine?: Branch }) {
+/** Everything that goes between here and the others, with the branch it is for chosen once. */
+function Share({ w, all }: { w: Workspace; all: Branch[] }) {
   const on = { onSuccess: say, onError: failed };
   const [receive, send, catchUp] = [useReceive(on), useSend(on), useCatchUp(on)];
+  const [chosen, setChosen] = useState<string>();
+  const everyones = w.branch === w.main;
+  const targets = all.filter((b) => !b.current && b.published);
+  const into = targets.find((b) => b.name === chosen)?.name ?? w.main ?? "";
+  const apart = Boolean(w.branch && !everyones && into);
+  const { data: v, error } = useQuery({ ...branchQueries.detail(w.branch ?? "", into), enabled: apart });
+  if (!w.remote)
+    return (
+      <Card data-share-card="">
+        <H3>{t("With the others")}</H3>
+        <p>{t("This project is on this machine only.")}</p>
+      </Card>
+    );
+  return (
+    <Card data-share-card="">
+      <div className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
+        <H3 className={head}>
+          <Icon name="users" />
+          {t("With the others")}
+        </H3>
+        {apart && (
+          <Select label={t("My work is for")} value={into} onChange={(e) => setChosen(e.target.value)} data-into="">
+            {targets.map((b) => (
+              <option key={b.name} value={b.name}>
+                {b.main ? t("{main}, everyone's branch", { main: b.name }) : b.name}
+              </option>
+            ))}
+          </Select>
+        )}
+      </div>
+      {error && <Soft small>{reason(error)}</Soft>}
+      <Move
+        icon="cloud-download"
+        name={t("Receive")}
+        git="pull"
+        says={t("Brings here what the others sent on this branch.")}
+        state={w.behind ? plural(w.behind, "record to receive", "records to receive") : t("Nothing new as last heard.")}
+        waits={w.behind > 0}
+        action={
+          <Button disabled={receive.isPending || !w.published} onClick={() => receive.mutate()}>
+            {t("Receive")}
+          </Button>
+        }
+      >
+        {v && v.behind > 0 && (
+          <Row>
+            <span>{t("{branch} has moved on by {changes}.", { branch: into, changes: plural(v.behind, "record") })}</span>
+            <Button
+              look="soft"
+              disabled={catchUp.isPending}
+              title={t("Brings here what changed there since this one began.")}
+              onClick={() => catchUp.mutate({ with: into })}
+              data-catch-up=""
+            >
+              {t("Catch up with {main}", { main: into })}
+            </Button>
+          </Row>
+        )}
+      </Move>
+      {!everyones && w.branch && (
+        <>
+          <Move
+            icon="cloud-upload"
+            name={t("Send")}
+            git="push"
+            says={t("Puts what you recorded where the others can see it.")}
+            state={w.ahead ? plural(w.ahead, "record to send", "records to send") : t("Everything recorded is sent.")}
+            waits={w.ahead > 0}
+            action={
+              <Button disabled={send.isPending || !w.ahead} onClick={() => send.mutate()}>
+                {t("Send")}
+              </Button>
+            }
+          />
+          <Propose v={v} into={into} />
+          {v && v.changelogs.length > 0 && (
+            <Fold title={t("What the changelogs gain")} data-changelogs="">
+              <div className={css({ display: "grid", gap: "4", maxHeight: "420px", overflowY: "auto" })}>
+                <Changelogs all={v.changelogs} />
+              </div>
+            </Fold>
+          )}
+        </>
+      )}
+    </Card>
+  );
+}
+
+/** Keeping one's work, then sharing it, on the branch the person is on. */
+export function Moves({ w, all }: { w: Workspace; all: Branch[] }) {
   const everyones = w.branch === w.main;
   const n = w.changed.length;
-  const alone = !w.remote && t("This project is on this machine only.");
   return (
     <Part
       sign="map-pin"
@@ -230,75 +371,34 @@ export function Moves({ w, mine }: { w: Workspace; mine?: Branch }) {
       <div
         className={css({
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(290px, 100%), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
           gap: "4",
           alignItems: "start",
         })}
       >
-        <Move
-          icon="cloud-download"
-          name={t("Receive")}
-          git="pull"
-          says={t("Brings here what the others sent on this branch.")}
-          state={alone || (w.behind ? plural(w.behind, "record to receive", "records to receive") : t("Nothing new as last heard."))}
-          waits={w.behind > 0}
-        >
-          {w.remote && (
-            <Row>
-              <Button disabled={receive.isPending || !w.published} onClick={() => receive.mutate()}>
-                {t("Receive")}
-              </Button>
-              {!everyones && Boolean(mine?.behind) && (
-                <Button
-                  look="bare"
-                  disabled={catchUp.isPending}
-                  title={t("Brings here what changed on everyone's branch since this one began.")}
-                  onClick={() => catchUp.mutate()}
-                >
-                  {t("Catch up with {main}", { main: w.main ?? "main" })}
-                </Button>
-              )}
-            </Row>
-          )}
-        </Move>
-        <Move
-          icon="save"
-          name={t("Record")}
-          git="commit"
-          says={t("Keeps a step of your work, with a sentence to find it again. On this machine only.")}
-          state={n ? t("{files} changed and not recorded.", { files: plural(n, "file") }) : t("Everything is recorded.")}
-          waits={n > 0}
-        >
+        <Card data-move="commit">
+          <H3 className={head}>
+            <Icon name="save" />
+            {t("Record")}
+            <Git>commit</Git>
+          </H3>
+          <p className={n ? css({ color: "human", fontWeight: "strong" }) : css({ color: "text-soft" })}>
+            {n ? t("{files} changed and not recorded.", { files: plural(n, "file") }) : t("Everything is recorded.")}
+          </p>
+          <Soft small>{t("Keeps a step of your work, with a sentence to find it again. On this machine only.")}</Soft>
           {n > 0 &&
             (everyones || !w.branch ? (
-              <Tag tone="waits" icon="git-branch-plus" className={css({ justifySelf: "start" })}>
-                {t("Start a branch first, below")}
-              </Tag>
+              <Row>
+                <span>{t("Start a branch first: what you changed comes along.")}</span>
+                <Button look="soft" icon="git-branch-plus" onClick={openStart}>
+                  {t("Start a branch")}
+                </Button>
+              </Row>
             ) : (
               <Record w={w} />
             ))}
-        </Move>
-        {!everyones && w.branch && (
-          <>
-            <Move
-              icon="cloud-upload"
-              name={t("Send")}
-              git="push"
-              says={t("Puts what you recorded where the others can see it.")}
-              state={alone || (w.ahead ? plural(w.ahead, "record to send", "records to send") : t("Everything recorded is sent."))}
-              waits={w.ahead > 0}
-            >
-              {w.remote && (
-                <div>
-                  <Button disabled={send.isPending || !w.ahead} onClick={() => send.mutate()}>
-                    {t("Send")}
-                  </Button>
-                </div>
-              )}
-            </Move>
-            {w.remote && <Propose mine={mine} />}
-          </>
-        )}
+        </Card>
+        <Share w={w} all={all} />
       </div>
     </Part>
   );

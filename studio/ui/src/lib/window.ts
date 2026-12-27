@@ -14,6 +14,7 @@ import type {
   PullRequest,
   Sent,
   SettingValue,
+  SideFolder,
   Studio,
   Unread,
   Workspace,
@@ -22,6 +23,8 @@ import type {
 export type Kept = { path: string | null; chosen: Record<string, string> };
 export type Opened = { title: string; body: string }[];
 /** What the window answers, as `studio/app/src/main.rs` names it. */
+/** Where from: the branch in use when nothing is said. */
+export type Starting = { kind: string; title: string; from?: string };
 type Commands = {
   studio: () => Studio;
   projects: () => KnownProject[];
@@ -37,7 +40,8 @@ type Commands = {
   forget: (x: { root: string }) => void;
   workspace: () => Workspace;
   branches: () => Branch[];
-  branch: (x: { name: string }) => BranchView;
+  branch: (x: { name: string; against?: string }) => BranchView;
+  folders: () => SideFolder[];
   pull_request: () => PullRequest | null;
   tickets: (x: { finished: boolean }) => Board;
   page: (x: { id: string }) => string;
@@ -74,13 +78,19 @@ type Commands = {
   write_area: (x: { area: AreaSent }) => void;
   translate: (x: { to: string; texts: string[] }) => (string | null)[];
   changes: () => string;
-  start_branch: (x: { title: string }) => string;
+  start_branch: (x: Starting) => string;
+  /** The same in a folder of its own, whose place it gives. */
+  start_apart: (x: Starting) => string;
+  add_folder: (x: { name: string }) => string;
+  /** `seen` is what the person was told would go with it. */
+  remove_folder: (x: { folder: string; seen: string[] }) => string;
+  delete_branch: (x: { name: string }) => string;
   switch_branch: (x: { name: string }) => string;
   record: (x: { message: string; paths: string[] }) => string;
   send: () => string;
   receive: () => string;
-  catch_up: () => string;
-  propose: (x: { title: string; body: string }) => string;
+  catch_up: (x: { with?: string }) => string;
+  propose: (x: { title: string; body: string; into?: string }) => string;
   browse: (x: { address: string }) => void;
 };
 

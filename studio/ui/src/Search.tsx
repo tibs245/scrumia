@@ -5,13 +5,13 @@ import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useDeferredValue, useMemo, useRef, useState } from "react";
 import { css } from "styled-system/css";
 import { nearly } from "~/features/nearly";
-import { closest, asked as words } from "~/lib/closeness";
-import { short, t } from "~/lib/language";
+import { closest } from "~/lib/closeness";
+import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { browse, nearQueries } from "~/lib/queries";
 import { RECORDS, type RecordKind } from "~/lib/records";
 import { failed } from "~/lib/say";
-import { opens, signOf, useAnswers } from "~/lib/search";
+import { opens, signOf, understood, useAnswers } from "~/lib/search";
 import { createStore, useStore } from "~/lib/store";
 import type { Brick, Hit, Near } from "~/lib/types";
 import { live } from "~/lib/window";
@@ -42,7 +42,8 @@ const close = () => search.set((s) => ({ ...s, open: false }));
 const RECORD_KINDS = Object.keys(RECORDS) as RecordKind[];
 const isLink = (text: string) => live && text.startsWith("scrumia://");
 
-type Option = { name: string; href: string; note?: string; sign: ReactNode; around?: string; outside?: boolean };
+/** `under` is a whole sentence said below the name. */
+type Option = { name: string; under?: string; href: string; note?: string; sign: ReactNode; around?: string; outside?: boolean };
 type Found = [title: string, options: Option[]];
 
 function named(m: Model, text: string, leads: string | null): Found[] {
@@ -53,7 +54,7 @@ function named(m: Model, text: string, leads: string | null): Found[] {
         [{ name: t("Open this shared page"), href: sharedAt(text), note: text.slice(10).split("?")[0], sign: <Icon name="share" /> }],
       ],
     ];
-  const asked = words(text);
+  const asked = understood(m, text).words;
   const places = MENU.flatMap(([, all]) => all)
     .filter((p) => isThere(p, m))
     .map((p): Option => ({ name: t(PLACES[p].name), href: PLACES[p].href, note: t(PLACES[p].note), sign: <Icon name={PLACES[p].icon} /> }));
@@ -98,9 +99,13 @@ function named(m: Model, text: string, leads: string | null): Found[] {
         RECORDS[kind].title,
         closest(
           asked,
-          RECORDS[kind]
-            .all(m)
-            .map(({ id, name, note }) => ({ name, note, href: `#/${kind}/${id}`, sign: <Icon name={RECORDS[kind].icon} /> })),
+          RECORDS[kind].all(m).map(({ id, name, note, around }) => ({
+            name,
+            note,
+            around,
+            href: `#/${kind}/${id}`,
+            sign: <Icon name={RECORDS[kind].icon} />,
+          })),
           4,
         ),
       ],
@@ -135,7 +140,7 @@ function withHits(m: Model, groups: Found[], hits: Hit[], text: string, meant: N
   const all = hits.filter((x) => x.source === "brick" || x.source === "legacy");
   const rules: Option[] = all
     .slice(0, 5)
-    .map((x) => ({ name: short(x.text.replaceAll("`", ""), 110), href: `${opens(m, x)}?${x.at}`, note: x.title, sign: signOf(m, x) }));
+    .map((x) => ({ name: x.title, under: x.text.replaceAll("`", ""), href: `${opens(m, x)}?${x.at}`, sign: signOf(m, x) }));
   if (all.length > rules.length)
     rules.push({
       name: t("Every rule close to “{words}”", { words: text }),
@@ -259,6 +264,11 @@ function Answers({ leads }: { leads: string | null }) {
         }}
         className={css({ overflowY: "auto", p: "2", outline: "none" })}
       >
+        {answers.instead && groups.length > 0 && (
+          <p role="status" className={hint} data-instead="">
+            {t("Nobody writes “{words}” here. Shown instead: “{others}”.", { words: asked, others: answers.instead })}
+          </p>
+        )}
         {groups.map(([title, all]) => (
           <Combobox.ItemGroup key={title} aria-label={t(title)}>
             <Combobox.ItemGroupLabel className={hint}>{t(title)}</Combobox.ItemGroupLabel>
@@ -266,7 +276,8 @@ function Answers({ leads }: { leads: string | null }) {
               <Combobox.Item key={x.href} item={x} className={option} data-href={x.href}>
                 {x.sign}
                 <span data-what="" className={css({ flex: "1", minWidth: "0" })}>
-                  {x.name}
+                  {x.under ? <b>{x.name}</b> : x.name}
+                  {x.under && <span className={css({ display: "block", color: "text-soft" })}>{x.under}</span>}
                 </span>
                 {x.note && <small>{x.note}</small>}
               </Combobox.Item>

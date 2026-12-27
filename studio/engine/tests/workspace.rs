@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::fresh::{self, Where};
+use scrumia_spec::workspace::Branching;
 use scrumia_spec::{branch, edit, link, projects, workspace, Project};
 use std::collections::BTreeMap;
 use std::fs;
@@ -134,8 +135,8 @@ fn a_project_may_be_a_folder_of_a_larger_repository() {
     write(&at, RULE, &QUEUE.replace("One write", "A write"));
     assert_eq!(changed(&at), [(format!("docs/{RULE}"), "changed", true)]);
     assert_eq!(Project::at_revision(&at, "HEAD").unwrap().bricks.len(), 2);
-    workspace::start_branch(&at, "Docs").unwrap();
-    assert_eq!(branch::read(&at, Some("docs")).unwrap().bricks[0].facts[0].after.as_deref(), Some("A write at a time."));
+    workspace::start_branch(&at, "", "Docs", None).unwrap();
+    assert_eq!(branch::read(&at, Some("docs"), None).unwrap().bricks[0].facts[0].after.as_deref(), Some("A write at a time."));
     workspace::record(&at, "x", &paths(&[&format!("docs/{RULE}")])).unwrap();
     assert_eq!(status(&at), "");
 }
@@ -203,15 +204,15 @@ fn starting_a_branch_takes_along_what_is_not_recorded() {
     let at = p.ana();
     write(&at, "notes.txt", "two\n");
     assert_eq!(
-        workspace::start_branch(&at, "Sonner la nuit ?").unwrap(),
+        workspace::start_branch(&at, "", "Sonner la nuit ?", None).unwrap(),
         "You are now on the new branch `sonner-la-nuit`. 1 file not recorded yet came along."
     );
     assert_eq!((workspace::current(&at).as_deref(), status(&at).as_str()), (Some("sonner-la-nuit"), " M notes.txt"));
-    refused(workspace::start_branch(&at, "Sonner la nuit"), "already a branch called `sonner-la-nuit`");
-    refused(workspace::start_branch(&at, "Main"), "already a branch called `main`");
-    refused(workspace::start_branch(&at, "?!"), "title with letters or digits");
+    refused(workspace::start_branch(&at, "", "Sonner la nuit", None), "already a branch called `sonner-la-nuit`");
+    refused(workspace::start_branch(&at, "", "Main", None), "already a branch called `main`");
+    refused(workspace::start_branch(&at, "", "?!", None), "title with letters or digits");
     git(&at, &["branch", "feat/x"]);
-    refused(workspace::start_branch(&at, "feat"), "already a branch called `feat/x`");
+    refused(workspace::start_branch(&at, "", "feat", None), "already a branch called `feat/x`");
 }
 
 #[test]
@@ -259,7 +260,7 @@ fn recording_takes_the_files_named_and_no_other() {
     let p = Place::new();
     let at = p.ana();
     refused(workspace::record(&at, "x", &paths(&["notes.txt"])), "`main` is everyone's branch: start a branch first");
-    workspace::start_branch(&at, "a").unwrap();
+    workspace::start_branch(&at, "", "a", None).unwrap();
     write(&at, "staged.txt", "someone else's");
     write(&at, "notes.txt", "two\n");
     git(&at, &["add", "staged.txt", "notes.txt"]);
@@ -285,7 +286,7 @@ fn recording_takes_the_files_named_and_no_other() {
 fn a_check_of_the_project_that_refuses_leaves_everything_as_it_was() {
     let p = Place::new();
     let at = p.ana();
-    workspace::start_branch(&at, "a").unwrap();
+    workspace::start_branch(&at, "", "a", None).unwrap();
     script(&at.join(".git/hooks/pre-commit"), "echo the specs do not hold; exit 1");
     write(&at, "new.txt", "x");
     write(&at, "notes.txt", "two\n");
@@ -317,7 +318,7 @@ fn nothing_is_recorded_without_a_branch_or_a_name() {
     write(&at, "notes.txt", "two\n");
     git(&at, &["checkout", "-q", "--detach"]);
     refused(workspace::record(&at, "x", &paths(&["notes.txt"])), "on no branch: start one");
-    workspace::start_branch(&at, "a").unwrap();
+    workspace::start_branch(&at, "", "a", None).unwrap();
     git(&at, &["config", "user.name", ""]);
     refused(workspace::record(&at, "x", &paths(&["notes.txt"])), "Git does not know who you are yet");
     assert_eq!(status(&at), " M notes.txt");
@@ -330,7 +331,7 @@ fn a_branch_is_sent_then_known_as_such() {
     let p = Place::new();
     let at = p.ana();
     refused(workspace::send(&at), "`main` is everyone's branch: start a branch first");
-    workspace::start_branch(&at, "a").unwrap();
+    workspace::start_branch(&at, "", "a", None).unwrap();
     refused(workspace::receive(&at), "`a` was never sent");
     write(&at, "a.txt", "x");
     workspace::record(&at, "x", &paths(&["a.txt"])).unwrap();
@@ -344,7 +345,7 @@ fn a_branch_is_sent_then_known_as_such() {
     git(&at, &["remote", "remove", "origin"]);
     refused(workspace::send(&at), "on this machine only");
     refused(workspace::receive(&at), "on this machine only");
-    refused(workspace::catch_up(&at), "on this machine only");
+    refused(workspace::catch_up(&at, None), "on this machine only");
 }
 
 /// Ana and Bob both on `a`, with Bob one recorded change further, sent.
@@ -450,11 +451,11 @@ fn a_branch_catches_up_with_everyones() {
     write(&bob, "bob.txt", "x");
     commit(&bob, "bob");
     git(&bob, &["push", "-q"]);
-    assert_eq!(workspace::catch_up(&ana).unwrap(), "Received 1 recorded change from `main` on `origin`.");
+    assert_eq!(workspace::catch_up(&ana, None).unwrap(), "Received 1 recorded change from `main` on `origin`.");
     // The main branch here is older than the one shared: what came from it is not ours.
     let mine: Vec<_> = workspace::branches(&ana).unwrap().into_iter().map(|b| (b.name, b.ahead, b.behind)).collect();
     assert_eq!(mine, [("main".to_string(), 0, 0), ("a".to_string(), 2, 0)]);
-    assert_eq!(branch::read(&ana, Some("a")).unwrap().bricks.len(), 1);
+    assert_eq!(branch::read(&ana, Some("a"), None).unwrap().bricks.len(), 1);
 }
 
 #[test]
@@ -481,10 +482,15 @@ fn a_branch_is_read_without_going_to_it() {
     git(&at, &["switch", "-q", "main"]);
     write(&at, "notes.txt", "not recorded\n");
     let before = (head(&at), status(&at), git(&at, &["reflog"]));
-    let v = branch::read(&at, Some("a")).unwrap();
+    let v = branch::read(&at, Some("a"), None).unwrap();
     assert_eq!((head(&at), status(&at), git(&at, &["reflog"])), before);
+    assert_eq!((v.ahead, v.behind, v.records.len()), (1, 0, 1));
+    let mut said = serde_json::to_value(&v).unwrap();
+    for apart in ["ahead", "behind", "records", "changelogs"] {
+        said.as_object_mut().unwrap().remove(apart);
+    }
     assert_eq!(
-        serde_json::to_value(&v).unwrap(),
+        said,
         serde_json::json!({
             "name": "a", "against": "main",
             "bricks": [
@@ -505,8 +511,8 @@ fn a_branch_is_read_without_going_to_it() {
             "contradictions": [],
         })
     );
-    refused(branch::read(&at, Some("nowhere")), "no branch called `nowhere`");
-    refused(branch::read(&at, Some("--all")), "cannot be the name of a branch");
+    refused(branch::read(&at, Some("nowhere"), None), "no branch called `nowhere`");
+    refused(branch::read(&at, Some("--all"), None), "cannot be the name of a branch");
 }
 
 #[test]
@@ -517,9 +523,9 @@ fn what_is_not_recorded_counts_on_the_current_branch() {
     commit(&at, "bell");
     git(&at, &["push", "-q"]);
     git(&at, &["switch", "-qc", "a"]);
-    assert_eq!(branch::brief(&branch::read(&at, None).unwrap()), "The specs of `a` say what those of `main` say.\n");
+    assert_eq!(branch::brief(&branch::read(&at, None, None).unwrap()), "The specs of `a` say what those of `main` say.\n");
     write(&at, BELL, &bell("- state: settled-by-person\n- answer: loud\n- settled: 2026-12-24\n- said: Ring.\n"));
-    let v = branch::read(&at, None).unwrap();
+    let v = branch::read(&at, None, None).unwrap();
     assert_eq!((v.decisions[0].what, v.decisions[0].answer.as_deref(), v.waiting.len()), ("changed", Some("It rings."), 0));
 }
 
@@ -530,7 +536,7 @@ fn what_is_not_everyones_yet_is_marked() {
     // When each was last recorded has its own test.
     let marks = || fresh::Fresh { changed: BTreeMap::new(), ..fresh::read(&ana, &Project::open(&ana).unwrap()) };
     assert_eq!(marks(), fresh::Fresh::default());
-    workspace::start_branch(&ana, "Ring").unwrap();
+    workspace::start_branch(&ana, "", "Ring", None).unwrap();
     write(&ana, "specs/bricks/feature/bell.md", &INBOX.replace("Inbox", "Bell"));
     write(&ana, BELL, &open_bell());
     commit(&ana, "bell");
@@ -569,7 +575,7 @@ fn the_last_change_of_a_brick_is_the_one_that_was_recorded() {
 fn a_branch_where_nearly_all_is_new_marks_only_what_is_not_recorded() {
     let p = Place::new();
     let ana = p.ana();
-    workspace::start_branch(&ana, "All new").unwrap();
+    workspace::start_branch(&ana, "", "All new", None).unwrap();
     for name in ["bell", "door", "lamp"] {
         write(&ana, &format!("specs/bricks/feature/{name}.md"), &INBOX.replace("Inbox", name));
     }
@@ -589,7 +595,7 @@ fn what_both_branches_reword_is_a_contradiction() {
     git(&at, &["switch", "-q", "main"]);
     write(&at, RULE, &QUEUE.replace("processes wait", "processes share"));
     commit(&at, "main");
-    let v = branch::read(&at, Some("a")).unwrap();
+    let v = branch::read(&at, Some("a"), None).unwrap();
     assert_eq!(v.contradictions, ["both sides reword `constraint/queue.two` differently"]);
     assert_eq!(v.bricks[0].facts[0].before.as_deref(), Some("Two processes wait."));
 }
@@ -651,28 +657,28 @@ fn a_branch_is_proposed_as_a_draft() {
     );
     let one =
         gh("one", "echo '[{\"number\":7,\"title\":\"T\",\"url\":\"https://example.invalid/pull/7\",\"isDraft\":true,\"state\":\"OPEN\"}]'");
-    refused(workspace::propose(&at, &none, "T", ""), "start a branch first, then propose there");
+    refused(workspace::propose(&at, &none, "T", "", None), "start a branch first, then propose there");
     assert_eq!(workspace::pull_request(&at, "not-a-command"), Ok(None));
-    workspace::start_branch(&at, "a").unwrap();
-    refused(workspace::propose(&at, &none, "T", ""), "`a` has nothing more than `main`");
+    workspace::start_branch(&at, "", "a", None).unwrap();
+    refused(workspace::propose(&at, &none, "T", "", None), "`a` has nothing more than `main`");
     write(&at, "a.txt", "x");
     workspace::record(&at, "x", &paths(&["a.txt"])).unwrap();
-    refused(workspace::propose(&at, &none, " ", ""), "Give the proposal a title");
-    refused(workspace::propose(&at, "not-a-command", "T", ""), "`gh`, which is not installed");
+    refused(workspace::propose(&at, &none, " ", "", None), "Give the proposal a title");
+    refused(workspace::propose(&at, "not-a-command", "T", "", None), "`gh`, which is not installed");
     refused(
-        workspace::propose(&at, &gh("out", "echo 'To get started, please run:  gh auth login' >&2; exit 4"), "T", ""),
+        workspace::propose(&at, &gh("out", "echo 'To get started, please run:  gh auth login' >&2; exit 4"), "T", "", None),
         "run `gh auth login` once",
     );
-    refused(workspace::propose(&at, &one, "T", ""), "`a` is already proposed: https://example.invalid/pull/7");
+    refused(workspace::propose(&at, &one, "T", "", None), "`a` is already proposed: https://example.invalid/pull/7");
     assert!(!workspace::workspace(&at).unwrap().published, "a refusal sends nothing");
-    assert_eq!(workspace::propose(&at, &none, "--web", "line\n--fill"), Ok("https://example.invalid/pull/7".into()));
+    assert_eq!(workspace::propose(&at, &none, "--web", "line\n--fill", None), Ok("https://example.invalid/pull/7".into()));
     assert_eq!(fs::read_to_string(log).unwrap(), "pr\ncreate\n--draft\n--head=a\n--base=main\n--title=--web\n--body=line\n--fill\n");
     assert!(workspace::workspace(&at).unwrap().published);
     assert_eq!(workspace::pull_request(&at, &none), Ok(None));
     let found = serde_json::to_value(workspace::pull_request(&at, &one).unwrap()).unwrap();
     assert_eq!(
         found,
-        serde_json::json!({ "number": 7, "title": "T", "url": "https://example.invalid/pull/7", "draft": true, "state": "OPEN" })
+        serde_json::json!({ "number": 7, "title": "T", "url": "https://example.invalid/pull/7", "draft": true, "state": "OPEN", "into": null })
     );
 }
 
@@ -716,7 +722,7 @@ fn a_link_finds_the_project_and_the_branch_on_another_machine() {
         "scrumia://example.org/acme/shop?at=brick/feature/inbox",
         "everyone's branch goes without saying"
     );
-    workspace::start_branch(&ana, "Louder bell").unwrap();
+    workspace::start_branch(&ana, "", "Louder bell", None).unwrap();
     write(&ana, BELL, &open_bell());
     commit(&ana, "bell");
     workspace::send(&ana).unwrap();
@@ -940,7 +946,7 @@ fn a_file_is_replaced_whole_and_leaves_nothing_beside() {
 fn a_clone_of_one_branch_still_hears_of_the_others_and_forgets_those_that_went() {
     let p = Place::new();
     let ana = p.ana();
-    workspace::start_branch(&ana, "Ring twice").unwrap();
+    workspace::start_branch(&ana, "", "Ring twice", None).unwrap();
     write(&ana, RULE, "# One queue\n\n## Rules\n\n- `one`: Changed.\n");
     workspace::record(&ana, "Ring", &paths(&[RULE])).unwrap();
     workspace::send(&ana).unwrap();
@@ -962,7 +968,134 @@ fn what_a_check_of_the_project_says_is_not_taken_for_the_network() {
     write(&ana, ".git/hooks/pre-commit", "#!/bin/sh\necho 'the tests need a server: Connection refused' >&2\nexit 1\n");
     use std::os::unix::fs::PermissionsExt;
     fs::set_permissions(ana.join(".git/hooks/pre-commit"), fs::Permissions::from_mode(0o755)).unwrap();
-    workspace::start_branch(&ana, "Ring").unwrap();
+    workspace::start_branch(&ana, "", "Ring", None).unwrap();
     write(&ana, RULE, "changed");
     refused(workspace::record(&ana, "Ring", &paths(&[RULE])), "the tests need a server");
+}
+
+// Several branches at once
+
+/// A branch of its own that adds one file, from where the folder is.
+fn started(at: &Path, kind: &str, title: &str, file: &str) {
+    workspace::start_branch(at, kind, title, None).unwrap();
+    write(at, file, "x\n");
+    commit(at, &format!("add {file}"));
+}
+fn main_again(at: &Path) {
+    workspace::switch_branch(at, "main").unwrap();
+}
+
+#[test]
+fn a_branch_says_what_it_is_for_and_where_it_comes_from() {
+    let p = Place::new();
+    let at = p.ana();
+    started(&at, "specs", "A clearer inbox", "a.txt");
+    started(&at, "fix", "Its colour", "b.txt");
+    workspace::start_branch(&at, "specs", "Beside", Some("main")).unwrap();
+    assert!(!at.join("a.txt").exists(), "it starts from the branch asked for, not from where one is");
+    let all = workspace::branches(&at).unwrap();
+    let from = |name: &str| all.iter().find(|b| b.name == name).unwrap().from.clone();
+    assert_eq!(from("fix/its-colour").as_deref(), Some("specs/a-clearer-inbox"));
+    assert_eq!((from("specs/a-clearer-inbox"), from("specs/beside"), from("main")), (None, None, None));
+    refused(workspace::start_branch(&at, "", "specs", None), "already a branch called `specs/");
+    refused(workspace::start_branch(&at, "anything", "x", None), "no kind of branch");
+    refused(workspace::start_branch(&at, "fix", "x", Some("nowhere")), "no branch called `nowhere`");
+}
+
+#[test]
+fn a_branch_opens_in_a_folder_of_its_own() {
+    let p = Place::new();
+    let at = p.ana();
+    write(&at, ".gitignore", "kept.txt\n");
+    commit(&at, "ignore");
+    write(&at, "notes.txt", "under way\n");
+    let new = Branching::New { kind: "specs", title: "Ring", from: None };
+    let there = workspace::add_folder(&at, new).unwrap();
+    assert_eq!(there.file_name().unwrap(), "ana-specs-ring");
+    assert_eq!((status(&at).trim(), status(&there).as_str()), ("M notes.txt", ""), "what is under way stays where it is");
+    refused(workspace::add_folder(&at, Branching::Known("specs/ring")), "already open in another folder");
+    refused(workspace::switch_branch(&at, "specs/ring"), "not recorded yet");
+
+    let all = workspace::folders(&there).unwrap();
+    let said: Vec<_> = all.iter().map(|f| (f.branch.as_deref().unwrap(), f.first, f.current, f.changed)).collect();
+    assert_eq!(said, [("main", true, false, 1), ("specs/ring", false, true, 0)]);
+    let ring = workspace::branches(&at).unwrap().into_iter().find(|b| b.name == "specs/ring").unwrap();
+    assert!(ring.folder.is_some());
+
+    let folder = || workspace::folders(&at).unwrap().remove(1);
+    refused(workspace::remove_folder(&at, &all[0].root, &[]), "all the others hang on it");
+    refused(workspace::remove_folder(&there, &all[1].root, &[]), "the one on screen");
+    write(&there, "new.txt", "x");
+    refused(workspace::remove_folder(&at, &folder().root, &[]), "1 file not recorded there");
+    commit(&there, "new");
+    write(&there, "kept.txt", "a secret");
+    assert_eq!(folder().unkept, ["kept.txt"]);
+    refused(workspace::remove_folder(&at, &folder().root, &[]), "files that git ignores");
+    refused(workspace::delete_branch(&at, "specs/ring"), "open in another folder");
+    git(&there, &["worktree", "lock", "."]);
+    refused(workspace::remove_folder(&at, &folder().root, &folder().unkept), "asked git to keep it");
+    git(&there, &["worktree", "unlock", "."]);
+    let said = workspace::remove_folder(&at, &folder().root, &folder().unkept).unwrap();
+    assert!(said.contains("`specs/ring` is still there"), "{said}");
+    assert!(!there.exists());
+    refused(workspace::delete_branch(&at, "specs/ring"), "work that is nowhere else");
+}
+
+#[test]
+fn a_branch_is_deleted_only_when_all_it_holds_is_elsewhere() {
+    let p = Place::new();
+    let at = p.ana();
+    started(&at, "fix", "One", "a.txt");
+    refused(workspace::delete_branch(&at, "fix/one"), "You are on");
+    main_again(&at);
+    refused(workspace::delete_branch(&at, "main"), "everyone's branch");
+    refused(workspace::delete_branch(&at, "fix/one"), "work that is nowhere else");
+    refused(workspace::delete_branch(&at, "fix/none"), "not on this machine");
+    git(&at, &["push", "-q", "origin", "fix/one"]);
+    assert!(workspace::delete_branch(&at, "fix/one").unwrap().contains("still on the server"));
+
+    // Joined as one record, as GitHub offers: its own records are nowhere, and all they say is.
+    started(&at, "fix", "Two", "b.txt");
+    write(&at, "b.txt", "y\n");
+    commit(&at, "again");
+    main_again(&at);
+    git(&at, &["merge", "-q", "--squash", "fix/two"]);
+    commit(&at, "two, in one");
+    write(&at, "c.txt", "later\n");
+    commit(&at, "later");
+    let two = workspace::branches(&at).unwrap().into_iter().find(|b| b.name == "fix/two").unwrap();
+    assert_eq!((two.ahead, two.joined), (2, true));
+    assert!(workspace::delete_branch(&at, "fix/two").unwrap().contains("everyone's branch holds all it said"));
+}
+
+#[test]
+fn a_branch_is_compared_with_the_one_it_is_for() {
+    let p = Place::new();
+    let at = p.ana();
+    write(&at, "CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n\n## 1.0\n");
+    commit(&at, "changelog");
+    git(&at, &["push", "-q", "origin", "main"]);
+    started(&at, "feat", "Wide", "wide.txt");
+    git(&at, &["push", "-q", "origin", "feat/wide"]);
+    started(&at, "specs", "Narrow", "narrow.txt");
+    write(&at, "CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n\n- The inbox rings.\n+++ b/odd\n\n## 1.0\n");
+    let v = branch::read(&at, None, Some("feat/wide")).unwrap();
+    assert_eq!((v.against.as_str(), v.ahead, v.behind), ("feat/wide", 1, 0));
+    assert_eq!(v.records.iter().map(|r| r.title.as_str()).collect::<Vec<_>>(), ["add narrow.txt"]);
+    assert_eq!(v.changelogs.len(), 1, "read before it is recorded");
+    assert_eq!(v.changelogs[0].path, "CHANGELOG.md");
+    assert!(v.changelogs[0].added.contains(&"- The inbox rings.".into()) && v.changelogs[0].added.contains(&"+++ b/odd".into()));
+    assert_eq!(branch::read(&at, None, None).unwrap().ahead, 2);
+    refused(branch::read(&at, None, Some("nowhere")), "no branch called `nowhere`");
+
+    commit(&at, "said");
+    refused(workspace::propose(&at, "gh", "T", "", Some("specs/narrow")), "cannot be proposed to itself");
+    main_again(&at);
+    workspace::switch_branch(&at, "feat/wide").unwrap();
+    write(&at, "wide.txt", "wider\n");
+    commit(&at, "wider");
+    git(&at, &["push", "-q", "origin", "feat/wide"]);
+    workspace::switch_branch(&at, "specs/narrow").unwrap();
+    assert_eq!(workspace::catch_up(&at, Some("feat/wide")).unwrap(), "Received 1 recorded change from `feat/wide` on `origin`.");
+    refused(workspace::catch_up(&at, Some("nowhere")), "no branch called `nowhere`");
 }

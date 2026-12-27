@@ -32,15 +32,22 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | See the version of a module, look for updates, update one or all | **This project's settings**, installed. Nothing is updated without a click |
 | Add a module, set it up, or find a command | **This project's settings**: installed, browse, guide |
 | Put a decision away | Its page: archive it, or delete it |
+| Find something in your own words | **Search**, Ctrl K: accents, endings and small slips do not matter |
+| Know why a rule exists | Open the rule: the decision behind it, or the aim of its feature |
+| Know which branch you change | The coloured button under the project, on every screen |
+| Start a branch, or work on another | The same button. The branch gets its name from what it is for: `specs/`, `feat/`, `fix/`… |
+| See the branches, only those about specs, what each changes | **Branches**: a tree, each branch under the one it goes on from |
+| Work on two branches at once | **Branches**, **More**, “Open it in a folder of its own”. Git calls it a worktree. Its folder is made beside the project, and taken away from the same page |
+| Delete a branch you are done with | **Branches**, **More**. Refused while its work is nowhere else. The server is never touched |
 | Pass to another project, or add one | The button at the top of the menu |
 | Know what git runs in a project | You are shown its scripts before they run, and again only when one changes |
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
 | Know that two branches will clash | **Branches**, which warns before you join them, and prepares the request for your agent |
 | Read the tickets | **Tickets**, straight from GitHub: it needs `gh` signed in on the machine, or a `GH_TOKEN` |
-| Send your work without knowing git | **Share**: a line of work, a record, a proposal to review |
+| Send your work without knowing git | **Branches**: a record, then a proposal to review, for the branch you choose. Their texts are filled in for you to correct |
 
-What you save goes into the files of the project. Others see it once you record and send it, from **Share**. A drawing and a journey are not edited there yet: ask an agent.
+What you save goes into the files of the project. Others see it once you record and send it, from **Branches**. A drawing and a journey are not edited there yet: ask an agent.
 
 A drawing can be seen as a phone, half a screen or a whole one, and alone over the whole window.
 

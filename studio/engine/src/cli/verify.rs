@@ -48,7 +48,7 @@ pub fn crossed(c: &Call) -> Result<ExitCode, String> {
 }
 
 pub fn changed_by_a_branch(c: &Call) -> Done {
-    let view = branch::read(&c.root, c.a.words.get(1).map(String::as_str))?;
+    let view = branch::read(&c.root, c.a.words.get(1).map(String::as_str), None)?;
     if c.a.json {
         return json(&view);
     }

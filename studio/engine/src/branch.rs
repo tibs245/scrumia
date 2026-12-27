@@ -8,7 +8,7 @@ use crate::decision::{self, Decision};
 use crate::module;
 use crate::project::Project;
 use crate::proposal;
-use crate::workspace::{checked, unknown, Repo, NO_MAIN};
+use crate::workspace::{checked, unknown, Changelog, Record, Repo};
 use serde::Serialize;
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -27,6 +27,11 @@ pub struct View {
     pub proposals: Vec<ProposalChange>,
     pub problems: Vec<Finding>,
     pub contradictions: Vec<String>,
+    /// How many records it has that the other lacks, and the other way round.
+    pub ahead: usize,
+    pub behind: usize,
+    pub records: Vec<Record>,
+    pub changelogs: Vec<Changelog>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -76,21 +81,27 @@ pub struct ProposalChange {
     pub what: &'static str,
 }
 
-/// Without a name, the current branch, whose files are read as they stand.
-pub fn read(root: &Path, name: Option<&str>) -> Result<View, String> {
+/// Without a name, the current branch, whose files are read as they stand. Compared with everyone's, or with `against`.
+pub fn read(root: &Path, name: Option<&str>, against: Option<&str>) -> Result<View, String> {
     let repo = Repo::open(root)?;
     let name = name.or(repo.branch.as_deref()).ok_or("This folder is on no branch: name one.")?;
     checked(root, name)?;
     let id = repo.seen(name).ok_or_else(|| unknown(name))?;
-    let against = repo.main.clone().ok_or(NO_MAIN)?;
-    let shared = repo.tip(&against).ok_or(NO_MAIN)?;
+    let (against, shared) = repo.toward(against)?;
     let base = repo
         .base(id, shared)
         .ok_or_else(|| format!("`{name}` and `{against}` have no beginning in common, so they cannot be compared."))?;
     let current = repo.branch.as_deref() == Some(name);
     let all = Project::moments(root, &[Some(&base), Some(shared), (!current).then_some(id)])?;
     let [before, main, now] = &all[..] else { return Err("The branch could not be read.".into()) };
-    Ok(compare(name, &against, before, main, now))
+    let (ahead, behind) = repo.apart(id, shared)?;
+    Ok(View {
+        ahead,
+        behind,
+        records: repo.records(&base, id)?,
+        changelogs: repo.changelogs(&base, (!current).then_some(id))?,
+        ..compare(name, against, before, main, now)
+    })
 }
 
 pub fn compare(name: &str, against: &str, before: &Project, main: &Project, now: &Project) -> View {

@@ -308,6 +308,12 @@ async function soon(read, expected, says) {
       const before = page.url();
       await page.keyboard.press("Enter");
       assert.equal(page.url(), before);
+      // One letter wrong, and a question as one asks it.
+      await page.locator("#query").fill("decisoin");
+      await page.locator("[data-instead]", { hasText: "decision" }).waitFor();
+      await page.locator("#query").fill("who approves");
+      await page.locator('#answers [data-href^="#/decision/"]').first().waitFor();
+      assert.ok(!(await page.locator("#answers").textContent()).includes("…"), "no sentence found is cut");
       await page.keyboard.press("Escape");
       await soon(() => box.count(), 0);
       await soon(() => page.evaluate(() => document.activeElement.textContent), "Analysis");
@@ -428,6 +434,15 @@ async function soon(read, expected, says) {
     await page.locator(`main a[href="#/rule/${proof}"]`).first().click();
     await page.getByRole("heading", { name: "What it proves" }).waitFor();
     await page.locator(`main a[href="#/rule/${law}.${rule}"]`).first().waitFor();
+    // Why it is there: what was decided about it, else the aim of its brick, and that nobody wrote more.
+    const about = data.decisions.find((d) => !d.archived && d.about.some((x) => data.bricks.some((b) => b.facts.some((f) => f.view !== "Criteria" && `${b.id}.${f.name}` === x))));
+    const [decided] = about.about.filter((x) => data.bricks.some((b) => b.facts.some((f) => f.view !== "Criteria" && `${b.id}.${f.name}` === x)));
+    await go(`#/rule/${decided}`);
+    await page.locator(`[data-why-rule=decided] a[href="#/decision/${about.id}"]`).waitFor();
+    const named = new Set(data.decisions.flatMap((d) => d.about));
+    const silent = data.bricks.find((b) => b.kind === "feature" && b.facts.some((f) => f.view === "Rules" && !named.has(`${b.id}.${f.name}`)) && b.facts.some((f) => f.name === "value"));
+    await go(`#/rule/${silent.id}.${silent.facts.find((f) => f.view === "Rules" && !named.has(`${silent.id}.${f.name}`)).name}`);
+    await page.locator("[data-why-rule=purpose]", { hasText: "Nobody has written a reason for this rule alone." }).waitFor();
     // A brick included several times is read once, and opens on each of its readings.
     await page.evaluate(() => { location.hash = "#/brick/feature/github-tracking"; });
     await page.getByRole("heading", { name: "GitHub tracking" }).waitFor();

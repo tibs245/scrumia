@@ -59,7 +59,6 @@ pub struct Decision {
     pub said: Option<String>,
     pub drawing: Option<String>,
     /// Other ways the question could be asked. They notice it again, and are no part of the answer.
-    #[serde(skip)]
     pub other_words: Vec<String>,
     pub why: Vec<String>,
     pub context: Vec<String>,
