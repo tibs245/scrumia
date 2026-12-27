@@ -19,6 +19,12 @@
 - `passes-from-one-to-the-other` [901067b4]: Ouvrir un projet puis l'autre montre les fonctionnalités de chacun.
 - `without-specs-yet` [43342b1a]: Un projet préparé pour ScrumIA s'ouvre même s'il n'a pas encore de specs.
 - `not-a-project-is-said` [d578caf1]: Un dossier qui n'est pas un projet est signalé, et la fenêtre reste où elle était.
-- `a-folder-made-by-another-is-asked-about, asked-once` [e122d2d1]: Un dossier peut apporter des commandes que git lancerait sur votre machine. La fenêtre les nomme et demande, une seule fois, si vous faites confiance à qui l'a fait.
-- `reading-runs-nothing, nothing-ran` [e9d35459]: Lire un projet ne lance jamais rien de ce qu'il contient.
+- `a-folder-made-by-another-is-asked-about, asked-once` [9153eb2a]: Un dossier peut apporter des commandes que git lancerait sur votre machine. La fenêtre les montre et demande si vous faites confiance à qui l'a fait.
+- `asked-again-when-it-changes, asked-again` [239198fd]: La fenêtre redemande seulement quand un de ces scripts est nouveau ou a changé, et montre ce qui a bougé. Rien n'est fait avant votre réponse.
+- `what-arrives-does-not-run-first, arrived-and-waiting` [1f3b8fc4]: Un script qui arrive avec les changements des autres ne se lance pas avant qu'on vous ait posé la question.
+- `only-the-script-is-followed` [95315b7b]: Sa limite : ce qu'un script appelle à son tour n'est pas comparé.
+- `trusted-scripts` [a7d759f3]: Ce que vous avez approuvé est gardé dans un fichier que vous seul pouvez lire. Retirer le projet de votre liste l'oublie.
+- `hooks-of-husky` [67bc99d6]: Avec Husky, les scripts qu'il appelle sont comparés aussi.
+- `only-what-was-read` [3720fe6d]: Si un script change pendant que vous le lisez, votre oui ne vaut pas pour la nouvelle version.
+- `reading-runs-nothing, nothing-ran` [d2b2a3f8]: Lire un projet ne lance jamais rien de ce qu'il contient, pas même un script approuvé.
 - `inside-its-folder, links-stay-inside` [11486fb1]: Un lien qui sort du projet n'est ni lu, ni utilisé pour écrire.

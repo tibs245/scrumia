@@ -17,6 +17,12 @@
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
 - `without-specs-yet` [2ba14375]: A project set up for ScrumIA opens even before it has specs.
 - `not-a-project-is-said` [a95d2e96]: A folder that is not a project is said, and the window stays where it was.
-- `a-folder-made-by-another-is-asked-about, asked-once` [586f4f5b]: A folder may bring commands git would run on your machine. The window names them and asks once whether you trust who made it.
-- `reading-runs-nothing, nothing-ran` [b5241888]: Reading a project never runs what it holds.
+- `a-folder-made-by-another-is-asked-about, asked-once` [c5f1a8b9]: A folder may bring commands git would run on your machine. The window shows them and asks whether you trust who made it.
+- `asked-again-when-it-changes, asked-again` [f05aa8de]: The window asks again only when one of these scripts is new or has changed, and shows what moved. Nothing is done before your answer.
+- `what-arrives-does-not-run-first, arrived-and-waiting` [fe85fcd9]: A script that arrives with other people’s changes does not run before you were asked.
+- `only-the-script-is-followed` [5a0884b3]: Its limit: what a script calls in turn is not compared.
+- `trusted-scripts` [2a10e879]: What you trusted is kept in a file only you can read. Taking the project off your list forgets it.
+- `hooks-of-husky` [d5956260]: With Husky, the scripts it calls are compared too.
+- `only-what-was-read` [b51f15c2]: If a script changes while you read it, your yes does not cover the new version.
+- `reading-runs-nothing, nothing-ran` [e9db0c37]: Reading a project never runs what it holds, not even a script you trust.
 - `inside-its-folder, links-stay-inside` [a33b21d9]: A link that leads out of the project is neither read nor written through.

@@ -26,7 +26,9 @@ type Commands = {
   projects: () => KnownProject[];
   waiting: () => Doubt | null;
   leave_closed: () => void;
-  open: (x: { path: string; sure: boolean }) => boolean;
+  /** A yes to what `waiting` showed. */
+  trust: () => void;
+  open: (x: { path: string }) => boolean;
   forget: (x: { root: string }) => void;
   workspace: () => Workspace;
   branches: () => Branch[];

@@ -255,20 +255,10 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
 
 /// False when the person is asked first.
 #[tauri::command(async)]
-fn open(
-    root: State<Root>,
-    asked: State<Asked>,
-    seen: State<Seen>,
-    waiting: State<Waiting>,
-    path: String,
-    sure: bool,
-) -> Result<bool, String> {
+fn open(root: State<Root>, asked: State<Asked>, seen: State<Seen>, waiting: State<Waiting>, path: String) -> Result<bool, String> {
     let path = std::path::absolute(path.trim()).map_err(|e| e.to_string())?;
     let found = find_project(&path).ok_or("This folder holds no project: neither specs nor a ScrumIA configuration.")?;
-    let doubt = if sure { None } else { doubt(&found) };
-    let asks = doubt.is_some();
-    *waiting.0.lock().map_err(|e| e.to_string())? = doubt;
-    if asks {
+    if waiting.look(&found, false)? {
         return Ok(false);
     }
     remember(&found);
@@ -280,6 +270,36 @@ fn open(
 
 fn doubt(root: &Path) -> Option<projects::Doubt> {
     projects::path().ok().and_then(|list| projects::doubt(&list, root))
+}
+
+impl Waiting {
+    /// Whether something in this folder is to be asked about; the window then shows it.
+    fn look(&self, root: &Path, open: bool) -> Result<bool, String> {
+        let doubt = doubt(root).map(|d| projects::Doubt { open, ..d });
+        let asks = doubt.is_some();
+        *self.0.lock().map_err(|e| e.to_string())? = doubt;
+        Ok(asks)
+    }
+}
+
+/// The project on screen, before git runs its scripts for the person.
+fn trusted(root: &Root, waiting: &Waiting) -> Result<PathBuf, String> {
+    let root = root.get()?;
+    if waiting.look(&root, true)? {
+        return Err("Nothing was done: what git runs in this project has changed. Read it first, then try again.".into());
+    }
+    Ok(root)
+}
+
+/// A yes to what was shown, and to nothing else.
+#[tauri::command(async)]
+fn trust(waiting: State<Waiting>) -> Result<(), String> {
+    let mut waiting = waiting.0.lock().map_err(|e| e.to_string())?;
+    if let Some(doubt) = waiting.as_ref() {
+        projects::trust(&projects::path()?, doubt)?;
+    }
+    *waiting = None;
+    Ok(())
 }
 
 #[tauri::command]
@@ -324,38 +344,50 @@ fn branch(root: State<Root>, name: String) -> Result<branch::View, String> {
 }
 
 #[tauri::command(async)]
-fn start_branch(root: State<Root>, title: String) -> Result<String, String> {
-    workspace::start_branch(&root.get()?, &title)
+fn start_branch(root: State<Root>, waiting: State<Waiting>, title: String) -> Result<String, String> {
+    workspace::start_branch(&trusted(&root, &waiting)?, &title)
 }
 
 #[tauri::command(async)]
-fn switch_branch(root: State<Root>, name: String) -> Result<String, String> {
-    workspace::switch_branch(&root.get()?, &name)
+fn switch_branch(root: State<Root>, waiting: State<Waiting>, name: String) -> Result<String, String> {
+    let root = trusted(&root, &waiting)?;
+    let done = workspace::switch_branch(&root, &name);
+    // What arrived may have brought other scripts: asked at once, before they can run.
+    waiting.look(&root, true)?;
+    done
 }
 
 #[tauri::command(async)]
-fn record(root: State<Root>, message: String, paths: Vec<String>) -> Result<String, String> {
-    workspace::record(&root.get()?, &message, &paths)
+fn record(root: State<Root>, waiting: State<Waiting>, message: String, paths: Vec<String>) -> Result<String, String> {
+    workspace::record(&trusted(&root, &waiting)?, &message, &paths)
 }
 
 #[tauri::command(async)]
-fn send(root: State<Root>) -> Result<String, String> {
-    workspace::send(&root.get()?)
+fn send(root: State<Root>, waiting: State<Waiting>) -> Result<String, String> {
+    workspace::send(&trusted(&root, &waiting)?)
 }
 
 #[tauri::command(async)]
-fn receive(root: State<Root>) -> Result<String, String> {
-    workspace::receive(&root.get()?)
+fn receive(root: State<Root>, waiting: State<Waiting>) -> Result<String, String> {
+    let root = trusted(&root, &waiting)?;
+    let done = workspace::receive(&root);
+    // What arrived may have brought other scripts: asked at once, before they can run.
+    waiting.look(&root, true)?;
+    done
 }
 
 #[tauri::command(async)]
-fn catch_up(root: State<Root>) -> Result<String, String> {
-    workspace::catch_up(&root.get()?)
+fn catch_up(root: State<Root>, waiting: State<Waiting>) -> Result<String, String> {
+    let root = trusted(&root, &waiting)?;
+    let done = workspace::catch_up(&root);
+    // What arrived may have brought other scripts: asked at once, before they can run.
+    waiting.look(&root, true)?;
+    done
 }
 
 #[tauri::command(async)]
-fn propose(root: State<Root>, seen: State<Seen>, title: String, body: String) -> Result<String, String> {
-    let address = workspace::propose(&root.get()?, "gh", &title, &body)?;
+fn propose(root: State<Root>, waiting: State<Waiting>, seen: State<Seen>, title: String, body: String) -> Result<String, String> {
+    let address = workspace::propose(&trusted(&root, &waiting)?, "gh", &title, &body)?;
     seen.pull(&address)?;
     Ok(address)
 }
@@ -376,8 +408,9 @@ fn share(root: State<Root>, at: String) -> Result<String, String> {
 }
 
 #[tauri::command(async)]
-fn follow(root: State<Root>, seen: State<Seen>, link: String) -> Result<link::Followed, String> {
-    let found = link::follow(&projects::path()?, root.get().ok().as_deref(), &link)?;
+fn follow(root: State<Root>, waiting: State<Waiting>, seen: State<Seen>, link: String) -> Result<link::Followed, String> {
+    let open = if root.get().is_ok() { Some(trusted(&root, &waiting)?) } else { None };
+    let found = link::follow(&projects::path()?, open.as_deref(), &link)?;
     // Shown in full beside the button that opens it.
     seen.pull(&found.address)?;
     Ok(found)
@@ -534,6 +567,7 @@ fn main() {
             open,
             waiting,
             leave_closed,
+            trust,
             decide,
             approve,
             preferences,

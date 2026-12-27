@@ -579,6 +579,12 @@ export const FR: Record<string, string> = {
   "It brings commands of its own, which git would run on your machine. Open it if they are yours, or if you trust who made it.":
     "Il apporte ses propres commandes, que git lancerait sur votre machine. Ouvrez-le si elles sont à vous, ou si vous faites confiance à qui l'a fait.",
   "Leave it closed": "Le laisser fermé",
+  "What git runs here has changed": "Ce que git lance ici a changé",
+  "Git runs these scripts on your machine when you record, send, receive or change branch. Read what is new before you answer.":
+    "Git lance ces scripts sur votre machine quand vous enregistrez, envoyez, recevez ou changez de branche. Lisez ce qui est nouveau avant de répondre.",
+  "This file is not text, so it cannot be shown here.": "Ce fichier n'est pas du texte : il ne peut pas être montré ici.",
+  "I trust these scripts": "Je fais confiance à ces scripts",
+  "Not now": "Pas maintenant",
   "I trust it, open it": "J'ai confiance, l'ouvrir",
   "Half screen": "Demi-écran",
   "Whole screen": "Plein écran",

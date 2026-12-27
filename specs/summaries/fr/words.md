@@ -334,6 +334,8 @@
   - Comment un projet dit-il que rien ne fusionne sans une personne ?
 - Whose account may sign the verdict that lets a change merge alone?
   - Quel compte peut signer l'avis qui laisse un changement fusionner seul ?
+- What happens when a script of a trusted folder changes?
+  - Que se passe-t-il quand un script d'un dossier approuvé change ?
 - How does an agent at work learn that a rule or an answer changed?
   - Comment un agent au travail apprend-il qu'une règle ou une réponse a changé ?
 - How does an idea become scoped work?

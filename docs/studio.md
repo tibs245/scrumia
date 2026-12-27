@@ -31,6 +31,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Add a module, set it up, or find a command | **This project's settings**: installed, browse, guide |
 | Put a decision away | Its page: archive it, or delete it |
 | Pass to another project, or add one | The button at the top of the menu |
+| Know what git runs in a project | You are shown its scripts before they run, and again only when one changes |
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
 | Know that two branches will clash | **Branches**, which warns before you join them, and prepares the request for your agent |

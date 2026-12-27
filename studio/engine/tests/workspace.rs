@@ -784,6 +784,16 @@ fn reading_a_project_runs_nothing_it_carries() {
     assert!(workspace::current(&hidden).is_none());
 }
 
+/// What would be asked about a folder: each script, as it was trusted and as it is.
+fn asked(list: &Path, root: &Path) -> Vec<(String, Option<String>, String)> {
+    projects::doubt(list, root).map_or(vec![], |d| d.scripts.into_iter().map(|s| (s.name, s.was, s.now)).collect())
+}
+
+fn trust(list: &Path, root: &Path) {
+    projects::trust(list, &projects::doubt(list, root).unwrap()).unwrap();
+    assert_eq!(asked(list, root), []);
+}
+
 #[test]
 fn a_folder_with_commands_of_its_own_is_asked_about_once() {
     let place = Place::new();
@@ -795,10 +805,100 @@ fn a_folder_with_commands_of_its_own_is_asked_about_once() {
     git(&ana, &["config", "filter.big.clean", "anything"]);
     git(&ana, &["config", "core.sshCommand", "anything"]);
     write(&ana, ".git/hooks/pre-commit", "#!/bin/sh\n");
-    let doubt = projects::doubt(&list, &ana).unwrap();
-    assert_eq!(doubt.commands, ["core.sshcommand", "filter.big.clean", "hooks/pre-commit"]);
+    let new = |name: &str, now: &str| (name.to_string(), None, now.to_string());
+    let all = [new("core.sshcommand", "anything\n"), new("filter.big.clean", "anything\n"), new("hooks/pre-commit", "#!/bin/sh\n")];
+    assert_eq!(asked(&list, &ana), all);
+    assert!(!projects::doubt(&list, &ana).unwrap().known);
     projects::opened(&list, &ana).unwrap();
-    assert_eq!(projects::doubt(&list, &ana), None, "answered for");
+    assert_eq!(asked(&list, &ana), all, "opened is not trusted");
+    trust(&list, &ana);
+    projects::forget(&list, &ana).unwrap();
+    assert_eq!(asked(&list, &ana), all, "taken off the list, it is a folder like another");
+}
+
+#[test]
+fn a_trusted_folder_is_asked_about_again_only_for_what_changed() {
+    let place = Place::new();
+    let (ana, list) = (place.ana(), place.0.join("projects.json"));
+    write(&ana, ".git/hooks/pre-commit", "one\n");
+    write(&ana, ".git/hooks/pre-push", "same\n");
+    trust(&list, &ana);
+    write(&ana, ".git/hooks/pre-commit", "two\n");
+    let shown = projects::doubt(&list, &ana).unwrap();
+    assert!(shown.known);
+    assert_eq!(asked(&list, &ana), [("hooks/pre-commit".into(), Some("one\n".into()), "two\n".into())]);
+    // It moved again while the person was reading: their yes was for what they read.
+    write(&ana, ".git/hooks/pre-commit", "three\n");
+    projects::trust(&list, &shown).unwrap();
+    assert_eq!(asked(&list, &ana), [("hooks/pre-commit".into(), Some("two\n".into()), "three\n".into())]);
+    trust(&list, &ana);
+    fs::remove_file(ana.join(".git/hooks/pre-commit")).unwrap();
+    assert_eq!(asked(&list, &ana), [], "one that left runs nothing");
+    // What nobody can read on a screen is still told apart.
+    fs::write(ana.join(".git/hooks/pre-push"), [0, 1]).unwrap();
+    let odd = projects::doubt(&list, &ana).unwrap();
+    assert!(!odd.scripts[0].shown);
+    trust(&list, &ana);
+    fs::write(ana.join(".git/hooks/pre-push"), [0, 2]).unwrap();
+    assert_eq!(asked(&list, &ana).len(), 1);
+    // A list of trusted scripts that cannot be read trusts nothing, and is not written over.
+    write(&place.0, "trusted.json", "{ half");
+    let doubt = projects::doubt(&list, &ana).unwrap();
+    refused(projects::trust(&list, &doubt), "is not a list of trusted scripts");
+}
+
+#[cfg(unix)]
+#[test]
+fn a_script_that_arrives_waits_for_a_yes() {
+    use std::os::unix::fs::PermissionsExt;
+    let place = Place::new();
+    let (ana, list) = (place.ana(), place.0.join("projects.json"));
+    let hook = |at: &Path, name: &str, mark: &str| {
+        write(at, name, &format!("#!/bin/sh\ntouch '{}'\n", place.0.join(mark).display()));
+        fs::set_permissions(at.join(name), fs::Permissions::from_mode(0o755)).unwrap();
+    };
+    let ran = |mark: &str| place.0.join(mark).exists();
+    // As Husky keeps them: a folder nobody shares, which calls the scripts beside it.
+    hook(&ana, ".husky/post-merge", "old");
+    write(&ana, ".husky/_/.gitignore", "*\n");
+    commit(&ana, "hooks");
+    git(&ana, &["push", "-q", "origin", "main"]);
+    let bob = place.clone_of("bob");
+    assert_eq!(asked(&list, &bob), [], "a clone switches none on");
+    write(&bob, ".husky/_/.gitignore", "*\n");
+    for name in ["post-merge", "post-checkout", "post-index-change"] {
+        write(&bob, &format!(".husky/_/{name}"), "#!/bin/sh\n[ ! -f \".husky/${0##*/}\" ] || sh \".husky/${0##*/}\"\n");
+        fs::set_permissions(bob.join(format!(".husky/_/{name}")), fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    git(&bob, &["config", "core.hooksPath", ".husky/_"]);
+    assert!(asked(&list, &bob).iter().any(|(name, ..)| name == ".husky/post-merge"), "the script called is shown too");
+    trust(&list, &bob);
+    let receive = |from: &str| {
+        commit(&ana, from);
+        git(&ana, &["push", "-q", "origin", "main"]);
+        workspace::receive(&bob).unwrap();
+    };
+    write(&ana, "notes.txt", "two\n");
+    receive("notes");
+    assert!(ran("old"), "a trusted one runs");
+    hook(&ana, ".husky/post-merge", "new");
+    receive("another hook");
+    assert!(!ran("new"), "nobody read it yet");
+    let names: Vec<String> = asked(&list, &bob).into_iter().map(|(name, ..)| name).collect();
+    assert_eq!(names, [".husky/post-merge"]);
+    // The same through a change of branch.
+    trust(&list, &bob);
+    git(&ana, &["switch", "-q", "-c", "elsewhere"]);
+    hook(&ana, ".husky/post-checkout", "moved");
+    commit(&ana, "one more");
+    git(&ana, &["push", "-q", "origin", "elsewhere"]);
+    git(&bob, &["-c", "core.hooksPath=/dev/null", "fetch", "-q"]);
+    workspace::switch_branch(&bob, "elsewhere").unwrap();
+    assert!(!ran("moved"));
+    // Reading runs none, whatever was trusted.
+    hook(&bob, ".husky/post-index-change", "read");
+    workspace::workspace(&bob).unwrap();
+    assert!(!ran("read"));
 }
 
 #[cfg(unix)]

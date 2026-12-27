@@ -1,13 +1,20 @@
 //! The one way `git` is called: it never asks a question nobody could see, and its answers
 //! come back whole.
 
+use std::collections::BTreeMap;
 use std::io::{ErrorKind, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
-/// `input` goes to its standard input, which is otherwise closed.
+/// `input` goes to its standard input, which is otherwise closed. No hook runs.
 pub fn call(root: &Path, args: &[&str], input: Option<&[u8]>) -> Result<Output, String> {
+    run(root, args, input, false)
+}
+
+/// With the hooks of the project: only for what a person asked, once they trust them.
+pub(crate) fn run(root: &Path, args: &[&str], input: Option<&[u8]>, hooks: bool) -> Result<Output, String> {
     let mut c = quiet(Command::new("git"));
+    guard(&mut c, hooks);
     c.arg("-C").arg(root).args(args).env("GIT_TERMINAL_PROMPT", "0").env("GIT_EDITOR", "true").env("LANGUAGE", "en");
     // `git -C` reads the settings of the project, and only what reaches a server needs ssh.
     if matches!(args.first(), Some(&("fetch" | "push" | "-c"))) {
@@ -41,21 +48,35 @@ pub(crate) fn quiet(mut c: Command) -> Command {
     c
 }
 
-/// Reading a project must not run what it carries: a repository hidden in one of its folders, or
-/// a file watcher named in its settings. Said through the environment, so that git obeys it
+/// Reading a project must not run what it carries: a repository hidden in one of its folders, a
+/// file watcher named in its settings, or a hook, since even asking for the changes runs one. Said through the environment, so that git obeys it
 /// under every command called from here, the modules' and `gh` included.
 pub(crate) fn guarded(c: &mut Command) {
+    guard(c, false);
+}
+
+fn guard(c: &mut Command, hooks: bool) {
     let already: usize = std::env::var("GIT_CONFIG_COUNT").ok().and_then(|n| n.parse().ok()).unwrap_or(0);
-    let ours = [("safe.bareRepository", "explicit"), ("core.fsmonitor", "false")];
+    let ours = [("safe.bareRepository", "explicit"), ("core.fsmonitor", "false"), ("core.hooksPath", "/dev/null")];
+    let ours = &ours[..if hooks { 2 } else { 3 }];
     for (n, (key, value)) in ours.iter().enumerate() {
         c.env(format!("GIT_CONFIG_KEY_{}", already + n), key).env(format!("GIT_CONFIG_VALUE_{}", already + n), value);
     }
     c.env("GIT_CONFIG_COUNT", (already + ours.len()).to_string());
 }
 
-/// The commands the settings of this one repository would have git run. A clone brings none: they
-/// are the person's own, or they came with a folder somebody else made.
-pub fn commands(root: &Path) -> Vec<String> {
+/// Something git would run in this one repository: the value of a setting, or the text of a hook.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Script {
+    pub name: String,
+    pub text: String,
+    /// False when `text` only says which file it was, because nobody could read it on a screen.
+    pub shown: bool,
+}
+
+/// What git would run here because of this repository. A clone brings none: they are the person's
+/// own, or they came with a folder somebody else made.
+pub fn scripts(root: &Path) -> Vec<Script> {
     let runs = |key: &str| {
         let part: Vec<&str> = key.split('.').collect();
         matches!(
@@ -70,17 +91,82 @@ pub fn commands(root: &Path) -> Vec<String> {
                 | ("protocol", "allow")
         )
     };
-    let named = git(root, &["config", "--local", "--includes", "--name-only", "-z", "--list"]).unwrap_or_default();
-    let mut out: Vec<String> = named.split('\0').filter(|k| runs(&k.to_lowercase())).map(String::from).collect();
-    // A folder outside git has none: an empty answer would name the folder itself.
-    let hooks = git(root, &["rev-parse", "--git-path", "hooks"]).ok().and_then(|at| std::fs::read_dir(root.join(at.trim())).ok());
-    let hooks = hooks.into_iter().flatten().flatten();
-    out.extend(
-        hooks.map(|h| h.file_name().to_string_lossy().into_owned()).filter(|n| !n.ends_with(".sample")).map(|n| format!("hooks/{n}")),
-    );
-    out.sort();
-    out.dedup();
-    out
+    let mut out: BTreeMap<String, Script> = BTreeMap::new();
+    let named = git(root, &["config", "--local", "--includes", "-z", "--list"]).unwrap_or_default();
+    for (key, value) in named.split('\0').filter(|l| !l.is_empty()).map(|l| l.split_once('\n').unwrap_or((l, ""))) {
+        if runs(&key.to_lowercase()) {
+            // Said several times, each counts.
+            let one = out.entry(key.into()).or_insert_with(|| Script { name: key.into(), text: String::new(), shown: true });
+            one.text += value;
+            one.text.push('\n');
+        }
+    }
+    if let Some((at, own)) = hooks(root) {
+        let named = own.map_or("hooks".into(), |p| p.to_string_lossy().replace('\\', "/"));
+        // At the top of the repository, the folders beside a hook are the project.
+        read(root, &at, &named, if named.is_empty() { DEEP } else { 0 }, &mut out);
+    }
+    out.into_values().collect()
+}
+
+/// Where the hooks are, and that place from the top of the repository when it is among its files.
+/// None outside git, where an empty answer would name the folder itself.
+fn hooks(root: &Path) -> Option<(PathBuf, Option<PathBuf>)> {
+    let said = |args: &[&str]| {
+        let out = run(root, args, None, true).ok().filter(|o| o.status.success())?;
+        Some(String::from_utf8_lossy(&out.stdout).trim_end_matches(['\r', '\n']).to_string())
+    };
+    let mut at = root.join(said(&["rev-parse", "--git-path", "hooks"])?).canonicalize().ok()?;
+    // Husky's own folder only calls the scripts beside it.
+    if at.file_name().is_some_and(|n| n == "_") {
+        at.pop();
+    }
+    let top = PathBuf::from(said(&["rev-parse", "--show-toplevel"])?).canonicalize().ok();
+    let own = top.and_then(|top| at.strip_prefix(top).ok().map(PathBuf::from)).filter(|p| !p.starts_with(".git"));
+    // Hooks the person keeps for all their projects are theirs, not this one's.
+    let shared = own.is_none()
+        && said(&["config", "--get", "core.hooksPath"]).is_some()
+        && said(&["config", "--local", "--includes", "--get", "core.hooksPath"]).is_none();
+    (!shared).then_some((at, own))
+}
+
+/// Whether going from one revision to the other brings other hooks, which git would then run at once.
+pub fn brings_scripts(root: &Path, from: &str, to: &str) -> bool {
+    let Some((_, Some(own))) = hooks(root) else { return false };
+    let own = own.to_string_lossy().replace('\\', "/");
+    // At the top itself, every file is beside a hook.
+    let own = if own.is_empty() { ".".into() } else { own };
+    let top = git(root, &["rev-parse", "--show-toplevel"]).map(|t| PathBuf::from(t.trim_end_matches(['\r', '\n'])));
+    let same = top.and_then(|top| call(&top, &["--literal-pathspecs", "diff-tree", "--quiet", from, to, "--", &own], None));
+    !same.is_ok_and(|o| o.status.success())
+}
+
+const DEEP: usize = 4;
+
+fn read(root: &Path, at: &Path, named: &str, deep: usize, out: &mut BTreeMap<String, Script>) {
+    for f in std::fs::read_dir(at).into_iter().flatten().flatten() {
+        let (path, file) = (f.path(), f.file_name().to_string_lossy().into_owned());
+        let name = format!("{named}/{file}").trim_start_matches('/').to_string();
+        if path.is_dir() {
+            if deep < DEEP {
+                read(root, &path, &name, deep + 1, out);
+            }
+            continue;
+        }
+        if file.ends_with(".sample") {
+            continue;
+        }
+        let bytes = std::fs::read(&path);
+        let text = bytes.as_ref().ok().filter(|b| b.len() <= 64 * 1024 && !b.contains(&0)).and_then(|b| String::from_utf8(b.clone()).ok());
+        let shown = text.is_some();
+        let text = text.unwrap_or_else(|| match &bytes {
+            Ok(b) => {
+                call(root, &["hash-object", "--stdin"], Some(b)).map_or_else(|e| e, |o| String::from_utf8_lossy(&o.stdout).trim().into())
+            }
+            Err(e) => e.to_string(),
+        });
+        out.insert(name.clone(), Script { name, text, shown });
+    }
 }
 
 pub(crate) fn answer(c: &mut Command, input: Option<&[u8]>) -> std::io::Result<Output> {

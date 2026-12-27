@@ -517,6 +517,22 @@ const reload = async () => {
     await until("the question is gone", () => js("return !document.querySelector('[role=alertdialog]')"));
     await shown(then, then === "other" ? "#/projects" : "#/");
   }
+  // Changed since, it is asked about before anything runs, and the project stays on screen.
+  git(theirs, "config", "filter.theirs.clean", "something else");
+  await go("#/branches");
+  await until("a branch can be started", () => js("return !!document.querySelector('#branch-title')"));
+  for (const answer of ["[data-stay]", "[data-trust]"]) {
+    await type("#branch-title", "After the script");
+    await click("form:has(#branch-title) [type=submit]");
+    await shows("something else");
+    if (answer === "[data-stay]") await shot("trust-again");
+    assert.equal(git(theirs, "symbolic-ref", "--short", "HEAD"), "main", "nothing ran before the answer");
+    await click(answer);
+    await until("the question is gone", () => js("return !document.querySelector('[role=alertdialog]')"));
+  }
+  await type("#branch-title", "After the script");
+  await click("form:has(#branch-title) [type=submit]");
+  await shows("after-the-script");
   await go("#/projects");
   await paste(other);
   await click("form [type=submit]");

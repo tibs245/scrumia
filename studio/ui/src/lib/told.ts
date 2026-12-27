@@ -127,6 +127,8 @@ export const TOLD: Record<string, string> = {
     "`{module}` n'a pas été installé par Claude Code : il se met à jour là où il se trouve.",
   "Nothing was changed.": "Rien n'a changé.",
   "Nothing was sent.": "Rien n'a été envoyé.",
+  "Nothing was done: what git runs in this project has changed. Read it first, then try again.":
+    "Rien n'a été fait\u00a0: ce que git lance dans ce projet a changé. Lisez-le d'abord, puis recommencez.",
   "Nothing was recorded.": "Rien n'a été enregistré.",
   "No branch was started.": "Aucune branche n'a été commencée.",
   "The branch was not switched.": "La branche n'a pas changé.",

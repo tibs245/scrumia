@@ -360,8 +360,9 @@ export type Compared<T> = { near: T; how: How };
 /** A sentence being written, and the name its answer comes back under. */
 export type Asking = { key: string; text: string; criterion?: boolean; whole?: boolean };
 
-/** A folder that names commands of its own, asked about before it is opened. */
-export type Doubt = { root: string; commands: string[] };
+/** What git would run in a folder and that nobody said yes to. `open` when it is the project on screen. */
+export type Doubt = { root: string; known: boolean; open: boolean; scripts: Script[] };
+export type Script = { name: string; was: string | null; now: string; shown: boolean };
 export type KnownProject = { root: string; name: string; branch: string | null; here: boolean; open: boolean };
 export type Changed = { path: string; what: What; specs: boolean };
 export type What = "added" | "changed" | "removed";

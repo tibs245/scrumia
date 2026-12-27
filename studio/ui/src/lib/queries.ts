@@ -258,13 +258,14 @@ export const useTranslate = (o?: Options<(string | null)[], { to: string; texts:
 export const useNews = (o?: Options<string, void>) => useWrite(() => ask("changes"), [], o);
 export const useForgetProject = (o?: Options<void, { root: string }>) => useWrite((x) => ask("forget", x), ["projects"], o);
 
+export const useTrust = (o?: Options<void, void>) => useWrite(() => ask("trust"), ["projects"], o);
 export const useLeaveClosed = (o?: Options<void, void>) => useWrite(() => ask("leave_closed"), ["projects"], o);
 
 /** Nothing of the former project may stay on screen, not even while the next one is read.
  * One that has a question to answer first is not open yet: `Trust` asks it. */
 export function useOpenProject(o: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) {
   const client = useQueryClient();
-  return useWrite((x: { path: string; sure?: boolean }) => ask("open", { sure: false, ...x }), ["projects"], {
+  return useWrite((x: { path: string }) => ask("open", x), ["projects"], {
     onError: o.onError,
     onSuccess: async (opened) => {
       if (!opened) return;

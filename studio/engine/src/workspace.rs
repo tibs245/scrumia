@@ -2,7 +2,7 @@
 //! recorded, and the few moves that share it. No move here forces, deletes, sets aside or
 //! rewrites anything: what cannot be done safely is refused, and the sentence says what to do.
 
-use crate::git::{call, git, quiet};
+use crate::git::{brings_scripts, call, git, quiet, run};
 use crate::module::is_web;
 use crate::projects;
 use serde::{Deserialize, Serialize};
@@ -169,7 +169,17 @@ impl Repo {
 
     /// Runs a move; when git refuses, `what` says what did not happen.
     fn act(&self, args: &[&str], input: Option<&[u8]>, what: &str) -> Result<String, String> {
-        let out = call(&self.top, args, input)?;
+        self.act_with(true, args, input, what)
+    }
+
+    /// Going to another version. The hooks it brings would run at once, before anyone read them:
+    /// none runs then, and the person is asked about them next.
+    fn go(&self, to: &str, args: &[&str], what: &str) -> Result<String, String> {
+        self.act_with(!brings_scripts(&self.top, "HEAD", to), args, None, what)
+    }
+
+    fn act_with(&self, hooks: bool, args: &[&str], input: Option<&[u8]>, what: &str) -> Result<String, String> {
+        let out = run(&self.top, args, input, hooks)?;
         if out.status.success() {
             return Ok(String::from_utf8_lossy(&out.stdout).into_owned());
         }
@@ -213,7 +223,8 @@ impl Repo {
 
     fn changed(&self) -> Result<Vec<Changed>, String> {
         // Reading must never hold the lock an agent at work needs.
-        let said = self.act(
+        let said = self.act_with(
+            false,
             &["--no-optional-locks", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
             None,
             "The changed files could not be read.",
@@ -306,7 +317,7 @@ impl Repo {
         }
         let goal = if ahead == 0 { result } else { self.join(&result, theirs, from)? };
         // Going forward to a version made aside is all or nothing: no half-merged folder.
-        self.act(&["merge", "--quiet", "--ff-only", "--no-autostash", "--no-overwrite-ignore", &goal], None, "Nothing was changed.")?;
+        self.go(&goal, &["merge", "--quiet", "--ff-only", "--no-autostash", "--no-overwrite-ignore", &goal], "Nothing was changed.")?;
         Ok(format!("Received {} from {from}.", count(behind, "recorded change")))
     }
 
@@ -478,7 +489,8 @@ pub fn switch_branch(root: &Path, name: &str) -> Result<String, String> {
     }
     let from = format!("refs/remotes/origin/{name}");
     let args: &[&str] = if here.is_some() { &["--no-guess", name] } else { &["-c", name, "--track", &from] };
-    repo.act(&[&["switch", "--quiet", "--no-overwrite-ignore"], args].concat(), None, "The branch was not switched.")?;
+    let to = if here.is_some() { format!("refs/heads/{name}") } else { from.clone() };
+    repo.go(&to, &[&["switch", "--quiet", "--no-overwrite-ignore"], args].concat(), "The branch was not switched.")?;
     Ok(format!("You are now on `{name}`."))
 }
 
