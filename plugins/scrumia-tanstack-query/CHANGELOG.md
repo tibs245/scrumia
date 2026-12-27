@@ -16,6 +16,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   English and in French (#490).
 
 ### Changed
+- Wording: an app lists the module in its `modules`.
 - **Breaking — this module is now `scrumia-tanstack-query`, renamed from `scrumia-practice-tanstack-query`.**
   There is no category of module and no vocabulary naming one, so the prefix that
   named one is gone ([ADR-0024](https://github.com/tibs245/scrumia/blob/main/docs/adr/0024-no-category-of-module.md)).

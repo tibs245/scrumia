@@ -39,7 +39,7 @@ Under this module's own `params:` in `.scrumia/config.yaml`:
 
 ## What it expects to find
 
-An app that lists `scrumia-tanstack-query` in its own `extends`, with or without an
+An app that lists `scrumia-tanstack-query` in its own `modules`, with or without an
 implementation module; a SolidJS app gets the React-first reference with the Solid deltas called out, a React app gets it at face
 value. An optional `.scrumia/overrides/scrumia-tanstack-query.md` records house
 exceptions without forking the module.
