@@ -5,6 +5,7 @@
 use crate::board::{Tickets, FROM, SHOWN};
 use crate::brick;
 use crate::documentation::{self, Page};
+use crate::maturity::Chosen;
 use crate::offer::{self, Offer};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
@@ -85,6 +86,8 @@ pub struct Parts {
     /// What can be added, and what each module here says of itself.
     pub offers: Vec<Offer>,
     pub folders: Vec<Folder>,
+    /// What may be looked at beyond what the specs ask, when a module brings it.
+    pub maturity: Option<Chosen>,
     /// Asked apart: it reads two moments of the project.
     pub fresh: crate::fresh::Fresh,
     /// What could not be shown, in words for the person at the screen.
@@ -230,6 +233,9 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
         match serde_json::from_str::<Map<String, Value>>(&text) {
             Ok(asked) => {
                 out.take(Some(&m.name), &m.root, &asked);
+                if let Some(Value::Object(offered)) = asked.get("maturity") {
+                    out.take_maturity(root, m, offered);
+                }
                 if !offer::is_official(m) {
                     let (offer, wrong) = offer::read(&m.name, &asked);
                     out.problems.extend(wrong);
@@ -277,6 +283,20 @@ impl Parts {
                 }
             }
             None => self.tickets = Some(Tickets { from, shown, module: module.map(Into::into) }),
+        }
+    }
+
+    fn take_maturity(&mut self, root: &Path, m: &Module, offered: &Map<String, Value>) {
+        if self.maturity.is_some() {
+            return self.problems.push(format!("`{}` also brings aspects to look at. Only the first are shown.", m.name));
+        }
+        match params(root, &format!("{}:{}", m.source, m.name)) {
+            Ok(said) => {
+                let (chosen, wrong) = Chosen::read(&m.name, offered, &said);
+                self.problems.extend(wrong);
+                self.maturity = Some(chosen);
+            }
+            Err(e) => self.problems.push(e),
         }
     }
 
@@ -328,6 +348,10 @@ impl Parts {
                     self.problems.push(format!("{who} gives `documentation` in another form than a name and a path each."))
                 }
                 ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
+                ("maturity", Value::Object(_)) if module.is_some() => {}
+                // A project chooses among what the module offers: alone, it has nothing to choose from.
+                ("maturity", _) if module.is_none() => {}
+                ("maturity", _) => self.problems.push(format!("{who} gives `maturity` in another form than names and what each asks.")),
                 (part, _) if module.is_some() && offer::PARTS.contains(&part) => {}
                 _ => self
                     .problems

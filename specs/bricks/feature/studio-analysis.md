@@ -5,6 +5,7 @@
 - uses: data/brick
 - uses: constraint/computed-never-stored
 - leads: feature/studio-map (a feature or one of its bricks is read)
+- leads: feature/maturity (the risk analysis is chosen, when the project looks at it)
 - reached: anywhere
 - sketch: sketches/studio-analysis.html
 - sizes: half, computer
@@ -21,7 +22,7 @@
 
 ## Rules
 
-- `counted-not-judged`: Every figure and every state comes from counting the files, so the same specs always give the same answer. No grade is given.
+- `counted-not-judged`: Every figure and every state comes from counting the files, so the same specs always give the same answer. No single score is given to a feature; the levels of risk and of stability belong to `feature/maturity`.
 
 ### one: What one feature weighs
 

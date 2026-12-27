@@ -12,7 +12,7 @@
 - `data-only` [565d5cd6]: What a module brings is read, never run. To find and install modules, the studio runs two known commands only.
 - `missing-module-names-who-loses` [881a08f4]: A missing module is told in one line, with why and which features lose rules. If the list cannot be read, none is blamed.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
-- `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
+- `files` [3f98fc14]: The module declares its parts in `studio.json`, maturity among them, with its bricks and their summaries in each language. The project sets its own under `settings.studio`.
 - `says-of-itself` [18432eb6]: A module says what it is for, its commands and its settings, in each language.
 - `look` [8a4dd673]: Each module gives an icon and a colour. Without them, or if unknown, it shows in grey.
 - `same-answer-as-the-agents` [f33746ef]: Modules and settings are read by the agents' command, so they never disagree. A window opened by hand reads them another way, and updates when the configuration changes.

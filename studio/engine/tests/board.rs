@@ -4,6 +4,7 @@
 
 use scrumia_spec::board::{self, Place};
 use scrumia_spec::github::GitHub;
+use scrumia_spec::maturity::Level;
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
@@ -128,4 +129,43 @@ fn the_configuration_says_which_board() {
     assert_eq!((p.owner.as_str(), p.number, p.done.as_str()), ("ana", 12, "Livré"));
     assert!(read(json!({}), "acme/shop").unwrap_err().contains("project_number"));
     assert!(read(json!({ "project_number": 1 }), "").unwrap_err().contains("project.repo"));
+}
+
+fn issue(number: u64, at: &str, label: &str, body: &str) -> Value {
+    json!({ "number": number, "title": format!("Bug {number}"), "url": null, "body": body, "stateReason": null, "createdAt": at, "labels": { "nodes": [{ "name": label, "color": "d73a4a" }] } })
+}
+fn issues(next: Option<&str>, nodes: Vec<Value>) -> (u16, Value) {
+    (
+        200,
+        json!({ "data": { "repository": { "issues": { "pageInfo": { "hasNextPage": next.is_some(), "endCursor": next }, "nodes": nodes } } } }),
+    )
+}
+
+#[test]
+fn the_bugs_of_the_last_hours_are_read_from_the_tickets_not_the_board() {
+    // 2027-01-06T10:00:00Z, so since 2027-01-01T10:00:00Z.
+    let now = 1_799_229_600;
+    let mut dropped = issue(4, "2027-01-05T10:00:00Z", "bug", "feature/till");
+    dropped["stateReason"] = json!("NOT_PLANNED");
+    let first = vec![
+        issue(9, "2027-01-06T09:00:00Z", "type: bug", "Brick: `feature/till`, data/amount\nImpact: 3\nProbability: 3"),
+        issue(8, "2027-01-06T08:00:00Z", "debug", "feature/till"),
+        dropped,
+    ];
+    let last = vec![issue(3, "2027-01-01T10:00:00Z", "bug", "feature/basket"), issue(2, "2027-01-01T09:59:59Z", "bug", "feature/old")];
+    let (github, heard) = played(vec![issues(Some("next"), first), issues(Some("more"), last)]);
+    let r = board::recent(&github, &place(), now);
+    assert_eq!(
+        heard.lock().unwrap()[0].1["variables"],
+        json!({ "owner": "acme", "name": "shop", "since": "2027-01-01T10:00:00Z", "after": null })
+    );
+    assert_eq!(heard.lock().unwrap().len(), 2, "it stops at the first one that is too old");
+    assert_eq!(r.bugs.iter().filter_map(|b| b.number).collect::<Vec<_>>(), [9, 3]);
+    assert_eq!(r.bugs[0].features, ["feature/till"]);
+    let of = |f: &str| r.level(f);
+    assert_eq!([of("feature/till"), of("feature/basket"), of("feature/old")], [Level::Unstable, Level::Watch, Level::Stable]);
+
+    let (github, _) = played(vec![(502, json!({}))]);
+    let r = board::recent(&github, &place(), now);
+    assert!(r.unread.is_some() && r.level("feature/till") == Level::Unknown);
 }

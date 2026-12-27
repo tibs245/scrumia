@@ -32,7 +32,7 @@
 
 ### bringing
 
-- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`, with their summaries under `summaries/<language>/` in the same layout. For the project, `settings.studio`. The parts today are `links`, `tickets` and `documentation`.
+- `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`, with their summaries under `summaries/<language>/` in the same layout. For the project, `settings.studio`. The parts today are `links`, `tickets`, `documentation` and `maturity`.
 - `says-of-itself`: Beside its parts, a module may say what it is for (`about`), its commands (`commands`), the settings a person can change (`settings`), and the same in another language (`words`). A command or a setting without its sentence is said to its author, and not shown.
 - `look`: Beside its parts, a module gives its `look`: an `icon` of the studio's family and a `colour`. They tell its rules, its guides and its links from the project's. Without it, the module shows a plain brick in grey. An icon or a colour the studio does not know is said, and the module shows in grey.
 

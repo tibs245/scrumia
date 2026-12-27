@@ -2,7 +2,9 @@
 //! the configuration of the module says which board, and what its columns are called.
 
 use crate::brick;
+use crate::decision::date;
 use crate::github::{Content, GitHub, Item};
+use crate::maturity::{levels_of, Bug, Recent, HOURS};
 use crate::module::{self, is_web};
 use crate::proposal::{LANDS_FIRST, TO_RECHECK};
 use serde::Serialize;
@@ -33,6 +35,8 @@ pub struct Board {
     pub read: usize,
     pub total: usize,
     pub finished: bool,
+    /// The bugs of the last days, when the project looks at how stable its features are.
+    pub recent: Option<Recent>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -62,6 +66,8 @@ const DISCUSSION: &str = "discussion";
 #[derive(Debug, PartialEq)]
 pub struct Place {
     pub owner: String,
+    /// `<owner>/<name>` of the repository, where the tickets are.
+    pub repository: String,
     pub number: u64,
     pub columns: Vec<String>,
     pub done: String,
@@ -85,7 +91,7 @@ impl Place {
         }
         let columns = params["columns"].as_array().into_iter().flatten().filter_map(|c| c.as_str().map(Into::into)).collect();
         let done = params["board"]["flow"]["done"].as_str().unwrap_or("Done").into();
-        Ok(Self { owner: owner.into(), number, columns, done })
+        Ok(Self { owner: owner.into(), repository: repository.into(), number, columns, done })
     }
 }
 
@@ -93,6 +99,36 @@ impl Place {
 pub fn read(github: &GitHub, place: &Place, finished: bool) -> Result<Board, String> {
     let (items, total) = github.items(&place.owner, place.number)?;
     Ok(sorted(items, total, place, finished))
+}
+
+/// The bugs created in the last hours, open or closed: a board may lack some, so the tickets are asked.
+/// What cannot be read costs the stability, never the board.
+pub fn recent(github: &GitHub, place: &Place, now: u64) -> Recent {
+    let since = now.saturating_sub(HOURS * 3600);
+    let since = format!("{}T{:02}:{:02}:{:02}Z", date((since / 86_400) as i64), since / 3600 % 24, since / 60 % 60, since % 60);
+    let Some((owner, name)) = place.repository.split_once('/') else {
+        return Recent::of(vec![], Some("The configuration does not say which repository: it lacks `project.repo`.".into()));
+    };
+    let given_up = |c: &Content| matches!(c.state_reason.as_deref(), Some("NOT_PLANNED" | "DUPLICATE"));
+    let bug = |c: Content| {
+        let (impact, probability) = levels_of(&c.body);
+        let mut features = named(&format!("{}\n{}", c.title, c.body));
+        features.retain(|id| id.starts_with("feature/"));
+        Bug { number: c.number, title: c.title, url: c.url.filter(|u| is_web(u)), features, impact, probability }
+    };
+    match github.recent(owner, name, &since) {
+        Ok((all, whole)) => {
+            let bugs = all.into_iter().filter(|c| !given_up(c) && c.labels.nodes.iter().any(|l| says_bug(&l.name)));
+            let partial = (!whole).then(|| "There are too many tickets: only some were read.".into());
+            Recent::of(bugs.map(bug).collect(), partial)
+        }
+        Err(e) => Recent::of(vec![], Some(e)),
+    }
+}
+
+/// `bug`, `type: bug`, and not `debug`.
+fn says_bug(label: &str) -> bool {
+    label.split(|c: char| !c.is_ascii_alphabetic()).any(|w| w.eq_ignore_ascii_case("bug") || w.eq_ignore_ascii_case("bugs"))
 }
 
 fn sorted(items: Vec<Item>, total: usize, place: &Place, finished: bool) -> Board {

@@ -135,10 +135,8 @@ fn built(p: &Project, d: &Draft) -> Result<Brick, String> {
         None if p.bricks.contains_key(&d.id) => return Err(format!("{} already exists", d.id)),
         None => Brick { id: d.id.clone(), ..Brick::default() },
     };
-    let was = |s: &Sentence| {
-        let known = s.from.as_deref().map_or_else(|| former.fact(&s.name), |at| rule(p, at));
-        known.map(|f| f.was.clone()).unwrap_or_default()
-    };
+    let known = |s: &Sentence| s.from.as_deref().map_or_else(|| former.fact(&s.name), |at| rule(p, at));
+    let was = |s: &Sentence| known(s).map(|f| f.was.clone()).unwrap_or_default();
     let written = |s: &Option<String>| s.as_deref().map(flat).filter(|s| !s.is_empty());
     let mut facts: Vec<Fact> = d
         .facts
@@ -149,11 +147,20 @@ fn built(p: &Project, d: &Draft) -> Result<Brick, String> {
             case: written(&s.case),
             was: was(s),
             proves: s.proves.clone(),
+            // Not on the form: what a rule answers stays with it.
+            answers: known(s).map(|f| f.answers.clone()).unwrap_or_default(),
             group: s.group.clone(),
             text: flat(&s.text),
         })
         .collect();
-    let mut groups: Vec<Group> = d.groups.iter().map(|g| Group { name: g.name.clone(), title: flat(&g.title) }).collect();
+    let mut groups: Vec<Group> = d
+        .groups
+        .iter()
+        .map(|g| {
+            let answers = former.groups.iter().find(|x| x.name == g.name).map(|x| x.answers.clone()).unwrap_or_default();
+            Group { name: g.name.clone(), title: flat(&g.title), answers }
+        })
+        .collect();
     groups.retain(|g| facts.iter().any(|f| f.group.as_ref() == Some(&g.name)));
     // Read back, they come in the order the file names them.
     facts.sort_by_key(|f| f.view);

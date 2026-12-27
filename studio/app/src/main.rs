@@ -213,11 +213,17 @@ fn duplicates(root: State<Root>, asked: State<Asked>, reading: State<Reading>) -
 #[tauri::command(async)]
 fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: bool) -> Result<serde_json::Value, String> {
     let root = root.get()?;
-    let brought = asked.parts(&root)?.tickets.and_then(|t| t.module);
+    let parts = asked.parts(&root)?;
+    let brought = parts.tickets.and_then(|t| t.module);
     let modules = asked.get(&root)?.0.modules;
     let module = modules.iter().find(|m| Some(&m.name) == brought.as_ref()).ok_or("No module of this project brings tickets.")?;
     let place = Place::of(&root, &format!("{}:{}", module.source, module.name))?;
-    let board = board::read(&GitHub::of_this_machine(), &place, finished)?;
+    let github = GitHub::of_this_machine();
+    let mut board = board::read(&github, &place, finished)?;
+    if parts.maturity.is_some_and(|c| c.ready) {
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        board.recent = Some(board::recent(&github, &place, now));
+    }
     let answer = serde_json::to_value(&board).map_err(|e| e.to_string())?;
     *seen.board.lock().map_err(|e| e.to_string())? = Some(board);
     Ok(answer)

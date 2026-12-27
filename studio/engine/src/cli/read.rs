@@ -4,10 +4,12 @@ use super::{clip, get_proposal, json, one, put, say, Call, Done, A_WHILE};
 use scrumia_spec::brick::{self, View};
 use scrumia_spec::decision::State;
 use scrumia_spec::index::Patience;
+use scrumia_spec::maturity::{Level, Recent};
 use scrumia_spec::near::{How, Near, OTHERS, RECORDS};
 use scrumia_spec::project::{fill, Included};
 use scrumia_spec::{
-    contract, decision, icon, language, navigation, news, person, proposal, search, standing, summary, weight, wording, Project,
+    contract, decision, icon, language, maturity, module, navigation, news, person, proposal, search, standing, summary, weight, wording,
+    Project,
 };
 
 pub fn find(c: &Call) -> Done {
@@ -96,6 +98,7 @@ pub fn show(c: &Call) -> Done {
         let brick = |(_, i): &(usize, &Included)| {
             let mut b = project.bricks[&i.id].clone();
             b.facts = project.in_force(&i.id, &all).into_iter().cloned().collect();
+            b.assessment.clear();
             b.facts.retain(|f| views.contains(&f.view));
             b.facts.iter_mut().for_each(|f| f.text = fill(&f.text, &i.args));
             b
@@ -388,6 +391,80 @@ fn owed(n: usize) -> String {
         format!(", debt {n}")
     } else {
         String::new()
+    }
+}
+
+/// Every brick measured, the highest risk first, or one with each of its aspects.
+pub fn maturity(c: &Call) -> Done {
+    let composition = module::compose(&c.root);
+    let parts = module::parts(&c.root, &composition, &module::project_settings(&c.root, true));
+    let chosen = parts.maturity.filter(|m| m.ready).ok_or(
+        "The maturity of the specs is not set up here. It is optional: add the module scrumia-maturity, then say which aspects to look at.",
+    )?;
+    let project = &Project::open_with(&c.root, &composition)?;
+    let all = maturity::measure(project, &chosen);
+    let recent = match c.a.option("--bugs") {
+        None => Recent::of(vec![], Some("The tickets were not read.".into())),
+        Some("-") => Recent::read(&std::io::read_to_string(std::io::stdin()).map_err(|e| e.to_string())?),
+        Some(file) => Recent::read(&std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?),
+    };
+    let Some(wanted) = c.a.words.get(1) else {
+        if c.a.json {
+            return json(&serde_json::json!({ "maturity": all, "recent": recent }));
+        }
+        for m in maturity::lost_areas(project, &chosen) {
+            say!("{m}");
+        }
+        if let Some(why) = &recent.unread {
+            say!("Stability: {why}");
+        }
+        let mut sorted: Vec<_> = all.bricks.iter().collect();
+        sorted.sort_by_key(|(_, m)| std::cmp::Reverse(m.highest));
+        for (id, m) in sorted {
+            let steady = if id.starts_with("feature/") { format!(", {}", recent.level(id)) } else { String::new() };
+            say!("{id:<44} {}, {} not analysed, {} accepted{steady}", risk(m.highest), m.unknown, m.accepted);
+        }
+        return Ok(());
+    };
+    let id = one(project, wanted)?;
+    let m = all.bricks.get(&id).ok_or_else(|| format!("{id} is in none of the areas measured"))?;
+    let steady = id.starts_with("feature/").then(|| recent.level(&id));
+    if c.a.json {
+        return json(&serde_json::json!({ "id": id, "maturity": m, "stability": steady, "unread": recent.unread }));
+    }
+    say!("{id}: {}, {} not analysed, {} accepted", risk(m.highest), m.unknown, m.accepted);
+    for (x, a) in m.aspects.iter().zip(&chosen.aspects) {
+        let status = x.status.map_or("nobody looked", |s| s.as_str());
+        let by: Vec<_> = x.rules.iter().chain(&x.by).cloned().collect();
+        let by = if by.is_empty() { String::new() } else { format!(" by {}", by.join(", ")) };
+        let known = if x.risk > 0 { format!(" [{}]", risk(x.risk)) } else { String::new() };
+        let said = if x.status.is_none() { &a.asks } else { &x.reason };
+        say!("  {:<16} {status}{by}{known}{}{said}", x.aspect, if said.is_empty() { "" } else { ": " });
+    }
+    for (other, n) in &m.included {
+        say!("  through {other}: {}", risk(*n));
+    }
+    for x in &m.incoherent {
+        say!("  incoherent: {x}");
+    }
+    match &m.confirmed {
+        None => say!("  never confirmed"),
+        Some((who, day)) if m.changed.is_empty() => say!("  confirmed by {who} on {day}"),
+        Some((who, day)) => say!("  to read again: confirmed by {who} on {day}, and changed since: {}", m.changed.join(", ")),
+    }
+    match (steady, &recent.unread) {
+        (Some(Level::Unknown), Some(why)) => say!("  stability unknown: {why}"),
+        (Some(level), _) => say!("  stability over {} hours: {level}", maturity::HOURS),
+        _ => {}
+    }
+    Ok(())
+}
+
+fn risk(n: u8) -> String {
+    if n > 0 {
+        format!("spec risk {n} of 16")
+    } else {
+        "no risk known".into()
     }
 }
 

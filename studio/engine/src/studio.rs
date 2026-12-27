@@ -11,6 +11,7 @@ use crate::fresh::Fresh;
 use crate::hand;
 use crate::language::Language;
 use crate::legacy::Legacy;
+use crate::maturity::{self, Measured};
 use crate::module::{Link, Look, Parts};
 use crate::navigation::{self, JourneyView, Screen};
 use crate::offer::Offer;
@@ -56,6 +57,8 @@ pub struct Studio<'a> {
     pub modules: &'a [String],
     pub offers: &'a [Offer],
     pub folders: &'a [Folder],
+    /// Optional, whole: no finding, no step and no debt comes from it.
+    pub maturity: Option<Measured<'a>>,
     pub circles: Vec<Circle>,
     pub fresh: &'a Fresh,
 }
@@ -154,7 +157,9 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
     let (wrong, sorted) = (proposal::already_wrong(p), decision::by_priority(p));
     let found = check::all(p);
     let standings = standing::all(p, &found);
-    let asked = parts.problems.iter().map(|m| Finding { error: false, about: crate::module::CONFIG.into(), message: m.clone() });
+    let lost = parts.maturity.as_ref().map(|c| maturity::lost_areas(p, c)).unwrap_or_default();
+    let asked = parts.problems.iter().cloned().chain(lost);
+    let asked = asked.map(|message| Finding { error: false, about: crate::module::CONFIG.into(), message });
     Studio {
         kinds: KINDS,
         views: View::ALL,
@@ -175,6 +180,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         modules: &parts.modules,
         offers: &parts.offers,
         folders: &parts.folders,
+        maturity: parts.maturity.as_ref().map(|c| maturity::measure(p, c)),
         circles: schema::circles(p),
         fresh: &parts.fresh,
         bricks: p

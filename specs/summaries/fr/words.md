@@ -1224,7 +1224,5 @@
   - Specs en conflit : aucune
 - Test coverage: 80 %
   - Couverture de tests : 80 %
-- Estimate effort and maturity
-  - Estimer l'effort et la maturité
 - Gather the technical information in one view
   - Réunir les informations techniques dans une seule vue

@@ -60,6 +60,12 @@ Draw
   icons [<words…>]               the pictures no brick carries yet, by name
   icon <brick> <name>            give a brick its picture, in its own file
 
+Look further (optional: nothing here is an error, a step or a debt)
+  maturity [<brick>] [--bugs <file|->]
+                                 the aspects looked at, the spec risks and the stability, once the module
+                                 scrumia-maturity is set up; `scrumia-maturity` gives it the bugs
+  confirm <brick> <who…>         a person agrees with what is assessed of a brick, as it reads today
+
 Sum up
   languages                      where each language of the project stands: what is missing, what to read again
   reread <brick|areas|navigation> [--language <l>]
@@ -102,7 +108,8 @@ impl Args {
                 "--json" => a.json = true,
                 "--full" => a.full = true,
                 "--flat" => a.flat = true,
-                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--by" | "--since" | "--for" | "--language" => {
+                "--root" | "--view" | "--with" | "--base" | "--seen" | "--said" | "--own" | "--by" | "--since" | "--for" | "--language"
+                | "--bugs" => {
                     let v = it.next().ok_or(format!("{w} needs a value"))?;
                     a.options.push((w, v));
                 }
@@ -188,6 +195,8 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
         "show" => read::show(c),
         "weigh" => read::weigh(c),
         "state" => read::state(c),
+        "maturity" => read::maturity(c),
+        "confirm" => write::confirm(c),
         "dependents" => read::dependents(c),
         "places" => read::places(c),
         "contracts" => read::contracts(c),

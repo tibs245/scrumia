@@ -1,0 +1,10 @@
+- `serves` [7305ba56]: Whoever writes a spec writes the same way what was thought of, set aside or never looked at.
+- `reason` [63295d14]: An aspect ignored on purpose or not relevant says why. Not relevant counts as treated.
+- `levels` [ffe318f3]: A brick may give its impact and its usage, from 1 to 4. A person writes them, or an agent once they agree.
+- `marked-rule` [4760fa0b]: A rule can say which aspect it answers.
+- `marked-section` [5667106c]: A group of rules can answer an aspect: each of its rules then answers it.
+- `assessment` [8d71a1e9]: One line per aspect says treated, ignored or not relevant, the reason and the risk. With no rule and no line, it is not looked at yet.
+- `confirmation` [26c1a453]: One line keeps who confirmed, which day, and which version of each brick.
+- `bug-lines` [dd2d2b18]: A bug ticket names its feature and gives an impact and a probability. Without them, it counts with an unknown risk.
+- `assessment-template` [aae668e2]: The model for a brick has the impact, the usage and one line to fill in per aspect in use.
+- `bug-template` [b8aadde0]: The model for a bug ticket marks it as a bug and asks for impact, probability, what happened and the feature.

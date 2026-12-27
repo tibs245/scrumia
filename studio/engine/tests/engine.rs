@@ -1562,6 +1562,21 @@ fn a_module_brings_tickets_and_the_project_chooses_how_they_show() {
 }
 
 #[test]
+fn maturity_shows_only_with_a_module_that_was_set_up() {
+    let t = Tree::new(&[]);
+    let offered = json!({"maturity": {"security": {"title": "Security", "asks": "Who may do it?"}}});
+    let shown = |p: &Parts| p.maturity.as_ref().map(|m| (m.module.clone(), m.ready, m.aspects.len()));
+    // A project that asks for it without the module sees nothing.
+    let alone = asks(&t, json!({"maturity": {}}), &[]);
+    assert!(alone.maturity.is_none() && alone.problems.is_empty(), "{:?}", alone.problems);
+    let asked = asks(&t, json!({}), &[("care", offered)]);
+    assert_eq!(shown(&asked), Some(("care".into(), false, 0)));
+    let p = Project::open(&t.0).unwrap();
+    assert!(studio::view(&p, &alone).maturity.is_none());
+    assert!(studio::view(&p, &asked).maturity.unwrap().bricks.is_empty());
+}
+
+#[test]
 fn pages_are_read_inside_their_own_folder_only() {
     let t = Tree::new(&[
         (

@@ -25,6 +25,14 @@ pub fn reread(c: &Call) -> Done {
     Ok(())
 }
 
+pub fn confirm(c: &Call) -> Done {
+    let id = one(&c.project()?, c.a.word(1, "a brick")?)?;
+    for file in act::confirm(&c.root, &id, &c.a.words[2..].join(" "))? {
+        say!("{file}");
+    }
+    Ok(())
+}
+
 pub fn settle(c: &Call) -> Done {
     let d = act::settle(
         &c.root,

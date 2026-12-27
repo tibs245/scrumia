@@ -14,7 +14,7 @@
 - `data-only` [169e5430]: Ce qu'un module apporte est lu, jamais exécuté. Pour trouver et installer les modules, le studio lance seulement deux commandes connues.
 - `missing-module-names-who-loses` [6e08e9bd]: Un module absent est dit en une ligne, avec la raison et les fonctionnalités qui perdent des règles. Si la liste est illisible, aucun n'est accusé.
 - `nothing-when-absent` [d030064e]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
-- `files` [797d5db6]: Le module déclare ses pièces dans `studio.json`, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
+- `files` [c25c8873]: Le module déclare ses pièces dans `studio.json`, dont la maturité, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
 - `says-of-itself` [292b4217]: Un module dit à quoi il sert, ses commandes et ses réglages, dans chaque langue.
 - `look` [72220365]: Chaque module donne une icône et une couleur. Sans elles, ou si elles sont inconnues, il apparaît en gris.
 - `same-answer-as-the-agents` [7b551582]: Les modules et réglages sont lus par la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main lit autrement, et la relit au changement de configuration.

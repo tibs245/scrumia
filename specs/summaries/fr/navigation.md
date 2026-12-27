@@ -73,3 +73,4 @@
 - `choose-modules nothing-fits feature/site-composer.empty-is-an-offered-option` [b9ea416c]: Laisse le besoin vide, et lit ce que cette absence coûte.
 - `feature/studio-contracts > feature/studio-map` [9ac6bc72]: on lit un contrat ou une donnée en entier
 - `feature/studio-contracts > feature/studio-settings` [6aaee22d]: on choisit avec quoi les contrats sont réalisés
+- `feature/studio-analysis > feature/maturity` [9e4be5e1]: on choisit l'analyse des risques, si le projet la regarde

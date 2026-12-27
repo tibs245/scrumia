@@ -10,7 +10,7 @@ use crate::person::{self, Person};
 use crate::project::Files;
 use crate::proposal::{self, Proposal, Ticket};
 use crate::submit::{self, Refused};
-use crate::{brick, icon, install, setup, summary, Project};
+use crate::{brick, icon, install, maturity, setup, summary, Project};
 use serde_json::{Map, Value};
 use std::path::Path;
 
@@ -120,6 +120,15 @@ pub fn write_area(root: &Path, area: &AreaDraft) -> Result<(), String> {
 /// today. Returns the files it marked.
 pub fn reread(root: &Path, id: &str, only: Option<&str>) -> Result<Vec<String>, String> {
     let edits = summary::reread(&Project::open(root)?, id, only)?;
+    edits.save(root)?;
+    Ok(edits.written.into_iter().map(|(file, _)| file).collect())
+}
+
+/// Writes that a person agrees with what is assessed of a brick, and which text it was.
+pub fn confirm(root: &Path, id: &str, who: &str) -> Result<Vec<String>, String> {
+    let (project, _) = by_hand(root)?;
+    let who = who.split_whitespace().collect::<Vec<_>>().join(" ");
+    let edits = as_ordered(root, maturity::confirmed(&project, id, &who, &today())?);
     edits.save(root)?;
     Ok(edits.written.into_iter().map(|(file, _)| file).collect())
 }

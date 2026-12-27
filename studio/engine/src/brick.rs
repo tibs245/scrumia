@@ -1,6 +1,7 @@
 //! One brick, one file. The path gives the id, so two branches creating the same brick
 //! collide in git instead of silently sharing a name.
 
+use crate::assessment::{self, Assessed, Confirmed};
 use crate::word::words;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -64,6 +65,9 @@ pub struct Move {
 pub struct Group {
     pub name: String,
     pub title: String,
+    /// The aspects of maturity that each of its rules answers.
+    #[serde(default)]
+    pub answers: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -75,6 +79,8 @@ pub struct Fact {
     pub was: Vec<String>,
     /// For a criterion, the rules it proves: a name of this brick, or `kind/name.rule` for one it includes.
     pub proves: Vec<String>,
+    /// For a rule, the aspects of maturity it answers.
+    pub answers: Vec<String>,
     /// The group of its brick it is read in.
     pub group: Option<String>,
     pub text: String,
@@ -115,9 +121,15 @@ pub struct Brick {
     pub obsolete: Option<String>,
     /// What is known not to hold in what is built, one sentence each.
     pub debts: Vec<String>,
+    /// How bad it is when it fails, and how much it is used, from 1 to 4, when somebody said it.
+    pub impact: Option<u8>,
+    pub usage: Option<u8>,
     /// In the order they are read. The same one may hold rules of several sections.
     pub groups: Vec<Group>,
     pub facts: Vec<Fact>,
+    /// What somebody looked at or set aside. None of it is ever asked for.
+    pub assessment: Vec<Assessed>,
+    pub confirmed: Option<Confirmed>,
 }
 
 impl Brick {
@@ -175,14 +187,15 @@ pub(crate) fn parenthesised(s: &str) -> (Option<&str>, &str) {
     }
 }
 
-/// Reads an optional `` proves `rule`, `kind/name.rule` `` then the rest.
-pub(crate) fn proved(s: &str) -> Result<(Vec<String>, &str), String> {
-    let Some(mut rest) = s.trim_start().strip_prefix("proves ") else { return Ok((vec![], s)) };
+/// Reads an optional `` <word> `one`, `other` `` then the rest.
+pub(crate) fn listed<'a>(s: &'a str, word: &str, twice: &str) -> Result<(Vec<String>, &'a str), String> {
+    let Some(mut rest) = s.trim_start().strip_prefix(word) else { return Ok((vec![], s)) };
     let mut all: Vec<String> = vec![];
     loop {
-        let (at, after) = backticked(rest.trim_start()).ok_or("`proves` names rules between backticks, separated by commas")?;
+        let (at, after) =
+            backticked(rest.trim_start()).ok_or_else(|| format!("`{}` names them between backticks, separated by commas", word.trim()))?;
         if all.iter().any(|x| x == at) {
-            return Err(format!("`{at}` is proved twice by the same criterion"));
+            return Err(format!("`{at}` is {twice}"));
         }
         all.push(at.into());
         match after.strip_prefix(',') {
@@ -191,14 +204,21 @@ pub(crate) fn proved(s: &str) -> Result<(Vec<String>, &str), String> {
         }
     }
 }
+/// Reads an optional `` proves `rule`, `kind/name.rule` `` then the rest.
+pub(crate) fn proved(s: &str) -> Result<(Vec<String>, &str), String> {
+    listed(s, "proves ", "proved twice by the same criterion")
+}
 
-pub fn render_proved(proves: &[String]) -> String {
-    let all: Vec<_> = proves.iter().map(|p| format!("`{p}`")).collect();
+pub(crate) fn render_listed(word: &str, all: &[String]) -> String {
+    let all: Vec<_> = all.iter().map(|p| format!("`{p}`")).collect();
     if all.is_empty() {
         String::new()
     } else {
-        format!(" proves {}", all.join(", "))
+        format!(" {word} {}", all.join(", "))
     }
+}
+pub fn render_proved(proves: &[String]) -> String {
+    render_listed("proves", proves)
 }
 
 /// `kind/name (param = "value", other = "value")`. Values may hold parentheses and commas.
@@ -269,6 +289,7 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
     // None before the first section; then what it is, or nothing when no section is called so.
     let mut view: Option<Option<View>> = None;
     let mut within: Option<String> = None;
+    let mut assessing = false;
     for (n, line) in source.lines().enumerate().map(|(n, l)| (n + 1, l.trim_end())) {
         if line.is_empty() {
             continue;
@@ -281,6 +302,11 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
             }
         } else if let Some(name) = line.strip_prefix("## ") {
             within = None;
+            assessing = name.trim() == "Assessment";
+            if assessing {
+                view = Some(None);
+                continue;
+            }
             let read = View::section(name.trim());
             view = Some(read.as_ref().ok().copied());
             problems.extend(read.err().map(|e| format!("line {n}: {e}")));
@@ -288,6 +314,10 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
             match group(&mut brick, view.flatten(), item) {
                 Ok(name) => within = Some(name),
                 Err(e) => problems.push(format!("line {n}: {e}")),
+            }
+        } else if let Some(item) = line.strip_prefix("- ").filter(|_| assessing) {
+            if let Err(e) = assessment::read(item, &mut brick.assessment, &mut brick.confirmed) {
+                problems.push(format!("line {n}: {e}"));
             }
         } else if let Some(item) = line.strip_prefix("- ") {
             match view {
@@ -317,8 +347,10 @@ pub fn parse(id: &str, source: &str) -> (Brick, Vec<String>) {
 
 /// `name: What it is called`, or its name alone once it is known.
 fn group(brick: &mut Brick, view: Option<View>, item: &str) -> Result<String, String> {
-    let (name, title) = item.split_once(':').map_or((item.trim(), ""), |(n, t)| (n.trim(), t.trim()));
-    if !is_name(name) {
+    let (head, title) = item.split_once(':').map_or((item.trim(), ""), |(n, t)| (n.trim(), t.trim()));
+    let (name, rest) = head.split_once(' ').unwrap_or((head, ""));
+    let (answers, rest) = assessment::answered(rest)?;
+    if !rest.trim().is_empty() || !is_name(name) {
         return Err(format!("a group is `### <name>: <what it is called>`, not `### {item}`"));
     }
     match view {
@@ -328,10 +360,13 @@ fn group(brick: &mut Brick, view: Option<View>, item: &str) -> Result<String, St
         Some(_) => {}
     }
     match brick.groups.iter().find(|g| g.name == name) {
+        Some(g) if !answers.is_empty() && g.answers != answers => {
+            return Err(format!("the group `{name}` says in two ways what it answers"))
+        }
         Some(g) if title.is_empty() || g.title == title => {}
         Some(g) => return Err(format!("the group `{name}` is already called \"{}\"", g.title)),
         None if title.is_empty() => return Err(format!("say what the group is called: `### {name}: …`")),
-        None => brick.groups.push(Group { name: name.into(), title: title.into() }),
+        None => brick.groups.push(Group { name: name.into(), title: title.into(), answers }),
     }
     Ok(name.into())
 }
@@ -353,6 +388,8 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "implemented" => !brick.implemented.is_empty(),
         "draft" => brick.draft.is_some(),
         "obsolete" => brick.obsolete.is_some(),
+        "impact" => brick.impact.is_some(),
+        "usage" => brick.usage.is_some(),
         _ => false,
     };
     if twice {
@@ -419,9 +456,11 @@ fn header(brick: &mut Brick, item: &str) -> Result<(), String> {
         "obsolete" => brick.obsolete = Some(value.trim().into()),
         "debt" if value.trim().is_empty() => return Err("say what does not hold: `- debt: …`".into()),
         "debt" => brick.debts.push(value.trim().into()),
+        "impact" => brick.impact = Some(assessment::level(value)?),
+        "usage" => brick.usage = Some(assessment::level(value)?),
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided, called, implemented, draft, obsolete or debt"
+                "unknown key `{other}`, expected icon, area, part, params, uses, overwrite, leads, reached, sketch, sizes, generic, type, effect, provided, called, implemented, draft, obsolete, debt, impact or usage"
             ))
         }
     }
@@ -451,17 +490,21 @@ fn fact(view: View, item: &str) -> Result<Fact, String> {
     if !proves.is_empty() && view != View::Criteria {
         return Err(format!("`{name}` says what it proves: only a criterion does"));
     }
+    let (answers, rest) = assessment::answered(rest)?;
+    if !answers.is_empty() && matches!(view, View::Criteria | View::Why) {
+        return Err(format!("`{name}` answers an aspect: only a rule does"));
+    }
     let text = rest.trim_start().strip_prefix(':').map(str::trim).unwrap_or("");
     if text.is_empty() {
         return Err(format!("`{name}` has no text after a colon"));
     }
-    Ok(Fact { name: name.into(), view, case: case.map(Into::into), was, proves, group: None, text: text.into() })
+    Ok(Fact { name: name.into(), view, case: case.map(Into::into), was, proves, answers, group: None, text: text.into() })
 }
 
 pub(crate) fn render_fact(f: &Fact) -> String {
     let case = f.case.as_ref().map(|c| format!(" ({c})")).unwrap_or_default();
     let was = if f.was.is_empty() { String::new() } else { format!(" [{}]", f.was.join(", ")) };
-    format!("- `{}`{case}{was}{}: {}\n", f.name, render_proved(&f.proves), f.text)
+    format!("- `{}`{case}{was}{}{}: {}\n", f.name, render_proved(&f.proves), assessment::render_answered(&f.answers), f.text)
 }
 
 pub fn render(brick: &Brick) -> String {
@@ -501,6 +544,8 @@ pub fn render(brick: &Brick) -> String {
     for d in &brick.debts {
         head += &format!("- debt: {d}\n");
     }
+    head += &line("impact", &brick.impact.map(|n| n.to_string()));
+    head += &line("usage", &brick.usage.map(|n| n.to_string()));
     if !head.is_empty() {
         out += &format!("\n{head}");
     }
@@ -519,11 +564,16 @@ pub fn render(brick: &Brick) -> String {
             out += &format!("\n{loose}");
         }
         for (g, facts) in gathered {
-            let title = if called.contains(&g.name.as_str()) { String::new() } else { format!(": {}", g.title) };
+            let title = if called.contains(&g.name.as_str()) {
+                String::new()
+            } else {
+                format!("{}: {}", assessment::render_answered(&g.answers), g.title)
+            };
             called.push(&g.name);
             out += &format!("\n### {}{title}\n\n{facts}", g.name);
         }
     }
+    out += &assessment::render(&brick.assessment, brick.confirmed.as_ref());
     out
 }
 

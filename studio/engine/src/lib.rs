@@ -2,6 +2,7 @@
 
 pub mod act;
 pub mod area;
+pub mod assessment;
 pub mod board;
 pub mod branch;
 pub mod brick;
@@ -22,6 +23,7 @@ pub mod journey;
 pub mod language;
 pub mod legacy;
 pub mod link;
+pub mod maturity;
 pub mod model;
 pub mod module;
 pub mod navigation;

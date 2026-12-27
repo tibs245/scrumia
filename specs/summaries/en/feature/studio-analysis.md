@@ -5,7 +5,7 @@
 
 - `value` [5b7a05c8]: You who design the product see how big a feature really is with its shared rules, what takes the most room, and whether to split or tighten it before an agent takes it on.
 - `measure` [3fa226a1]: The figure itself: the word count of a feature, before and after you act on what it shows.
-- `counted-not-judged` [615b5126]: Every figure and every state is counted from files, so the same specs always give the same answer. No grade is given.
+- `counted-not-judged` [7a10bc77]: Every figure and every state is counted from files, so the same specs always give the same answer. No single score is given to a feature. Levels of risk and stability belong to the maturity module.
 - `five-states, next-step-says-what-lacks` [feefa5fa]: A feature is a draft, complete for the product, ready to build, implemented or obsolete. This is not the state of its ticket.
 - `complete-for-the-product` [44e57907]: Complete for the product: its reason, its screens, its criteria and its answers are there. Nothing technical yet.
 - `ready-to-be-built` [dce4e839]: Ready to build: what a developer needs is written, and no technical question is open.

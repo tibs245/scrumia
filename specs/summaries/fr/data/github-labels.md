@@ -20,5 +20,5 @@
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [88dfb18c]: Une discussion créée sans carte n’apparaît dans aucune colonne ni lecture du tableau : une carte posée dessus est une faute.
 - `where-discussions-come-from` [32d83c3d]: Ce qui fait d'un sujet un point ouvert est fixé ailleurs.
 - `a-bug-names-its-feature` [0e1fe54e]: Un ticket est un bug quand quelque chose de promis ne tient pas. Il dit quelle fonctionnalité.
-- `bugs-counted-by-feature, bugs-by-name` [447a300f]: Une commande compte les bugs ouverts de chaque fonctionnalité. Ceux qui n'en nomment aucune sont listés à part.
+- `bugs-counted-by-feature, bugs-by-name` [0edb5486]: Une commande compte les bugs ouverts de chaque fonctionnalité. Ceux qui n'en nomment aucune sont listés à part. Pour la stabilité, elle donne aussi les bugs des 120 dernières heures, ouverts ou fermés.
 - `bug` [981af903]: L'étiquette `bug` est lue par ce compte, par le point d'avancement et par le studio.

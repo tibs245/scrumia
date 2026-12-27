@@ -185,7 +185,7 @@ fn change(item: &str) -> Result<Change, String> {
             let (proves, rest) = proved(rest)?;
             Change::Add {
                 brick,
-                fact: Fact { name, view, case: case.map(Into::into), was: vec![], proves, group: None, text: text(rest)? },
+                fact: Fact { name, view, case: case.map(Into::into), was: vec![], proves, answers: vec![], group: None, text: text(rest)? },
             }
         }
         "change" => {

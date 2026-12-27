@@ -18,5 +18,5 @@
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [34c29b86]: A discussion created without a card appears in no column or board reading: a card placed on it is a failure.
 - `where-discussions-come-from` [46de16d5]: What makes something an open point is set elsewhere.
 - `a-bug-names-its-feature` [b1fb6d74]: A ticket is a bug when something promised does not hold. It says which feature.
-- `bugs-counted-by-feature, bugs-by-name` [16025105]: One command counts the open bugs of each feature. Those that name no feature are listed apart.
+- `bugs-counted-by-feature, bugs-by-name` [560ac145]: One command counts the open bugs of each feature. Those that name no feature are listed apart. For stability, it also gives the bugs of the last 120 hours, open or closed.
 - `bug` [bc448040]: The `bug` label is read by that count, by the status report and by the studio.

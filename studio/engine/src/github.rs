@@ -24,6 +24,14 @@ const QUERY: &str = "query($owner:String!,$number:Int!,$after:String){
         ... on Issue{ number title url body state stateReason milestone{ title dueOn } labels(first:20){ nodes{ name color } } }
         ... on PullRequest{ number title url body state milestone{ title dueOn } labels(first:20){ nodes{ name color } } } } } } } } } }";
 
+/// Changed since is more than created since, never less: the newest come first, and the rest is left out here.
+const RECENT: &str = "query($owner:String!,$name:String!,$since:DateTime!,$after:String){
+  repository(owner:$owner,name:$name){ issues(first:100,after:$after,filterBy:{since:$since},orderBy:{field:CREATED_AT,direction:DESC}){
+    pageInfo{ hasNextPage endCursor }
+    nodes{ number title url body stateReason createdAt labels(first:20){ nodes{ name color } } } } } }";
+/// Two thousand tickets touched in five days. Past that, what was read is said to be partial.
+const RECENT_PAGES: usize = 20;
+
 pub struct GitHub {
     pub address: String,
     pub key: Option<String>,
@@ -76,6 +84,14 @@ pub struct Content {
     pub milestone: Option<Milestone>,
     #[serde(default)]
     pub labels: Labels,
+    /// Only asked for the recent ones.
+    pub created_at: Option<String>,
+}
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Issues {
+    page_info: PageInfo,
+    nodes: Vec<Option<Content>>,
 }
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -125,8 +141,44 @@ impl GitHub {
         Ok((all, total.saturating_sub(archived)))
     }
 
+    /// The tickets created since a moment, `2027-01-05T10:00:00Z`, and whether they are all there.
+    pub fn recent(&self, owner: &str, name: &str, since: &str) -> Result<(Vec<Content>, bool), String> {
+        let key = self.key.as_ref().ok_or("This machine holds no key for GitHub.")?;
+        let agent = net::agent(self.address.starts_with("http://127.0.0.1:"), Duration::from_secs(30));
+        let (mut all, mut after) = (vec![], None);
+        for _ in 0..RECENT_PAGES {
+            let asked =
+                json!({ "query": RECENT, "variables": { "owner": owner, "name": name, "since": since, "after": after } }).to_string();
+            let mut said = self.said(&agent, key, &asked)?;
+            let issues = said["data"]["repository"]["issues"].take();
+            if issues.is_null() {
+                return Err(format!("GitHub shows no ticket of `{owner}/{name}` to this key."));
+            }
+            let page: Issues = serde_json::from_value(issues).map_err(|_| unread())?;
+            let older = |c: &Content| c.created_at.as_deref().is_none_or(|at| at < since);
+            let read: Vec<Content> = page.nodes.into_iter().flatten().collect();
+            let done = read.iter().any(older);
+            all.extend(read.into_iter().filter(|c| !older(c)));
+            after = page.page_info.end_cursor.filter(|_| page.page_info.has_next_page);
+            if done || after.is_none() {
+                return Ok((all, true));
+            }
+        }
+        Ok((all, false))
+    }
+
     fn page(&self, agent: &ureq::Agent, key: &str, asked: &str, owner: &str, number: u64) -> Result<Page, String> {
-        let unread = || "The answer of GitHub could not be read.".to_string();
+        let mut said = self.said(agent, key, asked)?;
+        let items = said["data"]["repositoryOwner"]["projectV2"]["items"].take();
+        if items.is_null() {
+            return Err(format!(
+                "GitHub shows no board number {number} for `{owner}` to this key. Look at the number in the configuration, and at whether the key may read projects."
+            ));
+        }
+        serde_json::from_value(items).map_err(|_| unread())
+    }
+
+    fn said(&self, agent: &ureq::Agent, key: &str, asked: &str) -> Result<Value, String> {
         let mut heard = agent
             .post(&self.address)
             .content_type("application/json")
@@ -142,7 +194,7 @@ impl GitHub {
             403 | 429 => return Err("GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.".into()),
             other => return Err(format!("GitHub did not answer: it said {other}.")),
         }
-        let mut said: Value = serde_json::from_str(&said).map_err(|_| unread())?;
+        let said: Value = serde_json::from_str(&said).map_err(|_| unread())?;
         let wrong = |kind: &str| said["errors"].as_array().is_some_and(|all| all.iter().any(|e| e["type"] == kind));
         if wrong("INSUFFICIENT_SCOPES") {
             return Err("The key of this machine may not read projects: it lacks the right `read:project`. To give it: gh auth refresh --scopes read:project.".into());
@@ -150,14 +202,12 @@ impl GitHub {
         if wrong("RATE_LIMITED") {
             return Err("GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.".into());
         }
-        let items = said["data"]["repositoryOwner"]["projectV2"]["items"].take();
-        if items.is_null() {
-            return Err(format!(
-                "GitHub shows no board number {number} for `{owner}` to this key. Look at the number in the configuration, and at whether the key may read projects."
-            ));
-        }
-        serde_json::from_value(items).map_err(|_| unread())
+        Ok(said)
     }
+}
+
+fn unread() -> String {
+    "The answer of GitHub could not be read.".into()
 }
 
 /// `GH_TOKEN` or `GITHUB_TOKEN`, else the one `gh` holds, else the one git keeps for github.com.

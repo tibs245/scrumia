@@ -382,10 +382,14 @@ fn substitute(text: &str, args: &Args) -> String {
 pub fn fill(text: &str, args: &Args) -> String {
     let out = substitute(text, args);
     if text.starts_with('{') && out != text {
-        let mut chars = out.chars();
-        return chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default();
+        return capital(&out);
     }
     out
+}
+
+pub fn capital(text: &str) -> String {
+    let mut chars = text.chars();
+    chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default()
 }
 
 pub fn find_root(from: &Path) -> Option<PathBuf> {

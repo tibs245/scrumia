@@ -7,7 +7,7 @@
 
 - `value` [ab681620]: Vous qui concevez le produit voyez la taille réelle d'une fonctionnalité, avec les règles communes qu'elle emporte, ce qui prend le plus de place, et s'il faut la découper ou la resserrer avant qu'un agent la reprenne.
 - `measure` [6672ed28]: Le chiffre lui-même : le nombre de mots d'une fonctionnalité, avant et après que vous agissez sur ce qu'il montre.
-- `counted-not-judged` [65f4c5b6]: Chaque chiffre et chaque état vient du comptage des fichiers : mêmes spécifications, même réponse. Aucune note n'est donnée.
+- `counted-not-judged` [bb8656bf]: Chaque chiffre et chaque état vient du comptage des fichiers : mêmes spécifications, même réponse. Aucune note unique n'est donnée à une fonctionnalité. Les niveaux de risque et de stabilité relèvent du module de maturité.
 - `five-states, next-step-says-what-lacks` [1ef5a093]: Une fonctionnalité est en brouillon, complète côté produit, prête à développer, implémentée ou obsolète. Ce n'est pas l'état de son ticket.
 - `complete-for-the-product` [2707cd21]: Complète côté produit : sa raison, ses écrans, ses critères et ses réponses sont là. Rien de technique encore.
 - `ready-to-be-built` [08384249]: Prête à développer : ce qu'il faut au développeur est écrit, et aucune question technique n'est ouverte.
