@@ -4,7 +4,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
-- A module from another marketplace than ScrumIA's, or than the project's own, gives no
+- `settings.marketplaces` — how far the project trusts each marketplace: `trusted`, nothing to read,
+  or `read`, a person reads at each update. ScrumIA is `trusted` and any other is `read` by default.
+- A module from a marketplace the project does not trust, its own apart, gives no
   directive until a person has read it. `scrumia-extends --unread` lists the files to read, new or
   changed, `--check` fails while one waits, and `scrumia-accept-module` keeps the person's yes in
   `.scrumia/read-modules.json`, to commit. A project that already runs such a module reads it once.

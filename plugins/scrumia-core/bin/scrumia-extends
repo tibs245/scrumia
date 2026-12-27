@@ -469,6 +469,7 @@ bindings() {
                         else (.source | tier) end )
           , roots: [.roots[] | {location, root}] }
           + (if (.state == "resolved" or .state == "shadow") and .roots[0].unread then {unread: true} else {} end)
+          + (if (.state == "resolved" or .state == "shadow") and .roots[0].from then {from: .roots[0].from} else {} end)
           + (if .marketplace then {marketplace} else {} end))' <<<"$MODULES"
 }
 
@@ -517,10 +518,26 @@ fetched_from() {
     | if $r == "" then $s else $r end' "$2/known_marketplaces.json" 2>/dev/null || printf '%s' "$3"
 }
 
-# Withholds what a module from elsewhere says until a person has read it. ScrumIA's own
-# modules, the project's, and the machine's own checkout are not asked about.
+# How far the project trusts a marketplace: `trusted` is never read, `read` is read at each
+# change. Only the shared configuration says it: the machine's own file is reviewed by nobody.
+trust_of() {
+  local said
+  said=$(jq -r --arg m "$1" '(.settings.marketplaces? // {}) as $all
+    | if ($all | type) != "object" then "?" else $all[$m] // "" | if type == "string" then . else "?" end end' <<<"$CFG" 2>/dev/null) || said="?"
+  case "$said" in
+    trusted|read) ;;
+    "") if [ "$1" = "tibs245/scrumia" ]; then said=trusted; else said=read; fi ;;
+    *)  note "$CONFIG: \`settings.marketplaces\` says neither \`trusted\` nor \`read\` for \`$1\` — its modules are read"
+        said=read ;;
+  esac
+  printf '%s' "$said"
+}
+
+# Withholds what a module says until a person has read it, unless its marketplace is trusted.
+# The project's own modules and the machine's own checkout are not asked about.
 withhold_unread() {
   local home own bound kept root name src from key files entry
+  local levels=" "
   UNREAD="[]"
   home=$(cd -- "$PLUGINS_HOME" 2>/dev/null && pwd -P) || home=$PLUGINS_HOME
   own=$(jq -r '.project.repo // "" | if type == "string" then . else "" end' <<<"$CFG" 2>/dev/null) || own=""
@@ -532,7 +549,11 @@ withhold_unread() {
     [ -n "$root" ] || continue
     from=$(fetched_from "$root" "$home" "$src")
     if [ -n "$from" ]; then
-      [ "$from" != "tibs245/scrumia" ] && [ "$from" != "$own" ] || continue
+      MODULES=$(jq -c --arg r "$root" --arg f "$from" 'map(if .root == $r then . + {from: $f} else . end)' <<<"$MODULES")
+      [ "$from" != "$own" ] || continue
+      # Asked once per marketplace, so a wrong value is said once.
+      case "$levels" in *" $from="*) ;; *) levels="$levels$from=$(trust_of "$from") " ;; esac
+      case "$levels" in *" $from=trusted "*) continue ;; esac
     fi
     key="${from:-unknown}:$name"
     kept='{}'

@@ -1336,6 +1336,27 @@ def test_a_module_from_elsewhere_waits_for_a_person() -> None:
     again = waits()["acme/market:net"]
     check("changed since, only what is new waits, and it is withheld again",
           again["known"] and again["changed"] == [{"path": "more.md", "is": "new"}] and told() == {"own"}, again)
+    config = project / ".scrumia" / "config.yaml"
+    plain = config.read_text(encoding="utf-8")
+    trust = lambda text: config.write_text(plain + "settings:\n  marketplaces:\n" + text, encoding="utf-8")
+    trust('    "acme/market": trusted\n')
+    check("nothing of a trusted marketplace waits, changed files included", told() == {"own", "net", "ours"} and waits() == {}, waits())
+    trust('    "acme/market": read\n    "tibs245/scrumia": trusted\n')
+    check("trust in ScrumIA does not cover a module that only claims to be from there", "acme/market:ours" in waits(), waits())
+    trust('    "acme/market": maybe\n')
+    err = call(TOOL, "implement")[2]
+    check("a level nobody knows is said, and trusts nothing", told() == {"own"} and err.count("neither `trusted` nor `read`") == 1, err)
+    config.write_text(plain, encoding="utf-8")
+    (project / ".scrumia" / "config.local.yaml").write_text('settings: { marketplaces: { "acme/market": trusted } }\n', encoding="utf-8")
+    check("the machine's own file trusts nobody", told() == {"own"}, told())
+    known = plugins / "known_marketplaces.json"
+    was = known.read_text(encoding="utf-8")
+    known.write_text(was.replace('"repo": "acme/market"', '"repo": "tibs245/scrumia"'), encoding="utf-8")
+    check("ScrumIA is trusted unless the project says otherwise", waits() == {}, waits())
+    trust('    "tibs245/scrumia": read\n')
+    check("...and is read like another when it does", "tibs245/scrumia:ours" in waits(), waits())
+    known.write_text(was, encoding="utf-8")
+    config.write_text(plain, encoding="utf-8")
     (net / "gone").symlink_to("nowhere")
     code, _, err = call(ACCEPT_TOOL, "acme/market:net", "--said", "Yes")
     check("a file nobody can check is accepted by nobody", waits()["acme/market:net"]["files"] is None and code == 1, err)

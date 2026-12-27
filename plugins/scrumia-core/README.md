@@ -45,7 +45,8 @@ silent without `jq`, and outside a directory holding `.scrumia/config.yaml`.
 ## Settings it reads
 
 `.scrumia/config.yaml` itself — `project.name`, `project.repo`, `extends`, and each app's
-`name`/`path`/`type`/`extends`. The schema is `scrumia-init`'s.
+`name`/`path`/`type`/`extends` — and `settings.marketplaces`, how far the project trusts each
+marketplace: `trusted` (nothing to read) or `read` (a person reads at each update). The schema is `scrumia-init`'s.
 
 ## What it expects to find
 

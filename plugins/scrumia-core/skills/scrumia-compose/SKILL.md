@@ -57,8 +57,8 @@ is only visible at the moment of choosing.
 
 ## A module from elsewhere, before agents follow it
 
-A module whose marketplace is neither ScrumIA's nor the project's own contributes nothing until a
-person has read it: an instruction is enough to do harm, and nobody here wrote these ones.
+A module whose marketplace the project does not trust contributes nothing until a person has read
+it: an instruction is enough to do harm, and nobody here wrote these ones.
 `scrumia-extends` says on stderr which module waits, `--modules` marks it `to be read`, and
 `--check` fails.
 
@@ -80,6 +80,19 @@ It writes `.scrumia/read-modules.json`: commit it, and nobody else on the projec
 same thing. An update that adds or changes a file makes the module wait again, for that file alone.
 Nothing here holds back what Claude Code loads by itself from an installed plugin (its skills, its
 agents, its hooks): a module whose author the person does not know is read before it is installed.
+
+How far each marketplace is trusted is a setting, in the shared configuration only:
+
+```yaml
+settings:
+  marketplaces:
+    acme/market: trusted    # nothing to read, updates included
+    other/market: read      # read first, then again at each update
+```
+
+Without a line, ScrumIA is `trusted`, any other marketplace is `read`, and the project's own is never
+asked about. **Raising a level is the person's decision**: write it when they ask for it, and never
+propose it to get past a module that waits.
 
 ## What the composition claims, against what it resolves
 
