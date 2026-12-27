@@ -94,6 +94,24 @@ Without a line, ScrumIA is `trusted`, any other marketplace is `read`, and the p
 asked about. **Raising a level is the person's decision**: write it when they ask for it, and never
 propose it to get past a module that waits.
 
+## Versions and updates
+
+`scrumia-extends --modules` gives the version of each module and the later one its marketplace offers,
+as this machine last fetched it. To ask the marketplace again, which installs nothing:
+
+```bash
+claude plugin marketplace update <marketplace>
+```
+
+**An update is the person's decision.** Say what is late, and update when they ask for it:
+
+```bash
+claude plugin update <module>@<marketplace> --scope project
+```
+
+Sessions already open follow the former version until they are started again. A module from a
+marketplace to read then waits for the person, as above.
+
 ## What the composition claims, against what it resolves
 
 `CLAUDE.md` resolves nothing. It is written once, on one machine, and read on every other

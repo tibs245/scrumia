@@ -1365,6 +1365,57 @@ def test_a_module_from_elsewhere_waits_for_a_person() -> None:
     shutil.rmtree(project)
 
 
+def test_a_later_version_is_seen_in_the_marketplace() -> None:
+    print("the version here, and the later one the marketplace offers")
+    project = project_with('project: { repo: "acme/shop" }\nmodules:\n  "acme/market:net": {}\n  "acme/market:bare": {}\n')
+    plugins, market = project / "home" / "plugins", project / "market"
+    old = "0123456789ab"
+    net = make_module(plugins / "cache" / "market" / "net" / "1.9.0", "net", "acme/market")
+    bare = make_module(plugins / "cache" / "market" / "bare" / old, "bare", "acme/market")
+
+    def version(root: Path, value: str | None) -> None:
+        path = root / ".claude-plugin" / "plugin.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"name": root.name}
+        manifest.pop("version", None)
+        path.write_text(json.dumps(manifest | ({"version": value} if value else {})), encoding="utf-8")
+
+    version(net, "1.9.0")
+    version(bare, None)
+    version(market / "all" / "net", "1.10.0")
+    (market / "all" / "bare").mkdir(parents=True)
+    (market / ".claude-plugin").mkdir()
+    (market / ".claude-plugin" / "marketplace.json").write_text(json.dumps({
+        "name": "market", "metadata": {"pluginRoot": "./all"},
+        "plugins": [{"name": "net", "source": "net"}, {"name": "bare", "source": "bare"}]}), encoding="utf-8")
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=a", "-c", "user.email=a@example.org", *a], cwd=market, check=True, capture_output=True, text=True).stdout
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "One")
+    (plugins / "known_marketplaces.json").write_text(json.dumps({"market": {
+        "source": {"source": "github", "repo": "acme/market"}, "installLocation": str(market), "lastUpdated": "2026-12-01T08:00:00Z"}}), encoding="utf-8")
+    env = {**os.environ, "PATH": os.pathsep.join([str(net / "bin"), str(bare / "bin"), os.environ["PATH"]]), "SCRUMIA_SHARED_DIR": "",
+           "CLAUDE_CONFIG_DIR": str(project / "home"), "CLAUDE_CODE_PLUGIN_CACHE_DIR": ""}
+    env.pop("SCRUMIA_MODULE_DIR", None)
+
+    def rows() -> dict[str, dict]:
+        out = subprocess.run([str(TOOL), "--modules", "--json"], cwd=project, env=env, capture_output=True, text=True, timeout=60).stdout
+        return {x["module"]: x for x in json.loads(out)}
+
+    now = rows()
+    check("1.10.0 comes after 1.9.0, and the day it was looked for is said",
+          (now["net"]["version"], now["net"].get("available"), now["net"]["looked"]) == ("1.9.0", "1.10.0", "2026-12-01"), now)
+    check("without a version, the commit tells one state from the next",
+          (now["bare"]["version"], now["bare"].get("available")) == (old, git("rev-parse", "--short=12", "HEAD").strip()), now)
+    version(market / "all" / "net", "1.8.0")
+    check("an older one is not offered", "available" not in rows()["net"], rows())
+    version(net, "1.8.0-beta.1")
+    check("the finished version comes after its trials", rows()["net"].get("available") == "1.8.0", rows())
+    (plugins / "known_marketplaces.json").write_text("not json", encoding="utf-8")
+    check("with no listing to read, nothing is offered", "available" not in rows()["net"] and rows()["net"]["version"] == "1.8.0-beta.1", rows())
+    shutil.rmtree(project)
+
+
 def main() -> int:
     if not os.access(TOOL, os.X_OK):
         print(f"error: {TOOL.relative_to(ROOT)} is not executable")
@@ -1394,6 +1445,7 @@ def main() -> int:
     test_ac8_local_material_without_a_module_is_not_a_malformed_module()
     test_a_file_named_like_a_library_is_not_run()
     test_a_module_from_elsewhere_waits_for_a_person()
+    test_a_later_version_is_seen_in_the_marketplace()
     print(f"\n{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 

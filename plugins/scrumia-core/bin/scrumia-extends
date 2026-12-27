@@ -696,9 +696,72 @@ cmd_register() {
 # AC-3's surface. compose-status.sh prints the declarations as written — a different claim,
 # needing no location, and its stdout is a versioned fixture that must not depend on which
 # machine ran it. This one resolves, so this one reports where each module came from.
+# What the marketplaces this machine knows offer of one module, as last fetched: the version,
+# and when that was. One version per marketplace serving that source; the caller keeps the later.
+offered() {
+  local known=$PLUGINS_HOME/known_marketplaces.json at looked manifest entry rel version
+  [ -f "$known" ] || return 0
+  jq -r --arg s "$2" '.[] | (.source.repo // .source.url // "" | sub("^[a-z+]+://[^/]+/"; "")
+        | sub("^[^/@]+@[^/:]+:"; "") | sub("/$"; "") | sub("\\.git$"; "")) as $r
+    | select($r == $s and (.installLocation // "") != "")
+    | [.installLocation, (.lastUpdated // "" | tostring | .[:10])] | join("\u001f")' "$known" 2>/dev/null |
+    while IFS=$'\037' read -r at looked; do
+      manifest=$at
+      [ ! -d "$at" ] || manifest=$at/.claude-plugin/marketplace.json
+      entry=$(jq -c --arg m "$1" '((.metadata.pluginRoot? // "") | if . == "" then "" else . + "/" end) as $under
+        | [.plugins[] | select(.name == $m)] | first // empty
+        | {rel: (if (.source | type) == "string" then $under + .source else "" end), version: (.version // "")}' "$manifest" 2>/dev/null)
+      [ -n "$entry" ] || continue
+      rel=$(jq -r .rel <<<"$entry"); version=""
+      if [ -n "$rel" ] && [ -d "$at" ]; then
+        version=$(jq -r '.version // ""' "$at/$rel/.claude-plugin/plugin.json" 2>/dev/null)
+      fi
+      [ -n "$version" ] || version=$(jq -r .version <<<"$entry")
+      # The harness names a module that states no version by the commit it was read from.
+      if [ -z "$version" ] && [ -n "$rel" ]; then
+        version=$(git -C "$at" rev-parse --short=12 HEAD 2>/dev/null) || version=""
+      fi
+      jq -nc --arg v "$version" --arg l "$looked" '{version: $v, looked: $l}'
+    done
+}
+
+# Adds to each binding the version that is here, and the later one its marketplace offers.
+with_versions() {
+  local all=$1 n=0 count row root version offers next
+  count=$(jq length <<<"$all")
+  while [ "$n" -lt "$count" ]; do
+    row=$(jq -c --argjson n "$n" '.[$n]' <<<"$all")
+    root=$(jq -r 'if .state == "resolved" or .state == "shadow" then .roots[0].root else "" end' <<<"$row")
+    if [ -n "$root" ]; then
+      version=$(jq -r '.version // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+      if [ -z "$version" ]; then
+        version=$(basename -- "$root")
+        [[ $version =~ ^[0-9a-f]{12}$ ]] || version=""
+      fi
+      offers="[]"
+      if [ "$(jq -r '.roots[0].location' <<<"$row")" = marketplace ]; then
+        offers=$(offered "$(jq -r .module <<<"$row")" "$(jq -r '.from // .source' <<<"$row")" | jq -sc .)
+      fi
+      next=$(jq -c --argjson n "$n" --arg v "$version" --argjson offers "$offers" '
+        def commit: test("^[0-9a-f]{12}$");
+        def core: split("+")[0] | split("-")[0] | split(".") | map(tonumber? // -1);
+        def after($old): if commit or ($old | commit) then . != $old and commit and ($old | commit)
+          elif core != ($old | core) then core > ($old | core)
+          else . != $old and ($old | contains("-")) end;
+        ([$offers[]?.version | select(. != "" and $v != "" and after($v))] | sort_by(core) | last) as $next
+        | ([$offers[]?.looked | select(. != "")] | max) as $looked
+        | .[$n] += (if $v == "" then {} else {version: $v} end)
+            + (if $next then {available: $next} else {} end)
+            + (if $looked then {looked: $looked} else {} end)' <<<"$all") && all=$next
+    fi
+    n=$((n + 1))
+  done
+  printf '%s' "$all"
+}
+
 cmd_modules() {
   local as_json=$1 all line
-  all=$(bindings)
+  all=$(with_versions "$(bindings)")
 
   if [ "$as_json" = yes ]; then jq '.' <<<"$all"; return; fi
 
@@ -711,11 +774,15 @@ cmd_modules() {
     return
   fi
 
-  printf '| Declared as | Scope | Location | State | Resolved to |\n|---|---|---|---|---|\n'
+  printf '| Declared as | Scope | Location | State | Version | Resolved to |\n|---|---|---|---|---|---|\n'
   jq -r '.[] | "| `" + .key + "`" + (if .brought_by then " (comes with `" + .brought_by + "`)" else "" end) + " | " + .scope + " | " + .location + " | " + .state + (if .unread then ", to be read" else "" end) + " | "
+             + (.version // "—") + (if .available then ", \(.available) is available" else "" end) + " | "
              + (if (.roots | length) == 0 then "—"
                 else ([.roots[] | "`" + .root + "`"] | join(", ")) end) + " |"' <<<"$all"
 
+  if jq -e 'any(.[]; .available)' >/dev/null <<<"$all"; then
+    printf '\nAn update is installed by `claude plugin update <module>@<marketplace>`, or in ScrumIA Studio.\n'
+  fi
   printf '\nA declaration nothing answers is an absence, not a failure: the module is not\n'
   printf 'reachable from here, every register renders without it, and the location above is\n'
   printf 'where it would come from.\n'

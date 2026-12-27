@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-extends --modules` says the version of each module, and the later one its marketplace
+  offers, as this machine last fetched it.
 - `settings.marketplaces` — how far the project trusts each marketplace: `trusted`, nothing to read,
   or `read`, a person reads at each update. ScrumIA is `trusted` and any other is `read` by default.
 - A module from a marketplace the project does not trust, its own apart, gives no
