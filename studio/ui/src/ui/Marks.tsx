@@ -133,7 +133,7 @@ export function OriginTag({ module, className }: { module: string | null; classN
   const look = useProject().look(module);
   return (
     <PaleTag hue={look.colour} icon={look.icon} className={className} data-origin={module ?? ""}>
-      {module ?? t("This project")}
+      {module ? module.replace(/^scrumia-/, "") : t("This project")}
     </PaleTag>
   );
 }

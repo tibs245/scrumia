@@ -7,10 +7,11 @@
 - `bricks` [bcd24aaa]: Un module livre contraintes, données et mécanismes, jamais une fonctionnalité. Le projet les inclut par leur nom, préfixé du module, et lit leur texte dans la version installée.
 - `changed-at-its-source` [090a0db2]: Une brique d'un module ne se modifie pas dans le projet : une proposition qui la réécrit est refusée, et sa page dit quel module l'apporte.
 - `offered-then-shown` [4ddd4297]: La ligne de commande propose à qui écrit toutes les briques des modules installés, et les écrans ne montrent que celles que le projet inclut.
-- `data-only` [8a8b0b8e]: Ce qu'un module apporte est lu, jamais exécuté, sauf deux commandes connues : celle qui liste les modules, et celle qui lit les tickets.
+- `data-only` [044e82b0]: Ce qu'un module apporte est lu, jamais exécuté, sauf trois commandes connues : celle qui liste les modules, celle qui lit les tickets, et celle qui installe un module quand vous le demandez.
 - `missing-module-names-who-loses` [9ccccb2d]: Un module qui manque est dit en une ligne, avec la raison et chaque fonctionnalité qui perd ses règles. Ce qui est à réparer passe avant tout le reste.
 - `nothing-when-absent` [d030064e]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
 - `files` [797d5db6]: Le module déclare ses pièces dans `studio.json`, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
+- `says-of-itself` [292b4217]: Un module dit à quoi il sert, ses commandes et ses réglages, dans chaque langue.
 - `look` [3d5bc4db]: Chaque module donne son icône et sa couleur, qui distinguent ses règles, guides et liens du reste. Sans elles, il apparaît en gris.
 - `same-answer-as-the-agents` [7b551582]: Les modules et réglages sont lus par la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main lit autrement, et la relit au changement de configuration.
 - `absent-leaves-no-trace` [e70d5a3f]: Un projet sans module, et sans rien nommer lui-même, ne demande rien à aucun outil et n'affiche aucune pièce.

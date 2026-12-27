@@ -2,6 +2,8 @@
 
 #![allow(clippy::expect_used)] // 2026-12-26: a build that cannot go on stops here and says why; nobody runs this but Cargo.
 
+use serde_json::{json, Value};
+use std::collections::BTreeSet;
 use std::path::Path;
 use std::process::Command;
 
@@ -10,6 +12,7 @@ const UI: &str = "../ui";
 const SOURCES: [&str; 6] = ["src", "package.json", "package-lock.json", "panda.config.ts", "vite.config.ts", "tsconfig.json"];
 
 fn main() {
+    official();
     for source in SOURCES {
         println!("cargo:rerun-if-changed={UI}/{source}");
     }
@@ -45,4 +48,37 @@ fn npm(args: &[&str]) {
             String::from_utf8_lossy(&out.stderr)
         );
     }
+}
+
+/// What the studio offers to add: the modules published beside it, each as it describes itself.
+/// Packed here, so that browsing them asks the network for nothing.
+fn official() {
+    let root = Path::new("../..");
+    let read = |path: &Path| -> Value {
+        println!("cargo:rerun-if-changed={}", path.display());
+        let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        serde_json::from_str(&text).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
+    };
+    let (market, facts) = (read(&root.join(".claude-plugin/marketplace.json")), read(&root.join("site/modules.json")));
+    let pairs = |m: &str| -> Vec<&str> { facts[m]["pairs_with"].as_array().into_iter().flatten().filter_map(Value::as_str).collect() };
+    let names: Vec<&str> = market["plugins"].as_array().into_iter().flatten().filter_map(|p| p["name"].as_str()).collect();
+    let all = market["plugins"].as_array().into_iter().flatten().map(|p| {
+        let name = p["name"].as_str().expect("a published module has a name");
+        let at = root.join("plugins").join(name);
+        let rules = at.join("extends.json");
+        println!("cargo:rerun-if-changed={}", rules.display());
+        let rules = if rules.is_file() { read(&rules) } else { Value::Null };
+        let files: BTreeSet<&str> = rules
+            .as_object()
+            .into_iter()
+            .flat_map(|r| r.values().filter_map(Value::as_array).flatten())
+            .filter_map(|d| d["read"].as_str())
+            .collect();
+        // Said once in the facts, true both ways.
+        let goes: Vec<&str> = names.iter().copied().filter(|n| pairs(name).contains(n) || pairs(n).contains(&name)).collect();
+        json!({ "module": name, "version": p["version"], "rules": files.len(), "goes": goes, "studio": read(&at.join("studio.json")) })
+    });
+    let out = std::env::var("OUT_DIR").expect("Cargo gives a build script its folder");
+    std::fs::write(Path::new(&out).join("official.json"), Value::Array(all.collect()).to_string())
+        .expect("Cargo's own folder can be written");
 }

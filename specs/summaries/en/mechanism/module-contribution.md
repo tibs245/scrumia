@@ -5,10 +5,11 @@
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
-- `data-only` [38961c2c]: What a module ships is read, never run, except two known commands: the one that lists the modules, and the one that reads the tickets.
+- `data-only` [888f07a5]: What a module brings is read, never run, except three known commands: the one that lists the modules, the one that reads the tickets, and the one that installs a module when you ask.
 - `missing-module-names-who-loses` [f240e5ea]: A missing module is told in one line, with the reason and every feature that loses its rules. What needs repair comes before everything else that waits.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [4971006d]: The module declares its parts in `studio.json`, with its bricks and their summaries by language. The project sets its own under `settings.studio`.
+- `says-of-itself` [18432eb6]: A module says what it is for, its commands and its settings, in each language.
 - `look` [8c974e2a]: Each module gives its icon and colour, which set its rules, guides and links apart. Without them, it shows in grey.
 - `same-answer-as-the-agents` [f33746ef]: Modules and settings are read by the agents' command, so they never disagree. A window opened by hand reads them another way, and updates when the configuration changes.
 - `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.

@@ -11,9 +11,11 @@ use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
 use crate::navigation::{self, JourneyView, Screen};
+use crate::offer::Offer;
 use crate::person::{self, Person};
 use crate::project::Project;
 use crate::proposal::{self, Ticket, Written};
+use crate::setup::Folder;
 use crate::sketch::{self, Sketch};
 use crate::summary::{self, AreaWords, LineView};
 use crate::weight::{self, Weight};
@@ -47,6 +49,8 @@ pub struct Studio<'a> {
     pub pages: &'a [Page],
     pub looks: &'a [Look],
     pub modules: &'a [String],
+    pub offers: &'a [Offer],
+    pub folders: &'a [Folder],
 }
 
 #[derive(Serialize)]
@@ -135,6 +139,8 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
         pages: &parts.pages,
         looks: &parts.looks,
         modules: &parts.modules,
+        offers: &parts.offers,
+        folders: &parts.folders,
         bricks: p
             .bricks
             .values()

@@ -17,7 +17,7 @@ const said = new Set([
   ...texts(/\b(?:t|rich)\(\s*(?:[^()"]*\? )?"((?:[^"\\]|\\.)*)"/g).flat(),
   ...texts(/\b(?:t|rich)\([^()"]*\? "(?:[^"\\]|\\.)*" : "((?:[^"\\]|\\.)*)"/g).flat(),
   // The names kept in tables, translated where they are drawn.
-  ...["ui/states.ts", "app/places.ts"].flatMap((f) => [...fs.readFileSync(path.join(src, f), "utf8").matchAll(/"([A-Z][^"\\]*)"/g)].map((m) => m[1])),
+  ...["ui/states.ts", "app/places.ts", "features/project/modules.ts", "features/project/guide.ts", "features/project/SettingsScreen.tsx"].flatMap((f) => [...fs.readFileSync(path.join(src, f), "utf8").matchAll(/"([A-Z][^"\\]*[a-z][^"\\]*)"/g)].map((m) => m[1])),
   ...texts(/plural\([^"]*?"([^"]+)"(?:, "([^"]+)")?\)/g).flatMap(([one, many]) => [`{n} ${one}`, `{n} ${many ?? `${one}s`}`]),
 ]);
 assert.ok(said.size > 200, "the sentences are not found any more: this test reads the wrong thing");

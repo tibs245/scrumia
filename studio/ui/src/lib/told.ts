@@ -96,6 +96,22 @@ export const TOLD: Record<string, string> = {
     "Un autre programme utilise git sur ce projet en ce moment\u00a0: réessayez dans un instant.",
   "This is the answer that came back: {}": "Voici la réponse reçue\u00a0: {0}",
   "Nothing was received.": "Rien n'a été reçu.",
+  "`{module}` is not a module of ScrumIA.": "`{module}` n'est pas un module de ScrumIA.",
+  "`{name}` is not a folder of this project any more.": "`{name}` n'est plus un dossier de ce projet.",
+  "`{module}` is not declared there any more.": "`{module}` n'est plus déclaré à cet endroit.",
+  "`{module}` has no setting `{name}`.": "`{module}` n'a pas de réglage `{name}`.",
+  "`{}` does not take {value}.": "`{0}` n'accepte pas {value}.",
+  "{CONFIG} was not changed. {e}": "`{CONFIG}` n'a pas changé. {e}",
+  "{CONFIG} could not be read: {e}": "`{CONFIG}` n'a pas pu être lu : {e}",
+  "This file is written in a way the studio does not change: do it by hand.":
+    "Ce fichier est écrit d'une façon que le studio ne sait pas modifier : changez-le à la main.",
+  "Claude Code was not found on this machine: it is what installs a module. Install it from https://claude.com/claude-code, then try again.":
+    "Claude Code est introuvable sur cette machine : c'est lui qui installe un module. Installez-le depuis https://claude.com/claude-code, puis réessayez.",
+  "Claude Code did not do it: {why}": "Claude Code n'a pas pu le faire : {why}",
+  "Claude Code gave a list that could not be read: {e}": "La liste donnée par Claude Code n'a pas pu être lue : {e}",
+  "Claude Code does not list the modules of ScrumIA once added.": "Claude Code ne trouve pas les modules de ScrumIA après leur ajout.",
+  "`{module}` was not installed by Claude Code: it is updated where it is.":
+    "`{module}` n'a pas été installé par Claude Code : il se met à jour là où il se trouve.",
   "Nothing was changed.": "Rien n'a changé.",
   "Nothing was sent.": "Rien n'a été envoyé.",
   "Nothing was recorded.": "Rien n'a été enregistré.",

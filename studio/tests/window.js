@@ -20,7 +20,7 @@ fs.writeFileSync(file("proposals/window-test.md"), "# Tried by the window test\n
 execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["stamp", "window-test", "--root", project]);
 // A module and links of its own, found by the real tool, and a browser that only writes down what it is given.
 const put = (at, text, mode) => { fs.mkdirSync(path.dirname(path.join(project, at)), { recursive: true }); fs.writeFileSync(path.join(project, at), text, { mode }); };
-put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\n  "acme/market:left": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\n');
+put(".scrumia/config.yaml", 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-github-project":\n    params:\n      project_number: 1\n      columns: [Backlog, In progress, Done]\n      board: { field_id: F }\n  "acme/market:net": {}\n  "acme/market:gone": {}\n  "acme/market:left": {}\nsettings:\n  studio:\n    links:\n      Production: https://example.org/\napps:\n  - name: web   # the shop itself\n    path: web\n');
 put(".scrumia/config.local.yaml", "settings:\n  studio:\n    links:\n      Local copy: http://localhost:3000/\n    documentation:\n      Notes of this machine: notes\n");
 put("notes/mine.md", "# Kept here\n\nOnly on this machine.\n");
 put("modules/net/.claude-plugin/plugin.json", '{ "name": "net", "repository": "https://github.com/acme/market" }');
@@ -44,7 +44,19 @@ cards(card(7, "Pay in two clicks", "In progress", { labels: ["scope/S"], milesto
 put("states.json", JSON.stringify({ data: { repository: { n7: { number: 7, state: "OPEN", labels: { nodes: [{ name: "scope/S", color: "c2e0c6" }] } }, n8: { number: 8, state: "OPEN" }, n9: { number: 9, state: "CLOSED" }, n10: { number: 10, state: "OPEN" } } } }));
 put("bin/gh", `#!/bin/sh\necho "$1 $2" >> "${project}/asked"\ncase "$1 $2" in "pr list") cat "${project}/proposed" 2>/dev/null || echo "[]"; exit 0;; "pr create") echo '[{"number":3,"title":"A clearer inbox","url":"https://github.com/acme/shop/pull/3","isDraft":true,"state":"OPEN"}]' > "${project}/proposed"; echo "https://github.com/acme/shop/pull/3"; exit 0;; esac\n[ -e "${project}/items.json" ] || { echo "gh is not signed in" >&2; exit 1; }\ncase "$1" in project) cat "${project}/items.json";; api) cat "${project}/states.json";; esac\n`, 0o755);
 // A translator that marks each sentence, and says what it was given.
-put("bin/claude", `#!/bin/sh\n[ "$1" = "-p" ] || exit 1\ntee "${project}/translated" | sed -e 's/^\\["/["FR /' -e 's/","/","FR /g'\n`, 0o755);
+// It installs what is beside this test, all but one, and writes down what it was asked.
+put("bin/claude", `#!/bin/sh
+if [ "$1" = "-p" ]; then tee "${project}/translated" | sed -e 's/^\\["/["FR /' -e 's/","/","FR /g'; exit; fi
+[ "$1" = "plugin" ] || exit 1
+echo "$*" >> "${project}/installed"
+case "$2 $3" in
+  "marketplace list") if [ -f "${project}/market-known" ]; then echo '[{"name":"ours","repo":"tibs245/scrumia"}]'; else echo "[]"; fi;;
+  "marketplace add") touch "${project}/market-known";;
+  "install scrumia-rhf@ours") echo "no room left" >&2; exit 1;;
+  "install scrumia-"*) name="\${3%@*}"; ln -s "${path.join(__dirname, "../../plugins")}/$name" "${project}/modules/$name";;
+  *) exit 1;;
+esac
+`, 0o755);
 const other = path.join(project, "other");
 fs.cpSync(path.join(project, "specs/bricks/constraint"), path.join(other, "specs/bricks/constraint"), { recursive: true });
 // Kept in git, shared with an `origin` that is only a folder.
@@ -81,6 +93,7 @@ async function until(what, test) {
     if (got) return got;
     await new Promise((r) => setTimeout(r, 100));
   }
+  await shot("failed").catch(() => {});
   throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
 }
 /** A screen that is still arriving refuses a click: it is asked again until it takes it,
@@ -250,8 +263,37 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await shot("decided");
   await go("#/todo");
   await until("once settled it waits no more", async () => !(await waiting()));
+  // A module of ScrumIA is put to work on one folder, set up, emptied, then taken off: only its own lines move.
+  const configured = () => fs.readFileSync(path.join(project, ".scrumia/config.yaml"), "utf8");
+  const asIs = configured();
+  const [tdd, web] = ['    modules:\n      "tibs245/scrumia:scrumia-tdd":', "    path: web\n"];
+  await go("#/project/browse/scrumia-rhf");
+  await click('[data-sheet=scrumia-rhf] [data-folder=web]');
+  await click("[data-sheet=scrumia-rhf] [data-place]");
+  await shows("no room left");
+  assert.equal(configured(), asIs, "a module that could not be installed is written");
+  await go("#/project/browse/scrumia-tdd");
+  await click('[data-sheet=scrumia-tdd] [data-folder=web]');
+  await click("[data-sheet=scrumia-tdd] [data-place]");
+  await until("its line is written under its folder", async () => configured() === asIs.replace(web, `${web}${tdd} {}\n`));
+  assert.deepEqual(fs.readFileSync(path.join(project, "installed"), "utf8").trim().split("\n"), ["marketplace list --json", "marketplace add tibs245/scrumia --scope project", "marketplace list --json", "install scrumia-rhf@ours --scope project", "marketplace list --json", "install scrumia-tdd@ours --scope project"].map((x) => `plugin ${x}`));
+  await go("#/project/installed/scrumia-tdd");
+  const choose = (value) => until(`the setting takes ${value}`, () => js("const s = document.querySelector('[data-setting=ac_mapping]'); if (!s) return false; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, arguments[0]); s.dispatchEvent(new Event('change', { bubbles: true })); return true", value));
+  // A button still busy with the former save takes a click and does nothing.
+  const save = async () => { await until("it can be saved", () => js("return !document.querySelector('[data-save-setup]').disabled")); await click("[data-save-setup]"); };
+  await choose("loose");
+  await save();
+  await until("the setting is written", async () => configured() === asIs.replace(web, `${web}${tdd}\n        params:\n          ac_mapping: "loose"\n`));
+  await until("it is read again", () => js("return document.querySelector('[data-setting=ac_mapping]')?.value === 'loose' && document.querySelector('[data-save-setup]').disabled"));
+  await shot("module");
+  await choose("");
+  await save();
+  await until("emptied, it is gone", async () => !configured().includes("ac_mapping"));
+  await click('[data-sheet=scrumia-tdd] [data-folder=web]');
+  await click("[data-sheet=scrumia-tdd] [data-place]");
+  await until("the module is taken off", async () => configured() === asIs.replace(web, `${web}    modules: {}\n`));
   // Someone is named, then asked, then signs what they settle.
-  await go("#/project");
+  await go("#/project/team");
   await click("[data-add-decider]");
   await type("input[name=login]", "@amelie");
   await click("[data-decider] [type=submit]");
@@ -416,7 +458,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await click("input[name=language][value=en]");
   // Another project in the same window, and back.
   const paste = async (folder) => {
-    await js("document.querySelector('details[data-paste]').open = true");
+    await until("an address can be pasted", () => js("const d = document.querySelector('details[data-paste]'); if (d) d.open = true; return !!d"));
     await type("#folder", folder);
   };
   await go("#/projects");

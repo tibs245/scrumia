@@ -1,4 +1,17 @@
-import type { Board, Branch, BranchView, Decider, Doubt, Followed, Hit, KnownProject, PullRequest, Studio, Workspace } from "./types";
+import type {
+  Board,
+  Branch,
+  BranchView,
+  Decider,
+  Doubt,
+  Followed,
+  Hit,
+  KnownProject,
+  PullRequest,
+  SettingValue,
+  Studio,
+  Workspace,
+} from "./types";
 
 export type Kept = { path: string | null; chosen: Record<string, string> };
 export type Opened = { title: string; body: string }[];
@@ -25,6 +38,12 @@ type Commands = {
   archive: (x: { id: string; away: boolean; mark: string }) => void;
   delete_decision: (x: { id: string; mark: string }) => void;
   say_who_decides: (x: { all: Decider[] }) => void;
+  /** The folders it is to be in from now on, none for the whole project. Installs it when this machine lacks it. */
+  place_module: (x: { module: string; folders: (string | null)[] }) => void;
+  /** A null takes the line away: the usual value holds again. */
+  set_up_module: (x: { module: string; folder: string | null; values: Record<string, SettingValue | null> }) => void;
+  install_module: (x: { module: string }) => void;
+  update_module: (x: { module: string }) => void;
   pick_folder: () => string | null;
   decide: (x: { id: string; to: string; reason: string; mark: string }) => void;
   approve: (x: { id: string; mark: string }) => Opened;

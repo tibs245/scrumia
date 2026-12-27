@@ -156,8 +156,6 @@
   - À propos
 - Adding none is a complete composition
   - N'en ajouter aucun est déjà une composition complète
-- Add and set up modules from the project settings
-  - Ajouter et régler des modules depuis les réglages du projet
 - Additional notes…
   - Notes complémentaires…
 - Additions
@@ -376,8 +374,6 @@
   - Le suivi local est-il pris en charge sur un disque réseau ?
 - Is there a retrospective when nothing was recorded?
   - Y a-t-il une rétrospective quand rien n'a été noté ?
-- Its modules, its languages, its links
-  - Ses modules, ses langues, ses liens
 - Its skills
   - Ses skills
 - Kept in ~/.config/scrumia/preferences.json
@@ -968,3 +964,61 @@
   - ● plein, ○ vide, et l'acteur écrit en mots
 - 📐 scrumia-specs
   - 📐 scrumia-specs
+- Show the data sources, the contracts, and who depends on whom
+  - Montrer les sources de données, les contrats, et qui dépend de qui
+- Mark what is not recorded yet, and what the branch changes
+  - Marquer ce qui n'est pas encore enregistré, et ce que la branche change
+- Who installs a module added from the studio?
+  - Qui installe un module ajouté depuis le studio ?
+- 1. Explore an idea
+  - 1. Explorer une idée
+- 2. Describe it
+  - 2. La décrire
+- 3. Get a ticket ready
+  - 3. Préparer un ticket
+- At every commit
+  - À chaque enregistrement
+- Browse
+  - Parcourir
+- Check the tests
+  - Vérifier les tests
+- Find a module
+  - Trouver un module
+- Guide
+  - Guide
+- Installed
+  - Installés
+- Interface
+  - Interface
+- Its commands
+  - Ses commandes
+- Its modules, its guide, its team
+  - Ses modules, son guide, son équipe
+- Its settings
+  - Ses réglages
+- Phone
+  - Téléphone
+- Quality
+  - Qualité
+- Specs
+  - Specs
+- Team and languages
+  - Équipe et langues
+- Tests
+  - Tests
+- The whole project
+  - Tout le projet
+- Tickets and board. An update is ready
+  - Tickets et tableau. Une mise à jour est prête
+- What the product does. Ready
+  - Ce que fait le produit. Prêt
+- Works on
+  - Travaille sur
+- Write code
+  - Écrire du code
+- Write the test before the code. Ready
+  - Écrire le test avant le code. Prêt
+- web
+  - web
+- web, checked
+  - web, coché

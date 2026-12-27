@@ -26,7 +26,9 @@ async function soon(read, expected, says) {
     const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
     assert.ok(data.links.length, "export with scrumia-extends on PATH, or the links are not tried");
     assert.ok(data.pages.length);
-    const routes = ["links", "documentation", "project", "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
+    const settings = ["project", "project/browse", "project/guide", "project/team", ...data.offers.map((o) => `project/browse/${o.module}`), ...new Set(data.folders.flatMap((f) => f.modules.map((x) => `project/installed/${x.module}`)))];
+    assert.ok(settings.length > 30, "export with scrumia-extends on PATH, or the modules are not tried");
+    const routes = ["links", "documentation", ...settings, "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
     for (const route of routes) {
       await page.evaluate((r) => (location.hash = `#/${r}`), route);
       await page.waitForTimeout(20);
@@ -34,15 +36,18 @@ async function soon(read, expected, says) {
       await soon(() => page.locator("h1", { hasText: "Not here any more" }).count(), 0, route);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(over <= 0, `${name}: ${route || "tree"} scrolls sideways by ${over}`);
-      const dead = await page.evaluate(() => [...document.querySelectorAll("main a:not([target=_blank])")].map((a) => a.getAttribute("href")).filter((h) => {
+      const dead = await page.evaluate((settings) => [...document.querySelectorAll("main a:not([target=_blank])")].map((a) => a.getAttribute("href")).filter((h) => {
         const [, screen, ...rest] = h.split("/");
         if (["", "map", "relations", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation", "project", "journeys"].includes(screen) && !rest.length) return false;
+        if (settings.includes([screen, ...rest].join("/"))) return false;
         const id = decodeURIComponent(rest.join("/"));
         return !({ brick: window.SNAPSHOT.bricks, relations: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages, journey: window.SNAPSHOT.journeys, area: window.SNAPSHOT.areas.map((a) => ({ id: a.name })) }[screen] || []).some((x) => x.id === id);
-      }));
+      }), settings);
       assert.deepEqual(dead, [], `${route} leads nowhere`);
       // From anywhere below a place of the menu, the way back is written, and this screen is its last step.
-      if (route.includes("/") && !route.startsWith("find/")) {
+      // The tabs of the settings say it themselves.
+      if (settings.includes(route)) assert.equal(await page.locator("main nav [aria-current=page]").count(), 1, route);
+      else if (route.includes("/") && !route.startsWith("find/")) {
         const way = page.getByRole("navigation", { name: "Where you are" });
         assert.ok(await way.locator("a").count(), `${route} does not say where it stands`);
         await soon(() => way.locator("li:last-child [aria-current=page]").count(), 1, route);
@@ -404,7 +409,7 @@ async function soon(read, expected, says) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.addInitScript(() => { let kept; Object.defineProperty(window, "SNAPSHOT", { get: () => kept, set: (v) => { v.bricks.find((b) => b.id === "constraint/one-write-queue").module = "scrumia-design"; kept = v; } }); });
   await page.goto(`file://${page_}#/brick/feature/questions-inbox`);
-  const from = page.locator("[data-sorted] [data-origin]", { hasText: "scrumia-design" });
+  const from = page.locator("[data-sorted] [data-origin='scrumia-design']");
   await from.first().waitFor();
   assert.equal(await from.first().getAttribute("data-hue"), await page.evaluate(() => window.SNAPSHOT.looks.find((l) => l.module === "scrumia-design").colour));
   await page.getByRole("button", { name: /^scrumia-design/ }).click();

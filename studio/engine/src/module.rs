@@ -5,8 +5,10 @@
 use crate::board::{Tickets, FROM, SHOWN};
 use crate::brick;
 use crate::documentation::{self, Page};
+use crate::offer::{self, Offer};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
+use crate::setup::{self, Folder};
 use crate::word::words;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -20,7 +22,16 @@ pub const CONFIG: &str = ".scrumia/config.yaml";
 #[derive(Clone, Debug, PartialEq)]
 pub struct Module {
     pub name: String,
+    pub source: String,
+    /// Empty when its manifest does not say.
+    pub version: String,
     pub root: PathBuf,
+}
+
+fn version(root: &Path) -> String {
+    let manifest = std::fs::read_to_string(root.join(".claude-plugin/plugin.json")).unwrap_or_default();
+    let manifest: Value = serde_json::from_str(&manifest).unwrap_or_default();
+    manifest["version"].as_str().unwrap_or_default().into()
 }
 
 words!(
@@ -71,6 +82,9 @@ pub struct Parts {
     pub tickets: Option<Tickets>,
     pub pages: Vec<Page>,
     pub looks: Vec<Look>,
+    /// What can be added, and what each module here says of itself.
+    pub offers: Vec<Offer>,
+    pub folders: Vec<Folder>,
     /// What could not be shown, in words for the person at the screen.
     pub problems: Vec<String>,
 }
@@ -135,9 +149,9 @@ pub fn read_rows(answer: &str) -> Composition {
     for row in rows {
         let why = match (row.state.as_str(), row.roots.first()) {
             ("resolved" | "shadow", Some(at)) => {
-                let found = Module { name: row.module, root: at.root.clone() };
+                let found = Module { version: version(&at.root), name: row.module, source: row.source, root: at.root.clone() };
                 // One module declared by two apps is one module.
-                if !out.modules.contains(&found) {
+                if !out.modules.iter().any(|m| m.name == found.name && m.root == found.root) {
                     out.modules.push(found);
                 }
                 continue;
@@ -175,6 +189,7 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
     let mut out = Parts {
         modules: composition.modules.iter().map(|m| m.name.clone()).collect(),
         problems: composition.problems.clone(),
+        offers: offer::official().to_vec(),
         ..Parts::default()
     };
     match project {
@@ -194,11 +209,24 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
             }
         };
         match serde_json::from_str::<Map<String, Value>>(&text) {
-            Ok(asked) => out.take(Some(&m.name), &m.root, &asked),
+            Ok(asked) => {
+                out.take(Some(&m.name), &m.root, &asked);
+                if !offer::is_official(m) {
+                    let (offer, wrong) = offer::read(&m.name, &asked);
+                    out.problems.extend(wrong);
+                    out.offers.push(offer);
+                }
+            }
             Err(e) => out.problems.push(format!("What `{}` asks of the studio is not valid JSON: {e}", m.name)),
         }
     }
     out.settle_tickets();
+    match setup::folders(root, composition, &out.offers) {
+        Ok(folders) => out.folders = folders,
+        // The tool that lists the modules reads the same file, and said so.
+        Err(e) if out.problems.is_empty() => out.problems.push(e),
+        Err(_) => {}
+    }
     out
 }
 
@@ -281,6 +309,7 @@ impl Parts {
                     self.problems.push(format!("{who} gives `documentation` in another form than a name and a path each."))
                 }
                 ("links", _) => self.problems.push(format!("{who} gives `links` in another form than a name and an address each.")),
+                (part, _) if module.is_some() && offer::PARTS.contains(&part) => {}
                 _ => self
                     .problems
                     .push(format!("{who} asks for `{part}`, a part this studio does not have. A newer studio may; everything else shows.")),

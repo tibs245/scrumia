@@ -7,7 +7,7 @@ import { Breadcrumb } from "./app/Breadcrumb";
 import { Menu } from "./app/Menu";
 import { type Route, routeOf, useHash } from "./app/router";
 import { Search, toggleSearch } from "./app/Search";
-import { reachable, screenOf } from "./app/screens";
+import { pageOf, reachable, screenOf } from "./app/screens";
 import { Drawer, useBeside } from "./features/brick/Drawer";
 import { closeDrawer, drawn } from "./features/brick/drawn";
 import { WhichProject } from "./features/project/ProjectsScreen";
@@ -52,7 +52,7 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
   const [wideEnough, opened] = [useBeside(), useStore(drawn)];
   const beside = wideEnough && Boolean(opened);
   const folded = chose("menu") === "folded";
-  const key = `${route.screen}/${route.rest}`;
+  const key = pageOf(route);
   // The page starts anew at each address: from the top, read from its first words, with nothing left over it.
   const former = useRef(key);
   useEffect(() => {

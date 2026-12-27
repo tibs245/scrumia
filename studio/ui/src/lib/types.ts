@@ -105,6 +105,50 @@ export type Journey = {
 export type Screen = { id: string; depth: number | null; to: Move[]; from: string[]; journeys: string[] };
 /** No domain listed: all of them. */
 export type Decider = { login: string; domains: string[]; from: "low" | "medium" | "high" };
+/** What a module says it offers, installed or not. Its sentences are English; `words` has them in other languages. */
+export type Offer = {
+  module: string;
+  /** Published with ScrumIA: only those are added from the studio. */
+  official: boolean;
+  icon: string;
+  colour: string;
+  group: "work" | "code" | "quality" | "interface" | "mobile" | "other";
+  says: string;
+  /** The rules the agents follow with it. */
+  rules: number;
+  goes: string[];
+  /** Its page on the site, by language. */
+  pages: Record<string, string>;
+  readme: string | null;
+  commands: { run: string; with: string; says: string; group: "start" | "ticket" | "review" | "quality" | "setup" }[];
+  settings: Setting[];
+  words: Record<string, Record<string, string>>;
+};
+export type SettingValue = string | number | boolean;
+export type Setting = {
+  /** Where it is written under the module, `sprint.max_tickets`. */
+  key: string;
+  says: string;
+  kind: "text" | "number" | "switch" | "choice";
+  /** What holds when nothing is written. */
+  usual: string | null;
+  among: { value: string; says: string }[];
+};
+export type ModuleState = "ready" | "update" | "absent" | "withdrawn" | "conflict";
+export type Folder = {
+  /** None for the whole project. */
+  name: string | null;
+  path: string | null;
+  modules: {
+    module: string;
+    official: boolean;
+    state: ModuleState;
+    /** False when it was read from an older form of the configuration, which the studio does not write. */
+    written: boolean;
+    /** The value written for each of its settings; absent when none is. */
+    values: Record<string, SettingValue>;
+  }[];
+};
 export type Studio = {
   views: View[];
   bricks: Brick[];
@@ -124,6 +168,9 @@ export type Studio = {
   pages: Page[];
   looks: Look[];
   modules: string[];
+  offers: Offer[];
+  /** The whole project first, then each of its folders. */
+  folders: Folder[];
   journeys?: Journey[];
   screens?: Screen[];
 };

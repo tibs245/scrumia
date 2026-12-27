@@ -55,5 +55,7 @@ export const project = (bricks: Brick[], more: Partial<Studio> = {}) =>
     pages: [],
     looks: [],
     modules: [],
+    offers: [],
+    folders: [],
     ...more,
   });

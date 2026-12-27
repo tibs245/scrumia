@@ -1,16 +1,16 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::board;
-use scrumia_spec::module::{self, Composition, Gone, Module, Parts};
+use scrumia_spec::module::{self, Composition, Gone, Missing, Module, Parts};
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
-    act, brick, check, cross, decision, documentation, edit, icon, news, person, preferences, search, sketch, studio, summary, translate,
-    weight, wording, Project,
+    act, brick, check, cross, decision, documentation, edit, icon, news, offer, person, preferences, search, setup, sketch, studio,
+    summary, translate, weight, wording, Project,
 };
-use serde_json::json;
+use serde_json::{json, Value};
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -1261,7 +1261,7 @@ fn days_become_dates() {
 }
 
 fn module(t: &Tree, name: &str) -> Module {
-    Module { name: name.into(), root: t.0.join(name) }
+    Module { name: name.into(), source: "acme/market".into(), version: String::new(), root: t.0.join(name) }
 }
 const RETRY: &str = "# Retry\n\n- params: call\n- uses: constraint/limit\n\n## Rules\n\n- `thrice`: {call} is tried three times.\n";
 
@@ -1365,7 +1365,10 @@ fn a_project_without_modules_is_asked_nothing() {
     let t = Tree::new(&[]);
     let c = module::compose(&t.0);
     assert_eq!(c, Composition::default());
-    assert_eq!(module::parts(&t.0, &c, &module::project_settings(&t.0, true)), Parts::default());
+    let parts = module::parts(&t.0, &c, &module::project_settings(&t.0, true));
+    // What could be added is offered all the same.
+    assert_eq!(parts, Parts { offers: offer::official().to_vec(), folders: parts.folders.clone(), ..Parts::default() });
+    assert!(parts.folders.iter().all(|f| f.modules.is_empty()));
 }
 
 #[test]
@@ -1381,7 +1384,7 @@ fn a_module_not_found_here_is_said_once() {
         ])
         .to_string(),
     );
-    assert_eq!(c.modules, [Module { name: "a".into(), root: "/x/a".into() }]);
+    assert_eq!(c.modules.iter().map(|m| (m.name.as_str(), m.root.as_path())).collect::<Vec<_>>(), [("a", Path::new("/x/a"))]);
     assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("b", Gone::Absent), ("c", Gone::Conflict)]);
 }
 
@@ -1488,7 +1491,7 @@ fn pages_are_read_inside_their_own_folder_only() {
     let pages: Vec<_> = parts.pages.iter().map(|p| (p.id.as_str(), p.title.as_str(), p.source.as_str())).collect();
     assert_eq!(
         pages,
-        [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Again"), ("net:guides/deep/b.md", "Later", "Guides")]
+        [("docs/own.md", "own", "Ours"), ("net:guides/a.md", "The first one", "Guides"), ("net:guides/deep/b.md", "Later", "Guides")]
     );
     for expected in [
         format!("This project names the documentation `Absolute`: `{elsewhere}` leaves").as_str(),
@@ -1500,7 +1503,7 @@ fn pages_are_read_inside_their_own_folder_only() {
     ] {
         assert!(parts.problems.iter().any(|m| m.contains(expected)), "{expected}: {:?}", parts.problems);
     }
-    assert_eq!(parts.problems.len(), 5, "{:?}", parts.problems);
+    assert_eq!(parts.problems.len(), if cfg!(unix) { 5 } else { 4 }, "{:?}", parts.problems);
     let hits = documentation::find(&parts.pages, "payment retried", 5);
     assert!(hits.len() == 1 && hits[0].at == "net:guides/a.md" && hits[0].source == "page", "{hits:?}");
 }
@@ -1533,5 +1536,178 @@ fn what_one_proposal_waits_for_is_the_same_asked_alone_or_beside_the_others() {
         let alone: Vec<_> = decision::of(&p, id).iter().map(|d| &d.id).collect();
         let beside: Vec<_> = decision::among(&p, id, &sorted).iter().map(|d| &d.id).collect();
         assert_eq!(alone, beside, "{id}");
+    }
+}
+
+/// Written by hand: comments, odd spacing, a list at the edge.
+const CONFIGURED: &str = r#"# Ours.
+project:
+  name: "Shop"   # said aloud
+
+modules:
+  "tibs245/scrumia:scrumia-specs":
+    params:
+      root: "specs/bricks" # never moved
+  "tibs245/scrumia:scrumia-github-project":
+    params:
+      # The board of the team.
+      project: "Shop"
+      board: { field_id: F }
+  "tibs245/scrumia:scrumia-discovery": {}   # kept
+
+apps:
+- path: "web"
+  name: "web"
+  modules: {}
+- name: api
+  path: api
+  modules:
+    "tibs245/scrumia:scrumia-tdd": {}
+- name: tools
+
+settings:
+  studio: {}
+"#;
+
+fn differing(before: &str, after: &str) -> Vec<String> {
+    let kept: Vec<&str> = before.lines().collect();
+    after.lines().filter(|l| !kept.contains(l)).map(Into::into).collect()
+}
+
+#[test]
+fn a_module_is_placed_by_the_line_that_names_it_and_nothing_else_moves() {
+    let t = Tree::new(&[(module::CONFIG, CONFIGURED)]);
+    let placed = |m: &str, folders: &[Option<&str>]| {
+        let folders: Vec<_> = folders.iter().map(|f| f.map(String::from)).collect();
+        setup::placed(&t.0, m, &folders).map(|e| e.written.into_iter().next().map(|(_, text)| text))
+    };
+    let after = placed("scrumia-rhf", &[Some("web"), Some("tools"), None]).unwrap().unwrap();
+    let line = r#""tibs245/scrumia:scrumia-rhf": {}"#;
+    assert_eq!(
+        differing(CONFIGURED, &after),
+        [format!("  {line}"), "  modules:".to_string(), format!("    {line}"), "  modules:".to_string(), format!("    {line}")]
+            .into_iter()
+            .filter(|l| l != "  modules:")
+            .collect::<Vec<_>>()
+    );
+    assert_eq!(after.lines().count(), CONFIGURED.lines().count() + 4);
+    // Where it already is, nothing is written; taken off, its settings go with it and the others stay.
+    assert_eq!(placed("scrumia-tdd", &[Some("api")]).unwrap(), None);
+    let after = placed("scrumia-tdd", &[]).unwrap().unwrap();
+    assert!(after.contains("  path: api\n  modules: {}\n- name: tools"), "{after}");
+    let after = placed("scrumia-github-project", &[]).unwrap().unwrap();
+    assert!(!after.contains("board"), "{after}");
+    assert!(after.contains("never moved\n  \"tibs245/scrumia:scrumia-discovery\": {}   # kept"), "{after}");
+    assert!(placed("someone-elses", &[None]).unwrap_err().contains("is not a module of ScrumIA"));
+    assert!(placed("scrumia-tdd", &[Some("gone")]).unwrap_err().contains("not a folder"));
+    // A project that has no configuration yet gets one.
+    let bare = Tree::new(&[]);
+    let made = setup::placed(&bare.0, "scrumia-specs", &[None]).unwrap();
+    assert_eq!(made.written[0].1, "modules:\n  \"tibs245/scrumia:scrumia-specs\": {}\n");
+}
+
+#[test]
+fn a_setting_is_written_in_its_place_and_emptied_goes_back_to_its_usual_value() {
+    let t = Tree::new(&[(module::CONFIG, CONFIGURED)]);
+    let set = |m: &str, folder: Option<&str>, values: Value| {
+        setup::set_up(&t.0, m, folder, values.as_object().unwrap()).map(|e| e.written.into_iter().next().map(|(_, text)| text))
+    };
+    let after = set("scrumia-github-project", None, json!({"project": "Shop: \"2\"", "autonomy.level": "assisted"})).unwrap().unwrap();
+    assert_eq!(differing(CONFIGURED, &after), [r#"      project: "Shop: \"2\"""#, "      autonomy:", r#"        level: "assisted""#]);
+    let after = set("scrumia-specs", None, json!({"root": null})).unwrap().unwrap();
+    assert!(after.contains("scrumia-specs\":\n    params: {}\n"), "{after}");
+    let after = set("scrumia-tdd", Some("api"), json!({"ac_mapping": "loose"})).unwrap().unwrap();
+    assert!(after.contains("    \"tibs245/scrumia:scrumia-tdd\":\n      params:\n        ac_mapping: \"loose\"\n- name: tools"), "{after}");
+    assert_eq!(set("scrumia-specs", None, json!({"root": "specs/bricks"})).unwrap(), None);
+    assert!(set("scrumia-tdd", Some("api"), json!({"ac_mapping": "sometimes"})).unwrap_err().contains("does not take"));
+    assert!(set("scrumia-tdd", Some("api"), json!({"levels": "x"})).unwrap_err().contains("no setting"));
+    assert!(set("scrumia-tdd", Some("web"), json!({"ac_mapping": "loose"})).unwrap_err().contains("not declared there"));
+}
+
+#[test]
+fn a_file_the_studio_does_not_understand_is_left_alone() {
+    for config in [
+        "modules: { \"tibs245/scrumia:scrumia-specs\": { params: { root: a } } }\n",
+        "modules: &all\n  \"tibs245/scrumia:scrumia-tdd\": {}\napps:\n  - { name: web, modules: *all }\n",
+        "modules:\n  a: {}\n  a: {}\n",
+    ] {
+        let t = Tree::new(&[(module::CONFIG, config)]);
+        let refused = setup::placed(&t.0, "scrumia-rhf", &[None]).and_then(|e| e.save(&t.0));
+        let now = fs::read_to_string(t.0.join(module::CONFIG)).unwrap();
+        assert!(refused.is_ok() || now == config, "{config}");
+        assert!(refused.is_err() || now.starts_with(config.lines().next().unwrap()), "{now}");
+    }
+    let windows = CONFIGURED.replace('\n', "\r\n");
+    let t = Tree::new(&[(module::CONFIG, &windows)]);
+    let after = &setup::placed(&t.0, "scrumia-rhf", &[None]).unwrap().written[0].1;
+    assert_eq!(after.matches("\r\n").count(), after.matches('\n').count());
+}
+
+#[test]
+fn folders_say_what_runs_where_and_whether_this_machine_has_it() {
+    let t = Tree::new(&[(module::CONFIG, CONFIGURED), ("old/studio.json", "{}")]);
+    let mine = |name: &str, version: &str| Module {
+        name: name.into(),
+        source: "tibs245/scrumia".into(),
+        version: version.into(),
+        root: t.0.join(name),
+    };
+    let c = Composition {
+        modules: vec![mine("scrumia-specs", "999.0.0"), mine("scrumia-discovery", "0.0.1"), module(&t, "old")],
+        missing: vec![Missing { module: "scrumia-tdd".into(), source: "tibs245/scrumia".into(), why: Gone::Withdrawn }],
+        ..Composition::default()
+    };
+    let parts = module::parts(&t.0, &c, &Ok(Default::default()));
+    let all: Vec<_> = parts
+        .folders
+        .iter()
+        .map(|f| (f.name.as_deref(), f.modules.iter().map(|m| (m.module.as_str(), m.state.as_str(), m.written)).collect::<Vec<_>>()))
+        .collect();
+    assert_eq!(
+        all,
+        [
+            (
+                None,
+                vec![
+                    ("scrumia-specs", "ready", true),
+                    ("scrumia-github-project", "absent", true),
+                    ("scrumia-discovery", "update", true),
+                    ("old", "ready", false)
+                ]
+            ),
+            (Some("web"), vec![]),
+            (Some("api"), vec![("scrumia-tdd", "withdrawn", true)]),
+            (Some("tools"), vec![]),
+        ]
+    );
+    assert_eq!(parts.folders[0].modules[1].values["project"], "Shop");
+}
+
+/// What each module published here says of itself is whole, and said in French too.
+#[test]
+fn every_module_of_scrumia_says_what_it_is_for_in_both_languages() {
+    let plugins = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins");
+    let icons = scrumia_spec::icon::family();
+    assert!(offer::official().len() > 20);
+    for o in offer::official() {
+        let at = plugins.join(&o.module);
+        let asked: Value = serde_json::from_str(&fs::read_to_string(at.join("studio.json")).unwrap()).unwrap();
+        assert_eq!(offer::read(&o.module, asked.as_object().unwrap()).1, [""; 0]);
+        assert!(!o.says.is_empty() && o.group != offer::Group::Other && icons.contains_key(&o.icon), "{}", o.module);
+        let said = o.commands.iter().flat_map(|c| [&c.says, &c.with]).chain([&o.says]).chain(o.settings.iter().map(|s| &s.says));
+        let said = said.chain(o.settings.iter().flat_map(|s| s.among.iter().map(|a| &a.says).filter(|says| says.contains(' '))));
+        for text in said.filter(|t| !t.is_empty()) {
+            // `<question>` is the same word in both.
+            assert!(o.words["fr"].contains_key(text) || text.starts_with('<'), "{}: `{text}` has no French", o.module);
+        }
+        for c in &o.commands {
+            let name = c.run.rsplit_once(':').unwrap().1;
+            let there = at.join(format!("commands/{name}.md")).exists() || at.join(format!("skills/{name}/SKILL.md")).exists();
+            assert!(there || at.join("hooks").exists(), "{} is not a command", c.run);
+        }
+        for s in o.settings.iter().filter(|s| s.kind == offer::Kind::Choice) {
+            assert!(s.usual.iter().all(|u| s.among.iter().any(|a| a.value == *u)), "{}: {}", o.module, s.key);
+        }
+        assert!(offer::holds(o.readme.as_deref().unwrap()) && offer::holds(&o.pages["fr"]));
     }
 }

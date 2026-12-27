@@ -14,13 +14,14 @@
 - `bricks`: A module may ship constraints, data and mechanisms, never a feature: what the product does is the project's to say. A project includes them by name, prefixed by the module, like its own. The text is read from the installed version each time and nothing is copied, so a project follows the version it installs.
 - `changed-at-its-source`: A brick of a module is not the project's to change: a proposal that rewords one is refused, and its page says which module it comes with.
 - `offered-then-shown`: The command line offers every brick of the installed modules to whoever writes; the screens show only those the project includes.
-- `data-only`: What a module ships for the specs and the studio is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine. Two commands are run all the same, by name, and no other: `scrumia-extends`, and the tracker module's `scrumia-board` when the person opens the tickets.
+- `data-only`: What a module ships for the specs and the studio is read, never run. Trust in the marketplace covers what a module says, not what it could do on the machine. Three commands are run all the same, by name, and no other: `scrumia-extends`, the tracker module's `scrumia-board` when the person opens the tickets, and `claude plugin` when the person adds or updates a module.
 - `missing-module-names-who-loses`: A module that is not here is said in one line, with why (withdrawn by its source, not installed on this machine, in conflict, or used without being declared) and the features that lose its rules, those that reach them through another brick included. It is to repair when a feature loses something or when its source withdrew it, and only to look at otherwise. What is to repair comes first among what waits for the person, before any decision.
 - `nothing-when-absent`: Without the module, none of its bricks, links or screens exist.
 
 ## Data
 
 - `files`: At the root of the module, `studio.json`, an object whose keys are parts, and `bricks/<constraint|data|mechanism>/<name>.md`, with their summaries under `summaries/<language>/` in the same layout. For the project, `settings.studio`. The parts today are `links`, `tickets` and `documentation`.
+- `says-of-itself`: Beside its parts, a module may say what it is for (`about`), its commands (`commands`), the settings a person can change (`settings`), and the same in another language (`words`). A command or a setting without its sentence is said to its author, and not shown.
 - `look`: Beside its parts, a module gives its `look`: an `icon` of the studio's family and a `colour`. They tell its rules, its guides and its links from the project's. Without it, the module shows a plain brick in grey.
 
 ## Technical

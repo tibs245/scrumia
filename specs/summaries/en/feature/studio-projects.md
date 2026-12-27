@@ -6,7 +6,7 @@
 - `project-and-branch-always-shown` [c43ef6eb]: One wide button at the top of the menu names the project and its branch. It lists your projects, adds one, and leads to the branches.
 - `added-by-choosing-its-folder` [79395e7e]: You add a project by choosing its folder, or by pasting its address.
 - `known-projects` [39d66185]: One card per project, with its branch and its folder.
-- `settings-of-the-project` [c9b0b819]: The settings of the project show with their files. Who decides is changed there; the rest, in the files.
+- `settings-of-the-project` [1f07869b]: The settings of the project have their own screen.
 - `file` [42b02bd0]: The list is one file, beside your preferences.
 - `last-one-first` [d218b062]: The last project opened is first, and each is there once.
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.

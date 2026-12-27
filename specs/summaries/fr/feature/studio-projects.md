@@ -8,7 +8,7 @@
 - `project-and-branch-always-shown` [61c23e38]: Un large bouton en haut du menu nomme le projet et sa branche. Il liste vos projets, permet d'en ajouter un et mène aux branches.
 - `added-by-choosing-its-folder` [1a04b8d1]: On ajoute un projet en choisissant son dossier, ou en collant son adresse.
 - `known-projects` [3fd533c8]: Une carte par projet, avec sa branche et son dossier.
-- `settings-of-the-project` [7adfef7a]: Les réglages du projet s'affichent avec leurs fichiers. Qui décide se change là ; le reste, dans les fichiers.
+- `settings-of-the-project` [39e3d9b2]: Les réglages du projet ont leur propre écran.
 - `file` [64ce5572]: La liste est un fichier, à côté de vos préférences.
 - `last-one-first` [048b4a5a]: Le dernier projet ouvert est en tête, et chacun n'y est qu'une fois.
 - `passes-from-one-to-the-other` [901067b4]: Ouvrir un projet puis l'autre montre les fonctionnalités de chacun.

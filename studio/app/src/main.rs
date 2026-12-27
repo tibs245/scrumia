@@ -6,7 +6,7 @@ use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
 use scrumia_spec::{
-    act, branch, documentation, link, news, preferences, projects, proposal, search, studio, translate, workspace, Project,
+    act, branch, documentation, install, link, news, offer, preferences, projects, proposal, search, studio, translate, workspace, Project,
 };
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -145,11 +145,11 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
 }
 
 /// Opens a link in the person's own browser, where their sessions are. Only a link the
-/// project or its modules name, a ticket on screen or a pull request: the page cannot have any other
+/// project or its modules name, a page of a module of ScrumIA, a ticket on screen or a pull request: the page cannot have any other
 /// address opened.
 #[tauri::command(async)]
 fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
-    if !seen.holds(&address)? && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
+    if !offer::holds(&address) && !seen.holds(&address)? && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
         return Err("This address is not one of the project's links.".into());
     }
     let (program, before): (&str, &[&str]) = if cfg!(target_os = "windows") {
@@ -330,6 +330,32 @@ fn say_who_decides(root: State<Root>, all: Vec<Person>) -> Result<(), String> {
     act::say_who_decides(&root.get()?, &all)
 }
 
+#[tauri::command(async)]
+fn place_module(root: State<Root>, asked: State<Asked>, module: String, folders: Vec<Option<String>>) -> Result<(), String> {
+    let root = root.get()?;
+    act::place_module(&root, &asked.get(&root)?.0, &module, &folders)
+}
+
+#[tauri::command(async)]
+fn set_up_module(
+    root: State<Root>,
+    module: String,
+    folder: Option<String>,
+    values: serde_json::Map<String, serde_json::Value>,
+) -> Result<(), String> {
+    act::set_up_module(&root.get()?, &module, folder.as_deref(), &values)
+}
+
+#[tauri::command(async)]
+fn install_module(root: State<Root>, module: String) -> Result<(), String> {
+    install::install(&root.get()?, &module)
+}
+
+#[tauri::command(async)]
+fn update_module(root: State<Root>, module: String) -> Result<(), String> {
+    install::update(&root.get()?, &module)
+}
+
 /// The window of the system in which a folder is chosen. None when the person closed it.
 #[tauri::command(async)]
 fn pick_folder(app: tauri::AppHandle) -> Option<String> {
@@ -399,6 +425,10 @@ fn main() {
             archive,
             delete_decision,
             say_who_decides,
+            place_module,
+            set_up_module,
+            install_module,
+            update_module,
             pick_folder,
             changes,
             give_icon,

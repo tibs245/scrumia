@@ -2,10 +2,12 @@
 //! changes, save that. The rules themselves know neither the disk nor the date.
 
 use crate::decision::{self, Answer, Decision};
+use crate::module::Composition;
 use crate::person::{self, Person};
 use crate::proposal::{self, Proposal, Ticket};
 use crate::submit::{self, Refused};
-use crate::{icon, summary, Project};
+use crate::{icon, install, setup, summary, Project};
+use serde_json::{Map, Value};
 use std::path::Path;
 
 fn with_decision(root: &Path, id: &str, seen: Option<&str>) -> Result<Project, String> {
@@ -28,6 +30,20 @@ pub fn archive(root: &Path, id: &str, away: bool, seen: Option<&str>) -> Result<
 
 pub fn delete_decision(root: &Path, id: &str, seen: Option<&str>) -> Result<(), String> {
     decision::deleted(&with_decision(root, id, seen)?, id)?.save(root)
+}
+
+/// Installed first when this machine lacks it: a line for a module that could not come would only
+/// break the project of the others.
+pub fn place_module(root: &Path, composition: &Composition, module: &str, folders: &[Option<String>]) -> Result<(), String> {
+    let edits = setup::placed(root, module, folders)?;
+    if !folders.is_empty() && !composition.modules.iter().any(|m| m.name == module) {
+        install::install(root, module)?;
+    }
+    edits.save(root)
+}
+
+pub fn set_up_module(root: &Path, module: &str, folder: Option<&str>, values: &Map<String, Value>) -> Result<(), String> {
+    setup::set_up(root, module, folder, values)?.save(root)
 }
 
 /// The whole list, as it is to be from now on.

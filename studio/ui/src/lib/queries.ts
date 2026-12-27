@@ -1,6 +1,6 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { applyPreferences } from "./preferences";
-import type { Decider, Studio } from "./types";
+import type { Decider, SettingValue, Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
@@ -178,6 +178,14 @@ export const useSettle = (o?: Options<void, { id: string; option: string; own: s
 export const useArchive = (o?: Options<void, { id: string; away: boolean; mark: string }>) => useWrite((x) => ask("archive", x), SPECS, o);
 export const useDeleteDecision = (o?: Options<void, { id: string; mark: string }>) => useWrite((x) => ask("delete_decision", x), SPECS, o);
 export const useSayWhoDecides = (o?: Options<void, { all: Decider[] }>) => useWrite((x) => ask("say_who_decides", x), SPECS, o);
+/** A module brings rules, guides, links and tickets: everything drawn may change with it. */
+const COMPOSED: Key[] = ["studio", "workspace", "branches", "answers", "pages", "tickets"];
+export const usePlaceModule = (o?: Options<void, { module: string; folders: (string | null)[] }>) =>
+  useWrite((x) => ask("place_module", x), COMPOSED, o);
+export const useSetUpModule = (o?: Options<void, { module: string; folder: string | null; values: Record<string, SettingValue | null> }>) =>
+  useWrite((x) => ask("set_up_module", x), COMPOSED, o);
+export const useInstallModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("install_module", x), COMPOSED, o);
+export const useUpdateModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("update_module", x), COMPOSED, o);
 export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string; mark: string }>) =>
   useWrite((x) => ask("decide", x), SPECS, o);
 export const useApprove = (o?: Options<Opened, { id: string; mark: string }>) => useWrite((x) => ask("approve", x), SPECS, o);

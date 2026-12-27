@@ -174,7 +174,8 @@ export function modelOf(data: Studio) {
     /** A module is told apart by its own colour and picture, unless the person chose others. */
     look: (module: string | null) => {
       if (!module) return { icon: "folder", colour: "slate", own: { icon: "folder", colour: "slate" } };
-      const own = data.looks.find((l) => l.module === module) ?? { icon: "toy-brick", colour: "slate" };
+      const own = data.looks.find((l) => l.module === module) ??
+        data.offers.find((o) => o.module === module) ?? { icon: "toy-brick", colour: "slate" };
       const [sign, colour] = [chose(`module:${module}:icon`), chose(`module:${module}:colour`)];
       return { icon: sign && ICONS[sign] ? sign : own.icon, colour: colour && HUES[colour] ? colour : own.colour, own };
     },

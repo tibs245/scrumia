@@ -44,6 +44,7 @@
 - `feature/studio-map > feature/decision-register` [81efe921]: on ouvre une décision qui la concerne
 - `feature/studio-map > feature/studio-proposals` [a5509d00]: on ouvre une idée qui la concerne
 - `feature/studio-projects > feature/studio-home` [35ce6418]: on ouvre un projet
+- `feature/studio-projects > feature/studio-settings` [f11f76ed]: on veut les réglages du projet
 - `feature/studio-prompts > feature/studio-map` [41b3ebf2]: le prompt parle d'une fonctionnalité
 - `feature/studio-proposals > feature/studio-map` [707b61a9]: on ouvre une brique que l'idée modifie
 - `feature/studio-sharing > feature/studio-map` [73a9d3a5]: la page partagée est une fonctionnalité

@@ -3,6 +3,7 @@
 - icon: folders
 - area: Specs and studio
 - leads: feature/studio-home (a project is opened)
+- leads: feature/studio-settings (the settings of the project are asked for)
 - reached: anywhere
 - sketch: sketches/studio-projects.html
 - sizes: half, computer
@@ -26,7 +27,7 @@
 - `project-and-branch-always-shown`: At the top of the menu, one button as wide as it names the project and the branch on screen. It lists the known projects, the one on screen checked, and offers to add one and to see the branches. The button that folds the menu is above it, beside the name of the studio.
 - `added-by-choosing-its-folder`: A project is added by choosing its folder in the window of the system. Pasting its address is possible too, folded.
 - `known-projects`: One card per project, with its branch and its folder. One whose folder is gone says so.
-- `settings-of-the-project`: Its modules, who decides, its languages, its tickets, links and documentation, each with the file where it is set. Who decides is changed here; the others are changed in their files.
+- `settings-of-the-project`: They have their own screen, `feature/studio-settings`. Each thing that is changed in its file rather than there names that file.
 
 ## Technical
 

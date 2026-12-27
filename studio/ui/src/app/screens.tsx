@@ -14,6 +14,7 @@ import { JourneyScreen } from "~/features/journeys/JourneyScreen";
 import { JourneysScreen } from "~/features/journeys/JourneysScreen";
 import { PreferencesScreen } from "~/features/preferences/PreferencesScreen";
 import { LinksScreen } from "~/features/project/LinksScreen";
+import { placeIn } from "~/features/project/offers";
 import { ProjectsScreen } from "~/features/project/ProjectsScreen";
 import { SettingsScreen } from "~/features/project/SettingsScreen";
 import { MapScreen } from "~/features/relations/MapScreen";
@@ -43,6 +44,8 @@ type Screen = {
   /** What it says of one brick, when it is given one: it then stands under that brick. */
   tab?: string;
   about?: (m: Model, rest: string) => Subject | undefined;
+  /** The part of the address that makes another page. What the rest opens is beside a list that stays as it was. */
+  page?: (rest: string) => string;
   there?: boolean;
 };
 
@@ -85,7 +88,7 @@ export const SCREENS: Record<string, Screen> = {
     tab: "Analysis",
     about: ofBrick,
   },
-  project: { place: "settings", draw: () => <SettingsScreen /> },
+  project: { place: "settings", draw: (rest) => <SettingsScreen rest={rest} />, page: (rest) => placeIn(rest).tab },
   projects: { place: "projects", draw: () => <ProjectsScreen /> },
   preferences: { place: "preferences", draw: () => <PreferencesScreen /> },
   find: { title: () => t("Search"), draw: (rest) => <FindScreen words={rest} />, name: (_, rest) => rest },
@@ -95,6 +98,7 @@ export const SCREENS: Record<string, Screen> = {
 /** Asked by an address anyone can type: only what is written above answers. */
 export const screenAt = ({ screen }: Route): Screen | undefined => (Object.hasOwn(SCREENS, screen) ? SCREENS[screen] : undefined);
 export const screenOf = (route: Route) => screenAt(route)?.draw(route.rest);
+export const pageOf = (route: Route) => `${route.screen}/${screenAt(route)?.page?.(route.rest) ?? route.rest}`;
 export function placeOf(route: Route): PlaceName | null {
   const s = screenAt(route);
   return s?.tab && route.rest ? "features" : (s?.place ?? null);
