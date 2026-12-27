@@ -21,6 +21,7 @@
 - `agents-decide-the-implementation` [189c2809]: In execution, agents decide the implementation, within the ticket's scope.
 - `roles-decide-what-they-own` [cc53d230]: Each standing role decides within its own scope: tech on architecture and quality, business on the consistency of business rules.
 - `missing-rule-escalates` [4f54313d]: A missing business rule stops the run. The business role is asked first, then you if it cannot answer. The tech role never settles it.
+- `stopped-sprint-goes-back` [b344cf24]: When a person stops a sprint, unfinished tickets go back to the list, with a word saying where the started work is.
 - `gate-1` [d85978e0]: Check 1, automatic, runs CI, the linter and the tests. It blocks on a red result, at the test levels set for that moment.
 - `gate-2` [d6185c9e]: Check 2, by the roles, depends on the real scope of the diff. It blocks on a blocking verdict.
 - `gate-3` [9511ca5d]: A person merges, unless all four conditions for merging alone are true.
@@ -35,4 +36,5 @@
 - `feature-it-produces-is-enough` [853014a5]: A ticket that produces the feature it names runs, even though that feature does not exist yet.
 - `missing-rule-stops-the-run` [400b9f28]: A missing or contradicted business rule stops the run, which comments on the ticket and asks the business role, then you, without deciding alone.
 - `scoped-by-hand-and-said` [966618e1]: Without a discovery module, the human scopes the idea by hand, and that gap is stated, never improvised.
+- `stopped-ticket-names-its-branch` [848c8e7b]: After a stop, both tickets are ready again, and the started one names its branch, which is online.
 - `guided-asks-before-execution` [e501fc49]: At the guided level, the human validates the move to execution before any agent starts.

@@ -6,7 +6,7 @@
 - impact: medium
 - domain: process
 - moment: development
-- about: mechanism/stop-a-sprint.unfinished-goes-back
+- about: feature/dev-flow.stopped-sprint-goes-back
 - settled: 2026-12-27
 - by: tibs245
 - said: Remettre à faire
@@ -21,7 +21,7 @@
 
 ## Context
 
-- The person chose what becomes of the unfinished tickets. The agent chose the rest: tickets already merged into the sprint branch are asked about apart, and a later sprint continues the started work.
+- A command for this was written, then removed at the person's request: stopping a sprint is rare, and one sentence is enough. A sprint that still delivers something is not stopped: it ends with fewer tickets.
 
 ## Options
 

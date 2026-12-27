@@ -23,6 +23,7 @@
 - `agents-decide-the-implementation` [b56960f5]: En exécution, les agents décident de la mise en œuvre, dans la portée du ticket.
 - `roles-decide-what-they-own` [edb57319]: Chaque rôle permanent décide dans son périmètre : le tech de l'architecture et de la qualité, le métier de la cohérence des règles métier.
 - `missing-rule-escalates` [aa701b53]: Une règle métier manquante arrête l'exécution. Le rôle métier est interrogé d'abord, puis vous s'il ne peut pas répondre. Le rôle technique ne la tranche jamais.
+- `stopped-sprint-goes-back` [f010bf7b]: Quand une personne arrête un sprint, les tickets pas finis retournent à faire, avec un mot qui dit où est le travail commencé.
 - `gate-1` [10b3dc7c]: Le contrôle 1, automatique, lance la CI, le linter et les tests. Il bloque sur un résultat rouge, aux niveaux de test prévus pour ce moment.
 - `gate-2` [a0949db4]: Le contrôle 2, fait par les rôles, dépend de la portée réelle du diff. Il bloque sur un verdict bloquant.
 - `gate-3` [c047b64a]: Une personne fusionne, sauf si les quatre conditions pour fusionner seul sont toutes vraies.
@@ -37,4 +38,5 @@
 - `feature-it-produces-is-enough` [47a157a9]: Un ticket qui produit la fonctionnalité qu'il nomme s'exécute, même si elle n'existe pas encore.
 - `missing-rule-stops-the-run` [37e9b584]: Une règle métier manquante ou contredite arrête l'exécution, qui commente le ticket, interroge le métier, puis vous, sans trancher seule.
 - `scoped-by-hand-and-said` [8abef742]: Sans module de découverte, l'humain cadre l'idée à la main, et ce vide est dit, jamais improvisé.
+- `stopped-ticket-names-its-branch` [17a27ad4]: Après l'arrêt, les deux tickets sont de nouveau à faire, et celui commencé nomme sa branche, qui est en ligne.
 - `guided-asks-before-execution` [1a7de7b4]: En niveau guidé, l'humain valide le passage à l'exécution avant qu'un agent ne démarre.

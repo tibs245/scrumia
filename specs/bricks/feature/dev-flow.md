@@ -13,7 +13,6 @@
 - uses: mechanism/sprint-branch
 - uses: mechanism/sprint-design
 - uses: mechanism/sprint-fast
-- uses: mechanism/stop-a-sprint
 - implemented: plugins/scrumia-discovery, plugins/scrumia-teams, plugins/scrumia-github-project
 - impact: 4
 - usage: 4
@@ -51,6 +50,7 @@
 - `agents-decide-the-implementation`: In execution, agents decide the implementation, within the ticket's scope.
 - `roles-decide-what-they-own`: The standing roles decide within what they own, never outside it: `scrumia-tech` on architecture and implementation quality, `scrumia-business` on the consistency of business rules.
 - `missing-rule-escalates` [AC-7]: A business rule found missing during an execution stops the run. `scrumia-business` is asked first, and the person when it cannot answer, per `settings.team.escalation.to_human` in `.scrumia/config.yaml`. `scrumia-tech` never settles it.
+- `stopped-sprint-goes-back` answers `reliability`: When a person stops a sprint, every unfinished ticket goes back to the ready step. A started one first gets a comment naming the branch that holds its work, pushed. Nothing is deleted.
 
 ### checks: Checks before merging
 
@@ -74,6 +74,7 @@
 - `feature-it-produces-is-enough` (limit) [AC-18] proves `feature-to-be-created`: Given a ticket whose deliverable is the parent feature it names (an empty `specs_root` on the project's first ticket being the canonical instance), when execution starts (`scrumia-ticket` Step 0), then it runs and produces the feature rather than being refused for the feature's absence. Test: none automated. Read from the ticket and the specs it produced.
 - `missing-rule-stops-the-run` (limit) [AC-7] proves `missing-rule-escalates`: Given an execution run that finds a business rule missing, or contradicted by another feature, when the contradiction surfaces, then the run stops, comments on the issue, and asks the business role, then the person when the role cannot answer, instead of deciding the rule itself. Test: none automated. Read from the ticket's comments.
 - `scoped-by-hand-and-said` (limit) [AC-8] proves `no-discovery-module`: Given the discovery slot is empty in `.scrumia/config.yaml`, when an idea needs scoping, then the human scopes it by hand into a ticket, and the absence of a scoping pass is stated rather than silently improvised. Test: none automated. Read from the configuration and the ticket.
+- `stopped-ticket-names-its-branch` (nominal) proves `stopped-sprint-goes-back`: Given a sprint with one ticket started and one not, when a person stops it, then both are ready again, and the first carries a comment naming its branch, which is on the remote. Test: none automated. Read the two tickets and the branch.
 - `guided-asks-before-execution` (nominal) [AC-9] proves `autonomy-level`: Given `settings.autonomy.level` is `guided`, when a ticket finishes scoping, then the human validates the transition to execution before an agent starts it. Test: none automated. Read from the configuration and the ticket.
 
 ## Assessment
