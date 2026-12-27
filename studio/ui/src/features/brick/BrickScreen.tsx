@@ -83,8 +83,17 @@ const Choice = ({ name, wide, children }: { name: string; wide?: boolean; childr
   </div>
 );
 const small = css({ minHeight: "36px", py: "1", px: "3" });
+/** The picture of a type is a reminder here, no taller than the word beside it. */
+const badge = css({
+  minHeight: "8",
+  py: "0",
+  px: "3",
+  gap: "2",
+  fontSize: "sm",
+  "& [data-mark]": { width: "1.25rem", height: "1.25rem", fontSize: "0.7rem" },
+});
 const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: React.ReactNode; n: number; onFlip: () => void }) => (
-  <Button look="chip" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip} className={css({ minHeight: "10", py: "1", px: "3" })}>
+  <Button look="chip" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip} className={badge}>
     {sign}
     {name}
     <small>{n}</small>
