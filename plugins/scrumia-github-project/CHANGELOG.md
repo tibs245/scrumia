@@ -28,6 +28,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   where the project composes `scrumia-maturity`.
 - A page of advice on what to let merge without a person, shown in the documentation of ScrumIA
   Studio.
+- `autonomy.verdict_from` says whose GitHub account may sign the verdict that lets a change merge
+  without a person: `another_account` than the pull request's, the default, or `any_account`. An
+  account that cannot write to the repository never counts.
 
 ### Changed
 - A ticket closed as duplicate counts as not planned: it is not delivered.

@@ -331,7 +331,7 @@ If the move fails, continue anyway and say so in the final report: a dead column
 
 ## Step 8 — Stop
 
-**You do not merge.** Final validation belongs to the human, unless everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together. The paths a project allows are in `autonomy.merge_without_person`, none by default. How to read them and the files of the change: `scrumia-review`, Step 6.
+**You do not merge.** Final validation belongs to the human, unless everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together. The paths a project allows are in `autonomy.merge_without_person`, none by default. How to read them, the files of the change and the account that signed the verdict: `scrumia-review`, Step 6.
 
 **You do not move the card to `done`.** The merge closes the ticket and GitHub moves its card ([the lifecycle](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-ticket-lifecycle.md)).
 

@@ -19,6 +19,27 @@ The paths are one condition among four. The others, and the paths that always wa
 
 This page is advice. Nothing refuses or reports a setting that does without it.
 
+## Who may sign the review
+
+A change merges alone only when a role reviewed it, and said so in a comment on GitHub. `verdict_from`, beside `level`, says whose account may post that comment:
+
+```yaml
+autonomy:
+  level: autonomous
+  verdict_from: another_account
+```
+
+- `another_account`: any account of the project but the one that opened the pull request. This is what happens when you write nothing.
+- `any_account`: that one too.
+
+Either way, the account has to be allowed to write to the repository. A comment from anyone else never counts.
+
+**With `another_account`, you need a second GitHub account.** Give it the right to write to the repository, and have the reviewing agents use it. While everything goes through one account, nothing merges without you.
+
+**With `any_account`, you trust the agents' word.** The one that did the work could sign its own review, and nothing would show it. Keep it for a narrow `allow`, where a mistake costs little.
+
+Two accounts on one machine do not prove that two people looked: an agent that can use both can sign with both. Keep the second one where only the reviews run, if you can.
+
 ## Start narrow
 
 Begin with what breaks nothing when it is wrong, such as `docs/**`. Add a folder once you have merged several changes there without correcting any.

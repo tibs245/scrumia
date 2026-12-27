@@ -171,5 +171,17 @@ git log -c --no-renames --format= --name-only origin/<default>..<head of the PR>
 - Anything else in it, a misspelt `nevr` or a single word included: say that it is malformed, and the human merges.
 - `auto_merge` is still there: say that it is no longer read, that `merge_without_person` replaces it, and lead to [what to write there](../../guides/what-may-merge-without-a-person.md). It allows nothing.
 - The paths that wait without being written are in the rule. Check them too.
+- `verdict_from` says which account may have signed the verdict: `another_account`, also when it is absent, or `any_account`. Any other value: say that it is malformed, and the human merges.
+
+Then read who posted the verdict, never the name written in it:
+
+```bash
+gh pr view <pr> --json author --jq .author.login
+gh issue view <n> --json comments --jq '.comments[] | select(.body | test("Verdict:.*by scrumia-")) | [.author.login, .body] | @tsv'
+gh api repos/<owner>/<repo>/collaborators/<who posted it>/permission --jq .permission
+```
+
+- `admin` or `write`: this account belongs to the project. Anything else, an error included: it is no verdict, whatever `verdict_from` says, and the human merges.
+- Without `any_account`, the account that opened the pull request cannot sign: the human merges.
 
 If you do merge, move no card: the merge closes the tickets, and GitHub moves them.

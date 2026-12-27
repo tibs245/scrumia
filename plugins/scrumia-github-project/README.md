@@ -47,7 +47,7 @@ between layers. When no layer carries the board's ids it says so and stops inste
 guessing.
 The one value it does stand in for is `owner`, which falls back to the repository's owner —
 a board owned by someone other than the repository needs it named. `scrumia-refine`,
-`scrumia-review` and `scrumia-ticket` also read `autonomy.level` and `autonomy.merge_without_person`,
+`scrumia-review` and `scrumia-ticket` also read `autonomy.level`, `autonomy.merge_without_person` and `autonomy.verdict_from`,
 under the same `params:`, with `scrumia-extends --settings <this module's key>`;
 `settings.autonomy`, where they sat before, has the same keys and is still read, with no
 `--legacy`: naming that nest would drop the key from `params:` too.
