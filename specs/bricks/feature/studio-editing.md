@@ -33,17 +33,18 @@
 
 ## Screen
 
-- `where-it-opens`: Every page about a brick has an Edit button, and so has every rule once unfolded, which opens on that rule. A rule that comes from a shared brick opens that brick, and says how many features it touches.
-- `one-line-at-a-time`: A brick is shown by its parts, each sentence on one line. Opening a line shows its full sentence, the short one read first, and what the line is about. The parts it does not have are offered by name below.
+- `where-it-opens`: Every page about a brick has an Edit button in the colour of what one mostly does, and so has every rule once unfolded, which opens on that rule. A rule that comes from a shared brick opens that brick, and says how many features it touches.
+- `one-line-at-a-time`: The page where a brick is written is laid out as the one where it is read: the same coloured head, the same lists in the same order, the same sentences at the same size. A sentence that speaks for several rules is one line there too. The parts the brick does not have are offered by name below.
+- `opens-over-the-page`: Pressing a line opens it over the page, in a large window that takes the whole screen when it is narrow. All there is to that line can be read and changed there. A shared brick opens with its whole page, and one of its lines opens over it, with a way back. Closing keeps what was written, Cancel takes it back, and everything is saved together from the page.
 - `short-sentence-asked-again`: When the full sentence changes and the short one does not, the screen asks whether the short one is still right. Nobody answers, and it is marked to be checked.
 - `three-steps-of-a-criterion`: A criterion is written in three fields, given, when and then, and a fourth for its test. One written another way stays one sentence.
 - `a-type-is-chosen`: A field of a contract or of a kind of data chooses its type in a list, and is asked the limits that type needs.
-- `link-by-searching`: One field finds what is already there by a few words: a constraint, a mechanism, a contract, a kind of data, or one of their rules or criteria. Choosing a rule links the brick that holds it. What is linked already is said, and cannot be chosen twice.
-- `already-written`: Just above the bar that saves, a section shows the closest first, three at once, each beside the sentence of the person it resembles. One opens it, or uses it instead: what was being written goes, and the link takes its place. The bar says how many there are, for whoever has not scrolled so far. Nothing close, and the section is not there.
+- `link-by-searching`: Each list ends with one field that adds to it. A few words find what is already there and belongs in that list: a constraint, a mechanism, a contract, a kind of data, or one of their rules or criteria. Choosing a rule links the brick that holds it. What is linked already is said, and cannot be chosen twice.
+- `already-written`: What is close to what is being written is shown where it is written, and again just above the bar that saves: the closest first, three at once, each beside the sentence of the person it resembles. One opens it, or uses it instead: what was being written goes, and the link takes its place. The bar says how many there are, for whoever has not scrolled so far. Nothing close, and the section is not there.
 - `share-a-rule`: The same field finds the rules of the other features. Choosing one takes it out into a shared brick that both link to. The only criterion of a feature stays where it is.
-- `make-on-the-way`: When nothing fits, the last choices make what was typed: a constraint, a mechanism, a contract or a kind of data. It opens lower on the same page, already linked, already named, and asks only for what it cannot do without.
+- `make-on-the-way`: The same field makes something new from the words typed: a line of that list, or a constraint, a mechanism, a contract or a kind of data. It opens over the page, already linked, already named, and asks only for what it cannot do without. A list that nothing existing can join has a button in place of the field.
 - `start-from-nothing`: A Create button on the features, on the contracts and on the data, and the quick search, start a new one of any kind.
-- `edit-an-area`: The page of an area changes its name, its icon, its colour and what it covers. The features that are in it follow.
+- `edit-an-area`: The page of an area changes its name, its icon, its colour and what it covers, over the page. The features that are in it follow. A new area is made the same way from a feature.
 - `delete`: A brick nothing relies on can be deleted, after one question. When something does, the screen says what.
 
 ## Technical
@@ -53,6 +54,8 @@
 ## Criteria
 
 - `one-sentence-rewritten` (nominal): Given a feature, when one sentence is rewritten and saved, then its file holds the new sentence and every other line is the same. Test: `studio/tests/editing.js`.
+- `cancelled` (limit): Given a line opened over the page and rewritten, when Cancel is pressed, then the page says what it said before and nothing waits to be saved. Test: `studio/tests/editing.js`.
+- `shared-brick-whole` (nominal): Given a feature linked to a constraint, when a rule of the constraint is rewritten without leaving the page of the feature, then saving that page writes the file of the constraint. Test: `studio/tests/editing.js`.
 - `linked-to-something-new` (nominal): Given words nothing answers, when a constraint is made from them and saved, then its file is there and the feature uses it. Test: `studio/tests/editing.js`.
 - `said-already` (nominal): Given a rule of another feature, when the same thing is typed in other words, then the section shows that rule, and using it instead shares it and leaves nothing written twice. Test: `studio/tests/editing.js`.
 - `rule-taken-out-and-shared` (nominal): Given a criterion of another feature, when it is chosen to be shared, then a new brick holds it, both features use that brick, and neither repeats it. Test: `studio/tests/editing.js`.

@@ -10,7 +10,9 @@ import { live } from "~/lib/window";
 import { Person } from "~/ui/Avatar";
 import { Card } from "~/ui/Card";
 import { Button, Group, Input, Select } from "~/ui/controls";
+import { Icon } from "~/ui/Icon";
 import { Cards, Row, Stack } from "~/ui/layout";
+import { Sheet } from "~/ui/Sheet";
 import { DOMAIN } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Soft } from "~/ui/text";
@@ -120,53 +122,57 @@ export function Deciders() {
       <Cards>
         {all.map((d) => (
           <Card key={d.login} data-who={d.login}>
-            {open === d.login ? (
-              <OfDecider who={d} onSave={save(d.login)} onClose={() => setOpen(null)} busy={write.isPending} />
-            ) : (
-              <>
-                <b>
-                  <Person login={d.login} />
-                </b>
-                <Row className={css({ columnGap: "2" })}>
-                  {d.domains.length ? (
-                    d.domains.map((x) => (
-                      <Tag key={x} tone="hued" hue={DOMAIN[x]?.[2]} icon={DOMAIN[x]?.[1]}>
-                        {t(DOMAIN[x]?.[0] ?? x)}
-                      </Tag>
-                    ))
-                  ) : (
-                    <Tag>{t("Everything")}</Tag>
-                  )}
-                </Row>
-                <Soft>{t(FROM[d.from])}</Soft>
-                {live && (
-                  <Row>
-                    <Button icon="pencil" onClick={() => setOpen(d.login)}>
-                      {t("Change")}
-                    </Button>
-                    <Button
-                      look="bare"
-                      disabled={write.isPending}
-                      onClick={() => write.mutate({ all: all.filter((x) => x.login !== d.login) })}
-                      data-remove=""
-                    >
-                      {t("Take off")}
-                    </Button>
-                  </Row>
-                )}
-              </>
+            <b>
+              <Person login={d.login} />
+            </b>
+            <Row className={css({ columnGap: "2" })}>
+              {d.domains.length ? (
+                d.domains.map((x) => (
+                  <Tag key={x} tone="hued" hue={DOMAIN[x]?.[2]} icon={DOMAIN[x]?.[1]}>
+                    {t(DOMAIN[x]?.[0] ?? x)}
+                  </Tag>
+                ))
+              ) : (
+                <Tag>{t("Everything")}</Tag>
+              )}
+            </Row>
+            <Soft>{t(FROM[d.from])}</Soft>
+            {live && (
+              <Row>
+                <Button look="soft" icon="pencil" onClick={() => setOpen(d.login)}>
+                  {t("Change")}
+                </Button>
+                <Button
+                  look="bare"
+                  disabled={write.isPending}
+                  onClick={() => write.mutate({ all: all.filter((x) => x.login !== d.login) })}
+                  data-remove=""
+                >
+                  {t("Take off")}
+                </Button>
+              </Row>
             )}
           </Card>
         ))}
-        {open === "" && (
-          <Card>
-            <OfDecider onSave={save("")} onClose={() => setOpen(null)} busy={write.isPending} />
-          </Card>
-        )}
       </Cards>
-      {live && open !== "" && (
+      <Sheet
+        open={open != null}
+        onClose={() => setOpen(null)}
+        size="small"
+        sign={<Icon name={open ? "user" : "user-plus"} className={css({ fontSize: "xl" })} />}
+        title={open || t("Add someone")}
+      >
+        <OfDecider
+          key={open}
+          who={all.find((d) => d.login === open)}
+          onSave={save(open ?? "")}
+          onClose={() => setOpen(null)}
+          busy={write.isPending}
+        />
+      </Sheet>
+      {live && (
         <div>
-          <Button icon="user-plus" onClick={() => setOpen("")} data-add-decider="">
+          <Button look="soft" icon="user-plus" onClick={() => setOpen("")} data-add-decider="">
             {t("Add someone")}
           </Button>
         </div>

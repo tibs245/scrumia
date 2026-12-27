@@ -71,3 +71,29 @@ export const isWhole = (x: Typed) =>
   (x.is !== "choice" || valuesIn(x.among).length > 1) &&
   ((x.is !== "data" && x.is !== "list") || x.of !== "");
 export const hasLimits = limited;
+
+/** Said as the reading says it. Null while a limit is still to be given. */
+export function shapeOf(x: Typed): Shape | null {
+  if (!isWhole(x)) return null;
+  const limits = { min: Number(x.min), max: Number(x.max) };
+  switch (x.is) {
+    case "text":
+      return { is: "text", ...limits };
+    case "integer":
+      return { is: "integer", ...limits, room: "normal" };
+    case "decimal":
+      return { is: "decimal", min: x.min, max: x.max, decimals: Number(x.decimals) || 0 };
+    case "choice":
+      return { is: "choice", among: valuesIn(x.among) };
+    case "data":
+      return { is: "data", id: x.of };
+    case "list": {
+      const alone = Object.entries(ALONE).find(([, word]) => word === x.of)?.[0];
+      return { is: "list", of: alone ? ({ is: alone } as Shape) : { is: "data", id: x.of }, ...limits };
+    }
+    case "":
+      return null;
+    default:
+      return { is: x.is };
+  }
+}

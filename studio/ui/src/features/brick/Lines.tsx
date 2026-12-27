@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { FormInside } from "~/features/contracts/Forms";
 import { PromptButton } from "~/features/prompt/Prompt";
@@ -8,7 +7,7 @@ import { fill, type Line, type ListName, type Rule, useProject } from "~/lib/mod
 import { hueOf } from "~/lib/preferences";
 import type { Args, Brick, Fact } from "~/lib/types";
 import { live } from "~/lib/window";
-import { Button, LinkButton } from "~/ui/controls";
+import { LinkButton } from "~/ui/controls";
 import { Fold, turning } from "~/ui/Fold";
 import { BrickFresh, FreshMark } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
@@ -135,7 +134,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
         {!by && (
           <Row>
             {live && !b.module && (
-              <LinkButton icon="pencil" href={`#/edit/${b.id}.${first.name}`}>
+              <LinkButton look="soft" icon="pencil" href={`#/edit/${b.id}.${first.name}`}>
                 {t("Edit")}
               </LinkButton>
             )}
@@ -212,7 +211,6 @@ export function SortedList({
   lines,
   forms,
   open,
-  onHide,
 }: {
   here: Brick;
   list: ListName;
@@ -221,7 +219,6 @@ export function SortedList({
   /** The contracts and the data it relies on, each read whole. */
   forms: Brick[];
   open: boolean;
-  onHide: () => void;
 }) {
   const [name, , says, kind] = LISTS[list];
   // The key starts them again when the reading length changes: what a person unfolded is theirs until then.
@@ -237,7 +234,6 @@ export function SortedList({
           <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{t(says)}</p>
         </div>
         <Count>{told(lines) + forms.length}</Count>
-        <Hide name={t(name)} onHide={onHide} />
       </header>
       {forms.map((x) => (
         <FormShown key={`${x.id} ${open}`} b={x} open={open} />
@@ -259,13 +255,3 @@ export function SortedList({
     </section>
   );
 }
-export const Hide = ({ name, onHide }: { name: string; onHide: () => void }): ReactNode => (
-  <Button
-    icon="eye-off"
-    aria-label={t("Hide {name}", { name })}
-    onClick={onHide}
-    className={css({ bg: "transparent", color: "inherit", borderColor: "currentColor" })}
-  >
-    <span className={css({ display: { base: "none", md: "inline" } })}>{t("Hide")}</span>
-  </Button>
-);

@@ -97,7 +97,7 @@ const line = css({
   bottom: "4",
   left: "50%",
   transform: "translateX(-50%)",
-  zIndex: 8,
+  zIndex: 10,
   width: "max-content",
   maxWidth: "min(80ch, 92vw)",
   py: "3",

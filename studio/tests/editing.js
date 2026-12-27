@@ -52,7 +52,13 @@ const model = require("node:http").createServer(async (asked, answer) => {
     },
   });
   const { js, until, click, type, shows, go, shot, size } = session;
-  const linked = "input[placeholder='Type a few words of it']";
+  const adds = (list) => `[data-adds=${list}] input`;
+  const sheet = (css) => `[data-sheet] ${css}`;
+  // What was opened over the page is closed, and kept.
+  const done = async () => {
+    await click(sheet("[data-done]"));
+    await until("the page is back", () => js("return !document.querySelector('[data-sheet]')"));
+  };
   const saved = async () => {
     await click("[data-write]");
     await until("it is saved and left", () => js("return !location.hash.startsWith('#/edit') && !location.hash.startsWith('#/new') && !document.querySelector('[data-save]')"));
@@ -64,13 +70,20 @@ const model = require("node:http").createServer(async (asked, answer) => {
   const before = read(pay);
   await go("#/brick/feature/pay-the-basket");
   await click("[data-edit]");
-  await shows("What it relies on");
+  await shows("Its identity");
+  await shot("page");
   await click(`${line("total-in-sight")} [data-edit-line]`);
-  await type(`${line("total-in-sight")} [data-text]`, "The total stays in sight, however long the basket is.");
+  await type(sheet("[data-text]"), "Nobody wants this one.");
+  await click(sheet("[data-cancel]"));
+  await until("nothing is kept of what was cancelled", () => js("return !document.querySelector('[data-sheet], [data-save]')"));
+  await click(`${line("total-in-sight")} [data-edit-line]`);
+  await type(sheet("[data-text]"), "The total stays in sight, however long the basket is.");
   await shot("line");
+  await done();
   // Another line of the same brick, asked for by its own address, opens too.
   await go("#/edit/feature/pay-the-basket.paid-once");
-  await until("the criterion is open", () => js("return document.querySelector('[data-line=paid-once] [data-step=when]')?.value === 'the button is pressed twice'"));
+  await until("the criterion is open", () => js("return document.querySelector('[data-sheet] [data-step=when]')?.value === 'the button is pressed twice'"));
+  await done();
   // Left for another page, what was written waits.
   await go("#/data");
   await go("#/edit/feature/pay-the-basket");
@@ -83,7 +96,12 @@ const model = require("node:http").createServer(async (asked, answer) => {
   const reorder = "#/edit/feature/order-again";
   await go(reorder);
   await click("[data-add=Rules]");
-  await type("[data-part=Rules] [data-text]", visible);
+  await type(adds("Rules"), visible);
+  await click('[data-choice="+Rules"]');
+  await until("what was typed is its sentence", () => js("return document.querySelector('[data-sheet] [data-text]')?.value === arguments[0]", visible));
+  // Said where it is being written, and again on the page.
+  await until("the rule it repeats, over the page", () => js("return !!document.querySelector('[data-sheet] [data-already]')"));
+  await done();
   await shows("Is it already written?");
   await until("the rule it repeats", () => js("return !!document.querySelector('[data-already] [data-near=\"feature/pay-the-basket.total-in-sight\"]')"));
   await click("[data-see-already]");
@@ -92,13 +110,15 @@ const model = require("node:http").createServer(async (asked, answer) => {
   await click('[data-instead="feature/pay-the-basket.total-in-sight"]');
   await shows("Written at the same time");
   assert.equal(await js("return document.querySelectorAll('[data-part=Rules] [data-line]').length"), 0);
-  await click("[data-save] button:nth-of-type(2)");
+  await click("[data-give-up]");
   await until("nothing is left to save", () => js("return !document.querySelector('[data-save]')"));
   // Kept all the same, each of the two pages then leads to the other, and the analysis names the pair.
   await go("#/");
   await go(reorder);
   await click("[data-add=Rules]");
-  await type("[data-part=Rules] [data-text]", visible);
+  await type(adds("Rules"), visible);
+  await click('[data-choice="+Rules"]');
+  await done();
   await saved();
   await go("#/brick/feature/order-again");
   await until("the page names the other", () => js("return !!document.querySelector('[data-see-also] [data-near=\"feature/pay-the-basket.total-in-sight\"]')"));
@@ -118,17 +138,19 @@ const model = require("node:http").createServer(async (asked, answer) => {
 
   // A rule nobody wrote yet is made from the words searched for, and linked, without leaving the page.
   await go("#/edit/feature/pay-the-basket");
-  await type(linked, "order");
+  await type(adds("Contract"), "order");
   await until("what is there answers", () => js("return !!document.querySelector('[data-choice=\"data/order\"]') && document.querySelector('[data-choice=\"contract/place-an-order\"]')?.hasAttribute('data-disabled')"));
   await shot("search");
-  await type(linked, "Fair prices");
+  await click("[data-add=Constraints]");
+  await type(adds("Constraints"), "Fair prices");
   await click('[data-choice="+constraint"]');
-  await shows("Being written, further down");
-  await shows("Still to do before saving");
-  const made = "[data-beside=new]";
+  const made = "[data-sheet]";
+  await shows("Still to do:");
   await type(`${made} [data-part=Why] [data-text]`, "Nobody pays more than what they saw.");
-  await type(`${made} [data-part=Rules] [data-text]`, "The price paid is the price shown in the basket.");
+  await type(`${made} [data-part=Constraints] [data-text]`, "The price paid is the price shown in the basket.");
   await shot("made");
+  await done();
+  await until("it is read on the page, under its own words", () => js("return document.querySelector('[data-linked=\"constraint/fair-prices\"]')?.textContent.includes('The price paid is the price shown')"));
   await saved();
   assert.match(read(pay), /- uses: constraint\/fair-prices\n/);
   assert.equal(read("bricks/constraint/fair-prices.md"), "# Fair prices\n\n## Why\n\n- `protects`: Nobody pays more than what they saw.\n\n## Rules\n\n- `price-paid-shown-basket`: The price paid is the price shown in the basket.\n");
@@ -136,13 +158,29 @@ const model = require("node:http").createServer(async (asked, answer) => {
   // A criterion of one feature becomes one that two of them share.
   await go("#/edit/feature/pay-the-basket");
   const [rule, text] = ["gone-since", "Given an article no longer sold"];
-  await type(linked, rule);
+  await type(adds("Criteria"), rule);
   await click(`[data-choice="share feature/order-again.${rule}"]`);
-  await shows("changes too: the rule leaves it");
   await type(`${made} [data-title]`, "Shared by two");
   await type(`${made} [data-part=Why] [data-text]`, "Both screens promise the same thing.");
   await shot("shared");
+  await done();
+  await shows("changes too: the rule leaves it");
   await saved();
+
+  // A shared brick opens whole over the page, and one of its lines over it; it is saved with the page.
+  await go("#/edit/feature/pay-the-basket");
+  await click('[data-linked="constraint/fair-prices"] [data-edit-linked]');
+  await until("its whole page", () => js("return !!document.querySelector('[data-sheet] [data-identity] [data-title]') && !!document.querySelector('[data-sheet] [data-reaches]')"));
+  await click(sheet("[data-part=Constraints] [data-edit-line]"));
+  await until("one of its lines", () => js("return !!document.querySelector('[data-editing=line] [data-text]')"));
+  await type(sheet("[data-text]"), "The price paid is the price shown.");
+  await click(sheet("[data-back-in]"));
+  await until("back to the brick", () => js("return !!document.querySelector('[data-editing=brick]')"));
+  await shot("whole");
+  await done();
+  await shows("Changed, not saved yet");
+  await saved();
+  assert.ok(read("bricks/constraint/fair-prices.md").includes("The price paid is the price shown.\n"));
   assert.ok(read("bricks/constraint/shared-by-two.md").includes(text));
   assert.ok(read(pay).includes("- uses: constraint/shared-by-two\n"));
   const left = read(again);
@@ -152,7 +190,7 @@ const model = require("node:http").createServer(async (asked, answer) => {
   await go("#/new");
   await shot("new");
   await click("[data-new=contract]");
-  await type("input[data-title]", "Cancel an order");
+  await type("[data-identity] [data-title]", "Cancel an order");
   await click("[data-effect=changes]");
   await type("[data-part=Why] [data-text]", "A customer changes their mind.");
   await type("[data-part=Sends] [data-name]", "reason");
@@ -184,9 +222,15 @@ const model = require("node:http").createServer(async (asked, answer) => {
   for (const [name, at] of [["narrow", "#/edit/feature/pay-the-basket"], ["narrow-data", "#/edit/data/order.state"], ["narrow-new", "#/new"], ["narrow-contract", "#/new/contract/Rendre%20un%20article"]]) {
     await go(at);
     await until("the page is there", () => js("return location.hash === arguments[0] && document.fonts.status === 'loaded' && !!document.querySelector('main h1')", at));
-    await js("document.querySelectorAll('[data-edit-line][aria-expanded=false]').forEach((b) => b.click())");
-    await until(`nothing overflows on ${at}`, () => js("return document.documentElement.scrollWidth <= innerWidth"));
+    const fits = () => js("return [document.documentElement, ...document.querySelectorAll('[data-sheet], [data-sheet] > *')].every((e) => e.scrollWidth <= e.clientWidth + 1)");
+    await until(`nothing overflows on ${at}`, fits);
     await shot(name);
+    if (await js("if (document.querySelector('[data-sheet]')) return true; const b = document.querySelector('[data-edit-line]'); b?.click(); return !!b")) {
+      await until("a line is open", () => js("return !!document.querySelector('[data-sheet] textarea')"));
+      await until(`nothing overflows on a line of ${at}`, fits);
+      await shot(`${name}-line`);
+      await done();
+    }
   }
   assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
   check();

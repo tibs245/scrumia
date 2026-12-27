@@ -30,6 +30,10 @@ type Written<T> = Omit<T, "value" | "onChange"> & { value: string; onType: (text
 export const Words = ({ value, onType, ...p }: Written<ComponentProps<"input">>) => (
   <Input autoComplete="off" value={value} onChange={(e) => onType(e.currentTarget.value)} {...p} />
 );
+/** A name on as many lines as it needs, and still one line in its file. */
+export const Title = ({ onType, ...p }: Parameters<typeof Sentences>[0]) => (
+  <Sentences rows={1} onType={(text) => onType(text.replace(/\s*\n\s*/g, " "))} {...p} />
+);
 /** As tall as what is written in it: a sentence cut by its own field cannot be read again. */
 export function Sentences({ value, onType, ...p }: Written<ComponentProps<"textarea">>) {
   const at = useRef<HTMLTextAreaElement>(null);
@@ -53,11 +57,12 @@ export function Sentences({ value, onType, ...p }: Written<ComponentProps<"texta
 }
 
 export const kindSign = (kind: Kind) => <Framed kind={kind} icon={PLAIN[kind]} />;
+export const newly = (kind: string, words: string) => (words ? t("{kind}: {words}", { kind, words }) : t("New: {kind}", { kind }));
 /** What can be made on the way, each said in plain words. */
 export const making = (kinds: Kind[]) =>
   kinds.map((kind) => ({
     kind,
-    name: (words: string) => t("{kind}: {words}", { kind: t(KIND[kind][0]), words }),
+    name: (words: string) => newly(t(KIND[kind][0]), words),
     note: t(SAYS[kind]),
     sign: kindSign(kind),
   }));

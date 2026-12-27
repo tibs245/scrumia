@@ -84,7 +84,7 @@ export function InstalledTab({ opened }: { opened: string | null }) {
           {!f.modules.length && (
             <Row>
               <Soft>{f.name === null ? t("No module yet.") : t("No module of its own: it follows those of the project.")}</Soft>
-              <LinkButton icon="plus" href={tabAt("browse")}>
+              <LinkButton look="soft" icon="plus" href={tabAt("browse")}>
                 {t("Add a module here")}
               </LinkButton>
             </Row>

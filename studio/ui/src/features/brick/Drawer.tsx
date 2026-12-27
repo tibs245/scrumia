@@ -156,7 +156,7 @@ function Inside({ b }: { b: Brick }) {
             {t("See its relations")}
           </LinkButton>
           {live && !b.module && (
-            <LinkButton icon="pencil" href={`#/edit/${b.id}`}>
+            <LinkButton look="soft" icon="pencil" href={`#/edit/${b.id}`}>
               {t("Edit")}
             </LinkButton>
           )}

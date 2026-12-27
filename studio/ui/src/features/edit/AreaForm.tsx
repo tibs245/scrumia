@@ -7,15 +7,16 @@ import { failed, say } from "~/lib/say";
 import type { Area } from "~/lib/types";
 import { Button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
-import { Row, surface } from "~/ui/layout";
+import { Row } from "~/ui/layout";
 import { Hues, Pictures } from "~/ui/Pick";
+import { Sheet } from "~/ui/Sheet";
 import { Labelled, Sentences, Words } from "./bits";
 import { toldIn } from "./draft";
 
 /** The colours the engine takes for an area. */
 export const COLOURS = ["violet", "gold", "pink", "green", "slate"];
 
-export function AreaForm({ area, title = "", onDone }: { area?: Area; title?: string; onDone: (name: string | null) => void }) {
+function AreaForm({ area, title = "", onDone }: { area?: Area; title?: string; onDone: (name: string | null) => void }) {
   const m = useProject();
   const language = toldIn(m);
   const translated = language != null && language !== m.main;
@@ -34,7 +35,7 @@ export function AreaForm({ area, title = "", onDone }: { area?: Area; title?: st
   const set = (more: Partial<Area>) => setNow({ ...now, ...more });
   return (
     <form
-      className={`${surface} ${css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "4", p: "5", maxWidth: "80ch" })}`}
+      className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "4" })}
       data-area-form=""
       onSubmit={(e) => {
         e.preventDefault();
@@ -76,3 +77,16 @@ export function AreaForm({ area, title = "", onDone }: { area?: Area; title?: st
     </form>
   );
 }
+/** An area is written over the page that asks for it, wherever one is named. */
+export const AreaSheet = ({ open, area, onDone }: { open: boolean; area?: Area; onDone: (name: string | null) => void }) => (
+  <Sheet
+    open={open}
+    onClose={() => onDone(null)}
+    size="small"
+    hue={area?.colour}
+    sign={<Icon name={area?.icon ?? "folder"} className={css({ fontSize: "xl" })} />}
+    title={area ? t("Edit this area") : t("A new area")}
+  >
+    <AreaForm area={area} onDone={onDone} />
+  </Sheet>
+);

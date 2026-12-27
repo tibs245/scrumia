@@ -11,7 +11,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
 | Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
 | Correct a sentence, or add one | The **Edit** button of the page, or of the rule itself |
-| Reuse a rule instead of writing it twice | While editing: type a few words of it, choose it, or create it on the spot |
+| Reuse a rule instead of writing it twice | While editing: at the end of its list, type a few words of it, choose it, or create it on the spot |
 | Not write the same thing twice | Above the **Save** bar: what is close to your sentence. **See also**, at the foot of a page. **Analysis**, to look for all of it at once |
 | Start a feature, a constraint, a contract | **Create**, above the tree, or type its name in the search |
 | Go back | **Previous**, at the top: it names the page you came from |

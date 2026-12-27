@@ -5,7 +5,7 @@ import { areaAt } from "~/app/router";
 import { instead } from "~/app/steps";
 import { openDrawer } from "~/features/brick/drawn";
 import { TAGS, tagsOf } from "~/features/brick/tags";
-import { AreaForm } from "~/features/edit/AreaForm";
+import { AreaSheet } from "~/features/edit/AreaForm";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
@@ -221,15 +221,16 @@ export function TreeScreen({ only }: { only?: string }) {
             <LinkButton look="go" icon="plus" href="#/new" data-create="">
               {t("Create")}
             </LinkButton>
-            {area && !editing && (
-              <Button icon="pencil" onClick={() => setEditing(true)}>
+            {area && (
+              <Button look="soft" icon="pencil" onClick={() => setEditing(true)}>
                 {t("Edit this area")}
               </Button>
             )}
           </Row>
         )}
-        {area && editing && (
-          <AreaForm
+        {area && (
+          <AreaSheet
+            open={editing}
             area={area}
             onDone={(now) => {
               setEditing(false);

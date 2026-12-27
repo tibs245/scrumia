@@ -34,6 +34,8 @@ export const button = cva({
   variants: {
     look: {
       plain: {},
+      /** What one may do here, beside what one came for. */
+      soft: { bg: "accent-surface", color: "accent", borderColor: "accent" },
       go: { bg: "accent", color: "accent-ink", borderColor: "accent" },
       /** Where a person decides. */
       decide: { bg: "human", color: "ground", borderColor: "human", _hover: { borderColor: "text" } },
@@ -64,7 +66,7 @@ export const button = cva({
   },
   defaultVariants: { look: "plain" },
 });
-export type Look = "plain" | "go" | "decide" | "bare" | "chip" | "line" | "square";
+export type Look = "plain" | "soft" | "go" | "decide" | "bare" | "chip" | "line" | "square";
 type ButtonProps = Omit<ComponentProps<"button">, "aria-pressed"> & { look?: Look; icon?: string; on?: boolean };
 export const Button = ({ look, icon, on, className, children, ...p }: ButtonProps) => (
   <button type="button" aria-pressed={on} className={cx(button({ look }), className)} {...p}>

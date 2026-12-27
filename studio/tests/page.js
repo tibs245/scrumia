@@ -300,7 +300,7 @@ async function soon(read, expected, says) {
       await page.getByRole("button", { name: /^Rules/ }).click();
       await soon(() => rules.count(), 1);
       await page.getByRole("button", { name: "All", exact: true }).click();
-      await page.getByRole("button", { name: "Hide Rules" }).click();
+      await page.getByRole("button", { name: /^Rules/ }).click();
       await soon(() => rules.count(), 0);
       await soon(() => page.locator("[data-fact][open]").count(), 0);
       await page.getByRole("button", { name: "All", exact: true }).click();

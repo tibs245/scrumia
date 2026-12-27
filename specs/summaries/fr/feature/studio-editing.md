@@ -11,17 +11,18 @@
 - `a-module-is-read-only` [0fea8752]: Ce qui vient d'un module se lit ici, et se change dans le module.
 - `drafts-wait, left-and-found-again` [8ef450f2]: Vous pouvez aller lire une autre page : ce que vous écriviez vous attend, tant que la fenêtre est ouverte.
 - `already-written-is-shown` [563382a0]: Pendant que vous écrivez, le studio cherche ce qui est déjà écrit. Il ne vous empêche jamais d'enregistrer.
-- `where-it-opens` [3b35be27]: Un bouton Modifier sur chaque page, et sur chaque règle dépliée. Une règle partagée dit combien de fonctionnalités elle touche.
-- `one-line-at-a-time` [a74ebd12]: Une ligne par phrase. Vous ouvrez celle que vous voulez changer.
+- `where-it-opens` [909c2281]: Un bouton Modifier bien visible sur chaque page, et sur chaque règle dépliée. Une règle partagée dit combien de fonctionnalités elle touche.
+- `one-line-at-a-time` [7cc5470f]: Vous écrivez sur une page présentée comme celle que vous lisez : mêmes couleurs, mêmes listes, même ordre.
+- `opens-over-the-page, cancelled, shared-brick-whole` [8e1b74dc]: Appuyez sur une ligne : elle s'ouvre en grand, avec tous ses détails. Une contrainte ou un contrat partagé s'ouvre en entier. Fermez, ou annulez.
 - `short-sentence-asked-again` [3cbb3e5d]: Quand vous changez la phrase complète, la page demande si la courte est toujours juste.
 - `three-steps-of-a-criterion` [e491c151]: Un critère s'écrit en trois étapes : étant donné, quand, alors.
 - `a-type-is-chosen` [20964b56]: Vous choisissez le type d'un champ dans une liste, puis vous remplissez ses limites.
-- `link-by-searching` [3656d7be]: Tapez quelques mots pour trouver une contrainte, un contrat, une règle ou un critère déjà là, et le relier.
-- `already-written, said-already` [26df0cf0]: Au-dessus de la barre Enregistrer, vous voyez ce qui est proche de votre phrase. Ouvrez-le, ou prenez-le à la place de la vôtre.
+- `link-by-searching` [b05f5900]: Au bout de chaque liste, tapez quelques mots pour ajouter ce qui existe déjà.
+- `already-written, said-already` [785eec6a]: Vous voyez ce qui est proche de votre phrase pendant que vous l'écrivez, et avant d'enregistrer. Ouvrez-le, ou prenez-le à la place de la vôtre.
 - `share-a-rule, rule-taken-out-and-shared` [06d0cf48]: Vous pouvez aussi prendre une règle d'une autre fonctionnalité : elle devient partagée, écrite une seule fois pour les deux.
-- `make-on-the-way, linked-to-something-new` [62bd77d4]: Rien ne convient ? Créez-le sur place, avec les mots déjà tapés. Il est déjà relié.
+- `make-on-the-way, linked-to-something-new` [84ca4f2c]: Rien ne convient ? Le même champ le crée avec les mots tapés. Il s'ouvre en grand, déjà relié.
 - `start-from-nothing, contract-from-nothing` [a0da1b9c]: Le bouton Créer commence une fonctionnalité, une contrainte, un contrat, un mécanisme ou une donnée.
-- `edit-an-area` [d0b69148]: Un domaine peut changer de nom, d'icône et de couleur. Ses fonctionnalités suivent.
+- `edit-an-area` [eb02b592]: Un domaine peut changer de nom, d'icône et de couleur. Ses fonctionnalités suivent.
 - `delete, relied-on` [f2949860]: Vous pouvez supprimer ce que rien n'utilise. Sinon, la page dit qui l'utilise.
 - `one-writer` [e36dcfc0]: La fenêtre n'écrit aucun fichier elle-même : un seul moteur s'en charge, et relit pour vérifier.
 - `one-sentence-rewritten` [c22ef7e5]: Une phrase corrigée : une seule ligne change dans le fichier.

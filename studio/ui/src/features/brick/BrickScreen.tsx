@@ -16,7 +16,7 @@ import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
 import { H2, H3, None, Prose, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
 import { Heading } from "./Heading";
-import { Hide, ListMark, SortedList } from "./Lines";
+import { ListMark, SortedList } from "./Lines";
 import { Reasons, reasonsOf } from "./Reasons";
 import { ToRead } from "./Rule";
 import { Sketch } from "./Sketch";
@@ -231,13 +231,7 @@ export function BrickScreen({ id }: { id: string }) {
         <Stack gap={6}>
           {shown.map((l) =>
             l === "Screen" && draws ? (
-              <Part
-                key={l}
-                sign={LISTS.Screen[1]}
-                title={t(LISTS.Screen[0])}
-                says={t(LISTS.Screen[2])}
-                action={<Hide name={t(LISTS.Screen[0])} onHide={hide(l)} />}
-              >
+              <Part key={l} sign={LISTS.Screen[1]} title={t(LISTS.Screen[0])} says={t(LISTS.Screen[2])}>
                 <Sketch b={b} sketch={draws} included={included} />
               </Part>
             ) : (
@@ -249,7 +243,6 @@ export function BrickScreen({ id }: { id: string }) {
                 lines={lines.filter((x) => x.list === l)}
                 forms={l === "Contract" ? forms : []}
                 open={length === "full"}
-                onHide={hide(l)}
               />
             ),
           )}

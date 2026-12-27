@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
 import { criterionText, stepsOf } from "~/features/edit/Criterion";
-import { blank, draftOf, idOf, isChanged, lacks, line, nameFrom, put, sent, shareRule } from "~/features/edit/draft";
+import { blank, draftOf, idOf, isChanged, lacks, line, nameFrom, put, sent, shareRule, tidy } from "~/features/edit/draft";
 import { NO_TYPE, typedOf, typeText } from "~/features/edit/types";
 import { speak } from "~/lib/language";
 import { brick, fact, project } from "./project";
@@ -49,6 +49,16 @@ test("a rule taken from another feature leaves it, and both use where it went", 
     text: "The total shows.",
     from: "feature/basket.total",
   });
+});
+
+test("what was opened and left as it was goes, what is being made stays", () => {
+  const begun = { ...draftOf(m, basket), lines: [...draftOf(m, basket).lines, line("Rules")] };
+  const made = blank("constraint", "Fair prices");
+  const left = tidy(m, [begun, draftOf(m, other), made], []);
+  expect(left.map((d) => d.title)).toEqual([basket.title, "Fair prices"]);
+  expect(left[0]!.lines).toHaveLength(basket.facts.length);
+  expect(left[1]!.lines).toHaveLength(2);
+  expect(tidy(m, [begun, draftOf(m, other)], [other.id])).toHaveLength(2);
 });
 
 test("what is missing is said before saving, and an empty line is not written", () => {

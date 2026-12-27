@@ -1100,12 +1100,24 @@
   - web, mobile &gt; api
 - (cart) Pay the basket
   - (cart) Payer le panier
-- + Add a rule
-  - + Ajouter une règle
-- + Constraint: fair pri
-  - + Contrainte : prix ju
-- Acceptance criteria
-  - Critères d'acceptation
+- + Add a rule: fair pri_
+  - + Ajouter une règle : prix ju_
+- + Rule: fair pri
+  - + Règle : prix ju
+- 3. Contract and data
+  - 3. Contrat et données
+- Cancel
+  - Annuler
+- Over the page: Acceptance criterion
+  - Par-dessus la page : critère d'acceptation
+- Over the page: Rule
+  - Par-dessus la page : règle
+- The customer pays in one go.
+  - Le client paie en une fois.
+- The total is always visible
+  - Le total est toujours visible
+- Why
+  - Pourquoi
 - Edit
   - Modifier
 - Given
@@ -1132,8 +1144,6 @@
   - Enregistrer
 - Say why it exists
   - Dire pourquoi elle existe
-- Search: fair pri_
-  - Rechercher : prix ju_
 - Smallest
   - Le plus petit
 - Still right?
@@ -1144,8 +1154,6 @@
   - Le prix affiché est le prix payé
 - The total is always visible.
   - Le total est toujours visible.
-- The total stays in sight
-  - Le total reste visible
 - The total stays in sight while the basket is long.
   - Le total reste visible quand le panier est long.
 - The total stays in sight.
@@ -1162,8 +1170,6 @@
   - Retirer le lien
 - What can be changed by hand in the studio?
   - Que peut-on changer à la main dans le studio ?
-- What it relies on
-  - Ce sur quoi elle s'appuie
 - When
   - Quand
 - Whole number v

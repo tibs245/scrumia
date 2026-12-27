@@ -71,7 +71,7 @@ export function Heading({ b, here }: { b: Brick; here: "Read" | "Relations" | "A
           </H1>
         </Stack>
         {live && !b.module && (
-          <LinkButton icon="pencil" href={`#/edit/${b.id}`} data-edit="">
+          <LinkButton look="go" icon="pencil" href={`#/edit/${b.id}`} data-edit="">
             {t("Edit")}
           </LinkButton>
         )}

@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { css } from "styled-system/css";
 import { cameFrom, goBack, instead } from "~/app/steps";
 import { cx } from "~/lib/cx";
-import { plural, rich, t } from "~/lib/language";
+import { rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { hueOf, KINDS } from "~/lib/preferences";
 import { useDeleteBrick, useWriteBricks } from "~/lib/queries";
@@ -13,15 +13,18 @@ import type { Brick, Kind } from "~/lib/types";
 import { Button, LinkButton } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
-import { band, Cards, grow, Panel, Row, Stack, surface, Titled } from "~/ui/layout";
+import { band, Cards, grow, lot, Part, Row, row, Stack, surface, Titled } from "~/ui/layout";
 import { BrickLinks } from "~/ui/links";
-import { KIND, kindWord, Mark, SAYS } from "~/ui/Marks";
+import { AreaTag, KIND, kindWord, Mark, SAYS } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
-import { H1, H2, None, Prose, Soft } from "~/ui/text";
+import { Tag } from "~/ui/Tag";
+import { H1, None, Prose, Soft, Spec } from "~/ui/text";
 import { AlreadyThere, Reminder, useAlready } from "./AlreadyThere";
 import { kindSign } from "./bits";
-import { blank, type Draft, draftOf, idOf, isChanged, isNew, keep, type Lack, lacks, sent, works } from "./draft";
-import { Beside, Parts } from "./Parts";
+import { type Desk, DeskContext, useDesk } from "./desk";
+import { blank, type Draft, draftOf, drop, idOf, isChanged, isNew, keep, lacks, sent, tidy, works } from "./draft";
+import { EditSheet, type Opened, Reaches } from "./EditSheet";
+import { Parts } from "./Parts";
 
 const bar = cx(
   surface,
@@ -38,11 +41,6 @@ const bar = cx(
     borderColor: "accent",
   }),
 );
-const show = (l: Lack) => {
-  const at = document.querySelector(`[data-key="${l.at}"]`);
-  at?.scrollIntoView({ block: "center", behavior: "smooth" });
-  at?.querySelector<HTMLElement>("[data-edit-line][aria-expanded=false]")?.click();
-};
 
 /** Written in one go, whatever it touches: a part, and those made on the way to it. */
 function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; line?: string }) {
@@ -53,11 +51,14 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const all = work?.all ?? start;
   const [d, ...others] = all as [Draft, ...Draft[]];
   const [refused, setRefused] = useState<string[]>([]);
-  const b = m.bricks.get(d.id);
+  const [opened, setOpened] = useState<Opened[]>(() => {
+    const key = line && d.lines.find((l) => l.name === line)?.key;
+    return key ? [{ who: d.who, key, before: all }] : [];
+  });
   const changed = all.filter((x) => isChanged(m, x));
   const already = useAlready(all, changed);
   const missing = changed.flatMap((x) => lacks(m, x));
-  const stale = all.filter((x) => !isNew(x) && m.bricks.get(x.id)?.mark !== x.mark);
+  const stale = changed.filter((x) => !isNew(x) && m.bricks.get(x.id)?.mark !== x.mark);
   const leave = (id: string) => {
     keep(at, null);
     const page = m.bricks.has(id) || id !== d.id ? `#/brick/${id}` : "#/";
@@ -75,9 +76,28 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
           .map(told),
       ),
   });
-  const onAll = (next: Draft[]) => {
+  const go: Desk["go"] = (next, open) => {
     setRefused([]);
+    if (open) setOpened([...opened, { ...open, before: all }]);
     keep(at, next);
+  };
+  const desk: Desk = {
+    all,
+    go,
+    // Opened to be read as much as to be changed: it joins what is being written, and leaves it if nothing moved.
+    open: (to) => {
+      const b = m.bricks.get(to.who);
+      go(b && !all.some((x) => x.who === to.who) ? [...all, draftOf(m, b)] : all, to);
+    },
+  };
+  const close = (left: Opened[], back = all) => {
+    const next = tidy(
+      m,
+      back,
+      left.map((x) => x.who),
+    );
+    setOpened(left);
+    keep(at, next.length > 1 || isNew(d) || isChanged(m, next[0]!) ? next : null);
   };
   const giveUp = () => {
     if (isNew(d)) return leave("");
@@ -89,8 +109,18 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
       () => leave(idOf(d)),
       () => {},
     );
+  const beside = others.filter((x) => changed.includes(x));
   return (
-    <>
+    <DeskContext.Provider value={desk}>
+      <Head
+        kind={d.kind}
+        icon={d.icon}
+        title={d.toldTitle || d.title || t("Without a name yet")}
+        says={t(isNew(d) ? "New: {kind}" : "Editing: {kind}", { kind: kindWord(d.kind) })}
+        area={d.area}
+        id={d.id}
+      />
+      {!isNew(d) && <Reaches id={d.id} />}
       {stale.length > 0 && (
         <None>
           {t("These lines changed in the project since you started. What you wrote here cannot be put over them.")}{" "}
@@ -99,17 +129,19 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
           </Button>
         </None>
       )}
-      <Parts key={d.mark} top d={d} all={all} onAll={onAll} at={line} />
-      {others.length > 0 && (
-        <Stack gap={5}>
-          <H2>{t("Written at the same time")}</H2>
-          {others.map((x, i) => (
-            <Beside key={isNew(x) ? `new ${i}` : x.id} d={x} all={all} onAll={onAll} />
-          ))}
-        </Stack>
+      <Parts key={d.mark} d={d} />
+      {beside.length > 0 && (
+        <Part sign="layers" title={t("Written at the same time")} n={beside.length} says={t("Saved together with this page.")}>
+          <div className={lot} data-besides="">
+            {beside.map((x) => (
+              <Beside key={x.who} d={x} />
+            ))}
+          </div>
+        </Part>
       )}
-      {b && <Remove b={b} onGone={() => leave("")} />}
-      <AlreadyThere {...already} all={all} onAll={onAll} />
+      {m.bricks.has(d.id) && <Remove b={m.bricks.get(d.id)!} onGone={() => leave("")} />}
+      <AlreadyThere {...already} all={all} onAll={go} />
+      <EditSheet opened={opened} already={already} onClose={close} />
       {work && changed.length > 0 && (
         <div className={bar} data-save="">
           {refused.length > 0 && (
@@ -130,8 +162,8 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
               <ul className={css({ display: "flex", flexWrap: "wrap", gap: "2", mt: "1" })}>
                 {missing.map((l, i) => (
                   <li key={i}>
-                    {l.at ? (
-                      <Button look="chip" onClick={() => show(l)}>
+                    {l.at || l.d !== d ? (
+                      <Button look="chip" onClick={() => desk.open({ who: l.d.who, key: l.at ?? undefined })} data-lack="">
                         {l.says}
                       </Button>
                     ) : (
@@ -147,7 +179,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
             <Button look="go" icon="save" disabled={write.isPending || missing.length > 0 || stale.length > 0} onClick={save} data-write="">
               {t("Save")}
             </Button>
-            <Button look="bare" onClick={giveUp}>
+            <Button look="bare" onClick={giveUp} data-give-up="">
               {isNew(d) ? t("Give up") : t("Undo my changes")}
             </Button>
             <Reminder {...already} />
@@ -157,7 +189,45 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
           </Row>
         </div>
       )}
-    </>
+    </DeskContext.Provider>
+  );
+}
+
+/** What changes with the page without being on it, or is made on the way: one line each, opened like the others. */
+function Beside({ d }: { d: Draft }) {
+  const { all, go, open } = useDesk();
+  const m = useProject();
+  const fresh = isNew(d);
+  const given = !fresh && all.some((x) => x !== d && x.lines.some((l) => l.from?.startsWith(`${d.id}.`)));
+  return (
+    <div
+      className={cx(row, css({ py: "2", px: "4", "& + &": { borderTop: "1px solid", borderTopColor: "border" } }))}
+      data-beside={fresh ? "new" : d.id}
+    >
+      <Mark b={d} />
+      <span className={cx(grow, css({ minWidth: "12rem" }))}>
+        <Spec>
+          <Prose>{d.toldTitle || d.title || t("Without a name yet")}</Prose>
+        </Spec>{" "}
+        <small className={css({ color: "text-soft" })}>{kindWord(d.kind)}</small>
+        {given && (
+          <Soft small>
+            {rich("“{name}” changes too: the rule leaves it, and it links to the shared brick instead.", {
+              name: <Spec key={d.id}>{m.title(d.id)}</Spec>,
+            })}
+          </Soft>
+        )}
+      </span>
+      <Tag tone="waits">{fresh ? t("New, not saved yet") : t("Changed, not saved yet")}</Tag>
+      <Button look="soft" icon="pencil" onClick={() => open({ who: d.who })}>
+        {t("Edit")}
+      </Button>
+      {fresh && (
+        <Button look="bare" icon="trash-2" onClick={() => go(drop(all, d))}>
+          {t("Do without it")}
+        </Button>
+      )}
+    </div>
   );
 }
 
@@ -201,26 +271,45 @@ function Remove({ b, onGone }: { b: Brick; onGone: () => void }) {
   );
 }
 
-const Head = ({ kind, icon, title, says }: { kind: Kind; icon: string | null; title: string; says: string }) => (
-  <div className={band({ size: "page" })} data-hue={hueOf(kind)} data-band="">
-    <Mark b={{ kind, icon }} size="huge" />
-    <Stack gap={2} className={grow}>
-      <b>{says}</b>
-      <H1 lang="">
-        <Prose>{title}</Prose>
-      </H1>
-    </Stack>
-  </div>
-);
+/** The head of the page where it is read, saying that here it is written. */
+function Head({
+  kind,
+  icon,
+  title,
+  says,
+  area,
+  id,
+}: {
+  kind: Kind;
+  icon: string | null;
+  title: string;
+  says: string;
+  area: string | null;
+  id: string;
+}) {
+  const m = useProject();
+  return (
+    <div className={band({ size: "page" })} data-hue={hueOf(kind)} data-band="">
+      <Mark b={{ kind, icon }} size="huge" />
+      <Stack gap={2} className={grow}>
+        <Row>
+          <b>{says}</b>
+          <AreaTag area={m.area(area)} />
+          {id && <code>{id}</code>}
+        </Row>
+        <H1 lang="">
+          <Prose>{title}</Prose>
+        </H1>
+      </Stack>
+    </div>
+  );
+}
 
 /** `kind/name`, or `kind/name.rule` when one line of it is what someone came for. */
 export function EditScreen({ at }: { at: string }) {
   const m = useProject();
   const [id = "", line] = at.split(".");
   const b = m.bricks.get(id);
-  useEffect(() => {
-    if (line) document.querySelector(`[data-line="${CSS.escape(line)}"]`)?.scrollIntoView({ block: "center" });
-  }, [line]);
   const first = useMemo(() => (now: Model) => draftOf(now, now.bricks.get(id)!), [id]);
   if (!b) return <Missing id={id} />;
   if (b.module)
@@ -229,22 +318,7 @@ export function EditScreen({ at }: { at: string }) {
         <p>{rich("Comes with the module {name}, and is changed there.", { name: <code>{b.module}</code> })}</p>
       </Titled>
     );
-  const reached = m.reached(b);
-  return (
-    <>
-      <Head kind={b.kind} icon={b.icon} title={m.title(id)} says={t("Editing: {kind}", { kind: kindWord(b.kind) })} />
-      {b.kind !== "feature" && reached.length > 0 && (
-        <Panel className={css({ gap: "1", py: "3" })} data-reaches="">
-          <Fold title={t("Shared: what you change here changes in {features}", { features: plural(reached.length, "feature") })}>
-            <div className={css({ pt: "2" })}>
-              <BrickLinks ids={reached} wide />
-            </div>
-          </Fold>
-        </Panel>
-      )}
-      <Writer key={at} at={id} first={first} line={line} />
-    </>
-  );
+  return <Writer key={at} at={id} first={first} line={line} />;
 }
 
 export const isKind = (kind: string): kind is Kind => (KINDS as readonly string[]).includes(kind);
@@ -254,13 +328,7 @@ export function NewScreen({ asked }: { asked: string }) {
   const title = rest.join("/");
   const known = isKind(kind) ? kind : null;
   const first = useMemo(() => () => blank(known ?? "feature", title), [known, title]);
-  if (known)
-    return (
-      <>
-        <Head kind={known} icon={null} title={title || t("Without a name yet")} says={t("New: {kind}", { kind: kindWord(known) })} />
-        <Writer key={known} at={`new/${known}`} first={first} />
-      </>
-    );
+  if (known) return <Writer key={known} at={`new/${known}`} first={first} />;
   return (
     <Titled title={title ? t("Create “{name}”", { name: title }) : t("Create something new")}>
       <Soft>{t("What is it?")}</Soft>

@@ -24,10 +24,14 @@ export type Line = {
   /** What the short reading says of it; null when that sentence speaks of others too. */
   short: string | null;
   read: boolean;
+  /** One of those a new brick begins with: written in its place, without opening anything. */
+  here: boolean;
 };
 /** One short sentence about several rules. */
 export type Group = { keys: number[]; text: string; read: boolean };
 export type Draft = {
+  /** Whom it is about while it is written: its title may change, this does not. */
+  who: string;
   id: string;
   kind: Kind;
   mark: string | null;
@@ -63,8 +67,10 @@ export const line = (view: View, more: Partial<Line> = {}): Line => ({
   gone: false,
   short: "",
   read: false,
+  here: false,
   ...more,
 });
+const first = (view: View, more: Partial<Line> = {}) => line(view, { here: true, ...more });
 
 /** The language the short sentences are written in from here; none when the project keeps none. */
 export const toldIn = (m: Model) => (m.data.languages.length ? m.reader() : null);
@@ -88,6 +94,7 @@ export function draftOf(m: Model, b: Brick): Draft {
   const keyOf = (name: string) => lines.find((l) => l.name === name)?.key;
   const translated = toldIn(m) != null && toldIn(m) !== m.main;
   return {
+    who: b.id,
     id: b.id,
     kind: b.kind,
     mark: b.mark,
@@ -124,13 +131,14 @@ export const ORDER: Record<Kind, View[]> = {
 
 /** The sentences each kind cannot do without, already there to be filled in. */
 const FIRST: Record<Kind, () => Line[]> = {
-  feature: () => [line("Why", { name: "value", auto: false }), line("Rules"), line("Criteria", { case: "nominal" })],
-  constraint: () => [line("Why", { name: "protects", auto: false }), line("Rules")],
-  mechanism: () => [line("Why", { name: "serves", auto: false }), line("Rules")],
-  contract: () => [line("Why", { name: "serves", auto: false }), line("Sends"), line("Criteria", { case: "nominal" })],
-  data: () => [line("Why", { name: "serves", auto: false }), line("Fields")],
+  feature: () => [first("Why", { name: "value", auto: false }), first("Rules"), first("Criteria", { case: "nominal" })],
+  constraint: () => [first("Why", { name: "protects", auto: false }), first("Rules")],
+  mechanism: () => [first("Why", { name: "serves", auto: false }), first("Rules")],
+  contract: () => [first("Why", { name: "serves", auto: false }), first("Sends"), first("Criteria", { case: "nominal" })],
+  data: () => [first("Why", { name: "serves", auto: false }), first("Fields")],
 };
 export const blank = (kind: Kind, title = "", more: Partial<Draft> = {}): Draft => ({
+  who: `new ${++keys}`,
   id: "",
   kind,
   mark: null,
@@ -177,6 +185,13 @@ function free(base: string, taken: string[]) {
 /** Its name is what others write to name it: a field, a value, a reason to refuse. */
 export const isCoded = (view: View) => ["Fields", "Sends", "Receives", "Values", "Refusals"].includes(view);
 const isEmpty = (l: Line) => !l.text.trim() && !l.short?.trim() && !l.type?.is && (!isCoded(l.view) || !l.name);
+/** Once what was opened is closed: lines begun and left empty are gone, and so are bricks opened and left as they were. */
+export const tidy = (m: Model, all: Draft[], open: string[]) => {
+  const left = (l: Line) => l.fresh && !l.here && isEmpty(l);
+  return all
+    .map((d) => (d.lines.some(left) ? { ...d, lines: d.lines.filter((l) => !left(l)) } : d))
+    .filter((d, i) => !i || open.includes(d.who) || isChanged(m, d));
+};
 /** What is really written: a line opened and left empty asks for nothing. */
 export const kept = (d: Draft) => d.lines.filter((l) => !l.gone && !(l.fresh && isEmpty(l)));
 
@@ -372,15 +387,15 @@ export const keep = (at: string, all: Draft[] | null) =>
   });
 
 /** A rule that lives in one feature, taken out into a brick that both may include. */
-export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: string): Draft[] {
+export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: string, taker = all[0]!.who): Draft[] {
   const holder = all.find((d) => d.id === from.id) ?? draftOf(m, from);
   const at = holder.lines.find((l) => (l.from ?? `${from.id}.${l.name}`) === `${from.id}.${f.name}`);
   if (!at) return all;
   const kind: Kind = f.view === "Contract" || f.view === "Data" || f.view === "Technical" ? "mechanism" : "constraint";
   const shared = blank(kind, title, {
     lines: [
-      line("Why", { name: kind === "constraint" ? "protects" : "serves", auto: false }),
-      { ...at, key: ++keys, from: at.from ?? `${from.id}.${f.name}`, short: at.short ?? "" },
+      first("Why", { name: kind === "constraint" ? "protects" : "serves", auto: false }),
+      { ...at, key: ++keys, here: false, from: at.from ?? `${from.id}.${f.name}`, short: at.short ?? "" },
     ],
   });
   const use = { id: idOf(shared), args: {} };
@@ -391,6 +406,6 @@ export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: s
     // Its own replacements go with it nowhere: they are said again by hand.
     overwrites: holder.overwrites.filter((o) => o.by !== at.key),
   };
-  const others = all.filter((d) => d.id !== from.id);
-  return [...others.map((d, i) => (i ? d : { ...d, uses: [...d.uses, use] })), without, shared];
+  const there = all.some((d) => d.id === from.id) ? all.map((d) => (d.id === from.id ? without : d)) : [...all, without];
+  return [...there.map((d) => (d.who === taker ? { ...d, uses: [...d.uses, use] } : d)), shared];
 }

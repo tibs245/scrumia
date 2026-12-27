@@ -8,6 +8,7 @@ import { t } from "~/lib/language";
 import { nearQueries } from "~/lib/queries";
 import { Input } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
+import { Unseen } from "~/ui/text";
 
 export type Choice = {
   value: string;
@@ -33,6 +34,14 @@ const option = css({
   _highlighted: { bg: "accent-surface", color: "accent" },
   _disabled: { opacity: "0.55", cursor: "default" },
 });
+/** However long the answers are, making a new one stays in sight. */
+const last = css({
+  position: "sticky",
+  bottom: "calc(-1 * var(--space-2))",
+  bg: "surface-raised",
+  borderTop: "1px solid",
+  borderTopColor: "border",
+});
 const label = css({ py: "2", px: "3", fontSize: "sm", color: "text-soft" });
 
 /** Type a few words, take what is already there, or make it at once under the words typed. */
@@ -42,16 +51,19 @@ export function Choose({
   all,
   makes,
   meant,
+  within,
   onPick,
   onMake,
 }: {
   says: string;
   hint: string;
   all: Choice[];
-  /** What can be made when nothing fits: one line each. */
+  /** What can be made: offered first while nothing is typed, then after what is already there. */
   makes?: { kind: string; name: (words: string) => string; note: string; sign: ReactNode }[];
   /** The choices that say something near, by the name of what was found: not every search is one of meaning. */
   meant?: (id: string) => Choice | undefined;
+  /** In a list, where the list itself says what is chosen: its label is only heard. */
+  within?: boolean;
   onPick: (value: string) => void;
   onMake?: (kind: string, words: string) => void;
 }) {
@@ -66,12 +78,10 @@ export function Choose({
       .filter((x) => !taken.has(x.value))
       .slice(0, 4)
       .map((x) => ({ ...x, group: t("Close in meaning") }));
-    const made = words
-      ? (makes ?? []).map(
-          (x): Choice => ({ value: `+${x.kind}`, name: x.name(words), note: x.note, sign: x.sign, group: t("Make a new one") }),
-        )
-      : [];
-    return [...found, ...same, ...made];
+    const made = (makes ?? []).map(
+      (x): Choice => ({ value: `+${x.kind}`, name: x.name(words), note: x.note, sign: x.sign, group: t("Make a new one") }),
+    );
+    return words ? [...found, ...same, ...made] : [...made, ...found];
   }, [all, makes, meant, near.data, words]);
   const collection = useMemo(
     () => createListCollection({ items, itemToValue: (x) => x.value, itemToString: (x) => x.name, isItemDisabled: (x) => Boolean(x.off) }),
@@ -80,7 +90,7 @@ export function Choose({
   return (
     <Combobox.Root
       collection={collection}
-      inputBehavior="autohighlight"
+      inputBehavior={words ? "autohighlight" : "none"}
       selectionBehavior="clear"
       openOnClick
       value={[]}
@@ -97,16 +107,18 @@ export function Choose({
       positioning={{ sameWidth: true, gutter: 4 }}
       className={css({ display: "grid", gap: "1" })}
     >
-      <Combobox.Label className={css({ fontWeight: "strong" })}>{says}</Combobox.Label>
+      <Combobox.Label className={within ? undefined : css({ fontWeight: "strong" })}>
+        {within ? <Unseen>{says}</Unseen> : says}
+      </Combobox.Label>
       <Combobox.Control className={css({ position: "relative" })}>
         <Icon
-          name="search"
+          name={within ? "plus" : "search"}
           className={css({
             position: "absolute",
             left: "3",
             top: "50%",
             transform: "translateY(-50%)",
-            color: "text-soft",
+            color: within ? "accent" : "text-soft",
             pointerEvents: "none",
           })}
         />
@@ -131,7 +143,7 @@ export function Choose({
             data-choices=""
           >
             {[...Map.groupBy(items, (x) => x.group)].map(([group, some]) => (
-              <Combobox.ItemGroup key={group}>
+              <Combobox.ItemGroup key={group} className={words && some[0]!.value.startsWith("+") ? last : undefined}>
                 <Combobox.ItemGroupLabel className={label}>{group}</Combobox.ItemGroupLabel>
                 {some.map((x) => (
                   <Combobox.Item key={x.value} item={x} className={option} data-choice={x.value}>

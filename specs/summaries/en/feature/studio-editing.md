@@ -9,17 +9,18 @@
 - `a-module-is-read-only` [71097b91]: What comes with a module is read here, and changed in the module.
 - `drafts-wait, left-and-found-again` [31f5d117]: You can go and read another page: what you were writing waits for you, until the window is closed.
 - `already-written-is-shown` [efbe772d]: While you write, the studio looks for what is already written. It never stops you from saving.
-- `where-it-opens` [d1bd7301]: An Edit button on each page, and on each unfolded rule. A shared rule says how many features it touches.
-- `one-line-at-a-time` [17d5d6ef]: One line for each sentence. You open the one you want to change.
+- `where-it-opens` [68e3fec1]: An Edit button that stands out on each page, and on each unfolded rule. A shared rule says how many features it touches.
+- `one-line-at-a-time` [9eaa32c3]: You write on a page laid out like the one you read: same colours, same lists, same order.
+- `opens-over-the-page, cancelled, shared-brick-whole` [58cdaaea]: Press a line: it opens large, with all its details. A shared constraint or contract opens whole. Close it, or cancel.
 - `short-sentence-asked-again` [f81d68ef]: When you change the full sentence, the page asks whether the short one is still right.
 - `three-steps-of-a-criterion` [2c7b0a4c]: A criterion is written in three steps: given, when, then.
 - `a-type-is-chosen` [d17119c6]: You choose the type of a field in a list, then fill in its limits.
-- `link-by-searching` [64bd1ab5]: Type a few words to find a constraint, a contract, a rule or a criterion already there, and link it.
-- `already-written, said-already` [0a1ae5be]: Above the Save bar, you see what is close to your sentence. Open it, or use it instead of yours.
+- `link-by-searching` [f9450cf8]: At the end of each list, type a few words to add something that already exists.
+- `already-written, said-already` [3f34d79e]: You see what is close to your sentence while you write it, and before saving. Open it, or use it instead of yours.
 - `share-a-rule, rule-taken-out-and-shared` [460e5b8b]: You can also take a rule from another feature: it becomes shared, written once for both.
-- `make-on-the-way, linked-to-something-new` [f3dc58a8]: Nothing fits? Create it on the spot, with the words you typed. It is already linked.
+- `make-on-the-way, linked-to-something-new` [27d0ec4c]: Nothing fits? The same field creates it with the words you typed. It opens large, already linked.
 - `start-from-nothing, contract-from-nothing` [97be0f2d]: The Create button starts a feature, a constraint, a contract, a mechanism or a kind of data.
-- `edit-an-area` [c4df82b3]: An area can change its name, its icon and its colour. Its features follow.
+- `edit-an-area` [22ff4151]: An area can change its name, its icon and its colour. Its features follow.
 - `delete, relied-on` [a96d8a80]: You can delete what nothing uses. Otherwise the page says who uses it.
 - `one-writer` [ddfd9b6c]: The window writes no file itself: one engine does it, and reads it back to check.
 - `one-sentence-rewritten` [bc46624c]: One sentence corrected: one line changes in the file, no more.
