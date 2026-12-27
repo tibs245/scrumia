@@ -65,7 +65,7 @@
       "usual": "false"
     },
     "aspects.errors": {
-      "says": "Errors",
+      "says": "Error handling",
       "kind": "switch",
       "usual": "false"
     },
@@ -112,7 +112,7 @@
       "asks": "Can someone use it with a keyboard, a screen reader or large text?"
     },
     "errors": {
-      "title": "Errors",
+      "title": "Error handling",
       "asks": "When it fails, what does the person read, and what can they do next?"
     }
   },
@@ -145,7 +145,7 @@
       "What is kept about a person, why, for how long, and how is it erased?": "Que garde-t-on sur une personne, pourquoi, combien de temps, et comment l'efface-t-on ?",
       "Accessibility": "Accessibilité",
       "Can someone use it with a keyboard, a screen reader or large text?": "Peut-on s'en servir au clavier, avec un lecteur d'écran ou en grands caractères ?",
-      "Errors": "Erreurs",
+      "Error handling": "Gestion d'erreurs",
       "When it fails, what does the person read, and what can they do next?": "Quand cela échoue, que lit la personne, et que peut-elle faire ensuite ?"
     }
   }
