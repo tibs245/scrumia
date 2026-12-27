@@ -12,6 +12,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   A project with an override file must move it; left where it is, it is not read.
 
 ### Added
+- `state-through-library` — a form is sent once: its button is disabled while it is being sent,
+  and its handler returns its promise. The audit looks for it.
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and

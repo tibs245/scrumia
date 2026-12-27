@@ -92,6 +92,13 @@ The audit also flags `event.target.elements` reaches inside a
 already; reaching for the DOM there is the regression the rule
 exists to catch.
 
+A form that sends something and whose submit button is not disabled while `isSubmitting`
+is a finding. So is a handler that starts a request and does not return its promise.
+
+```bash
+grep -rn 'handleSubmit(\|isSubmitting\|type="submit"' src/ --include='*.tsx'
+```
+
 ## The output
 
 One table per pass: finding, file:line, severity (`blocking` /

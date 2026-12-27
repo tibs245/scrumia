@@ -156,6 +156,22 @@ const { formState: { errors, isSubmitting, isDirty, isValid, touchedFields } } =
 
 `formState` is wrapped in a `Proxy` to improve render performance and skip extra logic when a specific state is not subscribed to — read it before a render in order to enable the state update, and read all the keys you want to subscribe to (do not gate a subscription behind a conditional that may be false on first render).
 
+### A form is sent once
+
+Pressing twice must not send twice. While it is being sent, the button is disabled from the
+library's own state, and the handler **returns its promise**: without it, `isSubmitting` is
+false again before the server answered.
+
+```tsx
+<form onSubmit={handleSubmit(async (values) => { await save(values) })}>
+  …
+  <button type="submit" disabled={isSubmitting}>Save</button>
+</form>
+```
+
+The server still refuses what it already received: a page can be reloaded, a button cannot
+stop that.
+
 ## Why
 
 The library's contract is that the DOM is the *input* layer, not the *state* layer. The values are tracked inside the library; the errors are whatever the resolver returned; the submission state is whatever `handleSubmit` produces; the touched and dirty sets are tracked on the registered fields. Reaching past the API for any of these reaches past all of them at once:
