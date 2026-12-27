@@ -39,7 +39,7 @@ not by `scrumia-ticket`, because the orchestrator is the one that decided this
 is a sprint-fast sprint. The label is what tells the gather and the
 retrospective where to find the gate-2 record (the sprint PR, not each
 ticket's issue), and the absence of it is the failure
-[`sprint-fast-missed-label`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/github-role-verdict.md)
+[`missed-label-reads-as-not-run`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md)
 names. Add the label here, before any ticket worktree is cut.
 
 Once the human has launched, the cards of the batch move to `selected`, as the start of
@@ -93,9 +93,9 @@ sprint PR for the carrier instead.
 
 ## Step 6 — Wait for every ticket to merge into the sprint branch
 
-Each ticket's PR targets `sprint/<slug>` per `specs/bricks/mechanism/sprint-branch.md` and merges on green CI alone. **Green means gate 1 at the levels
-that gate runs**: every unit test of the touched app, and of the integration tests only
-those the diff impacts — no full integration suite and no journey here, per [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md). Same after a rebase: a lot that rebases on the sprint
+Each ticket's PR targets `sprint/<slug>` per `specs/bricks/mechanism/sprint-branch.md` and merges on green CI alone. Until the global review has run, a merged ticket is reported as `pending global review`, in those words, never as approved. **Green means gate 1 at the levels
+that gate runs**: the unit tests of the features and code the diff touches and of what relies on
+them, in whichever app they are, and of the integration tests only those it impacts — no full integration suite and no journey here, per [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md). Same after a rebase: a lot that rebases on the sprint
 branch re-runs that same selection, and a level it skipped is named with its reason in
 its report. This skill names no cadence of its own. The intermediate state — a
 ticket's PR merged into the sprint branch while the sprint is not yet
@@ -249,10 +249,10 @@ courtesy: the comment is the record. Without the comment, the gather reads
 `not_run` for every ticket of the sprint; without the body, the human reads
 nothing about the verdict.
 
-## Step 12 — Move cards, gather, hand to the human
+## Step 12 — Gather, hand to the human, check after the merge
 
-Each ticket's card moves to `done` when the sprint PR merges, by the same
-transition any merged PR triggers. The intermediate state — `in_review` while
+This skill moves no card to `done`: the merge of the sprint PR closes its tickets, and the
+platform moves their cards. The intermediate state — `in_review` while
 the sprint PR is open — is the normal sprint's behaviour and is cited, not
 restated.
 
@@ -262,10 +262,13 @@ ticket as `not_run` with the cause "no role-signed comment on the sprint PR".
 The gate-2 completeness check ([`signed-verdict-completes`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) applies to the whole batch
 from one read.
 
-Gate 3 stays human on the sprint's PR. `sprint-fast` is not a category that
-opens it unattended — the project's `auto_merge` list does not name it, and
+Gate 3 stays human on the sprint's PR. No path the project allows in
+`merge_without_person` opens it unattended, and
 [`human-at-gate-3`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md) says so in the spec. The human at gate 3
 decides; the skill stops.
+
+Once the sprint PR has merged, Step 6 of `scrumia-sprint` applies unchanged: every ticket
+of the sprint is checked, and what the platform missed is corrected.
 
 ## What this skill does not do
 
@@ -275,7 +278,7 @@ decides; the skill stops.
   `specs/bricks/feature/dev-flow.md` already states, which is the drift
   the "stated once" form exists to refuse.
 - It does not merge unattended. Gate 3 is human on the sprint PR, whatever
-  the autonomy level and whatever `auto_merge` lists.
+  the autonomy level and whatever `merge_without_person` allows.
 - It does not allow a fix agent to write on the sprint branch. The orchestrator
   rewrites the sprint branch, once, after the gather has verified Step 9's
   preconditions.

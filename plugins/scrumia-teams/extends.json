@@ -1,0 +1,16 @@
+{
+  "convene": [
+    { "name": "Manager", "type": "reference", "when": "optional",
+      "summary": "Owns the board, routes each ticket to its role and escalates what it cannot settle",
+      "read": "agents/scrumia-manager.md",
+      "extends": ["tibs245/scrumia:scrumia-teams"] },
+    { "name": "Business", "type": "reference", "when": "optional",
+      "summary": "Guards the business rules, the vocabulary and the legal constraints",
+      "read": "agents/scrumia-business.md",
+      "extends": ["tibs245/scrumia:scrumia-teams"] },
+    { "name": "Tech", "type": "reference", "when": "optional",
+      "summary": "Guards the architecture, the contracts and the quality of what is built",
+      "read": "agents/scrumia-tech.md",
+      "extends": ["tibs245/scrumia:scrumia-teams"] }
+  ]
+}

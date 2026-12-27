@@ -128,6 +128,32 @@ load_policy() {
     warn "no layer carries $fell_back — this tool's own literals stand in for them; configure them under execution"
 }
 
+# Model names carry no order, so the project declares it. A bare cell and the fallback of a
+# `split_or_` cell are never compared: one is a place on the order, the other a fallback.
+# UNSOUND keeps the faulty cells, one `<scope>/<risk> <what is wrong>` a line: none of them is executed.
+UNSOUND=""
+check_order() {
+  if ! jq -e '(.order | type) == "array" and (.order | length) > 0' >/dev/null 2>&1 <<<"$EXEC"; then
+    warn "no capability order declared under execution.order (weakest first) — the grid is not checked"
+    return
+  fi
+  UNSOUND=$(jq -r '.order as $o | (.ceiling // null) as $max | ($o | index([$max])) as $top | .matrix as $m
+    | [ ["S","M","L","XL"] | to_entries[] as $s
+        | ["low","medium","high","critical"] | to_entries[] as $r
+        | ($m[$s.value][$r.value] // empty) | select(. != "split")
+        | {s: $s.key, r: $r.key, at: ($s.value + "/" + $r.value), split: startswith("split_or_"), model: ltrimstr("split_or_")}
+        | .model as $n | .rank = ($o | index([$n])) ] as $c
+    | ( [ if $max != null and $top == null then "ceiling (\($max)) is not in the order" else empty end ]
+      + [ $c[] | select($top != null and .rank != null and .rank > $top) | "\(.at) (\(.model)) is above the ceiling (\($max))" ]
+      + [ $c[] | select(.rank == null) | "\(.at) names \(.model), which the order does not list" ]
+      + [ $c[] as $a | $c[] as $b
+          | select($b.s >= $a.s and $b.r >= $a.r and $a.split == $b.split
+                   and $a.rank != null and $b.rank != null and $b.rank < $a.rank)
+          | "\($b.at) (\($b.model)) is below \($a.at) (\($a.model))" ] )
+    | unique | .[]' <<<"$EXEC")
+  [ -z "$UNSOUND" ] || warn "the grid is out of capability order: $(head -3 <<<"$UNSOUND" | paste -sd ";" | sed "s/;/; /g")"
+}
+
 labels_of_issue() {
   local issue="$1" out
   [ -n "$REPO" ] || die "project.repo missing from $CONFIG"
@@ -151,6 +177,7 @@ done
 command -v jq >/dev/null 2>&1 || die "jq not found"
 load_config
 load_policy
+check_order
 
 SCOPE_PREFIX=$(jq -r --arg d "$FALLBACK_SCOPE_PREFIX" '.labels.scope_prefix // $d' <<<"$EXEC")
 RISK_PREFIX=$(jq -r --arg d "$FALLBACK_RISK_PREFIX" '.labels.risk_prefix // $d' <<<"$EXEC")
@@ -221,6 +248,11 @@ if [ -z "$CELL" ]; then
     "matrix[$SCOPE][$RISK] undefined -> execution.unlabeled"
   exit 0
 fi
+
+# A cell the check refuses runs nothing: the wrong model on a critical ticket looks like a normal run.
+FAULT=$(grep -m1 "^$SCOPE/$RISK " <<<"$UNSOUND" || true)
+[ -z "$FAULT" ] ||
+  die "the cell this ticket falls in is not executed: $FAULT. Correct execution.matrix (scrumia-team-setup), or have a person name the model for this ticket and record it as a deviation"
 
 RISK_NOTE=""
 [ "$RISK_RATED" = false ] && RISK_NOTE=" Risk was not rated, so ${RISK_PREFIX}${RISK} was assumed — flag this if the ticket looks riskier."

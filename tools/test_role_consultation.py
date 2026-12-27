@@ -59,7 +59,7 @@ assert_in("Name which role ran", REVIEW, "AC-3 / review names role that ran")
 
 
 for ac in ("AC-17", "AC-18", "AC-19", "AC-20", "AC-21"):
-    criterion = re.search(rf"^- `[\w-]+` \(\w+\) \[{ac}\]: (.+)$", BRICK, re.MULTILINE)
+    criterion = re.search(rf"^- `[\w-]+` \(\w+\) \[{ac}\](?: proves [^:]+)?: (.+)$", BRICK, re.MULTILINE)
     if not criterion:
         fail(f"AC-5 / criterion {ac}", "missing")
         continue

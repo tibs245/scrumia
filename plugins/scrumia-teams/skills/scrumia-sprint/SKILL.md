@@ -183,8 +183,8 @@ Each execution follows the same outline:
 6. Open the PR
 
 **Which test level each of those steps runs is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) — inside the cycle, the touched app's unit suite; at the
-ticket's gate 1 and after every rebase, all of that app's unit tests and only the integration tests the
-diff impacts. This skill cites it and names no cadence of its own; a level a gate did not
+ticket's gate 1 and after every rebase, the unit tests of the features and code the diff touches and of
+what relies on them, in whichever app they are, and only the integration tests it impacts. This skill cites it and names no cadence of its own; a level a gate did not
 run is named with its reason in that gate's report. What a level *is*, and the per-level
 commands and path mapping, come from the module the app extends for its testing practice
 — `scrumia-extends implement --app <name>` says which module that is.
@@ -257,6 +257,14 @@ scope and the blocking are [`specs/bricks/constraint/test-levels-by-moment.md`](
 The sprint's PR is the draft opened in Step 4a: the gather adds one `Closes #<n>` line per ticket to its body and marks it ready for review — never a second PR. Its body also carries the full run's coverage summary, per level and as a union — a map of what no level reaches, never a threshold: nothing here blocks on a coverage figure.
 
 Merge nothing. Don't automatically relaunch a ticket that failed — a failure has a cause, and relaunching it unchanged reproduces it.
+
+## Step 6 — Once it has merged, check every ticket
+
+Merging is the human's, and may happen after this session. As soon as you learn that the sprint's PR is merged, from them or from the tracker, have every ticket of the sprint checked. The merge closes them and the platform moves their cards to `done`: no step of this skill does, and an automation that is off says nothing.
+
+With `scrumia-github-project`, load `scrumia-status` and follow *The check after a sprint*. Another tracker module moves a ticket to done in its own way: ask it. Report what had to be corrected.
+
+If the session ends first, say in your last message that the check is still to be made: `/scrumia-github-project:status` once the sprint is merged.
 
 ## Preparing the next sprint during execution
 

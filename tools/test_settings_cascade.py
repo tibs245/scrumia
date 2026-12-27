@@ -619,6 +619,36 @@ def test_a_hole_in_the_grid_still_answers() -> None:
           answer.get("ok") is True, f"{code} {out} {err}")
 
 
+def test_a_grid_that_descends_the_order_is_said() -> None:
+    body = """project:
+  repo: "acme/widgets"
+settings:
+  team:
+    execution:
+      order: [sonnet, opus, fable]
+      matrix:
+        S: { low: opus, medium: sonnet }
+        M: { low: split_or_opus, medium: split_or_sonnet }
+"""
+    code, out, err = run(PICK, ["--scope", "S", "--risk", "low"], write("order.yaml", body))
+    check("a grid descending the order is warned about, bare cells and fallbacks, and still answers",
+          code == 0 and "S/medium (sonnet) is below S/low (opus)" in err
+          and "M/medium (sonnet) is below M/low (opus)" in err, f"{code} {out} {err}")
+    check("a fallback is never compared with a bare cell", "M/medium (sonnet) is below S/" not in err, err)
+    code, out, err = run(PICK, ["--scope", "S", "--risk", "medium"], write("order.yaml", body))
+    check("a cell below one it should top is not executed", code != 0 and "not executed" in out + err, f"{code} {out} {err}")
+    capped = body.replace("low: opus, medium: sonnet", "low: sonnet, medium: fable").replace("split_or_sonnet", "split_or_fable").replace("      matrix:", "      ceiling: opus\n      matrix:")
+    for scope in ("S", "M"):
+        code, out, err = run(PICK, ["--scope", scope, "--risk", "medium"], write("capped.yaml", capped))
+        check(f"a cell above the ceiling is not executed ({scope})", code != 0 and "above the ceiling" in out + err, f"{code} {out} {err}")
+    sound = body.replace("low: opus, medium: sonnet", "low: sonnet, medium: opus").replace("split_or_sonnet", "split_or_opus")
+    _, _, err = run(PICK, ["--scope", "S", "--risk", "low"], write("sound.yaml", sound))
+    check("a grid climbing the order raises nothing about it", "order" not in err, err)
+    _, _, err = run(PICK, ["--scope", "S", "--risk", "low"],
+                    write("none.yaml", body.replace("      order: [sonnet, opus, fable]\n", "")))
+    check("a grid with no declared order is reported as unchecked", "no capability order" in err, err)
+
+
 def test_board_settings_gate_before_the_api() -> None:
     """Every board setting resolves through the cascade — including the column mapping."""
     cfg = write("cols.yaml", BASE_PROJECT + "extends:\n  - scrumia-github-project\nsettings: {}\n")
@@ -668,6 +698,7 @@ def main() -> int:
                  test_the_soft_gate_is_not_environment_settable,
                  test_a_bare_key_mid_migration_is_absence_not_a_value,
                  test_a_hole_in_the_grid_still_answers,
+                 test_a_grid_that_descends_the_order_is_said,
                  test_board_settings_gate_before_the_api):
         print(f"\n{test.__name__}")
         test()

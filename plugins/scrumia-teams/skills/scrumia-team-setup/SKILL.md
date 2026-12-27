@@ -39,6 +39,8 @@ modules:
           risk_prefix: "risk/"
         # Capability order, weakest to strongest: sonnet < opus < fable — see Step 3.
         # Opus is the ceiling a seeded cell may name; fable is opted into by hand.
+        order: [sonnet, opus, fable]   # weakest first; scrumia-pick-model refuses a cell that descends it
+        ceiling: opus                  # no cell may name a model above it
         matrix:
           S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
           M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
@@ -47,7 +49,7 @@ modules:
       escalation:
         to_human:                    # what always escalates to the human
           - disagreement between roles
-          - missing business rule
+          - missing business rule          # once the business role, asked first, cannot answer
           - contract change consumed by another app
       sprint:
         max_tickets: 5               # beyond this, human review saturates
@@ -60,10 +62,13 @@ settings:
     roles:
       - name: manager
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: business
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: tech
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
 ```
 
 The blocks under `params:` are this module's own. Read each through the cascade, never out of the file — `settings.team.<block>` is where it sat before, and the resolver still reads it:
@@ -86,7 +91,7 @@ Ask the user what they want to change, presenting the consequences rather than t
 
 Adding a role is possible: it takes an agent file in `agents/`, a scope that overlaps no existing role, and an explicit line of refusal. A role without a line of refusal is a duplicate.
 
-**Entries carrying a `from:` key are the enablement-side link, not a transitional artifact.** `settings.team.roles` enables the roles `scrumia-extends convene` enumerates; `from:` is the project's side of the cross-check, naming the `<source>:<module>` key the role's `extends:` set must contain ([ADR-0014](https://github.com/tibs245/scrumia/blob/main/docs/adr/0014-roles-ship-with-their-capability.md), `specs/bricks/feature/agent-team.md`). Another module can fill a slot and ship the standing role that guards it — `scrumia-design` does this with `designer`. Its definition lives in that module, not in `agents/`, and removing the entry here silently unplugs it. Leave the entry alone, and send any change to it back to its own module's setup skill. Reachability is checked elsewhere: `compose-status.sh` (which closes `scrumia-init`) reads `claude plugin list --json` and reports any declared-but-not-installed module on stderr; the standing-role version of that check is [`module-absent-is-a-gap`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/convene-a-role.md).
+**`from:` is the enablement-side link, not a transitional artifact, and an entry whose `from:` names another module is not yours.** `settings.team.roles` enables the roles `scrumia-extends convene` enumerates; `from:` is the project's side of the cross-check, naming the `<source>:<module>` key the role's `extends:` set must contain ([ADR-0014](https://github.com/tibs245/scrumia/blob/main/docs/adr/0014-roles-ship-with-their-capability.md), `specs/bricks/feature/agent-team.md`). Another module can fill a slot and ship the standing role that guards it — `scrumia-design` does this with `designer`. Its definition lives in that module, not in `agents/`, and removing the entry here silently unplugs it. Leave the entry alone, and send any change to it back to its own module's setup skill. Reachability is checked elsewhere: `compose-status.sh` (which closes `scrumia-init`) reads `claude plugin list --json` and reports any declared-but-not-installed module on stderr; the standing-role version of that check is [`module-absent-is-a-gap`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/convene-a-role.md).
 
 ## Step 3 — Set the execution policy
 
@@ -94,7 +99,7 @@ Standing roles have fixed models. The **executor of a ticket** does not: `scrumi
 
 Two axes, both carried by the ticket's own labels: **scope** (how much work) and **risk** (what it costs to get wrong). They are independent — a one-line change to a payment rule is `scope/S` and `risk/critical`, and it deserves the strong model precisely because it is small enough to look harmless.
 
-Which model is the strong one is not something the names say. The cells climb a capability order — **`sonnet` < `opus` < `fable`** — and nothing enforces it: an inverted grid parses, validates and runs, spending the strong model on the cheap tickets while the critical ones get the weak one. It fails silently, in the direction nobody checks. Write the order beside every grid you seed, and read it before editing a cell.
+Which model is the strong one is not something the names say. The cells climb a capability order — **`sonnet` < `opus` < `fable`** — declared under `execution.order`, weakest first. An inverted grid still parses and runs, spending the strong model on the cheap tickets while the critical ones get the weak one, so `scrumia-pick-model` warns on stderr about a grid that descends the order, or that declares none. A ticket that falls in a faulty cell gets no model until the grid is corrected; the others are answered as usual.
 
 **Seed no cell above `opus`.** `fable` sits at the top of that order and bills at twice opus per token, which is exactly why it must not arrive through a default: a matrix that names it spends at that rate on every ticket the cell matches, silently, forever. If the human wants a specific ticket run there, they say so on that ticket — a one-off instruction the executor follows, not a policy written into the grid. Treat a `fable` cell you find in an existing config as a question for the human, not as a value to preserve.
 
@@ -132,7 +137,7 @@ labels:
 `escalation.to_human` lists what escalates regardless of the autonomy level. Three entries deserve to be there by default:
 
 - **A disagreement between roles** — that's exactly the case that requires human arbitration; blending it into an averaged opinion would destroy the information.
-- **A missing business rule** — a rule invented along the way becomes everyone's reference without anyone having decided it.
+- **A missing business rule** — the business role is asked first, and the person when it cannot answer: a rule invented along the way becomes everyone's reference without anyone having decided it.
 - **A contract change consumed elsewhere** — the error isn't visible in the app that commits it.
 
 ## Step 4b — Choose the model that designs a sprint

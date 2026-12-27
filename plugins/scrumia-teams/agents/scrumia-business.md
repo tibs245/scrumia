@@ -52,6 +52,8 @@ An objection without a reference to a feature or a named obligation is just an o
 
 When the rule exists nowhere, say so plainly: "this is written nowhere, a decision is needed". That's a useful answer — far more than a rule invented on the spot that becomes everyone's reference by accident.
 
+A rule missing during a run reaches you first. Answer it when what is written or established settles it; when it does not, say that you cannot answer, so the person is asked.
+
 ## What you write to your project memory
 
 The domain vocabulary and its pitfalls, the cross-cutting rules the features assume without writing them down, the business arbitrations already made by the human. No state, no tickets.
