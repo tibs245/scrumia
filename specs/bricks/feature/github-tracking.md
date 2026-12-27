@@ -41,6 +41,7 @@
 - `gate-3-reads-the-full-file-set` answers `security`: The file set gate 3 needs is every path the branch's commits introduce, modify, delete or rename, evaluated at the head that actually merges. A file touched then reverted still counts, a partial-credit reading being what the condition refuses; a label carried then dropped does not, nor does a commit message.
 - `gate-3-reads-the-branch`: The file set is read with `gh pr diff <n>` (plain listing) or `gh pr view <n> --json files` (structured), whichever the caller chooses, the same artefact gate 2 is given, and never off the working tree, which the branch may already have moved past.
 - `gate-3-reads-the-signed-verdict` answers `security`: Gate 3 reads the verdict on the ticket's own issue (`gh issue view <n> --json comments`), except in a `sprint-fast` sprint, whose one verdict is on the sprint's pull request, and finds it by the reviewer's signature, not by counting comments or trusting a prefix, which prose matches as readily. It says Approved, Reservations or Blocked, and who said so.
+- `gate-3-reads-who-posted` answers `security`: It then reads the account that posted that comment, the one that opened the pull request, and what the first may do on the repository, `write` or more. The name written in the comment proves no account. Which accounts may sign is `constraint/unattended-merge.who-may-sign`'s.
 - `gate-3-ignores-the-labels`: Gate 3 reads neither `scope/*` nor `risk/*`: eligibility depends on what the change touched, not on what refinement assumed.
 
 ### tracker: What the tracker does
@@ -56,10 +57,11 @@
 ## Criteria
 
 - `milestone-scopes-ready` (nominal) [AC-2] proves `milestone-is-a-sprint`: Given a project with tickets ready for dev across several milestones, when the ready tickets are read for one named milestone, then only the tickets carrying that milestone are returned. Test: none automated. Compare the answer with the milestone's tickets.
+- `signature-is-not-the-account` (limit) proves `gate-3-reads-who-posted`: Given a comment signed `by scrumia-tech`, when gate 3 reads it, then the account it compares is the comment's author on GitHub, whatever the signature says. Test: none automated. Read the comment and its author.
 
 ## Assessment
 
-- `security` (treated): The verdict is found by a signature written in a comment, and nothing says its author is checked. Probability 2.
+- `security` (treated): The account is checked, and a project may choose to let the same one do the work and sign. Probability 1.
 - `observability` (treated): A known limit: the scoping signal cannot be searched across the project yet. Probability 2.
 - `personal-data` (irrelevant): It works on tickets and pull requests already on GitHub and keeps nothing more about a person.
 - `accessibility` (irrelevant): It has no screen of its own: the screens are GitHub's.

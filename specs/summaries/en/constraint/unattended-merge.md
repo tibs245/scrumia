@@ -10,19 +10,22 @@
 - `condition-every-path, eligible-change` [4186d226]: Every changed file must be allowed and not forbidden. One other file sends the whole change to a person.
 - `condition-ci-green` [d4d52c33]: The automatic checks must be green. A single red one always blocks the merge.
 - `condition-verdict-on-record, silence-is-no-verdict` [a4f6c92f]: A favorable verdict, attributed to a reviewer, must be on record. A missing verdict, even if a check did not run, is a refusal.
+- `signed-by-an-account-of-the-project` [41510bb5]: The account that posted the verdict must be allowed to write to the repository. A comment from anyone else does not count.
+- `who-may-sign` [60afe8e9]: The project chooses who may sign: another account than the author’s, which is the default, or any account of the project.
 - `criteria-read-the-rule` [8a7b1291]: These examples are judged on what the rule says, even if nothing runs the check yet.
 - `two-lists-of-paths` [d738afdd]: The project keeps two lists of file patterns: those that may merge alone, and those that never may.
 - `never-wins` [4dd289c6]: The forbidden list always beats the allowed list.
 - `nothing-allowed-by-default` [6915982a]: With no allowed list, nothing merges without a person.
 - `everything-is-written` [e3b9abbd]: To allow everything else, a project must write it. Nothing does it by default.
 - `protected-paths` [50b64d0d]: Some files always wait for a person: the product, the specs, the decisions and the project’s own settings.
-- `never-widens-itself` [bb1d9a79]: No change can give itself more freedom: the settings that guard merging always wait for a person.
-- `read-off-the-default-branch` [b4c1e9fe]: The lists are read from the main branch, never from the change being judged.
-- `where-each-part-lives` [0a3f2a4e]: The conditions are written here, once. The two lists live in the project’s settings.
+- `never-widens-itself` [383f50b4]: No change can give itself more freedom: the settings that guard merging always wait for a person.
+- `read-off-the-default-branch` [e6d4a2d2]: The settings are read from the main branch, never from the change being judged nor from one machine’s own file.
+- `where-each-part-lives` [034ea93b]: The conditions are written here, once. The two lists and who may sign live in the project’s settings.
 - `malformed-setting-is-reported` [f9d59ca2]: A badly written setting is reported, and nothing merges alone.
 - `former-setting-allows-nothing` [5585643a]: The old setting is no longer read. The project is told what replaces it.
-- `advice-is-documentation` [63d5558f]: Advice on filling the lists is written on one documentation page, which other texts point to.
-- `advice-content` [2b351844]: The advice: start small. With a wide list, forbid sensitive parts, the checks and the agents’ instructions.
+- `unknown-signer-is-reported` [a2efa8b4]: An unknown value is reported, and nothing merges alone.
+- `advice-is-documentation` [dadef8a4]: Advice on these settings is written on one documentation page, which other texts point to.
+- `advice-content` [5d30fbff]: The advice: start small. With a wide list, forbid sensitive parts, the checks and the agents’ instructions. Letting any account sign trusts the agents’ word.
 - `all-four-hold` [4dfc48b4]: A change that meets all four conditions merges without a person.
 - `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
 - `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
@@ -36,3 +39,8 @@
 - `protected-path-waits` [ba667435]: A change to the project’s settings waits for a person, even when everything is allowed.
 - `misspelt-list-waits` [cdb630a8]: A misspelt list name is reported, and nothing merges alone.
 - `former-setting-waits` [055755f8]: With only the old setting, a person merges and the new setting is named.
+- `own-verdict-waits, other-account-merges` [69d49a61]: By default, a change waits when its author’s account signed the verdict. It passes when another account did.
+- `one-account-chosen` [fe9c8028]: With the option open, the author’s account may sign.
+- `stranger-is-no-verdict` [c30296ed]: A verdict from someone outside the project never counts.
+- `misspelt-signer-waits` [eda90bec]: A mistyped value is reported, and a person merges.
+- `one-machine-changes-nothing` [06cdced5]: What one machine says on its own never lets a change through.

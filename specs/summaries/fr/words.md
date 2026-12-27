@@ -332,6 +332,8 @@
   - Comment lit-on d'abord les règles d'une fonctionnalité ?
 - How does a project say that nothing merges without a person?
   - Comment un projet dit-il que rien ne fusionne sans une personne ?
+- Whose account may sign the verdict that lets a change merge alone?
+  - Quel compte peut signer l'avis qui laisse un changement fusionner seul ?
 - How does an agent at work learn that a rule or an answer changed?
   - Comment un agent au travail apprend-il qu'une règle ou une réponse a changé ?
 - How does an idea become scoped work?

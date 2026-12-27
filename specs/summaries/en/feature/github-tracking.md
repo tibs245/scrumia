@@ -13,9 +13,11 @@
 - `gate-3-reads-the-full-file-set` [370e702c]: Gate 3 counts every file the branch touched, even if reverted since, but not labels or commit messages.
 - `gate-3-reads-the-branch` [4b675b25]: Gate 3 reads the file list on the pull request, never from the working copy, which may have moved on.
 - `gate-3-reads-the-signed-verdict` [c1673745]: Gate 3 reads the role's signature, not the count of comments. Found on the ticket, or on the sprint's pull request in `sprint-fast`.
+- `gate-3-reads-who-posted` [712847c0]: The accounts are read on GitHub: the name written in a comment proves nothing.
 - `gate-3-ignores-the-labels` [84381ff8]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
 - `the-slot-does-three-things` [02e21a44]: The tracking module handles tickets, the board and the code cycle, by choice and not by necessity.
 - `each-step-has-its-github-artefact` [9f243219]: Each step of the work becomes a GitHub object: the proposal is a pull request, progress is a column move.
 - `scoping-signal-posted-when-found` [dd8f8520]: The note about a badly sized ticket is posted on the ticket as soon as it is found.
 - `implemented-by` [0951e200]: The GitHub module shipped with ScrumIA implements this, not an application of this project.
 - `milestone-scopes-ready` [1b175559]: Reading the ready tickets of one milestone returns only those carrying it.
+- `signature-is-not-the-account` [a6c9ded0]: A comment signed with a role’s name is judged by the account that posted it.

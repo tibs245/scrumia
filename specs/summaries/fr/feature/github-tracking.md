@@ -15,9 +15,11 @@
 - `gate-3-reads-the-full-file-set` [d4a6a62b]: Le contrôle 3 compte chaque fichier touché par la branche, même annulé depuis, pas les étiquettes ni les messages.
 - `gate-3-reads-the-branch` [12db0f7a]: Le contrôle 3 lit la liste des fichiers sur la pull request, jamais sur la copie de travail, qui peut avoir avancé.
 - `gate-3-reads-the-signed-verdict` [3a813e22]: Le contrôle 3 lit la signature du rôle, pas le compte des commentaires. Sur le ticket, ou sur la pull request du sprint en `sprint-fast`.
+- `gate-3-reads-who-posted` [ae773409]: Les comptes sont lus sur GitHub : le nom écrit dans un commentaire ne prouve rien.
 - `gate-3-ignores-the-labels` [720d3675]: Le contrôle 3 ignore les étiquettes de périmètre et de risque : seul compte ce que le changement touche.
 - `the-slot-does-three-things` [d18b070a]: Le module de suivi gère les tickets, le tableau et le cycle de code, par choix et non par nécessité.
 - `each-step-has-its-github-artefact` [8d5895b5]: Chaque étape devient un objet GitHub : la proposition est une pull request, l’avancement est un changement de colonne.
 - `scoping-signal-posted-when-found` [05b1fddb]: La remarque sur un ticket mal mesuré est postée sur le ticket dès qu’on la trouve.
 - `implemented-by` [5b8b726b]: Le module GitHub livré avec ScrumIA réalise cette fonctionnalité, pas une application de ce projet.
 - `milestone-scopes-ready` [7f8ee0f3]: Lire les tickets prêts d’un jalon ne rend que ceux qui portent ce jalon.
+- `signature-is-not-the-account` [cb91ddf9]: Un commentaire signé du nom d'un rôle est jugé d'après le compte qui l'a posté.
