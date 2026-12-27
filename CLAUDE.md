@@ -17,6 +17,7 @@ resolve.
 | `tibs245/scrumia:scrumia-teams` | Standing roles: manager, business, tech. Convene them with `scrumia-standup`. |
 | `tibs245/scrumia:scrumia-discovery` | Scope an idea before it becomes a ticket: `scrumia-brainstorm`, then `scrumia-split`. |
 | `tibs245/scrumia:scrumia-design` | Identity, tokens and components in `design/`. Never inline a value. |
+| `tibs245/scrumia:scrumia-maturity` | Optional evaluations of the specs. They hold back nothing: never treat one as a requirement. |
 
 `scrumia-design` also ships the `designer` standing role, registered in
 `settings.team.roles` like the other three (`docs/adr/0014`). Route interface questions

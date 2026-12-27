@@ -21,6 +21,8 @@ tibs245/scrumia
   tibs245/scrumia:scrumia-design
     root=design, remote=claude-design,
     project_id=67f47e14-97d0-4e2b-8a10-abb2b2d5e51f
+  tibs245/scrumia:scrumia-maturity
+    aspects={"contracts":true,"duplication":true,"security":true,"observability":true,"performance":true,"reliability":true,"maintainability":true,"personal-data":true,"accessibility":true,"errors":true}
 
   site (site)
     modules: none

@@ -196,7 +196,7 @@ const reload = async () => {
   await click('main a[href="https://github.com/acme/shop/issues/8"]');
   await until("the ticket opens in the person's browser", async () => fs.readFileSync(path.join(project, "opened"), "utf8").endsWith("/issues/8"));
   await go("#/brick/feature/questions-inbox");
-  // This project does not compose the module of the optional aspects: nothing of it shows.
+  // The module of the optional aspects is not installed on this machine: nothing of it shows.
   assert.equal(await js("return document.querySelectorAll('[data-further], [data-risk]').length"), 0);
   await click('[data-tabs] a[href="#/tickets/feature/questions-inbox"]');
   await shows("Send the receipt");
