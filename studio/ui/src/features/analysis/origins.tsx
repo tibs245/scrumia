@@ -12,6 +12,7 @@ export const originSays = (kind: Kind) =>
   ({
     feature: t("Written in this feature alone: changing it concerns nobody else."),
     constraint: t("What must always hold. Shared: other features follow the same ones."),
+    contract: t("What two applications send each other. Shared with the features that call it."),
     data: t("What is kept, and its shape. Shared with the features that read or write it."),
     mechanism: t("How something works. Shared with the features that use it."),
   })[kind];

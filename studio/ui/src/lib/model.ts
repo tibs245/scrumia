@@ -1,7 +1,7 @@
 import { createContext, use } from "react";
 import { language } from "./language";
 import { chose, HUES, KINDS } from "./preferences";
-import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Step, Studio, SummaryLine } from "./types";
+import type { Area, Args, Brick, Decision, Fact, Journey, Kind, Shape, Step, Studio, SummaryLine, View } from "./types";
 import { ICONS } from "./window";
 
 export type Included = { b: Brick; args: Args; via: string | null };
@@ -16,11 +16,21 @@ export function fill(text: string, args: Args = {}) {
   const out = Object.entries(args).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), text);
   return text.startsWith("{") && out !== text ? out.charAt(0).toUpperCase() + out.slice(1) : out;
 }
+const TYPED: View[] = ["Fields", "Sends", "Receives"];
+export const isTyped = (f: Fact) => TYPED.includes(f.view);
+/** The lines drawn as a contract or as a kind of data, and never as rules. */
+export const isForm = (f: Fact) => isTyped(f) || f.view === "Refusals" || f.view === "Values";
+export const hasForm = (b: Brick) => b.shape != null || b.facts.some(isForm);
+/** The kind of data a type names, directly or one by one. */
+export const namedBy = (s: Shape): string | null => (s.is === "data" ? s.id : s.is === "list" ? namedBy(s.of) : null);
+/** What it includes, and the data its types name. */
+const needsOf = (b: Brick) =>
+  [...new Set([...b.uses.map((u) => u.id), ...b.fields.flatMap((f) => namedBy(f) ?? [])])].filter((id) => id !== b.id);
 export const listOf = (b: Brick, f: Fact): ListName =>
-  f.view === "Data"
+  f.view === "Data" || f.view === "Contract" || isForm(f)
     ? "Contract"
     : f.view !== "Rules"
-      ? f.view
+      ? (f.view as ListName)
       : b.kind === "constraint"
         ? "Constraints"
         : b.kind === "data"
@@ -80,15 +90,21 @@ export function modelOf(data: Studio) {
   const screens = () => new Map((data.screens ?? []).map((s) => [s.id, { ...s, to: s.to.map(way) }]));
   const uses = (b: Brick) =>
     byKind(
-      [...new Set(b.uses.map((u) => u.id))].flatMap((id) => bricks.get(id) ?? []),
+      needsOf(b).flatMap((id) => bricks.get(id) ?? []),
       (x) => x.kind,
     );
   const reached = (b: Brick) => b.reaches.filter((id) => bricks.get(id)?.kind === "feature");
   /** All a brick brings in, with the values given on the way, and through what when it is not direct. */
   const included = (b: Brick): Included[] => {
     const parts = b.weight.parts.slice(1);
-    const direct = new Set(b.uses.map((u) => u.id));
-    const via = (id: string) => (direct.has(id) ? null : (parts.find((p) => bricks.get(p.id)?.uses.some((u) => u.id === id))?.id ?? null));
+    const direct = new Set(needsOf(b));
+    const via = (id: string) =>
+      direct.has(id)
+        ? null
+        : (parts.find((p) => {
+            const x = bricks.get(p.id);
+            return x && needsOf(x).includes(id);
+          })?.id ?? null);
     return byKind(
       parts.flatMap((p) => {
         const x = bricks.get(p.id);
@@ -121,6 +137,22 @@ export function modelOf(data: Studio) {
     for (const { b: x } of once(included(b))) for (const f of reached(x)) if (f !== b.id) out.set(f, [...(out.get(f) ?? []), x.id]);
     return out;
   };
+  /** The contracts that carry it: itself, those that include it, or those a feature relies on. */
+  const contracts = (b: Brick) =>
+    data.bricks.filter((c) => {
+      if (c.kind !== "contract") return false;
+      const [whole, part] = b.kind === "feature" ? [b, c] : [c, b];
+      return c === b || whole.weight.parts.some((p) => p.id === part.id);
+    });
+  /** The circles it is in, itself or through the apps its contracts tie. */
+  const circles = (b: Brick) =>
+    data.circles.filter((c) =>
+      c.apps
+        ? contracts(b).some((x) =>
+            x.called.some((from) => x.provided.some((to) => from !== to && c.through.includes(from) && c.through.includes(to))),
+          )
+        : c.through.includes(b.id),
+    );
   const decisions = (b: Brick) => data.decisions.filter((d) => b.decisions.includes(d.id));
   const proposals = (b: Brick) => data.proposals.filter((p) => b.proposals.includes(p.id));
   const area = (name: string | null | undefined): Area | null =>
@@ -144,6 +176,8 @@ export function modelOf(data: Studio) {
     exceptions,
     rule,
     sharing,
+    contracts,
+    circles,
     decisions,
     proposals,
     area,

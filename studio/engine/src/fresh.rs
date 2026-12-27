@@ -39,6 +39,10 @@ fn seen(root: &Path, now: &Project) -> Result<Fresh, String> {
     let shared = repo.main.as_deref().and_then(|m| repo.tip(m)).and_then(|tip| repo.base("HEAD", tip));
     if let Some(base) = shared {
         add(&mut fresh, Where::Branch, &Project::recorded(root, &base)?, &recorded);
+        // A mark worn by nearly everything tells nothing apart.
+        if fresh.bricks.values().filter(|m| m.new).count() * 2 > recorded.bricks.len() {
+            fresh = Fresh::default();
+        }
     }
     add(&mut fresh, Where::Unsaved, &recorded, now);
     // What was new on the branch and is gone from the files is on no screen.

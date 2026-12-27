@@ -66,7 +66,7 @@ cargo test --manifest-path studio/Cargo.toml
 npm test --prefix studio/ui
 ```
 
-`studio/ui/tests` holds the tests of the interface's own reasoning, with Vitest. `tests/words.js` checks that every sentence of the interface has its French, and needs Node alone. `tests/page.js` needs Playwright. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Each says how to call it on its first lines, and CI runs them all.
+`studio/ui/tests` holds the tests of the interface's own reasoning, with Vitest. `tests/words.js` checks that every sentence of the interface has its French, and needs Node alone. `tests/page.js` and `tests/shop.js` need Playwright; the second reads the small shop of `tests/shop/`, a project with contracts and data. `tests/window.js` needs `tauri-driver` 2.0.4, `WebKitWebDriver` and a display. Each says how to call it on its first lines, and CI runs them all.
 
 ## How the code is written
 

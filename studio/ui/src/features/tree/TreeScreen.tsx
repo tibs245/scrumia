@@ -12,6 +12,7 @@ import type { Area, Brick } from "~/lib/types";
 import { ICONS } from "~/lib/window";
 import { Button, Group } from "~/ui/controls";
 import { turning } from "~/ui/Fold";
+import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon, Sign } from "~/ui/Icon";
 import { lot, Titled } from "~/ui/layout";
 import { Framed, Mark, PLAIN, SaidKind } from "~/ui/Marks";
@@ -88,6 +89,7 @@ function Branch({ b, top }: { b: Brick; top?: boolean }) {
             <Prose>{title}</Prose>
           </Spec>
         </button>
+        <BrickFresh id={b.id} small />
         {top && marks && (
           <span className={css({ flex: "none", display: "flex", gap: "2", pr: "2", color: "text-soft", fontSize: "sm" })}>
             {tagsOf(m, b).map(([k, x]) => (
@@ -196,18 +198,22 @@ export function TreeScreen({ only }: { only?: string }) {
   const m = useProject();
   const { tags, marks, unfold } = useReading();
   const all = m.features.filter((b) => !only || b.area === only);
-  const kept = all.filter((b) => [...tags].every((k) => TAGS[k]!.has(m, b)));
+  const freshAt = (b: Brick) => m.data.fresh.bricks[b.id]?.at;
+  const { n: moved, only: freshOnly } = useFresh(only ? all : m.data.bricks, freshAt);
+  const kept = all.filter((b) => [...tags].every((k) => TAGS[k]!.has(m, b)) && (!freshOnly || freshAt(b)));
+  const shared = freshOnly && !only && !tags.size ? m.data.bricks.filter((b) => b.kind !== "feature" && freshAt(b)) : [];
   const groups = byArea(m, kept);
-  const legacy = only || tags.size ? [] : m.data.legacy;
+  const legacy = only || tags.size || freshOnly ? [] : m.data.legacy;
   const area = only ? m.area(only) : null;
   return (
     <>
       <Titled title={area ? <Spec>{m.areaWords(area)[0]}</Spec> : t("What the product does")}>
         <Soft role="status">
-          {tags.size
+          {tags.size || freshOnly
             ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") })
             : `${plural(all.length + legacy.length, "feature")}. ${t("Choose one to know more, or unfold it to see what it is made of.")}`}
         </Soft>
+        <FreshOnly n={moved} only={freshOnly} />
         <Group label={t("Keep only")} shown>
           {Object.entries(TAGS).map(([k, x]) => (
             <Button
@@ -232,7 +238,7 @@ export function TreeScreen({ only }: { only?: string }) {
           </Button>
         </Group>
       </Titled>
-      {groups.length + legacy.length > 0 ? (
+      {groups.length + legacy.length + shared.length > 0 ? (
         <div className={css({ columns: { base: "auto", md: "4 330px" }, columnGap: "5" })} data-tree="">
           {groups.map(({ area: a, name: n, all: items }) => {
             const [title, text] = a ? m.areaWords(a) : [t("Without an area"), ""];
@@ -251,6 +257,18 @@ export function TreeScreen({ only }: { only?: string }) {
               </AreaCard>
             );
           })}
+          {shared.length > 0 && (
+            <AreaCard
+              area={{ icon: "puzzle", colour: "slate" }}
+              title={t("Shared bricks")}
+              text={t("What several features rely on.")}
+              items={shared.length}
+            >
+              {shared.map((b) => (
+                <Branch key={b.id} b={b} />
+              ))}
+            </AreaCard>
+          )}
           {legacy.length > 0 && (
             <AreaCard
               area={{ icon: "archive", colour: "slate" }}

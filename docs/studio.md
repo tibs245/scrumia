@@ -10,7 +10,9 @@ It works on files in the repository. No server, no account, nothing leaves the m
 |---|---|
 | Know what the product does | **Features**, the tree it opens on, or the search, `Ctrl K` or `⌘K` |
 | Read one feature | Its page: a drawing of the screen, then rules, constraints, data and criteria, in plain words first |
-| See what a change reaches | **Relations** and the map |
+| Agree on what two apps send each other | **Contracts and data**: each field with its type and its limits, the reasons to refuse, the examples that become tests |
+| See what a change reaches | **Relations**: the features, the apps, the contracts, what goes round in a circle, and what to do first |
+| Tell what is not everyone's yet | The marks “Not recorded” and “New on this branch”, wherever you read, and the button that keeps nothing else |
 | Follow what a person goes through | **Journeys**: every path on one screen, the good one, the ones that go wrong and the detours |
 | Answer what the agents ask | **To do**, then the question: the situation, the answer advised, the reasons |
 | See which questions are yours | **To do**, “For me”, once the project settings say who decides on what |

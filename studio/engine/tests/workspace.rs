@@ -510,6 +510,20 @@ fn what_is_not_everyones_yet_is_marked() {
 }
 
 #[test]
+fn a_branch_where_nearly_all_is_new_marks_only_what_is_not_recorded() {
+    let p = Place::new();
+    let ana = p.ana();
+    workspace::start_branch(&ana, "All new").unwrap();
+    for name in ["bell", "door", "lamp"] {
+        write(&ana, &format!("specs/bricks/feature/{name}.md"), &INBOX.replace("Inbox", name));
+    }
+    commit(&ana, "all new");
+    write(&ana, RULE, &QUEUE.replace("Two processes", "Three processes"));
+    let seen = fresh::read(&ana, &Project::open(&ana).unwrap());
+    assert_eq!(seen.bricks.iter().map(|(id, m)| (id.as_str(), m.at)).collect::<Vec<_>>(), [("constraint/queue", Where::Unsaved)]);
+}
+
+#[test]
 fn what_both_branches_reword_is_a_contradiction() {
     let p = Place::new();
     let at = p.ana();

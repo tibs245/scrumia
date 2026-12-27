@@ -3,6 +3,7 @@ import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import type { Journey } from "~/lib/types";
+import { FreshMark, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Lead, Part, Row, Stack, surface, Titled } from "~/ui/layout";
 import { Go } from "~/ui/links";
@@ -20,6 +21,7 @@ const Lane = ({ j }: { j: Journey }) => (
           <Spec>{j.title}</Spec>
         </Go>
       </H3>
+      <FreshMark at={useProject().data.fresh.journeys[j.id]} />
       <span className={css({ display: "inline-flex", alignItems: "center", gap: "2", color: "text-soft" })}>
         <Icon name="user" />
         <Spec>{j.who}</Spec>
@@ -35,17 +37,19 @@ const Lane = ({ j }: { j: Journey }) => (
 );
 
 export function JourneysScreen() {
-  const { journeys, screens } = useProject();
+  const { data, journeys, screens } = useProject();
+  const { n, only, kept } = useFresh(journeys, (j) => data.fresh.journeys[j.id]);
   const written = [...screens.values()].some((s) => s.depth != null);
   return (
     <>
       <Titled title={t("Journeys")}>
         <Lead>{t("The paths people take to reach a goal. Choose a screen to know more, its corner to open its page.")}</Lead>
+        <FreshOnly n={n} only={only} />
         {journeys.length > 0 && <Key />}
       </Titled>
       {journeys.length ? (
         <Stack gap={5}>
-          {journeys.map((j) => (
+          {kept.map((j) => (
             <Lane key={j.id} j={j} />
           ))}
         </Stack>

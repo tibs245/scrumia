@@ -6,7 +6,7 @@ import type { Marked } from "./types";
 export const chosen = createStore<Record<string, string>>({});
 export const chose = (name: string) => chosen.get()[name];
 
-export const KINDS = ["feature", "constraint", "data", "mechanism"] as const;
+export const KINDS = ["feature", "constraint", "contract", "data", "mechanism"] as const;
 export const MARKED: Marked[] = [...KINDS, "criterion"];
 export const HUES: Record<string, string> = {
   teal: "Teal",
@@ -22,6 +22,7 @@ export const HUES: Record<string, string> = {
 export const FIRST: Record<Marked, [hue: string, symbol: string]> = {
   feature: ["teal", "flag"],
   constraint: ["red", "octagon"],
+  contract: ["gold", "arrows"],
   data: ["blue", "cylinder"],
   mechanism: ["ink", "gear"],
   criterion: ["violet", "tick"],

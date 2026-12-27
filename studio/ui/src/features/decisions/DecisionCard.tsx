@@ -1,10 +1,11 @@
 import { css, cva } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { dayOf, t } from "~/lib/language";
-import { answerOf } from "~/lib/model";
+import { answerOf, useProject } from "~/lib/model";
 import type { Decision } from "~/lib/types";
 import { AskedOf, Person } from "~/ui/Avatar";
 import { CardLink } from "~/ui/Card";
+import { FreshLine } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Row } from "~/ui/layout";
 import { ANSWERED, DOMAIN, IMPACT } from "~/ui/states";
@@ -84,6 +85,7 @@ export function DecisionCard({ d }: { d: Decision }) {
         </p>
       )}
       <About d={d} />
+      <FreshLine at={useProject().data.fresh.decisions[d.id]} />
       {!settled && !d.archived && <AskedOf people={d.asked} />}
       {settled && d.by && <Person login={d.by} />}
     </CardLink>

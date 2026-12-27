@@ -31,11 +31,14 @@ export const SOLID: Record<string, [name: string, path: string]> = {
     "M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM12 5.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
   ],
   medal: ["Medal", "M12 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM6 15.500L4 23l4-1.500 3 2.500v-7.500zM18 15.500l2 7.500-4-1.500-3 2.500v-7.500z"],
+  arrows: ["Two arrows", "M2 4h12.500V1L22 6.500 14.500 12V9H2zM22 15v5H9.500v3L2 17.500 9.500 12v3z"],
+  envelope: ["Envelope", "M1.500 4h21L12 12.500zM1.500 7L12 15.500 22.500 7v13h-21z"],
   play: ["Play", "M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM9 7l8.500 5L9 17z"],
 };
 export const SYMBOLS: Record<Marked, string[]> = {
   feature: ["flag", "star", "window", "🎯", "✨"],
   constraint: ["octagon", "lock", "shield", "⛔", "📏"],
+  contract: ["arrows", "envelope", "🤝", "✉️"],
   data: ["cylinder", "grid", "sheet", "🗄️", "📦"],
   mechanism: ["gear", "bolt", "play", "⚙️", "🔁"],
   criterion: ["tick", "target", "medal", "✅", "🧪"],

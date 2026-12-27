@@ -117,6 +117,60 @@ export const TOLD: Record<string, string> = {
   "Nothing was recorded.": "Rien n'a été enregistré.",
   "No branch was started.": "Aucune branche n'a été commencée.",
   "The branch was not switched.": "La branche n'a pas changé.",
+  // About contracts, data and their types.
+  "{id} has {v}: only a brick of the kind `{kind}` does": "{id} a {v}\u00a0: seule une brique de la sorte `{kind}` en a",
+  "{here} says no type between parentheses: expected {}": "{here} ne dit pas son type entre parenthèses. On attend {1}",
+  "{id} is one thing only: `Fields`, `Values` or a `type`": "{id} ne peut être qu'une seule chose\u00a0: `Fields`, `Values` ou un `type`",
+  "{id} has one value: a choice has at least 2": "{id} n'a qu'une valeur\u00a0: un choix en a au moins 2",
+  "{id} is a value: its `type` is text, a number, a date or a choice, and each field says whether it is `optional` or `unique`":
+    "{id} est une valeur\u00a0: son `type` est un texte, un nombre, une date ou un choix, et c'est à chaque champ de dire s'il est `optional` ou `unique`",
+  "{id} can never be made: each needs the other to be there first, {}. Make one of these fields `optional`":
+    "{id} ne pourra jamais être créée\u00a0: chacune a besoin que l'autre existe d'abord, {1}. Rendez un de ces champs `optional`",
+  "{id} has a `type`: only a kind of data does": "{id} a un `type`\u00a0: seule une donnée en a un",
+  "{id} says who provides or calls it, or its effect: only a contract does":
+    "{id} dit qui la fournit ou l'appelle, ou son effet\u00a0: seul un contrat le fait",
+  "{here} is a {to}, which does not exist": "{here} est {to}, qui n'existe pas",
+  "{here} is a {to}, which says neither its `Fields`, its `Values` nor its `type`":
+    "{here} est {to}, qui ne dit ni ses `Fields`, ni ses `Values`, ni son `type`",
+  "{id} says neither what is sent nor what is received": "{id} ne dit ni ce qui est envoyé, ni ce qui revient",
+  "{id} does not say its effect: `- effect: reads` when asking twice changes nothing, else `- effect: changes`":
+    "{id} ne dit pas son effet\u00a0: `- effect: reads` quand demander deux fois ne change rien, sinon `- effect: changes`",
+  "{id} has no example that goes well: a criterion marked `nominal`, given, when, then":
+    "{id} n'a pas d'exemple où tout se passe bien\u00a0: un critère marqué `nominal`, étant donné, quand, alors",
+  "{id} may refuse with `{}`, and no example shows it": "{id} peut refuser avec `{1}`, et aucun exemple ne le montre",
+  "{id} does not say which app provides it: `- provided: <app>`":
+    "{id} ne dit pas quelle application le fournit\u00a0: `- provided: <app>`",
+  "{id} names the app `{app}`, which the configuration does not": "{id} nomme l'application `{app}`, que la configuration ne connaît pas",
+  "{}.{} is `{}`, and {}.{} is `{}`: the same thing has the same limits, or another name":
+    "{0}.{1} est `{2}`, et {3}.{4} est `{5}`\u00a0: la même chose a les mêmes limites, ou un autre nom",
+  "{} are the same choice, {}: write it once as a `data/<name>` with its `Values`":
+    "{0} sont le même choix, {1}\u00a0: écrivez-le une seule fois, dans une `data/<name>` avec ses `Values`",
+  "`{flag}` is written twice": "`{flag}` est écrit deux fois",
+  "the values of a list are separated by `|`": "les valeurs d'une liste sont séparées par `|`",
+  "a list holds `data/<name>`, or a type with no limit of its own, not `{of}`":
+    "une liste contient `data/<name>`, ou un type sans limite propre, pas `{of}`",
+  "a list says how many it holds: `list of data/line, 1 to 100`":
+    "une liste dit combien elle en contient\u00a0: `list of data/line, 1 to 100`",
+  "a text has at least 1 character: one that may be missing is `optional`":
+    "un texte a au moins 1 caractère\u00a0: celui qui peut manquer est `optional`",
+  "a text says its length: `text, 1 to 80`": "un texte dit sa longueur\u00a0: `text, 1 to 80`",
+  "an integer says its limits: `integer, 1 to 999`": "un nombre entier dit ses limites\u00a0: `integer, 1 to 999`",
+  "a decimal says its limits and how many decimals it has: `decimal, 0 to 9999.99, 2 decimals`":
+    "un nombre à virgule dit ses limites et combien de chiffres il a après la virgule\u00a0: `decimal, 0 to 9999.99, 2 decimals`",
+  "`{kind}` is not a type": "`{kind}` n'est pas un type",
+  "`{kind}` takes no limit": "`{kind}` ne prend pas de limite",
+  "`{bad}` is not a value: lowercase letters, digits and hyphens":
+    "`{bad}` n'est pas une valeur\u00a0: des minuscules, des chiffres et des traits d'union",
+  "the value `{twice}` is written twice": "la valeur `{twice}` est écrite deux fois",
+  "a choice has at least 2 values": "un choix a au moins 2 valeurs",
+  "{e}, with at most {decimals} decimals": "{e}, avec au plus {decimals} chiffres après la virgule",
+  "`{range}` is not a pair of limits, as `1 to 999`": "`{range}` n'est pas une paire de limites, comme `1 to 999`",
+  "`{range}` ends before it starts": "`{range}` finit avant de commencer",
+  "`{range}` leaves room for nothing": "`{range}` ne laisse de place à rien",
+  "`{precision}` is not a number of decimals, from 1 to {DECIMALS}: `2 decimals`":
+    "`{precision}` n'est pas un nombre de chiffres après la virgule, de 1 à {DECIMALS}\u00a0: `2 decimals`",
+  "This project has no contract yet.": "Ce projet n'a pas encore de contrat.",
+  "The contracts have to be corrected first: {}": "Il faut d'abord corriger les contrats\u00a0: {0}",
 };
 
 const HOLE = /\{(\w*)\}/;
@@ -147,6 +201,9 @@ export function told(text: string): string {
   // What failed is named first, then what git said of it.
   const [, what, rest] = /^((?:Nothing|No branch|The branch) [^.]+\.) (.+)$/s.exec(text) ?? [];
   if (what && rest && TOLD[what]) return `${TOLD[what]} ${told(rest)}`;
+  // The field is named first, then what is wrong with its type.
+  const [, field, wrong] = /^([\w:-]+\/[\w-]+\.[\w-]+): (.+)$/s.exec(text) ?? [];
+  if (field && wrong) return `${field}\u00a0: ${told(wrong)}`;
   return COUNTED.reduce((s, [en, fr]) => s.replace(en, fr), text)
     .replace(/\b1 (\w+)\(s\)/g, "1 $1")
     .replace(/\(s\)/g, "s");

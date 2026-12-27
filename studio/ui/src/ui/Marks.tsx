@@ -14,6 +14,7 @@ import { Unseen } from "./text";
 export const KIND: Record<Marked, [one: string, many: string]> = {
   feature: ["Feature", "Features"],
   constraint: ["Constraint", "Constraints"],
+  contract: ["Contract", "Contracts"],
   data: ["Data", "Data"],
   mechanism: ["Mechanism", "Mechanisms"],
   criterion: ["Acceptance criterion", "Acceptance criteria"],
@@ -21,6 +22,7 @@ export const KIND: Record<Marked, [one: string, many: string]> = {
 export const SAYS: Record<Marked, string> = {
   feature: "what the product does",
   constraint: "what must always hold",
+  contract: "what two applications send each other",
   data: "what is kept, and its shape",
   mechanism: "how it works",
   criterion: "how it is checked",
@@ -29,6 +31,7 @@ export const SAYS: Record<Marked, string> = {
 export const PLAIN: Record<Marked, string> = {
   feature: "flag",
   constraint: "octagon-minus",
+  contract: "handshake",
   data: "database",
   mechanism: "cog",
   criterion: "clipboard-check",
@@ -47,6 +50,7 @@ const frame = cva({
     kind: {
       feature: { borderRadius: "sm" },
       criterion: { borderRadius: "sm" },
+      contract: { clipPath: "polygon(16% 5%, 100% 5%, 84% 95%, 0 95%)" },
       data: { borderRadius: "50%" },
       constraint: { clipPath: "polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%)" },
       mechanism: { clipPath: "polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%)" },

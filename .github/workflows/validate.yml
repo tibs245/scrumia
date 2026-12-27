@@ -138,6 +138,8 @@ jobs:
           cargo build --manifest-path studio/Cargo.toml --workspace
           PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
           NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
+      - name: Read the contracts and the data of the example shop
+        run: NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/shop.js studio/target/debug/scrumia-spec
       - name: Drive the real window
         run: xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio
 

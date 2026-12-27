@@ -186,6 +186,7 @@ export const useSetUpModule = (o?: Options<void, { module: string; folder: strin
   useWrite((x) => ask("set_up_module", x), COMPOSED, o);
 export const useInstallModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("install_module", x), COMPOSED, o);
 export const useUpdateModule = (o?: Options<void, { module: string }>) => useWrite((x) => ask("update_module", x), COMPOSED, o);
+export const useWriteContracts = (o?: Options<boolean, { form: string }>) => useWrite((x) => ask("write_contracts", x), ["workspace"], o);
 export const useMoveProposal = (o?: Options<void, { id: string; to: string; reason: string; mark: string }>) =>
   useWrite((x) => ask("decide", x), SPECS, o);
 export const useApprove = (o?: Options<Opened, { id: string; mark: string }>) => useWrite((x) => ask("approve", x), SPECS, o);

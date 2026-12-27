@@ -1,15 +1,17 @@
 import { Dialog } from "@ark-ui/react/dialog";
 import { type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { css, cva } from "styled-system/css";
+import { FormInside } from "~/features/contracts/Forms";
 import { allSteps, crossing } from "~/features/journeys/ways";
 import { PromptButton } from "~/features/prompt/Prompt";
 import { cx } from "~/lib/cx";
 import { number, t, worded } from "~/lib/language";
-import { once, useProject } from "~/lib/model";
+import { hasForm, isForm, once, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { useStore } from "~/lib/store";
 import type { Brick, Fact } from "~/lib/types";
 import { Button, LinkButton } from "~/ui/controls";
+import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { band, grow, Row, Stack } from "~/ui/layout";
 import { BrickLink, BrickLinks, Go, Links } from "~/ui/links";
@@ -85,7 +87,7 @@ const Listed = ({ title, some, children }: { title: string; some: boolean; child
 /** What it asks for, in the sentences of its summary; a rule nobody summed up comes under its name. */
 function Asked({ b }: { b: Brick }) {
   const m = useProject();
-  const asked = b.facts.filter((f) => !["Criteria", "Why", "Scope"].includes(f.view));
+  const asked = b.facts.filter((f) => !isForm(f) && !["Criteria", "Why", "Scope"].includes(f.view));
   const lines = new Map<string, { name?: string; old?: boolean }>();
   for (const f of asked) {
     const short = m.summed(b, f);
@@ -134,6 +136,7 @@ function Inside({ b }: { b: Brick }) {
           <Row>
             <b>{kindWord(b.kind)}</b>
             <AreaTag area={m.area(b.area)} />
+            <BrickFresh id={b.id} />
           </Row>
           <Dialog.Title asChild>
             <H2 lang="">
@@ -165,7 +168,8 @@ function Inside({ b }: { b: Brick }) {
                 <Reasons b={b} />
               </Listed>
             )}
-            <Listed title={t("What it asks for")} some>
+            {hasForm(b) && <FormInside b={b} />}
+            <Listed title={t("What it asks for")} some={b.facts.some((f) => !isForm(f) && !["Criteria", "Why", "Scope"].includes(f.view))}>
               <Asked b={b} />
             </Listed>
           </>
