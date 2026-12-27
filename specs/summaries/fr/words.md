@@ -1024,3 +1024,5 @@
   - web, coché
 - What is a contract between two apps written in?
   - Comment écrit-on un contrat entre deux applications ?
+- Say by paths what may merge without a person
+  - Dire par des chemins ce qui peut fusionner sans une personne
