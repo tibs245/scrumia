@@ -103,12 +103,14 @@ fn what_changed_is_named_whatever_the_path() {
     let p = Place::new();
     let at = p.ana();
     write(&at, "specs/été dernier.md", "x");
-    write(&at, "a\"b.txt", "x");
-    git(&at, &["add", "a\"b.txt"]);
+    // Windows forbids the one git quotes.
+    let odd = if cfg!(windows) { "a'b.txt" } else { "a\"b.txt" };
+    write(&at, odd, "x");
+    git(&at, &["add", odd]);
     write(&at, RULE, "changed");
     fs::remove_file(at.join("notes.txt")).unwrap();
     let expected =
-        [("a\"b.txt", "added", false), ("notes.txt", "removed", false), (RULE, "changed", true), ("specs/été dernier.md", "added", true)];
+        [(odd, "added", false), ("notes.txt", "removed", false), (RULE, "changed", true), ("specs/été dernier.md", "added", true)];
     assert_eq!(changed(&at), expected.map(|(p, w, s)| (p.to_string(), w, s)));
     // Taken out of git and still there: it changed, once.
     git(&at, &["rm", "-q", "--cached", FEATURE]);
@@ -259,18 +261,18 @@ fn recording_takes_the_files_named_and_no_other() {
     write(&at, "staged.txt", "someone else's");
     write(&at, "notes.txt", "two\n");
     git(&at, &["add", "staged.txt", "notes.txt"]);
-    write(&at, "*.txt", "a name git would read as many");
+    write(&at, "[l]eft.txt", "a name git would read as another");
     write(&at, "specs/été.md", "x");
     write(&at, "left.txt", "x");
     fs::remove_file(at.join(RULE)).unwrap();
-    refused(workspace::record(&at, " \n", &paths(&["*.txt"])), "Say in a few words");
+    refused(workspace::record(&at, " \n", &paths(&["[l]eft.txt"])), "Say in a few words");
     refused(workspace::record(&at, "x", &[]), "at least one file");
-    refused(workspace::record(&at, "x", &paths(&["*.txt", "specs"])), "`specs` is not among the changed files");
-    let said = workspace::record(&at, "--amend\n\nwhy", &paths(&["*.txt", "specs/été.md", RULE])).unwrap();
+    refused(workspace::record(&at, "x", &paths(&["[l]eft.txt", "specs"])), "`specs` is not among the changed files");
+    let said = workspace::record(&at, "--amend\n\nwhy", &paths(&["[l]eft.txt", "specs/été.md", RULE])).unwrap();
     assert_eq!(said, "Recorded 3 files on `a`, on this machine only until you send.");
     assert_eq!(
         git(&at, &["-c", "core.quotePath=false", "show", "--format=%B", "--name-status", "--no-renames", "HEAD"]),
-        format!("--amend\n\nwhy\n\n\nA\t*.txt\nD\t{RULE}\nA\tspecs/été.md")
+        format!("--amend\n\nwhy\n\n\nA\t[l]eft.txt\nD\t{RULE}\nA\tspecs/été.md")
     );
     assert_eq!(git(&at, &["rev-list", "--count", "HEAD"]), "2");
     assert_eq!(status(&at), "M  notes.txt\nA  staged.txt\n?? left.txt");
