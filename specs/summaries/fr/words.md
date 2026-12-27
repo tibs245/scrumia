@@ -1098,3 +1098,81 @@
   - web &gt; api
 - web, mobile &gt; api
   - web, mobile &gt; api
+- (cart) Pay the basket
+  - (cart) Payer le panier
+- + Add a rule
+  - + Ajouter une règle
+- + Constraint: fair pri
+  - + Contrainte : prix ju
+- Acceptance criteria
+  - Critères d'acceptation
+- Edit
+  - Modifier
+- Given
+  - Étant donné
+- In short
+  - En bref
+- Its area
+  - Son domaine
+- Its name
+  - Son nom
+- Largest
+  - Le plus grand
+- Make a new one
+  - En créer un nouveau
+- Pay the basket
+  - Payer le panier
+- Rules already shared
+  - Règles déjà partagées
+- Rules of another feature, to share
+  - Règles d'une autre fonctionnalité, à partager
+- Sale v
+  - Vente v
+- Save
+  - Enregistrer
+- Say why it exists
+  - Dire pourquoi elle existe
+- Search: fair pri_
+  - Rechercher : prix ju_
+- Smallest
+  - Le plus petit
+- Still right?
+  - Toujours juste ?
+- Still to do before saving
+  - Encore à faire avant d'enregistrer
+- The price shown is the price paid
+  - Le prix affiché est le prix payé
+- The total is always visible.
+  - Le total est toujours visible.
+- The total stays in sight
+  - Le total reste visible
+- The total stays in sight while the basket is long.
+  - Le total reste visible quand le panier est long.
+- The total stays in sight.
+  - Le total reste visible.
+- The whole sentence
+  - La phrase complète
+- Then
+  - Alors
+- Type
+  - Type
+- Undo my changes
+  - Annuler mes changements
+- Unlink
+  - Retirer le lien
+- What can be changed by hand in the studio?
+  - Que peut-on changer à la main dans le studio ?
+- What it relies on
+  - Ce sur quoi elle s'appuie
+- When
+  - Quand
+- Whole number v
+  - Nombre entier v
+- Yes
+  - Oui
+- a basket
+  - un panier
+- one order is placed
+  - une seule commande est passée
+- the button is pressed twice
+  - on appuie deux fois sur le bouton

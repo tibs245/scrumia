@@ -41,7 +41,6 @@
 - `cost-delete`: Deleting the repository does not delete the store, which stays where the method put it.
 - `cost-same-name`: Two projects of the same `<owner>/<repo>` on one machine share a key. The collision is reported, never resolved silently: the operator installs them under distinct paths, or attaches an existing store to the second.
 - `answers-no-lock-only`: Of the three mechanisms `docs/adr/0008` names (two writers, no lock, no consistency constraint), this feature answers one: no lock. Two writers is the ticket-file record's to answer; no consistency constraint is the index's, plus the high-water mark in the ticket-file record. A mechanism left unanswered by the part of the design that owes it stops the design there.
-
 - `no-screen-no-personal-data`: The store has no interface and its ticket files hold no personal data: their contents are the user's own. The lock and the one-machine precondition are its threat model.
 
 ## Data

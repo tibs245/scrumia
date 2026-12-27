@@ -24,3 +24,4 @@
 - `escape-gives-the-focus-back` [277ecb39]: Escape closes the search and gives the focus back to the link that opened it.
 - `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.
 - `menu-folded-by-choice` [4ec0ae80]: A folded menu stays folded the next time.
+- `previous, back-to-where-one-was` [99161388]: Previous names the page you came from, and brings you back exactly where you were.

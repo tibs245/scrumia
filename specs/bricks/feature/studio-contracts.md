@@ -5,6 +5,7 @@
 - uses: data/contract
 - uses: constraint/computed-never-stored
 - leads: feature/studio-map (a contract or a kind of data is read whole)
+- leads: feature/studio-editing (a contract or a kind of data is created)
 - leads: feature/studio-settings (what the contracts are built with is chosen)
 - reached: anywhere
 - sketch: sketches/studio-contracts.html

@@ -1,0 +1,24 @@
+- `value` [8061d335]: See a wrong or missing sentence, and correct it where you read it. No editor, no format to know, no agent to ask.
+- `origin` [7483afff]: Asked for by someone who reads the specs in the studio all day.
+- `measure` [00e0572e]: Nothing measures it today. The sign to watch: small corrections no longer go through an agent.
+- `drawings-and-journeys` [895bdee0]: The drawing of a screen and the journeys are not edited here yet.
+- `only-what-changed-moves` [edb63291]: Saving touches only the lines you changed. Everything is saved together, or nothing is.
+- `nothing-broken-is-saved` [b5b8662d]: The page lists what is still missing. What would break the specs is refused, with the reason.
+- `never-over-somebody-else, changed-meanwhile` [1b220b0b]: If somebody changed the same file meanwhile, nothing is written over their work. The page says so.
+- `a-name-is-followed` [da6ce8c9]: A rule can change its name or its place: whatever named it follows.
+- `a-module-is-read-only` [71097b91]: What comes with a module is read here, and changed in the module.
+- `drafts-wait, left-and-found-again` [31f5d117]: You can go and read another page: what you were writing waits for you, until the window is closed.
+- `where-it-opens` [d1bd7301]: An Edit button on each page, and on each unfolded rule. A shared rule says how many features it touches.
+- `one-line-at-a-time` [17d5d6ef]: One line for each sentence. You open the one you want to change.
+- `short-sentence-asked-again` [f81d68ef]: When you change the full sentence, the page asks whether the short one is still right.
+- `three-steps-of-a-criterion` [2c7b0a4c]: A criterion is written in three steps: given, when, then.
+- `a-type-is-chosen` [d17119c6]: You choose the type of a field in a list, then fill in its limits.
+- `link-by-searching` [64bd1ab5]: Type a few words to find a constraint, a contract, a rule or a criterion already there, and link it.
+- `share-a-rule, rule-taken-out-and-shared` [460e5b8b]: You can also take a rule from another feature: it becomes shared, written once for both.
+- `make-on-the-way, linked-to-something-new` [f3dc58a8]: Nothing fits? Create it on the spot, with the words you typed. It is already linked.
+- `start-from-nothing, contract-from-nothing` [97be0f2d]: The Create button starts a feature, a constraint, a contract, a mechanism or a kind of data.
+- `edit-an-area` [c4df82b3]: An area can change its name, its icon and its colour. Its features follow.
+- `delete, relied-on` [a96d8a80]: You can delete what nothing uses. Otherwise the page says who uses it.
+- `one-writer` [ddfd9b6c]: The window writes no file itself: one engine does it, and reads it back to check.
+- `one-sentence-rewritten` [bc46624c]: One sentence corrected: one line changes in the file, no more.
+- `narrow-and-french` [eb373451]: The pages that write hold on a narrow window, in French and in large letters.

@@ -32,13 +32,18 @@
 - `feature/studio-analysis > feature/studio-map` [3ad1cd8c]: on lit une fonctionnalité ou une de ses briques
 - `feature/studio-branches > feature/studio-map` [db464d84]: on ouvre une brique modifiée
 - `feature/studio-branches > feature/decision-register` [c9f19c8d]: on ouvre une décision de la branche
+- `feature/studio-contracts > feature/studio-editing` [156a8e8b]: on crée un contrat ou une donnée
 - `feature/studio-documentation > feature/studio-links` [ba60b502]: une page contient une adresse du projet
+- `feature/studio-editing > feature/studio-map` [0c5f4c97]: on enregistre ce qu'on a écrit, et on le lit
+- `feature/studio-editing > feature/studio-home` [e7276ffb]: on abandonne ce qu'on créait
 - `feature/studio-home > feature/studio-map` [2ca9afe9]: on lit une fonctionnalité en entier
 - `feature/studio-home > feature/decision-register` [7d50382e]: on ouvre une question en attente
 - `feature/studio-home > feature/studio-proposals` [dc4d1cc5]: on ouvre une idée en attente
 - `feature/studio-home > feature/studio-projects` [fdb8fac4]: il n'y a aucun projet à ouvrir
+- `feature/studio-home > feature/studio-editing` [1f5101af]: on crée quelque chose
 - `feature/studio-journeys > feature/studio-map` [8c6d38e8]: on ouvre un écran du parcours
 - `feature/studio-map > feature/studio-home` [f5a2f231]: on choisit le domaine de la fonctionnalité
+- `feature/studio-map > feature/studio-editing` [3b1c45e2]: on corrige une de ses phrases
 - `feature/studio-map > feature/studio-analysis` [51e628df]: on ouvre l'onglet de son analyse
 - `feature/studio-map > feature/studio-board` [3bc614d2]: on ouvre l'onglet de ses tickets
 - `feature/studio-map > feature/decision-register` [81efe921]: on ouvre une décision qui la concerne

@@ -6,6 +6,7 @@
 - uses: constraint/computed-never-stored
 - uses: data/summary
 - leads: feature/studio-home (the area of the feature is chosen)
+- leads: feature/studio-editing (a sentence of it is corrected)
 - leads: feature/studio-analysis (the tab of its weight is opened)
 - leads: feature/studio-board (the tab of its tickets is opened)
 - leads: feature/decision-register (a decision about it is opened)

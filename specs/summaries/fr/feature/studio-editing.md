@@ -1,0 +1,26 @@
+# Écrire les spécifications à la main [80215332]
+
+- `value` [9bce36c5]: Une phrase est fausse ou manque ? Vous la corrigez là où vous la lisez. Sans éditeur, sans format à connaître, sans agent.
+- `origin` [07133db8]: Demandé par une personne qui lit les spécifications dans le studio toute la journée.
+- `measure` [0eaa8ffd]: Rien ne le mesure aujourd'hui. Le signe à guetter : les petites corrections ne passent plus par un agent.
+- `drawings-and-journeys` [e7086ef6]: Le dessin d'un écran et les parcours ne se modifient pas encore ici.
+- `only-what-changed-moves` [73278443]: Enregistrer ne touche que les lignes changées. Tout s'enregistre ensemble, ou rien.
+- `nothing-broken-is-saved` [9c722ea8]: La page liste ce qui manque encore. Ce qui casserait les spécifications est refusé, avec la raison.
+- `never-over-somebody-else, changed-meanwhile` [039e33e2]: Si quelqu'un a changé le même fichier entre-temps, son travail n'est pas écrasé. La page le dit.
+- `a-name-is-followed` [977306dd]: Une règle peut changer de nom ou de place : tout ce qui la citait suit.
+- `a-module-is-read-only` [0fea8752]: Ce qui vient d'un module se lit ici, et se change dans le module.
+- `drafts-wait, left-and-found-again` [8ef450f2]: Vous pouvez aller lire une autre page : ce que vous écriviez vous attend, tant que la fenêtre est ouverte.
+- `where-it-opens` [3b35be27]: Un bouton Modifier sur chaque page, et sur chaque règle dépliée. Une règle partagée dit combien de fonctionnalités elle touche.
+- `one-line-at-a-time` [a74ebd12]: Une ligne par phrase. Vous ouvrez celle que vous voulez changer.
+- `short-sentence-asked-again` [3cbb3e5d]: Quand vous changez la phrase complète, la page demande si la courte est toujours juste.
+- `three-steps-of-a-criterion` [e491c151]: Un critère s'écrit en trois étapes : étant donné, quand, alors.
+- `a-type-is-chosen` [20964b56]: Vous choisissez le type d'un champ dans une liste, puis vous remplissez ses limites.
+- `link-by-searching` [3656d7be]: Tapez quelques mots pour trouver une contrainte, un contrat, une règle ou un critère déjà là, et le relier.
+- `share-a-rule, rule-taken-out-and-shared` [06d0cf48]: Vous pouvez aussi prendre une règle d'une autre fonctionnalité : elle devient partagée, écrite une seule fois pour les deux.
+- `make-on-the-way, linked-to-something-new` [62bd77d4]: Rien ne convient ? Créez-le sur place, avec les mots déjà tapés. Il est déjà relié.
+- `start-from-nothing, contract-from-nothing` [a0da1b9c]: Le bouton Créer commence une fonctionnalité, une contrainte, un contrat, un mécanisme ou une donnée.
+- `edit-an-area` [d0b69148]: Un domaine peut changer de nom, d'icône et de couleur. Ses fonctionnalités suivent.
+- `delete, relied-on` [f2949860]: Vous pouvez supprimer ce que rien n'utilise. Sinon, la page dit qui l'utilise.
+- `one-writer` [e36dcfc0]: La fenêtre n'écrit aucun fichier elle-même : un seul moteur s'en charge, et relit pour vérifier.
+- `one-sentence-rewritten` [c22ef7e5]: Une phrase corrigée : une seule ligne change dans le fichier.
+- `narrow-and-french` [b12a43eb]: Les pages d'édition tiennent dans une fenêtre étroite, en français et en lettres larges.

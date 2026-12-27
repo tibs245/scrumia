@@ -1,0 +1,59 @@
+# Writing the specs by hand
+
+- icon: pencil
+- area: Specs and studio
+- uses: data/brick
+- uses: data/summary
+- uses: data/contract
+- leads: feature/studio-map (what was written is saved and read)
+- leads: feature/studio-home (writing something new is given up)
+- reached: anywhere
+- sketch: sketches/studio-editing.html
+
+## Why
+
+- `value`: For whoever sees a sentence that is wrong or missing, and knows what it should say. They correct it where they read it, without an editor, without the format of the files, and without asking an agent.
+- `origin`: Asked for by the first person who reads specs in the studio all day: most of what is shown should be open to a hand.
+- `measure`: Not instrumented today; read by watching whether small corrections still go through an agent.
+
+## Scope
+
+- `drawings-and-journeys` (out): The drawing of a screen, its sizes and the parameters of a shared brick are changed by an agent or in an editor. So is a journey.
+
+## Rules
+
+- `only-what-changed-moves`: Saving writes the lines that changed and leaves every other line of the file as it was. All that was written together is saved together, or nothing is.
+- `nothing-broken-is-saved`: What would make the specs no longer hold is refused, and the screen says what is wrong. What is still missing is listed before anyone presses Save, and choosing one leads to it.
+- `never-over-somebody-else`: What an agent or a person changed in the files since the page was opened is not written over. The page says so, and offers to start again from what they say now.
+- `a-name-is-followed`: A rule that takes another name, or goes to another brick, is followed everywhere it was named: what replaces it, the summaries, the drawings, the journeys, the decisions and the ideas.
+- `a-module-is-read-only`: A brick that comes with a module has no Edit button: it is changed in its module.
+- `drafts-wait`: What is written and not saved waits while the person reads other pages, and is there when they come back. It does not outlive the window.
+
+## Screen
+
+- `where-it-opens`: Every page about a brick has an Edit button, and so has every rule once unfolded, which opens on that rule. A rule that comes from a shared brick opens that brick, and says how many features it touches.
+- `one-line-at-a-time`: A brick is shown by its parts, each sentence on one line. Opening a line shows its full sentence, the short one read first, and what the line is about. The parts it does not have are offered by name below.
+- `short-sentence-asked-again`: When the full sentence changes and the short one does not, the screen asks whether the short one is still right. Nobody answers, and it is marked to be checked.
+- `three-steps-of-a-criterion`: A criterion is written in three fields, given, when and then, and a fourth for its test. One written another way stays one sentence.
+- `a-type-is-chosen`: A field of a contract or of a kind of data chooses its type in a list, and is asked the limits that type needs.
+- `link-by-searching`: One field finds what is already there by a few words: a constraint, a mechanism, a contract, a kind of data, or one of their rules or criteria. Choosing a rule links the brick that holds it. What is linked already is said, and cannot be chosen twice.
+- `share-a-rule`: The same field finds the rules of the other features. Choosing one takes it out into a shared brick that both link to. The only criterion of a feature stays where it is.
+- `make-on-the-way`: When nothing fits, the last choices make what was typed: a constraint, a mechanism, a contract or a kind of data. It opens lower on the same page, already linked, already named, and asks only for what it cannot do without.
+- `start-from-nothing`: A Create button on the features, on the contracts and on the data, and the quick search, start a new one of any kind.
+- `edit-an-area`: The page of an area changes its name, its icon, its colour and what it covers. The features that are in it follow.
+- `delete`: A brick nothing relies on can be deleted, after one question. When something does, the screen says what.
+
+## Technical
+
+- `one-writer`: The window never writes a file itself: the engine reads what is sent, writes it in the format of the specs, reads it back, and compares.
+
+## Criteria
+
+- `one-sentence-rewritten` (nominal): Given a feature, when one sentence is rewritten and saved, then its file holds the new sentence and every other line is the same. Test: `studio/tests/editing.js`.
+- `linked-to-something-new` (nominal): Given words nothing answers, when a constraint is made from them and saved, then its file is there and the feature uses it. Test: `studio/tests/editing.js`.
+- `rule-taken-out-and-shared` (nominal): Given a criterion of another feature, when it is chosen to be shared, then a new brick holds it, both features use that brick, and neither repeats it. Test: `studio/tests/editing.js`.
+- `contract-from-nothing` (nominal): Given nothing, when a contract is filled in field by field and saved, then its file holds each type with its limits. Test: `studio/tests/editing.js`.
+- `left-and-found-again` (limit): Given a sentence not saved, when another page is read, then the sentence is still there on the way back. Test: `studio/tests/editing.js`.
+- `changed-meanwhile` (limit): Given a file changed since the page was opened, when the page is saved, then nothing is written. Test: `what_changed_meanwhile_is_not_written_over`.
+- `relied-on` (limit): Given a brick others use, when its deletion is asked for, then it is refused and they are named. Test: `a_brick_goes_once_nothing_relies_on_it`.
+- `narrow-and-french` (a11y): Given a narrow window, French and the widest letters, when the pages that write are opened, then nothing leaves the screen sideways and nothing is left in English. Test: `studio/tests/editing.js`.
