@@ -11,7 +11,9 @@ modules:
     params:
       autonomy:
         level: guided
-        auto_merge: []
+        merge_without_person:
+          allow: []
+          never: []
       project: "ScrumIA"
       project_number: 6
       columns:
@@ -45,6 +47,8 @@ modules:
         labels:
           scope_prefix: "scope/"
           risk_prefix: "risk/"
+        order: [sonnet, opus, fable]   # weakest first; scrumia-pick-model refuses a cell that descends it
+        ceiling: opus
         matrix:
           S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
           M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
@@ -53,7 +57,7 @@ modules:
       escalation:
         to_human:
           - disagreement between roles
-          - missing business rule
+          - missing business rule          # once the business role, asked first, cannot answer
           - contract change consumed by another app
       sprint:
         max_tickets: 5
@@ -85,7 +89,10 @@ apps:
       "tibs245/scrumia:scrumia-html-css": {}
       "tibs245/scrumia:scrumia-impl-rust": {}
       "tibs245/scrumia:scrumia-tdd": {}
-      "tibs245/scrumia:scrumia-solid-principles": {}
+      "tibs245/scrumia:scrumia-solid-principles":
+        params:
+          generic: [ui/src/ui, ui/src/lib]
+          assembles: [ui/src/app]
       "tibs245/scrumia:scrumia-functional-programming": {}
 
 settings:
@@ -102,10 +109,13 @@ settings:
     roles:
       - name: manager
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: business
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: tech
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: designer
         enabled: true
-        from: scrumia-design
+        from: tibs245/scrumia:scrumia-design
