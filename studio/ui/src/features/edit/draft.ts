@@ -2,7 +2,7 @@ import { plain } from "~/lib/closeness";
 import { t } from "~/lib/language";
 import { isTyped, type Model } from "~/lib/model";
 import { createStore } from "~/lib/store";
-import type { Args, Brick, Fact, Kind, Move, View } from "~/lib/types";
+import type { Args, Asking, Brick, Fact, Kind, Move, View } from "~/lib/types";
 import { isWhole, NO_TYPE, type Typed, typedOf, typeText } from "./types";
 
 /** One sentence of a brick, while somebody writes it. */
@@ -309,6 +309,58 @@ export const drop = (all: Draft[], gone: Draft): Draft[] =>
       uses: d.uses.filter((u) => u.id !== idOf(gone)),
       lines: d.lines.map((l) => (l.type?.of === idOf(gone) ? { ...l, type: { ...l.type, of: "" } } : l)),
     }));
+
+const COMPARED: View[] = ["Rules", "Screen", "Technical", "Contract", "Data", "Criteria"];
+/** What is new in them, to be compared with what is written: each brick made, each sentence added or reworded. */
+export const askedOf = (m: Model, all: Draft[]): Asking[] =>
+  all.flatMap((d, i) => {
+    const lines = d.lines.filter((l) => {
+      const was = m.bricks.get(d.id)?.facts.find((f) => f.name === (l.from?.split(".")[1] ?? l.name));
+      // A rule moved to a shared brick is there already, by definition.
+      const moved = l.from != null && !l.from.startsWith(`${d.id}.`);
+      const whole = l.text.trim().split(/\s+/).length > 2 && !/^Given ,|, when ,|, then \./.test(l.text);
+      return COMPARED.includes(l.view) && !l.gone && !moved && whole && was?.text !== l.text.trim();
+    });
+    const said = d.lines.filter((l) => l.text.trim() && l.from == null).map((l) => l.text.trim());
+    const brick =
+      isNew(d) && d.title.trim() && !d.lines.some((l) => l.from)
+        ? [{ key: `brick ${i}`, text: [d.title.trim(), ...said].join("\n"), whole: true }]
+        : [];
+    const name = (l: Line) => (l.name || nameFrom(l.text, [])).replaceAll("-", " ");
+    return [
+      ...brick,
+      ...lines.map((l) => ({ key: `line ${l.key}`, text: `${d.title}\n${name(l)}: ${l.text.trim()}`, criterion: l.view === "Criteria" })),
+    ];
+  });
+
+/** What was being written gives way to what is already there. Null when only a person can tell how. */
+export function takenInstead(m: Model, all: Draft[], key: string, at: string): Draft[] | null {
+  const [top] = all;
+  const r = m.rule(at);
+  if (!top || !r || top.kind === "data") return null;
+  const { b, f } = r;
+  const use = { id: b.id, args: Object.fromEntries(b.params.map((p) => [p, ""])) };
+  const linked = (d: Draft) => (d.uses.some((u) => u.id === b.id) ? d : { ...d, uses: [...d.uses, use] });
+  const loops = b.id === top.id || (m.bricks.get(top.id)?.reaches ?? []).includes(b.id);
+  const [what, n] = [key.split(" ")[0], Number(key.split(" ")[1])];
+  if (what === "brick") {
+    const made = all[n];
+    if (!made || made === top || b.kind !== made.kind || loops) return null;
+    const [first, ...others] = drop(all, made) as [Draft, ...Draft[]];
+    return [linked(first), ...others];
+  }
+  const line = top.lines.find((l) => l.key === n);
+  if (!line || b.module || loops) return null;
+  // Written in the file already, it is taken away where it can be seen and put back.
+  const without = {
+    ...top,
+    lines: line.fresh ? top.lines.filter((l) => l !== line) : top.lines.map((l) => (l === line ? { ...l, gone: true } : l)),
+  };
+  const rest = all.slice(1);
+  if (b.kind !== "feature") return [linked(without), ...rest];
+  if (f.view === "Criteria" && b.facts.filter((x) => x.view === "Criteria").length === 1) return null;
+  return shareRule(m, [without, ...rest], b, f, (m.summed(b, f)?.text ?? f.text).replace(/[`.]/g, ""));
+}
 
 /** What somebody is writing, by the page it is written on. Left for another page, it is still there on the way back. */
 export type Work = { all: Draft[] };

@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo } from "react";
 import { css } from "styled-system/css";
 import { go } from "~/app/router";
+import { SaidTwice } from "~/features/near/Near";
 import { cx } from "~/lib/cx";
 import { number, plural, rich, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
@@ -185,6 +186,7 @@ export function AnalysisScreen() {
           ))}
         </ul>
       </Panel>
+      <SaidTwice />
       <Part sign="chart-column" title={t("From the heaviest to the lightest")} n={all.length}>
         <Legend explained />
         <Soft measure>

@@ -2,7 +2,10 @@
 
 use scrumia_spec::board::{self, Board};
 use scrumia_spec::decision;
+use scrumia_spec::index::Patience;
+use scrumia_spec::model::Model;
 use scrumia_spec::module::{self, Composition, Parts};
+use scrumia_spec::near::{self, How, Near, Written};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
 use scrumia_spec::{
@@ -10,10 +13,12 @@ use scrumia_spec::{
     translate, workspace, Project,
 };
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::Mutex;
-use std::time::SystemTime;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, SystemTime};
 use tauri::State;
 use tauri_plugin_dialog::DialogExt;
 
@@ -28,7 +33,40 @@ struct Waiting(Mutex<Option<projects::Doubt>>);
 /// studio. Asking takes a second, so it is asked again only when the configuration moved.
 struct Asked(Mutex<Option<(Stamp, Answer)>>);
 type Stamp = Vec<(PathBuf, Option<SystemTime>)>;
-type Answer = (Composition, Result<serde_json::Map<String, serde_json::Value>, String>);
+type Answer = (Composition, Result<serde_json::Map<String, serde_json::Value>, String>, Result<Model, String>);
+
+/// Whether the model is being given what it never read. Once at a time, whatever the screens ask.
+#[derive(Default)]
+struct Reading(Arc<AtomicBool>);
+
+impl Reading {
+    /// Everything written, ready to be compared. Nobody waits for a first reading: words are compared
+    /// meanwhile, and the rest is read behind.
+    fn written(&self, root: &Path, asked: &Asked) -> Result<(Project, Written), String> {
+        let (composition, _, model) = asked.get(root)?;
+        let project = Project::open_with(root, &composition)?;
+        let busy = self.0.load(Ordering::SeqCst);
+        let patience = if busy { Patience::None } else { Patience::For(Duration::ZERO) };
+        let written = Written::read(root, &project, model.clone(), patience, |_, _| {});
+        let left = written.how.lack.is_none() && written.how.read < written.how.all;
+        let first = left && self.0.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_ok();
+        if let Some(model) = model.ok().filter(|_| first) {
+            let (root, project, busy) = (root.to_path_buf(), project.clone(), self.0.clone());
+            std::thread::spawn(move || {
+                // Why it stopped is said to the next who asks.
+                Written::read(&root, &project, Ok(model), Patience::All, |_, _| {});
+                busy.store(false, Ordering::SeqCst);
+            });
+        }
+        Ok((project, written))
+    }
+}
+
+#[derive(Serialize)]
+struct Compared<T> {
+    near: T,
+    how: How,
+}
 
 /// The addresses this window was given beside the project's links: the tickets on screen and
 /// the pull requests. They can be opened, and no other.
@@ -75,14 +113,16 @@ impl Asked {
         // Each takes half a second: they are asked together.
         let answer = std::thread::scope(|s| {
             let settings = s.spawn(|| module::project_settings(root, true));
+            let model = s.spawn(|| Model::of(root));
             let composition = module::compose(root);
-            (composition, settings.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into())))
+            let model = model.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into()));
+            (composition, settings.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into())), model)
         });
         *kept = Some((stamp, answer.clone()));
         Ok(answer)
     }
     fn parts(&self, root: &Path) -> Result<Parts, String> {
-        let (composition, settings) = self.get(root)?;
+        let (composition, settings, _) = self.get(root)?;
         Ok(module::parts(root, &composition, &settings))
     }
 }
@@ -131,6 +171,41 @@ fn find(root: State<Root>, asked: State<Asked>, query: String) -> Result<Vec<sea
     let mut hits = search::find(&project, &query, 12);
     hits.extend(documentation::find(&asked.parts(&root)?.pages, &query, 5));
     Ok(hits)
+}
+
+/// What says nearly the same as a few words, whatever the words.
+#[tauri::command(async)]
+fn near(root: State<Root>, asked: State<Asked>, reading: State<Reading>, query: String) -> Result<Compared<Vec<Near>>, String> {
+    let (project, mut written) = reading.written(&root.get()?, &asked)?;
+    let near = written.search(&project, &query, near::RECORDS, near::OTHERS);
+    Ok(Compared { near, how: written.how })
+}
+
+/// What the sentences being written may repeat, by the name given to each.
+#[tauri::command(async)]
+fn while_writing(
+    root: State<Root>,
+    asked: State<Asked>,
+    reading: State<Reading>,
+    texts: Vec<near::Asked>,
+    except: String,
+) -> Result<Compared<BTreeMap<String, Vec<Near>>>, String> {
+    let (_, mut written) = reading.written(&root.get()?, &asked)?;
+    let near = written.while_writing(&texts, &except);
+    Ok(Compared { near, how: written.how })
+}
+
+/// What says something close to this brick, and is not tied to it.
+#[tauri::command(async)]
+fn beside(root: State<Root>, asked: State<Asked>, reading: State<Reading>, id: String) -> Result<Compared<Vec<[Near; 2]>>, String> {
+    let (project, written) = reading.written(&root.get()?, &asked)?;
+    Ok(Compared { near: written.beside(&project, &id, 4), how: written.how })
+}
+
+#[tauri::command(async)]
+fn duplicates(root: State<Root>, asked: State<Asked>, reading: State<Reading>) -> Result<Compared<Vec<[Near; 2]>>, String> {
+    let (project, written) = reading.written(&root.get()?, &asked)?;
+    Ok(Compared { near: written.duplicates(&project, None, 20), how: written.how })
 }
 
 /// Reaches the network, so it answers only when a tracker is installed and the person asks.
@@ -417,7 +492,7 @@ fn preferences() -> Result<serde_json::Value, String> {
 }
 
 #[tauri::command]
-fn prefer(changes: std::collections::BTreeMap<String, String>) -> Result<(), String> {
+fn prefer(changes: BTreeMap<String, String>) -> Result<(), String> {
     preferences::choose_all(&preferences::path()?, &changes.into_iter().collect::<Vec<_>>()).map(|_| ())
 }
 
@@ -437,9 +512,14 @@ fn main() {
         .manage(Waiting(Mutex::new(doubt)))
         .manage(Asked(Mutex::new(None)))
         .manage(Seen::default())
+        .manage(Reading::default())
         .invoke_handler(tauri::generate_handler![
             studio,
             find,
+            near,
+            while_writing,
+            beside,
+            duplicates,
             browse,
             tickets,
             page,

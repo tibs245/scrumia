@@ -1,7 +1,10 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::board;
+use scrumia_spec::index::Patience;
+use scrumia_spec::model::Model;
 use scrumia_spec::module::{self, Composition, Gone, Missing, Module, Parts};
+use scrumia_spec::near::Written;
 use scrumia_spec::proposal::{self, Change};
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{
@@ -71,7 +74,12 @@ impl Tree {
         self.git(&["commit", "-qm", "x"]);
     }
     fn cli(&self, args: &[&str]) -> (i32, String) {
-        let out = Command::new(env!("CARGO_BIN_EXE_scrumia-spec")).current_dir(&self.0).args(args).output().unwrap();
+        let out = Command::new(env!("CARGO_BIN_EXE_scrumia-spec"))
+            .env("SCRUMIA_COMPARE", "words")
+            .current_dir(&self.0)
+            .args(args)
+            .output()
+            .unwrap();
         (out.status.code().unwrap(), String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr))
     }
 }
@@ -1184,17 +1192,24 @@ fn what_presses_most_comes_first() {
     assert_eq!(decision::by_priority(&p).iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["stuck", "high", "low", "bell"]);
 }
 
+/// By words: what a machine that runs a model would answer is tested in `near.rs`.
+fn submit(root: &Path, kind: &str, id: &str, text: &str, seen: &[&str]) -> Result<String, Refused> {
+    let compared = |p: &Project| Written::read(root, p, Ok(Model::none()), Patience::None, |_, _| {});
+    act::submit(root, kind, id, text, seen, compared)
+}
+
 #[test]
 fn an_idea_already_settled_is_shown_before_anything_is_written() {
     let t = Tree::new(&[(BELL, &silent())]);
     let idea = "# Ring a bell when a question enters the inbox\n\n- state: undecided\n- reason: Questions wait and nobody notices them.\n- touches: feature/inbox\n";
-    let Err(Refused::Look(near)) = act::submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
-    assert_eq!(near[0].id, "bell");
+    let Err(Refused::Look(near, _)) = submit(&t.0, "proposal", "ring", idea, &[]) else { panic!("written without a look") };
+    // The records first, then the rules of the specs.
+    assert_eq!(near.iter().map(|n| n.id.as_str()).collect::<Vec<_>>(), ["bell", "feature/inbox.value"]);
     assert!(near[0].brief.contains("No, a number shows how many wait."));
     assert!(near[0].brief.contains("chosen by an agent alone, 2026-12-24"));
     assert!(!t.0.join("specs/proposals/ring.md").exists());
     assert!(t.cli(&["decisions", "nobody", "notices"]).1.starts_with("bell (decision)"));
-    act::submit(&t.0, "proposal", "ring", idea, &["bell"]).unwrap();
+    submit(&t.0, "proposal", "ring", idea, &["bell", "feature/inbox.value"]).unwrap();
     assert!(t.0.join("specs/proposals/ring.md").exists());
 }
 
@@ -1202,12 +1217,12 @@ fn an_idea_already_settled_is_shown_before_anything_is_written() {
 fn an_idea_that_resembles_nothing_goes_through() {
     let t = Tree::new(&[(BELL, &silent())]);
     let idea = "# Export the roadmap as a calendar\n\n- state: undecided\n- reason: Sprints have dates people want beside their meetings.\n- touches: feature/roadmap\n";
-    act::submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
-    assert!(matches!(act::submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
+    submit(&t.0, "proposal", "calendar", idea, &[]).unwrap();
+    assert!(matches!(submit(&t.0, "proposal", "calendar", &idea.replace("dates", "days"), &["calendar"]), Err(Refused::Invalid(_))));
     assert_eq!(t.read("specs/proposals/calendar.md"), idea);
     // A change written today is against today's wording: nothing else to run.
     let change = proposal_file("undecided", "", "- change `constraint/queue.two`: Two processes wait their turn.\n");
-    act::submit(&t.0, "proposal", "turns", &change, &["bell", "calendar"]).unwrap();
+    submit(&t.0, "proposal", "turns", &change, &["bell", "calendar"]).unwrap();
     assert!(t.read("specs/proposals/turns.md").contains(&format!("@{}", brick::fingerprint("Two processes are not protected."))));
 }
 

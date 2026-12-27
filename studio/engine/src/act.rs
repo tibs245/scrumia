@@ -5,6 +5,7 @@ use crate::decision::{self, Answer, Decision};
 use crate::edit::Edits;
 use crate::hand::{self, AreaDraft, Draft};
 use crate::module::{self, Composition};
+use crate::near::Written;
 use crate::person::{self, Person};
 use crate::project::Files;
 use crate::proposal::{self, Proposal, Ticket};
@@ -124,10 +125,46 @@ pub fn reread(root: &Path, id: &str, only: Option<&str>) -> Result<Vec<String>, 
 }
 
 /// Writes a new decision or proposal, once what resembles it has been looked at.
-pub fn submit(root: &Path, kind: &str, id: &str, text: &str, looked_at: &[&str]) -> Result<String, Refused> {
+pub fn submit(
+    root: &Path,
+    kind: &str,
+    id: &str,
+    text: &str,
+    looked_at: &[&str],
+    written: impl FnOnce(&Project) -> Written,
+) -> Result<String, Refused> {
     let invalid = |m: String| Refused::Invalid(vec![m]);
-    let (file, text) = submit::taken_in(Project::open(root).map_err(invalid)?, kind, id, text, looked_at)?;
+    let (file, text) = submit::taken_in(Project::open(root).map_err(invalid)?, kind, id, text, looked_at, written)?;
     crate::edit::Edits::one(file.clone(), text).save(root).map_err(invalid)?;
+    Ok(file)
+}
+
+/// Keeps another way of saying a decision or a proposal, so that it is noticed next time.
+pub fn say_otherwise(root: &Path, id: &str, words: &str) -> Result<String, String> {
+    let words = words.split_whitespace().collect::<Vec<_>>().join(" ");
+    if words.is_empty() {
+        return Err("which words? They are the way the same thing was said this time".into());
+    }
+    let mut project = Project::open(root)?;
+    let add = |all: &mut Vec<String>| {
+        if !all.contains(&words) {
+            all.push(words.clone())
+        }
+    };
+    let (d, x) = (project.decisions.remove(id), project.proposals.remove(id));
+    let (file, text) = match (d, x) {
+        (Some(_), Some(_)) => return Err(format!("`{id}` is a decision and a proposal: rename one of them")),
+        (Some(mut d), _) => {
+            add(&mut d.other_words);
+            (decision::path(id), decision::render(&d))
+        }
+        (_, Some(mut x)) => {
+            add(&mut x.other_words);
+            (proposal::path(id), proposal::render(&x))
+        }
+        _ => return Err(format!("no decision and no proposal `{id}`")),
+    };
+    Edits::one(file.clone(), text).save(root)?;
     Ok(file)
 }
 

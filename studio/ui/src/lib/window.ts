@@ -1,14 +1,17 @@
 import type { Sent } from "~/features/edit/draft";
 import type {
   AreaSent,
+  Asking,
   Board,
   Branch,
   BranchView,
+  Compared,
   Decider,
   Doubt,
   Followed,
   Hit,
   KnownProject,
+  Near,
   PullRequest,
   SettingValue,
   Studio,
@@ -32,6 +35,10 @@ type Commands = {
   tickets: (x: { finished: boolean }) => Board;
   page: (x: { id: string }) => string;
   find: (x: { query: string }) => Hit[];
+  near: (x: { query: string }) => Compared<Near[]>;
+  while_writing: (x: { texts: Asking[]; except: string }) => Compared<Record<string, Near[]>>;
+  beside: (x: { id: string }) => Compared<[Near, Near][]>;
+  duplicates: () => Compared<[Near, Near][]>;
   share: (x: { at: string }) => string;
   follow: (x: { link: string }) => Followed;
   preferences: () => Kept;

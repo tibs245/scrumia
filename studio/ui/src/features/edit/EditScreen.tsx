@@ -18,6 +18,7 @@ import { BrickLinks } from "~/ui/links";
 import { KIND, kindWord, Mark, SAYS } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { H1, H2, None, Prose, Soft } from "~/ui/text";
+import { AlreadyThere, Reminder, useAlready } from "./AlreadyThere";
 import { kindSign } from "./bits";
 import { blank, type Draft, draftOf, idOf, isChanged, isNew, keep, type Lack, lacks, sent, works } from "./draft";
 import { Beside, Parts } from "./Parts";
@@ -54,6 +55,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
   const [refused, setRefused] = useState<string[]>([]);
   const b = m.bricks.get(d.id);
   const changed = all.filter((x) => isChanged(m, x));
+  const already = useAlready(all, changed);
   const missing = changed.flatMap((x) => lacks(m, x));
   const stale = all.filter((x) => !isNew(x) && m.bricks.get(x.id)?.mark !== x.mark);
   const leave = (id: string) => {
@@ -107,6 +109,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
         </Stack>
       )}
       {b && <Remove b={b} onGone={() => leave("")} />}
+      <AlreadyThere {...already} all={all} onAll={onAll} />
       {work && changed.length > 0 && (
         <div className={bar} data-save="">
           {refused.length > 0 && (
@@ -147,6 +150,7 @@ function Writer({ at, first, line }: { at: string; first: (m: Model) => Draft; l
             <Button look="bare" onClick={giveUp}>
               {isNew(d) ? t("Give up") : t("Undo my changes")}
             </Button>
+            <Reminder {...already} />
             <Soft small className={css({ flex: "1 1 20ch" })}>
               {t("Not saved yet. You may go and look elsewhere: it waits here.")}
             </Soft>

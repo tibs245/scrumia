@@ -243,6 +243,14 @@ export type Board = {
 };
 export type Hit = { at: string; title: string; text: string; source: "brick" | "page" | "decision" | "proposal" | "journey" | "legacy" };
 
+/** Something already written that says nearly the same: a rule, a decision, a proposal, or a file. */
+export type Near = { id: string; kind: "decision" | "proposal" | "rule" | "journey" | "adr" | "old"; brief: string };
+/** How it was found: by the model, or by words, and then why. */
+export type How = { by_meaning: boolean; lack: string | null; sent_to: string | null; read: number; all: number };
+export type Compared<T> = { near: T; how: How };
+/** A sentence being written, and the name its answer comes back under. */
+export type Asking = { key: string; text: string; criterion?: boolean; whole?: boolean };
+
 /** A folder that names commands of its own, asked about before it is opened. */
 export type Doubt = { root: string; commands: string[] };
 export type KnownProject = { root: string; name: string; branch: string | null; here: boolean; open: boolean };

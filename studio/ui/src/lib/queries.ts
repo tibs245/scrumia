@@ -1,7 +1,7 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Sent } from "~/features/edit/draft";
 import { applyPreferences } from "./preferences";
-import type { AreaSent, Decider, SettingValue, Studio } from "./types";
+import type { AreaSent, Asking, Compared, Decider, How, Near, SettingValue, Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
@@ -19,6 +19,13 @@ const keys = {
     follow: (link: string) => ["links", "from", link] as const,
   },
   answers: { all: ["answers"] as const, search: (words: string) => ["answers", words] as const },
+  near: {
+    all: ["near"] as const,
+    search: (words: string) => ["near", "words", words] as const,
+    writing: (texts: Asking[], except: string) => ["near", "writing", except, texts] as const,
+    beside: (id: string) => ["near", "beside", id] as const,
+    duplicates: ["near", "duplicates"] as const,
+  },
 };
 const minutes = (n: number) => n * 60_000;
 
@@ -102,6 +109,58 @@ export const answerQueries = {
     }),
 };
 
+const after = async (ms: number, signal: AbortSignal) => {
+  await new Promise((done) => setTimeout(done, ms));
+  signal.throwIfAborted();
+};
+/** The model reads the specs for the first time behind the screen: words are compared until it has. */
+export const isReading = (how: How) => !how.by_meaning && !how.lack && how.read < how.all;
+const again = <T>(q: { state: { data?: Compared<T> } }) => (q.state.data && isReading(q.state.data.how) ? 4000 : false);
+/** What says nearly the same. It never holds anything up: a screen shows without it, and it comes when it comes. */
+export const nearQueries = {
+  search: (words: string) =>
+    queryOptions({
+      queryKey: keys.near.search(words),
+      queryFn: async ({ signal }) => {
+        await after(400, signal);
+        return ask("near", { query: words });
+      },
+      enabled: live && words.length > 3,
+      staleTime: minutes(5),
+      retry: false,
+    }),
+  writing: (texts: Asking[], except: string) =>
+    queryOptions({
+      queryKey: keys.near.writing(texts, except),
+      queryFn: async ({ signal }) => {
+        await after(600, signal);
+        return ask("while_writing", { texts, except });
+      },
+      enabled: live && texts.length > 0,
+      placeholderData: (before: Compared<Record<string, Near[]>> | undefined) => (texts.length ? before : undefined),
+      staleTime: minutes(5),
+      refetchInterval: (q) => again(q),
+      retry: false,
+    }),
+  beside: (id: string) =>
+    queryOptions({
+      queryKey: keys.near.beside(id),
+      queryFn: () => ask("beside", { id }),
+      enabled: live,
+      staleTime: minutes(5),
+      refetchInterval: (q) => again(q),
+      retry: false,
+    }),
+  duplicates: (wanted: boolean) =>
+    queryOptions({
+      queryKey: keys.near.duplicates,
+      queryFn: () => ask("duplicates"),
+      enabled: live && wanted,
+      refetchInterval: (q) => again(q),
+      retry: false,
+    }),
+};
+
 /** Following asks the server what is new: once when the person arrives, and after what they do about it. */
 export const linkQueries = {
   write: (at: string) =>
@@ -171,8 +230,8 @@ function useWrite<Out, In>(work: (input: In) => Promise<Out>, changes: Key[], { 
     },
   });
 }
-const SPECS: Key[] = ["studio", "workspace", "branches", "answers"];
-const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "pages", "projects", "pullRequest", "links"];
+const SPECS: Key[] = ["near", "studio", "workspace", "branches", "answers"];
+const EVERYTHING: Key[] = ["studio", "workspace", "branches", "answers", "near", "pages", "projects", "pullRequest", "links"];
 
 export const useSettle = (o?: Options<void, { id: string; option: string; own: string; said: string; by: string; mark: string }>) =>
   useWrite((x) => ask("settle", x), SPECS, o);

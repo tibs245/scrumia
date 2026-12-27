@@ -177,13 +177,24 @@ pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Val
         return Ok(Map::new());
     }
     let without: &[(&str, &str)] = if with_local { &[] } else { &[("SCRUMIA_CONFIG_LOCAL", "/dev/null")] };
-    let answer = ask(root, &["--settings"], without)?;
-    let all: Value = serde_json::from_str(&answer).map_err(|e| format!("The settings of this project could not be read: {e}"))?;
-    match all.get("studio") {
+    match settings(root, &["--settings"], without)?.get("studio") {
         None | Some(Value::Null) => Ok(Map::new()),
         Some(Value::Object(asked)) => Ok(asked.clone()),
         Some(_) => Err(format!("`settings.studio` in {CONFIG} is not a list of parts.")),
     }
+}
+
+fn settings(root: &Path, asked: &[&str], env: &[(&str, &str)]) -> Result<Value, String> {
+    let answer = ask(root, asked, env)?;
+    serde_json::from_str(&answer).map_err(|e| format!("The settings of this project could not be read: {e}"))
+}
+
+/// The settings of one module, `<source>:<module>`, this machine's own included.
+pub fn params(root: &Path, key: &str) -> Result<Value, String> {
+    if !root.join(CONFIG).is_file() {
+        return Ok(Value::Null);
+    }
+    settings(root, &["--settings", key], &[])
 }
 
 /// Everything asked of the studio, the project's own first.

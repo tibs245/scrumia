@@ -9,21 +9,47 @@ const [binary, shots] = process.argv.slice(2);
 
 const project = fs.mkdtempSync(path.join(os.tmpdir(), "editing-"));
 fs.cpSync(path.join(__dirname, "shop"), project, { recursive: true });
+const plugins = path.join(__dirname, "../../plugins");
 const file = (at) => path.join(project, "specs", at);
 const read = (at) => fs.readFileSync(file(at), "utf8");
 const check = () => execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["check", "--root", project], { encoding: "utf8" });
 // One criterion that can leave it, and one that stays.
 const again = "bricks/feature/order-again.md";
 fs.appendFileSync(file(again), "- `gone-since` (limit): Given an article no longer sold, when the order is taken again, then it says so. Test: none automated.\n");
+const without = read(again);
 let session;
 
+// Plays the model: these words mean the same to it, whatever the language.
+const SAME = [["total", "sum", "montant"], ["sight", "visible", "displayed", "visibles"]];
+const place = (text) => {
+  const at = new Array(256).fill(0);
+  for (const w of new Set(text.toLowerCase().match(/[a-zà-ÿ]{4,}/g) ?? ["none"])) {
+    const word = SAME.find((all) => all.includes(w))?.[0] ?? w;
+    at[[...word].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 256] += 1;
+  }
+  return at;
+};
+const model = require("node:http").createServer(async (asked, answer) => {
+  let body = "";
+  for await (const some of asked) body += some;
+  answer.setHeader("content-type", "application/json");
+  answer.end(JSON.stringify({ data: JSON.parse(body).input.map((text, index) => ({ index, embedding: place(text) })) }));
+});
+
 (async () => {
+  await new Promise((done) => model.listen(0, "127.0.0.1", done));
+  fs.appendFileSync(path.join(project, ".scrumia/config.yaml"), `modules:\n  "tibs245/scrumia:scrumia-specs":\n    params:\n      compare:\n        model: test\n        address: http://127.0.0.1:${model.address().port}/v1\n`);
   session = await require("./driver.js")(binary, {
     project,
     shots,
     prefix: "edit",
     port: Number(process.env.STUDIO_TEST_PORT ?? 4470),
-    env: { XDG_CONFIG_HOME: path.join(project, "settings"), LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8" },
+    env: {
+      PATH: [path.join(plugins, "scrumia-core/bin"), process.env.PATH].join(path.delimiter),
+      SCRUMIA_MODULE_DIR: plugins,
+      XDG_CACHE_HOME: path.join(project, "kept"),
+      XDG_CONFIG_HOME: path.join(project, "settings"), LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8",
+    },
   });
   const { js, until, click, type, shows, go, shot, size } = session;
   const linked = "input[placeholder='Type a few words of it']";
@@ -51,6 +77,44 @@ let session;
   await shows("The total stays in sight, however long the basket is.");
   await saved();
   assert.equal(read(pay), before.replace("The total stays in sight while the basket is long.", "The total stays in sight, however long the basket is."));
+
+  // The same thing in other words is noticed before it is saved, and what is there can be used instead.
+  const visible = "The sum is visible while the basket is long.";
+  const reorder = "#/edit/feature/order-again";
+  await go(reorder);
+  await click("[data-add=Rules]");
+  await type("[data-part=Rules] [data-text]", visible);
+  await shows("Is it already written?");
+  await until("the rule it repeats", () => js("return !!document.querySelector('[data-already] [data-near=\"feature/pay-the-basket.total-in-sight\"]')"));
+  await click("[data-see-already]");
+  await until("it is in sight", () => js("const r = document.querySelector('[data-already]').getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight"));
+  await shot("already");
+  await click('[data-instead="feature/pay-the-basket.total-in-sight"]');
+  await shows("Written at the same time");
+  assert.equal(await js("return document.querySelectorAll('[data-part=Rules] [data-line]').length"), 0);
+  await click("[data-save] button:nth-of-type(2)");
+  await until("nothing is left to save", () => js("return !document.querySelector('[data-save]')"));
+  // Kept all the same, each of the two pages then leads to the other, and the analysis names the pair.
+  await go("#/");
+  await go(reorder);
+  await click("[data-add=Rules]");
+  await type("[data-part=Rules] [data-text]", visible);
+  await saved();
+  await go("#/brick/feature/order-again");
+  await until("the page names the other", () => js("return !!document.querySelector('[data-see-also] [data-near=\"feature/pay-the-basket.total-in-sight\"]')"));
+  await js("document.querySelector('[data-see-also]').scrollIntoView({ block: 'center' })");
+  await shot("see-also");
+  await go("#/analysis");
+  await click("[data-look-twice]");
+  await until("the pair is named", () => js("return [...document.querySelectorAll('[data-twice] li')].some((x) => x.textContent.includes('The sum is visible') && x.textContent.includes('The total stays in sight'))"));
+  await shot("twice");
+  // Searched in a language the specs are not written in.
+  await js("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
+  await type("#query", "montant visibles");
+  await until("found by its meaning", () => js("return [...document.querySelectorAll('[aria-label=\"Close in meaning\"] [data-href]')].some((x) => x.dataset.href.includes('pay-the-basket'))"));
+  await shot("meaning");
+  await js("document.querySelector('#query').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
+  fs.writeFileSync(file(again), without);
 
   // A rule nobody wrote yet is made from the words searched for, and linked, without leaving the page.
   await go("#/edit/feature/pay-the-basket");
@@ -131,5 +195,8 @@ let session;
   .catch((e) => { console.error(e); process.exitCode = 1; })
   .finally(async () => {
     await session?.end();
-    fs.rmSync(project, { recursive: true, force: true });
+    model.close();
+    model.closeAllConnections();
+    // The window may still be writing what it keeps.
+    fs.rmSync(project, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });

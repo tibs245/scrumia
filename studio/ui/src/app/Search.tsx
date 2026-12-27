@@ -1,17 +1,19 @@
 import { Combobox, createListCollection } from "@ark-ui/react/combobox";
 import { Dialog } from "@ark-ui/react/dialog";
 import { Portal } from "@ark-ui/react/portal";
+import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useDeferredValue, useMemo, useRef, useState } from "react";
 import { css } from "styled-system/css";
+import { nearly } from "~/features/near/nearly";
 import { closest, asked as words } from "~/lib/closeness";
 import { short, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
-import { browse } from "~/lib/queries";
+import { browse, nearQueries } from "~/lib/queries";
 import { RECORDS, type RecordKind } from "~/lib/records";
 import { failed } from "~/lib/say";
 import { opens, signOf, useAnswers } from "~/lib/search";
 import { createStore, useStore } from "~/lib/store";
-import type { Brick, Hit } from "~/lib/types";
+import type { Brick, Hit, Near } from "~/lib/types";
 import { live } from "~/lib/window";
 import { Icon } from "~/ui/Icon";
 import { kindWord, Mark } from "~/ui/Marks";
@@ -107,7 +109,7 @@ function named(m: Model, text: string, leads: string | null): Found[] {
 }
 
 /** Found by what they say rather than by their name: they join their own kind, a rule is something else. */
-function withHits(m: Model, groups: Found[], hits: Hit[], text: string): Found[] {
+function withHits(m: Model, groups: Found[], hits: Hit[], text: string, meant: Near[]): Found[] {
   const known = new Set(groups.flatMap(([, all]) => all.map((x) => x.href)));
   const joined = groups.map(([title, all]): Found => {
     const source = RECORD_KINDS.find((kind) => RECORDS[kind].title === title);
@@ -151,7 +153,13 @@ function withHits(m: Model, groups: Found[], hits: Hit[], text: string): Found[]
           },
         ]
       : [];
-  return [...joined, ["Rules", rules], ["Documentation", pages], ["Make a new one", make]];
+  const shown = new Set([...joined.flatMap(([, all]) => all), ...rules].map((x) => x.href));
+  const near = meant
+    .flatMap((x) => nearly(m, x) ?? [])
+    .filter((x) => !shown.has(x.href) && !all.some((r) => x.id === r.at))
+    .slice(0, 5)
+    .map(({ href, text: name, where, sign }): Option => ({ href, name, note: where, sign }));
+  return [...joined, ["Rules", rules], ["Close in meaning", near], ["Documentation", pages], ["Make a new one", make]];
 }
 
 const option = css({
@@ -175,12 +183,15 @@ function Answers({ leads }: { leads: string | null }) {
   const [text, setText] = useState("");
   const asked = useDeferredValue(text.trim());
   const answers = useAnswers(leads || isLink(asked) ? "" : asked);
+  // The words answer at once; what is said otherwise joins them when the model has compared.
+  const { data: meant } = useQuery(nearQueries.search(leads || isLink(asked) ? "" : asked));
   const groups = useMemo(
     () =>
-      (leads ? named(m, asked, leads) : withHits(m, named(m, asked, leads), asked ? (answers.hits ?? []) : [], asked)).filter(
-        ([, all]) => all.length,
-      ),
-    [m, asked, leads, answers.hits],
+      (leads
+        ? named(m, asked, leads)
+        : withHits(m, named(m, asked, leads), asked ? (answers.hits ?? []) : [], asked, meant?.how.by_meaning ? meant.near : [])
+      ).filter(([, all]) => all.length),
+    [m, asked, leads, answers.hits, meant],
   );
   const collection = useMemo(
     () => createListCollection({ items: groups.flatMap(([, all]) => all), itemToValue: (x) => x.href, itemToString: (x) => x.name }),

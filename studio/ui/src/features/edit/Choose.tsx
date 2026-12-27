@@ -1,9 +1,11 @@
 import { Combobox, createListCollection } from "@ark-ui/react/combobox";
 import { Portal } from "@ark-ui/react/portal";
+import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useMemo, useState } from "react";
 import { css } from "styled-system/css";
 import { asked, closest } from "~/lib/closeness";
 import { t } from "~/lib/language";
+import { nearQueries } from "~/lib/queries";
 import { Input } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 
@@ -39,6 +41,7 @@ export function Choose({
   hint,
   all,
   makes,
+  meant,
   onPick,
   onMake,
 }: {
@@ -47,20 +50,29 @@ export function Choose({
   all: Choice[];
   /** What can be made when nothing fits: one line each. */
   makes?: { kind: string; name: (words: string) => string; note: string; sign: ReactNode }[];
+  /** The choices that say something near, by the name of what was found: not every search is one of meaning. */
+  meant?: (id: string) => Choice | undefined;
   onPick: (value: string) => void;
   onMake?: (kind: string, words: string) => void;
 }) {
   const [text, setText] = useState("");
   const words = text.trim();
+  const near = useQuery(nearQueries.search(meant ? words : ""));
   const items = useMemo(() => {
     const found = [...Map.groupBy(all, (x) => x.group).values()].flatMap((some) => closest(asked(words), some, MOST));
+    const taken = new Set(found.map((x) => x.value));
+    const same = (near.data?.how.by_meaning && meant ? near.data.near : [])
+      .flatMap((x) => meant?.(x.id) ?? [])
+      .filter((x) => !taken.has(x.value))
+      .slice(0, 4)
+      .map((x) => ({ ...x, group: t("Close in meaning") }));
     const made = words
       ? (makes ?? []).map(
           (x): Choice => ({ value: `+${x.kind}`, name: x.name(words), note: x.note, sign: x.sign, group: t("Make a new one") }),
         )
       : [];
-    return [...found, ...made];
-  }, [all, makes, words]);
+    return [...found, ...same, ...made];
+  }, [all, makes, meant, near.data, words]);
   const collection = useMemo(
     () => createListCollection({ items, itemToValue: (x) => x.value, itemToString: (x) => x.name, isItemDisabled: (x) => Boolean(x.off) }),
     [items],

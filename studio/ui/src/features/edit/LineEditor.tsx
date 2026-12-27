@@ -176,9 +176,7 @@ export function LineEditor({
         />
       </div>
       {open && (
-        <div
-          className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", pt: "1", pb: "5", px: "4", maxWidth: "80ch" })}
-        >
+        <div className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "5", pt: "1", pb: "5", px: "4" })}>
           {isCoded(l.view) && (
             <Labelled says={t("Its short name")} note={t("In small letters, as those who build it will write it.")}>
               <Words

@@ -58,6 +58,9 @@ pub struct Decision {
     /// What the person said, in their words: an agent cannot sign for them without it.
     pub said: Option<String>,
     pub drawing: Option<String>,
+    /// Other ways the question could be asked. They notice it again, and are no part of the answer.
+    #[serde(skip)]
+    pub other_words: Vec<String>,
     pub why: Vec<String>,
     pub context: Vec<String>,
     pub options: Vec<Choice>,
@@ -163,9 +166,10 @@ fn header(d: &mut Decision, item: &str) -> Result<(), String> {
         "archived" => return Err("archived on which day? `- archived: 2027-01-31`".into()),
         "said" => d.said = Some(value),
         "drawing" => d.drawing = Some(value),
+        "other-words" => d.other_words.push(value),
         other => {
             return Err(format!(
-                "unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, by, archived, said or drawing"
+                "unknown key `{other}`, expected situation, state, answer, impact, domain, moment, blocks, about, settled, by, archived, said, drawing or other-words"
             ))
         }
     }
@@ -261,6 +265,7 @@ pub fn render(d: &Decision) -> String {
     head("archived", d.archived.as_ref());
     head("said", d.said.as_ref());
     head("drawing", d.drawing.as_ref());
+    d.other_words.iter().for_each(|w| head("other-words", Some(w)));
     for (name, lines) in [("Why", &d.why), ("Context", &d.context)] {
         if !lines.is_empty() {
             out += &format!("\n## {name}\n\n");

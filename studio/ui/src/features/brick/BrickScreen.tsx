@@ -1,6 +1,7 @@
 import { css } from "styled-system/css";
 import { ContractAside, DataAside } from "~/features/contracts/Aside";
 import { ContractForm, DataForm } from "~/features/contracts/Forms";
+import { SeeAlso } from "~/features/near/Near";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
 import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } from "~/lib/model";
@@ -255,6 +256,7 @@ export function BrickScreen({ id }: { id: string }) {
           {!shown.length && <None>{t("Nothing here for this reading. Choose a type of information to show.")}</None>}
         </Stack>
       </div>
+      <SeeAlso id={b.id} />
     </>
   );
 }

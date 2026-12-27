@@ -1,12 +1,12 @@
 //! What only reads the specs.
 
-use super::{clip, get_proposal, json, one, put, say, Call, Done};
+use super::{clip, get_proposal, json, one, put, say, Call, Done, A_WHILE};
 use scrumia_spec::brick::{self, View};
 use scrumia_spec::decision::State;
+use scrumia_spec::index::Patience;
+use scrumia_spec::near::{How, Near, OTHERS, RECORDS};
 use scrumia_spec::project::{fill, Included};
-use scrumia_spec::{
-    contract, decision, icon, language, navigation, news, person, proposal, search, submit, summary, weight, wording, Project,
-};
+use scrumia_spec::{contract, decision, icon, language, navigation, news, person, proposal, search, summary, weight, wording, Project};
 
 pub fn find(c: &Call) -> Done {
     let project = &c.offered()?;
@@ -20,6 +20,48 @@ pub fn find(c: &Call) -> Done {
             say!("{}\n  {}: {}\n", h.at, h.title, clip(&h.text, 60));
         }
     }
+    Ok(())
+}
+
+pub fn near(c: &Call) -> Done {
+    c.a.word(1, "a few words")?;
+    let project = &c.offered()?;
+    let mut written = c.written(project, A_WHILE);
+    let near = written.search(project, &c.a.words[1..].join(" "), RECORDS, OTHERS);
+    if c.a.json {
+        return json(&serde_json::json!({ "near": near, "how": written.how }));
+    }
+    print_near(&near, &written.how);
+    Ok(())
+}
+
+pub fn duplicates(c: &Call) -> Done {
+    let project = &c.offered()?;
+    let only = c.a.words.get(1).map(|w| one(project, w)).transpose()?;
+    let written = c.written(project, A_WHILE);
+    let pairs = written.duplicates(project, only.as_deref(), 20);
+    if c.a.json {
+        return json(&serde_json::json!({ "pairs": pairs, "how": written.how }));
+    }
+    if pairs.is_empty() {
+        say!("Nothing seems to be said twice.");
+    }
+    for [a, b] in &pairs {
+        say!("{} ({})\n  {}\n{} ({})\n  {}\n", a.id, a.kind, clip(&a.brief, 60), b.id, b.kind, clip(&b.brief, 60));
+    }
+    if !pairs.is_empty() {
+        say!("Read each pair: the closest of the project are always shown, and many are two different things.");
+    }
+    print_how(&written.how);
+    Ok(())
+}
+
+pub fn index(c: &Call) -> Done {
+    let written = c.written(&c.offered()?, Patience::All);
+    if written.how.by_meaning {
+        say!("The model has read the {} sentences there are.", written.how.all);
+    }
+    print_how(&written.how);
     Ok(())
 }
 
@@ -297,13 +339,12 @@ pub fn one_proposal(c: &Call) -> Done {
 pub fn decisions(c: &Call) -> Done {
     let project = &c.project()?;
     if c.a.words.len() > 1 {
-        let near = submit::search(project, &c.a.words[1..].join(" "));
+        let mut written = c.written(project, A_WHILE);
+        let near = written.search(project, &c.a.words[1..].join(" "), 5, 0);
         if c.a.json {
-            json(&near)?;
-        } else {
-            print_near(&near);
+            return json(&near);
         }
-
+        print_near(&near, &written.how);
         return Ok(());
     }
     let all = decision::by_priority(project);
@@ -346,12 +387,18 @@ pub fn one_decision(c: &Call) -> Done {
     Ok(())
 }
 
-pub fn print_near(near: &[submit::Near]) {
+pub fn print_near(near: &[Near], how: &How) {
     if near.is_empty() {
         say!("Nothing resembles it.");
     }
     for n in near {
-        say!("{} ({})\n  {}", n.id, n.kind, n.brief);
+        say!("{} ({})\n  {}", n.id, n.kind, clip(&n.brief, 80));
+    }
+    print_how(how);
+}
+fn print_how(how: &How) {
+    if let Some(said) = how.says() {
+        say!("\n{said}");
     }
 }
 

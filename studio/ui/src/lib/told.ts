@@ -186,6 +186,15 @@ export const TOLD: Record<string, string> = {
     "Un domaine a besoin d'un nom sans parenthèses, d'une icône, d'une couleur et de ce qu'il couvre.",
   "There is already an area called `{}`.": "Il y a déjà un domaine appelé `{0}`.",
   "There is no area called `{was}`.": "Il n'y a pas de domaine appelé `{was}`.",
+  "No model answers on this machine.": "Aucun modèle ne répond sur cette machine.",
+  "The model is not on this machine yet. To get it: ollama pull {}":
+    "Le modèle n'est pas encore sur cette machine. Pour l'avoir\u00a0: ollama pull {0}",
+  "{} refused the key. It is read from {KEY}, and sent only to {KEY_HOST}.":
+    "{0} a refusé la clé. Elle est lue dans {KEY}, et envoyée seulement à {KEY_HOST}.",
+  "The model did not answer: {} said {other}.": "Le modèle n'a pas répondu\u00a0: {0} a dit {other}.",
+  "{} cannot be reached: {e}": "{0} est injoignable\u00a0: {e}",
+  "The answer of the model could not be read.": "La réponse du modèle n'a pas pu être lue.",
+  "The model answers with another size than before.": "Le modèle ne répond plus avec la même taille qu'avant.",
 };
 
 const HOLE = /\{(\w*)\}/;

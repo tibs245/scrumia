@@ -1253,4 +1253,32 @@ export const FR: Record<string, string> = {
   "Create a data": "Créer une donnée",
   "Create a contract": "Créer un contrat",
   "{kind}: {words}": "{kind} : {words}",
+  "Close in meaning": "Proche par le sens",
+  "Compared by the model of {host}, which received this text.": "Comparé par le modèle de {host}, qui a reçu ce texte.",
+  "Compared by words for now: the model has read {n} of {all} sentences.":
+    "Comparé par les mots pour l'instant\u00a0: le modèle a lu {n} phrases sur {all}.",
+  "Compared by words only: the same idea said otherwise is missed.":
+    "Comparé par les mots seulement\u00a0: la même idée dite autrement n'est pas vue.",
+  "See also": "Voir aussi",
+  "Says something close to what is written here, and nothing links them.":
+    "Dit une chose proche de ce qui est écrit ici, et rien ne les relie.",
+  "Close to:": "Proche de\u00a0:",
+  "Is anything said twice?": "Quelque chose est-il dit deux fois\u00a0?",
+  "Two sentences that say one thing end up contradicting each other. The better one goes in a shared brick.":
+    "Deux phrases qui disent la même chose finissent par se contredire. La meilleure va dans une brique partagée.",
+  "Look for what is said twice": "Chercher les doublons",
+  "Comparing…": "Je compare…",
+  "The closest first. Many are two different things: only reading them tells.":
+    "Les plus proches d'abord. Beaucoup sont deux choses différentes\u00a0: seule la lecture le dit.",
+  "Nothing seems to be said twice.": "Rien ne semble dit deux fois.",
+  "Close to what you are writing:": "Proche de ce que vous écrivez\u00a0:",
+  "Go and read it": "Aller la lire",
+  "What is already there takes the place of what you were writing. Nothing is saved yet.":
+    "Ce qui existe déjà prend la place de ce que vous écriviez. Rien n'est encore enregistré.",
+  "Use it instead of mine": "L'utiliser à la place",
+  "Already written? {n} to look at": "Déjà écrit\u00a0? {n} à regarder",
+  "Is it already written?": "Est-ce déjà écrit\u00a0?",
+  "The closest to what you are writing. Read them, then keep yours or use theirs.":
+    "Le plus proche de ce que vous écrivez. Lisez, puis gardez votre texte ou prenez celui qui existe.",
+  "The others": "Les autres",
 };

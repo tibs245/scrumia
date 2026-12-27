@@ -289,7 +289,7 @@ fn the_studio_is_given_the_screens_and_the_journeys() {
 #[test]
 fn the_command_line_reads_journeys_and_draws_the_sitemap() {
     let t = Tree::new();
-    edit::write(&t.0.join("specs/bricks/feature/lost.md"), &screen("lost", "")).unwrap();
+    edit::write(&t.0.join("specs/bricks/feature/lost.md"), screen("lost", "")).unwrap();
     assert_eq!(t.cli(&["sitemap"]), "feature/home  home\n  feature/find  find (from every screen)\n  feature/map  map (an area is unfolded)\n    feature/board  board (a ticket is clicked, or its number is typed)\n\nNot reachable from where people arrive\n  feature/lost  lost\n");
     assert!(t.cli(&["journeys"]).contains("newcomer: Someone new finds a rule (2 steps)"));
     assert!(t

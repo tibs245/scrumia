@@ -1,6 +1,6 @@
 //! What changes the files of the project.
 
-use super::{get_proposal, json, one, read::print_near, say, Call, Done};
+use super::{get_proposal, json, one, read::print_near, say, Call, Done, A_WHILE};
 use scrumia_spec::decision::Answer;
 use scrumia_spec::submit::Refused;
 use scrumia_spec::{act, edit, fresh, module, proposal, studio, summary, Project};
@@ -92,20 +92,28 @@ pub fn submit(c: &Call) -> Result<ExitCode, String> {
     let text = if from == "-" { std::io::read_to_string(std::io::stdin()) } else { std::fs::read_to_string(from) }
         .map_err(|e| format!("{from}: {e}"))?;
     let seen: Vec<&str> = a.option("--seen").map(|s| s.split(',').map(str::trim).collect()).unwrap_or_default();
-    match act::submit(&c.root, kind, id, &text, &seen) {
+    match act::submit(&c.root, kind, id, &text, &seen, |p| c.written(p, A_WHILE)) {
         Ok(file) => {
             say!("{file}");
             Ok(ExitCode::SUCCESS)
         }
         Err(Refused::Invalid(all)) => Err(all.join("\n")),
-        Err(Refused::Look(near)) => {
-            say!("Not written yet: it resembles what is already there.\n");
-            print_near(&near);
+        Err(Refused::Look(near, how)) => {
+            say!("Not written yet. This is what is nearest among what is already there:\n");
+            print_near(&near, &how);
             let all: Vec<&str> = near.iter().map(|n| n.id.as_str()).chain(seen).collect();
-            say!("\nOpen them (`scrumia-spec decision <id>`, `scrumia-spec proposal <id>`).\nThe same question, answered for reasons that still hold: stop here.\nA reason they did not weigh: say so in yours, and submit again with --seen {}", all.join(","));
+            say!("\nRead them: `scrumia-spec decision <id>`, `proposal <id>`, or `show <brick>` for a rule.");
+            say!("The same thing, for reasons that still hold: stop here, and `scrumia-spec also <id> \"<your words>\"` so that it is noticed sooner.");
+            say!("Another thing, or a reason they did not weigh: say so in yours, and submit again with\n  --seen \"{}\"", all.join(","));
             Ok(ExitCode::FAILURE)
         }
     }
+}
+
+pub fn also(c: &Call) -> Done {
+    let id = c.a.word(1, "a decision or a proposal")?;
+    say!("{}", act::say_otherwise(&c.root, id, &c.a.words[2..].join(" "))?);
+    Ok(())
 }
 
 pub fn export(c: &Call) -> Done {

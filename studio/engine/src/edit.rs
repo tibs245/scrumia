@@ -48,7 +48,7 @@ fn within(root: &Path, path: &str) -> Result<(), String> {
 }
 
 /// Written aside then put in place, so that a stop halfway never leaves half a file.
-pub fn write(path: &Path, text: &str) -> Result<(), String> {
+pub fn write(path: &Path, text: impl AsRef<[u8]>) -> Result<(), String> {
     let fail = |e: std::io::Error| format!("{}: {e}", path.display());
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(fail)?;

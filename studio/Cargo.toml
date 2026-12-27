@@ -26,3 +26,7 @@ serde = { version = "1", features = ["derive"] }
 # Commands, settings and links show in the order a module writes them.
 serde_json = { version = "1", features = ["preserve_order"] }
 serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize"] }
+# The one thing that speaks to a model: over TLS, trusting what the machine trusts.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+# `ring` in place of the usual provider, which asks for cmake on the machine of whoever builds this.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

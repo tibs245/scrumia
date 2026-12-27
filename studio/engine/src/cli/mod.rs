@@ -4,10 +4,15 @@ mod read;
 mod verify;
 mod write;
 
+use scrumia_spec::index::Patience;
+use scrumia_spec::model::Model;
+use scrumia_spec::near::Written;
 use scrumia_spec::project::find_root;
 use scrumia_spec::{module, proposal, Project};
+use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::time::Duration;
 
 /// A reader such as `head` may close the pipe early; that is not a failure.
 macro_rules! put {
@@ -23,6 +28,11 @@ const HELP: &str = "scrumia-spec <command> [--root <dir>] [--json]
 
 Read
   find <words…>                  the few sentences that answer, in both formats
+  near <words…>                  what already says the same, even in other words: three decisions or
+                                 proposals, then five of everything else
+  duplicates [<brick>]           sentences of the specs that may be one, the closest first
+  index                          have the model read what it has not read yet; `near` and `submit` do
+                                 it too, for a minute and a half at most
   show <brick> [--view <v>]      a brick, and the list of what it includes with sizes
        --with <id,id> | --full     add some of the included bricks, or all of them
        views: product, dev, screen, test
@@ -57,6 +67,7 @@ Decide
   decision <id>                  the question, the answer, why, and the choices compared
   submit <decision|proposal> <id> <file|->  [--seen <id,id>]
                                  take in a new one; what resembles it is shown first
+  also <id> <other words…>       a duplicate was noticed too late: keep the words that missed it
   settle <id> <option> --said <their words> [--own <answer>] [--by <GitHub account>]
                                  a person settles it; --own when they chose none of the options
   deciders                       who decides on what, and from which impact
@@ -104,6 +115,9 @@ impl Args {
     }
 }
 
+/// Nobody waits longer for an answer. What was read is kept, and the next command goes on.
+pub const A_WHILE: Patience = Patience::For(Duration::from_secs(90));
+
 pub type Done = Result<(), String>;
 
 /// What a command is given: it opens of the project what it needs.
@@ -123,6 +137,13 @@ impl Call {
             return Ok(project);
         }
         self.offered()
+    }
+    /// Everything written, to be compared. The progress is told apart from the answer.
+    pub fn written(&self, project: &Project, patience: Patience) -> Written {
+        let told = |done: usize, all: usize| {
+            let _ = writeln!(std::io::stderr(), "The model has read {done} of {all} sentences.");
+        };
+        Written::read(&self.root, project, Model::of(&self.root), patience, told)
     }
     /// What a reader may choose from: these also name the bricks nobody includes yet.
     pub fn offered(&self) -> Result<Project, String> {
@@ -151,6 +172,10 @@ pub fn run(a: Args) -> Result<ExitCode, String> {
     }
     match command.as_str() {
         "find" => read::find(c),
+        "near" => read::near(c),
+        "duplicates" => read::duplicates(c),
+        "index" => read::index(c),
+        "also" => write::also(c),
         "list" => read::list(c),
         "show" => read::show(c),
         "weigh" => read::weigh(c),

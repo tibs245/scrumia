@@ -192,6 +192,7 @@ function Links({ d, all, onAll }: Editing) {
   const m = useProject();
   const set = (more: Partial<Draft>) => onAll(put(all, d, { ...d, ...more }));
   const options = useMemo(() => linkable(m, d, all), [m, d, all]);
+  const byRule = useMemo(() => new Map(options.map((x) => [x.value.split(" ")[1], x])), [options]);
   const link = (value: string) => {
     const [how, at = ""] = value.includes(" ") ? value.split(" ") : ["", value];
     const r = how ? m.rule(at) : undefined;
@@ -246,6 +247,7 @@ function Links({ d, all, onAll }: Editing) {
         hint={t("Type a few words of it")}
         all={options}
         makes={making(["constraint", "mechanism", "contract", "data"])}
+        meant={(id) => byRule.get(id)}
         onPick={link}
         onMake={make}
       />

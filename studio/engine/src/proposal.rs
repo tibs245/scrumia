@@ -50,6 +50,9 @@ pub struct Proposal {
     pub questions: Vec<String>,
     /// Features still in the per-feature format that it would also change.
     pub touches: Vec<String>,
+    /// Other ways the idea could be said. They notice it again, and are never written into the specs.
+    #[serde(skip)]
+    pub other_words: Vec<String>,
     pub changes: Vec<Change>,
 }
 
@@ -135,7 +138,8 @@ fn header(p: &mut Proposal, item: &str) -> Result<(), String> {
         "reason" => p.reason = value,
         "question" => p.questions.push(value),
         "touches" => p.touches.push(value.trim_end_matches('/').into()),
-        other => return Err(format!("unknown key `{other}`, expected state, reason, question or touches")),
+        "other-words" if !value.is_empty() => p.other_words.push(value),
+        other => return Err(format!("unknown key `{other}`, expected state, reason, question, touches or other-words")),
     }
     Ok(())
 }
@@ -191,6 +195,7 @@ pub fn render(p: &Proposal) -> String {
     let mut out = format!("# {}\n\n- state: {}\n- reason: {}\n", p.title, p.state, p.reason);
     out.extend(p.questions.iter().map(|q| format!("- question: {q}\n")));
     out.extend(p.touches.iter().map(|t| format!("- touches: {t}\n")));
+    out.extend(p.other_words.iter().map(|w| format!("- other-words: {w}\n")));
     if !p.changes.is_empty() {
         out += "\n## Changes\n\n";
     }
