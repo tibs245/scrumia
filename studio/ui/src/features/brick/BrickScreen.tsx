@@ -169,10 +169,6 @@ export function BrickScreen({ id }: { id: string }) {
         <Stack gap={5}>
           {reason && <Why b={b} />}
           <Place b={b} />
-        </Stack>
-        <Stack gap={5}>
-          <StageCard key={b.id} b={b} />
-          <FurtherCard b={b} />
           {b.kind === "contract" ? (
             <ContractAside b={b} />
           ) : formed ? (
@@ -180,6 +176,10 @@ export function BrickScreen({ id }: { id: string }) {
           ) : (
             <Glance b={b} included={included} howMany={howMany} />
           )}
+        </Stack>
+        <Stack gap={5}>
+          <StageCard key={b.id} b={b} />
+          <FurtherCard b={b} />
         </Stack>
       </div>
       {formed && (b.kind === "contract" ? <ContractForm b={b} /> : <DataForm b={b} />)}

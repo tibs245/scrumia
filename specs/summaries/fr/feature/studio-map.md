@@ -9,7 +9,7 @@
 - `value` [bd0f2119]: Pour la personne qui conçoit le produit : elle voit de quoi sont faites les fonctionnalités, ce qu'une modification touche et ce qui tient mal ensemble, sans ouvrir les fichiers un par un.
 - `measure` [220f533a]: Aujourd'hui rien ne le mesure : on le juge à l'usage, sur une vraie session de conception.
 - `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
-- `brick` [2e8101c3]: Une brique s'ouvre sur sa raison d'être et où elle en est, puis sa place dans l'arbre et sa fiche chiffrée. Relations, poids et tickets sont dans d'autres onglets.
+- `brick` [93feb0ae]: Une brique s'ouvre sur sa raison d'être, sa place dans l'arbre et sa fiche chiffrée, à côté de là où elle en est. Relations, poids et tickets sont dans d'autres onglets.
 - `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
 - `rules-and-their-criteria, criterion-leads-to-its-rule` [37933ad3]: Chaque règle montre quelles vérifications la prouvent, ou qu'aucune ne le fait. Chaque vérification ramène à ses règles.
 - `rule-page-shows-its-use` [5669714a]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Une partie est marquée dans l'arbre de son parent. Un parent mis à plat montre les règles de ses parties.

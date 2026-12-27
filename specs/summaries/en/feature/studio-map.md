@@ -7,7 +7,7 @@
 - `value` [9f3e2efd]: For the person who designs the product: they see what features are made of, what a change reaches and what does not hold together, without opening files one by one.
 - `measure` [2fefaf28]: Nothing measures it today: it is judged in use, in a real design session.
 - `map` [ec271317]: Shared bricks sit left, features right. Reaching a brick, by pointer or keyboard, lights up what is tied to it, directly or not.
-- `brick` [32d9d661]: A brick opens on why it exists beside how far it is, then its place in the tree and a card of figures. Relations, weight and tickets have other tabs.
+- `brick` [74b7df0f]: A brick opens on why it exists, its place in the tree and a card of figures, beside how far it is. Relations, weight and tickets have other tabs.
 - `every-rule` [eba04a2d]: All rules that hold for the feature are on its page, those of included bricks too, read with its values. Each line shows its brick's picture.
 - `rules-and-their-criteria, criterion-leads-to-its-rule` [0f801b65]: Each rule shows which checks prove it, or that none does. Each check leads back to its rules.
 - `rule-page-shows-its-use` [881db15f]: The page of a shared rule names its criteria and all the features that follow it. A part is marked in the tree of its parent. A parent laid flat shows the rules of its parts.
