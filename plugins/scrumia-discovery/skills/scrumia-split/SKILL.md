@@ -13,6 +13,8 @@ Prerequisite: a completed scoping. If the problem and the expected outcome don't
 
 **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*. Skip straight to step 4 (create the issues): tickets can still be scoped and created without written specs. Step 5 has nothing to commit in that case; say so in the report at step 6.
 
+**No secret in a spec or a ticket.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ## The tree
 
 What the specs look like is the specs module's to say. The contract tells which of these two shapes the project has.

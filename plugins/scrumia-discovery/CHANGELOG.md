@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-split` hides a secret or a customer's details in the specs and tickets it writes, then
+  tells you where it was.
 - `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
   French (#490).
 
