@@ -8,6 +8,7 @@ use crate::check::{self, Finding};
 use crate::decision::{self, Decision};
 use crate::documentation::Page;
 use crate::fresh::Fresh;
+use crate::hand;
 use crate::language::Language;
 use crate::legacy::Legacy;
 use crate::module::{Link, Look, Parts};
@@ -60,6 +61,8 @@ pub struct Studio<'a> {
 
 #[derive(Serialize)]
 pub struct BrickView<'a> {
+    /// Says which text of it is on screen: only that one can be written over.
+    pub mark: String,
     pub id: &'a str,
     pub kind: &'a str,
     /// The module that ships it; none for the project's own.
@@ -160,6 +163,7 @@ pub fn view<'a>(p: &'a Project, parts: &'a Parts) -> Studio<'a> {
             .values()
             .filter(|b| p.is_reached(&b.id))
             .map(|b| BrickView {
+                mark: hand::mark(p, b),
                 id: &b.id,
                 kind: b.kind(),
                 module: b.module(),

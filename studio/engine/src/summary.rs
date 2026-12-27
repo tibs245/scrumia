@@ -175,19 +175,23 @@ fn mark(read: &Option<String>) -> String {
     read.as_ref().map(|r| format!(" [{r}]")).unwrap_or_default()
 }
 
-fn render(s: &Summary) -> String {
+pub(crate) fn render(s: &Summary) -> String {
     let title = s.title.as_ref().map(|(read, t)| format!("# {t}{}\n\n", mark(read))).unwrap_or_default();
     title + &s.lines.iter().map(|l| format!("- `{}`{}: {}\n", l.facts.join(", "), mark(&l.read), l.text)).collect::<String>()
 }
 
+pub(crate) fn render_area(w: &AreaWords) -> String {
+    format!("- `{}`{}: {}: {}\n", w.area, mark(&w.read), w.name, w.text)
+}
+
 /// The summary a translation in `lang` follows: none for the main language itself.
-fn followed<'a>(p: &'a Project, id: &str, lang: &str) -> Option<&'a Summary> {
+pub(crate) fn followed<'a>(p: &'a Project, id: &str, lang: &str) -> Option<&'a Summary> {
     let main = p.languages.iter().find(|l| l.main).filter(|l| l.code != lang)?;
     p.summaries.get(id)?.get(&main.code)
 }
 
 /// None once one of the rules is gone.
-fn wording(b: &Brick, l: &Line, main: Option<&Summary>) -> Option<String> {
+pub(crate) fn wording(b: &Brick, l: &Line, main: Option<&Summary>) -> Option<String> {
     let mut texts: Vec<&str> = l.facts.iter().map(|f| b.fact(f).map(|x| x.text.as_str())).collect::<Option<_>>()?;
     if let Some(m) = main {
         // The two languages may group the rules differently: every main sentence on one of them counts.
@@ -205,7 +209,7 @@ fn title_is_old(b: &Brick, s: &Summary) -> bool {
     s.title.as_ref().is_some_and(|(read, _)| *read != Some(fingerprint(&b.title)))
 }
 
-fn area_mark(a: &Area) -> String {
+pub(crate) fn area_mark(a: &Area) -> String {
     fingerprint(&format!("{}\n{}", a.name, a.text))
 }
 

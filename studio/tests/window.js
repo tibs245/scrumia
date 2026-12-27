@@ -2,12 +2,11 @@
 // Usage: node window.js <scrumia-studio binary> [<directory for screenshots>]
 // Needs tauri-driver and WebKitWebDriver on PATH, and a display (xvfb-run provides one).
 const assert = require("node:assert/strict");
-const { execFileSync, spawn } = require("node:child_process");
+const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const [binary, shots] = process.argv.slice(2);
-const PORT = Number(process.env.STUDIO_TEST_PORT ?? 4460);
 
 const project = fs.mkdtempSync(path.join(os.tmpdir(), "studio-"));
 fs.cpSync(path.join(__dirname, "../../specs"), path.join(project, "specs"), { recursive: true });
@@ -77,52 +76,18 @@ git(project, "fetch", "origin");
 const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), path.join(plugins, "scrumia-github-project/bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
-const driver = spawn("tauri-driver", ["--port", String(PORT), "--native-port", String(PORT + 1)], { stdio: "inherit", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, CLAUDE_CONFIG_DIR: path.join(project, "machine") } });
-let session;
-
-async function call(method, route, body) {
-  const r = await fetch(`http://127.0.0.1:${PORT}${route}`, { method, body: body && JSON.stringify(body) });
-  const { value } = await r.json();
-  if (!r.ok) throw new Error(`${route}: ${value?.message || r.status}`);
-  return value;
-}
-const js = (script, ...args) => call("POST", `/session/${session}/execute/sync`, { script, args });
-async function until(what, test) {
-  for (let i = 0; i < 100; i++) {
-    const got = await test().catch(() => null);
-    if (got) return got;
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  await shot("failed").catch(() => {});
-  throw new Error(`never happened: ${what}. On screen: ${await js("return document.body.innerText").catch(String)}`);
-}
-/** A screen that is still arriving refuses a click: it is asked again until it takes it,
- * and one that still moves would have the click land beside. */
-const click = (css) => until(`a click on ${css}`, async () => {
-  const el = await call("POST", `/session/${session}/element`, { using: "css selector", value: css });
-  if (!(await js(`const at = () => JSON.stringify(arguments[0].getBoundingClientRect()); arguments[0].scrollIntoView({ block: "nearest" }); const was = at(); return new Promise((r) => setTimeout(() => r(was === at() && !document.getAnimations().some((a) => a.playState === "running" && a.effect.target?.contains(arguments[0]))), 60))`, el))) return false;
-  await call("POST", `/session/${session}/element/${Object.values(el)[0]}/click`, {});
-  return true;
-});
-/** Typed for real: a value set from outside is one React never hears of. */
-async function type(css, text) {
-  const el = await until(`an empty field ${css}`, async () => {
-    const found = Object.values(await call("POST", `/session/${session}/element`, { using: "css selector", value: css }))[0];
-    await call("POST", `/session/${session}/element/${found}/clear`, {});
-    return found;
-  });
-  await call("POST", `/session/${session}/element/${el}/value`, { text });
-}
-const press = (label) => until(`a button ${label}`, () => js("const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === arguments[0] && !b.disabled); b?.click(); return !!b", label));
+let session, js, until, click, type, press, shows, go, shot;
 const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))");
-const shows = (text) => until(text, () => js("return document.body.innerText.includes(arguments[0])", text));
-const go = (hash) => js("location.hash = arguments[0]", hash);
-const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-${name}.png`), Buffer.from(await call("GET", `/session/${session}/screenshot`), "base64"));
 
 (async () => {
-  await until("the driver answers", () => call("GET", "/status").then(() => true));
-  const started = await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } });
-  session = started.sessionId;
+  session = await require("./driver.js")(binary, {
+    project,
+    shots,
+    port: Number(process.env.STUDIO_TEST_PORT ?? 4460),
+    prefix: "window",
+    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, CLAUDE_CONFIG_DIR: path.join(project, "machine") },
+  });
+  ({ js, until, click, type, press, shows, go, shot } = session);
 
   await shows("What the product does");
   const features = fs.readdirSync(file("bricks/feature")).length;
@@ -245,7 +210,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   assert.ok(page.includes("https://example.org/guide") && page.includes('"name":"Production"') && !page.includes("localhost:3000"));
   assert.ok(page.includes("A zebra waits") && !page.includes("Only on this machine"));
 
-  const waiting = () => js("return !!document.querySelector('main a[href=\"#/decision/how-agents-learn-what-changed\"]')");
+  const waiting = () => js("return !!document.querySelector('main a[href=\"#/decision/how-agents-learn-what-changed\"]:not([data-previous])')");
   await go("#/todo");
   await until("what an agent settled alone waits for the person", waiting);
   await go("#/decision/how-agents-learn-what-changed");
@@ -309,7 +274,7 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
   await click("[data-archive]");
   await until("the file says it is archived", async () => /^- archived: /m.test(fs.readFileSync(file(`decisions/${shelved}.md`), "utf8")));
   await go("#/todo");
-  await until("archived, it waits no more", () => js("return !document.querySelector('main a[href=\"#/decision/' + arguments[0] + '\"]')", shelved));
+  await until("archived, it waits no more", () => js("return !document.querySelector('main a[href=\"#/decision/' + arguments[0] + '\"]:not([data-previous])')", shelved));
   await go(`#/decision/${shelved}`);
   await js("document.querySelector('details[data-put-away]').open = true");
   await click("[data-archive]");
@@ -502,7 +467,6 @@ const shot = async (name) => shots && fs.writeFileSync(path.join(shots, `window-
 })()
   .catch((e) => { console.error(e); process.exitCode = 1; })
   .finally(async () => {
-    if (session) await call("DELETE", `/session/${session}`).catch(() => {});
-    driver.kill();
+    await session?.end();
     fs.rmSync(project, { recursive: true, force: true });
   });

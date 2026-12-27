@@ -6,8 +6,8 @@ use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
 use scrumia_spec::{
-    act, branch, contract, documentation, fresh, install, link, news, offer, preferences, projects, proposal, search, studio, translate,
-    workspace, Project,
+    act, branch, contract, documentation, fresh, hand, install, link, news, offer, preferences, projects, proposal, search, studio,
+    translate, workspace, Project,
 };
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -390,6 +390,21 @@ fn give_icon(root: State<Root>, id: String, icon: String) -> Result<(), String> 
 }
 
 #[tauri::command(async)]
+fn write_bricks(root: State<Root>, drafts: Vec<hand::Draft>) -> Result<(), String> {
+    act::write_bricks(&root.get()?, &drafts)
+}
+
+#[tauri::command(async)]
+fn delete_brick(root: State<Root>, id: String, mark: String) -> Result<(), String> {
+    act::delete_brick(&root.get()?, &id, Some(&mark))
+}
+
+#[tauri::command(async)]
+fn write_area(root: State<Root>, area: hand::AreaDraft) -> Result<(), String> {
+    act::write_area(&root.get()?, &area)
+}
+
+#[tauri::command(async)]
 fn changes(root: State<Root>) -> Result<String, String> {
     let root = root.get()?;
     Ok(news::brief(&news::between(&Project::at_revision(&root, "HEAD")?, &Project::open(&root)?, None), "the last commit"))
@@ -447,6 +462,9 @@ fn main() {
             write_contracts,
             changes,
             give_icon,
+            write_bricks,
+            delete_brick,
+            write_area,
             translate,
             projects,
             forget,

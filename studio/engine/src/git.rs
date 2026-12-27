@@ -72,8 +72,9 @@ pub fn commands(root: &Path) -> Vec<String> {
     };
     let named = git(root, &["config", "--local", "--includes", "--name-only", "-z", "--list"]).unwrap_or_default();
     let mut out: Vec<String> = named.split('\0').filter(|k| runs(&k.to_lowercase())).map(String::from).collect();
-    let hooks = git(root, &["rev-parse", "--git-path", "hooks"]).unwrap_or_default();
-    let hooks = std::fs::read_dir(root.join(hooks.trim())).into_iter().flatten().flatten();
+    // A folder outside git has none: an empty answer would name the folder itself.
+    let hooks = git(root, &["rev-parse", "--git-path", "hooks"]).ok().and_then(|at| std::fs::read_dir(root.join(at.trim())).ok());
+    let hooks = hooks.into_iter().flatten().flatten();
     out.extend(
         hooks.map(|h| h.file_name().to_string_lossy().into_owned()).filter(|n| !n.ends_with(".sample")).map(|n| format!("hooks/{n}")),
     );

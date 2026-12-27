@@ -1,9 +1,14 @@
 import { useSyncExternalStore } from "react";
+import { arrive } from "./steps";
 
 export type Route = { screen: string; rest: string };
 const listen = (tell: () => void) => {
-  addEventListener("hashchange", tell);
-  return () => removeEventListener("hashchange", tell);
+  const moved = () => {
+    arrive();
+    tell();
+  };
+  addEventListener("hashchange", moved);
+  return () => removeEventListener("hashchange", moved);
 };
 /** The address after the hash: the page has no server, and must open from a file. */
 export const useHash = () => useSyncExternalStore(listen, () => location.hash);

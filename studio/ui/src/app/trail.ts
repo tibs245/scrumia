@@ -8,7 +8,9 @@ import { placeOf, screenAt } from "./screens";
 export type Crumb = { label: string; href?: string; written?: boolean };
 /** From the place in the menu down to what is on screen. The last one is where the person stands. */
 export function trail(m: Model, route: Route): Crumb[] {
-  const { screen, rest } = route;
+  const { screen } = route;
+  // One line of a brick is edited on the page of that brick.
+  const rest = screen === "edit" ? route.rest.split(".")[0]! : route.rest;
   const [home, on] = [placeOf(route), screenAt(route)];
   const top: Crumb[] = [home ? { label: t(PLACES[home].name), href: PLACES[home].href } : { label: on?.title?.() ?? t("Search") }];
   const brick = m.bricks.get(rest);

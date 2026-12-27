@@ -39,6 +39,8 @@ export type Weight = {
   longest: [string, number] | null;
 };
 export type Brick = {
+  /** Says which text of it is on screen: only that one can be written over. */
+  mark: string;
   id: string;
   kind: Kind;
   module: string | null;
@@ -110,6 +112,8 @@ export type Proposal = {
   tickets: { title: string; after: string[] }[];
 };
 export type Area = { name: string; icon: string; colour: string; text: string };
+/** An area as it is to be, with its words in the language read when that is another one. */
+export type AreaSent = Area & { was: string | null; told: { language: string; name: string; text: string } | null };
 export type Page = { id: string; title: string; path: string; source: string; module: string | null; text?: string };
 export type Link = { name: string; address: string; module: string | null };
 export type Look = { module: string; icon: string; colour: string };

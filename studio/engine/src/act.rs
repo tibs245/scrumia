@@ -2,11 +2,14 @@
 //! changes, save that. The rules themselves know neither the disk nor the date.
 
 use crate::decision::{self, Answer, Decision};
-use crate::module::Composition;
+use crate::edit::Edits;
+use crate::hand::{self, AreaDraft, Draft};
+use crate::module::{self, Composition};
 use crate::person::{self, Person};
+use crate::project::Files;
 use crate::proposal::{self, Proposal, Ticket};
 use crate::submit::{self, Refused};
-use crate::{icon, install, setup, summary, Project};
+use crate::{brick, icon, install, setup, summary, Project};
 use serde_json::{Map, Value};
 use std::path::Path;
 
@@ -73,13 +76,43 @@ pub fn stamp(root: &Path, id: &str) -> Result<Proposal, String> {
 /// check runs before the first write.
 pub fn approve(root: &Path, id: &str, seen: Option<&str>) -> Result<Vec<Ticket>, String> {
     let (tickets, edits) = proposal::approved(&Project::open(root)?, id, seen)?;
-    edits.save(root)?;
+    as_ordered(root, edits).save(root)?;
     Ok(tickets)
+}
+
+/// Bricks written over their own files keep the order these had.
+fn as_ordered(root: &Path, edits: Edits) -> Edits {
+    let kept = |(path, text): (String, String)| match std::fs::read_to_string(root.join(&path)) {
+        Ok(was) => (path, brick::in_order(&was, &text)),
+        Err(_) => (path, text),
+    };
+    Edits { written: edits.written.into_iter().map(kept).collect(), ..edits }
 }
 
 /// Gives a brick its picture, in its own file, so that everyone sees the same.
 pub fn give_icon(root: &Path, id: &str, icon: &str) -> Result<(), String> {
-    icon::given(&Project::open(root)?, id, icon)?.save(root)
+    as_ordered(root, icon::given(&Project::open(root)?, id, icon)?).save(root)
+}
+
+/// The project, its files, and the bricks its modules offer: one of them may be named for the first time.
+fn by_hand(root: &Path) -> Result<(Project, Files), String> {
+    Ok((Project::open_with(root, &module::compose(root))?, Project::files(root)?))
+}
+
+/// All or nothing: a brick just made and the one that includes it are written together.
+pub fn write_bricks(root: &Path, drafts: &[Draft]) -> Result<(), String> {
+    let (project, files) = by_hand(root)?;
+    hand::written(&project, &files, drafts)?.save(root)
+}
+
+pub fn delete_brick(root: &Path, id: &str, seen: Option<&str>) -> Result<(), String> {
+    let (project, files) = by_hand(root)?;
+    hand::removed(&project, &files, id, seen)?.save(root)
+}
+
+pub fn write_area(root: &Path, area: &AreaDraft) -> Result<(), String> {
+    let (project, files) = by_hand(root)?;
+    hand::area(&project, &files, area)?.save(root)
 }
 
 /// Says that the summaries of a brick, in every language or in one, say what its rules say

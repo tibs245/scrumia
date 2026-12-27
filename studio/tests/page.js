@@ -41,12 +41,14 @@ async function soon(read, expected, says) {
         if (["", "map", "relations", "todo", "analysis", "proposals", "decisions", "preferences", "links", "documentation", "project", "journeys"].includes(screen) && !rest.length) return false;
         if (settings.includes([screen, ...rest].join("/"))) return false;
         const id = decodeURIComponent(rest.join("/"));
+        // Whatever was searched for has its page.
+        if (screen === "find" && id) return false;
         return !({ brick: window.SNAPSHOT.bricks, relations: window.SNAPSHOT.bricks, analysis: window.SNAPSHOT.bricks, old: window.SNAPSHOT.legacy, proposal: window.SNAPSHOT.proposals, decision: window.SNAPSHOT.decisions, page: window.SNAPSHOT.pages, journey: window.SNAPSHOT.journeys, area: window.SNAPSHOT.areas.map((a) => ({ id: a.name })) }[screen] || []).some((x) => x.id === id);
       }), settings);
       assert.deepEqual(dead, [], `${route} leads nowhere`);
       // From anywhere below a place of the menu, the way back is written, and this screen is its last step.
       // The tabs of the settings say it themselves.
-      if (settings.includes(route)) assert.equal(await page.locator("main nav [aria-current=page]").count(), 1, route);
+      if (settings.includes(route)) await soon(() => page.locator("main nav [aria-current=page]").count(), 1, route);
       else if (route.includes("/") && !route.startsWith("find/")) {
         const way = page.getByRole("navigation", { name: "Where you are" });
         assert.ok(await way.locator("a").count(), `${route} does not say where it stands`);
@@ -524,6 +526,14 @@ async function soon(read, expected, says) {
   }));
   await reader.evaluate(() => (location.hash = "#/brick/feature/questions-inbox"));
   await soon(() => reader.evaluate(() => { const page = document.querySelector("iframe")?.contentDocument; return Boolean(page?.fonts.size) && /OpenDyslexic/.test(getComputedStyle(page.body).fontFamily); }), true);
+
+  // Previous goes back to the page one came from, which its button names, and not to the one above.
+  await other.evaluate(() => { location.hash = "#/analysis"; });
+  await other.waitForTimeout(100);
+  await other.evaluate(() => { location.hash = "#/brick/feature/studio-home"; });
+  await soon(async () => (await other.locator("[data-previous]").textContent()).trim(), "Previous Analysis", "the button names another page");
+  await other.locator("[data-previous]").click();
+  await soon(() => other.evaluate(() => location.hash), "#/analysis", "Previous goes elsewhere");
 
   // A drawing that names an address outside gets nothing from it, in the page or in the drawing itself.
   const asked = [];

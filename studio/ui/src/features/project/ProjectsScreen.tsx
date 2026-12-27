@@ -2,7 +2,7 @@ import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { css } from "styled-system/css";
-import { go } from "~/app/router";
+import { startAgain } from "~/app/steps";
 import { t } from "~/lib/language";
 import { projectQueries, useAddProject, useForgetProject, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
@@ -75,7 +75,7 @@ function OpenFolder({ onOpened }: { onOpened?: () => void }) {
 }
 
 function Known({ p }: { p: KnownProject }) {
-  const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
+  const open = useOpenProject({ onSuccess: startAgain, onError: failed });
   const forget = useForgetProject({ onError: failed });
   return (
     <Card data-project={p.name}>
@@ -133,7 +133,7 @@ export function ProjectsScreen() {
         ))}
       </Cards>
       <Part sign="folder-open" title={t("Add a project")}>
-        <AddProject onOpened={() => go("#/")} />
+        <AddProject onOpened={startAgain} />
       </Part>
     </>
   );

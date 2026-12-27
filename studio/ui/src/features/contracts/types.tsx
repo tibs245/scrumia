@@ -22,7 +22,7 @@ const ICON: Record<Shape["is"], string> = {
   list: "layers",
 };
 /** What it is, in a word anybody has. */
-function nameOf(s: Shape): string {
+export function nameOf(s: Shape): string {
   switch (s.is) {
     case "text":
       return t("Text");

@@ -171,6 +171,21 @@ export const TOLD: Record<string, string> = {
     "`{precision}` n'est pas un nombre de chiffres après la virgule, de 1 à {DECIMALS}\u00a0: `2 decimals`",
   "This project has no contract yet.": "Ce projet n'a pas encore de contrat.",
   "The contracts have to be corrected first: {}": "Il faut d'abord corriger les contrats\u00a0: {0}",
+  "{id} comes with the module {m}, and is changed there.": "{id} vient du module {m}, et se change là-bas.",
+  "{id} does not exist": "{id} n'existe pas",
+  "{from} does not exist": "{from} n'existe pas",
+  "`{}` is not a name: lowercase letters, digits and hyphens":
+    "`{0}` n'est pas un nom : des minuscules, des chiffres et des traits d'union",
+  "{} already exists": "{0} existe déjà",
+  "{}: no title": "{0} : pas de titre",
+  "{}: one of its lines cannot be written as it is. Look at its brackets and its quotes.":
+    "{0} : une de ses lignes ne peut pas être écrite ainsi. Regardez ses parenthèses et ses guillemets.",
+  "{file} has to be repaired first: {problem}": "{file} est à réparer d'abord : {problem}",
+  "{id} cannot go: {} still rely on it.": "{id} ne peut pas partir : {0} s'appuient encore dessus.",
+  "An area needs a name without brackets, an icon, a colour and what it covers.":
+    "Un domaine a besoin d'un nom sans parenthèses, d'une icône, d'une couleur et de ce qu'il couvre.",
+  "There is already an area called `{}`.": "Il y a déjà un domaine appelé `{0}`.",
+  "There is no area called `{was}`.": "Il n'y a pas de domaine appelé `{was}`.",
 };
 
 const HOLE = /\{(\w*)\}/;

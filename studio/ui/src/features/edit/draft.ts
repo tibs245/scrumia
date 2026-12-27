@@ -1,0 +1,344 @@
+import { plain } from "~/lib/closeness";
+import { t } from "~/lib/language";
+import { isTyped, type Model } from "~/lib/model";
+import { createStore } from "~/lib/store";
+import type { Args, Brick, Fact, Kind, Move, View } from "~/lib/types";
+import { isWhole, NO_TYPE, type Typed, typedOf, typeText } from "./types";
+
+/** One sentence of a brick, while somebody writes it. */
+export type Line = {
+  key: number;
+  name: string;
+  /** Its name follows its words until someone chooses one. */
+  auto: boolean;
+  /** Not in the file yet. */
+  fresh: boolean;
+  view: View;
+  case: string | null;
+  type: Typed | null;
+  text: string;
+  /** The rule it was, before a name or a brick changed. */
+  from: string | null;
+  /** Taken away, and still shown so that it can be put back. */
+  gone: boolean;
+  /** What the short reading says of it; null when that sentence speaks of others too. */
+  short: string | null;
+  read: boolean;
+};
+/** One short sentence about several rules. */
+export type Group = { keys: number[]; text: string; read: boolean };
+export type Draft = {
+  id: string;
+  kind: Kind;
+  mark: string | null;
+  title: string;
+  /** The title in the language read, when it is not the one the project is written in. */
+  toldTitle: string | null;
+  icon: string | null;
+  area: string | null;
+  uses: { id: string; args: Args }[];
+  overwrites: { target: string; by: number }[];
+  leads: Move[];
+  reached: string | null;
+  shape: Typed | null;
+  effect: Brick["effect"];
+  provided: string[];
+  called: string[];
+  lines: Line[];
+  groups: Group[];
+};
+export const isNew = (d: Draft) => d.mark == null;
+
+let keys = 0;
+export const line = (view: View, more: Partial<Line> = {}): Line => ({
+  key: ++keys,
+  name: "",
+  auto: !isCoded(view),
+  fresh: true,
+  view,
+  case: null,
+  type: isTyped({ view } as Fact) ? NO_TYPE : null,
+  text: "",
+  from: null,
+  gone: false,
+  short: "",
+  read: false,
+  ...more,
+});
+
+/** The language the short sentences are written in from here; none when the project keeps none. */
+export const toldIn = (m: Model) => (m.data.languages.length ? m.reader() : null);
+const own = (m: Model, b: Brick) => b.summaries[toldIn(m) ?? ""] ?? [];
+
+export function draftOf(m: Model, b: Brick): Draft {
+  const told = own(m, b);
+  const lines = b.facts.map((f) => {
+    const about = told.find((l) => l.facts.includes(f.name));
+    const typed = b.fields.find((x) => x.name === f.name);
+    return line(f.view, {
+      name: f.name,
+      auto: false,
+      fresh: false,
+      text: f.text,
+      case: isTyped(f) ? null : f.case,
+      type: isTyped(f) ? typedOf(typed ?? null, typed) : null,
+      short: about && about.facts.length > 1 ? null : (about?.text ?? ""),
+    });
+  });
+  const keyOf = (name: string) => lines.find((l) => l.name === name)?.key;
+  const translated = toldIn(m) != null && toldIn(m) !== m.main;
+  return {
+    id: b.id,
+    kind: b.kind,
+    mark: b.mark,
+    title: b.title,
+    toldTitle: translated ? (b.titles[m.reader()] ?? "") : null,
+    icon: b.icon,
+    area: b.area,
+    uses: b.uses,
+    overwrites: b.overwrites.flatMap((o) => {
+      const by = keyOf(o.by);
+      return by ? [{ target: o.target, by }] : [];
+    }),
+    leads: b.leads ?? [],
+    reached: b.reached ?? null,
+    shape: b.shape && typedOf(b.shape),
+    effect: b.effect,
+    provided: b.provided,
+    called: b.called,
+    lines,
+    groups: told
+      .filter((l) => l.facts.length > 1)
+      .map((l) => ({ keys: l.facts.flatMap((f) => keyOf(f) ?? []), text: l.text, read: false })),
+  };
+}
+
+/** The parts of each kind, in the order one thinks of them. */
+export const ORDER: Record<Kind, View[]> = {
+  feature: ["Why", "Rules", "Screen", "Criteria", "Scope", "Contract", "Data", "Technical"],
+  constraint: ["Why", "Rules", "Criteria", "Scope", "Technical"],
+  mechanism: ["Why", "Rules", "Contract", "Data", "Technical", "Criteria", "Scope"],
+  contract: ["Why", "Sends", "Receives", "Refusals", "Criteria", "Rules", "Scope", "Technical"],
+  data: ["Why", "Fields", "Values", "Rules", "Scope", "Technical"],
+};
+
+/** The sentences each kind cannot do without, already there to be filled in. */
+const FIRST: Record<Kind, () => Line[]> = {
+  feature: () => [line("Why", { name: "value", auto: false }), line("Rules"), line("Criteria", { case: "nominal" })],
+  constraint: () => [line("Why", { name: "protects", auto: false }), line("Rules")],
+  mechanism: () => [line("Why", { name: "serves", auto: false }), line("Rules")],
+  contract: () => [line("Why", { name: "serves", auto: false }), line("Sends"), line("Criteria", { case: "nominal" })],
+  data: () => [line("Why", { name: "serves", auto: false }), line("Fields")],
+};
+export const blank = (kind: Kind, title = "", more: Partial<Draft> = {}): Draft => ({
+  id: "",
+  kind,
+  mark: null,
+  title,
+  toldTitle: null,
+  icon: null,
+  area: null,
+  uses: [],
+  overwrites: [],
+  leads: [],
+  reached: null,
+  shape: null,
+  effect: null,
+  provided: [],
+  called: [],
+  lines: FIRST[kind](),
+  groups: [],
+  ...more,
+});
+
+/** Words that say nothing alone, in the two languages the studio speaks. */
+const SMALL = new Set(
+  "a an the of to in on and or is are be it its at by for with that this as from un une le la les l de des du d en et ou est sont a au aux il elle ce cette que qui se sa son ses par pour sur dans avec given when then".split(
+    " ",
+  ),
+);
+export const slug = (text: string) =>
+  plain(text)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+/** A few of its words: enough to be cited, short enough to be read. */
+export function nameFrom(text: string, taken: string[]) {
+  const words = [...new Set(slug(text).split("-"))].filter(Boolean);
+  const said = words.filter((w) => !SMALL.has(w));
+  const base = (said.length ? said : words).slice(0, 4).join("-") || "rule";
+  return free(base, taken);
+}
+function free(base: string, taken: string[]) {
+  let name = base;
+  for (let n = 2; taken.includes(name); n++) name = `${base}-${n}`;
+  return name;
+}
+
+/** Its name is what others write to name it: a field, a value, a reason to refuse. */
+export const isCoded = (view: View) => ["Fields", "Sends", "Receives", "Values", "Refusals"].includes(view);
+const isEmpty = (l: Line) => !l.text.trim() && !l.short?.trim() && !l.type?.is && (!isCoded(l.view) || !l.name);
+/** What is really written: a line opened and left empty asks for nothing. */
+export const kept = (d: Draft) => d.lines.filter((l) => !l.gone && !(l.fresh && isEmpty(l)));
+
+/** The names the lines go by, a new one taking its name from its words. */
+export function namesOf(d: Draft): Map<number, string> {
+  const all = kept(d);
+  const taken = all.filter((l) => !l.auto).map((l) => l.name);
+  return new Map(
+    all.map((l) => {
+      if (!l.auto) return [l.key, l.name];
+      const name = nameFrom(l.short || l.text, taken);
+      taken.push(name);
+      return [l.key, name];
+    }),
+  );
+}
+export const idOf = (d: Draft) => d.id || (slug(d.title) ? `${d.kind}/${slug(d.title)}` : "");
+
+/** As `studio/engine/src/hand.rs` reads it. */
+export function sent(m: Model, d: Draft) {
+  const names = namesOf(d);
+  const [id, language] = [idOf(d), toldIn(m)];
+  const all = kept(d);
+  const order = own(m, m.bricks.get(d.id) ?? ({ summaries: {} } as Brick)).map((l) => l.facts);
+  const keysNow = (g: Group) => g.keys.filter((k) => names.has(k));
+  const told = [
+    ...all.filter((l) => l.short?.trim()).map((l) => ({ keys: [l.key], text: l.short!, read: l.read })),
+    ...d.groups.map((g) => ({ ...g, keys: keysNow(g) })).filter((g) => g.keys.length && g.text.trim()),
+  ];
+  const former = new Map(d.lines.map((l) => [l.key, l.from?.split(".")[1] ?? l.name]));
+  // In the order its file has them, the new ones last.
+  const place = (x: { keys: number[] }) => {
+    const at = order.findIndex((facts) => facts.includes(former.get(x.keys[0]!) ?? ""));
+    return at < 0 ? order.length : at;
+  };
+  return {
+    id,
+    mark: d.mark,
+    title: d.title,
+    icon: d.icon,
+    area: d.area,
+    uses: d.uses,
+    overwrites: d.overwrites.flatMap((o) => (names.has(o.by) ? [{ target: o.target, by: names.get(o.by)! }] : [])),
+    leads: d.leads,
+    reached: d.reached,
+    shape: d.shape && typeText(d.shape),
+    effect: d.effect,
+    provided: d.provided,
+    called: d.called,
+    facts: all.map((l) => ({
+      name: names.get(l.key)!,
+      view: l.view,
+      case: l.type ? typeText(l.type) : l.case,
+      text: l.text,
+      from: l.from,
+    })),
+    told:
+      language == null || !(told.length || d.toldTitle?.trim() || order.length)
+        ? null
+        : {
+            language,
+            title: d.toldTitle?.trim() || null,
+            lines: told
+              .sort((a, b) => place(a) - place(b))
+              .map((x) => ({ facts: x.keys.map((k) => names.get(k)!), text: x.text, read: x.read })),
+          },
+  };
+}
+export type Sent = ReturnType<typeof sent>;
+
+/** Whether anything differs from what the files say. The keys of the lines are nobody's business. */
+export function isChanged(m: Model, d: Draft) {
+  const b = m.bricks.get(d.id);
+  if (isNew(d) || !b) return true;
+  return JSON.stringify({ ...sent(m, d), mark: "" }) !== JSON.stringify({ ...sent(m, draftOf(m, b)), mark: "" });
+}
+
+export type Lack = { d: Draft; at: number | null; says: string };
+/** What the specs would be refused for, said before anyone presses the button. */
+export function lacks(m: Model, d: Draft): Lack[] {
+  const out: Lack[] = [];
+  const add = (says: string, at: number | null = null) => out.push({ d, at, says });
+  const all = kept(d);
+  const of = (...views: View[]) => all.filter((l) => views.includes(l.view));
+  if (!d.title.trim()) add(t("Give it a name"));
+  else if (!idOf(d)) add(t("Its name needs letters or digits"));
+  else if (isNew(d) && m.bricks.has(idOf(d))) add(t("Another one already goes by this name"));
+  for (const l of all) {
+    if (!l.text.trim()) add(t("Write the whole sentence"), l.key);
+    if (l.view === "Criteria" && /^Given ,|, when ,|, then \./.test(l.text)) add(t("Fill in the three steps"), l.key);
+    if ((l.type || l.view === "Values" || l.view === "Refusals") && !slug(l.name)) add(t("Give it a short name"), l.key);
+    if (l.type && !isWhole(l.type)) add(t("Say what type it is, with its limits"), l.key);
+    if (l.view === "Scope" && !l.case) add(t("Say whether it is covered here"), l.key);
+  }
+  if ((d.kind === "feature" || isNew(d)) && !of("Why").length) add(t("Say why it exists"));
+  if (d.kind === "feature") {
+    if (!of("Criteria").length) add(t("Write one acceptance criterion at least"));
+  }
+  if (d.kind === "contract") {
+    if (!d.effect) add(t("Say whether it only reads, or changes something"));
+    if (!of("Sends", "Receives").length) add(t("Say what is sent, or what comes back"));
+    if (!of("Criteria").some((l) => l.case === "nominal")) add(t("Give one example that goes well"));
+  }
+  if ((d.kind === "constraint" || d.kind === "mechanism") && all.every((l) => l.view === "Why")) add(t("Write one rule at least"));
+  if (d.kind === "data" && !d.shape && !of("Fields", "Values").length) add(t("Say what it holds"));
+  if (d.kind === "data" && d.shape && !isWhole(d.shape)) add(t("Say what type it is, with its limits"));
+  if (d.kind === "data" && of("Values").length === 1) add(t("Give two values at least"));
+  for (const x of d.leads) if (!x.by.trim()) add(t("Say what one does to go to that screen"));
+  return out;
+}
+
+/** One of them rewritten. A new one goes by its title, and those that name it follow. */
+export function put(all: Draft[], was: Draft, now: Draft): Draft[] {
+  const [old, id] = [idOf(was), idOf(now)];
+  const next = all.map((d) => (d === was ? now : d));
+  if (old === id) return next;
+  const to = (x: string) => (x === old ? id : x);
+  return next.map((d) => ({
+    ...d,
+    uses: d.uses.map((u) => ({ ...u, id: to(u.id) })),
+    lines: d.lines.map((l) => (l.type?.of === old ? { ...l, type: { ...l.type, of: id } } : l)),
+  }));
+}
+/** Without it, nor anything that named it. */
+export const drop = (all: Draft[], gone: Draft): Draft[] =>
+  all
+    .filter((d) => d !== gone)
+    .map((d) => ({
+      ...d,
+      uses: d.uses.filter((u) => u.id !== idOf(gone)),
+      lines: d.lines.map((l) => (l.type?.of === idOf(gone) ? { ...l, type: { ...l.type, of: "" } } : l)),
+    }));
+
+/** What somebody is writing, by the page it is written on. Left for another page, it is still there on the way back. */
+export type Work = { all: Draft[] };
+export const works = createStore<Record<string, Work>>({});
+export const keep = (at: string, all: Draft[] | null) =>
+  works.set((now) => {
+    const { [at]: _, ...others } = now;
+    return all ? { ...others, [at]: { all } } : others;
+  });
+
+/** A rule that lives in one feature, taken out into a brick that both may include. */
+export function shareRule(m: Model, all: Draft[], from: Brick, f: Fact, title: string): Draft[] {
+  const holder = all.find((d) => d.id === from.id) ?? draftOf(m, from);
+  const at = holder.lines.find((l) => (l.from ?? `${from.id}.${l.name}`) === `${from.id}.${f.name}`);
+  if (!at) return all;
+  const kind: Kind = f.view === "Contract" || f.view === "Data" || f.view === "Technical" ? "mechanism" : "constraint";
+  const shared = blank(kind, title, {
+    lines: [
+      line("Why", { name: kind === "constraint" ? "protects" : "serves", auto: false }),
+      { ...at, key: ++keys, from: at.from ?? `${from.id}.${f.name}`, short: at.short ?? "" },
+    ],
+  });
+  const use = { id: idOf(shared), args: {} };
+  const without = {
+    ...holder,
+    lines: holder.lines.filter((l) => l !== at),
+    uses: [...holder.uses, use],
+    // Its own replacements go with it nowhere: they are said again by hand.
+    overwrites: holder.overwrites.filter((o) => o.by !== at.key),
+  };
+  const others = all.filter((d) => d.id !== from.id);
+  return [...others.map((d, i) => (i ? d : { ...d, uses: [...d.uses, use] })), without, shared];
+}

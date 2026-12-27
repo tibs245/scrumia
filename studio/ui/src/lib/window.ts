@@ -1,4 +1,6 @@
+import type { Sent } from "~/features/edit/draft";
 import type {
+  AreaSent,
   Board,
   Branch,
   BranchView,
@@ -50,6 +52,10 @@ type Commands = {
   decide: (x: { id: string; to: string; reason: string; mark: string }) => void;
   approve: (x: { id: string; mark: string }) => Opened;
   give_icon: (x: { id: string; icon: string }) => void;
+  /** All of them or none: one just made and the one that includes it are written together. */
+  write_bricks: (x: { drafts: Sent[] }) => void;
+  delete_brick: (x: { id: string; mark: string }) => void;
+  write_area: (x: { area: AreaSent }) => void;
   translate: (x: { to: string; texts: string[] }) => (string | null)[];
   changes: () => string;
   start_branch: (x: { title: string }) => string;

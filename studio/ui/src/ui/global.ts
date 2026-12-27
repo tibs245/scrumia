@@ -15,6 +15,8 @@ const hues = Object.fromEntries(Object.entries(HUES).map(([name, token]) => [`[d
 
 /** Only what no component can own: the elements themselves, the reader's typeface, and the hues. */
 export const globalCss = defineGlobalStyles({
+  // What is being written is not left under the bar that saves it.
+  "html:has([data-save])": { scrollPaddingBottom: "160px" },
   "*, *::before, *::after": { boxSizing: "border-box" },
   html: { colorScheme: "var(--color-scheme)" },
   "[data-font=mono], [data-sample=mono]": { "--font-body": "var(--font-mono)", "--font-display": "var(--font-mono)" },

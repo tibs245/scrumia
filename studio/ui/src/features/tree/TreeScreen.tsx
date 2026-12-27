@@ -2,19 +2,21 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { css } from "styled-system/css";
 import { areaAt } from "~/app/router";
+import { instead } from "~/app/steps";
 import { openDrawer } from "~/features/brick/drawn";
 import { TAGS, tagsOf } from "~/features/brick/tags";
+import { AreaForm } from "~/features/edit/AreaForm";
 import { cx } from "~/lib/cx";
 import { plural, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Area, Brick } from "~/lib/types";
-import { ICONS } from "~/lib/window";
-import { Button, Group } from "~/ui/controls";
+import { ICONS, live } from "~/lib/window";
+import { Button, Group, LinkButton } from "~/ui/controls";
 import { turning } from "~/ui/Fold";
 import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon, Sign } from "~/ui/Icon";
-import { lot, Titled } from "~/ui/layout";
+import { lot, Row, Titled } from "~/ui/layout";
 import { Framed, Mark, PLAIN, SaidKind } from "~/ui/Marks";
 import { Count, H2, None, Prose, Soft, Spec, Unseen } from "~/ui/text";
 
@@ -205,6 +207,7 @@ export function TreeScreen({ only }: { only?: string }) {
   const groups = byArea(m, kept);
   const legacy = only || tags.size || freshOnly ? [] : m.data.legacy;
   const area = only ? m.area(only) : null;
+  const [editing, setEditing] = useState(false);
   return (
     <>
       <Titled title={area ? <Spec>{m.areaWords(area)[0]}</Spec> : t("What the product does")}>
@@ -213,6 +216,27 @@ export function TreeScreen({ only }: { only?: string }) {
             ? t("{kept} of {all}", { kept: kept.length, all: plural(all.length, "feature") })
             : `${plural(all.length + legacy.length, "feature")}. ${t("Choose one to know more, or unfold it to see what it is made of.")}`}
         </Soft>
+        {live && (
+          <Row>
+            <LinkButton look="go" icon="plus" href="#/new" data-create="">
+              {t("Create")}
+            </LinkButton>
+            {area && !editing && (
+              <Button icon="pencil" onClick={() => setEditing(true)}>
+                {t("Edit this area")}
+              </Button>
+            )}
+          </Row>
+        )}
+        {area && editing && (
+          <AreaForm
+            area={area}
+            onDone={(now) => {
+              setEditing(false);
+              if (now && now !== area.name) instead(areaAt(now));
+            }}
+          />
+        )}
         <FreshOnly n={moved} only={freshOnly} />
         <Group label={t("Keep only")} shown>
           {Object.entries(TAGS).map(([k, x]) => (

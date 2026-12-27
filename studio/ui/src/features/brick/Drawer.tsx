@@ -10,6 +10,7 @@ import { hasForm, isForm, once, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { useStore } from "~/lib/store";
 import type { Brick, Fact } from "~/lib/types";
+import { live } from "~/lib/window";
 import { Button, LinkButton } from "~/ui/controls";
 import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
@@ -154,6 +155,11 @@ function Inside({ b }: { b: Brick }) {
           <LinkButton icon="share-2" href={`#/relations/${b.id}`}>
             {t("See its relations")}
           </LinkButton>
+          {live && !b.module && (
+            <LinkButton icon="pencil" href={`#/edit/${b.id}`}>
+              {t("Edit")}
+            </LinkButton>
+          )}
           <PromptButton about={{ of: "brick", b }} />
         </Row>
         <IconPicker b={b} />

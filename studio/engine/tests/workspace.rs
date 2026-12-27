@@ -733,6 +733,9 @@ fn a_folder_with_commands_of_its_own_is_asked_about_once() {
     let place = Place::new();
     let (ana, list) = (place.ana(), place.0.join("projects.json"));
     assert_eq!(projects::doubt(&list, &ana), None, "a plain clone asks nothing");
+    let apart = Place::new();
+    write(&apart.0.join("plain"), "specs/bricks/feature/a.md", "# A\n");
+    assert_eq!(projects::doubt(&list, &apart.0.join("plain")), None, "nor does a folder outside git");
     git(&ana, &["config", "filter.big.clean", "anything"]);
     git(&ana, &["config", "core.sshCommand", "anything"]);
     write(&ana, ".git/hooks/pre-commit", "#!/bin/sh\n");

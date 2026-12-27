@@ -6,6 +6,8 @@ import { useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { read } from "~/lib/reading";
 import type { Brick } from "~/lib/types";
+import { live } from "~/lib/window";
+import { LinkButton } from "~/ui/controls";
 import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { band, grow, Row, Stack } from "~/ui/layout";
@@ -68,6 +70,11 @@ export function Heading({ b, here }: { b: Brick; here: "Read" | "Relations" | "A
             <Prose>{m.title(b.id)}</Prose>
           </H1>
         </Stack>
+        {live && !b.module && (
+          <LinkButton icon="pencil" href={`#/edit/${b.id}`} data-edit="">
+            {t("Edit")}
+          </LinkButton>
+        )}
       </div>
       {b.module && <Soft>{rich("Comes with the module {name}, and is changed there.", { name: <code>{b.module}</code> })}</Soft>}
       <Tabs

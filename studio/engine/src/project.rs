@@ -152,12 +152,17 @@ impl Project {
         Ok(p)
     }
 
-    fn own(root: &Path) -> Result<Self, String> {
+    /// The text of every file it is read from.
+    pub fn files(root: &Path) -> Result<Files, String> {
         let mut files = Files::new();
         for dir in FOLDERS {
             walk(root, &root.join(dir), &mut files)?;
         }
-        let mut p = Self::from_files(&files);
+        Ok(files)
+    }
+
+    fn own(root: &Path) -> Result<Self, String> {
+        let mut p = Self::from_files(&Self::files(root)?);
         p.apps = crate::setup::apps(root);
         Ok(p)
     }

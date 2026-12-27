@@ -12,10 +12,28 @@ export const Choices = ({ label, children }: { label: string; children: ReactNod
     {children}
   </div>
 );
-export const Hues = ({ label, now, onPick }: { label: string; now: string; onPick: (hue: string) => void }) => (
+export const Hues = ({
+  label,
+  now,
+  among = Object.keys(HUES),
+  onPick,
+}: {
+  label: string;
+  now: string;
+  among?: string[];
+  onPick: (hue: string) => void;
+}) => (
   <Choices label={label}>
-    {Object.entries(HUES).map(([hue, name]) => (
-      <Button key={hue} look="square" on={now === hue} data-hue={hue} title={t(name)} aria-label={t(name)} onClick={() => onPick(hue)}>
+    {among.map((hue) => (
+      <Button
+        key={hue}
+        look="square"
+        on={now === hue}
+        data-hue={hue}
+        title={t(HUES[hue]!)}
+        aria-label={t(HUES[hue]!)}
+        onClick={() => onPick(hue)}
+      >
         <span className={css({ flex: "none", width: "6", height: "6", borderRadius: "pill", bg: "var(--hue)" })} />
       </Button>
     ))}

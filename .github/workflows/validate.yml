@@ -142,6 +142,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/shop.js studio/target/debug/scrumia-spec
       - name: Drive the real window
         run: xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio
+      - name: Write specs by hand in it
+        run: xvfb-run -a node studio/tests/editing.js studio/target/debug/scrumia-studio
 
   # The three modules that change Claude Code itself: pinned, so that a run can be done again.
   mods:

@@ -8,8 +8,9 @@ import { plural, t, worded } from "~/lib/language";
 import { namedBy, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import type { Brick } from "~/lib/types";
+import { live } from "~/lib/window";
 import { CardLink } from "~/ui/Card";
-import { Button, Group } from "~/ui/controls";
+import { Button, Group, LinkButton } from "~/ui/controls";
 import { BrickFresh, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Cards, Lead, Part, Row, Stack, Titled } from "~/ui/layout";
@@ -24,12 +25,24 @@ import { inOneLine, Short } from "./types";
 const DataTabs = ({ here }: { here: "data" | "contracts" }) => {
   const m = useProject();
   return (
-    <Tabs
-      all={[
-        { name: "Contracts", icon: "handshake", href: "#/contracts", here: here === "contracts" },
-        { name: "Data", icon: "database", href: "#/data", here: here === "data" },
-      ].filter((x) => x.here || (x.name === "Data" ? dataOf(m) : contractsOf(m)).length)}
-    />
+    <>
+      {live && (
+        <LinkButton
+          look="go"
+          icon="plus"
+          href={here === "data" ? "#/new/data" : "#/new/contract"}
+          className={css({ justifySelf: "start" })}
+        >
+          {here === "data" ? t("Create a data") : t("Create a contract")}
+        </LinkButton>
+      )}
+      <Tabs
+        all={[
+          { name: "Contracts", icon: "handshake", href: "#/contracts", here: here === "contracts" },
+          { name: "Data", icon: "database", href: "#/data", here: here === "data" },
+        ].filter((x) => x.here || (x.name === "Data" ? dataOf(m) : contractsOf(m)).length)}
+      />
+    </>
   );
 };
 

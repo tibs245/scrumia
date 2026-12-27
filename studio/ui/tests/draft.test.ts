@@ -1,0 +1,78 @@
+import { beforeEach, expect, test } from "vitest";
+import { criterionText, stepsOf } from "~/features/edit/Criterion";
+import { blank, draftOf, idOf, isChanged, lacks, line, nameFrom, put, sent, shareRule } from "~/features/edit/draft";
+import { NO_TYPE, typedOf, typeText } from "~/features/edit/types";
+import { speak } from "~/lib/language";
+import { brick, fact, project } from "./project";
+
+beforeEach(() => speak("en"));
+
+const basket = brick("feature/basket", [
+  fact("value", "One pays.", { view: "Why" }),
+  fact("total", "The total shows."),
+  fact("paid", "Given a basket, when it is paid, then an order is there. Test: `pays`.", { view: "Criteria", case: "nominal" }),
+]);
+const other = brick("feature/other", [fact("value", "Two.", { view: "Why" })]);
+const m = project([basket, other]);
+
+test("a brick opened and left alone is not a change, one word is", () => {
+  const d = draftOf(m, basket);
+  expect(isChanged(m, d)).toBe(false);
+  const [first, ...rest] = d.lines;
+  expect(isChanged(m, { ...d, lines: [{ ...first!, text: "One pays once." }, ...rest] })).toBe(true);
+});
+
+test("a name comes from the words, says something and is given once", () => {
+  expect(nameFrom("The total is shown, and the total stays.", [])).toBe("total-shown-stays");
+  expect(nameFrom("Le panier est gardé à l'abri", [])).toBe("panier-garde-abri");
+  expect(nameFrom("The total.", ["total"])).toBe("total-2");
+  expect(nameFrom("…", [])).toBe("rule");
+});
+
+test("a brick made on the way is followed by its links when its name changes", () => {
+  const made = blank("data", "Address");
+  const d = { ...draftOf(m, basket), uses: [{ id: idOf(made), args: {} }] };
+  const [now, renamed] = put([d, made], made, { ...made, title: "Place" });
+  expect(idOf(renamed!)).toBe("data/place");
+  expect(now!.uses[0]!.id).toBe("data/place");
+});
+
+test("a rule taken from another feature leaves it, and both use where it went", () => {
+  const [mine, theirs, shared] = shareRule(m, [draftOf(m, other)], basket, basket.facts[1]!, "Total in sight");
+  expect(mine!.uses.map((u) => u.id)).toEqual(["constraint/total-in-sight"]);
+  expect(theirs!.uses.map((u) => u.id)).toEqual(["constraint/total-in-sight"]);
+  expect(sent(m, theirs!).facts.map((f) => f.name)).toEqual(["value", "paid"]);
+  expect(sent(m, shared!).facts).toContainEqual({
+    name: "total",
+    view: "Rules",
+    case: null,
+    text: "The total shows.",
+    from: "feature/basket.total",
+  });
+});
+
+test("what is missing is said before saving, and an empty line is not written", () => {
+  const d = blank("contract", "Cancel");
+  expect(lacks(m, d).map((l) => l.says)).toEqual([
+    "Say why it exists",
+    "Say whether it only reads, or changes something",
+    "Say what is sent, or what comes back",
+    "Give one example that goes well",
+  ]);
+  expect(lacks(m, { ...draftOf(m, basket), title: " " })[0]!.says).toBe("Give it a name");
+  expect(lacks(m, blank("feature", "Basket"))[0]!.says).toBe("Another one already goes by this name");
+  expect(sent(m, { ...d, lines: [...d.lines, line("Rules")] }).facts).toEqual([]);
+});
+
+test("a criterion is taken apart and put back, or left as one sentence", () => {
+  const text = "Given a basket, when it is paid, then an order is there. Test: `pays`.";
+  expect(criterionText(stepsOf(text)!)).toBe(text);
+  expect(stepsOf("The page is read aloud. Test: none automated.")).toBeNull();
+});
+
+test("a type is written as the specs read it", () => {
+  const typed = { ...NO_TYPE, is: "decimal" as const, min: "0", max: "10", decimals: "1", optional: true };
+  expect(typeText(typed)).toBe("decimal, 0 to 10, 1 decimal, optional");
+  expect(typeText(typedOf({ is: "list", of: { is: "data", id: "data/line" }, min: 1, max: 9 }))).toBe("list of data/line, 1 to 9");
+  expect(typeText(typedOf({ is: "choice", among: ["a", "b"] }, { unique: true }))).toBe("one of a | b, unique");
+});

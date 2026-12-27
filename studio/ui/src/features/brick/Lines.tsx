@@ -7,7 +7,8 @@ import { plural, rich, t, worded } from "~/lib/language";
 import { fill, type Line, type ListName, type Rule, useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import type { Args, Brick, Fact } from "~/lib/types";
-import { Button } from "~/ui/controls";
+import { live } from "~/lib/window";
+import { Button, LinkButton } from "~/ui/controls";
 import { Fold, turning } from "~/ui/Fold";
 import { BrickFresh, FreshMark } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
@@ -133,6 +134,11 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
         )}
         {!by && (
           <Row>
+            {live && !b.module && (
+              <LinkButton icon="pencil" href={`#/edit/${b.id}.${first.name}`}>
+                {t("Edit")}
+              </LinkButton>
+            )}
             <PromptButton about={{ of: "rule", b, f: first, here }} />
           </Row>
         )}

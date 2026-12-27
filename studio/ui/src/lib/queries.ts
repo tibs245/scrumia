@@ -1,6 +1,7 @@
 import { focusManager, type QueryClient, queryOptions, type UseMutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Sent } from "~/features/edit/draft";
 import { applyPreferences } from "./preferences";
-import type { Decider, SettingValue, Studio } from "./types";
+import type { AreaSent, Decider, SettingValue, Studio } from "./types";
 import { ask, type Kept, live, type Opened } from "./window";
 
 const keys = {
@@ -191,6 +192,9 @@ export const useMoveProposal = (o?: Options<void, { id: string; to: string; reas
   useWrite((x) => ask("decide", x), SPECS, o);
 export const useApprove = (o?: Options<Opened, { id: string; mark: string }>) => useWrite((x) => ask("approve", x), SPECS, o);
 export const useGiveIcon = (o?: Options<void, { id: string; icon: string }>) => useWrite((x) => ask("give_icon", x), SPECS, o);
+export const useWriteBricks = (o?: Options<void, { drafts: Sent[] }>) => useWrite((x) => ask("write_bricks", x), SPECS, o);
+export const useDeleteBrick = (o?: Options<void, { id: string; mark: string }>) => useWrite((x) => ask("delete_brick", x), SPECS, o);
+export const useWriteArea = (o?: Options<void, { area: AreaSent }>) => useWrite((x) => ask("write_area", x), SPECS, o);
 export const useTranslate = (o?: Options<(string | null)[], { to: string; texts: string[] }>) =>
   useWrite((x) => ask("translate", x), [], o);
 export const useNews = (o?: Options<string, void>) => useWrite(() => ask("changes"), [], o);

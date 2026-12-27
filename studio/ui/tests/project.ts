@@ -11,6 +11,7 @@ export const fact = (name: string, text: string, more: Partial<Fact> = {}): Fact
 });
 
 export const brick = (id: string, facts: Fact[], more: Partial<Brick> = {}): Brick => ({
+  mark: "1",
   id,
   kind: id.split("/")[0] as Brick["kind"],
   module: null,

@@ -1,7 +1,7 @@
 import { Dialog } from "@ark-ui/react/dialog";
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { go } from "~/app/router";
+import { startAgain } from "~/app/steps";
 import { t } from "~/lib/language";
 import { projectQueries, useLeaveClosed, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
@@ -35,7 +35,7 @@ const sheet = css({
 /** Asked once per folder, and only of one that would have this machine run something. */
 export function Trust() {
   const doubt = useQuery(projectQueries.waiting()).data;
-  const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
+  const open = useOpenProject({ onSuccess: startAgain, onError: failed });
   const leave = useLeaveClosed({ onError: failed });
   return (
     <Dialog.Root open={Boolean(doubt)} role="alertdialog" onOpenChange={(e) => !e.open && leave.mutate()}>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { css } from "styled-system/css";
-import { go } from "~/app/router";
+import { instead } from "~/app/steps";
 import { t } from "~/lib/language";
 import { useArchive, useDeleteDecision } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
@@ -20,7 +20,7 @@ export function PutAway({ d }: { d: Decision }) {
   });
   const erase = useDeleteDecision({
     onSuccess: () => {
-      go("#/decisions");
+      instead("#/decisions");
       say(t("Deleted."));
     },
     onError: failed,

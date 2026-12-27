@@ -2,7 +2,7 @@
 //! collide in git instead of silently sharing a name.
 
 use crate::word::words;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 pub const KINDS: [&str; 5] = ["constraint", "contract", "data", "mechanism", "feature"];
@@ -36,15 +36,16 @@ pub const ANYWHERE: &str = "anywhere";
 
 pub type Args = BTreeMap<String, String>;
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Use {
     pub id: String,
+    #[serde(default)]
     pub args: Args,
 }
 
 /// One of its rules takes the place of a rule it includes, for this brick and all that
 /// include it. The rule replaced holds everywhere else.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Overwrite {
     /// `kind/name.fact`, the rule set aside.
     pub target: String,
@@ -52,7 +53,7 @@ pub struct Overwrite {
 }
 
 /// From this screen one can go to that one, by doing this. It includes nothing.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Move {
     pub id: String,
     pub by: String,
@@ -387,4 +388,63 @@ pub fn render(brick: &Brick) -> String {
         }
     }
     out
+}
+
+/// What a line or a section is known by, and its text.
+type Parts<'a> = Vec<(&'a str, &'a str)>;
+
+/// The same brick, its parts in the order its file had them: only what changed is to move in it.
+pub fn in_order(former: &str, now: &str) -> String {
+    fn parts(text: &str) -> (Parts<'_>, Parts<'_>) {
+        let mut head = vec![];
+        let mut sections: Parts = vec![];
+        let mut rest = text;
+        while let Some(at) = rest.find("\n## ") {
+            let (before, after) = rest.split_at(at + 1);
+            match sections.last_mut() {
+                Some(last) => last.1 = before,
+                None => head = before.lines().collect(),
+            }
+            sections.push((after.lines().next().unwrap_or_default().trim_end(), after));
+            rest = after;
+        }
+        if sections.is_empty() {
+            head = rest.lines().collect();
+        }
+        let key = |l: &str| l.find(':').unwrap_or(l.len());
+        (head.into_iter().filter(|l| l.starts_with("- ")).map(|l| (&l[..key(l)], l)).collect(), sections)
+    }
+    /// Those known in the order they had, each new one after the one it follows now.
+    fn sorted<'a>(was: &Parts, now: Parts<'a>) -> Vec<&'a str> {
+        let mut keys: Vec<&str> = vec![];
+        for (k, _) in was {
+            if !keys.contains(k) && now.iter().any(|(n, _)| n == k) {
+                keys.push(k);
+            }
+        }
+        let mut before = None;
+        for (k, _) in &now {
+            if !keys.contains(k) {
+                let at = before.and_then(|b| keys.iter().position(|x| x == b)).map_or(0, |at| at + 1);
+                keys.insert(at, k);
+            }
+            before = Some(k);
+        }
+        keys.iter().flat_map(|k| now.iter().filter(move |(n, _)| n == k).map(|(_, text)| *text)).collect()
+    }
+    let ((was_head, was_sections), (head, sections)) = (parts(former), parts(now));
+    let title = now.lines().next().unwrap_or_default();
+    // What a use gives is written in any order: said the same, its line stays as it was.
+    let as_it_was = |l: &str| {
+        let used = |l: &str| l.strip_prefix("- uses:").and_then(|u| parse_use(u.trim()).ok());
+        let same = used(l).and_then(|u| was_head.iter().find(|(_, w)| used(w).as_ref() == Some(&u)));
+        same.map_or(l, |(_, w)| *w).to_string()
+    };
+    let head: Vec<String> = sorted(&was_head, head).into_iter().map(as_it_was).collect();
+    let mut blocks = vec![title.to_string()];
+    if !head.is_empty() {
+        blocks.push(head.join("\n"));
+    }
+    blocks.extend(sorted(&was_sections, sections).into_iter().map(|s| s.trim_end().to_string()));
+    blocks.join("\n\n") + "\n"
 }

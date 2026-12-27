@@ -35,6 +35,10 @@ pub fn parse(source: &str) -> (Vec<Area>, Vec<String>) {
     (areas, problems)
 }
 
+pub(crate) fn render(a: &Area) -> String {
+    format!("- {} {} ({}): {}\n", a.icon, a.name, a.colour, a.text)
+}
+
 fn one(line: &str) -> Option<Area> {
     let (icon, rest) = line.strip_prefix("- ")?.split_once(' ')?;
     let (name, rest) = rest.split_once(" (")?;

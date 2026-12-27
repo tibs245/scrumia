@@ -3,6 +3,7 @@ import { Dialog } from "@ark-ui/react/dialog";
 import { Portal } from "@ark-ui/react/portal";
 import { type ReactNode, useDeferredValue, useMemo, useRef, useState } from "react";
 import { css } from "styled-system/css";
+import { closest, asked as words } from "~/lib/closeness";
 import { short, t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
 import { browse } from "~/lib/queries";
@@ -42,22 +43,6 @@ const isLink = (text: string) => live && text.startsWith("scrumia://");
 type Option = { name: string; href: string; note?: string; sign: ReactNode; around?: string; outside?: boolean };
 type Found = [title: string, options: Option[]];
 
-/** Lower is closer: the start of the name, then of one of its words, then anywhere in it, then around it. */
-function closeness(asked: string[], name: string, around = "") {
-  const [n, a, first] = [name.toLowerCase(), around.toLowerCase(), asked[0]!];
-  if (!asked.every((w) => n.includes(w) || a.includes(w))) return null;
-  if (n.startsWith(first)) return 0;
-  if (n.split(/[^\p{L}\p{N}]+/u).some((x) => x.startsWith(first))) return 1;
-  return n.includes(first) ? 2 : 3;
-}
-const closest = (asked: string[], all: Option[], max: number) =>
-  all
-    .map((x) => [closeness(asked, x.name, x.around), x] as const)
-    .filter(([c]) => c != null)
-    .sort(([a], [b]) => a! - b!)
-    .slice(0, max)
-    .map(([, x]) => x);
-
 function named(m: Model, text: string, leads: string | null): Found[] {
   if (!leads && isLink(text))
     return [
@@ -66,7 +51,7 @@ function named(m: Model, text: string, leads: string | null): Found[] {
         [{ name: t("Open this shared page"), href: sharedAt(text), note: text.slice(10).split("?")[0], sign: <Icon name="share" /> }],
       ],
     ];
-  const asked = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const asked = words(text);
   const places = MENU.flatMap(([, all]) => all)
     .filter((p) => isThere(p, m))
     .map((p): Option => ({ name: t(PLACES[p].name), href: PLACES[p].href, note: t(PLACES[p].note), sign: <Icon name={PLACES[p].icon} /> }));
@@ -155,7 +140,18 @@ function withHits(m: Model, groups: Found[], hits: Hit[], text: string): Found[]
       href: `#/find/${encodeURIComponent(text)}`,
       sign: <Icon name="search" />,
     });
-  return [...joined, ["Rules", rules], ["Documentation", pages]];
+  const make: Option[] =
+    live && text && !isLink(text)
+      ? [
+          {
+            name: t("Create “{name}”", { name: text }),
+            href: `#/new/any/${encodeURIComponent(text)}`,
+            note: t("A feature, a constraint, a contract…"),
+            sign: <Icon name="plus" />,
+          },
+        ]
+      : [];
+  return [...joined, ["Rules", rules], ["Documentation", pages], ["Make a new one", make]];
 }
 
 const option = css({
@@ -180,7 +176,10 @@ function Answers({ leads }: { leads: string | null }) {
   const asked = useDeferredValue(text.trim());
   const answers = useAnswers(leads || isLink(asked) ? "" : asked);
   const groups = useMemo(
-    () => withHits(m, named(m, asked, leads), leads || !asked ? [] : (answers.hits ?? []), asked).filter(([, all]) => all.length),
+    () =>
+      (leads ? named(m, asked, leads) : withHits(m, named(m, asked, leads), asked ? (answers.hits ?? []) : [], asked)).filter(
+        ([, all]) => all.length,
+      ),
     [m, asked, leads, answers.hits],
   );
   const collection = useMemo(

@@ -17,6 +17,7 @@ import { FOR_ALL, isThere, MENU, PLACES, type PlaceName } from "./places";
 import { go, type Route } from "./router";
 import { openSearch } from "./Search";
 import { placeOf } from "./screens";
+import { startAgain } from "./steps";
 
 const side = css({
   display: "flex",
@@ -145,8 +146,8 @@ const apartInside = css({ mt: "2", borderTop: "1px solid", borderTopColor: "bord
 function Switcher() {
   const projects = useQuery(projectQueries.all());
   const work = useQuery(workspaceQueries.all());
-  const open = useOpenProject({ onSuccess: () => go("#/"), onError: failed });
-  const add = useAddProject({ onSuccess: () => go("#/"), onError: failed });
+  const open = useOpenProject({ onSuccess: startAgain, onError: failed });
+  const add = useAddProject({ onSuccess: startAgain, onError: failed });
   if (!live) return null;
   const known = (projects.data ?? []).filter((p) => p.here);
   return (

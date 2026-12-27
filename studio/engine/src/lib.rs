@@ -13,6 +13,7 @@ pub mod documentation;
 pub mod edit;
 pub mod fresh;
 pub mod git;
+pub mod hand;
 pub mod icon;
 pub mod install;
 pub mod journey;

@@ -9,6 +9,7 @@ import { DecisionScreen } from "~/features/decisions/DecisionScreen";
 import { DecisionsScreen } from "~/features/decisions/DecisionsScreen";
 import { DocumentationScreen } from "~/features/documentation/DocumentationScreen";
 import { PageScreen } from "~/features/documentation/PageScreen";
+import { EditScreen, NewScreen } from "~/features/edit/EditScreen";
 import { FindScreen } from "~/features/find/FindScreen";
 import { FormerScreen } from "~/features/find/FormerScreen";
 import { JourneyScreen } from "~/features/journeys/JourneyScreen";
@@ -67,6 +68,20 @@ export const SCREENS: Record<string, Screen> = {
     },
   },
   brick: { place: "features", draw: (rest) => <BrickScreen id={rest} />, about: ofBrick },
+  edit: {
+    place: "features",
+    draw: (rest) => <EditScreen at={rest} />,
+    tab: "Edit",
+    page: (rest) => rest.split(".")[0]!,
+    there: live,
+  },
+  new: {
+    place: "features",
+    draw: (rest) => <NewScreen asked={rest} />,
+    name: () => t("New"),
+    page: (rest) => rest.split("/")[0]!,
+    there: live,
+  },
   old: { place: "features", draw: (rest) => <FormerScreen id={rest} />, name: (m, rest) => m.title(rest) },
   journeys: { place: "journeys", draw: () => <JourneysScreen /> },
   journey: { place: "journeys", draw: (rest) => <JourneyScreen id={rest} />, ...ofRecord("journey") },

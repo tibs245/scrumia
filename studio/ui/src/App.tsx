@@ -8,8 +8,9 @@ import { Menu } from "./app/Menu";
 import { type Route, routeOf, useHash } from "./app/router";
 import { Search, toggleSearch } from "./app/Search";
 import { pageOf, reachable, screenOf } from "./app/screens";
+import { goBack, whatWasLeft } from "./app/steps";
 import { Drawer, useBeside } from "./features/brick/Drawer";
-import { closeDrawer, drawn } from "./features/brick/drawn";
+import { closeDrawer, drawn, openDrawer } from "./features/brick/drawn";
 import { WhichProject } from "./features/project/ProjectsScreen";
 import { Trust } from "./features/project/Trust";
 import { t } from "./lib/language";
@@ -60,7 +61,10 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
     former.current = key;
     status.set("");
     closeDrawer();
-    scrollTo(0, 0);
+    // Gone back to, it is found as it was left; else it starts from its top.
+    const as = whatWasLeft();
+    scrollTo(0, as?.scroll ?? 0);
+    if (as?.drawn) openDrawer(as.drawn);
     // Not under a search opened meanwhile: it would take the keyboard back with its words selected, and the next letter would erase them.
     if (!document.querySelector("[role=dialog][aria-modal=true]")) at.current?.focus({ preventScroll: true });
   }, [key]);
@@ -116,6 +120,11 @@ function useKeys() {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
         toggleSearch();
+      }
+      // The system's own window has no button for it, and not every one knows the keys.
+      if (e.altKey && e.key === "ArrowLeft" && !(e.target as HTMLElement).closest("input, textarea, select")) {
+        e.preventDefault();
+        goBack();
       }
       // Beside the page the drawer is not modal, so nothing else closes it when the focus is on the page.
       if (e.key === "Escape" && !e.defaultPrevented) {

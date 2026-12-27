@@ -1,0 +1,135 @@
+// Writes the specs of the example shop by hand, in the real window, and reads what the files became.
+// Usage: node editing.js <scrumia-studio binary> [<directory for screenshots>]
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const [binary, shots] = process.argv.slice(2);
+
+const project = fs.mkdtempSync(path.join(os.tmpdir(), "editing-"));
+fs.cpSync(path.join(__dirname, "shop"), project, { recursive: true });
+const file = (at) => path.join(project, "specs", at);
+const read = (at) => fs.readFileSync(file(at), "utf8");
+const check = () => execFileSync(path.join(path.dirname(path.resolve(binary)), "scrumia-spec"), ["check", "--root", project], { encoding: "utf8" });
+// One criterion that can leave it, and one that stays.
+const again = "bricks/feature/order-again.md";
+fs.appendFileSync(file(again), "- `gone-since` (limit): Given an article no longer sold, when the order is taken again, then it says so. Test: none automated.\n");
+let session;
+
+(async () => {
+  session = await require("./driver.js")(binary, {
+    project,
+    shots,
+    prefix: "edit",
+    port: Number(process.env.STUDIO_TEST_PORT ?? 4470),
+    env: { XDG_CONFIG_HOME: path.join(project, "settings"), LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8" },
+  });
+  const { js, until, click, type, shows, go, shot, size } = session;
+  const linked = "input[placeholder='Type a few words of it']";
+  const saved = async () => {
+    await click("[data-write]");
+    await until("it is saved and left", () => js("return !location.hash.startsWith('#/edit') && !location.hash.startsWith('#/new') && !document.querySelector('[data-save]')"));
+  };
+  const pay = "bricks/feature/pay-the-basket.md";
+  const line = (name) => `[data-line="${name}"]`;
+
+  // From the page of a feature, one sentence is opened, rewritten, and only that line moves in its file.
+  const before = read(pay);
+  await go("#/brick/feature/pay-the-basket");
+  await click("[data-edit]");
+  await shows("What it relies on");
+  await click(`${line("total-in-sight")} [data-edit-line]`);
+  await type(`${line("total-in-sight")} [data-text]`, "The total stays in sight, however long the basket is.");
+  await shot("line");
+  // Another line of the same brick, asked for by its own address, opens too.
+  await go("#/edit/feature/pay-the-basket.paid-once");
+  await until("the criterion is open", () => js("return document.querySelector('[data-line=paid-once] [data-step=when]')?.value === 'the button is pressed twice'"));
+  // Left for another page, what was written waits.
+  await go("#/data");
+  await go("#/edit/feature/pay-the-basket");
+  await shows("The total stays in sight, however long the basket is.");
+  await saved();
+  assert.equal(read(pay), before.replace("The total stays in sight while the basket is long.", "The total stays in sight, however long the basket is."));
+
+  // A rule nobody wrote yet is made from the words searched for, and linked, without leaving the page.
+  await go("#/edit/feature/pay-the-basket");
+  await type(linked, "order");
+  await until("what is there answers", () => js("return !!document.querySelector('[data-choice=\"data/order\"]') && document.querySelector('[data-choice=\"contract/place-an-order\"]')?.hasAttribute('data-disabled')"));
+  await shot("search");
+  await type(linked, "Fair prices");
+  await click('[data-choice="+constraint"]');
+  await shows("Being written, further down");
+  await shows("Still to do before saving");
+  const made = "[data-beside=new]";
+  await type(`${made} [data-part=Why] [data-text]`, "Nobody pays more than what they saw.");
+  await type(`${made} [data-part=Rules] [data-text]`, "The price paid is the price shown in the basket.");
+  await shot("made");
+  await saved();
+  assert.match(read(pay), /- uses: constraint\/fair-prices\n/);
+  assert.equal(read("bricks/constraint/fair-prices.md"), "# Fair prices\n\n## Why\n\n- `protects`: Nobody pays more than what they saw.\n\n## Rules\n\n- `price-paid-shown-basket`: The price paid is the price shown in the basket.\n");
+
+  // A criterion of one feature becomes one that two of them share.
+  await go("#/edit/feature/pay-the-basket");
+  const [rule, text] = ["gone-since", "Given an article no longer sold"];
+  await type(linked, rule);
+  await click(`[data-choice="share feature/order-again.${rule}"]`);
+  await shows("changes too: the rule leaves it");
+  await type(`${made} [data-title]`, "Shared by two");
+  await type(`${made} [data-part=Why] [data-text]`, "Both screens promise the same thing.");
+  await shot("shared");
+  await saved();
+  assert.ok(read("bricks/constraint/shared-by-two.md").includes(text));
+  assert.ok(read(pay).includes("- uses: constraint/shared-by-two\n"));
+  const left = read(again);
+  assert.ok(left.includes("- uses: constraint/shared-by-two\n") && !left.includes(text));
+
+  // A contract from nothing: its type, its limits and its example are asked for one by one.
+  await go("#/new");
+  await shot("new");
+  await click("[data-new=contract]");
+  await type("input[data-title]", "Cancel an order");
+  await click("[data-effect=changes]");
+  await type("[data-part=Why] [data-text]", "A customer changes their mind.");
+  await type("[data-part=Sends] [data-name]", "reason");
+  const pick = (css, value) => until(`${css} takes ${value}`, () => js("const s = document.querySelector(arguments[0]); if (!s) return false; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, arguments[1]); s.dispatchEvent(new Event('change', { bubbles: true })); return true", css, value));
+  await pick("[data-part=Sends] [data-type]", "text");
+  await type("[data-part=Sends] [data-min]", "1");
+  await type("[data-part=Sends] [data-max]", "200");
+  await type("[data-part=Sends] [data-text]", "Why they give it up.");
+  await type("[data-step=given]", "an order not yet sent");
+  await type("[data-step=when]", "it is cancelled");
+  await type("[data-step=then]", "its state says so");
+  await shot("contract");
+  await saved();
+  assert.equal(read("bricks/contract/cancel-an-order.md"), "# Cancel an order\n\n- effect: changes\n\n## Why\n\n- `serves`: A customer changes their mind.\n\n## Sends\n\n- `reason` (text, 1 to 200): Why they give it up.\n\n## Criteria\n\n- `order-not-yet-sent` (nominal): Given an order not yet sent, when it is cancelled, then its state says so. Test: none automated.\n");
+
+  // Nothing relies on it: it can go. What others rely on cannot.
+  await go("#/edit/contract/cancel-an-order");
+  await until("the way out is there", () => js("const d = [...document.querySelectorAll('details')].at(-1); if (!d) return false; d.open = true; return true"));
+  await js("[...document.querySelectorAll('details:last-of-type button')].at(-1).click()");
+  await click("[data-delete]");
+  await until("its file is gone", async () => !fs.existsSync(file("bricks/contract/cancel-an-order.md")));
+  await go("#/edit/contract/place-an-order");
+  await until("it says who holds it", () => js("return document.querySelector('main').textContent.includes('Others rely on it')"));
+  // In French, on a narrow window, in the widest typeface: nothing leaves the page, nothing is left in English.
+  await go("#/preferences");
+  await click("input[name=language][value=fr]");
+  await click("input[value=opendyslexic]");
+  await size(390, 844);
+  for (const [name, at] of [["narrow", "#/edit/feature/pay-the-basket"], ["narrow-data", "#/edit/data/order.state"], ["narrow-new", "#/new"], ["narrow-contract", "#/new/contract/Rendre%20un%20article"]]) {
+    await go(at);
+    await until("the page is there", () => js("return location.hash === arguments[0] && document.fonts.status === 'loaded' && !!document.querySelector('main h1')", at));
+    await js("document.querySelectorAll('[data-edit-line][aria-expanded=false]').forEach((b) => b.click())");
+    await until(`nothing overflows on ${at}`, () => js("return document.documentElement.scrollWidth <= innerWidth"));
+    await shot(name);
+  }
+  assert.deepEqual(await js("return [...window.UNTRANSLATED]"), []);
+  check();
+  console.log("editing: rewrites, links, makes, shares and deletes by hand");
+})()
+  .catch((e) => { console.error(e); process.exitCode = 1; })
+  .finally(async () => {
+    await session?.end();
+    fs.rmSync(project, { recursive: true, force: true });
+  });
