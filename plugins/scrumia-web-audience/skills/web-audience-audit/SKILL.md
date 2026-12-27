@@ -72,6 +72,9 @@ Check that the module starts after load, when the browser is idle, and that noth
 rendering depends on it. Find the tests that make the send throw, reject, and the
 collection unreachable; if none exists, that is a finding, whatever the code looks like.
 
+Ask when a visit was last made on purpose on the live site and found in the tool. None since
+the last release is a finding: nothing else would say that the measurement had stopped.
+
 ## 7 — Production only, and browser signals honoured?
 
 Rule: [`production-only-and-browser-signals`](../../rules/production-only-and-browser-signals.md).

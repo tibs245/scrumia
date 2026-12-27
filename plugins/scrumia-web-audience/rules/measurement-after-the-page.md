@@ -25,6 +25,10 @@
 - **Delegated listeners do the same**: a click on a declared element sends in the
   guard and then lets the click go on.
 
+- **Silence is noticed by somebody.** The page is never told that the measurement is broken,
+  so a person looks: after each release, one visit made on the live site and found in the
+  tool. A week without a single visit is a failure, not a figure.
+
 ## Why
 
 Audience figures are worth less than the page. A measurement that can break rendering,

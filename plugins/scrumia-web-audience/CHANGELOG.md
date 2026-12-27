@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `measurement-after-the-page` — somebody checks after each release that a visit is counted, and
+  the audit asks when it was last done.
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
   searches them.
 - `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
