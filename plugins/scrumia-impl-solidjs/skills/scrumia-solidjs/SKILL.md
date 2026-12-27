@@ -125,4 +125,4 @@ If `.scrumia/overrides/scrumia-impl-solidjs.md` exists, its content takes preced
 
 ## Scope
 
-This module applies to apps whose `.scrumia/config.yaml` lists `scrumia-impl-solidjs` in the app's own `extends`. Within such an app, `section.json`'s globs (`src/**/*.tsx`, `src/**/*.ts`) pick which files trigger the guides above.
+This module applies to apps whose `.scrumia/config.yaml` lists `scrumia-impl-solidjs` in the app's own `modules`. Within such an app, `section.json`'s globs (`src/**/*.tsx`, `src/**/*.ts`) pick which files trigger the guides above.
