@@ -517,6 +517,27 @@ def test_the_hero_counts_what_the_page_shows() -> None:
         check(f"{page}: slots, modules, touchpoints", shown == [str(n) for n in real], f"{shown} != {real}")
 
 
+def test_the_slot_index_says_what_this_repository_runs() -> None:
+    print("the index of slots follows the configuration")
+    modules = [{"name": n, "slot": m["slot"]} for n, m in
+               json.loads((REPO / "site" / "modules.json").read_text(encoding="utf-8")).items() if isinstance(m, dict)]
+    real, load = bs.load_composition(), bs.load_composition
+    before, templates = list(bs.ERRORS), bs.TPL
+    try:
+        bs.ERRORS.clear()
+        bs.TPL = REPO / "site" / "templates"
+        bs.check_slot_index(modules)
+        check("this repository's own page passes", not bs.ERRORS, str(bs.ERRORS))
+        other = {k: v for k, v in real["modules"].items() if not k.endswith(":scrumia-github-project")}
+        bs.load_composition = lambda: {**real, "modules": other}
+        bs.check_slot_index(modules)
+        check("a tracker taken away is named with its row",
+              len(bs.ERRORS) == 1 and "'tracker'" in bs.ERRORS[0] and "scrumia-github-project" in bs.ERRORS[0], str(bs.ERRORS))
+    finally:
+        bs.load_composition, bs.TPL = load, templates
+        bs.ERRORS[:] = before
+
+
 def test_ac14_default_root_tracks_root_and_real_repo_is_named() -> None:
     print("AC-14 load_extends_map's default root tracks ROOT, and the real-repo read is named")
 
@@ -585,7 +606,8 @@ def main() -> int:
                  test_ac13_module_page_shows_what_it_goes_well_with,
                  test_ac14_default_root_tracks_root_and_real_repo_is_named,
                  test_composer_additions_are_derived_from_the_slot,
-                 test_the_hero_counts_what_the_page_shows):
+                 test_the_hero_counts_what_the_page_shows,
+                 test_the_slot_index_says_what_this_repository_runs):
         test()
     print()
     if FAILURES:

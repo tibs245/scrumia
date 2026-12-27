@@ -388,24 +388,28 @@ def declared_modules(cfg: dict) -> list[str]:
     return list(cfg.get("extends") or [])
 
 
-def load_project_modules() -> list[str]:
-    """The modules this project runs, read from `.scrumia/config.yaml` — the same
+def load_composition() -> dict:
+    """What this project declares, read from `.scrumia/config.yaml` — the same
     source `scrumia-extends` reads, so the figure never names a module this
     composition does not actually run."""
     try:
         import yaml
     except ImportError:
         ERRORS.append("PyYAML not installed — cannot read .scrumia/config.yaml for the extends map")
-        return []
+        return {}
     try:
         cfg = yaml.safe_load(SCRUMIA_CONFIG.read_text(encoding="utf-8")) or {}
     except FileNotFoundError:
         ERRORS.append(f"{SCRUMIA_CONFIG.relative_to(ROOT)}: missing")
-        return []
+        return {}
     except yaml.YAMLError as e:
         ERRORS.append(f"{SCRUMIA_CONFIG.relative_to(ROOT)}: invalid YAML — {e}")
-        return []
-    return declared_modules(cfg)
+        return {}
+    return cfg
+
+
+def load_project_modules() -> list[str]:
+    return declared_modules(load_composition())
 
 
 def read_json_object(path: Path) -> dict:
@@ -587,6 +591,24 @@ def hero_counts(modules: list[dict]) -> dict[str, str]:
     return {name: str(count) for name, count in counts.items()}
 
 
+def check_slot_index(modules: list[dict]) -> None:
+    """`#slots` says what this repository runs: compared with the configuration, row by row."""
+    page = (TPL / "index.html").read_text(encoding="utf-8")
+    section = page.partition('<section id="slots">')[2].partition("</section>")[0]
+    slots = {m["name"]: m["slot"] for m in modules}
+    composition = load_composition()
+    running = {name for part in (composition, *(composition.get("apps") or [])) for name in declared_modules(part)}
+    rows = re.findall(r'slot-name"[^>]*>([^<]+)</span>.*?class="slot-fill">([^<]*)</span>', section, re.S)
+    if not rows:
+        ERRORS.append("index: #slots shows no row — the markup it reads has moved")
+    for slot, fill in rows:
+        shown = {x.strip() for x in fill.split("·")} & set(slots)
+        real = {name for name in running if slots.get(name) == slot}
+        if shown != real:
+            names = lambda some: ", ".join(sorted(some)) or "nothing"  # noqa: E731
+            ERRORS.append(f"index: the slot '{slot}' shows {names(shown)}, and .scrumia/config.yaml runs {names(real)}")
+
+
 def copy_tokens() -> None:
     """Mirror the design tokens into the published tree.
 
@@ -607,6 +629,8 @@ def build() -> int:
     copy_tokens()
     modules = load_modules()
     check_orphan_prose({m["name"] for m in modules})
+    if "index" in PAGES:
+        check_slot_index(modules)
     emoji_specials = {f"@emoji_{m['name']}": m["emoji"] for m in modules}
     link_specials = module_link_specials(modules)
     extends_specials = extends_map_specials()
