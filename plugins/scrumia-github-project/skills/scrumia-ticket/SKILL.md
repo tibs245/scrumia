@@ -154,7 +154,17 @@ git merge-base <base> HEAD
 ```
 
 A `<base>` whose tip is not `HEAD`'s merge base comments on the issue and stops —
-that is the failure the rule exists to catch.
+that is the failure the rule exists to catch. **One exception: a ticket put back by a
+stopped sprint**, whose issue carries a comment starting with `Paused:`. Its work is
+taken up again ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/stop-a-sprint.md)):
+
+- The branch is the one that comment names: `git merge <base>` into it.
+- It is a new one, cut for the purpose: `git cherry-pick` the commits of the named branch
+  whose `Refs:` names this ticket, oldest first, and no other.
+- It is neither: stop and comment, or the started work is done twice.
+
+Then read its `Done:` and `Left:` lines, check them against the code and the tests, and
+continue from there. They are what somebody noted, not proof.
 
 Once the branch is right, move the card to the `in_progress` step:
 
