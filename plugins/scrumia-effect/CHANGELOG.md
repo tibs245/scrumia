@@ -15,6 +15,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Fixed
 - `guides/05-result.md` says that the bridge from exceptions to `Result` lets a cancellation
   through. Followed as it was, it broke a rule of `scrumia-kotlin`.
+### Changed
+- The README points questions of paradigm to `scrumia-functional-programming`; wording of where an app lists the module.
 
 ## [0.1.0] - 2026-08-22
 ### Added

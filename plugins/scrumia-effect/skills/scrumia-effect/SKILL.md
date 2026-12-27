@@ -5,7 +5,7 @@ description: The typed-effect discipline for an agent — describe before execut
 
 # The typed-effect discipline
 
-This module owns **the discipline of typed effects** — what every approach has to satisfy to be one. It applies to apps that list `scrumia-effect` in their own `extends` in `.scrumia/config.yaml`. The four canonical approaches (`Result`, `Either`, `IO`/suspend, effect.website) are layered on top of the discipline; the discipline is not absorbed into them. A project on `Result` alone reads no rule that requires knowing what `Either` is.
+This module owns **the discipline of typed effects** — what every approach has to satisfy to be one. It applies to apps that list `scrumia-effect` in their own `modules` in `.scrumia/config.yaml`. The four canonical approaches (`Result`, `Either`, `IO`/suspend, effect.website) are layered on top of the discipline; the discipline is not absorbed into them. A project on `Result` alone reads no rule that requires knowing what `Either` is.
 
 The module cites [https://effect.website](https://effect.website) as the reference implementation of the typed-effect discipline — the canonical articulation of describe-before-execute, environments, layers, and effect polymorphism. It does not wrap that library; a project adopting effect.website directly receives the discipline from this module and the API from that one. ([D-01](decisions/D-01-discipline-split-from-approaches.md)).
 
@@ -110,7 +110,7 @@ A project using any of the four approaches can activate `scrumia-effect`; the mo
 
 ## Per-app scoping
 
-This module applies to the apps that list `scrumia-effect` in their own `extends` in `.scrumia/config.yaml`. Within an app, [`section.json`](section.json)'s globs pick which files the guides apply to. The default scope is every source file; a project that wants to scope narrower sets `params.globs` under the module's own key.
+This module applies to the apps that list `scrumia-effect` in their own `modules` in `.scrumia/config.yaml`. Within an app, [`section.json`](section.json)'s globs pick which files the guides apply to. The default scope is every source file; a project that wants to scope narrower sets `params.globs` under the module's own key.
 
 ## Source
 

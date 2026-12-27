@@ -40,7 +40,7 @@ None. The module ships a discipline; the libraries that implement each approach 
 
 ## What it expects to find
 
-An app that produces, transforms, or consumes a side effect — which is most of them. The discipline applies regardless of which of the four approaches the app uses, and is silent on apps that do not produce one. A project adopting `scrumia-kotlin` alongside this module finds `suspend` named, not defined, in the IO/suspend guide; rules on `suspend`'s behaviour belong to `scrumia-kotlin`. A project adopting `scrumia-ktor` finds HTTP-status-as-effect ruled there, not here.
+An app that produces, transforms, or consumes a side effect — which is most of them. The discipline applies regardless of which of the four approaches the app uses, and is silent on apps that do not produce one. A project adopting `scrumia-kotlin` alongside this module finds `suspend` named, not defined, in the IO/suspend guide; rules on `suspend`'s behaviour belong to `scrumia-kotlin`. A project adopting `scrumia-ktor` finds HTTP-status-as-effect ruled there, not here. Questions of paradigm — purity, total functions, immutability, typeclasses — belong to `scrumia-functional-programming`.
 
 ## Decisions
 
