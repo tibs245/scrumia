@@ -189,9 +189,9 @@ fn to_one(mut v: Vec<f32>) -> Option<Vec<f32>> {
 /// How close two texts are, both of length one. In lanes, so that thousands take a moment.
 pub fn dot(a: &[f32], b: &[f32]) -> f32 {
     let mut lanes = [0f32; 16];
-    let (x, y) = (a.chunks_exact(16), b.chunks_exact(16));
-    let rest: f32 = x.remainder().iter().zip(y.remainder()).map(|(a, b)| a * b).sum();
-    for (x, y) in x.zip(y) {
+    let ((x, last), (y, end)) = (a.as_chunks::<16>(), b.as_chunks::<16>());
+    let rest: f32 = last.iter().zip(end).map(|(a, b)| a * b).sum();
+    for (x, y) in x.iter().zip(y) {
         for ((lane, a), b) in lanes.iter_mut().zip(x).zip(y) {
             *lane += a * b;
         }
