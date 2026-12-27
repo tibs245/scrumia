@@ -4,7 +4,7 @@ The implementation slot, for React apps that carry their forms through
 [React Hook Form](https://react-hook-form.com) — a form declares a
 resolver, its inputs are registered through the library, and its state
 is read through the library's API rather than the DOM. Plugs in app by
-app, scoped to `scrumia-impl-reactjs` only.
+app, for React apps only.
 
 ## What it answers
 
@@ -44,11 +44,10 @@ its next pass.
 
 ## What it expects to find
 
-An app that lists `scrumia-impl-reactjs` in its own `extends`; within
-it, `src/**/*.tsx` and `src/**/*.ts` are what the rules apply to. A
-project running `scrumia-impl-solidjs` (and no React impl) pays no
-cost — the contributions are filtered out by the composition's
-per-module scope, and `scrumia-extends`'s table omits the rows.
+A React app that lists `scrumia-rhf` in its own `modules`; within
+it, `src/**/*.tsx` and `src/**/*.ts` are what the rules apply to. The
+module filters on no framework: the app's module list decides what
+applies, and an app that does not list it gets no row.
 
 ## Source
 

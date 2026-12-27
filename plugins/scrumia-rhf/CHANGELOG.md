@@ -30,3 +30,5 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   a resolver.
 - `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
   French (#490).
+### Fixed
+- The README and audit no longer claim a framework filter: the app's module list decides what applies.
