@@ -23,11 +23,6 @@
       "group": "ticket",
       "with": "<milestone>"
     },
-    "sprint-stop": {
-      "says": "Stop a sprint, without losing anything",
-      "group": "ticket",
-      "with": "<milestone>"
-    },
     "scrumia-team-setup": {
       "says": "Choose the roles and their models",
       "group": "setup"
@@ -49,7 +44,6 @@
       "Ask the roles for their opinion": "Demander leur avis aux rôles",
       "Launch a sprint": "Lancer un sprint",
       "Launch a small sprint, faster": "Lancer un petit sprint, plus vite",
-      "Stop a sprint, without losing anything": "Arrêter un sprint, sans rien perdre",
       "Choose the roles and their models": "Choisir les rôles et leurs modèles",
       "Tickets in a sprint, at most": "Tickets par sprint, au plus",
       "<milestone>": "<jalon>",
