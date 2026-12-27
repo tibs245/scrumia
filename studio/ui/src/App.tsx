@@ -5,6 +5,7 @@ import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 import { Breadcrumb } from "./app/Breadcrumb";
 import { Menu } from "./app/Menu";
+import { Opening } from "./app/Opening";
 import { type Route, routeOf, useHash } from "./app/router";
 import { Search, toggleSearch } from "./app/Search";
 import { pageOf, reachable, screenOf } from "./app/screens";
@@ -153,15 +154,15 @@ export function App() {
   if (preferences.isLoading) return null;
   return (
     <MotionConfig reducedMotion={chosen?.motion === "off" ? "always" : "user"}>
-      {m ? (
-        <Studio m={m} route={route} />
-      ) : studio.error && !studio.isFetching ? (
-        <main id="main" className={cx(main, inside, css({ maxWidth: "76ch", mx: "auto" }))}>
-          <WhichProject why={reason(studio.error)} />
-        </main>
-      ) : (
-        <p className={css({ p: "6", color: "text-soft" })}>{t("Reading the project…")}</p>
-      )}
+      <Opening ready={Boolean(m || studio.error)}>
+        {m ? (
+          <Studio m={m} route={route} />
+        ) : (
+          <main id="main" className={cx(main, inside, css({ maxWidth: "76ch", mx: "auto" }))}>
+            <WhichProject why={reason(studio.error)} />
+          </main>
+        )}
+      </Opening>
       <Trust />
       <Status />
     </MotionConfig>

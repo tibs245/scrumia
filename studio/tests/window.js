@@ -82,7 +82,7 @@ const search = () => js("dispatchEvent(new KeyboardEvent('keydown', { key: 'k', 
 /** The page before answers until it is gone: what is done to it meanwhile is lost. */
 const reload = async () => {
   await js("window.before = true; location.reload()");
-  await until("the page is loaded again", () => js("return !window.before && !!document.querySelector('main h1')"));
+  await until("the page is loaded again", () => js("return !window.before && !!document.querySelector('main h1') && !document.querySelector('[data-opening]')"));
 };
 
 (async () => {
@@ -129,7 +129,17 @@ const reload = async () => {
   await click("input[value=opendyslexic]");
   const kept = path.join(settings, "scrumia/preferences.json");
   await until("the choice is kept", async () => JSON.parse(fs.readFileSync(kept, "utf8")).font === "opendyslexic");
-  await reload();
+  await js("window.before = true; location.reload()");
+  await until("the mark while the project is read", () => js("return !window.before && !!document.querySelector('[data-opening] svg')"));
+  await shot("opening");
+  await until("the screen takes its place", () => js("return !!document.querySelector('main h1') && !document.querySelector('[data-opening]')"));
+  const moves = (motion) => js("return window.__TAURI__.core.invoke('prefer', { changes: { motion: arguments[0] } }).then(() => { window.before = true; setTimeout(() => location.reload(), 50); return true; })", motion);
+  await moves("off");
+  // With movement, the screen is there under the mark for a moment: here the two never meet.
+  const alone = await until("the project is read", () => js("return !window.before && !!document.querySelector('main h1') && [!document.querySelector('[data-opening]')]"));
+  assert.deepEqual(alone, [true], "the mark moved for someone who asked for no movement");
+  await moves("system");
+  await until("the page is as before", () => js("return !window.before && !!document.querySelector('main h1') && !document.querySelector('[data-opening]')"));
   await until("the choice is there again", () => js("return document.documentElement.dataset.font === 'opendyslexic' && document.querySelector('input[value=opendyslexic]')?.checked"));
   await shot("preferences");
   // The look a module ships reaches the window, with its summary, and a person may prefer another colour.

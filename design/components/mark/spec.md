@@ -36,12 +36,22 @@ a tab.
 
 ## Where it appears
 
-Exactly two places, same file both times:
+The same file in the first two; drawn again, part by part, in the third, where it moves:
 
 | Placement | Class / attribute | Size |
 |---|---|---|
 | Masthead, inline | `.brand-mark` | 22px |
 | Favicon | `<link rel="icon">` | browser chrome size |
+| The studio's opening | `Opening.tsx` | 128px |
+
+## In the studio's opening
+
+The one place the mark moves, and each movement stands for something. Two slots land: the
+composition is there. The third keeps turning its dashes: no project yet. The project fills
+it, and the slot grows into the screen. That is the only time the empty slot is full, for
+a quarter of a second. Without movement, the mark is the file's own drawing.
+
+It spells no hex: `color-scheme: dark` on the drawing freezes the tokens on the values above.
 
 ## What it refuses
 
@@ -54,7 +64,7 @@ Exactly two places, same file both times:
   three slots are composition — two modules filled, one open — not a duel
   between the two actors, and coral in a logo crosses the line
   `identity.md` § "What coral costs" exists to hold.
-- **New placements without review.** A third usage cites this file first.
+- **New placements without review.** Another usage cites this file first.
   Below 16px the dashed empty-slot outline closes up and the mark stops
   making its argument — the outlined slot is the point, not a gap in the
   drawing.

@@ -10,6 +10,7 @@
 - `views` [11d3df9e]: The menu gathers the screens by what you come for. What holds for all your projects is apart. It folds to its pictures.
 - `where-one-stands, the-way-back-is-written` [ecbb076b]: A line at the top says where you are and leads back, step by step.
 - `movement-that-explains` [2ddf8426]: Short movements help the eye follow what changed. They can be turned off.
+- `opening` [841ca8cd]: The logo keeps you company while the project is read, then opens onto it. A click ends it at once.
 - `to-do` [a628706a]: What waits for a person gathers open questions, choices an agent made alone, ideas ready or unsorted, and inconsistencies. Tickets are not in it.
 - `quick-search` [e2bf1985]: Ctrl K, or ⌘ K on a Mac, opens the search from any screen. Empty, it offers the screens. Typing finds features, links, bricks, decisions, ideas and rules.
 - `keyboard-only` [acc2d319]: Arrow keys move through the answers, Enter opens the marked one, and Escape closes the search.
@@ -26,3 +27,4 @@
 - `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.
 - `menu-folded-by-choice` [4ec0ae80]: A folded menu stays folded the next time.
 - `previous, back-to-where-one-was` [99161388]: Previous names the page you came from, and brings you back exactly where you were.
+- `opening-gives-way, opening-without-movement` [9f8a130b]: The logo shows while the project is read, then leaves the screen to it. Without movement, it stays still and leaves at once.

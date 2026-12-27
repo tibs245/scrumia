@@ -12,6 +12,7 @@
 - `views` [4995f71b]: Le menu range les écrans selon ce que vous venez faire. Ce qui vaut pour tous vos projets est à part. Il se replie sur ses icônes.
 - `where-one-stands, the-way-back-is-written` [d5ed96e9]: Une ligne en haut dit où vous êtes et permet de revenir, étape par étape.
 - `movement-that-explains` [6924eb98]: De courts mouvements aident l'œil à suivre ce qui change. On peut les couper.
+- `opening` [418deb7b]: Le logo fait patienter pendant la lecture du projet, puis s'ouvre sur lui. Un clic l'arrête aussitôt.
 - `to-do` [cb15b092]: Ce qui attend une personne rassemble les questions ouvertes, les choix pris seul par un agent, les idées prêtes ou non triées, et les incohérences. Les tickets n'y sont pas.
 - `quick-search` [e282fa83]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche depuis n'importe quel écran. Vide, elle propose les écrans. En tapant, elle trouve fonctionnalités, liens, briques, décisions, idées et règles.
 - `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
@@ -28,3 +29,4 @@
 - `drawer-over-the-page` [af374464]: Quand le volet couvre la page, le clavier y entre, puis revient à sa place quand il se ferme.
 - `menu-folded-by-choice` [b0c26de9]: Un menu replié le reste la fois suivante.
 - `previous, back-to-where-one-was` [88f30667]: Précédent nomme la page d'où vous venez, et vous y ramène là où vous en étiez.
+- `opening-gives-way, opening-without-movement` [05e275ff]: Le logo s'affiche pendant la lecture du projet, puis lui laisse l'écran. Sans mouvement, il reste fixe et part aussitôt.

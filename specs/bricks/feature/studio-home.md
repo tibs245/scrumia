@@ -30,6 +30,7 @@
 - `where-one-stands`: Under a screen of the menu, one line gives the way back from the menu to here, each step a link, and the menu marks the first of them. A brick shows its area, whatever way one came.
 - `previous`: On every page reached from another, a Previous button names the page one came from and goes back to it, where it was scrolled and with the drawer that was open. A page that leaves for another on its own, as when a decision is deleted, is not one of the steps. Opened directly, a page offers the one above it instead.
 - `movement-that-explains`: A screen appears, a drawer slides, a list unfolds, briefly, so that the eye follows what changed. Nothing moves for whoever asked their system or the studio for no movement.
+- `opening`: Until the project is read, the window shows the mark. Two of its slots land, and the empty one looks for the project. The project fills it, and it grows into the screen. On a project already read, this lasts under two seconds; a click or a key ends it sooner. An exported copy, which has nothing to read, opens at once.
 - `to-do`: What waits for a person gathers the open questions, what an agent settled alone, the ideas ready to be approved, the ideas nobody has sorted, and what does not hold together. It is computed from the specs; tickets are not in it.
 - `quick-search`: Ctrl K, or ⌘ K on a Mac, opens the search from any screen; so does the button at the top of the menu. Before anything is typed it offers the screens. Typing narrows the screens, the features, the links, the shared bricks, the decisions and the ideas by name, then adds the rules that answer, and the pages of the documentation.
 - `keyboard-only`: The arrows move through the answers, Enter opens the one marked, Escape closes and gives the focus back.
@@ -40,6 +41,8 @@
 ## Criteria
 
 - `opens-on-the-tree` (nominal): Given a folder with composed specs and one feature in the older format, when the window opens on it, then every feature shows in the tree and the older one is listed as not converted. Test: `studio/tests/window.js`.
+- `opening-gives-way` (nominal): Given a project to open, when the window starts, then the mark shows until the project is read, then leaves the whole screen to it. Test: `studio/tests/window.js`.
+- `opening-without-movement` (a11y): Given someone who asked for no movement, when the window starts, then the mark stands still and leaves as soon as the project is read. Test: `studio/tests/window.js`.
 - `unfolds-on-its-bricks` (nominal): Given the tree, when a feature is unfolded, then the bricks it includes show under it, and unfold in turn. Test: `studio/tests/page.js`.
 - `menu-folded-by-choice` (nominal): Given the menu folded, when the page is opened again, then it is still folded, its places keep their names for who hears them, and one action unfolds it. Test: `studio/tests/page.js`.
 - `drawer-over-the-page` (a11y): Given a window too narrow for both, when a drawer opens over the page, then the keyboard is in it, and closing it gives the keyboard back to what opened it. Test: `studio/tests/page.js`.
