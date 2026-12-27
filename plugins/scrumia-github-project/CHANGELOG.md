@@ -4,6 +4,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Added
+- `scrumia-ticket`, `scrumia-refine` and `scrumia-review` hide a secret or a customer's details in
+  what they write, then tell you where it was. One in a diff blocks the merge.
 - `scrumia-board move <n> selected` — the step of a ticket picked for a sprint. It goes to the
   column `board.flow.selected` names, else to `To dev` where the board has it.
 - `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read

@@ -37,6 +37,8 @@ branch — all equivalent here). If the executor finds itself on the wrong branc
 on no branch at all, it stops and comments on the issue rather than silently
 creating one.
 
+**No secret in what you commit, comment or open.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ## Step 0 — Refuse what isn't executable
 
 Read the issue (`gh issue view <n> --json title,body,labels`). Stop immediately if:

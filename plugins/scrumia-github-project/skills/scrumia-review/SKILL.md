@@ -9,6 +9,10 @@ Route the review to the right agents according to what the PR actually touches, 
 
 Usage: `/scrumia-github-project:scrumia-review 17`
 
+**No secret in a comment, even to point at one in the diff.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
+A secret in the diff itself blocks the merge: it is already in the history of the branch.
+
 ## Step 1 — Measure the actual scope
 
 ```bash
