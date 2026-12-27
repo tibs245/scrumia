@@ -1,8 +1,31 @@
 /** What the engine answers: studio/engine/src/studio.rs, workspace.rs and projects.rs are the source. */
-export type Kind = "feature" | "constraint" | "data" | "mechanism";
+export type Kind = "feature" | "constraint" | "contract" | "data" | "mechanism";
 /** A criterion is no brick, yet it wears a mark of its own and is found the same way. */
 export type Marked = Kind | "criterion";
-export type View = "Why" | "Scope" | "Rules" | "Screen" | "Contract" | "Data" | "Technical" | "Criteria";
+export type View =
+  | "Why"
+  | "Scope"
+  | "Sends"
+  | "Receives"
+  | "Refusals"
+  | "Fields"
+  | "Values"
+  | "Rules"
+  | "Screen"
+  | "Contract"
+  | "Data"
+  | "Technical"
+  | "Criteria";
+/** A type with its limits, as `studio/engine/src/shape.rs` reads it. */
+export type Shape =
+  | { is: "text"; min: number; max: number }
+  | { is: "integer"; min: number; max: number; room: "small" | "normal" | "large" }
+  | { is: "decimal"; min: string; max: string; decimals: number }
+  | { is: "boolean" | "date" | "time" | "datetime" | "identifier" }
+  | { is: "choice"; among: string[] }
+  | { is: "data"; id: string }
+  | { is: "list"; of: Shape; min: number; max: number };
+export type Field = Shape & { name: string; view: View; text: string; optional: boolean; unique: boolean };
 export type Args = Record<string, string>;
 export type Fact = { name: string; view: View; case: string | null; was: string[]; text: string };
 export type SummaryLine = { facts: string[]; text: string; old?: boolean };
@@ -26,6 +49,14 @@ export type Brick = {
   uses: { id: string; args: Args }[];
   overwrites: { target: string; by: string }[];
   facts: Fact[];
+  /** Its lines that carry a type, read. */
+  fields: Field[];
+  /** What a data that is one single value looks like. */
+  shape: Shape | null;
+  effect: "reads" | "changes" | null;
+  /** The apps that answer a contract, and those that call it. */
+  provided: string[];
+  called: string[];
   titles: Record<string, string>;
   summaries: Record<string, SummaryLine[]>;
   sketch: { html: string; rules: string[]; sizes: Size[] } | null;
@@ -149,6 +180,16 @@ export type Folder = {
     values: Record<string, SettingValue>;
   }[];
 };
+/** Each needs the next, and the last needs the first: bricks, or the apps that call each other. */
+export type Circle = { apps: boolean; through: string[] };
+/** Written and not recorded, or recorded on this branch only. */
+export type Where = "unsaved" | "branch";
+export type Fresh = {
+  bricks: Record<string, { at: Where; new: boolean; facts: Record<string, Where> }>;
+  journeys: Record<string, Where>;
+  decisions: Record<string, Where>;
+  proposals: Record<string, Where>;
+};
 export type Studio = {
   views: View[];
   bricks: Brick[];
@@ -171,6 +212,8 @@ export type Studio = {
   offers: Offer[];
   /** The whole project first, then each of its folders. */
   folders: Folder[];
+  circles: Circle[];
+  fresh: Fresh;
   journeys?: Journey[];
   screens?: Screen[];
 };

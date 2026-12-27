@@ -5,6 +5,7 @@ import { fill, useProject } from "~/lib/model";
 import type { Step as Taken } from "~/lib/types";
 import { SizedDrawing } from "~/ui/Drawing";
 import { Fold } from "~/ui/Fold";
+import { FreshLine } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Part, Stack, surface, Titled } from "~/ui/layout";
 import { BrickLink } from "~/ui/links";
@@ -97,12 +98,14 @@ const Steps = ({ steps, way }: { steps: Taken[]; way: Way }) => (
 );
 
 export function JourneyScreen({ id }: { id: string }) {
-  const j = useProject().journeys.find((x) => x.id === id);
+  const m = useProject();
+  const j = m.journeys.find((x) => x.id === id);
   if (!j) return <Missing id={id} />;
   const missing = missingMoves(j);
   return (
     <>
       <Titled title={<Spec>{j.title}</Spec>}>
+        <FreshLine at={m.data.fresh.journeys[j.id]} />
         <dl
           className={css({
             display: "grid",

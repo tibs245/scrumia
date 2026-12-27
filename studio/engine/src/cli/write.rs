@@ -3,7 +3,7 @@
 use super::{get_proposal, json, one, read::print_near, say, Call, Done};
 use scrumia_spec::decision::Answer;
 use scrumia_spec::submit::Refused;
-use scrumia_spec::{act, edit, module, proposal, studio, summary, Project};
+use scrumia_spec::{act, edit, fresh, module, proposal, studio, summary, Project};
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -111,8 +111,9 @@ pub fn submit(c: &Call) -> Result<ExitCode, String> {
 pub fn export(c: &Call) -> Done {
     let file = c.a.word(1, "a file")?;
     let composition = module::compose(&c.root);
-    let parts = module::parts(&c.root, &composition, &module::project_settings(&c.root, false));
+    let mut parts = module::parts(&c.root, &composition, &module::project_settings(&c.root, false));
     let project = Project::open_with(&c.root, &composition)?;
+    parts.fresh = fresh::read(&c.root, &project);
     edit::write(Path::new(file), &studio::page(Some(&studio::view(&project, &parts)))?)?;
     say!("{file}");
     Ok(())

@@ -1,5 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
+use scrumia_spec::fresh::{self, Where};
 use scrumia_spec::{branch, edit, link, projects, workspace, Project};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -481,6 +482,45 @@ fn what_is_not_recorded_counts_on_the_current_branch() {
     write(&at, BELL, &bell("- state: settled-by-person\n- answer: loud\n- settled: 2026-12-24\n- said: Ring.\n"));
     let v = branch::read(&at, None).unwrap();
     assert_eq!((v.decisions[0].what, v.decisions[0].answer.as_deref(), v.waiting.len()), ("changed", Some("It rings."), 0));
+}
+
+#[test]
+fn what_is_not_everyones_yet_is_marked() {
+    let p = Place::new();
+    let ana = p.ana();
+    let marks = || fresh::read(&ana, &Project::open(&ana).unwrap());
+    assert_eq!(marks(), fresh::Fresh::default());
+    workspace::start_branch(&ana, "Ring").unwrap();
+    write(&ana, "specs/bricks/feature/bell.md", &INBOX.replace("Inbox", "Bell"));
+    write(&ana, BELL, &open_bell());
+    commit(&ana, "bell");
+    write(&ana, RULE, &QUEUE.replace("Two processes", "Three processes"));
+    let seen = marks();
+    let bell = &seen.bricks["feature/bell"];
+    assert_eq!((bell.at, bell.new), (Where::Branch, true));
+    let queue = &seen.bricks["constraint/queue"];
+    assert_eq!((queue.at, queue.new, &queue.facts), (Where::Unsaved, false, &[("two".to_string(), Where::Unsaved)].into()));
+    assert!(!seen.bricks.contains_key("feature/inbox"));
+    assert_eq!(seen.decisions["bell"], Where::Branch);
+    // Everyone's again: nothing to tell apart any more.
+    commit(&ana, "queue");
+    git(&ana, &["push", "-q", "origin", "HEAD:main"]);
+    git(&ana, &["fetch", "-q"]);
+    assert_eq!(marks(), fresh::Fresh::default());
+}
+
+#[test]
+fn a_branch_where_nearly_all_is_new_marks_only_what_is_not_recorded() {
+    let p = Place::new();
+    let ana = p.ana();
+    workspace::start_branch(&ana, "All new").unwrap();
+    for name in ["bell", "door", "lamp"] {
+        write(&ana, &format!("specs/bricks/feature/{name}.md"), &INBOX.replace("Inbox", name));
+    }
+    commit(&ana, "all new");
+    write(&ana, RULE, &QUEUE.replace("Two processes", "Three processes"));
+    let seen = fresh::read(&ana, &Project::open(&ana).unwrap());
+    assert_eq!(seen.bricks.iter().map(|(id, m)| (id.as_str(), m.at)).collect::<Vec<_>>(), [("constraint/queue", Where::Unsaved)]);
 }
 
 #[test]

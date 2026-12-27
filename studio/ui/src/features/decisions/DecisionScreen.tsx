@@ -8,6 +8,7 @@ import { AskedOf, Person } from "~/ui/Avatar";
 import { Card } from "~/ui/Card";
 import { Drawing } from "~/ui/Drawing";
 import { Fold } from "~/ui/Fold";
+import { FreshLine } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { measure, Part, Row, Stack } from "~/ui/layout";
 import { BrickLink, BrickLinks } from "~/ui/links";
@@ -106,6 +107,7 @@ export function DecisionScreen({ id }: { id: string }) {
         <H1 lang="">
           <Prose>{inWords(d.title)}</Prose>
         </H1>
+        <FreshLine at={m.data.fresh.decisions[d.id]} />
         <p lang="" className={css({ fontSize: "md" })}>
           <Prose>{inWords(d.situation)}</Prose>
         </p>

@@ -45,6 +45,8 @@ type Commands = {
   install_module: (x: { module: string }) => void;
   update_module: (x: { module: string }) => void;
   pick_folder: () => string | null;
+  /** Into the file the person names. False when they close the window. */
+  write_contracts: (x: { form: string }) => boolean;
   decide: (x: { id: string; to: string; reason: string; mark: string }) => void;
   approve: (x: { id: string; mark: string }) => Opened;
   give_icon: (x: { id: string; icon: string }) => void;

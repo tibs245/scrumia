@@ -33,6 +33,14 @@
       "says": "Folder of the specs",
       "kind": "text",
       "usual": "specs/bricks"
+    },
+    "contracts": {
+      "says": "What the contracts are built with",
+      "kind": "choice",
+      "among": {
+        "openapi": "REST, described by OpenAPI",
+        "graphql": "GraphQL"
+      }
     }
   },
   "documentation": {
@@ -49,6 +57,9 @@
       "Record a question and its answer": "Noter une question et sa réponse",
       "Set up the specs": "Installer les specs",
       "Folder of the specs": "Dossier des specs",
+      "What the contracts are built with": "Avec quoi les contrats sont réalisés",
+      "REST, described by OpenAPI": "REST, décrit par OpenAPI",
+      "GraphQL": "GraphQL",
       "<question>": "<question>"
     }
   }

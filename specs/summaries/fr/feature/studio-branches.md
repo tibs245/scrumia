@@ -21,3 +21,5 @@
 - `unrecorded-is-not-left-behind` [9c9152df]: On ne change pas de branche tant que quelque chose n'est pas enregistré.
 - `read-without-going` [fb56bf0d]: Lire une branche depuis une autre ne touche pas aux fichiers d'ici.
 - `only-the-chosen-files` [7bb39172]: Seuls les fichiers choisis sont enregistrés.
+- `marked-where-it-is-read, mark-says-where-it-stands, no-mark-on-everything` [5980d735]: Ce qui n'est pas encore à tout le monde porte une marque partout où on le lit : pas enregistré, ou enregistré seulement sur cette branche. Sur une branche où presque tout est nouveau, seul ce qui n'est pas enregistré est marqué.
+- `see-only-what-changes, filter-keeps-the-marked` [ae47ca8c]: Un bouton ne garde que ce qui change.

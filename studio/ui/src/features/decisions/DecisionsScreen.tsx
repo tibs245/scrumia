@@ -7,6 +7,7 @@ import { failed } from "~/lib/say";
 import { createStore, useStore } from "~/lib/store";
 import { live } from "~/lib/window";
 import { Button, Select } from "~/ui/controls";
+import { FreshOnly, useFresh } from "~/ui/Fresh";
 import { Cards, Part, Row, Titled } from "~/ui/layout";
 import { Pre } from "~/ui/Pre";
 import { DOMAIN, IMPACT, SETTLED } from "~/ui/states";
@@ -58,9 +59,10 @@ export function DecisionsScreen() {
   const { state, ...others } = asked;
   // Those archived are one state more, and hidden until it is asked for.
   const among = data.decisions.filter((d) => Boolean(d.archived) === (state === ARCHIVED));
-  const kept = among.filter((d) =>
+  const matching = among.filter((d) =>
     Object.entries({ ...others, state: state === ARCHIVED ? "" : state }).every(([k, v]) => !v || d[k as Key] === v),
   );
+  const { n, only, kept } = useFresh(matching, (d) => data.fresh.decisions[d.id]);
   return (
     <>
       <Titled title={t("What was decided, and what is open")}>
@@ -74,6 +76,7 @@ export function DecisionsScreen() {
           <Filter of="domain" label={t("Domain")} names={Object.entries(DOMAIN).map(([k, [name]]) => [k, name])} />
           <Filter of="impact" label={t("Impact")} names={Object.entries(IMPACT).map(([k, [name]]) => [k, name])} />
         </Row>
+        <FreshOnly n={n} only={only} />
       </Titled>
       <Translator texts={among.filter((d) => d.state !== "settled-by-person").flatMap(briefly)} />
       {kept.length ? (

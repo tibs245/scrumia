@@ -6,6 +6,7 @@ import { useProject } from "~/lib/model";
 import { hueOf } from "~/lib/preferences";
 import { read } from "~/lib/reading";
 import type { Brick } from "~/lib/types";
+import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { band, grow, Row, Stack } from "~/ui/layout";
 import { AreaTag, kindWord, Mark } from "~/ui/Marks";
@@ -61,6 +62,7 @@ export function Heading({ b, here }: { b: Brick; here: "Read" | "Relations" | "A
             <b>{kindWord(b.kind)}</b>
             <AreaTag area={m.area(b.area)} />
             <code>{b.id}</code>
+            <BrickFresh id={b.id} />
           </Row>
           <H1 lang="">
             <Prose>{m.title(b.id)}</Prose>

@@ -1,5 +1,5 @@
 import { t } from "./language";
-import { fill, type Model } from "./model";
+import { fill, isTyped, type Model } from "./model";
 import type { Brick, Decision, Fact, Journey, Proposal } from "./types";
 
 /** What a prompt speaks of: a brick, one rule read from a brick, a choice, an idea or a path. */
@@ -19,12 +19,14 @@ export const PARTS = {
   test: "Its criteria",
 } as const;
 export type PartName = keyof typeof PARTS;
+/** What a contract or a kind of data is made of. */
+const FORM = ["Sends", "Receives", "Refusals", "Fields", "Values"];
 const VIEWS: Record<PartName, string[]> = {
-  all: ["Why", "Scope", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
-  product: ["Why", "Scope", "Rules", "Screen"],
+  all: ["Why", "Scope", ...FORM, "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
+  product: ["Why", "Scope", ...FORM, "Rules", "Screen"],
   screen: ["Scope", "Screen", "Rules"],
-  dev: ["Scope", "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
-  test: ["Scope", "Criteria"],
+  dev: ["Scope", ...FORM, "Rules", "Screen", "Contract", "Data", "Technical", "Criteria"],
+  test: ["Scope", ...FORM, "Criteria"],
 };
 
 type Asked = { icon: string; name: string; text: string };
@@ -34,7 +36,16 @@ export function tasks(s: Subject): Asked[] {
   switch (s.of) {
     case "brick":
       return [
-        s.b.kind === "feature"
+        ...(s.b.kind === "contract"
+          ? [
+              task(
+                "flask-conical",
+                t("Write its tests"),
+                t("Write the automated tests of {it}: one for each example, and one for each reason to refuse. Change no rule."),
+              ),
+            ]
+          : []),
+        s.b.kind === "feature" || s.b.kind === "contract"
           ? task("hammer", t("Build it"), t("Build {it} as it is described."))
           : task("hammer", t("Apply it"), t("Apply {it} to the work under way.")),
         task("pencil", t("Change it"), t("I want to change {it}. Correct the specs first, then the code. What I want:")),
@@ -88,7 +99,9 @@ const named = (m: Model, s: Subject) => {
         ? feature(s.b)
         : s.b.kind === "constraint"
           ? t("the constraint “{name}” (`{id}`)", { name: m.title(s.b.id), id: s.b.id })
-          : t("the shared brick “{name}” (`{id}`)", { name: m.title(s.b.id), id: s.b.id });
+          : s.b.kind === "contract"
+            ? t("the contract “{name}” (`{id}`)", { name: m.title(s.b.id), id: s.b.id })
+            : t("the shared brick “{name}” (`{id}`)", { name: m.title(s.b.id), id: s.b.id });
     case "rule":
       return t("the rule `{id}`", { id: `${s.b.id}.${s.f.name}` });
     case "decision":
@@ -120,7 +133,9 @@ function rules(m: Model, b: Brick, part: PartName) {
   return [{ b, args: {} }, ...m.included(b)]
     .flatMap(({ b: x, args }) => {
       const held = x.facts.filter((f) => VIEWS[part].includes(f.view) && !gone.has(`${x.id}.${f.name}`));
-      return held.length ? [`## ${x.title} (${x.id})`, ...held.map((f) => `- ${f.name}: ${fill(f.text, args)}`), ""] : [];
+      return held.length
+        ? [`## ${x.title} (${x.id})`, ...held.map((f) => `- ${f.name}${isTyped(f) ? ` (${f.case})` : ""}: ${fill(f.text, args)}`), ""]
+        : [];
     })
     .join("\n")
     .trim();

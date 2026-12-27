@@ -43,6 +43,12 @@ fn parsed(text: &str) -> Result<Value, String> {
     yaml::read(text).map_err(|e| format!("{CONFIG} could not be read: {e}"))
 }
 
+/// The names of its folders. A configuration that cannot be read names none, and says so elsewhere.
+pub fn apps(root: &Path) -> Vec<String> {
+    let config = text(root).and_then(|t| parsed(&t)).unwrap_or_default();
+    config["apps"].as_array().into_iter().flatten().filter_map(|a| Some(a["name"].as_str()?.to_string())).collect()
+}
+
 /// Later than what is installed here, number by number.
 fn is_later(than: &str, version: &str) -> bool {
     let numbers = |v: &str| -> Vec<u64> { v.split(['.', '-']).map_while(|n| n.parse().ok()).collect() };

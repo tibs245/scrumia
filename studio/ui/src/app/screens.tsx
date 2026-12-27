@@ -4,6 +4,7 @@ import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
 import { BranchesScreen } from "~/features/branches/BranchesScreen";
 import { BranchScreen } from "~/features/branches/BranchScreen";
 import { BrickScreen } from "~/features/brick/BrickScreen";
+import { ContractsScreen, DataScreen } from "~/features/contracts/DataScreen";
 import { DecisionScreen } from "~/features/decisions/DecisionScreen";
 import { DecisionsScreen } from "~/features/decisions/DecisionsScreen";
 import { DocumentationScreen } from "~/features/documentation/DocumentationScreen";
@@ -69,6 +70,8 @@ export const SCREENS: Record<string, Screen> = {
   old: { place: "features", draw: (rest) => <FormerScreen id={rest} />, name: (m, rest) => m.title(rest) },
   journeys: { place: "journeys", draw: () => <JourneysScreen /> },
   journey: { place: "journeys", draw: (rest) => <JourneyScreen id={rest} />, ...ofRecord("journey") },
+  contracts: { place: "data", draw: () => <ContractsScreen /> },
+  data: { place: "data", draw: () => <DataScreen />, name: () => t("Data") },
   relations: { place: "relations", draw: (rest) => <RelationsScreen id={rest} />, tab: "Relations", about: ofBrick },
   map: { place: "relations", draw: () => <MapScreen />, name: () => t("Everything at once") },
   documentation: { place: "documentation", draw: () => <DocumentationScreen /> },
@@ -101,7 +104,9 @@ export const screenOf = (route: Route) => screenAt(route)?.draw(route.rest);
 export const pageOf = (route: Route) => `${route.screen}/${screenAt(route)?.page?.(route.rest) ?? route.rest}`;
 export function placeOf(route: Route): PlaceName | null {
   const s = screenAt(route);
-  return s?.tab && route.rest ? "features" : (s?.place ?? null);
+  const ofBrick = route.screen === "brick" || (s?.tab && route.rest);
+  if (ofBrick) return route.rest.startsWith("contract/") ? "data" : "features";
+  return s?.place ?? null;
 }
 
 /** An address nothing answers to, or a part this project does not have, leads home. */

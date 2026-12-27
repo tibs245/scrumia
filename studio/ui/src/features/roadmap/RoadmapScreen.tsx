@@ -3,6 +3,7 @@ import { ofIdea, Translator, useInWords } from "~/features/decisions/translation
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
 import { CardLink } from "~/ui/Card";
+import { FreshLine, FreshOnly, useFresh } from "~/ui/Fresh";
 import { Lead, Part, Titled } from "~/ui/layout";
 import { PROPOSAL_STATES, STATE, STATE_ICON } from "~/ui/states";
 import { H3, Prose, Soft } from "~/ui/text";
@@ -10,6 +11,7 @@ import { H3, Prose, Soft } from "~/ui/text";
 export function RoadmapScreen() {
   const { data } = useProject();
   const inWords = useInWords();
+  const { n, only, kept } = useFresh(data.proposals, (p) => data.fresh.proposals[p.id]);
   return (
     <>
       <Titled title={t("The roadmap")}>
@@ -18,6 +20,7 @@ export function RoadmapScreen() {
             "Nothing here is built, and nobody should build it: a proposal enters the specs only when it is approved. Declined ones stay, so the same idea is not studied twice.",
           )}
         </Lead>
+        <FreshOnly n={n} only={only} />
         <Translator texts={data.proposals.flatMap(ofIdea)} />
       </Titled>
       <div
@@ -29,13 +32,14 @@ export function RoadmapScreen() {
         })}
       >
         {PROPOSAL_STATES.map((state) => {
-          const all = data.proposals.filter((p) => p.state === state);
+          const all = kept.filter((p) => p.state === state);
           return (
             <Part key={state} sign={STATE_ICON[state]} title={t(STATE[state])} n={all.length}>
               {all.length ? (
                 all.map((p) => (
                   <CardLink key={p.id} href={`#/proposal/${p.id}`}>
                     <H3 lang="">{inWords(p.title)}</H3>
+                    <FreshLine at={data.fresh.proposals[p.id]} />
                     <Soft lang="">
                       <Prose>{inWords(p.reason)}</Prose>
                     </Soft>

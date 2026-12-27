@@ -1,3 +1,4 @@
+import { contractsOf, dataOf } from "~/features/contracts/known";
 import type { Model } from "~/lib/model";
 import { live } from "~/lib/window";
 
@@ -15,6 +16,14 @@ const ALL = {
     note: "The screens, and the paths people take",
     icon: "route",
     there: (m) => m.journeys.length > 0 || m.screens.size > 0,
+  },
+  data: {
+    under: "Understand",
+    name: "Contracts and data",
+    href: "#/contracts",
+    note: "What applications send each other, and what the product knows",
+    icon: "database",
+    there: (m) => contractsOf(m).length + dataOf(m).length > 0,
   },
   relations: {
     under: "Understand",

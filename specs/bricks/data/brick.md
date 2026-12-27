@@ -10,22 +10,22 @@
 
 ## Data
 
-- `file`: One Markdown file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`.
-- `head`: A title, then optional lines: `icon` the picture that tells it from the others, `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `overwrite` a rule it includes that one of its own replaces, `leads` a screen this one leads to and what one does to go there, `reached` how people arrive (`data/journey.moves`), `sketch` a drawing of its screen, `sizes` the widths that screen is made for.
+- `file`: One Markdown file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `contract`, `data`, `mechanism` or `feature`.
+- `head`: A title, then optional lines: `icon` the picture that tells it from the others, `area` the branch of the tree a feature hangs from, `params` the names it asks for, `uses` one brick it includes with a value for each of that brick's parameters, `overwrite` a rule it includes that one of its own replaces, `leads` a screen this one leads to and what one does to go there, `reached` how people arrive (`data/journey.moves`), `sketch` a drawing of its screen, `sizes` the widths that screen is made for. A contract adds who provides and calls it and its effect, and a kind of data that is one value its `type`: `data/contract` says how.
 - `icon`: A name of the studio's family of pictures, chosen for what the brick is about. `scrumia-spec icons <words>` lists those nobody carries, `scrumia-spec icon <brick> <name>` writes one. Without it, a brick shows the picture of its kind.
 - `drawing`: A sketch is a fragment of HTML in `specs/sketches/`. An element that draws a rule names it with `data-rule`: a fact of the brick, or `kind/name.fact` for one it includes.
 - `sizes`: Among `phone`, `half` (half a computer screen) and `computer`, in that order. Without this line, a drawing is looked at in all three.
 - `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the same family, or a character such as an emoji. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.
 - `facts`: One line each under a section: a name, an optional case, the identifiers it used to have, then the text. One line per fact keeps two branches that touch two facts from conflicting on a reflowed paragraph.
 - `case`: For a criterion, `nominal`, `limit` or `a11y`. For a scope, `in` or `out`. For a rule, `essential`: without it, the person loses something, is misled, or the feature is of no use. A few per feature, or the word says nothing.
-- `sections`: Why, Scope, Rules, Screen, Contract, Data, Technical, Criteria. A reader asks for the ones they need; an absent section says there is nothing to say.
+- `sections`: Why, Scope, Rules, Screen, Contract, Data, Technical, Criteria; for a contract, Sends, Receives and Refusals too; for a kind of data, Fields or Values. A reader asks for the ones they need; an absent section says there is nothing to say.
 
 ## Rules
 
 - `nothing-outside-the-format`: A line the tool cannot place, a line of the head written twice, or an unknown mark is an error. It would be served to nobody, and lost when an approval rewrites the file.
 - `only-a-feature-has-an-area`: The area is a few words the project chooses, the same for features read together. A shared brick has none: it belongs to all that include it.
 - `a-feature-says-why`: A feature has at least one Why and one criterion.
-- `a-shared-brick-says-why`: A constraint says what it `protects`: what is lost, and for whom, the day it is not followed. A mechanism or a kind of data says what it `serves`: who needs it, and for what. Each gives its `origin` too, the event, decision or law that made it exist, but only when that is written somewhere: a guessed origin would be believed.
+- `a-shared-brick-says-why`: A constraint says what it `protects`: what is lost, and for whom, the day it is not followed. A mechanism, a contract or a kind of data says what it `serves`: who needs it, and for what. Each gives its `origin` too, the event, decision or law that made it exist, but only when that is written somewhere: a guessed origin would be believed.
 - `scope-apart-from-rules`: What a brick covers and what it leaves to others goes under Scope, marked `in` or `out`: a rule asks for something, a scope says where to stop. An agent is always given it, whatever part it asks for. It names who owns what is left out, and is written only where somebody would plausibly go wrong.
 - `overwrite-is-written`: A brick may replace a rule it includes by one of its own, with `overwrite: <kind>/<name>.<rule> (<own rule>)`. The replaced rule is no longer read with this brick, nor with those that include it, and holds everywhere else. Two rules that contradict each other without this line are a mistake, not a choice.
 - `a-criterion-can-fail`: A criterion describes a situation that can turn out false, and names the test that proves it after `Test:`, or says that none is automated and how it is checked.

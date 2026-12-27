@@ -9,6 +9,7 @@ import { failed, say } from "~/lib/say";
 import type { Proposal } from "~/lib/types";
 import { live, type Opened } from "~/lib/window";
 import { Button, decideBox, Textarea } from "~/ui/controls";
+import { FreshLine } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { measure, Panel, Part, Row, Stack } from "~/ui/layout";
 import { BrickLink } from "~/ui/links";
@@ -53,6 +54,7 @@ export function ProposalScreen({ id }: { id: string }) {
           {t(STATE[p.state])}
         </Row>
         <H1 lang="">{inWords(p.title)}</H1>
+        <FreshLine at={m.data.fresh.proposals[p.id]} />
         <p lang="">
           <Prose>{inWords(p.reason)}</Prose>
         </p>

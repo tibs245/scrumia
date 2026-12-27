@@ -4,6 +4,7 @@ import { openDrawer } from "~/features/brick/drawn";
 import { cx } from "~/lib/cx";
 import { t } from "~/lib/language";
 import { type Model, useProject } from "~/lib/model";
+import { BrickFresh } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { Mark } from "~/ui/Marks";
 import { Prose, Spec } from "~/ui/text";
@@ -66,6 +67,7 @@ export function ScreenBox({ id, className, children, ...p }: ComponentProps<"div
         <Spec className={css({ minWidth: "0", overflowWrap: "break-word" })}>
           <Prose>{name}</Prose>
         </Spec>
+        <BrickFresh id={id} small />
       </button>
       {children}
       <a

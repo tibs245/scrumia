@@ -1,0 +1,2 @@
+- shopping-cart Sale (gold): What a customer does between the shelf and the door.
+- package Stock (slate): What there is to sell.

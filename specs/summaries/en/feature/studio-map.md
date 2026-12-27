@@ -14,7 +14,7 @@
 - `old-summary-is-said` [e2074190]: A summary whose rules have changed since is marked to be read again, and still shows.
 - `numbered-sketch` [5005c32b]: The sketch stands with the rules it draws, joined by a number. Its frames tell a card from a section and from a detail. It shows at each size of screen, or large with nothing around it.
 - `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
-- `relations` [2d1d6400]: One brick stands in the centre, with what it includes and the features sharing it. One sentence says how many features a change can reach.
+- `relations` [6ed20477]: One brick stands in the centre, with what it includes and the features sharing it.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.
 - `narrow-screen` [b866a5b4]: On a narrow screen, lines disappear and columns stack. Everything stays reachable.
 - `local` [d42350ec]: It rereads a local folder at each reload, since an agent may write to it. The network serves only when asked: to read the tickets, or to translate a decision.
@@ -35,3 +35,6 @@
 - `counts-agree, same-figures` [97370e74]: The card and the heads of the lists show the same figures, under the same names.
 - `read-again-on-return` [63498821]: Coming back to the window reads the project again, even when it was only beside another.
 - `drawing-alone` [e61b3468]: Shown large, a drawing takes the whole window. Escape brings the page back.
+- `what-a-change-reaches, impact-is-counted` [6d12cb45]: The page first says what a change would touch: features, those without a test, apps and contracts. It comes from the specs, not from the code.
+- `circles-are-shown, circle-said-once` [b328cc32]: Apps or data that depend on each other in a circle are shown once, with a way to undo it.
+- `advice-before-a-change, advice-has-its-reason` [f0baa19b]: What is worth doing before the change follows, each with its reason.

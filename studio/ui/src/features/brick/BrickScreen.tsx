@@ -1,9 +1,11 @@
 import { css } from "styled-system/css";
+import { ContractAside, DataAside } from "~/features/contracts/Aside";
+import { ContractForm, DataForm } from "~/features/contracts/Forms";
 import { cx } from "~/lib/cx";
 import { t, worded } from "~/lib/language";
-import { type ListName, listOf, originOf, useProject } from "~/lib/model";
+import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } from "~/lib/model";
 import { flipped, read, useReading } from "~/lib/reading";
-import type { Brick } from "~/lib/types";
+import type { Brick, Fact } from "~/lib/types";
 import { Button, Group } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
 import { Panel, Part, Stack } from "~/ui/layout";
@@ -89,21 +91,36 @@ export function BrickScreen({ id }: { id: string }) {
   const railShown = railOpen ?? roomy.matches;
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
-  const included = m.included(b);
+  // What is exchanged and kept has a form of its own: its lines are read there, not among the rules.
+  const formed = hasForm(b) || b.kind === "contract";
+  // What a contract or a kind of data names opens from its field, and its relations list them all.
+  const included = m.included(b).filter((x) => !formed || !(hasForm(x.b) || x.b.kind === "contract"));
   const why = reasonsOf(b);
   // A rule the drawing shows is read beside it, not a second time in its list.
   const draws = b.sketch && !hidden.has("Screen") && !off.has(originOf(b)) ? b.sketch : null;
-  const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [], replaced });
+  const inForm = (x: Brick, f: Fact) => isForm(f) || (x === b && b.kind === "contract" && f.view === "Criteria");
+  const forms = once(included)
+    .map((x) => x.b)
+    .filter((x) => hasForm(x) && !off.has(originOf(x)));
+  const lines = linesOf(m, b, included, { summed: asked === "short", off, drawn: draws?.rules ?? [], replaced }).filter(
+    (x) => !inForm(x.b, x.facts[0]!),
+  );
   const gone = m.overwritten(b);
   const all = [b, ...included.map((x) => x.b)];
   const facts = [...new Set(all)].flatMap((x) =>
     x.facts
-      .filter((f) => f.view !== "Why" && (replaced || !gone.has(`${x.id}.${f.name}`)))
+      .filter((f) => f.view !== "Why" && !inForm(x, f) && (replaced || !gone.has(`${x.id}.${f.name}`)))
       .map((f) => ({ list: listOf(x, f), origin: originOf(x) })),
   );
-  const present = LIST_NAMES.filter((l) => (l === "Why" ? why.length : (l === "Screen" && b.sketch) || facts.some((x) => x.list === l)));
+  const present = LIST_NAMES.filter((l) =>
+    l === "Why" ? why.length : (l === "Screen" && b.sketch) || (l === "Contract" && forms.length > 0) || facts.some((x) => x.list === l),
+  );
   const howMany = (l: ListName) =>
-    l === "Why" ? why.length : l === "Screen" ? facts.filter((x) => x.list === l).length : told(lines.filter((x) => x.list === l));
+    l === "Why"
+      ? why.length
+      : l === "Screen"
+        ? facts.filter((x) => x.list === l).length
+        : told(lines.filter((x) => x.list === l)) + (l === "Contract" ? forms.length : 0);
   const same = Object.keys(READINGS).find((r) => READINGS[r]!.length === hidden.size && READINGS[r]!.every((v) => hidden.has(v)));
   const origins = [...new Set(all.map(originOf))].sort();
   const summed = all.some((x) => m.summary(x).length);
@@ -122,11 +139,19 @@ export function BrickScreen({ id }: { id: string }) {
         )}
       >
         {reason && <Why b={b} />}
-        <Glance b={b} included={included} wide={!reason} howMany={howMany} />
+        {b.kind === "contract" ? (
+          <ContractAside b={b} />
+        ) : formed ? (
+          <DataAside b={b} />
+        ) : (
+          <Glance b={b} included={included} wide={!reason} howMany={howMany} />
+        )}
       </div>
+      {formed && (b.kind === "contract" ? <ContractForm b={b} /> : <DataForm b={b} />)}
       <div
+        hidden={formed && !present.some((l) => l !== "Why")}
         className={cx(
-          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", alignItems: "start" }),
+          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", alignItems: "start", _hidden: { display: "none" } }),
           railShown &&
             css({
               lg: { gridTemplateColumns: "236px minmax(0, 1fr)" },
@@ -221,6 +246,7 @@ export function BrickScreen({ id }: { id: string }) {
                 list={l}
                 rank={LIST_NAMES.indexOf(l) - 1}
                 lines={lines.filter((x) => x.list === l)}
+                forms={l === "Contract" ? forms : []}
                 open={length === "full"}
                 onHide={hide(l)}
               />

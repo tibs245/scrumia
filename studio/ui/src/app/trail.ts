@@ -16,7 +16,7 @@ export function trail(m: Model, route: Route): Crumb[] {
     const area = m.area(brick.area);
     const under: Crumb = area
       ? { label: m.areaWords(area)[0], href: areaAt(area.name), written: true }
-      : { label: t(KIND[brick.kind][1]), href: "#/map" };
+      : { label: t(KIND[brick.kind][1]), href: brick.kind === "contract" ? "#/contracts" : "#/map" };
     return [...top, under, { label: m.title(rest), href: `#/brick/${rest}`, written: true }, ...(on?.tab ? [{ label: t(on.tab) }] : [])];
   }
   const page = screen === "page" && m.data.pages.find((p) => p.id === rest);

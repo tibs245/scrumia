@@ -13,6 +13,8 @@ export const reading = createStore({
   replaced: false,
   marks: true,
   unfold: false,
+  /** Only what is not recorded, or not everyone's yet. */
+  fresh: false,
   seen: null as string | null,
   rail: null as boolean | null,
 });

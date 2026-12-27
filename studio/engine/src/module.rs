@@ -85,6 +85,8 @@ pub struct Parts {
     /// What can be added, and what each module here says of itself.
     pub offers: Vec<Offer>,
     pub folders: Vec<Folder>,
+    /// Asked apart: it reads two moments of the project.
+    pub fresh: crate::fresh::Fresh,
     /// What could not be shown, in words for the person at the screen.
     pub problems: Vec<String>,
 }
@@ -344,13 +346,19 @@ pub fn bring(project: &mut Project, composition: &Composition) {
             let Some(own) =
                 path.strip_prefix("bricks/").and_then(|r| r.strip_suffix(".md")).filter(|i| brick::is_id(i) && !i.starts_with("feature/"))
             else {
-                wrong.push((m.name.clone(), format!("{path}: a module ships bricks/<constraint|data|mechanism>/<name>.md")));
+                wrong.push((m.name.clone(), format!("{path}: a module ships bricks/<constraint|contract|data|mechanism>/<name>.md")));
                 continue;
             };
             let id = format!("{}:{own}", m.name);
             let (mut b, problems) = brick::parse(&id, text);
             for u in b.uses.iter_mut().filter(|u| split(&u.id).is_none()) {
                 u.id = format!("{}:{}", m.name, u.id);
+            }
+            for case in b.facts.iter_mut().filter(|f| crate::shape::TYPED.contains(&f.view)).filter_map(|f| f.case.as_mut()) {
+                // Its types name its own data: `data/x` is only ever written bare there.
+                if !case.contains(":data/") {
+                    *case = case.replace("data/", &format!("{}:data/", m.name));
+                }
             }
             for o in b.overwrites.iter_mut().filter(|o| split(&o.target).is_none()) {
                 o.target = format!("{}:{}", m.name, o.target);
@@ -369,8 +377,8 @@ pub fn bring(project: &mut Project, composition: &Composition) {
             .bricks
             .values()
             .filter(|b| b.module().is_none())
-            .flat_map(|b| &b.uses)
-            .filter_map(|u| Some(split(&u.id)?.0.into()))
+            .flat_map(|b| b.uses.iter().map(|u| u.id.clone()).chain(crate::shape::named(b)))
+            .filter_map(|id| Some(split(&id)?.0.into()))
             .collect();
         let known = |m: &String| composition.modules.iter().any(|x| x.name == *m) || composition.missing.iter().any(|x| x.module == *m);
         let undeclared = used.into_iter().filter(|m| !known(m));

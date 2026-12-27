@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { css } from "styled-system/css";
+import { FormInside } from "~/features/contracts/Forms";
 import { PromptButton } from "~/features/prompt/Prompt";
 import { cx } from "~/lib/cx";
 import { plural, rich, t, worded } from "~/lib/language";
@@ -8,9 +9,10 @@ import { hueOf } from "~/lib/preferences";
 import type { Args, Brick, Fact } from "~/lib/types";
 import { Button } from "~/ui/controls";
 import { Fold, turning } from "~/ui/Fold";
+import { BrickFresh, FreshMark } from "~/ui/Fresh";
 import { Icon } from "~/ui/Icon";
 import { band, grow, lot, Row } from "~/ui/layout";
-import { Framed, Mark, OriginTag, type Size } from "~/ui/Marks";
+import { Framed, kindWord, Mark, OriginTag, type Size } from "~/ui/Marks";
 import { CASE, LISTS } from "~/ui/states";
 import { Tag } from "~/ui/Tag";
 import { Count, H2, Id, Prose, Soft } from "~/ui/text";
@@ -86,6 +88,7 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
           )}
         </span>
         <span className={notes} data-notes="">
+          <FreshMark at={facts.map((f) => m.data.fresh.bricks[b.id]?.facts[f.name]).find(Boolean)} />
           {by && <Tag icon="replace">{t("Replaced here")}</Tag>}
           {replaces.length > 0 && <Tag icon="replace">{t("Replaces a rule")}</Tag>}
           {key && !by && <Tag tone="key">{t("Essential")}</Tag>}
@@ -155,6 +158,35 @@ function LineShown({ here, line: { b, args, facts, text, old, key, by }, open }:
   );
 }
 
+/** One contract or one kind of data among the lines of a feature: what it says is one step away. */
+function FormShown({ b, open }: { b: Brick; open: boolean }) {
+  const m = useProject();
+  const reach = m.reached(b).length;
+  return (
+    <details className={fact} open={open} data-form={b.id}>
+      <summary className={line}>
+        <Icon name="chevron-right" className={cx(turning, css({ color: "text-soft", fontSize: "base" }))} />
+        <Mark b={b} />
+        <span lang="" className={cx(said, css({ flexBasis: { base: "calc(100% - 5.5rem)", md: "0" } }))}>
+          <Prose>{m.title(b.id)}</Prose>
+        </span>
+        <span className={notes} data-notes="">
+          <BrickFresh id={b.id} />
+          <small>{kindWord(b.kind)}</small>
+        </span>
+        {b.module && <OriginTag module={b.module} className={origin} />}
+      </summary>
+      <div className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "3", pb: "4", px: "4" })}>
+        <FormInside b={b} />
+        <Row>
+          <a href={m.href(b.id)}>{t("Open its page")}</a>
+          {reach > 1 && <Soft>{t("Shared: changing it reaches {features}", { features: plural(reach, "feature") })}</Soft>}
+        </Row>
+      </div>
+    </details>
+  );
+}
+
 export const ListMark = ({ list, size }: { list: ListName; size?: Size }) =>
   list === "Why" || list === "Screen" || list === "Rules" || list === "Scope" ? (
     size ? (
@@ -172,6 +204,7 @@ export function SortedList({
   list,
   rank,
   lines,
+  forms,
   open,
   onHide,
 }: {
@@ -179,6 +212,8 @@ export function SortedList({
   list: ListName;
   rank: number;
   lines: Line[];
+  /** The contracts and the data it relies on, each read whole. */
+  forms: Brick[];
   open: boolean;
   onHide: () => void;
 }) {
@@ -195,9 +230,12 @@ export function SortedList({
           <H2>{rank ? `${rank}. ${t(name)}` : t(name)}</H2>
           <p className={css({ fontSize: "sm", lineHeight: "snug" })}>{t(says)}</p>
         </div>
-        <Count>{told(lines)}</Count>
+        <Count>{told(lines) + forms.length}</Count>
         <Hide name={t(name)} onHide={onHide} />
       </header>
+      {forms.map((x) => (
+        <FormShown key={`${x.id} ${open}`} b={x} open={open} />
+      ))}
       {/* Agents always read where a brick stops. A person mostly does not need it: it is one step away. */}
       {list === "Scope" ? (
         <Fold

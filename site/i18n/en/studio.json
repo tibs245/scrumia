@@ -24,6 +24,8 @@
   "use6_where": "The analysis",
   "use7_want": "Send your work without knowing git",
   "use7_where": "Share: it records, sends, and asks for a review",
+  "use8_want": "Agree on what two apps send each other",
+  "use8_where": "The contracts: each field with its type and its limits, and the examples that become tests",
   "journeys_title": "Every path on one screen",
   "journeys_p": "What a person goes through to get what they came for: the good path, the ones that go wrong, and the detours. Each has its colour and its line. A click opens the details of a screen.",
   "shot_journeys_alt": "The journeys: screens as cards, linked by coloured and dotted lines.",

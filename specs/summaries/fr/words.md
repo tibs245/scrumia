@@ -964,10 +964,6 @@
   - ● plein, ○ vide, et l'acteur écrit en mots
 - 📐 scrumia-specs
   - 📐 scrumia-specs
-- Show the data, the contracts, and who depends on whom
-  - Montrer les données, les contrats, et qui dépend de qui
-- Mark what is not recorded yet, and what the branch changes
-  - Marquer ce qui n'est pas encore enregistré, et ce que la branche change
 - Who installs a module added from the studio?
   - Qui installe un module ajouté depuis le studio ?
 - 1. Explore an idea
@@ -1028,3 +1024,81 @@
   - Dire par des chemins ce qui peut fusionner sans une personne
 - One advisor for every step of a project
   - Un conseiller pour chaque étape d'un projet
+- (crate) Check the stock
+  - (caisse) Vérifier le stock
+- (hands) Place an order
+  - (mains) Passer une commande
+- (receipt) An order
+  - (reçu) Une commande
+- &gt; (hands) Place an order
+  - &gt; (mains) Passer une commande
+- 1 without a test
+  - 1 sans test
+- 2 features
+  - 2 fonctionnalités
+- 3 apps
+  - 3 applications
+- A customer
+  - Un client
+- A line of an order
+  - Une ligne de commande
+- Advice
+  - Conseils
+- Write a test first
+  - Écrire d'abord un test
+- Built here with
+  - Réalisé ici avec
+- Called by web, mobile
+  - Appelé par web, mobile
+- Contract
+  - Contrat
+- Contracts
+  - Contrats
+- Data
+  - Données
+- Examples
+  - Exemples
+- Given, when, then
+  - Étant donné, quand, alors
+- How many are wanted
+  - Combien on en veut
+- How precise is a type in a contract?
+  - Quelle précision pour un type dans un contrat ?
+- On the feature
+  - Sur la fonctionnalité
+- OpenAPI
+  - OpenAPI
+- Order
+  - Commande
+- Out of stock
+  - Plus en stock
+- Provided by api
+  - Fourni par api
+- Quantity
+  - Quantité
+- Small whole number, 1 to 999
+  - Petit nombre entier, de 1 à 999
+- What comes back
+  - Ce qui revient
+- What is sent
+  - Ce qui est envoyé
+- Why it may be refused
+  - Pourquoi c'est refusé
+- Write the file
+  - Écrire le fichier
+- api &gt; web &gt; api
+  - api &gt; web &gt; api
+- customer
+  - client
+- has one --&gt;
+  - en a un --&gt;
+- has several --&gt;
+  - en a plusieurs --&gt;
+- lines
+  - lignes
+- they go round in a circle
+  - elles tournent en boucle
+- web &gt; api
+  - web &gt; api
+- web, mobile &gt; api
+  - web, mobile &gt; api

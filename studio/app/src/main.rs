@@ -6,7 +6,8 @@ use scrumia_spec::module::{self, Composition, Parts};
 use scrumia_spec::person::Person;
 use scrumia_spec::project::find_project;
 use scrumia_spec::{
-    act, branch, documentation, install, link, news, offer, preferences, projects, proposal, search, studio, translate, workspace, Project,
+    act, branch, contract, documentation, fresh, install, link, news, offer, preferences, projects, proposal, search, studio, translate,
+    workspace, Project,
 };
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -104,6 +105,7 @@ fn studio(root: State<Root>, asked: State<Asked>) -> Result<serde_json::Value, S
     let root = root.get()?;
     let project = Project::open_with(&root, &asked.get(&root)?.0)?;
     let mut parts = asked.parts(&root)?;
+    parts.fresh = fresh::read(&root, &project);
     parts.pages.iter_mut().for_each(|p| p.text.clear());
     serde_json::to_value(studio::view(&project, &parts)).map_err(|e| e.to_string())
 }
@@ -356,6 +358,18 @@ fn update_module(root: State<Root>, module: String) -> Result<(), String> {
     install::update(&root.get()?, &module)
 }
 
+/// The contracts written for one technology, in the file the person names. False when they close the window.
+#[tauri::command(async)]
+fn write_contracts(app: tauri::AppHandle, root: State<Root>, form: String) -> Result<bool, String> {
+    let form = contract::Form::read("a form", &form)?;
+    let root = root.get()?;
+    let text = contract::write(&Project::open(&root)?, form)?;
+    let Some(to) = app.dialog().file().set_directory(&root).set_file_name(form.file()).blocking_save_file() else { return Ok(false) };
+    let to = to.into_path().map_err(|e| e.to_string())?;
+    std::fs::write(&to, text).map_err(|e| format!("{}: {e}", to.display()))?;
+    Ok(true)
+}
+
 /// The window of the system in which a folder is chosen. None when the person closed it.
 #[tauri::command(async)]
 fn pick_folder(app: tauri::AppHandle) -> Option<String> {
@@ -430,6 +444,7 @@ fn main() {
             install_module,
             update_module,
             pick_folder,
+            write_contracts,
             changes,
             give_icon,
             translate,

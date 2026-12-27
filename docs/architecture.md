@@ -115,7 +115,7 @@ The composition is therefore versioned with the project: it goes through a PR, i
 my-project/
 ├── apps/                    ← the code
 ├── specs/                   ← if the specs module is plugged in
-│   ├── bricks/              ← feature/, constraint/, mechanism/, data/
+│   ├── bricks/              ← feature/, constraint/, contract/, mechanism/, data/
 │   ├── decisions/           ← questions, answers, and why
 │   └── proposals/           ← thought of, not approved
 ├── docs/adr/

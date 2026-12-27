@@ -4,7 +4,9 @@ use super::{clip, get_proposal, json, one, put, say, Call, Done};
 use scrumia_spec::brick::{self, View};
 use scrumia_spec::decision::State;
 use scrumia_spec::project::{fill, Included};
-use scrumia_spec::{decision, icon, language, navigation, news, person, proposal, search, submit, summary, weight, wording, Project};
+use scrumia_spec::{
+    contract, decision, icon, language, navigation, news, person, proposal, search, submit, summary, weight, wording, Project,
+};
 
 pub fn find(c: &Call) -> Done {
     let project = &c.offered()?;
@@ -102,6 +104,16 @@ fn print_brick(project: &Project, i: &Included, together: &[Included], views: &[
     let instead =
         |name: &str| b.overwrites.iter().filter(|o| o.by == name).map(|o| format!(" (overwrites {})", o.target)).collect::<String>();
     say!("[{}] {}", b.id, b.title);
+    for (says, what) in [
+        ("Type", b.shape.clone().unwrap_or_default()),
+        ("Effect", b.effect.map(|e| e.to_string()).unwrap_or_default()),
+        ("Provided by", b.provided.join(", ")),
+        ("Called by", b.called.join(", ")),
+    ] {
+        if !what.is_empty() {
+            say!("{says}: {what}");
+        }
+    }
     for v in views {
         let facts: Vec<_> = held.iter().filter(|f| f.view == *v).collect();
         let moves = if *v == View::Screen { moves(project, b) } else { vec![] };
@@ -132,10 +144,25 @@ fn views(name: Option<&str>) -> Result<Vec<View>, String> {
     Ok(match name {
         None => View::ALL.to_vec(),
         // Whoever builds is told where to stop, whatever they came to read.
-        Some("product") => vec![View::Why, View::Scope, View::Rules, View::Screen],
-        Some("dev") => vec![View::Scope, View::Rules, View::Screen, View::Contract, View::Data, View::Technical, View::Criteria],
+        Some("product") => {
+            vec![View::Why, View::Scope, View::Sends, View::Receives, View::Refusals, View::Fields, View::Values, View::Rules, View::Screen]
+        }
+        Some("dev") => vec![
+            View::Scope,
+            View::Sends,
+            View::Receives,
+            View::Refusals,
+            View::Fields,
+            View::Values,
+            View::Rules,
+            View::Screen,
+            View::Contract,
+            View::Data,
+            View::Technical,
+            View::Criteria,
+        ],
         Some("screen") => vec![View::Scope, View::Screen, View::Rules],
-        Some("test") => vec![View::Scope, View::Criteria],
+        Some("test") => vec![View::Scope, View::Sends, View::Receives, View::Refusals, View::Fields, View::Values, View::Criteria],
         Some(other) => return Err(format!("unknown view `{other}`: product, dev, screen or test")),
     })
 }
@@ -230,6 +257,12 @@ pub fn dependents(c: &Call) -> Done {
     for (d, path) in all {
         say!("{d}  (through {})", path.join(" -> "));
     }
+    Ok(())
+}
+
+pub fn contracts(c: &Call) -> Done {
+    let form = contract::Form::read("a form", c.a.word(1, "openapi or graphql")?)?;
+    put!("{}", contract::write(&c.project()?, form)?);
     Ok(())
 }
 

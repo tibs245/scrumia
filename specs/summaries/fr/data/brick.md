@@ -2,19 +2,19 @@
 
 - `serves` [46117ae6]: Qui écrit ou lit les spécifications trouve chaque information toujours au même endroit.
 - `origin` [9a5e7fc3]: La même règle était écrite plusieurs fois : en corriger une laissait les autres fausses.
-- `file, head` [69326610]: Une brique est un fichier Markdown de l'une des quatre sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles.
+- `file, head` [b3a61e3f]: Une brique est un fichier Markdown de l'une des cinq sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles. Un contrat ajoute qui répond et qui demande.
 - `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.
 - `facts` [fa56ad44]: Chaque fait est une ligne sous une section : un nom, un cas facultatif, les anciens identifiants, puis le texte. Une ligne par fait évite les conflits entre branches.
 - `case` [d78be2e1]: Un critère est nominal, limite ou d'accessibilité. Une règle est essentielle si son absence fait perdre quelque chose, induit en erreur ou rend la fonctionnalité inutile. Peu par fonctionnalité.
-- `sections` [cd9cab8f]: Les sections sont Why, Scope, Rules, Screen, Contract, Data, Technical et Criteria : une section absente signifie qu'il n'y a rien à dire.
+- `sections` [894bedd5]: Les sections sont Why, Scope, Rules, Screen, Contract, Data, Technical et Criteria. Un contrat ajoute ce qui est envoyé, reçu et refusé, et une donnée ses champs ou ses valeurs. Une section absente signifie qu'il n'y a rien à dire.
 - `nothing-outside-the-format` [3596ca34]: Une ligne que l'outil ne sait pas classer est une erreur : personne ne la verrait, et une approbation l'effacerait.
 - `only-a-feature-has-an-area` [c0b61a9a]: Seule une fonctionnalité a un domaine, quelques mots choisis par le projet. Une brique partagée n'en a pas, car elle appartient à toutes les fonctionnalités qui l'incluent.
 - `a-feature-says-why` [feab79f1]: Chaque fonctionnalité a au moins un bloc Why et un critère.
 - `scope-apart-from-rules` [e173cfef]: Ce qu'une brique traite, et ce qu'elle laisse à d'autres, s'écrit à part de ses règles. Les agents le lisent toujours.
 - `overwrite-is-written` [249af1d3]: Une fonctionnalité peut remplacer une règle partagée par la sienne, en l'écrivant clairement. L'ancienne reste vraie partout ailleurs.
-- `a-shared-brick-says-why` [20deff49]: Une brique partagée dit toujours ce qu'elle protège ou à quoi elle sert. Elle dit aussi d'où elle vient, quand on le sait, sans jamais deviner.
+- `a-shared-brick-says-why` [96cde55f]: Une brique partagée dit toujours ce qu'elle protège ou à quoi elle sert, un contrat aussi. Elle dit d'où elle vient quand on le sait, sans jamais deviner.
 - `a-criterion-can-fail` [1d9c9e5f]: Un critère décrit une situation qui peut se révéler fausse, et nomme le test qui la vérifie, ou dit comment on la vérifie sans test.
 - `no-ticket` [b4e863f6]: Une brique ne cite jamais de ticket : le suivi les garde.
 - `sketch-draws-real-rules` [138f7f83]: Un croquis qui nomme une règle absente de sa brique est une erreur, et les règles présentes sont numérotées dans l'ordre du dessin.

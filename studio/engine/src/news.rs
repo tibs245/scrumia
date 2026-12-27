@@ -89,6 +89,10 @@ pub fn between(before: &Project, now: &Project, only: Option<&str>) -> News {
         let (old, new) = (over(before), over(now));
         changed.extend(new.difference(&old).map(|o| format!("now {o}")));
         changed.extend(old.difference(&new).map(|o| format!("no longer {o}")));
+        let head = |p: &Project| p.bricks.get(id).map(|b| (b.shape.clone(), b.effect, b.provided.clone(), b.called.clone()));
+        if before.bricks.contains_key(id) && now.bricks.contains_key(id) && head(before) != head(now) {
+            changed.push("its type, its effect or its apps changed".into());
+        }
         changed.extend(moves(before.bricks.get(id), now.bricks.get(id)));
         if !changed.is_empty() {
             news.rules.insert(id.clone(), changed);

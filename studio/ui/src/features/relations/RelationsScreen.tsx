@@ -10,11 +10,11 @@ import { hueOf, KINDS } from "~/lib/preferences";
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Brick, Kind } from "~/lib/types";
 import { Button } from "~/ui/controls";
-import { Icon } from "~/ui/Icon";
-import { band, grow, Row, surface } from "~/ui/layout";
+import { band, grow, Row } from "~/ui/layout";
 import { AreaTag, KindSymbol, kindWord, Mark, SaidKind } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { H2, H3, Prose, Soft, Spec, Unseen } from "~/ui/text";
+import { Advised, Impact } from "./Impact";
 import { type Bound, column, type Edge, Linked, node } from "./Linked";
 
 export const RelationTabs = ({ here }: { here: "one" | "map" }) => (
@@ -111,11 +111,19 @@ function Relations({ b, off, chosen }: { b: Brick; off: Set<Kind>; chosen: boole
   const m = useProject();
   const at = useMemo(() => around(m, b, off), [m, b, off]);
   const { isFeature, all, made, reached, edges } = at;
-  const n = isFeature ? at.seen.length : reached.size;
+  const touched = (isFeature ? at.close.map((x) => x.f.id) : [...reached.keys()]).flatMap((x) => m.bricks.get(x) ?? []);
+  const rounds = m.data.circles.filter((c) => !c.apps);
+  const closes = (e: Edge) =>
+    rounds.some(({ through }) =>
+      through.some((x, i) => {
+        const next = through[(i + 1) % through.length];
+        return (x === e.from && next === e.to) || (x === e.to && next === e.from);
+      }),
+    );
 
   const madeOf = (bind: (id: string) => Bound) =>
     all.length > 0 && (
-      <Column title={t("What it includes")}>
+      <Column title={t("What it needs")}>
         {KINDS.map((kind) => [kind, made.filter((x) => x.b.kind === kind)] as const)
           .filter(([, l]) => l.length)
           .map(([kind, l]) => (
@@ -198,20 +206,14 @@ function Relations({ b, off, chosen }: { b: Brick; off: Set<Kind>; chosen: boole
           </Button>
         ))}
       </Row>
-      <p className={cx(surface, css({ display: "flex", alignItems: "center", gap: "3", p: "5", fontWeight: "medium" }))}>
-        <Icon name="share-2" />
-        {n
-          ? t(isFeature ? "Changing its shared bricks can reach {features}." : "Changing it can reach {features}.", {
-              features: plural(n, isFeature ? "other feature" : "feature"),
-            })
-          : t(isFeature ? "Changing its bricks reaches no other feature." : "Changing it reaches no feature.")}
-      </p>
+      <H2>{rich("If I change “{name}”", { name: <Named id={b.id} /> })}</H2>
+      <Impact b={b} reached={touched} />
       <Row className={css({ color: "text-soft", columnGap: "6" })}>
         <Stroke>{t("includes directly")}</Stroke>
         <Stroke far>{t("through another brick")}</Stroke>
       </Row>
       <Linked
-        edges={edges}
+        edges={edges.map((e) => ({ ...e, round: closes(e) }))}
         className={cx(
           GRID[Number(all.length > 0) + Number(reached.size > 0)],
           css({
@@ -223,7 +225,7 @@ function Relations({ b, off, chosen }: { b: Brick; off: Set<Kind>; chosen: boole
         {(bind) => (
           <>
             {!isFeature && madeOf(bind)}
-            <Column title={t("In the centre")}>
+            <Column title={t("What I change")}>
               <div className={cx(node, here)} {...bind(b.id)}>
                 <Mark b={b} size="big" />
                 <span className={grow}>
@@ -235,7 +237,7 @@ function Relations({ b, off, chosen }: { b: Brick; off: Set<Kind>; chosen: boole
             </Column>
             {isFeature && madeOf(bind)}
             {reached.size > 0 && (
-              <Column title={isFeature ? t("Features sharing these bricks") : t("Features it reaches")}>
+              <Column title={isFeature ? t("Features sharing these bricks") : t("What depends on it")}>
                 {byArea(at.close, bind)}
                 {at.loose.length > 0 && (
                   <div className={family} data-loose="">
@@ -249,6 +251,7 @@ function Relations({ b, off, chosen }: { b: Brick; off: Set<Kind>; chosen: boole
           </>
         )}
       </Linked>
+      <Advised b={b} reached={touched} />
     </>
   );
 }

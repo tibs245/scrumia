@@ -5,7 +5,7 @@ description: Writes, changes or converts a spec made of composed bricks (specs/b
 
 # Writing composed specs
 
-A **brick** is one file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `data`, `mechanism` or `feature`. A brick includes others by name, so a rule several features follow is written once.
+A **brick** is one file, `specs/bricks/<kind>/<name>.md`. The kind is `constraint`, `contract`, `data`, `mechanism` or `feature`. A brick includes others by name, so a rule several features follow is written once.
 
 This is the format a new project starts with. One that has features in the per-feature format keeps them, and converts them one at a time when it wants to. A feature exists in one format only.
 
@@ -31,7 +31,7 @@ This is the format a new project starts with. One that has features in the per-f
 ```
 
 - One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`; `in` or `out` under `Scope`), then the text.
-- Sections, all optional: `Why`, `Scope`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`. A feature needs a `Why` and one criterion, a constraint needs a `Why`.
+- Sections, all optional: `Why`, `Scope`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`; and those of [contracts and data](#contracts-and-data). A feature needs a `Why` and one criterion, a constraint needs a `Why`.
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
 - `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
@@ -55,8 +55,69 @@ A constraint asks for something and gives nothing back on its own, so whoever me
 ```
 
 - `protects`, always, for a constraint: what is lost, broken or misled the day it is not followed, and for whom. True for every feature that includes it, and never the rule said again.
-- `serves`, always, for a mechanism or data: who needs it, and what they can do thanks to it that they could not without. Not how it works.
+- `serves`, always, for a mechanism, a contract or data: who needs it, and what they can do thanks to it that they could not without. Not how it works.
 - `origin`, for each of them, when it is written somewhere: the event, the decision, the law or the outside source, with the document that says it. Ask the person when they state the rule: it is the one moment somebody knows. Not found: leave the line out, the studio says it is missing. Never deduce it.
+
+## Contracts and data
+
+What two apps send each other is written before the code, by hand, in words that name no technology: no address, no protocol, no code number. The features that rely on it include it.
+
+```markdown
+# Place an order
+
+- icon: handshake
+- effect: changes
+- provided: api
+- called: web, mobile
+
+## Why
+
+- `serves`: The customer gets back an order to pay, or the reason why it is refused.
+
+## Sends
+
+- `lines` (list of data/basket-line, 1 to 100): What is in the basket.
+- `discount-code` (text, 4 to 12, optional): A code they were given.
+
+## Receives
+
+- `order` (data/order): The order, to be paid.
+
+## Refusals
+
+- `out-of-stock`: An article is no longer there in the quantity asked for.
+
+## Criteria
+
+- `two-articles` (nominal): Given 2 coffees at 4.00, when the order is placed, then its total is 8.00. Test: `places_an_order_of_two_articles`.
+- `last-one-gone` (limit): Given an article with 0 in stock, when it is ordered, then it is refused with `out-of-stock`. Test: none automated. Ordered from two windows.
+```
+
+- `effect` is `reads` when asking twice changes nothing, `changes` otherwise. The apps are those of `.scrumia/config.yaml`.
+- Its criteria are its examples, and become tests on both sides. One goes well, and each refusal has its own.
+- A kind of data is one brick, and says one of three things: its `Fields`, typed like those of a contract; its `Values`, an exact list where each value says what it means; or `- type:` in its head, for one value that is the same everywhere, such as an amount of money.
+
+Every field says its type and its limits. One left out is an error, because each side would guess its own:
+
+| Type | Written |
+|---|---|
+| Text, with its length | `text, 1 to 80` |
+| Whole number | `integer, 1 to 999` |
+| Exact number | `decimal, 0 to 9999.99, 2 decimals` |
+| Exact list | `one of paid \| cancelled` |
+| Yes or no | `yes or no` |
+| Day, hour, moment with its time zone | `date`, `time`, `datetime` |
+| What tells one from the others | `identifier` |
+| Another kind of data, or several | `data/order`, `list of data/order, 0 to 50` |
+
+Then `unique`, `optional` or both. Without `optional`, it is always there. Ask the person for a limit you do not know: how many at most, how long at most, what happens beyond. Never write a wide one to silence the check.
+
+When you build one side:
+
+- Its limits are checked where data come in, and each example is a test. The technology asks for a looser or a tighter type in the code or the database: take it, and say so where the code does it. What is sent keeps the limits of the contract.
+- `scrumia-spec contracts openapi`, or `graphql`, writes the standard file. Use it to generate types or a client. Never correct it by hand: correct the contract, and write it again.
+- `params: contracts` of this module says which of the two this project uses. Read it with `scrumia-extends --settings`.
+- An existing API nobody described: read the code to learn what it does, then ask what was meant. What the code does is not yet what was agreed.
 
 ## Where a brick stops
 
@@ -169,7 +230,7 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 | `index.md` | The title, `Why`, `uses`; its boundaries go under `Scope` |
 | `business.md` | `Why`, `Rules` |
 | `ux.md` | `Screen`, and `leads` |
-| `api-contract.md` | `Contract`, `Data` |
+| `api-contract.md` | A `contract` for each thing asked for, and the `data` it carries |
 | `tech.md`, `archi.md`, `devx.md` | `Technical` |
 | `legal.md`, `security.md` | `Rules`, or a constraint several features include |
 | `qa.md` | `Criteria`; what is out of scope goes under `Scope` |
