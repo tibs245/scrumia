@@ -57,11 +57,13 @@ export function MadeOf({ b }: { b: Brick }) {
           {t("Laid flat, with every rule")}
         </Button>
       </Group>
-      <ul className={`${surface} ${css({ p: "3" })}`}>
-        {parts.map((x) => (
-          <Branch key={x.id} b={x} under={b} on={{ here: b.id, about: (one) => <About b={one} /> }} />
-        ))}
-      </ul>
+      {!flat && (
+        <ul className={`${surface} ${css({ p: "3" })}`}>
+          {parts.map((x) => (
+            <Branch key={x.id} b={x} under={b} on={{ here: b.id, about: (one) => <About b={one} /> }} />
+          ))}
+        </ul>
+      )}
     </Part>
   );
 }

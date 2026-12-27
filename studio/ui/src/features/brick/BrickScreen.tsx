@@ -11,12 +11,13 @@ import { hasForm, isForm, type ListName, listOf, once, originOf, useProject } fr
 import { flipped, read, useReading } from "~/lib/reading";
 import type { Brick, Fact } from "~/lib/types";
 import { Button, Group } from "~/ui/controls";
+import { turning } from "~/ui/Fold";
 import { Icon } from "~/ui/Icon";
 import { Panel, Part, Stack } from "~/ui/layout";
 import { OriginMark } from "~/ui/Marks";
 import { Missing } from "~/ui/Missing";
 import { LIST_NAMES, LISTS, VIEW_ICON } from "~/ui/states";
-import { H2, H3, None, Prose, Unseen } from "~/ui/text";
+import { H2, H3, None, Prose, Soft, Unseen } from "~/ui/text";
 import { Glance } from "./Glance";
 import { InTree, MadeOf } from "./MadeOf";
 import { Reasons, reasonsOf } from "./Reasons";
@@ -65,33 +66,35 @@ function Why({ b }: { b: Brick }) {
   );
 }
 
-const rail = css({
-  position: { base: "static", lg: "sticky" },
-  top: "16",
-  maxHeight: { base: "none", lg: "calc(100dvh - var(--space-24))" },
-  overflowY: "auto",
-  p: "3",
+const bar = css({
+  display: "grid",
+  px: "4",
+  py: "3",
   border: "1px solid",
   borderColor: "border",
   borderRadius: "md",
   bg: "surface",
 });
-const railTitle = css({ px: "2", pb: "1", mt: "4", color: "text-soft" });
+/** One choice: its name, then its answers. Short ones share a line, so the card stays low. */
+const Choice = ({ name, wide, children }: { name: string; wide?: boolean; children: React.ReactNode }) => (
+  <div className={css({ display: "grid", gap: "1", alignContent: "start", minWidth: "0", flexBasis: wide ? "full" : "auto" })}>
+    <H3 className={css({ color: "text-soft", fontSize: "sm" })}>{name}</H3>
+    <Group label={name}>{children}</Group>
+  </div>
+);
 const small = css({ minHeight: "36px", py: "1", px: "3" });
 const Eye = ({ on, name, sign, n, onFlip }: { on: boolean; name: string; sign: React.ReactNode; n: number; onFlip: () => void }) => (
-  <Button look="line" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip}>
+  <Button look="chip" icon={on ? "eye" : "eye-off"} on={on} onClick={onFlip} className={css({ minHeight: "10", py: "1", px: "3" })}>
     {sign}
-    <span data-what="" className={css({ flex: "1", minWidth: "0" })}>
-      {name}
-    </span>
-    <span className={css({ color: "text-soft", fontVariantNumeric: "tabular-nums" })}>{n}</span>
+    {name}
+    <small>{n}</small>
   </Button>
 );
 
 export function BrickScreen({ id }: { id: string }) {
   const m = useProject();
-  const { hidden, off, length: asked, rail: railOpen, replaced, by, flat } = useReading();
-  const railShown = railOpen ?? roomy.matches;
+  const { hidden, off, length: asked, bar: barOpen, replaced, by, flat } = useReading();
+  const barShown = barOpen ?? roomy.matches;
   const b = m.bricks.get(id);
   if (!b) return <Missing id={id} />;
   // What is exchanged and kept has a form of its own: its lines are read there, not among the rules.
@@ -140,6 +143,7 @@ export function BrickScreen({ id }: { id: string }) {
   const kept = lines.filter((x) => !hidden.has(x.list));
   const subjects = subjectsOf(m, kept, roots, draws?.rules ?? []);
   const bySubject = !formed && (by ? by === "subject" : subjects.length > 1);
+  const sorts = !formed && subjects.length > 1;
   const hide = (l: ListName) => () => read({ hidden: flipped(hidden, l) });
 
   return (
@@ -161,101 +165,94 @@ export function BrickScreen({ id }: { id: string }) {
         )}
       </div>
       {formed && (b.kind === "contract" ? <ContractForm b={b} /> : <DataForm b={b} />)}
+      {b.part_of && <InTree b={b} />}
+      {b.parts.length > 0 && <MadeOf b={b} />}
       <div
         hidden={formed && !present.some((l) => l !== "Why") && !b.parts.length}
-        className={cx(
-          css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", alignItems: "start", _hidden: { display: "none" } }),
-          railShown &&
-            css({
-              lg: { gridTemplateColumns: "236px minmax(0, 1fr)" },
-              _dyslexic: { lg: { gridTemplateColumns: "308px minmax(0, 1fr)" } },
-            }),
-        )}
+        className={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "6", _hidden: { display: "none" } })}
       >
-        <details
-          className={cx(rail, !railShown && css({ position: "static!", overflow: "visible" }))}
-          open={railShown}
-          onToggle={(e) => read({ rail: e.currentTarget.open })}
-        >
+        <details className={bar} open={barShown} onToggle={(e) => read({ bar: e.currentTarget.open })} data-bar="">
           <summary
             className={css({
               display: "flex",
+              flexWrap: "wrap",
               alignItems: "center",
-              gap: "2",
+              columnGap: "2",
               minHeight: "8",
-              fontWeight: "strong",
               _hover: { color: "accent" },
             })}
           >
-            <Icon name={railShown ? "panel-left-close" : "panel-left-open"} />
-            {t("Show and hide")}
+            <Icon name="chevron-right" className={cx(turning, css({ color: "text-soft" }))} />
+            <Icon name="sliders-horizontal" />
+            <b>{t("Show and hide")}</b>
+            {!barShown && (
+              <Soft small className={css({ ml: "2" })}>
+                {[same ? t(same) : t("Some types hidden"), sorts && t(bySubject ? "By subject" : "By type"), t(LENGTHS[length])]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </Soft>
+            )}
           </summary>
-          <H3 className={cx(railTitle, css({ mt: "2" }))}>{t("Ready-made reading")}</H3>
-          <Group label={t("Ready-made reading")} className={css({ px: "2" })}>
-            {Object.keys(READINGS).map((r) => (
-              <Button key={r} className={small} on={r === same} onClick={() => read({ hidden: new Set(READINGS[r]) })}>
-                {t(r)}
-              </Button>
-            ))}
-          </Group>
-          {!formed && subjects.length > 1 && (
-            <>
-              <H3 className={railTitle}>{t("Gathered")}</H3>
-              <Group label={t("Gathered")} className={css({ px: "2" })}>
+          <div className={css({ display: "flex", flexWrap: "wrap", columnGap: "8", rowGap: "4", pt: "3", pb: "1" })}>
+            <Choice name={t("Ready-made reading")}>
+              {Object.keys(READINGS).map((r) => (
+                <Button key={r} className={small} on={r === same} onClick={() => read({ hidden: new Set(READINGS[r]) })}>
+                  {t(r)}
+                </Button>
+              ))}
+            </Choice>
+            {sorts && (
+              <Choice name={t("Gathered")}>
                 <Button className={small} on={bySubject} onClick={() => read({ by: "subject" })} data-by="subject">
                   {t("By subject")}
                 </Button>
                 <Button className={small} on={!bySubject} onClick={() => read({ by: "type" })} data-by="type">
                   {t("By type")}
                 </Button>
-              </Group>
-            </>
-          )}
-          <H3 className={railTitle}>{t("Reading length")}</H3>
-          <Group label={t("Reading length")} className={css({ px: "2" })}>
-            {(Object.keys(LENGTHS) as (keyof typeof LENGTHS)[])
-              .filter((k) => summed || k !== "short")
-              .map((k) => (
-                <Button key={k} className={small} on={length === k} onClick={() => read({ length: k })}>
-                  {t(LENGTHS[k])}
-                </Button>
+              </Choice>
+            )}
+            <Choice name={t("Reading length")}>
+              {(Object.keys(LENGTHS) as (keyof typeof LENGTHS)[])
+                .filter((k) => summed || k !== "short")
+                .map((k) => (
+                  <Button key={k} className={small} on={length === k} onClick={() => read({ length: k })}>
+                    {t(LENGTHS[k])}
+                  </Button>
+                ))}
+            </Choice>
+            <Choice name={t("Types of information")} wide>
+              {present.map((l) => (
+                <Eye key={l} on={!hidden.has(l)} name={t(LISTS[l][0])} sign={<ListMark list={l} />} n={howMany(l)} onFlip={hide(l)} />
               ))}
-          </Group>
-          <H3 className={railTitle}>{t("Types of information")}</H3>
-          {present.map((l) => (
-            <Eye key={l} on={!hidden.has(l)} name={t(LISTS[l][0])} sign={<ListMark list={l} />} n={howMany(l)} onFlip={hide(l)} />
-          ))}
-          {origins.length > 1 && (
-            <>
-              <H3 className={railTitle}>{t("Origin")}</H3>
-              {origins.map((o) => (
+            </Choice>
+            {origins.length > 1 && (
+              <Choice name={t("Origin")}>
+                {origins.map((o) => (
+                  <Eye
+                    key={o}
+                    on={!off.has(o)}
+                    name={o || t("This project")}
+                    sign={<OriginMark module={o || null} />}
+                    n={facts.filter((x) => x.origin === o).length}
+                    onFlip={() => read({ off: flipped(off, o) })}
+                  />
+                ))}
+              </Choice>
+            )}
+            {gone.size > 0 && (
+              <Choice name={t("Replaced rules")}>
                 <Eye
-                  key={o}
-                  on={!off.has(o)}
-                  name={o || t("This project")}
-                  sign={<OriginMark module={o || null} />}
-                  n={facts.filter((x) => x.origin === o).length}
-                  onFlip={() => read({ off: flipped(off, o) })}
+                  on={replaced}
+                  name={t("Show them, crossed out")}
+                  sign={<Icon name="replace" />}
+                  n={gone.size}
+                  onFlip={() => read({ replaced: !replaced })}
                 />
-              ))}
-            </>
-          )}
-          {gone.size > 0 && (
-            <>
-              <H3 className={railTitle}>{t("Replaced rules")}</H3>
-              <Eye
-                on={replaced}
-                name={t("Show them, crossed out")}
-                sign={<Icon name="replace" />}
-                n={gone.size}
-                onFlip={() => read({ replaced: !replaced })}
-              />
-            </>
-          )}
+              </Choice>
+            )}
+          </div>
         </details>
         <Stack gap={6}>
-          {b.part_of && <InTree b={b} />}
-          {b.parts.length > 0 && <MadeOf b={b} />}
           {(bySubject ? shown.filter((l) => l === "Screen" && draws) : shown).map((l) =>
             l === "Screen" && draws ? (
               <Part key={l} sign={LISTS.Screen[1]} title={t(LISTS.Screen[0])} says={t(LISTS.Screen[2])}>

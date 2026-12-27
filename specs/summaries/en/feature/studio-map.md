@@ -25,7 +25,7 @@
 - `length` [3e39936b]: Summaries say in plain words what rules say, opening on them word for word. Titles name them. Full view shows all. A rule with no summary shows its title.
 - `old-summary-is-said` [e2074190]: A summary whose rules have changed since is marked to be read again, and still shows.
 - `numbered-sketch` [5005c32b]: The sketch stands with the rules it draws, joined by a number. Its frames tell a card from a section and from a detail. It shows at each size of screen, or large with nothing around it.
-- `readers` [9f732d72]: Ready-made readings pick the types for a product reader, a developer or a tester.
+- `readers` [bea96937]: Ready-made readings pick the types for a product reader, a developer or a tester. One card above the lists holds every such choice; folded, it says what is chosen.
 - `relations` [6ed20477]: One brick stands in the centre, with what it includes and the features sharing it.
 - `see-also, close-without-a-link` [767a9775]: At the foot of a page, “See also” names what says something close elsewhere, when nothing links them yet.
 - `ties-are-told-apart` [489427e4]: What two features share is named or pictured. Those that only follow the same constraint are listed apart: that alone does not make them work together.

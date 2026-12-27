@@ -135,6 +135,12 @@ async function soon(read, expected, says) {
       const listed = page.getByRole("button", { name: "By type" });
       if (!(await listed.isVisible())) await page.getByText("Show and hide", { exact: true }).click();
       await listed.click();
+      // The choices are as wide as what they act on, and once folded say what was chosen.
+      const wide = (at) => page.locator(at).first().evaluate((x) => Math.round(x.getBoundingClientRect().width));
+      assert.equal(await wide("[data-bar]"), await wide("[data-sorted]"));
+      await page.getByText("Show and hide", { exact: true }).click();
+      await page.locator("[data-bar] summary", { hasText: "By type" }).waitFor();
+      await page.getByText("Show and hide", { exact: true }).click();
       const met = page.locator("[data-fact]", { has: page.locator('[data-rule-id^="constraint/one-write-queue."]') }).first();
       await met.locator("summary").click();
       await met.locator("[data-reason=protects]", { hasText: reason }).waitFor();

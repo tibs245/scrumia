@@ -232,6 +232,7 @@ export const FR: Record<string, string> = {
   "Reaches no feature.": "Ne touche aucune fonctionnalité.",
   "Show and hide": "Afficher et masquer",
   "Ready-made reading": "Lecture toute prête",
+  "Some types hidden": "Des types masqués",
   "Reading length": "Longueur de lecture",
   Summaries: "Résumés",
   Titles: "Titres",

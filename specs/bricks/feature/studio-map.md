@@ -49,7 +49,7 @@
 - `show-and-hide`: Each type of information can be hidden and shown again, and so can each origin when there are several. What is hidden stays so from one brick to the next. The panel of these choices folds, and leaves its room to the page.
 - `length`: Three lengths. Summaries say in plain words, in the person's language, what the rules say, and open on the rules word for word. Titles name the rules. In full shows them all. A rule nobody summed up shows its title.
 - `old-summary-is-said`: A summary whose rules changed since is marked to be read again, and still shows.
-- `readers`: Ready-made readings choose the types for a product reader, a developer or a tester.
+- `readers`: Ready-made readings choose the types for a product reader, a developer or a tester. All that is shown or hidden is chosen in one card, as wide as the page and above the lists it acts on; folded, it says what is chosen.
 
 ### ties: What goes with a brick
 

@@ -20,7 +20,8 @@ export const reading = createStore({
   /** Only what is not recorded, or not everyone's yet. */
   fresh: false,
   seen: null as string | null,
-  rail: null as boolean | null,
+  /** The card of what is shown and hidden: open where there is room, until someone chooses. */
+  bar: null as boolean | null,
 });
 type Reading = ReturnType<typeof reading.get>;
 export const useReading = () => useStore(reading);
