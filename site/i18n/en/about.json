@@ -23,7 +23,7 @@
   "status_th_state": "State",
   "status_r1_item": "Architecture and decisions",
   "status_r1_state": "Settled — 28 ADRs",
-  "status_r2_item": "Twenty-eight modules, and ScrumIA Studio",
+  "status_r2_item": "Twenty-nine modules, and ScrumIA Studio",
   "status_r2_state": "Functional, validated, loaded",
   "status_r3_item": "Implementation modules (Rust, React, SolidJS, Kotlin)",
   "status_r3_state": "Built, with audit skills",

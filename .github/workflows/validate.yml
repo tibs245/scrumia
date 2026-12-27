@@ -58,6 +58,8 @@ jobs:
         run: python3 tools/test_init_migration.py
       - name: Check where the placement command says each file belongs
         run: python3 tools/test_place.py
+      - name: Check that the maturity module documents what its aspects ask
+        run: python3 tools/test_maturity_module.py
       - name: Check that each file of the studio is beside what uses it
         run: PATH="$PWD/plugins/scrumia-core/bin:$PATH" plugins/scrumia-solid-principles/bin/scrumia-place studio
       - name: Check the board read against its acceptance criteria

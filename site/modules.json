@@ -28,5 +28,6 @@
   "scrumia-questions": { "emoji": "❓", "slot": null },
   "scrumia-issues": { "emoji": "🎫", "slot": null },
   "scrumia-roadmap": { "emoji": "🗺️", "slot": null },
-  "scrumia-web-audience": { "emoji": "📊", "slot": null }
+  "scrumia-web-audience": { "emoji": "📊", "slot": null },
+  "scrumia-maturity": { "emoji": "🌡️", "slot": null }
 }

@@ -99,7 +99,7 @@
 
   <p class="counts" role="group" aria-label="Statistiques du projet">
     <span class="count"><b>6</b><span>slots</span></span>
-    <span class="count"><b>28</b><span>modules livrés</span></span>
+    <span class="count"><b>29</b><span>modules livrés</span></span>
     <span class="count"><b>3</b><span>points de contact humains</span></span>
   </p>
 </div>
@@ -576,6 +576,10 @@
           <input type="checkbox" name="c-add" value="scrumia-web-audience">
           <b>scrumia-web-audience</b><span>Mesurer l&#x27;audience, rester dans l&#x27;exemption.</span>
         </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-maturity">
+          <b>scrumia-maturity</b><span>Regarder les specs de plus près, si on le veut.</span>
+        </label>
         <!-- A div, not a label: a label wrapping the field would toggle the box on
              every click into it. Absent without script rather than inert — text
              cannot become YAML through :has(), and a field that silently does
@@ -737,7 +741,7 @@ apps:
 
 <section id="modules">
   <h2>Modules</h2>
-  <p class="section-intro">Vingt-huit livrés. Chacun est un plugin Claude Code standard — installez ce dont vous avez besoin.</p>
+  <p class="section-intro">Vingt-neuf livrés. Chacun est un plugin Claude Code standard — installez ce dont vous avez besoin.</p>
 
   <div class="modules">
 
@@ -947,6 +951,19 @@ apps:
       <p class="mod-desc">La mesure d'audience sans bandeau de consentement : un catalogue d'événements fermé, un module unique qui possède le traceur, des adresses nettoyées avant de partir, la production seulement, une opposition qui dure, l'outil et sa base à part, et les conditions de l'exemption en questions. Umami en exemple, avec une compétence d'audit et un détecteur.</p>
       <div class="mod-foot"><span class="pill pill-ok">disponible</span><span class="pill">1 compétences</span></div>
       <code class="mod-cmd">/plugin install scrumia-web-audience@scrumia</code>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head">
+        <span class="mod-ico">🌡️</span>
+        <span class="mod-id">
+          <a class="mod-name" href="modules/scrumia-maturity.html">scrumia-maturity</a>
+          <span class="mod-slot">aucun slot</span>
+        </span>
+      </div>
+      <p class="mod-desc">Regarder les specs de plus près, si on le veut : dix aspects comme la sécurité, les erreurs ou les données personnelles, chacun allumé ou éteint, les manques acceptés et pourquoi, le risque de chaque brique et la stabilité de chaque fonctionnalité. Rien de tout cela n'est une erreur, une dette ou une condition pour continuer.</p>
+      <div class="mod-foot"><span class="pill pill-ok">disponible</span><span class="pill">2 compétences</span></div>
+      <code class="mod-cmd">/plugin install scrumia-maturity@scrumia</code>
     </div>
 
     <div class="mod">

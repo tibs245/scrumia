@@ -1,6 +1,6 @@
 # The modules
 
-Twenty-eight modules exist, and each can be replaced. The first ones below run a project; [the others](#the-other-modules) say how to write a kind of code, or add something to a session. `scrumia-core` and `scrumia-rules` describe the composition instead of being part of it.
+Twenty-nine modules exist, and each can be replaced. The first ones below run a project; [the others](#the-other-modules) say how to write a kind of code, or add something to a session. `scrumia-core` and `scrumia-rules` describe the composition instead of being part of it.
 
 ## `scrumia-core` â€” the kernel
 
@@ -173,6 +173,7 @@ This is the one module that ships a standing role from outside the `team` slot â
 | `scrumia-effect` | none | Failure as a value rather than an exception |
 | `scrumia-functional-programming` | none | Functional programming, whatever the language |
 | `scrumia-web-audience` | none | Audience measurement that needs no consent banner |
+| `scrumia-maturity` | none | Optional evaluations of the specs: aspects looked at, spec risk, stability. Holds back nothing |
 | `scrumia-questions` | none, experimental | An inbox for the questions that can wait |
 | `scrumia-issues` | none, experimental | The tickets a session touched, and where each stands |
 | `scrumia-roadmap` | none, experimental | The sprints planned, and what each lets you test |

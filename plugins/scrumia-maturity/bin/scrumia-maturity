@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Shows and confirms the optional evaluations of the specs. The engine computes them all; this
+# only brings it the recent bugs, which it does not read itself.
+set -euo pipefail
+
+usage() {
+  cat <<'MSG'
+scrumia-maturity [<brick>] [--json] [--no-bugs]   What the project chose to look at, for one brick or for all
+scrumia-maturity confirm <brick> <who>            Write who confirmed the assessment of a brick, and when
+
+Everything it shows is optional: nothing here is an error, a debt or a condition to go on.
+--no-bugs leaves the tracker alone: stability is then unknown.
+MSG
+}
+wrong() { echo "scrumia-maturity: $1" >&2; usage >&2; exit 2; }
+engine() {
+  command -v scrumia-spec >/dev/null 2>&1 || {
+    echo "scrumia-maturity: scrumia-spec not found. It comes with the module scrumia-specs: enable it, then restart the session." >&2
+    exit 127
+  }
+  scrumia-spec "$@"
+}
+
+# The recent bugs, or why there are none to read: the engine then says that stability is unknown.
+bugs() {
+  local answer
+  if ! command -v scrumia-board >/dev/null 2>&1; then
+    echo '{"ok":false,"error":"No module here reads tickets, such as scrumia-github-project."}'
+    return
+  fi
+  answer=$(scrumia-board bugs --recent 2>/dev/null) || true
+  case "$answer" in
+    # An older one takes `--recent` for a feature, and finds no bug: that would read as stable.
+    *'"ok":'*'"since":'* | *'"ok":false'* | *'"ok": false'*) printf '%s\n' "$answer" ;;
+    *) echo '{"ok":false,"error":"scrumia-board did not give the recent bugs. An older scrumia-github-project cannot: update it."}' ;;
+  esac
+}
+
+if [ "${1:-}" = confirm ]; then
+  shift
+  [ $# -ge 2 ] || wrong "confirm needs a brick and the name of the person"
+  engine confirm "$@"
+  exit
+fi
+
+asked=(maturity)
+with_bugs=yes brick=""
+for arg in "$@"; do
+  case "$arg" in
+    -h | --help) usage; exit 0 ;;
+    --json) asked+=(--json) ;;
+    --no-bugs) with_bugs=no ;;
+    -*) wrong "\`$arg\` is not an option" ;;
+    *) [ -z "$brick" ] || wrong "one brick at a time, or none for all"
+       brick="$arg"; asked+=("$arg") ;;
+  esac
+done
+
+if [ "$with_bugs" = no ]; then
+  engine "${asked[@]}"
+else
+  engine "${asked[@]}" --bugs - <<<"$(bugs)"
+fi
