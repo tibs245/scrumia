@@ -38,7 +38,7 @@ This is the format a new project starts with. One that has features in the per-f
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - A rule or a criterion is cited by its name, in a ticket, a test or another brick: `feature/inbox.parallel-writes`. Renaming one means correcting what cites it.
 - `- part: feature/basket` in the head of a feature names one it is made of: see [Parents and parts](#parents-and-parts). `- generic: <why>` says a shared brick is meant for the whole product: see [Where a brick belongs](#where-a-brick-belongs).
-- `- implemented:`, `- debt:` and `- obsolete:` in the head say what nobody can compute: see [How far a feature is](#how-far-a-feature-is).
+- `- implemented:`, `- draft:`, `- debt:` and `- obsolete:` in the head say what nobody can compute: see [How far a feature is](#how-far-a-feature-is).
 - Nothing else is allowed in the file. No ticket number, and nothing on what the rule used to be: git holds it.
 
 ## The criteria
@@ -100,10 +100,11 @@ A feature with several screens, or more groups than one can hold in mind, is sev
 | Implemented | Built in at least one app |
 | Obsolete | Still there, and meant to go |
 
-Three lines of the head are written, because no count can tell:
+Four lines of the head are written, because no count can tell:
 
 - `- implemented: web, api` once the code is merged with the feature, in the same pull request. The names are the apps of `.scrumia/config.yaml`, or folders: `plugins/orders`. Only on a feature that is built itself, not on a parent whose parts are.
 - `- debt: <what does not hold yet>` for a gap you know of in what is built: a constraint not followed, a conflict left as it is. One sentence a line. Remove the line with the gap. Unproved rules and checks by hand are counted alone: do not write them.
+- `- draft: <what is still to settle>` when a person wants it kept as a draft though nothing is missing. Never write it yourself to delay. Remove it once settled.
 - `- obsolete: <why, and what takes its place>` when a person decided it goes. Build nothing new on it. Delete the brick with its code.
 
 ## Why a shared brick exists
