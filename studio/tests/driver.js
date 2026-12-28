@@ -1,14 +1,45 @@
 // What both tests of the real window share: it is started on a folder, then read and pressed as a person would.
 // Needs tauri-driver and WebKitWebDriver on PATH, and a display (xvfb-run provides one).
+const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
 module.exports = async (binary, { project, shots, port, env, prefix }) => {
-  const driver = spawn("tauri-driver", ["--port", String(port), "--native-port", String(port + 1)], { stdio: "inherit", env: { ...process.env, ...env } });
+  const windows = process.platform === "win32";
+  const [program, asked] = windows ? [path.resolve(binary), [project]] : ["tauri-driver", ["--port", String(port), "--native-port", String(port + 1)]];
+  const driver = spawn(program, asked, { stdio: "inherit", env: { ...process.env, ...env } });
   let session;
 
+  /** On Windows the page is spoken to through its own door, which only a copy made with `tauri.trial.conf.json` has. */
+  let page, sent = 0;
+  const DOOR = 9333;
+  const send = (method, params) => new Promise((done, refuse) => {
+    const id = ++sent;
+    const hear = ({ data }) => {
+      const said = JSON.parse(data);
+      if (said.id !== id) return;
+      page.removeEventListener("message", hear);
+      said.error || said.result.exceptionDetails ? refuse(new Error(JSON.stringify(said.error ?? said.result.exceptionDetails))) : done(said.result);
+    };
+    page.addEventListener("message", hear);
+    page.send(JSON.stringify({ id, method, params }));
+  });
+  async function through(route, body) {
+    if (route === "/status") return (await fetch(`http://127.0.0.1:${DOOR}/json`)).json().then((all) => assert(all.some((x) => x.type === "page")));
+    if (route === "/session") {
+      const { webSocketDebuggerUrl } = (await (await fetch(`http://127.0.0.1:${DOOR}/json`)).json()).find((x) => x.type === "page");
+      page = new WebSocket(webSocketDebuggerUrl);
+      await new Promise((done, refuse) => { page.onopen = done; page.onerror = refuse; });
+      return { sessionId: "door" };
+    }
+    if (route.endsWith("/execute/sync")) return (await send("Runtime.evaluate", { expression: `(function () { ${body.script} }).apply(null, ${JSON.stringify(body.args)})`, awaitPromise: true, returnByValue: true })).result.value;
+    if (route.endsWith("/screenshot")) return (await send("Page.captureScreenshot", {})).data;
+    if (route === `/session/${session}`) return page.close();
+    throw new Error(`${route} is not known on Windows`);
+  }
   async function call(method, route, body) {
+    if (windows) return through(route, body);
     const r = await fetch(`http://127.0.0.1:${port}${route}`, { method, body: body && JSON.stringify(body) });
     const { value } = await r.json();
     if (!r.ok) throw new Error(`${route}: ${value?.message || r.status}`);

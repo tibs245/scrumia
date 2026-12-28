@@ -28,6 +28,8 @@ jobs:
       matrix:
         include:
           # The oldest one with this webview: a package made on it opens on those that follow.
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: macos-latest, name: macos-universal, target: universal-apple-darwin }
           - { os: windows-latest, name: windows-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
@@ -84,9 +86,9 @@ jobs:
           npx --yes @tauri-apps/cli@2.13.1 build --config tauri.pack.conf.json ${{ matrix.target && format('--target {0}', matrix.target) }}
       - name: Open it, and read a project in it
         if: runner.os == 'Windows'
+        # The same program with a door for the trial. The packages are made: they do not have it.
         run: |
-          cargo install tauri-driver --version 2.0.4 --locked
-          export PATH="$(cygpath "$EDGEWEBDRIVER"):$PATH"
+          (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.pack.conf.json --config tauri.trial.conf.json)
           mkdir -p shots
           node studio/tests/opens.js studio/target/release/scrumia-studio.exe shots
       - name: Open it as with a click, and take a picture
@@ -100,21 +102,15 @@ jobs:
           sleep 20
           pgrep -f "ScrumIA Studio.app/Contents/MacOS" || { echo "::error::The program closed by itself"; exit 1; }
           screencapture -x shots/mac.png
+          # A window that is there and has a size, asked of the system itself.
+          swift - <<'EOF'
+          import CoreGraphics
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          let ours = all.filter { ($0["kCGWindowOwnerName"] as? String ?? "").contains("ScrumIA") }
+          for w in ours { print(w["kCGWindowOwnerName"]!, w["kCGWindowBounds"]!) }
+          precondition(ours.contains { (($0["kCGWindowBounds"] as! [String: Any])["Height"] as! Double) > 300 }, "no window of ScrumIA Studio on screen")
+          EOF
           pkill -f "ScrumIA Studio.app/Contents/MacOS"
-      - name: DIAG
-        if: failure() && runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\*' | Select-Object name, pv | Format-Table
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
-          $p = Start-Process -PassThru studio/target/release/scrumia-studio.exe -ArgumentList "$PWD" -RedirectStandardError err.txt
-          Start-Sleep 15
-          "exited: $($p.HasExited) $($p.ExitCode)"; Get-Content err.txt
-          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'scrumia|webview' } | ForEach-Object { $_.Name + ' ' + $_.CommandLine }
-          curl.exe -s http://127.0.0.1:9222/json
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $b = New-Object System.Drawing.Bitmap 1024, 768; ([System.Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD/shots/screen.png")
-          Get-WinEvent -LogName Application -MaxEvents 5 | Format-List TimeCreated, Message
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && runner.os != 'Linux'
         with:
