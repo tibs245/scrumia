@@ -392,6 +392,10 @@ def test_ac11_the_free_entry_is_the_only_thing_gated_on_script() -> None:
     # sharing a line, is what a per-rule match waves through.
     gated = [s.strip() for chunk in re.split(r"[{}]", css)
              for s in chunk.split(",") if ".has-js" in s]
+    # The arrows of the studio page are no part of the composer: its window slides without them.
+    arrows = ".has-js .window-moves"
+    check("the arrows of the studio window are the one gate outside the composer", gated.count(arrows) == 1)
+    gated.remove(arrows)
     check("the capability gate is used", bool(gated))
     # The class, not the instances: anything else put behind this gate later fails
     # here, because the six rows and the known additions must keep working alone.
