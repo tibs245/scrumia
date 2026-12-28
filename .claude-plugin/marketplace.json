@@ -74,7 +74,7 @@
       "name": "scrumia-teams",
       "source": "./plugins/scrumia-teams",
       "description": "The team slot — standing roles and sprint execution as dynamic workflows. Configurable: roles, models, escalation thresholds.",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -219,7 +219,7 @@
       "name": "scrumia-html-css",
       "source": "./plugins/scrumia-html-css",
       "description": "The HTML, CSS and accessibility capability — semantic elements over ARIA roles, the element follows the purpose, and tests query what the user meets. Plugs in app by app, scoped to React and SolidJS by default.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "workflow",
       "tags": [
         "scrumia",

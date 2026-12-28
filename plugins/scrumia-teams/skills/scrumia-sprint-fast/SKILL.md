@@ -200,7 +200,12 @@ performs, and the reason a green taken before the squash certifies nothing after
 ## Step 10 — Re-check on the post-squash state
 
 A green CI taken before the squash is not a certification of the state after
-it. Rebase `sprint/<slug>` on the default branch, then re-run:
+it. Rebase `sprint/<slug>` on the default branch, then start the checks below
+**together**, on that same head: none waits for another to finish. The rule, and what a
+red runs again, are `started-together` and `red-reruns-its-reach` in
+[`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md);
+write each check's start and end time in the sprint PR's body.
+
 
 1. **The end-of-sprint full run** on the post-squash, post-rebase
    `sprint/<slug>` — all three levels in full: every unit test, every
@@ -221,7 +226,8 @@ summary goes into the sprint PR's body at Step 11. It is a map of what no level
 reaches, not a threshold — nothing here blocks on the figure.
 
 The sprint PR opens only when this re-check is clean. A red CI or a new
-finding sends the sprint back to Step 8.
+finding sends the sprint back to Step 8; on the head that comes back, only the
+checks its fix touches run again.
 
 ## Step 11 — Mark the sprint PR ready
 

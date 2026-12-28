@@ -30,3 +30,7 @@
 - `evaluation-does-not-block, coverage-threshold-refused` [01d56f14]: Une évaluation payante ou liée à un modèle est rapportée sans jamais bloquer. Aucun seuil de couverture ne peut bloquer un contrôle.
 - `coverage-in-the-sprint-pr` [068ad48b]: Après le passage complet de fin de sprint, la couverture est rapportée par niveau et en union, avec le résumé d'union dans la pull request.
 - `skills-cite-the-cadence` [5325bc29]: Les trois savoir-faire citent cette brique pour leurs niveaux, ne redisent aucun moment, et tirent du module de tests ce qu'est un niveau.
+- `started-together` [b04b4fc3]: Les contrôles de fin de sprint démarrent ensemble, sauf si l'un a besoin du résultat d'un autre. La pull request donne leurs heures de début et de fin.
+- `red-reruns-its-reach` [26bfe37f]: Après une correction, seuls les contrôles qu'elle peut changer sont relancés. Les autres gardent leur résultat.
+- `one-after-another-refused` [707ed9f8]: Attendre que tous les tests passent pour lancer une relecture ou une mesure est une erreur, et les heures la montrent.
+- `only-what-the-fix-touches` [78cf5744]: Après une correction, chaque résultat gardé dit sur quelle version du code il a été obtenu.

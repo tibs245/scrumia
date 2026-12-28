@@ -4,6 +4,12 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-28
+### Changed
+- `scrumia-sprint-fast` Step 10 and `scrumia-sprint` Step 5 start the end-of-sprint checks
+  together on the rebased head, instead of one after another. A red's fix runs again only the
+  checks it touches, and the sprint PR's body gives each check's start and end time (#496).
+
 ## [0.7.0] - 2026-12-28
 ### Added
 - `extends.json` — Manager, Business and Tech are listed by `scrumia-extends convene`, which listed only the roles other modules ship.

@@ -28,3 +28,7 @@
 - `evaluation-does-not-block, coverage-threshold-refused` [a65fec5e]: A paid or model-based evaluation is reported but never blocks a gate, and no coverage threshold may block one.
 - `coverage-in-the-sprint-pr` [ec57ea3a]: After the end-of-sprint run, coverage is reported per level and as a union, with the union summary in the sprint pull request.
 - `skills-cite-the-cadence` [ebd7ae4f]: The three skills cite this brick for their levels, restate no moment, and take what a level is from the testing module.
+- `started-together` [de5545a3]: The end-of-sprint checks start together, unless one needs the result of another. The pull request gives their start and end times.
+- `red-reruns-its-reach` [f41890a9]: After a fix, only the checks it can change run again. The others keep their result.
+- `one-after-another-refused` [40f11868]: Waiting for the full run to pass before starting a review or a measurement is a fault, and the times show it.
+- `only-what-the-fix-touches` [67e1f4b9]: After a fix, each result that was kept says which version of the code it was obtained on.
