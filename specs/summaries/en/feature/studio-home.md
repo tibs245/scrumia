@@ -15,7 +15,7 @@
 - `change-a-picture` [2e5f0e17]: The drawer offers another picture for a brick, among those no other brick carries, saved with it for everyone. The browser copy offers none.
 - `drawer` [dbd49451]: Choosing a brick opens a side panel: what it is for, what it holds, its decisions, ideas and links. On a small window, it covers the page and keeps the keyboard until closed.
 - `views` [6639b4ac]: The menu groups the screens by what you come to do. A screen with nothing to show is not there. The menu can be folded.
-- `always-beside-the-page` [1f17e289]: The menu is always in sight beside the page, whole, and the mark of ScrumIA is at the top right.
+- `always-beside-the-page` [f52c6880]: The menu is always in sight beside the page, whole, with the mark of ScrumIA at its top left.
 - `where-one-stands, the-way-back-is-written` [ecbb076b]: A line at the top says where you are and leads back, step by step.
 - `movement-that-explains` [b4cfbe38]: Short movements, half a second at most, help the eye follow what changed. They can be turned off.
 - `opening` [841ca8cd]: The logo keeps you company while the project is read, then opens onto it. A click ends it at once.
@@ -37,7 +37,7 @@
 - `no-answer-is-said` [435fb013]: In the copy opened in a browser, typing words that find nothing shows a message, and Enter does nothing.
 - `escape-gives-the-focus-back` [277ecb39]: Escape closes the search and gives the focus back to the link that opened it.
 - `drawer-over-the-page` [37f1961e]: When the drawer covers the page, the keyboard goes into it, and comes back when it closes.
-- `menu-stays-in-sight` [28b53e25]: Scrolled to its end, a page never hides the menu.
+- `menu-stays-in-sight` [ef461696]: Scrolled to its end, a page never hides the menu.
 - `menu-folded-by-choice` [4ec0ae80]: A folded menu stays folded the next time.
 - `previous, back-to-where-one-was` [99161388]: Previous names the page you came from, and brings you back exactly where you were.
 - `opening-gives-way, opening-without-movement` [9f8a130b]: The logo shows while the project is read, then leaves the screen to it. Without movement, it stays still and leaves at once.
