@@ -9,7 +9,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var targets = [].slice.call(document.querySelectorAll('.summon'));
-    if (!targets.length) return;
 
     function land(el) { el.classList.add('is-in'); }
 
@@ -27,4 +26,13 @@
        — a short viewport, a zoomed page, a browser that throttles the callback. */
     window.setTimeout(function () { targets.forEach(land); }, 4000);
   });
+
+  /* The light of a card is under the pointer. Decoration alone: nothing is said by it. */
+  document.addEventListener('pointermove', function (e) {
+    var card = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.card, .mod');
+    if (!card) return;
+    var box = card.getBoundingClientRect();
+    card.style.setProperty('--x', (e.clientX - box.left) + 'px');
+    card.style.setProperty('--y', (e.clientY - box.top) + 'px');
+  }, { passive: true });
 })();

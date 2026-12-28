@@ -2,7 +2,7 @@
   "title": "scrumia-specs — ScrumIA",
   "meta_description": "scrumia-specs : l'emplacement specs de ScrumIA — des specs en petits fichiers qui s'incluent.",
   "og_title": "scrumia-specs — ScrumIA",
-  "tagline": "Des specs en petits fichiers qui s'incluent : une règle partagée est écrite une seule fois.",
+  "tagline": "Ce que fait le produit, en petits fichiers. Une règle partagée est écrite une seule fois.",
   "responsibilities": "<p>Décide où vit une spécification et quelle forme elle prend : un fichier par fonctionnalité, qui inclut par leur nom les règles partagées avec d'autres. Écrit une fonctionnalité, la corrige, la vérifie, et trouve les quelques phrases qui répondent à une question sans lire tout l'arbre. Garde ce qui a été décidé et pourquoi, et ce qui a été imaginé sans être approuvé. Les personnes lisent tout cela dans <a href=\"../studio.html\">le studio</a>.</p><p>Les projets qui ont commencé avec un dossier par fonctionnalité le gardent, et passent une fonctionnalité à la fois.</p>",
   "refusals": "<p>Aucune règle écrite deux fois, aucun critère numéroté que deux branches pourraient prendre, aucun historique dans une spec, et rien de construit à partir d'une idée que personne n'a approuvée.</p>",
   "philosophy": "<p>Suppose que les specs vivent dans le dépôt, à côté du code qu'elles décrivent. Coûte une commande à construire sur chaque machine, et de l'attention quand une règle partagée change : elle change partout à la fois — c'est aussi le but.</p>"

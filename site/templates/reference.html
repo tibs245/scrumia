@@ -15,357 +15,27 @@
   <p class="lead">{{page_intro}}</p>
 </header>
 
-<section id="modules">
-  <h2>{{mods_title}}</h2>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-core}}"><code>scrumia-core</code></a> — {{h_kernel}}</h3>
-  <p>{{core_p}}</p>
+<section id="commands">
+  <h2>{{cmd_title}}</h2>
+  <p>{{cmd_intro}}</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
+      <thead><tr><th>{{cmd_th_want}}</th><th>{{cmd_th_type}}</th></tr></thead>
       <tbody>
-        <tr><td><code>scrumia-init</code></td><td>{{core_row1}}</td></tr>
-        <tr><td><code>scrumia-compose</code></td><td>{{core_row2}}</td></tr>
+        <tr><td>{{cmd1}}</td><td><code>/scrumia-core:next</code></td></tr>
+        <tr><td>{{cmd2}}</td><td><code>/scrumia-discovery:scrumia-brainstorm</code></td></tr>
+        <tr><td>{{cmd3}}</td><td><code>/scrumia-discovery:scrumia-split</code></td></tr>
+        <tr><td>{{cmd4}}</td><td><code>/scrumia-specs:feature</code></td></tr>
+        <tr><td>{{cmd5}}</td><td><code>/scrumia-github-project:refine 42</code></td></tr>
+        <tr><td>{{cmd6}}</td><td><code>/scrumia-github-project:ticket 42</code></td></tr>
+        <tr><td>{{cmd7}}</td><td><code>/scrumia-teams:sprint</code></td></tr>
+        <tr><td>{{cmd8}}</td><td><code>/scrumia-github-project:review 49</code></td></tr>
+        <tr><td>{{cmd9}}</td><td><code>/scrumia-github-project:status</code></td></tr>
+        <tr><td>{{cmd10}}</td><td><code>/scrumia-teams:standup</code></td></tr>
       </tbody>
     </table>
   </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-rules}}"><code>scrumia-rules</code></a> — {{h_no_slot}}</h3>
-  <p>{{rules_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-rules</code></td><td>{{rules_row1}}</td></tr>
-        <tr><td><code>scrumia-rules-setup</code></td><td>{{rules_row2}}</td></tr>
-        <tr><td><code>scrumia-rules-update</code></td><td>{{rules_row3}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-specs}}"><code>scrumia-specs</code></a> — {{h_slot_specs}}</h3>
-  <p>{{specs_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-specs-setup</code></td><td>{{specs_row1}}</td></tr>
-        <tr><td><code>scrumia-feature</code></td><td>{{specs_row2}}</td></tr>
-        <tr><td><code>scrumia-specs-find</code></td><td>{{specs_row3}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-github-project}}"><code>scrumia-github-project</code></a> — {{h_slot_tracker}}</h3>
-  <p>{{ghp_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-project-setup</code></td><td>{{ghp_row1}}</td></tr>
-        <tr><td><code>scrumia-refine</code></td><td>{{ghp_row2}}</td></tr>
-        <tr><td><code>scrumia-ticket</code></td><td>{{ghp_row3}}</td></tr>
-        <tr><td><code>scrumia-review</code></td><td>{{ghp_row4}}</td></tr>
-        <tr><td><code>scrumia-status</code></td><td>{{ghp_row5}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-teams}}"><code>scrumia-teams</code></a> — {{h_slot_team}}</h3>
-  <div class="grid grid-3">
-    <div class="card card-manager">
-      <span class="tag">{{teams_tag_manager}}</span>
-      <h3>manager</h3>
-      <p>{{teams_manager_p}}</p>
-    </div>
-    <div class="card card-business">
-      <span class="tag">{{teams_tag_role}}</span>
-      <h3>business</h3>
-      <p>{{teams_business_p}}</p>
-    </div>
-    <div class="card card-tech">
-      <span class="tag">{{teams_tag_role}}</span>
-      <h3>tech</h3>
-      <p>{{teams_tech_p}}</p>
-    </div>
-  </div>
-  <p>{{teams_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-team-setup</code></td><td>{{teams_row1}}</td></tr>
-        <tr><td><code>scrumia-sprint</code></td><td>{{teams_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-discovery}}"><code>scrumia-discovery</code></a> — {{h_slot_discovery}}</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-brainstorm</code></td><td>{{disc_row1}}</td></tr>
-        <tr><td><code>scrumia-split</code></td><td>{{disc_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-impl-rust}}"><code>scrumia-impl-rust</code></a> — {{h_slot_impl}}</h3>
-  <p>{{rust_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-rust</code></td><td>{{rust_row1}}</td></tr>
-        <tr><td><code>scrumia-rust-audit</code></td><td>{{rust_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-impl-solidjs}}"><code>scrumia-impl-solidjs</code></a> — {{h_slot_impl}}</h3>
-  <p>{{solidjs_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-solidjs</code></td><td>{{solidjs_row1}}</td></tr>
-        <tr><td><code>scrumia-solidjs-audit</code></td><td>{{solidjs_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-impl-reactjs}}"><code>scrumia-impl-reactjs</code></a> — {{h_slot_impl}}</h3>
-  <p>{{reactjs_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-reactjs</code></td><td>{{reactjs_row1}}</td></tr>
-        <tr><td><code>scrumia-reactjs-audit</code></td><td>{{reactjs_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-tdd}}"><code>scrumia-tdd</code></a> — {{h_no_slot}}</h3>
-  <p>{{tdd_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-tdd</code></td><td>{{tdd_row1}}</td></tr>
-        <tr><td><code>scrumia-tdd-audit</code></td><td>{{tdd_row2}}</td></tr>
-        <tr><td><code>scrumia-tdd-refactor</code></td><td>{{tdd_row3}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-solid-principles}}"><code>scrumia-solid-principles</code></a> — {{h_no_slot}}</h3>
-  <p>{{solid_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-solid-principles</code></td><td>{{solid_row1}}</td></tr>
-        <tr><td><code>scrumia-solid-audit</code></td><td>{{solid_row2}}</td></tr>
-        <tr><td><code>scrumia-solid-refactor</code></td><td>{{solid_row3}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-tanstack-query}}"><code>scrumia-tanstack-query</code></a> — {{h_no_slot}}</h3>
-  <p>{{tanstack_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-tanstack-query</code></td><td>{{tanstack_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-rhf}}"><code>scrumia-rhf</code></a> — {{h_no_slot}}</h3>
-  <p>{{rhf_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>rhf-audit</code></td><td>{{rhf_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-compound-design}}"><code>scrumia-compound-design</code></a> — {{h_no_slot}}</h3>
-  <p>{{compound_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>compound-audit</code></td><td>{{compound_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-design}}"><code>scrumia-design</code></a> — {{h_slot_design}}</h3>
-  <p>{{design_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-design-setup</code></td><td>{{design_row1}}</td></tr>
-        <tr><td><code>scrumia-design-system</code></td><td>{{design_row2}}</td></tr>
-        <tr><td><code>scrumia-design-sync</code></td><td>{{design_row3}}</td></tr>
-        <tr><td><code>scrumia-design-audit</code></td><td>{{design_row4}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-zod}}"><code>scrumia-zod</code></a> — {{h_no_slot}}</h3>
-  <p>{{zod_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>zod-audit</code></td><td>{{zod_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-web-audience}}"><code>scrumia-web-audience</code></a> — {{h_no_slot}}</h3>
-  <p>{{webaudience_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>web-audience-audit</code></td><td>{{webaudience_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-maturity}}"><code>scrumia-maturity</code></a> — {{h_no_slot}}</h3>
-  <p>{{maturity_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-maturity-setup</code></td><td>{{maturity_row1}}</td></tr>
-        <tr><td><code>scrumia-maturity-assess</code></td><td>{{maturity_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="html-css">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-html-css}}"><code>scrumia-html-css</code></a> — {{h_no_slot}}</h3>
-  <p>{{html_css_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-html-css-audit</code></td><td>{{html_css_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="gradle">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-gradle}}"><code>scrumia-gradle</code></a> — {{h_no_slot}}</h3>
-  <p>{{gradle_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-gradle-audit</code></td><td>{{gradle_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="material3">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-material3}}"><code>scrumia-material3</code></a> — {{h_no_slot}}</h3>
-  <p>{{material3_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>material3-audit</code></td><td>{{material3_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="kmm">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-kotlin-multiplatform-mobile}}"><code>scrumia-kotlin-multiplatform-mobile</code></a> — {{h_slot_impl}}</h3>
-  <p>{{kmm_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-kotlin-multiplatform-mobile</code></td><td>{{kmm_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="ktor">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-ktor}}"><code>scrumia-ktor</code></a> — {{h_no_slot}}</h3>
-  <p>{{ktor_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>ktor-audit</code></td><td>{{ktor_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="kotlin">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-kotlin}}"><code>scrumia-kotlin</code></a> — {{h_slot_impl}}</h3>
-  <p>{{kotlin_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-kotlin</code></td><td>{{kotlin_row1}}</td></tr>
-        <tr><td><code>scrumia-kotlin-audit</code></td><td>{{kotlin_row2}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="effect">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-effect}}"><code>scrumia-effect</code></a> — {{h_no_slot}}</h3>
-  <p>{{effect_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-effect</code></td><td>{{effect_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="fp">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-functional-programming}}"><code>scrumia-functional-programming</code></a> — {{h_no_slot}}</h3>
-  <p>{{fp_p}}</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>{{th_skill}}</th><th>{{th_what}}</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-functional-programming</code></td><td>{{fp_row1}}</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="questions">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-questions}}"><code>scrumia-questions</code></a> — {{h_mod_no_skill}}</h3>
-  <p>{{questions_p}}</p>
-</section>
-
-<section id="issues">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-issues}}"><code>scrumia-issues</code></a> — {{h_mod_no_skill}}</h3>
-  <p>{{issues_p}}</p>
-</section>
-
-<section id="roadmap">
-  <h3><a href="{{@lroot}}{{@modlink_scrumia-roadmap}}"><code>scrumia-roadmap</code></a> — {{h_mod_no_skill}}</h3>
-  <p>{{roadmap_p}}</p>
+  <p>{{cmd_note}}</p>
 </section>
 
 <section id="config">
@@ -404,10 +74,6 @@ settings:
     merge_without_person:
       allow: []
       never: []
-  specs:
-    root: "features"
-  tracker:
-    columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
   team:
     roles: [manager, business, tech]
     sprint:
@@ -442,6 +108,60 @@ settings:
 
   <h3>{{rules_hier_h}}</h3>
   <p>{{rules_hier_p}}</p>
+</section>
+
+<section id="extends">
+  <h2>{{ext_title}}</h2>
+  <p class="section-intro">{{ext_claim}}</p>
+
+  <!-- Two real registers of this repository's own composition, computed by
+       tools/build_site.py (extends_map_specials) — never hand-typed here, so the
+       figure cannot name a module or a register this project does not run.
+       Each row carries its own labels (like .slot-name) rather than a shared
+       header band: a header row here reads as a second <table>, three beats
+       before the real one, and undercuts the point that one of them is drawn
+       and the other computed. -->
+  <div class="ext-figure summon">
+    <div class="ext-row">
+      <p class="ext-declares"><span class="label-register ext-label">{{ext_col_declares}}</span><code>{{@ext_full_module}}</code> <span class="ext-skill">{{@ext_full_skill}}</span></p>
+      <p class="ext-register"><span class="label-register ext-label">{{ext_col_register}}</span><code>{{@ext_full_register}}</code><span class="ext-lead" aria-hidden="true"></span></p>
+      <div class="ext-contributes"><span class="label-register ext-label">{{ext_col_contributes}}</span><ul>{{@ext_full_contributors}}</ul></div>
+    </div>
+
+    <!-- The register name stays full-strength here, unlike .slot-empty's dimmed
+         .slot-name: dimming it would read as "this register is lesser", which is
+         the opposite of the "legitimate outcome" AC-3 asks the empty case to be. -->
+    <div class="ext-row ext-row-empty">
+      <p class="ext-declares"><span class="label-register ext-label">{{ext_col_declares}}</span><code>{{@ext_empty_module}}</code> <span class="ext-skill">{{@ext_empty_skill}}</span></p>
+      <p class="ext-register"><span class="label-register ext-label">{{ext_col_register}}</span><code>{{@ext_empty_register}}</code><span class="ext-lead" aria-hidden="true"></span></p>
+      <p class="ext-contributes ext-contributes-none"><span class="label-register ext-label">{{ext_col_contributes}}</span>{{ext_no_contribution}}</p>
+    </div>
+  </div>
+
+  <!-- The figure's own facts, restated in words: AC-8 wants a reader who cannot
+       see the figure to still receive the argument, not a caption of its shapes. -->
+  <ul class="ext-facts">
+    <li>{{ext_fact1}}</li>
+    <li>{{ext_fact2_a}} <code>{{@ext_full_register}}</code> {{ext_fact2_b}} {{@ext_full_contributors_inline}}.</li>
+    <li>{{ext_fact3_a}} <code>{{@ext_empty_register}}</code> {{ext_fact3_b}}</li>
+  </ul>
+
+  <!-- The table is downstream of the ask, not stored beside the modules above.
+       --accent is spent here and nowhere else in the section body: this is the
+       point the mechanism's own claim turns on (identity.md decision 4). -->
+  <div class="ext-invoke summon">
+    <p class="ext-ask">{{ext_ask}}</p>
+<pre><code><span class="k">scrumia-extends</span> {{@ext_full_register}}</code></pre>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{th_ext_directive}}</th><th>{{th_ext_says}}</th><th>{{th_ext_module}}</th></tr></thead>
+        <tbody>{{@ext_directive_rows}}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <p>{{ext_outro}}</p>
 </section>
 
 <section id="write">

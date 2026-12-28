@@ -26,7 +26,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-PAGES = {"en": REPO / "site" / "index.html", "fr": REPO / "site" / "fr" / "index.html"}
+PAGES = {"en": REPO / "site" / "compose.html", "fr": REPO / "site" / "fr" / "compose.html"}
 COMPOSER_JS = REPO / "site" / "assets" / "composer.js"
 STYLE_CSS = REPO / "site" / "assets" / "style.css"
 MODULES_JSON = REPO / "site" / "modules.json"

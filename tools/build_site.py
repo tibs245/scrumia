@@ -44,7 +44,7 @@ TOKENS_SRC = ROOT / "design" / "tokens.css"
 TOKENS_OUT = SITE / "assets" / "tokens.css"
 REPO_URL = "https://github.com/tibs245/scrumia"
 SITE_URL = "https://tibs245.github.io/scrumia/"
-PAGES = ["index", "studio", "workflow", "reference", "about"]
+PAGES = ["index", "start", "studio", "compose", "workflow", "reference", "about"]
 # The two registers #extends draws (#296) — named rather than auto-picked, re-checked
 # against the live composition by extends_map_specials on every build.
 EXTENDS_FIGURE = {"populated": "implement", "empty": "sprint"}
@@ -81,6 +81,7 @@ def specials(lang: str, page: str) -> dict[str, str]:
         "@to_fr": (up + "fr/" + page + ".html") if lang == "en" else leaf + ".html",
         "@en_current": ' aria-current="true"' if lang == "en" else "",
         "@fr_current": ' aria-current="true"' if lang == "fr" else "",
+        "@releases": f"{REPO_URL}/releases/latest",
     }
     for p in PAGES:
         sp["@cur_" + p] = ' aria-current="page"' if p == page else ""
@@ -202,6 +203,8 @@ def load_modules() -> list[dict]:
             "name": name,
             "emoji": emoji or "",
             "slot": data.get("slot") or "",
+            "group": data.get("group") or "",
+            "mod": not skills,
             "version": entry.get("version", ""),
             "tags": entry.get("tags", []),
             "skills": skills,
@@ -337,6 +340,36 @@ def module_pairs_html(lang: str, module: dict, page_strings: dict, labels: dict,
         f'  <p>{situation} {links}.</p>\n'
         '</section>'
     ), {"pairs_with"}
+
+
+# The shelves of the catalogue, in reading order; a module names its own in site/modules.json.
+GROUPS = ("project", "language", "library", "craft", "session")
+
+
+def module_cards(lang: str, modules: list[dict], link_specials: dict[str, str]) -> dict[str, str]:
+    """The catalogue: one card per module of the marketplace, with the sentence its own page opens on."""
+    labels = load_common(lang)
+    for m in modules:
+        if m["group"] not in GROUPS:
+            ERRORS.append(f"site/modules.json: '{m['name']}' stands on no known shelf ('{m['group']}')")
+    out = []
+    for group in GROUPS:
+        cards = []
+        for m in (m for m in modules if m["group"] == group):
+            name = html.escape(m["name"])
+            note = (label(labels, "mod_slot_base") if m["name"] == KERNEL
+                    else label(labels, "mod_experimental") if m["mod"] else html.escape(m["slot"]))
+            cards.append(
+                '    <article class="mod">\n'
+                f'      <span class="mod-ico" aria-hidden="true">{html.escape(m["emoji"])}</span>\n'
+                f'      <a class="mod-name" href="{link_specials[f"@modlink_{m['name']}"]}">{name}</a>\n'
+                f'      <p class="mod-desc">{html.escape(load_module_json(lang, m["name"]).get("tagline", ""), quote=False)}</p>\n'
+                + (f'      <span class="mod-slot">{note}</span>\n' if note else "")
+                + '    </article>')
+        if cards:
+            out.append(f'  <h3>{label(labels, f"mods_g_{group}")}</h3>\n  <div class="modules summon">\n'
+                       + "\n".join(cards) + "\n  </div>")
+    return {"@mod_cards": "\n\n".join(out)}
 
 
 def composer_additions(lang: str, modules: list[dict]) -> dict[str, str]:
@@ -643,10 +676,11 @@ def build() -> int:
         cfg["out"].mkdir(parents=True, exist_ok=True)
         labels = load_common(lang)
         # Rebuilt per language: the additions shelf carries each module's own tagline.
-        index_specials = {**extends_specials, **composer_additions(lang, modules),
-                          **(hero_counts(modules) if "index" in PAGES else {})}
+        home_specials = {**extends_specials, **composer_additions(lang, modules),
+                         **(module_cards(lang, modules, link_specials) if "compose" in PAGES else {}),
+                         **(hero_counts(modules) if "index" in PAGES else {})}
         for page in PAGES:
-            extra = {**emoji_specials, **link_specials, **(index_specials if page == "index" else {})}
+            extra = {**emoji_specials, **link_specials, **home_specials}
             render_page(lang, cfg, page, TPL / f"{page}.html", extra)
         for module in modules:
             page_strings = load_module_json(lang, module["name"])

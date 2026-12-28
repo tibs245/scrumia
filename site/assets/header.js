@@ -4,6 +4,9 @@
   var nav = header && header.querySelector('nav');
   var rail = nav && nav.querySelector('.nav-rail');
   if (!rail) return;
+  // On a phone the menu scrolls sideways: show where one is.
+  var current = nav.querySelector(':scope > a[aria-current="page"]');
+  if (current && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = current.offsetLeft - 24;
   if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
 
   var links = [].slice.call(nav.querySelectorAll(':scope > a'));

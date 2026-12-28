@@ -2,7 +2,7 @@
   "title": "scrumia-specs — ScrumIA",
   "meta_description": "scrumia-specs: the ScrumIA specs slot — specs as small files that include each other.",
   "og_title": "scrumia-specs — ScrumIA",
-  "tagline": "Specs as small files that include each other: a shared rule is written once.",
+  "tagline": "What the product does, in small files. A shared rule is written once.",
   "responsibilities": "<p>Owns where a specification lives and what shape it takes: one file per feature, which includes by name the rules it shares with others. Writes a feature, corrects it, checks it, and finds the few sentences that answer a question without reading the whole tree. Keeps what was decided and why, and what was thought of and not approved. People read all of it in <a href=\"../studio.html\">the studio</a>.</p><p>Projects that began with one directory per feature keep it, and move one feature at a time.</p>",
   "refusals": "<p>No rule written twice, no numbered criterion that two branches could both take, no history inside a spec, and nothing built from an idea nobody approved.</p>",
   "philosophy": "<p>Assumes specs live in the repo, next to the code they describe. Costs a command to build on each machine, and care when a shared rule changes: it changes everywhere at once — which is also the point.</p>"

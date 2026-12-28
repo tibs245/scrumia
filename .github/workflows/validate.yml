@@ -137,6 +137,8 @@ jobs:
           cargo install tauri-driver --version 2.0.4 --locked
           npm install --no-save --prefix "$RUNNER_TEMP" playwright@1.63.0
           "$RUNNER_TEMP/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check that no effect of the site costs its content
+        run: NODE_PATH="$RUNNER_TEMP/node_modules" node tools/test_site_motion.js
       - name: Check the code of the engine and of the window
         run: cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Open every screen of the exported page

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scrumia-core — ScrumIA</title>
-<meta name="description" content="scrumia-core : le noyau de ScrumIA — il décrit la composition active et ne remplit aucun slot.">
+<meta name="description" content="scrumia-core : le noyau de ScrumIA — il décrit la composition active et ne remplit aucun emplacement.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/fr/modules/scrumia-core.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/modules/scrumia-core.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/modules/scrumia-core.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/modules/scrumia-core.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="scrumia-core — ScrumIA">
-<meta property="og:description" content="scrumia-core : le noyau de ScrumIA — il décrit la composition active et ne remplit aucun slot.">
+<meta property="og:description" content="scrumia-core : le noyau de ScrumIA — il décrit la composition active et ne remplit aucun emplacement.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/fr/modules/scrumia-core.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -60,11 +60,11 @@
     </a>
     <nav aria-label="Navigation principale">
       <a href="../index.html">Aperçu</a>
-      <a href="../index.html#composer">Composer</a>
+      <a href="../start.html">Commencer</a>
       <a href="../studio.html">Studio</a>
+      <a href="../compose.html">Composer</a>
       <a href="../workflow.html">Déroulé</a>
       <a href="../reference.html">Référence</a>
-      <a href="../about.html">À propos</a>
       <a href="https://github.com/tibs245/scrumia">GitHub</a>
       <span class="nav-rail" aria-hidden="true"></span>
       <span class="lang">
@@ -78,19 +78,19 @@
 
 <main id="main">
 
-<p><a href="../reference.html">← Tous les modules</a></p>
+<p><a href="../compose.html#modules">← Tous les modules</a></p>
 
 <h1><span class="mod-ico">🧩</span> <code>scrumia-core</code></h1>
-<p class="section-intro">Le noyau. Il décrit la composition et ne fait rien d'autre.</p>
+<p class="section-intro">Le socle. Il dit aux agents quels modules votre projet utilise.</p>
 
 <p class="mod-foot">
-  <span class="pill">slot · aucun</span>
+  <span class="pill">emplacement · aucun</span>
   <span class="pill">version · 0.4.2</span>
 </p>
 
 <section id="responsibilities">
   <h2>Ce dont il est responsable</h2>
-  <p>Porte la composition active du projet : quel module remplit quel slot, où vit la configuration, et les conventions que tous les autres modules supposent. <code>scrumia-init</code> l'installe ou la vérifie ; <code>scrumia-compose</code> l'inspecte, la modifie et la diagnostique.</p>
+  <p>Porte la composition active du projet : quel module remplit quel emplacement, où vit la configuration, et les conventions que tous les autres modules supposent. <code>scrumia-init</code> l'installe ou la vérifie ; <code>scrumia-compose</code> l'inspecte, la modifie et la diagnostique.</p>
 </section>
 
 <section id="refusals">
@@ -130,8 +130,8 @@
 
 <footer>
   <div class="footer-inner">
-    <span>ScrumIA — une composition parmi d'autres. Pas encore éprouvé sur un projet réel ; un pilote est la prochaine étape.</span>
-    <span><a href="../about.html">À propos</a> · <a href="https://github.com/tibs245/scrumia">Dépôt</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Décisions</a></span>
+    <span>ScrumIA, une façon de travailler parmi d'autres. Libre, sous licence MIT.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Télécharger</a> · <a href="../about.html">À propos</a> · <a href="https://github.com/tibs245/scrumia">Dépôt</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Décisions</a></span>
     <span>ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.</span>
   </div>
 </footer>

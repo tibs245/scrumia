@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference — ScrumIA</title>
-<meta name="description" content="ScrumIA reference: the modules and their skills, the roles, the config file, and how to write your own module.">
+<meta name="description" content="ScrumIA reference: the commands, the configuration, what modules add to one another, and how to write yours.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/reference.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/reference.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/reference.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/reference.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ScrumIA — reference">
-<meta property="og:description" content="ScrumIA reference: the modules and their skills, the roles, the config file, and how to write your own module.">
+<meta property="og:description" content="ScrumIA reference: the commands, the configuration, what modules add to one another, and how to write yours.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/reference.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -60,11 +60,11 @@
     </a>
     <nav aria-label="Main">
       <a href="index.html">Overview</a>
-      <a href="index.html#composer">Compose</a>
+      <a href="start.html">Get started</a>
       <a href="studio.html">Studio</a>
+      <a href="compose.html">Compose</a>
       <a href="workflow.html">Workflow</a>
       <a href="reference.html" aria-current="page">Reference</a>
-      <a href="about.html">About</a>
       <a href="https://github.com/tibs245/scrumia">GitHub</a>
       <span class="nav-rail" aria-hidden="true"></span>
       <span class="lang">
@@ -79,367 +79,37 @@
 <main id="main">
 
 <header class="page-head summon">
-  <p class="kicker">every module, every command</p>
+  <p class="kicker">every command, every setting</p>
   <h1>Reference</h1>
-  <p class="lead">Modules, skills, configuration, and how to write your own.</p>
+  <p class="lead">The commands, the configuration, and how to write a module. What each module does is on <a href="compose.html#modules">its page</a>.</p>
 </header>
 
-<section id="modules">
-  <h2>The modules</h2>
-
-  <h3><a href="modules/scrumia-core.html"><code>scrumia-core</code></a> — the kernel</h3>
-  <p>Fills no slot and does nothing on its own. It describes the composition and makes it legible to agents. The only non-optional module.</p>
+<section id="commands">
+  <h2>The commands</h2>
+  <p>To type in Claude Code. When in doubt the first one is enough: it reads where the project stands and names one step.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
+      <thead><tr><th>You want to</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td><code>scrumia-init</code></td><td>Installs or checks the composition, generates the <code>CLAUDE.md</code> section</td></tr>
-        <tr><td><code>scrumia-compose</code></td><td>Inspects, changes or diagnoses the composition</td></tr>
+        <tr><td>Know what to do now</td><td><code>/scrumia-core:next</code></td></tr>
+        <tr><td>Discuss an idea</td><td><code>/scrumia-discovery:scrumia-brainstorm</code></td></tr>
+        <tr><td>Split an idea into tickets</td><td><code>/scrumia-discovery:scrumia-split</code></td></tr>
+        <tr><td>Write or correct a feature</td><td><code>/scrumia-specs:feature</code></td></tr>
+        <tr><td>Prepare a ticket</td><td><code>/scrumia-github-project:refine 42</code></td></tr>
+        <tr><td>Carry out a ticket, up to the pull request</td><td><code>/scrumia-github-project:ticket 42</code></td></tr>
+        <tr><td>Carry out several tickets at once</td><td><code>/scrumia-teams:sprint</code></td></tr>
+        <tr><td>Review a pull request</td><td><code>/scrumia-github-project:review 49</code></td></tr>
+        <tr><td>See where the project stands</td><td><code>/scrumia-github-project:status</code></td></tr>
+        <tr><td>Ask the roles for their opinion</td><td><code>/scrumia-teams:standup</code></td></tr>
       </tbody>
     </table>
   </div>
-
-  <h3><a href="modules/scrumia-rules.html"><code>scrumia-rules</code></a> — no slot</h3>
-  <p>Sits beside <code>scrumia-core</code>: the rules-hierarchy format itself — index, guides, decisions — that lets a module's knowledge skill, or a project's own conventions, load only the guide a task routes to instead of one growing file. Fills no slot. <strong>Assumes</strong> nothing beyond <code>scrumia-core</code>. <strong>Costs</strong> one more layer to author correctly — a section is overhead below three distinct concerns.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-rules</code></td><td>The format reference: anatomy, navigation, precedence between sections — read first</td></tr>
-        <tr><td><code>scrumia-rules-setup</code></td><td>Scaffolds a project-local section: interview, harvest from code and lint configs, write, register in <code>CLAUDE.md</code></td></tr>
-        <tr><td><code>scrumia-rules-update</code></td><td>Evolves a rule: challenges its decision, refines or supersedes it, updates the guide, logs the change</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-specs.html"><code>scrumia-specs</code></a> — slot <code>specs</code></h3>
-  <p>Per-feature specs, TDD-oriented. A contextual file catalogue rather than one document. <strong>Assumes</strong> specs live in the repo next to the code. <strong>Costs</strong> more judgement when writing than a fixed template.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-specs-setup</code></td><td>Creates the specs tree</td></tr>
-        <tr><td><code>scrumia-feature</code></td><td>Creates, updates or audits a feature</td></tr>
-        <tr><td><code>scrumia-specs-find</code></td><td>Finds a rule, walks dependencies, loads minimal context</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-github-project.html"><code>scrumia-github-project</code></a> — slot <code>tracker</code></h3>
-  <p>Issues, sub-issues, GitHub Projects columns, branches and PRs. A <code>PreToolUse</code> hook blocks stateful files in the repo. <strong>Assumes</strong> an authenticated <code>gh</code>. <strong>Costs</strong> a hard GitHub dependency and nothing offline.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-project-setup</code></td><td>Columns, labels, issue templates</td></tr>
-        <tr><td><code>scrumia-refine</code></td><td>Moves a ticket from Backlog to Ready for dev</td></tr>
-        <tr><td><code>scrumia-ticket</code></td><td>Runs a ticket: worktree, spec, code, tests, review, PR</td></tr>
-        <tr><td><code>scrumia-review</code></td><td>Routes a PR review and synthesises</td></tr>
-        <tr><td><code>scrumia-status</code></td><td>Progress view, computed on demand</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-teams.html"><code>scrumia-teams</code></a> — slot <code>team</code></h3>
-  <div class="grid grid-3">
-    <div class="card card-manager">
-      <span class="tag">opus · memory: project</span>
-      <h3>manager</h3>
-      <p>Board, splitting, routing, cadence. Doesn't own business rules, architecture, or the merge.</p>
-    </div>
-    <div class="card card-business">
-      <span class="tag">opus · memory: project</span>
-      <h3>business</h3>
-      <p>Rules, vocabulary, compliance. Doesn't own architecture, stack, or planning.</p>
-    </div>
-    <div class="card card-tech">
-      <span class="tag">opus · memory: project</span>
-      <h3>tech</h3>
-      <p>Architecture, contracts, debt, quality. Doesn't own business rules or priorities.</p>
-    </div>
-  </div>
-  <p>Each boundary is a <strong>line of refusal</strong> — without it, the three collapse into one generalist and the split stops paying for itself. Three isn't a magic number: roles are enabled, disabled and added by config. Turning one off is a documented trade-off, not a downgrade.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-team-setup</code></td><td>Active roles, their models, escalation rules</td></tr>
-        <tr><td><code>scrumia-sprint</code></td><td>Builds a sprint and consumes it in dynamic workflows</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-discovery.html"><code>scrumia-discovery</code></a> — slot <code>discovery</code></h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-brainstorm</code></td><td>Challenges an idea until it can be split</td></tr>
-        <tr><td><code>scrumia-split</code></td><td>Splits into features, creates issues, ships specs on a branch</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-impl-rust.html"><code>scrumia-impl-rust</code></a> — slot <code>implementation</code></h3>
-  <p>Invalid states made unrepresentable, <code>Result</code> at the boundaries, typed errors per layer. <strong>Refuses</strong> <code>unwrap()</code> in production, clones that appease the borrow checker, single-implementer traits.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-rust</code></td><td>The reference, loaded before writing Rust in a covered app</td></tr>
-        <tr><td><code>scrumia-rust-audit</code></td><td>Measures an existing app against the rules, finding by finding</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-impl-solidjs.html"><code>scrumia-impl-solidjs</code></a> — slot <code>implementation</code></h3>
-  <p>Fine-grained reactivity without React reflexes, behaviour-first component tests, structure by feature. <strong>Refuses</strong> destructured props, effects used as derivations, components that fetch.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-solidjs</code></td><td>The reference, loaded before writing SolidJS in a covered app</td></tr>
-        <tr><td><code>scrumia-solidjs-audit</code></td><td>Measures an existing app against the rules, finding by finding</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-impl-reactjs.html"><code>scrumia-impl-reactjs</code></a> — slot <code>implementation</code></h3>
-  <p>Server Components by default, Actions for mutations, derived state during render, behaviour-first component tests. <strong>Refuses</strong> <code>useEffect</code> for derived state, imperative DOM, effects where event handlers belong, unnecessary <code>"use client"</code>.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-reactjs</code></td><td>The reference, loaded before writing React 19 in a covered app</td></tr>
-        <tr><td><code>scrumia-reactjs-audit</code></td><td>Measures an existing app against the rules, finding by finding</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-tdd.html"><code>scrumia-tdd</code></a> — no slot</h3>
-  <p>Refines one point of the implementation contract: <strong>how we test</strong>. The cycle operationalized for an agent, the mock boundary, one test per criterion.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-tdd</code></td><td>The reference: cycle, mock boundary, where TDD stops</td></tr>
-        <tr><td><code>scrumia-tdd-audit</code></td><td>The real state of an app's test safety net</td></tr>
-        <tr><td><code>scrumia-tdd-refactor</code></td><td>Puts a zone under test before touching it</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3><a href="modules/scrumia-solid-principles.html"><code>scrumia-solid-principles</code></a> — no slot</h3>
-  <p>Refines one point of the implementation contract: <strong>which design principles</strong>. The five principles, each with its application limit — over-application is audited on equal footing with violations.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-solid-principles</code></td><td>The reference: the five, with their limits, in OO and functional alike</td></tr>
-        <tr><td><code>scrumia-solid-audit</code></td><td>Violations and over-applications, on equal footing</td></tr>
-        <tr><td><code>scrumia-solid-refactor</code></td><td>Resolves one finding, in safe steps</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-tanstack-query.html"><code>scrumia-tanstack-query</code></a> — no slot</h3>
-  <p>Refines one point of the implementation contract: <strong>how the app talks to the server and caches what it gets back</strong> — query keys, invalidation, optimistic updates, the boundary against client-only state. Ported from real monorepo use: 9 guides, 13 decisions. <strong>Assumes</strong> a stack TanStack Query ships for (React, Solid, Vue, Svelte). <strong>Costs</strong> a caching model to learn — the audit and refactor skills that would measure and close the gap aren't built yet.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-tanstack-query</code></td><td>The reference: query keys, cache invalidation, optimistic updates, the server/client boundary</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-rhf.html"><code>scrumia-rhf</code></a> — no slot</h3>
-  <p>Declarative form management for React apps using <a href="https://react-hook-form.com">React Hook Form</a>. <strong>Refuses</strong> a form without a resolver, <code>useState</code> + <code>onChange</code> where <code>register()</code> already covers it, and state read through the DOM. Scoped to <code>scrumia-impl-reactjs</code>; a SolidJS app pays no cost.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>rhf-audit</code></td><td>Measures an existing React app against the three refusals — resolver, registration, state channel</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-compound-design.html"><code>scrumia-compound-design</code></a> — no slot</h3>
-  <p>The compound component pattern, framework-agnostic. A parent exposes its parts through a single API, children reach the parent through context (or the framework's equivalent — <code>provide</code>/<code>inject</code>, signals, a service), and sub-components travel with the parent rather than being scattered across module paths. Documented side by side for React, Vue, Solid and Angular, in each framework's idiom.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>compound-audit</code></td><td>Takes stock of an existing component: does it read like a compound? Are the parts co-located? Is the public API one symbol?</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-design.html"><code>scrumia-design</code></a> — slot <code>design</code></h3>
-  <p>Identity, tokens and components live in the repo; a Claude Design project is the review surface, not the source of truth. One rule underneath: a value the tokens don't carry is a finding, never an inlined exception. Ships the <code>designer</code> standing role — the only module that does so from outside the <code>team</code> slot, because a role with no design system to guard would judge on taste.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-design-setup</code></td><td>Creates the tree, writes the identity, registers the role</td></tr>
-        <tr><td><code>scrumia-design-system</code></td><td>The reference: what lives where, the four questions before writing a component</td></tr>
-        <tr><td><code>scrumia-design-sync</code></td><td>Pushes and pulls components through <code>DesignSync</code>, one at a time</td></tr>
-        <tr><td><code>scrumia-design-audit</code></td><td>Audits an existing interface: drift and mutedness, two columns</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-zod.html"><code>scrumia-zod</code></a> — no slot</h3>
-  <p>Runtime validation at the trust boundary. The type is derived from the schema rather than hand-written beside it, parsing happens where untrusted data enters rather than on every internal call, and a schema whose failure a user reads carries a field-targeted message. Cited against Zod pinned to v4.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>zod-audit</code></td><td>Audits an existing codebase against the three refusals: schemas duplicated as hand-written types, user-facing boundaries with no field-targeted errors, and parses on values the compiler already proved.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-web-audience.html"><code>scrumia-web-audience</code></a> — no slot</h3>
-  <p>Audience measurement kept inside the consent exemption. Events come from a closed catalogue, one module owns the tracker, the address sent is the path template, nothing is measured outside production or against a browser signal, and the opt-out outlasts the measurement cookie. The exemption conditions are paraphrased from the French authority, whose current text prevails.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>web-audience-audit</code></td><td>Audits an existing app against the six rules: events outside the catalogue, tracker calls outside the module, raw addresses, a missing signal or opt-out, and the fifteen exemption conditions.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3><a href="modules/scrumia-maturity.html"><code>scrumia-maturity</code></a> — no slot</h3>
-  <p>Optional evaluations of composed specs. A project switches ten aspects on or off and adds its own; each is treated, ignored on purpose, not relevant, or not analysed. The spec risk is an impact times a probability, and stability counts the bugs of the last 120 hours. <strong>Refuses</strong> to hold back a ticket, a step or an agent, to show an unknown risk as a low one, and to write before a person confirms.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-maturity-setup</code></td><td>Writes the settings: every aspect on to begin with, then those you switch off, your areas and your own aspects.</td></tr>
-        <tr><td><code>scrumia-maturity-assess</code></td><td>Reads a brick or a feature aspect by aspect, says what is incoherent, vague or said twice, proposes an assessment, and writes it once you confirm.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="html-css">
-  <h3><a href="modules/scrumia-html-css.html"><code>scrumia-html-css</code></a> — no slot</h3>
-  <p>The HTML, CSS and accessibility capability for a covered app. Three refusal rules and one audit skill: a semantic element when both express the same intent, an interactive widget that uses the element whose contract matches the action, and a test that queries what an assistive technology would meet. Scoped to React and SolidJS by default; a project running neither pays no cost.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-html-css-audit</code></td><td>Audits a covered app's HTML/CSS against the three refusal rules</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="gradle">
-  <h3><a href="modules/scrumia-gradle.html"><code>scrumia-gradle</code></a> — no slot</h3>
-  <p>Gradle the build tool, stated in Gradle's terms. Eight refusals or norms: Kotlin DSL over Groovy, version catalog as the one place versions live, the shape of a convention plugin (precompiled script plugin in a <code>build-logic</code> composite), lazy task configuration, the build and configuration caches, composite builds for local siblings, <code>pluginManagement</code>, and documentation tasks wired into the lifecycle. The Kotlin Multiplatform-specific application of these rules belongs to <code>scrumia-kotlin-multiplatform-mobile</code>, cited here only as where the shape is applied.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-gradle-audit</code></td><td>Audits an existing Gradle project against the eight rules — find each <code>.gradle</code> Groovy file, each literal version, each eager <code>tasks.create</code>, each missing cache flag, each plugin version declared in the wrong place</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="material3">
-  <h3><a href="modules/scrumia-material3.html"><code>scrumia-material3</code></a> — no slot</h3>
-  <p>Material 3 the UI system, stated in Material 3's terms. Eight refusals or norms: Compose as the default toolkit and Views as an explicit choice with a stated justification; tokens from <code>MaterialTheme.colorScheme</code>, <code>Typography</code>, <code>Shapes</code>, <code>elevation</code>, and the state-layer system — never from hex literals; components from <code>androidx.compose.material3.*</code> — never built from primitives; dynamic color as the default on Android 12+; touch targets of 48dp × 48dp; contrast ratios of 4.5:1 for body text and 3:1 for large text; and <code>contentDescription</code> on every icon-only control.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>material3-audit</code></td><td>Audits an existing Android or Kotlin Multiplatform Mobile surface against the eight rules — find each View-based widget without a stated justification, each hardcoded color or typography step, each reinvented Button or Card or AppBar, each static brand palette on Android 12+, each interactive control below 48dp, each contrast ratio below WCAG AA, each <code>IconButton</code> without a TalkBack label</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="kmm">
-  <h3><a href="modules/scrumia-kotlin-multiplatform-mobile.html"><code>scrumia-kotlin-multiplatform-mobile</code></a> — slot <code>implementation</code></h3>
-  <p>The Kotlin Multiplatform Mobile composition preset. Six refusals: <code>expect</code>/<code>actual</code> stays in <code>commonMain</code> for the contract and in the platform source set for the implementation; source-set layout keeps platform code in its own source set; platform tests and shared dependencies live where they compile for every target; a Cocoapods pod is declared once across the KMP module and the iOS project; the target list is the one in the Gradle DSL, not the one an IDE invents; Gradle wiring goes through the Kotlin Multiplatform plugin's source-set DSL.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-kotlin-multiplatform-mobile</code></td><td>Six rule families — <code>expect</code>/<code>actual</code> across source sets, source-set layout, platform tests and dependencies, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring — each its own file, all citing the Kotlin documentation</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="ktor">
-  <h3><a href="modules/scrumia-ktor.html"><code>scrumia-ktor</code></a> — no slot</h3>
-  <p>HTTP server and client rules for a Ktor codebase. Nine refusals or norms: the application's surface is one <code>routing {}</code> block split into nested route extension functions; <code>ContentNegotiation</code> is installed once per application and per client; one <code>HttpClient</code> per remote dependency, built once and closed once; authentication is <code>install(Authentication) { name -> ... }</code> with named providers; route tests run on <code>testApplication {}</code>; ports, hosts, secrets and URLs come from <code>environment.config</code>; a streaming route states whether it is WebSocket or SSE; request logging is <code>install(CallLogging)</code> with a filter; and an HTTP non-2xx is converted into a domain error in one named place.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>ktor-audit</code></td><td>Audits an existing Ktor project against the nine rule families — find each route registered outside the routing tree, each hand-rolled parse on <code>call.receiveText()</code>, each per-call <code>HttpClient</code>, each <code>Authorization</code> header read inside a handler, each test that opens a real port, each literal host or secret in code, each WebSocket body that never reads a frame, each <code>println</code> in a handler, each <code>Result.failure</code> whose body is <code>r.status</code></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="kotlin">
-  <h3><a href="modules/scrumia-kotlin.html"><code>scrumia-kotlin</code></a> — slot <code>implementation</code></h3>
-  <p>Idiomatic Kotlin language rules. Six refusals or norms: <code>var</code> only when <code>val</code> cannot carry the invariant; <code>!!</code> only with a stated local proof and never on a platform type (<code>T!</code>) read as Kotlin; structured concurrency with explicit scopes, no <code>GlobalScope.launch</code> outside the bootstrap, no swallowed <code>CancellationException</code>; <code>data class</code> for values, <code>sealed interface</code> for closed taxonomies, <code>value class</code> for type-safe wrappers; top-level functions for stateless utilities, <code>object</code> expressions only for true singletons; <code>internal</code> as the module boundary (not package-private), <code>public</code> only on a surface meant to cross a published boundary.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-kotlin</code></td><td>The reference: six rule families — <code>val</code>/<code>var</code> and scope functions, null-safety and platform types, coroutines and <code>Flow</code>, data/sealed/value classification, top-level vs companion vs object, visibility modifiers — with the routing table between them and the Kotlin documentation each cites</td></tr>
-        <tr><td><code>scrumia-kotlin-audit</code></td><td>Measures an existing Kotlin codebase against the six rule families — find each <code>var</code> where <code>val</code> would carry the invariant, each <code>!!</code> on a platform type, each <code>GlobalScope.launch</code>, each <code>class</code> with a single property pretending to be a domain value, each <code>object</code> expression used as a singleton, each <code>public</code> on a member meant to stay inside the module</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="effect">
-  <h3><a href="modules/scrumia-effect.html"><code>scrumia-effect</code></a> — no slot</h3>
-  <p>Effects as values, not exceptions — the typed-effect discipline. Six refusals: every rule names the approach it informs (<code>Result</code>, <code>Either</code>, <code>IO</code>/suspend, effect.website, or discipline-level); the four approaches are layered, never substituted; effect.website is cited by URL and never wrapped; recoverable failures travel the value path, not the throw path; retry is data on the failure composed as a function on the effect, not a try/catch loop; environments and layers (where they apply) replace service-locator-style dependencies at the effect boundary.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-effect</code></td><td>Walks a developer through the discipline section (typed effects, describe-before-execute, effect boundary, service-locator avoided) and the four approach sections (<code>Result</code>, <code>Either</code>, <code>IO</code>/suspend, effect.website) layered on top, plus error semantics and retry-as-data</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="fp">
-  <h3><a href="modules/scrumia-functional-programming.html"><code>scrumia-functional-programming</code></a> — no slot</h3>
-  <p>The Functional Programming paradigm, language-neutral. Six refusals: impurity smuggled past an unnamed boundary; a partial function whose signature accepts an input it cannot produce an output for; an expression whose value depends on something its syntactic form does not name (a referential-transparency violation); mutation defaulting where an immutable value would have read the same and written less; inheritance as the primary reuse mechanism where composition would have read as the smaller, more local choice; effects described at the moment they run rather than as values the program composes before execution.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td><code>scrumia-functional-programming</code></td><td>The reference — the six principles (purity, total functions, referential transparency, immutability by default, composition over inheritance, effect discipline), one file per principle, each stated in language-neutral terms with a <code>Verified in:</code> footer naming two cited languages</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="questions">
-  <h3><a href="modules/scrumia-questions.html"><code>scrumia-questions</code></a> — Claude Code mod, no skill</h3>
-  <p>An experimental mod made of hooks: the model parks a question instead of blocking the session, the person answers later from a pane, and the answer returns once on the next prompt they typed. <strong>Refuses</strong> a malformed question, an answer delivered twice, an answer delivered on a prompt the person did not type, the model's words passing for the person's.</p>
-</section>
-
-<section id="issues">
-  <h3><a href="modules/scrumia-issues.html"><code>scrumia-issues</code></a> — Claude Code mod, no skill</h3>
-  <p>An experimental mod made of hooks: one row per ticket the session mentioned — whether it took the ticket into account, its status, what remains. <strong>Refuses</strong> a status without its reason, a status that is not a column of the tracker, a prompt the person did not type read as theirs, the tables of two sessions mixed.</p>
-</section>
-
-<section id="roadmap">
-  <h3><a href="modules/scrumia-roadmap.html"><code>scrumia-roadmap</code></a> — Claude Code mod, no skill</h3>
-  <p>An experimental mod made of hooks: the sprints the agent planned from the lots it was asked to take into account, with what will be testable at the end of each. <strong>Refuses</strong> a malformed sprint, an empty testable list left unsaid, a sprint passing for fresh when it was recorded under another session.</p>
+  <p>None of them merges: that stays with you, except on the paths you allowed.</p>
 </section>
 
 <section id="config">
   <h2>Configuration</h2>
-  <p><code>.scrumia/config.yaml</code> describes the project and its tooling — never its state.</p>
+  <p><code>.scrumia/config.yaml</code> says what the project works with, never where it stands.</p>
 
 <pre><code>project:
   name: "my-project"
@@ -473,55 +143,105 @@ settings:
     merge_without_person:
       allow: []
       never: []
-  specs:
-    root: "features"
-  tracker:
-    columns: [Backlog, Ready for dev, To dev, In progress, In review, Done]
   team:
     roles: [manager, business, tech]
     sprint:
       max_tickets: 5</code></pre>
 
-  <p>Two conventions that matter: the mapping names what is present, so a capability you go without carries no key at all — and where the difference between "not chosen yet" and "deliberately without" matters, it is said as a comment standing in the key's place. And every module documents the keys it reads under <code>settings</code>: an implicit setting is one you can't change.</p>
+  <p>The file names what the project uses. A capability you go without has no line. The settings of a module go under its <code>params:</code>; <code>settings:</code> only holds what several modules read.</p>
 </section>
 
 <section id="impl">
-  <h2>Implementation modules and the modules that refine them</h2>
-  <p>The most personal choice. An app lists the modules it draws on — its implementation module, and any number of others that sharpen one point of what that module says. Two competent developers can hold opposite views here and neither is wrong, which is exactly why these are replaceable modules rather than kernel rules.</p>
+  <h2>The code rules of each app</h2>
+  <p>Each app lists its modules: one for its language, and others that sharpen one point. Two good developers can think the opposite here, which is why everything can be replaced.</p>
 
-  <h3>The contract</h3>
-  <p>A skill the agent loads <strong>before writing code</strong> in that app, covering four things:</p>
+  <h3>What a language module says</h3>
+  <p>The agent reads it <strong>before writing code</strong>. It answers four questions:</p>
   <ol>
-    <li><strong>How you test</strong> — which level for which change, what gets stubbed and what doesn't, how a criterion becomes a test</li>
-    <li><strong>Which design principles</strong> — named <em>and situated</em>. "We apply SOLID" guides nobody; a principle without a boundary becomes a reflex, and reflexes produce needless abstraction</li>
-    <li><strong>How code is laid out</strong> — precise enough that an agent places a new file without hesitating</li>
-    <li><strong>What is refused</strong> — the most useful part, and the most often skipped. An agent that knows what's rejected self-corrects</li>
+    <li><strong>How you test</strong>: which test for which change, and what gets simulated</li>
+    <li><strong>Which principles you follow</strong>, and where they stop</li>
+    <li><strong>Where a new file goes</strong>, without hesitating</li>
+    <li><strong>What is refused</strong>: an agent that knows it corrects itself</li>
   </ol>
 
-  <h3>How they compose</h3>
-  <p>A module can refine <strong>one named point</strong> of that contract — <code>scrumia-tdd</code> refines "how you test", <code>scrumia-solid-principles</code> refines "which design principles" — and ship the reference, the audit and the refactor skills that go with it. The implementation module <em>situates</em> each for its stack. One precedence rule: <strong>specific beats generic</strong> — the implementation module over the module refining it, the project override over both.</p>
+  <h3>When two modules speak of the same thing</h3>
+  <p>The most specific wins. Your own rules come before those of the language, which come before those of a general module such as <code>scrumia-tdd</code>.</p>
 
-  <h3>Overriding without forking</h3>
-  <p>Every module documents what it reads under its own <code>params:</code>, plus an optional project override file (<code>.scrumia/modules/&lt;module&gt;.md</code>) whose content it honours over its own rules. A module offering neither gets forked at the first disagreement — and that fork never sees an update.</p>
+  <h3>Change a rule without copying the module</h3>
+  <p>Each module says which settings it reads under <code>params:</code>. And what you write in <code>.scrumia/overrides/&lt;module&gt;.md</code> wins over its rules. You keep its updates that way.</p>
 
   <div class="note">
-    <span class="note-title">Where design meets this contract</span>
-    <p>The two contracts touch without overlapping: the implementation module owns <strong>how a component is written</strong>, <code>scrumia-design</code> owns <strong>what it looks like</strong>. A SolidJS component and a server-rendered template consume the same tokens.</p>
+    <span class="note-title">And the design?</span>
+    <p>The language module says <strong>how a component is written</strong>, <code>scrumia-design</code> says <strong>what it looks like</strong>.</p>
   </div>
 
-  <h3>Rules hierarchy</h3>
-  <p>Each knowledge skill becomes a routing index instead of one fat file: <code>00-index.md</code> loaded first and always, <code>guides/NN-topic.md</code> loaded only on demand, <code>decisions/D-NN-slug.md</code> opened only when a rule is challenged. A <code>section.json</code> declares the globs a section governs. In a monorepo, an app's <code>path</code> in <code>apps[]</code> anchors which sections apply where — the same <strong>specific beats generic</strong> precedence, one level down. See <code>scrumia-rules</code> above and <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr/0011-rules-hierarchy.md">ADR-0011</a>.</p>
+  <h3>Keep your own conventions</h3>
+  <p><code>scrumia-rules</code> keeps them in small files, each read only when the code it speaks of is touched. The detail is in <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr/0011-rules-hierarchy.md">ADR-0011</a>.</p>
+</section>
+
+<section id="extends">
+  <h2>What modules add</h2>
+  <p class="section-intro">A command can ask the installed modules whether they have something to add. Nothing is stored: the answer is computed each time.</p>
+
+  <!-- Two real registers of this repository's own composition, computed by
+       tools/build_site.py (extends_map_specials) — never hand-typed here, so the
+       figure cannot name a module or a register this project does not run.
+       Each row carries its own labels (like .slot-name) rather than a shared
+       header band: a header row here reads as a second <table>, three beats
+       before the real one, and undercuts the point that one of them is drawn
+       and the other computed. -->
+  <div class="ext-figure summon">
+    <div class="ext-row">
+      <p class="ext-declares"><span class="label-register ext-label">Declares</span><code>scrumia-github-project</code> <span class="ext-skill">scrumia-ticket</span></p>
+      <p class="ext-register"><span class="label-register ext-label">Register</span><code>implement</code><span class="ext-lead" aria-hidden="true"></span></p>
+      <div class="ext-contributes"><span class="label-register ext-label">Contributes</span><ul><li><code>scrumia-design</code></li><li><code>scrumia-specs</code></li></ul></div>
+    </div>
+
+    <!-- The register name stays full-strength here, unlike .slot-empty's dimmed
+         .slot-name: dimming it would read as "this register is lesser", which is
+         the opposite of the "legitimate outcome" AC-3 asks the empty case to be. -->
+    <div class="ext-row ext-row-empty">
+      <p class="ext-declares"><span class="label-register ext-label">Declares</span><code>scrumia-teams</code> <span class="ext-skill">scrumia-sprint</span></p>
+      <p class="ext-register"><span class="label-register ext-label">Register</span><code>sprint</code><span class="ext-lead" aria-hidden="true"></span></p>
+      <p class="ext-contributes ext-contributes-none"><span class="label-register ext-label">Contributes</span>no contribution</p>
+    </div>
+  </div>
+
+  <!-- The figure's own facts, restated in words: AC-8 wants a reader who cannot
+       see the figure to still receive the argument, not a caption of its shapes. -->
+  <ul class="ext-facts">
+    <li>A skill opens a register without naming who will fill it.</li>
+    <li>Any installed module can contribute to it without naming the skill back — here, <code>implement</code> is answered by <code>scrumia-design</code>, <code>scrumia-specs</code>.</li>
+    <li>A register can carry no contribution at all, and that is a normal state, not a gap — here, <code>sprint</code> carries none yet.</li>
+  </ul>
+
+  <!-- The table is downstream of the ask, not stored beside the modules above.
+       --accent is spent here and nowhere else in the section body: this is the
+       point the mechanism's own claim turns on (identity.md decision 4). -->
+  <div class="ext-invoke summon">
+    <p class="ext-ask">Ask, and this project's own composition answers:</p>
+<pre><code><span class="k">scrumia-extends</span> implement</code></pre>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Directive</th><th>What it says</th><th>From</th></tr></thead>
+        <tbody><tr><td><code>Design system first</code></td><td>Read the identity and the tokens before writing anything a user looks at; never inline a value</td><td><code>scrumia-design</code></td></tr><tr><td><code>A feature that is built says where</code></td><td>In composed specs, the same pull request names the app on the `implemented` line, and any gap left on a `debt` line</td><td><code>scrumia-specs</code></td></tr><tr><td><code>Both sides keep to the contract</code></td><td>What two apps send each other follows its contract, types and limits included; its examples are the tests of both</td><td><code>scrumia-specs</code></td></tr><tr><td><code>Choices the specs do not cover are written down</code></td><td>Look whether it was already settled, then record what you chose and what you set aside; leave the heavy ones to the person</td><td><code>scrumia-specs</code></td></tr><tr><td><code>Nothing unplanned slips in</code></td><td>Before adding what the ticket does not ask for, look whether it was declined or postponed; otherwise keep it as a proposal</td><td><code>scrumia-specs</code></td></tr><tr><td><code>One test per acceptance criterion</code></td><td>Criteria carry stable identifiers and become the tests — that is what makes them acceptance criteria</td><td><code>scrumia-specs</code></td></tr><tr><td><code>The spec is written first</code></td><td>Load the feature that owns the rule before writing code, and update it when the rule moves</td><td><code>scrumia-specs</code></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p>This table is written nowhere: it is computed each time you ask, so it cannot be late. It is what a module <em>adds</em> without replacing anything. What is <em>replaced</em> is the <a href="index.html#slots">six slots</a>. To write an addition of your own, <a href="#write">go on here</a>.</p>
 </section>
 
 <section id="write">
   <h2>Writing a module</h2>
-  <p>Three rules, no more:</p>
+  <p>Three rules:</p>
   <ol>
-    <li><strong>Fill a slot</strong> — an existing one, or a new one you define and document</li>
-    <li><strong>Document your settings</strong> under <code>settings.&lt;slot&gt;</code></li>
-    <li><strong>Provide your <code>CLAUDE.md</code> line</strong> — the sentence that tells an agent what it needs without reading you</li>
+    <li><strong>Answer a slot</strong>, existing or new</li>
+    <li><strong>Document your settings</strong>, under the <code>params:</code> of your module</li>
+    <li><strong>Give your line for <code>CLAUDE.md</code></strong>: the sentence that is enough for an agent</li>
   </ol>
-  <p>And one prohibition: <strong>never assume another module is present</strong>. If a capability is missing, say so and propose the next step rather than failing.</p>
+  <p>And one prohibition: <strong>never assume another module is there</strong>. When it is missing, say so and propose what comes next.</p>
 
 <pre><code><span class="c"># validate before publishing</span>
 claude plugin validate ./plugins/scrumia-core
@@ -530,10 +250,10 @@ claude plugin validate .
 <span class="c"># try without installing</span>
 claude --plugin-dir ./plugins/scrumia-core</code></pre>
 
-  <p>A new slot is warranted when a real project would fill it <em>differently</em>. Otherwise it's one more skill in an existing module.</p>
+  <p>A new slot is warranted when a real project would answer it <em>differently</em>. Otherwise, extend an existing module.</p>
 
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/tree/main/docs/adr">The fourteen decisions</a>
+    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/tree/main/docs/adr">The architecture decisions</a>
     <a class="btn btn-ghost" href="workflow.html">Workflow</a>
   </div>
 </section>
@@ -542,8 +262,8 @@ claude --plugin-dir ./plugins/scrumia-core</code></pre>
 
 <footer>
   <div class="footer-inner">
-    <span>ScrumIA — one composition among many. Not yet proven on a real project; a pilot is the next step.</span>
-    <span><a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
+    <span>ScrumIA, one way of working among others. Free, under the MIT licence.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Download</a> · <a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
     <span>ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic. Claude Code is a trademark of Anthropic.</span>
   </div>
 </footer>
