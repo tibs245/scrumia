@@ -6,7 +6,7 @@
 - `value` [bf2e8346]: Quelqu'un qui n'ouvre jamais de terminal voit ce que le studio apporte, et repart avec le bon fichier.
 - `measure` [efdf8814]: GitHub compte les téléchargements de chaque fichier.
 - `how-to-use-it` [4add15d2]: L'usage du studio au quotidien est expliqué dans la documentation, pas ici.
-- `one-window-ten-needs` [f30e2636]: Une seule fenêtre montre le studio, un besoin à la fois. La liste au-dessus mène droit au vôtre.
+- `one-window-ten-needs` [4a06990a]: Une seule fenêtre montre le studio, écran par écran. Chaque nom de la liste dit ce que vous pouvez y faire.
 - `real-screens, pictures-in-every-form` [a6736785]: Les images viennent du vrai studio, dans les deux langues et les deux thèmes.
 - `release-page` [e0941f70]: Chaque téléchargement mène à la dernière version sur GitHub.
 - `which-file, names-match-the-release` [357fc553]: Un tableau dit quel fichier prendre pour chaque système. Un test le compare aux fichiers vraiment fabriqués.

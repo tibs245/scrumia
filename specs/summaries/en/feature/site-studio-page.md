@@ -4,7 +4,7 @@
 - `value` [ae5bf0e2]: Somebody who never opens a terminal sees what the studio brings, and leaves with the right file.
 - `measure` [fc10077b]: GitHub counts the downloads of each file.
 - `how-to-use-it` [34191ea7]: Using the studio every day is explained in the documentation, not here.
-- `one-window-ten-needs` [7a0edf24]: One window shows the studio, a need at a time. The list above it leads straight to yours.
+- `one-window-ten-needs` [3126ed44]: One window shows the studio, screen by screen. Each name in the list says what you can do there.
 - `real-screens, pictures-in-every-form` [ae4582c1]: The pictures come from the real studio, in both languages and both themes.
 - `release-page` [b0b5a9e1]: Every download leads to the latest version on GitHub.
 - `which-file, names-match-the-release` [38980646]: A table says which file to take for each system. A test compares it with the files really made.

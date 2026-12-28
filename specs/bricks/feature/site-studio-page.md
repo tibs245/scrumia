@@ -23,7 +23,7 @@
 
 ### shown: What the page shows
 
-- `one-window-ten-needs`: The uses are screens of one window, `#tour`: a need, a real picture, one or two sentences. They stand above it in three groups, those of the menu of the studio, so that one goes straight to the one that concerns them.
+- `one-window-ten-needs`: The uses are screens of one window, `#tour`: a need, a real picture, one or two sentences. They stand above it in three groups, those of the menu of the studio, so that one goes straight to the one that concerns them. Each is named by what the studio allows on that screen ("See the rules"), in the words of a tool; why it matters is the sentence under the picture.
 - `real-screens` answers `reliability`: A picture is taken from the studio as it is, on this project or on a sample one the caption names, in both languages and both themes. It follows the theme the reader chose.
 - `slides-on-demand` answers `accessibility`: The window slides when the reader asks: a use, an arrow, a finger or the keyboard. It never slides by itself, and does not start again at its end. Without a script the uses are links, and the window slides by hand.
 - `says-where-one-is` answers `accessibility`: The bar names the screen shown and its place among the others, and a screen reader hears it once the window has stopped.
