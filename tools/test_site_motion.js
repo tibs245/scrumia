@@ -44,6 +44,11 @@ const unseen = () =>
         .map((a) => a.animationName || a.transitionProperty), who === "less movement");
       check(`${who}, ${name}: everything is visible`, found);
       check(`${who}, ${name}: ${who === "less movement" ? "nothing moves" : "nothing repeats"}`, moving);
+      // Another rule on the same ::before once left the light in a corner of its card.
+      check(`${who}, ${name}: the light covers its whole card`, await page.evaluate(() => [...document.querySelectorAll(".card, .mod")].filter((c) => {
+        const l = getComputedStyle(c, "::before");
+        return c.offsetWidth && (Math.abs(parseFloat(l.width) - c.clientWidth) > 1 || Math.abs(parseFloat(l.height) - c.clientHeight) > 1);
+      }).map((c) => c.querySelector("h3")?.textContent ?? c.className)));
       if (name === "fr/index.html") {
         check(`${who}: the names around the mascot are decoration`,
           await page.evaluate(() => (document.querySelector(".orbit")?.getAttribute("aria-hidden") === "true" ? [] : ["heard"])));
