@@ -13,6 +13,9 @@ fs.cpSync(path.join(top, "specs"), path.join(project, "specs"), { recursive: tru
 fs.mkdirSync(path.join(project, ".scrumia"));
 fs.writeFileSync(path.join(project, ".scrumia/config.yaml"), 'project:\n  repo: acme/shop\nmodules:\n  "tibs245/scrumia:scrumia-specs": {}\n  "tibs245/scrumia:scrumia-tdd": {}\n');
 const settings = path.join(project, "settings");
+// An empty file, not the null device: git on Windows does not open that one as its settings.
+const nothing = path.join(project, "no-settings");
+fs.writeFileSync(nothing, "");
 const PATH = [path.join(top, "plugins/scrumia-core/bin"), process.env.PATH].join(path.delimiter);
 
 (async () => {
@@ -23,7 +26,7 @@ const PATH = [path.join(top, "plugins/scrumia-core/bin"), process.env.PATH].join
     shots,
     port: Number(process.env.STUDIO_TEST_PORT ?? 4470),
     prefix: "opens",
-    env: { PATH, SCRUMIA_MODULE_DIR: path.join(top, "plugins"), XDG_CONFIG_HOME: settings, SCRUMIA_COMPARE: "words", GH_TOKEN: "", GITHUB_TOKEN: "", GH_CONFIG_DIR: settings, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: os.devNull },
+    env: { PATH, SCRUMIA_MODULE_DIR: path.join(top, "plugins"), XDG_CONFIG_HOME: settings, SCRUMIA_COMPARE: "words", GH_TOKEN: "", GITHUB_TOKEN: "", GH_CONFIG_DIR: settings, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: nothing },
   });
   try {
     await shows("What the product does");

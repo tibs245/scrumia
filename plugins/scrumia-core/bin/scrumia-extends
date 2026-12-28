@@ -259,6 +259,52 @@ load_env_local() {
   fi
 }
 
+# What one module says of itself, read in one go: a system slow to start a program, as Windows
+# is, starts this once per module. It fails on the least file that is not as expected.
+module_at() {
+  local files
+  files=(--slurpfile pj "$2/.claude-plugin/plugin.json")
+  [ ! -f "$2/extends.json" ] || files+=(--slurpfile ex "$2/extends.json")
+  [ ! -f "$2/registers.json" ] || files+=(--slurpfile rg "$2/registers.json")
+  [ ! -f "$2/dependencies.jsonl" ] || files+=(--slurpfile dp "$2/dependencies.jsonl")
+  jq -nc --arg l "$1" --arg r "$2" --arg d "$(basename "$2")" "${files[@]}" '
+    def one: if . == null then {} elif length == 1 and (.[0] | type) == "object" then .[0] else error("not one object") end;
+    ($ARGS.named.pj | one) as $p
+    | { module: ($p.name // "" | if . == "" then $d else . end), root: $r, location: $l
+      , source: ($p.repository // $p.homepage // "" | sub("^[a-z+]+://[^/]+/"; "") | sub("\\.git$"; "") | sub("/$"; ""))
+      , extends: ($ARGS.named.ex | one), registers: ($ARGS.named.rg | one)
+      , runs: [ ($ARGS.named.dp // [])[] | if type == "string" then . elif type == "object" then (.run // empty) else empty end ]
+      , brings: [ ($p.dependencies // [])[]
+          | if type == "string" then . elif type == "object" and (has("marketplace") | not) then .name else empty end
+          | select(type == "string" and (test("@") | not)) ]
+      , version: ($p.version // "") }' 2>/dev/null
+}
+
+# The same, one file at a time, to say which one is wrong and keep the others.
+module_with_faults() {
+  local loc=$1 root=$2 name src brings
+  name=$(jq -r '.name // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+  [ -n "$name" ] || name=$(basename "$root")
+  # The module's own claim about where it came from, normalised to owner/repo. It is
+  # what a marketplace key and a caller's qualified dependency are checked against; a
+  # module that declares none makes that check unverifiable rather than failed. It says
+  # nothing about `shared` or `local`, which a manifest cannot know it is in.
+  src=$(jq -r '(.repository // .homepage // "")
+    | sub("^[a-z+]+://[^/]+/"; "") | sub("\\.git$"; "") | sub("/$"; "")' \
+    "$root/.claude-plugin/plugin.json" 2>/dev/null)
+  # A dependency from another marketplace names it by an alias only the harness knows, so
+  # no declaration can be written for it.
+  brings=$(jq -c '[(.dependencies // [])[]
+    | if type == "string" then . elif type == "object" and (has("marketplace") | not) then .name else empty end
+    | select(type == "string" and (test("@") | not))]' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+  jq -nc --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" --argjson b "${brings:-[]}" \
+    --arg v "$(jq -r '.version // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)" \
+    --slurpfile ex <(read_json "$root/extends.json") \
+    --slurpfile rg <(read_json "$root/registers.json") \
+    --slurpfile dp <(read_jsonl "$root/dependencies.jsonl") \
+    '{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0], brings: $b, version: $v}'
+}
+
 # Three tiers, one pass, each root tagged with the tier it came from — never one tier
 # instead of another, because a fallback makes the answer depend on what is missing.
 #
@@ -269,7 +315,7 @@ load_env_local() {
 # into a sibling is ever written. The other two are plain directories, stated in
 # specs/bricks/mechanism/find-a-module.md.
 discover_roots() {
-  local dir loc root name src brings
+  local dir loc root
   load_env_local
   ROOTS=$(
     {
@@ -290,30 +336,9 @@ discover_roots() {
     } | awk '!seen[$0]++'
   )
 
-  MODULES="[]"
-  while IFS=$'\t' read -r loc root; do
-    [ -n "$root" ] || continue
-    name=$(jq -r '.name // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)
-    [ -n "$name" ] || name=$(basename "$root")
-    # The module's own claim about where it came from, normalised to owner/repo. It is
-    # what a marketplace key and a caller's qualified dependency are checked against; a
-    # module that declares none makes that check unverifiable rather than failed. It says
-    # nothing about `shared` or `local`, which a manifest cannot know it is in.
-    src=$(jq -r '(.repository // .homepage // "")
-      | sub("^[a-z+]+://[^/]+/"; "") | sub("\\.git$"; "") | sub("/$"; "")' \
-      "$root/.claude-plugin/plugin.json" 2>/dev/null)
-    # A dependency from another marketplace names it by an alias only the harness knows, so
-    # no declaration can be written for it.
-    brings=$(jq -c '[(.dependencies // [])[]
-      | if type == "string" then . elif type == "object" and (has("marketplace") | not) then .name else empty end
-      | select(type == "string" and (test("@") | not))]' "$root/.claude-plugin/plugin.json" 2>/dev/null)
-    MODULES=$(jq -c --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" --argjson b "${brings:-[]}" \
-      --slurpfile ex <(read_json "$root/extends.json") \
-      --slurpfile rg <(read_json "$root/registers.json") \
-      --slurpfile dp <(read_jsonl "$root/dependencies.jsonl") \
-      '. + [{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0], brings: $b}]' \
-      <<<"$MODULES")
-  done <<<"$ROOTS"
+  MODULES=$(while IFS=$'\t' read -r loc root; do
+    [ -z "$root" ] || module_at "$loc" "$root" || module_with_faults "$loc" "$root"
+  done <<<"$ROOTS" | jq -sc '.')
 
   # The project is an extension of itself: .scrumia/extends.json carries the rows a
   # project adds without forking a module, and it outranks every module (ADR-0019's
@@ -727,20 +752,16 @@ offered() {
 
 # Adds to each binding the version that is here, and the later one its marketplace offers.
 with_versions() {
-  local all=$1 n=0 count row root version offers next
-  count=$(jq length <<<"$all")
-  while [ "$n" -lt "$count" ]; do
-    row=$(jq -c --argjson n "$n" '.[$n]' <<<"$all")
-    root=$(jq -r 'if .state == "resolved" or .state == "shadow" then .roots[0].root else "" end' <<<"$row")
+  local all=$1 n=0 root version location module from offers next
+  while IFS=$'\037' read -r root version location module from; do
     if [ -n "$root" ]; then
-      version=$(jq -r '.version // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)
       if [ -z "$version" ]; then
         version=$(basename -- "$root")
         [[ $version =~ ^[0-9a-f]{12}$ ]] || version=""
       fi
       offers="[]"
-      if [ "$(jq -r '.roots[0].location' <<<"$row")" = marketplace ]; then
-        offers=$(offered "$(jq -r .module <<<"$row")" "$(jq -r '.from // .source' <<<"$row")" | jq -sc .)
+      if [ "$location" = marketplace ]; then
+        offers=$(offered "$module" "$from" | jq -sc .)
       fi
       next=$(jq -c --argjson n "$n" --arg v "$version" --argjson offers "$offers" '
         def commit: test("^[0-9a-f]{12}$");
@@ -755,7 +776,10 @@ with_versions() {
             + (if $looked then {looked: $looked} else {} end)' <<<"$all") && all=$next
     fi
     n=$((n + 1))
-  done
+  done < <(jq -r --argjson mods "$MODULES" '.[]
+    | (if .state == "resolved" or .state == "shadow" then .roots[0].root else "" end) as $root
+    | [ $root, ([$mods[] | select(.root == $root) | .version // ""] | first // ""), (.roots[0].location // "")
+      , .module, (.from // .source) ] | map(tostring) | join("\u001f")' <<<"$1")
   printf '%s' "$all"
 }
 
