@@ -46,8 +46,16 @@ fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, 
 const card = (number, title, status, { labels = [], ...more } = {}) => ({ isArchived: false, fieldValueByName: { name: status }, content: { __typename: "Issue", number, title, url: `https://github.com/acme/shop/issues/${number}`, body: "", state: "OPEN", stateReason: null, milestone: null, labels: { nodes: labels }, ...more } });
 let cards = [];
 const heard = [];
+const proposed = [];
 const github = require("node:http").createServer(async (asked, answer) => {
-  const { variables } = JSON.parse((await asked.toArray()).join(""));
+  const said = (await asked.toArray()).join("");
+  if (asked.url === "/user") return answer.writeHead(asked.headers.authorization === "Bearer key-pasted" ? 200 : 401).end('{ "login": "ana" }');
+  if (asked.url.startsWith("/repos/acme/shop/pulls")) {
+    if (asked.method === "POST") proposed.push({ ...JSON.parse(said), key: asked.headers.authorization });
+    const all = proposed.map((p) => ({ number: 3, title: p.title, html_url: "https://github.com/acme/shop/pull/3", draft: p.draft, state: "open", head: { ref: p.head }, base: { ref: p.base } }));
+    return answer.writeHead(asked.method === "POST" ? 201 : 200).end(JSON.stringify(asked.method === "POST" ? all.at(-1) : all));
+  }
+  const { variables } = JSON.parse(said);
   heard.push([asked.headers.authorization, variables]);
   const from = Number(variables.after ?? 0);
   const items = { totalCount: cards.length, pageInfo: { hasNextPage: from + 3 < cards.length, endCursor: String(from + 3) }, nodes: cards.slice(from, from + 3) };
@@ -60,7 +68,7 @@ cards = [
   card(10, "Sort the drawer", "Backlog"),
 ];
 put("gh-key", "key-of-the-test\n");
-put("bin/gh", `#!/bin/sh\ncase "$1 $2" in "auth token") cat "${project}/gh-key" 2>/dev/null || { echo "no oauth token found" >&2; exit 1; };; "pr list") cat "${project}/proposed" 2>/dev/null || echo "[]";; "pr create") echo '[{"number":3,"title":"A clearer inbox","url":"https://github.com/acme/shop/pull/3","isDraft":true,"state":"OPEN"}]' > "${project}/proposed"; echo "https://github.com/acme/shop/pull/3";; esac\n`, 0o755);
+put("bin/gh", `#!/bin/sh\ncase "$1 $2" in "auth token") cat "${project}/gh-key" 2>/dev/null || { echo "no oauth token found" >&2; exit 1; };; esac\n`, 0o755);
 // A translator that marks each sentence, and says what it was given.
 // It installs what is beside this test, all but one, and writes down what it was asked.
 put("bin/claude", `#!/bin/sh
@@ -91,7 +99,7 @@ git(project, "commit", "-m", "As it was");
 const origin_ = path.join(project, "origin.git");
 git(project, "clone", "--bare", project, origin_);
 // The address everyone knows, answered here by the folder beside.
-const address = "https://example.org/acme/shop";
+const address = "https://github.com/acme/shop";
 git(project, "remote", "add", "origin", address);
 git(project, "config", `url.${origin_}.insteadOf`, address);
 git(project, "fetch", "origin");
@@ -110,7 +118,7 @@ const reload = async () => {
 (async () => {
   await new Promise((done) => github.listen(0, "127.0.0.1", done));
   // No key of whoever runs this test may be found, nor sent.
-  const keyless = { GH_TOKEN: "", GITHUB_TOKEN: "", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: os.devNull, SCRUMIA_GITHUB_PLAYED: `http://127.0.0.1:${github.address().port}/graphql` };
+  const keyless = { GH_TOKEN: "", GITHUB_TOKEN: "", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: os.devNull, SCRUMIA_GITHUB_PLAYED: `http://127.0.0.1:${github.address().port}` };
   session = await require("./driver.js")(binary, {
     project,
     shots,
@@ -244,8 +252,17 @@ const reload = async () => {
   await shows("The tickets could not be read");
   await shows("This machine holds no key for GitHub");
   assert.equal(heard.length % 2, 0, "something was sent without a key");
+  await go("#/machine");
+  await until("no key is told", () => js("return !!document.querySelector('[data-key=none]')"));
+  await until("the commands are told", () => js("return document.querySelector('[data-tool=git]')?.dataset.state === 'ready' && document.querySelector('[data-tool=claude]')?.dataset.state"));
+  await shot("machine");
+  await type("[data-key] ~ details input", "wrong");
+  await press("Try it and keep it");
+  await shows("GitHub refused the key");
+  await go("#/tickets");
   await shows("Send the receipt");
   await shot("tickets-unread");
+  put("gh-key", "key-of-the-test\n");
 
   await go("#/links");
   await shows("Net guide");
@@ -492,6 +509,7 @@ const reload = async () => {
   await type("[data-move='pull request'] input", "A clearer inbox");
   await press("Send and propose to main");
   await shows("Proposed as a draft.");
+  assert.deepEqual(proposed.map((p) => [p.title, p.head, p.base, p.draft, p.key]), [["A clearer inbox", "specs/une-boite-plus-claire", "main", true, "Bearer key-of-the-test"]]);
   await shot("proposed");
   // Both reword one line: receiving changes nothing, and the page says who disagrees and what to ask an agent.
   const line = (at, said) => fs.writeFileSync(path.join(at, "specs/areas.md"), fs.readFileSync(path.join(at, "specs/areas.md"), "utf8").replace(/^- .*$/m, (l) => `${l} ${said}`));
@@ -525,7 +543,7 @@ const reload = async () => {
   await go(`#/${shared}`);
   await click("[data-share]");
   const link = await until("the link is made", () => js("return document.querySelector('[data-link]')?.textContent"));
-  assert.equal(link, `scrumia://example.org/acme/shop?branch=specs/une-boite-plus-claire&at=${shared}`);
+  assert.equal(link, `scrumia://github.com/acme/shop?branch=specs/une-boite-plus-claire&at=${shared}`);
   await shot("share");
   await press("Copy the link");
   await shows("The link is copied.");

@@ -44,7 +44,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Decide on an idea | **Roadmap**: now, next, later, declined, each with its reason |
 | Know what is heavy, untested or repeated | **Analysis** |
 | Know that two branches will clash | **Branches**, which warns before you join them, and prepares the request for your agent |
-| Read the tickets | **Tickets**, straight from GitHub: it needs `gh` signed in on the machine, or a `GH_TOKEN` |
+| Read the tickets | **Tickets**, straight from GitHub: it needs [a key](#the-key-for-github) |
 | Send your work without knowing git | **Branches**: a record, then a proposal to review, for the branch you choose. Their texts are filled in for you to correct |
 
 What you save goes into the files of the project. Others see it once you record and send it, from **Branches**. A drawing and a journey are not edited there yet: ask an agent.
@@ -65,9 +65,33 @@ Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases
 | Mac | the one ending in `.dmg` | System Settings, “Privacy & Security”, then “Open Anyway” |
 | Linux | `.AppImage`, `.deb` or `.rpm` | make the `.AppImage` executable |
 
-The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. Only Linux has been tried: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
+The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. On Windows and on a Mac, each version is opened by a machine before it comes out, not yet used by people: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
 
 **The command**, `scrumia-spec`, which agents and checks need: take the archive named after your system, and put the program it holds in a folder of your `PATH`.
+
+### What it needs
+
+Reading and writing specs needs nothing else. For the rest, the screen **This machine** says what is there, what is missing and the line to type to add it:
+
+| Command | Without it |
+|---|---|
+| `git`, 2.38 or newer | no history, no branches |
+| `claude` | the modules cannot be found, installed nor updated |
+
+`jq` and `yq` are not needed: the window brings [`jaq`](https://github.com/01mf02/jaq), which reads the same. On Windows, Git must be [Git for Windows](https://git-scm.com/download/win), whose `bash` reads the modules. The agents, in Claude Code, still need `jq` and `gh`.
+
+On a Mac, the system asks before the studio reads Documents, the Desktop or Downloads. To change the answer: System Settings, “Privacy & Security”, “Files and Folders”.
+
+### The key for GitHub
+
+Reading the tickets and proposing a branch needs one. The studio takes the first it finds: the one given in **This machine**, the variable `GH_TOKEN` or `GITHUB_TOKEN`, the account signed in with `gh auth login`, the account of git. One given in **This machine** is tried, then kept by the system with the passwords, in no file.
+
+| Kind of key | Its rights | When |
+|---|---|---|
+| Fine-grained, for one project | **Pull requests**: read and write. **Contents**: read. **Issues**: read. For the organization, **Projects**: read | The safest: take this one |
+| Classic, for all of them | `repo` (`public_repo` when all are public) and `read:project` | The board belongs to a person: GitHub does not open it to the other kind |
+
+The links of the screen open the page of GitHub with these rights already chosen. The key does not serve to send and receive branches: git does that with its own account. For a GitHub of your company's own, sign in with `gh auth login --hostname <server>`.
 
 ### Building them
 

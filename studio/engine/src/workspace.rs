@@ -3,13 +3,13 @@
 //! anything, and only what is kept elsewhere is ever deleted: what cannot be done safely is
 //! refused, and the sentence says what to do.
 
-use crate::git::{brings_scripts, call, git, quiet, run};
-use crate::module::is_web;
+use crate::git::{brings_scripts, call, git, run};
+use crate::github::{GitHub, PullRequest};
+use crate::link;
 use crate::projects;
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 #[derive(Debug, Default, PartialEq, Serialize)]
 pub struct Workspace {
@@ -107,19 +107,6 @@ pub struct Folder {
 
 /// What a branch is for, said by the word its name starts with. `docs/adr/0017` keeps the list.
 pub const KINDS: [&str; 7] = ["specs", "feat", "fix", "design", "docs", "refactor", "chore"];
-
-#[derive(Debug, PartialEq, Serialize, Deserialize)]
-pub struct PullRequest {
-    pub number: u64,
-    pub title: String,
-    pub url: String,
-    #[serde(rename(deserialize = "isDraft"))]
-    pub draft: bool,
-    pub state: String,
-    /// The branch it is for.
-    #[serde(rename(deserialize = "baseRefName"), default)]
-    pub into: Option<String>,
-}
 
 /// The last thing recorded on a branch.
 #[derive(Clone)]
@@ -912,8 +899,8 @@ pub fn catch_up(root: &Path, with: Option<&str>) -> Result<String, String> {
     repo.bring(&theirs, &format!("`{main}` on `origin`"))
 }
 
-/// Opens a draft pull request with `gh`, the command of GitHub, and gives its address.
-pub fn propose(root: &Path, gh: &str, title: &str, body: &str, into: Option<&str>) -> Result<String, String> {
+/// Sends the branch, opens a draft pull request for it, and gives its address.
+pub fn propose(root: &Path, asks: impl Fn(&str) -> GitHub, title: &str, body: &str, into: Option<&str>) -> Result<String, String> {
     let repo = Repo::open(root)?;
     let on = repo.apart_from_main("propose")?;
     let title = title.trim();
@@ -934,65 +921,32 @@ pub fn propose(root: &Path, gh: &str, title: &str, body: &str, into: Option<&str
     if repo.apart(&here.id, shared)?.0 == 0 {
         return Err(format!("`{on}` has nothing more than `{main}`: record something first."));
     }
-    if let Some(open) = asked(&repo, gh, on)? {
+    let (host, name) = hosted(&repo)?;
+    let github = asks(&host);
+    if let Some(open) = github.proposed(&name, on)? {
         return Err(format!("`{on}` is already proposed: {}", open.url));
     }
     if repo.origin.get(on).is_none_or(|o| o.id != here.id) {
         repo.push(on)?;
     }
-    let said = github(
-        &repo,
-        gh,
-        &[
-            "pr",
-            "create",
-            "--draft",
-            &format!("--head={on}"),
-            &format!("--base={main}"),
-            &format!("--title={title}"),
-            &format!("--body={body}"),
-        ],
-    )?;
-    said.lines()
-        .rev()
-        .map(str::trim)
-        .find(|l| is_web(l))
-        .map(Into::into)
-        .ok_or_else(|| "The proposal was sent, but GitHub gave no address for it: look for it there.".into())
+    github.propose(&name, on, main, title, body)
 }
 
-pub fn pull_request(root: &Path, gh: &str) -> Result<Option<PullRequest>, String> {
+pub fn pull_request(root: &Path, asks: impl Fn(&str) -> GitHub) -> Result<Option<PullRequest>, String> {
     let repo = Repo::open(root)?;
     match &repo.branch {
-        Some(on) if repo.remote && repo.main.as_ref() != Some(on) => asked(&repo, gh, on),
+        Some(on) if repo.remote && repo.main.as_ref() != Some(on) => {
+            let (host, name) = hosted(&repo)?;
+            asks(&host).proposed(&name, on)
+        }
         _ => Ok(None),
     }
 }
 
-fn asked(repo: &Repo, gh: &str, on: &str) -> Result<Option<PullRequest>, String> {
-    let said =
-        github(repo, gh, &["pr", "list", &format!("--head={on}"), "--state=open", "--json=number,title,url,isDraft,state,baseRefName"])?;
-    let all: Vec<PullRequest> = serde_json::from_str(&said).map_err(|e| format!("The answer of GitHub could not be read: {e}"))?;
-    Ok(all.into_iter().find(|p| is_web(&p.url)))
-}
-
-fn github(repo: &Repo, gh: &str, args: &[&str]) -> Result<String, String> {
-    let out = quiet(Command::new(gh)).current_dir(&repo.top).args(args).env("GH_PROMPT_DISABLED", "1").env("NO_COLOR", "1").output();
-    let out = out.map_err(|e| {
-        if e.kind() == std::io::ErrorKind::NotFound {
-            "Proposing goes through GitHub's own command, `gh`, which is not installed on this machine.".into()
-        } else {
-            format!("gh: {e}")
-        }
-    })?;
-    let said = String::from_utf8_lossy(&out.stderr);
-    match out.status.code() {
-        Some(0) => Ok(String::from_utf8_lossy(&out.stdout).into_owned()),
-        code if code == Some(4) || said.contains("gh auth login") => {
-            Err("GitHub does not know you on this machine yet: run `gh auth login` once, then try again.".into())
-        }
-        _ => Err(format!("GitHub did not accept. {}", explain(&said))),
-    }
+/// The server and the `<owner>/<name>` of the project there.
+fn hosted(repo: &Repo) -> Result<(String, String), String> {
+    let at = link::server(&repo.top).filter(|(_, name)| name.split('/').count() == 2);
+    at.ok_or_else(|| "The server of this project is not a GitHub: propose your branch there, on its own page.".into())
 }
 
 pub(crate) const NO_MAIN: &str =

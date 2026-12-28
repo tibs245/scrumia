@@ -1,6 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
 use scrumia_spec::fresh::{self, Where};
+use scrumia_spec::github::GitHub;
 use scrumia_spec::workspace::Branching;
 use scrumia_spec::{branch, edit, link, projects, workspace, Project};
 use std::collections::BTreeMap;
@@ -637,49 +638,36 @@ fn script(at: &Path, body: &str) {
     assert!(done.success());
 }
 
-#[cfg(unix)]
+/// A GitHub without a key: what is refused before it is asked says so first.
+fn nobody(_: &str) -> GitHub {
+    GitHub { address: "http://127.0.0.1:9".into(), key: None }
+}
+
 #[test]
-fn a_branch_is_proposed_as_a_draft() {
+fn a_branch_is_proposed_only_when_there_is_something_to_propose() {
     let p = Place::new();
     let at = p.ana();
-    let gh = |name: &str, body: &str| {
-        let file = p.0.join(name);
-        script(&file, body);
-        file.to_string_lossy().into_owned()
-    };
-    let log = p.0.join("asked");
-    let none = gh(
-        "none",
-        &format!(
-            "if [ \"$2\" = list ]; then echo '[]'; else printf '%s\\n' \"$@\" > '{}'; echo https://example.invalid/pull/7; fi",
-            log.display()
-        ),
-    );
-    let one =
-        gh("one", "echo '[{\"number\":7,\"title\":\"T\",\"url\":\"https://example.invalid/pull/7\",\"isDraft\":true,\"state\":\"OPEN\"}]'");
-    refused(workspace::propose(&at, &none, "T", "", None), "start a branch first, then propose there");
-    assert_eq!(workspace::pull_request(&at, "not-a-command"), Ok(None));
+    refused(workspace::propose(&at, nobody, "T", "", None), "start a branch first, then propose there");
+    assert_eq!(workspace::pull_request(&at, nobody), Ok(None));
     workspace::start_branch(&at, "", "a", None).unwrap();
-    refused(workspace::propose(&at, &none, "T", "", None), "`a` has nothing more than `main`");
+    refused(workspace::propose(&at, nobody, "T", "", None), "`a` has nothing more than `main`");
     write(&at, "a.txt", "x");
     workspace::record(&at, "x", &paths(&["a.txt"])).unwrap();
-    refused(workspace::propose(&at, &none, " ", "", None), "Give the proposal a title");
-    refused(workspace::propose(&at, "not-a-command", "T", "", None), "`gh`, which is not installed");
-    refused(
-        workspace::propose(&at, &gh("out", "echo 'To get started, please run:  gh auth login' >&2; exit 4"), "T", "", None),
-        "run `gh auth login` once",
-    );
-    refused(workspace::propose(&at, &one, "T", "", None), "`a` is already proposed: https://example.invalid/pull/7");
+    refused(workspace::propose(&at, nobody, " ", "", None), "Give the proposal a title");
+    refused(workspace::propose(&at, nobody, "T", "", None), "is not a GitHub");
+    let real = git(&at, &["config", "--get", "remote.origin.url"]);
+    for (remote, host) in [("git@github.com:acme/shop.git", "github.com"), ("https://git.acme.example/acme/shop", "git.acme.example")] {
+        git(&at, &["config", "remote.origin.url", remote]);
+        let asked = std::cell::RefCell::new(String::new());
+        let asks = |h: &str| {
+            *asked.borrow_mut() = h.into();
+            nobody(h)
+        };
+        refused(workspace::propose(&at, asks, "T", "", None), "holds no key for GitHub");
+        assert_eq!(*asked.borrow(), host);
+    }
+    git(&at, &["config", "remote.origin.url", real.trim()]);
     assert!(!workspace::workspace(&at).unwrap().published, "a refusal sends nothing");
-    assert_eq!(workspace::propose(&at, &none, "--web", "line\n--fill", None), Ok("https://example.invalid/pull/7".into()));
-    assert_eq!(fs::read_to_string(log).unwrap(), "pr\ncreate\n--draft\n--head=a\n--base=main\n--title=--web\n--body=line\n--fill\n");
-    assert!(workspace::workspace(&at).unwrap().published);
-    assert_eq!(workspace::pull_request(&at, &none), Ok(None));
-    let found = serde_json::to_value(workspace::pull_request(&at, &one).unwrap()).unwrap();
-    assert_eq!(
-        found,
-        serde_json::json!({ "number": 7, "title": "T", "url": "https://example.invalid/pull/7", "draft": true, "state": "OPEN", "into": null })
-    );
 }
 
 // The projects of one person
@@ -1089,7 +1077,7 @@ fn a_branch_is_compared_with_the_one_it_is_for() {
     refused(branch::read(&at, None, Some("nowhere")), "no branch called `nowhere`");
 
     commit(&at, "said");
-    refused(workspace::propose(&at, "gh", "T", "", Some("specs/narrow")), "cannot be proposed to itself");
+    refused(workspace::propose(&at, nobody, "T", "", Some("specs/narrow")), "cannot be proposed to itself");
     main_again(&at);
     workspace::switch_branch(&at, "feat/wide").unwrap();
     write(&at, "wide.txt", "wider\n");

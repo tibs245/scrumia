@@ -18,4 +18,5 @@ scrumia-spec = { path = "../engine" }
 serde.workspace = true
 serde_json.workspace = true
 tauri = "2"
+keyring = "4"
 tauri-plugin-dialog = "2"

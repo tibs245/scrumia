@@ -96,6 +96,14 @@ const ALL = {
     note: "The language, the typeface, the theme and your colours",
     icon: "sliders-horizontal",
   },
+  machine: {
+    under: FOR_ALL,
+    name: "This machine",
+    href: "#/machine",
+    note: "What the studio may do here, and the commands it uses",
+    icon: "laptop",
+    there: () => live,
+  },
 } satisfies Record<string, Told>;
 export type PlaceName = keyof typeof ALL;
 export const PLACES: Record<PlaceName, Told> = ALL;

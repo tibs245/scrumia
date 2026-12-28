@@ -2,7 +2,7 @@
 //! another language, by the `claude` command of this machine.
 
 use std::io::{ErrorKind, Read, Write};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::time::{Duration, Instant};
 
 const PATIENCE: Duration = Duration::from_secs(120);
@@ -19,7 +19,7 @@ pub fn into(lang: &str, texts: &[String]) -> Result<Vec<Option<String>>, String>
     );
     // Not the smallest model: tried on real decisions, it turned "the command agents use" into "the command agents".
     // No tool, no setting, no memory, and outside the project: it sees these sentences and nothing else.
-    let mut child = Command::new("claude")
+    let mut child = crate::tools::command("claude")
         .current_dir(std::env::temp_dir())
         .args([
             "-p",

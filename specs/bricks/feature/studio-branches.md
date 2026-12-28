@@ -65,7 +65,7 @@
 
 ## Technical
 
-- `needs`: Git 2.38 or newer. Proposing needs GitHub and its `gh` command, signed in. The network is reached only by receiving, sending, proposing, and by opening the page, which asks whether a proposal exists.
+- `needs`: Git 2.38 or newer. Proposing needs GitHub and a key that may write pull requests (`feature/studio-machine`). The network is reached only by receiving, sending, proposing, and by opening the page, which asks whether a proposal exists.
 
 ## Criteria
 

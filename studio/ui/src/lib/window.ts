@@ -9,6 +9,7 @@ import type {
   Doubt,
   Followed,
   Hit,
+  Holder,
   KnownProject,
   Near,
   PullRequest,
@@ -16,6 +17,7 @@ import type {
   SettingValue,
   SideFolder,
   Studio,
+  Tool,
   Unread,
   Workspace,
 } from "./types";
@@ -53,6 +55,10 @@ type Commands = {
   share: (x: { at: string }) => string;
   follow: (x: { link: string }) => Followed;
   preferences: () => Kept;
+  tools: () => Tool[];
+  github_key: () => Holder | null;
+  keep_github_key: (asked: { key: string }) => string;
+  forget_github_key: () => void;
   prefer: (x: { changes: Record<string, string> }) => void;
   settle: (x: { id: string; option: string; own: string; said: string; by: string; mark: string }) => void;
   archive: (x: { id: string; away: boolean; mark: string }) => void;

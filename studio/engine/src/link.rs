@@ -114,6 +114,23 @@ fn of(root: &Path) -> Option<String> {
 }
 
 /// `git@host:acme/shop.git`, `ssh://git@host:22/acme/shop` and `https://key@host/acme/shop.git` are one project.
+/// The server the project is sent to, and its place there. What the person wrote may be a name of
+/// their own, that their git or their ssh knows how to read.
+pub(crate) fn server(root: &Path) -> Option<(String, String)> {
+    let said = |args: &[&str]| git(root, args).ok().map(|s| s.trim().to_string());
+    let written = said(&["config", "--get", "remote.origin.url"])?;
+    let read = |remote: &str| address(remote)?.split_once('/').map(|(h, p)| (h.to_string(), p.to_string()));
+    let found = read(&written).or_else(|| read(&said(&["remote", "get-url", "origin"])?)).or_else(|| {
+        let (nick, path) = written.trim_start_matches("ssh://").split_once([':', '/'])?;
+        let nick = nick.rsplit('@').next().filter(|n| n.len() > 1 && !n.starts_with('-'))?;
+        let out = crate::tools::command("ssh").current_dir(std::env::temp_dir()).args(["-G", nick]).output().ok()?;
+        let said = String::from_utf8_lossy(&out.stdout);
+        let host = said.lines().find_map(|l| l.strip_prefix("hostname "))?.trim();
+        read(&format!("git@{host}:{path}"))
+    })?;
+    Some(if found.0 == "ssh.github.com" { ("github.com".into(), found.1) } else { found })
+}
+
 fn address(remote: &str) -> Option<String> {
     let (rest, port) = match remote.split_once("://") {
         Some(("https" | "http" | "ssh" | "git", rest)) => (rest.to_string(), true),

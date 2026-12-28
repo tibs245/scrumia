@@ -1,8 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod key;
+
 use scrumia_spec::board::{self, Board, Place};
 use scrumia_spec::decision;
-use scrumia_spec::github::GitHub;
+use scrumia_spec::github::{self, GitHub};
 use scrumia_spec::index::Patience;
 use scrumia_spec::model::Model;
 use scrumia_spec::module::{self, Composition, Parts};
@@ -220,7 +222,7 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
     let modules = asked.get(&root)?.0.modules;
     let module = modules.iter().find(|m| Some(&m.name) == brought.as_ref()).ok_or("No module of this project brings tickets.")?;
     let place = Place::of(&root, &format!("{}:{}", module.source, module.name))?;
-    let github = GitHub::of_this_machine();
+    let github = GitHub::of_this_machine(key::get());
     let mut board = board::read(&github, &place, finished)?;
     if parts.maturity.is_some_and(|c| c.ready) {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
@@ -236,7 +238,11 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
 /// address opened.
 #[tauri::command(async)]
 fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
-    if !offer::holds(&address) && !seen.holds(&address)? && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address) {
+    if !github::NEW_KEYS.contains(&address.as_str())
+        && !offer::holds(&address)
+        && !seen.holds(&address)?
+        && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address)
+    {
         return Err("This address is not one of the project's links.".into());
     }
     let (program, before): (&str, &[&str]) = if cfg!(target_os = "windows") {
@@ -259,6 +265,13 @@ fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: St
 #[tauri::command(async)]
 fn open(root: State<Root>, asked: State<Asked>, seen: State<Seen>, waiting: State<Waiting>, path: String) -> Result<bool, String> {
     let path = std::path::absolute(path.trim()).map_err(|e| e.to_string())?;
+    // A Mac asks before it shows Documents or the Desktop: a no there must not read as an empty folder.
+    if std::fs::read_dir(&path).is_err_and(|e| e.kind() == std::io::ErrorKind::PermissionDenied) {
+        return Err(
+            "Your system does not let the studio read this folder. On a Mac: System Settings, Privacy & Security, Files and Folders."
+                .into(),
+        );
+    }
     let found = find_project(&path).ok_or("This folder holds no project: neither specs nor a ScrumIA configuration.")?;
     if waiting.look(&found, false)? {
         return Ok(false);
@@ -437,14 +450,14 @@ fn propose(
     body: String,
     into: Option<String>,
 ) -> Result<String, String> {
-    let address = workspace::propose(&trusted(&root, &waiting)?, "gh", &title, &body, into.as_deref())?;
+    let address = workspace::propose(&trusted(&root, &waiting)?, |host| GitHub::at(host, key::get()), &title, &body, into.as_deref())?;
     seen.pull(&address)?;
     Ok(address)
 }
 
 #[tauri::command(async)]
-fn pull_request(root: State<Root>, seen: State<Seen>) -> Result<Option<workspace::PullRequest>, String> {
-    let found = workspace::pull_request(&root.get()?, "gh")?;
+fn pull_request(root: State<Root>, seen: State<Seen>) -> Result<Option<github::PullRequest>, String> {
+    let found = workspace::pull_request(&root.get()?, |host| GitHub::at(host, key::get()))?;
     if let Some(p) = &found {
         seen.pull(&p.url)?;
     }
@@ -598,8 +611,47 @@ fn prefer(changes: BTreeMap<String, String>) -> Result<(), String> {
 }
 
 // 2026-12-26: without its window there is nothing left to run, and nobody to answer to.
+/// Who holds the key for GitHub, and never the key. Nothing is sent to know it.
+#[tauri::command(async)]
+fn github_key() -> Option<github::Holder> {
+    github::holder(key::get())
+}
+
+/// Tried on GitHub before it is kept: a wrong one never takes the place of one that works.
+#[tauri::command(async)]
+fn keep_github_key(key: String) -> Result<String, String> {
+    let own = github::filled(key).ok_or("This is not a key of GitHub: paste it whole, and nothing else.")?;
+    let who = GitHub::of_this_machine(Some(own.clone())).who()?;
+    key::keep(&own)?;
+    Ok(who)
+}
+
+#[tauri::command(async)]
+fn forget_github_key() -> Result<(), String> {
+    key::forget()
+}
+
+/// The commands this machine has among those the studio runs, and what to type for the others.
+#[tauri::command(async)]
+fn tools() -> Vec<scrumia_spec::tools::Tool> {
+    scrumia_spec::tools::all()
+}
+
+/// The packed studio brings its own reader beside it. One built from the sources uses `jq`.
+fn lend_reader() {
+    let reader = std::env::current_exe().ok().map(|p| p.with_file_name(format!("scrumia-jq{}", std::env::consts::EXE_SUFFIX)));
+    let shelf = scrumia_spec::preferences::path().ok().map(|p| p.with_file_name("commands"));
+    if let (Some(reader), Some(shelf)) = (reader.filter(|r| r.is_file()), shelf) {
+        if let Err(e) = scrumia_spec::tools::lend(&reader, &shelf) {
+            eprintln!("The reader of the modules could not be put in place: {e}");
+        }
+    }
+}
+
 #[allow(clippy::expect_used)]
 fn main() {
+    scrumia_spec::tools::reach();
+    lend_reader();
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_project(&std::path::absolute(&p).unwrap_or(p)));
     let doubt = root.as_deref().and_then(doubt);
@@ -634,6 +686,10 @@ fn main() {
             decide,
             approve,
             preferences,
+            tools,
+            github_key,
+            keep_github_key,
+            forget_github_key,
             prefer,
             settle,
             archive,

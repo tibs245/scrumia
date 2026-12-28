@@ -41,6 +41,14 @@ export const TOLD: Record<string, string> = {
     "`{m}` n'est pas déclaré dans `{CONFIG}`, alors que ses règles servent ici.",
   "{who} {own} from the module {m}, which is not here": "{who} {own} du module {m}, qui n'est pas là",
   "Git is not installed on this machine.": "Git n'est pas installé sur cette machine.",
+  "Claude Code was not found on this machine: the modules of this project cannot be read.":
+    "Claude Code est introuvable sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
+  "`jq` is not installed on this machine: the modules of this project cannot be read.":
+    "`jq` n'est pas installé sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
+  "`yq` is not installed on this machine: the modules of this project cannot be read.":
+    "`yq` n'est pas installé sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
+  "Your system does not let the studio read this folder. On a Mac: System Settings, Privacy & Security, Files and Folders.":
+    "Votre système ne laisse pas le studio lire ce dossier. Sur Mac\u00a0: Réglages Système, Confidentialité et sécurité, Fichiers et dossiers.",
   "This folder holds no project: neither specs nor a ScrumIA configuration.":
     "Ce dossier ne contient pas de projet\u00a0: ni specs, ni configuration ScrumIA.",
   "{id} is still cited by {}. Archive it, or correct them first.":
@@ -132,10 +140,6 @@ export const TOLD: Record<string, string> = {
   "`{on}` is already proposed: {}": "`{on}` est déjà proposée\u00a0: {1}",
   "The proposal was sent, but GitHub gave no address for it: look for it there.":
     "La proposition est envoyée, mais GitHub n'a pas donné son adresse\u00a0: cherchez-la là-bas.",
-  "Proposing goes through GitHub's own command, `gh`, which is not installed on this machine.":
-    "Proposer passe par la commande de GitHub, `gh`, qui n'est pas installée sur cette machine.",
-  "GitHub does not know you on this machine yet: run `gh auth login` once, then try again.":
-    "GitHub ne vous connaît pas encore sur cette machine\u00a0: lancez `gh auth login` une fois, puis réessayez.",
   "GitHub did not accept. {}": "GitHub n'a pas accepté. {0}",
   "This project has no main branch to compare with: neither the one `origin` names, nor `main`, nor `master`.":
     "Ce projet n'a pas de branche principale à laquelle comparer\u00a0: ni celle que nomme `origin`, ni `main`, ni `master`.",
@@ -260,17 +264,28 @@ export const TOLD: Record<string, string> = {
   "The configuration does not say whose board it is: it lacks `project.repo`.":
     "La configuration ne dit pas à qui est le tableau : il manque `project.repo`.",
   "No module of this project brings tickets.": "Aucun module de ce projet n'apporte de tickets.",
-  "This machine holds no key for GitHub. Sign in once with GitHub's own command: gh auth login --scopes read:project. Or give a key that may read projects in the variable GH_TOKEN.":
-    "Cette machine n'a pas de clé pour GitHub. Connectez-vous une fois avec la commande de GitHub : gh auth login --scopes read:project. Ou donnez une clé qui peut lire les projets dans la variable GH_TOKEN.",
+  "This machine holds no key for GitHub. Give one to the studio in “This machine”, or sign in with GitHub's own command: gh auth login --scopes read:project.":
+    "Cette machine n'a pas de clé pour GitHub. Donnez-en une au studio dans «\u00a0Cette machine\u00a0», ou connectez-vous avec la commande de GitHub\u00a0: gh auth login --scopes read:project.",
+  "This machine holds no key for GitHub. Give one to the studio in “This machine”, or sign in with GitHub's own command: gh auth login.":
+    "Cette machine n'a pas de clé pour GitHub. Donnez-en une au studio dans «\u00a0Cette machine\u00a0», ou connectez-vous avec la commande de GitHub\u00a0: gh auth login.",
+  "GitHub refused the key of this machine: it is too old, or was withdrawn. Give another to the studio in “This machine”.":
+    "GitHub a refusé la clé de cette machine\u00a0: elle est trop vieille, ou a été retirée. Donnez-en une autre au studio dans «\u00a0Cette machine\u00a0».",
+  "The key of this machine may not read projects: it lacks the right `read:project`. “This machine” says how to give one that may.":
+    "La clé de cette machine ne peut pas lire les projets\u00a0: il lui manque le droit `read:project`. «\u00a0Cette machine\u00a0» dit comment en donner une qui peut.",
+  "The organization of this project wants this key approved for it first: on GitHub, in the settings of your keys, “Configure SSO”.":
+    "L'organisation de ce projet veut d'abord que cette clé soit autorisée\u00a0: sur GitHub, dans les réglages de vos clés, «\u00a0Configure SSO\u00a0».",
+  "GitHub does not let this key do it: it may not see this project, or lacks the right to write pull requests. “This machine” says which rights it needs.":
+    "GitHub ne laisse pas cette clé le faire\u00a0: elle ne voit pas ce projet, ou n'a pas le droit d'écrire des pull requests. «\u00a0Cette machine\u00a0» dit quels droits il lui faut.",
+  "The server of this project is not a GitHub: propose your branch there, on its own page.":
+    "Le serveur de ce projet n'est pas un GitHub\u00a0: proposez votre branche là-bas, sur sa propre page.",
+  "The keychain of this machine did not answer: {e}": "Le trousseau de cette machine n'a pas répondu\u00a0: {e}",
+  "This is not a key of GitHub: paste it whole, and nothing else.":
+    "Ce n'est pas une clé de GitHub\u00a0: collez-la en entier, et rien d'autre.",
   "The answer of GitHub could not be read.": "La réponse de GitHub n'a pas pu être lue.",
   "GitHub cannot be reached: {e}": "GitHub est injoignable : {e}",
-  "GitHub refused the key of this machine: it is too old, or was withdrawn. Sign in again: gh auth login --scopes read:project.":
-    "GitHub a refusé la clé de cette machine : elle est trop vieille, ou a été retirée. Reconnectez-vous : gh auth login --scopes read:project.",
   "GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.":
     "GitHub demande d'attendre : cette clé a trop demandé, ou n'a pas le droit de demander. Réessayez dans quelques minutes.",
   "GitHub did not answer: it said {other}.": "GitHub n'a pas répondu : il a dit {other}.",
-  "The key of this machine may not read projects: it lacks the right `read:project`. To give it: gh auth refresh --scopes read:project.":
-    "La clé de cette machine ne peut pas lire les projets : il lui manque le droit `read:project`. Pour le lui donner : gh auth refresh --scopes read:project.",
   "GitHub shows no board number {number} for `{owner}` to this key. Look at the number in the configuration, and at whether the key may read projects.":
     "GitHub ne montre à cette clé aucun tableau numéro {number} pour `{owner}`. Vérifiez le numéro dans la configuration, et que la clé peut lire les projets.",
 };

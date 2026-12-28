@@ -31,7 +31,7 @@ cargo run --manifest-path studio/Cargo.toml -p scrumia-studio
 
 It opens the project it is started in, or the folder given as its argument.
 
-It remembers the projects it opened, so one window serves them all, and it starts, records, sends, receives and proposes branches with the `git` of the machine (2.38 or newer), and `gh` signed in for proposals. **Share** gives a link to the page on screen, which a colleague pastes in the search of their own studio.
+It remembers the projects it opened, so one window serves them all, and it starts, records, sends, receives and proposes branches with the `git` of the machine (2.38 or newer), and a key for GitHub for proposals ([which one](../docs/studio.md#the-key-for-github)). **Share** gives a link to the page on screen, which a colleague pastes in the search of their own studio.
 
 Its interface is compiled in: `cargo run` builds it again when one of its files changed.
 
@@ -54,7 +54,7 @@ settings:
 
 `documentation` takes a folder of Markdown files, or one, inside the project.
 
-They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML. The tickets also need `scrumia-github-project`, and `gh` signed in with the right to read projects.
+They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML. A packed window brings `jaq` for the last two; one run from here uses yours. The tickets also need `scrumia-github-project`, and a key for GitHub that may read projects.
 
 ## Tests
 

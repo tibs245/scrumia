@@ -1,3 +1,4 @@
 target/
 app/gen/
 app/dist/
+app/bin/
