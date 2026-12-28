@@ -17,8 +17,8 @@
 - `no-surface-of-its-own` [075fb266]: Cette fonctionnalité n'apporte ni interface, ni donnée personnelle, ni accès privilégié.
 - `semantics` [39d52173]: Un élément tient un contrat avec les technologies d'assistance : annonce, activation au clavier, gestion du focus.
 - `aria-role` [6ad4e608]: Un rôle ARIA permet à un élément non sémantique de suivre ce contrat, mais il faut le faire à la main.
-- `two-registers` [e45c1f68]: Trois refus s’appliquent à l’écriture du code, et un à la relecture. Par défaut pour React et SolidJS, et chaque constat nomme sa source.
-- `contribution-fields` [783e85d6]: Deux refus sont toujours obligatoires. Le troisième dépend d’un petit script qui cherche des tests.
+- `two-registers` [028e36c5]: Trois refus s’appliquent à l’écriture du code, et deux à la relecture. Par défaut pour React et SolidJS, et chaque constat nomme sa source.
+- `contribution-fields` [06bf5c03]: Deux refus sont toujours obligatoires. Le troisième dépend d’un petit script qui cherche des tests.
 - `conditional-on-vitest` [02497191]: La règle sur les tests ne vaut que si l’outil vitest et un fichier de test sont trouvés. Les deux autres valent toujours.
 - `layout` [2208fc38]: Le module est un dossier : un script, des règles, deux listes d’éléments de page, un audit et ses fiches de description.
 - `one-file-per-refusal` [b21e80dc]: Chaque refus a son fichier : ce qui est refusé, quoi écrire, pourquoi et ses sources.
@@ -28,3 +28,5 @@
 - `silent-without-vitest` [d8e812ea]: Sans vitest ni test de composant, aucune consigne de ce type n'est ajoutée : le silence est voulu.
 - `source-and-licence-cited` [66a70f5d]: Chaque règle du README porte sa source et sa ligne de licence, sinon elle est signalée.
 - `passes-the-gate` [fb890788]: Le contrôle du dépôt passe, et le module n'apparaît qu'une fois dans la liste.
+- `contrast-measured` [6e7081e4]: Quand un outil ne sait pas mesurer le contraste d'un texte, à cause d'un dégradé ou d'une image, on le calcule. Une absence de réponse n'est pas une réussite.
+- `unresolved-is-not-a-pass` [cd1a6ca3]: L'audit ne déclare pas le contraste bon tant que des textes n'ont pas été mesurés.

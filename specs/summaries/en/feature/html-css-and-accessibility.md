@@ -15,8 +15,8 @@
 - `no-surface-of-its-own` [7390ff38]: This capability adds no interface, no personal data and no privileged access.
 - `semantics` [62d0dc1e]: An element keeps a contract with assistive technology: what is announced, keyboard activation and focus handling.
 - `aria-role` [b0a4e9bc]: An ARIA role lets a non-semantic element follow that same contract, but by hand.
-- `two-registers` [d5c02630]: Three refusals apply while writing code, and one during review. By default this is for React and SolidJS, and each finding names its source.
-- `contribution-fields` [872f3051]: Two refusals are always required. The third depends on a small script that looks for tests.
+- `two-registers` [a392c8f1]: Three refusals apply while writing code, and two during review. By default this is for React and SolidJS, and each finding names its source.
+- `contribution-fields` [b641e160]: Two refusals are always required. The third depends on a small script that looks for tests.
 - `conditional-on-vitest` [33bd969e]: The rule on tests applies only when the vitest tool and a test file are found. The other two always apply.
 - `layout` [5b242c13]: The module is one folder: a script, rules, two lists of page elements, an audit skill and its description files.
 - `one-file-per-refusal` [ed9ce514]: Each refusal has its own file: what is refused, what to write, why, and its sources.
@@ -26,3 +26,5 @@
 - `silent-without-vitest` [6856447c]: Without vitest or a component test, no such directive is added: the silence is intended.
 - `source-and-licence-cited` [1be839f1]: Each rule in the README carries its source and licence line, otherwise it is flagged.
 - `passes-the-gate` [9adf36a2]: The repository gate passes, and the module appears only once in the listing.
+- `contrast-measured` [c4d2c68c]: When a tool cannot measure a text's contrast, because of a gradient or an image, someone computes it. No answer is not a pass.
+- `unresolved-is-not-a-pass` [a9b5e391]: The audit does not call the contrast good while some texts have not been measured.

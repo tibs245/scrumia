@@ -4,6 +4,16 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-28
+### Added
+- `rules/contrast-incomplete-is-unmeasured.md`, in the `review` register: text whose contrast a
+  tool leaves `incomplete`, because a gradient or an image is behind it, has not been measured.
+  Each case is computed against the least contrasted colour painted behind it, and reported with
+  its ratio and its pair (#495).
+
+### Changed
+- `html-css-audit` Step 4 refuses a "0 violations" verdict while such cases are open.
+
 ## [0.2.0] - 2026-12-28
 ### Added
 - `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and

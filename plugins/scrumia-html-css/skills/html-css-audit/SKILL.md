@@ -43,3 +43,5 @@ A finding without a source citation is a finding against the plugin, not the pro
 ## Step 4 — Accessibility, separately
 
 These are not refusal rules and not opinions: contrast, visible focus, `prefers-reduced-motion`, target sizes, label association. Tests fail or they pass, with the measured ratio and the pair. List them apart, distinct from the three refusals.
+
+Contrast an automated measure could not resolve is not a pass: axe-core files it under `incomplete`, with `bgGradient` or `bgImage`. Compute each case as [`rules/contrast-incomplete-is-unmeasured.md`](../../rules/contrast-incomplete-is-unmeasured.md) says. A report of "0 violations" with such cases open has not measured contrast.
