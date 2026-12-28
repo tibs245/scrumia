@@ -28,8 +28,6 @@ jobs:
       matrix:
         include:
           # The oldest one with this webview: a package made on it opens on those that follow.
-          - { os: ubuntu-22.04, name: linux-x64 }
-          - { os: macos-latest, name: macos-universal, target: universal-apple-darwin }
           - { os: windows-latest, name: windows-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
@@ -103,6 +101,20 @@ jobs:
           pgrep -f "ScrumIA Studio.app/Contents/MacOS" || { echo "::error::The program closed by itself"; exit 1; }
           screencapture -x shots/mac.png
           pkill -f "ScrumIA Studio.app/Contents/MacOS"
+      - name: DIAG
+        if: failure() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\*' | Select-Object name, pv | Format-Table
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          $p = Start-Process -PassThru studio/target/release/scrumia-studio.exe -ArgumentList "$PWD" -RedirectStandardError err.txt
+          Start-Sleep 15
+          "exited: $($p.HasExited) $($p.ExitCode)"; Get-Content err.txt
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'scrumia|webview' } | ForEach-Object { $_.Name + ' ' + $_.CommandLine }
+          curl.exe -s http://127.0.0.1:9222/json
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = New-Object System.Drawing.Bitmap 1024, 768; ([System.Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD/shots/screen.png")
+          Get-WinEvent -LogName Application -MaxEvents 5 | Format-List TimeCreated, Message
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && runner.os != 'Linux'
         with:
