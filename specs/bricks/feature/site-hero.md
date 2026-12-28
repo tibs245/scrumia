@@ -51,7 +51,6 @@
 - `hop`: `.hero-figure` shows Hop at default size, its first appearance on the site (`design/components/hop/spec.md`: its states, its sizes, what it refuses).
 - `ring-first`: The ring (`.hero-figure`) is visible from the first frame and never waits behind the fade of the rest. The eyebrow, headline and lead fade in after it, never before: motion stands for causality (`design/identity.md`, decision 2), and Hop arriving before anything summoned it is the one order this page never shows.
 - `hop-arrives-once`: Hop's arrival (`.hop-arrive`) plays once, only under `.js`, and never loops: `.hop-loop` is for previews.
-
 - `slots-dock`: Once Hop stands, the names of the six slots leave the centre and take their place on the ring, once. They are decoration, hidden from a screen reader, which reads the slots in their own section, and they are left out where the figure stands above the headline.
 
 ## Criteria
