@@ -49,8 +49,8 @@ export const TOLD: Record<string, string> = {
     "`yq` n'est pas installé sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
   "Your system does not let the studio read this folder. On a Mac: System Settings, Privacy & Security, Files and Folders.":
     "Votre système ne laisse pas le studio lire ce dossier. Sur Mac\u00a0: Réglages Système, Confidentialité et sécurité, Fichiers et dossiers.",
-  "This folder holds no project: neither specs nor a ScrumIA configuration.":
-    "Ce dossier ne contient pas de projet\u00a0: ni specs, ni configuration ScrumIA.",
+  "This folder holds no project: neither specs nor a ScrumIA configuration. Your agent can add them: its prompt is in My projects.":
+    "Ce dossier ne contient pas de projet\u00a0: ni specs, ni configuration ScrumIA. Votre agent peut les ajouter\u00a0: son prompt est dans Mes projets.",
   "{id} is still cited by {}. Archive it, or correct them first.":
     "{id} est encore citée par {1}. Archivez-la, ou corrigez d'abord ces briques.",
   "This project is not kept in git, so it has no branches and nothing can be recorded or sent.":

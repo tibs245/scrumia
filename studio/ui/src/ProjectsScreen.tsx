@@ -2,6 +2,7 @@ import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { css } from "styled-system/css";
+import { StartWithAgent } from "~/features/StartWithAgent";
 import { t } from "~/lib/language";
 import { projectQueries, useAddProject, useForgetProject, useOpenProject } from "~/lib/queries";
 import { failed } from "~/lib/say";
@@ -135,6 +136,7 @@ export function ProjectsScreen() {
       <Part sign="folder-open" title={t("Add a project")}>
         <AddProject onOpened={startAgain} />
       </Part>
+      <StartWithAgent />
     </>
   );
 }
@@ -154,6 +156,7 @@ export function WhichProject({ why }: { why: string }) {
         </Cards>
       )}
       <AddProject />
+      <StartWithAgent />
     </>
   );
 }

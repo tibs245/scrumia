@@ -68,7 +68,7 @@ type Commands = {
   place_module: (x: { module: string; folders: (string | null)[] }) => void;
   /** A null takes the line away: the usual value holds again. */
   set_up_module: (x: { module: string; folder: string | null; values: Record<string, SettingValue | null> }) => void;
-  install_module: (x: { module: string }) => void;
+  install_modules: (x: { modules: string[] }) => void;
   update_modules: (x: { modules: string[] }) => void;
   /** Asks the marketplaces what they publish now. Installs nothing. */
   look_for_updates: () => void;

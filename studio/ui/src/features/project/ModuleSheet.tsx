@@ -5,7 +5,7 @@ import { ReadModule } from "~/features/ReadModule";
 import { cx } from "~/lib/cx";
 import { language, plural, rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
-import { useInstallModule, usePlaceModule } from "~/lib/queries";
+import { useInstallModules, usePlaceModule } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { ModuleState, Offer } from "~/lib/types";
 import { live } from "~/lib/window";
@@ -102,7 +102,7 @@ export function Beside({ tab, opened, intro, children }: { tab: Tab; opened: str
 
 function Mending({ module, state }: { module: string; state: ModuleState }) {
   const done = (text: string) => ({ onSuccess: () => say(text), onError: failed });
-  const install = useInstallModule(done(t("Installed on this machine.")));
+  const install = useInstallModules(done(t("Installed on this machine.")));
   const says = STATE[state][3];
   return (
     <Stack gap={2}>
@@ -112,7 +112,7 @@ function Mending({ module, state }: { module: string; state: ModuleState }) {
       {says && <Soft>{t(says)}</Soft>}
       {live && state === "absent" && (
         <div>
-          <Button icon="download" disabled={install.isPending} onClick={() => install.mutate({ module })} data-install="">
+          <Button icon="download" disabled={install.isPending} onClick={() => install.mutate({ modules: [module] })} data-install="">
             {t("Install it")}
           </Button>
         </div>

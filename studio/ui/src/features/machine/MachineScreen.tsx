@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { useRef } from "react";
 import { css } from "styled-system/css";
+import { ToCopy } from "~/features/ToCopy";
 import { rich, t } from "~/lib/language";
 import { toolQueries } from "~/lib/queries";
-import { say } from "~/lib/say";
 import { reason } from "~/lib/told";
 import type { Tool } from "~/lib/types";
 import { Button } from "~/ui/controls";
@@ -13,29 +12,6 @@ import { Tag } from "~/ui/Tag";
 import { H3, Soft } from "~/ui/text";
 import { GitHubKey } from "./GitHubKey";
 import { MAY, STATES, USED_FOR } from "./tools";
-
-function Cure({ command }: { command: string }) {
-  const written = useRef<HTMLElement>(null);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(command);
-      say(t("{command} is copied. Paste it in a terminal.", { command }));
-    } catch {
-      if (written.current) getSelection()?.selectAllChildren(written.current);
-      say(t("Copying was refused here. The text is selected: copy it with the keyboard."));
-    }
-  };
-  return (
-    <Row>
-      <code ref={written} className={css({ py: "2", px: "3", borderRadius: "sm", bg: "surface-sunken", overflowWrap: "anywhere" })}>
-        {command}
-      </code>
-      <Button look="chip" icon="copy" aria-label={t("Copy {command}", { command })} onClick={() => void copy()}>
-        {t("Copy")}
-      </Button>
-    </Row>
-  );
-}
 
 function OneTool({ tool }: { tool: Tool }) {
   const [label, tone, icon, todo] = STATES[tool.state];
@@ -54,7 +30,9 @@ function OneTool({ tool }: { tool: Tool }) {
         </Row>
         <p>{t(what)}</p>
         {todo && <p>{t(tool.cure ? todo : "Install it from its site, then come back here.")}</p>}
-        {tool.cure && <Cure command={tool.cure} />}
+        {tool.cure && (
+          <ToCopy text={tool.cure} name={t("Copy {command}", { command: tool.cure })} says={t("Copied. Paste it in a terminal.")} />
+        )}
       </Stack>
     </Panel>
   );

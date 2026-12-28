@@ -135,7 +135,14 @@ function Switcher() {
   const projects = useQuery(projectQueries.all());
   const work = useQuery(workspaceQueries.all());
   const open = useOpenProject({ onSuccess: startAgain, onError: failed });
-  const add = useAddProject({ onSuccess: startAgain, onError: failed });
+  const add = useAddProject({
+    onSuccess: startAgain,
+    onError: (e) => {
+      failed(e);
+      // Where the prompt that makes a project of this folder is.
+      go("#/projects");
+    },
+  });
   if (!live) return null;
   const known = (projects.data ?? []).filter((p) => p.here);
   return (

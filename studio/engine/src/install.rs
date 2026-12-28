@@ -31,8 +31,9 @@ fn market(root: &Path) -> Result<Option<String>, String> {
     Ok(all.iter().find(ours).and_then(|m| m["name"].as_str()).map(Into::into))
 }
 
-pub fn install(root: &Path, module: &str) -> Result<(), String> {
-    offer::official_one(module)?;
+/// One that fails keeps no other from being installed, and is named.
+pub fn install(root: &Path, modules: &[&str]) -> Result<(), String> {
+    modules.iter().try_for_each(|m| offer::official_one(m).map(|_| ()))?;
     let known = match market(root)? {
         Some(name) => name,
         None => {
@@ -42,10 +43,17 @@ pub fn install(root: &Path, module: &str) -> Result<(), String> {
     };
     let one = |m: &str| claude(root, &["plugin", "install", &format!("{m}@{known}"), "--scope", "project"]).map(|_| ());
     // Without its base, a module is on the machine and nobody finds it.
-    if module != BASE && crate::module::run("scrumia-extends", BASE, root, &["--help"], &[]).is_err() {
+    if !modules.contains(&BASE) && crate::module::run("scrumia-extends", BASE, root, &["--help"], &[]).is_err() {
         one(BASE)?;
     }
-    one(module)
+    all_told(modules.iter().filter_map(|m| one(m).err().map(|e| format!("`{m}`: {e}"))).collect())
+}
+fn all_told(failed: Vec<String>) -> Result<(), String> {
+    if failed.is_empty() {
+        Ok(())
+    } else {
+        Err(failed.join(" "))
+    }
 }
 
 /// A module as Claude Code installed it for this project.
@@ -96,10 +104,5 @@ pub fn update(root: &Path, modules: &[String]) -> Result<(), String> {
     }
     ask_again(root, &all)?;
     let one = |m: &Installed| claude(root, &["plugin", "update", &m.id, "--scope", &m.scope]).err().map(|e| format!("`{}`: {e}", m.module));
-    let failed: Vec<String> = all.iter().filter_map(one).collect();
-    if failed.is_empty() {
-        Ok(())
-    } else {
-        Err(failed.join(" "))
-    }
+    all_told(all.iter().filter_map(one).collect())
 }
