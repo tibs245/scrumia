@@ -1,12 +1,12 @@
 # La page du studio [62de901f]
 
-- `### shown` [fb38ffcb]: Ce que montre la page: Les besoins, et une vraie image pour chacun.
+- `### shown` [f7eafc25]: Ce que montre la page: Une fenêtre, et un vrai écran pour chaque besoin.
 - `### download` [e5459069]: Obtenir le fichier: Où il est, lequel prendre, à quoi s'attendre.
 
 - `value` [bf2e8346]: Quelqu'un qui n'ouvre jamais de terminal voit ce que le studio apporte, et repart avec le bon fichier.
 - `measure` [efdf8814]: GitHub compte les téléchargements de chaque fichier.
 - `how-to-use-it` [4add15d2]: L'usage du studio au quotidien est expliqué dans la documentation, pas ici.
-- `one-need-one-picture` [26c68f6e]: Chaque partie est un besoin, quelques phrases et un vrai écran.
+- `one-window-ten-needs` [f30e2636]: Une seule fenêtre montre le studio, un besoin à la fois. La liste au-dessus mène droit au vôtre.
 - `real-screens, pictures-in-every-form` [a6736785]: Les images viennent du vrai studio, dans les deux langues et les deux thèmes.
 - `release-page` [e0941f70]: Chaque téléchargement mène à la dernière version sur GitHub.
 - `which-file, names-match-the-release` [357fc553]: Un tableau dit quel fichier prendre pour chaque système. Un test le compare aux fichiers vraiment fabriqués.
@@ -14,3 +14,6 @@
 - `agents-command-too` [9acfe3c1]: La commande dont les agents ont besoin est au même endroit.
 - `finds-the-file` [5eb6989d]: À la fin de la page, vous savez quel fichier prendre, et un clic y mène.
 - `warned-before-opening` [3f37fa00]: Vous lisez l'avertissement de votre système avant de le rencontrer.
+- `slides-on-demand, follows-the-window` [b00c0268]: La fenêtre glisse quand vous le demandez, jamais seule. Souris, doigt et clavier marchent.
+- `says-where-one-is` [eba1d24a]: La barre dit quel écran vous voyez, et combien il y en a.
+- `readable-when-projected` [943ab66c]: La fenêtre est assez grande pour être lue par toute une salle.

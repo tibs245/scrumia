@@ -19,12 +19,13 @@
 
 ## Scope
 
-- `order-of-the-sections` (in): Its sections come in this order: the hero, what is new, the run in seven steps, the index of slots, where to go next.
+- `order-of-the-sections` (in): Its sections come in this order: the hero, what is new, the run in seven steps, the index of slots, one repository with several apps, where to go next.
 - `one-page-one-purpose` (out): Installing, composing and extending each have a page of their own (`feature/site-start-page`, `feature/site-composer`, `feature/site-extends-map`). The home page points to them and repeats none.
 
 ## Screen
 
 - `the-news`: `#news` shows what the current version brings: the studio first, with a picture of it and its download, then what else is new, one card each. It names the version, and what it says is replaced at the next one.
+- `several-apps`: `#monorepo` shows a repository holding several apps: the modules of the whole repository, the one it keeps for itself (`local:`) among them, then what each app adds. It leads to the same picture in the studio and to the configuration file.
 - `three-doors`: The page ends on three cards: install, choose the modules, follow an example. Each card is one link.
 
 ## Criteria

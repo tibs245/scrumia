@@ -1,4 +1,4 @@
-# La page « Commencer » [b1faabf8]
+# La page de départ [b1faabf8]
 
 - `value` [1df46391]: De rien d'installé à une première fonctionnalité décrite, sur une seule page.
 - `measure` [163e7156]: Pas mesuré : on regarde un nouveau venu suivre la page.

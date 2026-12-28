@@ -24,7 +24,7 @@ Then, in the repository to set up:
 /scrumia-core:scrumia-init
 ```
 
-It looks at your apps, proposes modules and asks before writing. Restart Claude Code once it is done, since modules load when a session opens, then describe a first feature:
+It looks at your apps, proposes modules and asks before writing. In a monorepo, some modules hold for the whole repository, yours included, and each app adds its own. Restart Claude Code once it is done, since modules load when a session opens, then describe a first feature:
 
 ```
 /scrumia-specs:feature sign in with a link
