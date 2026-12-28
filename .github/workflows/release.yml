@@ -28,6 +28,8 @@ jobs:
       matrix:
         include:
           # The oldest one with this webview: a package made on it opens on those that follow.
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: macos-latest, name: macos-universal, target: universal-apple-darwin }
           - { os: windows-latest, name: windows-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
@@ -76,6 +78,14 @@ jobs:
             cp "$RUNNER_TEMP/$t/bin/jaq$end" "studio/app/bin/scrumia-jq-$t$end"
           done
           [ "$RUNNER_OS" != macOS ] || lipo -create -output studio/app/bin/scrumia-jq-universal-apple-darwin studio/app/bin/scrumia-jq-{x86_64,aarch64}-apple-darwin
+      - name: Check that it answers as the usual one does
+        if: runner.os == 'Linux'
+        # The way of Windows too, which passes what is long through files.
+        run: |
+          mkdir reader && cp studio/engine/src/reader/* reader/ && chmod +x reader/*
+          export SCRUMIA_JQ=$(ls "$PWD"/studio/app/bin/scrumia-jq-*) PATH="$PWD/reader:$PATH"
+          python3 tools/test_scrumia_extends.py
+          OS=Windows_NT python3 tools/test_scrumia_extends.py
       - name: Pack the window
         working-directory: studio/app
         # The page is written there by the build itself, but the folder is looked for before.
@@ -88,10 +98,6 @@ jobs:
         run: |
           (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.pack.conf.json --config tauri.trial.conf.json)
           mkdir -p shots
-          command -v jq yq python3 claude gh || true
-          for g in "$(node -p 'os.devNull')" /dev/null; do echo "global=$g"; GIT_CONFIG_GLOBAL="$g" git --version || true; done
-          mkdir -p ~/r && cp studio/engine/src/reader/* ~/r/
-          (export SCRUMIA_JQ="$PWD/studio/target/release/scrumia-jq.exe" PATH="$HOME/r:$PATH" SCRUMIA_MODULE_DIR=plugins; time plugins/scrumia-core/bin/scrumia-extends --modules --json | wc -c) || true
           node studio/tests/opens.js studio/target/release/scrumia-studio.exe shots
       - name: Open it as with a click, and take a picture
         if: runner.os == 'macOS'
