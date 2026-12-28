@@ -53,12 +53,78 @@ jobs:
       - name: Add the other processor of a Mac
         if: runner.os == 'macOS'
         run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - name: Sign for Apple when the certificate is there
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        # Set for the next steps only when all are there: an empty one is taken for a wrong one.
+        run: |
+          names="APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID"; missing=""
+          for n in $names; do [ -n "${!n}" ] || missing="$missing $n"; done
+          if [ -n "$missing" ]; then echo "::notice::Not signed by Apple: these secrets are not set:$missing"; exit 0; fi
+          for n in $names; do { echo "$n<<__end__"; printf '%s\n' "${!n}"; echo __end__; } >> "$GITHUB_ENV"; done
+          echo "APPLE_SIGNING_IDENTITY=Developer ID Application" >> "$GITHUB_ENV"
+      - name: Build the reader that comes with it
+        env:
+          VERSION: 3.2.0
+        run: |
+          host=$(rustc -vV | sed -n 's/^host: //p'); mkdir -p studio/app/bin; [ "$RUNNER_OS" = Windows ] && end=.exe || end=""
+          for t in $([ "$RUNNER_OS" = macOS ] && echo x86_64-apple-darwin aarch64-apple-darwin || echo "$host"); do
+            cargo install jaq --version "$VERSION" --locked --target "$t" --root "$RUNNER_TEMP/$t"
+            cp "$RUNNER_TEMP/$t/bin/jaq$end" "studio/app/bin/scrumia-jq-$t$end"
+          done
+          [ "$RUNNER_OS" != macOS ] || lipo -create -output studio/app/bin/scrumia-jq-universal-apple-darwin studio/app/bin/scrumia-jq-{x86_64,aarch64}-apple-darwin
+      - name: Check that it answers as the usual one does
+        if: runner.os == 'Linux'
+        # The way of Windows too, which passes what is long through files.
+        run: |
+          mkdir reader && cp studio/engine/src/reader/* reader/ && chmod +x reader/*
+          export SCRUMIA_JQ=$(ls "$PWD"/studio/app/bin/scrumia-jq-*) PATH="$PWD/reader:$PATH"
+          python3 tools/test_scrumia_extends.py
+          OS=Windows_NT python3 tools/test_scrumia_extends.py
       - name: Pack the window
         working-directory: studio/app
         # The page is written there by the build itself, but the folder is looked for before.
         run: |
           mkdir -p dist
-          npx --yes @tauri-apps/cli@2.13.1 build ${{ matrix.target && format('--target {0}', matrix.target) }}
+          npx --yes @tauri-apps/cli@2.13.1 build --config tauri.pack.conf.json ${{ matrix.target && format('--target {0}', matrix.target) }}
+      - name: Open it, and read a project in it
+        if: runner.os == 'Windows'
+        # The same program with a door for the trial. The packages are made: they do not have it.
+        run: |
+          (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.pack.conf.json --config tauri.trial.conf.json)
+          mkdir -p shots
+          node studio/tests/opens.js studio/target/release/scrumia-studio.exe shots
+      - name: Open it as with a click, and take a picture
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p shots
+          app="studio/target/universal-apple-darwin/release/bundle/macos/ScrumIA Studio.app"
+          codesign --verify --deep --strict "$app"
+          [ -z "$APPLE_SIGNING_IDENTITY" ] || spctl --assess --type execute --verbose "$app"
+          open -n "$app" --args "$PWD"
+          sleep 20
+          pgrep -f "ScrumIA Studio.app/Contents/MacOS" || { echo "::error::The program closed by itself"; exit 1; }
+          screencapture -x shots/mac.png
+          # A window that is there and has a size, asked of the system itself.
+          swift - <<'EOF'
+          import CoreGraphics
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          let ours = all.filter { ($0["kCGWindowOwnerName"] as? String ?? "").contains("ScrumIA") }
+          for w in ours { print(w["kCGWindowOwnerName"]!, w["kCGWindowBounds"]!) }
+          precondition(ours.contains { (($0["kCGWindowBounds"] as! [String: Any])["Height"] as! Double) > 300 }, "no window of ScrumIA Studio on screen")
+          EOF
+          pkill -f "ScrumIA Studio.app/Contents/MacOS"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && runner.os != 'Linux'
+        with:
+          name: ${{ matrix.name }}.shots
+          path: shots
+          if-no-files-found: ignore
       - name: Build the command the agents use
         run: |
           mkdir -p out
@@ -97,6 +163,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: out
+          # The packages alone: the pictures of the trials end in `.shots`.
+          pattern: '*-{x64,universal}'
           merge-multiple: true
       - name: Draft the release, with the fingerprint of each file
         env:
