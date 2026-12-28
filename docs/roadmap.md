@@ -17,18 +17,12 @@
 - [x] Validation: 11 plugins and the marketplace pass, 29 skills and 3 agents load
 - [x] Repo fully in English
 
-## Version 1.0
+## Done — version 1.0 (2026-12-28)
 
-Specs composed of bricks, ScrumIA Studio, decisions and proposals beside the specs. It is written on the `scrumia-2027` branch; `v0.6` keeps the former version.
-
-Done when the person who maintains the project says so. Then, in this order:
-
-- [ ] Set ADR-0027, ADR-0028 and ADR-0029 to accepted
-- [ ] Give each module its number, from its `Unreleased` section and [ADR-0017](adr/0017-version-bump-and-commit-signal.md), and date that section
-- [ ] Give the marketplace and the studio the number `1.0.0`
-- [ ] Take `--branch scrumia-2027` out of the install command: `docs/studio.md` and `plugins/scrumia-specs/bin/scrumia-spec`
-- [ ] Merge into `main`, then tag `v1.0.0`
-- [ ] Publish the draft release as soon as its files are there: the site, online since the merge, invites to download the studio from it
+- [x] Specs composed of bricks, with decisions and proposals beside them ([ADR-0027](adr/0027-specs-as-composed-bricks.md), [ADR-0028](adr/0028-proposals-live-beside-the-specs.md))
+- [x] ScrumIA Studio, and its command for agents
+- [x] What merges without a person, as two lists of paths ([ADR-0029](adr/0029-what-merges-alone-is-two-lists-of-paths.md))
+- [x] The `v0.6` branch keeps the former version for the time of a [migration](migrating-to-1.0.md)
 
 ## Next milestone — validate on a pilot project
 

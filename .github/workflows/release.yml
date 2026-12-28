@@ -1,11 +1,11 @@
 name: Release the studio
 
-# A tag makes a draft release, which a person reads and publishes. On the branch it only packs, to
+# A tag makes a draft release, which a person reads and publishes. On `main` it only packs, to
 # learn that a system refuses to before the day of the release.
 on:
   push:
     tags: ['v*']
-    branches: [scrumia-2027]
+    branches: [main]
     paths:
       - '.github/workflows/release.yml'
       - 'studio/app/**'

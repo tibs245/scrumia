@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-28
 ### Fixed
 - The example test cites a criterion by its name, as composed specs do, no longer by `AC-n`.
 - A criterion is cited by its identifier, whatever form the specs module gives it, no longer by

@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-28
 ### Added
 - Composed specs: `scrumia-brick` writes a spec as small files that include
   each other by name, beside the per-feature format, which is unchanged. A project without

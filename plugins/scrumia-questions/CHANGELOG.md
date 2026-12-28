@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-28
 ### Fixed
 - An inbox that cannot be read or written on this machine says so, to the model and to the
   person, instead of failing in silence. What was stored is never written over.

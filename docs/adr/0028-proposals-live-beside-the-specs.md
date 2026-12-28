@@ -1,6 +1,6 @@
 # ADR-0028 — Proposals live beside the specs, declined ones included
 
-**Status**: proposed — 2026-12-24, tried on the `scrumia-2027` branch
+**Status**: accepted — 2026-12-28
 **Amends**: [0008](0008-state-lives-in-github.md) — see *What this changes in 0008*
 
 ## Context

@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.7.0] - 2026-12-28
 ### Added
 - `scrumia-ticket`, `scrumia-refine` and `scrumia-review` hide a secret or a customer's details in
   what they write, then tell you where it was. One in a diff blocks the merge.

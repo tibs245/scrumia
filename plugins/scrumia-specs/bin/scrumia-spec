@@ -17,9 +17,13 @@ for engine in "${candidates[@]}"; do
 done
 
 cat >&2 <<'MSG'
-scrumia-spec: the specs engine is not installed. With Rust on this machine:
+scrumia-spec: the specs engine is not installed. Download it, and put it in a folder of the PATH:
 
-  cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec
+  https://github.com/tibs245/scrumia/releases/latest
+
+or, with Rust on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia scrumia-spec
 
 or point SCRUMIA_SPEC_BIN at a build of it. Until then, read specs/bricks/ as plain Markdown.
 MSG

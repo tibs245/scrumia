@@ -74,7 +74,7 @@ The files are not signed yet, which is why the system may warn. `SHA256SUMS`, be
 Both need Rust, and Node 22 or newer with npm.
 
 ```bash
-cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec
+cargo install --git https://github.com/tibs245/scrumia scrumia-spec
 ```
 
 The window, from a clone; [what each system needs](../studio/README.md#window) is in the studio's own README.

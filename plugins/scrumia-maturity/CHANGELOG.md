@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-28
 ### Added
 - Optional evaluations of composed specs, aspect by aspect. None of them is an error, a debt or a
   condition to go on.

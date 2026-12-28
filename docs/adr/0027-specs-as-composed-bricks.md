@@ -1,6 +1,6 @@
 # ADR-0027 — Specs are composed of bricks, read by an engine in Rust
 
-**Status**: proposed — 2026-12-24, tried on the `scrumia-2027` branch
+**Status**: accepted — 2026-12-28
 
 ## Context
 

@@ -32,8 +32,8 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0024](0024-no-category-of-module.md) | There is no category of module, and no vocabulary naming one | accepted — completes [0019](0019-extends-replaces-composition-and-practices.md) |
 | [0025](0025-sprint-design-one-analysis-before-the-sprint.md) | A sprint is designed once, before its first worktree; tickets carry a footprint the design crosses | accepted |
 | [0026](0026-session-mods-are-plugins-of-their-own.md) | A session mod is a plugin of its own, without a slot | accepted |
-| [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | proposed — tried on the `scrumia-2027` branch |
-| [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | proposed — amends [0008](0008-state-lives-in-github.md) |
+| [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | accepted |
+| [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | accepted — amends [0008](0008-state-lives-in-github.md) |
 | [0029](0029-what-merges-alone-is-two-lists-of-paths.md) | What merges without a person is two lists of paths | accepted — amends [0005](0005-validation-gates.md) |
 
 ## Scope of the decisions

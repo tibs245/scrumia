@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-28
 ### Added
 - `scrumia-extends --modules` says the version of each module, and the later one its marketplace
   offers, as this machine last fetched it.

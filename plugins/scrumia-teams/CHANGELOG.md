@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.7.0] - 2026-12-28
 ### Added
 - `extends.json` — Manager, Business and Tech are listed by `scrumia-extends convene`, which listed only the roles other modules ship.
 - `scrumia-pick-model` warns on a grid that descends `execution.order` or declares none, and gives no model for a cell that descends it or passes the new `execution.ceiling`.

@@ -2,7 +2,7 @@ name: Quality
 
 on:
   push:
-    branches: [main, scrumia-2027]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

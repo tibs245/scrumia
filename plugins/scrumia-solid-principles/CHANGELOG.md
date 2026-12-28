@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-28
 ### Added
 - `rules/closest-common-place.md` — a file lives beside the only thing that uses it, else in the
   closest folder shared by all that do, else in one meant for everyone.
