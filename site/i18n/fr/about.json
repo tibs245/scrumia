@@ -22,7 +22,7 @@
   "status_th_item": "Élément",
   "status_th_state": "État",
   "status_r1_item": "ScrumIA Studio",
-  "status_r1_state": "Nouveau. Essayé sous Linux seulement, fichiers pas encore signés",
+  "status_r1_state": "Nouveau. S'ouvre sous Linux, Windows et Mac, fichiers pas encore signés",
   "status_r2_item": "Les six emplacements",
   "status_r2_state": "Un module chacun, utilisés sur ScrumIA lui-même",
   "status_r3_item": "Les langages : Rust, React, SolidJS, Kotlin",

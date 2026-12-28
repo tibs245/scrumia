@@ -48,7 +48,7 @@
 
 - `studio-packaged-on-three-systems`: A tag `v<version>` packages the studio for Linux, macOS and Windows, with the `scrumia-spec` command and the sums that verify them. A tag that is not the version of the studio builds nothing.
 - `a-person-publishes` answers `security`: The packages arrive in a draft. A person reads it and publishes it; nothing does so on its own.
-- `packages-not-signed`: Known limit: neither Apple nor Microsoft vouches for the packages, so macOS and Windows warn the first time they are opened.
+- `packages-not-signed`: Known limit: Microsoft does not vouch for the packages, and Apple does only when the certificate is among the secrets of the repository. Without it, macOS and Windows warn the first time they are opened.
 
 ## Data
 

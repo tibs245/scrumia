@@ -23,7 +23,7 @@ studio/target/debug/scrumia-spec help
 
 ## Window
 
-Linux needs `libwebkit2gtk-4.1-dev`; macOS and Windows need nothing more than Rust and [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/). Only Linux has been tried.
+Linux needs `libwebkit2gtk-4.1-dev`; macOS and Windows need nothing more than Rust and [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```bash
 cargo run --manifest-path studio/Cargo.toml -p scrumia-studio

@@ -22,7 +22,7 @@
 - `enforced-by-nothing` [6c0e6a65]: Rien ne contrôle encore les commits : le respect tient à l'habitude, et qui modifie la fiche fixe le numéro.
 - `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [6d7e5512]: Pas traité ici : une étape de publication automatique, encore à décider, le contenu d'un commit, et la forme d'une liste des changements.
 - `studio-packaged-on-three-systems, a-person-publishes` [8a78c784]: Poser l'étiquette d'une version prépare le studio pour Linux, macOS et Windows dans un brouillon, qu'une personne publie.
-- `packages-not-signed` [dd8d67ab]: Les paquets ne sont pas encore signés : macOS et Windows avertissent à la première ouverture.
+- `packages-not-signed` [412c4689]: Windows avertit à la première ouverture. Un Mac aussi, tant que le certificat Apple n'est pas donné.
 - `published-surface` [532e4fa6]: Ce qu'un module publie : ses réglages, son bloc de contrat, les noms de ses savoir-faire, ses scripts appelés et ses consignes.
 - `patch` [eb1448d8]: Un correctif ne bouge rien de publié : le projet n'a rien à faire et rien à lire.
 - `minor` [717c9a4f]: Une mineure ajoute ou change ce qui se voit sans rien arrêter : le projet ne doit rien, mais lit le journal.
