@@ -17,8 +17,9 @@ export const closeDrawer = () => {
   if (id == null) return;
   drawn.set(null);
   setTimeout(() => {
-    // Something else took it meanwhile, the search for one: it keeps it.
-    if (document.activeElement?.closest("[role=dialog]")) return;
+    // Something else took it meanwhile, the search or a button just reached: it keeps it.
+    const now = document.activeElement;
+    if (now && now !== document.body && now.tagName !== "MAIN") return;
     const again = document.querySelector<HTMLElement>(`main [data-screen="${id}"] button`);
     (from?.isConnected ? from : (again ?? document.querySelector("main")))?.focus({ preventScroll: true });
   }, 60);
