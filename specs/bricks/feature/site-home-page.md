@@ -20,7 +20,6 @@
 ## Scope
 
 - `order-of-the-sections` (in): Its sections come in this order: the hero, what is new, the run in seven steps, the index of slots, where to go next.
-
 - `one-page-one-purpose` (out): Installing, composing and extending each have a page of their own (`feature/site-start-page`, `feature/site-composer`, `feature/site-extends-map`). The home page points to them and repeats none.
 
 ## Screen
