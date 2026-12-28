@@ -4,6 +4,7 @@
 - area: Modules
 - part: feature/modular-composition
 - part: feature/local-extension
+- part: feature/start-with-an-agent
 - impact: 3
 - usage: 2
 

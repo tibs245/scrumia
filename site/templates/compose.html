@@ -268,7 +268,7 @@
       <p class="artifact-head">
         <span class="artifact-name">{{comp_out_install}}</span>
         <span class="artifact-role">{{comp_out_install_role}}</span>
-        <button type="button" class="copy-btn" data-copy="composer-install" data-done="{{comp_copied}}">{{comp_copy}}</button>
+        <button type="button" class="copy-btn" data-copy="composer-install" data-done="{{copied}}">{{copy}}</button>
       </p>
 <pre id="composer-install"><span class="c">{{comp_c_marketplace}}</span>
 /plugin marketplace add tibs245/scrumia
@@ -291,7 +291,7 @@
       <p class="artifact-head">
         <span class="artifact-name">.scrumia/config.yaml</span>
         <span class="artifact-role">{{comp_out_config_role}}</span>
-        <button type="button" class="copy-btn" data-copy="composer-config" data-done="{{comp_copied}}">{{comp_copy}}</button>
+        <button type="button" class="copy-btn" data-copy="composer-config" data-done="{{copied}}">{{copy}}</button>
       </p>
 <pre id="composer-config"><span class="c">{{comp_c_config}}</span>
 project:
@@ -352,6 +352,7 @@ apps:
 {{>footer}}
 
 <script src="{{@root}}assets/composer.js"></script>
+<script src="{{@root}}assets/copy.js"></script>
 
 </body>
 </html>

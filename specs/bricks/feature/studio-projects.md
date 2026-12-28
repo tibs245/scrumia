@@ -3,6 +3,7 @@
 - icon: folders
 - area: Specs and studio
 - leads: feature/studio-home (a project is opened)
+- leads: feature/start-with-an-agent (the folder is no project yet)
 - leads: feature/studio-settings (the settings of the project are asked for)
 - reached: anywhere
 - sketch: sketches/studio-projects.html
@@ -47,6 +48,7 @@
 ### list
 
 - `added-by-choosing-its-folder`: A project is added by choosing its folder in the window of the system. Pasting its address is possible too, folded.
+- `no-project-yet`: Under the way to add a project, two prompts to copy have an agent make one of a folder: a new project, or one that has code. A folder refused leads there.
 - `known-projects`: One card per project, with its branch and its folder. One whose folder is gone says so.
 
 ### switching
@@ -69,7 +71,7 @@
 - `last-one-first` (nominal) proves `the-list-is-personal`: Given two projects opened one after the other, when the list is read, then the last is first and each is there once. Test: `the_projects_opened_are_listed_the_last_one_first`.
 - `passes-from-one-to-the-other` (nominal) proves `nothing-of-the-former-one`: Given two projects, when the second is opened and then the first again, then the window shows the features of each in turn. Test: `studio/tests/window.js`.
 - `without-specs-yet` (nominal) proves `what-a-project-is`: Given a folder with a ScrumIA configuration and no specs, when it is opened, then it is a project, and its settings show its modules. Test: `a_project_without_specs_opens`.
-- `not-a-project-is-said` (limit) proves `what-a-project-is`: Given a folder with neither specs nor a ScrumIA configuration, when it is asked for, then the window says so and stays where it was. Test: `studio/tests/window.js`.
+- `not-a-project-is-said` (limit) proves `what-a-project-is`, `no-project-yet`: Given a folder with neither specs nor a ScrumIA configuration, when it is asked for, then the window says so, stays where it was, and shows the two prompts. Test: `studio/tests/window.js`.
 - `asked-once` (limit) proves `a-folder-made-by-another-is-asked-about`: Given a folder whose git settings name commands, when it is opened for the first time, then the window shows them and opens it only on a yes, and does not ask again. Test: `studio/tests/window.js`.
 - `asked-again` (limit) proves `asked-again-when-it-changes`: Given a trusted folder one of whose commands has changed, when a branch is started, then the window shows that command as it was and as it is, no branch is started, and the project stays on screen; after a yes, the same action goes through. Test: `studio/tests/window.js`.
 - `only-what-was-read` (limit) proves `asked-again-when-it-changes`: Given a script that changes again while the person reads it, when they say yes, then the last version is asked about. Test: `a_trusted_folder_is_asked_about_again_only_for_what_changed`.

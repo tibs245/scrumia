@@ -1334,3 +1334,15 @@
   - ✓ prête
 - [mark] Studio
   - [logo] Studio
+- 3 modules are missing here
+  - 3 modules manquent ici
+- Copy the prompt
+  - Copier le prompt
+- Give this to your agent
+  - Donnez ceci à votre agent
+- Install what is missing
+  - Installer ce qui manque
+- Not a ScrumIA project yet?
+  - Pas encore un projet ScrumIA ?
+- Or with commands, or with your agent
+  - Ou avec des commandes, ou avec votre agent

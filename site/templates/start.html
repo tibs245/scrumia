@@ -15,6 +15,28 @@
   <p class="lead">{{hero_intro}}</p>
 </header>
 
+<section id="agent">
+  <h2>{{agent_title}}</h2>
+  <p>{{agent_intro}}</p>
+  <div class="artifacts">
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">{{agent_new_title}}</span>
+        <button type="button" class="copy-btn" data-copy="prompt-new" data-done="{{copied}}">{{copy}}</button>
+      </p>
+<pre id="prompt-new" class="prompt">{{agent_new_prompt}}</pre>
+    </div>
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">{{agent_old_title}}</span>
+        <button type="button" class="copy-btn" data-copy="prompt-existing" data-done="{{copied}}">{{copy}}</button>
+      </p>
+<pre id="prompt-existing" class="prompt">{{agent_old_prompt}}</pre>
+    </div>
+  </div>
+  <p>{{agent_after}}</p>
+</section>
+
 <section id="before">
   <h2>{{before_title}}</h2>
   <div class="table-wrap">
@@ -125,6 +147,8 @@ claude plugin install scrumia-core@scrumia</code></pre>
 </main>
 
 {{>footer}}
+
+<script src="{{@root}}assets/copy.js"></script>
 
 </body>
 </html>

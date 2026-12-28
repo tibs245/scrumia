@@ -589,6 +589,33 @@ def test_the_files_named_are_the_ones_released() -> None:
         check(f"{page}: every file, and no other", named == gathered, f"{named} / {gathered}")
 
 
+def test_the_prompts_are_the_ones_of_the_studio() -> None:
+    print("the site and the studio give an agent the same prompts, and the guide they name is published")
+    words = (REPO / "studio/ui/src/lib/words.ts").read_text(encoding="utf-8")
+    screen = (REPO / "studio/ui/src/features/StartWithAgent.tsx").read_text(encoding="utf-8")
+    guide = re.search(r'GUIDE = "([^"]+)"', screen).group(1)
+    check("the guide is published", guide.startswith(bs.SITE_URL) and (REPO / "site" / guide[len(bs.SITE_URL):]).is_file(), guide)
+    for lang, source in (("en", screen), ("fr", words)):
+        strings = json.loads((REPO / f"site/i18n/{lang}/start.json").read_text(encoding="utf-8"))
+        for name in ("agent_new_prompt", "agent_old_prompt"):
+            check(f"{lang}: {name}", f'"{strings[name].replace(guide, "{guide}")}"' in source, strings[name])
+
+
+def test_the_guide_names_what_exists() -> None:
+    print("the guide an agent follows names only what is shipped")
+    text = (REPO / "site/llms.txt").read_text(encoding="utf-8")
+    named = set(re.findall(r"(scrumia-[\w-]+):([\w-]+)", text))
+    missing = [f"{m}:{c}" for m, c in sorted(named)
+               if not (REPO / "plugins" / m / "commands" / f"{c}.md").is_file()
+               and not (REPO / "plugins" / m / "skills" / c / "SKILL.md").is_file()]
+    check(f"{len(named)} skills and commands", len(named) > 5 and not missing, str(missing))
+    pages = re.findall(re.escape(bs.SITE_URL) + r"([\w./-]+)", text)
+    check(f"{len(pages)} pages", bool(pages) and all((REPO / "site" / p).is_file() for p in pages), str(pages))
+    gathered = re.findall(r"-name '\*([\w.-]+)'", (REPO / ".github/workflows/release.yml").read_text(encoding="utf-8"))
+    files = set(re.findall(r"`([.-][\w.-]+)`", text.split("## Step 5")[1]))
+    check("the files of the studio", files and files <= set(gathered), f"{files} / {gathered}")
+
+
 def test_every_picture_exists() -> None:
     print("a picture of the studio exists in both languages and both themes")
     for template in sorted((REPO / "site" / "templates").glob("*.html")):
@@ -605,7 +632,8 @@ def main() -> int:
                  test_ac6_malformed_page_json_is_reported_not_raised,
                  test_ac7_manifest_facts_are_escaped,
                  test_ac8_catalogue_links_to_every_module, test_ac9_link_is_generated_not_hand_written,
-                 test_the_commands_shown_exist, test_the_files_named_are_the_ones_released, test_every_picture_exists,
+                 test_the_commands_shown_exist, test_the_files_named_are_the_ones_released,
+                 test_the_prompts_are_the_ones_of_the_studio, test_the_guide_names_what_exists, test_every_picture_exists,
                  test_ac12_module_page_shows_what_it_plugs_into,
                  test_ac13_module_page_shows_what_it_goes_well_with,
                  test_ac14_default_root_tracks_root_and_real_repo_is_named,

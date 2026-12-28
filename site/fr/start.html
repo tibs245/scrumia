@@ -84,6 +84,28 @@
   <p class="lead">De l'installation à votre première fonctionnalité, en cinq étapes.</p>
 </header>
 
+<section id="agent">
+  <h2>Laissez faire votre agent</h2>
+  <p>Ouvrez Claude Code dans le dossier de votre projet et collez un de ces prompts. Votre agent installe les modules, les règle, lance le premier brainstorming et écrit les premières specs. Il demande avant chaque étape.</p>
+  <div class="artifacts">
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">Un nouveau projet</span>
+        <button type="button" class="copy-btn" data-copy="prompt-new" data-done="Copié ✓">Copier</button>
+      </p>
+<pre id="prompt-new" class="prompt">Lis en entier https://tibs245.github.io/scrumia/llms.txt (avec curl, pas un résumé) et suis-le pour commencer un nouveau projet avec ScrumIA dans ce dossier. Demande-moi avant d'installer ou d'écrire quoi que ce soit, une question à la fois.</pre>
+    </div>
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">Un projet qui a déjà du code</span>
+        <button type="button" class="copy-btn" data-copy="prompt-existing" data-done="Copié ✓">Copier</button>
+      </p>
+<pre id="prompt-existing" class="prompt">Lis en entier https://tibs245.github.io/scrumia/llms.txt (avec curl, pas un résumé) et suis-le pour ajouter ScrumIA au projet de ce dossier, et écrire les specs de ce qu'il fait déjà. Demande-moi avant d'installer ou d'écrire quoi que ce soit, une question à la fois.</pre>
+    </div>
+  </div>
+  <p>En chemin, il vous demande de relancer Claude Code : collez de nouveau le même prompt, et il reprend où il en était. À la fin, il propose d'installer le studio. <a href="../llms.txt">Lire ce qu'il suit</a> (en anglais), ou faites-le vous-même avec les étapes ci-dessous.</p>
+</section>
+
 <section id="before">
   <h2>Ce qu'il vous faut</h2>
   <div class="table-wrap">
@@ -200,6 +222,8 @@ claude plugin install scrumia-core@scrumia</code></pre>
     <span>ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.</span>
   </div>
 </footer>
+
+<script src="../assets/copy.js"></script>
 
 </body>
 </html>

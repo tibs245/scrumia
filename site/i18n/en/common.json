@@ -48,5 +48,7 @@
   "mods_g_craft": "A way of writing code",
   "mods_g_session": "Panels in Claude Code",
   "mod_slot_base": "the base, required",
-  "mod_experimental": "experimental"
+  "mod_experimental": "experimental",
+  "copy": "Copy",
+  "copied": "Copied ✓"
 }

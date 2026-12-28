@@ -30,6 +30,7 @@
 - `feature/site-home-page > feature/site-studio-page` [2ab284ce]: on suit la partie des nouveautés
 - `feature/site-composer > feature/site-module-pages` [af499f62]: on choisit un module dans le catalogue, plus bas
 - `feature/site-composer > feature/site-start-page` [47193d1c]: on copie les commandes
+- `feature/site-start-page > feature/start-with-an-agent` [f0c7b1ea]: on préfère laisser faire un agent
 - `feature/site-start-page > feature/site-composer` [71da5501]: on préfère choisir ses modules soi-même
 - `feature/site-start-page > feature/site-studio-page` [d5dd0433]: on demande quel fichier télécharger
 - `feature/site-hero > feature/site-run-horizon` [e4c2f26b]: on descend dans la page
@@ -56,6 +57,8 @@
 - `feature/studio-map > feature/studio-proposals` [a5509d00]: on ouvre une idée qui la concerne
 - `feature/studio-projects > feature/studio-home` [35ce6418]: on ouvre un projet
 - `feature/studio-projects > feature/studio-settings` [f11f76ed]: on veut les réglages du projet
+- `feature/studio-projects > feature/start-with-an-agent` [7e728270]: le dossier n'est pas encore un projet
+- `feature/start-with-an-agent > feature/studio-projects` [7790fd7f]: on veut la fenêtre
 - `feature/studio-prompts > feature/studio-map` [41b3ebf2]: le prompt parle d'une fonctionnalité
 - `feature/studio-proposals > feature/studio-map` [707b61a9]: on ouvre une brique que l'idée modifie
 - `feature/studio-sharing > feature/studio-map` [73a9d3a5]: la page partagée est une fonctionnalité

@@ -51,8 +51,6 @@
   "comp_impl_other": "Something else",
   "comp_impl_other_d": "Follows the neighbouring code, or write your module.",
   "comp_out_install": "Install",
-  "comp_copy": "Copy",
-  "comp_copied": "Copied ✓",
   "title": "Compose — ScrumIA",
   "meta_description": "Choose the ScrumIA modules of your project: the page writes your commands and your configuration.",
   "og_title": "Compose your team with ScrumIA",
