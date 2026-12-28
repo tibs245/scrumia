@@ -7,8 +7,8 @@
 
 - `feature/site-hero.reading-order`: Reads what this is, and goes on.
 - `feature/site-composer.implementation-is-per-app`: Chooses a module for each need, and sees what an empty one costs.
-- `feature/site-extends-map.three-beats`: Understands how one module adds to another.
 - `feature/site-module-pages.two-sections-two-forms`: Checks what one module plugs into before installing it.
+- `feature/site-start-page.one-step-one-action`: Installs, step by step.
 
 ## Alternative `reads-on-first`: They want to see how it runs before choosing
 
@@ -21,4 +21,4 @@
 
 - after: `feature/site-composer.implementation-is-per-app`
 - `feature/site-composer.empty-is-an-offered-option`: Leaves it empty, and reads what its absence costs.
-- rejoins: `feature/site-extends-map.three-beats`
+- rejoins: `feature/site-module-pages.two-sections-two-forms`

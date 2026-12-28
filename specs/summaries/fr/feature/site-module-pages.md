@@ -19,7 +19,7 @@
 - `absence-drawn-as-an-empty-slot` [782f58f5]: Un registre sans contribution s'affiche comme un emplacement vide en pointillés, jamais comme une perte : c'est une réponse.
 - `module-names-in-text-colour` [6ea7fb9f]: Les noms de modules gardent la couleur du texte, et ne prennent l'accent qu'au survol ou à la sélection au clavier.
 - `no-module-card` [e06c3b7c]: Ces deux parties n'affichent jamais un module en carte : elle paraîtrait plus lourde que le module de la page.
-- `reached-from-index-and-reference` [df254d2d]: Vous atteignez la page de chaque module depuis sa carte en page d'accueil et depuis son nom sur la page de référence.
+- `reached-from-the-catalogue` [2eda4de3]: Vous atteignez la page de chaque module depuis sa carte dans le catalogue, et vous y revenez.
 - `from-the-manifest, from-the-skills-directory` [187e7419]: Noms, versions et mots-clés viennent de la fiche du marché, et les savoir-faire de leurs fichiers : rien n'est retapé ni compté à la main.
 - `from-the-name` [8ad44ad6]: La commande d'installation et le lien vers le code se déduisent du nom seul, selon une règle unique pour toutes les pages.
 - `from-the-declarations` [8f5fe0ec]: Les branchements viennent des déclarations de tous les modules du marché, même de ceux que ce dépôt n'exécute pas.
@@ -28,14 +28,14 @@
 - `language-root` [0921240a]: Les pages de module sont sous la racine de leur langue, et leurs liens de retour mènent à chacune des deux racines.
 - `in-the-sitemap` [af556de6]: La liste des pages donnée aux moteurs de recherche contient chaque page de module, dans les deux langues.
 - `build-input-in-the-published-tree` [952d20de]: Le fichier des modules n'est pas une page, mais il est publié avec le site, qui n'a pas d'étape de préparation.
-- `links-computed` [b507f05e]: Chaque lien vers un module est calculé à partir de la même liste que les emojis, jamais tapé à la main, et un nom inconnu fait échouer le build.
-- `cards-still-hand-written` [65eee1ba]: Le texte des cartes de modules sur la page d'accueil reste écrit à la main : seule son adresse est générée.
+- `links-computed` [eaec66bf]: Chaque lien vers un module est calculé à partir de la même liste que les emojis, jamais tapé à la main, et un nom inconnu fait échouer le build.
+- `cards-are-generated` [60ad1bfa]: Les cartes se fabriquent seules : un module ajouté à la liste a la sienne, avec la phrase de sa propre page.
 - `not-in-the-manifest` [664e332e]: L'emoji et l'emplacement ne sont pas dans la fiche du marché, qu'une validation stricte refuserait. Un contrôle compare les deux fichiers pour garder une seule source.
 - `silent-gap-becomes-a-red-build` [811f4795]: Le build échoue dès qu'un module manque dans une traduction ou dans le fichier des modules, qu'une entrée nomme un module inconnu, ou qu'un emoji sert deux fois.
 - `pairs-are-checked` [3e9e49c1]: Le build échoue si un lien conseillé nomme un module absent ou le module lui-même. Il échoue aussi si un lien conseillé n'a de texte dans aucune des deux langues.
 - `facts-escaped` [331d50b8]: Les noms venus de la fiche du marché ou des savoir-faire sont échappés avant d'entrer dans le HTML, même s'ils sont sûrs aujourd'hui.
 - `broken-strings-reported-once` [ab3c87d6]: Un fichier de textes abîmé donne un seul message d'erreur, clair.
-- `root-is-read-at-call-time` [378f9fd4]: Le générateur lit le dossier qu'on lui donne à ce moment-là. Le dessin de la page d'accueil lit toujours le vrai projet.
+- `root-is-read-at-call-time` [39c5f98e]: Le générateur lit le dossier qu'on lui donne à ce moment-là. Le dessin de la page de référence lit toujours le vrai projet.
 - `whole-marketplace-for-a-module-page` [76cb39a0]: La page d'un module lit tous les modules du marché, alors que la carte des branchements du site ne lit que les modules choisis par le projet.
 - `one-template-one-source` [91ebd14e]: Chaque module a une page par langue, tirée d'un seul gabarit avec sa commande d'installation et son lien. Le générateur ne compte ni modules ni langues.
 - `gap-in-the-prose-fails` [54e08c00]: Le build échoue si un texte manque dans une langue, si un module et son fichier de traduction ne correspondent pas, ou si un texte n'est jamais utilisé.
@@ -44,9 +44,8 @@
 - `testable-with-a-stub` [f61b200d]: Le générateur tourne avec un gabarit de test minimal, sans dépendre d'aucune décision de design.
 - `malformed-strings-reported` [19aaecb9]: Une traduction mal formée est signalée une fois, par une ligne d'erreur claire, sans trace technique.
 - `manifest-facts-escaped` [f752f0d4]: Les noms venus de la fiche du marché et des savoir-faire sont échappés, quelle que soit leur fiabilité.
-- `reachable-from-the-index` [920b94cf]: En page d'accueil, un clic sur n'importe quelle carte ouvre la page du module, dans les deux langues.
-- `index-link-generated, reference-link-generated` [e35a8416]: Les liens vers les modules, sur la page d'accueil comme sur la page de référence, sont calculés et jamais tapés à la main.
-- `reachable-from-the-reference` [00ab87aa]: Depuis la page de référence, vous ouvrez un module, vous revenez et vous le retrouvez.
+- `reachable-from-the-catalogue` [6d65a129]: Dans le catalogue, choisir une carte ouvre la page du module, dans les deux langues.
+- `link-generated` [5eb3ea12]: Aucun lien vers un module n'est tapé à la main, et un module sans rayon arrête la construction.
 - `plugs-into-is-derived` [6cadb6fe]: Chaque registre relie ses modules à leur page, déduits des déclarations. Sans contribution, un registre le dit en toutes lettres. Un module sans déclaration n'a pas de section.
 - `goes-well-with-cannot-be-invented` [4119dfcb]: Sans registre commun, une ligne nomme les modules voisins, liés, et la situation qui les appelle. Un nom inconnu fait échouer le build. Sans rien à dire, pas de section.
 - `root-read-at-call-time` [332f6f9d]: Le générateur lit la racine donnée au moment de l'appel, et non celle vue au démarrage.

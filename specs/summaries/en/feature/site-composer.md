@@ -6,7 +6,7 @@
 
 - `value` [ecc87c1a]: Visitors build their own setup and leave with the commands to install it.
 - `measure` [56c43a64]: Not measured: we do not know how far visitors get.
-- `what-it-does-not-own` [dfee96f2]: Out of scope: this repository's own composition and its run are not shown here. This screen applies the rules without copying them.
+- `what-it-does-not-own` [ea703c36]: Not covered: what this project itself uses, the seven steps and the catalogue of modules. This screen applies the rules without copying them.
 - `not-executed-by-ci` [4afcbc4d]: The composer does not run in continuous integration. What checks it instead is described in the site foundation feature.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [91707514]: Every slot can stay empty, and its cost is said, without ever suggesting that agents break. For the code slot, you tick nothing. A slot you were not asked about is never a chosen absence.
 - `additions-are-offered-not-asked` [418feb3c]: Modules that fill no slot are offered after the six. Choosing none still gives a complete setup. The kernel is not among them.
@@ -38,7 +38,7 @@
 - `keyboard-and-both-languages` [415fcd23]: A keyboard user can go through the whole composer, arrows staying within one slot, in English and in French.
 - `two-accordions` [3050c031]: Opening a row in one index never closes a row in the other.
 - `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [aa62f4c3]: A module of your own appears only in the file, with no install command. A tracker of your own stays a commented absence, not a refusal.
-- `choosing-without-javascript, free-entry-absent-without-script` [e5a1993f]: Without script, choosing an option updates the fill, and the free field does not appear. With script, it is the last option and opens only once checked.
-- `fills-read-as-decisions` [53262cc1]: Fills in the overview and in the composer have different colours, in light and dark themes.
+- `choosing-without-javascript, free-entry-absent-without-script` [d143251a]: Without script, choosing an option updates the fill, and the free field does not appear. With script, it is the last option and opens only once checked.
+- `fills-read-as-decisions` [516f70b4]: Fills in the overview and in the composer have different colours, in light and dark themes.
 - `extended-past-the-six` [a960e7f0]: Past the six, modules that fill no slot are offered as additions, without a row. Choosing one updates both results, and choosing none stays complete.
 - `refusal-says-how-to-write-it, refused-key-explained` [f60a0d13]: A module name that is refused says why, and shows how to write it.

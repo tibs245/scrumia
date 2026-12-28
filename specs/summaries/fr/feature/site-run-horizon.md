@@ -6,9 +6,9 @@
 
 - `value` [5f3598b2]: Sans lire un mot, le visiteur voit le partage du travail : trois étapes pour une personne, quatre pour un agent.
 - `measure` [7c7c912e]: Pas mesuré : ni le défilement ni le temps passé.
-- `what-it-does-not-own` [098d87ce]: Le parcours de développement possède les étapes, que cette section ne fait que montrer. La légende et les pages des modules relèvent d'autres fonctionnalités.
+- `what-it-does-not-own` [d5220023]: Le parcours de développement possède les étapes, que cette section ne fait que montrer. La légende et les pages des modules relèvent d'autres fonctionnalités.
 - `drawn-by-its-component` [6580a167]: Le dessin de chaque étape suit la spécification du composant : ses deux variantes, la longueur du texte, et ce qui est interdit.
-- `the-section` [e77cec5e]: La section se trouve entre le haut de la page et la liste des emplacements. Rien ne s'y clique : on la lit seulement.
+- `the-section` [a0229ef5]: La section se trouve entre le haut de la page et la liste des emplacements. Rien ne s'y clique : on la lit seulement.
 - `legend-in-digits` [ce74e47a]: La légende est près de l'enchaînement. Elle donne le compte en chiffres, « 3 sur 7 » et « 4 sur 7 », jamais par la position.
 - `three-moments` [e4112984]: Sous la légende, les trois étapes humaines sont aussi écrites en phrases.
 - `one-hairline` [41840ec0]: L'enchaînement est un seul trait fin : les étapes humaines au-dessus, celles de l'agent en dessous. Ce ne sont pas sept cases.

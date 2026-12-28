@@ -7,6 +7,30 @@ Running a project with an AI raises a handful of questions — where specs live,
 This is the composition I use. Yours will likely differ, and that is the point.
 
 **📖 [Documentation site](https://tibs245.github.io/scrumia/)** — [English](https://tibs245.github.io/scrumia/) · [Français](https://tibs245.github.io/scrumia/fr/)
+**🪟 [Download ScrumIA Studio](https://github.com/tibs245/scrumia/releases/latest)**, the window to read a product, answer the agents and propose a change
+
+## Quick start
+
+In Claude Code:
+
+```
+/plugin marketplace add tibs245/scrumia
+/plugin install scrumia-core@scrumia
+```
+
+Then, in the repository to set up:
+
+```
+/scrumia-core:scrumia-init
+```
+
+It looks at your apps, proposes modules and asks before writing. Restart Claude Code once it is done, since modules load when a session opens, then describe a first feature:
+
+```
+/scrumia-specs:feature sign in with a link
+```
+
+Lost? `/scrumia-core:next` reads where the project stands and names one step.
 
 ## Where it comes from
 
@@ -39,7 +63,7 @@ Sitting beside `scrumia-core`, `scrumia-rules` fills no slot either: it is the r
 
 A project's specs are small files that include each other: a rule several features follow is written once, and changing it says which features it reaches. Agents read the few sentences they need through one command, `scrumia-spec`.
 
-People read them in **ScrumIA Studio**: features as a tree, each screen drawn, the paths through the product, the questions waiting for an answer, and sending work without knowing git. It runs on your machine, on your files. See [the studio](docs/studio.md).
+People read them in **ScrumIA Studio**: features as a tree, each screen drawn, the paths through the product, the questions waiting for an answer, and sending work without knowing git. It runs on your machine, on your files. [Download it](https://github.com/tibs245/scrumia/releases/latest), and see [what one does with it](docs/studio.md).
 
 Coming from 0.6? [What changes and how to wait](docs/migrating-to-1.0.md).
 
@@ -57,22 +81,11 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 
 `scrumia-init` checks all three and tells you what degrades if one is missing.
 
-The specs command and the studio are built apart, with **Rust** and **Node 22**: see [the studio](docs/studio.md#installing-it). Without them the specs remain readable files, and nothing checks them.
+The specs command, `scrumia-spec`, is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it the specs remain readable files, and nothing checks them.
 
-## Installation
+## What the installation writes
 
-```bash
-/plugin marketplace add tibs245/scrumia
-/plugin install scrumia-core@scrumia
-```
-
-Then, in the repo to set up:
-
-```
-/scrumia-core:scrumia-init
-```
-
-The skill maps your apps, proposes a composition, offers the install command for each module the composition needs, lets each module install what it requires, and writes the composition into `CLAUDE.md`. Newly enabled plugins load at the next session — finish the init, then restart. Re-run, it verifies instead of overwriting.
+`scrumia-init` maps your apps, proposes a composition, offers the install command for each module the composition needs, lets each module install what it requires, and writes the composition into `CLAUDE.md`. Newly enabled plugins load at the next session — finish the init, then restart. Re-run, it verifies instead of overwriting.
 
 The project versions only its selection, in a committed file:
 

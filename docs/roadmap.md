@@ -23,11 +23,12 @@ Specs composed of bricks, ScrumIA Studio, decisions and proposals beside the spe
 
 Done when the person who maintains the project says so. Then, in this order:
 
-- [ ] Set ADR-0027 and ADR-0028 to accepted
+- [ ] Set ADR-0027, ADR-0028 and ADR-0029 to accepted
 - [ ] Give each module its number, from its `Unreleased` section and [ADR-0017](adr/0017-version-bump-and-commit-signal.md), and date that section
 - [ ] Give the marketplace and the studio the number `1.0.0`
-- [ ] Take `--branch scrumia-2027` out of the install command: `docs/studio.md`, the site, and `plugins/scrumia-specs/bin/scrumia-spec`
+- [ ] Take `--branch scrumia-2027` out of the install command: `docs/studio.md` and `plugins/scrumia-specs/bin/scrumia-spec`
 - [ ] Merge into `main`, then tag `v1.0.0`
+- [ ] Publish the draft release as soon as its files are there: the site, online since the merge, invites to download the studio from it
 
 ## Next milestone — validate on a pilot project
 

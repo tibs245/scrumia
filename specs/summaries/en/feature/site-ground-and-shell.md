@@ -6,7 +6,7 @@
 
 - `value` [f57f379f]: Every visitor reads a complete site, whatever their settings. If this base breaks, the whole site suffers.
 - `measure` [20e983fd]: Not measured: neither readability nor completeness.
-- `scope` [e40e996f]: Everything on the site except sections: the ground, header, footer and entry gate. What sits on that ground belongs to other features.
+- `scope` [7e658243]: Everything on the site except sections: the ground, header, footer and entry gate. What sits on that ground belongs to other features.
 - `technical-only, no-personal-data` [51d57d50]: No business rule, only what keeps the interface honest. No personal data is processed.
 - `where-the-decision-lives` [deab3e9c]: Day to day, the decision lives in the identity and the component spec. This text records the residual risk and its acceptance.
 - `theme-choice-wins` [f1d33a83]: The theme button wins over your device setting, and your choice is kept after a reload.

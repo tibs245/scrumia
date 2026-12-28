@@ -19,7 +19,7 @@
 
 ## Scope
 
-- `scope` (in): Everything on the site that is not a section: the tokens the pages are written in, the lit ground, and the chrome (header, footer, skip link, theme toggle, arrival gate). The direction adopted is `design/explorations/orbit.html`. What stands on the ground belongs to the features of the sections and pages: `feature/site-hero`, `feature/site-run-horizon`, `feature/site-slot-index`, `feature/site-composer`, `feature/site-extends-map` and `feature/site-module-pages`.
+- `scope` (in): Everything on the site that is not a section: the tokens the pages are written in, the lit ground, and the chrome (header, footer, skip link, theme toggle, arrival gate). The direction adopted is `design/explorations/orbit.html`. What stands on the ground belongs to the features of the sections and pages: `feature/site-hero`, `feature/site-run-horizon`, `feature/site-slot-index`, `feature/site-composer`, `feature/site-extends-map`, `feature/site-start-page`, `feature/site-studio-page` and `feature/site-module-pages`.
 - `technical-only` (out): It has no Business parent and carries no business rule, only what keeps an interface honest across two themes, two languages and a reader without JavaScript.
 - `no-personal-data` (out): The feature processes no personal data, so retention, rights and consent do not apply: asserted, not omitted. There is no payment, no user content and no regulated sector either.
 - `where-the-decision-lives` (in): `design/identity.md` and `design/components/hop/spec.md` carry this decision day to day. The residual risk and its acceptance are recorded here, because neither of those is a legal file.

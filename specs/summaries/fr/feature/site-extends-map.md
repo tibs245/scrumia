@@ -1,4 +1,4 @@
-# La section des extensions sur l'accueil [43a674e6]
+# Les extensions, sur la page de référence [c17a02cc]
 
 - `### place` [cd544565]: La place de la section: Sa position dans la page et ses trois temps.
 - `### figure` [e5fb1fac]: Ce que montre le dessin: Les colonnes, le cas vide et le vrai tableau.
@@ -8,12 +8,12 @@
 - `one-claim` [bc6be9c3]: Cette partie dit une seule chose : votre projet peut compléter ScrumIA sans rien remplacer ni copier.
 - `origin` [536424ed]: La page d'accueil parlait à peine de la possibilité d'ajouter, et la page de référence n'en parlait jamais.
 - `renders-a-rule-it-does-not-own` [a5d485ff]: Le schéma montre les règles des registres, consignes et contributions sans les définir. Si le mécanisme change, le schéma devient faux.
-- `not-a-tutorial, beside-the-slots` [eb5937ef]: La section n'apprend pas à écrire une contribution : elle renvoie à la référence. Elle ne répète pas la section des emplacements, qui dit ce qui se remplace.
-- `locations-are-elsewhere` [718702a2]: Les trois lieux possibles d'un module contributeur sont volontairement absents, pour ne pas chasser le registre vide. La référence les donne et la section y renvoie.
+- `not-a-tutorial, beside-the-slots` [837a4273]: La section n'apprend pas à écrire une contribution : elle renvoie à la référence. Elle ne répète pas la section des emplacements, qui dit ce qui se remplace.
+- `locations-are-elsewhere` [5bfa37b3]: Les trois lieux possibles d'un module sont volontairement absents. La documentation du dépôt les donne.
 - `shown-not-asserted` [1f789160]: L'argument passe par le mécanisme montré, jamais par une simple affirmation.
 - `no-count-that-rots` [a558fe68]: Aucun nombre de registres, de modules ou de consignes n'est écrit à la main : il est produit avec la page, ou omis.
-- `after-the-composer` [37feb80b]: La section vient après le composeur et avant la liste des modules.
-- `not-next-to-the-slots` [764228fc]: Elle ne se place pas entre les emplacements et le composeur, et n'est pas rangée dans les emplacements.
+- `before-writing-a-module` [d54a9b83]: La section est sur la page de référence, juste avant comment écrire un module.
+- `not-for-a-newcomer` [9e7076c5]: Elle n'est pas sur l'accueil : elle s'adresse à qui utilise déjà ScrumIA. Un lien mène aux six emplacements.
 - `three-beats` [afbdc50a]: La section tient en trois temps : une phrase, le schéma, puis un vrai tableau qui garde le schéma honnête.
 - `three-facts-in-the-figure` [583001b8]: Le schéma a trois colonnes : déclare, registre, contribue. Un savoir-faire déclare un registre sans dire qui le remplit, et plusieurs modules y contribuent sans le nommer.
 - `no-edge-between-the-outer-columns` [562d667b]: Rien ne relie le savoir-faire aux modules, sauf le registre : l'absence de trait entre eux est le dessin exact.

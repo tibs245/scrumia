@@ -6,12 +6,12 @@
 - `one-claim` [b0c79f31]: This section says one thing: your project can add to ScrumIA without replacing or copying anything.
 - `origin` [cbb41c0f]: The home page barely mentioned that you can add things, and the reference page never did.
 - `renders-a-rule-it-does-not-own` [c22d2e9f]: The figure shows the rules of registers, directives and contributions without defining them. If the mechanism changes, the figure is wrong.
-- `not-a-tutorial, beside-the-slots` [45db0ebd]: The section does not teach how to write a contribution. It points to the reference. It does not repeat the slots section, which says what can be replaced.
-- `locations-are-elsewhere` [9ecff344]: The three places a contributing module may live are left out on purpose, so the empty register is not pushed out. The reference gives them and the section points there.
+- `not-a-tutorial, beside-the-slots` [e517e3b9]: The section does not teach how to write a contribution. It points to the reference. It does not repeat the slots section, which says what can be replaced.
+- `locations-are-elsewhere` [573f3667]: The three places a contributing module may live are left out on purpose. The documentation of the repository gives them.
 - `shown-not-asserted` [d4ae083a]: The claim rests on the mechanism shown, never on a bare assertion.
 - `no-count-that-rots` [f438c8c6]: No count of registers, modules or directives is written by hand: it is generated with the page, or left out.
-- `after-the-composer` [65d5f258]: The section comes after the composer and before the list of modules.
-- `not-next-to-the-slots` [a09d0ff9]: It does not sit between the slots and the composer, and is not folded into the slots.
+- `before-writing-a-module` [e5d05f5b]: The section is on the reference page, just before how to write a module.
+- `not-for-a-newcomer` [42806828]: It is not on the home page: it is for people who already use ScrumIA. A link leads to the six slots.
 - `three-beats` [5ded87c3]: The section runs in three beats: one sentence, the figure, then a real table that keeps the figure honest.
 - `three-facts-in-the-figure` [a11b0a6b]: The figure has three columns: declares, register, contributes. A skill declares a register without naming who fills it, and several modules contribute without naming the skill.
 - `no-edge-between-the-outer-columns` [3b066896]: Nothing joins the skill to the modules except the register. The missing line between them is the honest drawing.

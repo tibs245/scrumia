@@ -1,3 +1,7 @@
-- `value` [f0fd236d]: In one minute, the page says what ScrumIA is, shows a run and lets you compose a project.
+- `value` [f59c39f5]: In one minute, a visitor understands ScrumIA, sees what is new and knows where to go.
 - `measure` [e1a0ef58]: Nothing measures it yet: we ask a newcomer to say what ScrumIA does.
-- `order-of-the-sections` [d31496ba]: First the hero, then the run, the index of slots, the composer, the extensions, the modules and how to install.
+- `order-of-the-sections` [c7faf3da]: First the opening, then what is new, the seven steps, the six slots and where to go next.
+- `one-page-one-purpose` [cfdfad32]: Installing, choosing modules and extending each have their own page.
+- `the-news` [f72f626f]: The page shows what the current version brings, the studio first, with its picture and its download.
+- `three-doors` [aa48bda4]: The page ends on three cards: install, choose the modules, follow an example.
+- `reaches-the-download` [1f62f3b5]: From the home page, one click leads to the page where the studio is downloaded.

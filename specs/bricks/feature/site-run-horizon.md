@@ -19,14 +19,14 @@
 
 ## Scope
 
-- `what-it-does-not-own` (out): The seven steps belong to `feature/dev-flow`, which this section renders without implementing it. The legend's promise that swapping a module changes the shape of the line belongs to `feature/site-composer`. The composition output in `#install` and the per-module identities (`feature/site-module-pages`) share these files and not this section.
+- `what-it-does-not-own` (out): The seven steps belong to `feature/dev-flow`, which this section renders without implementing it. The legend's promise that swapping a module changes the shape of the line belongs to `feature/site-composer`. The identity of each module (`feature/site-module-pages`) shares these files and not this section.
 - `drawn-by-its-component` (out): `design/components/run-horizon/spec.md` owns how a step is drawn: the two variants, the two-line copy budget, and the refusals (scrolling sideways, a wash, more than one flare, a split by colour only, a third actor colour).
 
 ## Screen
 
 ### around: Place and legend
 
-- `the-section`: `#flow` stands between the hero and `#slots`. It is read, not acted on: nothing in it is a control. It is reached by scrolling or by the `#flow` anchor.
+- `the-section`: `#flow` stands between what is new and `#slots`. It is read, not acted on: nothing in it is a control. It is reached by scrolling or by the `#flow` anchor.
 - `follows-the-flow` answers `maintainability`: The steps are those of `feature/dev-flow`. A change to that path, or to who acts on it, corrects this section in both languages in the same pull request.
 - `legend-in-digits`: `.run-legend` stands directly under the run on the horizon and above it on the rail. It states the ratio in digits, `3 of 7` and `4 of 7`, never by a position such as "above the line", because the rail has no line to be above.
 - `three-moments`: Under the legend, the same three human steps are named in prose.

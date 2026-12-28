@@ -1,4 +1,4 @@
-# The composer of the home page
+# The page that composes a project
 
 - icon: sliders-horizontal
 - area: The site
@@ -6,7 +6,9 @@
 - uses: constraint/site-actor-colours
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
-- leads: feature/site-extends-map (one scrolls down)
+- leads: feature/site-module-pages (a module is chosen in the catalogue below)
+- leads: feature/site-start-page (the commands are copied)
+- reached: anywhere
 - sketch: sketches/site-composer.html
 - implemented: site
 - impact: 3
@@ -19,7 +21,7 @@
 
 ## Scope
 
-- `what-it-does-not-own` (out): The section reporting this repository's own composition is `feature/site-slot-index`, the run is `feature/site-run-horizon`, and the captured `compose-status.sh` output in `#install` is another section. It applies the rules of `feature/modular-composition` to one screen and copies none.
+- `what-it-does-not-own` (out): The section reporting this repository's own composition is `feature/site-slot-index`, the run is `feature/site-run-horizon`, and the catalogue of modules under it is `feature/site-module-pages`. It applies the rules of `feature/modular-composition` to one screen and copies none.
 - `not-executed-by-ci` (out): Whether `composer.js` runs under CI, and what is checked instead, is in `feature/site-ground-and-shell`.
 
 ## Rules
@@ -102,10 +104,10 @@
 - `no-silent-absence` (limit) [AC-6] proves `absence-is-a-comment`, `never-asked-is-never-emitted`: Given the emitted `.scrumia/config.yaml`, when a slot's module is named by no key of `modules:`, then a row offered that absence and the visitor or a preset selected it, `design` included, and the absence is stated as a comment, because the mapping's silence reads the same for a slot refused and a slot forgotten. It is checked on each option that causes an absence, since the default composition answers every slot. Test: `tools/test_composer.py`, `test_ac6_no_slot_is_answered_without_being_asked`.
 - `tracker-of-your-own-is-a-gap` (limit) [AC-6] proves `empty-is-an-offered-option`: Given `a tracker of your own` chosen, when the config is emitted, then its comment names the gap and the next step rather than a decision to go without: it is an absence for today and a future presence, not a refusal. Test: none automated. Checked by reading the emitted comment.
 - `choosing-without-javascript` (limit) [AC-7] proves `choosing-needs-no-script`: Given a reader with JavaScript disabled, when they open a row and pick an option, then the row opens on the native toggle, the radio or checkbox is checked on click alone, and the fill updates to the chosen option through CSS `:has()`; no state above the pre-rendered artifacts needs script. Test: none automated. Checked by a person with JavaScript off.
-- `fills-read-as-decisions` (nominal) [AC-8] proves `told-apart-by-colour`: Given `#slots` and `#composer` on the same rendered page, when a filled row is inspected in each, then the fill of `#slots` computes to `--text-soft` and that of `#composer` to `--human`, in both themes. Test: none automated. Checked by reading the computed styles.
+- `fills-read-as-decisions` (nominal) [AC-8] proves `told-apart-by-colour`: Given `#slots` on the home page and `#composer` on its own, when a filled row is inspected in each, then the fill of `#slots` computes to `--text-soft` and that of `#composer` to `--human`, in both themes. Test: none automated. Checked by reading the computed styles.
 - `extended-past-the-six` (nominal) [AC-9] proves `additions-are-offered-not-asked`, `shelf-without-a-row`, `addition-is-an-ordinary-key`: Given a visitor who answered the six slots, when they look for a module that adds a capability without replacing one, then the composer offers the modules that fill no slot as additions, not as one more slot; picking one changes both artifacts, the install commands and one more key of `modules`; leaving all unpicked is a complete composition; and the block carries no sign, no leader, no fill and no `<details>`. Test: `tools/test_composer.py`, `test_ac9_the_shelf_offers_every_module_that_fills_no_slot` and `test_ac9_the_additions_block_is_a_shelf_not_an_eighth_row` (what is offered and how it is drawn; that picking one changes both artifacts is tried by a person).
 - `own-module-only-in-the-config` (nominal) [AC-10] proves `own-module-in-the-config-only`, `unknown-module-never-installed`, `key-emitted-once`: Given a visitor who runs a module this site has never heard of, when they name it in the additions block with its source, then it appears in `modules` keyed `<source>:<module>` like every other entry; no install command is emitted for it; an entry that does not match `<source>:<module>` is refused; a key a chosen module already put there is emitted once, and the same name under another source stands beside it. Test: `tools/test_composer.py`, `test_ac10_the_visitors_own_module_reaches_the_config_and_only_the_config` and `test_ac10_a_key_with_no_source_is_refused` (the code of `composer.js` and its key pattern are read, not executed; the emitted entry is looked at by a person).
-- `free-entry-absent-without-script` (limit) [AC-11] proves `free-entry-needs-script`: Given the home page with JavaScript disabled, when the additions are rendered, then the free entry is not present and every other choice, the six rows and the shelf, still works through `:has()` alone; given the page with script, then the free entry is the last option of the shelf and reveals its field only when checked, so the section at rest holds no empty box, which would make it read as a form being filled. Test: `tools/test_composer.py`, `test_ac11_the_free_entry_is_the_only_thing_gated_on_script`.
+- `free-entry-absent-without-script` (limit) [AC-11] proves `free-entry-needs-script`: Given the page with JavaScript disabled, when the additions are rendered, then the free entry is not present and every other choice, the six rows and the shelf, still works through `:has()` alone; given the page with script, then the free entry is the last option of the shelf and reveals its field only when checked, so the section at rest holds no empty box, which would make it read as a form being filled. Test: `tools/test_composer.py`, `test_ac11_the_free_entry_is_the_only_thing_gated_on_script`.
 - `refused-key-explained` (limit) proves `refusal-says-how-to-write-it`: Given a name typed without a source, when the field is left, then the sentence under it says it was not added and shows `local:`, `shared:` and `owner/repo:`; emptied, the field says nothing. Test: none automated. Checked by a person on the page, in both languages.
 
 ## Assessment

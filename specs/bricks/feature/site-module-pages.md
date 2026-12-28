@@ -46,7 +46,7 @@
 
 ### links: Links to each module
 
-- `reached-from-index-and-reference`: Every module card of the index page and every module heading of the reference page links to the module's own page: being in the sitemap is not a way in.
+- `reached-from-the-catalogue`: Every module has a card in the catalogue, `#modules` under the composer, and its name there leads to its page. Being in the sitemap is not a way in, and the back link of a module page returns to the catalogue.
 
 ## Data
 
@@ -69,8 +69,8 @@
 
 ### links
 
-- `links-computed` answers `maintainability`: `@modlink_<name>` is computed in `build()` from the same list of modules as `@emoji_<name>`, and passed to every page, `reference.html` included. No template types a `href="modules/…"`, and the names of `pairs_with` become links the same way, never typed into the prose, so a name that does not resolve fails the build: the string an author could get wrong lives in one expression.
-- `cards-still-hand-written` answers `maintainability`: The content of the module cards on the index page is hand-written per module; only the URL each points to is generated.
+- `links-computed` answers `maintainability`: `@modlink_<name>` is computed in `build()` from the same list of modules as `@emoji_<name>`, and passed to every page, the reference page included. No template types a `href="modules/…"`, and the names of `pairs_with` become links the same way, never typed into the prose, so a name that does not resolve fails the build: the string an author could get wrong lives in one expression.
+- `cards-are-generated` answers `maintainability`: A card is generated from the marketplace, from `site/modules.json` (emoji, slot, shelf) and from the `tagline` its own page opens on: one sentence, written once per language. A module on no known shelf fails the build.
 
 ### build: What the build checks
 
@@ -79,7 +79,7 @@
 - `pairs-are-checked` answers `observability`: The build fails on a `pairs_with` naming a module absent from the marketplace or the declaring module itself, and on a module with `pairs_with` names whose i18n file has no `pairs_with` prose in either language. That prose is read directly and declared as consumed (`preused`), because the section must vanish for a module with nothing to say.
 - `facts-escaped` answers `security`: Names from the manifest and the skills tree are HTML-escaped before entering markup: harmless today, since every entry is written here and gated by `tools/validate.py`, and required the day the marketplace takes an outside contribution.
 - `broken-strings-reported-once` answers `errors`: A string file that does not parse is reported once, as an `error:` line, never as a traceback.
-- `root-is-read-at-call-time`: `load_extends_map` resolves against `ROOT` as it is when called. The extension figure of the home page reads the real repository's `plugins/` instead, passed explicitly under a name that says so.
+- `root-is-read-at-call-time`: `load_extends_map` resolves against `ROOT` as it is when called. The extension figure of the reference page reads the real repository's `plugins/` instead, passed explicitly under a name that says so.
 - `whole-marketplace-for-a-module-page`: `load_extends_map` takes the list of modules it walks: the figure of `feature/site-extends-map` passes this repository's composition, a module page passes every plugin of the marketplace. Reading the composition here would show no connection for modules that do declare one.
 
 ## Criteria
@@ -91,10 +91,8 @@
 - `testable-with-a-stub` (limit) [AC-5] proves `design-is-not-decided-here`: Given a fixture template with the tokens the builder expects and nothing else, when the builder runs against it, then the build succeeds independently of any design decision. Test: `tools/test_build_site.py`, `test_ac1_one_page_per_plugin_per_language` (its stub template).
 - `malformed-strings-reported` (limit) [AC-6] proves `broken-strings-reported-once`: Given a `site/i18n/<lang>/<page>.json` that does not parse, when `load_strings` reads it and the unused-key check of `render_page` reads it afterwards, then the failure is reported once, by `load_strings`, as a clean `error:` line, and no traceback reaches the build output. Test: `tools/test_build_site.py`, `test_ac6_malformed_page_json_is_reported_not_raised`.
 - `manifest-facts-escaped` (limit) [AC-7] proves `facts-escaped`: Given `@mod_tags` and `@mod_skills`, built from names of `marketplace.json` and the skills tree, when they are placed in an HTML tag or attribute, then each name is HTML-escaped first, however trustworthy today's entries are. Test: `tools/test_build_site.py`, `test_ac7_manifest_facts_are_escaped`.
-- `reachable-from-the-index` (nominal) [AC-8] proves `reached-from-index-and-reference`: Given the `#modules` section of the index page in both languages, when a reader looks at any module card, then it links to its own `modules/<name>.html`, so a page is reached without typing a URL: being in the sitemap is not a way in. Test: `tools/test_build_site.py`, `test_ac8_index_links_to_every_module`.
-- `index-link-generated` (nominal) [AC-9] proves `links-computed`: Given the module card links of the index page, when their `href` is traced, then each comes from `@modlink_<name>`, computed from the same enumeration as `@emoji_<name>`, and no literal `href="modules/…"` is typed in the template. Test: `tools/test_build_site.py`, `test_ac9_link_is_generated_not_hand_written`.
-- `reachable-from-the-reference` (nominal) [AC-10] proves `reached-from-index-and-reference`: Given the `#modules` section of the reference page in both languages, when a reader looks at any `<code>module-name</code>` heading, then it links to its own `modules/<name>.html`, and a reader who followed the back link of `module.html` (`{{@lroot}}reference.html`) can return to the module they left, not just to the section. Test: `tools/test_build_site.py`, `test_ac10_reference_links_to_every_module`.
-- `reference-link-generated` (nominal) [AC-11] proves `links-computed`: Given the module heading links of the reference page, when their `href` is traced, then each comes from `@modlink_<name>` and no literal `href="modules/…"` is typed in the template. Test: `tools/test_build_site.py`, `test_ac11_reference_link_is_generated_not_hand_written`.
+- `reachable-from-the-catalogue` (nominal) [AC-8] proves `reached-from-the-catalogue`: Given the `#modules` catalogue in both languages, when a reader looks at any module card, then it links to its own `modules/<name>.html`. Test: `tools/test_build_site.py`, `test_ac8_catalogue_links_to_every_module`.
+- `link-generated` (nominal) [AC-9] proves `links-computed`, `cards-are-generated`: Given every template of the site, when it is read, then it types no literal `href="modules/…"`, and a module standing on no known shelf fails the build. Test: `tools/test_build_site.py`, `test_ac9_link_is_generated_not_hand_written`.
 - `plugs-into-is-derived` (nominal) [AC-12] proves `from-the-declarations`, `two-sections-two-forms`, `constraint/site-absence-in-words.said-in-words`: Given a module that opens registers and modules that contribute to them, when its page is built in every language, then it names the registers it opens with the modules contributing to each, and the registers it contributes to with the module opening each, every row linked to its own page; all is derived from each module's `registers.json` and `extends.json`, with no field anywhere naming a relation; a register nobody contributes to is shown with `no contribution` in words; and a module declaring neither file has no such section and no empty heading. Test: `tools/test_build_site.py`, `test_ac12_module_page_shows_what_it_plugs_into`.
 - `goes-well-with-cannot-be-invented` (nominal) [AC-13] proves `pairs-are-checked`, `from-the-prose`, `two-sections-two-forms`: Given a module whose usefulness beside another is expressed by no register (the kernel every composition needs, or a format written for implementation modules that declares no contribution), when its page is built, then it has a short editorial line naming those modules and the situation that calls for them, each linked to its page; a module naming one that does not exist fails the build rather than rendering a dead link; and a module with nothing to say has no such section and no empty heading. Test: `tools/test_build_site.py`, `test_ac13_module_page_shows_what_it_goes_well_with`.
 - `root-read-at-call-time` (limit) [AC-14] proves `root-is-read-at-call-time`: Given the `ROOT` of `tools/build_site.py` reassigned to a fixture tree, when `load_extends_map()` is called with no `plugins_root`, then it resolves against the reassigned `ROOT` and not the value seen at import, as `skill_names()` does. Test: `tools/test_build_site.py`, `test_ac14_default_root_tracks_root_and_real_repo_is_named`.
@@ -103,5 +101,4 @@
 ## Assessment
 
 - `performance` (irrelevant): The pages are built ahead of time, so a visitor waits for nothing to be worked out.
-- `maintainability` (treated): The module cards of the index page are still written by hand for each module (cards-still-hand-written). Probability 2.
 - `personal-data` (irrelevant): Nothing about a visitor is kept or sent: the pages only describe modules.

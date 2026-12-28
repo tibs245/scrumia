@@ -8,7 +8,7 @@
 
 - `value` [75f87f30]: Chaque visiteur lit un site complet, quels que soient ses réglages. Si cette base casse, tout le site en souffre.
 - `measure` [d21ef0e0]: Pas mesuré : ni la lisibilité ni le contenu complet.
-- `scope` [bd96be70]: Tout le site hors sections : fond, en-tête, pied de page et porte d'entrée. Le contenu posé dessus relève d'autres fonctionnalités.
+- `scope` [b5b3cba4]: Tout le site hors sections : fond, en-tête, pied de page et porte d'entrée. Le contenu posé dessus relève d'autres fonctionnalités.
 - `technical-only, no-personal-data` [6d3bddb3]: Aucune règle métier, seulement de quoi garder l'interface honnête. Aucune donnée personnelle n'est traitée.
 - `where-the-decision-lives` [07f9197b]: La décision au quotidien vit dans l'identité visuelle et la fiche du composant. Ce texte consigne le risque résiduel et son acceptation.
 - `theme-choice-wins` [58b3ab88]: Le bouton de thème l'emporte sur le réglage de votre appareil, et votre choix reste après un rechargement.

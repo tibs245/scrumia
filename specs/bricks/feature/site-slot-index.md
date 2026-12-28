@@ -6,7 +6,7 @@
 - uses: constraint/site-shows-what-runs
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
-- leads: feature/site-composer (one scrolls down)
+- leads: feature/site-composer (the card that chooses the modules is followed, further down)
 - sketch: sketches/site-slot-index.html
 - implemented: site
 - impact: 3
@@ -27,7 +27,7 @@
 - `the-section`: `#slots` on the home page is one typographic index: each row shows what answers its slot in this repository's own `.scrumia/config.yaml`, or that nothing does, and opens on the answer.
 - `follows-the-configuration` answers `maintainability`: What a row names is compared with `.scrumia/config.yaml` each time the site is built. A module added, removed or replaced there and not here stops the build.
 - `six-real-rows`: No made-up row is added to the six. An "and if you leave a slot empty?" example is the kind of claim "mechanism over claim" exists to block.
-- `slot-stays-untranslated`: "Slot" stays untranslated in the French copy: it is the French site's own term, not a word awaiting translation.
+- `slot-reads-in-french`: In French text a slot is « emplacement »: a reader who does not speak English understands the page. The six names (specs, tracker, team, discovery, implementation, design) stay as the configuration writes them, in both languages.
 - `intro-states-the-rule` answers `maintainability`: The sentence introducing the slots says what a slot is and what an empty one means (a slot is a question, a module is one answer, empty on purpose is a real answer), never how many are empty, so that it stays true the day a slot is filled. It keeps word for word "nothing is faked in their place" / "rien n'y est simulé", the honest half of the argument.
 
 ## Criteria

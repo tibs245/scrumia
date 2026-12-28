@@ -1,4 +1,4 @@
-# The extension section of the home page
+# The extensions, on the reference page
 
 - icon: network
 - area: The site
@@ -8,7 +8,8 @@
 - uses: constraint/site-arrival-motion
 - uses: constraint/site-tokens-only
 - uses: constraint/site-both-languages
-- leads: feature/site-module-pages (a module is chosen in the list that follows)
+- leads: feature/site-module-pages (the link to the catalogue is followed)
+- reached: anywhere
 - sketch: sketches/site-extends-map.html
 - implemented: site
 - impact: 2
@@ -23,9 +24,9 @@
 ## Scope
 
 - `renders-a-rule-it-does-not-own` (out): What a register, a directive and a contribution are, what a contribution may name and the order the table renders in belong to `feature/modular-composition`. This section renders them, states none of them and does not implement them. The figure is drawn from the mechanism as that feature describes it; when the mechanism changes the figure is wrong, not stale.
-- `not-a-tutorial` (out): It does not teach how to write a contribution: that belongs to the reference and to each module's documentation. It ends by pointing there, and stops.
+- `not-a-tutorial` (out): It does not teach how to write a contribution: that belongs to the reference and to each module's documentation. It ends by pointing at that section of the same page, and stops.
 - `beside-the-slots` (out): `feature/site-slot-index` answers what can be replaced, this section what can be added without replacing anything. Neither restates the other, and a reader of one can reach the other.
-- `locations-are-elsewhere` (out): The three locations a contributing module may live in (`feature/local-extension`) are deliberately absent: a second mechanism in the figure is how the empty register gets dropped to make room. `reference.html` carries them, and the section points there.
+- `locations-are-elsewhere` (out): The three locations a contributing module may live in (`feature/local-extension`) are deliberately absent: a second mechanism in the figure is how the empty register gets dropped to make room. They are in the documentation of the repository.
 
 ## Rules
 
@@ -36,8 +37,8 @@
 
 ### place: Where the section sits
 
-- `after-the-composer`: `#extends` stands after `#composer` and before `#modules`: the visitor meets additions as a choice, then the mechanism behind it, then what exists; `#install` closes.
-- `not-next-to-the-slots`: It is not placed between `#slots` and `#composer`, whose adjacency carries the composer's "Same index as above" and the comparison of their fills. Nor is it folded into `#slots`, which would then answer two questions.
+- `before-writing-a-module`: `#extends` stands on the reference page, after the rules of code and just before how to write a module: whoever reads it is about to extend something, and the next section says how.
+- `not-for-a-newcomer`: It is neither on the home page nor beside `#slots`: a newcomer first needs what can be replaced, and the mechanism is for whoever already uses ScrumIA. It links to `#slots`.
 - `three-beats`: The claim in one line, then the figure, then one real table. A reader who stops after the first has still received the argument; the third keeps the second honest, because a diagram of a mechanism nobody sees running is a claim with a picture on it.
 
 ### figure: What the drawing shows

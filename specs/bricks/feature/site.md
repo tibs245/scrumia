@@ -4,6 +4,10 @@
 - area: The site
 - part: feature/site-ground-and-shell
 - part: feature/site-home-page
+- part: feature/site-start-page
+- part: feature/site-studio-page
+- part: feature/site-composer
+- part: feature/site-extends-map
 - part: feature/site-module-pages
 - impact: 3
 - usage: 3
@@ -16,7 +20,7 @@
 ## Scope
 
 - `two-languages` (in): Every page exists in English and in French.
-- `the-guides` (out): How to use ScrumIA from day to day is in the documentation of the repository, not on these pages.
+- `the-guides` (out): How to use ScrumIA from day to day is in the documentation of the repository. These pages take a newcomer to a first feature, and point there for the rest.
 
 ## Rules
 

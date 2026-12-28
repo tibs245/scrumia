@@ -4,7 +4,7 @@
 - `no-rule-of-its-own` [1ef73330]: It has no business parent: no app feature implements this concept, and this page only shows it.
 - `the-section` [ffa363d6]: On the home page, each row shows what answers its slot in this repository, or that nothing does. Opening a row shows that answer.
 - `six-real-rows` [e480f3fe]: No invented row is added to the six real ones.
-- `slot-stays-untranslated` [980b3a75]: The word "slot" stays untranslated in the French copy: it is the site's own term, not a word awaiting translation.
+- `slot-reads-in-french` [b12719de]: In French a slot is called « emplacement ». The six names stay as the configuration writes them.
 - `intro-states-the-rule` [b355b7a9]: The opening sentence says what a slot is and what an empty one means, without counting the empty ones. It keeps the honest words: nothing is faked in their place.
 - `opens-without-javascript` [f6095e55]: With JavaScript off or failed, all six rows stay readable, and opening one closes the row that was open.
 - `empty-in-words` [2b6155b5]: A slot that nothing fills reads "nothing installed" in words. The dashed line only supports these words.

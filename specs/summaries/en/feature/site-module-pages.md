@@ -17,7 +17,7 @@
 - `absence-drawn-as-an-empty-slot` [69556f6b]: A register nobody contributes to is drawn as an empty slot with a dashed outline, never as a loss: it is an answer.
 - `module-names-in-text-colour` [90b04910]: Module names keep the text colour, and take the accent only on hover or keyboard focus.
 - `no-module-card` [4ab2cce9]: These two parts never draw a module as a card, which would look heavier than the module the page is about.
-- `reached-from-index-and-reference` [bfbce5e9]: You reach each module's page from its card on the home page and from its name on the reference page.
+- `reached-from-the-catalogue` [6afb468a]: You reach the page of each module from its card in the catalogue, and come back to it.
 - `from-the-manifest, from-the-skills-directory` [47da4e85]: Names, versions and keywords come from the marketplace manifest, and skills from their files: nothing is retyped or counted by hand.
 - `from-the-name` [3bed7913]: The install command and the source link follow from the name alone, one rule for every page.
 - `from-the-declarations` [fdc48686]: Connections come from the declarations of every module in the marketplace, even those this repository does not run.
@@ -26,14 +26,14 @@
 - `language-root` [2840bbc9]: Module pages sit below their language's root, and their back links lead to both roots.
 - `in-the-sitemap` [7c11a448]: The list of pages given to search engines holds every module page, in both languages.
 - `build-input-in-the-published-tree` [5c9a8776]: The modules file is not a page, but it is published with the site, which has no preparation step.
-- `links-computed` [6182dbd0]: Each link to a module is computed from the same list as the emojis, never typed by hand, and an unknown name fails the build.
-- `cards-still-hand-written` [bd98a830]: The text of module cards on the home page stays hand-written: only its address is generated.
+- `links-computed` [d65b18dd]: Each link to a module is computed from the same list as the emojis, never typed by hand, and an unknown name fails the build.
+- `cards-are-generated` [bc3f5756]: The cards write themselves: a module added to the list has its card, with the sentence of its own page.
 - `not-in-the-manifest` [97c345ed]: Emoji and slot are not in the marketplace manifest, which strict validation would reject. A check compares both files to keep one source.
 - `silent-gap-becomes-a-red-build` [a3203ca2]: The build fails when a module is missing from a translation or from the modules file, when an entry names an unknown module, or when an emoji is used twice.
 - `pairs-are-checked` [5c216eb9]: The build fails when a suggested link names an absent module or the module itself. It also fails when a suggested link has no text in either language.
 - `facts-escaped` [8ae8a1d6]: Names from the marketplace manifest or the skills are escaped before entering HTML, even when they are safe today.
 - `broken-strings-reported-once` [ff0a5e93]: A damaged text file gives one clear error message.
-- `root-is-read-at-call-time` [061617fb]: The generator reads the folder it is given at that moment. The home page drawing always reads the real project.
+- `root-is-read-at-call-time` [d71140b5]: The generator reads the folder it is given at that moment. The drawing of the reference page always reads the real project.
 - `whole-marketplace-for-a-module-page` [b26dbbf0]: A module page reads every module in the marketplace, while the site's connections map reads only the modules the project chooses.
 - `one-template-one-source` [025cfe27]: Each module has one page per language, from a single template with its install command and link. The generator counts neither modules nor languages.
 - `gap-in-the-prose-fails` [5c947287]: The build fails when a text is missing in one language, when a module and its translation file do not match, or when a text is never used.
@@ -42,9 +42,8 @@
 - `testable-with-a-stub` [523db03c]: The generator runs with a minimal test template, independent of any design decision.
 - `malformed-strings-reported` [52a6cf42]: A malformed translation is reported once, as a clear error line, with no raw trace.
 - `manifest-facts-escaped` [fb51f6d0]: Names from the marketplace manifest and the skills are escaped, however reliable they are.
-- `reachable-from-the-index` [2622dfe9]: On the home page, a click on any module card opens its page, in either language.
-- `index-link-generated, reference-link-generated` [a06d02ce]: Links to modules, on the home page and on the reference page, are computed and never typed by hand.
-- `reachable-from-the-reference` [14e35bd5]: From the reference page, you open a module, come back, and find it again.
+- `reachable-from-the-catalogue` [00062f0e]: In the catalogue, choosing any card opens the page of the module, in both languages.
+- `link-generated` [ed37cb93]: No link to a module is typed by hand, and a module on no shelf stops the build.
 - `plugs-into-is-derived` [04e38145]: Each register links its modules to their pages, derived from declarations. Without a contributor, a register says so in words. A module with no declaration has no section.
 - `goes-well-with-cannot-be-invented` [949b7834]: Without a shared register, a line names the neighbouring modules, each linked, and the situation calling for them. An unknown name fails the build. With nothing to say, no section.
 - `root-read-at-call-time` [e58be06b]: The generator reads the root given at call time, not the one seen at startup.

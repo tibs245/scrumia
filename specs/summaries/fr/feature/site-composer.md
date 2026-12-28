@@ -1,4 +1,4 @@
-# Le composeur de la page d'accueil [ad7b57b6]
+# La page pour composer un projet [db4ae92b]
 
 - `### choosing` [90c9874d]: Choisir dans chaque ligne: Ce que vous prenez, emplacement par emplacement, et ce que coûte un vide.
 - `### additions` [8bfdd9fc]: Les modules en plus: Les modules hors des six, et celui que vous pouvez nommer.
@@ -8,7 +8,7 @@
 
 - `value` [28dd0e2e]: Le visiteur compose son propre choix et repart avec les commandes pour l'installer.
 - `measure` [c4a465f8]: Pas mesuré : on ne sait pas jusqu'où les visiteurs vont.
-- `what-it-does-not-own` [20cd97a2]: Hors champ : ni la composition de ce dépôt ni son parcours ne sont montrés ici. Cet écran applique les règles sans les recopier.
+- `what-it-does-not-own` [e5aaa6dc]: Hors champ : ce que ce projet utilise lui-même, les sept étapes et le catalogue des modules. Cet écran applique les règles sans les recopier.
 - `not-executed-by-ci` [8981c406]: Le composeur n'est pas exécuté en intégration continue. Ce qui le vérifie à la place est décrit dans la fonctionnalité de socle.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [47f75fe9]: Chaque emplacement peut rester vide, et son prix est dit, sans jamais laisser croire que les agents tombent en panne. Pour le code, vous ne cochez rien. Un emplacement jamais proposé n'est jamais une absence choisie.
 - `additions-are-offered-not-asked` [38aa3c2c]: Les modules sans emplacement sont proposés après les six. N'en choisir aucun reste complet. Le noyau n'en fait pas partie.
@@ -40,7 +40,7 @@
 - `keyboard-and-both-languages` [ca75e70e]: Au clavier, on parcourt tout le composeur, les flèches restant dans un seul emplacement, en anglais comme en français.
 - `two-accordions` [3c53f14d]: Ouvrir une ligne du sommaire ou du composeur ne ferme jamais une ligne de l'autre.
 - `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [63469858]: Un module propre n'apparaît que dans le fichier, sans commande d'installation. Un outil de suivi propre reste une absence commentée, et non un refus.
-- `choosing-without-javascript, free-entry-absent-without-script` [3bd7fb29]: Sans script, choisir une option met à jour le remplissage, et le champ libre n'apparaît pas. Avec script, il est la dernière option et ne s'ouvre qu'une fois coché.
-- `fills-read-as-decisions` [c20a83f9]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
+- `choosing-without-javascript, free-entry-absent-without-script` [79b7ec6e]: Sans script, choisir une option met à jour le remplissage, et le champ libre n'apparaît pas. Avec script, il est la dernière option et ne s'ouvre qu'une fois coché.
+- `fills-read-as-decisions` [15a42fa8]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
 - `extended-past-the-six` [9a9fdf91]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
 - `refusal-says-how-to-write-it, refused-key-explained` [657cf10c]: Un nom de module refusé dit pourquoi, et montre comment l'écrire.

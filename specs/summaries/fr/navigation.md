@@ -3,8 +3,8 @@
 - `choose-modules.goal` [be89eb6b]: Repartir avec un assemblage de modules qui convient à son projet
 - `choose-modules feature/site-hero.reading-order` [4603f038]: Lit ce que c'est, et continue.
 - `choose-modules feature/site-composer.implementation-is-per-app` [3242294b]: Choisit un module pour chaque besoin, et voit ce que coûte un besoin laissé vide.
-- `choose-modules feature/site-extends-map.three-beats` [2f016f92]: Comprend comment un module en complète un autre.
 - `choose-modules feature/site-module-pages.two-sections-two-forms` [9868b88e]: Vérifie ce qu'un module complète avant de l'installer.
+- `choose-modules feature/site-start-page.one-step-one-action` [6dd157b0]: Installe, étape par étape.
 - `settle-and-share.title` [42c66420]: Trancher une question et partager la réponse
 - `settle-and-share.who` [ccad478d]: La personne qui décide, sans connaître git
 - `settle-and-share.goal` [9e52d2f3]: Répondre à ce qui l'attend, et donner la réponse aux autres
@@ -23,12 +23,18 @@
 - `understand-a-feature feature/studio-map.relations` [0505754b]: Voit ce qu'elle partage, et avec quelles fonctionnalités.
 - `understand-a-feature feature/studio-analysis.bar` [1278e188]: Voit ce qui prend de la place, et ce qu'est chaque partie.
 - `feature/decision-register > feature/studio-map` [8299517c]: on ouvre une brique que la réponse concerne
-- `feature/site-composer > feature/site-extends-map` [e4c2f26b]: on descend dans la page
-- `feature/site-extends-map > feature/site-module-pages` [671b9771]: on choisit un module dans la liste qui suit
-- `feature/site-hero > feature/site-composer` [b03bc03a]: on clique sur le bouton plein
+- `feature/site-extends-map > feature/site-module-pages` [77c5019b]: on suit le lien vers le catalogue
+- `feature/site-hero > feature/site-start-page` [b03bc03a]: on choisit le bouton plein
+- `feature/site-home-page > feature/site-start-page` [b33ffcc6]: on choisit la première carte
+- `feature/site-home-page > feature/site-composer` [21e54834]: on choisit la deuxième carte
+- `feature/site-home-page > feature/site-studio-page` [2ab284ce]: on suit la partie des nouveautés
+- `feature/site-composer > feature/site-module-pages` [af499f62]: on choisit un module dans le catalogue, plus bas
+- `feature/site-composer > feature/site-start-page` [47193d1c]: on copie les commandes
+- `feature/site-start-page > feature/site-composer` [71da5501]: on préfère choisir ses modules soi-même
+- `feature/site-start-page > feature/site-studio-page` [d5dd0433]: on demande quel fichier télécharger
 - `feature/site-hero > feature/site-run-horizon` [e4c2f26b]: on descend dans la page
 - `feature/site-run-horizon > feature/site-slot-index` [e4c2f26b]: on descend dans la page
-- `feature/site-slot-index > feature/site-composer` [e4c2f26b]: on descend dans la page
+- `feature/site-slot-index > feature/site-composer` [063c54d9]: on suit la carte qui choisit les modules, plus bas
 - `feature/studio-analysis > feature/studio-map` [3ad1cd8c]: on lit une fonctionnalité ou une de ses briques
 - `feature/studio-branches > feature/studio-map` [db464d84]: on ouvre une brique modifiée
 - `feature/studio-branches > feature/decision-register` [c9f19c8d]: on ouvre une décision de la branche

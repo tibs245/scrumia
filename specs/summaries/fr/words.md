@@ -214,8 +214,6 @@
   - Vérifié en comptant
 - Cite rules by name in what the audits print
   - Citer les règles par leur nom dans les audits
-- Claude Code plugin marketplace
-  - Catalogue de plugins Claude Code
 - Colour ( ) (o) ( )
   - Couleur ( ) (o) ( )
 - Colour (o) ( ) ( )
@@ -542,8 +540,6 @@
   - Comme l'interface
 - Same as the system
   - Comme le système
-- Scoping, specs, tickets, code, reviews: each one a Claude Code plugin…
-  - Cadrage, specs, tickets, code, relectures : chacun est un plugin Claude Code…
 - Screen 16
   - Écran 16
 - ScrumIA
@@ -554,8 +550,6 @@
   - Rechercher Ctrl K
 - See
   - Voir
-- See a full run
-  - Voir un déroulé complet
 - See also:
   - Voir aussi :
 - See its relations
@@ -674,8 +668,6 @@
   - La feuille de route
 - The run of seven steps
   - Le déroulé en sept étapes
-- The run of seven steps, then the slots…
-  - Le déroulé en sept étapes, puis les emplacements…
 - The same three facts, in sentences…
   - Les trois mêmes faits, en phrases…
 - The settings of shop
@@ -842,8 +834,6 @@
   - Vous donnez votre accord
 - You state the problem…
   - Vous posez le problème…
-- Your project,
-  - Votre projet,
 - [ ] One write queue
   - [ ] Une seule file d'écriture
 - [ ] scrumia-rules &nbsp; [ ] scrumia-tdd &nbsp; [ ] …
@@ -880,8 +870,6 @@
   - exploration
 - for what can be replaced; writing a contribution is the
   - pour ce qui peut être remplacé ; écrire un apport revient au
-- human touchpoints
-  - moments humains
 - implement
   - écrire le code
 - implement ·······
@@ -890,8 +878,6 @@
   - code
 - main, on screen
   - main, à l'écran
-- modules shipped
-  - modules livrés
 - needs a note
   - demande une note
 - no contribution
@@ -944,8 +930,6 @@
   - le dessin
 - the menu
   - le menu
-- the ring
-  - l'anneau
 - the third is not ready, it stays
   - le troisième n'est pas prêt, il reste
 - tracker
@@ -960,10 +944,6 @@
   - quel format de date dans l'export ?
 - yes
   - oui
-- your modules.
-  - vos modules.
-- your workflow,
-  - votre déroulé,
 - || Medium impact
   - || Impact moyen
 - ········ scrumia-design
@@ -1296,3 +1276,25 @@
   - Pour aller plus loin
 - Treated
   - Traité
+- Run a project
+  - Menez un projet
+- with AI agents,
+  - avec des agents,
+- and stay in charge.
+  - sans perdre la main.
+- Version 1.0, with ScrumIA Studio
+  - Version 1.0, avec ScrumIA Studio
+- ScrumIA gives Claude Code a way of working…
+  - ScrumIA donne à Claude Code une façon de travailler…
+- Get started
+  - Commencer
+- Download the studio
+  - Télécharger le studio
+- the ring, and the six slots around it
+  - l'anneau, et les six emplacements autour
+- modules
+  - modules
+- moments when you decide
+  - moments où vous décidez
+- What is new, then the seven steps…
+  - Les nouveautés, puis les sept étapes…

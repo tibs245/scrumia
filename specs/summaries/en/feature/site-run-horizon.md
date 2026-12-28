@@ -4,9 +4,9 @@
 
 - `value` [6743a9b3]: Without reading a word, visitors see how work is split: three steps for a person, four for an agent.
 - `measure` [cac8ae11]: Not measured: neither scrolling nor time spent.
-- `what-it-does-not-own` [89e946b7]: The development flow owns the steps, and this section only shows them. The module legend and module pages belong to other features.
+- `what-it-does-not-own` [0ad850ba]: The development flow owns the steps, and this section only shows them. The module legend and module pages belong to other features.
 - `drawn-by-its-component` [157de9ab]: Each step is drawn to the component specification: two variants, a text length limit, and what is forbidden.
-- `the-section` [8e70f226]: The section sits between the top of the page and the list of slots. Nothing in it is a button: you only read it.
+- `the-section` [a58c5a1b]: The section sits between the top of the page and the list of slots. Nothing in it is a button: you only read it.
 - `legend-in-digits` [d6de7a3e]: The legend sits close to the run. It gives the count in digits, "3 of 7" and "4 of 7", never by position.
 - `three-moments` [1d9f0ac7]: Below the legend, the three human steps are also written out in sentences.
 - `one-hairline` [b3ab5ce5]: The run is one thin line, with human steps above it and agent steps below. It is not seven boxes.

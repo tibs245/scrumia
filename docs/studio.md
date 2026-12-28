@@ -55,15 +55,29 @@ Reading takes the language, the letters (OpenDyslexic among them), the size and 
 
 ## Installing it
 
-Two programs, built from this repository. Both need Rust, and Node 22 or newer with npm.
+Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases/latest).
 
-The command, which agents and checks need:
+**The window**, for whoever reads and decides:
+
+| Your machine | The file | The first time |
+|---|---|---|
+| Windows | the one ending in `-setup.exe` | “More info”, then “Run anyway” |
+| Mac | the one ending in `.dmg` | System Settings, “Privacy & Security”, then “Open Anyway” |
+| Linux | `.AppImage`, `.deb` or `.rpm` | make the `.AppImage` executable |
+
+The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. Only Linux has been tried: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
+
+**The command**, `scrumia-spec`, which agents and checks need: take the archive named after your system, and put the program it holds in a folder of your `PATH`.
+
+### Building them
+
+Both need Rust, and Node 22 or newer with npm.
 
 ```bash
 cargo install --git https://github.com/tibs245/scrumia --branch scrumia-2027 scrumia-spec
 ```
 
-The window, from a clone. Only Linux has been tried; [what each system needs](../studio/README.md#window) is in the studio's own README.
+The window, from a clone; [what each system needs](../studio/README.md#window) is in the studio's own README.
 
 ```bash
 cargo run --release --manifest-path studio/Cargo.toml -p scrumia-studio -- <folder of the project>

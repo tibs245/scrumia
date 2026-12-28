@@ -1,0 +1,9 @@
+- `value` [f3376dc1]: From nothing installed to a first feature described, on one page.
+- `measure` [a453d8fc]: Not measured: we watch a newcomer follow the page.
+- `why-is-elsewhere` [ede6dead]: What ScrumIA is stands on the home page. Here, only what to do.
+- `what-is-needed-first` [5e15d6d7]: The tools you need come first, with what you lose without each.
+- `one-step-one-action` [bb31c39b]: Five steps, in order. Each has one action and its command.
+- `commands-really-exist, no-invented-command` [04feda32]: Every command shown really exists, and a test checks it.
+- `restart-is-a-step` [946d3b54]: Restarting Claude Code is a step: forgetting it fails without a message.
+- `former-version` [ae08c5f6]: A project on the former version finds what to do, or how to wait.
+- `first-feature` [f035c458]: After the five steps, an agent asks its questions about your feature.
