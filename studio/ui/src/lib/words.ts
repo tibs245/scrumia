@@ -68,7 +68,7 @@ export const FR: Record<string, string> = {
   Git: "Git",
   "Claude Code": "Claude Code",
   "Keeps the history. Without it: no branches, nothing recorded, nothing sent.":
-    "Garde l'historique. Sans elle\u00a0: pas de branches, rien d'enregistré, rien d'envoyé.",
+    "Garde l'historique. Sans lui\u00a0: pas de branches, rien d'enregistré, rien d'envoyé.",
   "Finds, installs and updates the modules, and translates a decision when you ask.":
     "Trouve, installe et met à jour les modules, et traduit une décision quand vous le demandez.",
   "Reading the modules": "Lire les modules",
