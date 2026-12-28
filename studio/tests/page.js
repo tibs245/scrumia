@@ -206,7 +206,15 @@ async function soon(read, expected, says) {
       await page.locator("#drawer h2", { hasText: "The roadmap" }).waitFor();
       const widths = await page.locator("[data-map] [data-node]").evaluateAll((all) => all.map((n) => n.clientWidth));
       assert.ok(Math.min(...widths) >= 200, `names squeezed in ${Math.min(...widths)}px beside the drawer`);
-      await page.getByRole("button", { name: "Close" }).click();
+      // In one go: the drawer gives the keyboard back a moment later, and must not take it from where one went meanwhile.
+      const kept = await page.evaluate(async () => {
+        document.querySelector("#drawer [aria-label=Close]").click();
+        const to = document.querySelector("nav a");
+        to.focus();
+        await new Promise((r) => setTimeout(r, 200));
+        return document.activeElement === to;
+      });
+      assert.ok(kept, "a closed drawer takes the keyboard back from where one went");
       await soon(() => page.locator("#drawer").count(), 0);
 
       // A new screen takes the focus: what follows is about someone who then moves it.
