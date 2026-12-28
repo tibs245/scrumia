@@ -11,6 +11,14 @@ This is the composition I use. Yours will likely differ, and that is the point.
 
 ## Quick start
 
+The shortest way is to let your agent do it. Open Claude Code in the folder of your project, new or not, and paste:
+
+```
+Read all of https://tibs245.github.io/scrumia/llms.txt (with curl, not a summary) and follow it to add ScrumIA to this project. Ask me before you install or write anything, one question at a time.
+```
+
+It installs the modules, sets them up and writes the first specs with you. By hand, it goes like this.
+
 In Claude Code:
 
 ```

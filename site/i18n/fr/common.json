@@ -48,5 +48,7 @@
   "mods_g_craft": "Une façon d'écrire le code",
   "mods_g_session": "Des panneaux dans Claude Code",
   "mod_slot_base": "le socle, requis",
-  "mod_experimental": "expérimental"
+  "mod_experimental": "expérimental",
+  "copy": "Copier",
+  "copied": "Copié ✓"
 }

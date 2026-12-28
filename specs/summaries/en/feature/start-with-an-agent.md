@@ -1,0 +1,12 @@
+- `value` [6880e625]: Paste one sentence to your agent, answer its questions: your project is ready and its first specs are written.
+- `measure` [b669d5b3]: Not measured: we watch a newcomer paste the prompt.
+- `skills-do-the-work` [bd856962]: The modules do the work. The guide only says which one, and when.
+- `one-guide-on-the-site, names-what-exists` [b8998e21]: Your agent follows one page of the site. It speaks your language, and a test checks that all it names exists.
+- `two-starting-points` [864017b5]: Two prompts: one for a new project, one for a project that has code.
+- `same-prompts-everywhere, one-wording` [c4ceffb1]: The site and the studio give the same prompts.
+- `asks-before-acting, starts-by-asking` [5956414e]: Your agent asks before it installs or writes anything, one question at a time. It never asks for a key.
+- `goes-on-after-the-restart, whole-path` [6d0086a7]: Halfway, you restart Claude Code and paste the same prompt: it goes on from there.
+- `new-project-by-a-first-slice` [2bf537e5]: A new project starts with your idea, then its first features.
+- `existing-project-by-area` [195e73f3]: With code already there, you correct the list of features first. Then the specs come one area at a time, and you read each.
+- `code-is-not-intention` [386677a5]: The code says what is done, not what was wanted. What looks wrong is a question for you.
+- `studio-is-offered` [2d9153fc]: At the end, the studio is offered. You can say no.

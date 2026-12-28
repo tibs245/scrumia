@@ -1,6 +1,7 @@
 - `value` [f3376dc1]: From nothing installed to a first feature described, on one page.
 - `measure` [a453d8fc]: Not measured: we watch a newcomer follow the page.
 - `why-is-elsewhere` [ede6dead]: What ScrumIA is stands on the home page. Here, only what to do.
+- `agent-first, prompt-is-copied` [2d5b1b42]: Two prompts to copy have your agent do it all, for a new project or one that has code.
 - `what-is-needed-first` [5e15d6d7]: The tools you need come first, with what you lose without each.
 - `one-step-one-action` [bb31c39b]: Five steps, in order. Each has one action and its command.
 - `commands-really-exist, no-invented-command` [04feda32]: Every command shown really exists, and a test checks it.

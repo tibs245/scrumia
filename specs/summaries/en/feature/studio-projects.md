@@ -10,13 +10,14 @@
 - `nothing-of-the-former-one` [9299ec18]: When another project opens, nothing of the former stays on screen.
 - `project-and-branch-always-shown` [c43ef6eb]: One wide button at the top of the menu names the project and its branch. It lists your projects, adds one, and leads to the branches.
 - `added-by-choosing-its-folder` [79395e7e]: You add a project by choosing its folder, or by pasting its address.
+- `no-project-yet` [4121c899]: No project yet? Two prompts to copy have your agent make one of your folder.
 - `known-projects` [39d66185]: One card per project, with its branch and its folder.
 - `settings-of-the-project` [cf1c36ad]: The settings of the project have their own screen.
 - `file` [42b02bd0]: The list is one file, beside your preferences.
 - `last-one-first` [d218b062]: The last project opened is first, and each is there once.
 - `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
 - `without-specs-yet` [2ba14375]: A project set up for ScrumIA opens even before it has specs.
-- `not-a-project-is-said` [a95d2e96]: A folder that is not a project is said, and the window stays where it was.
+- `not-a-project-is-said` [495ee236]: A folder that is no project is told, the window stays where it was and shows the two prompts.
 - `a-folder-made-by-another-is-asked-about, asked-once` [c5f1a8b9]: A folder may bring commands git would run on your machine. The window shows them and asks whether you trust who made it.
 - `asked-again-when-it-changes, asked-again` [f05aa8de]: The window asks again only when one of these scripts is new or has changed, and shows what moved. Nothing is done before your answer.
 - `what-arrives-does-not-run-first, arrived-and-waiting` [fe85fcd9]: A script that arrives with other people’s changes does not run before you were asked.

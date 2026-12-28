@@ -1,0 +1,119 @@
+# ScrumIA
+
+> ScrumIA runs a project with Claude Code: specs the agents read, tickets, roles, and ways of coding, each a module that can be replaced. ScrumIA Studio is the window where people read and decide. This file is for an agent: follow it to set ScrumIA up in a new project, or in one that already has code.
+
+You are the agent. The person asked you to follow this file. Speak their language, in plain words.
+
+- Ask before you install, write, commit or send anything. Ask one question at a time, with your own suggestion.
+- Never ask for a password or a key in the chat, and never write one in a file.
+- What you cannot find out is a question for the person, never an answer you make up.
+- Each skill named here carries its own instructions. Load it, and follow it rather than this summary.
+
+## Where to start
+
+Look at the folder, then take the first line that is true. It works again after a restart: nothing has to be remembered.
+
+| What you see | Go to |
+|---|---|
+| `scrumia-core` is not enabled in `.claude/settings.json` | Step 1 |
+| It is enabled, and you have no skill `scrumia-core:scrumia-init` | The restart is missing: the end of step 2 |
+| No `.scrumia/config.yaml` | Step 3 |
+| `specs/bricks/feature/` is empty or absent | Step 4 |
+| An existing project of which some features have no spec yet | Step 4, "The project has code" |
+| All of it is there | Step 5, then `/scrumia-core:next` |
+
+A project that has a `features/` folder written by ScrumIA 0.6 keeps working as it is: read the migration guide, at the end, before anything else.
+
+## Step 1: look, and propose
+
+Change nothing yet. Check, and say in one list what is missing and what is lost without it:
+
+- `git`, and a git repository. Without one, offer `git init`.
+- `jq`, and `yq` or Python 3 with PyYAML: the modules cannot be read without them.
+- `gh`, signed in: only for tickets and reviews on GitHub.
+- A clean `git status`. If it is not, ask the person to record their work first, so that yours can be told apart.
+
+Then find the apps of the repository and what each is written with. Read the modules on offer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/tibs245/scrumia/main/.claude-plugin/marketplace.json
+```
+
+Propose the fewest that serve this project, each with its reason in one line:
+
+- To start: `scrumia-core`, `scrumia-specs` and `scrumia-discovery`.
+- When they work with tickets on GitHub: `scrumia-github-project`, then `scrumia-teams`.
+- For each app, the module of what it is written with, when there is one.
+- The others can wait, and a module is added at any time.
+
+## Step 2: install
+
+Once the person agrees, in the root of the repository:
+
+```bash
+claude plugin marketplace add tibs245/scrumia --scope project
+claude plugin install scrumia-core@scrumia --scope project
+```
+
+The second line once for each module chosen. This writes `.claude/settings.json`, which the whole team shares.
+
+New modules load only when a session opens. Stop here, and ask the person to close Claude Code, open it again in this folder, and give you the same prompt. Nothing is lost.
+
+## Step 3: configure
+
+Load the skill `scrumia-core:scrumia-init`. It writes `.scrumia/config.yaml`, lets each module set itself up, and writes in `CLAUDE.md` what the agents have to know. For the specs, propose the areas of the product yourself, three to six, from what you read.
+
+The specs are checked by a program apart, `scrumia-spec`. When `scrumia-spec check` says it is missing, offer to add it: the archive for this system is on the releases page, at the end. The specs can be written without it, but nothing checks them.
+
+Offer to record this step in git before going on.
+
+## Step 4: the first specs
+
+### The project is new
+
+1. Load `scrumia-discovery:scrumia-brainstorm` with the idea of the person. It ends when the problem, for whom and the expected result fit in three lines they accept.
+2. Load `scrumia-discovery:scrumia-split`. It writes the features, and creates tickets only when there is a place for them.
+3. Stop at a first slice that can be used. The rest are ideas to keep, with `scrumia-specs:scrumia-proposal`.
+
+### The project has code
+
+1. **List.** Go through the screens, the routes, the commands, the scheduled work, the tests and the documents. Make one list: each feature named by what a person gets from it, in one sentence, with the files it comes from, sorted by area. Show it. The person corrects it, and says where to begin.
+2. **Write one.** Load `scrumia-specs:scrumia-brick` and write a single feature. Let the person read it, and agree on its tone and its detail before the others.
+3. **Write the others, one area at a time.** A rule that two features follow is written once and included by both. After each area run `scrumia-spec check`, say what was written, and let the person read before the next. The list says how much is left. They may stop anywhere: a part of the specs already helps.
+
+The code shows what is done, not what was wanted:
+
+- Write the rules as they are today, and check each against the code or a test.
+- A rule that looks like a mistake, and a reason nobody wrote down, are questions: `scrumia-specs:scrumia-decision`.
+- Change no code, and delete no former document without a yes.
+
+## Step 5: the studio, if they want it
+
+Ask: "Would you like the window to read all this, answer the questions and change the specs yourself?" On a yes:
+
+1. Say which file to download for their system, from the releases page: `.dmg` for a Mac, `-setup.exe` for Windows, `.AppImage`, `.deb` or `.rpm` for Linux. The files may not be signed yet, so the system may warn: the page of the studio says what to answer.
+2. They open it, and choose the folder of the project.
+3. The screen "This machine" says which commands are missing. A key for GitHub is typed there by the person, never given to you.
+4. Offer to show the links and the documents of the project in it, in `.scrumia/config.yaml`:
+
+```yaml
+settings:
+  studio:
+    links:
+      Public site: https://example.org
+    documentation:
+      Architecture: docs/architecture.md
+```
+
+## To finish
+
+Say in a few lines what is installed, which specs exist, and which questions wait for the person. Then name one thing to do next: `/scrumia-core:next` finds it at any time, and `/scrumia-specs:feature` describes a new feature.
+
+## Links
+
+- [Get started](https://tibs245.github.io/scrumia/start.html): the same path, for a person
+- [The modules](https://tibs245.github.io/scrumia/reference.html): each with what it does and what it goes with
+- [The studio](https://tibs245.github.io/scrumia/studio.html): what one does in it, and how to install it
+- [Releases](https://github.com/tibs245/scrumia/releases/latest): the studio, and `scrumia-spec` for each system
+- [From 0.6 to 1.0](https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md): what to do in a project on the former version
+- [The code](https://github.com/tibs245/scrumia)

@@ -1192,6 +1192,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* ---------- The two files you take away ---------- */
 
+.artifacts + p { margin-top: var(--space-5); }
 .artifacts {
   display: grid; gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1207,6 +1208,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .artifact-name { color: var(--text); text-transform: uppercase; }
 .artifact-role { color: var(--text-faint); flex: 1 1 auto; letter-spacing: normal; text-transform: none; }
 .artifact pre { margin: 0; max-height: 380px; overflow: auto; }
+/* A sentence to paste, not a file: it wraps instead of scrolling away. */
+.artifact .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Not a note in a box: a report of what the composition implies. */
 .composer-note { margin: var(--space-5) 0 0; }

@@ -12,13 +12,14 @@
 - `nothing-of-the-former-one` [ecea7182]: Quand un autre projet s'ouvre, rien de l'ancien ne reste à l'écran.
 - `project-and-branch-always-shown` [61c23e38]: Un large bouton en haut du menu nomme le projet et sa branche. Il liste vos projets, permet d'en ajouter un et mène aux branches.
 - `added-by-choosing-its-folder` [1a04b8d1]: On ajoute un projet en choisissant son dossier, ou en collant son adresse.
+- `no-project-yet` [90a0487f]: Pas encore de projet ? Deux prompts à copier demandent à votre agent d'en faire un de votre dossier.
 - `known-projects` [3fd533c8]: Une carte par projet, avec sa branche et son dossier.
 - `settings-of-the-project` [f434faf4]: Les réglages du projet ont leur propre écran.
 - `file` [64ce5572]: La liste est un fichier, à côté de vos préférences.
 - `last-one-first` [048b4a5a]: Le dernier projet ouvert est en tête, et chacun n'y est qu'une fois.
 - `passes-from-one-to-the-other` [901067b4]: Ouvrir un projet puis l'autre montre les fonctionnalités de chacun.
 - `without-specs-yet` [43342b1a]: Un projet préparé pour ScrumIA s'ouvre même s'il n'a pas encore de specs.
-- `not-a-project-is-said` [d578caf1]: Un dossier qui n'est pas un projet est signalé, et la fenêtre reste où elle était.
+- `not-a-project-is-said` [c3dd4dcc]: Un dossier qui n'est pas un projet est signalé, la fenêtre reste où elle était et montre les deux prompts.
 - `a-folder-made-by-another-is-asked-about, asked-once` [9153eb2a]: Un dossier peut apporter des commandes que git lancerait sur votre machine. La fenêtre les montre et demande si vous faites confiance à qui l'a fait.
 - `asked-again-when-it-changes, asked-again` [239198fd]: La fenêtre redemande seulement quand un de ces scripts est nouveau ou a changé, et montre ce qui a bougé. Rien n'est fait avant votre réponse.
 - `what-arrives-does-not-run-first, arrived-and-waiting` [1f3b8fc4]: Un script qui arrive avec les changements des autres ne se lance pas avant qu'on vous ait posé la question.

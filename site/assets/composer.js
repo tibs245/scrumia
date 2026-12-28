@@ -285,19 +285,6 @@
     if (live) live.textContent = button.textContent;
   });
 
-  // A copy button with no clipboard to write to is a control that lies.
-  [].forEach.call(document.querySelectorAll('.copy-btn[data-copy]'), function (button) {
-    if (!navigator.clipboard) { button.hidden = true; return; }
-    var idle = button.textContent;
-    button.addEventListener('click', function () {
-      var source = document.getElementById(button.dataset.copy);
-      navigator.clipboard.writeText(source.textContent).then(function () {
-        button.textContent = button.dataset.done || idle;
-        setTimeout(function () { button.textContent = idle; }, 1600);
-      });
-    });
-  });
-
   /* The markup already shows the default composition's two files, so this first
      pass changes nothing a reader can see. It runs anyway so that a page whose
      defaults were edited without the blocks being updated at least reads

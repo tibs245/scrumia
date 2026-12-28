@@ -84,6 +84,28 @@
   <p class="lead">From the install to your first feature, in five steps.</p>
 </header>
 
+<section id="agent">
+  <h2>Let your agent do it</h2>
+  <p>Open Claude Code in the folder of your project and paste one of these prompts. Your agent installs the modules, sets them up, opens the first brainstorming and writes the first specs. It asks before each step.</p>
+  <div class="artifacts">
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">A new project</span>
+        <button type="button" class="copy-btn" data-copy="prompt-new" data-done="Copied ✓">Copy</button>
+      </p>
+<pre id="prompt-new" class="prompt">Read all of https://tibs245.github.io/scrumia/llms.txt (with curl, not a summary) and follow it to start a new project with ScrumIA in this folder. Ask me before you install or write anything, one question at a time.</pre>
+    </div>
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name artifact-role">A project that has code</span>
+        <button type="button" class="copy-btn" data-copy="prompt-existing" data-done="Copied ✓">Copy</button>
+      </p>
+<pre id="prompt-existing" class="prompt">Read all of https://tibs245.github.io/scrumia/llms.txt (with curl, not a summary) and follow it to add ScrumIA to the project in this folder, and write the specs of what it already does. Ask me before you install or write anything, one question at a time.</pre>
+    </div>
+  </div>
+  <p>Halfway, it asks you to restart Claude Code: paste the same prompt again and it goes on from there. At the end, it offers to set up the studio. <a href="llms.txt">Read what it follows</a>, or do it yourself with the steps below.</p>
+</section>
+
 <section id="before">
   <h2>What you need</h2>
   <div class="table-wrap">
@@ -200,6 +222,8 @@ claude plugin install scrumia-core@scrumia</code></pre>
     <span>ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic. Claude Code is a trademark of Anthropic.</span>
   </div>
 </footer>
+
+<script src="assets/copy.js"></script>
 
 </body>
 </html>
