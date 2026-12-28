@@ -18,6 +18,7 @@ import { openSearch } from "~/Search";
 import { startAgain } from "~/steps";
 import { Button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
+import { Logo } from "~/ui/Logo";
 import { choice, sheet } from "~/ui/menu";
 import { Unseen } from "~/ui/text";
 import { placeOf } from "./screens";
@@ -342,9 +343,11 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
       <div className={css({ display: "flex", alignItems: "center", gap: "2" })} data-head="">
         <a
           className={css({
+            display: "flex",
+            alignItems: "center",
+            gap: "2",
             flex: "1",
             minWidth: "0",
-            px: "2",
             py: "1",
             fontFamily: "display",
             fontWeight: "strong",
@@ -352,9 +355,9 @@ export function Menu({ route, folded }: { route: Route; folded: boolean }) {
             textDecoration: "none",
           })}
           href="#/"
-          data-open=""
         >
-          ScrumIA Studio
+          <Logo />
+          <span data-what="">ScrumIA Studio</span>
         </a>
         <Button
           look="bare"

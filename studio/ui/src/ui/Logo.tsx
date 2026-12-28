@@ -2,11 +2,11 @@ import { css } from "styled-system/css";
 import { cx } from "~/lib/cx";
 
 // The mark is frozen on the night values of its tokens (design/components/mark/spec.md): this scheme is what freezes it.
-const frozen = css({ colorScheme: "dark", flex: "none", width: "36px", height: "36px" });
+const frozen = css({ colorScheme: "dark", flex: "none", width: "28px", height: "28px" });
 
 /** The mark of ScrumIA, as `site/assets/mark.svg` draws it. */
 export const Logo = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 32 32" className={cx(frozen, className)} role="img" aria-label="ScrumIA" data-logo="">
+  <svg viewBox="0 0 32 32" className={cx(frozen, className)} aria-hidden="true" data-logo="">
     <rect width="32" height="32" rx="7" fill="var(--ground)" />
     <rect x="6" y="9" width="5" height="14" rx="1.5" fill="var(--border-strong)" />
     <rect x="13.5" y="9" width="5" height="14" rx="1.5" fill="var(--accent)" />

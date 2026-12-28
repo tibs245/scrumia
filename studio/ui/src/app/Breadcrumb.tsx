@@ -10,7 +10,6 @@ import { type Route, routeOf } from "~/router";
 import { cameFrom, goBack } from "~/steps";
 import { button } from "~/ui/controls";
 import { Icon } from "~/ui/Icon";
-import { Logo } from "~/ui/Logo";
 import { reachable, screenAt } from "./screens";
 import { type Crumb, trail } from "./trail";
 
@@ -78,6 +77,7 @@ export function Breadcrumb({ route }: { route: Route }) {
   const all = trail(m, route);
   const about = screenAt(route)?.about?.(m, route.rest);
   const former = before(m, route, all);
+  if (!former && all.length < 2) return null;
   return (
     <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
       <div className={css({ display: "flex", flexWrap: "wrap", alignItems: "center", rowGap: "2", columnGap: "4", minWidth: "0" })}>
@@ -107,10 +107,9 @@ export function Breadcrumb({ route }: { route: Route }) {
           </nav>
         )}
       </div>
-      <div className={css({ flex: "none", display: "flex", alignItems: "center", gap: "2" })}>
+      <div className={css({ flex: "none", display: "flex", gap: "2" })}>
         {about && <PromptButton key={route.rest} about={about} />}
-        {live && (former || all.length > 1) && <Share at={`${route.screen}/${route.rest}`} />}
-        <Logo />
+        {live && <Share at={`${route.screen}/${route.rest}`} />}
       </div>
     </div>
   );

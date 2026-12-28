@@ -169,13 +169,13 @@ const reload = async () => {
   for (const at of ["", "map", "relations", "todo", "decisions", "proposals", "analysis", "journeys", "project", "preferences", "brick/feature/roadmap"]) {
     await go(`#/${at}`);
     await until(`the menu beside the end of ${at || "the features"}`, () => js(`
-      const [page, menu, mark] = ["main > div", "nav[aria-label=Screens]", "main [data-logo]"].map((x) => document.querySelector(x));
+      const [page, menu, mark] = ["main > div", "nav[aria-label=Screens]", "nav[aria-label=Screens] [data-logo]"].map((x) => document.querySelector(x));
       if (page.getAnimations().length || !mark || arguments[0] !== location.hash) return false;
-      const room = document.querySelector("main").getBoundingClientRect().right - mark.getBoundingClientRect().right;
+      const logo = mark.getBoundingClientRect();
       scrollTo(0, 1e6);
       const [side, last] = [menu.getBoundingClientRect(), document.querySelector("main").getBoundingClientRect().bottom];
       scrollTo(0, 0);
-      return side.top === 0 && side.height === innerHeight && (Math.abs(last - innerHeight) < 2 || document.documentElement.scrollHeight === innerHeight) && room < 40`, `#/${at}`));
+      return side.top === 0 && side.height === innerHeight && (Math.abs(last - innerHeight) < 2 || document.documentElement.scrollHeight === innerHeight) && logo.top < 40 && logo.left < 40 && logo.width > 20`, `#/${at}`));
   }
   await go("#/");
   await shows("What the product does");

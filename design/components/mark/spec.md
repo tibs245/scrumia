@@ -43,7 +43,7 @@ The same file in the first two; drawn again in the studio, part by part in its o
 | Masthead, inline | `.brand-mark` | 22px |
 | Favicon | `<link rel="icon">` | browser chrome size |
 | The studio's opening | `Opening.tsx` | 128px |
-| The studio, top right of every screen | `Logo.tsx` | 36px |
+| The studio, at the top of its menu | `Logo.tsx` | 28px |
 
 ## In the studio's opening
 

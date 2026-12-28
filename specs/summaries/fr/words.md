@@ -1332,5 +1332,5 @@
   - introuvable
 - ✓ ready
   - ✓ prête
-- [mark]
-  - [logo]
+- [mark] Studio
+  - [logo] Studio
