@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.5.1] - 2026-12-28
 ### Changed
 - `scrumia-extends` starts `jq` about three times less to read the same modules, which counts on
   Windows, where each start is slow. Its answers are the same.
