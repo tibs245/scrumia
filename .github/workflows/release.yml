@@ -88,6 +88,10 @@ jobs:
         run: |
           (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.pack.conf.json --config tauri.trial.conf.json)
           mkdir -p shots
+          command -v jq yq python3 claude gh || true
+          SCRUMIA_MODULE_DIR=plugins plugins/scrumia-core/bin/scrumia-extends --modules --json | head -c 300 || true
+          mkdir -p ~/r && cp studio/engine/src/reader/* ~/r/
+          (export SCRUMIA_JQ="$PWD/studio/target/release/scrumia-jq.exe" PATH="$HOME/r:$PATH" SCRUMIA_MODULE_DIR=plugins; time plugins/scrumia-core/bin/scrumia-extends --modules --json | head -c 300) || true
           node studio/tests/opens.js studio/target/release/scrumia-studio.exe shots
       - name: Open it as with a click, and take a picture
         if: runner.os == 'macOS'

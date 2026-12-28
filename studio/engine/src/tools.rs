@@ -43,25 +43,8 @@ pub fn reach() {
 
 /// Where the reader that comes with the studio is, for the script that passes for `jq`.
 const LENT: &str = "SCRUMIA_JQ";
-/// Windows cannot open what a bash hands over as `<(…)`: it is written in a file for the time of the call.
-const AS_JQ: &str = r#"#!/usr/bin/env bash
-# Written by ScrumIA Studio, for itself: a reader of JSON and YAML it brings, under the name its modules ask for.
-[ "${OS:-}" = Windows_NT ] || exec "$SCRUMIA_JQ" "$@"
-all=(); kept=()
-for a; do
-  case $a in
-    /dev/fd/*|/proc/*/fd/*) f=$(mktemp); cat "$a" >"$f"; kept+=("$f"); a=$(cygpath -m "$f");;
-  esac
-  all+=("$a")
-done
-"$SCRUMIA_JQ" "${all[@]}"; code=$?
-[ ${#kept[@]} -eq 0 ] || rm -f "${kept[@]}"
-exit $code
-"#;
-const AS_YQ: &str = r#"#!/usr/bin/env bash
-# Written by ScrumIA Studio, for itself: as its modules ask it, `yq -o=json . <file>`.
-exec jq --from yaml "$2" "$3"
-"#;
+const AS_JQ: &str = include_str!("reader/jq");
+const AS_YQ: &str = include_str!("reader/yq");
 
 /// Puts the reader that comes with the studio where the modules look for `jq` and `yq`, so nobody
 /// has to install them. What the person has comes first, except on Windows, where the usual `jq`

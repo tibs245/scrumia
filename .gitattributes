@@ -1,0 +1,3 @@
+# Read by a bash, on Windows too: it takes no other end of line.
+plugins/*/bin/* text eol=lf
+studio/engine/src/reader/* text eol=lf
