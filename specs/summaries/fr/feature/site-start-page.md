@@ -7,5 +7,5 @@
 - `one-step-one-action` [38ef31f6]: Cinq étapes, dans l'ordre. Chacune a une action et sa commande.
 - `commands-really-exist, no-invented-command` [fb992854]: Chaque commande montrée existe vraiment, et un test le vérifie.
 - `restart-is-a-step` [752886ca]: Relancer Claude Code est une étape : l'oublier échoue sans message.
-- `former-version` [30cc9480]: Un projet resté sur l'ancienne version trouve quoi faire, ou comment attendre.
+- `former-version` [af834d17]: Si vous venez de l'ancienne version, vous voyez quoi faire, comment mettre à jour, et comment y rester pour l'instant.
 - `first-feature` [323b9a1d]: Après les cinq étapes, un agent pose ses questions sur votre fonctionnalité.

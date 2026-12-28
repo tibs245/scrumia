@@ -46,6 +46,8 @@
   "mig5_want": "None of these",
   "mig5_where": "Update",
   "wait_title": "Not ready? Stay on 0.6",
-  "wait_p": "The former version keeps its own branch while projects move. Name it in <code>.claude/settings.json</code>, and take <code>ref</code> out the day you move.",
-  "cta_guide": "The full guide"
+  "wait_p": "The former version keeps its own branch while projects move. Remove the marketplace, add it with that branch, then install your modules again: removing it uninstalls them, and leaves the project's files alone.",
+  "cta_guide": "The full guide",
+  "update_title": "Update",
+  "update_p": "In a terminal, refresh the marketplace, then update each module you use. Restart Claude Code afterwards."
 }

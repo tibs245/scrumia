@@ -30,6 +30,8 @@ It looks at your apps, proposes modules and asks before writing. In a monorepo, 
 /scrumia-specs:feature sign in with a link
 ```
 
+Already on ScrumIA? [How to update, or stay on 0.6](docs/migrating-to-1.0.md#updating).
+
 Lost? `/scrumia-core:next` reads where the project stands and names one step.
 
 ## Where it comes from

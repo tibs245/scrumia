@@ -107,9 +107,15 @@
       </tbody>
     </table>
   </div>
+  <h3>{{update_title}}</h3>
+  <p>{{update_p}}</p>
+<pre><code>claude plugin marketplace update scrumia
+claude plugin update scrumia-core@scrumia</code></pre>
   <h3>{{wait_title}}</h3>
   <p>{{wait_p}}</p>
-<pre><code>"source": { "source": "github", "repo": "tibs245/scrumia", "ref": "maintenance/v0.6" }</code></pre>
+<pre><code>claude plugin marketplace remove scrumia
+claude plugin marketplace add "tibs245/scrumia#maintenance/v0.6"
+claude plugin install scrumia-core@scrumia</code></pre>
 
   <div class="cta-row">
     <a class="btn btn-ghost" href="https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md">{{cta_guide}}</a>

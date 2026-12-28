@@ -5,5 +5,5 @@
 - `one-step-one-action` [bb31c39b]: Five steps, in order. Each has one action and its command.
 - `commands-really-exist, no-invented-command` [04feda32]: Every command shown really exists, and a test checks it.
 - `restart-is-a-step` [946d3b54]: Restarting Claude Code is a step: forgetting it fails without a message.
-- `former-version` [ae08c5f6]: A project on the former version finds what to do, or how to wait.
+- `former-version` [51da9402]: Coming from the former version, you see what to do, how to update, and how to stay on it for now.
 - `first-feature` [f035c458]: After the five steps, an agent asks its questions about your feature.

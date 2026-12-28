@@ -27,7 +27,7 @@
 - `one-step-one-action`: Five steps, in the order they are done: add ScrumIA, describe the project, restart Claude Code, describe a feature, ask what comes next. A step holds one action and its command, ready to copy.
 - `commands-really-exist` answers `reliability`: Every command shown is one a module of the marketplace ships today, written in full with the name of its module.
 - `restart-is-a-step`: Restarting is a step of its own: modules load only when a session opens, and skipping it fails without a word.
-- `former-version`: `#migrate` tells a project on the former version what to do, line by line, and how to stay on it meanwhile. It goes away when that version is no longer kept.
+- `former-version`: `#migrate` tells a project on the former version what to do, line by line, how to update, and how to stay on it meanwhile. The commands are those that work on a machine where the marketplace is already installed. It goes away when that version is no longer kept.
 
 ## Criteria
 

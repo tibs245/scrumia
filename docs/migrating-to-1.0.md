@@ -12,7 +12,21 @@ What 1.0 changes for a project that already runs ScrumIA, what you must do, and 
 | Has `auto_merge` | [Say what may merge, as paths](#what-may-merge-without-you-is-two-lists-of-paths) |
 | Tracks its tickets on GitHub | [Turn one automation on](#github-moves-the-merged-cards) |
 | Uses `scrumia-roadmap` | [One refusal to know](#a-sprint-that-contradicts-its-tickets-is-refused) |
-| None of these | Update, and read each module's changelog |
+| None of these | [Update](#updating), and read each module's changelog |
+
+## Updating
+
+In a terminal, refresh the marketplace, then update each module you use:
+
+```bash
+claude plugin marketplace update scrumia
+```
+
+```bash
+claude plugin update scrumia-core@scrumia
+```
+
+Restart Claude Code afterwards: modules load when a session opens.
 
 ## Staying on 0.6 meanwhile
 
@@ -28,13 +42,23 @@ The `maintenance/v0.6` branch keeps the former version for the time of a migrati
 }
 ```
 
-A machine that had already added the marketplace may keep the one it knows. Add it again with its branch, then check with `/plugin` which versions are installed:
+A machine that already has the marketplace keeps the one it knows, whatever the project says. Remove it, add it with its branch, then install your modules again. **Removing it uninstalls its modules and their saved options**; your project's files do not move.
 
-```
-/plugin marketplace add tibs245/scrumia#maintenance/v0.6
+```bash
+claude plugin marketplace remove scrumia
 ```
 
-Remove `ref` the day the project moves.
+```bash
+claude plugin marketplace add "tibs245/scrumia#maintenance/v0.6"
+```
+
+```bash
+claude plugin install scrumia-core@scrumia
+```
+
+`claude plugin list` shows the versions installed.
+
+The day the project moves, take `ref` out of its settings and do the same three steps with `tibs245/scrumia`, without a branch.
 
 ## What is new
 
