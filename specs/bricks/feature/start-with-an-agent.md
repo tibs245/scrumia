@@ -1,6 +1,6 @@
 # Setting a project up with an agent
 
-- icon: hand-helping
+- icon: circle-play
 - area: Modules
 - leads: feature/studio-projects (the person wants the window)
 - reached: anywhere
