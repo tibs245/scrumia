@@ -46,8 +46,9 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     return value;
   }
   const js = (script, ...args) => call("POST", `/session/${session}/execute/sync`, { script, args });
-  async function until(what, test) {
-    for (let i = 0; i < 200; i++) {
+  async function until(what, test, seconds = 20) {
+    for (const end = Date.now() + seconds * 1000; Date.now() < end; ) {
+      if (driver.exitCode !== null) throw new Error(`the program closed by itself (${driver.exitCode}), waiting for: ${what}`);
       const got = await test().catch(() => null);
       if (got) return got;
       await new Promise((r) => setTimeout(r, 100));
@@ -97,7 +98,8 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     driver.kill();
   };
   try {
-    await until("the driver answers", () => call("GET", "/status").then(() => true));
+    // The very first start prepares the engine of the page: a slow machine takes its time.
+    await until("the driver answers", () => call("GET", "/status").then(() => true), 120);
     session = (await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } })).sessionId;
   } catch (e) { await end(); throw e; }
   const size = (width, height) => call("POST", `/session/${session}/window/rect`, { width, height });
