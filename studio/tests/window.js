@@ -82,7 +82,7 @@ case "$2 $3" in
   "update net@market") sed -i.old 's/1\\.0\\.0/1.1.0/' "${project}/modules/net/.claude-plugin/plugin.json"; rm "${project}/modules/net/.claude-plugin/plugin.json.old"; echo "Wait twice as long." > "${project}/modules/net/more.md"; echo "{}" > "${project}/machine/plugins/installed_plugins.json";;
   "marketplace add") touch "${project}/market-known";;
   "install scrumia-rhf@ours") echo "no room left" >&2; exit 1;;
-  "install scrumia-"*) name="\${3%@*}"; ln -s "${path.join(__dirname, "../../plugins")}/$name" "${project}/modules/$name";;
+  "install scrumia-"*) name="\${3%@*}"; ln -s "${path.join(__dirname, "../../plugins")}/$name" "${project}/modules/$name"; echo "{ \\"$name\\": 1 }" > "${project}/machine/plugins/installed_plugins.json";;
   *) exit 1;;
 esac
 `, 0o755);
@@ -288,7 +288,8 @@ const reload = async () => {
   await until("another address is refused", () => js("return window.refused?.includes('not one of the project')"));
   await go("#/todo");
   await shows("net asks for hologram, a part this studio does not have");
-  await shows("gone is not installed on this machine");
+  // Not one of ScrumIA: the studio installs nothing of it, and the agent is asked instead.
+  await until("what is missing is told with its prompt", () => js("const x = document.querySelector('main [data-missing]'); return !!x && /gone/.test(x.querySelector('[data-ask-agent][open]')?.innerText) && !x.querySelector('[data-install-all], [data-commands]')"));
   await shows("left was withdrawn: acme/market does not publish it");
   await shows("These features lose its rules: feature/window-lost");
   await shot("a-withdrawn-module");
@@ -618,9 +619,37 @@ const reload = async () => {
   await paste(os.tmpdir());
   await click("form [type=submit]");
   await shows("This folder holds no project");
+  // What to paste to an agent is right there, for whoever has no project yet.
+  for (const start of ["new", "existing"]) await until(`a prompt for ${start}`, () => js("return !!document.querySelector(`[data-start-with=${arguments[0]}]`)?.innerText.includes('https://tibs245.github.io/scrumia/llms.txt')", start));
+  await shot("start-with-an-agent");
   await paste(other);
   await click("form [type=submit]");
   await until("the other project is on screen", () => js("return location.hash === '#/' && document.querySelector('#project')?.textContent.startsWith('other')"));
+  // Three modules this machine lacks come in one click; the one that fails is named and stays.
+  const lacking = path.join(project, "lacking");
+  fs.cpSync(path.join(other, "specs"), path.join(lacking, "specs"), { recursive: true });
+  fs.mkdirSync(path.join(lacking, ".scrumia"));
+  const lacks = ["scrumia-rhf", "scrumia-solid-principles", "scrumia-html-css"];
+  fs.writeFileSync(path.join(lacking, ".scrumia/config.yaml"), `project:\n  repo: acme/lacking\nmodules:\n${lacks.map((x) => `  "tibs245/scrumia:${x}": {}\n`).join("")}`);
+  const lackingAs = fs.readFileSync(path.join(lacking, ".scrumia/config.yaml"), "utf8");
+  await go("#/projects");
+  await paste(lacking);
+  await click("form [type=submit]");
+  await until("the project that lacks modules is on screen", () => js("return location.hash === '#/' && document.querySelector('#project')?.textContent.startsWith('lacking')"));
+  await go("#/todo");
+  await until("they are told together", () => js("return document.querySelector('main [data-missing]')?.dataset.missing === '3' && !document.querySelector('main').innerText.includes('is not installed on this machine: what it adds')"));
+  await js("for (const d of document.querySelectorAll('[data-missing] details')) d.open = true");
+  const toCopy = await js("return [document.querySelector('[data-commands] code').textContent, document.querySelector('[data-ask-agent] p').textContent]");
+  for (const x of lacks) assert.ok(toCopy[0].includes(`claude plugin install ${x}@scrumia --scope project`) && toCopy[1].includes(`\`${x}\``), toCopy.join("\n"));
+  await shot("missing-modules");
+  await click("[data-install-all]");
+  await shows("no room left");
+  await until("only the one that failed is still missing", () => js("return document.querySelector('main [data-missing]')?.dataset.missing === '1' && document.querySelector('main [data-missing]').innerText.includes('rhf')"));
+  assert.equal(fs.readFileSync(path.join(lacking, ".scrumia/config.yaml"), "utf8"), lackingAs, "the configuration names them already");
+  await go("#/projects");
+  await paste(other);
+  await click("form [type=submit]");
+  await until("the other project is back", () => js("return location.hash === '#/' && document.querySelector('#project')?.textContent.startsWith('other')"));
   // A folder that would have this machine run its own commands is asked about, once.
   const theirs = path.join(project, "theirs");
   fs.cpSync(path.join(other, "specs"), path.join(theirs, "specs"), { recursive: true });

@@ -53,6 +53,12 @@ A drawing can be seen as a phone, half a screen or a whole one, and alone over t
 
 Reading takes the language, the letters (OpenDyslexic among them), the size and the colours you choose. Those choices are yours: they stay on your machine.
 
+## No project yet, or modules missing
+
+**My projects** holds two prompts to paste to your agent, for a new project or for one that has code: it installs ScrumIA and writes the first specs with you. Then choose the folder in the studio.
+
+When a project uses modules this machine lacks, **To do** and the settings of the project say which, with one button that installs those of ScrumIA. The commands and a prompt for your agent are under it.
+
 ## Installing it
 
 Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases/latest).

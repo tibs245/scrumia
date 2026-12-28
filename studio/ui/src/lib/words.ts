@@ -59,7 +59,33 @@ export const FR: Record<string, string> = {
   "Check again": "Vérifier à nouveau",
   "Looking at this machine…": "Vérification de cette machine…",
   "What it may do here": "Ce qu'il peut faire ici",
-  "{command} is copied. Paste it in a terminal.": "{command} est copié. Collez-le dans un terminal.",
+  "A new project": "Un nouveau projet",
+  "Read all of {guide} (with curl, not a summary) and follow it to start a new project with ScrumIA in this folder. Ask me before you install or write anything, one question at a time.":
+    "Lis en entier {guide} (avec curl, pas un résumé) et suis-le pour commencer un nouveau projet avec ScrumIA dans ce dossier. Demande-moi avant d'installer ou d'écrire quoi que ce soit, une question à la fois.",
+  "A project that has code": "Un projet qui a déjà du code",
+  "Read all of {guide} (with curl, not a summary) and follow it to add ScrumIA to the project in this folder, and write the specs of what it already does. Ask me before you install or write anything, one question at a time.":
+    "Lis en entier {guide} (avec curl, pas un résumé) et suis-le pour ajouter ScrumIA au projet de ce dossier, et écrire les specs de ce qu'il fait déjà. Demande-moi avant d'installer ou d'écrire quoi que ce soit, une question à la fois.",
+  "Not a ScrumIA project yet?": "Pas encore un projet ScrumIA\u00a0?",
+  "Your agent can prepare it with you: install the modules, set them up, and write the first specs. Open Claude Code in the folder of the project and paste one of these prompts. Then come back here and choose the folder.":
+    "Votre agent peut le préparer avec vous\u00a0: installer les modules, les régler, et écrire les premières specs. Ouvrez Claude Code dans le dossier du projet et collez un de ces prompts. Revenez ensuite ici choisir le dossier.",
+  "Copy the prompt: {title}": "Copier le prompt\u00a0: {title}",
+  "Copied. Paste it in a terminal.": "C'est copié. Collez-le dans un terminal.",
+  "Installed on this machine. A session of Claude Code that was already open has to be started again.":
+    "Installé sur cette machine. Si Claude Code était déjà ouvert, relancez-le.",
+  "These modules are declared in {file} and are not installed on this machine: {modules}. Install each one for this project, with `claude plugin install <module>@<marketplace> --scope project`. Its key in the file says where it comes from. Ask me before you add a marketplace other than tibs245/scrumia. When it is done, run `scrumia-extends --check` and tell me what is still missing.":
+    "Ces modules sont déclarés dans {file} et ne sont pas installés sur cette machine\u00a0: {modules}. Installe chacun pour ce projet, avec `claude plugin install <module>@<marketplace> --scope project`. Sa clé dans le fichier dit d'où il vient. Demande-moi avant d'ajouter une autre marketplace que tibs245/scrumia. À la fin, lance `scrumia-extends --check` et dis-moi ce qui manque encore.",
+  "The project uses them. Until they are here, what they add does not show.":
+    "Le projet s'en sert. Tant qu'ils ne sont pas là, ce qu'ils apportent ne s'affiche pas.",
+  "Install what is missing": "Installer ce qui manque",
+  "Install those of ScrumIA": "Installer ceux de ScrumIA",
+  "Those of another marketplace are installed by your agent: copy its prompt below.":
+    "Ceux d'une autre marketplace sont installés par votre agent\u00a0: copiez son prompt ci-dessous.",
+  "With commands": "Avec des commandes",
+  "Copy the commands": "Copier les commandes",
+  "Copied. Paste it in a terminal, in the folder of the project.": "C'est copié. Collez-le dans un terminal, dans le dossier du projet.",
+  "With your agent": "Avec votre agent",
+  "{n} module is not installed on this machine": "{n} module n'est pas installé sur cette machine",
+  "{n} modules are not installed on this machine": "{n} modules ne sont pas installés sur cette machine",
   "Install it from its site, then come back here.": "Installez-la depuis son site, puis revenez ici.",
   "On a Mac, the system asks before the studio reads {documents} or {desktop}. A no is changed in System Settings, Privacy & Security.":
     "Sur Mac, le système demande votre accord avant que le studio lise {documents} ou {desktop}. Pour revenir sur un refus\u00a0: Réglages Système, Confidentialité et sécurité.",

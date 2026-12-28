@@ -1,4 +1,5 @@
 import { css } from "styled-system/css";
+import { MissingModules } from "~/features/MissingModules";
 import { offerOf, tabAt, told } from "~/features/offers";
 import { rich, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
@@ -61,6 +62,7 @@ export function InstalledTab({ opened }: { opened: string | null }) {
         <Stack gap={3}>
           <Soft measure>{t("What is on, and for which folders. A click opens its settings.")}</Soft>
           <Updates />
+          <MissingModules />
         </Stack>
       }
     >

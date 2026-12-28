@@ -2,6 +2,7 @@ import { type ReactNode, useState } from "react";
 import { css } from "styled-system/css";
 import { DecisionCard } from "~/features/DecisionCard";
 import { briefly, ofIdea, Translator, useInWords } from "~/features/decisionTexts";
+import { isAbsence, MissingModules } from "~/features/MissingModules";
 import { ReadModule } from "~/features/ReadModule";
 import { cx } from "~/lib/cx";
 import { number, t } from "~/lib/language";
@@ -77,6 +78,7 @@ export function TodoScreen() {
   const shown = (all: Decision[]) => (mine ? all.filter((d) => forMe.includes(d)) : all);
   const [decisions, alone] = [shown(open), shown(chosen)];
   const [errors, looks] = [m.data.findings.filter((f) => f.error), m.data.findings.filter((f) => !f.error)];
+  const others = looks.filter((f) => !isAbsence(f));
   const inWords = useInWords();
   const reason = (p: Proposal) => (
     <Soft>
@@ -112,7 +114,8 @@ export function TodoScreen() {
         <Choices all={alone} />
       </Some>
       <Some sign="eye" title={t("To look at")} n={looks.length}>
-        <Problems all={looks} />
+        <MissingModules />
+        {others.length > 0 && <Problems all={others} />}
       </Some>
       <Some
         sign="circle-question-mark"

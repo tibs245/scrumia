@@ -272,7 +272,9 @@ fn open(root: State<Root>, asked: State<Asked>, seen: State<Seen>, waiting: Stat
                 .into(),
         );
     }
-    let found = find_project(&path).ok_or("This folder holds no project: neither specs nor a ScrumIA configuration.")?;
+    let found = find_project(&path).ok_or(
+        "This folder holds no project: neither specs nor a ScrumIA configuration. Your agent can add them: its prompt is in My projects.",
+    )?;
     if waiting.look(&found, false)? {
         return Ok(false);
     }
@@ -533,8 +535,8 @@ fn trust_marketplace(root: State<Root>, name: String, trusted: bool) -> Result<(
 }
 
 #[tauri::command(async)]
-fn install_module(root: State<Root>, module: String) -> Result<(), String> {
-    install::install(&root.get()?, &module)
+fn install_modules(root: State<Root>, modules: Vec<String>) -> Result<(), String> {
+    install::install(&root.get()?, &modules.iter().map(String::as_str).collect::<Vec<_>>())
 }
 
 #[tauri::command(async)]
@@ -697,7 +699,7 @@ fn main() {
             say_who_decides,
             place_module,
             set_up_module,
-            install_module,
+            install_modules,
             update_modules,
             look_for_updates,
             pick_folder,

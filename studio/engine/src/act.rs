@@ -41,7 +41,7 @@ pub fn delete_decision(root: &Path, id: &str, seen: Option<&str>) -> Result<(), 
 pub fn place_module(root: &Path, composition: &Composition, module: &str, folders: &[Option<String>]) -> Result<(), String> {
     let edits = setup::placed(root, module, folders)?;
     if !folders.is_empty() && !composition.modules.iter().any(|m| m.name == module) {
-        install::install(root, module)?;
+        install::install(root, &[module])?;
     }
     edits.save(root)
 }
