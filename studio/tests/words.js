@@ -17,7 +17,7 @@ const said = new Set([
   ...texts(/\b(?:t|rich)\(\s*(?:[^()"]*\? )?"((?:[^"\\]|\\.)*)"/g).flat(),
   ...texts(/\b(?:t|rich)\([^()"]*\? "(?:[^"\\]|\\.)*" : "((?:[^"\\]|\\.)*)"/g).flat(),
   // The names kept in tables, translated where they are drawn.
-  ...["ui/states.ts", "places.ts", "features/kinds.ts", "features/project/modules.ts", "features/project/guide.ts", "features/editedViews.ts", "features/project/SettingsScreen.tsx"].flatMap((f) => [...fs.readFileSync(path.join(src, f), "utf8").matchAll(/"([A-Z][^"\\]*[a-z][^"\\]*)"/g)].map((m) => m[1])),
+  ...["ui/states.ts", "places.ts", "features/kinds.ts", "features/machine/tools.ts", "features/project/modules.ts", "features/project/guide.ts", "features/editedViews.ts", "features/project/SettingsScreen.tsx"].flatMap((f) => [...fs.readFileSync(path.join(src, f), "utf8").matchAll(/"([A-Z][^"\\]*[a-z][^"\\]*)"/g)].map((m) => m[1])),
   // The questions a step asks, and what is missing when the answer is no.
   ...[...fs.readFileSync(path.join(engine, "standing.rs"), "utf8").matchAll(/"([A-Z][a-z' ,:]{14,})"/g)].map((m) => m[1]),
   ...texts(/plural\([^"]*?"([^"]+)"(?:, "([^"]+)")?\)/g).flatMap(([one, many]) => [`{n} ${one}`, `{n} ${many ?? `${one}s`}`]),
@@ -30,6 +30,6 @@ assert.deepEqual(Object.keys(FR).filter((s) => !source.includes(`"${s}"`) && !so
 const names = (s) => (s.match(/\{\w+\}/g) ?? []).sort();
 for (const [en, fr] of Object.entries(FR)) assert.deepEqual(names(fr), names(en), `${en}: the names between braces differ`);
 // What the engine says of branches is recognised word for word: one word changed there would bring its English back.
-const inside = (s) => rust.includes(`"${s}"`) || rust.includes(`"${s}`) || fs.readFileSync(path.join(__dirname, "../app/src/main.rs"), "utf8").includes(`"${s}"`);
+const inside = (s) => rust.includes(`"${s}"`) || rust.includes(`"${s}`) || ["main.rs", "key.rs"].some((f) => fs.readFileSync(path.join(__dirname, "../app/src", f), "utf8").includes(`"${s}"`));
 assert.deepEqual(Object.keys(TOLD).filter((s) => !inside(s)), [], "the engine does not say this any more");
 console.log(`words: ${Object.keys(FR).length} sentences of the screens and ${Object.keys(TOLD).length} of the engine in both languages`);

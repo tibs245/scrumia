@@ -4,6 +4,94 @@ export const FR: Record<string, string> = {
   Added: "Ajouté",
   Changed: "Modifié",
   Removed: "Retiré",
+  // This machine
+  "Pull requests: Read and write": "Pull requests\u00a0: Read and write",
+  "Contents: Read-only": "Contents\u00a0: Read-only",
+  "Issues: Read-only": "Issues\u00a0: Read-only",
+  "Projects: Read-only": "Projects\u00a0: Read-only",
+  "Speak to GitHub with one key": "Parler à GitHub avec une seule clé",
+  "The one you give it above, or the one this machine already has. It goes to GitHub alone.":
+    "Celle que vous lui donnez plus haut, ou celle que cette machine a déjà. Elle ne va qu'à GitHub.",
+  "With the key you gave the studio. Your system keeps it with your passwords.":
+    "Avec la clé que vous avez donnée au studio. Votre système la garde avec vos mots de passe.",
+  "With the key of the variable GH_TOKEN or GITHUB_TOKEN.": "Avec la clé de la variable GH_TOKEN ou GITHUB_TOKEN.",
+  "With the account signed in by GitHub's own command, `gh`.": "Avec le compte connecté par la commande de GitHub, `gh`.",
+  "With the account git uses on this machine.": "Avec le compte que git utilise sur cette machine.",
+  "Key for one project": "Clé pour un seul projet",
+  "The safest. Choose the organization or the person the project belongs to, then this project alone.":
+    "La plus sûre. Choisissez l'organisation ou la personne à qui est le projet, puis ce projet seulement.",
+  "Propose a branch, and know whether it already is.": "Proposer une branche, et savoir si elle l'est déjà.",
+  "See the branch that is proposed.": "Voir la branche proposée.",
+  "Read the tickets.": "Lire les tickets.",
+  "Read the board. This right is in the part of the organization.": "Lire le tableau. Ce droit est dans la partie de l'organisation.",
+  "Key for all your projects": "Clé pour tous vos projets",
+  "Needed when the board belongs to a person, not to an organization. It opens much more: give it an end date.":
+    "Nécessaire quand le tableau est à une personne et non à une organisation. Elle ouvre bien plus\u00a0: donnez-lui une date de fin.",
+  "Propose a branch and read the tickets. For public projects only, `public_repo` is enough.":
+    "Proposer une branche et lire les tickets. Pour des projets publics seulement, `public_repo` suffit.",
+  "Read the board.": "Lire le tableau.",
+  "The key works, and is kept. GitHub knows you as {who}.": "La clé marche, et elle est gardée. GitHub vous connaît sous le nom {who}.",
+  "Paste the key here": "Collez la clé ici",
+  "It is tried on GitHub, then kept by your system with your passwords. No file of the project holds it.":
+    "Elle est essayée sur GitHub, puis gardée par votre système avec vos mots de passe. Aucun fichier du projet ne la contient.",
+  "Try it and keep it": "L'essayer et la garder",
+  "The key is removed from this machine.": "La clé est retirée de cette machine.",
+  "Your GitHub account": "Votre compte GitHub",
+  "To read the tickets and propose a branch. The rest works without it.":
+    "Pour lire les tickets et proposer une branche. Le reste marche sans.",
+  "Key found": "Clé trouvée",
+  "No key": "Pas de clé",
+  "Give one below, or sign in with GitHub's own command: `gh auth login`.":
+    "Donnez-en une plus bas, ou connectez-vous avec la commande de GitHub\u00a0: `gh auth login`.",
+  "Remove this key": "Retirer cette clé",
+  "Give another key": "Donner une autre clé",
+  "Give a key": "Donner une clé",
+  "Create the key on GitHub: the page opens with the rights already chosen. Then paste it here.":
+    "Créez la clé sur GitHub\u00a0: la page s'ouvre avec les droits déjà choisis. Puis collez-la ici.",
+  "Create it on GitHub": "La créer sur GitHub",
+  "This key does not serve to send and receive your branches: git does that with its own account.":
+    "Cette clé ne sert pas à envoyer et recevoir vos branches\u00a0: git le fait avec son propre compte.",
+  "This machine": "Cette machine",
+  "What the studio may do here, and the commands it uses": "Ce que le studio peut y faire, et les commandes qu'il utilise",
+  "The studio works alone to read and write the specs. For the rest, it uses commands you install.":
+    "Pour lire et écrire les specs, le studio se suffit. Pour le reste, il utilise des commandes que vous installez.",
+  "The commands it uses": "Les commandes qu'il utilise",
+  "Check again": "Vérifier à nouveau",
+  "Looking at this machine…": "Vérification de cette machine…",
+  "What it may do here": "Ce qu'il peut faire ici",
+  "{command} is copied. Paste it in a terminal.": "{command} est copié. Collez-le dans un terminal.",
+  "Install it from its site, then come back here.": "Installez-la depuis son site, puis revenez ici.",
+  "On a Mac, the system asks before the studio reads {documents} or {desktop}. A no is changed in System Settings, Privacy & Security.":
+    "Sur Mac, le système demande votre accord avant que le studio lise {documents} ou {desktop}. Pour revenir sur un refus\u00a0: Réglages Système, Confidentialité et sécurité.",
+  Documents: "Documents",
+  "the Desktop": "le Bureau",
+  Git: "Git",
+  "Claude Code": "Claude Code",
+  "Keeps the history. Without it: no branches, nothing recorded, nothing sent.":
+    "Garde l'historique. Sans lui\u00a0: pas de branches, rien d'enregistré, rien d'envoyé.",
+  "Finds, installs and updates the modules, and translates a decision when you ask.":
+    "Trouve, installe et met à jour les modules, et traduit une décision quand vous le demandez.",
+  "Reading the modules": "Lire les modules",
+  "Reads what the modules of a project bring. Without it, the studio shows the specs alone.":
+    "Lit ce que les modules d'un projet apportent. Sans elle, le studio ne montre que les specs.",
+  "Reading the settings": "Lire les réglages",
+  "Reads the settings of a project. Without it, its modules do not show.":
+    "Lit les réglages d'un projet. Sans elle, ses modules n'apparaissent pas.",
+  "Not found": "Introuvable",
+  "Too old": "Trop ancien",
+  "Type this in a terminal, then come back here:": "Tapez ceci dans un terminal, puis revenez ici\u00a0:",
+  "Version 2.38 or a later one is needed. Type this in a terminal, then come back here:":
+    "Il faut la version 2.38 ou une plus récente. Tapez ceci dans un terminal, puis revenez ici\u00a0:",
+  "Read the project you open": "Lire le projet que vous ouvrez",
+  "Its specs, its settings and its documentation, the modules Claude Code installed, and the folders you name in its settings. Nothing else.":
+    "Ses specs, ses réglages et sa documentation, les modules installés par Claude Code, et les dossiers que vous nommez dans ses réglages. Rien d'autre.",
+  "Write in it when you save": "Y écrire quand vous enregistrez",
+  "Its specs and its settings. Your own choices stay in a folder of yours, outside the project.":
+    "Ses specs et ses réglages. Vos choix personnels restent dans un dossier à vous, hors du projet.",
+  "Reach the network when you ask": "Aller sur le réseau quand vous le demandez",
+  "To send, receive, propose, read tickets, update a module or translate. Opening the page of your branch also asks GitHub whether it was already proposed. If the project names an outside service to compare texts, that service receives the specs.":
+    "Pour envoyer, recevoir, proposer, lire les tickets, mettre à jour un module ou traduire. Ouvrir la page de votre branche demande aussi à GitHub si elle est déjà proposée. Si le projet nomme un service extérieur pour comparer les textes, ce service reçoit les specs.",
+
   // The menu
   Features: "Fonctionnalités",
   "Everything the product does, by area": "Tout ce que fait le produit, par domaine",

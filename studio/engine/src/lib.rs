@@ -45,6 +45,7 @@ pub mod standing;
 pub mod studio;
 pub mod submit;
 pub mod summary;
+pub mod tools;
 pub mod translate;
 pub mod unread;
 pub mod weight;

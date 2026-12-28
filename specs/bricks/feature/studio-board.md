@@ -55,7 +55,7 @@
 ### reading
 
 - `its-own-reader`: The studio asks GitHub itself, through its public interface: neither the module's command nor `gh` has to be there. It reads the whole board page by page. The project's configuration says which connector, which board and which columns.
-- `a-key-already-there` answers `security`, `errors`: The key is one the machine already has: `GH_TOKEN` or `GITHUB_TOKEN`, else the one `gh` holds, else the one git keeps for github.com. The studio asks for none, writes none down and shows none, and sends it to GitHub alone. A key without the right to read projects is said, with the right it lacks.
+- `a-key-already-there` answers `security`, `errors`: The key is chosen as `feature/studio-machine.one-key-for-github` says. A key without the right to read projects is said, with the right it lacks.
 
 ## Criteria
 

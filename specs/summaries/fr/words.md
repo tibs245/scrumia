@@ -1298,3 +1298,37 @@
   - moments où vous décidez
 - What is new, then the seven steps…
   - Les nouveautés, puis les sept étapes…
+- A key for one project
+  - Une clé pour un seul projet
+- Claude Code
+  - Claude Code
+- Copy the line to type
+  - Copier la ligne à taper
+- Create it on GitHub
+  - La créer sur GitHub
+- Finds and updates the modules
+  - Trouve et met à jour les modules
+- Git
+  - Git
+- Keeps the history
+  - Garde l'historique
+- Paste the key here
+  - Collez la clé ici
+- Pull requests: write. Issues: read. Projects: read.
+  - Pull requests : écrire. Issues : lire. Projects : lire.
+- Read the project you open. Write in it when you save. Reach the network when you ask.
+  - Lire le projet que vous ouvrez. Y écrire quand vous enregistrez. Aller sur le réseau quand vous le demandez.
+- The commands it uses
+  - Les commandes qu'il utilise
+- This machine
+  - Cette machine
+- Try it and keep it
+  - L'essayer et la garder
+- What it may do here
+  - Ce qu'il peut faire ici
+- Your GitHub account
+  - Votre compte GitHub
+- not found
+  - introuvable
+- ✓ ready
+  - ✓ prête

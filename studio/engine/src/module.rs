@@ -10,13 +10,14 @@ use crate::offer::{self, Offer};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
 use crate::setup::{self, Folder, Marketplace};
+use crate::tools::{command, command_in};
 use crate::word::words;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::Output;
 
 pub const CONFIG: &str = ".scrumia/config.yaml";
 
@@ -484,7 +485,15 @@ pub(crate) fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<St
     const TOOL: &str = "scrumia-extends";
     let out = run(TOOL, "`scrumia-core`", root, args, env)?;
     if !out.status.success() {
-        return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
+        let said = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        let lacks = |what: &str| said.contains(what);
+        return Err(if lacks("jq not found") {
+            "`jq` is not installed on this machine: the modules of this project cannot be read.".into()
+        } else if lacks("need yq or python3+PyYAML") {
+            "`yq` is not installed on this machine: the modules of this project cannot be read.".into()
+        } else {
+            said
+        });
     }
     String::from_utf8(out.stdout).map_err(|e| format!("{TOOL}: {e}"))
 }
@@ -492,13 +501,8 @@ pub(crate) fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<St
 /// Runs a command a module publishes. `owner` says what is missing when it is not there.
 pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<Output, String> {
     let run = |path: Option<OsString>| {
-        let mut c = Command::new(tool);
-        crate::git::guarded(&mut c);
-        c.current_dir(root).args(args).envs(env.iter().copied());
-        if let Some(p) = path {
-            c.env("PATH", p);
-        }
-        c.output()
+        let path = path.or_else(|| std::env::var_os("PATH")).unwrap_or_default();
+        command_in(tool, &path).current_dir(root).args(args).envs(env.iter().copied()).output()
     };
     let out = match run(None) {
         // Opened by a person, not by an agent: Claude Code did not put the modules on PATH.
@@ -515,13 +519,11 @@ pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&
 }
 
 fn path_of_plugins(root: &Path) -> Result<OsString, String> {
-    let mut c = Command::new("claude");
-    crate::git::guarded(&mut c);
-    let out = c
+    let out = command("claude")
         .current_dir(root)
         .args(["plugin", "list", "--json"])
         .output()
-        .map_err(|_| "Neither `scrumia-extends` nor `claude` was found.".to_string())?;
+        .map_err(|_| "Claude Code was not found on this machine: the modules of this project cannot be read.".to_string())?;
     let answer = String::from_utf8_lossy(&out.stdout);
     let mut all = plugin_folders(&answer).ok_or("`claude plugin list` gave no list.")?;
     all.extend(std::env::var_os("PATH").iter().flat_map(std::env::split_paths));

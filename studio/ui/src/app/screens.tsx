@@ -17,6 +17,7 @@ import { FindScreen } from "~/features/find/FindScreen";
 import { FormerScreen } from "~/features/find/FormerScreen";
 import { JourneyScreen } from "~/features/journeys/JourneyScreen";
 import { JourneysScreen } from "~/features/journeys/JourneysScreen";
+import { MachineScreen } from "~/features/machine/MachineScreen";
 import { placeIn } from "~/features/offers";
 import { PreferencesScreen } from "~/features/preferences/PreferencesScreen";
 import { LinksScreen } from "~/features/project/LinksScreen";
@@ -125,6 +126,7 @@ export const SCREENS: Record<string, Screen> = {
   project: { place: "settings", draw: (rest) => <SettingsScreen rest={rest} />, page: (rest) => placeIn(rest).tab },
   projects: { place: "projects", draw: () => <ProjectsScreen /> },
   preferences: { place: "preferences", draw: () => <PreferencesScreen /> },
+  machine: { place: "machine", draw: () => <MachineScreen /> },
   find: { title: () => t("Search"), draw: (rest) => <FindScreen words={rest} />, name: (_, rest) => rest },
   shared: { title: () => t("Shared with you"), draw: (rest) => <SharedScreen link={rest} />, there: live },
 };

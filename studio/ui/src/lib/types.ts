@@ -383,6 +383,10 @@ export type Unread = {
 };
 export type Script = { name: string; was: string | null; now: string; shown: boolean };
 export type KnownProject = { root: string; name: string; branch: string | null; here: boolean; open: boolean };
+/** Who holds the key used for GitHub, as `github.rs` finds it. */
+export type Holder = "studio" | "variable" | "gh" | "git";
+/** A command of this machine the studio runs, as `tools.rs` finds it. */
+export type Tool = { name: string; state: "ready" | "absent" | "old"; version: string | null; cure: string | null };
 export type Changed = { path: string; what: What; specs: boolean };
 export type What = "added" | "changed" | "removed";
 export type Workspace = {

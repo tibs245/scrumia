@@ -7,6 +7,8 @@ import { ask, type Kept, live, type Opened, type Starting } from "./window";
 const keys = {
   studio: { all: ["studio"] as const, unread: ["studio", "unread"] as const },
   preferences: { all: ["preferences"] as const },
+  tools: { all: ["tools"] as const },
+  github: { all: ["github"] as const },
   projects: { all: ["projects"] as const, waiting: ["projects", "waiting"] as const },
   workspace: { all: ["workspace"] as const },
   branches: {
@@ -212,6 +214,13 @@ const spoken = (kept: Kept) => {
   return kept;
 };
 export const speakFirst = () => applyPreferences(live ? {} : stored().chosen);
+/** Asked again each time: a person installs a command and comes back. */
+export const toolQueries = {
+  all: () => queryOptions({ queryKey: keys.tools.all, queryFn: () => ask("tools"), staleTime: 0, enabled: live }),
+};
+export const githubQueries = {
+  key: () => queryOptions({ queryKey: keys.github.all, queryFn: () => ask("github_key"), staleTime: 0, enabled: live }),
+};
 export const preferenceQueries = {
   all: () =>
     queryOptions({
@@ -321,6 +330,9 @@ export const useReceive = (o?: Options<string, void>) => useWrite(() => ask("rec
 export const useCatchUp = (o?: Options<string, { with?: string }>) => useWrite((x) => ask("catch_up", x), EVERYTHING, o);
 export const usePropose = (o?: Options<string, { title: string; body: string; into?: string }>) =>
   useWrite((x) => ask("propose", x), EVERYTHING, o);
+const KEY: Key[] = ["github", "pullRequest"];
+export const useKeepGitHubKey = (o?: Options<string, { key: string }>) => useWrite((x) => ask("keep_github_key", x), KEY, o);
+export const useForgetGitHubKey = (o?: Options<void, void>) => useWrite(() => ask("forget_github_key"), KEY, o);
 export const browse = (address: string) => ask("browse", { address });
 
 export function usePrefer(o: Options<void, Record<string, string>> = {}) {

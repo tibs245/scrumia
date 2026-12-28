@@ -34,7 +34,12 @@ pub(crate) fn run(root: &Path, args: &[&str], input: Option<&[u8]>, hooks: bool)
 pub fn git(root: &Path, args: &[&str]) -> Result<String, String> {
     let out = call(root, args, None)?;
     if !out.status.success() {
-        return Err(format!("git {}: {}", args[0], String::from_utf8_lossy(&out.stderr).trim()));
+        let said = String::from_utf8_lossy(&out.stderr);
+        // A Mac answers to the name of git before it has it, and offers to install it.
+        if said.contains("xcode-select") || said.contains("xcrun: error") {
+            return Err("Git is not installed on this machine.".into());
+        }
+        return Err(format!("git {}: {}", args[0], said.trim()));
     }
     String::from_utf8(out.stdout).map_err(|e| format!("git {}: {e}", args[0]))
 }

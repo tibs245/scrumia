@@ -23,4 +23,4 @@
 - `only-its-own` [f1c67c3c]: À l'ouverture des tickets d'une fonctionnalité, seul celui qui la nomme apparaît.
 - `recheck-is-not-its-work` [2dbf2e76]: Un ticket de proposition sur une brique partagée, qui liste des fonctionnalités à revérifier, appartient à la brique et à aucune de ces fonctionnalités.
 - `its-own-reader, read-to-the-last-page` [4e25139a]: Le studio lit tout le tableau directement chez GitHub, sans rien d'autre à installer.
-- `a-key-already-there, no-key-is-said` [417be84a]: Il utilise une clé GitHub déjà présente sur votre ordinateur, sans jamais la montrer ni la garder. Une clé ou un droit manquant est expliqué.
+- `a-key-already-there, no-key-is-said` [13e75e18]: Il utilise la clé GitHub donnée au studio, ou celle que votre ordinateur a déjà. Une clé ou un droit manquant est expliqué.

@@ -24,7 +24,7 @@
 - `folders-side-by-side, folder-taken-away-safely` [8c7b8acb]: A branch can open in a folder of its own, to work on two at once.
 - `what-a-branch-changes` [84f98be4]: You read what a branch changes without going to it: decisions, rules, ideas, changelogs and steps.
 - `draft-proposal` [f733f646]: You propose your branch to the others as a draft, with a title and a text.
-- `needs` [b51d7373]: It needs a recent git, and for proposing, GitHub's own command, signed in.
+- `needs` [7d11b570]: It needs a recent git and, for proposing, a GitHub key.
 - `whole-way-round` [3c767539]: From the start of a branch to its draft, the others get the changes and everyone's branch does not move.
 - `received-from-someone-else` [f066a5a1]: What someone else sent arrives here.
 - `conflict-changes-nothing` [deb3afee]: The same line written twice: the file is named, nothing changes.

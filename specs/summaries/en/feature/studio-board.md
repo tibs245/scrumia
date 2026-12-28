@@ -21,4 +21,4 @@
 - `only-its-own` [47e34077]: When a feature's tickets are opened, only the one naming it appears.
 - `recheck-is-not-its-work` [905b537e]: A proposal ticket on a shared brick, listing features to recheck, belongs to that brick and to none of them.
 - `its-own-reader, read-to-the-last-page` [4ed9716d]: The studio reads the whole board from GitHub by itself, with nothing else to install.
-- `a-key-already-there, no-key-is-said` [61992900]: It uses a GitHub key your computer already has, and never shows or stores it. A missing key or right is explained.
+- `a-key-already-there, no-key-is-said` [7f01ee57]: It uses the GitHub key you gave the studio, or one your computer already has. A missing key or right is explained.

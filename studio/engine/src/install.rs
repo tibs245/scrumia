@@ -5,14 +5,11 @@ use crate::offer::{self, SOURCE};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use std::path::Path;
-use std::process::Command;
 
 const BASE: &str = "scrumia-core";
 
 fn claude(root: &Path, args: &[&str]) -> Result<String, String> {
-    let mut c = Command::new("claude");
-    crate::git::guarded(&mut c);
-    let out = c.current_dir(root).args(args).output().map_err(|_| {
+    let out = crate::tools::command("claude").current_dir(root).args(args).output().map_err(|_| {
         "Claude Code was not found on this machine: it is what installs a module. Install it from https://claude.com/claude-code, then try again."
             .to_string()
     })?;

@@ -3,7 +3,7 @@
 //! The board of a project, on a GitHub played by a small server that writes down what it is asked.
 
 use scrumia_spec::board::{self, Place};
-use scrumia_spec::github::GitHub;
+use scrumia_spec::github::{self, GitHub};
 use scrumia_spec::maturity::Level;
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -15,7 +15,7 @@ type Heard = Arc<Mutex<Vec<(String, Value)>>>;
 /// Answers each call with the next of `said`, the last one for ever.
 fn played(said: Vec<(u16, Value)>) -> (GitHub, Heard) {
     let at = TcpListener::bind("127.0.0.1:0").unwrap();
-    let github = GitHub { address: format!("http://{}/graphql", at.local_addr().unwrap()), key: Some("secret-of-the-test".into()) };
+    let github = GitHub { address: format!("http://{}", at.local_addr().unwrap()), key: Some("secret-of-the-test".into()) };
     let heard = Heard::default();
     let all = heard.clone();
     std::thread::spawn(move || {
@@ -24,10 +24,10 @@ fn played(said: Vec<(u16, Value)>) -> (GitHub, Heard) {
             let mut from = BufReader::new(stream.try_clone().unwrap());
             let mut head = String::new();
             while from.read_line(&mut head).unwrap() > 2 {}
-            let size = head.to_lowercase().split("content-length: ").nth(1).unwrap().split("\r\n").next().unwrap().parse().unwrap();
+            let size = head.to_lowercase().split("content-length: ").nth(1).map_or(0, |n| n.split("\r\n").next().unwrap().parse().unwrap());
             let mut body = vec![0; size];
             from.read_exact(&mut body).unwrap();
-            all.lock().unwrap().push((head, serde_json::from_slice(&body).unwrap()));
+            all.lock().unwrap().push((head, serde_json::from_slice(&body).unwrap_or_default()));
             let (status, said) = &said[n.min(said.len() - 1)];
             let said = said.to_string();
             write!(stream, "HTTP/1.1 {status} X\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{said}", said.len()).unwrap();
@@ -168,4 +168,53 @@ fn the_bugs_of_the_last_hours_are_read_from_the_tickets_not_the_board() {
     let (github, _) = played(vec![(502, json!({}))]);
     let r = board::recent(&github, &place(), now);
     assert!(r.unread.is_some() && r.level("feature/till") == Level::Unknown);
+}
+
+// Proposing a branch
+
+fn pull(number: u64, on: &str) -> Value {
+    json!({ "number": number, "title": "T", "html_url": format!("https://github.com/acme/shop/pull/{number}"), "draft": true, "state": "open", "head": { "ref": on }, "base": { "ref": "main" } })
+}
+
+#[test]
+fn a_branch_is_proposed_as_a_draft_and_found_again() {
+    let (github, heard) = played(vec![(201, pull(7, "a")), (200, json!([pull(3, "another"), pull(7, "a")])), (200, json!([]))]);
+    assert_eq!(github.propose("acme/shop", "a", "main", "--web", "line\nnext"), Ok("https://github.com/acme/shop/pull/7".into()));
+    let found = serde_json::to_value(github.proposed("acme/shop", "a").unwrap()).unwrap();
+    let expected =
+        json!({ "number": 7, "title": "T", "url": "https://github.com/acme/shop/pull/7", "draft": true, "state": "OPEN", "into": "main" });
+    assert_eq!(found, expected);
+    assert_eq!(github.proposed("acme/shop", "a"), Ok(None));
+    let heard = heard.lock().unwrap();
+    assert!(heard[0].0.starts_with("POST /repos/acme/shop/pulls "), "{}", heard[0].0);
+    assert_eq!(heard[0].1, json!({ "title": "--web", "body": "line\nnext", "head": "a", "base": "main", "draft": true }));
+    assert!(heard[1].0.starts_with("GET /repos/acme/shop/pulls?state=open&head=acme"), "{}", heard[1].0);
+}
+
+#[test]
+fn a_refusal_says_what_to_do() {
+    let taken = json!({ "message": "Validation Failed", "errors": [{ "message": "A pull request already exists for acme:a." }] });
+    let (mut github, heard) =
+        played(vec![(401, json!({})), (403, json!({ "message": "x" })), (404, json!({})), (422, taken), (500, json!({}))]);
+    for expected in
+        ["refused the key", "says which rights it needs", "says which rights it needs", "already exists for acme:a", "it said 500"]
+    {
+        let said = github.propose("acme/shop", "a", "main", "T", "").unwrap_err();
+        assert!(said.contains(expected) && !said.contains("secret-of-the-test"), "{said}");
+    }
+    github.key = None;
+    assert!(github.proposed("acme/shop", "a").unwrap_err().contains("holds no key"));
+    assert_eq!(heard.lock().unwrap().len(), 5, "nothing is sent without a key");
+}
+
+#[test]
+fn a_key_says_who_it_speaks_for() {
+    let (github, heard) = played(vec![(200, json!({ "login": "ana" })), (401, json!({}))]);
+    assert_eq!(github.who(), Ok("ana".into()));
+    assert!(github.who().unwrap_err().contains("refused the key"));
+    assert!(heard.lock().unwrap()[0].0.to_lowercase().contains("authorization: bearer secret-of-the-test"));
+    for wrong in ["", "  ", "two words", "clé"] {
+        assert_eq!(github::filled(wrong.into()), None, "{wrong}");
+    }
+    assert_eq!(github::filled(" ghp_x\n".into()), Some("ghp_x".into()));
 }

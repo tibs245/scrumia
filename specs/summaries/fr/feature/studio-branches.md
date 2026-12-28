@@ -26,7 +26,7 @@
 - `folders-side-by-side, folder-taken-away-safely` [c6607ede]: Une branche peut s'ouvrir dans son propre dossier, pour travailler sur deux à la fois.
 - `what-a-branch-changes` [e64c8158]: Vous lisez ce qu'une branche change sans y aller : décisions, règles, idées, changelogs et étapes.
 - `draft-proposal` [33196617]: Vous proposez votre branche aux autres en brouillon, avec un titre et un texte.
-- `needs` [7ba98a5d]: Il faut un git récent et, pour proposer, la commande de GitHub, connectée.
+- `needs` [84418416]: Il faut un git récent et, pour proposer, une clé GitHub.
 - `whole-way-round` [07fbe251]: Du début d'une branche à son brouillon, les autres reçoivent les changements et la branche de tous ne bouge pas.
 - `received-from-someone-else` [259ad312]: Ce que quelqu'un d'autre a envoyé arrive ici.
 - `conflict-changes-nothing` [9d5ba874]: La même ligne écrite deux fois : le fichier est nommé, rien ne change.
