@@ -88,52 +88,118 @@
   </div>
 </header>
 
-<section id="read">
-  <h2>Comprendre une fonctionnalité</h2>
-  <p>Chaque page commence par des mots simples : à quoi sert la fonctionnalité, puis ses règles. Une règle dit pourquoi elle existe, et ce qui la prouve. Vous cherchez avec vos mots, même avec une faute.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="../assets/studio/feature-fr-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="../assets/studio/feature-fr-light.jpg" alt="La page d'une fonctionnalité : sa raison d'être, son état et ses règles résumées." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>Une fonctionnalité, avec son état et ses règles.</figcaption>
-  </figure>
-</section>
-
-<section id="decide">
-  <h2>Répondre aux agents</h2>
-  <p>Un agent qui hésite pose sa question et continue ailleurs. Vous la retrouvez dans « À faire » : la situation, les réponses possibles, celle qu'il conseille et pourquoi. Votre choix est gardé, avec sa raison.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="../assets/studio/question-fr-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="../assets/studio/question-fr-light.jpg" alt="Une question à trancher : sa situation, les réponses possibles et celle qui est conseillée." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>Une question dans une boutique d'exemple, et ce que chaque réponse entraîne.</figcaption>
-  </figure>
-</section>
-
-<section id="share">
-  <h2>Partager sans connaître git</h2>
-  <p>Vous commencez une branche en disant sur quoi vous travaillez. Le studio écrit son nom, remplit le message et la proposition, et vous prévient si quelqu'un a changé la même chose. Rien n'est jamais forcé.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="../assets/studio/branches-fr-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="../assets/studio/branches-fr-light.jpg" alt="La page des branches : ce qui reste à enregistrer, les échanges avec les autres et l'arbre des branches." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>Enregistrer, recevoir, envoyer, proposer : tout est sur une page.</figcaption>
-  </figure>
-</section>
-
-<section id="journeys">
-  <h2>Voir tous les chemins</h2>
-  <p>Ce qu'une personne traverse pour arriver à son but : le bon chemin, les détours, et ce qui tourne mal. Un clic ouvre le détail d'un écran.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="../assets/studio/journeys-fr-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="../assets/studio/journeys-fr-light.jpg" alt="Les parcours : des écrans en cartes, reliés par des traits de couleur et des pointillés." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>Les parcours du site et du studio, dans le studio.</figcaption>
-  </figure>
+<section id="tour" class="tour">
+  <h2>Faites le tour</h2>
+  <p>Dix choses que l'on fait dans le studio. Choisissez la vôtre, ou faites glisser la fenêtre.</p>
+  <nav class="tour-uses" aria-label="Ce que vous voulez faire">
+    <div>
+      <p class="label-register">Comprendre</p>
+      <ul>
+        <li><a href="#find">Trouver une fonctionnalité</a></li>
+        <li><a href="#read">Comprendre une règle</a></li>
+        <li><a href="#journeys">Voir tous les chemins</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Décider</p>
+      <ul>
+        <li><a href="#decide">Répondre aux agents</a></li>
+        <li><a href="#agree">Accorder deux applications</a></li>
+        <li><a href="#reach">Mesurer un changement</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Avancer</p>
+      <ul>
+        <li><a href="#edit">Corriger sans éditeur</a></li>
+        <li><a href="#share">Partager sans connaître git</a></li>
+        <li><a href="#weigh">Repérer ce qui manque</a></li>
+        <li><a href="#apps">Régler chaque application</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="window" data-tour>
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="window-name" aria-live="polite" aria-atomic="true"><span class="window-title">ScrumIA Studio</span> <span class="window-count"></span></p>
+      <span class="window-moves">
+        <button type="button" data-move="-1" aria-label="Écran précédent">←</button>
+        <button type="button" data-move="1" aria-label="Écran suivant">→</button>
+      </span>
+    </div>
+    <div class="window-track" role="region" tabindex="0" aria-label="Les écrans du studio">
+      <figure class="window-view" id="find">
+        <picture>
+          <source srcset="../assets/studio/features-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/features-fr-light.webp" alt="L'arbre des fonctionnalités, rangées par domaine, avec ses filtres." width="1200" height="700">
+        </picture>
+        <figcaption><h3>Trouver une fonctionnalité</h3><p>Tout ce que fait le produit, en un arbre. Vous cherchez avec vos mots, même avec une faute.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="read">
+        <picture>
+          <source srcset="../assets/studio/feature-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/feature-fr-light.webp" alt="La page d'une fonctionnalité : sa raison d'être, sa place dans l'arbre et son état." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Comprendre une règle</h3><p>À quoi sert la fonctionnalité, où elle en est, puis ses règles en mots simples. Chaque règle dit pourquoi elle existe.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="journeys">
+        <picture>
+          <source srcset="../assets/studio/journeys-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/journeys-fr-light.webp" alt="Un parcours : des écrans en cartes, reliés par des traits pleins et des pointillés." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Voir tous les chemins</h3><p>Ce qu'une personne traverse pour arriver à son but : le chemin prévu, les détours, et quand ça échoue.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="decide">
+        <picture>
+          <source srcset="../assets/studio/question-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/question-fr-light.webp" alt="Une question d'une boutique d'exemple : la réponse conseillée, puis chaque choix avec ses pour et ses contre." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Répondre aux agents</h3><p>Un agent qui hésite pose sa question et continue ailleurs. Vous lisez la situation, les choix et son conseil. Votre réponse est gardée, avec sa raison.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="agree">
+        <picture>
+          <source srcset="../assets/studio/contract-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/contract-fr-light.webp" alt="Le contrat « Passer une commande » de la boutique : ce qui est envoyé, reçu et refusé." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Accorder deux applications</h3><p>Ce que le site et le serveur s'envoient : chaque champ, son type, ses limites, et les refus possibles. Écrit avant le code.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="reach">
+        <picture>
+          <source srcset="../assets/studio/relations-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/relations-fr-light.webp" alt="Ce qu'un changement touche : dix autres fonctionnalités, et les liens qui y mènent." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Mesurer un changement</h3><p>Avant de changer, vous voyez ce qui en dépend : les autres fonctionnalités, et les règles partagées.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="edit">
+        <picture>
+          <source srcset="../assets/studio/edit-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/edit-fr-light.webp" alt="La même page en modification : chaque phrase a son crayon et sa corbeille." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Corriger sans éditeur</h3><p>Vous corrigez une phrase sur la page elle-même. Si la règle existe déjà ailleurs, le studio vous la propose.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="share">
+        <picture>
+          <source srcset="../assets/studio/branches-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/branches-fr-light.webp" alt="La page des branches : ce qui reste à enregistrer, et les échanges avec les autres." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Partager sans connaître git</h3><p>Enregistrer, recevoir, envoyer, proposer. Le message est déjà rempli, et rien n'est jamais forcé.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="weigh">
+        <picture>
+          <source srcset="../assets/studio/analysis-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/analysis-fr-light.webp" alt="L'analyse : les fonctionnalités les plus lourdes, et celles sans test automatique." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Repérer ce qui manque</h3><p>Ce qui est trop long, sans test, ou répété. Chaque point mène à la page à corriger.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="apps">
+        <picture>
+          <source srcset="../assets/studio/modules-fr-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/studio/modules-fr-light.webp" alt="Les réglages d'une boutique : trois modules pour tout le projet, puis ceux de web, api et mobile." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Régler chaque application</h3><p>Un dépôt, plusieurs applications. En haut, les modules de tout le dépôt, avec les vôtres. Dessous, ce que chacune ajoute.</p></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section id="uses">
@@ -142,11 +208,7 @@
     <table>
       <thead><tr><th>Vous voulez</th><th>Dans le studio</th></tr></thead>
       <tbody>
-        <tr><td>Corriger une phrase, ou écrire une fonctionnalité</td><td><strong>Modifier</strong>, sur la page elle-même. Une règle déjà écrite ailleurs vous est proposée</td></tr>
-        <tr><td>Voir ce qu'un changement touche</td><td><strong>Relations</strong> : les fonctionnalités, les applications et les contrats concernés</td></tr>
-        <tr><td>Vous accorder sur ce que deux applications s'envoient</td><td><strong>Contrats et données</strong> : chaque champ, son type, ses limites, ses exemples</td></tr>
         <tr><td>Décider d'une idée</td><td><strong>Feuille de route</strong> : maintenant, ensuite, plus tard ou refusée, avec sa raison</td></tr>
-        <tr><td>Trouver ce qui est lourd, non testé ou répété</td><td><strong>Analyse</strong></td></tr>
         <tr><td>Choisir et mettre à jour les modules</td><td><strong>Réglages du projet</strong>. Vous relisez ce qui vient d'une source sans confiance</td></tr>
         <tr><td>Lire confortablement</td><td><strong>Mon affichage</strong> : clair ou sombre, la taille, les couleurs, et une police pour les dyslexiques</td></tr>
       </tbody>
@@ -208,5 +270,6 @@
   </div>
 </footer>
 
+<script defer src="../assets/tour.js"></script>
 </body>
 </html>

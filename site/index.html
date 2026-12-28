@@ -119,8 +119,8 @@
 
   <figure class="shot">
     <picture>
-      <source srcset="assets/studio/features-en-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="assets/studio/features-en-light.jpg" alt="The first screen of the studio: the features sorted by area, with a search and a menu." width="1440" height="900" loading="lazy">
+      <source srcset="assets/studio/features-en-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="assets/studio/features-en-light.webp" alt="The first screen of the studio: the features sorted by area, with a search and a menu." width="1200" height="700" loading="lazy">
     </picture>
     <figcaption>It opens on the features. Here, those of ScrumIA itself.</figcaption>
   </figure>
@@ -327,6 +327,24 @@
       </summary>
       <p class="slot-answer">The identity, the colours and the components are files of the repository. A value they do not hold is a gap to fill, not an exception. This page follows the same rule.</p>
     </details>
+  </div>
+</section>
+
+<section id="monorepo">
+  <h2>One repository, several apps</h2>
+  <p>In a monorepo, each app has its language and its habits. You set once what holds everywhere, then what each one adds. Here is a shop:</p>
+  <div class="repo">
+    <div class="card"><h3>The whole repository</h3><p>Specs and tickets are shared. Your own rules live in the repository, as a module.</p><p class="repo-mods"><code>scrumia-specs</code><code>scrumia-github-project</code><code>local:shop-rules</code></p></div>
+    <ul class="summon">
+      <li class="card"><h3>apps/web</h3><p>The site, in React</p><p class="repo-mods"><code>scrumia-impl-reactjs</code><code>scrumia-tanstack-query</code><code>scrumia-html-css</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/api</h3><p>The server, in Rust</p><p class="repo-mods"><code>scrumia-impl-rust</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/mobile</h3><p>The mobile app, in SolidJS</p><p class="repo-mods"><code>scrumia-impl-solidjs</code><code>scrumia-tdd</code></p></li>
+    </ul>
+  </div>
+  <p>An agent working on the server reads the rules of the repository and those of the server. Those of the site stay out of its way.</p>
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="studio.html#apps">See it in the studio</a>
+    <a class="btn btn-ghost" href="reference.html#config">The configuration file</a>
   </div>
 </section>
 

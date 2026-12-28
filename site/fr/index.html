@@ -119,8 +119,8 @@
 
   <figure class="shot">
     <picture>
-      <source srcset="../assets/studio/features-fr-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="../assets/studio/features-fr-light.jpg" alt="Le premier écran du studio : les fonctionnalités rangées par domaine, avec une recherche et un menu." width="1440" height="900" loading="lazy">
+      <source srcset="../assets/studio/features-fr-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="../assets/studio/features-fr-light.webp" alt="Le premier écran du studio : les fonctionnalités rangées par domaine, avec une recherche et un menu." width="1200" height="700" loading="lazy">
     </picture>
     <figcaption>Il s'ouvre sur les fonctionnalités. Ici, celles de ScrumIA lui-même.</figcaption>
   </figure>
@@ -327,6 +327,24 @@
       </summary>
       <p class="slot-answer">L'identité, les couleurs et les composants sont des fichiers du dépôt. Une valeur qui n'y est pas est un manque à combler, pas une exception. Cette page suit la même règle.</p>
     </details>
+  </div>
+</section>
+
+<section id="monorepo">
+  <h2>Un dépôt, plusieurs applications</h2>
+  <p>Dans un monorepo, chaque application a son langage et ses habitudes. Vous réglez une fois ce qui vaut partout, puis ce que chacune ajoute. Voici une boutique :</p>
+  <div class="repo">
+    <div class="card"><h3>Tout le dépôt</h3><p>Les specs et les tickets sont communs. Vos propres règles vivent dans le dépôt, comme un module.</p><p class="repo-mods"><code>scrumia-specs</code><code>scrumia-github-project</code><code>local:shop-rules</code></p></div>
+    <ul class="summon">
+      <li class="card"><h3>apps/web</h3><p>Le site, en React</p><p class="repo-mods"><code>scrumia-impl-reactjs</code><code>scrumia-tanstack-query</code><code>scrumia-html-css</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/api</h3><p>Le serveur, en Rust</p><p class="repo-mods"><code>scrumia-impl-rust</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/mobile</h3><p>L'application mobile, en SolidJS</p><p class="repo-mods"><code>scrumia-impl-solidjs</code><code>scrumia-tdd</code></p></li>
+    </ul>
+  </div>
+  <p>Un agent qui travaille sur le serveur lit les règles du dépôt et celles du serveur. Celles du site ne le gênent pas.</p>
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="studio.html#apps">Le voir dans le studio</a>
+    <a class="btn btn-ghost" href="reference.html#config">Le fichier de configuration</a>
   </div>
 </section>
 

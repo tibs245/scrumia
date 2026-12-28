@@ -1417,3 +1417,79 @@ footer a:hover { color: var(--accent); }
 .shot { margin: var(--space-6) 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
 .shot figcaption { margin-top: var(--space-2); color: var(--text-soft); font-size: var(--text-sm); }
+
+/* ---------- The window: design/components/studio-window/spec.md ---------- */
+
+.tour-uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5) var(--space-8); margin: var(--space-6) 0; }
+.tour-uses .label-register { margin: 0 0 var(--space-2); }
+.tour-uses ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tour-uses a {
+  display: block; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface);
+  color: var(--text-soft); font-size: var(--text-base); text-decoration: none;
+  transition: border-color var(--dur-2) var(--ease-move), color var(--dur-2) var(--ease-move);
+}
+.tour-uses a:hover { border-color: var(--accent); color: var(--text); }
+.tour-uses a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: var(--weight-strong); }
+
+/* As large as the screen allows with its caption in view, past the column of text. */
+.window {
+  --window-w: max(min(100%, 720px), min(1200px, 100vw - 2 * var(--space-5), (100svh - 220px) * 12 / 7));
+  width: var(--window-w); margin-left: calc((100% - var(--window-w)) / 2);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--surface);
+}
+.window-bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.window-dots { display: flex; gap: var(--space-2); }
+.window-dots i { width: var(--space-3); height: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); }
+.window-name { flex: 1; margin: 0; color: var(--text-soft); font-family: var(--font-mono); font-size: var(--text-sm); }
+.window-count { color: var(--text-faint); white-space: nowrap; }
+.window-moves { display: none; gap: var(--space-2); }
+.has-js .window-moves { display: flex; }
+.window-moves button {
+  width: var(--space-10); height: var(--space-8); cursor: pointer;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: none; color: var(--text);
+}
+.window-moves button:hover { border-color: var(--accent); color: var(--accent); }
+.window-moves button[aria-disabled="true"] { border-color: var(--border); color: var(--text-faint); cursor: default; }
+.window-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.window-track::-webkit-scrollbar { display: none; }
+.window-track:focus-visible { outline-offset: calc(-1 * var(--space-1)); }
+.window-view { flex: 0 0 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; scroll-margin-top: calc(var(--header-h) + var(--space-16)); }
+.window-view img { display: block; width: 100%; height: auto; }
+.window-view figcaption { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--border); }
+.window-view h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); }
+.window-view p { margin: 0; max-width: none; line-height: var(--leading-snug); }
+@media (max-width: 640px) {
+  /* Past the menu, and large enough to be read. */
+  .window-view img { height: 105vw; object-fit: cover; object-position: 36% 0; }
+  /* The caption says it already: here it is only for whoever listens. */
+  .window-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window-track { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .js .window { animation: straighten linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; transform-origin: 50% 0; }
+    .js .window-view picture { display: block; animation: pass linear both; animation-timeline: view(inline); }
+  }
+}
+/* A screen leaves smaller and turned away, and faces the reader once in place. */
+@keyframes pass {
+  0% { transform: perspective(1400px) rotateY(-24deg) scale(0.8); }
+  50% { transform: none; }
+  100% { transform: perspective(1400px) rotateY(24deg) scale(0.8); }
+}
+
+/* ---------- One repository, several apps ---------- */
+
+.repo { margin: var(--space-6) 0; }
+.repo ul { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+/* The branch from the repository down to each app. */
+.repo li { position: relative; margin-top: var(--space-8); }
+.repo li::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: var(--space-8); border-left: 1px solid var(--border-strong); }
+.repo li h3 { font-family: var(--font-mono); }
+.repo .repo-mods { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--text-sm); }
+@media (max-width: 800px) {
+  .repo ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .repo li { margin-top: var(--space-5); }
+  .repo li::before { left: var(--space-6); height: var(--space-5); }
+}

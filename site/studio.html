@@ -88,52 +88,118 @@
   </div>
 </header>
 
-<section id="read">
-  <h2>Understand a feature</h2>
-  <p>Each page starts with plain words: what the feature is for, then its rules. A rule says why it exists, and what proves it. You search in your own words, even with a typo.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="assets/studio/feature-en-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="assets/studio/feature-en-light.jpg" alt="The page of a feature: its reason, its state and its rules in short." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>A feature, with its state and its rules.</figcaption>
-  </figure>
-</section>
-
-<section id="decide">
-  <h2>Answer the agents</h2>
-  <p>An agent that hesitates asks its question and goes on elsewhere. You find it in “To do”: the situation, the possible answers, the one it advises and why. Your choice is kept, with its reason.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="assets/studio/question-en-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="assets/studio/question-en-light.jpg" alt="A question to settle: its situation, the possible answers and the advised one." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>A question in a sample shop, and what each answer leads to.</figcaption>
-  </figure>
-</section>
-
-<section id="share">
-  <h2>Share without knowing git</h2>
-  <p>You start a branch by saying what you work on. The studio writes its name, fills in the message and the proposal, and warns you when somebody changed the same thing. Nothing is ever forced.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="assets/studio/branches-en-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="assets/studio/branches-en-light.jpg" alt="The page of the branches: what is left to record, what is exchanged with the others and the tree of branches." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>Record, receive, send, propose: all on one page.</figcaption>
-  </figure>
-</section>
-
-<section id="journeys">
-  <h2>See every path</h2>
-  <p>What a person goes through to reach their goal: the good path, the detours, and what goes wrong. A click opens the detail of a screen.</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="assets/studio/journeys-en-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="assets/studio/journeys-en-light.jpg" alt="The journeys: screens as cards, linked by coloured lines and dots." width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>The journeys of the site and of the studio, in the studio.</figcaption>
-  </figure>
+<section id="tour" class="tour">
+  <h2>Take the tour</h2>
+  <p>Ten things one does in the studio. Choose yours, or slide the window.</p>
+  <nav class="tour-uses" aria-label="What you want to do">
+    <div>
+      <p class="label-register">Understand</p>
+      <ul>
+        <li><a href="#find">Find a feature</a></li>
+        <li><a href="#read">Understand a rule</a></li>
+        <li><a href="#journeys">See every path</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Decide</p>
+      <ul>
+        <li><a href="#decide">Answer the agents</a></li>
+        <li><a href="#agree">Agree between two apps</a></li>
+        <li><a href="#reach">Weigh a change</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Move forward</p>
+      <ul>
+        <li><a href="#edit">Edit without an editor</a></li>
+        <li><a href="#share">Share without knowing git</a></li>
+        <li><a href="#weigh">Spot what is missing</a></li>
+        <li><a href="#apps">Set up each app</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="window" data-tour>
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="window-name" aria-live="polite" aria-atomic="true"><span class="window-title">ScrumIA Studio</span> <span class="window-count"></span></p>
+      <span class="window-moves">
+        <button type="button" data-move="-1" aria-label="Previous screen">←</button>
+        <button type="button" data-move="1" aria-label="Next screen">→</button>
+      </span>
+    </div>
+    <div class="window-track" role="region" tabindex="0" aria-label="The screens of the studio">
+      <figure class="window-view" id="find">
+        <picture>
+          <source srcset="assets/studio/features-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/features-en-light.webp" alt="The tree of features, sorted by area, with its filters." width="1200" height="700">
+        </picture>
+        <figcaption><h3>Find a feature</h3><p>Everything the product does, as a tree. You search in your own words, even with a typo.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="read">
+        <picture>
+          <source srcset="assets/studio/feature-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/feature-en-light.webp" alt="The page of a feature: its reason, its place in the tree and its state." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Understand a rule</h3><p>What the feature is for, how far it is, then its rules in plain words. Each rule says why it exists.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="journeys">
+        <picture>
+          <source srcset="assets/studio/journeys-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/journeys-en-light.webp" alt="A journey: screens as cards, linked by plain and dotted lines." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>See every path</h3><p>What a person goes through to reach their goal: the expected path, the detours, and when it fails.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="decide">
+        <picture>
+          <source srcset="assets/studio/question-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/question-en-light.webp" alt="A question of a sample shop: the advised answer, then each choice with its pros and cons." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Answer the agents</h3><p>An agent that hesitates asks its question and goes on elsewhere. You read the situation, the choices and its advice. Your answer is kept, with its reason.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="agree">
+        <picture>
+          <source srcset="assets/studio/contract-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/contract-en-light.webp" alt="The contract “Place an order” of the shop: what is sent, received and refused." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Agree between two apps</h3><p>What the site and the server send each other: each field, its type, its limits, and the possible refusals. Written before the code.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="reach">
+        <picture>
+          <source srcset="assets/studio/relations-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/relations-en-light.webp" alt="What a change reaches: ten other features, and the links leading to them." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Weigh a change</h3><p>Before changing, you see what depends on it: the other features, and the shared rules.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="edit">
+        <picture>
+          <source srcset="assets/studio/edit-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/edit-en-light.webp" alt="The same page being edited: each sentence has its pencil and its bin." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Edit without an editor</h3><p>You correct a sentence on the page itself. When the rule already exists elsewhere, the studio offers it.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="share">
+        <picture>
+          <source srcset="assets/studio/branches-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/branches-en-light.webp" alt="The page of the branches: what is left to record, and the exchanges with the others." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Share without knowing git</h3><p>Record, receive, send, propose. The message is already filled in, and nothing is ever forced.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="weigh">
+        <picture>
+          <source srcset="assets/studio/analysis-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/analysis-en-light.webp" alt="The analysis: the heaviest features, and those with no automatic test." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Spot what is missing</h3><p>What is too long, untested, or repeated. Each point leads to the page to correct.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="apps">
+        <picture>
+          <source srcset="assets/studio/modules-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/modules-en-light.webp" alt="The settings of a shop: three modules for the whole project, then those of web, api and mobile." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Set up each app</h3><p>One repository, several apps. At the top, the modules of the whole repository, yours included. Below, what each one adds.</p></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section id="uses">
@@ -142,11 +208,7 @@
     <table>
       <thead><tr><th>You want to</th><th>In the studio</th></tr></thead>
       <tbody>
-        <tr><td>Correct a sentence, or write a feature</td><td><strong>Edit</strong>, on the page itself. A rule already written elsewhere is offered to you</td></tr>
-        <tr><td>See what a change reaches</td><td><strong>Relations</strong>: the features, the apps and the contracts concerned</td></tr>
-        <tr><td>Agree on what two apps send each other</td><td><strong>Contracts and data</strong>: each field, its type, its limits, its examples</td></tr>
         <tr><td>Decide on an idea</td><td><strong>Roadmap</strong>: now, next, later or declined, with its reason</td></tr>
-        <tr><td>Find what is heavy, untested or repeated</td><td><strong>Analysis</strong></td></tr>
         <tr><td>Choose and update the modules</td><td><strong>This project's settings</strong>. You read first what comes from a source you do not trust</td></tr>
         <tr><td>Read in comfort</td><td><strong>My display</strong>: light or dark, the size, the colours, and a font for dyslexic readers</td></tr>
       </tbody>
@@ -208,5 +270,6 @@
   </div>
 </footer>
 
+<script defer src="assets/tour.js"></script>
 </body>
 </html>

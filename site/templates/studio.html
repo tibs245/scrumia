@@ -19,52 +19,118 @@
   </div>
 </header>
 
-<section id="read">
-  <h2>{{read_title}}</h2>
-  <p>{{read_p}}</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="{{@root}}assets/studio/feature-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="{{@root}}assets/studio/feature-{{@lang}}-light.jpg" alt="{{shot_feature_alt}}" width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>{{shot_feature_cap}}</figcaption>
-  </figure>
-</section>
-
-<section id="decide">
-  <h2>{{decide_title}}</h2>
-  <p>{{decide_p}}</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="{{@root}}assets/studio/question-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="{{@root}}assets/studio/question-{{@lang}}-light.jpg" alt="{{shot_question_alt}}" width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>{{shot_question_cap}}</figcaption>
-  </figure>
-</section>
-
-<section id="share">
-  <h2>{{share_title}}</h2>
-  <p>{{share_p}}</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="{{@root}}assets/studio/branches-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="{{@root}}assets/studio/branches-{{@lang}}-light.jpg" alt="{{shot_branches_alt}}" width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>{{shot_branches_cap}}</figcaption>
-  </figure>
-</section>
-
-<section id="journeys">
-  <h2>{{journeys_title}}</h2>
-  <p>{{journeys_p}}</p>
-  <figure class="shot">
-    <picture>
-      <source srcset="{{@root}}assets/studio/journeys-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="{{@root}}assets/studio/journeys-{{@lang}}-light.jpg" alt="{{shot_journeys_alt}}" width="1440" height="900" loading="lazy">
-    </picture>
-    <figcaption>{{shot_journeys_cap}}</figcaption>
-  </figure>
+<section id="tour" class="tour">
+  <h2>{{tour_title}}</h2>
+  <p>{{tour_p}}</p>
+  <nav class="tour-uses" aria-label="{{tour_nav}}">
+    <div>
+      <p class="label-register">{{tour_read_group}}</p>
+      <ul>
+        <li><a href="#find">{{find_title}}</a></li>
+        <li><a href="#read">{{read_title}}</a></li>
+        <li><a href="#journeys">{{journeys_title}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">{{tour_decide_group}}</p>
+      <ul>
+        <li><a href="#decide">{{decide_title}}</a></li>
+        <li><a href="#agree">{{agree_title}}</a></li>
+        <li><a href="#reach">{{reach_title}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">{{tour_move_group}}</p>
+      <ul>
+        <li><a href="#edit">{{edit_title}}</a></li>
+        <li><a href="#share">{{share_title}}</a></li>
+        <li><a href="#weigh">{{weigh_title}}</a></li>
+        <li><a href="#apps">{{apps_title}}</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="window" data-tour>
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="window-name" aria-live="polite" aria-atomic="true"><span class="window-title">ScrumIA Studio</span> <span class="window-count"></span></p>
+      <span class="window-moves">
+        <button type="button" data-move="-1" aria-label="{{tour_previous}}">←</button>
+        <button type="button" data-move="1" aria-label="{{tour_next}}">→</button>
+      </span>
+    </div>
+    <div class="window-track" role="region" tabindex="0" aria-label="{{tour_track}}">
+      <figure class="window-view" id="find">
+        <picture>
+          <source srcset="{{@root}}assets/studio/features-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/features-{{@lang}}-light.webp" alt="{{find_alt}}" width="1200" height="700">
+        </picture>
+        <figcaption><h3>{{find_title}}</h3><p>{{find_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="read">
+        <picture>
+          <source srcset="{{@root}}assets/studio/feature-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/feature-{{@lang}}-light.webp" alt="{{read_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{read_title}}</h3><p>{{read_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="journeys">
+        <picture>
+          <source srcset="{{@root}}assets/studio/journeys-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/journeys-{{@lang}}-light.webp" alt="{{journeys_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{journeys_title}}</h3><p>{{journeys_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="decide">
+        <picture>
+          <source srcset="{{@root}}assets/studio/question-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/question-{{@lang}}-light.webp" alt="{{decide_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{decide_title}}</h3><p>{{decide_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="agree">
+        <picture>
+          <source srcset="{{@root}}assets/studio/contract-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/contract-{{@lang}}-light.webp" alt="{{agree_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{agree_title}}</h3><p>{{agree_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="reach">
+        <picture>
+          <source srcset="{{@root}}assets/studio/relations-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/relations-{{@lang}}-light.webp" alt="{{reach_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{reach_title}}</h3><p>{{reach_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="edit">
+        <picture>
+          <source srcset="{{@root}}assets/studio/edit-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/edit-{{@lang}}-light.webp" alt="{{edit_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{edit_title}}</h3><p>{{edit_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="share">
+        <picture>
+          <source srcset="{{@root}}assets/studio/branches-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/branches-{{@lang}}-light.webp" alt="{{share_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{share_title}}</h3><p>{{share_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="weigh">
+        <picture>
+          <source srcset="{{@root}}assets/studio/analysis-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/analysis-{{@lang}}-light.webp" alt="{{weigh_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{weigh_title}}</h3><p>{{weigh_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="apps">
+        <picture>
+          <source srcset="{{@root}}assets/studio/modules-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/modules-{{@lang}}-light.webp" alt="{{apps_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{apps_title}}</h3><p>{{apps_p}}</p></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section id="uses">
@@ -76,10 +142,6 @@
         <tr><td>{{use1_want}}</td><td>{{use1_where}}</td></tr>
         <tr><td>{{use2_want}}</td><td>{{use2_where}}</td></tr>
         <tr><td>{{use3_want}}</td><td>{{use3_where}}</td></tr>
-        <tr><td>{{use4_want}}</td><td>{{use4_where}}</td></tr>
-        <tr><td>{{use5_want}}</td><td>{{use5_where}}</td></tr>
-        <tr><td>{{use6_want}}</td><td>{{use6_where}}</td></tr>
-        <tr><td>{{use7_want}}</td><td>{{use7_where}}</td></tr>
       </tbody>
     </table>
   </div>
@@ -121,5 +183,6 @@
 
 {{>footer}}
 
+<script defer src="{{@root}}assets/tour.js"></script>
 </body>
 </html>

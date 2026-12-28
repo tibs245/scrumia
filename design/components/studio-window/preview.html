@@ -1,0 +1,56 @@
+<!-- @dsCard group="Site" -->
+<!doctype html>
+<html lang="en" data-theme="dark" class="has-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studio-window — ScrumIA design system</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../../site/assets/style.css">
+<style>
+  body { padding: var(--space-8); }
+  h1 { font-size: var(--text-xl); margin: 0 0 var(--space-6); }
+  h2 { font-size: var(--text-base); font-family: var(--font-mono); color: var(--text-faint);
+       margin: var(--space-8) 0 var(--space-3); text-transform: uppercase;
+       letter-spacing: var(--tracking-label); }
+  h2::before { content: none; }
+  .preview-bar { display: flex; align-items: center; gap: var(--space-3);
+       margin: 0 0 var(--space-8); font-family: var(--font-mono); font-size: var(--text-xs);
+       color: var(--text-faint); }
+  .preview-note { max-width: var(--measure); color: var(--text-soft);
+       font-size: var(--text-sm); margin: 0 0 var(--space-4); }
+</style>
+</head>
+<body>
+
+<h1>studio-window</h1>
+
+<nav class="tour-uses" aria-label="Uses">
+  <div>
+    <p class="label-register">Understand</p>
+    <ul><li><a href="#one" aria-current="true">Find a feature</a></li><li><a href="#two">See every path</a></li></ul>
+  </div>
+</nav>
+<div class="window">
+  <div class="window-bar">
+    <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="window-name"><span class="window-title">Find a feature</span> <span class="window-count">1 / 2</span></p>
+    <span class="window-moves">
+      <button type="button" aria-label="Previous screen" aria-disabled="true">←</button>
+      <button type="button" aria-label="Next screen">→</button>
+    </span>
+  </div>
+  <div class="window-track" role="region" tabindex="0" aria-label="Screens">
+    <figure class="window-view" id="one">
+      <img src="../../../site/assets/studio/features-en-light.webp" alt="The tree of features." width="1200" height="700">
+      <figcaption><h3>Find a feature</h3><p>Everything the product does, as a tree.</p></figcaption>
+    </figure>
+    <figure class="window-view" id="two">
+      <img src="../../../site/assets/studio/journeys-en-light.webp" alt="A journey." width="1200" height="700">
+      <figcaption><h3>See every path</h3><p>What a person goes through to reach their goal.</p></figcaption>
+    </figure>
+  </div>
+</div>
+
+</body>
+</html>

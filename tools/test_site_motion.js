@@ -51,6 +51,22 @@ const unseen = () =>
       await page.close();
     }));
   }));
+
+  // The window of the studio slides when asked, and says where one is.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`file://${join(site, "studio.html")}`);
+  const shown = () => page.evaluate(() => document.querySelector(".window-count").textContent[0]
+    + Math.round(document.querySelector(".window-track").scrollLeft / document.querySelector(".window-track").clientWidth + 1));
+  const after = async (what, act, wanted) => {
+    await act();
+    await page.waitForTimeout(1200);
+    const now = await shown();
+    check(`the window of the studio, ${what}`, now === wanted ? [] : [now]);
+  };
+  await after("left alone, stays", async () => {}, "11");
+  await after("an arrow", () => page.click('[data-move="1"]'), "22");
+  await after("the keyboard", async () => { await page.focus(".window-track"); await page.keyboard.press("ArrowRight"); }, "33");
+  await after("a use", () => page.click('.tour-uses a[href="#edit"]'), "77");
   await browser.close();
   console.log(`\n${failures} failure(s)`);
   process.exit(failures ? 1 : 0);

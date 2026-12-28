@@ -50,8 +50,8 @@
 
   <figure class="shot">
     <picture>
-      <source srcset="{{@root}}assets/studio/features-{{@lang}}-dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="{{@root}}assets/studio/features-{{@lang}}-light.jpg" alt="{{shot_features_alt}}" width="1440" height="900" loading="lazy">
+      <source srcset="{{@root}}assets/studio/features-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="{{@root}}assets/studio/features-{{@lang}}-light.webp" alt="{{shot_features_alt}}" width="1200" height="700" loading="lazy">
     </picture>
     <figcaption>{{shot_features_cap}}</figcaption>
   </figure>
@@ -258,6 +258,24 @@
       </summary>
       <p class="slot-answer">{{slot_design_a}}</p>
     </details>
+  </div>
+</section>
+
+<section id="monorepo">
+  <h2>{{repo_title}}</h2>
+  <p>{{repo_p}}</p>
+  <div class="repo">
+    <div class="card"><h3>{{repo_all}}</h3><p>{{repo_all_p}}</p><p class="repo-mods"><code>scrumia-specs</code><code>scrumia-github-project</code><code>local:shop-rules</code></p></div>
+    <ul class="summon">
+      <li class="card"><h3>apps/web</h3><p>{{repo_web}}</p><p class="repo-mods"><code>scrumia-impl-reactjs</code><code>scrumia-tanstack-query</code><code>scrumia-html-css</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/api</h3><p>{{repo_api}}</p><p class="repo-mods"><code>scrumia-impl-rust</code><code>scrumia-tdd</code></p></li>
+      <li class="card"><h3>apps/mobile</h3><p>{{repo_mobile}}</p><p class="repo-mods"><code>scrumia-impl-solidjs</code><code>scrumia-tdd</code></p></li>
+    </ul>
+  </div>
+  <p>{{repo_agents}}</p>
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="studio.html#apps">{{repo_see}}</a>
+    <a class="btn btn-ghost" href="reference.html#config">{{repo_config}}</a>
   </div>
 </section>
 

@@ -594,7 +594,7 @@ def test_every_picture_exists() -> None:
     for template in sorted((REPO / "site" / "templates").glob("*.html")):
         names = set(re.findall(r"assets/studio/([\w-]+)-\{\{@lang\}\}", template.read_text(encoding="utf-8")))
         missing = [f for n in names for lang in bs.LANGS for theme in ("light", "dark")
-                   if not (REPO / "site/assets/studio" / (f := f"{n}-{lang}-{theme}.jpg")).is_file()]
+                   if not (REPO / "site/assets/studio" / (f := f"{n}-{lang}-{theme}.webp")).is_file()]
         if names:
             check(f"{template.name}: {', '.join(sorted(names))}", not missing, str(missing))
 
