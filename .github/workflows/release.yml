@@ -28,8 +28,6 @@ jobs:
       matrix:
         include:
           # The oldest one with this webview: a package made on it opens on those that follow.
-          - { os: ubuntu-22.04, name: linux-x64 }
-          - { os: macos-latest, name: macos-universal, target: universal-apple-darwin }
           - { os: windows-latest, name: windows-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
