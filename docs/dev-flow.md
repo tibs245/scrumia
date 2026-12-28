@@ -42,7 +42,7 @@ This is the only moment where the human's extended presence is justified — and
 
 ## 2. Scoping produces issues and a specs branch
 
-Business features first, then app features — one per app, never two. Then the issues.
+The features first: one file each, with the shared rules they include. Then the issues, which say which app each one touches.
 
 The specs go out on a `specs/<slug>` branch, in a PR left open. The human reviews the design in the same tool as the code, and the refinement that follows starts from something frozen rather than from the memory of a discussion.
 
@@ -57,7 +57,7 @@ A backlog ticket carries an intent. Refinement makes it executable, or reveals t
 Four conditions, all verifiable:
 
 1. A feature to attach to exists and is up to date
-2. The acceptance criteria are written, identified `AC-n`, and can fail
+2. The acceptance criteria are written, each with its identifier, and can fail
 3. The scope is known: which apps, which anticipated files
 4. No open question blocks the start
 
@@ -93,19 +93,21 @@ The outline:
 1. Load the context via the specs module
 2. **Update the spec before the code**, if the behavior changes
 3. Implement **per the app's implementation module**
-4. Cover each `AC-n` with a test that can fail
+4. Cover each criterion with a test that can fail
 5. Self-review, then review by the roles according to the diff's actual scope
 6. Open the PR
 
 > **Modules** — `scrumia-teams` orchestrates, `scrumia-impl-*` says how to code in each app, `scrumia-github-project` carries the PRs.
 
-**Why the spec before the code**: writing the spec first surfaces the contradictions before they get encoded — where fixing them costs the least. If a contradiction with another feature appears, the run stops and calls on the business role. It never settles a rule on its own.
+**Why the spec before the code**: writing the spec first surfaces the contradictions before they get encoded — where fixing them costs the least. If a contradiction with another feature appears, the run stops and calls on the business role, then on the person when the role cannot answer. It never settles a rule on its own.
 
 ## 7. The human validates and merges
 
 The PR carries the criterion-by-criterion mapping, the modified specs, the review verdicts, and the open reservations with their issues.
 
-**Agents do not merge**, except for a category explicitly listed in `settings.autonomy.auto_merge`.
+**Agents do not merge**, except on the paths you allow in `autonomy.merge_without_person`, under the tracker module's own `params:`, and only when [everything that merge asks for](../specs/bricks/constraint/unattended-merge.md) holds. By default, nothing is allowed. [What to write there](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
+
+The merge closes the tickets, and GitHub's own project automation moves their cards to `Done`. Once a sprint has merged, an agent reads its tickets again and corrects what was missed.
 
 ## The three gates
 
@@ -115,7 +117,7 @@ The cost of validation follows the risk.
 |---|---|---|
 | **1 — Automatic** | CI, linter, tests | Always. Blocking, no human. |
 | **2 — Agent** | The roles | Routed by the diff's actual scope, not by the announced label. |
-| **3 — Human** | You | The merge. Except for an explicitly delegated category. |
+| **3 — Human** | You | The merge. Except on the paths you allowed. |
 
 When two roles diverge, the disagreement is passed on as is — that is exactly the case that calls for human arbitration, and smoothing it into an average opinion would destroy it.
 

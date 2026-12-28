@@ -7,6 +7,30 @@ Running a project with an AI raises a handful of questions — where specs live,
 This is the composition I use. Yours will likely differ, and that is the point.
 
 **📖 [Documentation site](https://tibs245.github.io/scrumia/)** — [English](https://tibs245.github.io/scrumia/) · [Français](https://tibs245.github.io/scrumia/fr/)
+**🪟 [Download ScrumIA Studio](https://github.com/tibs245/scrumia/releases/latest)**, the window to read a product, answer the agents and propose a change
+
+## Quick start
+
+In Claude Code:
+
+```
+/plugin marketplace add tibs245/scrumia
+/plugin install scrumia-core@scrumia
+```
+
+Then, in the repository to set up:
+
+```
+/scrumia-core:scrumia-init
+```
+
+It looks at your apps, proposes modules and asks before writing. In a monorepo, some modules hold for the whole repository, yours included, and each app adds its own. Restart Claude Code once it is done, since modules load when a session opens, then describe a first feature:
+
+```
+/scrumia-specs:feature sign in with a link
+```
+
+Lost? `/scrumia-core:next` reads where the project stands and names one step.
 
 ## Where it comes from
 
@@ -26,7 +50,7 @@ A slot is a question. A module is one answer.
 | `tracker` | Where does state live: tickets, columns, PRs? | `scrumia-github-project` |
 | `team` | Which standing roles, with what scope? | `scrumia-teams` |
 | `discovery` | How does an idea become framed work? | `scrumia-discovery` |
-| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-solidjs` |
+| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-reactjs`, `scrumia-impl-solidjs`, `scrumia-kotlin` |
 | `design` | Where does the design system live? | `scrumia-design` |
 
 An empty slot is not a failure: it is a capability the project doesn't have, and agents adapt what they propose.
@@ -34,6 +58,14 @@ An empty slot is not a failure: it is a capability the project doesn't have, and
 `implementation` is the one slot that takes several modules, mapped app by app — and an app lists more than its stack. `scrumia-tdd`, `scrumia-solid-principles` and `scrumia-tanstack-query` fill no slot at all: each sharpens one named point of what the implementation module says, and the implementation module situates it for its stack. Where they disagree, specific beats generic — see [ADR-0019](docs/adr/0019-extends-replaces-composition-and-practices.md).
 
 Sitting beside `scrumia-core`, `scrumia-rules` fills no slot either: it is the rules-hierarchy format — index, guides, decisions — that lets a module's knowledge skill, or a project's own conventions, load only the guide a task routes to instead of one growing file. See [ADR-0011](docs/adr/0011-rules-hierarchy.md).
+
+## Specs, and a window to read them
+
+A project's specs are small files that include each other: a rule several features follow is written once, and changing it says which features it reaches. Agents read the few sentences they need through one command, `scrumia-spec`.
+
+People read them in **ScrumIA Studio**: features as a tree, each screen drawn, the paths through the product, the questions waiting for an answer, and sending work without knowing git. It runs on your machine, on your files. [Download it](https://github.com/tibs245/scrumia/releases/latest), and see [what one does with it](docs/studio.md).
+
+Coming from 0.6? [What changes and how to wait](docs/migrating-to-1.0.md).
 
 ## How modules connect
 
@@ -49,20 +81,11 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 
 `scrumia-init` checks all three and tells you what degrades if one is missing.
 
-## Installation
+The specs command, `scrumia-spec`, is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it the specs remain readable files, and nothing checks them.
 
-```bash
-/plugin marketplace add tibs245/scrumia
-/plugin install scrumia-core@scrumia
-```
+## What the installation writes
 
-Then, in the repo to set up:
-
-```
-/scrumia-core:scrumia-init
-```
-
-The skill maps your apps, proposes a composition, offers the install command for each module the composition needs, lets each module install what it requires, and writes the composition into `CLAUDE.md`. Newly enabled plugins load at the next session — finish the init, then restart. Re-run, it verifies instead of overwriting.
+`scrumia-init` maps your apps, proposes a composition, offers the install command for each module the composition needs, lets each module install what it requires, and writes the composition into `CLAUDE.md`. Newly enabled plugins load at the next session — finish the init, then restart. Re-run, it verifies instead of overwriting.
 
 The project versions only its selection, in a committed file:
 
@@ -127,13 +150,15 @@ Installing or updating a module that ships agents requires a **restart**: `/relo
 
 - [Composition](docs/composition.md) — the slots, the config, how to write a module
 - [Architecture](docs/architecture.md) — the intent and the choices
-- [Modules](docs/modules.md) — the twelve modules and their scope
+- [ScrumIA Studio](docs/studio.md) — what one does with it, and how to install it
+- [From 0.6 to 1.0](docs/migrating-to-1.0.md) — what to do, and how to stay on 0.6 meanwhile
+- [Modules](docs/modules.md) — the modules and their scope
 - [Implementation modules](docs/modules-implementation.md) — the contract and how modules compose around it
 - [The three roles](docs/agents.md)
-- [Feature format](plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md)
+- [Specs format](plugins/scrumia-specs/skills/scrumia-brick/SKILL.md), and [the former one](plugins/scrumia-specs/skills/scrumia-feature/docs/format-feature.md), still supported
 - [Changelog format](docs/format-changelog.md)
 - [The end-to-end flow](docs/dev-flow.md)
-- [Architecture decisions](docs/adr/) — twelve ADRs, with their rejected alternatives
+- [Architecture decisions](docs/adr/) — the ADRs, with their rejected alternatives
 - [Roadmap](docs/roadmap.md)
 
 ## Repository layout
@@ -149,14 +174,15 @@ ScrumIA/                              ← the repo is also the marketplace
 │   ├── scrumia-teams/
 │   ├── scrumia-discovery/
 │   ├── scrumia-impl-rust/            ← implementation, per app
-│   ├── scrumia-impl-solidjs/
-│   ├── scrumia-tdd/                 ← slotless: refines one point, per app
-│   ├── scrumia-solid-principles/
-│   └── scrumia-tanstack-query/
+│   ├── scrumia-tdd/                  ← slotless: refines one point, per app
+│   └── …                             ← every module, in docs/modules.md
+├── specs/                            ← what this project must do, in its own format
+├── studio/                           ← the specs command and the window, Rust and React
+├── design/                           ← identity, tokens, components
 ├── docs/
 ├── site/                             ← static site, EN at root, FR under fr/
 ├── tools/validate.py                 ← marketplace validation, run by CI
-└── .github/workflows/                ← pages.yml (site), validate.yml (CI)
+└── .github/workflows/                ← pages.yml (site), validate.yml (quality), release.yml (packages of the studio)
 ```
 
 One repo for all modules ([ADR-0007](docs/adr/0007-single-base-repo.md)): a cross-cutting change fits in one atomic PR.

@@ -7,7 +7,7 @@
       "summary": "Json.decodeFromString on call.receiveText is refused; install(ContentNegotiation) covers every body, with one shared serializer configuration",
       "read": "rules/content-negotiation.md" },
     { "name": "The HttpClient is built once and configured at construction", "type": "refusal", "when": "required",
-      "summary": "One HttpClient per remote dependency, held for the application's lifetime, closed with it; expectSuccess and plugins are stated where the client is built",
+      "summary": "One HttpClient per remote dependency, held for the application's lifetime, closed with it; expectSuccess, a time limit and plugins are stated where the client is built",
       "read": "rules/http-client-lifecycle.md" },
     { "name": "Authentication is a named provider", "type": "refusal", "when": "required",
       "summary": "Authentication is install(Authentication) with a named provider; routes wrap in authenticate(\"name\") {} and read the principal, the check never lives in the handler",
@@ -22,7 +22,7 @@
       "summary": "webSocket {} when the channel is bidirectional; respondTextWriter with text/event-stream when it is one way; a one-way stream on a websocket or an infinite loop on SSE is refused",
       "read": "rules/websockets-and-sse-each-fit-one-shape.md" },
     { "name": "Call logging and observability go through CallLogging", "type": "refusal", "when": "required",
-      "summary": "Request logging is install(CallLogging) with a filter and a format; a println inside a handler or an MDC that is never cleared is refused",
+      "summary": "Request logging is install(CallLogging) with a filter and a format; a println inside a handler, an MDC that is never cleared, or a person or a token in a log is refused",
       "read": "rules/observability-is-the-call-logging-plugin.md" },
     { "name": "An HTTP status is not a Result.failure", "type": "refusal", "when": "required",
       "summary": "A non-2xx is converted into a domain error in one named place on the client, exhaustive over what expectSuccess = true produces; the channel is the application's, not the network's",
@@ -39,7 +39,7 @@
       "summary": "Json.decodeFromString on call.receiveText, or a manual Content-Type, in a route of an application that installs ContentNegotiation",
       "read": "rules/content-negotiation.md" },
     { "name": "An HttpClient built per call", "type": "refusal", "when": "required",
-      "summary": "A new HttpClient inside a function, a client never closed on shutdown, expectSuccess left unstated",
+      "summary": "A new HttpClient inside a function, a client never closed on shutdown, expectSuccess left unstated, no HttpTimeout",
       "read": "rules/http-client-lifecycle.md" },
     { "name": "A check inside the handler", "type": "refusal", "when": "required",
       "summary": "A handler that reads Authorization itself, verifies a token, or decides whether the caller may proceed; named providers and authenticate(\"name\") are the seam",
@@ -54,7 +54,7 @@
       "summary": "A websocket that never receives a frame, or a text/event-stream that never reconnects; the choice of protocol is the route's first property",
       "read": "rules/websockets-and-sse-each-fit-one-shape.md" },
     { "name": "A println in a handler", "type": "refusal", "when": "required",
-      "summary": "A print that no level turns off and no structure parses; an MDC put that is never cleared; a CallLogging without a filter",
+      "summary": "A print that no level turns off and no structure parses; an MDC put that is never cleared; a CallLogging without a filter; a name, a token or a body in a log",
       "read": "rules/observability-is-the-call-logging-plugin.md" },
     { "name": "A status smuggled into Result.failure", "type": "refusal", "when": "required",
       "summary": "A client function that returns Result<T> and converts on r.status.isSuccess() — the channel claims domain, the body is network",
@@ -62,7 +62,7 @@
   ],
   "find-spec": [
     { "name": "Spec keys this module answers to", "type": "map", "when": "optional",
-      "summary": "Eleven keys: routing-tree, content-negotiation, httpclient-lifecycle, authentication-providers, test-application, engine-main, streaming-protocol, call-logging, status-to-typed-error, principal-extraction, client-configuration",
+      "summary": "Seventeen keys: routing-tree, route-prefix, content-negotiation, serializer-config, httpclient-lifecycle, client-configuration, response-validation, authentication-providers, principal-extraction, test-application, test-client, engine-main, config-external, streaming-protocol, call-logging, tracing-bridge, status-to-typed-error",
       "read": "rules/ktorspec-finding-keys.md" }
   ]
 }

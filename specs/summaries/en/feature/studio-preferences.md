@@ -1,0 +1,25 @@
+- `### kept` [2f219c3a]: Where your choices stay: Your choices are yours, and follow you from project to project.
+- `### look` [23cfe538]: How the screen looks: Letters, colours, symbols and movements.
+- `### words` [7e3e8672]: Your reading language: The language of the studio and of the project texts.
+
+- `value` [345ad856]: If the usual font tires you, you change it once, for all your projects.
+- `measure` [49d0f5b4]: Not measured: we ask people whether they changed this setting.
+- `personal, applied-at-once` [1d09b7b0]: A choice holds for all your projects: it lives in your configuration folder, never in the repository, and applies at once.
+- `unreadable-is-said` [1b9f0758]: An unreadable settings file is reported and left as it is, never replaced by the defaults.
+- `typeface` [e033e795]: You choose the standard, monospace, OpenDyslexic or system typeface, each shown in its own typeface.
+- `theme` [ed9bd64a]: The theme follows the system's, or you choose light or dark. Each has its own colours: heads are filled by day, and dark with a coloured line by night. Drawings turn dark too.
+- `movement` [141fb40a]: Movements follow the system, or are turned off.
+- `language` [76163058]: The studio speaks English or French, as the system does unless you choose. What the tool says of a file stays in English.
+- `reading-language` [811b945f]: Titles and summaries may be read in another language of the project. What is missing is read in the main one. The rules do not change.
+- `own-marks` [07c17e43]: Each kind of brick, criterion and module has its own colour and symbol. Choosing a colour already taken swaps the two.
+- `own-account` [8d3d1dec]: Which account you are, asked once: it signs your answers and shows the questions that are for you.
+- `where-it-is-kept` [ce1f3c5d]: The page says which file holds your choices. The copy opened in a browser keeps them in that same place.
+- `file` [e5e86fec]: Your settings live in `preferences.json`, in your configuration folder. A key this version does not know is kept.
+- `kept-between-openings, one-folder-for-all-projects` [f5a04cac]: A typeface choice survives reopening in your configuration folder, and the project keeps none of it.
+- `unreadable-file-left-alone` [5c11ad92]: An invalid settings file refuses any choice, giving the reason, and stays unchanged.
+- `every-typeface-fits, widest-typeface-fits` [b53895dd]: Whatever the typeface, the screens fit: you never scroll sideways, even on a phone.
+- `both-languages-whole` [a0c19604]: With the interface in French, no sentence of the studio stays in English on any screen.
+- `colours-swap` [6d8e3006]: When one kind takes another's colour, that other takes its former colour back.
+- `read-in-another-language` [1c228021]: Changing the language of the texts does not change the interface, and the search finds the words of that language.
+- `night-colours-are-their-own` [e898efe6]: The heads and the drawings do not keep their day colours at night.
+- `no-word-cut` [6f4c226e]: With OpenDyslexic, words stay whole at any width.

@@ -2,7 +2,7 @@
 
 Each ADR freezes a decision, its reasoning and what was rejected. An accepted ADR is never modified: write a new one that replaces it, and mark the old one as *superseded by*.
 
-**A decision *not* to build something is a decision, not an absence of one.** A no-new-slot or no-split call at the composition level belongs here, not only in `../modules.md`'s candidate list, which registers intent but reasons about nothing. [0013](0013-tracker-stays-one-slot.md) is the pattern: an explicit *"Reopen this when…"* list and a *"what we accept"* naming who is blocked by the deferral. A feature's own boundary — a capability this feature will not grow into, stated as an enduring rule of what it is — can instead live in that feature's `business.md`, as `features/business/ceremonies/`'s *"Refactor session — dropped"* does: it holds because it is the feature's current shape, not a history of the debate. What does not survive there is a *rejected alternative*'s reasoning argued in passing — a spec carries only its current version (`CLAUDE.md`, *Shared rules*), so an argument not restated as the feature's shape is gone on the next edit, with nothing left recording it was ever weighed.
+**A decision *not* to build something is a decision, not an absence of one.** A no-new-slot or no-split call at the composition level belongs here, not only in `../modules.md`'s candidate list, which registers intent but reasons about nothing. [0013](0013-tracker-stays-one-slot.md) is the pattern: an explicit *"Reopen this when…"* list and a *"what we accept"* naming who is blocked by the deferral. A feature's own boundary — a capability this feature will not grow into, stated as an enduring rule of what it is — can instead live in that feature's own rules, as `specs/bricks/feature/ceremonies.md` does for the refactor session it drops: it holds because it is the feature's current shape, not a history of the debate. What does not survive there is a *rejected alternative*'s reasoning argued in passing — a spec carries only its current version (`CLAUDE.md`, *Shared rules*), so an argument not restated as the feature's shape is gone on the next edit, with nothing left recording it was ever weighed.
 
 | # | Decision | Status |
 |---|---|---|
@@ -10,7 +10,7 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0002](0002-standing-roles.md) | Three standing roles, without depending on agent teams | accepted |
 | [0003](0003-cross-cutting-architecture.md) | `archi.md` in the EPIC + project ADRs | accepted |
 | [0004](0004-feature-splitting.md) | Feature splitting criterion | accepted |
-| [0005](0005-validation-gates.md) | Validation gates and autonomy levels | accepted |
+| [0005](0005-validation-gates.md) | Validation gates and autonomy levels | accepted — amended by [0029](0029-what-merges-alone-is-two-lists-of-paths.md) |
 | [0006](0006-ticket-routing.md) | Ticket routing by measurable scope | superseded by [0015](0015-scope-measures-reach.md) |
 | [0007](0007-single-base-repo.md) | A single base repo | accepted |
 | [0008](0008-state-lives-in-github.md) | State lives in GitHub | accepted |
@@ -32,6 +32,9 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0024](0024-no-category-of-module.md) | There is no category of module, and no vocabulary naming one | accepted — completes [0019](0019-extends-replaces-composition-and-practices.md) |
 | [0025](0025-sprint-design-one-analysis-before-the-sprint.md) | A sprint is designed once, before its first worktree; tickets carry a footprint the design crosses | accepted |
 | [0026](0026-session-mods-are-plugins-of-their-own.md) | A session mod is a plugin of its own, without a slot | accepted |
+| [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | accepted |
+| [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | accepted — amends [0008](0008-state-lives-in-github.md) |
+| [0029](0029-what-merges-alone-is-two-lists-of-paths.md) | What merges without a person is two lists of paths | accepted — amends [0005](0005-validation-gates.md) |
 
 ## Scope of the decisions
 
@@ -41,6 +44,7 @@ Not all carry the same weight. Some commit the whole project, others commit only
 |---|---|
 | **The project** | 0001 (distribution), 0007 (single repo), 0009 (composition) |
 | **The `team` module** | 0002 (standing roles), 0005 (gates), 0015 (routing, superseding 0006) |
+| **The `tracker` module**, and every project that lets a merge go without a person | 0029 (two lists of paths, amending 0005) |
 | **The `specs` module** | 0003 (cross-cutting architecture), 0004 (splitting) |
 | **The `tracker` module** | 0008 (state outside the repo), 0013 (one slot, for now) |
 | **The `design` module** | 0014 (a role ships with its capability) |
@@ -52,11 +56,14 @@ Not all carry the same weight. Some commit the whole project, others commit only
 | **The project** — every module it ships, and what an agent reads before acting | 0020 (a skill is extended by data, amending 0009 and extending 0018) |
 | **The `team` module, plus `tracker` and the work-item form** | 0025 (a sprint is designed once; a ticket carries a footprint) |
 | **The session mods** — each plugin that is a Claude Code mod | 0026 (a plugin of its own, no slot) |
+| **The `specs` module**, and every project that adopts composed specs | 0027 (composed bricks), 0028 (proposals beside the specs, amending 0008) |
 
 A module decision is contested by writing another module, not by debating this one.
 
 ## To revisit first
 
+- **0027** — once two more features are converted: does sharing still remove text, or only move it
+- **0028** — after three sprints: are proposals written instead of unplanned code, and is the folder still read
 - **0002** — when agent teams leave experimental status, in particular if nested teams or session resumption appear
 - **0004** — after three real projects, with the feature sizes actually observed
 - **0009** — if a project changes modules frequently on the same slot

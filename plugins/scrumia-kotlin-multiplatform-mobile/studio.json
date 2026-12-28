@@ -1,0 +1,18 @@
+{
+  "look": {
+    "icon": "phone",
+    "colour": "violet"
+  },
+  "about": {
+    "group": "mobile",
+    "says": "One Kotlin code for Android and iOS."
+  },
+  "documentation": {
+    "Kotlin Multiplatform rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "One Kotlin code for Android and iOS.": "Un seul code Kotlin pour Android et iOS."
+    }
+  }
+}

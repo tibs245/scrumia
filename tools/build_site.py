@@ -44,7 +44,7 @@ TOKENS_SRC = ROOT / "design" / "tokens.css"
 TOKENS_OUT = SITE / "assets" / "tokens.css"
 REPO_URL = "https://github.com/tibs245/scrumia"
 SITE_URL = "https://tibs245.github.io/scrumia/"
-PAGES = ["index", "workflow", "reference", "about"]
+PAGES = ["index", "start", "studio", "compose", "workflow", "reference", "about"]
 # The two registers #extends draws (#296) — named rather than auto-picked, re-checked
 # against the live composition by extends_map_specials on every build.
 EXTENDS_FIGURE = {"populated": "implement", "empty": "sprint"}
@@ -81,6 +81,7 @@ def specials(lang: str, page: str) -> dict[str, str]:
         "@to_fr": (up + "fr/" + page + ".html") if lang == "en" else leaf + ".html",
         "@en_current": ' aria-current="true"' if lang == "en" else "",
         "@fr_current": ' aria-current="true"' if lang == "fr" else "",
+        "@releases": f"{REPO_URL}/releases/latest",
     }
     for p in PAGES:
         sp["@cur_" + p] = ' aria-current="page"' if p == page else ""
@@ -202,12 +203,20 @@ def load_modules() -> list[dict]:
             "name": name,
             "emoji": emoji or "",
             "slot": data.get("slot") or "",
+            "group": data.get("group") or "",
+            "mod": not skills,
             "version": entry.get("version", ""),
             "tags": entry.get("tags", []),
             "skills": skills,
             "pairs_with": [o for o in pairs_with if isinstance(o, str) and o in named and o != name],
         })
     return modules
+
+
+def label(labels: dict, key: str) -> str:
+    if key not in labels:
+        ERRORS.append(f"common.json: missing '{key}'")
+    return labels.get(key, "")
 
 
 def module_specials(module: dict, labels: dict[str, str]) -> dict[str, str]:
@@ -272,9 +281,9 @@ def module_connections_html(name: str, regs: dict, dirs: dict, link_specials: di
         return ""
 
     rows = []
-    dir_opens = labels.get("conn_dir_opens", "")
-    dir_contributes = labels.get("conn_dir_contributes", "")
-    no_contrib = labels.get("conn_no_contribution", "")
+    dir_opens = label(labels, "conn_dir_opens")
+    dir_contributes = label(labels, "conn_dir_contributes")
+    no_contrib = label(labels, "conn_no_contribution")
     for reg in opens:
         contributors = sorted({d["module"] for d in dirs.get(reg, [])})
         if not contributors:
@@ -294,12 +303,12 @@ def module_connections_html(name: str, regs: dict, dirs: dict, link_specials: di
                     f"<td>{cell}</td></tr>" for reg, direction, cell in rows)
     return (
         '<section id="plugs-into">\n'
-        f'  <h2>{html.escape(labels.get("mod_h_plugs_into", ""))}</h2>\n'
+        f'  <h2>{html.escape(label(labels, "mod_h_plugs_into"))}</h2>\n'
         '  <div class="table-wrap">\n'
         '    <table>\n'
-        f'      <thead><tr><th>{html.escape(labels.get("th_conn_register", ""))}</th>'
-        f'<th>{html.escape(labels.get("th_conn_direction", ""))}</th>'
-        f'<th>{html.escape(labels.get("th_conn_module", ""))}</th></tr></thead>\n'
+        f'      <thead><tr><th>{html.escape(label(labels, "th_conn_register"))}</th>'
+        f'<th>{html.escape(label(labels, "th_conn_direction"))}</th>'
+        f'<th>{html.escape(label(labels, "th_conn_module"))}</th></tr></thead>\n'
         f'      <tbody>{body}</tbody>\n'
         '    </table>\n'
         '  </div>\n'
@@ -327,10 +336,40 @@ def module_pairs_html(lang: str, module: dict, page_strings: dict, labels: dict,
                        for o in pairs_with)
     return (
         '<section id="pairs-with">\n'
-        f'  <h2>{html.escape(labels.get("mod_h_pairs", ""))}</h2>\n'
+        f'  <h2>{html.escape(label(labels, "mod_h_pairs"))}</h2>\n'
         f'  <p>{situation} {links}.</p>\n'
         '</section>'
     ), {"pairs_with"}
+
+
+# The shelves of the catalogue, in reading order; a module names its own in site/modules.json.
+GROUPS = ("project", "language", "library", "craft", "session")
+
+
+def module_cards(lang: str, modules: list[dict], link_specials: dict[str, str]) -> dict[str, str]:
+    """The catalogue: one card per module of the marketplace, with the sentence its own page opens on."""
+    labels = load_common(lang)
+    for m in modules:
+        if m["group"] not in GROUPS:
+            ERRORS.append(f"site/modules.json: '{m['name']}' stands on no known shelf ('{m['group']}')")
+    out = []
+    for group in GROUPS:
+        cards = []
+        for m in (m for m in modules if m["group"] == group):
+            name = html.escape(m["name"])
+            note = (label(labels, "mod_slot_base") if m["name"] == KERNEL
+                    else label(labels, "mod_experimental") if m["mod"] else html.escape(m["slot"]))
+            cards.append(
+                '    <article class="mod">\n'
+                f'      <span class="mod-ico" aria-hidden="true">{html.escape(m["emoji"])}</span>\n'
+                f'      <a class="mod-name" href="{link_specials[f"@modlink_{m['name']}"]}">{name}</a>\n'
+                f'      <p class="mod-desc">{html.escape(load_module_json(lang, m["name"]).get("tagline", ""), quote=False)}</p>\n'
+                + (f'      <span class="mod-slot">{note}</span>\n' if note else "")
+                + '    </article>')
+        if cards:
+            out.append(f'  <h3>{label(labels, f"mods_g_{group}")}</h3>\n  <div class="modules summon">\n'
+                       + "\n".join(cards) + "\n  </div>")
+    return {"@mod_cards": "\n\n".join(out)}
 
 
 def composer_additions(lang: str, modules: list[dict]) -> dict[str, str]:
@@ -364,7 +403,7 @@ def composer_additions(lang: str, modules: list[dict]) -> dict[str, str]:
 
 def declared_modules(cfg: dict) -> list[str]:
     """The module names a composition declares, in the shape precedence
-    `features/business/modular-composition/tech.md` fixes: `modules:` is read when
+    `specs/bricks/feature/modular-composition.md` fixes: `modules:` is read when
     present, the retired `extends:` otherwise.
 
     Testing only for `extends:` is the failure that precedence exists to prevent —
@@ -382,24 +421,28 @@ def declared_modules(cfg: dict) -> list[str]:
     return list(cfg.get("extends") or [])
 
 
-def load_project_modules() -> list[str]:
-    """The modules this project runs, read from `.scrumia/config.yaml` — the same
+def load_composition() -> dict:
+    """What this project declares, read from `.scrumia/config.yaml` — the same
     source `scrumia-extends` reads, so the figure never names a module this
     composition does not actually run."""
     try:
         import yaml
     except ImportError:
         ERRORS.append("PyYAML not installed — cannot read .scrumia/config.yaml for the extends map")
-        return []
+        return {}
     try:
         cfg = yaml.safe_load(SCRUMIA_CONFIG.read_text(encoding="utf-8")) or {}
     except FileNotFoundError:
         ERRORS.append(f"{SCRUMIA_CONFIG.relative_to(ROOT)}: missing")
-        return []
+        return {}
     except yaml.YAMLError as e:
         ERRORS.append(f"{SCRUMIA_CONFIG.relative_to(ROOT)}: invalid YAML — {e}")
-        return []
-    return declared_modules(cfg)
+        return {}
+    return cfg
+
+
+def load_project_modules() -> list[str]:
+    return declared_modules(load_composition())
 
 
 def read_json_object(path: Path) -> dict:
@@ -567,6 +610,38 @@ def render_page(lang: str, cfg: dict, page: str, tpl_path: Path, extra: dict[str
     out.write_text(html, encoding="utf-8")
 
 
+def hero_counts(modules: list[dict]) -> dict[str, str]:
+    """The three figures of the hero, counted from what the page itself goes on to show."""
+    page = (TPL / "index.html").read_text(encoding="utf-8")
+    counts = {
+        "@count_slots": len(re.findall(r'<details[^>]* name="slot"', page)),
+        "@count_modules": len(modules),
+        "@count_touchpoints": page.count('<div class="moment">'),
+    }
+    for name, count in counts.items():
+        if not count:
+            ERRORS.append(f"index: {{{{{name}}}}} counts nothing — the markup it reads has moved")
+    return {name: str(count) for name, count in counts.items()}
+
+
+def check_slot_index(modules: list[dict]) -> None:
+    """`#slots` says what this repository runs: compared with the configuration, row by row."""
+    page = (TPL / "index.html").read_text(encoding="utf-8")
+    section = page.partition('<section id="slots">')[2].partition("</section>")[0]
+    slots = {m["name"]: m["slot"] for m in modules}
+    composition = load_composition()
+    running = {name for part in (composition, *(composition.get("apps") or [])) for name in declared_modules(part)}
+    rows = re.findall(r'slot-name"[^>]*>([^<]+)</span>.*?class="slot-fill">([^<]*)</span>', section, re.S)
+    if not rows:
+        ERRORS.append("index: #slots shows no row — the markup it reads has moved")
+    for slot, fill in rows:
+        shown = {x.strip() for x in fill.split("·")} & set(slots)
+        real = {name for name in running if slots.get(name) == slot}
+        if shown != real:
+            names = lambda some: ", ".join(sorted(some)) or "nothing"  # noqa: E731
+            ERRORS.append(f"index: the slot '{slot}' shows {names(shown)}, and .scrumia/config.yaml runs {names(real)}")
+
+
 def copy_tokens() -> None:
     """Mirror the design tokens into the published tree.
 
@@ -587,6 +662,8 @@ def build() -> int:
     copy_tokens()
     modules = load_modules()
     check_orphan_prose({m["name"] for m in modules})
+    if "index" in PAGES:
+        check_slot_index(modules)
     emoji_specials = {f"@emoji_{m['name']}": m["emoji"] for m in modules}
     link_specials = module_link_specials(modules)
     extends_specials = extends_map_specials()
@@ -599,9 +676,11 @@ def build() -> int:
         cfg["out"].mkdir(parents=True, exist_ok=True)
         labels = load_common(lang)
         # Rebuilt per language: the additions shelf carries each module's own tagline.
-        index_specials = {**extends_specials, **composer_additions(lang, modules)}
+        home_specials = {**extends_specials, **composer_additions(lang, modules),
+                         **(module_cards(lang, modules, link_specials) if "compose" in PAGES else {}),
+                         **(hero_counts(modules) if "index" in PAGES else {})}
         for page in PAGES:
-            extra = {**emoji_specials, **link_specials, **(index_specials if page == "index" else {})}
+            extra = {**emoji_specials, **link_specials, **home_specials}
             render_page(lang, cfg, page, TPL / f"{page}.html", extra)
         for module in modules:
             page_strings = load_module_json(lang, module["name"])

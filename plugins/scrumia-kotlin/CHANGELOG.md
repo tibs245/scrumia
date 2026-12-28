@@ -4,6 +4,24 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+
+### Fixed
+- `scrumia-kotlin-audit` names a broken rule by its file, no longer by a number of this module's
+  spec that the reader does not have.
+- The `find-spec` entry names no path of the home repository, which an installed module lacks.
+### Changed
+- Wording: an app lists the module in its `modules`.
+
 ## [0.2.0] - 2026-08-22
 ### Added
 - Named as the **JVM/Android implementation slot** for a pure-Kotlin codebase — the same role `scrumia-impl-rust` plays for Rust and `scrumia-impl-solidjs` / `scrumia-impl-reactjs` play for their frontends. An app names `scrumia-kotlin` in its own `modules` and a companion module refines a named point of that contract, exactly as beside any other implementation module. Nothing about the lane or its dissociation changes; this only states which slot the lane answers.

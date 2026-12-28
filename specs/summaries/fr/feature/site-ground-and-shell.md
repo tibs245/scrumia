@@ -1,0 +1,43 @@
+# Le fond et le cadre du site [0f1b5a22]
+
+- `### themes` [dbbfb403]: Thèmes clair et sombre: Choisir un thème, rester lisible, et quels navigateurs sont pris en charge.
+- `### backdrop` [4eb30ae5]: Le fond et l'en-tête: Le fond éclairé et la barre du haut.
+- `### brand` [27085fba]: Se distinguer d'Anthropic: Comment le site évite de paraître officiel.
+- `### acceptance` [2a2778df]: Qui a accepté le risque: Qui prend le risque restant, comment, et jusqu'à quand.
+- `### checks` [c6dce455]: Ce que vérifient les outils: Ce qui est testé sans personne, et ce qui ne l'est pas.
+
+- `value` [75f87f30]: Chaque visiteur lit un site complet, quels que soient ses réglages. Si cette base casse, tout le site en souffre.
+- `measure` [d21ef0e0]: Pas mesuré : ni la lisibilité ni le contenu complet.
+- `scope` [b5b3cba4]: Tout le site hors sections : fond, en-tête, pied de page et porte d'entrée. Le contenu posé dessus relève d'autres fonctionnalités.
+- `technical-only, no-personal-data` [6d3bddb3]: Aucune règle métier, seulement de quoi garder l'interface honnête. Aucune donnée personnelle n'est traitée.
+- `where-the-decision-lives` [07f9197b]: La décision au quotidien vit dans l'identité visuelle et la fiche du composant. Ce texte consigne le risque résiduel et son acceptation.
+- `theme-choice-wins` [58b3ab88]: Le bouton de thème l'emporte sur le réglage de votre appareil, et votre choix reste après un rechargement.
+- `contrast-in-both-themes` [59738c20]: Le texte et les contours utiles restent lisibles sur leur fond, en clair comme en sombre.
+- `why-a-legal-risk, the-risk-is-the-stack` [4c8dfa3a]: Le risque est celui d'une marque. Pris un à un, les éléments restent permis, mais ensemble ils peuvent sembler officiels.
+- `named-never-affiliated` [ddd94791]: Claude Code et Anthropic sont des marques tierces : on peut les nommer, sans suggérer d'affiliation.
+- `own-accent, non-affiliation-statement, no-anthropic-mark` [ee239de7]: Les accents sont propres à ScrumIA. Aucune marque d'Anthropic n'apparaît, et le pied de page affirme la non-affiliation.
+- `residual-risk-accepted-by-the-owner, acceptance-is-conditional` [7966a816]: Le propriétaire du projet accepte le risque qui reste. Cela vaut tant que le code couleur de la marque reste hors du fichier d'identité et que rien de nouveau n'ajoute un air officiel.
+- `how-the-acceptance-takes-effect` [59e25f34]: Le propriétaire accepte en intégrant lui-même ce texte. Si un agent l'intègre, il doit dire oui par écrit.
+- `lit-not-filled` [e3a7cd46]: La page repose sur deux halos fixes, proche et lointain, comme une lumière froide derrière elle. Ils ne suivent pas le contenu qui défile.
+- `washes-are-mixed` [44a6588d]: Les halos se mélangent aux couleurs du thème, jamais en aplat. Le lointain se tire de la couleur ciel, non des accents.
+- `header-rail` [7d29bf9c]: Au survol, une petite barre se place sous le lien de la page en cours, glisse sous le lien visé, puis revient. Si vous demandez moins de mouvement, elle change de place d'un coup.
+- `static-underline` [dee2caca]: Sur écran tactile ou sans script, la page courante garde un soulignement fixe de l'accent.
+- `label-register` [534556a0]: Le petit libellé discret qui nomme les commandes voisines est un seul composant, que chaque lieu utilise sans le recopier.
+- `theme-before-first-paint, transitions-frozen-on-toggle, style-read-is-not-dead-code` [a20944d2]: Le thème enregistré s'applique avant l'affichage. Au basculement, une lecture de style gèle les transitions : elle ne doit jamais être supprimée.
+- `browser-floor, below-the-floor` [1c5791f2]: Le site vise Chrome et Edge 123, Firefox 120 et Safari 17.5. En dessous, il garde contenu et navigation, mais perd son identité.
+- `no-second-palette` [717344b4]: Aucune palette de repli n'est écrite, elle dupliquerait les couleurs. Si le seuil tombe, un outil de génération développera les paires.
+- `new-token-says-what-for` [59b60fa1]: Chaque nouvelle valeur commune du design dit dans une note à quoi elle sert.
+- `pairs-declared-with-their-use` [af950c08]: Chaque nouvelle paire de couleurs superposées s'ajoute à l'outil de contraste, dans la même demande.
+- `no-script-executed-by-ci, parsing-is-all-that-is-checked` [a3f70851]: La CI n'exécute aucun script du site. Elle vérifie seulement qu'ils se lisent, pas ce qu'ils font.
+- `no-dom-stub` [9ef00044]: Tester les scripts sur une fausse page de navigateur, imitée, est refusé.
+- `blocks-are-not-generated-from-the-script` [46a6729e]: Les textes déjà prêts du composeur ne sont pas fabriqués à partir de son script, pour que l'un puisse vérifier l'autre.
+- `when-to-reopen` [9116aae2]: Un vrai navigateur s'imposera si une seconde application embarque du JavaScript, ou si le composeur possède ce qu'un lecteur sans JavaScript ne reçoit pas.
+- `palette-written-once, no-literal-outside-the-vocabulary` [43e04811]: La palette n'est écrite qu'une fois, et la feuille de style emploie des jetons, sauf la géométrie d'un seul contrôle.
+- `theme-asked-for-is-shown` [c494244a]: Le thème demandé s'affiche dans les quatre cas, le choix reste après rechargement, et le bouton l'emporte sur le système.
+- `complete-without-javascript` [b85df02c]: Sans JavaScript, ou mouvements réduits, tout reste visible, rien n'attend un script absent, et aucun thème n'est peint puis remplacé.
+- `non-affiliation-on-every-page` [250f12c1]: La mention de non-affiliation figure dans les deux langues, et le build échoue si elle manque. Chaque page la montre.
+- `every-pair-measured` [14192c27]: Un outil mesure chaque paire de couleurs superposées dans les deux thèmes. Il échoue si une est trop faible ou si deux se ressemblent trop.
+- `rail-is-the-one-accent, rail-without-travel` [33adedc6]: Le filet glisse sous le lien visé puis revient, sans animation si les mouvements sont réduits, et jamais avec le soulignement.
+- `touch-keeps-the-underline` [8e24c203]: Sur écran tactile ou sans script, le filet ne s'active jamais et la page courante garde son soulignement fixe.
+- `every-script-parses` [b712a759]: La CI refuse tout script du site qui ne se lit pas, un fichier à la fois.
+- `label-register-named-once` [2583e818]: Le style du libellé est écrit une fois dans son composant, sauf trois endroits voulus, chacun justifié dans sa fiche.

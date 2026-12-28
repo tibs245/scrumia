@@ -1,0 +1,34 @@
+# Comment un agent sait quelles consignes appliquer [349cab31]
+
+- `### reading` [67d15f4d]: Lire le tableau: Ce que l'agent reçoit, et dans quel ordre.
+- `### registers` [04c28503]: Ouvrir une liste: Qui crée une liste de consignes, et qui peut y ajouter.
+- `### contributing` [dcc4b732]: Écrire une consigne: Ce qu'un module écrit pour ajouter ses consignes.
+- `### computing` [a038b941]: Comment il est calculé: Le tableau se construit à chaque demande, et rien n'est gardé.
+
+- `serves` [0d969e63]: L'agent reçoit en un seul tableau les consignes à suivre, au lieu de deviner ou de suivre une vieille copie.
+- `origin` [e6bd6794]: Une règle avait été recopiée cinq fois, et les agents suivaient les copies.
+- `skill-states-its-goal-and-stops` [6e200828]: Un savoir-faire principal dit son but et s'arrête. Ce qu'il applique vient des modules, en un tableau, jamais recomposé par l'agent.
+- `never-merged-into-fragments, order-is-the-composition-s` [003b6c8a]: Le tableau ordonne les apports sans jamais les fondre dans les fragments. L'ordre appartient au projet, jamais à un module.
+- `register-is-a-question` [d8023c3f]: Un registre est une question : il existe même sans apport. Vide, il donne un tableau vide, qui est une réponse.
+- `one-skill-opens-it, open-vocabulary` [887d5ccc]: Chaque registre n'a qu'un savoir-faire pour l'ouvrir, mais tout module peut en ouvrir un nouveau. Une faute de nom reste muette jusqu'au contrôle.
+- `data-and-nothing-else` [4f92021c]: Un apport est une simple donnée, sans code ni condition, et un chemin de fragment ne peut pas sortir de son module.
+- `arbitrates-nothing` [0c7513f7]: Le tableau ne tranche rien : deux apports qui se contredisent sont imprimés, et une personne doit les départager.
+- `nothing-stored` [759ba159]: Le tableau se calcule à la demande et n'est gardé nulle part. Un module activé mais non relancé n'apporte rien, sans rien signaler.
+- `one-fragment-one-scope, summary-says-what-it-says` [616d5bb9]: Un fragment n'a qu'une portée, et son résumé dit ce qu'il affirme, pas de quoi il parle.
+- `required-is-a-promise` [930dbd42]: Obligatoire est une promesse : chaque unité de travail concernée lui obéit, sinon l'agent apprend à ignorer la colonne.
+- `each-register-its-own-row` [f5a74211]: Un module apporte à chaque registre séparément : une même ligne partout montre qu'il n'a pas décidé à quoi chacun sert.
+- `pipeline` [b6e2059d]: Quatre étapes sans rien garder : trouver les modules, garder ceux de l'application, réunir les apports demandés, ajouter ceux du projet, tout ordonner.
+- `rank` [f5fccae7]: Les lignes du projet passent en premier, puis celles de l'application, puis celles de tout le projet. Les obligatoires d'abord, et le tableau ne change pas d'une fois à l'autre.
+- `no-grain-field` [40b28346]: Aucun champ ne laisse un module se dire technique ou transversal, affirmation invérifiable. Le projet tranche en écrivant sa propre ligne.
+- `resolved-at-every-call, writes-nothing-anywhere` [e4eac34c]: Chaque demande relit les fichiers des modules et n'écrit rien du tout.
+- `keyed-files-and-a-flat-one` [7779be27]: Les consignes sont rangées sous le nom de leur liste. Les commandes dont un module a besoin sont écrites une par ligne.
+- `extends-not-jsonl` [2a57fcdd]: Écrire une consigne par ligne a été refusé : le nom de la liste serait bien plus répété, pour presque aucune place gagnée.
+- `bash-and-jq-only` [9109d1cf]: L'outil n'exige que `bash` et `jq`, lit le YAML avec un outil déjà présent, et n'ajoute aucune troisième dépendance.
+- `bash-three-two` [97168f92]: Sur macOS, l'ancien `bash` 3.2 lit mal une parenthèse fermante dans un motif `case` : le code utilise donc un test de suffixe.
+- `empty-register-answers` [136f10c8]: Sans apport, un registre donne un tableau vide, annoncé comme tel, et le savoir-faire poursuit sans erreur.
+- `two-openers-reported, many-contributors-accepted` [472c5352]: Plusieurs apports à un même registre sont tous acceptés. Deux modules qui l'ouvrent sont signalés par leur nom, jamais départagés.
+- `one-principle-three-registers` [430b0cfa]: Un principe transversal ne nomme que son registre, et il atteint l'implémentation, la relecture et l'audit sans être recopié.
+- `rendered-in-a-stated-order` [c310a3ed]: Chaque apport figure une fois, dans un ordre énoncé : celui du projet, puis de l'application, puis de l'ensemble, obligatoires d'abord.
+- `change-shows-at-once` [23ff4cd2]: Un changement dans les modules choisis apparaît tout de suite, sans étape de construction ni rien à régénérer.
+- `override-beats-specific-beats-generic` [da0e67bd]: La consigne propre au projet s'affiche en premier, puis celles de l'application, puis celles de l'ensemble. Aucun module ne se classe lui-même.
+- `contradiction-printed-twice` [6a9031ef]: Deux apports qui se contredisent sont imprimés tous les deux, sans rien écarter ni marquer comme remplacé. C'est à vous de trancher.

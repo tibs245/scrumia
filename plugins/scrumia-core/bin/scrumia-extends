@@ -13,6 +13,7 @@
 #   scrumia-extends --list
 #   scrumia-extends --modules
 #   scrumia-extends --check
+#   scrumia-extends --unread [--json]
 #   scrumia-extends --claims [<file>]
 #   scrumia-extends --settings [<source>:<module>] [--legacy <nest>[=<key>]]
 
@@ -30,6 +31,8 @@ SCRUMIA_DIR=$(dirname -- "$CONFIG")
 CONFIG_LOCAL="${SCRUMIA_CONFIG_LOCAL:-$SCRUMIA_DIR/config.local.yaml}"
 LOCAL_EXTENDS="${SCRUMIA_LOCAL_EXTENDS:-$SCRUMIA_DIR/extends.json}"
 LOCAL_MODULES="$SCRUMIA_DIR/modules"
+READ_MODULES="$SCRUMIA_DIR/read-modules.json"
+PLUGINS_HOME=${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-${HOME:-}/.claude}/plugins}
 ENV_LOCAL="$SCRUMIA_DIR/.env.local"
 
 die() { echo "$SELF: $1" >&2; exit 1; }
@@ -44,6 +47,7 @@ scrumia-extends <register> --json       # the same rows, unrendered
 scrumia-extends --list                  # every register opened here, and what reaches it
 scrumia-extends --modules [--json]      # every declared module, and where it resolved from
 scrumia-extends --check                 # declared dependencies that are not met
+scrumia-extends --unread [--json]       # modules from elsewhere nobody has read yet
 scrumia-extends --claims [<file>]       # what CLAUDE.md claims, against what resolves here
 scrumia-extends --settings [<key>]      # a module's configuration, the cascade applied
 scrumia-extends --settings <key> --legacy <nest>[=<key>]
@@ -67,10 +71,18 @@ Each source is looked for in its own place, all three in one pass:
                   (KEY=value, never committed) unless the environment already carries it.
   local           .scrumia/modules/<module>/, beside the configuration that declares it.
 
-A declaration no root answers is a declared absence. One that two distinct roots answer
+A declaration no root answers is a declared absence. Where this machine has fetched the
+marketplace of its source and the listing does not carry the module, it is withdrawn, and
+--check exits non-zero on it. One that two distinct roots answer
 is a conflict, named with both and bound to neither; --check exits non-zero on it. Only a
 bare name from the retired list can be answered in more than one place at once: there the
 narrowest wins and says so, so promoting a module never disables it.
+
+A module from another marketplace than ScrumIA's, or than this project's own, brings
+instructions somebody else wrote. Until a person has read them they are withheld: the
+module opens nothing and extends nothing, every surface says so, and --check exits
+non-zero. scrumia-accept-module writes their yes in .scrumia/read-modules.json, with a
+fingerprint of each file, so that only what is new or changed is asked about again.
 
 --claims reconciles what each scope's `CLAUDE.md` says about the composition against those
 states, so that a capability reachable only from one machine is not asserted to a reader
@@ -84,8 +96,9 @@ a marketplace or from inside the project, the module is what is missing rather t
 sentence; naming the declaration key states the source and settles it either way.
 
 Reads $SCRUMIA_CONFIG (default .scrumia/config.yaml), $SCRUMIA_CONFIG_LOCAL (default
-.scrumia/config.local.yaml) and each module's own extends.json, registers.json and
-dependencies.jsonl. Writes nothing, anywhere.
+.scrumia/config.local.yaml), each module's own extends.json, registers.json and
+dependencies.jsonl, .scrumia/read-modules.json, and the marketplaces the harness last
+fetched. Writes nothing, anywhere.
 EOF
   exit 2
 }
@@ -97,18 +110,16 @@ command -v jq >/dev/null 2>&1 || die "jq not found"
 # Same loader as scrumia-board, scrumia-pick-model and compose-status.sh: one of the two
 # YAML readers the machine already has, never a third dependency.
 yaml_to_json() {
-  if command -v yq >/dev/null 2>&1; then
-    yq -o=json '.' "$1" 2>/dev/null
-  else
-    python3 -c 'import sys,yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$1" 2>/dev/null
-  fi
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  yq -o=json '.' "$1" 2>/dev/null ||
+    python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$1" 2>/dev/null
 }
 
 load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
   # Checked here rather than inside the reader: a `die` in a command substitution kills
   # the subshell only, and the caller then reports the wrong thing.
-  command -v yq >/dev/null 2>&1 || python3 -c 'import yaml' >/dev/null 2>&1 ||
+  command -v yq >/dev/null 2>&1 || python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1 ||
     die "need yq or python3+PyYAML to read $CONFIG"
   CFG=$(yaml_to_json "$CONFIG")
   [ -n "${CFG:-}" ] || die "$CONFIG is empty or not valid YAML"
@@ -256,9 +267,9 @@ load_env_local() {
 # included — already resolved (ADR-0018). That is what lets an extension be a data file and
 # nothing else: no module has to publish an executable just to be readable, and no path
 # into a sibling is ever written. The other two are plain directories, stated in
-# features/business/local-extension/'s tech.md.
+# specs/bricks/mechanism/find-a-module.md.
 discover_roots() {
-  local dir loc root name src
+  local dir loc root name src brings
   load_env_local
   ROOTS=$(
     {
@@ -291,11 +302,16 @@ discover_roots() {
     src=$(jq -r '(.repository // .homepage // "")
       | sub("^[a-z+]+://[^/]+/"; "") | sub("\\.git$"; "") | sub("/$"; "")' \
       "$root/.claude-plugin/plugin.json" 2>/dev/null)
-    MODULES=$(jq -c --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" \
+    # A dependency from another marketplace names it by an alias only the harness knows, so
+    # no declaration can be written for it.
+    brings=$(jq -c '[(.dependencies // [])[]
+      | if type == "string" then . elif type == "object" and (has("marketplace") | not) then .name else empty end
+      | select(type == "string" and (test("@") | not))]' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+    MODULES=$(jq -c --arg m "$name" --arg r "$root" --arg s "$src" --arg l "$loc" --argjson b "${brings:-[]}" \
       --slurpfile ex <(read_json "$root/extends.json") \
       --slurpfile rg <(read_json "$root/registers.json") \
       --slurpfile dp <(read_jsonl "$root/dependencies.jsonl") \
-      '. + [{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0]}]' \
+      '. + [{module: $m, root: $r, location: $l, source: $s, extends: $ex[0], registers: $rg[0], runs: $dp[0], brings: $b}]' \
       <<<"$MODULES")
   done <<<"$ROOTS"
 
@@ -405,10 +421,30 @@ rows_for() {
     | sort_by([.scope, (if .when == "required" then 0 else 1 end), .module, .name])' <<<"$MODULES"
 }
 
+# What each marketplace this machine knows published when it was last fetched, by the
+# repository it comes from: the only thing that tells a module its source dropped from one
+# this machine never installed. A listing that cannot be read is left out, so nothing is
+# claimed from it.
+published() {
+  local known alias source at
+  known=$PLUGINS_HOME/known_marketplaces.json
+  { [ ! -f "$known" ] || jq -r 'to_entries[] | .value as $v
+      | [ .key
+        , (($v.source.repo // $v.source.url // "") | sub("^[a-z+]+://[^/]+/"; "") | sub("^[^/@]+@[^/:]+:"; "")
+            | sub("/$"; "") | sub("\\.git$"; ""))
+        , ($v.installLocation // "") ]
+      | select(all(.[]; . != "")) | @tsv' "$known" 2>/dev/null; } |
+    while IFS=$'\t' read -r alias source at; do
+      [ ! -d "$at" ] || at=$at/.claude-plugin/marketplace.json
+      jq -c --arg a "$alias" --arg s "$source" \
+        'select(.plugins | type == "array") | {alias: $a, source: $s, names: [.plugins[].name]}' "$at" 2>/dev/null
+    done | jq -sc '.'
+}
+
 # Every declaration this project makes, with what it bound to. One list, so the register
 # tables, --modules and --check cannot disagree about what resolved.
 bindings() {
-  jq -c --argjson scopes "$SCOPES" "$BIND_DEFS"'
+  jq -c --argjson scopes "$SCOPES" --argjson published "$(published)" "$BIND_DEFS"'
     # An absent declaration still states where it would have come from — that is the whole
     # content of a declared absence (BR-8). A bare name from the retired list states none,
     # which is what the grammar replaced it for.
@@ -419,15 +455,140 @@ bindings() {
     . as $mods
     | [ bound(($scopes.project // []); $mods)[] | . + {scope: "project-wide"} ]
       + [ $scopes.apps[] | .name as $a | bound(.modules; $mods)[] | . + {scope: $a} ]
+    # Two marketplaces may serve one source: it is gone once none of them lists it.
+    | map(. as $d | [ $published[] | select(.source == $d.source) ] as $from
+          | if .state == "absent" and ($from | length) > 0 and all($from[]; .names | index($d.module) | not)
+            then .state = "withdrawn" | .marketplace = $from[0].alias else . end)
     # A conflict resolved nowhere, so it is credited with nowhere: naming the narrowest of
     # the roots it refused to pick between would read as the one it picked.
-    | map({ key, module, source, scope, state
+    | map({ key, module, source, scope, state, brought_by
           , location: ( if .state == "resolved" or .state == "shadow" then .roots[0].location
                         elif .state == "conflict" then "—"
                         elif .legacy then "any"
                         elif .source == "" then "(none)"
                         else (.source | tier) end )
-          , roots: [.roots[] | {location, root}] })' <<<"$MODULES"
+          , roots: [.roots[] | {location, root}] }
+          + (if (.state == "resolved" or .state == "shadow") and .roots[0].unread then {unread: true} else {} end)
+          + (if (.state == "resolved" or .state == "shadow") and .roots[0].from then {from: .roots[0].from} else {} end)
+          + (if .marketplace then {marketplace} else {} end))' <<<"$MODULES"
+}
+
+# A module's manifest names the modules it comes with, in the field the harness installs
+# them from; declaring it declares them, from the same source and in the same scope. The
+# project's own declaration of one of them wins, and since it is already there by then, two
+# modules bringing each other end as soon as nothing is new.
+declare_brought() {
+  SCOPES=$(jq -c --argjson mods "$MODULES" "$BIND_DEFS"'
+    def grow($taken): . as $decls
+      | ([$decls[], $taken[]] | map(.module)) as $known
+      | ([ usable($decls; $mods)[] | . as $d | (.roots[0].brings // [])[]
+           | select(. as $n | $known | index($n) | not)
+           | { key: (if $d.legacy then . else $d.source + ":" + . end), source: $d.source, module: .
+             , params: {}, legacy: $d.legacy, brought_by: $d.key } ]
+         | reduce .[] as $n ([]; if any(.[]; .module == $n.module) then . else . + [$n] end)) as $new
+      | if ($new | length) == 0 then . else $decls + $new | grow($taken) end;
+    .project as $own
+    | .project |= grow([])
+    | .apps |= map(.modules |= grow($own))' <<<"$SCOPES") || die "could not read what the declared modules bring"
+}
+
+# ---------------------------------------------------------------- what a person has read
+
+# "<sha256>  ./<path>" for each file of a module. The harness's own marks in its cache come
+# and go without the module changing.
+fingerprints() {
+  local sum
+  if command -v sha256sum >/dev/null 2>&1; then sum="sha256sum"
+  elif command -v shasum >/dev/null 2>&1; then sum="shasum -a 256"
+  else return 1; fi
+  # shellcheck disable=SC2086  # two words on purpose
+  ( cd -- "$1" && find . \( -name .git -o -path ./.in_use -o -path ./.orphaned_at \) -prune \
+      -o \( -type f -o -type l \) -print0 | LC_ALL=C xargs -0 $sum ) 2>/dev/null
+}
+
+# Where a module really comes from: its manifest claims a repository, and the harness knows
+# which marketplace it fetched it from. When the two disagree, the harness is right.
+fetched_from() {
+  local at=${1#"$2"/cache/} alias
+  [ "$at" != "$1" ] || { printf '%s' "$3"; return; }
+  alias=${at%%/*}
+  jq -r --arg a "$alias" --arg s "$3" '.[$a].source as $o
+    | (($o.repo // $o.url // "") | sub("^[a-z+]+://[^/]+/"; "") | sub("^[^/@]+@[^/:]+:"; "")
+        | sub("/$"; "") | sub("\\.git$"; "")) as $r
+    | if $r == "" then $s else $r end' "$2/known_marketplaces.json" 2>/dev/null || printf '%s' "$3"
+}
+
+# How far the project trusts a marketplace: `trusted` is never read, `read` is read at each
+# change. Only the shared configuration says it: the machine's own file is reviewed by nobody.
+trust_of() {
+  local said
+  said=$(jq -r --arg m "$1" '(.settings.marketplaces? // {}) as $all
+    | if ($all | type) != "object" then "?" else $all[$m] // "" | if type == "string" then . else "?" end end' <<<"$CFG" 2>/dev/null) || said="?"
+  case "$said" in
+    trusted|read) ;;
+    "") if [ "$1" = "tibs245/scrumia" ]; then said=trusted; else said=read; fi ;;
+    *)  note "$CONFIG: \`settings.marketplaces\` says neither \`trusted\` nor \`read\` for \`$1\` — its modules are read"
+        said=read ;;
+  esac
+  printf '%s' "$said"
+}
+
+# Withholds what a module says until a person has read it, unless its marketplace is trusted.
+# The project's own modules and the machine's own checkout are not asked about.
+withhold_unread() {
+  local home own bound kept root name src from key files entry
+  local levels=" "
+  UNREAD="[]"
+  home=$(cd -- "$PLUGINS_HOME" 2>/dev/null && pwd -P) || home=$PLUGINS_HOME
+  own=$(jq -r '.project.repo // "" | if type == "string" then . else "" end' <<<"$CFG" 2>/dev/null) || own=""
+  bound=$(jq -r --argjson scopes "$SCOPES" "$BIND_DEFS"'. as $m
+    | [ usable(($scopes.project // []); $m)[], ($scopes.apps[] | usable(.modules; $m)[]) ]
+    | [.[].roots[0] | select(.location == "marketplace")] | unique_by(.root)[]
+    | [.root, .module, .source] | join("\u001f")' <<<"$MODULES")
+  while IFS=$'\037' read -r root name src; do
+    [ -n "$root" ] || continue
+    from=$(fetched_from "$root" "$home" "$src")
+    if [ -n "$from" ]; then
+      MODULES=$(jq -c --arg r "$root" --arg f "$from" 'map(if .root == $r then . + {from: $f} else . end)' <<<"$MODULES")
+      [ "$from" != "$own" ] || continue
+      # Asked once per marketplace, so a wrong value is said once.
+      case "$levels" in *" $from="*) ;; *) levels="$levels$from=$(trust_of "$from") " ;; esac
+      case "$levels" in *" $from=trusted "*) continue ;; esac
+    fi
+    key="${from:-unknown}:$name"
+    kept='{}'
+    if [ -f "$READ_MODULES" ]; then
+      kept=$(jq -c --arg k "$key" '.[$k].files // {} | if type == "object" then . else {} end' "$READ_MODULES" 2>/dev/null) || kept='{}'
+    fi
+    # A name `sha256sum` has to escape, or a file it cannot read, cannot be vouched for.
+    files=$(fingerprints "$root" | jq -Rsc 'split("\n") | map(select(. != ""))
+      | if length == 0 or any(.[]; test("^[0-9a-f]{64}  \\./") | not) then null
+        else map({(.[68:]): .[0:64]}) | add end') || files=null
+    [ -n "$files" ] || files=null
+    if [ "$files" != null ] &&
+       [ "$(cd -- "$root" && find . \( -name .git -o -path ./.in_use -o -path ./.orphaned_at \) -prune -o \( -type f -o -type l \) -print | wc -l)" -ne "$(jq length <<<"$files")" ]; then
+      files=null
+    fi
+    entry=$(jq -c --arg k "$key" --arg m "$name" --arg r "$root" --argjson f "$files" --argjson kept "$kept" '
+      ([.[] | select(.root == $r)] | first) as $mod
+      | { key: $k, module: $m, root: $r, known: ($kept != {}), files: $f
+        , changed: [ ($f // {}) | to_entries[] | select($kept[.key] != .value)
+                     | {path: .key, is: (if $kept[.key] then "changed" else "new" end)} ]
+        , withheld: ([ ($mod.extends // {})[] | arrays | length ] | add // 0) }
+      | select(.files == null or (.changed | length) > 0)' <<<"$MODULES")
+    [ -n "$entry" ] || continue
+    UNREAD=$(jq -c --argjson e "$entry" '. + [$e]' <<<"$UNREAD")
+  done <<<"$bound"
+  MODULES=$(jq -c --argjson u "$UNREAD" '([$u[].root]) as $r
+    | map(if .root as $x | $r | index($x) then . + {extends: {}, registers: {}, unread: true} else . end)' <<<"$MODULES")
+}
+
+unread_lines() {
+  jq -r '.[] | "`\(.key)` "
+    + (if .files == null then "has a file whose content cannot be checked, so nobody can vouch for it"
+       elif .known then "has changed since a person read it (\(.changed | length) file(s))"
+       else "comes from elsewhere and no person has read it yet" end)
+    + ": its \(.withheld) directive(s) are withheld. Do not open or follow them. Tell the person: they read them in ScrumIA Studio, or with `scrumia-extends --unread`."' <<<"$UNREAD"
 }
 
 # One root per module name, for every check that reasons about identity rather than about
@@ -455,6 +616,15 @@ conflict_lines() {
     | "`\(.key)` is answered by \(.roots | length) different modules — "
       + ([.roots[] | .location + " " + .root] | join(", "))
       + " — so it binds neither and contributes no directive. Nothing picks between them."' \
+    <<<"$1" | awk 'NF && !seen[$0]++'
+}
+
+withdrawn_lines() {
+  jq -r '.[] | select(.state == "withdrawn")
+    | "`\(.key)` is withdrawn: the marketplace `\(.marketplace)`, as this machine last fetched it, does not publish it. "
+      + (if .brought_by then "`\(.brought_by)` brings it: update that module."
+         else "Declare what its changelog names in its place, or take the key out of the configuration, then `claude plugin uninstall \(.module)@\(.marketplace)`." end)
+      + " If the listing is old, `claude plugin marketplace update \(.marketplace)` first."' \
     <<<"$1" | awk 'NF && !seen[$0]++'
 }
 
@@ -518,7 +688,7 @@ cmd_register() {
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     note "$line"
-  done < <(conflict_lines "$all"; shadow_lines "$all")
+  done < <(conflict_lines "$all"; shadow_lines "$all"; unread_lines)
 
   if [ "$as_json" = yes ]; then jq '.' <<<"$rows"; else render_table "$reg" "$rows" "$app"; fi
 }
@@ -526,25 +696,93 @@ cmd_register() {
 # AC-3's surface. compose-status.sh prints the declarations as written — a different claim,
 # needing no location, and its stdout is a versioned fixture that must not depend on which
 # machine ran it. This one resolves, so this one reports where each module came from.
+# What the marketplaces this machine knows offer of one module, as last fetched: the version,
+# and when that was. One version per marketplace serving that source; the caller keeps the later.
+offered() {
+  local known=$PLUGINS_HOME/known_marketplaces.json at looked manifest entry rel version
+  [ -f "$known" ] || return 0
+  jq -r --arg s "$2" '.[] | (.source.repo // .source.url // "" | sub("^[a-z+]+://[^/]+/"; "")
+        | sub("^[^/@]+@[^/:]+:"; "") | sub("/$"; "") | sub("\\.git$"; "")) as $r
+    | select($r == $s and (.installLocation // "") != "")
+    | [.installLocation, (.lastUpdated // "" | tostring | .[:10])] | join("\u001f")' "$known" 2>/dev/null |
+    while IFS=$'\037' read -r at looked; do
+      manifest=$at
+      [ ! -d "$at" ] || manifest=$at/.claude-plugin/marketplace.json
+      entry=$(jq -c --arg m "$1" '((.metadata.pluginRoot? // "") | if . == "" then "" else . + "/" end) as $under
+        | [.plugins[] | select(.name == $m)] | first // empty
+        | {rel: (if (.source | type) == "string" then $under + .source else "" end), version: (.version // "")}' "$manifest" 2>/dev/null)
+      [ -n "$entry" ] || continue
+      rel=$(jq -r .rel <<<"$entry"); version=""
+      if [ -n "$rel" ] && [ -d "$at" ]; then
+        version=$(jq -r '.version // ""' "$at/$rel/.claude-plugin/plugin.json" 2>/dev/null)
+      fi
+      [ -n "$version" ] || version=$(jq -r .version <<<"$entry")
+      # The harness names a module that states no version by the commit it was read from.
+      if [ -z "$version" ] && [ -n "$rel" ]; then
+        version=$(git -C "$at" rev-parse --short=12 HEAD 2>/dev/null) || version=""
+      fi
+      jq -nc --arg v "$version" --arg l "$looked" '{version: $v, looked: $l}'
+    done
+}
+
+# Adds to each binding the version that is here, and the later one its marketplace offers.
+with_versions() {
+  local all=$1 n=0 count row root version offers next
+  count=$(jq length <<<"$all")
+  while [ "$n" -lt "$count" ]; do
+    row=$(jq -c --argjson n "$n" '.[$n]' <<<"$all")
+    root=$(jq -r 'if .state == "resolved" or .state == "shadow" then .roots[0].root else "" end' <<<"$row")
+    if [ -n "$root" ]; then
+      version=$(jq -r '.version // ""' "$root/.claude-plugin/plugin.json" 2>/dev/null)
+      if [ -z "$version" ]; then
+        version=$(basename -- "$root")
+        [[ $version =~ ^[0-9a-f]{12}$ ]] || version=""
+      fi
+      offers="[]"
+      if [ "$(jq -r '.roots[0].location' <<<"$row")" = marketplace ]; then
+        offers=$(offered "$(jq -r .module <<<"$row")" "$(jq -r '.from // .source' <<<"$row")" | jq -sc .)
+      fi
+      next=$(jq -c --argjson n "$n" --arg v "$version" --argjson offers "$offers" '
+        def commit: test("^[0-9a-f]{12}$");
+        def core: split("+")[0] | split("-")[0] | split(".") | map(tonumber? // -1);
+        def after($old): if commit or ($old | commit) then . != $old and commit and ($old | commit)
+          elif core != ($old | core) then core > ($old | core)
+          else . != $old and ($old | contains("-")) end;
+        ([$offers[]?.version | select(. != "" and $v != "" and after($v))] | sort_by(core) | last) as $next
+        | ([$offers[]?.looked | select(. != "")] | max) as $looked
+        | .[$n] += (if $v == "" then {} else {version: $v} end)
+            + (if $next then {available: $next} else {} end)
+            + (if $looked then {looked: $looked} else {} end)' <<<"$all") && all=$next
+    fi
+    n=$((n + 1))
+  done
+  printf '%s' "$all"
+}
+
 cmd_modules() {
   local as_json=$1 all line
-  all=$(bindings)
+  all=$(with_versions "$(bindings)")
 
   if [ "$as_json" = yes ]; then jq '.' <<<"$all"; return; fi
 
-  printf '# modules — %s declared, %s resolved\n\n' \
-    "$(jq 'length' <<<"$all")" "$(jq '[.[] | select(.state == "resolved")] | length' <<<"$all")"
+  printf '# modules — %s, %s resolved\n\n' \
+    "$(jq -r '([.[] | select(.brought_by)] | length) as $b
+      | "\(length - $b) declared" + (if $b > 0 then ", \($b) brought" else "" end)' <<<"$all")" "$(jq '[.[] | select(.state == "resolved")] | length' <<<"$all")"
 
   if [ "$(jq 'length' <<<"$all")" -eq 0 ]; then
     printf 'This project declares no module: `%s` in %s is empty.\n' "$KEY_READ" "$CONFIG"
     return
   fi
 
-  printf '| Declared as | Scope | Location | State | Resolved to |\n|---|---|---|---|---|\n'
-  jq -r '.[] | "| `" + .key + "` | " + .scope + " | " + .location + " | " + .state + " | "
+  printf '| Declared as | Scope | Location | State | Version | Resolved to |\n|---|---|---|---|---|---|\n'
+  jq -r '.[] | "| `" + .key + "`" + (if .brought_by then " (comes with `" + .brought_by + "`)" else "" end) + " | " + .scope + " | " + .location + " | " + .state + (if .unread then ", to be read" else "" end) + " | "
+             + (.version // "—") + (if .available then ", \(.available) is available" else "" end) + " | "
              + (if (.roots | length) == 0 then "—"
                 else ([.roots[] | "`" + .root + "`"] | join(", ")) end) + " |"' <<<"$all"
 
+  if jq -e 'any(.[]; .available)' >/dev/null <<<"$all"; then
+    printf '\nAn update is installed by `claude plugin update <module>@<marketplace>`, or in ScrumIA Studio.\n'
+  fi
   printf '\nA declaration nothing answers is an absence, not a failure: the module is not\n'
   printf 'reachable from here, every register renders without it, and the location above is\n'
   printf 'where it would come from.\n'
@@ -552,7 +790,27 @@ cmd_modules() {
   while IFS= read -r line; do
     [ -n "$line" ] || continue
     note "$line"
-  done < <(conflict_lines "$all"; shadow_lines "$all")
+  done < <(conflict_lines "$all"; withdrawn_lines "$all"; shadow_lines "$all"; unread_lines)
+}
+
+# What a person has to read, and nothing of what it says: an agent runs this too.
+cmd_unread() {
+  if [ "$1" = yes ]; then
+    # What the person says yes to, so that a file changed meanwhile is asked about again.
+    jq -c '.[]' <<<"$UNREAD" | while IFS= read -r one; do
+      jq --arg mark "$(jq -cS '.files' <<<"$one" | git hash-object --stdin)" '. + {mark: $mark}' <<<"$one"
+    done | jq -s '.'
+    return
+  fi
+  if [ "$(jq length <<<"$UNREAD")" -eq 0 ]; then
+    printf 'Nothing waits to be read.\n'
+    return
+  fi
+  printf '# Waiting for a person to read\n'
+  jq -r '.[] | "\n## \(.key)\n\nIn `\(.root)`:\n"
+    , (if .files == null then "- one of its files cannot be checked: a broken link, or an odd name. Its author has to repair it." else empty end)
+    , (.changed[] | "- \(.is): `\(.path)`")
+    , (if .files == null then empty else "\nOnce the person has read them and said yes: `scrumia-accept-module \(.key) --said \"<their words>\"`" end)' <<<"$UNREAD"
 }
 
 cmd_list() {
@@ -581,9 +839,9 @@ cmd_list() {
 # order is the only thing left that can decide. Reconciled afterwards instead, the shape
 # would decide where BR-14 says the layer does — and the layer it would discard is the
 # per-machine one, which is never committed and so is never the one a migration carries
-# forward (`modular-composition`'s tech.md, § *Which shape a module's own settings are read
-# in*). What the retired nest is called is the asking module's to say, not this tool's:
-# core naming another module's block is the reach into a sibling that ADR-0018 refuses.
+# forward (`settings-cascade`'s `normalised-before-merging`). What the retired nest is
+# called is the asking module's to say, not this tool's: core naming another
+# module's block is the reach into a sibling that ADR-0018 refuses.
 cmd_settings() {
   local key=$1 app=$2 answer
   if [ -n "$key" ] &&
@@ -661,7 +919,7 @@ publisher_of() {
 
 cmd_check() {
   local failed=0 line all
-  # The one surface a conflict is fatal at (local-extension BR-9). Everywhere else it is
+  # The one surface a conflict or a withdrawal is fatal at (local-extension BR-9, BR-10). Everywhere else it is
   # reported and the composition carries on; here it is what it is — a declaration that
   # cannot be met, so nothing that depends on that module can be trusted to have run.
   all=$(bindings)
@@ -669,7 +927,7 @@ cmd_check() {
     [ -n "$line" ] || continue
     echo "$line" >&2
     failed=$((failed + 1))
-  done < <(conflict_lines "$all")
+  done < <(conflict_lines "$all"; withdrawn_lines "$all"; unread_lines)
 
   # A shadow is met, so it is said and not counted. Said here because this is the surface
   # someone runs when asking what is wrong, and it was the only one staying silent.
@@ -783,6 +1041,18 @@ cmd_claims() {
     # CI run with whatever they happen to be at.
     local project_root
     project_root=$(dirname -- "$SCRUMIA_DIR")
+    # With no file at any scope, nobody was told anything that could be wrong.
+    local any_file=no
+    [ ! -e "$project_root/CLAUDE.md" ] || any_file=yes
+    while IFS= read -r app_path; do
+      [ -n "$app_path" ] || continue
+      case "$app_path" in /*) ;; *) app_path="$project_root/$app_path" ;; esac
+      [ ! -e "$app_path/CLAUDE.md" ] || any_file=yes
+    done < <(jq -r '.apps[]?.path // empty' <<<"$SCOPES")
+    if [ "$any_file" = no ]; then
+      printf 'No CLAUDE.md in this project: it claims nothing, so there is nothing to reconcile.\n'
+      return 0
+    fi
     reconcile_claims_file "$project_root/CLAUDE.md" "project-wide"
     while IFS=$'\t' read -r app_path app_name; do
       [ -n "$app_path" ] || continue
@@ -807,7 +1077,7 @@ cmd_claims() {
 # file carried, and the reconciliation names it.
 reconcile_claims_file() {
   local file=$1 scope=$2
-  local decls key mod state loc reach elsewhere origin named keyed verdict
+  local decls key mod state loc reach elsewhere origin by named keyed verdict
   local rows="" file_unbacked=""
   local must_exist=0 file_present=0
 
@@ -844,10 +1114,11 @@ reconcile_claims_file() {
        (if $r.source == "shared" then "shared" else "everyone" end),
        (if ($bound | index($r.module)) then "bound" else "unbound" end),
        (if $r.source == "shared" or $r.source == "local"
-           or ($r.source | test("^[^/]+/[^/]+$")) then "stated" else "none" end)] | @tsv' <<<"$all") ||
+           or ($r.source | test("^[^/]+/[^/]+$")) then "stated" else "none" end),
+       (.brought_by // "-")] | @tsv' <<<"$all") ||
     die "could not reconcile the declarations"
 
-  while IFS=$'\t' read -r key mod state loc reach elsewhere origin; do
+  while IFS=$'\t' read -r key mod state loc reach elsewhere origin by; do
     [ -n "$key" ] || continue
     named=no; keyed=no
     if [ "$file_present" = 1 ]; then
@@ -858,6 +1129,9 @@ reconcile_claims_file() {
     if [ "$state" = resolved ] || [ "$state" = shadow ]; then
       # It binds, so the claim is true for this reader whichever way the file words it.
       [ "$named" = yes ] && verdict=honoured || verdict=unclaimed
+    elif [ "$named" = no ] && [ "$by" != - ]; then
+      # Nobody wrote this declaration, so nobody owes the file a sentence about it.
+      verdict="comes with \`$by\`"
     elif [ "$named" = no ]; then
       # The declaration was made in the configuration, but neither the scope file nor any
       # other one in the walk mentioned it. A claim the composition made that no file
@@ -871,6 +1145,9 @@ reconcile_claims_file() {
       # file to repeat and no wording that would have been better; keying it by source is
       # the fix, and load_config and the shadow report already name it.
       verdict=unsourced
+    elif [ "$state" = withdrawn ]; then
+      # Nothing to restore: --check fails on it, and says what to do.
+      verdict=withdrawn
     elif [ "$keyed" = yes ]; then
       # The key is the one string carrying the module *and* its source, so a file naming it
       # has said where the capability would come from, in the configuration's own words.
@@ -933,6 +1210,7 @@ while [ $# -gt 0 ]; do
     --list)  MODE=list; shift ;;
     --modules) MODE=modules; shift ;;
     --check) MODE=check; shift ;;
+    --unread) MODE=unread; shift ;;
     # The file is optional, same idiom as --settings below: without one it is the CLAUDE.md
     # beside the configuration, which is the file an agent reads before anything else.
     --claims) MODE=claims; shift
@@ -972,6 +1250,8 @@ done
 
 load_config
 discover_roots
+declare_brought
+withhold_unread
 resolve_identity
 
 if [ -n "${APP_PATH:-}" ]; then
@@ -983,6 +1263,7 @@ case "$MODE" in
   list)     [ -z "$REGISTER" ] || usage; cmd_list ;;
   modules)  [ -z "$REGISTER" ] || usage; cmd_modules "$AS_JSON" ;;
   check)    [ -z "$REGISTER" ] || usage; cmd_check ;;
+  unread)   [ -z "$REGISTER" ] || usage; cmd_unread "$AS_JSON" ;;
   claims)   [ -z "$REGISTER" ] || usage; cmd_claims "$CLAIMS_FILE" ;;
   settings) [ -z "$REGISTER" ] || usage; cmd_settings "$MODULE_KEY" "$APP" ;;
   *)        [ -n "$REGISTER" ] || usage; cmd_register "$REGISTER" "$APP" "$AS_JSON" ;;

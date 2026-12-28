@@ -34,6 +34,8 @@ The test: does the second operation branch on the first operation's failure type
 
 `Result.runCatching { … }` wraps a block that may throw into a `Result` whose failure is the exception. The discipline treats it as a bridge — the seam where a function that throws is converted into a function that returns — and refuses it as a destination: a function whose whole body is `runCatching { … }` has not been written to return a `Result`, it has been wrapped to return one. The bridge belongs at the seam between an un-typed caller and a typed callee, not inside the typed callee itself.
 
+Where the wrapped call can be cancelled, a bare `runCatching` keeps the cancellation for itself and the work goes on: the bridge has to let it through. How is the language module's to say (`scrumia-kotlin`, for coroutines).
+
 ### Rule 6: Do not re-throw from inside `Result`'s success path
 
 A `Result`-returning function that calls another `Result`-returning function and re-throws on failure has unwrapped the typed failure and discarded its type. The discipline refuses the shape on the same ground as the typed failure rule: the caller, who needed to branch on the failure type, now has to catch the exception and inspect it, and the typed effect has been undone.

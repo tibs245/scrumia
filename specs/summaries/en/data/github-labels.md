@@ -1,0 +1,22 @@
+- `### axes` [1850e0f7]: Size and risk labels: The two labels that guide who is asked and which model works.
+- `### discussion` [1a741698]: Open points, not work: How a subject left open is kept out of the work to do.
+- `### bugs` [3712d89f]: Bugs, counted by feature: How to see where something does not hold.
+- `### markers` [10ab1498]: Labels that flag tickets: Labels that mark a big goal or a fast sprint.
+
+- `serves` [3cdcc46a]: You know what each label changes, and who reads it.
+- `a-label-has-a-reader` [11c89fe7]: A label exists only if something reads it, or as a marker for people.
+- `one-meaning-per-label` [175bb3d5]: Only the model choice reads the size label by program. What it decides is set elsewhere.
+- `manager-reads-scope` [9b03b4cf]: The manager reads scope at entry to decide whom to ask, and at exit to announce the review: a help, not a gate.
+- `absent-label-default` [0595928f]: Without a label, the default applied is stated, never applied silently.
+- `discussion-is-not-a-ticket` [e84264c9]: A discussion is not a ticket awaiting refinement: counting it as one makes the backlog unreadable.
+- `discussion-has-no-card` [02605b54]: A discussion is created without a card. If a person adds one by hand, the board still leaves it out.
+- `discussion-stays-findable` [12708a23]: A search on the label finds every discussion, open or closed: the only way to see what stays unresolved.
+- `scope, risk` [483626b0]: `scope/*` and `risk/*` are the two axes of the execution matrix, read by the model choice.
+- `epic` [830535cb]: The `epic` label is read by no script: it marks the ticket for people scanning the board.
+- `sprint-fast` [dbffce2e]: `process/sprint-fast` is read by the gather and the retrospective: it flags a verdict held on the sprint's pull request.
+- `discussion` [15dddccf]: `discussion` is the only label read by subtraction: it removes open points that are not work from status readings.
+- `discussion-filed-without-a-card, carded-discussion-is-a-failure` [34c29b86]: A discussion created without a card appears in no column or board reading: a card placed on it is a failure.
+- `where-discussions-come-from` [46de16d5]: What makes something an open point is set elsewhere.
+- `a-bug-names-its-feature` [b1fb6d74]: A ticket is a bug when something promised does not hold. It says which feature.
+- `bugs-counted-by-feature, bugs-by-name` [560ac145]: One command counts the open bugs of each feature. Those that name no feature are listed apart. For stability, it also gives the bugs of the last 120 hours, open or closed.
+- `bug` [bc448040]: The `bug` label is read by that count, by the status report and by the studio.

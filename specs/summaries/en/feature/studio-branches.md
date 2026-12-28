@@ -1,0 +1,39 @@
+- `### sharing` [7bed6518]: Sharing one's work: Four separate moves, from a new branch to a proposal.
+- `### comparing` [e86fa890]: Seeing what changed: What each branch changes, and the marks on what is not shared yet.
+- `### conflicts` [82010aac]: When two sides clash: How you are warned and who settles it.
+- `### safety` [daea05c1]: Never losing anything: What is protected, so that no work can be lost.
+
+- `value` [eadcc081]: Without knowing git, you work apart and share with others, without fear of losing anything.
+- `measure` [5e3f3da5]: Not measured: we would watch a git beginner share a decision.
+- `nothing-is-ever-lost` [0e7d7b87]: Nothing is ever forced. Only what also exists elsewhere is deleted. What is not safe is refused, with what to do.
+- `deleted-only-when-kept-elsewhere, kept-work-is-not-deleted` [4caa5074]: A branch or a folder is deleted only if its work exists elsewhere. Otherwise it is refused. Nothing is deleted on the server.
+- `one-move-at-a-time` [ffd1f179]: Four separate moves: receive, record, send, propose. The word of git is written beside each.
+- `everyones-branch-is-protected` [e12bec43]: Nothing is written on everyone's branch from here. You start your own, and your changes come along.
+- `conflicts-are-settled-elsewhere` [6dccd0ac]: When the same line was changed on both sides, the files are named and nothing moves. An agent settles it with you.
+- `the-projects-checks-hold` [cb8ece4c]: The checks of the project run here too. When one refuses, everything stays as before.
+- `where-you-are` [8b4ddc65]: The page opens on your branch, and says what each move would do now.
+- `files-by-their-title` [c15f5a32]: What is not recorded is listed by title, and you choose what goes in.
+- `start-from-a-title` [57e13386]: You say in plain words what you will work on. The name of the branch follows.
+- `always-in-sight` [6d06047e]: Your branch always shows in colour in the menu. One click to change it or start one.
+- `kind-in-the-name` [9472d053]: You say what the branch is for: specs, a feature, a bug… Its name starts with that word, like `specs/`.
+- `where-it-starts, named-and-placed` [d8578b26]: A branch starts from everyone's, or from yours to go on.
+- `one-card-to-share, aimed-at-another` [fea61399]: Receiving, sending and proposing are in one card. There you choose the branch you aim at.
+- `filled-to-be-corrected, in-sight-and-filled` [0bffa923]: The texts to write are already filled from what changes. You only correct them.
+- `all-the-branches` [04304140]: The branches make a tree: each is under the one it started from. You see who touched it, its decisions and the specs it changes.
+- `one-kind-at-a-time, nothing-left-is-folded` [4da6cec3]: One button keeps only the specs, or another kind. Branches already joined are folded.
+- `folders-side-by-side, folder-taken-away-safely` [8c7b8acb]: A branch can open in a folder of its own, to work on two at once.
+- `what-a-branch-changes` [84f98be4]: You read what a branch changes without going to it: decisions, rules, ideas, changelogs and steps.
+- `draft-proposal` [f733f646]: You propose your branch to the others as a draft, with a title and a text.
+- `needs` [b51d7373]: It needs a recent git, and for proposing, GitHub's own command, signed in.
+- `whole-way-round` [3c767539]: From the start of a branch to its draft, the others get the changes and everyone's branch does not move.
+- `received-from-someone-else` [f066a5a1]: What someone else sent arrives here.
+- `conflict-changes-nothing` [deb3afee]: The same line written twice: the file is named, nothing changes.
+- `refused-check-leaves-all` [1f5eeca4]: A check that refuses leaves everything as it was.
+- `unrecorded-is-not-left-behind` [3f0520e3]: You cannot change branch while something is not recorded.
+- `read-without-going` [d10b4bc6]: Reading a branch from another leaves the files here untouched.
+- `only-the-chosen-files` [f8618a0e]: Only the files you choose are recorded.
+- `mostly-new-marks-less, no-mark-on-everything` [643c739c]: On a branch where most things are new, only what is not recorded is marked.
+- `marked-where-it-is-read, mark-says-where-it-stands` [66bcfbf7]: What is not everyone's yet wears a mark wherever you read it: not recorded, or only on this branch.
+- `see-only-what-changes, filter-keeps-the-marked` [c98b54e6]: One control keeps only what changes.
+- `warned-of-a-conflict, clash-is-said-before-joining, no-clash-no-banner` [da395ecf]: A banner warns you before joining, only when two sides clash. It names who and which files.
+- `request-for-an-agent` [8648d589]: One button copies the request for an agent: show both texts, choose with you, then check.

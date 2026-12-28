@@ -3,14 +3,14 @@
   "owner": {
     "name": "tibs245"
   },
-  "description": "A composition of Claude Code modules to run a project: per-feature specs, tracking, an agent team, per-stack implementation modules. Every module is replaceable.",
-  "version": "0.4.0",
+  "description": "A composition of Claude Code modules to run a project: specs, tracking, an agent team, per-stack implementation modules. Every module is replaceable.",
+  "version": "1.0.0",
   "plugins": [
     {
       "name": "scrumia-core",
       "source": "./plugins/scrumia-core",
       "description": "The kernel: describes the project's active composition, its configuration, and the shared conventions. Does nothing on its own.",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -26,7 +26,7 @@
       "name": "scrumia-rules",
       "source": "./plugins/scrumia-rules",
       "description": "Fills no slot, like the kernel — the rules-hierarchy format itself: index, guides, decisions. Teaches modules and projects to consume, scaffold and evolve rule sections.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -41,8 +41,8 @@
     {
       "name": "scrumia-specs",
       "source": "./plugins/scrumia-specs",
-      "description": "The specs slot — per-feature, TDD-oriented specs. A contextual file catalog instead of a single document.",
-      "version": "0.5.0",
+      "description": "The specs slot — specs as small files that include each other, criteria written before the code. Also one directory per feature, for the projects that began that way.",
+      "version": "1.0.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -58,7 +58,7 @@
       "name": "scrumia-github-project",
       "source": "./plugins/scrumia-github-project",
       "description": "The tracker slot — issues, sub-issues, GitHub Projects columns, branches and PRs. Replaceable by an equivalent module for another tool.",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -74,7 +74,7 @@
       "name": "scrumia-teams",
       "source": "./plugins/scrumia-teams",
       "description": "The team slot — standing roles and sprint execution as dynamic workflows. Configurable: roles, models, escalation thresholds.",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -90,7 +90,7 @@
       "name": "scrumia-discovery",
       "source": "./plugins/scrumia-discovery",
       "description": "The discovery slot — brainstorming and design. Produces issues and a branch carrying up-to-date specs.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -106,7 +106,7 @@
       "name": "scrumia-impl-rust",
       "source": "./plugins/scrumia-impl-rust",
       "description": "The implementation slot, for Rust apps — invalid states made unrepresentable, typed errors per layer, one test per invariant. Plugs in app by app.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -122,7 +122,7 @@
       "name": "scrumia-impl-solidjs",
       "source": "./plugins/scrumia-impl-solidjs",
       "description": "The implementation slot, for SolidJS apps — fine-grained reactivity without React reflexes, behaviour-first component tests. Plugs in app by app.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -138,7 +138,7 @@
       "name": "scrumia-impl-reactjs",
       "source": "./plugins/scrumia-impl-reactjs",
       "description": "The implementation slot, for React 19 apps — Server Components by default, Actions and useActionState for mutations and forms, derived state calculated during render. Plugs in app by app.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -155,7 +155,7 @@
       "name": "scrumia-tdd",
       "source": "./plugins/scrumia-tdd",
       "description": "Test-driven development, situated for an agent — the red-green-refactor cycle, the mock boundary, AC-to-test mapping. Reference, audit and refactor skills. Plugs in app by app.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -171,7 +171,7 @@
       "name": "scrumia-solid-principles",
       "source": "./plugins/scrumia-solid-principles",
       "description": "SOLID principles, each with its application limit — audits violations and over-applications alike. Reference, audit and refactor skills. Plugs in app by app.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -187,7 +187,7 @@
       "name": "scrumia-tanstack-query",
       "source": "./plugins/scrumia-tanstack-query",
       "description": "TanStack Query, situated for an agent — the queryOptions() factory, query keys, useQuery through testing. Reference skill now; audit and refactor land next. Plugs in app by app.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -203,7 +203,7 @@
       "name": "scrumia-design",
       "source": "./plugins/scrumia-design",
       "description": "The design slot — a design system that lives in the repo and syncs with Claude Design, plus a designer role guarding identity and consistency.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -219,7 +219,7 @@
       "name": "scrumia-html-css",
       "source": "./plugins/scrumia-html-css",
       "description": "The HTML, CSS and accessibility capability — semantic elements over ARIA roles, the element follows the purpose, and tests query what the user meets. Plugs in app by app, scoped to React and SolidJS by default.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -237,7 +237,7 @@
       "name": "scrumia-rhf",
       "source": "./plugins/scrumia-rhf",
       "description": "The implementation slot, for React apps using React Hook Form — declarative form management, resolver-driven validation, registered inputs, state through the library. Plugs in app by app, scoped to scrumia-impl-reactjs only.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -255,7 +255,7 @@
       "name": "scrumia-compound-design",
       "source": "./plugins/scrumia-compound-design",
       "description": "The compound component pattern, framework-agnostic — parts reach the parent through context, sub-components are co-located with it, and the compound is consumed as one unit. React, Vue, Solid and Angular. Plugs in app by app.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -272,7 +272,7 @@
       "name": "scrumia-zod",
       "source": "./plugins/scrumia-zod",
       "description": "Runtime validation at trust boundaries — the schema is the source of truth, the type is derived from it, and a user-facing failure carries a field-targeted message. Pinned to Zod v4. Plugs in app by app.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -289,7 +289,7 @@
       "name": "scrumia-gradle",
       "source": "./plugins/scrumia-gradle",
       "description": "Gradle the build tool — Kotlin DSL over Groovy, version catalogs, the shape of convention plugins, lazy task configuration, the build and configuration caches, composite builds, pluginManagement. Stated in terms of Gradle, not Kotlin Multiplatform.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -306,7 +306,7 @@
       "name": "scrumia-material3",
       "source": "./plugins/scrumia-material3",
       "description": "The Material 3 UI capability for Kotlin Multiplatform Mobile and Android — tokens, components, theming and accessibility, stated as falsifiable directives. Compose is the default; Views is an explicit choice. Plugs in app by app.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -325,8 +325,8 @@
     {
       "name": "scrumia-kotlin-multiplatform-mobile",
       "source": "./plugins/scrumia-kotlin-multiplatform-mobile",
-      "description": "The Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Re-exports six satellites (scrumia-kotlin, scrumia-gradle, scrumia-ktor, scrumia-material3, scrumia-effect, scrumia-functional-programming) by configuration. Plugs in app by app.",
-      "version": "0.2.0",
+      "description": "The Kotlin Multiplatform Mobile composition preset — KMP-specific rules (expect/actual across source sets, source-set layout, iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring). Brings six satellites with it (scrumia-kotlin, scrumia-gradle, scrumia-ktor, scrumia-material3, scrumia-effect, scrumia-functional-programming). Plugs in app by app.",
+      "version": "0.3.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -347,7 +347,7 @@
       "name": "scrumia-ktor",
       "source": "./plugins/scrumia-ktor",
       "description": "HTTP server and client rules for a Ktor codebase — routing declared as a tree, content negotiation installed once, a long-lived HttpClient, named authentication providers, tests on the in-memory engine, configuration outside the code, and a stated choice between WebSockets and SSE. Pinned to Ktor 3.x.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -365,7 +365,7 @@
       "name": "scrumia-kotlin",
       "source": "./plugins/scrumia-kotlin",
       "description": "Idiomatic Kotlin language rules — val/var, null-safety and platform types, coroutines and Flow, data/sealed/value classes, object vs companion vs top-level, and visibility. Pinned to the Kotlin language docs, applicable to any Kotlin codebase without requiring Functional Programming or Multiplatform modules. Plugs in app by app.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -383,7 +383,7 @@
       "name": "scrumia-effect",
       "source": "./plugins/scrumia-effect",
       "description": "The typed-effect discipline — describe before execute, failure as a value, the effect boundary, and which approach to reach for (Result, Either, IO/suspend, or effect.website). Library-agnostic on the pattern; cites effect.website as the reference implementation rather than wrapping it. Plugs in app by app.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -403,7 +403,7 @@
       "name": "scrumia-functional-programming",
       "source": "./plugins/scrumia-functional-programming",
       "description": "The Functional Programming paradigm, language-neutral — purity, total functions, referential transparency, immutability by default, composition over inheritance, and effect discipline. The principles hold with the same wording in Kotlin, JavaScript, Rust, Scala, F#, Haskell and Swift. Plugs in app by app; activates alone.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -419,7 +419,7 @@
       "name": "scrumia-questions",
       "source": "./plugins/scrumia-questions",
       "description": "Experimental mod: a questions inbox. The model parks a structured question instead of blocking, the person answers later from a pane, and the answer returns on the next prompt.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -435,7 +435,7 @@
       "name": "scrumia-issues",
       "source": "./plugins/scrumia-issues",
       "description": "Experimental mod: the tickets mentioned in a session, with whether the session took each into account, its board status, and what the agent says remains to do.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -451,7 +451,7 @@
       "name": "scrumia-roadmap",
       "source": "./plugins/scrumia-roadmap",
       "description": "Experimental mod: a roadmap. The agent records the sprints it planned from the lots the person asked it to take into account, with their tickets and what will really be testable at the end of each, and the person reads them in a pane.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -467,7 +467,7 @@
       "name": "scrumia-web-audience",
       "source": "./plugins/scrumia-web-audience",
       "description": "Audience measurement on a web app kept inside the consent exemption — a closed event catalogue, one module that owns the tracker, cleaned addresses, a direct send, production only, an opt-out that lasts, the tool and its database apart, and the exemption conditions as questions. Umami as the example. Plugs in app by app.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": [
         "scrumia",
@@ -475,6 +475,22 @@
         "privacy",
         "consent",
         "web"
+      ],
+      "author": {
+        "name": "tibs245"
+      }
+    },
+    {
+      "name": "scrumia-maturity",
+      "source": "./plugins/scrumia-maturity",
+      "description": "Optional evaluations of composed specs — ten aspects a project switches on or off, the spec risk of each brick, the stability of each feature, and who confirmed it. Nothing it finds is an error, a debt or a condition to go on.",
+      "version": "0.1.0",
+      "category": "workflow",
+      "tags": [
+        "scrumia",
+        "specs",
+        "maturity",
+        "risk"
       ],
       "author": {
         "name": "tibs245"

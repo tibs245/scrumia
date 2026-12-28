@@ -4,6 +4,80 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+### Added
+- `scrumia-ticket`, `scrumia-refine` and `scrumia-review` hide a secret or a customer's details in
+  what they write, then tell you where it was. One in a diff blocks the merge.
+- `scrumia-board move <n> selected` — the step of a ticket picked for a sprint. It goes to the
+  column `board.flow.selected` names, else to `To dev` where the board has it.
+- `studio.json` — ScrumIA Studio shows the project's tickets, by column or by sprint, read
+  only, and this module's own guides in its documentation and its search.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `scrumia-board read` — `order` gives the columns in the board's order, and each item carries
+  its `url`, its `milestone` and that milestone's `due` date; `--bodies` adds its text and
+  `label_colours`, the colour GitHub gives each label.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
+- `scrumia-board doctor` says whether GitHub moves the card of a merged ticket on its own, and
+  where to turn that on. `scrumia-project-setup` asks for it.
+- `scrumia-board read` gives `state_reason`, what a ticket was closed for.
+- `scrumia-status` checks every ticket of a sprint once it has merged, and corrects what GitHub's
+  automation missed.
+- `scrumia-board bugs [<feature>]` counts the open bugs by the feature they name, and lists those
+  that name none. `scrumia-refine` gives the label, `scrumia-status` reports the count, and
+  `scrumia-project-setup` creates `bug` where it is missing (#490).
+- `scrumia-board bugs --recent [<feature>]` gives the bugs created in the last 120 hours, open or
+  closed, with their `Impact:` and `Probability:` lines. `scrumia-refine` proposes those two lines
+  where the project composes `scrumia-maturity`.
+- A page of advice on what to let merge without a person, shown in the documentation of ScrumIA
+  Studio.
+- `autonomy.verdict_from` says whose GitHub account may sign the verdict that lets a change merge
+  without a person: `another_account` than the pull request's, the default, or `any_account`. An
+  account that cannot write to the repository never counts.
+
+### Changed
+- A search for role verdicts that reaches GitHub's limit is reported as possibly incomplete.
+- A ticket closed as duplicate counts as not planned: it is not delivered.
+- The ticket and epic templates carry the five sections of the work item standard.
+- `scrumia-project-setup` creates the `process/sprint-fast` label.
+- An idea found while working on a ticket becomes an undecided proposal, or a ticket for technical debt.
+- `scrumia-ticket` follows the writing rules of the format the project uses, and asks for no
+  changelog entry where the specs contract names none.
+- `scrumia-ticket`, `scrumia-refine`, `scrumia-review` and `scrumia-status` read the specs the
+  same way whether a contract key names a file, a section or a command. The specs a feature
+  includes count: their criteria are to be tested, and changing one reaches every feature that
+  includes it.
+- The ticket template cites `feature/checkout.vat-by-country`, no longer `AC-1`.
+- **Breaking** — `autonomy.merge_without_person`, two lists of paths, `allow` and `never`, replaces
+  `auto_merge`, which is no longer read and allows nothing. By default nothing merges without a
+  person.
+- No skill moves a card to `done` at the merge: GitHub's own automation does, once turned on.
+- `scrumia-board read` — a ticket closed as not planned is under `closed_without_pr` even when its
+  card is in `Done`.
+- `scrumia-ticket` — gate 1 runs the unit tests of what the change touches and of what relies on
+  it, no longer all those of the app.
+- `scrumia-review` — asks for `Closes` in a pull request into the default branch only.
+- Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
+  by a rule or common practice, no business impact) draws no role review, even when it edits a
+  spec; a business impact always draws one, and so does a doubt.
+- The skills read this module's settings from its own `params:` through `scrumia-extends`;
+  `settings.tracker` and `settings.autonomy` are still read (#490).
+
+### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
+- Reading role verdicts back across the project also searches pull requests, where a
+  `sprint-fast` sprint's verdict is, and no longer stops at the first 30 results.
+- `scrumia-review` no longer asks every project for two checks that only concern ScrumIA's own
+  repository. They are now in that repository's `CLAUDE.md`.
+- `scrumia-board` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
+- The hook against state files lets a spec be called `feature/backlog.md` or `feature/board.md`,
+  where the project names a spec file after its feature.
+- `scrumia-board overlap` recognises a surface written as the name of a composed spec, instead
+  of reporting it as missing from the tree.
+
 ## [0.6.1] - 2026-09-14
 ### Changed
 - `scrumia-ticket` Step 4 — which tests a ticket runs, and when: the touched app's unit

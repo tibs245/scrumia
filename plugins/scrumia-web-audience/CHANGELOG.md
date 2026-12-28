@@ -3,7 +3,15 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-28
 ### Added
+- `measurement-after-the-page` — somebody checks after each release that a visit is counted, and
+  the audit asks when it was last done.
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
 - `send-to-the-collection-directly` — the module posts a closed body to the tool's
   collection on the site's own domain instead of loading the tool's script.
 - `the-proxy-opens-one-route` — one relayed route with its conditions, the client
@@ -14,6 +22,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   off the Internet, a purge where the tool has no retention.
 - `exemption-conditions` — a section on "no cookie is not no tracker" and on
   pseudonymous against anonymous; Umami as the first worked example.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 
 ### Changed
 - `opt-out-that-lasts` — the refusal is a marker the tool respects (a storage key or a

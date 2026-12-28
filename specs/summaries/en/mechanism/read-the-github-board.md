@@ -1,0 +1,29 @@
+- `### complete` [2105472b]: Getting a complete answer: How a reading avoids missing tickets without saying so.
+- `### set-aside` [7ddc30a6]: Closed tickets and discussions: What is shown apart from the work in progress.
+- `### settled` [25bfd922]: Finding settled work: How to look for something already dealt with.
+
+- `serves` [349b135e]: Whoever asks what is ready gets every ticket, or is told that some are missing.
+- `origin` [39a322eb]: GitHub can return only part of the board without saying so.
+- `through-scrumia-board` [9bd00092]: No one reads the board with `gh project`: it stops at thirty cards without saying so. The module's command reports any cut.
+- `filter-not-a-bigger-limit` [907a5634]: A read is narrowed by milestone, status or query. Raising the limit helps once only: the board outgrows it fast.
+- `subtract-not-drop` [d786f627]: What a read takes out of the columns arrives in its own group, named and counted. A read that silently returned fewer items than the board holds would lie.
+- `discussion-subtracted-once` [66b373a8]: Issues labelled `discussion` are removed in the board read, not in each reading, which could forget them.
+- `fallback-says-so` [68014017]: Without a reachable or configured board, the status reading falls back to a plain list without the label and says so. Only here does a reader subtract alone.
+- `label-before-state` [c9198ab3]: The `discussion` label is looked at before the state. A settled discussion closes without a pull request, and would otherwise look like abandoned work.
+- `settled-is-searched-in-issues` [06dbdea4]: Finished work leaves the board readings, so a search there finds nothing and seems to say it was never raised.
+- `closed-without-pr-group` [3e691eee]: A ticket closed without its work being merged, a duplicate included, leaves its column for a separate group, counted apart.
+- `three-groups` [b33f0778]: Columns, closed-without-pull-request and discussions split the answer without overlap, and the totals do not change. Whoever reads only the columns gets the work alone.
+- `short-read-confirmed` [ff7e5c32]: A filtered, non-empty read is repeated, twice more at most, until two results in a row agree. Each difference is a warning.
+- `state-in-one-call` [2745dbaa]: The state of the tickets is requested in one batched call, not one call per item.
+- `empty-filtered-read-is-suspect` [cebaa587]: An empty filtered read on a non-empty board is marked suspect. "Nothing to do" is never concluded without that signal.
+- `short-read-after-a-write` [f242ea7d]: A read taken just after cards moved, and too short, is told apart from a read at rest and is not presented as complete.
+- `past-the-page-size-is-partial` [1ac25ca3]: A board larger than the page read without a filter is said to be truncated, with the count returned. No consumer presents it as the whole board.
+- `card-found-through-its-issue, right-board-of-two` [97c153ff]: A card is found through its ticket's link, without scanning the board. If that ticket sits on two boards, only the card of the configured board counts.
+- `closed-is-not-in-progress` [7ebfa4ed]: A ticket closed as "won't fix" while its card still carries the `Ready for dev` status is not counted as work in progress.
+- `discussion-is-not-waiting-work` [837819cb]: A discussion does not count as waiting work, and the status and next-step readings do not suggest refining it.
+- `discussion-still-returned` [71d04ddb]: Read directly, a discussion is returned in its own group, counted there, and the totals take it into account.
+- `issue-search` [f808dc49]: A separate search looks through all tickets, open and closed, and says so.
+- `empty-is-suspect` [b4a1b838]: A filtered reading that finds nothing on a full board is flagged, to be checked first.
+- `card-through-its-issue` [f51af0dd]: A card is found from its ticket, on the project's board only.
+- `the-studio-has-its-own` [54e260bb]: The studio reads the board on its own, and must be just as complete.
+- `not-planned-is-not-merged` [066969ca]: A ticket dropped or closed as a duplicate, even moved to `Done`, is not counted as finished.

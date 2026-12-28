@@ -1,0 +1,3 @@
+- `value` [ba31e6c3]: Module writers learn what is wrong. Users learn whether an update asks anything of them.
+- `measure` [9f04b772]: Not measured: we look at flaws found on modules sent for review.
+- `using-one` [dc54aed6]: Using a module in a project is described apart.

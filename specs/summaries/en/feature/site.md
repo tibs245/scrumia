@@ -1,0 +1,5 @@
+- `value` [03250ece]: A newcomer understands what ScrumIA does, sees what a project would run, and leaves with a command to try.
+- `measure` [738473dd]: Nothing is measured: the site follows no visitor.
+- `two-languages` [8b8af9e6]: Every page exists in English and in French.
+- `the-guides` [fa76bfa6]: The site leads you to a first feature. Everyday guides are in the repository.
+- `seen-once-published, page-that-does-not-answer` [a5d36ff6]: Once published, the site is opened to check that it answers. If not, whoever published it is told.

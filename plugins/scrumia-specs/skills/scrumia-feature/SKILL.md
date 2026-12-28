@@ -1,9 +1,11 @@
 ---
 name: scrumia-feature
-description: Creates, updates or audits a ScrumIA feature in features/. Applies the contextual angle catalog (index, business, qa, changelog, ux, tech, api-contract, archi, legal, security, devx) instead of a fixed template. Use it whenever a spec needs to be written, modified or checked.
+description: Creates, updates or audits a feature in a project whose features are directories (features/<stratum>/<name>/index.md). Applies the contextual angle catalog (index, business, qa, changelog, ux, tech, api-contract, archi, legal, security, devx) instead of a fixed template. Projects whose specs are composed bricks, new ones included, use scrumia-brick instead.
 ---
 
 # Writing a ScrumIA feature
+
+**Is this the project's format?** Where `CLAUDE.md`'s `## Specs contract` gives `specs_root: specs/bricks/`, the specs are composed: leave this skill and use `scrumia-brick`, for every new feature first of all. What stays here is a feature not converted yet, updated where it is. This skill serves the projects whose features are directories; a project with no specs yet starts with bricks.
 
 A feature is not a document, it's a **directory of targeted files**. Each file is the
 output of one **angle** — one way of interrogating the feature — and each angle ships
@@ -65,11 +67,13 @@ its half in the same change.
 **8. Write `CHANGELOG.md`** — the entry that creates the feature, with the issue that
 carries the why.
 
-**9. Regenerate the global index** — `python3 tools/build_features_index.py`.
-Validation fails on drift.
+**9. Regenerate the global index** with the command the project has for it
+(`python3 tools/build_features_index.py` in ScrumIA's own repository). A project without one
+writes the line by hand.
 
 **10. Run the guard-rails.** Every angle you wrote, its `checklist.md`. Then
-`python3 tools/validate.py`. A checklist finds what a validator cannot read; the
+the project's own validation, when it has one (`python3 tools/validate.py` in ScrumIA's
+repository). A checklist finds what a validator cannot read; the
 validator finds what a reader skims past. Neither replaces the other.
 
 **11. Report.** See *What to hand back*, below.
@@ -101,8 +105,8 @@ An angle absent from this list is an angle nobody can tell was considered.
 6. If an optional file becomes meaningless, delete it — an empty file is worse than
    an absent one. Never a mandatory file: one that has gone thin is one to fill, not
    one to remove.
-7. If you created, renamed or removed a feature, regenerate the global index
-   (`python3 tools/build_features_index.py`).
+7. If you created, renamed or removed a feature, regenerate the global index,
+   as in step 9.
 8. Report, per *What to hand back*.
 
 ## Auditing a feature

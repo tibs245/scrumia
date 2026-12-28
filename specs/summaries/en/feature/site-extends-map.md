@@ -1,0 +1,37 @@
+- `### place` [94bbbf4d]: Where the section sits: Its place on the page and its three moments.
+- `### figure` [981b7176]: What the drawing shows: The columns, the empty case and the real table.
+- `### look` [ad69e42e]: Colours, motion and shape: How it looks, moves and folds on a small screen.
+
+- `value` [9a88d859]: A visitor learns they can also add to ScrumIA, not only replace parts. Otherwise they think their need is impossible.
+- `one-claim` [b0c79f31]: This section says one thing: your project can add to ScrumIA without replacing or copying anything.
+- `origin` [cbb41c0f]: The home page barely mentioned that you can add things, and the reference page never did.
+- `renders-a-rule-it-does-not-own` [c22d2e9f]: The figure shows the rules of registers, directives and contributions without defining them. If the mechanism changes, the figure is wrong.
+- `not-a-tutorial, beside-the-slots` [e517e3b9]: The section does not teach how to write a contribution. It points to the reference. It does not repeat the slots section, which says what can be replaced.
+- `locations-are-elsewhere` [573f3667]: The three places a contributing module may live are left out on purpose. The documentation of the repository gives them.
+- `shown-not-asserted` [d4ae083a]: The claim rests on the mechanism shown, never on a bare assertion.
+- `no-count-that-rots` [f438c8c6]: No count of registers, modules or directives is written by hand: it is generated with the page, or left out.
+- `before-writing-a-module` [e5d05f5b]: The section is on the reference page, just before how to write a module.
+- `not-for-a-newcomer` [42806828]: It is not on the home page: it is for people who already use ScrumIA. A link leads to the six slots.
+- `three-beats` [5ded87c3]: The section runs in three beats: one sentence, the figure, then a real table that keeps the figure honest.
+- `three-facts-in-the-figure` [a11b0a6b]: The figure has three columns: declares, register, contributes. A skill declares a register without naming who fills it, and several modules contribute without naming the skill.
+- `no-edge-between-the-outer-columns` [3b066896]: Nothing joins the skill to the modules except the register. The missing line between them is the honest drawing.
+- `empty-register-is-real` [d82d40bd]: The empty register shown exists in this repository and no one fills it, like `sprint`: that is what sets it apart from a plugin catalogue.
+- `computed-by-position` [19d870c1]: The table is computed on request and stored nowhere. Its place, under the command that produces it, shows this.
+- `prose-says-it-too` [664261fa]: Everything the figure shows is also in the text, and its description describes the mechanism, not the shapes.
+- `three-column-table` [43258cd4]: The table lists the directives a register really carries, with what each says and its module, but no file path.
+- `accent-on-the-invocation` [fb7dfccc]: Columns stay in text colours. The accent colour is spent only on the command, where the argument turns.
+- `mechanism-takes-no-actor-colour` [56f19571]: A register, a skill, a module or a file is a mechanism, not an actor: no actor colour applies here.
+- `motion-carries-the-order` [37379052]: The columns arrive one after another, then the table after the command: motion carries the order, and without it only that cue is lost.
+- `nothing-opens-or-closes` [b6282f74]: Nothing unfolds or switches: no disclosure, no tab, and no state beyond what loads with the page.
+- `html-not-svg` [33878dd1]: The figure is HTML and CSS, not SVG: inline SVG already serves the character, and the other figure is HTML.
+- `turns-never-scrolls` [3581f8ea]: On narrow screens the figure becomes a vertical list, each register followed by its contributions, nothing cut. Only the table may scroll.
+- `no-mechanism-of-its-own` [e29356d5]: This section is built like the others, by the same site build, with no mechanism of its own.
+- `mechanism-shown` [54f5529e]: The figure shows a skill declaring a register, several modules contributing to it and a table of real directives. Nothing is asserted without that mechanism.
+- `every-name-is-real, no-hard-written-count` [0e84b664]: Every module, register or directive shown exists in this repository's composition, and no count is written in by hand.
+- `empty-register-appears` [e919db5a]: A register of this repository with no contribution appears, named in words as a legitimate state, neither left out nor drawn only as an absence.
+- `reaches-reference-and-slots` [4dc56a8d]: The section points to the reference for how to write a contribution, and a path links it with the slots section in both directions.
+- `legible-without-script` [9428bb53]: With JavaScript off, the claim, the figure and the table stay present and readable, with nothing to operate.
+- `both-themes-through-tokens` [a054b1aa]: The figure has no hard-coded value: colours, spacing and durations come from the tokens, and every line stays legible in both themes.
+- `figure-turns` [0b1c5f9c]: On a narrow screen the figure becomes a vertical list with the same rows, order and words. Nothing overflows, and only the table scrolls.
+- `figure-not-the-only-carrier` [cc2e6f41]: Without the figure, the text or its description states the three facts and the position of the command.
+- `changed-mechanism-makes-it-wrong` [cc933c08]: If the mechanism changes, review lists this section among what is now false, not pending, and checks its names and rows again.

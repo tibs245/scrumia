@@ -1,6 +1,6 @@
 # ADR-0005 — Validation gates and autonomy levels
 
-**Status**: accepted — 2026-08-07
+**Status**: accepted — 2026-08-07 — amended by [0029](0029-what-merges-alone-is-two-lists-of-paths.md): what may merge without a person is two lists of paths, no longer the categories of `auto_merge` described below
 
 ## Context
 

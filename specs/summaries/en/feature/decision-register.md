@@ -1,0 +1,36 @@
+- `### reading` [03980515]: Reading the questions: The list of questions and how each one is shown.
+- `### deciding` [e159421e]: Giving your answer: How you confirm or choose, and who is asked.
+- `### translating` [108f0d0d]: Reading in another language: A translation on request, only to help you read.
+- `### keeping` [3beabc4d]: Writing down and putting away: Who writes a decision, and what happens when it serves no more.
+
+- `value` [7f98af85]: You see what awaits your choice and what was decided without you. You change it before more is built on it.
+- `measure` [c0e87e74]: Not measured: we would watch for unwritten choices and reopened debates.
+- `an-agent-writes-its-choices, confirm-or-choose-otherwise` [8be3ea1e]: An agent settling a point alone writes it down, options set aside. You can confirm, choose otherwise or answer yourself, and confirming keeps its reasons.
+- `the-rule-goes-in-the-spec` [94aca431]: Once settled, the rule goes into the specification. The decision keeps the reason and the options set aside.
+- `archived-or-deleted` [b13f2e0b]: A decision that serves no more is archived: kept with its reasons, out of the lists. Deleting removes its file, unless a rule still cites it.
+- `shown-with-the-feature` [9664b5cc]: Reading a feature briefly lists the decisions about it and about what it includes.
+- `translation-only-helps-reading` [a443bb72]: Decisions are kept in the project's language. A translation is made for you when you ask, then forgotten. What is recorded is the original, or your own words.
+- `doubtful-translation-refused` [e4a61a6d]: If a number or a technical name changed in the translation, the original sentence is shown instead. If sentences are missing, the translation is refused.
+- `one-list` [a31849f8]: One view lists every question with its answer, the most urgent first, filterable by state, domain or impact.
+- `sorted-by-colour` [23a36005]: Each domain has its colour, its picture and its word. The impact is read by its bars: one, two or three.
+- `answer-first` [cd89291d]: A decision opens on the question, the situation and the answer, then the why and the options side by side, with what each gains and costs.
+- `settled-alone-stands-out` [12f29334]: What an agent settled alone is marked wherever it shows, in the colour of what waits for a person, and counted among what waits.
+- `settled-stands-out` [8d833a2f]: What a person settled is green, with a check and the date. The chosen option is framed and the others step back. What an agent chose alone does not look like this.
+- `decide-there` [f4dd8a64]: You pick an option or write your own answer, give your reasons if you wish, and decide right there.
+- `translate-on-request` [12339f19]: One button translates the decisions that wait, or the open one. The original is one click away, and stays written under each option. Your own words are never translated.
+- `message-for-agents` [8decc18b]: From the list, one action writes the message that tells agents at work what changed.
+- `who-is-asked` [340beed9]: A question shows whom it is for, with their picture, and an answer shows who gave it. You see which ones are for you.
+- `named-in-the-settings` [0ffe4b89]: You add or change who decides in the project settings, on the team tab.
+- `put-away-from-its-page` [33d563b3]: You archive or delete at the foot of a decision. Deleting asks for a confirmation.
+- `waits-until-confirmed` [867f19d3]: A decision an agent settled alone is among what waits for the person, until they confirm it or choose otherwise.
+- `own-answer` [81af1d85]: An answer the person writes without picking an option is kept in their words, as settled by them.
+- `reads-answer-first` [12b80037]: A decision presents, in that order, the question, the situation, the answer, the options and the context.
+- `person-and-agent-look-different` [9f731d8d]: A decision settled by a person and one chosen by an agent do not look the same.
+- `narrowed-by-state` [ea80d8d8]: Choosing one state leaves only the decisions in that state.
+- `translated-for-reading` [94ab09f1]: Once you decide on a translated decision, the file keeps the original sentence, not the translation.
+- `changed-number-refused` [92aaae2e]: A translation that changes a number, loses a technical name or misses a sentence is not shown.
+- `named-then-asked` [056e932a]: Someone added in the settings is shown on the questions that are for them.
+- `archived-waits-no-more` [73843b53]: An archived decision leaves what waits, and can be taken out as it was.
+- `cited-is-not-deleted` [8592fa0b]: A decision a rule still cites is not deleted: the studio says which one.
+- `architecture-choices` [9a61da6a]: A choice about how the whole project is built is written elsewhere, in its own record.
+- `translation-that-fails, no-translator` [0789ea81]: If the translation fails, you keep the original and read why.

@@ -1,0 +1,21 @@
+[package]
+name = "scrumia-spec"
+description = "Reads, checks and assembles specs written as composed bricks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+rustls.workspace = true
+unicode-normalization.workspace = true
+ureq.workspace = true
+
+[build-dependencies]
+serde_json.workspace = true

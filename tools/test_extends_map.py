@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the home page's #extends section (features/app/site/extends-map/, #296).
+"""Tests for the home page's #extends section (specs/bricks/feature/site-extends-map.md, #296).
 
 Run from anywhere: python3 tools/test_extends_map.py
 Exit code 0 when everything passes, 1 otherwise. No dependencies beyond PyYAML,
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site as bs  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-PAGES = {"en": REPO / "site" / "index.html", "fr": REPO / "site" / "fr" / "index.html"}
+PAGES = {"en": REPO / "site" / "reference.html", "fr": REPO / "site" / "fr" / "reference.html"}
 CSS = REPO / "site" / "assets" / "style.css"
 FAILURES: list[str] = []
 
@@ -133,10 +133,10 @@ def test_ac3_empty_register_is_named_not_omitted() -> None:
 def test_ac4_reaches_reference_and_slots() -> None:
     print("AC-4 the section points at the reference and at #slots, rather than re-explaining either")
     section = extends_section("en")
-    check("it links to the reference", 'href="reference.html"' in section)
-    check("it links back to #slots", 'href="#slots"' in section)
     page = PAGES["en"].read_text(encoding="utf-8")
-    check("#slots exists on the same page", '<section id="slots">' in page)
+    check("it links to how a module is written", 'href="#write"' in section and '<section id="write">' in page)
+    check("it links back to the slots", 'href="index.html#slots"' in section)
+    check("the slots are on the home page", '<section id="slots">' in (REPO / "site" / "index.html").read_text(encoding="utf-8"))
 
 
 # --- AC-5 ----------------------------------------------------------------------
@@ -227,7 +227,7 @@ def test_ac10_no_count_that_rots() -> None:
             "ext_no_contribution", "ext_fact1", "ext_fact2_a", "ext_fact2_b", "ext_fact3_a", "ext_fact3_b",
             "ext_ask", "th_ext_directive", "th_ext_says", "th_ext_module", "ext_outro")
     for lang in ("en", "fr"):
-        strings = json.loads((REPO / "site" / "i18n" / lang / "index.json").read_text(encoding="utf-8"))
+        strings = json.loads((REPO / "site" / "i18n" / lang / "reference.json").read_text(encoding="utf-8"))
         digits = {k: strings[k] for k in keys if k in strings and re.search(r"\d", strings[k])}
         check(f"[{lang}] no #extends copy string carries a digit", not digits, str(digits))
     check("the template writes no literal digit next to the figure's own classes",

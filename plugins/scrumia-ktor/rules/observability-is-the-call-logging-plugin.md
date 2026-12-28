@@ -17,6 +17,11 @@ Equally refused: a `CallLogging` installed without a filter that decides which
 paths are logged and at which level, and an MDC started by the application that
 is closed nowhere — the next request inherits the previous caller's principal.
 
+Refused too, on the server and on the client: a name, an e-mail, a token or a
+body in a log. The usual ways in are `LogLevel.BODY` or `LogLevel.ALL` left on in
+production, headers logged with `Authorization` in clear, and a query string
+copied with its values.
+
 ## What is written instead
 
 The plugin is installed with a filter, the MDC is filled in a way that clears on
@@ -39,6 +44,19 @@ install(OpenTelemetry) {
 }
 ```
 
+On the client, the header that opens the account is hidden where the plugin is
+installed:
+
+```kotlin
+install(Logging) {
+    level = LogLevel.HEADERS
+    sanitizeHeader { header -> header == HttpHeaders.Authorization }
+}
+```
+
+To tell callers apart, log an identifier that means nothing outside the
+application, never a name or an e-mail.
+
 What the tracer sends on to is a deployment question (collector, sampling, OTLP
 versus Jaeger); this module's rule is the boundary — Ktor hands the call to the
 adapter it is given and does not invent one.
@@ -51,7 +69,11 @@ fills the disk on a load test, and drowns the one line a reader would have
 acted on. An MDC left open is the bug where a slow request on thread A sees the
 user id of the last request that ran on thread B — and no test fires by default.
 
+Logs are copied, kept for months and read by more people than the database is: a
+token in one is a key left on a table.
+
 ## Sources complémentaires
 
+- `https://ktor.io/docs/client-logging.html` — `Logging`, its levels, `sanitizeHeader`. Version pin: **Ktor 3.x**.
 - `https://ktor.io/docs/server-call-logging.html` — `CallLogging`, filters, MDC, format. Version pin: **Ktor 3.x**.
 - `https://ktor.io/docs/server-opentelemetry.html` — the OpenTelemetry plugin, tracer adapter. Version pin: **Ktor 3.x**.

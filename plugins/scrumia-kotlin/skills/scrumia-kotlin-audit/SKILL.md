@@ -206,11 +206,9 @@ have meant package-private.**
 
 ## Reporting
 
-One finding per line: the file, the line, the rule's identifier
-(`kotlin-language/BR-1` through `kotlin-language/BR-6`), and one line of what was not
-met. The six rule families each carry their own BR-number — the ACs in
-`features/business/modular-composition/qa.md` pin the identifiers, so a finding's
-identifier is greppable against the spec.
+One finding per line: the file, the line, the rule family by
+its name (`03-coroutines`, the name of its file in this module's `rules/`), and one line
+of what was not met.
 
 Each finding cites the source the rule is derived from — the Kotlin language
 documentation, the coroutines guide, the Java interop reference. A finding without a

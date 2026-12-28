@@ -113,7 +113,7 @@
       "name": "Where the Gradle rules live",
       "type": "reference",
       "when": "optional",
-      "summary": "The eight Gradle rules are documented in plugins/scrumia-gradle/skills/scrumia-gradle/guides/ — load them when a ticket touches build scripts, version catalogs, convention plugins, task configuration, caches, composite builds, pluginManagement or documentation tasks",
+      "summary": "The eight Gradle rules each have a guide in this module — load them when a ticket touches build scripts, version catalogs, convention plugins, task configuration, caches, composite builds, pluginManagement or documentation tasks",
       "read": "skills/scrumia-gradle/SKILL.md"
     }
   ]

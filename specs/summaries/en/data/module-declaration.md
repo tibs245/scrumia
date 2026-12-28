@@ -1,0 +1,23 @@
+- `### naming` [461be381]: Writing a module's name: What the project's list looks like.
+- `### running` [d123c7b9]: Which modules run where: Only listed modules act, each in its own part of the project.
+- `### origin-of-name` [d474a469]: Finding where it comes from: How the origin of a name is found, and what happens in doubt.
+
+- `serves` [cfcf032c]: Anyone can read which modules a project runs, and where each comes from.
+- `origin` [dedaccdc]: A plain list of names could not say where a module came from.
+- `modules-mapping` [168814a6]: A project lists its modules in one map, each key naming a source and a module. Each app may have a map of its own.
+- `three-sources` [d9b907d0]: A source is a marketplace, a shared folder used by several projects, or the project's own folder.
+- `keyed-by-source` [878d38ba]: A module is always declared by its source and name: a bare name declares nothing, and no other field repeats the origin.
+- `source-is-established` [643150a7]: Whatever writes a key takes the source from what makes the module resolve, never from its marketplace or a same-named module.
+- `install-marketplace-is-a-cross-check` [6a809f75]: The marketplace a module was installed through is a cross-check only: for a fork, it would write a key that resolves to nothing.
+- `ambiguous-name-not-written` [c167bc82]: A name whose origin is unknown or doubtful is reported and not written down. A person decides.
+- `one-call-may-settle` [49c9929b]: For a single run, the closest copy may be picked, and you are told each time. That choice is never saved.
+- `not-ordered` [720c6b0d]: The map has no order, and the last entry does not win.
+- `named-nowhere-is-inert` [05cec9eb]: An installed module does nothing if it is neither listed nor needed by a listed one.
+- `key-names-who-runs` [714d61c5]: A key says who runs a module, never what it offers, which the module's own file states.
+- `per-app` [2e9be0be]: What an app is built with is declared in that app's own map, and it reaches no other app.
+- `installed-but-unnamed` [1021cf14]: A module enabled but named in no map, project-wide or per app, adds no directive and raises neither error nor warning.
+- `one-app-only` [ddc8f20e]: A module declared by one app applies to that app only, and no project-wide entry can add it to another.
+- `sourced-keys-resolve` [ffaaa935]: Modules from a marketplace, a shared folder and the project each resolve from the place their key names.
+- `bare-name-refused` [1995b48e]: A bare module name with no source is reported as not a declaration, and never matched to an installed module.
+- `migration-establishes-the-source` [dc10c1b3]: When names without a source are migrated, each gets the source that establishes it, not its marketplace.
+- `migration-leaves-the-unsourced-out` [81b847ad]: A name nothing establishes, or that several places answer, is reported and left out, while every sourced name is written.

@@ -1,0 +1,32 @@
+# Quel niveau de test tourne à quel moment [0fbea95e]
+
+- `### during-work` [ff6219b5]: Tester pendant le travail: Les tests lancés pendant un ticket et à son premier contrôle.
+- `### choosing` [81b7262d]: Choisir quoi lancer: Comment les tests sont choisis d’après ce qui a changé.
+- `### sprint-end` [e35d3d3a]: Le grand contrôle final: Tout est lancé une fois avant de fusionner le sprint.
+
+- `protects` [d520bbc5]: Sans elle, une équipe attend des heures pour des tests inutiles, ou saute celui qui aurait trouvé l'erreur.
+- `origin` [ef0d51de]: Avant septembre 2026, on demandait des « tests » sans dire lesquels.
+- `levels-defined-elsewhere` [980a47dd]: Ce qu'est un niveau de test se définit dans le module de tests de l'application.
+- `three-moments, during-a-ticket` [eb08ba1d]: Les niveaux ne tournent qu'à trois moments : pendant un ticket, seuls les tests unitaires de l'application modifiée tournent, en continu.
+- `at-gate-1` [b026800a]: Au premier contrôle et après chaque rebase, les tests unitaires de ce qui change, et de ce qui en dépend, sont lancés.
+- `gate-1-never-asks-for-more` [6f8a71a2]: À ce contrôle, seuls les tests d’intégration touchés par le changement sont lancés, sans parcours complet.
+- `cadence-stated-once` [326d8a83]: Cette brique est l'unique énoncé du rythme. Les trois savoir-faire la citent et ne redisent aucun moment.
+- `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [bec43143]: Un contrôle choisit ce qu'il lance d'après les fichiers modifiés et une correspondance déclarée, et il nomme chaque niveau sauté, avec sa raison.
+- `which-checks-run-at-all` [d318ce61]: Premier cas trouvé : le build racine ou le cœur partagé lance tous les contrôles, sans tous les tests d’intégration à ce moment, un serveur ses contrôles, une application les siens, les documents seulement les garde-fous.
+- `doubt-widens` [c13159e5]: Un chemin qu'aucune ligne ne couvre lance tous les tests unitaires, jamais tous les tests d'intégration. Dans le doute, un test unitaire est lancé.
+- `no-command-in-a-skill` [0beb9ca3]: Aucun savoir-faire n'écrit de commande de test : elles sont dans les données du projet.
+- `no-paid-or-random-gate` [40632f0a]: Une mesure non déterministe, payante ou liée à un fournisseur de modèle ne bloque jamais un contrôle. Elle est lancée à la demande et rapportée.
+- `at-the-end-of-a-sprint` [d5e7d1cb]: Fin de sprint, après rebase sur la branche par défaut, avant le contrôle 3 : tous les tests unitaires, d'intégration et de bout en bout tournent.
+- `red-at-the-end` [94905631]: La suite complète de fin de sprint ne doit jamais échouer. Si elle échoue, on corrige, et la rétrospective demande quelle ligne a manqué.
+- `red-journey-blocks-gate-3` [d8f110c5]: Un passage de bout en bout en échec bloque le contrôle 3 de la pull request du sprint, seul à valider tout le lot.
+- `manual-walk` [1bb9eb89]: Si le bout en bout est reporté par une déclaration datée, le parcours manuel tourne en fin de sprint et le rapport le dit.
+- `coverage-is-a-map` [762cc8dd]: La couverture se lance en fin de sprint, par niveau et en union, résumée dans la pull request. C'est une carte, jamais un contrôle.
+- `gate-1-runs-unit-and-impacted, gate-1-too-wide` [75778451]: Le rapport du premier contrôle montre les tests unitaires de ce qui change, les seuls tests d’intégration touchés, et aucun parcours.
+- `selected-from-the-mapping, command-or-judgement-refused` [77ffd173]: La sélection vient de la correspondance déclarée, non d'une commande ni d'un jugement. Un chemin qu'aucune ligne ne couvre lance tous les tests unitaires.
+- `skipped-integration-is-reported` [014b31b3]: Le rapport nomme chaque niveau d'intégration sauté et sa raison, jamais seulement ceux qui ont tourné.
+- `full-run-before-gate-3` [34496618]: Avant le contrôle 3, après un rebase, chaque niveau tourne en entier. Les tests de bout en bout reportés sont remplacés par le parcours manuel.
+- `red-asks-for-a-row` [1b41f2b2]: Un échec en fin de sprint est corrigé, et la rétrospective demande quelle ligne a manqué.
+- `red-journey-stops-the-human` [9c67e343]: Un passage de bout en bout en échec en fin de sprint maintient bloqué le contrôle 3 de la pull request.
+- `evaluation-does-not-block, coverage-threshold-refused` [01d56f14]: Une évaluation payante ou liée à un modèle est rapportée sans jamais bloquer. Aucun seuil de couverture ne peut bloquer un contrôle.
+- `coverage-in-the-sprint-pr` [068ad48b]: Après le passage complet de fin de sprint, la couverture est rapportée par niveau et en union, avec le résumé d'union dans la pull request.
+- `skills-cite-the-cadence` [5325bc29]: Les trois savoir-faire citent cette brique pour leurs niveaux, ne redisent aucun moment, et tirent du module de tests ce qu'est un niveau.

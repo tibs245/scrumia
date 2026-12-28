@@ -1,0 +1,37 @@
+# La forme commune des tickets [8b55a3ce]
+
+- `### layout` [34611db8]: La mise en page d'un ticket: Le titre, les cinq sections, et quand elles sont remplies.
+- `### need` [2cfb8941]: Besoin et critères: Qui veut quoi, et comment savoir que c'est fini.
+- `### footprint` [14ea88f1]: Ce que touche le ticket: Ce qu'il reprend, crée, retire et modifie.
+- `### whole-units` [54474e16]: Les travaux plus gros: Ce qui change pour un travail à découper d'abord.
+
+- `value` [0b575ad2]: Un formulaire court, et assez complet pour que la personne qui prend le ticket n'ait rien à demander.
+- `measure` [52ce4560]: Mesurable : on vérifie séparément les trois parties rédigées du ticket.
+- `five-sections-in-order, no-section-omitted` [260a05a6]: Un ticket porte un titre et cinq sections dans cet ordre. Aucune n'est facultative : le contenu sous un titre dit s'il est sans réponse.
+- `no-heading-for-an-absent-subject` [eb8d0bc8]: Sécurité, conformité ou performance ne sont pas des titres : un projet concerné les apporte aux sections composées, les autres n'écrivent jamais « N/A ».
+- `title-states-the-outcome` [ef80a0b8]: Le titre dit ce qui sera vrai une fois le ticket fermé, pas la tâche. C'est la seule partie que voit la plupart des lecteurs.
+- `need-is-one-user-story, user-may-be-an-agent` [0c9e0e5a]: Le besoin tient en une phrase : un utilisateur, une capacité, un résultat. Il peut s'agir d'un agent, d'un rôle ou d'un module, nommé comme tel.
+- `criterion-can-fail, criteria-cite-the-spec` [ca836178]: Chaque critère peut être démenti par un constat. Si le projet a des spécifications, le ticket cite leurs identifiants, qui font foi.
+- `parent-feature-named` [89167202]: Les informations complémentaires nomment la fonctionnalité parente, par le vocabulaire du module de spécifications, jamais par un chemin écrit de mémoire.
+- `footprint-in-four-entries, reuses-must-resolve` [11c68f02]: Les informations complémentaires donnent l'empreinte en quatre listes, une liste vide étant dite vide. Toute réutilisation citée doit exister, sinon le ticket n'est pas prêt.
+- `surface-vocabulary-from-the-project` [d7f6a461]: Le projet fixe ce qu'une surface veut dire, par exemple ce qui doit tourner seul ou bloquer ceux qui l'utilisent, dans son registre sprint.
+- `nothing-derivable` [a012d8d2]: Rien d'autre qu'un outil calcule n'est écrit non plus, comme un identifiant ou une colonne.
+- `composed-when-judged-ready` [2dc04c0a]: Les deux sections composées se remplissent quand le ticket est jugé prêt à commencer, pas à sa rédaction, et sont écrites dans le ticket.
+- `unit-of-value-answers-higher` [83aebbf2]: Une unité de valeur garde les cinq sections, son besoin nommant qui gagne, et règle ses sections composées avant tout découpage.
+- `open-questions-on-a-unit-of-value` [5525016b]: Les questions ouvertes ne vivent que dans une unité de valeur. Dans une pièce de travail, une question sans réponse empêche de démarrer.
+- `unit-of-value-has-no-criteria` [f80f5ec8]: Une unité de valeur n'a aucun critère propre : ils sont dans la fonctionnalité servie, et son avancement suit ses enfants.
+- `reuses` [ff98ff2e]: Le ticket cite la règle, l'interface ou la décision qu'il réutilise.
+- `creates, retires` [dd58452e]: Il dit ce qu'il crée et pour qui, ainsi que ce qu'il retire.
+- `surfaces` [52f634bc]: Il liste les applications, dossiers et fichiers qu'il touche.
+- `no-app` [5594779f]: Aucune application n'implémente cette fonctionnalité : le module de rédaction des tickets s'en charge.
+- `sections-in-order, three-things-asked` [c3e49727]: Un ticket ouvert porte un titre et cinq sections dans l'ordre, et son auteur n'en écrit que trois : le besoin, les critères, les informations.
+- `need-names-its-beneficiary` [b779e3a9]: Un besoin tient en une phrase nommant un utilisateur, une capacité et un résultat. Sans utilisateur, il est signalé incomplet.
+- `unfailable-criterion-reported` [9480c1bf]: Un critère comme « l'expérience est fluide » est signalé par son nom comme impossible à démentir.
+- `parent-resolves-under-the-project-root` [35c76e5c]: Dans un projet dont les spécifications ont une autre racine, le nom de la fonctionnalité parente se résout sous cette racine.
+- `composed-sections-wait` [579f61d6]: Un ticket neuf laisse la définition de prêt et celle de terminé sans réponse : elles sont écrites quand il est jugé prêt.
+- `absent-subject-absent-heading` [dd45269f]: Dans un projet sans exigence de sécurité, ni titre de sécurité ni « N/A » n'apparaissent, même après le jugement de prêt.
+- `task-title-reported` [9351c23d]: Un titre qui décrit une tâche est signalé, et le rapport dit s'il lit un résultat ou une tâche.
+- `no-derivable-field` [95fdd948]: Le corps d'un ticket conforme ne contient ni nom de branche ni valeur qu'un outil déduit du ticket.
+- `two-agents-one-shape` [0c270c72]: Deux tickets sans rapport, ouverts par deux agents, ont les mêmes sections dans le même ordre et ne diffèrent que par le contenu.
+- `unit-of-value-body` [8afc4104]: Une unité de valeur porte les cinq sections, des questions ouvertes et aucun critère : elle renvoie à la fonctionnalité qui les tient.
+- `footprint-resolves, unresolved-citation-is-not-ready` [a4665485]: Un ticket prêt a ses quatre rubriques, les vides dites vides, et chaque citation existe. Sinon il n'est pas prêt, et le rapport nomme l'entrée.

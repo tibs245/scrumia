@@ -23,6 +23,8 @@ Four conditions, all verifiable:
 
 A ticket that doesn't meet all four stays in the backlog. Moving it forward anyway shifts the problem to execution, where it costs more.
 
+**No secret in a ticket, even copied from a log.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ## Step 1 — Read the intent
 
 `gh issue view <n>`. Look for what the ticket wants to achieve, not how to do it. If the intent itself is vague, the ticket belongs to scoping: send it back to the scoping module rather than guessing.
@@ -43,11 +45,11 @@ remembered. An empty table means the criteria below are the whole definition.
 
 ## Step 3 — Check against the specs
 
-**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s own file names directly: a different module can occupy the `specs` slot with a different layout.
+**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`). Never assume `scrumia-specs`'s own file names directly: a different module can occupy the `specs` slot with a different layout.
 
 **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and skip to Step 4.
 
-Through the plugged-in specs module: does the relevant feature exist? Does what the ticket asks contradict a rule already written? Is a rule missing to settle the question?
+Through the plugged-in specs module: does the relevant feature exist? Does what the ticket asks contradict a rule already written? Is a rule missing to settle the question? Search the specs before answering: the rule may be written in another feature, or in a spec several of them include.
 
 Three possible outcomes:
 
@@ -105,7 +107,7 @@ One `scope/*` label, based on three objective questions: how many apps are touch
 
 The second question is the one that gets misread, so read it as written: it measures **a rule's blast radius, not a file's location**. A rule read beyond its feature is a contract another app depends on, a vocabulary another feature reads, an invariant another feature enforces. A ticket that edits files under the specs root without changing any such rule has answered *no* to it. The label is then `scope/M`, or `scope/S` if no rule moved at all — unless question 1 or question 3 carries it to `scope/L` on its own.
 
-That test is stated once, in [`features/business/execution-policy/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/execution-policy/business.md) § *The scope axis measures reach, not medium*, and this table applies it rather than defining it. The Condition cells are [ADR-0015](https://github.com/tibs245/scrumia/blob/main/docs/adr/0015-scope-measures-reach.md)'s, copied word for word — including their terseness, which exists so the same wording fits the `scope/*` label descriptions a fresh install seeds. Do not smooth them out here; a smoothed cell is a second definition. Where the deliverable *is* specs, the file-location reading this replaced made every ticket `scope/L` and the axis stopped discriminating.
+That test is stated once, in [`specs/bricks/data/scope-label.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/scope-label.md), and this table applies it rather than defining it. The Condition cells are [ADR-0015](https://github.com/tibs245/scrumia/blob/main/docs/adr/0015-scope-measures-reach.md)'s, copied word for word — including their terseness, which exists so the same wording fits the `scope/*` label descriptions a fresh install seeds. Do not smooth them out here; a smoothed cell is a second definition. Where the deliverable *is* specs, the file-location reading this replaced made every ticket `scope/L` and the axis stopped discriminating.
 
 When hesitating between two levels, take the higher one: one tier too high costs a stronger model than the ticket needed, one tier too low costs a botched ticket. Round up for capability, not to buy a reviewer — the diff decides that either way.
 
@@ -122,16 +124,24 @@ Size and risk are independent, and their independence is the point. A one-line c
 
 If the ticket carries no risk label, execution assumes `execution.unrated_risk` and says so; the assumption is visible, not silent. Setting it here is still better than having it guessed.
 
+### A bug says so, and names its feature
+
+A ticket that repairs what a rule or a criterion already promises carries the label `bug` beside the two others. A new behaviour, or a rule that changes, is not one. Its body names the feature it is about, the way the specs contract does (`feature/checkout`): that name is what `scrumia-board bugs` and ScrumIA Studio count by. Before refining one, `scrumia-board bugs <feature>` lists those already open on it: the same defect may be there under other words.
+
+A bug reported without a feature: find which one with the specs module, write its name in the issue. If none fits, say so on the issue; a feature nobody described is the first thing missing.
+
+Only where the project composes `scrumia-maturity`, whose row is then in the table of Step 2: propose the two lines `Impact:` and `Probability:`, each from 1 to 4, on the scale that row points to. They are optional. A bug without them is refined and counted like any other, so their absence keeps nothing in `Backlog`.
+
 ## Step 6b — Write the footprint
 
 The footprint replaces the free-text scope: four entries under *Additional information*, under a `Footprint` heading, one bullet each, items separated by `;`:
 
-- **Reuses** — every rule, port, decision or symbol the ticket builds on, cited where it is written: a spec section in the specs module's vocabulary, or a symbol of the code. **Search before you write it**: the decision the ticket needs is often already written in a `tech.md` nobody cited — this entry is what makes it findable, and the sprint's design reads it.
+- **Reuses** — every rule, port, decision or symbol the ticket builds on, cited where it is written: a rule, a criterion or a section of the specs, named the way the specs module names it (`constraint/prices-with-vat.rounded-once` in composed specs), or a symbol of the code. **Search before you write it**: the decision the ticket needs is often already written in a technical spec nobody cited — this entry is what makes it findable, and the sprint's design reads it.
 - **Creates** — what the ticket adds that others will reuse, and for whom, by ticket number when known.
 - **Retires** — what it removes or renames. This is what the sprint design and the global review grep for.
 - **Surfaces** — apps, directories, files, spec files it touches. Paths as they exist today.
 
-Then check that every citation under *reuses* resolves — the section exists under the specs root, the symbol is in the code. One that does not is a blocker of the same weight as an open question: the ticket stays in `Backlog` and the report names the entry. An empty entry is written as empty, never omitted.
+Then check that every citation under *reuses* resolves — the rule, criterion or section exists under the specs root, the symbol is in the code. One that does not is a blocker of the same weight as an open question: the ticket stays in `Backlog` and the report names the entry. An empty entry is written as empty, never omitted.
 
 ## Step 7 — Decide whether the human must validate
 
@@ -142,13 +152,13 @@ Escalate to the human when:
 - The ticket is `scope/L` or touches a contract consumed by other apps
 - A role gave an opinion with reservations
 
-Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy level (`settings.autonomy.level`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
+Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy level (`autonomy.level`, under this module's own `params:` in `.scrumia/config.yaml`, read with `scrumia-extends --settings <this module's key>`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
 
 ## Step 8 — Report back
 
 On the issue: what was clarified, the specs updated, the sub-issues created, the scope chosen and why, the footprint and what it resolved against, the questions left open.
 
-**The report names the roles consulted, their answers, and where the answer is recorded — or states that no role was needed and which condition of the rule did not apply.** A silent report has not consulted, regardless of whether one was reached (AC-18).
+**The report names the roles consulted, their answers, and where the answer is recorded — or states that no role was needed and which condition of the rule did not apply.** A silent report has not consulted, regardless of whether one was reached.
 
 Then move the card to the `ready` step — or leave it in `Backlog` and say what's missing:
 
@@ -161,5 +171,5 @@ scrumia-board move <n> ready
 ## What you don't do
 
 - You don't implement anything.
-- You don't decide a missing business rule: you escalate it.
+- You don't decide a missing business rule: you ask the business role first, and the person when it cannot answer.
 - You don't close the parent ticket when you split it — it tracks its children.

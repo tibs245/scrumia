@@ -1,0 +1,59 @@
+# La maturité des spécifications [ce7ea9e3]
+
+- `### optional` [82b1643c]: À part de ce qui est exigé: Ces évaluations sont facultatives.
+- `### aspects` [c55646f5]: Ce qui est regardé: Les sujets qu'un projet choisit de regarder.
+- `### confirming` [aec36ebd]: Qui confirme: Une personne confirme ce qui a été écrit.
+- `### risk` [c6dc6ddc]: Le risque de la spec: Ce qu'un manque pourrait coûter.
+- `### stability` [66c93113]: La stabilité: Ce que les bugs récents disent d'une fonctionnalité.
+- `### module` [b3137e61]: Un module à part: On ne l'ajoute que si le projet le veut.
+
+- `follow` [0a138cf7]: Vous voyez quelles parties du produit sont à risque, et quels manques vous acceptez.
+- `measure` [d3eb3042]: Mesuré : points non examinés et gros risques, avant puis après avoir agi.
+- `code-is-not-read` [f20be015]: On ne regarde pas ici si le code respecte les spécifications.
+- `never-required` [01336b6b]: Ces évaluations sont facultatives. Ce qu'une spécification doit dire est demandé ailleurs et ne change pas. Aucune réponse ni aucun risque élevé ne bloque ou ne crée de dette.
+- `nothing-asked-twice` [fa8a28b6]: Ce que les spécifications exigent déjà, comme une raison ou des tests, n'est pas un aspect. On le voit seulement avec l'état de la fonctionnalité.
+- `accepted-gap-is-not-debt` [91ee7ffb]: Un aspect laissé de côté exprès est un manque accepté. Il est compté à part de la dette. Son risque dit s'il faut y revenir.
+- `aspects` [dfa446ab]: Le projet allume ou éteint chaque aspect : contrats, redites, sécurité, surveillance, vitesse, fiabilité, facilité d'entretien, données personnelles, accessibilité et gestion d'erreurs. Il peut ajouter les siens.
+- `switched-off` [f8f728ec]: Un aspect éteint n'est ni demandé, ni compté, ni montré. Ce que les spécifications en disent reste.
+- `areas` [0685b9d7]: Le projet peut ne mesurer que certains domaines. Une brique partagée est mesurée si une fonctionnalité mesurée l'inclut.
+- `set-aside` [c3ca3759]: Un aspect écarté est laissé de côté exprès ou sans objet, et dit toujours pourquoi. Sans objet compte comme traité.
+- `included-answers` [d302d406]: Une brique partagée peut répondre pour une fonctionnalité, et elle est nommée. Ses risques sont montrés à part.
+- `no-rule-on-an-aspect-set-aside` [1f32898c]: Une règle sur un aspect que la même brique écarte est montrée comme une contradiction. La vérification des spécifications n'en dit rien.
+- `counted-then-read-again` [606443e3]: Le studio compte, un agent signale ce qui est flou ou dit deux fois, et une personne confirme.
+- `to-reread` [ab3ca1c1]: On note qui a confirmé et quand. Si la brique ou une brique incluse change, il faut relire.
+- `risk` [94c787d6]: Le risque de la spec est un impact multiplié par une probabilité, de 1 à 4 chacun. Un point pas encore regardé est inconnu, jamais montré comme faible.
+- `treated-is-not-assessed` [260d7bd9]: Traiter un aspect et juger son risque sont deux choses. Un aspect laissé de côté peut aussi avoir un risque.
+- `impact-starts-from-the-brick` [45bf1593]: L'impact d'une brique vaut d'abord pour chacun de ses risques. Chaque risque peut le changer.
+- `usage-informs-probability` [650b3b74]: On montre combien une brique est utilisée pour vous aider à juger. Cela n'entre pas dans le calcul.
+- `highest-risk-is-of-the-spec` [451a2ba8]: Le plus haut risque d'une brique vient de sa spécification seule. Les bugs comptent pour la stabilité.
+- `where-risks-live` [ecf65148]: Les risques et les manques acceptés sont écrits dans la spécification. Les bugs et les failles sont des tickets, jugés sur la même échelle.
+- `stability` [b4fb6462]: On compte les bugs d'une fonctionnalité sur les 120 dernières heures : aucun, stable ; un, à surveiller ; deux, pas stable ; trois, instable. Un seul bug grave suffit pour instable.
+- `stability-unknown` [e635b67b]: Si les tickets sont illisibles, la stabilité est inconnue, jamais stable, et on vous dit pourquoi.
+- `stability-waits-for-the-tickets` [489240a0]: Le studio lit les tickets seulement à votre demande. D'ici là, il dit que la stabilité n'est pas encore lue.
+- `own-module` [4dc3fa7c]: Tout cela est un module à part. Sans lui, rien de tout cela n'existe et les spécifications sont vérifiées comme avant.
+- `its-skills` [44a598c0]: Il apporte une aide pour le régler, un agent qui lit les briques et n'écrit qu'après votre accord, et une commande.
+- `settings` [d35bdfa2]: Il marche quand le projet le déclare et allume ou éteint ses aspects. Les domaines sont facultatifs.
+- `documented` [cd3dbcbf]: Le module explique comment le régler, ce que demande chaque aspect et comment chaque niveau se calcule.
+- `templates` [8503bc07]: Il donne un modèle à remplir pour une brique, et un pour un ticket de bug.
+- `page` [7d45576b]: La page d'une fonctionnalité a une carte à part, marquée facultative. Elle montre chaque aspect, les manques acceptés, la stabilité et s'il faut relire.
+- `highest-risk` [c3af79c7]: Une brique montre son plus haut risque, avec le nombre de ses risques et des points pas encore regardés.
+- `risk-analysis` [9185a416]: Une vue montre les risques de toutes les fonctionnalités, en couleur et toujours aussi en mots ou en chiffres.
+- `risk-beside-debt` [9bb3f5cf]: Dans la liste des fonctionnalités qui ont le plus de dette, le plus haut risque de la spec figure à côté, sous son propre nom.
+- `shipped-hidden` [43f0f114]: Ces vues sont dans le studio mais n'apparaissent que si le module est réglé.
+- `absent-module-shows-nothing` [66296224]: Sans le module, le studio ne montre rien sur la maturité.
+- `switched-off-is-not-counted` [29bac29a]: Un aspect éteint n'est ni listé ni compté.
+- `outside-the-areas` [4f02ac48]: Hors des domaines choisis, une fonctionnalité n'a pas de niveau.
+- `set-aside-says-why` [15b1f0f4]: Écarter un aspect sans raison est une erreur.
+- `not-analysed-is-not-low` [af466244]: Un point pas encore regardé est compté comme tel, à part du plus haut risque.
+- `one-grave-bug` [27c36427]: Un seul bug grave d'hier rend une fonctionnalité instable.
+- `bugs-are-counted` [00d18d5c]: Un, deux ou trois petits bugs du jour donnent à surveiller, pas stable et instable.
+- `unread-tickets-are-not-stable` [4a0a4ded]: Des tickets illisibles donnent une stabilité inconnue, avec la raison.
+- `not-configured-shows-nothing` [b5b69dc7]: Un module sans aspects choisis ne montre aucune vue, et les réglages disent de le régler.
+- `documentation-is-there` [760e8862]: Le module installé contient ses explications et les deux modèles.
+- `included-brick-changes` [9baa5206]: Quand une brique incluse change, il faut relire la fonctionnalité.
+- `nothing-required-changes` [1568f367]: Laisser de côté un aspect très risqué ne change ni l'état ni la dette d'une fonctionnalité finie. Un manque accepté est compté.
+- `set-aside-and-answered` [9a83ab74]: Une règle sur un aspect écarté est signalée comme une contradiction, sans être une erreur.
+- `included-risk-stays-apart` [509f9a7a]: Une brique partagée qui répond pour une fonctionnalité est nommée, et son risque est montré à part.
+- `apart-on-the-screen` [dac4719b]: Une carte à part, marquée facultative, ne montre jamais un aspect pas encore regardé comme une alerte.
+- `risks-side-by-side` [29533599]: Le plus haut risque vient en premier, et ce qui n'est pas encore connu est mis à part.
+- `asked-with-the-open-bugs` [9b510aaf]: Compter les bugs donne la stabilité, et ne change pas le risque.

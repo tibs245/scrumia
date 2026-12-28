@@ -29,7 +29,7 @@ Concretely, in order of how badly each one hurts:
 - Diagrams built from labelled columns (INPUT → CONTEXT → QUERY → RESULT), which is how the deck explains mechanism instead of asserting benefit
 - A narrative spine — the deck runs a day, `07:00 collect` to `20:00 close`, and the flow section of the site already wants that shape
 
-**Claude Code's palette** is the second input: the warm coral (`#D97757`) and paper cream against the deck's cold navy. That contrast is the one worth building on, and the direction it runs in is not free. Coral *is* Claude's colour, and ScrumIA is a composition that runs on Claude Code — so coral belongs on the thing doing the work. **Warm marks the agent, cold marks the human.**
+**Claude Code's palette** is the second input: a warm coral and paper cream against the deck's cold navy. That contrast is the one worth building on, and the direction it runs in is not free. Coral *is* Claude's colour, and ScrumIA is a composition that runs on Claude Code — so coral belongs on the thing doing the work. **Warm marks the agent, cold marks the human.**
 
 The old site already split its flow into human steps and AI steps and coloured them orange and blue by accident. The split is the part worth promoting from decoration to rule; the direction is not. Adopting the accident wholesale — as this file did until #52 — put Claude's own colour on the one actor that is never an agent, which reads as a mistake to anyone who knows the ecosystem. What becomes the rule is the *distinction*, inverted.
 
@@ -48,6 +48,17 @@ The old site already split its flow into human steps and AI steps and coloured t
    two things point. This is the rule a later "harmonisation" is most likely to
    undo without noticing.
 
+5. **In the studio, colour says the kind; the picture says which one.** A feature, a
+   constraint, a piece of data and a mechanism each wear one strong colour out of
+   `--kind-*`, on whole heads and on solid frames, always with a frame of their own shape
+   and their name. By night a head is only tinted: the light theme's ground, kept as it is,
+   glares on navy. Inside the frame, a line picture out of one family says what this brick
+   is about, and no two bricks share one: fifteen constraints under the same sign could not
+   be told apart. An area keeps one hue out of `--area-*`, only ever pale, on a tag that
+   holds its picture and its name. A person may choose another colour for a kind; the shape
+   and the word stay. These hues sort; they never point (cyan does) and never say who acts
+   (coral and blue do).
+
 ## What coral costs, stated
 
 Decision 1 puts Claude's colour on the agent, which is the thing doing the work. That
@@ -56,7 +67,7 @@ a decision rather than a drift: the colour marks *which* agent runtime this
 composition targets, and nothing else. The line it must not cross is Anthropic's
 graphic identity — no logo, no wordmark, no mascot wearing it. Colour is the whole of
 the borrowing, and the non-affiliation statement that puts it on the record is
-`features/app/site/ground-and-shell/legal.md`, owned by #67.
+`specs/bricks/feature/site-ground-and-shell.md`, owned by #67.
 
 ## Where this is not yet settled
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — ScrumIA</title>
-<meta name="description" content="Where ScrumIA comes from, what it borrows from BMAD, and what it deliberately does not claim.">
+<meta name="description" content="Where ScrumIA comes from, the idea behind it, and what it does not claim.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/about.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/about.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/about.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/about.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About ScrumIA">
-<meta property="og:description" content="Where ScrumIA comes from, what it borrows from BMAD, and what it deliberately does not claim.">
+<meta property="og:description" content="Where ScrumIA comes from, the idea behind it, and what it does not claim.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/about.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -60,10 +60,11 @@
     </a>
     <nav aria-label="Main">
       <a href="index.html">Overview</a>
-      <a href="index.html#composer">Compose</a>
+      <a href="start.html">Get started</a>
+      <a href="studio.html">Studio</a>
+      <a href="compose.html">Compose</a>
       <a href="workflow.html">Workflow</a>
       <a href="reference.html">Reference</a>
-      <a href="about.html" aria-current="page">About</a>
       <a href="https://github.com/tibs245/scrumia">GitHub</a>
       <span class="nav-rail" aria-hidden="true"></span>
       <span class="lang">
@@ -78,78 +79,76 @@
 <main id="main">
 
 <header class="page-head summon">
-  <p class="kicker">why this exists</p>
+  <p class="kicker">where it comes from</p>
   <h1>About</h1>
-  <p class="lead">Where ScrumIA comes from, the premise it runs on, and what it deliberately leaves for you to decide.</p>
+  <p class="lead">Where ScrumIA comes from, the idea behind it, and what it leaves for you to decide.</p>
 </header>
 
 <section id="origin">
   <h2>Origin</h2>
   <p>ScrumIA comes out of six months building with Claude Code and BMAD, on personal projects. It is maintained by <a href="https://github.com/tibs245">tibs245</a>.</p>
-  <p>BMAD supplied the foundations that are still here: a modular base, versioned installs, and tooling kept separate from the projects that consume it.</p>
+  <p>BMAD gave what is still there: modules, versions you install, and tools that stay outside the project.</p>
 </section>
 
 <section id="premise">
-  <h2>Starting premise</h2>
-  <p>There is no single right way to run a project with an AI. What works on a five-app monorepo doesn't work on a personal script; what suits a regulated team doesn't suit a weekend prototype.</p>
-  <p>A method that answers every question at once has to be taken whole or left. In practice it gets taken, adapted, drifts, and ends as a fork that stops receiving updates.</p>
-  <p>ScrumIA separates the questions and gives each one a replaceable module. <strong>The reusable part is the composition, not the answers put into it.</strong></p>
+  <h2>The idea behind it</h2>
+  <p>There is no single right way to run a project with an AI. What works for five apps does not work for a small script.</p>
+  <p>A method that answers everything has to be taken whole. You end up changing it on your side, and no longer getting its updates.</p>
+  <p>ScrumIA separates the questions, and gives each a module you can replace. <strong>What can be reused is the composition, not our answers.</strong></p>
 </section>
 
 <section id="claims">
-  <h2>What this does not claim</h2>
+  <h2>What ScrumIA does not claim</h2>
   <ul>
-    <li>That these boundaries between slots are the right ones for everyone</li>
-    <li>That a per-feature file catalogue beats other spec formats</li>
-    <li>That this set of roles is the right one</li>
-    <li>That state must live outside the repository</li>
+    <li>That these six slots suit everybody</li>
+    <li>That specs in small files beat every other format</li>
+    <li>That these roles are the right ones</li>
+    <li>That progress has to live outside the repository</li>
   </ul>
-  <p>Each of those is a choice made for a context, documented with its alternatives in the <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">architecture decision records</a>. A module-level decision is contested by writing another module, not by arguing about this one.</p>
+  <p>Each is a choice, written with its alternatives in the <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">architecture decisions</a>. To disagree, write another module.</p>
 </section>
 
 <section id="status">
-  <h2>Status</h2>
+  <h2>Where the project stands</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Item</th><th>State</th></tr></thead>
       <tbody>
-        <tr><td>Architecture and decisions</td><td>Settled — 14 ADRs</td></tr>
-        <tr><td>Twelve modules, 33 skills</td><td>Functional, validated, loaded</td></tr>
-        <tr><td>Implementation modules (Rust, SolidJS)</td><td>Built, with audit skills</td></tr>
-        <tr><td>Cross-cutting modules (TDD, SOLID)</td><td>Built — reference, audit, refactor</td></tr>
-        <tr><td>Design module</td><td>Built — shipping the redesigned site</td></tr>
-        <tr><td>Real-project use</td><td>Not yet — a pilot is next</td></tr>
-        <tr><td>Rules hierarchy (ADR-0011)</td><td>Adopted — modules restructured</td></tr>
+        <tr><td>ScrumIA Studio</td><td>New. Tried on Linux only, files not signed yet</td></tr>
+        <tr><td>The six slots</td><td>One module each, used on ScrumIA itself</td></tr>
+        <tr><td>The languages: Rust, React, SolidJS, Kotlin</td><td>Written, with a check of existing code</td></tr>
+        <tr><td>The panels in Claude Code</td><td>Experimental</td></tr>
+        <tr><td>On somebody else's project</td><td>Not yet. <a href="https://github.com/tibs245/scrumia/issues">Yours would be the first</a></td></tr>
       </tbody>
     </table>
   </div>
   <div class="note">
-    <span class="note-title">The real test of the architecture</span>
-    <p>As long as a single module fills a slot, nothing proves that slot is genuinely replaceable. Writing a second <code>tracker</code> module — even a minimal file-based one — would tell us more than adding another implementation module.</p>
+    <span class="note-title">What is still to be proven</span>
+    <p>As long as a slot has one module, nothing proves it can really be replaced. A second <code>tracker</code> module, even a simple one, would teach us a lot.</p>
   </div>
 </section>
 
 <section id="related">
-  <h2>Related</h2>
-  <div class="grid grid-2">
+  <h2>See also</h2>
+  <div class="grid grid-2 summon">
     <div class="card">
       <span class="tag">github.com/tibs245/claude-code-rex</span>
       <h3>Claude Code REX</h3>
-      <p>A slide deck on lessons learned with Claude Code and the model family — divide and conquer, sub-agents, right-sizing models. Same author.</p>
+      <p>Slides on what working with Claude Code teaches. Same author.</p>
     </div>
     <div class="card">
       <span class="tag">github.com/bmad-code-org/BMAD-METHOD</span>
       <h3>BMAD Method</h3>
-      <p>The full-lifecycle framework ScrumIA borrows its modular base from. Broader in scope and supports several tools.</p>
+      <p>The method ScrumIA takes the idea of modules from. Wider, and for several tools.</p>
     </div>
   </div>
 </section>
 
 <section id="license">
   <h2>Licence</h2>
-  <p>MIT. Fork it, strip it down, replace the modules that don't suit you.</p>
+  <p>MIT. Copy it, trim it, replace what does not suit you.</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="index.html">Overview</a>
+    <a class="btn btn-primary" href="start.html">Get started</a>
     <a class="btn btn-ghost" href="https://github.com/tibs245/scrumia">Repo</a>
   </div>
 </section>
@@ -158,8 +157,8 @@
 
 <footer>
   <div class="footer-inner">
-    <span>ScrumIA — one composition among many. Not yet proven on a real project; a pilot is the next step.</span>
-    <span><a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
+    <span>ScrumIA, one way of working among others. Free, under the MIT licence.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Download</a> · <a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
     <span>ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic. Claude Code is a trademark of Anthropic.</span>
   </div>
 </footer>

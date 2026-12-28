@@ -1,0 +1,3 @@
+- `value` [fd69dd5e]: Each agent has a limited role and a model chosen beforehand, to avoid surprise costs.
+- `measure` [9665ccd9]: Not measured yet: we look at the exceptions noted during a sprint.
+- `work-itself` [d9524cb7]: The steps of the work are described in the way from an idea to merged code.

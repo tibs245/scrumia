@@ -1,0 +1,22 @@
+{
+  "look": {
+    "icon": "milestone",
+    "colour": "blue"
+  },
+  "about": {
+    "group": "work",
+    "says": "The planned sprints, and what each lets you try."
+  },
+  "commands": {
+    "roadmap": {
+      "says": "See the planned sprints",
+      "group": "start"
+    }
+  },
+  "words": {
+    "fr": {
+      "The planned sprints, and what each lets you try.": "Les sprints prévus, et ce que chacun permet d'essayer.",
+      "See the planned sprints": "Voir les sprints prévus"
+    }
+  }
+}

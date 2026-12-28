@@ -1,0 +1,14 @@
+- `serves` [d6fa79e3]: When an idea is accepted, its spec sentences and tickets are prepared without retyping.
+- `origin` [98ee1285]: Ideas kept only as tickets would need rewriting later, with nothing showing they had aged.
+- `what-approving-does` [b9bd3f7c]: Approving writes its changes into the bricks, deletes its file and opens its tickets. Git keeps the file, and each ticket explains how to restore it.
+- `only-a-person-approves, no-words-no-approval` [2357aee3]: Only a person approves. An agent proposes and gives its opinion, and has to quote your yes, which stays on the tickets.
+- `on-the-sprint-branch` [378aa60e]: Approval is done on the branch of the sprint that takes it, so the main branch keeps describing what is built.
+- `what-blocks-it` [d3d83c33]: A declined state, an open question, no criterion, a fact reworded since, an old-format feature, an unreadable file or a spec-breaking result blocks it: each is named, nothing is written.
+- `one-ticket-or-several` [3735d759]: A brick two others include gets its own ticket, first. A brick one other includes rides with its parent, and a feature always has its own.
+- `what-a-ticket-holds` [89bcd379]: A ticket holds the text before and after, the criteria, what lands first and the features to check again.
+- `nothing-is-sent` [67cd6991]: Approving records nothing in git and sends nothing to the tracker.
+- `written-then-deleted` [51db6898]: An unblocked proposal, once approved, writes its changes into the bricks, deletes its file, and its tickets show the text before and after.
+- `blocked-writes-nothing` [a0fd60d5]: Approving a proposal blocked for any of the reasons says why and changes no file.
+- `competing-becomes-stale` [1f301584]: When two proposals reword the same fact, approving one makes the other stale.
+- `tickets-are-grouped` [a3c10866]: In a proposal mixing both cases, the shared brick opens its ticket first, and the other rides with its feature.
+- `left-to-a-person` [a76bb094]: A person adds the code files, the size, the risk and the order.

@@ -4,6 +4,30 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
+
+### Fixed
+- A criterion is cited by the identifier the specs contract gives, no longer by `AC-n` alone:
+  with criteria cited by name, `ac_mapping: strict` had nothing to check.
+- `guides/02-mock-boundary.md` says that a file whose only work is to reach the outside is a port,
+  which the implementation modules already assumed.
+
+### Changed
+- When no mapping covers a path, the whole unit suite runs, never the integration suite.
+- Wording: an app lists the module in its `modules`.
+- `guides/03-ac-mapping.md` shows how a criterion is cited in both spec formats, counts the criteria
+  a feature includes, and accepts a link the spec writes itself by naming the test. The audit
+  follows.
+- The command that reads this module's settings names `settings.practices.scrumia-tdd`, so a value
+  still written there is read; `scrumia-extends` is now a declared dependency (#490).
+
 ## [0.5.0] - 2026-09-14
 ### Added
 - `guides/06-test-levels.md` — unit, integration and end-to-end defined by what a test
@@ -45,7 +69,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `settings.practices.scrumia-tdd` and `.scrumia/practices/scrumia-tdd.md` — read for now.
   Use this module's own `params:` and `.scrumia/overrides/scrumia-tdd.md`; both retired
   names go in the release that closes the window
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md) fixes.
+  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md) fixes.
 
 ## [0.4.0] - 2026-08-10
 ### Added

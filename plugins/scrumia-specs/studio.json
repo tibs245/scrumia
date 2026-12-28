@@ -1,0 +1,78 @@
+{
+  "look": {
+    "icon": "notebook-pen",
+    "colour": "teal"
+  },
+  "about": {
+    "group": "work",
+    "says": "What the product does, in small files."
+  },
+  "commands": {
+    "feature": {
+      "says": "Describe or change a feature",
+      "group": "start",
+      "with": "<name>"
+    },
+    "scrumia-specs-find": {
+      "says": "Find the feature behind a question",
+      "group": "start",
+      "with": "<question>"
+    },
+    "scrumia-decision": {
+      "says": "Record a question and its answer",
+      "group": "start",
+      "with": "<question>"
+    },
+    "scrumia-specs-setup": {
+      "says": "Set up the specs",
+      "group": "setup"
+    }
+  },
+  "settings": {
+    "root": {
+      "says": "Folder of the specs",
+      "kind": "text",
+      "usual": "specs/bricks"
+    },
+    "contracts": {
+      "says": "What the contracts are built with",
+      "kind": "choice",
+      "among": {
+        "openapi": "REST, described by OpenAPI",
+        "graphql": "GraphQL"
+      }
+    },
+    "compare.model": {
+      "says": "Model that notices what is written twice, or none to compare words",
+      "kind": "text",
+      "usual": "hf.co/MongoDB/voyage-4-nano-GGUF:Q8_0"
+    },
+    "compare.address": {
+      "says": "Address of that model. Elsewhere than on this machine, it receives the text of the specs",
+      "kind": "text",
+      "usual": "http://127.0.0.1:11434/v1"
+    }
+  },
+  "documentation": {
+    "Writing composed specs": "skills/scrumia-brick/SKILL.md",
+    "Criteria, specs and code": "rules",
+    "One directory per feature: its files": "skills/scrumia-feature/references/catalog.md"
+  },
+  "words": {
+    "fr": {
+      "What the product does, in small files.": "Ce que fait le produit, en petits fichiers.",
+      "Describe or change a feature": "Décrire ou changer une fonctionnalité",
+      "<name>": "<nom>",
+      "Find the feature behind a question": "Trouver la fonctionnalité derrière une question",
+      "Record a question and its answer": "Noter une question et sa réponse",
+      "Set up the specs": "Installer les specs",
+      "Folder of the specs": "Dossier des specs",
+      "What the contracts are built with": "Avec quoi les contrats sont réalisés",
+      "REST, described by OpenAPI": "REST, décrit par OpenAPI",
+      "GraphQL": "GraphQL",
+      "Model that notices what is written twice, or none to compare words": "Modèle qui repère ce qui est écrit deux fois, ou none pour comparer les mots",
+      "Address of that model. Elsewhere than on this machine, it receives the text of the specs": "Adresse de ce modèle. Ailleurs que sur cette machine, elle reçoit le texte des specs",
+      "<question>": "<question>"
+    }
+  }
+}

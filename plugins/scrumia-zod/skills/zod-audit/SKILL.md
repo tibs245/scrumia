@@ -22,6 +22,9 @@ that v4 replaced with `error` — so question 2 would report the whole codebase 
 non-conformant. Report the version gap as the finding, and ask whether the
 project intends to migrate or wants the rules refreshed for v3.
 
+On a major **newer than v4**, stop the same way: the rules were not written against it, so report
+the gap rather than findings it may have made wrong.
+
 ## 1 — Is any inferred type declared twice?
 
 Rule: [`schema-as-source-of-truth`](../../rules/schema-as-source-of-truth.md).

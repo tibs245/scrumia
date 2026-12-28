@@ -17,8 +17,8 @@ site/**/_probe.html
 # a clean `git status` before it spawns a role — so this must never be commit fodder.
 review-prompt.txt
 
-# A shared checkout lives on one machine, not in the repository: features/business/local-extension/
+# A shared checkout lives on one machine, not in the repository: specs/bricks/feature/local-extension.md
 .scrumia/.env.local
 
-# Per-machine settings overrides — layer 3 of the cascade: features/business/modular-composition/
+# Per-machine settings overrides — layer 3 of the cascade: specs/bricks/feature/modular-composition.md
 .scrumia/config.local.yaml

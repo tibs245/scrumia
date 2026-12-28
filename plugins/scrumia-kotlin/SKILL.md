@@ -94,7 +94,7 @@ the drift instead of the findings.
 
 ## What it expects to find
 
-An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in the app's own `extends`.
+An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in the app's own `modules`.
 Within such an app, `.kt` files are what the rules apply to. The module ships no
 `bin/` and no `dependencies.jsonl` — it is compose-only.
 

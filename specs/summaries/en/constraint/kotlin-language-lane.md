@@ -1,0 +1,26 @@
+- `### writing` [43d287e8]: Writing the Kotlin code: The habits that are refused when writing Kotlin.
+- `### coverage` [fb8c2f84]: What the lane covers: What the module provides and where its rules come from.
+- `### standalone` [da85edef]: Working on its own: The module never needs another one to be understood.
+
+- `protects` [c81b43c1]: Without it, Kotlin code that compiles today crashes later, and teams must learn tools they do not use.
+- `origin` [00eb85d2]: The official Kotlin documentation, the only source these rules cite.
+- `the-lane` [854b3695]: The Kotlin module gives six families of rules, for writing and reviewing code. Each family has a case that can fail.
+- `fills-the-implementation-slot` [4fe2b30d]: For pure Kotlin, a project names this module as its way of writing code. Companion modules can refine it.
+- `multiplatform-elsewhere` [aa47a8aa]: Code shared between several platforms belongs to another Kotlin module.
+- `build-elsewhere` [aa0a3176]: How the program is assembled belongs to the Gradle module.
+- `no-paradigm-dependency, no-multiplatform-dependency, no-build-dependency` [0e70abc9]: Every rule is written in pure Kotlin, without assuming functional programming, Kotlin Multiplatform or Gradle.
+- `dependency-is-a-finding` [da310477]: A rule that needs one of these three topics to be understood is a finding on the lane, not on your project.
+- `val-by-default` [fa35a82e]: A `var` that carries the invariant is refused, and `val` stays the default choice.
+- `proof-before-the-double-bang` [d82abeda]: `!!` is refused without a stated local proof, and `?` covers any value that may be absent.
+- `structured-concurrency` [eb85e001]: Concurrency stays structured, cancellation is never swallowed, and `Dispatchers` are injected.
+- `class-chosen-by-shape` [a7a7d2ea]: A class is chosen by its shape: `data class` for records, `sealed class` for closed sets, `value class` for wrappers around one value.
+- `top-level-by-default` [5d1e7df9]: A function that shares no state is declared at top level, and a `companion object` holds only its class's state.
+- `private-by-default` [4ead1d58]: `private` is the default, `internal` marks the module boundary, and `public` is only for a published surface.
+- `grounded-on-the-documentation` [f334518a]: Every rule is grounded on the official Kotlin documentation, not on articles or tutorials.
+- `canonical-source` [5085fceb]: The reference rules live in the Kotlin module. This brick only says what the project refuses.
+- `var-assigned-once` [49e2c07b]: A `var` assigned only once gets a finding, unless it is a counter or is reassigned in a loop.
+- `double-bang-without-proof` [2457b546]: A `!!` used with no proof just before it gets a finding, unless the test built the value.
+- `unstructured-concurrency-found` [c23b91e0]: A `GlobalScope.launch` outside startup, a `runCatching` around a suspending call, a `collect` outside `launch`, or a hard-coded `Dispatchers` gets a finding.
+- `class-shape-found` [2486081a]: A hand-written method that `data class` would have generated, or a string discriminator, gets a finding.
+- `stateless-companion-found` [eb005fe5]: A `companion object` with no state, or an `object` used as a singleton, gets a finding.
+- `visibility-too-wide-found` [1aa87b4f]: An overly open declaration, such as a `public` added for a test, gets a finding, unless it sits on a published surface.

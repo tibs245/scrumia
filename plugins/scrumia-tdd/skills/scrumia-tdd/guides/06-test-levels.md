@@ -94,7 +94,7 @@ none was made; a deferral with no date is not one.
 
 `impact` maps changed paths to the integration tests they reach. It is project data
 because only the project knows its own test filters. **A path matched by no row means the
-whole integration suite**, not none: a mapping that is silent about a path has not
-answered for it. What a gate does with this answer — which moment runs which level, and
+whole unit suite, never the integration suite**: the unit level is the one cheap enough to run
+whole when the mapping is silent. What a gate does with this answer — which moment runs which level, and
 what a skipped level owes the report — belongs to the project's development flow, per
 Rule 7.

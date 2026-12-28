@@ -1,0 +1,57 @@
+- `### optional` [12deda18]: Apart from what is required: These evaluations are optional.
+- `### aspects` [31cff708]: What is looked at: The subjects a project chooses to look at.
+- `### confirming` [ad462752]: Who confirms: A person confirms what was written.
+- `### risk` [f16c7f40]: The spec risk: How much a gap could hurt.
+- `### stability` [3cac2e26]: Stability: What recent bugs say of a feature.
+- `### module` [1e312c0b]: A module of its own: It is added only if the project wants it.
+
+- `follow` [c5ed6883]: You see which parts of your product are at risk, and which gaps you accept.
+- `measure` [319e61b9]: Measured: unexamined points and high risks, before and after someone acts.
+- `code-is-not-read` [f2f7ea4f]: Nobody checks here whether the code follows the specs.
+- `never-required` [c0e65d51]: These evaluations are optional. What a spec must say is asked elsewhere and does not change. No answer or high risk blocks anything or counts as debt.
+- `nothing-asked-twice` [b8c1c49d]: What specs already require, like a reason or tests, is not an aspect. It is shown only with the state of the feature.
+- `accepted-gap-is-not-debt` [b6c7366e]: An aspect ignored on purpose is an accepted gap. It is counted apart from the debt. Its risk says if it is worth coming back to.
+- `aspects` [096c8aea]: The project switches each aspect on or off: contracts, things said twice, security, watching it run, speed, reliability, ease of upkeep, personal data, accessibility and error handling. It may add its own.
+- `switched-off` [8e9ae6fa]: An aspect switched off is not asked, counted or shown. What the specs say of it stays.
+- `areas` [7bb78f59]: The project may measure only some areas. A shared brick is measured if a measured feature includes it.
+- `set-aside` [a2669c64]: An aspect left out is ignored on purpose or not relevant, and always says why. Not relevant counts as treated.
+- `included-answers` [c9669c26]: A shared brick can answer for a feature, and is named. Its risks are shown apart.
+- `no-rule-on-an-aspect-set-aside` [50fceaa1]: A rule on an aspect the same brick sets aside is shown as a contradiction. The check of the specs says nothing.
+- `counted-then-read-again` [95df2cbf]: The studio counts, an agent points out what is unclear or said twice, and a person confirms.
+- `to-reread` [e5173322]: Who confirmed and when is written down. If the brick or one it includes changes, it must be read again.
+- `risk` [148df8b3]: The spec risk is an impact times a probability, each from 1 to 4. A point not looked at yet is unknown, never shown as low.
+- `treated-is-not-assessed` [6443ba87]: Treating an aspect and judging its risk are two things. An ignored aspect may have a risk too.
+- `impact-starts-from-the-brick` [18ed99b7]: The impact of a brick applies to each of its risks at first. Each risk may change it.
+- `usage-informs-probability` [452f9d2a]: How much a brick is used is shown to help you judge. It does not enter the calculation.
+- `highest-risk-is-of-the-spec` [9d47c3e1]: The highest risk of a brick comes from its spec only. Bugs count for stability.
+- `where-risks-live` [424a532a]: Risks and accepted gaps are written in the spec. Bugs and flaws are tickets, judged on the same scale.
+- `stability` [ca431230]: It counts a feature's bugs from the last 120 hours: none is stable, one to watch, two not stable, three unstable. One grave bug is enough to be unstable.
+- `stability-unknown` [e70d316b]: If the tickets cannot be read, stability is unknown, never stable, and you are told why.
+- `stability-waits-for-the-tickets` [d4d78ba6]: The studio reads the tickets only when you ask. Until then, it says stability is not read yet.
+- `own-module` [675afe43]: All this is a module of its own. Without it, nothing of it exists and the specs are checked as before.
+- `its-skills` [6b8faae2]: It brings a way to set it up, an agent that reads the bricks and writes only once you confirm, and a command.
+- `settings` [055447cb]: It works once the project declares it and switches its aspects on or off. Areas are optional.
+- `documented` [b890a7a4]: The module explains how to set it up, what each aspect asks and how each level is worked out.
+- `templates` [37a092c7]: It gives a model to fill in for a brick, and one for a bug ticket.
+- `page` [a248f8d7]: A feature's page has a separate card, marked optional. It shows each aspect, the accepted gaps, the stability and whether to read again.
+- `highest-risk` [1910969f]: A brick shows its highest risk, with how many risks it has and how many points are not looked at yet.
+- `risk-analysis` [d6f0fbdb]: One view shows the risks of all features, in colour and always also in words or figures.
+- `risk-beside-debt` [5409a1cc]: In the list of features that owe the most, the highest spec risk is shown beside the debt, under its own name.
+- `shipped-hidden` [b9ea1a28]: These views are in the studio but show only once the module is set up.
+- `absent-module-shows-nothing` [6d4bff4b]: Without the module, the studio shows nothing about maturity.
+- `switched-off-is-not-counted` [722a81e4]: An aspect switched off is neither listed nor counted.
+- `outside-the-areas` [f26388d2]: Outside the chosen areas, a feature has no level.
+- `set-aside-says-why` [b5572085]: Setting an aspect aside without a reason is an error.
+- `not-analysed-is-not-low` [22c7480a]: A point not looked at yet is counted as such, apart from the highest risk.
+- `one-grave-bug` [00391538]: One grave bug from yesterday makes a feature unstable.
+- `bugs-are-counted` [baa5cad6]: One, two or three small bugs today give to watch, not stable and unstable.
+- `unread-tickets-are-not-stable` [e897965b]: Unreadable tickets give an unknown stability, with the reason.
+- `not-configured-shows-nothing` [ca30958f]: A module with no aspects chosen shows no view, and the settings say to set it up.
+- `documentation-is-there` [6c5987b1]: The installed module holds its explanations and both models.
+- `included-brick-changes` [e926f65e]: When an included brick changes, the feature must be read again.
+- `nothing-required-changes` [e016bd05]: Ignoring a very risky aspect changes neither the state nor the debt of a finished feature. One accepted gap is counted.
+- `set-aside-and-answered` [3cc0cb48]: A rule on an aspect set aside is said to be a contradiction, and is no error.
+- `included-risk-stays-apart` [8c054f63]: A shared brick that answers for a feature is named, and its risk is shown apart.
+- `apart-on-the-screen` [75770255]: A card of its own, marked optional, never shows an aspect nobody looked at as a warning.
+- `risks-side-by-side` [7c17000b]: The highest risk comes first, and what is not known yet is set apart.
+- `asked-with-the-open-bugs` [a0849303]: Counting the bugs gives the stability, and does not change the risk.

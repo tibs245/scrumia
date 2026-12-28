@@ -1,0 +1,41 @@
+- `### themes` [d9f5f06e]: Light and dark themes: Choosing a theme, keeping it readable, and which browsers are covered.
+- `### backdrop` [949eae9d]: Background and header: The lit background and the bar at the top.
+- `### brand` [865b046c]: Staying clear of Anthropic: How the site avoids looking official.
+- `### acceptance` [636e889c]: Who accepted the risk: Who takes the remaining risk, how, and until when.
+- `### checks` [cc6f8bac]: What automatic checks cover: What is tested without a person, and what is not.
+
+- `value` [f57f379f]: Every visitor reads a complete site, whatever their settings. If this base breaks, the whole site suffers.
+- `measure` [20e983fd]: Not measured: neither readability nor completeness.
+- `scope` [7e658243]: Everything on the site except sections: the ground, header, footer and entry gate. What sits on that ground belongs to other features.
+- `technical-only, no-personal-data` [51d57d50]: No business rule, only what keeps the interface honest. No personal data is processed.
+- `where-the-decision-lives` [deab3e9c]: Day to day, the decision lives in the identity and the component spec. This text records the residual risk and its acceptance.
+- `theme-choice-wins` [f1d33a83]: The theme button wins over your device setting, and your choice is kept after a reload.
+- `contrast-in-both-themes` [373ab9b9]: Text and important outlines stay readable against their background, in light and dark.
+- `why-a-legal-risk, the-risk-is-the-stack` [471a75bb]: The risk is a trademark one. Taken one by one, the elements stay permitted, but together they may look official.
+- `named-never-affiliated` [a00c696b]: Claude Code and Anthropic are third-party marks: they may be named, never implied as affiliated.
+- `own-accent, non-affiliation-statement, no-anthropic-mark` [b3182827]: The accents are ScrumIA's own. No Anthropic mark appears, and the footer states that ScrumIA is not affiliated.
+- `residual-risk-accepted-by-the-owner, acceptance-is-conditional` [1bc9d67e]: The project owner accepts what risk remains. This holds while the brand colour code stays out of the identity file and nothing new is added that looks official.
+- `how-the-acceptance-takes-effect` [b9d3285e]: The owner accepts by merging this text himself. If an agent merges it, he must say yes in writing.
+- `lit-not-filled` [a762b042]: The page sits on two fixed washes, near and far, like one cold light behind it. They do not move as the content scrolls.
+- `washes-are-mixed` [489bbaf4]: Both washes blend the theme's colours, never a flat fill. The far one comes from the sky colour, not from the accents.
+- `header-rail` [5eb9563d]: On hover, a small bar sits under the current page's link, slides under the link pointed at, and slides back. With less movement requested, it jumps instead.
+- `static-underline` [adb38ba0]: On touch or without script, the current page keeps a static accent underline.
+- `label-register` [f1e40091]: The small faint uppercase label naming nearby controls is one component, which each place uses without restating it.
+- `theme-before-first-paint, transitions-frozen-on-toggle, style-read-is-not-dead-code` [5d9ba88e]: The saved theme applies before anything is shown. On toggle, a style read freezes transitions, and it must never be removed.
+- `browser-floor, below-the-floor` [437ac4c0]: The site targets Chrome and Edge 123, Firefox 120 and Safari 17.5. Below that it keeps content and navigation but loses its identity.
+- `no-second-palette` [f9d45138]: No fallback palette is written, since it would duplicate the colours. If the floor drops, a build step would expand the pairs.
+- `new-token-says-what-for` [e159cc12]: Each new shared design value says in a note what it is for.
+- `pairs-declared-with-their-use` [f611f374]: Each new pair of stacked colours is added to the contrast tool in the same change.
+- `no-script-executed-by-ci, parsing-is-all-that-is-checked` [8cdd1fb4]: CI runs no site script. It only checks that they parse, not what they do.
+- `no-dom-stub` [aa2d0315]: Testing the scripts against a fake, imitation browser page is refused.
+- `blocks-are-not-generated-from-the-script` [5a288cbc]: The composer's ready-made texts are not built from its script, so that one can check the other.
+- `when-to-reopen` [f09b7e63]: A real browser becomes necessary if a second app ships JavaScript, or if the composer owns what a reader without JavaScript cannot get.
+- `palette-written-once, no-literal-outside-the-vocabulary` [8b3ef12d]: The palette is written only once, and the stylesheet uses tokens, except one control's geometry.
+- `theme-asked-for-is-shown` [681cba13]: The requested theme shows in all four cases, the choice survives a reload, and the toggle overrides the system.
+- `complete-without-javascript` [3d773668]: Without JavaScript or with reduced motion, everything stays visible, nothing waits for a missing script, and no theme flashes.
+- `non-affiliation-on-every-page` [33af0822]: The non-affiliation notice exists in both languages, and the build fails without it. Every page shows it.
+- `every-pair-measured` [d555d6bc]: A tool measures each pair of stacked colours in both themes and fails when one is too weak or two are too alike.
+- `rail-is-the-one-accent, rail-without-travel` [2fc8e714]: The rail slides under the targeted link and back, without animation under reduced motion, and never alongside the underline.
+- `touch-keeps-the-underline` [d1d8ee26]: On touch or without script, the rail never activates and the current page keeps its static underline.
+- `every-script-parses` [518595ee]: CI rejects any site script that does not parse, one file at a time.
+- `label-register-named-once` [6a8d5119]: The small label style is written once in its component, except three deliberate places, each justified in its spec.

@@ -9,6 +9,7 @@ only proven by a build that actually fails, and the repo's own build must pass.
 """
 
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -76,7 +77,11 @@ def make_fixture(root: Path, plugins=("alpha", "beta"), extra=None, prose=None, 
     for lang in ("en", "fr"):
         d = site / "i18n" / lang
         (d / "modules").mkdir(parents=True)
-        (d / "common.json").write_text(json.dumps({"mod_no_slot": "none"}), encoding="utf-8")
+        strings = {"mod_no_slot": "none", "mod_h_pairs": "Goes well with", "mod_h_plugs_into": "Plugs into",
+                   "conn_dir_opens": "opens", "conn_dir_contributes": "contributes",
+                   "conn_no_contribution": "no contribution", "th_conn_register": "Register",
+                   "th_conn_direction": "Direction", "th_conn_module": "Module"}
+        (d / "common.json").write_text(json.dumps(strings), encoding="utf-8")
         for p in plugins:
             # Every real module carries a tagline — module.html reads it, and so does
             # the composer's additions shelf for the ones filling no slot.
@@ -264,12 +269,12 @@ def test_ac7_manifest_facts_are_escaped() -> None:
 # --- AC-8 --------------------------------------------------------------------
 
 
-def test_ac8_index_links_to_every_module() -> None:
+def test_ac8_catalogue_links_to_every_module() -> None:
     print("AC-8 every module is reachable from the site's navigation")
     market = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     names = [p["name"] for p in market["plugins"]]
 
-    for lang, index in (("en", REPO / "site" / "index.html"), ("fr", REPO / "site" / "fr" / "index.html")):
+    for lang, index in (("en", REPO / "site" / "compose.html"), ("fr", REPO / "site" / "fr" / "compose.html")):
         page = index.read_text(encoding="utf-8")
         missing = [n for n in names if f'<a class="mod-name" href="modules/{n}.html">{n}</a>' not in page]
         check(f"[{lang}] every module card links to its page", not missing, str(missing))
@@ -279,48 +284,24 @@ def test_ac8_index_links_to_every_module() -> None:
 
 
 def test_ac9_link_is_generated_not_hand_written() -> None:
-    print("AC-9 the link is generated, not twelve hand-written hrefs")
+    print("AC-9 the link is generated, not hand-written hrefs")
 
-    template = (REPO / "site" / "templates" / "index.html").read_text(encoding="utf-8")
-    check("the template carries no literal modules/*.html href",
-          'href="modules/' not in template and 'href="{{@lroot}}modules/' not in template)
-    check("the template uses one @modlink_<name> special per card",
-          template.count("{{@modlink_") == len(
-              json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["plugins"]))
+    for template in sorted((REPO / "site" / "templates").glob("*.html")):
+        text = template.read_text(encoding="utf-8")
+        check(f"{template.name} carries no literal modules/*.html href",
+              'href="modules/' not in text and 'href="{{@lroot}}modules/' not in text)
+
+    listed = [{"name": "zeta", "group": "nowhere", "mod": False, "slot": "", "emoji": "Z"}]
+    before = len(bs.ERRORS)
+    bs.module_cards("en", listed, bs.module_link_specials(listed))
+    check("a module on no known shelf fails the build", len(bs.ERRORS) == before + 1)
+    del bs.ERRORS[before:]
 
     # The special itself comes from a function of the module list, not a name
     # hardcoded anywhere near it — arbitrary module names produce matching hrefs.
     specials = bs.module_link_specials([{"name": "zeta"}, {"name": "a-b-c"}])
     check("the URL is derived from the module name",
           specials == {"@modlink_zeta": "modules/zeta.html", "@modlink_a-b-c": "modules/a-b-c.html"}, str(specials))
-
-
-# --- AC-10 -------------------------------------------------------------------
-
-
-def test_ac10_reference_links_to_every_module() -> None:
-    print("AC-10 every module is reachable from the reference page too")
-    market = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    names = [p["name"] for p in market["plugins"]]
-
-    for lang, ref in (("en", REPO / "site" / "reference.html"), ("fr", REPO / "site" / "fr" / "reference.html")):
-        page = ref.read_text(encoding="utf-8")
-        missing = [n for n in names if f'<h3><a href="modules/{n}.html"><code>{n}</code></a>' not in page]
-        check(f"[{lang}] every module heading links to its page", not missing, str(missing))
-
-
-# --- AC-11 -------------------------------------------------------------------
-
-
-def test_ac11_reference_link_is_generated_not_hand_written() -> None:
-    print("AC-11 the reference page's link is generated too")
-
-    template = (REPO / "site" / "templates" / "reference.html").read_text(encoding="utf-8")
-    check("the template carries no literal modules/*.html href",
-          'href="modules/' not in template and 'href="{{@lroot}}modules/' not in template)
-    check("the template uses one @modlink_<name> special per heading",
-          template.count("{{@modlink_") == len(
-              json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["plugins"]))
 
 
 # --- AC-12 -------------------------------------------------------------------
@@ -399,8 +380,11 @@ def test_ac12_module_page_shows_what_it_plugs_into() -> None:
           str(contributors))
 
     discovery = (REPO / "site" / "modules" / "scrumia-discovery.html").read_text(encoding="utf-8")
+    uncontributed = [reg for reg, info in real_map["registers"].items()
+                     if info["module"] == "scrumia-discovery" and not real_map["directives"].get(reg)]
     check("an opened register with no contributor still shows, spelled out",
-          discovery.count('<span class="conn-none">no contribution</span>') == 2, discovery)
+          bool(uncontributed)
+          and discovery.count('<span class="conn-none">no contribution</span>') == len(uncontributed), discovery)
 
 
 # --- AC-13 -------------------------------------------------------------------
@@ -411,6 +395,10 @@ def test_ac13_module_page_shows_what_it_goes_well_with() -> None:
 
     link_specials = {"@modlink_x": "modules/x.html", "@modlink_y": "modules/y.html"}
     labels = {"mod_h_pairs": "Goes well with"}
+    bs.ERRORS.clear()
+    bs.module_pairs_html("en", {"name": "a", "pairs_with": ["x"]}, {"pairs_with": "With"}, {}, {"@modlink_x": "modules/x.html"})
+    check("a label missing from common.json fails the build", any("mod_h_pairs" in e for e in bs.ERRORS), str(bs.ERRORS))
+    bs.ERRORS.clear()
 
     out, preused = bs.module_pairs_html("en", {"name": "a", "pairs_with": []}, {}, labels, link_specials)
     check("a module with nothing to say carries no such section", out == "" and preused == set())
@@ -495,6 +483,37 @@ def test_composer_additions_are_derived_from_the_slot() -> None:
 # --- AC-14 -------------------------------------------------------------------
 
 
+def test_the_hero_counts_what_the_page_shows() -> None:
+    print("the hero's three figures are the page's own")
+    modules = len(json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["plugins"])
+    for page in ("site/index.html", "site/fr/index.html"):
+        html = (REPO / page).read_text(encoding="utf-8")
+        shown = re.findall(r'<span class="count"><b>(\d+)</b>', html)
+        real = [len(re.findall(r'<details[^>]* name="slot"', html)), modules, html.count('<div class="moment">')]
+        check(f"{page}: slots, modules, touchpoints", shown == [str(n) for n in real], f"{shown} != {real}")
+
+
+def test_the_slot_index_says_what_this_repository_runs() -> None:
+    print("the index of slots follows the configuration")
+    modules = [{"name": n, "slot": m["slot"]} for n, m in
+               json.loads((REPO / "site" / "modules.json").read_text(encoding="utf-8")).items() if isinstance(m, dict)]
+    real, load = bs.load_composition(), bs.load_composition
+    before, templates = list(bs.ERRORS), bs.TPL
+    try:
+        bs.ERRORS.clear()
+        bs.TPL = REPO / "site" / "templates"
+        bs.check_slot_index(modules)
+        check("this repository's own page passes", not bs.ERRORS, str(bs.ERRORS))
+        other = {k: v for k, v in real["modules"].items() if not k.endswith(":scrumia-github-project")}
+        bs.load_composition = lambda: {**real, "modules": other}
+        bs.check_slot_index(modules)
+        check("a tracker taken away is named with its row",
+              len(bs.ERRORS) == 1 and "'tracker'" in bs.ERRORS[0] and "scrumia-github-project" in bs.ERRORS[0], str(bs.ERRORS))
+    finally:
+        bs.load_composition, bs.TPL = load, templates
+        bs.ERRORS[:] = before
+
+
 def test_ac14_default_root_tracks_root_and_real_repo_is_named() -> None:
     print("AC-14 load_extends_map's default root tracks ROOT, and the real-repo read is named")
 
@@ -551,18 +570,48 @@ def test_ac14_default_root_tracks_root_and_real_repo_is_named() -> None:
     shutil.rmtree(tmp)
 
 
+def test_the_commands_shown_exist() -> None:
+    print("every command the site shows is one a module ships")
+    pages = [p for lang in ("", "fr/") for p in (REPO / "site" / lang).glob("*.html")]
+    shown = {c for p in pages for c in re.findall(r"/(scrumia-[\w-]+):([\w-]+)", p.read_text(encoding="utf-8"))}
+    missing = [f"/{m}:{c}" for m, c in sorted(shown)
+               if not (REPO / "plugins" / m / "commands" / f"{c}.md").is_file()
+               and not (REPO / "plugins" / m / "skills" / c / "SKILL.md").is_file()]
+    check(f"{len(shown)} commands, all shipped", len(shown) > 8 and not missing, str(missing))
+
+
+def test_the_files_named_are_the_ones_released() -> None:
+    print("the table of downloads names the files a release holds")
+    gathered = set(re.findall(r"-name '\*([\w.-]+)'", (REPO / ".github/workflows/release.yml").read_text(encoding="utf-8")))
+    for page in ("site/studio.html", "site/fr/studio.html"):
+        section = (REPO / page).read_text(encoding="utf-8").split('id="download"')[1]
+        named = set(re.findall(r"<code>([.-][\w.-]+)</code>", section))
+        check(f"{page}: every file, and no other", named == gathered, f"{named} / {gathered}")
+
+
+def test_every_picture_exists() -> None:
+    print("a picture of the studio exists in both languages and both themes")
+    for template in sorted((REPO / "site" / "templates").glob("*.html")):
+        names = set(re.findall(r"assets/studio/([\w-]+)-\{\{@lang\}\}", template.read_text(encoding="utf-8")))
+        missing = [f for n in names for lang in bs.LANGS for theme in ("light", "dark")
+                   if not (REPO / "site/assets/studio" / (f := f"{n}-{lang}-{theme}.webp")).is_file()]
+        if names:
+            check(f"{template.name}: {', '.join(sorted(names))}", not missing, str(missing))
+
+
 def main() -> int:
     for test in (test_ac1_one_page_per_plugin_per_language, test_ac2_guards,
                  test_ac3_one_file_owns_the_emoji, test_ac4_sitemap,
                  test_ac6_malformed_page_json_is_reported_not_raised,
                  test_ac7_manifest_facts_are_escaped,
-                 test_ac8_index_links_to_every_module, test_ac9_link_is_generated_not_hand_written,
-                 test_ac10_reference_links_to_every_module,
-                 test_ac11_reference_link_is_generated_not_hand_written,
+                 test_ac8_catalogue_links_to_every_module, test_ac9_link_is_generated_not_hand_written,
+                 test_the_commands_shown_exist, test_the_files_named_are_the_ones_released, test_every_picture_exists,
                  test_ac12_module_page_shows_what_it_plugs_into,
                  test_ac13_module_page_shows_what_it_goes_well_with,
                  test_ac14_default_root_tracks_root_and_real_repo_is_named,
-                 test_composer_additions_are_derived_from_the_slot):
+                 test_composer_additions_are_derived_from_the_slot,
+                 test_the_hero_counts_what_the_page_shows,
+                 test_the_slot_index_says_what_this_repository_runs):
         test()
     print()
     if FAILURES:

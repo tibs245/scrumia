@@ -1,0 +1,46 @@
+# La page pour composer un projet [db4ae92b]
+
+- `### choosing` [90c9874d]: Choisir dans chaque ligne: Ce que vous prenez, emplacement par emplacement, et ce que coûte un vide.
+- `### additions` [8bfdd9fc]: Les modules en plus: Les modules hors des six, et celui que vous pouvez nommer.
+- `### takeaway` [32861be6]: Les fichiers à emporter: Les commandes et le fichier, et ce qu'ils promettent sans mentir.
+- `### entries` [efa2b7dd]: Ce que liste le fichier: Comment chaque choix, ou chaque absence, s'écrit dans le fichier.
+- `### noscript` [68065ea2]: Choisir sans script: Ce qui marche encore quand les scripts ne tournent pas.
+
+- `value` [28dd0e2e]: Le visiteur compose son propre choix et repart avec les commandes pour l'installer.
+- `measure` [c4a465f8]: Pas mesuré : on ne sait pas jusqu'où les visiteurs vont.
+- `what-it-does-not-own` [e5aaa6dc]: Hors champ : ce que ce projet utilise lui-même, les sept étapes et le catalogue des modules. Cet écran applique les règles sans les recopier.
+- `not-executed-by-ci` [8981c406]: Le composeur n'est pas exécuté en intégration continue. Ce qui le vérifie à la place est décrit dans la fonctionnalité de socle.
+- `empty-is-an-offered-option, never-asked-is-never-emitted` [47f75fe9]: Chaque emplacement peut rester vide, et son prix est dit, sans jamais laisser croire que les agents tombent en panne. Pour le code, vous ne cochez rien. Un emplacement jamais proposé n'est jamais une absence choisie.
+- `additions-are-offered-not-asked` [38aa3c2c]: Les modules sans emplacement sont proposés après les six. N'en choisir aucun reste complet. Le noyau n'en fait pas partie.
+- `no-custom-slot` [e17bd7fe]: Aucun emplacement libre n'existe : une étape propre passe par une consigne dans un registre, sans module.
+- `honest-install-claim, unknown-module-never-installed` [7c79f44a]: Aucune commande ne lit le fichier généré : le site décrit les vraies étapes. Pour un module inconnu, il ne donne aucune commande et le signale.
+- `assembling-not-filling-a-form` [d8039aa0]: Le composeur se dessine comme un assemblage : six lignes d'index qu'on règle en choisissant, et non un formulaire à remplir.
+- `choosable-is-a-third-state` [dc6c2299]: Le composeur ne dessine aucun emplacement propre, mais ajoute à chaque ligne un état « choisissable ».
+- `implementation-is-per-app` [3ea05f8c]: Seule l'implémentation se répète, en cases à cocher par application. Les cinq autres emplacements prennent un module chacun, et ce qui n'en remplit aucun est proposé une fois, à part.
+- `told-apart-by-colour` [dd39c9e0]: Les remplissages du sommaire restent en gris atténué. Ceux du composeur, qui notent les choix, sont en couleur humaine.
+- `consequence-said-three-times` [3d307387]: Un emplacement déclaré vide dit son coût trois fois : dans l'option, dans la ligne, et en commentaire du fichier, seul à survivre au collage.
+- `keyboard-reaches-everything` [638dce70]: Tout se choisit et se copie avec le clavier seul. Un contour visible montre où vous êtes, dans les deux thèmes.
+- `shelf-without-a-row` [966a1e42]: Les ajouts ont l'allure d'une étagère, sans signe, repère, remplissage ni détail, pour ne pas passer pour une ligne.
+- `shelf-has-a-heading` [c6e6136a]: L'étagère des ajouts porte un titre, pour ne pas être lue comme les options d'une ligne ouverte.
+- `own-module-is-one-field` [e9ef1724]: Le module propre du visiteur tient dans un seul champ, qui reçoit la clé complète `source:module`.
+- `field-has-a-real-label` [db1f317f]: Ce champ est dessiné par un élément commun du design et porte un vrai libellé, pas seulement un exemple en gris.
+- `takeaway-is-two-files` [cfb5ea75]: Vous repartez avec deux textes, les commandes d'installation et le fichier de configuration. Chacun a son bouton pour le copier.
+- `config-shape` [c89ce390]: Le fichier suit la forme attendue : un bloc `project` avec nom et dépôt, un bloc `modules`, puis une entrée par application choisie.
+- `every-key-has-a-source, own-module-in-the-config-only` [39e18d84]: Chaque clé est `source:module`, sans exception, avec une valeur vide. Le module propre suit la même forme. Un nom sans source est refusé.
+- `no-settings-no-params` [a562f6fc]: Le composeur n'écrit ni réglages ni paramètres : chaque module les remplit à son installation.
+- `addition-is-an-ordinary-key, key-emitted-once` [b63eb47b]: Un module sans emplacement est une entrée comme les autres, écrite une seule fois. La même clé sous une autre source est un autre module.
+- `absence-is-a-comment, empty-composition-still-emitted` [57835d9b]: Un emplacement vide devient une note dans le fichier, qui dit son prix. Une application sans module en a une aussi, mais pas celle qui garde un module de code. Si tout est vidé, la partie des modules garde ses notes et aucune entrée.
+- `shelf-is-derived` [c7f20258]: L'étagère est construite à partir de la liste des modules, noyau exclu. Un nouveau module y apparaît sans toucher au script.
+- `choosing-needs-no-script` [a7dec40c]: Le choix se fait sans script, par les éléments natifs et la feuille de style. Le script n'écrit que les deux résultats, déjà préremplis.
+- `free-entry-needs-script, presets-need-script` [a8efc0c7]: Sans script, le champ libre et les choix tout prêts restent cachés. Demander moins de mouvement ne cache pas le champ libre.
+- `a-composition-assembles` [6ecc6588]: Six lignes d'index, sans formulaire ni numéros d'étape, et chaque remplissage reflète la composition en cours.
+- `empty-is-a-choice-with-its-cost, no-silent-absence` [283bd50d]: En ouvrant une ligne, vous voyez le choix vide et son prix. Une absence choisie est toujours écrite, jamais passée sous silence.
+- `comments-start-with-a-hash, no-note-beside-a-present-module` [ef4858b0]: Chaque commentaire d'absence commence par un dièse, et une application qui ne garde que son implémentation n'en porte aucun.
+- `artifacts-match-the-rows` [774abc84]: Les commandes et le fichier correspondent à vos choix, avec le module de base en plus dans les commandes. Rien n'est listé pour un emplacement vide, et les deux s'affichent sans script.
+- `keyboard-and-both-languages` [ca75e70e]: Au clavier, on parcourt tout le composeur, les flèches restant dans un seul emplacement, en anglais comme en français.
+- `two-accordions` [3c53f14d]: Ouvrir une ligne du sommaire ou du composeur ne ferme jamais une ligne de l'autre.
+- `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [63469858]: Un module propre n'apparaît que dans le fichier, sans commande d'installation. Un outil de suivi propre reste une absence commentée, et non un refus.
+- `choosing-without-javascript, free-entry-absent-without-script` [79b7ec6e]: Sans script, choisir une option met à jour le remplissage, et le champ libre n'apparaît pas. Avec script, il est la dernière option et ne s'ouvre qu'une fois coché.
+- `fills-read-as-decisions` [15a42fa8]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
+- `extended-past-the-six` [9a9fdf91]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
+- `refusal-says-how-to-write-it, refused-key-explained` [657cf10c]: Un nom de module refusé dit pourquoi, et montre comment l'écrire.

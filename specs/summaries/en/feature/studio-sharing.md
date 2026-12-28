@@ -1,0 +1,15 @@
+- `value` [be752d9f]: Give one address to show something, instead of explaining where to click.
+- `measure` [cdcbe98c]: Nothing measures it today: ask whether people still describe the way.
+- `nothing-is-sent-by-sharing` [92af0678]: Sharing sends nothing: it gives an address, and warns when the others would not see everything.
+- `the-project-by-its-repository` [9962cbe7]: The link holds the address of the repository, the branch and the page, never a password.
+- `followed-without-moving-anything` [cb741f97]: Following a link changes nothing by itself: you choose to change project or branch.
+- `share-button` [0dd78495]: A button at the top of each page shows the link and copies it.
+- `pasted-in-the-search` [bb62ee11]: Paste the link in the search, then press Enter.
+- `what-stands-between` [64c3d4d5]: The page opens at once, or the screen says what is missing and offers to settle it.
+- `not-opened-by-a-click` [fe2f035f]: Clicking a link does not open the studio yet: you paste it.
+- `form` [b8a31392]: The link says which project, folder, branch and page.
+- `found-on-another-machine` [877900e8]: A link made on one machine finds the project and the branch on another.
+- `there-and-back` [359f7f4b]: A decision shared from a branch opens again from its link.
+- `no-secret-in-a-link` [e158c4fb]: A key kept in the address of the repository never enters the link.
+- `unknown-project-is-said` [cc6a24d1]: A project never opened here is named, with its address.
+- `unsent-is-said` [c0378625]: If something is not sent yet, you learn it before you copy the link.

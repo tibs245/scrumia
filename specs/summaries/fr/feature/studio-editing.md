@@ -1,0 +1,47 @@
+# Écrire les spécifications à la main [80215332]
+
+- `### finding` [6c8e87d8]: Ouvrir ce qu'on change: Où se trouve le bouton Modifier et à quoi ressemble la page d'écriture.
+- `### writing` [e5ab119c]: Remplir une ligne: L'aide reçue pour une phrase courte, un critère ou un type.
+- `### linking` [642133af]: Trouver et relier: Retrouver ce qui est déjà écrit, le relier, le partager ou le créer.
+- `### saving` [37c3f972]: Enregistrer son texte: Ce qu'enregistrer change, ce qu'il refuse et ce qui vous attend.
+- `### creating` [808a45b8]: Créer et supprimer: Commencer quelque chose, changer un domaine ou supprimer.
+
+- `value` [9bce36c5]: Une phrase est fausse ou manque ? Vous la corrigez là où vous la lisez. Sans éditeur, sans format à connaître, sans agent.
+- `origin` [07133db8]: Demandé par une personne qui lit les spécifications dans le studio toute la journée.
+- `measure` [98a05b14]: Pas encore mesuré : on regarde si les petites corrections passent encore par un agent.
+- `drawings-and-journeys` [224c8c39]: Le dessin d'un écran, ses tailles, les noms demandés par une brique partagée et les parcours ne se modifient pas ici.
+- `only-what-changed-moves` [73278443]: Enregistrer ne touche que les lignes changées. Tout s'enregistre ensemble, ou rien.
+- `nothing-broken-is-saved` [9c722ea8]: La page liste ce qui manque encore. Ce qui casserait les spécifications est refusé, avec la raison.
+- `never-over-somebody-else, changed-meanwhile` [039e33e2]: Si quelqu'un a changé le même fichier entre-temps, son travail n'est pas écrasé. La page le dit.
+- `a-name-is-followed` [977306dd]: Une règle peut changer de nom ou de place : tout ce qui la citait suit.
+- `a-module-is-read-only` [0fea8752]: Ce qui vient d'un module se lit ici, et se change dans le module.
+- `drafts-wait, left-and-found-again` [8ef450f2]: Vous pouvez aller lire une autre page : ce que vous écriviez vous attend, tant que la fenêtre est ouverte.
+- `already-written-is-shown` [563382a0]: Pendant que vous écrivez, le studio cherche ce qui est déjà écrit. Il ne vous empêche jamais d'enregistrer.
+- `where-it-opens` [909c2281]: Un bouton Modifier bien visible sur chaque page, et sur chaque règle dépliée. Une règle partagée dit combien de fonctionnalités elle touche.
+- `one-line-at-a-time` [7cc5470f]: Vous écrivez sur une page présentée comme celle que vous lisez : mêmes couleurs, mêmes listes, même ordre.
+- `kept-until-saved, cancelled` [66df77d9]: Fermer garde votre texte, Annuler le retire, et la page enregistre tout d'un coup.
+- `opens-over-the-page, shared-brick-whole` [c25791b0]: Appuyez sur une ligne : elle s'ouvre en grand, avec tous ses détails. Une contrainte ou un contrat partagé s'ouvre en entier.
+- `short-sentence-asked-again` [3cbb3e5d]: Quand vous changez la phrase complète, la page demande si la courte est toujours juste.
+- `three-steps-of-a-criterion` [e491c151]: Un critère s'écrit en trois étapes : étant donné, quand, alors.
+- `a-type-is-chosen` [20964b56]: Vous choisissez le type d'un champ dans une liste, puis vous remplissez ses limites.
+- `link-by-searching` [b05f5900]: Au bout de chaque liste, tapez quelques mots pour ajouter ce qui existe déjà.
+- `already-written, said-already` [785eec6a]: Vous voyez ce qui est proche de votre phrase pendant que vous l'écrivez, et avant d'enregistrer. Ouvrez-le, ou prenez-le à la place de la vôtre.
+- `share-a-rule, rule-taken-out-and-shared` [06d0cf48]: Vous pouvez aussi prendre une règle d'une autre fonctionnalité : elle devient partagée, écrite une seule fois pour les deux.
+- `make-on-the-way, linked-to-something-new` [84ca4f2c]: Rien ne convient ? Le même champ le crée avec les mots tapés. Il s'ouvre en grand, déjà relié.
+- `start-from-nothing, contract-from-nothing` [a0da1b9c]: Le bouton Créer commence une fonctionnalité, une contrainte, un contrat, un mécanisme ou une donnée.
+- `edit-an-area` [eb02b592]: Un domaine peut changer de nom, d'icône et de couleur. Ses fonctionnalités suivent.
+- `delete, relied-on` [f2949860]: Vous pouvez supprimer ce que rien n'utilise. Sinon, la page dit qui l'utilise.
+- `one-writer` [e36dcfc0]: La fenêtre n'écrit aucun fichier elle-même : un seul moteur s'en charge, et relit pour vérifier.
+- `one-sentence-rewritten` [c22ef7e5]: Une phrase corrigée : une seule ligne change dans le fichier.
+- `narrow-and-french` [b12a43eb]: Les pages d'édition tiennent dans une fenêtre étroite, en français et en lettres larges.
+- `what-a-criterion-proves` [6a5719c9]: Sous un critère, vous choisissez les règles qu'il vérifie. Chaque règle montre ses critères.
+- `groups-and-parts` [8d9ee09b]: Une ligne choisit son groupe, une fonctionnalité choisit ses parties, et une brique partagée peut dire qu'elle sert à tous.
+- `a-group-is-written-whole, group-made-by-hand` [690f869f]: Un groupe s'ouvre en entier : on le nomme, on y ajoute, amène, modifie ou retire une règle. Défait, il laisse ses règles en place.
+- `only-what-cannot-be-computed` [1a8d4276]: On dit où une fonctionnalité est réalisée, ce qui reste dû, et si elle est gardée en brouillon ou doit disparaître. Le reste de son état se calcule.
+- `criterion-started-from-its-rule` [8971e35a]: Un critère commencé depuis une règle dit déjà qu'il la vérifie.
+- `proof-follows-its-rule` [08948250]: Quand une règle change de nom ou disparaît, ses critères sont corrigés.
+- `fits-any-window` [059c070c]: Les pages d'écriture tiennent dans une fenêtre étroite ou avec de grandes lettres, entièrement dans votre langue.
+- `groups-and-parts-are-kept` [755af062]: Un nouveau groupe et une nouvelle partie sont écrits dans le fichier, et rien d'autre ne bouge.
+- `nothing-lost-in-silence, leaving-asks` [98338cda]: Fermer le studio, ou ouvrir un autre projet, vous prévient si un texte n'est pas enregistré.
+- `limit-quit-on-mac` [d7d9937e]: Sur Mac, quitter toute l'application ne prévient pas encore.
+- `without-a-mouse, written-with-the-keyboard` [d34bb083]: On peut tout écrire et tout enregistrer au clavier seul.

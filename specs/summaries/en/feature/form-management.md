@@ -1,0 +1,24 @@
+- `### writing` [77e8b547]: How a form is written: What every form does with its checks, fields and values.
+- `### auditing` [05fe9a79]: How fields are sorted: How the audit tells who manages each field.
+- `### source` [8afdb88a]: Documentation and version followed: Which documentation the rules follow, and for which version.
+- `### shipping` [de3014ff]: What the module ships: What the module adds to a project and holds.
+
+- `value` [6aaf476b]: Your forms keep what the user typed and are not sent twice when they click fast.
+- `measure` [45595dec]: Not measured: nobody counts the forms built this way.
+- `react-only` [669a0241]: The module is for React only. Its rules do not work with other tools for building screens.
+- `documentation-is-the-single-source` [45582fb8]: The rules follow the documentation of React Hook Form, the form library.
+- `solid-forms` [bb2a8a2c]: The module follows what the library documents, not community habits. Its answers are made for React.
+- `anchored-in-every-form, controlled-is-a-regression` [c924edbe]: Each form has one set of checks, and the library manages its fields and their state. A field managed by hand is a step back, unless truly needed.
+- `no-dependency-on-zod` [f4a712d6]: No particular checking library is required. Zod is the one to try first.
+- `no-surface-of-its-own` [abea32dc]: The module has no screen and no personal data of its own. It gives no special access.
+- `resolver, registered-input` [e8a2e977]: A resolver links a schema to the form library. The library owns registered inputs, and the developer owns controlled ones.
+- `two-registers` [1b02acd7]: Three refusals apply while writing code, and one during review. The project chooses where, usually with React.
+- `contribution-fields` [04eb85bb]: The three refusals are about checks, fields and reading the form. All are required.
+- `layout` [dc1a608d]: The module keeps one file per rule, an audit skill, its description files and a change log.
+- `registration-detector, third-case-by-hand` [780e19bc]: A detector sorts each input by who manages it. The genuinely controlled case is marked for manual review, not refused.
+- `why-the-pin` [4752e988]: The rules are current only for their pinned major version, because the library changes its API between majors.
+- `resolver-required, registered-not-controlled, state-through-the-library, genuine-control-passes` [cb5811dd]: The audit flags a form with no resolver, a hand-managed input or state read from the page, except truly controlled inputs.
+- `source-and-version-cited` [790249d9]: The README cites the library's website with its major version beside it. A citation without the version is a finding.
+- `passes-the-gate` [afffae4f]: The repository's validation check passes, and it lists the plugin once.
+- `nothing-where-not-listed` [b24fbc85]: An app that does not list this module gets none of its directives.
+- `sent-once, pressed-twice` [2fb688c3]: A form cannot be sent twice by pressing twice.

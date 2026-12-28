@@ -7,6 +7,8 @@ description: Prepares a sprint with the team then consumes it as dynamic workflo
 
 A sprint is a batch of tickets that can move forward **in parallel without stepping on each other**. Selection matters more than launching.
 
+**When the person stops the sprint, at any step**, every unfinished ticket goes back to the ready column. A started one first gets a comment saying where its work is: its branch, pushed, and its pull request if there is one. Delete nothing.
+
 ## Step 1 — Build the batch
 
 Take the tickets ready for development from the tracker module: acceptance criteria written, scope set, dependencies resolved. When the tracker is `scrumia-github-project`:
@@ -16,6 +18,8 @@ scrumia-board ready --milestone "<sprint>"
 ```
 
 A milestone is the sprint's boundary. Without it you are reading the whole ready column and calling it a sprint. Check `filter_suspect` in the answer before concluding a milestone is empty — an unknown milestone name and an empty one look identical.
+
+A ticket already picked by an earlier launch has left that column. Look for it with `scrumia-board read --query 'milestone:"<sprint>"'`: an open ticket still in the selected column was picked and never started. Name it in Step 3 and let the human say whether it goes in this batch.
 
 `scrumia-board` is the name that module publishes on the session's PATH; this skill holds no path to it and must not construct one, because where that module is installed is not knowable from here. Another tracker module fills the slot differently, and the name will not be found at all: ask it for what's ready in its own terms rather than assuming this one's layout. A name that is not found is a slot answered differently, never a cue to read the board by hand — an unfiltered `gh project` read is silently truncated at 30 items.
 
@@ -37,7 +41,7 @@ scrumia-pick-model <n>
 
 A ticket answering `split_or_model` doesn't enter the sprint as-is: try to split it first, and only carry it in on its fallback model if the work proves indivisible. A refusal decided here is a **deviation**: keep the reason the work could not be divided, and pass it to the execution in Step 4 so it lands on the ticket's own record. A ticket answering `split` goes back to refinement. Keep each ticket's returned model — Step 4 needs it.
 
-`settings.team.sprint.max_tickets` caps the batch — 5 by default. It's not a technical limit: beyond that, human review saturates and parallelism stops paying off.
+`sprint.max_tickets`, under this module's own `params:` in `.scrumia/config.yaml` and read with `scrumia-extends --settings <this module's key> --legacy team.sprint=sprint`, caps the batch — 5 by default. It's not a technical limit: beyond that, human review saturates and parallelism stops paying off.
 
 ## Step 2 — Load what this project batches against
 
@@ -57,17 +61,17 @@ One analysis of the batch, made once, before any worktree — so that executors 
 Convene the roles the batch's surfaces draw — tech always, business when a rule moves, design when a screen does — through `scrumia-standup`, with the batch, the crossing's report and the specs the footprints cite. **The model that writes the design is the project's, not the role's frontmatter**: resolve it through the cascade and pass it as the agent's model override —
 
 ```bash
-scrumia-extends --settings "<this module's key>" | jq -r '.sprint.design.model // empty'
+scrumia-extends --settings "<this module's key>" --legacy team.sprint=sprint | jq -r '.sprint.design.model // empty'
 ```
 
 An empty answer means no layer carries `sprint.design.model`: `opus` stands in, and the presentation of Step 3 says so — a model nobody configured must never read like a policy. The tech role's agent type writes the page on that model; the other roles drawn are convened on the same model, each on the seams its domain owns. Above `opus` (`fable`, at twice the price) is a value a project writes deliberately into its own configuration, never a default — `scrumia-team-setup` Step 4b.
 
 One page comes out, in this order:
 
-1. **The seams** — what crosses apps: a shared contract that changes, a migration and its order, a port two tickets need, a spec file two tickets write, a retirement another ticket reads. Each seam ends in a decision: merge these two into one lot, order those two, name this surface, write that rule here.
+1. **The seams** — what crosses apps: a shared contract that changes, a migration and its order, a port two tickets need, a spec two tickets write or a shared rule two features include, a retirement another ticket reads. Each seam ends in a decision: merge these two into one lot, order those two, name this surface, write that rule here.
 2. **Per app** — what the sprint does in each app, on which files, consuming the seams.
 
-**Bounded.** A line that changes neither a file, nor an order, nor a lot has no place in it; the inside of a ticket stays the ticket's. **Durable decisions become spec edits** — a named port, a changed contract, a reserved migration, written into the features' own files under the specs module's authoring rules, with a changelog entry naming the sprint — committed in Step 4a. The page is their copy; the spec is the record, and a decision that exists only on the page has not been made. What is true only for this sprint (order, merged lots, "this ticket leaves the batch if that PR is not merged") stays on the page and becomes the draft sprint PR's body in Step 4a.
+**Bounded.** A line that changes neither a file, nor an order, nor a lot has no place in it; the inside of a ticket stays the ticket's. **Durable decisions become spec edits** — a named port, a changed contract, a reserved migration, written into the specs under the specs module's authoring rules, with an entry naming the sprint where the specs contract names a changelog — committed in Step 4a. The page is their copy; the spec is the record, and a decision that exists only on the page has not been made. What is true only for this sprint (order, merged lots, "this ticket leaves the batch if that PR is not merged") stays on the page and becomes the draft sprint PR's body in Step 4a.
 
 ## Step 3 — Get the batch validated
 
@@ -82,8 +86,7 @@ Present the batch **and the sprint design** before launching: number, title, sco
 One dynamic workflow per ticket, in parallel, each with `isolation: worktree`. This
 skill — the sprint orchestrator — is the one and only layer that creates the worktree
 for that ticket. The execution skill (`scrumia-github-project:scrumia-ticket`) cites
-the rule from [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *Isolation: the
-orchestrator decides the execution mode, the executor does not isolate itself* and
+the rule from [`specs/bricks/mechanism/run-isolation.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/run-isolation.md) and
 neither calls `git worktree add` nor cleans up afterwards: a second layer doing so is
 the drift the rule exists to refuse.
 
@@ -96,10 +99,20 @@ The convention that puts `.worktrees/` inside the project directory (not `../<re
 is a permission-scope choice: a worktree outside the project triggers extra prompts or
 fails outright in restricted modes. Both rules apply to whatever cwd this skill runs in.
 
+### First, show the selection on the board
+
+The human has launched: every ticket of the batch leaves the ready column, so anyone reading the board tells what is in the sprint from what is only ready. For each one:
+
+```bash
+scrumia-board move <n> selected
+```
+
+Not before the launch: a batch presented may be refused. A ticket taken out of the batch before its execution starts goes back with `scrumia-board move <n> ready`. If the board has no such column, or the name is not found, go on and say in one line that the selection does not show: a card that did not move is not a blocked ticket.
+
 ### Step 4a — Create and push the sprint branch, once
 
 The trigger, the obligation, the close form, and the deletion rule are stated once
-in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch* —
+in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) —
 this step performs them.
 
 ```bash
@@ -171,10 +184,9 @@ Each execution follows the same outline:
 5. Self-review, then review by the roles according to scope
 6. Open the PR
 
-**Which test level each of those steps runs is stated once** in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when* — inside the cycle, the touched app's unit suite; at the
-ticket's gate 1 and after every rebase, all unit tests and only the integration tests the
-diff impacts. This skill cites it and names no cadence of its own; a level a gate did not
+**Which test level each of those steps runs is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) — inside the cycle, the touched app's unit suite; at the
+ticket's gate 1 and after every rebase, the unit tests of the features and code the diff touches and of
+what relies on them, in whichever app they are, and only the integration tests it impacts. This skill cites it and names no cadence of its own; a level a gate did not
 run is named with its reason in that gate's report. What a level *is*, and the per-level
 commands and path mapping, come from the module the app extends for its testing practice
 — `scrumia-extends implement --app <name>` says which module that is.
@@ -193,16 +205,19 @@ If a role cannot be reached either way, the PR says the review did not run as th
 ## Step 5 — Gather
 
 For each ticket, in this order, the gather reads the ticket's issue and the rules
-named by `features/business/dev-flow/`:
+named by `specs/bricks/feature/dev-flow.md`:
 
 1. **The verdict.** Read the ticket's issue comments for a `Verdict: … by scrumia-*`
    token, attributable to a role. The role's verdict is the record; the executor's
    report is not. The verdict is one of three states:
    - `run` — the role review ran as the role, with a verdict attached (`Approved`,
      `Reservations`, `Blocked`).
-   - `not_required` — the ticket's scope is `scope/S`. This is derived from the
-     scope label, not asserted by the executor — an executor that declares
-     `not_required` on a `scope/M` or `scope/L` produces a non-compliant record.
+   - `not_required` — the change is small and obvious: `scope/S`, `risk/low` or
+     `risk/medium`, its answer already given by a rule or common practice, and no
+     business impact ([the test](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)).
+     Derive it yourself from the labels and the diff, and say what makes it obvious;
+     in doubt, the review is required. An executor that declares it where a review is
+     called for produces a non-compliant record.
    - `not_run` — a required review did not run as its role. **Cause is mandatory**:
      `skipped`, `unreachable`, `agent type did not resolve`, `self-applied`,
      whatever the case is. A `not_run` without a cause is non-compliant.
@@ -211,16 +226,15 @@ named by `features/business/dev-flow/`:
    verdict lands on an open PR: the PR stays open, the card returns to `in_progress`,
    and the gather flags the ticket. Gate 3 keeps the merge regardless.
    The gather also reads the PR's base and body against the rule in
-   [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch* and its
-   materialisation in [`features/business/github-tracking/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)
-   § *The close lives on the sprint's PR*, and reports the drift.
+   [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and its
+   materialisation in [`specs/bricks/mechanism/github-reference-and-close.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-reference-and-close.md), and reports the drift.
 3. **The net.** If the ticket's issue carries no role-signed verdict at gate 3, the
    orchestrator runs the role review on that absence — a checkable fact, not a
    declaration by the executor. The net is the immune system to the executor's
    report failing twice.
 
 The sprint branch's state is read alongside the per-ticket verdict under the same
-rule in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md) § *The sprint branch*;
+rule in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md);
 the gather is the surface that names it when the rule is broken.
 
 The gather's report carries, per ticket: the verdict state, the role (or `not_required`),
@@ -240,12 +254,19 @@ every integration test, every automated journey, or the project's declared manua
 where end-to-end automation is deferred. It is a routine against side effects and should
 never fire; when it does, the red is fixed and the retrospective asks which row of the
 impact mapping missed it. A red end-to-end run blocks gate 3 on this PR. The trigger, the
-scope and the blocking are [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when*; this step performs them.
+scope and the blocking are [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md); this step performs them.
 
 The sprint's PR is the draft opened in Step 4a: the gather adds one `Closes #<n>` line per ticket to its body and marks it ready for review — never a second PR. Its body also carries the full run's coverage summary, per level and as a union — a map of what no level reaches, never a threshold: nothing here blocks on a coverage figure.
 
 Merge nothing. Don't automatically relaunch a ticket that failed — a failure has a cause, and relaunching it unchanged reproduces it.
+
+## Step 6 — Once it has merged, check every ticket
+
+Merging is the human's, and may happen after this session. As soon as you learn that the sprint's PR is merged, from them or from the tracker, have every ticket of the sprint checked. The merge closes them and the platform moves their cards to `done`: no step of this skill does, and an automation that is off says nothing.
+
+With `scrumia-github-project`, load `scrumia-status` and follow *The check after a sprint*. Another tracker module moves a ticket to done in its own way: ask it. Report what had to be corrected.
+
+If the session ends first, say in your last message that the check is still to be made: `/scrumia-github-project:status` once the sprint is merged.
 
 ## Preparing the next sprint during execution
 

@@ -1,0 +1,17 @@
+- `### writing` [f1c50e29]: Writing the record: When the note is written and what it must contain.
+- `### line` [36894e1f]: What the comment says: The fields of the line, one by one.
+
+- `serves` [882bb91d]: When someone departs from the model choice, you can find it later, with its reason.
+- `origin` [16e3a968]: These departures were only noted on pull requests. Nobody saw that they kept happening.
+- `what-is-recorded` [ea64322d]: What a departure is, and what its note must say, is set elsewhere. Here is only how it looks on GitHub.
+- `posted-before-the-work` [9744388f]: Whoever runs the ticket posts it before the work starts, not when the pull request opens.
+- `reason-is-mandatory` [7fde75fb]: The `Reason:` line is mandatory: a deviation without a reason is flagged as non-compliant, not counted as explained.
+- `nobody-reads-on-a-schedule` [39124ae1]: Nobody is asked to read these notes, and no date is set.
+- `shape` [4049d0f5]: The `Deviation:` line gives the kind, cell, policy, model run and author. The `Reason:` line follows and may span several lines.
+- `kind` [c6334b0d]: `override` means a human decision against the policy. `split_refused` means a split the cell preferred, which proved impossible.
+- `cell` [861c018e]: The cell takes the scope and risk in the axes' own vocabulary. Without a scope label, it starts with `unlabeled`.
+- `policy` [0c9c28c2]: The policy is taken word for word: a model name, a split with a fallback model, or a plain split.
+- `ran` [aa93d1cd]: The model that actually ran the ticket.
+- `who` [3c793dea]: For `override`, `human` followed by the handle of the decision maker. For `split_refused`, the skill that judged the work indivisible.
+- `cells-do-not-collide` [30f62fc0]: `L/low` does not match `XL/low`, so the cell token alone tells two cells apart.
+- `no-reason-not-counted` [9474abee]: A deviation whose `Reason:` line is missing or empty is flagged non-compliant, not counted as explained.

@@ -1,0 +1,24 @@
+- `### validating` [964d26a0]: What gets validated: Where data is checked and what an error says.
+- `### auditing` [82f5c6cb]: How calls are sorted: How a script spots checks that may be useless.
+- `### source` [8afdb88a]: Documentation and version followed: Which documentation the rules follow, and for which version.
+- `### shipping` [de3014ff]: What the module ships: What the module adds to a project and holds.
+
+- `value` [8d5a033a]: A web app checks the data it receives. Unexpected data gives a clear error instead of slipping through silently.
+- `measure` [e18da40f]: Not measured: nobody counts how much incoming data is really checked.
+- `schema-is-the-source-of-truth` [b41bc1be]: The data type comes from the schema, the description of the expected data. It is never written a second time.
+- `anchored-at-the-boundary` [29848d6e]: Data is checked where it enters the application, not at every internal step.
+- `errors-carry-a-message` [248f14b6]: When a person reads the error, it says which field is wrong. Internal checks do not need this.
+- `documentation-is-the-single-source` [e7162e09]: The rules follow the documentation of Zod, the checking library.
+- `solid-validation` [236a50e7]: The module checks data as the library documents it, not as fashion or habit says.
+- `no-dependency-on-forms` [0537b64d]: Forms belong to another feature. Zod can be used without them.
+- `no-privileged-surface` [4ea45fed]: The checking library has no screen, personal data or special access.
+- `trust-boundary, inferred-type` [86d2d9a8]: Trust boundaries are seams the type system cannot see, like network calls. The inferred type is the type a schema produces.
+- `two-registers, scope-lives-in-the-composition` [76609daf]: Three refusals apply while writing and reviewing code, and an audit is offered. The project chooses which code they cover.
+- `layout` [09a79ad8]: The module holds one file per rule, a detection script, an audit skill and its description files.
+- `boundary-detector, detector-is-heuristic` [62a716fd]: A script sorts each check: near incoming data, or possibly internal. It is only a hint for a person to verify.
+- `newer-major-reported` [67f9426d]: The rules fit one major version of Zod. On a newer one, the audit says so and asks for an update.
+- `hand-written-twin-refused` [6df33bf1]: A finding is raised when a type written by hand repeats a schema's shape instead of being derived from it.
+- `messages-at-a-user-boundary, internal-schema-needs-no-message` [90c0a2fa]: A schema parsing user input needs field-targeted messages, but a schema used only internally does not.
+- `internal-parse-refused, boundary-parse-passes` [d6011dd2]: A finding is raised for values the same module just built, not for data arriving across a boundary.
+- `source-and-version-cited` [66c2dd8c]: The README cites the Zod documentation with its major version beside it, or it is a finding.
+- `passes-the-gate` [10eabf7a]: The marketplace check passes, lists the module once, and no contribution names a consuming module.

@@ -1,6 +1,6 @@
 # The modules
 
-Twelve modules exist. Each fills a slot, each can be replaced — except the two slotless ones, `scrumia-core` and `scrumia-rules`, which describe the composition instead of being part of it.
+Twenty-nine modules exist, and each can be replaced. The first ones below run a project; [the others](#the-other-modules) say how to write a kind of code, or add something to a session. `scrumia-core` and `scrumia-rules` describe the composition instead of being part of it.
 
 ## `scrumia-core` — the kernel
 
@@ -28,16 +28,19 @@ The rules-hierarchy format itself, not a topic: an **index** an agent reads firs
 
 ## `scrumia-specs` — `specs` slot
 
-Per-feature, TDD-oriented specs. A contextual file catalog instead of a single document.
+Specs as small files that include each other, or one directory per feature for the projects that began that way.
 
 | Skill | Role |
 |---|---|
 | `scrumia-specs-setup` | Creates the specs tree |
-| `scrumia-feature` | Creates, updates or audits a feature |
+| `scrumia-brick` | Writes, changes or converts a spec made of bricks |
+| `scrumia-feature` | The same for the former format, one directory per feature |
 | `scrumia-specs-find` | Navigates: finds the rule, walks the dependencies, loads minimal context |
+| `scrumia-proposal` | Keeps what was thought of and not approved, and decides on what no ticket asked for |
+| `scrumia-decision` | Records a question, its answer and why, and finds what was already settled |
 
 **What it assumes**: specs live in the repo, next to the code.
-**What it costs**: more judgment at writing time than with a fixed template.
+**What it costs**: a command to build, [`scrumia-spec`](studio.md#installing-it), and care when a shared brick changes: it changes everywhere.
 
 ## `scrumia-github-project` — `tracker` slot
 
@@ -153,6 +156,30 @@ This is the one module that ships a standing role from outside the `team` slot �
 **What it assumes**: an identity someone can state. Setup stops rather than inventing one.
 **What it costs**: the remote mirror can go stale, and syncing is deliberately component by component — a wholesale replace is a sync that skipped the review.
 
+## The other modules
+
+| Module | Slot | What it is about |
+|---|---|---|
+| `scrumia-impl-reactjs` | `implementation` | React 19: Server Components by default, Actions for mutations, state derived during render |
+| `scrumia-kotlin` | `implementation` | Idiomatic Kotlin: null-safety, coroutines and Flow, value and sealed classes |
+| `scrumia-kotlin-multiplatform-mobile` | `implementation` | Kotlin on Android and iOS. Brings the six modules it needs |
+| `scrumia-ktor` | none | A Ktor server or client: routes as a tree, one long-lived client, tests in memory |
+| `scrumia-gradle` | none | Gradle builds: version catalogs, convention plugins, caches |
+| `scrumia-material3` | none | Material 3 screens on Android and Kotlin Multiplatform |
+| `scrumia-html-css` | none | The right HTML element, accessibility, tests that ask what the person meets |
+| `scrumia-compound-design` | none | Components made of parts, in React, Vue, Solid and Angular |
+| `scrumia-rhf` | none | Forms with React Hook Form |
+| `scrumia-zod` | none | Checking data where it enters, with Zod 4 |
+| `scrumia-effect` | none | Failure as a value rather than an exception |
+| `scrumia-functional-programming` | none | Functional programming, whatever the language |
+| `scrumia-web-audience` | none | Audience measurement that needs no consent banner |
+| `scrumia-maturity` | none | Optional evaluations of the specs: aspects looked at, spec risk, stability. Holds back nothing |
+| `scrumia-questions` | none, experimental | An inbox for the questions that can wait |
+| `scrumia-issues` | none, experimental | The tickets a session touched, and where each stands |
+| `scrumia-roadmap` | none, experimental | The sprints planned, and what each lets you test |
+
+Each has its page on [the site](https://tibs245.github.io/scrumia/), and its rules in its own `README.md`.
+
 ## How an app's modules compose
 
 An app lists every module it draws on, and the list is per app. The implementation module owns the stack-specific "how"; the ones beside it own one cross-cutting answer each (how we test, which design principles) shared across stacks. The implementation module **situates** each for its stack — `scrumia-rust` explains what red-green looks like when the compiler is part of the safety net; `scrumia-solidjs` explains what SOLID means for components.
@@ -160,10 +187,6 @@ An app lists every module it draws on, and the list is per app. The implementati
 One precedence rule: **specific beats generic**. Implementation module over the module it situates, project override (`.scrumia/overrides/`) over both. See [ADR-0019](adr/0019-extends-replaces-composition-and-practices.md).
 
 Consumption doesn't mean loading every module's full reference. Following the rules-hierarchy format ([ADR-0011](adr/0011-rules-hierarchy.md)), a knowledge skill's `SKILL.md` stops carrying content directly and becomes an **index**: a routing table (task phrasing → guide) plus a decisions table, with the actual content split into `guides/` (loaded on demand, one concern each) and `decisions/` (loaded only when a rule is challenged). An agent reads the index first, then opens only the guide its task routes it to — not the whole corpus. `scrumia-rules` (see above) is that format itself, plus the tooling to scaffold and evolve a project-local section in the same shape.
-
-## Slots without a module
-
-**`design`** — a module building on Claude Design, reachable from Claude Code through the `DesignSync` tool and the `/design-sync` skill. Sketched in [`modules-implementation.md`](modules-implementation.md), not implemented.
 
 ## Possible compositions
 
@@ -184,7 +207,7 @@ A new module is justified when **a real project would want to fill that slot dif
 
 1. Create `plugins/scrumia-<name>/` with its `.claude-plugin/plugin.json`
 2. Fill a slot — existing, or new and documented
-3. Document the settings read under `settings.<slot>`
+3. Document the settings read under its own `params:`
 4. Provide its `CLAUDE.md` line
 5. Add the marketplace entry, then `claude plugin validate`
 
@@ -192,10 +215,9 @@ And the prohibition that matters: **never assume another module is present**. If
 
 ## Modules under consideration
 
-- **`scrumia-migrate`** — convert an existing project to the specs format. Used only once.
 - **`scrumia-tracker-local`** — a file-based tracker for projects without a remote. Would fill the same slot as `scrumia-github-project`, with the opposite trade-off — and writing it is the real test that the `tracker` slot is replaceable.
 - **`scrumia-hexagonal`** — ports-and-adapters, refining "how the code is structured". A candidate once `scrumia-tdd` and `scrumia-solid-principles` have survived a pilot.
 
 ## Considered and not built
 
-- **`scrumia-ceremonies`** — the retrospective and the debt audit survived their specification; the module did not, and the refactor session was dropped outright. The decision and the three reasons behind it are stated once, in `features/business/ceremonies/`; this entry records the verdict rather than defining it.
+- **`scrumia-ceremonies`** — the retrospective and the debt audit survived their specification; the module did not, and the refactor session was dropped outright. The decision and the three reasons behind it are stated once, in `specs/bricks/feature/ceremonies.md`; this entry records the verdict rather than defining it.

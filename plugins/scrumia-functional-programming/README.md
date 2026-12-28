@@ -23,7 +23,7 @@ A rule that can only be stated in one language's terms is misplaced: the languag
 |---|---|
 | `scrumia-functional-programming` | The reference — six principles, one file per principle, each stated in language-neutral terms with a `Verified in:` footer. Load before writing code in an app that extends this module. |
 
-The vocabulary gate is a shell script the plugin publishes under `bin/`; the CI calls it through `tools/validate.py`, which scans `plugins/*/bin/*` to discover it. The script greps the plugin's own rule fragments for syntax tokens of a single language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is the textual enforcement of BR-17.
+The vocabulary gate is a shell script the plugin publishes under `bin/`; the CI calls it through `tools/validate.py`, which scans `plugins/*/bin/*` to discover it. The script greps the plugin's own rule fragments for syntax tokens of a single language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is what enforces, on the text, that a rule holds in every language.
 
 ## Settings it reads
 
@@ -31,9 +31,9 @@ None. The module is paradigm-level and reads no configuration: the rules are the
 
 ## What it expects to find
 
-An app that lists `scrumia-functional-programming` in its own `extends`. The module activates alone: no companion module is required for the rules to land. A project on Kotlin, JavaScript, Rust, Scala, F#, Haskell or Swift — or any other language the rules apply to — receives the full paradigm rule set on `implement`, `review` and `find-spec` from this module alone. A language-specific module (`scrumia-kotlin`, `scrumia-impl-reactjs`, `scrumia-impl-rust`, …) extends, never replaces: its rules are the language-specific reading of the same paradigm principles, and a rule that belongs there does not belong here.
+An app that lists `scrumia-functional-programming` in its own `modules`. The module activates alone: no companion module is required for the rules to land. A project on Kotlin, JavaScript, Rust, Scala, F#, Haskell or Swift — or any other language the rules apply to — receives the full paradigm rule set on `implement`, `review` and `find-spec` from this module alone. A language-specific module (`scrumia-kotlin`, `scrumia-impl-reactjs`, `scrumia-impl-rust`, …) extends, never replaces: its rules are the language-specific reading of the same paradigm principles, and a rule that belongs there does not belong here.
 
 ## Decisions
 
-- The module contributes to `implement`, `review` and `find-spec` — never to `audit`. An audit is the same review against the same rules, and contributing to both would be the same contribution under two names. Recorded in BR-9: a contribution names no consumer.
+- The module contributes to `implement`, `review` and `find-spec` — never to `audit`. An audit is the same review against the same rules, and contributing to both would be the same contribution under two names. A contribution also names no consumer ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/contributions-name-no-consumer.md)).
 - The `Verified in:` footer is named (not only applied) in each rule's preamble. A footer the reader does not see is a footer the contributor can forget, and a forgotten footer is the language-only drift the gate exists to catch.

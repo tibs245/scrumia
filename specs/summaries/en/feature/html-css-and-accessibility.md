@@ -1,0 +1,28 @@
+- `### writing` [3ac2dadc]: Choosing the right element: What to use on a page so everyone can use it.
+- `### source` [15723ede]: Sources and their licences: Where the rules come from and what must be quoted.
+- `### shipping` [de3014ff]: What the module ships: The refusals it adds and the files it holds.
+
+- `value` [5f692d0e]: People using a screen reader can use the app, its buttons for example.
+- `measure` [d48ab7c4]: Not measured: problems flagged during development are not counted.
+- `the-principle` [67824cc2]: A semantic element beats ARIA when both mean the same. Widgets use the element fitting their purpose, and tests query like a screen reader.
+- `cited-pages, attribution-travels` [e1f37c67]: Each rule cites MDN or W3C pages, and the test rule Testing Library too. The licence notice each source requires follows the rule.
+- `rotted-citation` [10899caf]: A dead source is flagged by the audit, and the rule is rewritten on a live source instead of removed.
+- `principle-pinned-not-content` [f6c83c1f]: The module pins no source text, only the principle each rule applies.
+- `solid-accessibility` [71a7a836]: The module aims at durable accessibility, grounded in specifications and not tied to any framework.
+- `anchored-in-the-tests` [81e96c8f]: Accessibility is checked in the project's tests when vitest is detected, using role or label queries.
+- `room-for-other-plugins` [2a048195]: This feature names the principle. One module applies it, and others can be added later.
+- `composing-is-elsewhere` [aa05816c]: Out of scope: how a module declares its contributions and the check it passes are described elsewhere.
+- `no-surface-of-its-own` [7390ff38]: This capability adds no interface, no personal data and no privileged access.
+- `semantics` [62d0dc1e]: An element keeps a contract with assistive technology: what is announced, keyboard activation and focus handling.
+- `aria-role` [b0a4e9bc]: An ARIA role lets a non-semantic element follow that same contract, but by hand.
+- `two-registers` [d5c02630]: Three refusals apply while writing code, and one during review. By default this is for React and SolidJS, and each finding names its source.
+- `contribution-fields` [872f3051]: Two refusals are always required. The third depends on a small script that looks for tests.
+- `conditional-on-vitest` [33bd969e]: The rule on tests applies only when the vitest tool and a test file are found. The other two always apply.
+- `layout` [5b242c13]: The module is one folder: a script, rules, two lists of page elements, an audit skill and its description files.
+- `one-file-per-refusal` [ed9ce514]: Each refusal has its own file: what is refused, what to write, why, and its sources.
+- `semantic-over-aria` [d932afe2]: A button built from a clickable `div` is flagged by the audit, with its rule, a one-line reason and an MDN citation.
+- `element-follows-purpose` [c395e6b3]: A `span` styled as a button is flagged by the audit: the element should follow its use, not its look, with a W3C reference.
+- `accessible-queries-advised` [a3471633]: With vitest and a component test, a directive advises role or label queries over test IDs or CSS classes.
+- `silent-without-vitest` [6856447c]: Without vitest or a component test, no such directive is added: the silence is intended.
+- `source-and-licence-cited` [1be839f1]: Each rule in the README carries its source and licence line, otherwise it is flagged.
+- `passes-the-gate` [9adf36a2]: The repository gate passes, and the module appears only once in the listing.

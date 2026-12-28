@@ -15,6 +15,8 @@ Read the plugin's three rules, each in `rules/<name>.md`:
 - `element-follows-purpose.md` — a `<div>` or `<span>` styled as a button, link, or other native control, with no native semantics, fails.
 - `tests-query-by-role.md` — when vitest is present, a component test that queries through `data-testid` or a CSS-class selector rather than `getByRole` / `getByLabelText` / `getByText` fails.
 
+Two lists sit beside them as references: `rules/element-catalog.md`, the current elements and what each is for, and `rules/element-obsolete-to-avoid.md`, opened when a tag in the code is not in the catalog.
+
 When `tests-query-by-role` is in scope, the run starts with the plugin's `bin/detect-vitest.sh`. If the detector returns 1, the rule is out of scope for this audit and the report says so.
 
 ## Step 2 — Sweep, then look
@@ -32,7 +34,7 @@ Then a targeted pass over what those three designated, and a check that the cond
 Each finding names:
 
 - the file and line,
-- the rule and its identifier (`html-css-and-accessibility/BR-1`, `BR-2`, `BR-3`),
+- the rule by its name (`semantic-over-aria`, `element-follows-purpose`, `tests-query-by-role`),
 - one line of what was not met,
 - the source URL the rule cites, with its licence line.
 

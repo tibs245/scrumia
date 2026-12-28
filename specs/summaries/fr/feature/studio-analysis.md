@@ -1,0 +1,36 @@
+# Le studio : ce que pèse une fonctionnalité [71db5e48]
+
+- `### one` [47b84dc3]: Le poids d'une fonctionnalité: Combien de mots il y a à lire, et d'où ils viennent.
+- `### checks` [2a14ff23]: Ce qui se vérifie: Des questions simples, à oui ou non, sur une fonctionnalité.
+- `### state` [585cee4a]: L'état d'une fonctionnalité: Du premier brouillon jusqu'à sa disparition, et ce qui reste dû.
+- `### compare` [9cb22947]: Toutes les fonctionnalités côte à côte: Lesquelles sont lourdes, et ce qui est peut-être écrit deux fois.
+
+- `value` [20ae72c1]: Vous voyez si une fonctionnalité est trop grosse pour un agent, et ce qui prend de la place.
+- `measure` [f556fa51]: On compte les mots d'une fonctionnalité, avant et après votre correction.
+- `counted-not-judged` [bb8656bf]: Chaque chiffre et chaque état vient du comptage des fichiers : mêmes spécifications, même réponse. Aucune note unique n'est donnée à une fonctionnalité. Les niveaux de risque et de stabilité relèvent du module de maturité.
+- `five-states, next-step-says-what-lacks` [1ef5a093]: Une fonctionnalité est en brouillon, complète côté produit, prête à développer, implémentée ou obsolète. Ce n'est pas l'état de son ticket.
+- `complete-for-the-product` [2707cd21]: Complète côté produit : sa raison, ses écrans, ses critères et ses réponses sont là. Rien de technique encore.
+- `ready-to-be-built` [08384249]: Prête à développer : ce qu'il faut au développeur est écrit, et aucune question technique n'est ouverte.
+- `implemented-is-written` [6e625770]: Implémentée : elle est réalisée dans au moins une application. Ce qui manque encore à ses spécifications devient de la dette.
+- `held-back-is-written, kept-as-a-draft` [edee9783]: Une personne peut garder une fonctionnalité en brouillon, en disant ce qui reste à trancher.
+- `obsolete-is-written` [acc83746]: Obsolète : elle existe encore, et quelqu'un a écrit pourquoi elle disparaît.
+- `debt-is-counted, built-then-owed` [9ba03000]: La dette se compte en points : ce qui a été écrit comme dû, ce qui manque, et ce qu'aucun test ne prouve.
+- `a-parent-follows-its-parts, least-advanced-part` [15e5a1a1]: Une fonctionnalité faite de plusieurs autres en est au point de la moins avancée.
+- `steps-then-what-lacks, step-is-marked, each-question-answered` [76b0e9f2]: Une carte montre les quatre étapes de haut en bas. Chacune dit combien de ses questions ont leur réponse, et ce qui manque mène là où il se règle.
+- `state-changed-from-the-card, sent-away-and-kept` [7bfef7ba]: Les boutons de la carte la marquent comme implémentée, la remettent en brouillon, la marquent obsolète ou la gardent.
+- `state-in-figures, last-change-is-recorded` [02eabc71]: Sous les étapes : la dette, la couverture de tests, ce qui manque aux specs, ce qui est en conflit et la dernière modification.
+- `bugs-are-asked-for` [37ba9a8c]: Les bugs ouverts se comptent à la demande, parce qu'ils se lisent sur le réseau.
+- `states-counted` [32802a56]: L'analyse compte les fonctionnalités à chaque étape et nomme celles qui ont le plus de dette.
+- `big-beside-the-others` [93cc2b87]: Une taille se compare à la fonctionnalité du milieu du projet, non à une limite fixée d'avance.
+- `a-named-test-is-not-a-run-test` [45a38179]: Personne ne vérifie que le test nommé existe vraiment ou qu'il réussit.
+- `tested-is-named` [be8991c8]: Une vérification compte comme testée quand elle donne le nom d'un test automatique.
+- `total` [97592a66]: Le premier chiffre affiché est le nombre de mots de l'ensemble, et combien de fois il équivaut à la fonctionnalité du milieu.
+- `bar` [52bcbc95]: Une barre montre le tout, avec un morceau par brique, à l'échelle. La couleur d'un morceau dit sa sorte.
+- `every-part-explains-itself` [02bea65e]: Pointez une part : elle dit ce qu'elle est, ce qu'elle pèse et qui un changement toucherait.
+- `parts` [6aed218d]: Sous la barre, chaque morceau se déplie sur son texte, avec ses mots, sa part et le nombre d'autres fonctionnalités qui l'incluent.
+- `counted-checks, unproved-rules-are-counted` [abfee9a0]: Chaque question reçoit un oui ou un non, écrit et pas seulement coloré. Les règles que rien ne prouve sont comptées et nommées.
+- `all-features` [6024bd0c]: Toutes les fonctionnalités sont listées, la plus lourde en premier. Au-dessus, ce qui ressort. Sous chacune, ce qui lui manque.
+- `said-twice, pair-is-named` [5c746cf0]: Dans la fenêtre, un bouton cherche les phrases qui disent peut-être la même chose et les met côte à côte. C'est vous qui décidez.
+- `weighed-with-its-values` [7f2e66a6]: Une fonctionnalité qui inclut une brique à paramètre se pèse avec les mots de son texte, la valeur en place.
+- `manual-check-is-not-a-test` [69c72055]: Quand un critère nomme un test et qu'un autre dit qu'aucun n'est automatisé, seul le premier compte.
+- `pointing-names-the-part` [46aed167]: Pointer une part d'une barre donne son nom, ses mots, sa part et ce qu'elle représente.

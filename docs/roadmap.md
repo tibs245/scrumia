@@ -17,6 +17,13 @@
 - [x] Validation: 11 plugins and the marketplace pass, 29 skills and 3 agents load
 - [x] Repo fully in English
 
+## Done — version 1.0 (2026-12-28)
+
+- [x] Specs composed of bricks, with decisions and proposals beside them ([ADR-0027](adr/0027-specs-as-composed-bricks.md), [ADR-0028](adr/0028-proposals-live-beside-the-specs.md))
+- [x] ScrumIA Studio, and its command for agents
+- [x] What merges without a person, as two lists of paths ([ADR-0029](adr/0029-what-merges-alone-is-two-lists-of-paths.md))
+- [x] The `v0.6` branch keeps the former version for the time of a [migration](migrating-to-1.0.md)
+
 ## Next milestone — validate on a pilot project
 
 The only step that can invalidate the design.
@@ -50,8 +57,8 @@ What the pilot must settle:
 
 ## Later — extend
 
-- [ ] **`scrumia-design`** — build on `DesignSync` and the `/design-sync` skill
-- [x] **`scrumia-ceremonies`** — not built. The retrospective and the debt audit are specified in `features/business/ceremonies/` and enacted through the plugged-in modules; the refactor session is dropped, its only artefact being the PR a ticket already produces
+- [x] **`scrumia-design`** — build on `DesignSync` and the `/design-sync` skill
+- [x] **`scrumia-ceremonies`** — not built. The retrospective and the debt audit are specified in `specs/bricks/feature/ceremonies.md` and enacted through the plugged-in modules; the refactor session is dropped, its only artefact being the PR a ticket already produces
 - [ ] **`scrumia-tracker-local`** — a file-based tracker, to prove that the `tracker` slot is actually replaceable
 - [ ] **`scrumia-hexagonal`** — ports-and-adapters, once the first two survive the pilot
 - [ ] Re-examine [ADR-0002](adr/0002-standing-roles.md) if agent teams leave experimental status

@@ -1,5 +1,7 @@
 # Catalog of feature angles
 
+> The format of a project whose features are directories. A new project writes composed bricks instead: `scrumia-brick`.
+
 An **angle** is one way of interrogating a feature. Each angle owns one file, and
 ships three things in `angles/<angle>/`:
 
@@ -166,10 +168,13 @@ and cited — never restated — by the angles it separates.
 
 ## The worked examples
 
-Two real features, kept conformant with this catalog and its templates, serve as the
-copy source: `features/business/github-tracking/` for the Business stratum,
-`features/app/site/hero/` for the App stratum. For the nested disposition,
-`features/business/work-item-format/` and its child `standard/`. When this catalog
+Two real features serve as the copy source, at the last commit of ScrumIA's own repository
+that used this format:
+[`github-tracking`](https://github.com/tibs245/scrumia/tree/dc62763/features/business/github-tracking)
+for the Business stratum, [`hero`](https://github.com/tibs245/scrumia/tree/dc62763/features/app/site/hero)
+for the App stratum. For the nested disposition,
+[`work-item-format`](https://github.com/tibs245/scrumia/tree/dc62763/features/business/work-item-format)
+and its child `standard/`. When this catalog
 and an example disagree, the catalog is right and the example has drifted — file it
 as a finding.
 

@@ -1,0 +1,4 @@
+- `protects` [aa14cfe8]: A stored copy goes out of date but is still believed, so people decide on a wrong answer.
+- `origin` [4eea25e5]: Another method wrote progress into files: they were wrong within days, yet still read as right.
+- `no-derived-file` [baf2fe7f]: Dependencies, what a feature includes and what is outdated are computed on each request, never stored in a file, so nothing goes stale or conflicts.
+- `progress-stays-in-the-tracker` [f7c02221]: Progress is never written in the specs or the proposals: it stays in the tracker.

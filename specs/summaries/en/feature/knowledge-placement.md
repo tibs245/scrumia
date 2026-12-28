@@ -1,0 +1,37 @@
+- `### choosing` [1313a293]: Choosing one destination: Where a thing you just learned should go.
+- `### memory` [ae3028a7]: What agent memory keeps: What may stay in the private notes of an agent.
+- `### discussions` [d2d5e0a2]: Open questions and tickets: What to do with something not yet decided.
+- `### reminder` [6456074a]: The reminder after writing: The short message shown after a note is saved.
+
+- `value` [0a2593cb]: Each thing learned is stored in the right place, so other agents and people can find it.
+- `measure` [6ea4b12b]: Measured here: most notes kept by agents belonged somewhere else.
+- `destinations-defined-elsewhere, label-elsewhere` [603921aa]: Not covered here: what each place holds, and how the ticket label is spelled.
+- `no-personal-data-processed` [50a1fb99]: A preference about a person may appear in project files. That is how the project works, not handling of personal data.
+- `one-fact-one-destination` [763436c1]: A fact has exactly one destination. A second placement is a finding, and a pointer is not a placement.
+- `six-destinations, chooses-defines-none` [8746b72e]: There are six places: module, project, feature, ticket, the change itself and agent memory. The guide only picks one.
+- `product-before-project` [35c2d3a4]: The questions come in order: module, feature, project, ticket, the change, then memory. The product is asked about before the project.
+- `acting-now-is-a-destination` [14bbd130]: Acting now is a destination like the others, decided with the same information as the placement.
+- `handover-test, travels-not-path` [64d4e30d]: Agent memory keeps only what a colleague would not use, whatever folder holds it.
+- `what-memory-holds` [688e6cce]: Memory keeps procedures, preferences, reflexes and this machine's setup. No documentation, business rule or module rule goes there.
+- `misplaced-entry-reported` [733101c9]: An entry useful to a colleague is a placement failure, reported with its right destination.
+- `search-every-state, discussion-label` [bb07870f]: Before opening a ticket for an open question, look in all tickets, closed ones too. The new ticket gets a label so it is not counted as work.
+- `reminds-never-blocks` [19bb1fa6]: The tree only reminds, after a write: it blocks, refuses and redirects nothing. Its reminder names the entry written.
+- `why-not-refuse` [ab5ffdea]: Some reminders will be ignored, the price of not stopping a session. A module may refuse repository state, its place being already decided.
+- `an-index-is-not-an-entry, speaks-only-in-a-composition` [a0a42237]: A memory index raises no question. Without modules chosen by the project, the reminder stays silent and the tree answers only when asked.
+- `absent-destination-named` [0f0aa7a2]: If a destination is missing, the tree names the gap, invents no substitute, and writes no project state into the repository to compensate.
+- `placement, entry` [e59a2fb3]: A placement sends one fact to one destination, which its owner writes. An entry is one thing noted in memory, not the index.
+- `discussion` [9320b425]: A discussion is an unsettled disagreement, idea or event, not yet a rule. It goes to a ticket.
+- `where-it-lives` [7ec6378c]: The tree is a skill of the agent, callable alone and cited where learning happens. A hook asks after writes it does not intercept.
+- `module-rule-to-the-module` [d44c0616]: A rule about a tool, true for every project, goes to its named module, never the project or memory.
+- `project-rule-to-the-project` [74e396c9]: A convention for this repository alone goes to the project, and the tree names its shape.
+- `product-change-to-a-feature` [a17706b2]: A behaviour decided during a run goes to a feature, or the tree says none exists yet.
+- `acting-now-by-the-same-tree` [23df0635]: A small fix returns "make the change", through the same decision, with no question first.
+- `handover-rejects-memory, versioned-memory-not-exempt` [f53ccb77]: An entry useful to a colleague leaves memory, even in a versioned folder, with its right destination and reason.
+- `machine-fact-accepted, project-prerequisite-is-not-memory` [cccbe1f7]: A fact about this machine goes to memory. A prerequisite every clone needs goes to the project, and the tree rejects the framing given.
+- `existing-entry-re-placed` [9b806f6d]: An entry already in memory gets its right destination or a confirmation, without being explained again.
+- `closed-issue-found, board-never-searched` [b6ab888d]: A discussion searches all tickets, closed ones included, never the board, and proposes the closed ticket covering its subject, creating none.
+- `discussion-carries-the-label, discussion-not-counted-as-work` [a1db494f]: A ticket created for a discussion carries the label, and status readings exclude it by a filter, not because the tracker hides it.
+- `already-placed` [eb26262a]: A fact already placed is reported with its location, and a pointer is proposed, not a copy.
+- `asked-after-the-write, index-asks-nothing` [15ee0697]: A memory write finishes uninterrupted, then the question names the entry and its tree. An index raises no question.
+- `no-tracker-names-the-gap` [d83e609b]: Without a tracking module, the tree names the gap, creates nothing, and writes no discussion into the repository.
+- `quiet-without-a-composition` [aaf31e91]: Without chosen modules, no question comes unasked, not even the name of an empty slot. The tree answers whoever invokes it.

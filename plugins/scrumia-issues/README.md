@@ -3,8 +3,8 @@
 Experimental. A Claude Code **mod** — function hooks, not a skill module — that answers one
 question during a long session: which tickets have we talked about, and where does each stand?
 
-Specified in [`features/business/session-mods/`](https://github.com/tibs245/scrumia/blob/main/features/business/session-mods/business.md)
-(section `scrumia-issues`); where it lives is
+Specified in [`specs/bricks/feature/issues-table.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/issues-table.md)
+and in the bricks it includes; where it lives is
 [ADR-0026](https://github.com/tibs245/scrumia/blob/main/docs/adr/0026-session-mods-are-plugins-of-their-own.md).
 
 ## What it answers
@@ -74,7 +74,7 @@ The table belongs to the session id (`$.session.id()`).
 | Another session | Never the tickets of this one. |
 
 Tests change the id the mocked session answers to; whether a real resume keeps its id is
-not provable with the kit and is to be tried by a person (AC-47 of the feature).
+not provable with the kit and is to be tried by a person (`feature/issues-table.tried-by-a-person`).
 
 ## What it ships
 
@@ -115,9 +115,6 @@ claude --plugin-dir plugins/scrumia-issues
 - The status is what the agent reports; the mod does not read the board.
 - Once the columns have been read successfully they are kept for the process; a change of
   tracker settings needs a new process. A failed read is retried at the next call.
-- The `scrumia-questions` mod writes its numbers with a hash too (`#1`): an agent citing
-  "question #2" adds a ticket that does not exist to the table, as not assessed. The mod
-  cannot tell the two apart.
 - The queue serialises writes inside one process; two processes writing the same session at
   the same instant are not protected.
 - Interface strings are English; the free text is in whatever language the agent writes.

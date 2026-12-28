@@ -1,0 +1,34 @@
+- `### one` [fa40b308]: What one feature weighs: How many words there are to read, and where they come from.
+- `### checks` [a59f96f3]: What can be checked: Simple yes or no questions about a feature.
+- `### state` [6b7acaeb]: How far a feature is: From the first draft to the day it goes, and what it still owes.
+- `### compare` [6c5f435c]: All features side by side: Which ones are heavy, and what may be written twice.
+
+- `value` [5b7a05c8]: You see whether a feature is too big for an agent, and what takes up the room.
+- `measure` [3fa226a1]: We count a feature's words, before and after you fix it.
+- `counted-not-judged` [7a10bc77]: Every figure and every state is counted from files, so the same specs always give the same answer. No single score is given to a feature. Levels of risk and stability belong to the maturity module.
+- `five-states, next-step-says-what-lacks` [feefa5fa]: A feature is a draft, complete for the product, ready to build, implemented or obsolete. This is not the state of its ticket.
+- `complete-for-the-product` [44e57907]: Complete for the product: its reason, its screens, its criteria and its answers are there. Nothing technical yet.
+- `ready-to-be-built` [dce4e839]: Ready to build: what a developer needs is written, and no technical question is open.
+- `implemented-is-written` [7c387b01]: Implemented: it is built in at least one app. What its specs still lack becomes debt.
+- `held-back-is-written, kept-as-a-draft` [520fa0fb]: A person may keep a feature as a draft, saying what is still to settle.
+- `obsolete-is-written` [db6d3043]: Obsolete: it is still there, and somebody wrote why it goes.
+- `debt-is-counted, built-then-owed` [a4be4383]: Debt is counted in points: what was written as owed, what is missing, and what no test proves.
+- `a-parent-follows-its-parts, least-advanced-part` [887e87ef]: A feature made of others is as far as the least advanced of them.
+- `steps-then-what-lacks, step-is-marked, each-question-answered` [28bd7553]: A card shows the four steps from top to bottom. Each says how many of its questions are answered, and what is missing leads where it can be settled.
+- `state-changed-from-the-card, sent-away-and-kept` [1e11638d]: Buttons on the card mark it as implemented, send it back to draft, mark it obsolete or keep it.
+- `state-in-figures, last-change-is-recorded` [2922f571]: Under the steps: debt, test coverage, what the specs lack, what is in conflict and the last change.
+- `bugs-are-asked-for` [e88dfee5]: Open bugs are counted when one asks, because they are read on the network.
+- `states-counted` [8e58447f]: The analysis counts the features at each step and names those that owe the most.
+- `big-beside-the-others` [8c6a5e1d]: A size is compared with the middle feature of the project, not with a limit set in advance.
+- `a-named-test-is-not-a-run-test` [43260763]: Nobody checks that the test named really exists or passes.
+- `tested-is-named` [8d15a3a0]: A check counts as tested when it gives the name of an automatic test.
+- `total` [5f3ebb92]: The first figure shown is the word count of everything together, and how many times it equals the middle feature.
+- `bar` [0eaf83db]: One bar shows the whole, with one piece for each brick, to scale. The colour of a piece tells its kind.
+- `every-part-explains-itself` [6e6c3b28]: Point at a part and it says what it is, how much it weighs and whom a change would reach.
+- `parts` [ff683b5c]: Under the bar, each part unfolds on its text, with its words, its share and how many others include it.
+- `counted-checks, unproved-rules-are-counted` [c6656b03]: Each question is answered yes or no, in words as well as colour. Rules that nothing proves are counted and named.
+- `all-features` [9934aeee]: All features are listed, heaviest first. Above the list, you read what stands out. Under each one, what it lacks.
+- `said-twice, pair-is-named` [89a626eb]: In the window, a button looks for sentences that may say the same thing and shows them side by side. You decide.
+- `weighed-with-its-values` [12962778]: A feature that includes a brick with a parameter is weighed with the words of its text, the value in place.
+- `manual-check-is-not-a-test` [efb5d8ec]: When one criterion names a test and another says none is automated, only the first counts.
+- `pointing-names-the-part` [791ff54e]: Pointing at a part of a bar gives its name, its words, its share and what it means.

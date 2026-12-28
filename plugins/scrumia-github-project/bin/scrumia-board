@@ -14,8 +14,7 @@ SOFT_SETTINGS=no
 # Bounds for cmd_read's confirm-retry (AC-4); overridable so tests don't sleep for real.
 DEFAULT_RETRY_MAX=2
 DEFAULT_RETRY_DELAY=1
-# The one label read as a subtraction — features/business/github-tracking/, "Labels and
-# their consumers". Spelled once here so the two readings that owe it cannot each spell
+# The one label read as a subtraction — specs/bricks/data/github-labels.md. Spelled once here so the two readings that owe it cannot each spell
 # it differently.
 DISCUSSION_LABEL="discussion"
 
@@ -26,10 +25,12 @@ usage() {
   cat >&2 <<'EOF'
 scrumia-board <command> [args]
 
-  doctor                        Check config, auth and board reachability
+  doctor                        Check config, auth, board reachability, and whether a closed
+                                ticket reaches the done column on its own
   columns                       Status field id and its option ids
   find <issue>                  Resolve a card's item-id
-  move <issue> <column>         Move a card to a column
+  move <issue> <step|column>    Move a card: ready, selected, in_progress, in_review, done,
+                                or a column by its name
   read [--query Q] [--limit N]  Read the board, grouped by status
   ready [--milestone M]         Tickets ready for dev, optionally one sprint
   overlap --milestone M [--milestone M2]
@@ -37,28 +38,32 @@ scrumia-board <command> [args]
   epic <issue>                  An epic and its native sub-issues
   issues --search <terms> [--limit N]
                                 Search issues in every state — not the board
+  bugs [<feature>]              Open issues labelled as bugs, counted by the feature they name
+  bugs --recent [<feature>]     Bugs created in the last 120 hours, open or closed
 
-`read` defaults to "-status:Done"; pass --all to lift it.
-`overlap` computes what only the tickets' meeting shows (features/business/dev-flow/,
-§ Sprint design) and decides nothing; run it from the repository root so surfaces resolve.
+`read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text and the labels' colours too.
+`overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
 `issues` searches issues, never the board: a board read is scoped to live work, which is
 why it takes no --state flag and always covers open and closed alike. --limit defaults to
 30 and the answer reports truncated when it is reached.
+`bugs` takes any label that says bug (`bug`, `type: bug`). Those that name no feature are under
+`unnamed`: they count for none until someone says which. With --recent, each also carries
+`impact` and `probability`, read from its lines `Impact: 1-4` and `Probability: 1-4`, null without
+one; a bug closed as not planned or as a duplicate is left out.
 `read` lifts items labelled "discussion" out of `columns` into `discussions`: they are
 not work waiting to be started. They are still returned and still counted.
+A ticket closed outside the done column, or closed as not planned or as a duplicate
+wherever its card is, is under `closed_without_pr`: it was not merged.
 EOF
   exit 2
 }
 
 load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
-  if command -v yq >/dev/null 2>&1; then
-    CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null)
-  elif python3 -c 'import yaml' >/dev/null 2>&1; then
-    CFG=$(python3 -c 'import sys,yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
-  else
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null) || CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null) ||
+    command -v yq >/dev/null 2>&1 || python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1 ||
     die "need yq or python3+PyYAML to read $CONFIG"
-  fi
   [ -n "${CFG:-}" ] || die "$CONFIG is empty or not valid YAML"
 
   # `project.repo` is not a setting: it names the repository, not this module's
@@ -142,7 +147,7 @@ load_settings() {
   # decide what the layer decides, and discard a per-machine layer still written the old
   # way (`modular-composition` AC-20). Narrowed to what this script reads, so the block
   # says what it consumes.
-  TRACKER=$(jq -c '{owner, project_number, board}' <<<"$out")
+  TRACKER=$(jq -c '{owner, project_number, columns, board}' <<<"$out")
 }
 
 need_project() {
@@ -154,7 +159,12 @@ need_project() {
 resolve_column() {
   local key="$1" mapped
   mapped=$(jq -r --arg k "$key" '.board.flow[$k] // empty' <<<"$TRACKER")
-  echo "${mapped:-$key}"
+  # A board set up before a step existed has the column and not the mapping.
+  case "${mapped:-$key}" in
+    ready) echo "Ready for dev" ;;
+    selected) echo "To dev" ;;
+    *) echo "${mapped:-$key}" ;;
+  esac
 }
 
 option_id() {
@@ -170,6 +180,23 @@ option_id() {
     [ -n "$id" ] && warn "column '$column' matched case-insensitively — config and board disagree on casing"
   fi
   echo "$id"
+}
+
+# GitHub's own automation moves the card of a closed ticket, never a skill
+# (specs/bricks/mechanism/github-ticket-lifecycle.md), and one that is off says nothing.
+# Echoes on, off or unreadable. The API does not tell which column it sets.
+item_closed_automation() {
+  local out
+  out=$(gh api graphql -f query='
+    query($owner:String!,$number:Int!){
+      repositoryOwner(login:$owner){
+        ... on ProjectV2Owner { projectV2(number:$number){ workflows(first:20){ nodes{ name enabled } } } }
+      }
+    }' -f owner="$OWNER" -F number="$PROJECT_NUMBER" 2>/dev/null) || { echo unreadable; return; }
+  jq -r '.data.repositoryOwner.projectV2.workflows.nodes
+    | if type != "array" then "unreadable"
+      elif any(.[]; .name == "Item closed" and .enabled) then "on" else "off" end' <<<"$out" 2>/dev/null \
+    || echo unreadable
 }
 
 cmd_doctor() {
@@ -198,15 +225,25 @@ cmd_doctor() {
       [ -n "$detail" ] || detail="project $PROJECT_NUMBER unreachable under owner $OWNER"
     fi
   fi
+  local item_closed=unreadable automation=""
+  $board_ok && item_closed=$(item_closed_automation)
+  local where="on the project's page: menu, Workflows, \"Item closed\", which has to set Status to the done column"
+  case "$item_closed" in
+    off) automation="a merged ticket's card does not move on its own — turn it on $where" ;;
+    unreadable) automation="could not read whether a merged ticket's card moves on its own — look $where" ;;
+  esac
   $scope_ok || [ -n "$detail" ] || detail="gh lacks the 'project' scope — run: gh auth refresh -s project"
   jq -n --arg repo "$REPO" --arg owner "$OWNER" --arg pn "$PROJECT_NUMBER" \
         --arg fid "$FIELD_ID" --arg detail "$detail" --argjson settings "$settings_ok" \
-        --argjson auth "$auth_ok" --argjson scope "$scope_ok" --argjson board "$board_ok" '
+        --argjson auth "$auth_ok" --argjson scope "$scope_ok" --argjson board "$board_ok" \
+        --arg item_closed "$item_closed" --arg automation "$automation" '
     {ok: ($settings and $auth and $board), repo: $repo, owner: $owner,
      project_number: (if $pn == "" then null else ($pn|tonumber) end),
      field_id: (if $fid == "" then null else $fid end),
      checks: {settings_resolved: $settings, authenticated: $auth,
               project_scope: $scope, board_reachable: $board},
+     automation: {item_closed: $item_closed,
+                  detail: (if $automation == "" then null else $automation end)},
      detail: (if $detail == "" then null else $detail end)}'
 }
 
@@ -232,7 +269,7 @@ cmd_find() {
           projectItems(first:20){ nodes{ id project{ id number title } } }
         }
       }
-    }' -F owner="$REPO_OWNER" -F repo="$REPO_NAME" -F number="$issue" 2>&1) \
+    }' -f owner="$REPO_OWNER" -f repo="$REPO_NAME" -F number="$issue" 2>&1) \
     || die "graphql lookup failed for issue #$issue: $out"
 
   jq -e '.data.repository.issue' >/dev/null 2>&1 <<<"$out" \
@@ -295,9 +332,10 @@ fetch_items() {
 
 cmd_read() {
   need_project
-  local query="-status:Done" limit="$DEFAULT_LIMIT" explicit_query=false
+  local query="-status:Done" limit="$DEFAULT_LIMIT" explicit_query=false bodies=false
   while [ $# -gt 0 ]; do
     case "$1" in
+      --bodies) bodies=true; shift ;;
       --query) query="${2:-}"; explicit_query=true; shift 2 ;;
       --limit) limit="${2:-}"; shift 2 ;;
       --all) query=""; shift ;;
@@ -356,21 +394,24 @@ cmd_read() {
   local truncated=false
   [ "$count" -lt "$matching" ] && { truncated=true; warn "showing $count of $matching matching items — raise --limit or narrow --query"; }
 
-  # Status survives a close (index.md); only the issue's own state tells live
-  # from abandoned (qa.md AC-8) — one batched query, not one round-trip per item.
-  local states="[]"
+  # Status survives a close; only the issue's own state tells live from abandoned
+  # (mechanism/read-the-github-board.closed-is-not-in-progress) — one batched query, not one round-trip per item.
+  local states="[]" colours="{}" painted=""
+  # Asked in the same request, and only by a reader that draws them.
+  $bodies && painted="labels(first:20){ nodes { name color } }"
   local numbers
   numbers=$(jq -r '[.items[] | select(.content.type == "Issue" or .content.type == "PullRequest") | .content.number] | unique | .[]' <<<"$out")
   if [ -n "$numbers" ]; then
     local fields="" n
     while IFS= read -r n; do
-      fields="$fields n$n: issueOrPullRequest(number:$n){ ... on Issue { number state } ... on PullRequest { number state } }"
+      fields="$fields n$n: issueOrPullRequest(number:$n){ ... on Issue { number state stateReason $painted } ... on PullRequest { number state $painted } }"
     done <<<"$numbers"
     local states_out
     states_out=$(gh api graphql -f query="query(\$owner:String!,\$repo:String!){ repository(owner:\$owner,name:\$repo){ $fields } }" \
-                   -F owner="$REPO_OWNER" -F repo="$REPO_NAME" 2>/dev/null)
+                   -f owner="$REPO_OWNER" -f repo="$REPO_NAME" 2>/dev/null)
     if jq -e '.data.repository' >/dev/null 2>&1 <<<"$states_out"; then
-      states=$(jq '[.data.repository[] | select(. != null) | {number, state}]' <<<"$states_out")
+      states=$(jq '[.data.repository[] | select(. != null) | {number, state, stateReason}]' <<<"$states_out")
+      colours=$(jq '[.data.repository[]?.labels?.nodes[]? | {(.name): .color}] | add // {}' <<<"$states_out")
     else
       warn "issue state lookup failed — items will report state:null, closed tickets may read as live"
     fi
@@ -379,37 +420,43 @@ cmd_read() {
   local done_column; done_column=$(resolve_column "done")
   [ "$done_column" = "done" ] && done_column="Done"
 
-  jq --arg q "$query" --argjson trunc "$truncated" --argjson suspect "$suspect" \
+  jq --arg q "$query" --argjson bodies "$bodies" --argjson trunc "$truncated" --argjson suspect "$suspect" \
      --argjson explicit "$explicit_query" --argjson matching "$matching" \
-     --argjson states "$states" --arg done_col "$done_column" --arg disc "$DISCUSSION_LABEL" '
-    (reduce $states[] as $s ({}; .[$s.number|tostring] = $s.state)) as $by_number
-    | (.items | map(. + {state: ($by_number[(.content.number|tostring)] // null)})) as $items
+     --argjson order "$(jq -c '.columns // (.board.options // {} | keys_unsorted)' <<<"$TRACKER")" \
+     --argjson states "$states" --argjson colours "$colours" --arg done_col "$done_column" --arg disc "$DISCUSSION_LABEL" '
+    (reduce $states[] as $s ({}; .[$s.number|tostring] = $s)) as $by_number
+    | (.items | map($by_number[(.content.number|tostring)] as $s
+        | . + {state: ($s.state // null), state_reason: ($s.stateReason // null)})) as $items
     # The label partitions first: a settled discussion is normally closed and never had a
     # PR, so splitting by state first would file it as an abandoned ticket — the case the
     # backstop exists for, reported as the opposite of what it is.
     | ($items | map(select([.labels[]?] | index($disc)))) as $discussions
     | ($items | map(select([.labels[]?] | index($disc) | not))) as $rest
-    # Closed-in-Done is a normal merge, not the AC-8 gap.
-    | ($rest | map(select(.state != "CLOSED" or .status == $done_col))) as $live
-    | ($rest | map(select(.state == "CLOSED" and .status != $done_col))) as $stale
-    | {ok: true, query: (if $q == "" then null else $q end),
+    # Closed-in-Done is a normal merge, unless nothing was delivered (not planned, or a
+    # duplicate): the automation puts every closed ticket in Done, given up or not.
+    | def unmerged: .state == "CLOSED"
+        and (.status != $done_col or (.state_reason | . == "NOT_PLANNED" or . == "DUPLICATE"));
+      ($rest | map(select(unmerged | not))) as $live
+    | ($rest | map(select(unmerged))) as $stale
+    | def item: {number: .content.number, title: .title, type: .content.type,
+         labels: [.labels[]?], state, state_reason, url: (.content.url // null),
+         milestone: (.milestone.title? // null), due: (.milestone.dueOn? // null)}
+         + (if $bodies then {body: (.content.body // "")} else {} end);
+      {ok: true, query: (if $q == "" then null else $q end),
        query_was_explicit: $explicit, count: (.items|length),
        total_matching: $matching,
        truncated: $trunc, filter_suspect: $suspect,
        closed_without_pr_count: ($stale|length),
        discussion_count: ($discussions|length),
+       order: $order,
        columns: ($live | group_by(.status) | map({
          status: (.[0].status // "(no status)"),
          count: length,
-         items: map({number: .content.number, title: .title,
-                     type: .content.type, labels: [.labels[]?], state})
+         items: map(item)
        })),
-       discussions: ($discussions | map({number: .content.number, title: .title,
-         status: (.status // "(no status)"), type: .content.type,
-         labels: [.labels[]?], state})),
-       closed_without_pr: ($stale | map({number: .content.number, title: .title,
-         status: (.status // "(no status)"), type: .content.type,
-         labels: [.labels[]?], state}))}' <<<"$out"
+       discussions: ($discussions | map(item + {status: (.status // "(no status)")})),
+       closed_without_pr: ($stale | map(item + {status: (.status // "(no status)")}))}
+      + (if $bodies then {label_colours: $colours} else {} end)' <<<"$out"
 }
 
 cmd_ready() {
@@ -422,7 +469,6 @@ cmd_ready() {
     esac
   done
   local column; column=$(resolve_column "ready")
-  [ "$column" = "ready" ] && column="Ready for dev"
   local q="status:\"$column\""
   [ -n "$milestone" ] && q="$q milestone:\"$milestone\""
   cmd_read --query "$q"
@@ -442,7 +488,7 @@ cmd_epic() {
           subIssues(first:100){ nodes{ number title state labels(first:20){nodes{name}} } }
         }
       }
-    }' -F owner="$REPO_OWNER" -F repo="$REPO_NAME" -F number="$issue" 2>/dev/null \
+    }' -f owner="$REPO_OWNER" -f repo="$REPO_NAME" -F number="$issue" 2>/dev/null \
     | jq '[.data.repository.issue.subIssues.nodes[]? | {number, title, state, labels: [.labels.nodes[].name]}]' 2>/dev/null) \
     || kids="[]"
   jq --argjson kids "${kids:-[]}" '
@@ -454,8 +500,8 @@ cmd_epic() {
      sub_issues: $kids}' <<<"$out"
 }
 
-# Crosses footprints (features/business/work-item-format/standard/, BR-5) — the sprint
-# design's input (features/business/dev-flow/, § Sprint design). Reads issues, not the
+# Crosses footprints (specs/bricks/feature/work-item-standard.md, BR-5) — the sprint
+# design's input (specs/bricks/mechanism/sprint-design.md). Reads issues, not the
 # board: a footprint is body text, and a collision with a ticket already in flight is a
 # collision, so no column filters it. Surfaces resolve against the current directory,
 # which is why the caller runs it from the repository root.
@@ -476,7 +522,9 @@ cmd_overlap() {
     all=$(jq -s 'add' <(printf '%s' "$all") <(printf '%s' "$out"))
   done
   printf '%s' "$all" | python3 -c '
-import json, os, re, sys, itertools
+import sys
+sys.path[:] = filter(None, sys.path)
+import json, os, re, itertools
 issues = json.load(sys.stdin)
 KEYS = {"reuses": ("reuses", "réutilise", "reutilise"), "creates": ("creates", "crée", "cree"),
         "retires": ("retires", "retire"), "surfaces": ("surfaces", "surface")}
@@ -497,6 +545,16 @@ def footprint(body):
             if item and item.lower() not in ("none", "aucun", "aucune", "—", "-", "empty"):
                 fp[key].append(item)
     return fp
+# A composed spec is cited by its name, feature/checkout.vat-by-country, which is no path.
+SPECS = ""
+if os.path.isfile("CLAUDE.md"):
+    with open("CLAUDE.md", encoding="utf-8", errors="replace") as contract:
+        root = re.search(r"(?m)^specs_root:[ \t]*(\S+)", contract.read())
+        SPECS = root.group(1).rstrip("/") if root else ""
+def located(x):
+    if not SPECS or os.path.exists(x): return x
+    brick = SPECS + "/" + x.split(".")[0] + ".md"
+    return brick if os.path.isfile(brick) else x
 def norm(x): return re.sub(r"[`\s]+", " ", x).strip().lower()
 def symbol(x): return re.split(r"[\s(§]", norm(x))[0].split("/")[-1]
 def is_path(x): return "/" in x and " " not in x.strip() and "§" not in x
@@ -509,6 +567,7 @@ for i in issues:
     tickets.append({"number": i["number"], "title": i["title"], "milestone": (i.get("milestone") or {}).get("title"), "footprint": fp is not None})
     if fp is None:
         findings.append({"kind": "no_footprint", "tickets": [i["number"]], "detail": "no Footprint section in the issue body"}); continue
+    fp["surfaces"] = [located(s) for s in fp["surfaces"]]
     i["_fp"] = fp
     for sfc in fp["surfaces"]:
         if is_path(sfc) and not os.path.exists(sfc.strip("`")):
@@ -537,7 +596,7 @@ print()
 
 # Deliberately leaves Projects v2 alone: a board read is scoped to live work, so it answers
 # "never raised" for anything settled — the one answer this search must not give (BR-6,
-# features/business/knowledge-placement/). No `--state` flag for the same reason: making it
+# specs/bricks/feature/knowledge-placement.md). No `--state` flag for the same reason: making it
 # overridable would make the failure a caller's to avoid rather than impossible.
 cmd_issues() {
   local terms="" limit=30
@@ -564,6 +623,65 @@ cmd_issues() {
      issues: map({number, title, state, url, labels: [.labels[].name]})}' <<<"$out"
 }
 
+RECENT_HOURS=120
+
+# The issues, not the board: a bug somebody reported and nobody carded is still a bug. What a
+# ticket only waits for, or asks to check again, is not where the bug is.
+cmd_bugs() {
+  local wanted="" since="" query="state=open" all="[]" page=1 out truncated=false
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      # Computed by jq: `date` takes a past day in two ways, GNU's and BSD's.
+      --recent) since=$(jq -nr --argjson h "$RECENT_HOURS" 'now - $h * 3600 | floor | todate')
+                query="state=all&sort=created&direction=desc" ;;
+      -*) usage ;;
+      *) [ -z "$wanted" ] || usage; wanted="$1" ;;
+    esac
+    shift
+  done
+  while :; do
+    out=$(gh api "repos/$REPO/issues?$query&per_page=100&page=$page" 2>&1) || die "issue list failed: $out"
+    all=$(jq -s 'add' <(printf '%s' "$all") <(printf '%s' "$out")) || die "issue list failed: not JSON"
+    [ "$(jq length <<<"$out")" -eq 100 ] || break
+    # Newest first: once one is too old, so are all the next.
+    [ -z "$since" ] || jq -e --arg since "$since" '.[-1].created_at >= $since' >/dev/null <<<"$out" || break
+    [ $page -lt 20 ] || { truncated=true; break; }
+    page=$((page + 1))
+  done
+
+  jq --arg wanted "$wanted" --arg since "$since" --argjson truncated "$truncated" '
+    def named:
+      [foreach (split("\n")[] | rtrimstr("\r")) as $line (false;
+         if ($line | startswith("## ")) then ($line[3:] | IN("Has to land first", "Features to check again")) else . end;
+         select(not) | $line)]
+      | [.[] | scan("(?<![a-zA-Z0-9_-])(?:features/[a-z0-9-]+|feature)/([a-z0-9]+(?:-[a-z0-9]+)*)") | "feature/" + .[0]]
+      | unique;
+    # `**Impact**: 3`, `- Impact : 3`. Anything outside 1-4 is no level.
+    def level($word):
+      [split("\n")[] | gsub("[*_`\r]"; "") | capture("^\\s*(?:- )?\\s*" + $word + "\\s*:\\s*(?<n>[1-4])\\s*$"; "i") | .n | tonumber][0];
+    (if $wanted == "" or ($wanted | startswith("feature/")) then $wanted else "feature/" + $wanted end) as $wanted
+    # GitHub lists pull requests among the issues.
+    | map(select(.pull_request | not) | select(any(.labels[].name; test("(^|[^a-z])bugs?([^a-z]|$)"; "i")))
+          | . + {features: ((.title + "\n" + (.body // "")) | named)})
+    | map(select($wanted == "" or (.features | index($wanted)))) as $bugs
+    | def unnamed: map(select(.features == []) | .number);
+      if $since == "" then
+        {ok: true, surface: "issues", states: "open", count: ($bugs | length),
+         truncated: $truncated,
+         by_feature: ([$bugs[] | .number as $n | .features[] | select($wanted == "" or . == $wanted) | {feature: ., n: $n}]
+           | group_by(.feature) | map({feature: .[0].feature, count: length, tickets: map(.n)}) | sort_by(-.count, .feature)),
+         unnamed: ($bugs | unnamed),
+         bugs: ($bugs | map({number, title, url: .html_url, features}))}
+      else
+        # Closed as not planned or as a duplicate: it was no bug, or it is counted already.
+        ($bugs | map(select(.created_at >= $since and (.state_reason | IN("not_planned", "duplicate") | not)))) as $recent
+        | {ok: true, surface: "issues", states: "all", since: $since, truncated: $truncated,
+           bugs: ($recent | map({number, title, url: .html_url, state, created_at, features,
+                                 impact: ((.body // "") | level("impact")), probability: ((.body // "") | level("probability"))})),
+           unnamed: ($recent | unnamed)}
+      end' <<<"$all"
+}
+
 command -v gh >/dev/null 2>&1 || die "gh not found — install the GitHub CLI"
 command -v jq >/dev/null 2>&1 || die "jq not found"
 
@@ -582,5 +700,6 @@ case "$cmd" in
   # loaded before the settings and still fatal if missing, and touches no value the
   # cascade carries. The other commands answer from the board and must stop.
   issues)  SOFT_SETTINGS=yes; load_config; cmd_issues "$@" ;;
+  bugs)    SOFT_SETTINGS=yes; load_config; cmd_bugs "$@" ;;
   *)       usage ;;
 esac

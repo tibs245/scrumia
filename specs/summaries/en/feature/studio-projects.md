@@ -1,0 +1,28 @@
+- `### list` [5ce1a8ef]: Your list of projects: How projects get on your list and what it keeps.
+- `### switching` [92f17b2b]: Changing project: Knowing which project you look at, and going to another.
+- `### safety` [9f9283fc]: Opening a folder safely: What protects your computer when you open a project.
+
+- `value` [83fbb665]: You who follow several projects pass from one to the other in one window, and always know where you are.
+- `measure` [3869883d]: Nothing measures it today: ask whether people still open one window per project.
+- `the-list-is-personal` [1aaf7f08]: The list of projects is yours alone. Taking one off it leaves its folder as it is.
+- `what-a-project-is` [fbef9ab0]: A folder is a project if it has specs or ScrumIA settings. Any other folder is refused.
+- `two-kinds-of-settings` [5d8a2b49]: What the team shares and what you choose for yourself are never on the same screen.
+- `nothing-of-the-former-one` [9299ec18]: When another project opens, nothing of the former stays on screen.
+- `project-and-branch-always-shown` [c43ef6eb]: One wide button at the top of the menu names the project and its branch. It lists your projects, adds one, and leads to the branches.
+- `added-by-choosing-its-folder` [79395e7e]: You add a project by choosing its folder, or by pasting its address.
+- `known-projects` [39d66185]: One card per project, with its branch and its folder.
+- `settings-of-the-project` [cf1c36ad]: The settings of the project have their own screen.
+- `file` [42b02bd0]: The list is one file, beside your preferences.
+- `last-one-first` [d218b062]: The last project opened is first, and each is there once.
+- `passes-from-one-to-the-other` [00fb17c5]: Opening one project then the other shows the features of each.
+- `without-specs-yet` [2ba14375]: A project set up for ScrumIA opens even before it has specs.
+- `not-a-project-is-said` [a95d2e96]: A folder that is not a project is said, and the window stays where it was.
+- `a-folder-made-by-another-is-asked-about, asked-once` [c5f1a8b9]: A folder may bring commands git would run on your machine. The window shows them and asks whether you trust who made it.
+- `asked-again-when-it-changes, asked-again` [f05aa8de]: The window asks again only when one of these scripts is new or has changed, and shows what moved. Nothing is done before your answer.
+- `what-arrives-does-not-run-first, arrived-and-waiting` [fe85fcd9]: A script that arrives with other people’s changes does not run before you were asked.
+- `only-the-script-is-followed` [5a0884b3]: Its limit: what a script calls in turn is not compared.
+- `trusted-scripts` [2a10e879]: What you trusted is kept in a file only you can read. Taking the project off your list forgets it.
+- `hooks-of-husky` [d5956260]: With Husky, the scripts it calls are compared too.
+- `only-what-was-read` [b51f15c2]: If a script changes while you read it, your yes does not cover the new version.
+- `reading-runs-nothing, nothing-ran` [e9db0c37]: Reading a project never runs what it holds, not even a script you trust.
+- `inside-its-folder, links-stay-inside` [a33b21d9]: A link that leads out of the project is neither read nor written through.

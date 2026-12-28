@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests scrumia-module check against features/business/module-anatomy/'s criteria.
+"""Tests scrumia-module check against specs/bricks/feature/module-anatomy.md's criteria.
 
 One test per criterion this ticket owns — AC-1, AC-3, AC-4, AC-6, AC-7, AC-8, AC-9,
 AC-10, AC-11, AC-16. Every module is a fixture built in a temp directory, so nothing
@@ -365,6 +365,15 @@ def test_ac10_extension_data(tmp: Path) -> None:
     check("a directive reading a file the module does not ship is a finding",
           any("gone.md" in f["message"] for f in envelope["findings"]), messages(envelope))
 
+    _, envelope = verdict(module(tmp / "studio", **{
+        "README.md": README,
+        "studio.json": "[]",
+        "bricks__constraint__kept.md": "# Kept\n",
+        "bricks__feature__pay.md": "# Pay\n",
+    }))
+    check("a studio.json that is no object and a brick of a kind no module ships are each a finding",
+          sorted(f["file"] for f in envelope["findings"]) == ["bricks/feature/pay.md", "studio.json"], messages(envelope))
+
     # Whose bin/ publishes a name is invisible from one tree, so a source that resolves
     # nowhere is not this surface's to refuse — only an entry that names none.
     _, envelope = verdict(module(tmp / "ac10f", **{
@@ -372,6 +381,18 @@ def test_ac10_extension_data(tmp: Path) -> None:
         "dependencies.jsonl": '"ghost-marketplace:scrumia-nothing"\n',
     }))
     check("a qualified name whose source this tree cannot see raises nothing",
+          envelope["findings"] == [], messages(envelope))
+
+    role = lambda read: json.dumps({"convene": [{"name": "r", "summary": "s", "read": read}]})
+    _, envelope = verdict(module(tmp / "ac10role", **{
+        "README.md": README, "extends.json": role("README.md"),
+    }))
+    check("a standing role that reads no agent the module ships is a finding",
+          rules(envelope) == ["module-anatomy/BR-9"], messages(envelope))
+    _, envelope = verdict(module(tmp / "ac10agent", **{
+        "README.md": README, "extends.json": role("agents/r.md"), "agents__r.md": "# r\n",
+    }))
+    check("a standing role that ships its agent raises nothing",
           envelope["findings"] == [], messages(envelope))
 
     # The rules-hierarchy arrangement: the entry point routes, a reference file runs it.
@@ -454,6 +475,16 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     _, envelope = verdict(root)
     check("`types`, the schema field naming a mod's own contract, raises nothing",
           envelope["state"] == "clean" and envelope["findings"] == [],
+          messages(envelope))
+
+    root = tmp / "ac22blank"
+    (root / ".claude-plugin").mkdir(parents=True)
+    fixture(json.dumps({"name": "fixture", "version": "0.1.0",
+                        "description": "The fixture module.", "homepage": " "}), name="ac22blank")
+    (root / "README.md").write_text(README, encoding="utf-8")
+    _, envelope = verdict(root)
+    check("a blank homepage is a finding: an unpublished module carries no field",
+          rules(envelope) == ["module-anatomy/BR-13"] and "homepage" in messages(envelope),
           messages(envelope))
 
     # The failure mode the rule exists against: keys no schema defines.

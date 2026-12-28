@@ -4,6 +4,58 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+### Added
+- `scrumia-extends --modules` says the version of each module, and the later one its marketplace
+  offers, as this machine last fetched it.
+- `settings.marketplaces` — how far the project trusts each marketplace: `trusted`, nothing to read,
+  or `read`, a person reads at each update. ScrumIA is `trusted` and any other is `read` by default.
+- A module from a marketplace the project does not trust, its own apart, gives no
+  directive until a person has read it. `scrumia-extends --unread` lists the files to read, new or
+  changed, `--check` fails while one waits, and `scrumia-accept-module` keeps the person's yes in
+  `.scrumia/read-modules.json`, to commit. A project that already runs such a module reads it once.
+- `scrumia-place` hides a secret or a customer's details in what it places, and `scrumia-author`
+  rereads every file of a module before it reaches more people.
+- `scrumia-module-audit` asks whether a file restates another module's rule, and whether it needs something outside the module to apply one.
+- `scrumia-module check` — a blank `homepage` or `repository`, and a `convene` role that reads no agent the module ships, are findings.
+- `scrumia-extend` — a module may ship `studio.json`, the parts of ScrumIA Studio it
+  configures (`links` and `documentation`), and `bricks/`, spec bricks a project includes by
+  name. Its `look` gives the module an icon and a colour of its own there.
+- `scrumia-module check` — a `studio.json` that is not a JSON object, or a file under
+  `bricks/` that is not `<constraint|data|mechanism>/<name>.md`, is a finding.
+- `scrumia-extends` — declaring a module declares the ones its manifest names in
+  `dependencies`, from the same source and in the same scope. `--modules` says what came with
+  what, and `--claims` asks no sentence about a module nobody wrote down.
+- `scrumia-extends` — a declared module its marketplace no longer lists, as this machine
+  last fetched it, is `withdrawn` and no longer `absent`: `--check` fails on it and names the
+  module, its source and what to do. With no listing to read, nothing is claimed.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+### Changed
+- The installed check looks up `shared:` and `local:` modules by their folder, and covers the modules of each app.
+- `scrumia-init` — the business role is asked about a missing business rule before the person; a role's `from:` is the module's full key; the seeded grid declares its capability order.
+- `scrumia-init` writes the specs contract of the format the specs module set up: composed specs
+  in a new project, unchanged in one that has a directory per feature.
+- `scrumia-extend` and `scrumia-compose` say how a module brings others, and not to declare
+  those again.
+- `scrumia-init` seeds `merge_without_person`, with nothing allowed, instead of `auto_merge`.
+- `/next` recommends `status` when a merged sprint still has tickets open or out of the done
+  column.
+- `scrumia-extends --claims` passes, and says so, when a project has no `CLAUDE.md` at all.
+- `scrumia-init` looks for specs a project already has before it writes where they live, and
+  takes the table's line from the specs module's setup, whichever format that is.
+- `scrumia-place` stops at the feature a rule belongs to, whether specs are bricks or one
+  directory per feature: which file, section or shared part receives it is the specs module's.
+- The skills cite a rule of the standard by its name and by a link that opens from any
+  project. The identifiers `scrumia-module check` prints do not change.
+- `scrumia-compose` says a module's settings sit under its own `params:`, no longer under `settings`
+  (#490).
+### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
+- `scrumia-extends`, `compose-status.sh` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
+
 ## [0.4.2] - 2026-10-10
 ### Changed
 - `scrumia-module check` accepts `types` in a manifest, the plugin schema field naming the

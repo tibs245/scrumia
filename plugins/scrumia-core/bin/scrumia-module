@@ -31,9 +31,9 @@ SELF = "scrumia-module"
 EXIT = {"clean": 0, "error": 1, "usage": 2, "findings": 3, "not_a_module": 4}
 
 # A finding cites a document by absolute URL, never by a relative path: this runs in
-# projects that never had this repository's features/ tree, where a relative path is dead.
+# projects that never had this repository's specs/ tree, where a relative path is dead.
 CANONICAL = "https://github.com/tibs245/scrumia/blob/main/"
-BR7_URL = CANONICAL + "features/business/modular-composition/business.md"
+BR7_URL = CANONICAL + "specs/bricks/constraint/pluggable-module.md"
 CONTAINMENT_HINT = (
     "reach another module by the name it publishes on PATH, and cite a document by "
     f"absolute URL — {BR7_URL}"
@@ -142,16 +142,24 @@ class Checker:
                 ".claude-plugin/plugin.json",
                 "module-anatomy/BR-13",
                 f"field `{key}` is not one the plugin schema defines — {CANONICAL}"
-                "features/business/module-anatomy/business.md",
+                "specs/bricks/data/module-manifest.md",
             )
         for key in sorted(set(MANIFEST_ALWAYS) - keys):
             self.report(
                 ".claude-plugin/plugin.json",
                 "module-anatomy/BR-13",
-                f"field `{key}` is one BR-13 marks always-present, "
+                f"field `{key}` is always-present in a manifest, "
                 f"and this manifest omits it — {CANONICAL}"
-                "features/business/module-anatomy/business.md",
+                "specs/bricks/data/module-manifest.md",
             )
+        for key in ("homepage", "repository"):
+            if key in keys and not str(self.manifest[key] or "").strip():
+                self.report(
+                    ".claude-plugin/plugin.json",
+                    "module-anatomy/BR-13",
+                    f"field `{key}` is blank, and a publication the module does not have carries no field — {CANONICAL}"
+                    "specs/bricks/data/module-manifest.md",
+                )
 
     # ---------------------------------------------------------------- the README
 
@@ -423,8 +431,21 @@ class Checker:
                     self.report(path, "modular-composition/BR-7", f"`{register}` → {label} reads outside the module → {frag} — {CONTAINMENT_HINT}")
                 elif not target.exists():
                     self.report(path, "module-anatomy/BR-8", f"`{register}` → {label} reads a file this module does not ship → {frag}")
+                elif register == "convene" and not frag.startswith("agents/"):
+                    self.report(path, "module-anatomy/BR-9", f"`convene` → {label} declares a standing role and reads no agent this module ships → {frag}")
 
         self.check_dependencies()
+        self.check_studio()
+
+    def check_studio(self) -> None:
+        """Whether the studio has the parts asked for is the studio's to say: its version
+        is not in this tree."""
+        self.data_file("studio.json")
+        folder = self.root / "bricks"
+        for path in sorted(p for p in folder.rglob("*") if p.is_file()) if folder.is_dir() else ():
+            name = path.relative_to(folder).as_posix()
+            if not re.fullmatch(r"(constraint|data|mechanism)/[a-z0-9]+(-[a-z0-9]+)*\.md", name):
+                self.report(path, "module-anatomy/BR-8", f"`bricks/{name}` is never read — a brick is bricks/<constraint|data|mechanism>/<name>.md")
 
     def check_dependencies(self) -> None:
         path = self.root / "dependencies.jsonl"
@@ -509,8 +530,9 @@ def main(argv: list[str]) -> int:
             return usage()
 
     root = Path(target or ".")
-    # The four fields tech.md fixes, and no fifth: the audit must emit this same envelope,
-    # and a field only one surface knows about is where the two shapes start to diverge.
+    # Four fields, and no fifth (module-anatomy's `one-shape-for-both`): the audit must
+    # emit this same envelope, and a field only one surface knows about is where the two
+    # shapes start to diverge.
     # Why a run could not conclude goes to stderr, where a human reads it.
     envelope = {"ok": False, "state": "error", "module": None, "findings": []}
     reason = ""

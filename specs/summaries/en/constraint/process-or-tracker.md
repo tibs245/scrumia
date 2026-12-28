@@ -1,0 +1,9 @@
+- `protects` [f53cb7fa]: Nobody follows an outdated copy of a rule. Changing ticket tool does not lose the way of working.
+- `process-is-owned-by-dev-flow, process-governs` [9b596166]: Only the process spec sets how a ticket becomes a reviewable change, and where a tracker disagrees, the process rule governs.
+- `tracker-traces-it` [c4694f52]: The tracker shows each process step as a concrete artefact on its tool, and does not define the process.
+- `replacement-test` [da530c9c]: Imagine a file-based tracker with no pull request and no board. A rule that still holds is process, one that becomes meaningless is tracker.
+- `one-statement-at-a-time, one-side-only` [1f2b7306]: Apply this test to one statement at a time, splitting any rule with two answers, and write each rule on one side only.
+- `examples-of-process, examples-of-tracker` [eefb9480]: Process examples like one branch per ticket and review before merge stay true, while tracker examples like pull requests and column moves become meaningless.
+- `specs-not-modules` [9c53d0a1]: This is about spec files, not modules. A tracker module can implement the cycle while the process spec still describes it.
+- `the-tracker-is-corrected` [e4242a79]: When a tracker contradicts the process, the process rule stands and the tracker rule is corrected.
+- `filed-on-one-side` [38c00fb4]: A new rule is filed on one side only, the process side if it holds word for word, else the tracker side.

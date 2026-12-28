@@ -1,0 +1,152 @@
+{
+  "look": {
+    "icon": "gauge",
+    "colour": "slate"
+  },
+  "about": {
+    "group": "quality",
+    "says": "Look further at the specs, if you wish."
+  },
+  "commands": {
+    "scrumia-maturity-assess": {
+      "says": "Look at a feature, aspect by aspect",
+      "group": "quality",
+      "with": "<feature>"
+    },
+    "scrumia-maturity-setup": {
+      "says": "Choose what to look at in the specs",
+      "group": "setup"
+    }
+  },
+  "settings": {
+    "aspects.contracts": {
+      "says": "Contracts",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.duplication": {
+      "says": "Duplication",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.security": {
+      "says": "Security",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.observability": {
+      "says": "Observability",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.performance": {
+      "says": "Performance",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.reliability": {
+      "says": "Reliability",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.maintainability": {
+      "says": "Maintainability",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.personal-data": {
+      "says": "Personal data and GDPR",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.accessibility": {
+      "says": "Accessibility",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "aspects.errors": {
+      "says": "Error handling",
+      "kind": "switch",
+      "usual": "false"
+    },
+    "areas": {
+      "says": "Areas to measure, separated by commas. Left empty, all of them",
+      "kind": "text"
+    }
+  },
+  "maturity": {
+    "contracts": {
+      "title": "Contracts",
+      "asks": "What do two apps send each other, and is it written once for both?"
+    },
+    "duplication": {
+      "title": "Duplication",
+      "asks": "Is each rule written in one place, and included wherever it applies?"
+    },
+    "security": {
+      "title": "Security",
+      "asks": "Who may do it, and what happens when someone tries without the right?"
+    },
+    "observability": {
+      "title": "Observability",
+      "asks": "When it goes wrong, who finds out, and how?"
+    },
+    "performance": {
+      "title": "Performance",
+      "asks": "How long may it take, and with how much at once?"
+    },
+    "reliability": {
+      "title": "Reliability",
+      "asks": "What happens when it stops halfway, or when something it relies on does not answer?"
+    },
+    "maintainability": {
+      "title": "Maintainability",
+      "asks": "What is likely to change later, and where would one change it?"
+    },
+    "personal-data": {
+      "title": "Personal data and GDPR",
+      "asks": "What is kept about a person, why, for how long, and how is it erased?"
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "asks": "Can someone use it with a keyboard, a screen reader or large text?"
+    },
+    "errors": {
+      "title": "Error handling",
+      "asks": "When it fails, what does the person read, and what can they do next?"
+    }
+  },
+  "documentation": {
+    "Maturity guides": "guides",
+    "Maturity templates": "templates"
+  },
+  "words": {
+    "fr": {
+      "Look further at the specs, if you wish.": "Regarder les specs de plus près, si on le veut.",
+      "Choose what to look at in the specs": "Choisir ce qu'on regarde dans les specs",
+      "Look at a feature, aspect by aspect": "Regarder une fonctionnalité, aspect par aspect",
+      "<feature>": "<fonctionnalité>",
+      "Areas to measure, separated by commas. Left empty, all of them": "Domaines à mesurer, séparés par des virgules. Vide, tous",
+      "Contracts": "Contrats",
+      "What do two apps send each other, and is it written once for both?": "Que s'envoient deux applications, et est-ce écrit une seule fois pour les deux ?",
+      "Duplication": "Redites",
+      "Is each rule written in one place, and included wherever it applies?": "Chaque règle est-elle écrite à un seul endroit, et incluse partout où elle s'applique ?",
+      "Security": "Sécurité",
+      "Who may do it, and what happens when someone tries without the right?": "Qui a le droit de le faire, et que se passe-t-il quand quelqu'un essaie sans ce droit ?",
+      "Observability": "Surveillance",
+      "When it goes wrong, who finds out, and how?": "Quand cela se passe mal, qui l'apprend, et comment ?",
+      "Performance": "Vitesse",
+      "How long may it take, and with how much at once?": "Combien de temps cela peut-il prendre, et avec quelle quantité à la fois ?",
+      "Reliability": "Fiabilité",
+      "What happens when it stops halfway, or when something it relies on does not answer?": "Que se passe-t-il si cela s'arrête en route, ou si ce dont cela dépend ne répond pas ?",
+      "Maintainability": "Facilité d'entretien",
+      "What is likely to change later, and where would one change it?": "Qu'est-ce qui changera sans doute plus tard, et où faudrait-il le changer ?",
+      "Personal data and GDPR": "Données personnelles et RGPD",
+      "What is kept about a person, why, for how long, and how is it erased?": "Que garde-t-on sur une personne, pourquoi, combien de temps, et comment l'efface-t-on ?",
+      "Accessibility": "Accessibilité",
+      "Can someone use it with a keyboard, a screen reader or large text?": "Peut-on s'en servir au clavier, avec un lecteur d'écran ou en grands caractères ?",
+      "Error handling": "Gestion d'erreurs",
+      "When it fails, what does the person read, and what can they do next?": "Quand cela échoue, que lit la personne, et que peut-elle faire ensuite ?"
+    }
+  }
+}

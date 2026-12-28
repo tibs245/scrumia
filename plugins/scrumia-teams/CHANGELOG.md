@@ -4,6 +4,45 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+### Added
+- `extends.json` — Manager, Business and Tech are listed by `scrumia-extends convene`, which listed only the roles other modules ship.
+- `scrumia-pick-model` warns on a grid that descends `execution.order` or declares none, and gives no model for a cell that descends it or passes the new `execution.ceiling`.
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, its commands and its settings, in
+  English and in French (#490).
+
+### Changed
+- When a person stops a sprint, its unfinished tickets go back to the ready column, with a comment
+  saying where the started work is (#490).
+- A missing business rule goes to the business role first, and to the person when it cannot answer.
+- `scrumia-sprint-fast` reports a ticket merged without review as `pending global review`.
+- The business and tech roles find the specs through the contract alone, whatever their format,
+  read the shared specs a feature includes, and cite a rule by the identifier the project uses.
+- `scrumia-sprint` asks for a changelog entry in the specs only where the contract names one.
+- `scrumia-sprint` and `scrumia-sprint-fast` — once the human has launched, each ticket of the
+  batch moves to the `selected` step (`To dev`), and the board shows what is in the sprint.
+- `scrumia-sprint` and `scrumia-sprint-fast` — a ticket's gate 1 runs the unit tests of the features
+  and code it touches and of what relies on them, not all those of the app.
+- `scrumia-sprint` and `scrumia-sprint-fast` — once the sprint has merged, every ticket is checked. No
+  step moves a card to `done` at the merge.
+- Gate 2 — a small and obvious change (`scope/S`, low or medium risk, its answer already given
+  by a rule or common practice, no business impact) draws no role review, even when it edits a
+  spec; a business impact always draws one, and so does a doubt.
+- The skills read `execution`, `escalation` and `sprint` from this module's own `params:` through
+  `scrumia-extends`; `settings.team.roles` stays where it was (#490).
+
+### Fixed
+- The configuration is read where the `yq` installed is the one that does not know `-o=json`, as
+  Ubuntu's: it was said to be empty or invalid.
+- `scrumia-sprint-fast` says in words that the role review waits for the sprint's PR. It called
+  `scrumia-ticket` with an option that does not exist.
+- `scrumia-pick-model` — a `yaml.py` or a `json.py` at the root of a project is no longer run
+  in place of Python's own when a tool reads the configuration.
+
 ## [0.6.1] - 2026-09-14
 ### Changed
 - `scrumia-sprint` — its execution outline names the level each step runs (the touched

@@ -1,0 +1,2 @@
+- `protects` [e599c480]: Without it, a team on another version is told that sound code is wrong, without knowing why.
+- `pin-beside-the-citation, drifted-is-rewritten` [21d4f3df]: The README names the pinned major version beside its source, and a rule whose citation drifts is rewritten against it.

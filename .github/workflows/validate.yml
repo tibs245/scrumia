@@ -1,4 +1,4 @@
-name: Validate marketplace
+name: Quality
 
 on:
   push:
@@ -9,18 +9,23 @@ on:
 permissions:
   contents: read
 
+# A newer push makes the check of the former one useless; `main` always finishes its own.
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       # validate.py runs scrumia-extends, which reads the config with yq or PyYAML.
       # Installed here rather than further down: the first step that needs it wins.
       - name: Install the YAML reader the shell tools fall back on
-        run: python3 -m pip install --quiet pyyaml
+        run: python3 -m pip install --quiet pyyaml==6.0.3
       - name: Validate the manifest, the specs tree, and every module through scrumia-module
         run: python3 tools/validate.py
       # One `node --check` call per file, not `node --check site/assets/*.js`:
@@ -51,6 +56,12 @@ jobs:
         run: python3 tools/test_settings_cascade.py
       - name: Check what installs a project writes and migrates
         run: python3 tools/test_init_migration.py
+      - name: Check where the placement command says each file belongs
+        run: python3 tools/test_place.py
+      - name: Check that the maturity module documents what its aspects ask
+        run: python3 tools/test_maturity_module.py
+      - name: Check that each file of the studio is beside what uses it
+        run: PATH="$PWD/plugins/scrumia-core/bin:$PATH" plugins/scrumia-solid-principles/bin/scrumia-place studio
       - name: Check the board read against its acceptance criteria
         # scrumia-board resolves its settings through the name scrumia-core publishes, so
         # that module's bin has to be on PATH the way a session would put it there.
@@ -63,3 +74,110 @@ jobs:
         run: |
           python3 tools/build_site.py
           git diff --exit-code site/
+
+  interface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Check how the interface is written, then test its parts
+        run: |
+          npm ci --prefix studio/ui --no-audit --no-fund
+          npm run --prefix studio/ui codegen
+          npm run --prefix studio/ui check
+          npm test --prefix studio/ui
+      - name: Check that every sentence has its translation
+        run: node studio/tests/words.js
+
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The tests compare whole files: a line end changed on the way would fail them all.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: Swatinem/rust-cache@aa7c1c80a07a27a84c0aa76d0cef0aad3830e330 # v2.7.8
+        with:
+          workspaces: studio
+      - name: Test the specs engine
+        run: cargo test --manifest-path studio/Cargo.toml -p scrumia-spec
+      - name: Check how it is laid out, and the specs of this project
+        if: runner.os == 'Linux'
+        run: |
+          cargo fmt --manifest-path studio/Cargo.toml --all --check
+          studio/target/debug/scrumia-spec check
+
+  window:
+    # Ubuntu 26.04 no longer packages webkit2gtk-driver, which the window test needs.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: Swatinem/rust-cache@aa7c1c80a07a27a84c0aa76d0cef0aad3830e330 # v2.7.8
+        with:
+          workspaces: studio
+      - name: Install what the window is drawn with, and what drives it
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev webkit2gtk-driver xvfb
+          cargo install tauri-driver --version 2.0.4 --locked
+          npm install --no-save --prefix "$RUNNER_TEMP" playwright@1.63.0
+          "$RUNNER_TEMP/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check that no effect of the site costs its content
+        run: NODE_PATH="$RUNNER_TEMP/node_modules" node tools/test_site_motion.js
+      - name: Check the code of the engine and of the window
+        run: cargo clippy --manifest-path studio/Cargo.toml --workspace --all-targets -- -D warnings
+      - name: Open every screen of the exported page
+        run: |
+          cargo build --manifest-path studio/Cargo.toml --workspace
+          PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
+          NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
+      - name: Read the contracts and the data of the example shop
+        run: NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/shop.js studio/target/debug/scrumia-spec
+      - name: Drive the real window
+        run: xvfb-run -a node studio/tests/window.js studio/target/debug/scrumia-studio
+      - name: Write specs by hand in it
+        run: xvfb-run -a node studio/tests/editing.js studio/target/debug/scrumia-studio
+
+  # The three modules that change Claude Code itself: pinned, so that a run can be done again.
+  mods:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - name: Validate and test every module that ships a hooks module
+        run: |
+          failed=0
+          for hooks in $(grep -l '"modules"' plugins/*/hooks/hooks.json); do
+            plugin=$(dirname "$(dirname "$hooks")")
+            claude plugin validate "$plugin" && (cd "$plugin" && claude plugin test .) || { echo "::error::$plugin failed"; failed=1; }
+          done
+          exit $failed
+
+  # Known flaws in what the studio is built with. Apart, so that one published overnight is told
+  # from a mistake of the change under review.
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: npm audit --prefix studio/ui --omit=dev --audit-level=high
+      - run: |
+          cargo install cargo-audit --locked
+          cargo audit --file studio/Cargo.lock

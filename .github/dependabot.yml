@@ -1,0 +1,6 @@
+# The versions CI runs are written whole, so that nobody can change them under us; this keeps them fresh.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

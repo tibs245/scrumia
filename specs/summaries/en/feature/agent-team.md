@@ -1,0 +1,35 @@
+- `### who` [3a123360]: Who does what: The four roles, what each one decides and refuses.
+- `### asked` [0060f588]: Who is asked, and when: Which role is consulted for which ticket.
+- `### person` [ec4e99b6]: What reaches you: The cases that come back to you to decide.
+- `### running` [421bfeab]: Models and sessions: Which model runs the roles, and how sessions share the work.
+
+- `value` [546dfd0f]: You know who decides what: the manager, for example, never sets business rules.
+- `measure` [49e54dab]: Not measured: we only check by reading the rules and the conversations.
+- `words-in-an-arbitration, verdict-line` [ae93914a]: A verdict is a role's explicit answer: approved, with reservations, or blocked, signed on the ticket.
+- `standing-roles, every-role-refuses-something` [20155de4]: Four standing roles carry the work, and each states its scope and its explicit refusal.
+- `manager` [e29e6a89]: The manager keeps the board, routes tickets and settles business against tech. It never decides a business rule, the architecture, or a merge you did not allow beforehand.
+- `business` [8af72b45]: Business owns business rules and their acceptance criteria. It leaves the architecture to tech and the priorities to the manager.
+- `tech` [07570e44]: Tech owns the architecture, API contracts and code quality. It leaves business rules to business.
+- `designer` [fab52679]: The designer owns visual identity and legibility. It never decides the message, the architecture, or a value the design already sets.
+- `empty-slot-no-role` [7cf415f9]: A role whose slot is empty does not exist: it would only guard its own taste.
+- `manager-comes-first` [1e78cadc]: The manager acts first on every ticket and gives it one scope label.
+- `business-needs-a-business-rule, tech-from-scope-m` [3fac074d]: Business joins an L ticket that changes a business rule, and tech any M or L ticket.
+- `three-always-escalate, arbitration-does-not-average` [18d3a5dd]: A disagreement, a missing business rule the business role cannot answer, or a shared contract change always reaches you, whatever the mode, with no compromise.
+- `role-off-goes-to-the-human, manager-off-still-escalates` [141a4c80]: If business or tech is off, its question comes to you. If the manager is off, escalation still reaches you.
+- `model-in-the-agent, opus-is-the-ceiling` [9676ff14]: Each role's model is set in its agent file, and all run on opus, never fable by default.
+- `two-sessions-for-two-sprints` [18e4a2ef]: Preparing the next sprint during a run takes a second session, and the two meet only through the board.
+- `last-writer-wins` [c9e73d96]: Shared state has no lock or claim: the last write stands, with no error, and each session rereads before deciding.
+- `out-of-scope` [806e8d3f]: Not covered here: how the model of a ticket is chosen, locks on writes made at the same time, and personal, payment or user content.
+- `the-gate-is-elsewhere` [6fb8485f]: Which changes are reviewed, who posts the verdict and where it is kept are set elsewhere.
+- `where-the-roles-live, who-calls-them` [f521a408]: Roles are agent definitions, called by the ticket's review step, never by its first step.
+- `business-asked-on-its-trigger, contract-only-leaves-business-out` [5a0542db]: An L ticket changing a business rule calls business at entry, not a plain contract between apps.
+- `manager-delegates-the-substance` [42148590]: The manager never answers an architecture or dependency question itself. It hands it to tech.
+- `disagreement-reaches-the-human, autonomous-still-escalates` [ba25d05a]: A disagreement between roles reaches you with both positions and no compromise, even in autonomous mode.
+- `unlabeled-stays-out-of-the-sprint` [c3650db0]: A ticket with no scope label is left out of the sprint as unscoped.
+- `one-session-cannot-prepare-the-next` [bfe0f735]: A session running one sprint cannot prepare the next. A second session does it, through the board.
+- `foreign-role-survives-a-reconfiguration` [1644b919]: A role from another module is reported active and left intact after a reconfiguration.
+- `disabled-tech-is-not-replaced, empty-design-slot-offers-no-designer` [bc92b002]: A disabled role is never replaced. Without a designer, the gap is stated, not filled by taste.
+- `review-not-run-as-the-role-says-so` [ba9dfd25]: If a role's agent cannot be called, the verdict says so, and a general agent never passes as that role.
+- `last-write-stands, stale-write-accepted` [0d11f943]: Two sessions write on one card: the second write is accepted, even if it rests on an old reading.
+- `unscoped-stays-out` [1597b68d]: For a sprint, the manager takes the ready tickets and leaves out any with no scope label.
+- `business-asked-by-the-manager` [2f85257f]: The manager can also ask business about an unclear rule or a legal question, outside any ticket.

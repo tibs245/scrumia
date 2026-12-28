@@ -17,7 +17,10 @@
       "read": "skills/scrumia-solid-principles/guides/05-dip.md" },
     { "name": "No abstraction with one implementer", "type": "refusal", "when": "required",
       "summary": "Over-application is a defect of the same class as a violation, not a safe excess",
-      "read": "skills/scrumia-solid-principles/decisions/D-01-over-application-audited-equally.md" }
+      "read": "skills/scrumia-solid-principles/decisions/D-01-over-application-audited-equally.md" },
+    { "name": "Closest common place", "type": "refusal", "when": "required",
+      "summary": "A file lives at the closest common folder of its users, or in a folder declared generic — `scrumia-place` says which do not",
+      "read": "rules/closest-common-place.md" }
   ],
   "review": [
     { "name": "Over-application counts as a finding", "type": "refusal", "when": "required",
@@ -25,7 +28,10 @@
       "read": "skills/scrumia-solid-principles/decisions/D-01-over-application-audited-equally.md" },
     { "name": "SOLID audit", "type": "method", "when": "optional",
       "summary": "Measure a change against the five principles, finding by finding, each citing its guide",
-      "read": "skills/scrumia-solid-audit/SKILL.md" }
+      "read": "skills/scrumia-solid-audit/SKILL.md" },
+    { "name": "Closest common place", "type": "refusal", "when": "required",
+      "summary": "A file lives at the closest common folder of its users, or in a folder declared generic — `scrumia-place` says which do not",
+      "read": "rules/closest-common-place.md" }
   ],
   "audit": [
     { "name": "SOLID audit", "type": "method", "when": "optional",

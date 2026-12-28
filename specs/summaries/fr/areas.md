@@ -1,0 +1,5 @@
+- `How work moves` [99105d09]: Comment le travail avance: De l'idée au code fusionné : tickets, sprints, rôles et questions.
+- `Modules` [fc786c8e]: Les modules: Ce qu'un projet assemble : comment un module se trouve, s'écrit, se vérifie et se publie.
+- `Specs and studio` [d0634fd5]: Spécifications et studio: Comment le produit est décrit, et la fenêtre qui le montre.
+- `Writing code` [82e936b0]: Écrire le code: Les pratiques qu'enseignent les modules de développement.
+- `The site` [9659f333]: Le site: Les pages publiques.

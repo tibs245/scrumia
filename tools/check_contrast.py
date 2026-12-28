@@ -41,6 +41,7 @@ PAIRS = [
     ("accent", "accent-surface", 4.5, ".note title on its wash"),
     ("accent-ink", "accent", 4.5, "text laid on the solid accent"),
     ("ok", "ground", 4.5, "the available pill"),
+    ("ok", "surface", 4.5, "the studio: a decision settled by a person, and the words laid on it"),
     ("border-strong", "ground", 3.0, "control outlines — the 3:1 UI minimum"),
     ("border-strong", "surface", 3.0, "control outlines on a surface"),
     ("text", "surface-sunken", 4.5, ".key-entry-field — a key typed into the field"),
@@ -48,12 +49,17 @@ PAIRS = [
     ("text-faint", "human-surface", 4.5, ".key-entry-label, on a chosen option"),
     ("border-strong", "surface-sunken", 3.0, ".key-entry-field's own boundary"),
     ("border-strong", "human-surface", 3.0, "that boundary's outer edge, on a chosen option"),
+    *((f"area-{hue}", "surface", 4.5, "the studio: an area's name and mark on its card")
+      for hue in ("violet", "gold", "pink", "green", "slate")),
+    *((f"kind-{hue}", "surface", 4.5, "the studio: a kind of brick, and white laid on it")
+      for hue in ("teal", "red", "blue", "ink")),
 ]
 
 # identity.md decision 4: the human blue lives a hue category off the accent
 # cyan, or the human mark starts reading as the thing that points. Contrast is a
 # luminance ratio and cannot see this, which is how it would ship unnoticed.
-HUE_FLOORS = [("human", "accent", 35.0, 8.0)]
+# The blue of data is a kind, never a decision to take: nearer than the accent, still another blue.
+HUE_FLOORS = [("human", "accent", 35.0, 8.0), ("human", "kind-blue", 10.0, 8.0)]
 
 
 def parse(text: str) -> dict[str, tuple[str, str]]:

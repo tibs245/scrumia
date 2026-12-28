@@ -1,7 +1,7 @@
 {
   "name": "scrumia-compound-design",
   "description": "The compound component pattern, framework-agnostic: parts reach the parent through context (or its framework equivalent), sub-components travel with the parent, and the public API is one symbol. Covers React, Vue, Solid and Angular.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "tibs245"
   },

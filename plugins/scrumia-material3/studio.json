@@ -1,0 +1,31 @@
+{
+  "look": {
+    "icon": "layers",
+    "colour": "teal"
+  },
+  "about": {
+    "group": "mobile",
+    "says": "Android screens with Material 3."
+  },
+  "commands": {
+    "material3-audit": {
+      "says": "Check the Android screens",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
+  "links": {
+    "Material 3 guidelines": "https://m3.material.io",
+    "Jetpack Compose documentation": "https://developer.android.com/develop/ui/compose"
+  },
+  "documentation": {
+    "Material 3 rules": "rules"
+  },
+  "words": {
+    "fr": {
+      "Android screens with Material 3.": "Des écrans Android avec Material 3.",
+      "Check the Android screens": "Vérifier les écrans Android",
+      "<folder>": "<dossier>"
+    }
+  }
+}

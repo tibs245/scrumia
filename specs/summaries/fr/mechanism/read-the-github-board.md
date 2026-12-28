@@ -1,0 +1,31 @@
+# Le tableau se lit avec un filtre, jamais en entier [a7eb6aad]
+
+- `### complete` [ac455e04]: Obtenir une réponse complète: Comment une lecture évite d'oublier des tickets sans le dire.
+- `### set-aside` [074f474d]: Tickets fermés et discussions: Ce qui est montré à part du travail en cours.
+- `### settled` [8f9aed47]: Retrouver un sujet réglé: Comment chercher ce qui a déjà été traité.
+
+- `serves` [a2f2a4b2]: Quand vous demandez ce qui est prêt, vous avez tous les tickets, ou on vous dit qu'il en manque.
+- `origin` [3a16e8a0]: GitHub peut ne rendre qu'une partie du tableau, sans le dire.
+- `through-scrumia-board` [1c6ea115]: Personne ne lit le tableau avec `gh project` : il s'arrête à trente cartes sans le dire. La commande du module signale toute coupure.
+- `filter-not-a-bigger-limit` [b1c792e3]: Une lecture se restreint par jalon, par statut ou par requête. Monter la limite ne sert qu'une fois : le tableau la dépasse vite.
+- `subtract-not-drop` [05220b34]: Ce qu'une lecture retire des colonnes arrive dans un groupe à part, nommé et compté. Une lecture qui renvoie silencieusement moins que le tableau mentirait.
+- `discussion-subtracted-once` [28cdee37]: Les tickets étiquetés `discussion` sont retirés dans la lecture du tableau, et non dans chaque lecture, qui pourraient l'oublier.
+- `fallback-says-so` [56e1cb92]: Sans tableau joignable ou configuré, la lecture de statut se replie sur une liste de tickets, sans l'étiquette, et le dit. C'est le seul cas où un lecteur retire lui-même.
+- `label-before-state` [6fdcbf35]: L'étiquette `discussion` se regarde avant l'état. Une discussion réglée se ferme sans pull request, et paraîtrait sinon un travail abandonné.
+- `settled-is-searched-in-issues` [5194c383]: Le travail fini sort des lectures du tableau : une recherche n'y trouve rien, et semble dire que le sujet n'a jamais été soulevé.
+- `closed-without-pr-group` [4e426c35]: Un ticket fermé sans que son travail soit intégré, un doublon compris, quitte sa colonne et rejoint un groupe à part, compté séparément.
+- `three-groups` [2d04869c]: Colonnes, fermés sans pull request et discussions se partagent la réponse sans recouvrement, et les totaux ne changent pas. Qui ne lit que les colonnes obtient le travail seul.
+- `short-read-confirmed` [b90b6ed5]: Une lecture filtrée et non vide est refaite, deux fois de plus au maximum, jusqu'à ce que deux résultats de suite concordent. Chaque écart est signalé.
+- `state-in-one-call` [1ab9bde6]: L'état des tickets est demandé en un seul appel groupé, et non un appel par élément.
+- `empty-filtered-read-is-suspect` [a3c25113]: Un filtre sans résultat sur un tableau non vide est marqué suspect. « Rien à faire » ne se conclut jamais sans ce signal.
+- `short-read-after-a-write` [de8e3826]: Une lecture faite juste après des déplacements de cartes, trop courte, se distingue d'une lecture au repos et n'est pas présentée comme complète.
+- `past-the-page-size-is-partial` [ca5b9aa5]: Un tableau plus grand que la page lue sans filtre est dit tronqué, avec le nombre renvoyé. Aucun consommateur ne le présente comme le tableau entier.
+- `card-found-through-its-issue, right-board-of-two` [7e084e91]: Une carte se retrouve par le lien de son ticket, sans parcourir le tableau. Si ce ticket figure sur deux tableaux, seule la carte du tableau configuré compte.
+- `closed-is-not-in-progress` [11782738]: Un ticket fermé comme « ne sera pas fait » alors que sa carte garde le statut `Ready for dev` n'est pas compté comme travail en cours.
+- `discussion-is-not-waiting-work` [cc1a7c1e]: Une discussion ne compte pas comme travail en attente, et les lectures de statut et de prochaine étape ne proposent pas de l'affiner.
+- `discussion-still-returned` [4e5053fb]: Lue directement, une discussion est renvoyée dans son groupe à part, comptée là, et les totaux en tiennent compte.
+- `issue-search` [68066f90]: Une recherche à part parcourt tous les tickets, ouverts et fermés, et le dit.
+- `empty-is-suspect` [1aecd2ee]: Une lecture filtrée qui ne trouve rien sur un tableau rempli est signalée, à vérifier d'abord.
+- `card-through-its-issue` [b0e2d7e5]: Une carte se retrouve depuis son ticket, sur le seul tableau du projet.
+- `the-studio-has-its-own` [97357c75]: Le studio lit le tableau par ses propres moyens, et doit être aussi complet.
+- `not-planned-is-not-merged` [384315c7]: Un ticket abandonné ou fermé comme doublon, même rangé dans `Done`, n'est pas compté comme fini.

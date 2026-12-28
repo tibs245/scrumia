@@ -2,7 +2,7 @@
 # scrumia-functional-programming-check-vocabulary
 #
 # Gates the module's own rule fragments against language-specific syntax tokens.
-# BR-17 / AC-6: a paradigm module's rule is restated in language-neutral terms; a
+# A paradigm module's rule is stated in language-neutral terms; a
 # rule that can only be stated in one language's terms is misplaced. This script is
 # the textual enforcement — it greps the plugin's own markdown for syntax tokens
 # of one language and exits non-zero with a one-line message naming each occurrence.
@@ -11,7 +11,7 @@
 #   - README.md — meta-information about the module, not a rule fragment.
 #   - CHANGELOG.md — release history, not a rule fragment.
 #   - SKILL.md — the routing document, not a rule fragment.
-#   - Any line whose first non-blank characters match `Verified in:` — the AC-7
+#   - Any line whose first non-blank characters match `Verified in:` — the
 #     footer that names the two cited languages a contributor verified the rule
 #     against. The footer is provenance, not the rule.
 #
@@ -23,7 +23,7 @@
 #   0 — no token found, the rule fragments are language-neutral.
 #   1 — one or more tokens found; a one-line message names each occurrence.
 #
-# The token list is the starter set named in the AC. The implementer may extend it
+# The token list is a starter set. The implementer may extend it
 # at PR time — the script's behaviour is the contract, the list is the writing
 # choice.
 #
@@ -46,9 +46,8 @@ PLUGIN_ROOT="$(dirname -- "$(dirname -- "$SCRIPT")")"
 #   TYPENAME_PATTERNS — PascalCase or UPPERCASE identifiers (Promise, Either,
 #     Effect, Option, IO, Future, FutureBuilder, Stream, Channel, Deferred,
 #     task). Case-sensitive so prose words do not match: "the effect on the
-#     program" should not trip on `Effect`. The AC's wording — "as a type
-#     name" — is what this gating enforces, and a type-name token must be in a
-#     code-like context (`<`, `(`, `.`, or `::` after it) to count.
+#     program" should not trip on `Effect`. Only a type name counts, so the
+#     token must be in a code-like context (`<`, `(`, `.`, or `::` after it) to count.
 KEYWORD_PATTERNS=(
   '\bsuspend\b'
   '\basync\b'
@@ -69,8 +68,8 @@ TYPENAME_PATTERNS=(
   '\bDeferred[[:space:]]*([<(.]|::)'
 )
 
-# Whole-file skip list — the AC names README.md; CHANGELOG.md and SKILL.md are
-# also meta-information, not rule fragments, and a contributor adding one does
+# Whole-file skip list — README.md, CHANGELOG.md and SKILL.md are
+# meta-information, not rule fragments, and a contributor adding one does
 # not have to extend this list (the path-component match below picks SKILL.md
 # up by position, not by basename).
 SKIP_BASENAMES=("README.md" "CHANGELOG.md")

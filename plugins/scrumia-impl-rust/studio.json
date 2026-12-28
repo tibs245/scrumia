@@ -1,0 +1,62 @@
+{
+  "look": {
+    "icon": "cog",
+    "colour": "red"
+  },
+  "about": {
+    "group": "code",
+    "says": "Write code in Rust."
+  },
+  "commands": {
+    "scrumia-rust-audit": {
+      "says": "Check the Rust code",
+      "group": "quality",
+      "with": "<folder>"
+    }
+  },
+  "settings": {
+    "test_runner": {
+      "says": "Runs the tests",
+      "kind": "choice",
+      "usual": "cargo",
+      "among": {
+        "cargo": "cargo",
+        "nextest": "nextest"
+      }
+    },
+    "coverage_threshold": {
+      "says": "Least coverage asked for, in %",
+      "kind": "number"
+    },
+    "clippy": {
+      "says": "How strict Clippy is",
+      "kind": "choice",
+      "usual": "default",
+      "among": {
+        "default": "Usual",
+        "pedantic": "Very strict"
+      }
+    },
+    "msrv": {
+      "says": "Oldest Rust version accepted",
+      "kind": "text"
+    }
+  },
+  "documentation": {
+    "Rust guides": "skills/scrumia-rust/guides",
+    "Rust decisions": "skills/scrumia-rust/decisions"
+  },
+  "words": {
+    "fr": {
+      "Write code in Rust.": "Coder en Rust.",
+      "Check the Rust code": "Vérifier le code Rust",
+      "<folder>": "<dossier>",
+      "Runs the tests": "Lance les tests",
+      "Least coverage asked for, in %": "Couverture minimale demandée, en %",
+      "How strict Clippy is": "Sévérité de Clippy",
+      "Usual": "Habituelle",
+      "Very strict": "Très stricte",
+      "Oldest Rust version accepted": "Plus ancienne version de Rust acceptée"
+    }
+  }
+}

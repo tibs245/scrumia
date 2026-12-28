@@ -12,6 +12,8 @@
 
 Data access lives in an `api/` layer, reaching components through resources at the boundary. A component that fetches is a component you can't test without a server.
 
+When the app plugs in a module for a server-state library, that module says what stands in place of `createResource`; `api.ts` stays the only place that knows the transport.
+
 #### Correct
 
 ```tsx

@@ -15,12 +15,6 @@
   <p class="lead">{{hero_intro}}</p>
 </header>
 
-<section id="overview">
-  <h2>{{shape_title}}</h2>
-
-<pre><code>{{shape_diagram}}</code></pre>
-</section>
-
 <section id="steps">
   <h2>{{steps_title}}</h2>
 
@@ -57,7 +51,7 @@
           <li>{{step3_li4}}</li>
         </ul>
         <p>{{step3_p2}}</p>
-<pre><code>/scrumia-github-project:scrumia-refine 42</code></pre>
+<pre><code>/scrumia-github-project:refine 42</code></pre>
       </div>
     </div>
 
@@ -90,7 +84,7 @@
           <li>{{step6_li5}}</li>
           <li>{{step6_li6}}</li>
         </ol>
-<pre><code>/scrumia-teams:scrumia-sprint</code></pre>
+<pre><code>/scrumia-teams:sprint</code></pre>
       </div>
     </div>
 
@@ -147,7 +141,9 @@
 
 <pre><code>autonomy:
   level: autonomous
-  auto_merge: docs-only   <span class="c">{{auto_c1}}</span></code></pre>
+  merge_without_person:
+    allow: []   <span class="c">{{auto_c1}}</span>
+    never: []</code></pre>
 
   <div class="note note-human">
     <span class="note-title">{{auto_note_title}}</span>
@@ -158,7 +154,7 @@
 <section id="human">
   <h2>{{human_title}}</h2>
 
-  <div class="grid grid-2">
+  <div class="grid grid-2 summon">
     <div class="card card-accent"><h3>{{human1_title}}</h3><p>{{human1_desc}}</p></div>
     <div class="card card-accent"><h3>{{human2_title}}</h3><p>{{human2_desc}}</p></div>
     <div class="card card-accent"><h3>{{human3_title}}</h3><p>{{human3_desc}}</p></div>
@@ -173,8 +169,8 @@
   </div>
 
   <div class="cta-row">
-    <a class="btn btn-primary" href="reference.html">{{nav_reference}}</a>
-    <a class="btn btn-ghost" href="index.html#install">{{cta_install}}</a>
+    <a class="btn btn-primary" href="start.html">{{cta_install}}</a>
+    <a class="btn btn-ghost" href="reference.html">{{nav_reference}}</a>
   </div>
 </section>
 

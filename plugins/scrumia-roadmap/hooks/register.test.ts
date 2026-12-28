@@ -213,7 +213,7 @@ describe('roadmap', () => {
 
     test('a tracker whose last column is Shipped counts it as done', async ($, on) => {
       prepare(on, { settings: SHIPPED })
-      await $.tool.call(plan({ tickets: tickets('Shipped') }))
+      await $.tool.call(plan({ state: 'running', tickets: tickets('Shipped') }))
       const ui = await $.ui.mount({ plugin: 'scrumia-roadmap', surface: 'terminal', ...PANE })
       expect(await ui.find({ type: 'Text', text: /1\/1 done/ })).toBeDefined()
       await ui.unmount()
@@ -221,7 +221,7 @@ describe('roadmap', () => {
 
     test('the done column named by board.flow.done wins over the last', async ($, on) => {
       prepare(on, { settings: { columns: ['Todo', 'Shipped', 'Archived'], board: { flow: { done: 'Shipped' } } } })
-      await $.tool.call(plan({ tickets: tickets('Shipped') }))
+      await $.tool.call(plan({ state: 'running', tickets: tickets('Shipped') }))
       const ui = await $.ui.mount({ plugin: 'scrumia-roadmap', surface: 'terminal', ...PANE })
       expect(await ui.find({ type: 'Text', text: /1\/1 done/ })).toBeDefined()
       await ui.unmount()
@@ -269,17 +269,44 @@ describe('roadmap', () => {
     await ui.unmount()
   })
 
+  const ticket = (number: number, status: string) => ({ number, title: `T${number}`, description: 'd', status })
+  const claimsDone = { name: 'Claims done', order: 1, state: 'done', tickets: [ticket(1, 'Done'), ticket(2, 'In progress'), ticket(3, 'Backlog')] }
+  const claimsPlanned = { name: 'Claims planned', order: 2, state: 'planned', tickets: [ticket(4, 'Done'), ticket(5, 'Done')] }
+
+  test('a state that disagrees with the tickets is refused until the overwrite is said', async ($, on) => {
+    prepare(on)
+    const first = said(await $.tool.call(plan(claimsDone)))
+    expect(first).toContain('state done, 2 ticket(s) not done: correct the state')
+    expect(first).toContain('overwrite: "tickets"')
+    expect(said(await $.tool.call(plan(claimsPlanned)))).toContain('state planned, all 2 ticket(s) done: correct the state')
+    expect(said(await $.tool.call(plan({ name: 'Consistent', order: 3, state: 'running', tickets: [ticket(6, 'Done'), ticket(7, 'Done')] })))).toContain('recorded')
+    const ui = await $.ui.mount({ plugin: 'scrumia-roadmap', surface: 'terminal', ...PANE })
+    expect(await ui.find({ key: 'sprint-Claims done' })).toBeUndefined()
+    expect(await ui.find({ key: 'sprint-Consistent' })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('an overwrite with nothing to overwrite is refused', async ($, on) => {
+    prepare(on)
+    expect(said(await $.tool.call(plan({ state: 'running', overwrite: 'tickets' })))).toContain('nothing to overwrite')
+    expect(said(await $.tool.call(plan({ ...claimsDone, overwrite: 'state' })))).toContain('overwrite must be "tickets"')
+  })
+
+  test('a disagreement stored before overwrites is still marked', async ($, on) => {
+    prepare(on, { entries: { 'project:/project-a': { sprints: [{ ...PLAN, name: 'Old', state: 'done' }] } } })
+    const ui = await $.ui.mount({ plugin: 'scrumia-roadmap', surface: 'terminal', ...PANE })
+    expect(await ui.find({ type: 'Text', text: 'state done, 1 ticket(s) not done' })).toBeDefined()
+    await ui.unmount()
+  })
+
   for (const surface of ['terminal', 'desktop'] as const) {
-    test(`a state that disagrees with the tickets is marked, not refused (${surface})`, async ($, on) => {
+    test(`an overwrite is recorded and shown (${surface})`, async ($, on) => {
       prepare(on)
-      const ticket = (number: number, status: string) => ({ number, title: `T${number}`, description: 'd', status })
-      expect(said(await $.tool.call(plan({ name: 'Claims done', order: 1, state: 'done', tickets: [ticket(1, 'Done'), ticket(2, 'In progress'), ticket(3, 'Backlog')] })))).toContain('recorded')
-      expect(said(await $.tool.call(plan({ name: 'Claims planned', order: 2, state: 'planned', tickets: [ticket(4, 'Done'), ticket(5, 'Done')] })))).toContain('recorded')
-      await $.tool.call(plan({ name: 'Consistent', order: 3, state: 'running', tickets: [ticket(6, 'Done'), ticket(7, 'Backlog')] }))
+      expect(said(await $.tool.call(plan({ ...claimsDone, overwrite: 'tickets' })))).toContain('recorded')
+      expect(said(await $.tool.call(plan({ ...claimsPlanned, overwrite: 'tickets' })))).toContain('recorded')
       const ui = await $.ui.mount({ plugin: 'scrumia-roadmap', surface, ...PANE })
-      expect(await ui.find({ type: 'Text', text: 'state done, 2 ticket(s) not done' })).toBeDefined()
-      expect(await ui.find({ type: 'Text', text: 'state planned, all 2 ticket(s) done' })).toBeDefined()
-      expect(await ui.findAll({ type: 'Text', text: /^state (done|planned),/ })).toHaveLength(2)
+      expect(await ui.find({ type: 'Text', text: 'state done, over 2 ticket(s) not done' })).toBeDefined()
+      expect(await ui.find({ type: 'Text', text: 'state planned, over all 2 ticket(s) done' })).toBeDefined()
       await ui.unmount()
     })
   }

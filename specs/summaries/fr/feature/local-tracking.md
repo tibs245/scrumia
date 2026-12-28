@@ -1,0 +1,48 @@
+# Le suivi sans GitHub [b8bfad79]
+
+- `### place` [eebbdcc9]: Où vit le magasin: Un dossier hors du projet, partagé par toutes ses copies.
+- `### setup` [f1021fe8]: Préparer une machine: Ce qui se passe quand le magasin manque ou se trouve ailleurs.
+- `### address` [056714fc]: Comment le magasin se trouve: La clé qui mène chaque copie au même endroit.
+- `### writing` [012a3439]: Écrire sans rien perdre: Le verrou qui empêche une écriture d'en effacer une autre.
+- `### one-machine` [03a1d59f]: Pourquoi une seule machine: Ce que le disque doit offrir, et ce qui est écarté.
+- `### costs` [8ae80d9a]: Ce que ce choix coûte: Ce que vous perdez à garder le magasin à part.
+
+- `value` [33738e86]: Un projet sans plateforme de tickets, par exemple sans réseau, peut quand même suivre toute la méthode sur l'ordinateur.
+- `for-whom` [7ae8c424]: Le chef de projet n'a besoin d'aucune plateforme. L'agent écrit ses tickets sur place, et une personne installe le tout une fois.
+- `measure` [9ca11cf6]: On vérifie qu'aucun des cinq travaux menés en parallèle ne lit une information périmée.
+- `outside-the-repository` [c7fdad64]: Le magasin vit hors du dossier du projet, même sous forme d'un fichier que git ignorerait.
+- `one-store-for-all-worktrees, key-from-the-main-root` [3e21f06b]: Toutes les copies de travail d'un projet partagent un seul magasin, dont la clé vient de la racine principale, sauf remplacement.
+- `common-dir-not-toplevel` [1729cb1b]: La racine principale se lit avec `git rev-parse --git-common-dir`, jamais avec `--show-toplevel`, qui donne la copie de travail.
+- `project-name-is-not-the-key` [27d4d9e8]: La clé ne vient pas du nom `<owner>/<repo>` : deux dépôts de même nom se distinguent par leur chemin.
+- `path-in-the-local-config, path-not-derived` [b0f9dfc7]: Le chemin est noté dans `.scrumia/config.local.yaml`, ignoré par git, et n'est jamais déduit du nom, de `HOME` ou d'une variable.
+- `never-a-second-store, first-run-on-a-machine` [7e7bd8f5]: L'outil ne crée jamais de magasin de lui-même. Si le magasin manque, il nomme le chemin et l'étape à faire.
+- `attach-is-asked, recorded-path-without-a-directory` [d973afb6]: Un magasin trouvé ailleurs n'est rattaché qu'avec votre accord. Si le dossier du chemin noté manque, l'outil signale ce chemin et attend votre décision.
+- `lock-is-an-atomic-mkdir, lock-is-mandatory` [9763e038]: Chaque écriture prend le verrou, un `mkdir` atomique, sans exception : sans lui, une écriture efface l'autre.
+- `log-in-the-file-needs-the-lock` [eb1311ed]: Un journal dans le fichier de ticket n'est permis que si le verrou est tenu, de la lecture à l'écriture.
+- `lock-per-record` [b50e4c4b]: Le ticket et l'index ont chacun leur verrou : les écritures avancent en parallèle quand leurs enregistrements le permettent.
+- `one-machine-one-filesystem` [037718ca]: Le verrou, l'ajout atomique et la création exclusive exigent une seule machine et un seul système de fichiers, sans partage réseau.
+- `cost-clone, cost-backup, cost-delete` [517f6995]: Une copie neuve du dépôt n'apporte aucun ticket. Sauvegarder le dépôt ne sauvegarde pas le magasin, et le supprimer laisse le magasin en place.
+- `cost-move, cost-same-name` [311ee86d]: Déplacer ou renommer le projet laisse le magasin orphelin. Deux projets de même `<owner>/<repo>` partagent une clé : la collision est signalée, jamais résolue en silence.
+- `answers-no-lock-only` [e590e06f]: Cette fonctionnalité ne règle que l'absence de verrou. Un problème laissé sans réponse arrête la conception.
+- `out-of-scope-records, out-of-scope-lock-timeout, out-of-scope-ticket-identity` [f8810254]: Hors champ : ce que contient un enregistrement, le temps d'attente du verrou et la numérotation des tickets. Le fichier de ticket et l'index le diront.
+- `out-of-scope-other-machines` [5ae4b9e3]: Hors champ : le partage entre plusieurs machines et la réplication, qui relèvent d'une autre fonctionnalité.
+- `no-screen-no-personal-data` [b2cffc6e]: Hors champ : le magasin n'a aucun écran, et ne contient aucune donnée personnelle, seulement vos textes.
+- `store, path-key` [7e9e84fc]: Le magasin est le dossier hors du dépôt qui reçoit les données du suivi. Une seule clé, `tracker.store`, porte son chemin.
+- `key-derivation, hash-is-not-security` [737f3474]: La clé est un condensé SHA-256 du chemin canonique de la racine principale, sur 16 caractères. Une collision se signale : l'outil ne choisit pas.
+- `key-override` [3a8081c5]: La variable `SCRUMIA_TRACKER_KEY`, si elle est posée, remplace la clé dérivée, pour un test ou un partage voulu.
+- `taking-the-lock, why-mkdir` [4b93be2e]: Le verrou est un `mkdir` repris un nombre borné de fois, puis retiré à la sortie. Les lecteurs réseau ne sont pas pris en charge.
+- `rejected-flock, rejected-lockfile` [b3126e58]: `flock` et les fichiers verrous sont écartés : NFS ne les tient pas, et un fichier verrou reste vide un instant.
+- `stale-lock-is-detected` [84755b9e]: Un verrou abandonné est signalé au-delà du délai `--stale-lock`, et sa reprise reste votre choix.
+- `id-allocator-lock` [ce255dba]: Les identifiants seront pris dans un compteur sous un verrou du magasin, seule valeur non reconstructible et seul point sérialisé.
+- `reader-takes-no-lock` [a66869aa]: Un lecteur ne prend aucun verrou et voit l'ancienne ou la nouvelle version, jamais un mélange.
+- `filesystem-requirements` [a48f8a4b]: Le disque doit créer un dossier en une seule étape, et un seul utilisateur écrit.
+- `setup-step` [05108c8a]: Sur une nouvelle machine, l'opérateur crée le dossier une seule fois, son chemin venant de `scrumia-extends --print-tracker-key`.
+- `no-app` [b6bcb565]: Aucune application n'implémente cette fonctionnalité : le magasin en tient lieu.
+- `outside-and-addressed-from-the-local-file` [603d1bee]: La spécification dit que rien du suivi n'entre dans le dépôt, et que le fichier local, seul, donne le chemin.
+- `five-worktrees-one-store, a-write-is-seen-everywhere` [f63650c6]: Cinq copies de travail dérivent le même magasin, et une écriture faite dans l'une est lue par les autres.
+- `absent-store-is-named, existing-store-is-offered` [5b008fe7]: Sans magasin, la spécification nomme le chemin attendu. Un magasin trouvé ailleurs n'est rattaché qu'après votre accord, les deux chemins affichés.
+- `writing-discipline-is-stated` [0de5a60b]: La spécification pose le verrou en `mkdir` atomique, écarte `flock` et les fichiers verrous, et déclare la perte de mise à jour empêchée.
+- `precondition-and-costs-are-stated` [6b040028]: La spécification pose la condition d'une seule machine et liste les coûts : clone, sauvegarde, déplacement, suppression et même nom.
+- `one-mechanism-answered` [ea57ba34]: La spécification ne traite que l'absence de verrou, nomme qui traite les deux autres, et dit qu'un mécanisme sans réponse arrête la conception.
+- `store-backup` [1fb77e86]: Hors champ : garder une copie du magasin est votre affaire.
+- `other-mechanisms` [cb0dcdab]: Hors champ : les deux autres problèmes reviennent au fichier de ticket et à l'index.

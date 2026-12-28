@@ -1,0 +1,37 @@
+# Les échanges HTTP [d63a1c8c]
+
+- `### wiring` [1966303c]: Comment Ktor est branché: Comment un serveur ou un client est assemblé.
+- `### auditing` [ca867010]: Fiches de règle et audit: Ce que dit une fiche de règle et comment le code est contrôlé.
+- `### registers` [adfc1eb9]: Ce que chaque étape reçoit: Quelles règles arrivent à l’écriture, à la relecture ou à la recherche.
+- `### adopting` [95ae7e94]: Adopter le module: Comment un projet prend le module et quelle version il suit.
+
+- `value` [e6001e81]: Ktor, un outil pour échanger sur le web, laisse passer des erreurs sans rien dire. La relecture les refuse.
+- `measure` [5f89d3ac]: Pas mesuré : ces erreurs ne se voient que sous forte charge.
+- `documentation-is-the-single-source` [25005b61]: Les règles suivent la documentation de Ktor, version 3.
+- `no-surface-of-its-own` [a991d83e]: Le module n’a pas d’écran. Il n’ajoute aucune exigence légale ou de sécurité au-delà de ce que Ktor documente.
+- `taken-alone` [a787f10a]: Un projet peut utiliser ce module seul, pour un serveur, une application ou un outil en ligne de commande.
+- `solid-http-wiring, anchored-in-the-library-seams` [51c249bd]: Le câblage HTTP passe par les fonctions installables de la bibliothèque, comme l'authentification, les journaux et la sérialisation, et non par du code improvisé.
+- `eight-families-and-a-ninth-rule` [80c37f88]: Huit familles de règles de Ktor sont écrites ici, une seule fois. Une neuvième règle traite le statut HTTP.
+- `server-or-client-named` [c5515370]: Chaque règle dit si elle concerne le serveur ou le client.
+- `status-is-not-effect-semantics` [dfe1afa3]: Un statut HTTP n'est pas un résultat métier. Le transformer en échec est mal placé, sauf s'il est nommé, exhaustif et côté client.
+- `not-the-build-wiring, not-the-typed-error-paradigm, not-the-kotlin-language, not-multiplatform-interop` [fae0468e]: Les modèles d'erreurs, les fichiers de build, le code Kotlin et les configurations multiplateformes relèvent chacun d'autres sources, pas de ce module.
+- `the-shape-is-elsewhere` [b4eec84e]: La forme commune à tous les modules relève d'une autre fonctionnalité.
+- `only-home-of-the-ktor-rules` [47966297]: Les règles de Ktor ne sont écrites que dans ce module. Les autres modules gardent leurs propres sujets.
+- `no-settings` [62a979e9]: Ce module ne lit aucun réglage de ScrumIA. Chaque valeur de configuration dont il a besoin est désignée par sa clé et vit dans les fichiers du projet.
+- `three-registers` [23331864]: Le module ajoute des règles à trois registres. Un projet qui n'en utilise aucun ne paie rien.
+- `implement-entries, review-entries` [780bdef2]: L'écriture de code reçoit neuf refus et un audit, et la relecture reçoit les mêmes neuf refus, pour un relecteur.
+- `find-spec-entry` [5b103493]: Une liste de recherche relie des mots courts aux fichiers de règles voulus.
+- `adopted-by-listing-it` [2f6b5dce]: Un projet adopte le module en le nommant dans ses réglages. L’activer ailleurs ne donne aucune règle.
+- `a-rule-file, the-audit` [722793f1]: Chaque fichier de règle donne le refus, ce qui le remplace, la raison et les sources. L'audit pose neuf questions, dans l'ordre, et ne modifie aucun code.
+- `the-audit-description, stops-on-another-major` [0d08a85f]: L'audit précise quand le lancer et vise Ktor 3.x. Sous Ktor 2.x, il s'arrête à la vérification de version et signale l'écart.
+- `declared-to-the-marketplace` [4ba4c235]: Le nom, la version et les textes du module sont déclarés dans sa fiche, au catalogue et sur le site.
+- `tried-alone` [45b7b7b3]: Chaque vérification tourne sur un projet Ktor JVM simple, qui n'utilise aucun des trois modules liés.
+- `activates-alone` [fa35ba88]: Dans un projet qui n'utilise que ce module, la liste le montre, et ses règles atteignent les trois registres.
+- `server-and-client-apart` [2bdb6f0d]: Chaque règle désigne le serveur ou le client qu'elle concerne, et la négociation de contenu précise le point d'installation et le type de chaque côté.
+- `route-outside-the-tree, hand-rolled-parse, check-inside-the-handler, println-in-a-handler, literal-port-or-secret` [c7b7ed74]: L'audit signale chaque mauvais exemple côté serveur sous sa propre règle, et le signale de nouveau au second passage.
+- `per-call-client, status-turned-into-a-failure` [25c2185a]: L'audit signale un client construit pour un seul appel ou sans `expectSuccess`, et un statut transformé en échec sans nommer les cas.
+- `real-port-test, protocol-that-does-not-fit` [eb3df315]: L'audit signale un test sur un vrai port, une websocket à sens unique et un flux d'événements qui ne peut pas reprendre.
+- `passes-the-anatomy-check` [77cd32c2]: Le module passe le contrôle de structure sans aucun constat, et la validation du dépôt se termine sans erreur.
+- `paths-stay-inside, stated-in-one-feature` [7112f945]: Chaque emplacement lu par les registres reste dans ce module, et une recherche dans les spécifications ne trouve les règles Ktor que dans cette fonctionnalité.
+- `every-wait-has-an-end, client-without-a-limit` [876bd177]: Chaque appel à un autre serveur dit combien de temps il attend. Après, c'est une panne à traiter.
+- `nobody-in-the-logs, token-in-a-log` [6763e54a]: Les journaux ne contiennent ni nom, ni adresse mail, ni clé.

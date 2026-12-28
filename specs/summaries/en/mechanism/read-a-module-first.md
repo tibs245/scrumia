@@ -1,0 +1,27 @@
+- `### asking` [b735b8d2]: What waits, and for whom: What a new module may do before you have read it.
+- `### trust` [e83f74c3]: How far a marketplace is trusted: Whether you read each update, or nothing.
+- `### yes` [7cc759a7]: The yes, and how long it holds: Who says yes, and when you are asked again.
+
+- `serves` [5a86e3a1]: You see what a module written by somebody else tells your agents, before they obey.
+- `protects` [799328f3]: A bad instruction is enough to have a file sent away.
+- `whose-modules` [7e67ada4]: You are never asked about your own modules.
+- `limit-what-claude-code-loads` [8417477a]: Claude Code loads part of a module by itself once it is installed. If you do not know its author, read it before installing it.
+- `nothing-counts-until-read, held-back-then-followed, its-rules-wait-too` [2bf0bb94]: Until you have read it, the module gives nothing to your agents. Everything else works.
+- `the-agent-says-it` [b4a5e154]: The agent tells you that a module waits, and does not open it.
+- `real-source, false-name` [af55e257]: A module that pretends to come from ScrumIA waits all the same.
+- `two-levels, trusted-is-not-read` [1b65260d]: Each marketplace has a level. Trusted: nothing to read, updates included. To read: you read the module, then each update.
+- `cautious-by-default, unknown-level` [f1b12f89]: ScrumIA is trusted at the start. Every other marketplace is to read.
+- `trust-is-shared, not-from-one-machine` [891d1524]: The level holds for the whole team. One machine alone cannot raise it.
+- `trust-is-a-persons` [aa23d109]: An agent never raises the trust by itself.
+- `trust-in-the-settings` [11a25e63]: You choose the level in the settings of the project.
+- `levels-line, one-line-for-a-level` [5790e07c]: The level is one line of the project's configuration.
+- `only-a-person-says-yes` [9555a1dd]: Only a person says yes. An agent has to quote you.
+- `asked-again-for-what-moved, one-file-changed` [49323b36]: You are asked again only when a file is new or has changed, and only that file is shown.
+- `yes-to-what-was-shown, moved-while-reading` [6141e66d]: If the module changes while you read it, your yes is refused and you read it again.
+- `one-reads-for-the-team` [c1b4c0a7]: One person reads for the whole team.
+- `not-checked-not-accepted, nobody-can-vouch` [1e416385]: When a file cannot be checked, nobody can say yes.
+- `whole-texts, hidden-text-shows` [b7921b85]: Every text is shown whole, even the characters a screen hides.
+- `from-to-do, read-in-the-window` [da3c691d]: A button in To do, or in the settings, opens what there is to read.
+- `record` [053fb6ff]: The yes is kept in a file of the project, with a fingerprint of each text.
+- `one-gate` [e7ac8eb3]: One command holds back and lists, for the agents and for the studio.
+- `one-writer` [cae22e18]: One command alone writes the yes.

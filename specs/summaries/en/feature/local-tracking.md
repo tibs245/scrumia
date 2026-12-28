@@ -1,0 +1,46 @@
+- `### place` [63607aed]: Where the store lives: A folder outside the project, shared by all its copies.
+- `### setup` [a9dba06c]: Setting up a machine: What happens when the store is missing or found elsewhere.
+- `### address` [0ca9c801]: How the store is found: The key that leads every copy to the same place.
+- `### writing` [af55144a]: Writing without losing lines: The lock that stops one write erasing another.
+- `### one-machine` [b7671caa]: Why only one machine: What the disk must offer, and what was rejected.
+- `### costs` [e42a92b0]: What this choice costs: What you lose by keeping the store apart.
+
+- `value` [604662d6]: A project without a ticket platform, for example with no network, can still follow the whole method on its own computer.
+- `for-whom` [f044562b]: The project lead needs no platform. The agent writes tickets on the machine, and one person sets it up once.
+- `measure` [ee13d8c5]: We check that none of five parallel jobs ever reads out-of-date information.
+- `outside-the-repository` [5452b2bf]: The store lives outside the project folder, even as a file that git would ignore.
+- `one-store-for-all-worktrees, key-from-the-main-root` [333bf3c8]: All worktrees of a project share one store, whose key comes from the main root, unless an override replaces it.
+- `common-dir-not-toplevel` [f75cb5bd]: The main root comes from `git rev-parse --git-common-dir`, never from `--show-toplevel`, which gives the worktree.
+- `project-name-is-not-the-key` [07b5c767]: The key does not come from the `<owner>/<repo>` name: two repositories with one name differ by their path.
+- `path-in-the-local-config, path-not-derived` [f10319a9]: The path is recorded in `.scrumia/config.local.yaml`, ignored by git, and is never derived from a name, `HOME` or a variable.
+- `never-a-second-store, first-run-on-a-machine` [605f4994]: The tool never creates a store by itself. When one is missing, it names the path and the step to take.
+- `attach-is-asked, recorded-path-without-a-directory` [37b54dd7]: A store found elsewhere is attached only with your agreement. If a recorded path has no directory, the tool reports that path and waits for your decision.
+- `lock-is-an-atomic-mkdir, lock-is-mandatory` [ad5b97de]: Every write takes the lock, an atomic `mkdir`, without exception: without it, one write erases another.
+- `log-in-the-file-needs-the-lock` [6916365f]: A journal inside the ticket file is allowed only while the lock is held, from the reading to the writing.
+- `lock-per-record` [4aa3baa8]: Each ticket and the index have their own lock, so writes run in parallel where their records allow.
+- `one-machine-one-filesystem` [030a2226]: The lock, the atomic append and the exclusive creation need one machine and one filesystem, with no network share.
+- `cost-clone, cost-backup, cost-delete` [c27ce35c]: A clone brings no tickets. Saving the repository does not save the store, and deleting it leaves the store in place.
+- `cost-move, cost-same-name` [a30faacb]: Moving or renaming the project leaves the store orphaned. Two projects with one `<owner>/<repo>` share a key: the collision is reported, never silently resolved.
+- `answers-no-lock-only` [d4c5f829]: This feature solves only the missing lock. A problem left without an answer stops the design.
+- `out-of-scope-records, out-of-scope-lock-timeout, out-of-scope-ticket-identity` [8496c65a]: Out of scope: what a record holds, how long to wait for the lock and how tickets are numbered. The ticket file and the index will say.
+- `out-of-scope-other-machines` [2390537b]: Out of scope: sharing one store across several machines, and any replication, which belong to another feature.
+- `no-screen-no-personal-data` [a9fcb266]: Out of scope: the store has no screen, and holds no personal data, only your own text.
+- `store, path-key` [d15982cd]: The store is the directory outside the repository that receives tracking data. One key, `tracker.store`, holds its path.
+- `key-derivation, hash-is-not-security` [f1a0067b]: The key is a SHA-256 digest of the canonical main root, cut to 16 characters. A collision is reported, and the tool does not pick a winner.
+- `key-override` [767ca473]: The variable `SCRUMIA_TRACKER_KEY`, when set, replaces the derived key, for a test or a deliberate share.
+- `taking-the-lock, why-mkdir` [3607ffcd]: The lock is a `mkdir` retried a bounded number of times, and removed on exit. Network drives are not supported.
+- `rejected-flock, rejected-lockfile` [965ce507]: `flock` and lock files are rejected: NFS does not hold them, and a lock file can stay empty for a moment.
+- `stale-lock-is-detected` [87b2297c]: A lock left behind is reported once it passes the `--stale-lock` delay, and recovering it stays your choice.
+- `id-allocator-lock` [8ada8443]: Identifiers will be taken from a counter under a store lock, the only value that cannot be rebuilt and the only serialised point.
+- `reader-takes-no-lock` [8991fad8]: A reader takes no lock and sees the old or the new version, never a mix.
+- `filesystem-requirements` [866b1b81]: The disk must create a folder in one step, and a single user writes.
+- `setup-step` [4d0d5cbd]: On a new machine the operator creates the folder once, its path coming from `scrumia-extends --print-tracker-key`.
+- `no-app` [f991898a]: No application implements this feature: the store stands in for it.
+- `outside-and-addressed-from-the-local-file` [b995ab42]: The spec says no tracking data is written in the repository, and that the local file alone gives the path.
+- `five-worktrees-one-store, a-write-is-seen-everywhere` [6ede3255]: Five worktrees derive the same store, and a write made in one is read by the others.
+- `absent-store-is-named, existing-store-is-offered` [6986beea]: With no store, the spec names the expected path. A store found elsewhere is attached only after your agreement, with both paths shown.
+- `writing-discipline-is-stated` [e8b5fb61]: The spec sets the lock as an atomic `mkdir`, rejects `flock` and lock files, and says lost updates are prevented.
+- `precondition-and-costs-are-stated` [40ec1bc2]: The spec states the one-machine condition and lists the costs: clone, backup, move, delete and same name.
+- `one-mechanism-answered` [c12c0a64]: The spec handles only the missing lock, names who handles the other two, and says an unanswered mechanism stops the design.
+- `store-backup` [7679f2b8]: Out of scope: saving a copy of the store is your job.
+- `other-mechanisms` [9feef254]: Out of scope: the two other problems belong to the ticket file and the index.

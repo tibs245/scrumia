@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests place-memory-write.sh against AC-14 of features/business/knowledge-placement/ —
+# Tests place-memory-write.sh against AC-14 of specs/bricks/feature/knowledge-placement.md —
 # the write completes, the run is not interrupted, and the question arrives afterwards.
 
 set -uo pipefail

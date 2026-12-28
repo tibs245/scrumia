@@ -2,6 +2,20 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-28
+### Changed
+- **Breaking** — a sprint whose state disagrees with its tickets is refused, with the gap and both ways out:
+  correct the state, or give `overwrite: "tickets"` when the state holds over them on
+  purpose. It used to be recorded with a mark. An overwrite with nothing to overwrite is
+  refused too. A sprint stored before keeps its mark.
+
+### Added
+- `overwrite`, an optional field of `plan_sprint`, shown on the card.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+
 ## [0.1.2] - 2026-10-10
 ### Changed
 - Documentation and a test, no behaviour change: the tool description and the README say

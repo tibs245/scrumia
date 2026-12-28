@@ -377,6 +377,13 @@ describe('what is detected, and from where', () => {
     expect(found.map(one => one !== undefined)).toEqual([true, false, false])
   })
 
+  test('a question number is not a ticket', async ($, on) => {
+    prepare(on)
+    await typed($, 'about question 3 (#12), take the first answer')
+    const { found } = await rows($, [12, 3])
+    expect(found.map(one => one !== undefined)).toEqual([true, false])
+  })
+
   describe('what the agent says', () => {
     const answered = (text: string, reason: 'answer' | 'aborted' | 'error' = 'answer') => ({
       answer: text,

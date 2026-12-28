@@ -4,6 +4,22 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for, in English and in French (#490).
+
+### Fixed
+- `guides/05-result.md` says that the bridge from exceptions to `Result` lets a cancellation
+  through. Followed as it was, it broke a rule of `scrumia-kotlin`.
+### Changed
+- The README points questions of paradigm to `scrumia-functional-programming`; wording of where an app lists the module.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - `plugins/scrumia-effect/SKILL.md` — the reference skill, one entry point with the discipline section first and the four approach sections (`Result`, `Either`, `IO`/suspend, effect.website) layered on top, then error semantics and retry as data. Every rule's first line names the approach.

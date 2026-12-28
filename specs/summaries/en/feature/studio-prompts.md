@@ -1,0 +1,12 @@
+- `value` [bfe0dc06]: You ask an agent about what is on screen without looking for its name or copying its rules.
+- `measure` [bfc5307e]: Nothing is measured yet: we ask which prompts are still typed by hand.
+- `nothing-is-sent` [f6d7a892]: The studio starts no agent. It writes the text, and you paste it where you want.
+- `names-what-is-on-screen` [1d66e542]: A prompt names what you are reading: a feature, a constraint, a rule, a decision, an idea or a journey. It says how to read it.
+- `reads-rather-than-copies` [d8b77641]: The agent reads the rules itself. You may still put them in the prompt when it cannot.
+- `replaced-rules-left-out, no-replaced-rule-in-a-prompt` [585c2776]: A replaced rule is never in a prompt: the agent would follow it.
+- `an-exception-is-prepared, exception-prompt` [02e7974d]: To make an exception to a shared rule, one prompt has the right line ready.
+- `prompt-button` [080581c1]: One "Prompt" button sits at the top of the page, in the panel and under each opened rule.
+- `what-to-ask` [a4133c71]: You choose the request: build, change, check or explain.
+- `which-part` [0826b791]: You choose what the agent reads: everything, the screen, or the criteria for instance.
+- `edited-then-copied` [5f7578d4]: You can change the text before copying it.
+- `prompt-names-the-page` [5f7ba292]: The text follows the request and the part you choose.

@@ -26,9 +26,13 @@ How a component library exposes a parent with parts — `<Tabs>` with `<Tabs.Tab
 | `docs/solid.md` | Translating the principle into Solid's `createContext` |
 | `docs/angular.md` | Translating the principle into Angular's service or `inject()` |
 
+## Source
+
+The single authority for the pattern is [patterns.dev — Compound Pattern](https://www.patterns.dev/react/compound-pattern/).
+
 ## Settings it reads
 
-None. The plugin documents a pattern; the implementation modules (`scrumia-impl-reactjs`, `scrumia-impl-vue`, `scrumia-impl-solidjs`, `scrumia-impl-angular`) carry the framework-specific conventions it relies on.
+None. The plugin documents a pattern; the implementation module of the app, when it has one, carries the framework-specific conventions it relies on.
 
 ## What it expects to find
 
@@ -36,5 +40,5 @@ A project running at least one framework module the pattern transfers to, or no 
 
 ## Decisions
 
-- The plugin contributes only to the `implement` register — never to `review`. A compound's review is the same review any component passes: props shape, accessibility, performance. Duplicating that coverage under another name would be a rule no module owes. Documented in [`features/business/compound-components/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/compound-components/business.md) § *What the plugin contributes*.
+- The plugin contributes only to the `implement` register — never to `review`. A compound's review is the same review any component passes: props shape, accessibility, performance. Duplicating that coverage under another name would be a rule no module owes. Documented in [`specs/bricks/feature/compound-components.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/compound-components.md).
 - The framework docs state the same principle in each idiom rather than translating the React example alone. A reader who already works in Vue should not have to read React to understand Vue; the four are written to be read in any order.

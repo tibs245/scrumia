@@ -4,8 +4,8 @@ Experimental. A Claude Code **mod** — function hooks, not a skill
 module — that keeps the roadmap of the sprints the agent planned, with what will really be
 testable at the end of each.
 
-Specified in [`features/business/session-mods/`](https://github.com/tibs245/scrumia/blob/main/features/business/session-mods/business.md)
-(section `scrumia-roadmap`); where it lives is
+Specified in [`specs/bricks/feature/roadmap.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/roadmap.md)
+and in the bricks it includes; where it lives is
 [ADR-0026](https://github.com/tibs245/scrumia/blob/main/docs/adr/0026-session-mods-are-plugins-of-their-own.md).
 
 ## What it answers
@@ -20,7 +20,7 @@ here with their source; the person reads them in a pane.
 
 | Piece | Role |
 |---|---|
-| `plan_sprint` tool | The agent records or updates one sprint by `name`: `order` (integer), `source` (`kind` milestone, tickets, column or other, and a `reference`), `objective`, `testableAtEnd` (texts a person can try), `nothingTestable` (true when that list is empty), `state` (planned, running, done) and `tickets` (`number`, `title`, `description`, `status`, a column of the tracker or `Unknown`). The mod stamps `resolvedAt` and the session id itself. |
+| `plan_sprint` tool | The agent records or updates one sprint by `name`: `order` (integer), `source` (`kind` milestone, tickets, column or other, and a `reference`), `objective`, `testableAtEnd` (texts a person can try), `nothingTestable` (true when that list is empty), `state` (planned, running, done), `overwrite` (`tickets`, only when the state holds over tickets that contradict it) and `tickets` (`number`, `title`, `description`, `status`, a column of the tracker or `Unknown`). The mod stamps `resolvedAt` and the session id itself. |
 | `/roadmap` and its pane | An All / Planned / Running / Done filter with counts, then the sprints in order, each a bordered card: a coloured state badge, its order and name, progress `done/total`, its source, `resolved <when>`, a `possibly stale` mark and a state mark when needed, the objective, `TESTABLE AT THE END`, its tickets (number, title, status in colour, description as Markdown) and a `Remove` button. |
 | `$.store` | One entry per project root, `project:<root>`: the sprints. |
 
@@ -46,8 +46,10 @@ others dim.
 - A lost sprint: writes go through one queue, so parallel calls keep every sprint.
 - A sprint passing for fresh: one not recorded under the current session id is marked
   `possibly stale`.
-- A state that contradicts the tickets is not refused but marked: "state done, N
-  ticket(s) not done" on a done sprint, "state planned, all N ticket(s) done" on a planned one.
+- A state that contradicts the tickets (done with tickets not done, planned with all of
+  them done), unless the call says it is meant with `overwrite: "tickets"`: the state holds
+  over the tickets, and the card says so. The same field with nothing to overwrite is
+  refused. A sprint recorded before this field existed shows the gap as a warning.
 
 ## What it expects to find
 
@@ -71,7 +73,7 @@ What a later version must keep reading or announce in the changelog: the plugin 
 `scrumia-roadmap`; the tool name `mcp__scrumia-roadmap__plan_sprint` and its
 `inputSchema`; the `/roadmap` command; the shape stored under `project:<root>` in
 `$.store` (`sprints`, each with `name`, `order`, `source`, `objective`, `testableAtEnd`,
-`nothingTestable`, `state`, `tickets`, `resolvedAt`).
+`nothingTestable`, `state`, `tickets`, `overwrite`, `resolvedAt`).
 
 ## Install
 

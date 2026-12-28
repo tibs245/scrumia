@@ -1,0 +1,49 @@
+# Mesurer l'audience d'un site [b97771c1]
+
+- `### exempt` [a5057002]: Rester dispensé de consentement: Ce qui permet de mesurer sans bandeau de consentement.
+- `### counting` [fdf8f078]: Ce qui est compté: La liste des événements et les adresses envoyées.
+- `### refusing` [f6512222]: Laisser les visiteurs refuser: Quand rien n’est mesuré, et comment une personne dit non.
+- `### sending` [85e0e6cb]: Envoyer sans rien abîmer: Comment les chiffres partent sans gêner la page ni le visiteur.
+- `### source` [92fcc49b]: Les textes suivis: D’où viennent les règles et quel texte prime.
+- `### shipping` [c3e6942c]: Ce que le module fournit: Ce que le module ajoute au projet et contient.
+
+- `value` [1b047690]: Vous comptez les visites sans bandeau de consentement. Des règles empêchent de perdre ce droit sans le voir, par un simple ajout.
+- `measure` [23bf0121]: Pas mesuré : personne ne compte les applications qui respectent tout.
+- `generic` [ba0ae577]: Le module reste général : l'outil choisi n'est qu'un exemple, et aucune règle ne demande un réglage propre à lui.
+- `closed-catalogue` [6e26dbe5]: Seuls les événements listés dans la spécification sont mesurés. Un événement du code absent de cette liste est un écart.
+- `one-module-owns-the-tracker` [a0107fc4]: Un seul module gère le traqueur. Les pages déclarent leurs événements par attribut, et rien d'autre ne touche à sa file d'attente.
+- `cleaned-addresses` [d46a6b9c]: L'adresse envoyée est le modèle du chemin, sans requête ni fragment. Le référent est réduit à son origine.
+- `production-only, browser-signals` [4c2439ce]: Rien n'est mesuré hors du site en ligne. Rien ne démarre et rien n'est envoyé si le navigateur demande de ne pas être suivi, ce qui est vérifié avant chaque envoi.
+- `objection-that-lasts` [b55f8e49]: Une personne peut refuser depuis la politique de confidentialité, et le refus dure plus longtemps que la mesure. S’il est illisible, rien n’est envoyé.
+- `control-accessibility-elsewhere` [01a563da]: Rendre le bouton de refus utilisable par tous relève d’une autre fonctionnalité. Seule l’annonce de son état est traitée ici.
+- `checklist-of-closed-questions` [1e1499f4]: Les conditions de la dispense forment une liste de questions fermées. Suivre les campagnes est hors dispense et s'écrit comme une interdiction.
+- `which-regulator` [1690b402]: Le module nomme l'autorité française de protection des données dont il s'inspire. Un projet sous une autre autorité remplace la liste et garde la structure.
+- `sent-directly` [01b330fe]: Le module envoie lui-même ses données sur le domaine du site, avec les seules clés prévues, sans charger le script de l'outil.
+- `proxy-opens-one-route` [b46aca12]: Le proxy ne relaie que la route de collecte, et seulement de petites requêtes venues du site. Il écrit lui-même l'adresse du visiteur et ne journalise pas cette route.
+- `after-the-page` [31b3befb]: La mesure démarre quand la page est chargée et au repos. Aucune de ses pannes n'atteint la page, et un test le prouve.
+- `tool-and-database-apart` [ff061794]: L'outil a sa propre base, lue par aucun rôle de l'application, et n'appelle rien à l'extérieur. Son administration reste hors d'Internet.
+- `no-cookie-is-not-no-tracker` [3378c931]: « Pas de cookie » ne vaut pas « pas de traceur » : les données stockées avec un identifiant calculé sont pseudonymes, jamais anonymes.
+- `unverifiable-is-not-yes` [e85870b9]: Une question à laquelle les fichiers du projet ne répondent pas est notée non vérifiable, jamais oui.
+- `sources, product-sources, regulator-prevails` [86023b94]: Les règles viennent des textes de l’autorité et de la documentation de l’outil. En cas d’écart, le texte actuel de l’autorité prime.
+- `legal-file-is-the-projects` [1658ea93]: Le module n’a pas de texte juridique à lui. Chaque projet écrit ses règles juridiques dans sa propre spécification.
+- `exemption` [d447b829]: La dispense de l'autorité permet de mesurer sans consentement, si ses conditions sont réunies.
+- `catalogue, template` [427043e2]: La liste fermée des événements et de leurs valeurs, et l'adresse dont la partie variable est remplacée par un repère.
+- `implement-entries, review-entries` [6ea266be]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
+- `detector-command` [751e653c]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
+- `layout` [6e42f6ca]: Le module garde tout dans son dossier : règles, script, audit, fiches de description et journal des changements.
+- `detector-limit` [7f67ccc9]: Le détecteur lit du texte seulement : un appel passé par un alias lui échappe, et l'audit le signale.
+- `dated-by-the-audit` [4f53c452]: L'audit demande quand les textes de l'autorité ont été relus pour la dernière fois. Sans réponse, le projet les relit avant que ses réponses comptent.
+- `event-outside-the-catalogue` [0ee91811]: Un événement du code absent de la liste est signalé avec son fichier et sa règle.
+- `call-outside-the-module` [58c5498e]: Le script signale chaque page hors du module qui appelle la file, et sort avec le code 3.
+- `raw-address` [2460ba55]: Une adresse envoyée avec sa requête, son fragment ou sa partie variable, ou lue par le traqueur, est signalée.
+- `literal-identifier-or-ignored-signal` [4eccb1af]: Un identifiant écrit en dur, ou un traceur chargé malgré le signal du navigateur, est signalé. Un identifiant vide ne l'est pas.
+- `opt-out-too-short` [17f71733]: Un refus plus court que la mesure, un envoi malgré un marqueur illisible, ou un contrôle absent de la politique, est signalé.
+- `marker-without-expiry-passes` [a8c964e9]: Un marqueur sans échéance, qui dure jusqu'à effacement, n'est pas signalé.
+- `question-by-question` [8664aa04]: Chacune des quinze questions reçoit oui, non ou non vérifiable, avec sa source. Un marqueur de campagne est signalé comme hors dispense.
+- `vendor-script-or-loose-body` [46b6c809]: Une page qui charge le script de l'outil, un envoi vers un autre domaine, ou une clé non prévue est signalée avec son fichier.
+- `proxy-relays-too-much` [608fc14b]: Un proxy qui relaie tout un chemin, journalise la route ou laisse le visiteur fournir l'adresse du client est signalé.
+- `no-proxy-configuration` [fc5723f7]: Sans configuration de proxy dans le dépôt, la réponse reste non vérifiable, jamais oui.
+- `failure-reaches-the-page` [32882b20]: Un module sans les trois tests d'échec de l'envoi est signalé. Un module qui démarre après le chargement et les passe ne l'est pas.
+- `shared-database` [e54190d5]: Un outil logé dans la base de l'application, lu par un de ses rôles, ou sans conservation ni purge, est signalé.
+- `generic-and-passes-the-gate` [0caaf0b6]: Les deux contrôles passent, aucun fichier ne nomme un projet ou un ticket, et les outils cités ne sont que des exemples.
+- `silence-is-noticed, visit-found-after-a-release` [12d26ef6]: Après chaque mise en ligne, quelqu'un vérifie qu'une visite est bien comptée. Une semaine sans aucune visite est une panne.

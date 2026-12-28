@@ -11,6 +11,8 @@ set -fuo pipefail
 
 CONFIG="${SCRUMIA_CONFIG:-.scrumia/config.yaml}"
 CONFIG_LOCAL="${SCRUMIA_CONFIG_LOCAL:-.scrumia/config.local.yaml}"
+# Beside the configuration, as scrumia-extends looks for them.
+SCRUMIA_DIR=$(dirname -- "$CONFIG")
 
 
 die() { echo "compose-status.sh: $1" >&2; exit 1; }
@@ -43,13 +45,10 @@ command -v jq >/dev/null 2>&1 || die "jq not found"
 # machine already has, never a third dependency.
 load_config() {
   [ -f "$CONFIG" ] || die "no $CONFIG — run /scrumia-core:scrumia-init first"
-  if command -v yq >/dev/null 2>&1; then
-    CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null)
-  elif python3 -c 'import yaml' >/dev/null 2>&1; then
-    CFG=$(python3 -c 'import sys,yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null)
-  else
+  # Two unrelated tools are called yq, and only one knows `-o=json`: the other is no reader here.
+  CFG=$(yq -o=json '.' "$CONFIG" 2>/dev/null) || CFG=$(python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])) or {}, sys.stdout)' "$CONFIG" 2>/dev/null) ||
+    command -v yq >/dev/null 2>&1 || python3 -c 'import sys; sys.path[:] = filter(None, sys.path); import yaml' >/dev/null 2>&1 ||
     die "need yq or python3+PyYAML to read $CONFIG"
-  fi
   [ -n "${CFG:-}" ] || die "$CONFIG is empty or not valid YAML"
 }
 
@@ -147,67 +146,84 @@ UNSOURCED=""
   [ (.modules // {} | keys[]), ((.apps // [])[] | .modules // {} | keys[]) ]
   | map(select(malformed)) | .[]' <<<"$CFG")
 
-# BR-6's runtime cross-check on stderr: declared vs. installed. stdout is the
-# published artefact, so a missing `claude` is a silent skip rather than a guess.
+# Every declaration of the project and of its apps, once each.
+DECLARED=$(jq -r --arg shape "$SHAPE" '
+  def app: if has("modules") then (.modules // {} | keys)
+    elif has("extends") then (.extends // [])
+    else ([.implementation] + (.practices // []) | map(select(. != null))) end;
+  [ (if $shape == "modules" then (.modules // {} | keys)
+     elif $shape == "extends" then (.extends // [])
+     elif $shape == "legacy" then [(.composition // {})[] | select(. != null)]
+     else [] end)[]
+  , ((.apps // [])[] | app[]) ]
+  | reduce .[] as $k ([]; if index($k) then . else . + [$k] end) | .[]' <<<"$CFG")
+
+# As scrumia-extends reads it: data, never sourced, and the environment wins.
+SHARED_DIR="${SCRUMIA_SHARED_DIR:-}"
+if [ -z "$SHARED_DIR" ] && [ -f "$SCRUMIA_DIR/.env.local" ]; then
+  SHARED_DIR=$(sed -n 's/^[[:space:]]*\(export[[:space:]]\{1,\}\)\{0,1\}SCRUMIA_SHARED_DIR[[:space:]]*=[[:space:]]*//p' "$SCRUMIA_DIR/.env.local" |
+    tail -n1 | tr -d '\r' | sed -e 's/[[:space:]]*$//' -e 's/^["\x27]//' -e 's/["\x27]$//')
+fi
+
+# BR-6's cross-check on stderr: declared vs. present. stdout is the published artefact.
+# `shared:` and `local:` are folders the runtime never lists; without `claude`, only the
+# marketplace half is skipped.
+RUNTIME_JSON=""
 if command -v claude >/dev/null 2>&1; then
   RUNTIME_JSON=$(claude plugin list --json 2>/dev/null || true)
-  if [ -n "${RUNTIME_JSON:-}" ] && printf '%s' "$RUNTIME_JSON" | jq -e 'type == "array"' >/dev/null 2>&1; then
-    RUNTIME_PWD=$(pwd -P 2>/dev/null || pwd)
-    # CLI stores plugins under the marketplace alias; we map source repo -> alias.
-    SETTINGS_JSON="${SCRUMIA_SETTINGS:-.claude/settings.json}"
-    [ -f "$SETTINGS_JSON" ] || SETTINGS_JSON=""
-    while IFS=$'\t' read -r declared _; do
-      [ -n "$declared" ] || continue
-      module=${declared#*:}
-      source=${declared%%:*}
-      match=$(printf '%s' "$RUNTIME_JSON" | jq -r --arg mod "$module" --arg pwd "$RUNTIME_PWD" '
-        [ .[]
-          | select((.id // "") | startswith($mod + "@"))
-          | select(.enabled == true)
-          | .projectPath as $pp
-          | select(
-              (.scope // "") == "user"
-              or ($pp // "") == $pwd
-              or ($pp // "") != "" and ($pwd | startswith($pp + "/"))
-            )
-        ] | first // empty' 2>/dev/null)
-      case "$source" in
-        local)
-          remediation="place it at .scrumia/modules/$module/ on this machine"
-          install_cmd=""
-          ;;
-        shared)
-          remediation="drop a checkout in \$SCRUMIA_SHARED_DIR/$module/"
-          install_cmd=""
-          ;;
-        *)
-          alias=""
-          if [ -n "$SETTINGS_JSON" ]; then
-            alias=$(jq -r --arg src "$source" '
-              .extraKnownMarketplaces // {} | to_entries[]
-              | select((.value.source.repo // "") as $r | $r == $src)
-              | .key' "$SETTINGS_JSON" 2>/dev/null | head -n1)
-          fi
-          if [ -n "$alias" ] && [ "$alias" != "null" ]; then
-            install_cmd="claude plugin install $module@$alias --scope project"
-            remediation="run \`$install_cmd\`"
-          else
-            install_cmd=""
-            remediation="register the marketplace '$source' under extraKnownMarketplaces, then run \`claude plugin install $module@<alias> --scope project\`"
-          fi
-          ;;
-      esac
-      if [ -z "$match" ] || [ "$match" = "null" ]; then
-        note "declared module '$declared' is not installed here — $remediation"
-      else
-        ip=$(printf '%s' "$match" | jq -r '.installPath // ""' 2>/dev/null)
-        if [ -z "$ip" ] || [ ! -d "$ip" ]; then
-          note "declared module '$declared' has no installPath on disk — $remediation"
-        fi
-      fi
-    done <<<"$MODULES"
-  fi
+  printf '%s' "$RUNTIME_JSON" | jq -e 'type == "array"' >/dev/null 2>&1 || RUNTIME_JSON=""
 fi
+RUNTIME_PWD=$(pwd -P 2>/dev/null || pwd)
+# CLI stores plugins under the marketplace alias; we map source repo -> alias.
+SETTINGS_JSON="${SCRUMIA_SETTINGS:-.claude/settings.json}"
+[ -f "$SETTINGS_JSON" ] || SETTINGS_JSON=""
+while IFS= read -r declared; do
+  [ -n "$declared" ] || continue
+  module=${declared#*:}
+  source=${declared%%:*}
+  case "$declared" in
+    local:*)
+      [ -f "$SCRUMIA_DIR/modules/$module/.claude-plugin/plugin.json" ] ||
+        note "declared module '$declared' is not installed here — place it at .scrumia/modules/$module/ on this machine"
+      continue ;;
+    shared:*)
+      [ -n "$SHARED_DIR" ] && [ -f "$SHARED_DIR/$module/.claude-plugin/plugin.json" ] ||
+        note "declared module '$declared' is not installed here — drop a checkout in \$SCRUMIA_SHARED_DIR/$module/"
+      continue ;;
+  esac
+  [ -n "$RUNTIME_JSON" ] || continue
+  match=$(printf '%s' "$RUNTIME_JSON" | jq -r --arg mod "$module" --arg pwd "$RUNTIME_PWD" '
+    [ .[]
+      | select((.id // "") | startswith($mod + "@"))
+      | select(.enabled == true)
+      | .projectPath as $pp
+      | select(
+          (.scope // "") == "user"
+          or ($pp // "") == $pwd
+          or ($pp // "") != "" and ($pwd | startswith($pp + "/"))
+        )
+    ] | first // empty' 2>/dev/null)
+  alias=""
+  if [ -n "$SETTINGS_JSON" ]; then
+    alias=$(jq -r --arg src "$source" '
+      .extraKnownMarketplaces // {} | to_entries[]
+      | select((.value.source.repo // "") as $r | $r == $src)
+      | .key' "$SETTINGS_JSON" 2>/dev/null | head -n1)
+  fi
+  if [ -n "$alias" ] && [ "$alias" != "null" ]; then
+    remediation="run \`claude plugin install $module@$alias --scope project\`"
+  else
+    remediation="register the marketplace '$source' under extraKnownMarketplaces, then run \`claude plugin install $module@<alias> --scope project\`"
+  fi
+  if [ -z "$match" ] || [ "$match" = "null" ]; then
+    note "declared module '$declared' is not installed here — $remediation"
+  else
+    ip=$(printf '%s' "$match" | jq -r '.installPath // ""' 2>/dev/null)
+    if [ -z "$ip" ] || [ ! -d "$ip" ]; then
+      note "declared module '$declared' has no installPath on disk — $remediation"
+    fi
+  fi
+done <<<"$DECLARED"
 
 MOD_ROWS="" MOD_W=6
 while IFS=$'\t' read -r m params; do

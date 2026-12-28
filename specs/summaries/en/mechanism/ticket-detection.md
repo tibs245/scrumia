@@ -1,0 +1,19 @@
+- `serves` [c7e0bd77]: In a long session, a ticket you or the agent mention is not lost from view.
+- `named-in-a-prompt` [6509d307]: In a typed message, each number after a hash enters the table as not assessed. Untyped messages never yield one.
+- `reminder` [1c6dfc11]: A typed message naming a new ticket carries a reminder, marked with the module's name, asking the agent to record it.
+- `named-by-the-agent, unfinished-turn` [af098b77]: Only the final text of a completed turn is read: its tickets enter as not assessed. An interrupted or failed turn is not read.
+- `never-its-own-words` [95ec3f35]: The module ignores its own lines, marked with its name, even when pasted or quoted back.
+- `not-a-ticket` [0dbefa24]: Code, links, entities, numbers starting with zero and numbers longer than six digits never count as tickets.
+- `limit-colours` [176444ad]: Known limit: a colour written with digits only, not starting with zero, is read as a ticket, outside code.
+- `limit-final-text` [2d8e45ac]: Known limit: a ticket named in text written before a tool call, within the same turn, is missed.
+- `reminder-once` [ccf061c6]: A typed message naming new tickets asks the agent to record them, once.
+- `no-number-no-reminder` [5c7080a0]: A typed message with no ticket number passes unchanged.
+- `refused-prompt-keeps-the-reminder` [a0dec79f]: If the message is refused further on, the reminder goes with the next one.
+- `recorded-not-reminded` [d291801e]: A ticket the agent recorded gets no reminder when the person names it.
+- `untyped-prompt-not-read` [446936e0]: A message the person did not type is never read, whether it comes from a task, a peer, a trigger or another module.
+- `bridge-is-read` [de82382f]: A message sent through the remote bridge is read as typed, and so is one a module sends as the person.
+- `own-note-not-read` [77eacb25]: A note from the module, pasted into a message or quoted by the agent, counts for no ticket.
+- `code-and-links-not-read` [62512f21]: In a typed message, only the real ticket counts: code, links, entities and all-zero colours are ignored.
+- `agent-names-a-ticket, reminder-for-the-agents-ticket` [393c7ffc]: A ticket the agent names alone enters as not assessed, and gives a reminder to the first typed message only.
+- `unfinished-turn-not-read` [7038cb88]: A turn that was interrupted or failed adds nothing to the table.
+- `leading-zero` [4fce71a0]: A hash followed by a number starting with zero is not a ticket.

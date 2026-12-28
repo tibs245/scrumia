@@ -6,17 +6,21 @@ description: Audits one ScrumIA module against the anatomy rules a program canno
 # Auditing a module's anatomy
 
 The anatomy standard —
-[`features/business/module-anatomy/`](https://github.com/tibs245/scrumia/blob/main/features/business/module-anatomy/business.md)
+[`specs/bricks/feature/module-anatomy.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)
 — is one authority applied through two surfaces. The procedural check —
 `scrumia-module check` — takes what a program can decide from a module's tree alone. This
 skill takes the half that has to be read to be judged: whether a file answers one concern,
-whether an index still carries content, and whether the README's optional sections match
-what the module actually needs.
+whether an index still carries content, whether a paragraph restates another module's rule,
+whether an outward reference carries what the module needs or only its reason, and whether
+the README's optional sections match what the module actually needs.
 
 It is a checklist, not a review. Every question below is closed, names exactly one rule,
 and is answered from one file — never by holding the rest of the module in context. That
 is what lets it run on the cheapest model available, which is the condition of it running
 at all: an audit that costs as much as a review is one that gets run once and never again.
+
+The `rule` a finding cites is the identifier `scrumia-module check` prints for the same
+rule. The specs keep it in square brackets, after the rule's name.
 
 It writes nothing. Like the procedural check, it reports; it does not repair, reformat, or
 scaffold what it found missing.
@@ -38,7 +42,7 @@ If the module carries no README, stop: that is already `scrumia-module check`'s 
 ## Step 2 — Walk every file the module ships, one at a time
 
 For every file the module ships — each skill's `SKILL.md`, its `references/` or guide
-files, scripts, commands, the README itself — ask the six questions below, of that one
+files, scripts, commands, the README itself — ask the questions below, of that one
 file. Nothing here classifies a file first ("is this prose, or does it act, or is it a
 decision record?") before deciding which questions apply to it: every file gets every
 question, and most answer no to most of them.
@@ -90,10 +94,9 @@ Record which files answered yes to which, and to what.
 ### Q7 — If this file is `.claude-plugin/plugin.json`, do its publication fields, when present, resolve today? (`module-anatomy/BR-13`)
 
 `repository` and `homepage` are conditional fields. A manifest carrying neither raises no
-finding — the absence is the statement BR-13 takes as conformant, and the procedural
-check under AC-22 already enforces the closed set. The audit's half of BR-13 is the
-question neither surface can decide from the tree alone: a publication URL that resolves
-on the day the audit runs.
+finding — leaving them out is conformant, and the procedural check already enforces the
+closed set of fields. The audit's half of the rule is the question no program can decide
+from the tree alone: a publication URL that resolves on the day the audit runs.
 
 Fetch each present field's value once. A field that does not open — wrong host, moved,
 behind authentication, returning a non-success status the agent can read — is a finding
@@ -102,7 +105,25 @@ fails is the same finding. Caching past the run is not done: "the day the audit 
 snapshots the URL, and what it points at tomorrow is tomorrow's audit's question.
 
 - Finding: `{ module, file: ".claude-plugin/plugin.json", rule: "module-anatomy/BR-13", message: "field \`<name>\` does not resolve today → \`<value>\`" }`
-- No finding: the field is absent (conformant by BR-13) or fetched cleanly today.
+- No finding: the field is absent (conformant) or fetched cleanly today.
+
+### Q8 — Does a paragraph restate another module's rule instead of pointing at it? (`module-anatomy/BR-7`)
+
+A rule this module attributes to another one — "the tracker moves the card when…" — written
+out here is a second copy that goes stale without anyone being told. Naming the other module
+and the command or register that answers is a pointer, and raises nothing.
+
+- Finding: `{ module, file, rule: "module-anatomy/BR-7", message: "restates <the rule> of <module>" }`
+- No finding: the file states its own rules, or only points at another module's.
+
+### Q9 — Does the file need something that lives outside the module in order to apply a rule? (`module-anatomy/BR-12`)
+
+A link or a bare path in prose both count. A file that states the rule and points outward only
+for the reason behind it raises nothing; so does an external source cited with its licence,
+which nobody can vendor.
+
+- Finding: `{ module, file, rule: "module-anatomy/BR-12", message: "applies a rule it does not state, held at <reference>" }`
+- No finding: the rule is stated here, and what is outside only explains it.
 
 ## Step 3 — Compare the record against the README
 
@@ -120,7 +141,7 @@ Four comparisons, one per optional section:
 
 **The reverse direction is not this audit's.** A README section present where Step 2 found
 nothing is not flagged here — `module-anatomy/BR-4` requires an absent section to be true,
-not a present one to be necessary, and AC-14 tests only the omission.
+not a present one to be necessary.
 
 - Finding: `{ module, file: "README.md", rule: "module-anatomy/BR-4", message: "reads a setting <name> but carries no 'Settings it reads' section" }` (and the equivalent for the other three rows)
 
@@ -136,7 +157,7 @@ guardrail, not a threshold — judge what the extra lines are doing, never the c
 
 ## Report
 
-Report every finding from Steps 2, 3 and 4 in one list, each row carrying `module`, `file`,
+Report every finding from Steps 2 (Q1, Q2, Q7, Q8, Q9), 3 and 4 in one list, each row carrying `module`, `file`,
 `rule`, and one line of what was not met — the same four fields `scrumia-module check
 --json`'s `findings` array carries, so a consumer merges this list with the procedural
 check's without knowing which surface produced which row. Match its conventions exactly:

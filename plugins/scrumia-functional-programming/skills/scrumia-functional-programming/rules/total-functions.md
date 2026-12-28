@@ -25,6 +25,8 @@ A function whose input may not admit an output returns a value the caller can pa
 
 A function that calls another function inherits the callee's partiality: if the callee can fail, the caller can fail, and the caller is partial too. The signature names what the caller can fail with, and the type system follows the failure through every layer of the call graph. A function whose callees are total is itself total; a function whose callees are partial is partial, and the signature says so.
 
+A broken program is not an input. When something the program itself guarantees turns out false — a state its own code was never to reach, memory that is gone — no caller has an answer to give, and stopping is the honest end. What this rule refuses is stopping on a value a caller could have sent.
+
 The discipline is not "no function ever fails" — it is "no function fails without the signature saying so". A program where every failure is named at the type level is a program where the compiler tells the caller what can go wrong, and the caller decides what to do about it before the runtime does.
 
 ## Why

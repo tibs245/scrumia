@@ -1,0 +1,31 @@
+- `### choosing` [5b33c084]: Choosing a form: How a project picks the shape of its tickets.
+- `### judging` [006dd14e]: Judging a ticket: Who says whether a ticket is good enough.
+- `### gaps` [de8d7013]: When something is missing: Who decides, and what stays written.
+- `### writing` [55b52383]: How rules are written: One rule per file, and when it applies.
+
+- `value` [9fa10b6f]: Tickets look alike, whatever agent or tool made them. You read and pick them up without surprises.
+- `measure` [049f30e7]: We count tickets with no checkable result, or started despite a warning.
+- `declared-by-a-module` [de4a7c00]: The project sets the form of its tickets by choosing a module that holds it. The tracker displays it and asks that module for its verdict.
+- `form-and-tracker-change-apart` [cf028f8b]: Changing tracker keeps the same form, and changing form keeps the same tracker.
+- `one-rule-per-file` [33d1813f]: Each rule lives in its own file. A project removes or adds rules without editing any of them.
+- `judgement-ships-with-the-form` [37f72c4b]: The form says how to write a ticket and decides whether it meets that, in one module.
+- `judged-by-one-text` [bdee5b5c]: Starting a ticket and executing it answer the same question, written once.
+- `severity-from-the-caller` [f0177f30]: The form reports what is missing, and the caller decides whether it stops. Refinement may refuse a ticket that execution starts once a person agreed.
+- `someone-must-decide` [03bae574]: The form never refuses work, it reports the gap. The gap must be filled, or a person must authorise going on.
+- `authorisation-is-human-and-specific, verdict-and-answer-recorded` [436b961f]: An authorisation comes from a person, for one gap on one ticket. The verdict and the answer stay recorded on the ticket.
+- `nobody-there-stops-the-work` [8a73dc17]: With nobody to decide, the work stops and passes the gap on. It never goes on by itself.
+- `condition-answerable-without-the-rule` [26fb8c79]: Each rule says when it applies, from what the reader already knows: the project's modules, a setting, the ticket.
+- `unrecognised-condition-is-silent` [8dfa2f44]: A condition nobody recognises leaves its rule unapplied, with no error and no visible gap.
+- `bounded-by-title-body-labels` [87df3752]: A form asks only for a title, a body and labels. A richer form is allowed, but it says so and only suits some tools.
+- `a-second-form-sits-beside` [e2b405c7]: What this repository's own form holds is said elsewhere. A second form would sit beside it without repeating what both must meet.
+- `no-app` [50e82eb5]: No app carries this feature: a form module does, and the tracker module uses it.
+- `survives-a-change-of-tracker, tracker-states-no-form` [9e06131c]: After a tracker change, new tickets keep the same sections, and the tracker states none of its own.
+- `file-with-two-rules-is-a-defect` [f2779b48]: A file stating two rules is reported as a defect, never accepted as a group.
+- `one-text-at-both-moments` [9e67bcc0]: The text that allows starting a ticket is the same as the one that allows executing it.
+- `same-verdict-two-severities` [ce56ca68]: One gap gets the same verdict at refinement and at execution. Refusal or going on does not come from the form.
+- `fixed-or-authorised` [8e1b06b4]: When a gap is reported, it is filled, or a person authorised going on while naming that gap.
+- `unmet-condition-not-read, vague-condition-is-a-defect` [6ef4143a]: Without a testing module, the rule depending on it is not handed over. A vague condition such as "when relevant" is reported as a defect.
+- `nobody-to-decide` [0f83dd46]: With nobody available to answer, the work stops and escalates, with no authorisation inferred from silence.
+- `record-outlives-the-run` [d9f2eaef]: An execution interrupted before any other output leaves the verdict and authorisation readable on the ticket.
+- `too-rich-form-says-so` [7b106a77]: A form asking for more than a title, body and labels states which tools carry it. The project is warned when assembled.
+- `without-a-form, declared-and-not-read` [38a4913a]: Without a form, the least a ticket needs is still asked, and the report says so. A form that cannot be read is put to a person.

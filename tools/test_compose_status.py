@@ -219,6 +219,21 @@ settings:
 """
 
 
+def a_module(folder: Path) -> None:
+    (folder / ".claude-plugin").mkdir(parents=True)
+    (folder / ".claude-plugin" / "plugin.json").write_text("{}", encoding="utf-8")
+
+
+def project_with(body: str) -> tuple[Path, dict[str, str]]:
+    """A configuration whose `shared:` and `local:` folders are really there."""
+    root = Path(tempfile.mkdtemp(prefix="scrumia-project-"))
+    a_module(root / "shared" / "acme-conventions")
+    a_module(root / "modules" / "acme-docs-rules")
+    config = root / "config.yaml"
+    config.write_text(body, encoding="utf-8")
+    return config, {"SCRUMIA_SHARED_DIR": str(root / "shared")}
+
+
 def test_ac1_readable_and_names_what_is_plugged_in() -> None:
     print("AC-1 — reads well in a real terminal, names every module it runs")
     config = config_with(PROJECT_CONFIG)
@@ -306,11 +321,10 @@ def test_ac3_read_only_and_no_argument() -> None:
           str(set(before) ^ set(after))[:200])
 
     # A migrated config earns silence: a warning every run is a warning nobody reads.
-    migrated = config_with(MODULES_CONFIG)
-    code, out, err = run_piped(env_for(migrated, claude_stub=no_claude))
+    migrated, folders = project_with(MODULES_CONFIG)
+    code, out, err = run_piped(env_for(migrated, claude_stub=no_claude, **folders))
     check("a config on modules: says nothing on stderr", err == "", err.strip())
     check("and still prints its composition", "Demo" in out, out[:120])
-    os.unlink(migrated)
 
     retired = config_with(PROJECT_CONFIG)
     _, _, err = run_piped(env_for(retired, claude_stub=no_claude))
@@ -375,8 +389,8 @@ def test_ac17_the_key_carries_the_source() -> None:
     # CI-mode: no `claude` on PATH → runtime check skipped, so the migration-notice
     # assertion stays meaningful (a developer's runtime would emit its own notes).
     no_claude = stub_claude(None)
-    config = config_with(MODULES_CONFIG)
-    _, out, err = run_piped(env_for(config, COLUMNS="140", claude_stub=no_claude))
+    config, folders = project_with(MODULES_CONFIG)
+    _, out, err = run_piped(env_for(config, COLUMNS="140", claude_stub=no_claude, **folders))
 
     for key in ("tibs245/scrumia:scrumia-specs", "shared:acme-conventions",
                 "local:acme-docs-rules"):
@@ -389,7 +403,6 @@ def test_ac17_the_key_carries_the_source() -> None:
           "Modules this project declares" in out and "extends" not in out.split("App")[0])
     check("a module's params are shown beside it", "root=features" in out, out[:300])
     check("no migration notice for a config already on modules:", err == "", err.strip())
-    os.unlink(config)
 
     bare = config_with(UNSOURCED_CONFIG)
     _, out, _ = run_piped(env_for(bare, COLUMNS="140", claude_stub=no_claude))
@@ -447,6 +460,42 @@ def test_ac4_both_skills_end_by_running_it() -> None:
               "\n## Step" not in tail, "a later step follows the call")
 
 
+def test_every_source_and_every_app() -> None:
+    print("AC-22 — shared: and local: are found by their folder, and each app is checked")
+    body = """
+project:
+  name: "Demo"
+modules:
+  "shared:acme-conventions": {}
+  "local:acme-docs-rules": {}
+apps:
+  - name: "web"
+    path: "apps/web"
+    modules:
+      "tibs245/scrumia:scrumia-tdd": {}
+"""
+    with tempfile.TemporaryDirectory() as tmp:
+        project, shared = Path(tmp) / ".scrumia", Path(tmp) / "shared"
+        project.mkdir()
+        config = project / "config.yaml"
+        config.write_text(body, encoding="utf-8")
+        a_module(shared / "acme-conventions")
+        (project / ".env.local").write_text(f'SCRUMIA_SHARED_DIR="{shared}"\n', encoding="utf-8")
+        env = env_for(config, claude_stub=stub_claude("[]"))
+        env.pop("SCRUMIA_SHARED_DIR", None)
+        _, _, err = run_piped(env)
+        flat = " ".join(err.split())
+        check("a shared module in its folder is not reported", "shared:acme-conventions" not in flat, flat)
+        check("a local module with no folder is reported", "'local:acme-docs-rules' is not installed" in flat, flat)
+        check("an app's own module is checked", "'tibs245/scrumia:scrumia-tdd' is not installed" in flat, flat)
+
+        a_module(project / "modules" / "acme-docs-rules")
+        env = env_for(config, claude_stub=stub_claude(None))
+        env.pop("SCRUMIA_SHARED_DIR", None)
+        _, _, err = run_piped(env)
+        check("a local module in its folder is not reported", "local:acme-docs-rules" not in err, err)
+
+
 def test_ac22_runtime_cross_check() -> None:
     print("AC-22 — a declared module absent from the runtime is reported by name")
     # Stubbed `claude` makes the predicate deterministic across developer/CI machines.
@@ -468,11 +517,11 @@ def test_ac22_runtime_cross_check() -> None:
     all_installed = (
         f'[{{"id":"scrumia-specs@scrumia","version":"0.5.0","scope":"project",'
         f'"enabled":true,"installPath":"{cwd}","projectPath":"{cwd}"}},'
-        f'{{"id":"acme-conventions@scrumia","version":"0.1.0","scope":"user",'
-        f'"enabled":true,"installPath":"{cwd}"}},'
-        f'{{"id":"acme-docs-rules@scrumia","version":"0.1.0","scope":"project",'
-        f'"enabled":true,"installPath":"{cwd}","projectPath":"{cwd}"}}]'
+        f'{{"id":"scrumia-tdd@scrumia","version":"0.1.0","scope":"user",'
+        f'"enabled":true,"installPath":"{cwd}"}}]'
     )
+
+    in_project, folders = project_with(MODULES_CONFIG)
 
     cases = [
         ("an empty runtime fires the note for every declared module", empty, True),
@@ -480,13 +529,11 @@ def test_ac22_runtime_cross_check() -> None:
         ("an enabled entry scoped to another project fires the note", foreign_project, True),
         ("a missing installPath fires the note", enabled_no_installpath, True),
     ]
-    config = config_with(MODULES_CONFIG)
     for label, runtime_json, expect_note in cases:
         stub = stub_claude(runtime_json)
-        _, _, err = run_piped(env_for(config, claude_stub=stub))
+        _, _, err = run_piped(env_for(in_project, claude_stub=stub, **folders))
         fired = "is not installed here" in err or "has no installPath on disk" in err
         check(label, fired == expect_note, err.strip()[:200])
-    os.unlink(config)
 
     config = config_with(MODULES_CONFIG)
     stub = stub_claude(empty)
@@ -495,12 +542,10 @@ def test_ac22_runtime_cross_check() -> None:
           "Demo" in out and "scrumia-specs" in out, out[:120])
     os.unlink(config)
 
-    config = config_with(MODULES_CONFIG)
     stub = stub_claude(None)
-    _, _, err = run_piped(env_for(config, claude_stub=stub))
+    _, _, err = run_piped(env_for(in_project, claude_stub=stub, **folders))
     check("no `claude` on PATH skips the check silently",
           "not installed" not in err and "installPath" not in err, err.strip()[:200])
-    os.unlink(config)
 
     # The note names the install command with the marketplace alias from
     # extraKnownMarketplaces, not the source repo — the CLI stores the alias.
@@ -545,15 +590,13 @@ modules:
           err.strip()[:400])
     os.unlink(config)
 
-    config = config_with(MODULES_CONFIG)
     stub = stub_claude("error: connection refused")
-    _, out, err = run_piped(env_for(config, claude_stub=stub))
+    _, out, err = run_piped(env_for(in_project, claude_stub=stub, **folders))
     check("malformed runtime JSON is silently skipped",
           "not installed" not in err and "installPath" not in err,
           err.strip()[:200])
     check("stdout still prints when the runtime is malformed",
           "Demo" in out, out[:120])
-    os.unlink(config)
 
 
 def main() -> int:
@@ -570,6 +613,7 @@ def main() -> int:
     test_ac18_the_local_layer_is_reported_as_such()
     test_ac4_both_skills_end_by_running_it()
     test_ac22_runtime_cross_check()
+    test_every_source_and_every_app()
     print(f"\n{len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 

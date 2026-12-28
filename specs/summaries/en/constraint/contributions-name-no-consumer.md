@@ -1,0 +1,4 @@
+- `protects` [e58521b9]: Without it, each new module means editing the others, and a forgotten one works without the rule.
+- `origin` [f5fa62c1]: Skills used to copy other modules' rules, and nothing kept the copies equal. Modules now offer them as data.
+- `keyed-by-register, no-consumer-named` [7b9037d2]: A contribution is keyed by its register and names no skill, module or app.
+- `five-fields` [1f91acaf]: Each contribution states its name, type, when, a one-line summary and where its rule sits.

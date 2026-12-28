@@ -1,0 +1,48 @@
+{
+  "look": {
+    "icon": "database",
+    "colour": "red"
+  },
+  "about": {
+    "group": "code",
+    "says": "Fetch data and keep it fresh."
+  },
+  "commands": {
+    "scrumia-tanstack-query-scaffold": {
+      "says": "Write the calls of a new feature",
+      "group": "ticket",
+      "with": "<schema>"
+    }
+  },
+  "settings": {
+    "data_root": {
+      "says": "Folder of the calls",
+      "kind": "text",
+      "usual": "src/data"
+    },
+    "adapter": {
+      "says": "Library of the interface",
+      "kind": "choice",
+      "among": {
+        "react": "react",
+        "solid": "solid"
+      }
+    }
+  },
+  "links": {
+    "TanStack Query documentation": "https://tanstack.com/query"
+  },
+  "documentation": {
+    "TanStack Query guides": "skills/scrumia-tanstack-query/guides",
+    "TanStack Query decisions": "skills/scrumia-tanstack-query/decisions"
+  },
+  "words": {
+    "fr": {
+      "Fetch data and keep it fresh.": "Charger des données et les garder à jour.",
+      "Write the calls of a new feature": "Écrire les appels d'une nouvelle fonctionnalité",
+      "<schema>": "<schéma>",
+      "Folder of the calls": "Dossier des appels",
+      "Library of the interface": "Bibliothèque de l'interface"
+    }
+  }
+}

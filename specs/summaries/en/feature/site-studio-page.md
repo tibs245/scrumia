@@ -1,0 +1,17 @@
+- `### shown` [477b3265]: What the page shows: One window, and a real screen for each need.
+- `### download` [caae6518]: Getting the file: Where it is, which one to take, what to expect.
+
+- `value` [ae5bf0e2]: Somebody who never opens a terminal sees what the studio brings, and leaves with the right file.
+- `measure` [fc10077b]: GitHub counts the downloads of each file.
+- `how-to-use-it` [34191ea7]: Using the studio every day is explained in the documentation, not here.
+- `one-window-ten-needs` [7a0edf24]: One window shows the studio, a need at a time. The list above it leads straight to yours.
+- `real-screens, pictures-in-every-form` [ae4582c1]: The pictures come from the real studio, in both languages and both themes.
+- `release-page` [b0b5a9e1]: Every download leads to the latest version on GitHub.
+- `which-file, names-match-the-release` [38980646]: A table says which file to take for each system. A test compares it with the files really made.
+- `honest-about-the-state` [82e5c76a]: The page says that the files are not signed, and which systems were tried.
+- `agents-command-too` [78cac6de]: The command agents need is in the same place.
+- `finds-the-file` [9d6af030]: At the end of the page you know which file to take, and one click leads to it.
+- `warned-before-opening` [da577084]: You read about the warning of your system before you meet it.
+- `slides-on-demand, follows-the-window` [ceddcdbb]: The window slides when you ask, never by itself. Mouse, finger and keyboard all work.
+- `says-where-one-is` [40f6f789]: The bar says which screen you see, and how many there are.
+- `readable-when-projected` [d189d2ae]: The window is large enough to be read by a whole room.

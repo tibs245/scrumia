@@ -1,0 +1,15 @@
+- `### writing` [6acea1ec]: Writing a contract: What a contract is and when it is written.
+- `### exchange` [05a304bf]: What is sent and answered: The fields, the reasons to say no and the examples.
+
+- `serves` [d6c655da]: Two teams exchanging data start from the same page. The same examples check their work.
+- `origin` [2289c8a0]: What one app sent was only written in the code of the other.
+- `contract-file` [68b11470]: A contract is one file, for one thing that is asked for or announced.
+- `both-sides, effect` [e37c0758]: It says which app answers, which ones ask, and whether it only reads or changes something.
+- `sends-and-receives, refusals` [b8305387]: It says what is sent, what comes back, and each reason to refuse.
+- `examples` [46e42120]: Its examples become the tests of both sides.
+- `kind-of-data` [2cab5353]: A kind of data is a set of fields, an exact list, or one value that is the same everywhere.
+- `written-before-the-code` [0d5d9b7f]: It is written by hand when the feature is designed, and the code follows.
+- `names-no-technology` [309073c0]: It names no technology. The one that is used is a setting of the project, and changing it changes no contract.
+- `standard-file-comes-out, openapi-keeps-the-limits, graphql-says-the-same, no-file-from-a-wrong-contract` [83328f02]: An OpenAPI or GraphQL file comes out of the contracts, with their limits. No file comes out while there is an error.
+- `something-can-exist-first, never-first-refused` [2b6be85d]: Two kinds of data that each need the other first are an error: neither could ever be made.
+- `nothing-left-to-guess` [5fea8489]: What a contract lacks is an error. A refusal without an example is a warning.

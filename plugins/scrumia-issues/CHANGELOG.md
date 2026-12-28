@@ -2,6 +2,18 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+
+### Changed
+- The README drops a known limit: `scrumia-questions` no longer writes its numbers like
+  tickets.
+- The README cites its criterion by name.
+
 ## [0.1.2] - 2026-10-10
 ### Fixed
 - The colour of a status in the pane is derived from the tracker's columns (the done column

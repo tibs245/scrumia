@@ -57,6 +57,32 @@
 
   --ok: light-dark(#16704F, #54CE94);
 
+  /* Areas. A project groups its features, and each group keeps one hue wherever it
+   * shows. Never alone: an icon and a name always say the same thing. The four hues
+   * keep clear of the accent and of both actors, and stay apart for colour-blind
+   * readers; slate is the fifth, for what needs no hue. */
+  --area-violet: light-dark(#6529A9, #AF7AFE);
+  --area-gold: light-dark(#926E10, #C39308);
+  --area-pink: light-dark(#B22578, #ED60AC);
+  --area-green: light-dark(#3C5F00, #768B09);
+  --area-slate: light-dark(#56616E, #94A3B3);
+
+  /* Kinds of brick, in the studio. The strongest colour of a page: by day whole heads
+   * are laid on it in white, by night the head is only tinted with it, and its mark wears it
+   * whole. Each clears body text on --surface.
+   * None is an area's. Never alone: the shape of the frame and the word say it too, which
+   * is what tells teal from blue for a reader who sees neither. */
+  --kind-teal: light-dark(#0B7A6F, #3FD0BC);
+  --kind-red: light-dark(#B3261E, #FF8A7E);
+  --kind-blue: light-dark(#1B6FC2, #2FA0E6);
+  --kind-ink: light-dark(#1C2733, #E3E9F0);
+
+  /* The ways through the screens. Never alone: the first is a whole line, the second a
+   * dashed one, the third a dotted one, and each has its picture and its words. */
+  --way-expected: var(--ok);
+  --way-alternative: var(--area-violet);
+  --way-failure: var(--kind-red);
+
   /* Elevation. On navy a shadow is invisible, so depth is carried by the surface
    * step and a hairline; the shadow only deepens what is already there. A shadow's
    * colour is the absence of light rather than a palette entry, which is why these
@@ -185,6 +211,7 @@
   --dur-3: 420ms;   /* an element arriving */
   --dur-4: 700ms;   /* a sequence completing */
   --dur-5: 1400ms;  /* a full summon-and-resolve cycle — Hop's whole life */
+  --dur-fallback: 6s; /* not a movement: how long content may stay hidden when no script arrives */
   --ease-summon: cubic-bezier(0.2, 0.9, 0.3, 1.18);
   --ease-resolve: cubic-bezier(0.45, 0, 1, 1);
   --ease-move: cubic-bezier(0.4, 0, 0.2, 1);

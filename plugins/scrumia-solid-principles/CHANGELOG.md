@@ -3,11 +3,24 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-28
 ### Added
+- `rules/closest-common-place.md` — a file lives beside the only thing that uses it, else in the
+  closest folder shared by all that do, else in one meant for everyone.
+- `scrumia-place` — names each file kept away from that place, and where it belongs. The settings
+  `generic` and `assembles` name the folders this does not hold for (#490).
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
 - `extends.json` — the five principles and the over-application refusal are contributed
   to the `implement`, `review` and `audit` registers.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
 
 ### Changed
+- Wording: an app lists the module in its `modules`.
 - **Breaking — this module is now `scrumia-solid-principles`, renamed from `scrumia-practice-solid`.**
   There is no category of module and no vocabulary naming one, so the prefix that
   named one is gone ([ADR-0024](https://github.com/tibs245/scrumia/blob/main/docs/adr/0024-no-category-of-module.md)).
@@ -17,12 +30,14 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   `scrumia-extends --settings`, like every other module's.
 - `README.md` — addressed to whoever is deciding whether to run this module, not to the
   agent that already does: what it answers, what it refuses, what it ships.
+- The command that reads this module's settings names `settings.practices.scrumia-solid-principles`,
+  so a value still written there is read; `scrumia-extends` is now a declared dependency (#490).
 
 ### Deprecated
 - `settings.practices.scrumia-solid-principles` and `.scrumia/practices/scrumia-solid-principles.md` — read for now.
   Use this module's own `params:` and `.scrumia/overrides/scrumia-solid-principles.md`; both retired
   names go in the release that closes the window
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md) fixes.
+  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md) fixes.
 
 ## [0.4.0] - 2026-08-10
 ### Added

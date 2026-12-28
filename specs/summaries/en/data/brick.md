@@ -1,0 +1,44 @@
+- `### file` [53c5f40d]: The shape of the file: What the file holds and how each line is written.
+- `### looks` [5628bf0e]: Pictures, areas and drawings: The picture, the area and the sketch of a brick.
+- `### saying` [b9f5ae31]: What a brick must say: Why it exists, what it covers and what it never cites.
+- `### proving` [0af35f43]: Criteria and what they prove: How a criterion is checked and which rules it shows.
+- `### including` [12870cba]: Including other bricks: Using a shared brick, and replacing one of its rules.
+
+- `serves` [a5cc970c]: Writers and readers of specs find each piece of information in the same place.
+- `origin` [9c6475db]: Shared rules were written several times, and fixing one copy left the others.
+- `file, head` [fac61dd3]: A brick is one Markdown file of one of five kinds. Its head holds a title, then optional lines: picture, area, parameters, included brick, where its screen leads, sketch and its sizes, draft, impact and usage. A contract adds who answers and who asks.
+- `icon` [76617c60]: A picture comes from the studio's family of pictures, chosen for what the brick is about. Without one, the brick shows its kind's picture.
+- `drawing` [d372ff60]: A sketch is an HTML fragment whose elements each name the rule they draw, from the brick or from one it includes.
+- `areas` [0e4ee092]: The project lists its areas in display order, one line each with icon, name, colour and scope. Without that list, areas show by name.
+- `facts` [e6aa27ae]: Each fact is one line under a section: a name, an optional case, former names, for a criterion the rules it checks, then the text. A rule may also name the aspects it answers. One line each keeps branches from conflicting.
+- `case` [448a94b9]: A criterion is nominal, limit or accessibility. A rule is essential when lacking it loses something, misleads, or makes the feature useless. Only a few per feature.
+- `sections` [c025c2c1]: The sections are Why, Scope, Rules, Screen, Contract, Data, Technical and Criteria. A contract adds what is sent, received and refused, and a kind of data its fields or its values. An absent section means there is nothing to say. An optional one holds the evaluations, given only on request.
+- `marks-are-optional` [0105c543]: Evaluations are never asked for. The maturity module alone counts and shows them. One of their lines may bear the same name as a rule.
+- `nothing-outside-the-format` [ad0916cc]: A line the tool cannot place is an error: no one would see it, and an approval would erase it.
+- `only-a-feature-has-an-area` [5c41fee2]: Only a feature has an area, a few words the project picks. A shared brick has none, since it belongs to every feature that includes it.
+- `a-feature-says-why` [4d5ec54f]: Every feature has at least one Why and one criterion. A parent may leave the criteria to its parts.
+- `scope-apart-from-rules` [bcc7e2ed]: What a brick covers, and what it leaves to others, is written apart from its rules. Agents always read it.
+- `groups` [e607c581]: Rules that go together form a group with a name. The same group gathers its rules, its screens and its criteria. Its title may say which aspect it answers.
+- `overwrite-is-written` [110dbc64]: A feature may replace a shared rule by its own, by writing it down. Two replacements of one rule are refused until one wins.
+- `a-parent-names-its-parts` [e936588b]: A feature made of others names them. Each one belongs to a single parent, in the same area.
+- `a-shared-brick-says-why` [4cbd659d]: What a shared brick protects or serves is always written, for a contract too. Where it comes from is written when it is known, never guessed.
+- `a-criterion-can-fail` [56aa0887]: A criterion describes a situation that can turn out false, and names the test that proves it, or says how it is checked without one.
+- `no-ticket` [c60696f8]: A brick never cites a ticket, since the tracker holds them.
+- `built-debt-and-end-are-said, built-where-it-exists` [78374ef0]: A feature says where it is built, what it still owes, and whether it is kept as a draft or is to go. Its state is worked out from the rest.
+- `sketch-draws-real-rules` [089712ce]: A sketch naming a rule its brick lacks is an error, and the rules it has are numbered in drawing order.
+- `read-and-written-unchanged` [1a48d8a4]: A well-formed brick, read then written, comes back identical.
+- `area-on-a-shared-brick-refused` [8343f862]: A shared brick that names an area is an error.
+- `unknown-icon-refused` [232f89a1]: A picture outside the family is an error, and two bricks sharing one is a warning.
+- `unknown-area-refused` [759867e4]: A feature naming an area the project does not list is an error that names that area.
+- `loose-sentence-refused, incomplete-feature-refused` [ab3ff3e4]: A sentence outside any fact is an error naming its line, and so is a feature missing its Why or its criterion.
+- `overwritten-rule-left-out, overwrite-of-nothing-refused, two-overwrites-refused` [5ab1eca7]: A replaced rule is no longer read there. Replacing a rule that does not exist, or twice, is refused.
+- `scope-is-marked` [f4c2e56c]: Each line of a scope says whether it is in or out.
+- `shared-brick-without-why-is-said` [568d3155]: A shared brick without its reason is a warning, not an error.
+- `sizes` [66031f66]: A drawing says the screens it is made for: phone, half screen, whole screen. Without it, all three.
+- `sizes-are-known` [b142716e]: A size that does not exist, out of order, or without a drawing is an error.
+- `rewritten-as-read` [6e1529e9]: A correct brick, read then written again, stays the same.
+- `includes-hold` [fd83bb68]: A brick includes only bricks that exist, with all they ask for, and never itself.
+- `a-criterion-says-what-it-proves, proof-of-nothing-refused` [85e27d07]: Each criterion names the rules it checks. A wrong name is an error, and a missing one is a warning.
+- `one-parent-only` [1117bd8e]: A feature with two parents, or that contains itself, fails the check.
+- `group-keeps-its-name` [a8065d68]: A group with two titles, or groups in another order, is refused with the line at fault.
+- `assessment-without-the-module` [68a302dd]: Without the maturity module, a brick keeps its assessment as it is written.

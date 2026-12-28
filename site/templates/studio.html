@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+{{>head}}
+</head>
+<body>
+
+{{>header}}
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">{{page_kicker}}</p>
+  <h1>{{hero_title}}</h1>
+  <p class="lead">{{hero_intro}}</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{{@releases}}">{{download}}</a>
+    <a class="btn btn-ghost" href="#download">{{cta_which}}</a>
+  </div>
+</header>
+
+<section id="tour" class="tour">
+  <h2>{{tour_title}}</h2>
+  <p>{{tour_p}}</p>
+  <nav class="tour-uses" aria-label="{{tour_nav}}">
+    <div>
+      <p class="label-register">{{tour_read_group}}</p>
+      <ul>
+        <li><a href="#find">{{find_title}}</a></li>
+        <li><a href="#read">{{read_title}}</a></li>
+        <li><a href="#journeys">{{journeys_title}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">{{tour_decide_group}}</p>
+      <ul>
+        <li><a href="#decide">{{decide_title}}</a></li>
+        <li><a href="#agree">{{agree_title}}</a></li>
+        <li><a href="#reach">{{reach_title}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">{{tour_move_group}}</p>
+      <ul>
+        <li><a href="#edit">{{edit_title}}</a></li>
+        <li><a href="#share">{{share_title}}</a></li>
+        <li><a href="#weigh">{{weigh_title}}</a></li>
+        <li><a href="#apps">{{apps_title}}</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="window" data-tour>
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="window-name" aria-live="polite" aria-atomic="true"><span class="window-title">ScrumIA Studio</span> <span class="window-count"></span></p>
+      <span class="window-moves">
+        <button type="button" data-move="-1" aria-label="{{tour_previous}}">←</button>
+        <button type="button" data-move="1" aria-label="{{tour_next}}">→</button>
+      </span>
+    </div>
+    <div class="window-track" role="region" tabindex="0" aria-label="{{tour_track}}">
+      <figure class="window-view" id="find">
+        <picture>
+          <source srcset="{{@root}}assets/studio/features-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/features-{{@lang}}-light.webp" alt="{{find_alt}}" width="1200" height="700">
+        </picture>
+        <figcaption><h3>{{find_title}}</h3><p>{{find_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="read">
+        <picture>
+          <source srcset="{{@root}}assets/studio/feature-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/feature-{{@lang}}-light.webp" alt="{{read_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{read_title}}</h3><p>{{read_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="journeys">
+        <picture>
+          <source srcset="{{@root}}assets/studio/journeys-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/journeys-{{@lang}}-light.webp" alt="{{journeys_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{journeys_title}}</h3><p>{{journeys_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="decide">
+        <picture>
+          <source srcset="{{@root}}assets/studio/question-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/question-{{@lang}}-light.webp" alt="{{decide_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{decide_title}}</h3><p>{{decide_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="agree">
+        <picture>
+          <source srcset="{{@root}}assets/studio/contract-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/contract-{{@lang}}-light.webp" alt="{{agree_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{agree_title}}</h3><p>{{agree_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="reach">
+        <picture>
+          <source srcset="{{@root}}assets/studio/relations-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/relations-{{@lang}}-light.webp" alt="{{reach_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{reach_title}}</h3><p>{{reach_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="edit">
+        <picture>
+          <source srcset="{{@root}}assets/studio/edit-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/edit-{{@lang}}-light.webp" alt="{{edit_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{edit_title}}</h3><p>{{edit_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="share">
+        <picture>
+          <source srcset="{{@root}}assets/studio/branches-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/branches-{{@lang}}-light.webp" alt="{{share_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{share_title}}</h3><p>{{share_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="weigh">
+        <picture>
+          <source srcset="{{@root}}assets/studio/analysis-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/analysis-{{@lang}}-light.webp" alt="{{weigh_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{weigh_title}}</h3><p>{{weigh_p}}</p></figcaption>
+      </figure>
+      <figure class="window-view" id="apps">
+        <picture>
+          <source srcset="{{@root}}assets/studio/modules-{{@lang}}-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="{{@root}}assets/studio/modules-{{@lang}}-light.webp" alt="{{apps_alt}}" width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>{{apps_title}}</h3><p>{{apps_p}}</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <h2>{{uses_title}}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{use_th_want}}</th><th>{{use_th_where}}</th></tr></thead>
+      <tbody>
+        <tr><td>{{use1_want}}</td><td>{{use1_where}}</td></tr>
+        <tr><td>{{use2_want}}</td><td>{{use2_where}}</td></tr>
+        <tr><td>{{use3_want}}</td><td>{{use3_where}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="format">
+  <h2>{{format_title}}</h2>
+  <p>{{format_p1}}</p>
+<pre><code>{{format_example}}</code></pre>
+  <p>{{format_p2}}</p>
+</section>
+
+<section id="download">
+  <h2>{{dl_title}}</h2>
+  <p>{{dl_p}}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{dl_th_os}}</th><th>{{dl_th_file}}</th><th>{{dl_th_open}}</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td>{{dl_win_file}}</td><td>{{dl_win_open}}</td></tr>
+        <tr><td>Mac</td><td>{{dl_mac_file}}</td><td>{{dl_mac_open}}</td></tr>
+        <tr><td>Linux</td><td>{{dl_linux_file}}</td><td>{{dl_linux_open}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{{@releases}}">{{dl_cta}}</a>
+  </div>
+  <div class="note">
+    <span class="note-title">{{dl_note_title}}</span>
+    <p>{{dl_note_p}}</p>
+  </div>
+  <h3>{{dl_agents_title}}</h3>
+  <p>{{dl_agents_p}}</p>
+  <p><a href="https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it">{{dl_build}}</a></p>
+</section>
+
+</main>
+
+{{>footer}}
+
+<script defer src="{{@root}}assets/tour.js"></script>
+</body>
+</html>

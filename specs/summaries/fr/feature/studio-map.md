@@ -1,0 +1,61 @@
+# Le studio : lire une brique et ses relations [b197f0a0]
+
+- `### page` [c41ea20a]: Lire une brique: Ce que montre la page d'une fonctionnalité ou d'une brique partagée.
+- `### sorting` [ef1a15fe]: Choisir quoi lire: L'ordre des listes, et comment en montrer plus ou moins.
+- `### ties` [6c74513a]: Les liens d’une brique: Les dessins qui montrent quelles briques vont ensemble.
+- `### impact` [e1e394a3]: Avant de changer quelque chose: Ce qu'un changement toucherait, et quoi faire d'abord.
+- `### window` [78015a65]: La fenêtre et sa copie: D'où les fichiers sont lus, et la copie qui s'ouvre dans un navigateur.
+
+- `value` [b5c8aa65]: La personne qui conçoit voit ce qu'un changement touche, sans ouvrir les fichiers un par un.
+- `measure` [d4a4d79c]: Pas mesuré aujourd'hui : on juge sur un vrai travail de conception.
+- `map` [bb4dd4ef]: Les briques partagées sont à gauche, les fonctionnalités à droite. Survoler une brique, ou l'atteindre au clavier, allume ce qui s'y rattache, directement ou non.
+- `brick` [93feb0ae]: Une brique s'ouvre sur sa raison d'être, sa place dans l'arbre et sa fiche chiffrée, à côté de là où elle en est. Relations, poids et tickets sont dans d'autres onglets.
+- `every-rule` [6a73bcd9]: Toutes les règles de la fonctionnalité sont sur sa page, celles des briques incluses aussi, lues avec ses valeurs. Chaque ligne porte l'image de sa brique.
+- `rules-and-their-criteria, criterion-leads-to-its-rule` [37933ad3]: Chaque règle montre quelles vérifications la prouvent, ou qu'aucune ne le fait. Chaque vérification ramène à ses règles.
+- `rule-page-shows-its-use` [5669714a]: La page d'une règle partagée nomme ses critères et toutes les fonctionnalités qui la suivent. Une partie est marquée dans l'arbre de son parent. Un parent mis à plat montre les règles de ses parties.
+- `one-rule-one-page` [4cdcba5b]: Chaque règle et chaque critère a sa page : ce qu'il dit, pourquoi, ce qui le prouve ou ce qu'il prouve, et qui le suit.
+- `why-a-rule, rule-says-why` [219f1bf8]: Une règle dit pourquoi elle existe : la décision prise, ou le but de la fonctionnalité.
+- `why-a-shared-brick` [33c9bdaf]: Chaque brique partagée dit d'abord ce qu'elle protège ou à quoi elle sert, et d'où elle vient. Puis ce qu'elle demande.
+- `read-by-subject` [24fb17db]: Une page se lit par sujet : chaque groupe de règles montre son nom et une phrase, et s'ouvre. Un groupe n'est pas une fonctionnalité.
+- `replaced-rules-are-hidden, replaced-rule-crossed-out` [dd24964e]: Une règle remplacée pour cette fonctionnalité est cachée. Un choix l'affiche barrée, avec celle qui la remplace.
+- `general-view-then-flat` [875ff9e9]: Une fonctionnalité parente montre ses parties et à quoi sert chacune. Mise à plat, elle montre tout leur contenu sur une seule page.
+- `place-in-the-tree, tree-and-group-in-sight` [644f344d]: Chaque page montre l'arbre autour de ce qu'on lit : ce qui est au-dessus, l'élément lui-même, puis ce qui est en dessous. Rien à déplier.
+- `one-group-one-page` [4f192b63]: Un groupe de règles a sa propre page, avec tout ce qu'il contient et ce qui le prouve. Dans la fenêtre, on le modifie depuis là.
+- `scope-is-folded` [a5b179fe]: Le périmètre reste replié : un clic l'ouvre.
+- `where-it-belongs` [4953e147]: Une brique partagée dit où est sa place, d'une seule fonctionnalité à tout le produit.
+- `lists-in-order` [72871a59]: Les listes suivent un ordre fixe : règles, contraintes, contrat et données, critères d'acceptation, technique. L'essentiel vient en premier. Une règle dessinée se lit à côté du croquis.
+- `types-stand-out` [1fde74cd]: Chaque type porte sa couleur, son cadre et son image en tête de liste, avec son nom, ce qu'il répond et son nombre de lignes.
+- `origin` [05b0b278]: Une règle apportée par un module le nomme, avec sa couleur et son image. Les autres sont de ce projet.
+- `show-and-hide` [fa39f1a0]: Chaque type peut être caché ou montré, et chaque origine s'il y en a plusieurs. Le panneau qui les choisit se replie.
+- `length` [7bf634d1]: Le résumé en mots simples s'ouvre sur les règles mot pour mot. Le titre les nomme, la vue complète les montre toutes, et une règle sans résumé montre son titre.
+- `old-summary-is-said` [507fcad1]: Un résumé dont les règles ont changé depuis est marqué à relire, et reste affiché.
+- `numbered-sketch` [e2bbf862]: Le croquis accompagne les règles qu'il dessine, reliées par un numéro. Ses cadres distinguent une carte, une section et un détail. On le voit à chaque taille d'écran, ou en grand, sans rien autour.
+- `readers` [4ef7b3e0]: Des lectures toutes prêtes choisissent les types à montrer pour un lecteur produit, un développeur ou un testeur. Une seule carte, au-dessus des listes, réunit tous ces choix ; repliée, elle dit ce qui est choisi.
+- `relations` [11361cee]: Une brique est au centre, entourée de ce qu'elle inclut et des fonctionnalités qui la partagent.
+- `see-also, close-without-a-link` [f2693939]: En bas d'une page, « Voir aussi » nomme ce qui dit une chose proche ailleurs, quand rien ne les relie encore.
+- `ties-are-told-apart` [3b1d9575]: Ce que deux fonctionnalités partagent est nommé ou montré par ses symboles. Celles qui suivent seulement la même contrainte sont listées à part : cela ne suffit pas à les faire fonctionner ensemble.
+- `narrow-screen` [7e7808f1]: Sur un écran étroit, les traits disparaissent et les colonnes s'empilent. Tout reste accessible.
+- `local` [5dbd1a3c]: La fenêtre relit un dossier de votre ordinateur quand vous revenez dessus. Elle n'utilise le réseau que pour ce qui le demande. Un modèle situé sur un autre ordinateur reçoit les textes qu'il compare, et vous en êtes prévenu.
+- `code-not-read` [e5cb2b1d]: Cette vue d'un changement vient des specs. Le code n'est pas regardé.
+- `copy` [b2b8915b]: Les mêmes écrans peuvent être enregistrés en un seul fichier, ouvert dans un navigateur. Il ne change rien et n'appelle aucune adresse.
+- `every-brick-is-on-the-map` [82d2fca9]: Sur un dossier de spécifications en briques, la carte montre chaque brique.
+- `markup-stays-text` [2300a086]: Un fait contenant du balisage s'affiche comme texte dans la copie en un fichier, sans pouvoir casser la page.
+- `narrow-screen-fits` [7eb0ddca]: Sur un écran de 390 pixels, aucun écran ne défile latéralement.
+- `keyboard-lights-the-map` [85366121]: Sur la carte, une brique atteinte au clavier allume ce qui s'y rattache, même si la page défile sous une souris immobile.
+- `brought-rules-are-shown` [4ce25503]: Une fonctionnalité qui inclut des briques partagées montre chaque règle qui la concerne, une seule fois.
+- `shared-brick-tells-its-reason` [fb629e8d]: Sa raison se lit sur sa page, dans le panneau et sous chacune de ses règles.
+- `ordered-lists` [7fa1f07c]: Sur la page d'une fonctionnalité, les types gardent leur ordre, l'essentiel en tête. Une ligne nomme son origine quand un module l'apporte.
+- `origin-hidden` [2edb8392]: Quand un module est caché, il ne reste que les règles du projet.
+- `summary-opens-on-its-rules` [6ba133a3]: Un résumé ouvert affiche les règles qu'il résume, mot pour mot.
+- `hidden-until-asked` [271cea5a]: Un type caché sur une brique reste caché sur la suivante, et un seul bouton le rend visible.
+- `relations-both-ways` [dd9d9359]: Les relations d'une fonctionnalité dessinent ce qu'elle inclut et les fonctionnalités qui le partagent, reliées par des traits.
+- `constraint-is-a-loose-tie` [d4a445db]: Une fonctionnalité qui suit seulement la même contrainte est listée à part, avec le nom de cette contrainte.
+- `the-copy-asks-nobody` [3bfeb440]: Un dessin qui nomme une adresse extérieure n'obtient rien d'elle.
+- `counts-agree, same-figures` [72e28677]: La fiche et les têtes de liste montrent les mêmes chiffres, sous les mêmes noms.
+- `read-again-on-return` [14005963]: Revenir sur la fenêtre relit le projet, même si elle était seulement à côté d'une autre.
+- `drawing-alone` [7e13c048]: Vu en grand, un dessin prend toute la fenêtre. Échap ramène à la page.
+- `what-a-change-reaches, impact-is-counted` [622b007b]: La page dit ce qu'un changement toucherait : les fonctionnalités, celles sans test, les applications et les contrats.
+- `circles-are-shown, circle-said-once` [796131ba]: Des applications ou des données qui dépendent les unes des autres en boucle sont montrées une fois, avec une façon d'en sortir.
+- `advice-before-a-change, advice-has-its-reason` [f571b5b4]: Elle dit ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.
+- `half-written-file, broken-meanwhile` [f1a3675c]: Un fichier qu'un agent a laissé à moitié écrit ne vide pas la fenêtre : le reste s'affiche, et « À faire » dit quel fichier corriger.
+- `read-at-once, thousand-bricks` [25c25a11]: Même un très grand projet est lu en moins d'une seconde.

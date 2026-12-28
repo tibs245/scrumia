@@ -14,9 +14,9 @@ A `sprint-fast` sprint is the normal sprint with two changes:
   tip. The orchestrator alone autosquashes, exactly once, after every ticket
   worktree is closed and no ticket branch cut from the sprint branch is live.
 
-The rule is stated once in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *sprint-fast*. This skill cites it and owns the steps that differ from
-`scrumia-sprint` — Steps 1–3 of the normal sprint are not restated here.
+The rule is stated once in [`specs/bricks/mechanism/sprint-fast.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md). This skill cites it and owns the steps that differ from
+`scrumia-sprint` — Steps 1–3 of the normal sprint are not restated here. A sprint the
+person stops is handled as `scrumia-sprint` says at its top.
 
 ## Steps 1–3 are the normal sprint's — cite, don't restate
 
@@ -39,8 +39,12 @@ apply unchanged:
 not by `scrumia-ticket`, because the orchestrator is the one that decided this
 is a sprint-fast sprint. The label is what tells the gather and the
 retrospective where to find the gate-2 record (the sprint PR, not each
-ticket's issue), and the absence of it is the failure `features/business/github-tracking/`
-AC-42 names by name. Add the label here, before any ticket worktree is cut.
+ticket's issue), and the absence of it is the failure
+[`missed-label-reads-as-not-run`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md)
+names. Add the label here, before any ticket worktree is cut.
+
+Once the human has launched, the cards of the batch move to `selected`, as the start of
+Step 4 of `scrumia-sprint` says.
 
 ## Step 4 — Create and push the sprint branch, once
 
@@ -50,8 +54,7 @@ Step 5 cuts a worktree. Step 11 below marks that draft ready; it opens nothing.
 
 Step 4a of `scrumia-sprint` — the sprint branch itself — applies unchanged. The
 trigger, the obligation, the close form, and the deletion rule are stated once
-in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *The sprint branch*; this skill cites it.
+in [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md); this skill cites it.
 
 ```bash
 git fetch origin <default-branch>
@@ -79,24 +82,21 @@ the ticket's effective review policy to "none, the verdict will land on the
 sprint PR." The instruction travels with the dispatch, in the deviation slot
 `scrumia-sprint` Step 4 already names for other model-or-split refusals:
 
-```bash
-scrumia-ticket <n> --review skipped
-```
+> Execute ticket <n>. Do not spawn the role review at Step 6: its verdict lands on the
+> sprint PR. Record it in the gate-2 trace.
 
-A skill reading this argument runs its diff through the role routing logic and
+It is said in words: `scrumia-ticket` takes a ticket number and no option. The execution runs its diff through the role routing logic and
 records the result in the gate-2 trace, but does not spawn the role review;
 the trace's `not_run` cause is "sprint-fast review skipped, verdict on sprint
 PR". The trace is internal — the issue carries no verdict comment, and the
-gate-2 completeness check (`features/business/dev-flow/` AC-18) reads the
+gate-2 completeness check ([`outcome-is-recorded`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) reads the
 sprint PR for the carrier instead.
 
 ## Step 6 — Wait for every ticket to merge into the sprint branch
 
-Each ticket's PR targets `sprint/<slug>` per `features/business/dev-flow/`
-§ *The sprint branch* and merges on green CI alone. **Green means gate 1 at the levels
-that gate runs**: every unit test of the touched app, and of the integration tests only
-those the diff impacts — no full integration suite and no journey here, per [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when*. Same after a rebase: a lot that rebases on the sprint
+Each ticket's PR targets `sprint/<slug>` per `specs/bricks/mechanism/sprint-branch.md` and merges on green CI alone. Until the global review has run, a merged ticket is reported as `pending global review`, in those words, never as approved. **Green means gate 1 at the levels
+that gate runs**: the unit tests of the features and code the diff touches and of what relies on
+them, in whichever app they are, and of the integration tests only those it impacts — no full integration suite and no journey here, per [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md). Same after a rebase: a lot that rebases on the sprint
 branch re-runs that same selection, and a level it skipped is named with its reason in
 its report. This skill names no cadence of its own. The intermediate state — a
 ticket's PR merged into the sprint branch while the sprint is not yet
@@ -118,8 +118,9 @@ branch itself. The review runs once on the aggregate.
 **The reviewers are the union of gate 2's answers over each ticket's own file
 set.** Each ticket's file set is still knowable because its PR is merged, not
 lost — the routing table in `scrumia-review` applies per ticket and the
-reviewers are the union. A single ticket touching a business feature draws the
-business role for the whole review; a `scope/S` ticket draws no one.
+reviewers are the union. A single ticket with a business impact draws the
+business role for the whole review; a small and obvious one
+draws no one.
 
 **The review reads the aggregate against the sprint design first** — the draft
 sprint PR's body and the design commit's spec edits: is the aggregate what the
@@ -193,8 +194,7 @@ orchestrator runs this command, and only after Step 9's check. A second run
 after a sibling rebased locally is a finding — the lease protects against the
 common case, the rule protects against the rest.
 
-The autosquash **is** a rebase, so the "after every rebase" moment of [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-§ *Which test level runs when* applies to the state it produces — which is what Step 10
+The autosquash **is** a rebase, so the "after every rebase" moment of [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) applies to the state it produces — which is what Step 10
 performs, and the reason a green taken before the squash certifies nothing after it.
 
 ## Step 10 — Re-check on the post-squash state
@@ -209,8 +209,7 @@ it. Rebase `sprint/<slug>` on the default branch, then re-run:
    run, and it is a routine against side effects that should never fire; when
    it does, the red is fixed and the retrospective asks which row of the impact
    mapping let it through. The moment, its scope and the fact that a red
-   end-to-end run blocks gate 3 on the sprint PR are stated once in [`features/business/dev-flow/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/dev-flow/business.md)
-   § *Which test level runs when*; this step performs them. A non-deterministic
+   end-to-end run blocks gate 3 on the sprint PR are stated once in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md); this step performs them. A non-deterministic
    or paid measurement is reported and blocks nothing.
 2. **The global review** on the post-squash diff. Same routing, same
    reviewers, same aggregate read. Findings on the post-squash state that did
@@ -251,33 +250,36 @@ courtesy: the comment is the record. Without the comment, the gather reads
 `not_run` for every ticket of the sprint; without the body, the human reads
 nothing about the verdict.
 
-## Step 12 — Move cards, gather, hand to the human
+## Step 12 — Gather, hand to the human, check after the merge
 
-Each ticket's card moves to `done` when the sprint PR merges, by the same
-transition any merged PR triggers. The intermediate state — `in_review` while
+This skill moves no card to `done`: the merge of the sprint PR closes its tickets, and the
+platform moves their cards. The intermediate state — `in_review` while
 the sprint PR is open — is the normal sprint's behaviour and is cited, not
 restated.
 
 The gather at the sprint's PR reads one role-signed verdict and reports every
 ticket of the sprint as `run` at gate 2; an absent verdict reports every
 ticket as `not_run` with the cause "no role-signed comment on the sprint PR".
-The dev-flow `AC-18` gate-2 completeness scenario applies to the whole batch
+The gate-2 completeness check ([`signed-verdict-completes`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) applies to the whole batch
 from one read.
 
-Gate 3 stays human on the sprint's PR. `sprint-fast` is not a category that
-opens it unattended — `settings.autonomy.auto_merge` does not list it, and
-`features/business/dev-flow/` AC-46 says so in the spec. The human at gate 3
+Gate 3 stays human on the sprint's PR. No path the project allows in
+`merge_without_person` opens it unattended, and
+[`human-at-gate-3`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md) says so in the spec. The human at gate 3
 decides; the skill stops.
+
+Once the sprint PR has merged, Step 6 of `scrumia-sprint` applies unchanged: every ticket
+of the sprint is checked, and what the platform missed is corrected.
 
 ## What this skill does not do
 
 - It does not weaken the normal sprint. `scrumia-sprint` is unchanged in its
   review policy: a per-ticket role review and a per-issue verdict remain its
   path. Anything that copies that prose here is restating a rule
-  `features/business/dev-flow/business.md` already states, which is the drift
+  `specs/bricks/feature/dev-flow.md` already states, which is the drift
   the "stated once" form exists to refuse.
 - It does not merge unattended. Gate 3 is human on the sprint PR, whatever
-  the autonomy level and whatever `auto_merge` lists.
+  the autonomy level and whatever `merge_without_person` allows.
 - It does not allow a fix agent to write on the sprint branch. The orchestrator
   rewrites the sprint branch, once, after the gather has verified Step 9's
   preconditions.

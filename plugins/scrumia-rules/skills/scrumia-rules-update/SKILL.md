@@ -52,7 +52,7 @@ Every guide the decision's `Impacts` line names gets updated together with the d
 - Why: one line — the decision carries the full argument, don't restate it here
 ```
 
-Same discipline as a spec's changelog: history lives here in one line pointing at the decision; the reasoning itself lives in exactly one place, the decision file, not duplicated.
+History lives here in one line pointing at the decision; the reasoning itself lives in exactly one place, the decision file, not duplicated.
 
 ## Step 6 — Report back
 

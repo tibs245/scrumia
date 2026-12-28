@@ -1,0 +1,11 @@
+- `protects` [3c0c58b9]: Visitors with a poor connection, an old browser or no scripts never face an empty page.
+- `controls-that-need-script` [3f6a53b6]: Not covered here: a button or field that only works with script stays hidden without it. The composer says which ones.
+- `nothing-waits-for-a-script` [03854340]: No content stays hidden while waiting for a script. Without scripts, on an old browser or with less movement requested, everything shows at once.
+- `gate-before-first-paint` [4d664932]: The marker is set before first paint, and only if the browser can observe elements. It is not set when reduced motion is requested.
+- `hidden-state-expires` [75940034]: The marker does not guarantee that the animation file arrives. So the hiding style reveals itself after a delay, and any future hiding rule must do the same.
+- `scroll-only-moves` [8562e8ac]: What follows the scroll moves a little, and is never hidden.
+- `plays-once` [70ce1081]: Nothing loops or blinks: an effect plays once, or follows what you do.
+- `decoration-is-silent` [29278523]: A decorative effect says nothing: a screen reader skips it, and nobody misses anything without it.
+- `still-when-asked` [515578f1]: With reduced motion asked for, no page moves and everything is visible.
+- `complete-without-scripts` [ea1fe1fa]: Without scripts, everything on every page can be read.
+- `ends-by-itself` [32f065db]: A few seconds after opening, no effect of the home page repeats.

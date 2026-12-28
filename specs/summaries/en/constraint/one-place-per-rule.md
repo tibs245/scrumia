@@ -1,0 +1,9 @@
+- `protects` [fa49dff3]: When a rule is copied, one copy gets fixed and the others are forgotten. Someone then builds from the old one.
+- `origin` [0b237736]: The same rule was written in three specs. Fixing one left the other two wrong.
+- `include-never-copy` [ffc6d3c1]: A rule several features follow is a brick of its own, included by name. Another value is passed as a parameter, never written again.
+- `what-is-shared-is-true-everywhere` [304a0c21]: A shared brick says only what holds for all its features. What holds for one alone stays with that one, or the rule is wrong.
+- `not-shared-for-one` [0e02acd8]: A brick is made when a second feature needs it, or when a part alone answers a question. Splitting further costs a jump and saves nothing.
+- `nearest-to-its-users` [a58ce84f]: What features share belongs as near as can be to those that use it: one feature, the parent they have in common, or their area. The place is worked out each time, so it is never out of date.
+- `long-repeat-refused` [db16ad5e]: Two facts of eight words or more with the same text fail the check, and the error names both.
+- `place-follows-its-users` [c3f1c54f]: When a feature of another area starts using a brick, its place changes by itself, and the check asks whether that is meant.
+- `generic-on-purpose` [379ca489]: What serves several areas says why it is meant for the whole product. Otherwise the check asks the question.

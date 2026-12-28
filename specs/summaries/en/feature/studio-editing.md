@@ -1,0 +1,45 @@
+- `### finding` [644f8eca]: Opening what to change: Where the Edit button is and what the writing page looks like.
+- `### writing` [04906bec]: Filling in a line: The help you get for a short sentence, a criterion or a type.
+- `### linking` [5e1d914a]: Finding and linking rules: Find what is already written, link it, share it or create it.
+- `### saving` [bc484f29]: Saving what was written: What Save changes, what it refuses and what waits for you.
+- `### creating` [ce5664b0]: Creating and removing: Start something new, change an area or delete.
+
+- `value` [8061d335]: See a wrong or missing sentence, and correct it where you read it. No editor, no format to know, no agent to ask.
+- `origin` [7483afff]: Asked for by someone who reads the specs in the studio all day.
+- `measure` [00e0572e]: Not measured yet: we watch whether small corrections still go through an agent.
+- `drawings-and-journeys` [53ef3e28]: The drawing of a screen, its sizes, the names a shared brick asks for and the journeys are not edited here.
+- `only-what-changed-moves` [edb63291]: Saving touches only the lines you changed. Everything is saved together, or nothing is.
+- `nothing-broken-is-saved` [b5b8662d]: The page lists what is still missing. What would break the specs is refused, with the reason.
+- `never-over-somebody-else, changed-meanwhile` [1b220b0b]: If somebody changed the same file meanwhile, nothing is written over their work. The page says so.
+- `a-name-is-followed` [da6ce8c9]: A rule can change its name or its place: whatever named it follows.
+- `a-module-is-read-only` [71097b91]: What comes with a module is read here, and changed in the module.
+- `drafts-wait, left-and-found-again` [31f5d117]: You can go and read another page: what you were writing waits for you, until the window is closed.
+- `already-written-is-shown` [efbe772d]: While you write, the studio looks for what is already written. It never stops you from saving.
+- `where-it-opens` [68e3fec1]: An Edit button that stands out on each page, and on each unfolded rule. A shared rule says how many features it touches.
+- `one-line-at-a-time` [9eaa32c3]: You write on a page laid out like the one you read: same colours, same lists, same order.
+- `kept-until-saved, cancelled` [d60623c1]: Closing keeps what you wrote, Cancel takes it back, and the page saves it all at once.
+- `opens-over-the-page, shared-brick-whole` [ec0485ab]: Press a line and it opens large, with all its details. A shared constraint or contract opens whole.
+- `short-sentence-asked-again` [f81d68ef]: When you change the full sentence, the page asks whether the short one is still right.
+- `three-steps-of-a-criterion` [2c7b0a4c]: A criterion is written in three steps: given, when, then.
+- `a-type-is-chosen` [d17119c6]: You choose the type of a field in a list, then fill in its limits.
+- `link-by-searching` [f9450cf8]: At the end of each list, type a few words to add something that already exists.
+- `already-written, said-already` [3f34d79e]: You see what is close to your sentence while you write it, and before saving. Open it, or use it instead of yours.
+- `share-a-rule, rule-taken-out-and-shared` [460e5b8b]: You can also take a rule from another feature: it becomes shared, written once for both.
+- `make-on-the-way, linked-to-something-new` [27d0ec4c]: Nothing fits? The same field creates it with the words you typed. It opens large, already linked.
+- `start-from-nothing, contract-from-nothing` [97be0f2d]: The Create button starts a feature, a constraint, a contract, a mechanism or a kind of data.
+- `edit-an-area` [22ff4151]: An area can change its name, its icon and its colour. Its features follow.
+- `delete, relied-on` [a96d8a80]: You can delete what nothing uses. Otherwise the page says who uses it.
+- `one-writer` [ddfd9b6c]: The window writes no file itself: one engine does it, and reads it back to check.
+- `one-sentence-rewritten` [bc46624c]: One sentence corrected: one line changes in the file, no more.
+- `narrow-and-french` [eb373451]: The pages that write hold on a narrow window, in French and in large letters.
+- `what-a-criterion-proves` [cc421d5b]: Under a criterion, you choose the rules it checks. Each rule shows its criteria.
+- `groups-and-parts` [e32b49ec]: A line chooses its group, a feature chooses its parts, and a shared brick may say it is meant for everyone.
+- `a-group-is-written-whole, group-made-by-hand` [a65a71d2]: A group opens whole: name it, add a rule, bring one in, edit one or take it away. Undone, it leaves its rules in place.
+- `only-what-cannot-be-computed` [2c0812cb]: One says where a feature is built, what is owed, and whether it is kept as a draft or is to go. The rest of its state is worked out.
+- `criterion-started-from-its-rule` [0f675d05]: A criterion begun from a rule already says it checks that rule.
+- `proof-follows-its-rule` [6baf0d68]: When a rule changes name or goes away, its criteria are corrected.
+- `fits-any-window` [6267ad0d]: The writing pages fit a narrow window and large letters, fully in your language.
+- `groups-and-parts-are-kept` [c1957ac7]: A new group and a new part are written in the file, and nothing else moves.
+- `nothing-lost-in-silence, leaving-asks` [63adb6f3]: Closing the studio, or opening another project, warns you when something you wrote is not saved.
+- `limit-quit-on-mac` [ec7abe0c]: On a Mac, quitting the whole application does not warn yet.
+- `without-a-mouse, written-with-the-keyboard` [2b04d2f3]: Everything can be written and saved with the keyboard alone.

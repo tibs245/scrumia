@@ -8,7 +8,7 @@ Read by: whoever maintains `scrumia-board`. Called by: `scrumia-ticket`, `scrumi
 
 | Command | Answers |
 |---|---|
-| `scrumia-board doctor` | Is auth, scope and board reachability in order? |
+| `scrumia-board doctor` | Is auth, scope and board reachability in order, and does a closed ticket reach `Done` on its own? |
 | `scrumia-board columns` | The Status field id and every option id |
 | `scrumia-board find <issue>` | Which card is this issue, on which project? |
 | `scrumia-board move <issue> <step>` | Move a card to a flow step |
@@ -16,16 +16,30 @@ Read by: whoever maintains `scrumia-board`. Called by: `scrumia-ticket`, `scrumi
 | `scrumia-board ready [--milestone M]` | What is ready to start, optionally for one sprint |
 | `scrumia-board epic <issue>` | An epic and its native sub-issues |
 | `scrumia-board issues --search <terms>` | Issues in every state — **not** the board |
+| `scrumia-board bugs [<feature>]` | Open issues labelled as bugs, counted by the feature they name — **not** the board |
+| `scrumia-board bugs --recent [<feature>]` | Bugs created in the last 120 hours, open or closed, with their impact and probability — **not** the board |
 
 Every command prints JSON on stdout and diagnostics on stderr. `SCRUMIA_CONFIG` overrides the config path.
 
-`issues` is the one command here that leaves Projects v2 alone, and the distinction is the point rather than an implementation detail: a board read is scoped to live work — `Done` filtered out by default, and a discussion issue never carded at all — so a board search for something already settled comes back empty and reads as "never raised". It takes no `--state` flag — a search reaching only what is open cannot answer the question it exists for — and its answer carries `surface` and `states` so a board read can never be mistaken for it. It needs `project.repo` and nothing the board contributes, so it still answers on a project whose board ids are unresolved.
+`issues` leaves Projects v2 alone, as `bugs` does, and the distinction is the point rather than an implementation detail: a board read is scoped to live work — `Done` filtered out by default, and a discussion issue never carded at all — so a board search for something already settled comes back empty and reads as "never raised". It takes no `--state` flag — a search reaching only what is open cannot answer the question it exists for — and its answer carries `surface` and `states` so a board read can never be mistaken for it. It needs `project.repo` and nothing the board contributes, so it still answers on a project whose board ids are unresolved.
+
+`bugs --recent` answers one question: what has just broken, whether or not it is mended. It reads the issues of every state, newest first, one page of 100 at a time, and stops at the first one that is too old. It leaves out a bug closed as not planned or as a duplicate: it was no bug, or it is counted already. `impact` and `probability` come from the lines `Impact: 1-4` and `Probability: 1-4` of the ticket, and are null where there is none. When the tickets cannot be read it answers `ok: false` with the reason, never an empty list.
 
 `read` lifts items labelled `discussion` out of `columns` into a `discussions` group, counted in `discussion_count`: an issue holding something unresolved is not work waiting to be started. It is separated, never dropped — `count` and `total_matching` still include it, and it is listed — because a read returning fewer items than the board holds is the filtered read that lies. The subtraction sits here rather than in each reading's prose so that neither the status nor the next-step reading can forget it on its own.
 
+`read` also lifts into `closed_without_pr` a closed ticket whose card is not in the done column, and one closed as not planned or as a duplicate wherever its card is. GitHub's automation puts every closed ticket in `Done`, given up or delivered, so the column alone does not say that something was merged. Each item carries `state` and `state_reason`, GitHub's `COMPLETED`, `NOT_PLANNED` or `DUPLICATE`.
+
+## Who moves a card to `Done`
+
+GitHub does, with the project's own automation "Item closed": the pull request closes the ticket, and the automation sets its Status. A person turns it on once, on the project's page: the menu, **Workflows**, **Item closed**. No `gh` command and no API call can.
+
+`doctor` reads it (`projectV2 { workflows(first: 20) { nodes { name enabled } } }`) and answers under `automation`: `item_closed` is `on`, `off` or `unreadable`, and `detail` says where to look. It never makes `doctor` fail. The API names the automation and says whether it is enabled, not which column it sets.
+
+The step `done` is used once per sprint, by the check `scrumia-status` makes after the merge.
+
 ## Flow steps, not column names
 
-Skills name a step — `ready`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `settings.tracker.board.flow`, and only `scrumia-board` consults it.
+Skills name a step — `ready`, `selected`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `board.flow`, under this module's own `params:`, and only `scrumia-board` consults it.
 
 This is what lets ScrumIA adopt an existing board. On a board created by `scrumia-project-setup` the two sides read the same and the mapping looks redundant; on a board that already exists, with columns called `TODO`, `Ready to Dev` and `IN PROGRESS`, it is the only reason the skills keep working without renaming anything.
 
@@ -134,4 +148,4 @@ Two behaviours worth keeping in mind, both observed rather than assumed:
 - A freshly created project ships `Todo` / `In Progress` / `Done` — note the capital P, which is exactly why the case-insensitive fallback exists.
 - `totalCount` tracks the filtered count, so `truncated` is exact rather than inferred from whether the page came back full.
 
-What is still unverified: nothing in this file. What is untested elsewhere is board **creation** with custom columns — `updateProjectV2Field` exists and can redefine the Status options, but `scrumia-project-setup` has not been run against a real board yet.
+What is still unverified: the `workflows` read of `doctor`, written from the API's documentation and tested on a stub only. What is untested elsewhere is board **creation** with custom columns — `updateProjectV2Field` exists and can redefine the Status options, but `scrumia-project-setup` has not been run against a real board yet.

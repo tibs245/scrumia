@@ -4,10 +4,10 @@ The Kotlin Multiplatform Mobile implementation slot: a composition preset carryi
 KMP-specific rules for `expect`/`actual` across source sets, the source-set layout
 (commonMain, androidMain, iosMain, the JVM desktop target), the iOS/Android split
 (platform-specific tests and dependencies), Cocoapods and Swift interop, target declaration,
-and KMP-shaped Gradle wiring. Re-exports six satellites by configuration: `scrumia-kotlin`,
-`scrumia-gradle`, `scrumia-ktor`, `scrumia-material3`, `scrumia-effect`,
-`scrumia-functional-programming`. Plugs in app by app; a Kotlin Multiplatform Mobile
-project declares one key and gets the KMP rules *and* the satellites' rules.
+and KMP-shaped Gradle wiring. Plugs in app by app. It brings six satellites with
+it, installed and declared along with it: `scrumia-kotlin`, `scrumia-gradle`, `scrumia-ktor`,
+`scrumia-material3`, `scrumia-effect`, `scrumia-functional-programming`. Declare one of them
+yourself only to configure it, or to take it from elsewhere: your declaration wins.
 
 A Kotlin Multiplatform Mobile project names this pivot in its own `modules` the same way
 a Rust app names `scrumia-impl-rust` or a pure-JVM/Android project names `scrumia-kotlin`
@@ -70,7 +70,7 @@ any of them.
 Two: why the pivot is compose-only and not a stack-membership module, and why the
 satellites are dissociable — each has always been total on its own, and the pivot is the
 way to get the seven together rather than the way any one of them depends on another.
-Both are stated in `features/business/modular-composition/`.
+Both are stated in [this module's own spec](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/composition-preset.md).
 
 ## Not shipped yet
 

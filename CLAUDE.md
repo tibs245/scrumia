@@ -12,11 +12,12 @@ resolve.
 
 | Module | What to know |
 |---|---|
-| `tibs245/scrumia:scrumia-specs` | Specs live in `features/`, per feature, as targeted files. |
+| `tibs245/scrumia:scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. |
 | `tibs245/scrumia:scrumia-github-project` | Tickets, columns and PRs on GitHub. Nothing in the repo. |
 | `tibs245/scrumia:scrumia-teams` | Standing roles: manager, business, tech. Convene them with `scrumia-standup`. |
 | `tibs245/scrumia:scrumia-discovery` | Scope an idea before it becomes a ticket: `scrumia-brainstorm`, then `scrumia-split`. |
 | `tibs245/scrumia:scrumia-design` | Identity, tokens and components in `design/`. Never inline a value. |
+| `tibs245/scrumia:scrumia-maturity` | Optional evaluations of the specs. They hold back nothing: never treat one as a requirement. |
 
 `scrumia-design` also ships the `designer` standing role, registered in
 `settings.team.roles` like the other three (`docs/adr/0014`). Route interface questions
@@ -33,9 +34,11 @@ them per-machine.
 |---|---|---|
 | `site` | `site` | none |
 | `tools` | `tools` | none |
+| `studio` | `studio` | `scrumia-impl-reactjs`, `scrumia-tanstack-query`, `scrumia-compound-design` and `scrumia-html-css` for `ui/`, `scrumia-impl-rust` for the rest; `scrumia-tdd`, `scrumia-solid-principles` and `scrumia-functional-programming` for both |
 
-Neither app declares a module of its own, so follow the conventions of the neighbouring
-code. `plugins/` is the product itself — markdown, not code — and is deliberately absent
+`site` and `tools` declare no module of their own, so follow the conventions of the
+neighbouring code there. No module covers Panda CSS, TanStack Form and Charts, or Motion:
+in `studio/ui`, follow what is already written. `plugins/` is the product itself — markdown, not code — and is deliberately absent
 from this table: no module speaks for it.
 
 ### What rules apply, and where they are written
@@ -57,19 +60,32 @@ nothing to rebuild after adding a module.
 ### Specs contract
 
 `scrumia-specs` — this project's specs module — describes itself with the block below.
-Read the file named by `acceptance_file` for its acceptance criteria, identifiers in
-`ac_id_format`; the file named by `global_index` at the root of `specs_root` lists every
-feature; the other per-feature files it may carry are listed under `catalog`.
+Every feature here is written in the composed format (`docs/adr/0027`): one file per
+feature, which includes the shared bricks it needs by name. Its acceptance criteria are
+the `## Criteria` of that file and of what it includes; a criterion is cited by its name,
+`feature/roadmap.drawn-in-order`. The `AC-<n>` in brackets are identifiers of the former
+format, kept so older tickets can still be followed.
 
 ```
-specs_root: features/
-feature_index: index.md
-global_index: index.md
-acceptance_file: qa.md
-ac_id_format: AC-<n>
-changelog: CHANGELOG.md
-catalog: business.md, legal.md, archi.md, api-contract.md, tech.md, ux.md, security.md, devx.md
+specs_root: specs/bricks/
+feature_index: feature/<name>.md
+global_index: none, computed by `scrumia-spec list`
+acceptance_file: feature/<name>.md, section Criteria
+ac_id_format: <brick>.<criterion-name>
+changelog: none, git holds it
+catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
+
+- Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
+- `specs/summaries/<language>/` holds what people read first, in plain words, in the languages
+  of `specs/languages.md`: English, then French. Work from the rules, never from there. When you
+  change a rule, correct its summary in each, then `scrumia-spec reread <brick>`;
+  `scrumia-spec languages` says what is late.
+- `specs/decisions/` holds questions and why they were answered so: `scrumia-spec decisions <words>` before proposing another way.
+- `specs/proposals/` holds what was thought of and not approved. Nothing there is to be built.
+- `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
+- The engine is `studio/engine`: `cargo build --manifest-path studio/Cargo.toml`, then
+  `SCRUMIA_SPEC_BIN=$PWD/studio/target/debug/scrumia-spec`.
 
 ### Design contract
 
@@ -88,7 +104,8 @@ card_marker: @dsCard
 remote: claude-design
 ```
 
-`site/` is the only app this contract applies to. `design/tokens.css` is the vocabulary;
+`site/` is the app this contract was written for; `studio/` takes its values from the same
+`design/tokens.css`, included when it is compiled. `design/tokens.css` is the vocabulary;
 `tools/build_site.py` mirrors it into `site/assets/tokens.css`, which is generated and
 must never be edited. `site/assets/style.css` consumes those tokens and holds no literal
 colour, spacing or duration of its own — a value it needs and the tokens do not carry is
@@ -117,20 +134,31 @@ marketplace, the frontmatter, every relative link, the scripts skills invoke, an
 skills commands hand off to. Run it before pushing; CI runs it too.
 
 Nothing written inside `plugins/<module>/` may resolve outside it — the rule is
-`features/business/modular-composition/`'s BR-7, and `docs/adr/0018` says why a name on
+`specs/bricks/constraint/pluggable-module.md`'s BR-7, and `docs/adr/0018` says why a name on
 PATH is not the resolution ADR-0009 rejected. Here that means: reach another module's
 script by the name it publishes under its `bin/`, and cite this repository's own `docs/`
-and `features/` by absolute URL. `tools/validate.py` refuses the rest.
+and `specs/` by absolute URL. `tools/validate.py` refuses the rest.
+
+Reviewing a change to `plugins/`, look for two gaps the diff does not show:
+
+- **Prose elsewhere that still asserts the old behavior.** `tools/validate.py` checks that a
+  link resolves, never that a sentence stays true, and skills routinely state what a sibling
+  does. Grep the whole tree for the old rule's phrasing *and* for any new phrasing the PR
+  introduces: a rule re-keyed mid-review leaves the previous sweep's wording stale too.
+- **A cross-cutting rule nested under one `## Step N` of a `SKILL.md`**, when the skill has an
+  earlier yield point — a role spawn, a human escalation, a wait — that its wording does not
+  reach.
 
 Files are in English — including comments, commit messages and workflow names. Only
-`site/fr/` is French.
+`site/fr/`, `specs/summaries/fr/` and the French words of the studio (`words.ts` and `told.ts` in `studio/ui/src/lib/`) are
+French.
 
 A commit is `<type>(<scope>): <subject>` with a `Refs: #<n>` trailer, and its type comes
 from the one vocabulary that also names branches and titles PRs — defined in
 `docs/adr/0017-version-bump-and-commit-signal.md`, cited here and enumerated nowhere else.
 The scope is mandatory: a module's version bump is derived from it. What each bump
-promises is `features/business/release-versioning/`'s; where the close is written is
-`features/business/github-tracking/`'s.
+promises is `specs/bricks/feature/release-versioning.md`'s; where the close is written is
+`specs/bricks/feature/github-tracking.md`'s.
 
 Comments earn their place by explaining a non-obvious **why**, roughly one line in ten.
 Module narration and multi-paragraph docblocks belong in the PR body or in `docs/`.

@@ -1,0 +1,73 @@
+// The effects of the site cost nobody the content: specs/bricks/constraint/site-arrival-motion.md.
+// node tools/test_site_motion.js, with Playwright on NODE_PATH.
+const { chromium } = require("playwright");
+const { readdirSync } = require("fs");
+const { join } = require("path");
+
+const site = join(__dirname, "..", "site");
+const pages = readdirSync(site).filter((f) => f.endsWith(".html") && f !== "404.html").map((f) => `fr/${f}`);
+
+// What a reader would miss: content, transparent. A decoration is allowed to be.
+const unseen = () =>
+  [...document.querySelectorAll("main *")]
+    .filter((e) => !e.closest("[aria-hidden]") && e.checkVisibility() && !e.checkVisibility({ opacityProperty: true }))
+    .map((e) => `${e.tagName.toLowerCase()}.${e.className}`);
+
+(async () => {
+  const browser = await chromium.launch();
+  let failures = 0;
+  const check = (what, found) => {
+    console.log(`  ${found.length ? "FAIL" : "ok  "} ${what}${found.length ? `: ${found.slice(0, 5).join(", ")}` : ""}`);
+    failures += found.length ? 1 : 0;
+  };
+  const readers = [
+    ["no script", { javaScriptEnabled: false }],
+    ["less movement", { reducedMotion: "reduce" }],
+    ["no preference", { reducedMotion: "no-preference" }],
+  ];
+  await Promise.all(readers.map(async ([who, options]) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
+    await Promise.all(pages.map(async (name) => {
+      const page = await context.newPage();
+      await page.goto(`file://${join(site, name)}`);
+      // The insurance of motion.js lands everything after four seconds.
+      if (who === "no preference") await page.waitForTimeout(4500);
+      // A short arrival may still be playing: what stays unseen is what counts.
+      let found = await page.evaluate(unseen);
+      for (let i = 0; found.length && i < 10; i++) {
+        await page.waitForTimeout(300);
+        found = await page.evaluate(unseen);
+      }
+      const moving = await page.evaluate((still) => document.getAnimations()
+        .filter((a) => (still ? a.playState === "running" && a.effect.getComputedTiming().duration > 1
+          : a.effect.getComputedTiming().iterations !== 1))
+        .map((a) => a.animationName || a.transitionProperty), who === "less movement");
+      check(`${who}, ${name}: everything is visible`, found);
+      check(`${who}, ${name}: ${who === "less movement" ? "nothing moves" : "nothing repeats"}`, moving);
+      if (name === "fr/index.html") {
+        check(`${who}: the names around the mascot are decoration`,
+          await page.evaluate(() => (document.querySelector(".orbit")?.getAttribute("aria-hidden") === "true" ? [] : ["heard"])));
+      }
+      await page.close();
+    }));
+  }));
+
+  // The window of the studio slides when asked, and says where one is.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`file://${join(site, "studio.html")}`);
+  const shown = () => page.evaluate(() => document.querySelector(".window-count").textContent[0]
+    + Math.round(document.querySelector(".window-track").scrollLeft / document.querySelector(".window-track").clientWidth + 1));
+  const after = async (what, act, wanted) => {
+    await act();
+    await page.waitForTimeout(1200);
+    const now = await shown();
+    check(`the window of the studio, ${what}`, now === wanted ? [] : [now]);
+  };
+  await after("left alone, stays", async () => {}, "11");
+  await after("an arrow", () => page.click('[data-move="1"]'), "22");
+  await after("the keyboard", async () => { await page.focus(".window-track"); await page.keyboard.press("ArrowRight"); }, "33");
+  await after("a use", () => page.click('.tour-uses a[href="#edit"]'), "77");
+  await browser.close();
+  console.log(`\n${failures} failure(s)`);
+  process.exit(failures ? 1 : 0);
+})();

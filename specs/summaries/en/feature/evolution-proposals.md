@@ -1,0 +1,7 @@
+- `value` [59241024]: Each idea keeps its reason, accepted or not, so it is not lost or studied twice.
+- `measure` [e74d688d]: Not measured yet: we would watch for unasked additions and refused ideas coming back.
+- `not-the-specs` [9e3e0bf3]: Nothing in a proposal is a rule. The specs describe the product, and a proposal is only what they could become.
+- `who-reads-what` [bddd43da]: Builders see the title, state and reason of proposals on their brick, only to avoid building them. Idea-seekers read them all, declined ones included.
+- `two-on-one-fact` [368a40f0]: Two open proposals that write the same fact are both reported: one of them will have to go.
+- `builder-is-told` [b68af198]: Showing a feature brings the title, state and reason of unapproved proposals on its bricks, with words saying not to build them.
+- `declined-is-found` [01b8dd78]: A question describing an idea already declined finds its proposal, with its state.

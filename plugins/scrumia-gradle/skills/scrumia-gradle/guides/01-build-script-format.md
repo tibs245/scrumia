@@ -15,7 +15,7 @@ Build scripts use the `.gradle.kts` extension. A `.gradle` Groovy file is a find
 the audit names:
 
 ```
-plugins/scrumia-gradle/guides/01-build-script-format.md, Rule 1 — Groovy DSL file present
+app/build.gradle — 01-build-script-format, Rule 1: Groovy DSL file present
 ```
 
 The `.kts` extension is the signal that the script is a Kotlin source file compiled by

@@ -1,15 +1,50 @@
 {
   "implement": [
+    { "name": "Both sides keep to the contract", "type": "norm", "when": "context",
+      "summary": "What two apps send each other follows its contract, types and limits included; its examples are the tests of both",
+      "read": "skills/scrumia-brick/SKILL.md" },
     { "name": "The spec is written first", "type": "norm", "when": "required",
       "summary": "Load the feature that owns the rule before writing code, and update it when the rule moves",
       "read": "skills/scrumia-specs-find/SKILL.md" },
+    { "name": "A feature that is built says where", "type": "norm", "when": "context",
+      "summary": "In composed specs, the same pull request names the app on the `implemented` line, and any gap left on a `debt` line",
+      "read": "skills/scrumia-brick/SKILL.md" },
     { "name": "One test per acceptance criterion", "type": "norm", "when": "required",
       "summary": "Criteria carry stable identifiers and become the tests — that is what makes them acceptance criteria",
-      "read": "skills/scrumia-feature/references/catalog.md" }
+      "read": "rules/criteria-become-tests.md" },
+    { "name": "Nothing unplanned slips in", "type": "norm", "when": "required",
+      "summary": "Before adding what the ticket does not ask for, look whether it was declined or postponed; otherwise keep it as a proposal",
+      "read": "skills/scrumia-proposal/SKILL.md" },
+    { "name": "Choices the specs do not cover are written down", "type": "norm", "when": "required",
+      "summary": "Look whether it was already settled, then record what you chose and what you set aside; leave the heavy ones to the person",
+      "read": "skills/scrumia-decision/SKILL.md" }
   ],
   "review": [
+    { "name": "An exchange has its contract", "type": "norm", "when": "context",
+      "summary": "A field, a limit or a refusal the code adds and the contract does not say is a finding, on either side",
+      "read": "skills/scrumia-brick/SKILL.md" },
     { "name": "Spec and code moved together", "type": "norm", "when": "required",
       "summary": "A behaviour changed with no spec entry, or a spec changed with no code, is the gap a diff-only reviewer cannot see",
-      "read": "skills/scrumia-feature/references/catalog.md" }
+      "read": "rules/spec-and-code-move-together.md" },
+    { "name": "No rule is written twice", "type": "norm", "when": "context",
+      "summary": "A rule the change adds is compared with those already written; the same one elsewhere is a finding: a brick both include",
+      "read": "skills/scrumia-brick/SKILL.md" },
+    { "name": "No unplanned addition goes unsaid", "type": "norm", "when": "required",
+      "summary": "What the change adds beyond its ticket is either needed by a criterion and said, or belongs in a proposal",
+      "read": "skills/scrumia-proposal/SKILL.md" },
+    { "name": "A known choice is not raised again", "type": "norm", "when": "required",
+      "summary": "Before asking for another way, look for the decision that explains this one; a choice nobody wrote down is a finding",
+      "read": "skills/scrumia-decision/SKILL.md" }
+  ],
+  "scope-idea": [
+    { "name": "What the product does already", "type": "reference", "when": "context",
+      "summary": "Give the idea in one sentence to `scrumia-spec near`: a rule, a decision or an idea may say it already, in other words",
+      "read": "skills/scrumia-specs-find/SKILL.md" },
+    { "name": "What was already thought of", "type": "reference", "when": "context",
+      "summary": "Read the proposals, declined ones included, before scoping an idea again",
+      "read": "skills/scrumia-proposal/SKILL.md" },
+    { "name": "What was already settled", "type": "reference", "when": "context",
+      "summary": "Search the decisions before scoping, and leave every open question written with a suggested answer",
+      "read": "skills/scrumia-decision/SKILL.md" }
   ]
 }

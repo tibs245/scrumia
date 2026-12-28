@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+{{>head}}
+</head>
+<body>
+
+{{>header}}
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">{{page_kicker}}</p>
+  <h1>{{hero_title}}</h1>
+  <p class="lead">{{hero_intro}}</p>
+</header>
+
+<section id="before">
+  <h2>{{before_title}}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{before_th_tool}}</th><th>{{before_th_why}}</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://code.claude.com/docs">Claude Code</a></td><td>{{before1}}</td></tr>
+        <tr><td><a href="https://git-scm.com">git</a></td><td>{{before2}}</td></tr>
+        <tr><td><a href="https://cli.github.com">gh</a></td><td>{{before3}}</td></tr>
+        <tr><td><a href="https://jqlang.org">jq</a></td><td>{{before4}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>{{before_note}}</p>
+</section>
+
+<section id="install">
+  <h2>{{install_title}}</h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-body">
+        <h3>{{step1_title}}</h3>
+        <p>{{step1_p}}</p>
+<pre><code>/plugin marketplace add tibs245/scrumia
+/plugin install scrumia-core@scrumia</code></pre>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-body">
+        <h3>{{step2_title}}</h3>
+        <p>{{step2_p}}</p>
+<pre><code>/scrumia-core:scrumia-init</code></pre>
+        <p>{{step2_p2}}</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-body">
+        <h3>{{step3_title}}</h3>
+        <p>{{step3_p}}</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-body">
+        <h3>{{step4_title}}</h3>
+        <p>{{step4_p}}</p>
+<pre><code>/scrumia-specs:feature {{step4_arg}}</code></pre>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-body">
+        <h3>{{step5_title}}</h3>
+        <p>{{step5_p}}</p>
+<pre><code>/scrumia-core:next</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-title">{{team_note_title}}</span>
+    <p>{{team_note_p}}</p>
+  </div>
+</section>
+
+<section id="studio">
+  <h2>{{window_title}}</h2>
+  <p>{{window_p}}</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{{@releases}}">{{download}}</a>
+    <a class="btn btn-ghost" href="studio.html#download">{{window_cta}}</a>
+  </div>
+</section>
+
+<section id="migrate">
+  <h2>{{migrate_title}}</h2>
+  <p>{{migrate_intro}}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{mig_th_want}}</th><th>{{mig_th_where}}</th></tr></thead>
+      <tbody>
+        <tr><td>{{mig1_want}}</td><td>{{mig1_where}}</td></tr>
+        <tr><td>{{mig2_want}}</td><td>{{mig2_where}}</td></tr>
+        <tr><td>{{mig3_want}}</td><td>{{mig3_where}}</td></tr>
+        <tr><td>{{mig4_want}}</td><td>{{mig4_where}}</td></tr>
+        <tr><td>{{mig5_want}}</td><td>{{mig5_where}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>{{wait_title}}</h3>
+  <p>{{wait_p}}</p>
+<pre><code>"source": { "source": "github", "repo": "tibs245/scrumia", "ref": "v0.6" }</code></pre>
+
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md">{{cta_guide}}</a>
+  </div>
+</section>
+
+</main>
+
+{{>footer}}
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+- `### parking` [0f578676]: Parking a question: The agent sets a question aside and carries on.
+- `### waiting` [8fa1fa2e]: Seeing what waits: The band, the order of the list, and removing a question.
+- `### answering` [c05375e8]: Answering a question: Choosing an answer, adding a note, and sending.
+- `### delivery` [7cf5e923]: How answers go back: When your answers reach the agent, and how long they stay.
+
+- `value` [6462298e]: Questions for you wait in one place, while the agent keeps working without guessing your answer.
+- `measure` [8412440b]: Not measured today: we judge it by trying it.
+- `band` [a0663b50]: A band says how many questions wait, and how many block. It goes away when nothing waits.
+- `blocking-first` [7ff536e9]: Questions that block come first. A filter sets them apart.
+- `recommended-is-preselected` [2101c4dc]: The recommended answer is already picked.
+- `other` [4890cbd0]: "Other" is always offered, and asks for a note.
+- `additional-notes` [fdfb9b9c]: You may add a note to each answer.
+- `remove` [946de207]: You may remove a question: nothing is sent.
+- `one-pass` [99152c36]: One button sends every answer that is ready.
+- `park-instead-of-block` [c85a7146]: The agent puts its question aside and moves on with the rest.
+- `beside-the-prompt` [81bf0db7]: Your answers leave with your next message. Your text is never changed.
+- `whose-words` [10969b3b]: What the agent wrote never passes for your words.
+- `what-to-do-next` [ce1129e4]: If the question blocks, the agent leaves what depends on it alone.
+- `what-an-answer-carries` [2a41cca9]: An answer comes back with its question, your notes and its ticket. The agent writes the decision on that ticket.
+- `shared-by-the-project` [941f353f]: Two windows on the same project share the inbox.
+- `dropped-after-thirty-days` [5253b0a0]: A delivered question goes away after 30 days. A waiting one never does.
+- `numbers-without-a-hash` [e5933d82]: It is written "question 3", without a hash, so that nobody takes it for a ticket.
+- `what-it-is-not` [61b7bc33]: It is neither a ticket tool nor a chat, and it keeps no record of what was decided.
+- `names` [bcb9264d]: The module is called `scrumia-questions`, and its tool `ask_later`.
+- `tests` [6c0cc0f0]: Each criterion names the test that proves it.
+- `told-what-to-do-next` [d88a3a26]: The agent knows whether to wait or go on.
+- `one-action-sends-the-view, other-needs-a-note, notes-travel, recommended-counts` [70051c77]: One button sends the answers that are ready, with their notes, and leaves the others.
+- `delivered-once, refused-prompt-keeps-answers, untyped-prompt-carries-nothing, typed-prompt-takes-answers` [abe8ceff]: The answer leaves once, with a message of yours, even when the one before was refused.
+- `carries-its-ticket, labelled-texts` [7b8ba3f0]: It arrives with its ticket, and says who wrote what.
+- `one-project-only, parallel-questions` [84a5aa74]: Nothing gets mixed up between two projects, nor between three questions asked together.
+- `removed, dropped-from-delivery, dropped-from-asking` [27add4c8]: A question removed or too old goes away, and no other.
+- `band-counts, number-is-not-a-ticket` [171aa906]: The band counts right, and "question 3" is not taken for a ticket.
+- `tried-by-a-person` [d49c0977]: A person tried it for real.
+- `not-kept-is-said, question-not-kept, inbox-not-read` [723409f4]: If a question or an answer could not be kept on your machine, you are told, and nothing already there is erased.

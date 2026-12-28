@@ -6,7 +6,7 @@ description: Audits an existing Gradle project against the eight rules this modu
 # Auditing a Gradle project
 
 An audit observes, it does not fix. The output is a list of situated findings —
-file, line, rule identifier — that the user turns into tickets or applies by hand.
+file, line, rule — that the user turns into tickets or applies by hand.
 The eight rules are read from the project's tree; nothing in this skill invokes
 `gradlew`.
 
@@ -125,8 +125,8 @@ task's lifecycle hook the same as the documentation task's.
 
 ## Reporting
 
-One finding per line: the file, the line (when known), the rule identifier
-(`scrumia-gradle/BR-N` where N matches the guide), and one line of what was not met.
+One finding per line: the file, the line (when known), the rule by its guide's name
+(`05-caches`), and one line of what was not met.
 
 Close with the count of files that pass every rule, the count of files that fail at
 least one, and the rule the audit found most often. The two counts let a reader see

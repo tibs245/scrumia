@@ -33,9 +33,11 @@ inline.
 
 ## Settings it reads
 
-Under `settings.design` in `.scrumia/config.yaml`: `root`, `remote` (`claude-design` or
-`none`), `project_id` once linked. It also appends its `designer` entry to
-`settings.team.roles` when a team module is present.
+Under this module's own `params:` in `.scrumia/config.yaml`: `root`, `remote` (`claude-design` or
+`none`), `project_id` once linked. Read with
+`scrumia-extends --settings <this module's key> --legacy design`; `settings.design`, where
+they sat before, is still read. Nothing written for `remote` means not shared. It also
+appends its `designer` entry to `settings.team.roles` when a team module is present.
 
 ## What it expects to find
 

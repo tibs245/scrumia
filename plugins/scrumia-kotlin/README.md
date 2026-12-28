@@ -22,7 +22,8 @@ wrong default accumulates silently: a `var` where `val` would have stated the in
 an `!!` that compiles on the day it is written and breaks on the day the contract moves,
 a `GlobalScope.launch` that outlives the screen it was launched from. The module names
 six rule families, each grounded on the Kotlin language documentation, and each carrying
-at least one falsifiable scenario in `features/business/modular-composition/qa.md`.
+at least one falsifiable criterion in
+[this module's own spec](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/kotlin-language-lane.md).
 
 ## What it refuses
 
@@ -61,7 +62,7 @@ project's composition.
 
 ## What it expects to find
 
-An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in its own `extends`. Within
+An app whose `.scrumia/config.yaml` lists `scrumia-kotlin` in its own `modules`. Within
 such an app, `.kt` files are what the rules apply to. The module ships no `bin/` and
 no `dependencies.jsonl` — it is compose-only, and its only job is contributing rules
 to the composition.

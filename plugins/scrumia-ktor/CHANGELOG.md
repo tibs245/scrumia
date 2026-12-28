@@ -2,6 +2,24 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-28
+### Added
+- `http-client-lifecycle` refuses a client without a time limit, and
+  `observability-is-the-call-logging-plugin` refuses a person, a token or a body in a log. The
+  audit looks for both.
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+### Fixed
+- The `find-spec` row lists all seventeen keys.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - The module, carrying the `http-transport` capability: nine refusal rules

@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Which files are not stored where their users are (rules/closest-common-place.md).
+Exit 0: all in place. 1: something is not. 2: it could not run."""
+import argparse
+import json
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+MODULE = "scrumia-solid-principles"
+READ = (".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs")
+TEST = re.compile(r"(^|/)(tests|__tests__)/|\.(test|spec|stories)\.[^/]*$")
+GENERATED = re.compile(r"(^|/)node_modules/|\.(gen|generated)\.[^/]*$")
+# Strings are matched along with comments, so that `//` in a string opens no comment and an
+# import written in a comment or a string is not one. `\\.` steps over escapes in a regex.
+TOKEN = re.compile(r"""\\.|//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`""", re.S)
+IMPORT = re.compile(r"(?<![.\w$])(?:from|import|(?:import|require)\s*\()\s*\0(\d+)\0")
+
+
+def stop(why):
+    print(f"scrumia-place: {why}", file=sys.stderr)
+    sys.exit(2)
+
+
+def run(command, cwd):
+    done = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
+    if done.returncode:
+        stop(f"`{' '.join(command)}` failed: {done.stderr.strip()}")
+    return done.stdout
+
+
+def specifiers(source):
+    strings = []
+    def hide(match):
+        token = match.group()
+        if token[0] not in "'\"`":
+            return " "
+        strings.append(token[1:-1])
+        return f"\0{len(strings) - 1}\0"
+    code = TOKEN.sub(hide, source.replace("\0", " "))
+    return [strings[int(found.group(1))] for found in IMPORT.finditer(code)]
+
+
+def tsconfig(path):
+    """The `paths` of a tsconfig, as (pattern, targets from the disk root)."""
+    try:
+        text = TOKEN.sub(lambda m: " " if m.group().startswith(("//", "/*")) else m.group(),
+                         path.read_text(encoding="utf-8-sig"))
+        config = json.loads(re.sub(r'("(?:\\.|[^"\\])*")|,(?=\s*[}\]])', lambda m: m.group(1) or "", text))
+    except (OSError, ValueError) as error:
+        stop(f"{path} could not be read: {error}")
+    options = config.get("compilerOptions", {})
+    if "paths" in options:
+        base = path.parent / options.get("baseUrl", ".")
+        return [(key, [posixpath.normpath(f"{base.as_posix()}/{t}") for t in targets])
+                for key, targets in options["paths"].items()]
+    parents = config.get("extends", [])
+    for parent in reversed([parents] if isinstance(parents, str) else parents):
+        if parent.startswith("."):
+            found = path.parent / (parent if parent.endswith(".json") else parent + ".json")
+            if paths := tsconfig(found):
+                return paths
+    return []
+
+
+def resolve(spec, folder, aliases, files):
+    """The listed file an import points at, or None for a package or an ignored file."""
+    spec = spec.split("?")[0]
+    if spec in (".", "..") or spec.startswith(("./", "../")):
+        bases = [posixpath.normpath(f"{folder}/{spec}")]
+    else:
+        bases = []
+        # The longest prefix wins, as TypeScript picks it.
+        for pattern, targets in sorted(aliases, key=lambda a: -len(a[0].split("*")[0])):
+            head, star, tail = pattern.partition("*")
+            if spec == pattern or (star and spec.startswith(head) and spec.endswith(tail)):
+                middle = spec[len(head):len(spec) - len(tail)]
+                bases = [target.replace("*", middle) for target in targets]
+                break
+    for base in bases:
+        stem, ext = posixpath.splitext(base)
+        # TypeScript lets `./a.js` name `a.ts`.
+        emitted = [stem + e for e in READ] if ext in (".js", ".jsx", ".mjs", ".cjs") else []
+        for candidate in [base, *emitted, *(base + e for e in READ), *(f"{base}/index{e}" for e in READ)]:
+            if candidate in files:
+                return candidate
+    return None
+
+
+def configured(folder, repo):
+    """The folders the project calls `generic`, and those that only put the others together."""
+    if not (repo / ".scrumia/config.yaml").is_file():
+        return [], []
+    if not shutil.which("scrumia-extends"):  # reading the file here would skip two layers of three
+        stop("scrumia-extends is not on PATH (enable scrumia-core): the settings cannot be read")
+    modules = json.loads(run(["scrumia-extends", "--modules", "--json"], repo))
+    key = next((m["key"] for m in modules if m["module"] == MODULE), None)
+    if not key:
+        return [], []
+    where = folder.relative_to(repo).as_posix()
+    settings = json.loads(run(["scrumia-extends", "--settings", key, "--path", where], repo))
+    said = [settings.get(name) or [] for name in ("generic", "assembles")]
+    for name, value in zip(("generic", "assembles"), said):
+        if not isinstance(value, list) or not all(isinstance(entry, str) for entry in value):
+            stop(f"the `{name}` setting must be a list of folders")
+    return said
+
+
+def below(folder, parent):
+    return not parent or folder == parent or folder.startswith(parent + "/")
+
+
+def judge(file, users):
+    """The folder `file` belongs in, or None when it is where it should be."""
+    home = posixpath.dirname(file)
+    folders = [posixpath.dirname(user) for user in users]
+    if not all(below(u, home) or below(home, u) for u in folders):
+        return posixpath.commonpath(folders)
+    if folders and not posixpath.basename(file).startswith("index.") \
+            and all(u != home and below(u, home) for u in folders):
+        start = len(home) + 1 if home else 0
+        children = {u[start:].split("/")[0] for u in folders}
+        if len(children) == 1:
+            return posixpath.join(home, children.pop())
+    return None
+
+
+def report(misplaced, read, unknown):
+    named = lambda folder: "the top folder" if folder in ("", ".") else folder
+    for row in misplaced:
+        folders = ", ".join(named(f) for f in sorted({posixpath.dirname(u) for u in row["used_by"]}))
+        count = len(row["used_by"])
+        print(f"{row['file']}: used by {count} file{'s' * (count > 1)} in {folders}. Move it to {named(row['move_to'])}.")
+    verdict = f"{len(misplaced)} misplaced" if misplaced else "all in place"
+    skipped = f" {len(unknown)} not read, their language is not known ({', '.join(sorted(set(unknown)))})." if unknown else ""
+    print(f"{read} files read: {verdict}.{skipped}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="scrumia-place", description="Say which files are not stored where their users are.")
+    parser.add_argument("folder", nargs="?", default=".", help="the app's folder (default: here)")
+    parser.add_argument("--generic", action="append", default=[], help="a folder for all, from <folder>; repeatable")
+    parser.add_argument("--assembles", action="append", default=[], help="a folder that puts the others together; repeatable")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    folder = Path(args.folder).resolve()
+    if not folder.is_dir():
+        stop(f"{args.folder} is not a folder")
+    repo = Path(run(["git", "rev-parse", "--show-toplevel"], folder).strip()).resolve()
+    said = configured(folder, repo)
+    generic, assembles = ([posixpath.normpath(g) for g in given + kept]
+                          for given, kept in zip((args.generic, args.assembles), said))
+    listed = run(["git", "ls-files", "-coz", "--exclude-standard"], folder).split("\0")
+    root = folder.as_posix()
+    files = {f"{root}/{name}" for name in listed
+             if name and not GENERATED.search(name) and (folder / name).is_file()}
+
+    users, configs, read, unknown = {}, {}, 0, []
+    for file in sorted(files):
+        name = file[len(root) + 1:]
+        if not file.endswith(READ):
+            unknown.append(posixpath.splitext(name)[1] or posixpath.basename(name))
+            continue
+        source = Path(file).read_text(encoding="utf-8", errors="replace")
+        if "@generated" in source[:300]:
+            continue
+        read += 1
+        if TEST.search(name):
+            continue
+        here = Path(file).parent
+        if here not in configs:
+            above = [d for d in (here, *here.parents) if d == repo or repo in d.parents]
+            found = next((d / "tsconfig.json" for d in above if (d / "tsconfig.json").is_file()), None)
+            configs[here] = tsconfig(found) if found else []
+        for spec in specifiers(source):
+            target = resolve(spec, here.as_posix(), configs[here], files)
+            if target and target != file:
+                users.setdefault(target[len(root) + 1:], set()).add(name)
+
+    misplaced = []
+    for file, by in sorted(users.items()):
+        if any(g == "." or file.startswith(g + "/") for g in generic):
+            continue
+        # What puts the parts together opens each one: that says nothing of where a part lives.
+        by = {u for u in by if not any(below(u, a) and not below(file, a) for a in assembles)}
+        move = judge(file, by)
+        if move is not None:
+            misplaced.append({"file": file, "used_by": sorted(by), "move_to": move or "."})
+
+    if args.json:
+        print(json.dumps({"misplaced": misplaced, "read": read, "not_read": len(unknown)}, indent=2))
+    else:
+        report(misplaced, read, unknown)
+    return 1 if misplaced else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as error:  # exit 1 means "misplaced": a crash must not read as that
+        stop(f"{type(error).__name__}: {error}")

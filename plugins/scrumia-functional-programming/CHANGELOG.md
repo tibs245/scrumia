@@ -2,6 +2,25 @@
 
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio says what this module is for, in English and in French (#490).
+
+### Fixed
+- The README and the vocabulary check say each rule in words, no longer by a number of this module's
+  spec that the reader does not have.
+- `total-functions` tells a broken program from an input without an answer: `scrumia-effect`
+  asks to stop on the first, and this module read as forbidding it.
+- `immutability` leaves a variable that only its own function reads to the language's module.
+### Changed
+- Wording: an app lists the module in its `modules`.
+
 ## [0.1.0] - 2026-08-22
 ### Added
 - `extends.json` — the six paradigm principles (purity, totality, referential

@@ -5,7 +5,7 @@ description: The ScrumIA SOLID reference — the five principles, each with its 
 
 # Designing with SOLID — and knowing when to stop
 
-This module refines one point of the implementation contract: **which design principles**. It applies to apps that list it in their own `extends` in `.scrumia/config.yaml`. When an implementation module is plugged in, it situates these principles for its technology — and **specific beats generic**: if the implementation module restricts a principle, the module is right.
+This module refines one point of the implementation contract: **which design principles**. It applies to apps that list it in their own `modules` in `.scrumia/config.yaml`. When an implementation module is plugged in, it situates these principles for its technology — and **specific beats generic**: if the implementation module restricts a principle, the module is right.
 
 ## The core contract
 
@@ -94,7 +94,7 @@ apps:
                           # e.g. ["stripe", "pdf-engine"] — added on top of the standard boundaries
 ```
 
-Read the effective value through `scrumia-extends --settings`, never out of the file — historically this sat under `settings.practices`, which the resolver still reconciles for the deprecation window.
+Read the effective value through `scrumia-extends --settings <this module's key> --app <app> --legacy practices.scrumia-solid-principles`, never out of the file — `settings.practices.scrumia-solid-principles` is where it sat before, and the resolver still reads it for the deprecation window.
 
 ## Project override
 
@@ -102,7 +102,7 @@ If `.scrumia/overrides/scrumia-solid-principles.md` exists, its content takes pr
 
 ## Per-app scoping
 
-This module applies to the apps that list it in their own `extends` in `.scrumia/config.yaml`. Within an app, `section.json`'s globs pick which guides are in scope; the default is all five (`**/*`).
+This module applies to the apps that list it in their own `modules` in `.scrumia/config.yaml`. Within an app, `section.json`'s globs pick which guides are in scope; the default is all five (`**/*`).
 
 ## The module's two other skills
 

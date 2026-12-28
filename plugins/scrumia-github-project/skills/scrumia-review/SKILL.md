@@ -9,6 +9,10 @@ Route the review to the right agents according to what the PR actually touches, 
 
 Usage: `/scrumia-github-project:scrumia-review 17`
 
+**No secret in a comment, even to point at one in the diff.** Before writing, replace a password, a key, a token or a customer's details by what it is, such as `<payment key>`, never by a part of it. Go on with the rest. In your report, say what you hid, where it was and that it has to be changed if others could read it, without its value ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
+A secret in the diff itself blocks the merge: it is already in the history of the branch.
+
 ## Step 1 — Measure the actual scope
 
 ```bash
@@ -23,7 +27,7 @@ The scope that matters is the diff's, not the one announced in the issue. A `sco
 (*Sprint-level routing*), then continue at Step 3. The per-ticket routing in
 Step 2 is the wrong tool here: a single reviewer's verdict on one ticket's diff
 does not see the contradictions between two tickets, and a single verdict for
-the whole sprint is the mode `features/business/dev-flow/` § *sprint-fast*
+the whole sprint is the mode `specs/bricks/mechanism/sprint-fast.md`
 defines. The base of `gh pr diff <n>` is the default branch, which is the right
 read for the aggregate — every ticket PR is in the head branch's history.
 
@@ -40,9 +44,10 @@ ticket and the reviewers are the union:
    gh pr list --state merged --base sprint/<slug> --json number,title,files
    ```
 2. For each ticket PR, apply the Step 2 routing table to its file set and
-   record the answer. A `scope/S` ticket draws no one; a ticket touching
-   `features/business/**` draws the business role; a ticket touching an
-   interface-contract file draws business when business is at stake.
+   record the answer. A small and obvious ticket, by Step 2's test, draws no one; any other touching
+   a business feature under `specs_root` (any brick, in composed specs) draws the
+   business role; a ticket touching an interface contract draws business when
+   business is at stake.
 3. Take the union. One reviewer may answer multiple tickets; run them once.
 
 The aggregate diff (`gh pr diff <n>` against the default branch) is also read
@@ -51,10 +56,9 @@ make sense alone and contradict each other, a rule changed by one and consumed
 by another, a style drift visible only across five diffs. One pass, both
 readings. Findings from the per-ticket routing and the aggregate read both
 land in Step 5's synthesis; the verdict itself is written once, on the sprint
-PR, in the format `features/business/agent-team/` defines. The carrier is the
+PR, in the format `specs/bricks/feature/agent-team.md` defines. The carrier is the
 sprint PR, not any ticket of the sprint — see
-[`features/business/github-tracking/business.md`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)
-§ *A sprint-fast sprint carries its verdict on the sprint's PR* for the venue
+[`specs/bricks/data/github-role-verdict.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/github-role-verdict.md) for the venue
 and the read.
 
 **The gap becomes a reportable scoping signal only when the axis's own three questions — how many apps, does a rule consumed beyond one feature or app change, does an interface contract change — would have answered higher than the label carries.** The two grids disagree routinely and correctly, so a disagreement on its own reports nothing; calling every one of them a mislabel fires on a whole class of correctly-labelled ticket. The questions, the label conditions and the reach-not-medium reading of question 2 are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md) — read it before deciding, not after.
@@ -75,14 +79,17 @@ Never trust a commit SHA a review brief or ticket names as the tip: run `git log
 
 ## Step 2 — Route
 
-**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`), used below to tell what kind of spec a PR touches. **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and route by the code-only rows.
+**Read `CLAUDE.md`'s `## Specs contract` section first** — it names the specs module's own vocabulary (`specs_root`, `feature_index`, `global_index`, `acceptance_file`, `ac_id_format`, `changelog`, `catalog`; `docs/adr/0012-specs-contract.md`), used below to tell what kind of spec a PR touches. **If the section is absent** — no specs module documented, or `scrumia-init` not yet run — say so: *"no specs module documented — ask the human or proceed without spec updates"*, and route by the code-only rows.
 
 | What the PR touches | Reviewers |
 |---|---|
+| A small and obvious change, by the test below | self-review only, already done at execution |
 | 1 app, no spec | self-review only, already done at execution |
 | Code, an App spec | `scrumia-tech` |
-| A business feature under `specs_root`, or a `catalog` legal/compliance file | `scrumia-tech` + `scrumia-business` |
-| ≥2 apps, or an interface-contract file from `catalog` | `scrumia-tech` + `scrumia-business` if business is at stake |
+| A business feature under `specs_root` (any brick, in composed specs), or a `catalog` legal/compliance file | `scrumia-tech` + `scrumia-business` |
+| ≥2 apps, or an interface contract, the file or section `catalog` names for it | `scrumia-tech` + `scrumia-business` if business is at stake |
+
+**A small and obvious change draws no role, even when it edits a spec.** All three must hold: the ticket is `scope/S` with `risk/low` or `risk/medium`; a rule, a spec or common practice already gives the right answer, so nobody would reasonably have done otherwise (a basic UX, security or technical fix); it changes nothing for the business. A business rule, its vocabulary, an amount or a legal commitment always draws `scrumia-business`, however small. In doubt on any of the three, the table applies. The rule is [`specs/bricks/mechanism/role-review.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)'s.
 
 Run the reviewers in parallel when there are two: they don't depend on each other, and their angles are deliberately different.
 
@@ -106,15 +113,14 @@ criteria below alone, and say so rather than inventing rules.
 
 These gaps are invisible to a reviewer who only looks at the code:
 
-- An identifier in `ac_id_format` in the file named by `acceptance_file` with no matching test
-- An API contract changed without updating its interface-contract file from `catalog`, or without updating the consumers
-- A behavior changed with no entry in the file named by `changelog`
+- A criterion, where `acceptance_file` says and named in `ac_id_format`, with no matching test, or whose spec names a test that does not exist
+- An API contract changed without updating where `catalog` says it is written, or without updating the consumers
+- A behavior changed with no entry in the file named by `changelog`, unless the contract says there is none
+- A rule shared by several features changed for the need of one, with the others not read
 - A spec modified without code, or the reverse, when the ticket asked for both
-- A missing `Closes #<n>`
+- A missing `Closes #<n>` in a PR into the default branch, once per ticket it delivers; one that is there in a PR into a `sprint/*` branch, which carries `Refs: #<n>` only
 - A `gh search` command written into a spec, skill or script, not run against a negative control before approval — this failure mode returns full recall with exit 0, so eyeballing the rows proves nothing
-- A restated rule sitting beside a `features/` citation that duplicates the source's *trigger* or *obligation* rather than its *reason* — the test is whether the two copies could ever command different behavior, not whether the wording overlaps; a duplicated reason is allowed, since a citation with no inline summary degrades to nothing once the link can't be followed
-- A cross-cutting rule newly nested under one `## Step N` of a SKILL.md, when the skill has an earlier yield point — a role spawn, a human escalation, a wait — the rule's wording doesn't reach
-- A PR changing a `plugins/` behavior, without a grep of the whole tree for prose in *other* skills and agents that still asserts the old one — `tools/validate.py` checks that a link resolves, never that a sentence stays true, and skills routinely state what a sibling does. Grep the old rule's phrasing *and* any new phrasing the PR itself introduces — a rule re-keyed mid-review can leave the previous sweep's replacement wording stale too
+- A restated rule sitting beside a citation of its source that duplicates the source's *trigger* or *obligation* rather than its *reason* — the test is whether the two copies could ever command different behavior, not whether the wording overlaps; a duplicated reason is allowed, since a citation with no inline summary degrades to nothing once the link can't be followed
 
 ## Step 5 — Synthesize
 
@@ -133,10 +139,9 @@ it is the union's components. The synthesis carries the verdict in the same
 `Verdict: … — #<sprint-pr> — by scrumia-*` format the per-ticket venue uses;
 the ticket number in the format is **the sprint PR's number**, not any
 ticket's, because the carrier names the artefact the verdict sits on
-(`features/business/github-tracking/` § *A sprint-fast sprint carries its
-verdict on the sprint's PR*).
+(`specs/bricks/data/github-role-verdict.md`).
 
-**Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself (AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
+**Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself ([`review-names-what-ran`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
 
 When Business and Tech diverge, that is first-order information: it's exactly the case that calls for human arbitration. Don't smooth it over.
 
@@ -154,6 +159,33 @@ ticket's issue and not in the executor's report. The substitution path the
 attribution clause closes is the one a verdict written by this skill would
 reopen.
 
-A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`features/business/github-tracking/`](https://github.com/tibs245/scrumia/blob/main/features/business/github-tracking/business.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
+A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
-**Do not merge.** Do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them — unless `settings.autonomy.auto_merge` in `.scrumia/config.yaml` explicitly says otherwise. Read it before deciding: `none` (its absence defaults to the same) merges nothing, ever; `docs-only` merges when the diff touches no code — specs, docs, config; `all` merges any PR this skill verdicted mergeable. In every case CI must be green and the verdict clean — reservations or a block always fall back to the human, whatever the setting says.
+**Do not merge**, and do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them. The one way out is a change for which everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together: level, paths, CI and verdict. Reservations or a block always fall back to the human, whatever the setting says.
+
+Only at the `autonomous` level is there something to check. Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
+
+```bash
+at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
+SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key> | jq .autonomy
+git log -c --no-renames --format= --name-only origin/<default>..<head of the PR> | sort -u
+```
+
+- `merge_without_person` holds `allow` and `never`, each a list of path patterns. Absent, or with nothing in `allow`: the human merges.
+- Anything else in it, a misspelt `nevr` or a single word included: say that it is malformed, and the human merges.
+- `auto_merge` is still there: say that it is no longer read, that `merge_without_person` replaces it, and lead to [what to write there](../../guides/what-may-merge-without-a-person.md). It allows nothing.
+- The paths that wait without being written are in the rule. Check them too.
+- `verdict_from` says which account may have signed the verdict: `another_account`, also when it is absent, or `any_account`. Any other value: say that it is malformed, and the human merges.
+
+Then read who posted the verdict, never the name written in it:
+
+```bash
+gh pr view <pr> --json author --jq .author.login
+gh issue view <n> --json comments --jq '.comments[] | select(.body | test("Verdict:.*by scrumia-")) | [.author.login, .body] | @tsv'
+gh api repos/<owner>/<repo>/collaborators/<who posted it>/permission --jq .permission
+```
+
+- `admin` or `write`: this account belongs to the project. Anything else, an error included: it is no verdict, whatever `verdict_from` says, and the human merges.
+- Without `any_account`, the account that opened the pull request cannot sign: the human merges.
+
+If you do merge, move no card: the merge closes the tickets, and GitHub moves them.

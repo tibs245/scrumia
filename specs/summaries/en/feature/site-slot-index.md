@@ -1,0 +1,14 @@
+- `value` [6799e36a]: Visitors see which modules ScrumIA itself uses, and can check that the promise is true.
+- `measure` [6de215c1]: Not measured today: opening a row and reading time are not tracked.
+- `slot-card-is-retired-elsewhere` [20366c1e]: Removing the old card from Claude Design is not covered here. It is still to be done there.
+- `no-rule-of-its-own` [1ef73330]: It has no business parent: no app feature implements this concept, and this page only shows it.
+- `the-section` [ffa363d6]: On the home page, each row shows what answers its slot in this repository, or that nothing does. Opening a row shows that answer.
+- `six-real-rows` [e480f3fe]: No invented row is added to the six real ones.
+- `slot-reads-in-french` [b12719de]: In French a slot is called « emplacement ». The six names stay as the configuration writes them.
+- `intro-states-the-rule` [b355b7a9]: The opening sentence says what a slot is and what an empty one means, without counting the empty ones. It keeps the honest words: nothing is faked in their place.
+- `opens-without-javascript` [f6095e55]: With JavaScript off or failed, all six rows stay readable, and opening one closes the row that was open.
+- `empty-in-words` [2b6155b5]: A slot that nothing fills reads "nothing installed" in words. The dashed line only supports these words.
+- `one-component-draws-a-slot` [059cb6c1]: In the design folder, one single element draws a slot, and the old card is gone.
+- `keyboard-in-both-themes` [a53732fe]: With the keyboard alone, Enter or Space opens every row, and a visible focus ring shows in light and dark themes.
+- `intro-names-the-rule-not-the-count` [24515183]: Reading the opening sentence in both languages, you find the meaning of a slot and no number.
+- `follows-the-configuration, row-that-lies` [09992150]: The list cannot go out of date: the site is not built when it differs from the real configuration.

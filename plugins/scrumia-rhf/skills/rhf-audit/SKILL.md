@@ -92,6 +92,13 @@ The audit also flags `event.target.elements` reaches inside a
 already; reaching for the DOM there is the regression the rule
 exists to catch.
 
+A form that sends something and whose submit button is not disabled while `isSubmitting`
+is a finding. So is a handler that starts a request and does not return its promise.
+
+```bash
+grep -rn 'handleSubmit(\|isSubmitting\|type="submit"' src/ --include='*.tsx'
+```
+
 ## The output
 
 One table per pass: finding, file:line, severity (`blocking` /
@@ -105,12 +112,8 @@ resolved before adopting, what can wait.
 The audit does not enforce the form library's API choice. A team
 that runs its forms through Formik, React Final Form, or a
 hand-rolled context is not subject to these rules. The plugin is
-scoped to `scrumia-impl-reactjs` only; an app that runs
-`scrumia-impl-solidjs` (and not React) pays no cost.
-
-A SolidJS form that follows a different paradigm is a different
-problem with its own rules — see the SolidJS implementation module
-if that is the stack.
+written for React, and applies to the apps that list it in their
+`modules`. A SolidJS form is outside these rules.
 
 ## After the audit
 

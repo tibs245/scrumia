@@ -53,7 +53,7 @@ they also share a technique, not a need.
 ## Consequences
 
 **What we gain**: each mod installs, versions and is removed alone, and its specification
-is one section of `features/business/session-mods/`.
+is a brick of its own under `specs/bricks/feature/`.
 
 **What we accept**: three plugins to name and publish where one would do; the shared
 technique (hooks modules, tests on a mocked surface) is repeated rather than factored.

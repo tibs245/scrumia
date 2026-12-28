@@ -5,14 +5,15 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "features"
-      strates: [business, app]
+      root: "specs/bricks"
 
   "tibs245/scrumia:scrumia-github-project":
     params:
       autonomy:
         level: guided
-        auto_merge: []
+        merge_without_person:
+          allow: []
+          never: []
       project: "ScrumIA"
       project_number: 6
       columns:
@@ -33,6 +34,7 @@ modules:
           Done: "4daf8741"
         flow:
           ready: "Ready for dev"
+          selected: "To dev"
           in_progress: "In progress"
           in_review: "In review"
           done: "Done"
@@ -45,6 +47,8 @@ modules:
         labels:
           scope_prefix: "scope/"
           risk_prefix: "risk/"
+        order: [sonnet, opus, fable]   # weakest first; scrumia-pick-model refuses a cell that descends it
+        ceiling: opus
         matrix:
           S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
           M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
@@ -53,7 +57,7 @@ modules:
       escalation:
         to_human:
           - disagreement between roles
-          - missing business rule
+          - missing business rule          # once the business role, asked first, cannot answer
           - contract change consumed by another app
       sprint:
         max_tickets: 5
@@ -66,6 +70,21 @@ modules:
       remote: claude-design
       project_id: "67f47e14-97d0-4e2b-8a10-abb2b2d5e51f"
 
+  # Optional: what is looked at beyond what the specs ask. It holds back nothing.
+  "tibs245/scrumia:scrumia-maturity":
+    params:
+      aspects:
+        contracts: true
+        duplication: true
+        security: true
+        observability: true
+        performance: true
+        reliability: true
+        maintainability: true
+        personal-data: true
+        accessibility: true
+        errors: true
+
 apps:
   - name: "site"
     path: "site"
@@ -75,16 +94,43 @@ apps:
     path: "tools"
     type: "cli"
     modules: {}
+  - name: "studio"
+    path: "studio"
+    type: "desktop"
+    modules:
+      "tibs245/scrumia:scrumia-impl-reactjs": {}
+      "tibs245/scrumia:scrumia-tanstack-query": {}
+      "tibs245/scrumia:scrumia-compound-design": {}
+      "tibs245/scrumia:scrumia-html-css": {}
+      "tibs245/scrumia:scrumia-impl-rust": {}
+      "tibs245/scrumia:scrumia-tdd": {}
+      "tibs245/scrumia:scrumia-solid-principles":
+        params:
+          generic: [ui/src/ui, ui/src/lib]
+          assembles: [ui/src/app]
+      "tibs245/scrumia:scrumia-functional-programming": {}
 
 settings:
+  # What the studio shows for this project: feature/studio-links, feature/studio-documentation.
+  studio:
+    links:
+      Public site: https://tibs245.github.io/scrumia/
+      Repository: https://github.com/tibs245/scrumia
+    documentation:
+      Composition: docs/composition.md
+      Architecture: docs/architecture.md
+      Development flow: docs/dev-flow.md
   team:
     roles:
       - name: manager
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: business
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: tech
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: designer
         enabled: true
-        from: scrumia-design
+        from: tibs245/scrumia:scrumia-design

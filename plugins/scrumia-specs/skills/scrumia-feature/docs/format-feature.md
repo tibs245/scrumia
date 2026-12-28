@@ -1,5 +1,7 @@
 # Feature format
 
+> The format of a project whose features are directories. A new project writes composed bricks instead: `scrumia-brick`.
+
 The operational reference is the catalog: [`../references/catalog.md`](../references/catalog.md)
 
 This document explains **why** the format is the way it is. It ships alongside the

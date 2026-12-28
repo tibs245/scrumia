@@ -1,0 +1,4 @@
+- `value` [91d78e42]: A ticket is written the same way on GitHub or on your machine: changing place does not change what is asked.
+- `measure` [6314aa42]: Nothing measures it yet: when a ticket is refused, we ask whether its form was the reason.
+- `one-tracker` [54f01339]: A project keeps its tickets in one place.
+- `path-of-a-ticket` [47014310]: What happens once a ticket is taken is described in the way from an idea to merged code.

@@ -1,0 +1,43 @@
+# Le studio : l'arbre des fonctionnalités et la recherche rapide [7ff745f4]
+
+- `### tree` [3984cde0]: L'arbre des fonctionnalités: Ce que montre le premier écran, et ce qu'on y apprend sur une fonctionnalité.
+- `### search` [3f06aa10]: Chercher de partout: Comment tout retrouver avec un seul raccourci.
+- `### moving` [e85f3a20]: Se repérer: Le menu, le retour en arrière et les petits mouvements à l'écran.
+- `### opening` [cfcb25be]: Ouvrir la fenêtre: Ce que vous voyez au démarrage du studio.
+
+- `parts-under-their-parent` [af87b6d0]: Les parties d'une fonctionnalité se déplient sous elle. Ce qu'un domaine partage vient en bas de sa carte, et ce qui sert à tous a sa propre carte.
+- `value` [95a17f5c]: Quel que soit votre rôle, vous trouvez vite une fonctionnalité ou une règle du projet.
+- `measure` [8b84dfc2]: Pas mesuré : on regarde un nouveau chercher une fonctionnalité.
+- `tree` [bca0536c]: La fenêtre s'ouvre sur toutes les fonctionnalités, une carte par domaine, dans l'ordre du projet. Une fonctionnalité se déplie sur ses briques, et celles-ci sur leurs propres briques.
+- `no-area` [898ff103]: Les fonctionnalités sans domaine partagent une même carte, à la fin. Celles encore à l'ancien format suivent, signalées comme non converties.
+- `tags` [0ddc62f3]: Les marques disent ce que contient une fonctionnalité, calculées depuis les spécifications. Celles choisies au-dessus de l'arbre ne gardent que les fonctionnalités qui les portent toutes.
+- `kept-by-state, drafts-alone` [e53528b6]: On peut ne garder que les brouillons, ou que ce qui est prêt à développer. Une fonctionnalité non implémentée le dit dans l'arbre.
+- `marks-of-a-brick` [9d347376]: Partout où une brique est nommée, une marque montre sa nature par la couleur et le cadre, et son image propre. Deux briques ne partagent jamais la même image.
+- `area-is-a-tag` [6bb64460]: Un domaine s'affiche en étiquette pâle, avec son icône et son nom. Ce qui attend une personne reste bleu, et la couleur n'est jamais seule.
+- `change-a-picture` [a9b74175]: Le tiroir propose une autre image pour une brique, parmi celles qu'aucune autre ne porte, enregistrée avec elle pour tous. La copie ouverte dans un navigateur n'en propose aucune.
+- `drawer` [f5058cdb]: Choisir une brique ouvre un panneau : à quoi elle sert, ce qu'elle contient, ses décisions, ses idées et ses liens. Sur une petite fenêtre, il couvre la page et garde le clavier jusqu'à sa fermeture.
+- `views` [09eb73d6]: Le menu range les écrans selon ce que vous venez faire. Un écran qui n'a rien à montrer n'y est pas. Le menu peut se replier.
+- `where-one-stands, the-way-back-is-written` [d5ed96e9]: Une ligne en haut dit où vous êtes et permet de revenir, étape par étape.
+- `movement-that-explains` [099daad4]: De courts mouvements, une demi-seconde au plus, aident l'œil à suivre ce qui change. On peut les couper.
+- `opening` [418deb7b]: Le logo fait patienter pendant la lecture du projet, puis s'ouvre sur lui. Un clic l'arrête aussitôt.
+- `to-do` [31b22ee2]: Ce qui vous attend : les questions ouvertes, les choix faits seul par un agent, les idées prêtes ou non triées, et ce qui ne colle pas.
+- `tickets-not-waited-for` [5e86bce3]: Les tickets ne sont pas dans cette liste. Ils ont leur propre écran.
+- `quick-search` [06538b90]: Ctrl K, ou ⌘ K sur Mac, ouvre la recherche. Au début, elle liste les écrans. Quand vous tapez, elle trouve fonctionnalités, liens, briques, décisions, idées, parcours et règles.
+- `searched-as-one-speaks, found-as-one-speaks` [2a5b4c65]: Tapez comme vous parlez : les accents, les terminaisons et les petites fautes ne gênent pas.
+- `keyboard-only` [dc110f6e]: Les flèches parcourent les réponses, Entrée ouvre celle qui est marquée, Échap ferme la recherche.
+- `whole-answers` [8ecfacba]: Une ligne mène à tout ce qui est proche des mots tapés. Les phrases trouvées sont entières.
+- `close-in-meaning, found-in-other-words` [937064fb]: Avec un modèle, la recherche trouve aussi ce qui est dit avec d'autres mots ou dans une autre langue. Les réponses par les mots s'affichent tout de suite, sans attendre.
+- `nothing-found` [d4a9c3b5]: Quand rien n'est trouvé, c'est dit. Dans la fenêtre, vous pouvez alors le créer.
+- `which-project` [4cb2565a]: Ouverte hors d'un projet, la fenêtre demande un dossier.
+- `opens-on-the-tree, unfolds-on-its-bricks` [7de9638e]: Chaque fonctionnalité figure dans l'arbre, les anciennes marquées comme non converties, et déplier une fonctionnalité montre ses briques, puis celles de chacune à leur tour.
+- `drawer-without-leaving` [6314350e]: Un tiroir ouvert au clavier montre tout son but, et Échap le ferme en rendant le focus à la fonctionnalité.
+- `parts-unfold` [0344bd1e]: Déplier une fonctionnalité montre ses parties sous elle, et nulle part ailleurs.
+- `picture-for-everyone, picture-already-taken` [7aa41e03]: Choisir une autre image ne modifie que le fichier de cette brique. Une image déjà portée par une autre brique est refusée, et cette brique est nommée.
+- `tags-narrow-the-tree` [7b9f722d]: Choisir une marque ne garde que les fonctionnalités qui la portent.
+- `shortcut-to-a-feature, shortcut-to-a-view` [eb60bbe3]: Sans souris, le raccourci ouvre une fonctionnalité à partir d'un bout de son nom tapé, et propose tous les écrans tant que rien n'est tapé.
+- `no-answer-is-said` [9510959f]: Dans la copie ouverte dans un navigateur, des mots introuvables affichent un message, et Entrée ne fait rien.
+- `escape-gives-the-focus-back` [2b2c5482]: Échap ferme la recherche et rend le focus au lien qui l'avait ouverte.
+- `drawer-over-the-page` [af374464]: Quand le volet couvre la page, le clavier y entre, puis revient à sa place quand il se ferme.
+- `menu-folded-by-choice` [b0c26de9]: Un menu replié le reste la fois suivante.
+- `previous, back-to-where-one-was` [88f30667]: Précédent nomme la page d'où vous venez, et vous y ramène là où vous en étiez.
+- `opening-gives-way, opening-without-movement` [05e275ff]: Le logo s'affiche pendant la lecture du projet, puis lui laisse l'écran. Sans mouvement, il reste fixe et part aussitôt.

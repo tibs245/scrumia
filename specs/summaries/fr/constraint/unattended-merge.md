@@ -1,0 +1,48 @@
+# Ce qu'exige une fusion sans humain [d4ec3116]
+
+- `### conditions` [d8247590]: Quand personne n’est requis: Les quatre choses qui doivent toutes être vraies.
+- `### paths` [70aa19d1]: Les fichiers autorisés: Deux listes disent quels fichiers peuvent passer seuls.
+- `### setting` [737fc116]: Bien écrire le réglage: Où se trouve le réglage, ses erreurs et les conseils.
+
+- `protects` [60dbea92]: Aucun changement faux ou jamais relu ne passe seul, et un agent ne peut pas desserrer ses propres limites.
+- `origin` [12fd171e]: Un agent peut se tromper en ayant l'air d'avoir raison. Seuls des cas écrits d'avance passent sans une personne.
+- `trace-is-the-trackers` [8267b54e]: Hors sujet : la façon de lire l’avis et la liste des fichiers dans l’outil de suivi.
+- `four-conditions` [2b76c782]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
+- `condition-level` [ec073e6a]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.
+- `condition-every-path, eligible-change` [5b2a8842]: Chaque fichier changé doit être autorisé et non interdit. Un seul autre fichier envoie tout le changement à une personne.
+- `condition-ci-green` [1dba7c91]: Les vérifications automatiques doivent être vertes. Une seule rouge bloque toujours la fusion.
+- `condition-verdict-on-record, silence-is-no-verdict` [83a85456]: Un avis favorable, attribué à un relecteur, doit figurer au dossier. Un avis absent, même si un contrôle n'a pas tourné, vaut un refus.
+- `signed-by-an-account-of-the-project` [554ec895]: Le compte qui a posté l'avis doit pouvoir écrire dans le dépôt. Le commentaire de quelqu'un d'autre ne compte pas.
+- `who-may-sign` [22124120]: Le projet choisit qui peut signer : un autre compte que celui de l'auteur, c'est le choix par défaut, ou n'importe quel compte du projet.
+- `criteria-read-the-rule` [dca9d3d7]: Ces exemples se jugent sur ce que dit la règle, même si aucun outil ne fait encore le contrôle.
+- `two-lists-of-paths` [8b91010a]: Le projet tient deux listes de fichiers : ceux qui peuvent fusionner seuls, et ceux qui ne le peuvent jamais.
+- `never-wins` [37cc28d3]: La liste des interdits l’emporte toujours sur la liste des autorisés.
+- `nothing-allowed-by-default` [737ec335]: Sans liste d’autorisés, rien ne fusionne sans une personne.
+- `everything-is-written` [4284fc67]: Pour autoriser tout le reste, le projet doit l’écrire. Rien ne le fait par défaut.
+- `protected-paths` [f7de35dc]: Certains fichiers attendent toujours une personne : le produit, les specs, les décisions et les réglages du projet.
+- `never-widens-itself` [9696bfd6]: Aucun changement ne peut s’accorder plus de liberté : les réglages de contrôle attendent toujours une personne.
+- `read-off-the-default-branch` [12c8d593]: Les réglages sont lus sur la branche principale, jamais dans le changement jugé ni dans le fichier d'une seule machine.
+- `where-each-part-lives` [fccd52f7]: Les conditions sont écrites ici, une seule fois. Les deux listes et le choix de qui signe sont dans les réglages du projet.
+- `malformed-setting-is-reported` [535d3355]: Un réglage mal écrit est signalé, et rien ne fusionne seul.
+- `former-setting-allows-nothing` [4a3753ad]: L’ancien réglage n’est plus lu. Le projet apprend ce qui le remplace.
+- `unknown-signer-is-reported` [ad3c2baf]: Une valeur inconnue est signalée, et rien ne fusionne seul.
+- `advice-is-documentation` [219b4952]: Les conseils pour ces réglages sont sur une seule page de documentation. Les autres textes y renvoient.
+- `advice-content` [3d077541]: Le conseil : commencez petit. Avec une liste large, interdisez les parties sensibles, les contrôles et les consignes des agents. Laisser signer tout compte, c'est croire les agents sur parole.
+- `all-four-hold` [b430b2b0]: Un changement qui remplit les quatre conditions fusionne sans personne.
+- `one-is-not-enough, no-verdict-blocks` [53871b82]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
+- `lower-level-keeps-the-human` [eb4d8a8b]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
+- `value-space-is-a-list` [789cec77]: Le réglage est toujours montré comme deux listes, jamais comme un seul mot.
+- `defined-once` [a1924c5a]: On trouve les conditions à un seul endroit, et les autres textes y renvoient.
+- `no-allow-merges-nothing` [0cfe85b0]: Un projet sans liste d’autorisés ne fusionne rien seul.
+- `everything-but-a-folder` [c938736c]: Si tout est autorisé sauf un dossier, un changement hors de ce dossier fusionne seul.
+- `one-forbidden-file-holds-all` [f7c834b8]: Un seul fichier interdit suffit à faire attendre tout le changement.
+- `path-outside-allow-waits` [3a61b783]: Un seul fichier hors de la liste autorisée fait attendre tout le changement.
+- `moved-out-still-waits` [9740679a]: Déplacer un fichier interdit ailleurs ne le libère pas.
+- `protected-path-waits` [7fb2d522]: Un changement des réglages du projet attend une personne, même si tout est autorisé.
+- `misspelt-list-waits` [34345a5c]: Une liste au nom mal écrit est signalée, et rien ne fusionne seul.
+- `former-setting-waits` [4348066a]: Avec seulement l’ancien réglage, une personne fusionne et le nouveau réglage est indiqué.
+- `own-verdict-waits, other-account-merges` [73b464e9]: Par défaut, un changement attend si le compte de son auteur a signé l'avis. Il passe si c'est un autre compte.
+- `one-account-chosen` [e3093e45]: Avec l'option ouverte, le compte de l'auteur peut signer.
+- `stranger-is-no-verdict` [59b9d03a]: L'avis d'une personne extérieure au projet ne compte jamais.
+- `misspelt-signer-waits` [4568d8de]: Une valeur mal écrite est signalée, et une personne fusionne.
+- `one-machine-changes-nothing` [2aadce49]: Ce que dit une seule machine ne laisse jamais passer un changement.

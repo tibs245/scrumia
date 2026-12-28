@@ -1,0 +1,42 @@
+# De l'idée au code fusionné [4150adb9]
+
+- `### from-idea` [382958b6]: De l’idée au ticket: Comment une idée est jugée puis devient un ticket.
+- `### building` [6361f922]: Réaliser le ticket: Qui décide quoi pendant le travail.
+- `### checks` [d36842bf]: Les contrôles avant fusion: Les contrôles automatiques, des rôles et humains.
+
+- `value` [9f743cdb]: Chacun sait ce qu'il décide : une personne choisit quoi faire, les agents choisissent comment le construire.
+- `what-it-refuses` [f9900349]: Il refuse un ticket sans résultat vérifiable, un travail non sauvegardé avant une pause, et des règles réécrites ailleurs.
+- `measure` [653d3f9c]: Pas mesuré : on le vérifie à la main, ticket par ticket.
+- `not-the-model` [fa3134ff]: Hors champ : le modèle qui exécute un ticket, réglé par la politique d'exécution.
+- `not-the-ceremonies` [686dd314]: Hors champ : les cérémonies, comme la rétrospective ou l'audit de dette, et leur calendrier. Un contrôle reste ici, car c'est un point de décision.
+- `not-the-artefacts` [9d4fd9cb]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil de suivi ne redéfinit le processus.
+- `not-the-roles` [696326b1]: Hors champ : qui sont les rôles permanents et ce que chacun possède, le manager compris.
+- `two-paths` [75174313]: Deux voies restent séparées : le remue-méninges, mené par l'humain, mène à un ticket, et l'exécution, menée par l'agent, mène à une pull request que l'humain valide.
+- `human-decides-in-brainstorming` [e4df112b]: Au remue-méninges, l'humain décide si l'idée avance, sa portée, sa priorité et toute règle métier inventée en chemin.
+- `agent-challenges` [a20b1ebd]: L’agent met en doute le problème, les cas limites, les suppositions et le risque juridique.
+- `no-discovery-module` [0af2c48f]: Sans module de découverte, l'humain cadre l'idée à la main et le dit, au lieu d'improviser. C'est un chemin dégradé, pas cassé.
+- `gate-0` [4f63d960]: Avant tout ticket, un premier contrôle juge l'idée : l'agent propose, l'humain décide. Il bloque sur un refus, un réacheminement ou des questions restées ouvertes.
+- `five-criteria` [19e8a9fc]: Ce contrôle vérifie cinq points : problème réel, solution adaptée, fonctionnalité nommée ou exception d'amorçage, aucune règle contredite, critère vérifiable.
+- `four-outcomes` [b89019fb]: Le contrôle se termine de quatre façons : refusée avec son motif, réacheminée, en attente de réponses, ou prête à devenir des tickets.
+- `the-ticket-is-the-boundary` [c1370029]: Le ticket marque la frontière : il existe dès qu'il porte un critère vérifiable et nomme sa fonctionnalité. Un plus grand, fait pour être découpé, n'a pas besoin de critère.
+- `feature-to-be-created` [230dc835]: Un ticket qui crée sa fonctionnalité la nomme, et ses critères portent l'intention. Il n'est refusé que s'il ne nomme rien, même si ce nom n'existe pas encore.
+- `agents-decide-the-implementation` [b56960f5]: En exécution, les agents décident de la mise en œuvre, dans la portée du ticket.
+- `roles-decide-what-they-own` [edb57319]: Chaque rôle permanent décide dans son périmètre : le tech de l'architecture et de la qualité, le métier de la cohérence des règles métier.
+- `missing-rule-escalates` [aa701b53]: Une règle métier manquante arrête l'exécution. Le rôle métier est interrogé d'abord, puis vous s'il ne peut pas répondre. Le rôle technique ne la tranche jamais.
+- `stopped-sprint-goes-back` [f010bf7b]: Quand une personne arrête un sprint, les tickets pas finis retournent à faire, avec un mot qui dit où est le travail commencé.
+- `gate-1` [10b3dc7c]: Le contrôle 1, automatique, lance la CI, le linter et les tests. Il bloque sur un résultat rouge, aux niveaux de test prévus pour ce moment.
+- `gate-2` [a0949db4]: Le contrôle 2, fait par les rôles, dépend de la portée réelle du diff. Il bloque sur un verdict bloquant.
+- `gate-3` [c047b64a]: Une personne fusionne, sauf si les quatre conditions pour fusionner seul sont toutes vraies.
+- `autonomy-level` [e259b2d3]: Le niveau d’autonomie règle la part de la personne. Le niveau guidé ajoute un accord avant de commencer. Aucun niveau ne supprime le contrôle de fusion.
+- `enacted-by-the-plugins` [f1005d4b]: Aucun code de l'application ne porte ce flux : les modules choisis par le projet l'appliquent directement.
+- `agent-proposes-human-decides` [1a09591d]: L'agent propose un verdict sur une idée, mais aucun agent ne la ferme ni ne la réachemine sans la décision de l'humain.
+- `refusal-keeps-its-reason` [f3324f4a]: Un refus cite la règle contredite, et son motif reste noté pour un nouvel examen.
+- `incomplete-idea-is-pending` [0e7341b9]: Une idée sans critère vérifiable, ou sans fonctionnalité, passe en attente et non en refus, et l'agent dit ce qui manque.
+- `misplaced-idea-is-routed` [4ca3526e]: Une idée saine mais rattachée à la mauvaise fonctionnalité est réacheminée avec la bonne nommée, et l'humain tranche.
+- `ready-idea-becomes-tickets` [830052ce]: Une idée prête devient un ou plusieurs tickets, chacun nommant sa fonctionnalité et portant ses critères.
+- `no-criterion-no-execution` [b8b7f919]: Un ticket sans critère qui peut échouer est refusé à l'exécution, avec un commentaire précisant ce qui manque. Rien ne s'exécute sur une intention devinée.
+- `feature-it-produces-is-enough` [47a157a9]: Un ticket qui produit la fonctionnalité qu'il nomme s'exécute, même si elle n'existe pas encore.
+- `missing-rule-stops-the-run` [37e9b584]: Une règle métier manquante ou contredite arrête l'exécution, qui commente le ticket, interroge le métier, puis vous, sans trancher seule.
+- `scoped-by-hand-and-said` [8abef742]: Sans module de découverte, l'humain cadre l'idée à la main, et ce vide est dit, jamais improvisé.
+- `stopped-ticket-names-its-branch` [17a27ad4]: Après l'arrêt, les deux tickets sont de nouveau à faire, et celui commencé nomme sa branche, qui est en ligne.
+- `guided-asks-before-execution` [1a7de7b4]: En niveau guidé, l'humain valide le passage à l'exécution avant qu'un agent ne démarre.

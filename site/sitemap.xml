@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tibs245.github.io/scrumia/</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/fr/</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/start.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/fr/start.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/studio.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/fr/studio.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/compose.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/fr/compose.html</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/workflow.html</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/fr/workflow.html</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/reference.html</loc></url>
@@ -64,4 +70,6 @@
   <url><loc>https://tibs245.github.io/scrumia/fr/modules/scrumia-roadmap.html</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/modules/scrumia-web-audience.html</loc></url>
   <url><loc>https://tibs245.github.io/scrumia/fr/modules/scrumia-web-audience.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/modules/scrumia-maturity.html</loc></url>
+  <url><loc>https://tibs245.github.io/scrumia/fr/modules/scrumia-maturity.html</loc></url>
 </urlset>

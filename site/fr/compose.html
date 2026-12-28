@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer — ScrumIA</title>
+<meta name="description" content="Choisissez les modules ScrumIA de votre projet : la page écrit vos commandes et votre configuration.">
+<link rel="canonical" href="https://tibs245.github.io/scrumia/fr/compose.html">
+<link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/compose.html">
+<link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/compose.html">
+<link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/compose.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Composez votre équipe avec ScrumIA">
+<meta property="og:description" content="Choisissez les modules ScrumIA de votre projet : la page écrit vos commandes et votre configuration.">
+<meta property="og:url" content="https://tibs245.github.io/scrumia/fr/compose.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F5F0" media="(prefers-color-scheme: light)">
+<link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+/* Inline, and it has to stay that way: both decisions below are made before the
+   first paint, and an external file is a round trip the paint waits on.
+   1. The saved theme, or the reader watches one theme be replaced by the other.
+   2. The two gates the stylesheet reads. `.has-js` means a script is running, and
+      is what a capability may be gated on. `.js` means that *and* the reader wants
+      motion — so it may only hide pixels, never a control: a motion preference
+      that deletes a feature is an accessibility setting causing a functional loss. */
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem('scrumia-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  root.classList.add('has-js');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) root.classList.add('js');
+})();
+</script>
+<script defer src="../assets/theme.js"></script>
+<script defer src="../assets/motion.js"></script>
+<script defer src="../assets/header.js"></script>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- The light the whole page is lit by. Fixed and inert: the page scrolls past
+     it rather than carrying it along. -->
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="../assets/mark.svg" alt="" width="22" height="22">
+      Scrum<span>IA</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Aperçu</a>
+      <a href="start.html">Commencer</a>
+      <a href="studio.html">Studio</a>
+      <a href="compose.html" aria-current="page">Composer</a>
+      <a href="workflow.html">Déroulé</a>
+      <a href="reference.html">Référence</a>
+      <a href="https://github.com/tibs245/scrumia">GitHub</a>
+      <span class="nav-rail" aria-hidden="true"></span>
+      <span class="lang">
+        <a href="../compose.html" lang="en">EN</a>
+        <a href="compose.html" aria-current="true" lang="fr">FR</a>
+      </span>
+      <button class="theme-btn" id="theme" title="Basculer le thème sombre" aria-label="Basculer le thème sombre" aria-pressed="false">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">vos modules</p>
+  <h1>Composez votre équipe</h1>
+  <p class="lead">Répondez aux six questions, ou laissez-en de côté. La page écrit les commandes à taper et le fichier de configuration.</p>
+</header>
+
+<section id="composer">
+  <h2>Vos réponses</h2>
+
+  <!-- A div, not a form: nothing here is submitted anywhere, and a <form> with
+       no action is a control that implies a round trip it will never make. -->
+  <div id="composer-choices">
+    <!-- The four situations the composer used to ask about as question 1. They
+         are shortcuts that check the rows below, never a state of their own —
+         so they only exist where a script can apply them. -->
+    <div class="presets">
+      <span class="label-register presets-label">Partir de</span>
+      <button type="button" class="preset" data-preset="solo">Script solo</button>
+      <button type="button" class="preset" data-preset="exploring">Explorer une idée</button>
+      <button type="button" class="preset" data-preset="production">Backlog de production</button>
+      <button type="button" class="preset" data-preset="othertracker">Équipe sur Jira / autre</button>
+    </div>
+
+    <!-- The same six rows as #slots, in their choosable state: <details> owns
+         what is open, the radios and checkboxes own what is chosen, and :has()
+         owns what the fill reports. No script is involved in any of that.
+         name="composer-slot" and not "slot": the two indexes must not fuse into
+         one accordion across sections. -->
+    <div class="slots slots-choose summon">
+
+      <details class="slot" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">specs</span>
+            <span class="slot-q" id="cq-specs">Où vivent les specs, sous quelle forme ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-specs</span>
+              <span class="fill-2">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-specs">
+          <label class="opt opt-1">
+            <input type="radio" name="c-specs" value="scrumia-specs" checked>
+            <b>scrumia-specs</b><span>De petits fichiers qui s'incluent, des critères écrits avant le code, et un studio pour tout lire.</span>
+          </label>
+          <label class="opt opt-2 opt-empty">
+            <input type="radio" name="c-specs" value="" data-note="# pas de contrat de specs — les agents partent du texte du ticket">
+            <b>Le laisser vide</b><span>Les agents partent du seul texte du ticket. Ce qui a été décidé n'est gardé nulle part ailleurs.</span>
+          </label>
+        </div>
+      </details>
+
+      <details class="slot" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">tracker</span>
+            <span class="slot-q" id="cq-tracker">Où vit l'avancement : tickets, tableau, relectures ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-github-project</span>
+              <span class="fill-2">à écrire</span>
+              <span class="fill-3">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-tracker">
+          <label class="opt opt-1">
+            <input type="radio" name="c-tracker" value="scrumia-github-project" checked>
+            <b>scrumia-github-project</b><span>Les tickets, le tableau et les pull requests sur GitHub. L'avancement n'est jamais écrit dans le dépôt.</span>
+          </label>
+          <!-- A tracker of your own is a variant of empty, not a third fill: the
+               slot has no module until you write one. -->
+          <label class="opt opt-2 opt-empty">
+            <input type="radio" name="c-tracker" value="other" data-note="# pas encore de module de suivi — à écrire ; d'ici là, ticket et tableau se dégradent en texte">
+            <b>Un suivi à vous</b><span>Jira, Linear ou autre. Ce qu'il doit faire est écrit, donc le module est un travail court. Tant qu'il n'existe pas, c'est comme sans suivi.</span>
+          </label>
+          <label class="opt opt-3 opt-empty">
+            <input type="radio" name="c-tracker" value="" data-note="# pas de suivi — ticket et tableau se dégradent en texte">
+            <b>Le laisser vide</b><span>Les commandes de tickets et de relecture répondent en texte, et le disent. Rien ne garde la trace de ce qui est en cours.</span>
+          </label>
+        </div>
+      </details>
+
+      <details class="slot" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">team</span>
+            <span class="slot-q" id="cq-team">Quels rôles établis, avec quel périmètre ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-teams</span>
+              <span class="fill-2">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-team">
+          <label class="opt opt-1">
+            <input type="radio" name="c-team" value="scrumia-teams" checked>
+            <b>scrumia-teams</b><span>Un responsable, un métier et un technique. Chacun sait ce qu'il juge et ce qu'il refuse de juger.</span>
+          </label>
+          <label class="opt opt-2 opt-empty">
+            <input type="radio" name="c-team" value="" data-note="# aucun rôle permanent — chaque verdict vous revient">
+            <b>Le laisser vide</b><span>Personne ne questionne une règle ou un choix technique avant la fusion, et rien ne compose de sprint. Tout vous revient.</span>
+          </label>
+        </div>
+      </details>
+
+      <details class="slot" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">discovery</span>
+            <span class="slot-q" id="cq-discovery">Comment une idée devient un travail cadré ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-discovery</span>
+              <span class="fill-2">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-discovery">
+          <label class="opt opt-1">
+            <input type="radio" name="c-discovery" value="scrumia-discovery" checked>
+            <b>scrumia-discovery</b><span>Questionner une idée, la découper, écrire ses règles, avant d'en faire des tickets.</span>
+          </label>
+          <label class="opt opt-2 opt-empty">
+            <input type="radio" name="c-discovery" value="" data-note="# pas de cadrage — une idée va directement en ticket">
+            <b>Le laisser vide</b><span>Une idée devient directement un ticket, et l'agent le signale.</span>
+          </label>
+        </div>
+      </details>
+
+      <!-- implementation is the one slot that repeats per app, so it is the
+           one that takes checkboxes. Nothing checked is the empty state;
+           `something else` adds an app without adding a module. -->
+      <details class="slot slot-multi" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">implementation</span>
+            <span class="slot-q" id="cq-impl">Comment le code est écrit, par app ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-impl-rust</span>
+              <span class="fill-2">scrumia-impl-solidjs</span>
+              <span class="fill-3">scrumia-impl-reactjs</span>
+              <span class="fill-4">scrumia-kotlin</span>
+              <span class="fill-5">scrumia-kotlin-multiplatform-mobile</span>
+              <span class="fill-none">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-impl">
+          <label class="opt opt-1 opt-mod">
+            <input type="checkbox" name="c-impl" value="rust" checked>
+            <b>Rust</b><span>Des erreurs typées, un test par garantie.</span>
+          </label>
+          <label class="opt opt-2 opt-mod">
+            <input type="checkbox" name="c-impl" value="solidjs" checked>
+            <b>SolidJS</b><span>Sans les habitudes de React, des tests sur ce que l'on voit.</span>
+          </label>
+          <label class="opt opt-3 opt-mod">
+            <input type="checkbox" name="c-impl" value="reactjs">
+            <b>React</b><span>Peu d'effets, des valeurs calculées à l'affichage.</span>
+          </label>
+          <label class="opt opt-4 opt-mod">
+            <input type="checkbox" name="c-impl" value="kotlin">
+            <b>Kotlin</b><span>Pour un serveur ou pour Android seul.</span>
+          </label>
+          <label class="opt opt-5 opt-mod">
+            <input type="checkbox" name="c-impl" value="kmm">
+            <b>Kotlin Multiplatform Mobile</b><span>Une application pour iOS et Android.</span>
+          </label>
+          <label class="opt opt-other">
+            <input type="checkbox" name="c-impl" value="other">
+            <b>Quelque chose d'autre</b><span>Suit le code voisin, ou écrivez votre module.</span>
+          </label>
+          <!-- The two repeating slots have no `leave it empty` option — checking
+               nothing is that choice — so their consequence is stated here
+               instead, and only while it applies. -->
+          <p class="opt-hint">Les agents suivent le code voisin. C'est normal, sauf pour le premier fichier d'un nouveau langage, qui n'a pas de voisin.</p>
+        </div>
+      </details>
+
+      <details class="slot" name="composer-slot">
+        <summary>
+          <h3 class="slot-row">
+            <span class="slot-sign" aria-hidden="true">+</span>
+            <span class="label-register slot-name" data-size="sm">design</span>
+            <span class="slot-q" id="cq-design">Où vit le système de conception ?</span>
+            <span class="slot-lead" aria-hidden="true"></span>
+            <span class="slot-fill">
+              <span class="fill-1">scrumia-design</span>
+              <span class="fill-2">rien d'installé</span>
+            </span>
+          </h3>
+        </summary>
+        <div class="shelf" role="group" aria-labelledby="cq-design">
+          <label class="opt opt-1">
+            <input type="radio" name="c-design" value="scrumia-design" checked>
+            <b>scrumia-design</b><span>L'identité, les couleurs et les composants dans le dépôt, et un designer qui juge ce que l'on voit vraiment.</span>
+          </label>
+          <label class="opt opt-2 opt-empty">
+            <input type="radio" name="c-design" value="" data-note="# pas de contrat de design — aucun rôle ne juge l'interface">
+            <b>Le laisser vide</b><span>Chaque écran est fait au goût du moment, et personne ne le juge avant la fusion.</span>
+          </label>
+        </div>
+      </details>
+    </div>
+
+    <!-- Not a seventh slot: no sign, no leader, no fill, no <details>. The six
+         above are choices between alternatives and these are not, so they take
+         none of the row's anatomy — only the .shelf and .opt those rows open
+         into. The options are derived from site/modules.json by
+         tools/build_site.py: whatever fills no slot is offered, so nothing here
+         is a list anyone has to remember to extend. -->
+    <div class="additions">
+      <h3 class="label-register shelf-label" data-weight="medium" id="add-label">Compléments</h3>
+      <p class="additions-intro">Ils ne répondent à aucune des six questions. Prenez-en, ou aucun.</p>
+      <div class="shelf" role="group" aria-labelledby="add-label">
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-rules">
+          <b>scrumia-rules</b><span>Ranger vos propres conventions, avec la raison de chacune.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-tdd">
+          <b>scrumia-tdd</b><span>Écrire le test avant le code, un test par critère.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-solid-principles">
+          <b>scrumia-solid-principles</b><span>Cinq principes pour un code qui évolue, et quand ne pas les appliquer.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-tanstack-query">
+          <b>scrumia-tanstack-query</b><span>Comment l&#x27;application parle au serveur et garde ses réponses.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-html-css">
+          <b>scrumia-html-css</b><span>Des pages que tout le monde peut utiliser, lecteur d&#x27;écran compris.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-rhf">
+          <b>scrumia-rhf</b><span>Des formulaires React, avec React Hook Form.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-compound-design">
+          <b>scrumia-compound-design</b><span>Des composants en plusieurs parties, pour React, Vue, Solid et Angular.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-zod">
+          <b>scrumia-zod</b><span>Vérifier les données qui entrent, avec Zod.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-gradle">
+          <b>scrumia-gradle</b><span>Construire un projet avec Gradle, les versions à un seul endroit.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-material3">
+          <b>scrumia-material3</b><span>Des écrans Android avec Material 3.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-ktor">
+          <b>scrumia-ktor</b><span>Un serveur ou un client HTTP en Kotlin, avec Ktor.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-effect">
+          <b>scrumia-effect</b><span>Traiter une erreur comme une valeur, pas comme une surprise.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-functional-programming">
+          <b>scrumia-functional-programming</b><span>Un code prévisible : pas d&#x27;effets cachés, des valeurs qui ne changent pas.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-questions">
+          <b>scrumia-questions</b><span>Une boîte pour les questions qui peuvent attendre.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-issues">
+          <b>scrumia-issues</b><span>Les tickets touchés pendant la session, et où en est chacun.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-roadmap">
+          <b>scrumia-roadmap</b><span>Les sprints que l&#x27;agent a planifiés, et ce que vous pourrez vraiment tester.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-web-audience">
+          <b>scrumia-web-audience</b><span>Mesurer l&#x27;audience en restant dans l&#x27;exemption de consentement.</span>
+        </label>
+        <label class="opt opt-add">
+          <input type="checkbox" name="c-add" value="scrumia-maturity">
+          <b>scrumia-maturity</b><span>Regarder les specs de plus près, si on le veut.</span>
+        </label>
+        <!-- A div, not a label: a label wrapping the field would toggle the box on
+             every click into it. Absent without script rather than inert — text
+             cannot become YAML through :has(), and a field that silently does
+             nothing under six rows that all work is the worse failure. -->
+        <div class="opt opt-free">
+          <input type="checkbox" name="c-free" id="add-free">
+          <label class="opt-free-head" for="add-free">
+            <b>Un module à vous</b><span>Écrivez sa clé, avec sa source d'abord : <code>local:</code>, <code>shared:</code> ou <code>owner/repo:</code>.</span>
+          </label>
+          <div class="key-entry">
+            <label class="label-register key-entry-label" for="add-free-key">clé du module</label>
+            <!-- autocapitalize: without it iOS turns `local:` into `Local:` and
+                 refuses a visitor who typed the right answer. -->
+            <input class="key-entry-field" id="add-free-key" type="text"
+                   placeholder="local:acme-docs-rules" maxlength="80"
+                   spellcheck="false" autocomplete="off"
+                   autocapitalize="none" autocorrect="off"
+                   aria-describedby="add-free-refused">
+            <p class="key-entry-refused" id="add-free-refused">non ajouté — une clé porte sa source : local:, shared: ou owner/repo:</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two files you take away, not a result panel. Both are pre-rendered here
+       for the composition the rows load with, so the takeaway is correct and
+       copyable before — and without — any script. -->
+  <div class="artifacts">
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name">Installer</span>
+        <span class="artifact-role">à lancer dans Claude Code</span>
+        <button type="button" class="copy-btn" data-copy="composer-install" data-done="Copié ✓">Copier</button>
+      </p>
+<pre id="composer-install"><span class="c"># ajouter la place de marché une seule fois</span>
+/plugin marketplace add tibs245/scrumia
+
+<span class="c"># installer votre composition</span>
+/plugin install scrumia-core@scrumia
+/plugin install scrumia-specs@scrumia
+/plugin install scrumia-github-project@scrumia
+/plugin install scrumia-teams@scrumia
+/plugin install scrumia-discovery@scrumia
+/plugin install scrumia-design@scrumia
+/plugin install scrumia-impl-rust@scrumia
+/plugin install scrumia-impl-solidjs@scrumia
+
+<span class="c"># puis, à l'intérieur du repo à configurer</span>
+/scrumia-core:scrumia-init</pre>
+    </div>
+
+    <div class="artifact">
+      <p class="artifact-head">
+        <span class="artifact-name">.scrumia/config.yaml</span>
+        <span class="artifact-role">commitez-le, puis scrumia-init le vérifie au lieu de redemander</span>
+        <button type="button" class="copy-btn" data-copy="composer-config" data-done="Copié ✓">Copier</button>
+      </p>
+<pre id="composer-config"><span class="c"># Généré par le compositeur — relisez, puis commitez</span>
+project:
+  name: your-project
+  repo: you/your-repo   <span class="c"># remplacez ces deux lignes par les vôtres</span>
+
+modules:
+  "tibs245/scrumia:<span class="m">scrumia-specs</span>": {}
+  "tibs245/scrumia:<span class="m">scrumia-github-project</span>": {}
+  "tibs245/scrumia:<span class="m">scrumia-teams</span>": {}
+  "tibs245/scrumia:<span class="m">scrumia-discovery</span>": {}
+  "tibs245/scrumia:<span class="m">scrumia-design</span>": {}
+
+apps:
+  - name: api
+    path: apps/api
+    type: backend
+    modules:
+      "tibs245/scrumia:<span class="m">scrumia-impl-rust</span>": {}
+  - name: web
+    path: apps/web
+    type: frontend
+    modules:
+      "tibs245/scrumia:<span class="m">scrumia-impl-solidjs</span>": {}</pre>
+    </div>
+  </div>
+
+  <!-- Empty at load: no note the composer can raise applies to the composition
+       the rows load with. composer.js replaces the whole element on any change. -->
+  <p class="composer-note" id="composer-note"></p>
+  <p class="composer-live" id="composer-live" aria-live="polite"></p>
+
+  <!-- The strings composer.js writes into the two files. They live on the
+       markup rather than in a script object so each one has exactly one home
+       in site/i18n/, and the per-slot ones sit on the option that causes them
+       (data-note on each input above). -->
+  <div id="composer-strings" hidden
+       data-marketplace="# ajouter la place de marché une seule fois"
+       data-install="# installer votre composition"
+       data-then-init="# puis, à l'intérieur du repo à configurer"
+       data-config="# Généré par le compositeur — relisez, puis commitez"
+       data-project="# remplacez ces deux lignes par les vôtres"
+       data-note-own-tracker="Ce qu'un module de suivi doit faire est écrit : en faire un pour Jira ou Linear est un travail court. D'ici là, les commandes de tickets répondent en texte."
+       data-note-own-impl="Pas de module pour ce langage : l'application suit le code voisin. C'est normal, et vous pouvez écrire le vôtre."
+       data-note-own-module="Votre module est dans la configuration, mais pas dans les commandes : le site ne sait pas comment on l'installe. Installez-le, puis lancez scrumia-init."
+       data-app-empty="# aucun module pour cette app — les agents suivent le code voisin"></div>
+</section>
+
+<section id="modules">
+  <h2>Tous les modules</h2>
+  <p class="section-intro">Il y en a 29. Chacun s'installe seul et a sa page : ce qu'il fait, ce qu'il refuse.</p>
+
+  <h3>Mener le projet</h3>
+  <div class="modules summon">
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🧩</span>
+      <a class="mod-name" href="modules/scrumia-core.html">scrumia-core</a>
+      <p class="mod-desc">Le socle. Il dit aux agents quels modules votre projet utilise.</p>
+      <span class="mod-slot">le socle, requis</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">📐</span>
+      <a class="mod-name" href="modules/scrumia-specs.html">scrumia-specs</a>
+      <p class="mod-desc">Ce que fait le produit, en petits fichiers. Une règle partagée est écrite une seule fois.</p>
+      <span class="mod-slot">specs</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">📋</span>
+      <a class="mod-name" href="modules/scrumia-github-project.html">scrumia-github-project</a>
+      <p class="mod-desc">Les tickets, le tableau et les pull requests, sur GitHub.</p>
+      <span class="mod-slot">tracker</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">👥</span>
+      <a class="mod-name" href="modules/scrumia-teams.html">scrumia-teams</a>
+      <p class="mod-desc">Trois rôles qui donnent leur avis, et des sprints où plusieurs tickets avancent à la fois.</p>
+      <span class="mod-slot">team</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">💡</span>
+      <a class="mod-name" href="modules/scrumia-discovery.html">scrumia-discovery</a>
+      <p class="mod-desc">Questionner une idée, puis la découper en tickets.</p>
+      <span class="mod-slot">discovery</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🎨</span>
+      <a class="mod-name" href="modules/scrumia-design.html">scrumia-design</a>
+      <p class="mod-desc">L'identité, les couleurs et les composants de vos écrans, et un rôle qui les défend.</p>
+      <span class="mod-slot">design</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🌡️</span>
+      <a class="mod-name" href="modules/scrumia-maturity.html">scrumia-maturity</a>
+      <p class="mod-desc">Regarder les specs de plus près, si on le veut.</p>
+    </article>
+  </div>
+
+  <h3>Le langage d'une application</h3>
+  <div class="modules summon">
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🦀</span>
+      <a class="mod-name" href="modules/scrumia-impl-rust.html">scrumia-impl-rust</a>
+      <p class="mod-desc">Écrire du Rust : des erreurs typées, un test par garantie.</p>
+      <span class="mod-slot">implementation</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">⚛️</span>
+      <a class="mod-name" href="modules/scrumia-impl-solidjs.html">scrumia-impl-solidjs</a>
+      <p class="mod-desc">Écrire du SolidJS, sans les habitudes de React.</p>
+      <span class="mod-slot">implementation</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🔷</span>
+      <a class="mod-name" href="modules/scrumia-impl-reactjs.html">scrumia-impl-reactjs</a>
+      <p class="mod-desc">Écrire du React 19 : peu d'effets, des valeurs calculées à l'affichage.</p>
+      <span class="mod-slot">implementation</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🌐</span>
+      <a class="mod-name" href="modules/scrumia-kotlin-multiplatform-mobile.html">scrumia-kotlin-multiplatform-mobile</a>
+      <p class="mod-desc">Une application pour iOS et Android en Kotlin, avec les modules qu'il lui faut.</p>
+      <span class="mod-slot">implementation</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🟣</span>
+      <a class="mod-name" href="modules/scrumia-kotlin.html">scrumia-kotlin</a>
+      <p class="mod-desc">Écrire du Kotlin, pour un serveur ou pour Android.</p>
+      <span class="mod-slot">implementation</span>
+    </article>
+  </div>
+
+  <h3>Un outil ou une bibliothèque</h3>
+  <div class="modules summon">
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🔄</span>
+      <a class="mod-name" href="modules/scrumia-tanstack-query.html">scrumia-tanstack-query</a>
+      <p class="mod-desc">Comment l'application parle au serveur et garde ses réponses.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">♿</span>
+      <a class="mod-name" href="modules/scrumia-html-css.html">scrumia-html-css</a>
+      <p class="mod-desc">Des pages que tout le monde peut utiliser, lecteur d'écran compris.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">📝</span>
+      <a class="mod-name" href="modules/scrumia-rhf.html">scrumia-rhf</a>
+      <p class="mod-desc">Des formulaires React, avec React Hook Form.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🛡️</span>
+      <a class="mod-name" href="modules/scrumia-zod.html">scrumia-zod</a>
+      <p class="mod-desc">Vérifier les données qui entrent, avec Zod.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">⚙️</span>
+      <a class="mod-name" href="modules/scrumia-gradle.html">scrumia-gradle</a>
+      <p class="mod-desc">Construire un projet avec Gradle, les versions à un seul endroit.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🪟</span>
+      <a class="mod-name" href="modules/scrumia-material3.html">scrumia-material3</a>
+      <p class="mod-desc">Des écrans Android avec Material 3.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🛜</span>
+      <a class="mod-name" href="modules/scrumia-ktor.html">scrumia-ktor</a>
+      <p class="mod-desc">Un serveur ou un client HTTP en Kotlin, avec Ktor.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">📊</span>
+      <a class="mod-name" href="modules/scrumia-web-audience.html">scrumia-web-audience</a>
+      <p class="mod-desc">Mesurer l'audience en restant dans l'exemption de consentement.</p>
+    </article>
+  </div>
+
+  <h3>Une façon d'écrire le code</h3>
+  <div class="modules summon">
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">⚖️</span>
+      <a class="mod-name" href="modules/scrumia-rules.html">scrumia-rules</a>
+      <p class="mod-desc">Ranger vos propres conventions, avec la raison de chacune.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🔴</span>
+      <a class="mod-name" href="modules/scrumia-tdd.html">scrumia-tdd</a>
+      <p class="mod-desc">Écrire le test avant le code, un test par critère.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🧭</span>
+      <a class="mod-name" href="modules/scrumia-solid-principles.html">scrumia-solid-principles</a>
+      <p class="mod-desc">Cinq principes pour un code qui évolue, et quand ne pas les appliquer.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🪢</span>
+      <a class="mod-name" href="modules/scrumia-compound-design.html">scrumia-compound-design</a>
+      <p class="mod-desc">Des composants en plusieurs parties, pour React, Vue, Solid et Angular.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🎭</span>
+      <a class="mod-name" href="modules/scrumia-effect.html">scrumia-effect</a>
+      <p class="mod-desc">Traiter une erreur comme une valeur, pas comme une surprise.</p>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🌀</span>
+      <a class="mod-name" href="modules/scrumia-functional-programming.html">scrumia-functional-programming</a>
+      <p class="mod-desc">Un code prévisible : pas d'effets cachés, des valeurs qui ne changent pas.</p>
+    </article>
+  </div>
+
+  <h3>Des panneaux dans Claude Code</h3>
+  <div class="modules summon">
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">❓</span>
+      <a class="mod-name" href="modules/scrumia-questions.html">scrumia-questions</a>
+      <p class="mod-desc">Une boîte pour les questions qui peuvent attendre.</p>
+      <span class="mod-slot">expérimental</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🎫</span>
+      <a class="mod-name" href="modules/scrumia-issues.html">scrumia-issues</a>
+      <p class="mod-desc">Les tickets touchés pendant la session, et où en est chacun.</p>
+      <span class="mod-slot">expérimental</span>
+    </article>
+    <article class="mod">
+      <span class="mod-ico" aria-hidden="true">🗺️</span>
+      <a class="mod-name" href="modules/scrumia-roadmap.html">scrumia-roadmap</a>
+      <p class="mod-desc">Les sprints que l'agent a planifiés, et ce que vous pourrez vraiment tester.</p>
+      <span class="mod-slot">expérimental</span>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>ScrumIA, une façon de travailler parmi d'autres. Libre, sous licence MIT.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Télécharger</a> · <a href="about.html">À propos</a> · <a href="https://github.com/tibs245/scrumia">Dépôt</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Décisions</a></span>
+    <span>ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.</span>
+  </div>
+</footer>
+
+<script src="../assets/composer.js"></script>
+
+</body>
+</html>

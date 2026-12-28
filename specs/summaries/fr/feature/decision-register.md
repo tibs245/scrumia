@@ -1,0 +1,38 @@
+# Le registre des questions et des décisions [fa856251]
+
+- `### reading` [29d823f5]: Lire les questions: La liste des questions et la présentation de chacune.
+- `### deciding` [5b62bdd0]: Donner sa réponse: Comment confirmer ou choisir, et à qui la question est posée.
+- `### translating` [97e301ca]: Lire en une autre langue: Une traduction à la demande, seulement pour aider à lire.
+- `### keeping` [392d2cb3]: Noter et ranger: Qui note une décision, et ce qu'elle devient quand elle ne sert plus.
+
+- `value` [6dafdd55]: Vous voyez ce qui attend votre choix et ce qui a été décidé sans vous. Vous changez avant qu'on construise dessus.
+- `measure` [8ae7adbd]: Pas mesuré : on guette les choix jamais notés et les débats rouverts.
+- `an-agent-writes-its-choices, confirm-or-choose-otherwise` [0c07e3df]: Un agent qui tranche seul l'écrit, avec les options écartées. Vous pouvez confirmer, choisir autre chose ou répondre vous-même, et une confirmation garde ses raisons.
+- `the-rule-goes-in-the-spec` [ce9f5916]: Une fois tranchée, la règle entre dans la spécification. La décision garde la raison et les options écartées.
+- `archived-or-deleted` [e5701ddc]: Une décision qui ne sert plus est archivée : gardée avec ses raisons, hors des listes. La supprimer retire son fichier, sauf si une règle la cite encore.
+- `shown-with-the-feature` [d30a1ecb]: Lire une fonctionnalité liste en bref les décisions qui la concernent et celles de ce qu'elle inclut.
+- `translation-only-helps-reading` [1e90d411]: Les décisions restent dans la langue du projet. Une traduction est faite pour vous quand vous la demandez, puis oubliée. Ce qui est enregistré, c'est l'original, ou vos propres mots.
+- `doubtful-translation-refused` [d13fbb18]: Si un nombre ou un nom technique a changé dans la traduction, la phrase d'origine est affichée à la place. S'il manque des phrases, la traduction est refusée.
+- `one-list` [bde85533]: Une seule vue liste toutes les questions avec leur réponse, la plus urgente en premier, filtrables par état, domaine ou impact.
+- `sorted-by-colour` [bbead58c]: Chaque domaine a sa couleur, son image et son mot. L'impact se lit à ses barres : une, deux ou trois.
+- `answer-first` [7d4dc9a5]: Une décision s'ouvre sur la question, la situation et la réponse, puis le pourquoi et les options côte à côte, avec leurs gains et leurs coûts.
+- `settled-alone-stands-out` [dca0f444]: Ce qu'un agent a tranché seul est signalé partout où il apparaît, de la couleur de ce qui attend une personne, et compté dans ce qui attend.
+- `settled-stands-out` [7603d92c]: Ce qu'une personne a décidé est en vert, avec une coche et la date. L'option choisie est encadrée et les autres s'effacent. Ce qu'un agent a choisi seul n'a pas cet aspect.
+- `decide-there` [65812f8e]: Vous choisissez une option ou écrivez votre réponse, donnez vos raisons si vous le voulez, et décidez à cet endroit.
+- `translate-on-request` [e205a396]: Un bouton traduit les décisions en attente, ou celle qui est ouverte. L'original est à un clic, et reste écrit sous chaque option. Vos propres mots ne sont jamais traduits.
+- `message-for-agents` [03bac189]: Depuis la liste, une seule action rédige le message qui prévient les agents au travail de ce qui a changé.
+- `who-is-asked` [8f734a99]: Une question montre à qui elle s'adresse, avec sa photo, et une réponse montre qui l'a donnée. Vous voyez celles qui sont pour vous.
+- `named-in-the-settings` [912703d5]: Vous ajoutez ou changez les personnes qui décident dans les réglages du projet, onglet de l'équipe.
+- `put-away-from-its-page` [4b48a103]: On archive ou on supprime en bas d'une décision. Supprimer demande une confirmation.
+- `waits-until-confirmed` [55c2220a]: Une décision tranchée seule par un agent figure parmi ce qui attend la personne, jusqu'à ce qu'elle la confirme ou choisisse autre chose.
+- `own-answer` [e35935d7]: Une réponse que la personne écrit, sans retenir d'option, est gardée avec ses mots, comme tranchée par elle.
+- `reads-answer-first` [e75e3b91]: Une décision présente, dans cet ordre, la question, la situation, la réponse, les options et le contexte.
+- `person-and-agent-look-different` [bcad0f20]: Une décision prise par une personne et une décision choisie par un agent ne se ressemblent pas.
+- `narrowed-by-state` [d988ed70]: Choisir un état ne laisse que les décisions de cet état.
+- `translated-for-reading` [0cc38df6]: Quand vous décidez sur une décision traduite, le fichier garde la phrase d'origine, pas la traduction.
+- `changed-number-refused` [6f467a3c]: Une traduction qui change un nombre, perd un nom technique ou oublie une phrase n'est pas affichée.
+- `named-then-asked` [62db20e1]: Une personne ajoutée dans les réglages apparaît sur les questions qui sont pour elle.
+- `archived-waits-no-more` [490aa113]: Une décision archivée quitte ce qui attend, et peut en ressortir telle quelle.
+- `cited-is-not-deleted` [f1b36a73]: Une décision encore citée par une règle n'est pas supprimée : le studio dit laquelle.
+- `architecture-choices` [8a10bde3]: Un choix sur la construction de tout le projet s'écrit ailleurs, dans son propre document.
+- `translation-that-fails, no-translator` [4473801e]: Si la traduction échoue, vous gardez l'original et vous lisez pourquoi.

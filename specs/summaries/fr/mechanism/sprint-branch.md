@@ -1,0 +1,43 @@
+# La branche d'un sprint [24fb0c5e]
+
+- `### sprint-line` [ed07147a]: La branche du sprint: Là où les tickets se réunissent, et comment elle finit.
+- `### ticket-branches` [4cc3603e]: Une branche par ticket: D’où elle part et comment elle est nommée.
+- `### ticket-merge` [4857dca7]: Relire, fusionner et fermer: Ce que devient un ticket jusqu’à l’arrivée du sprint.
+
+- `serves` [c78d0a0b]: Les tickets d'un sprint se rassemblent à part avant le code principal, et chacun est relu seul.
+- `the-types-are-the-adrs` [a9a8c279]: Hors sujet : la liste des types de branche, fixée par une décision du dépôt.
+- `the-autosquash-is-sprint-fasts` [a27af974]: Hors sujet : la seule réécriture permise, fixée par le sprint rapide.
+- `one-integration-branch` [07f24778]: Chaque sprint a sa branche d'intégration, prise sur la branche principale et poussée avant la première copie de travail. Deux sprints ne partagent jamais une branche.
+- `slug` [92beb4bc]: La branche prend le titre du jalon en minuscules, chaque suite de caractères spéciaux devenant un tiret. Tous les outils le calculent pareil.
+- `deleted-on-merge` [c40d952f]: La branche du sprint est supprimée dès sa fusion dans la branche principale, pour ne pas servir de base au sprint suivant par accident.
+- `merge-commit-never-squash` [11a99921]: Le sprint fusionne avec un commit de fusion, jamais en écrasant tout, pour garder les références aux tickets.
+- `not-rewritten-under-live-branches` [71554ac1]: La branche du sprint n’est jamais réécrite tant qu’une branche de ticket en dépend.
+- `sprint-branch-stated-once` [6956e2ed]: Cette règle n'est énoncée qu'ici. Les savoir-faire qui la citent ne la répètent pas, car deux copies pourraient diverger.
+- `cut-from-the-sprint-branch` [63ba9ab3]: Chaque branche de ticket part de la branche du sprint, jamais de la branche principale, et son point de départ est toujours donné explicitement.
+- `named-after-its-final-intent` [c551e3d4]: Une branche de ticket porte le type de ce qu'elle livre à la fusion, pas celui de sa première phase, dès son premier commit.
+- `one-branch-one-pr` [2dc432ad]: Les phases de spécification et d'implémentation d'un ticket partagent une branche, fermée par une seule pull request. Il n'y a ni seconde branche ni passage de l'une à l'autre.
+- `outside-a-sprint` [24f7a806]: Un ticket lancé hors sprint marche comme avant : sans branche de sprint, il part de la branche principale. Il n'exige jamais de branche de sprint.
+- `ticket-pr-targets-the-sprint` [b9538b52]: La pull request d'un ticket vise la branche du sprint, et son texte porte la référence du ticket sans mot de fermeture.
+- `closed-by-the-sprint-pr` [1e78411a]: Un ticket n'est fermé qu'une fois, par la pull request du sprint. Un mot de fermeture dans une pull request de ticket le fermerait trop tôt.
+- `review-against-the-sprint` [f7ef4f2d]: La relecture compare le travail à la branche du sprint, pas à la branche principale, pour ne pas voir les changements des autres tickets.
+- `card-waits-in-review` [66b24920]: La carte d'un ticket reste en relecture jusqu'à la fusion du sprint, puis passe à terminé. Cet état se lit sur la pull request, jamais sur le tableau.
+- `pushed-before-the-first-worktree` [b27ed62d]: Avant la première copie de travail, la branche du sprint existe en local et sur le serveur, partie de la branche principale.
+- `no-sprint-branch-on-the-remote` [8a4d9425]: Une première copie créée sans branche de sprint sur le serveur est repérée avant toute pull request, car la base reste la branche principale.
+- `merge-base-is-the-sprint-tip` [9b401001]: À la coupe d'une branche de ticket, la base commune avec la branche du sprint est la pointe de cette branche.
+- `missing-start-point-shows` [ee02aaad]: Une copie créée sans point de départ a pour base commune la pointe de la branche principale, et le critère échoue.
+- `prefix-of-the-delivery` [243eba0d]: La branche d'un ticket qui livre une fonctionnalité et son implémentation porte ce type dès le début, sans renommage ni seconde branche.
+- `example-of-a-phase-prefix` [9ffbcf7d]: Un exemple qui nomme la branche d'après sa première phase mène à une seconde branche ou à un renommage, et c'est un défaut.
+- `one-branch-counted` [499838d4]: Un ticket compte une seule branche et une seule pull request, même avec deux phases. Une pull request par phase est non conforme.
+- `skill-asking-a-second-branch` [e6dbc135]: Une consigne qui demande une seconde branche pour l'implémentation, après des modifications de spécification, échoue à ce critère.
+- `base-and-refs-only` [485264db]: La pull request d'un ticket vise la branche du sprint, et son texte porte la référence sans aucun mot de fermeture.
+- `closing-keyword-in-a-ticket-pr` [c5614317]: Une pull request de ticket qui contient un mot de fermeture ferme le ticket avant que son travail n'atteigne la branche principale, et le critère échoue.
+- `early-fix-stays-out-of-the-diff` [30f12704]: La relecture d'un ticket ne contient pas une correction faite plus tôt sur la branche du sprint, seulement le travail du ticket.
+- `default-base-misroutes` [556b5e57]: Une relecture qui compare à la branche principale route sur les changements d'autres tickets, et le critère échoue.
+- `merged-then-gone` [febca09f]: Une fois le sprint fusionné, la fusion est un commit de fusion, et la branche du sprint disparaît en local comme sur le serveur.
+- `squash-loses-references` [63fb9027]: Un sprint fusionné par écrasement ne garde la référence que sur un commit, voire aucun, et les autres tickets disparaissent de l'historique.
+- `not-done-before-the-sprint-lands` [aef30581]: Un ticket fusionné dans la branche du sprint reste en relecture tant que le sprint n'est pas fusionné dans la branche principale.
+- `done-with-the-sprint` [7502b300]: Quand la pull request du sprint entre dans la branche principale, la carte passe à terminé par la transition habituelle.
+- `direct-ticket-unchanged` [ff9da159]: Un ticket lancé à la main hors sprint vise la branche principale, porte un mot de fermeture, et s'exécute sans exiger de branche de sprint.
+- `unresolved-sprint-falls-back` [579c773d]: Si la branche du sprint est introuvable, la base du ticket reste la pointe de la branche principale.
+- `both-skills-cite-it` [0798e38b]: Les deux savoir-faire citent la règle sans la reformuler, et elle n'est énoncée qu'une fois.
+- `a-copy-that-diverges` [cf8bd683]: Une copie de la règle qui diverge en point de départ, base, fusion ou suppression est un constat à corriger.

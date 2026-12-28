@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workflow — ScrumIA</title>
-<meta name="description" content="How a project runs end to end with the reference composition: brief, scoping, refinement, sprint, review. Each step names the module that carries it.">
+<title>A run — ScrumIA</title>
+<meta name="description" content="One request followed from the idea to the merge, in seven steps: who does what, and when you decide.">
 <link rel="canonical" href="https://tibs245.github.io/scrumia/workflow.html">
 <link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/workflow.html">
 <link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/workflow.html">
 <link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/workflow.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Workflow — ScrumIA">
-<meta property="og:description" content="How a project runs end to end with the reference composition: brief, scoping, refinement, sprint, review. Each step names the module that carries it.">
+<meta property="og:title" content="A run — ScrumIA">
+<meta property="og:description" content="One request followed from the idea to the merge, in seven steps: who does what, and when you decide.">
 <meta property="og:url" content="https://tibs245.github.io/scrumia/workflow.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
@@ -60,10 +60,11 @@
     </a>
     <nav aria-label="Main">
       <a href="index.html">Overview</a>
-      <a href="index.html#composer">Compose</a>
+      <a href="start.html">Get started</a>
+      <a href="studio.html">Studio</a>
+      <a href="compose.html">Compose</a>
       <a href="workflow.html" aria-current="page">Workflow</a>
       <a href="reference.html">Reference</a>
-      <a href="about.html">About</a>
       <a href="https://github.com/tibs245/scrumia">GitHub</a>
       <span class="nav-rail" aria-hidden="true"></span>
       <span class="lang">
@@ -78,43 +79,21 @@
 <main id="main">
 
 <header class="page-head summon">
-  <p class="kicker">the run, in detail</p>
-  <h1>A full run, end to end</h1>
-  <p class="lead">The reference composition, step by step. Each step names the module behind it.</p>
+  <p class="kicker">an example, step by step</p>
+  <h1>One request, end to end</h1>
+  <p class="lead">Let us follow one request, from the idea to the merge. Three steps wait for you, the agents do the others.</p>
 </header>
 
-<section id="overview">
-  <h2>The shape of it</h2>
-
-<pre><code>Human     │ brief, challenge, brainstorm
-          ▼
-discovery │ scoping → issues + branch carrying the specs
-          ▼
-tracker   │ refinement → Ready for dev, or sub-issues per context
-   ↕      │   ↳ pulls in roles when their answer changes the ticket
-team      │
-          ▼
-Human     │ signs off on designs that are doubtful, critical or risky
-          ▼
-team      │ manager builds the sprint with the team → To dev
-          ▼
-team      │ dynamic workflows: implementation, review, QA
-   ↕      │   ↳ implementation follows the app's own module
-impl      │     and the modules plugged into the app
-          ▼
-Human     │ review PR, test → Done</code></pre>
-</section>
-
 <section id="steps">
-  <h2>Step by step</h2>
+  <h2>The seven steps</h2>
 
   <div class="flow">
     <div class="flow-step flow-human">
       <div class="flow-num">1</div>
       <div class="flow-body">
-        <h3>A human brings a brief <span class="badge badge-human">human</span></h3>
-        <p>An idea, a problem, a hunch. Scoping pushes back: does the problem exist? does this solve it? what becomes impossible? where are the edge cases? what is assumed but unsaid?</p>
-        <p>The one point where sustained human attention pays — and where it costs least.</p>
+        <h3>You bring an idea <span class="badge badge-human">human</span></h3>
+        <p>The agent questions it: does the problem really exist? Does this idea solve it? What happens in the edge cases?</p>
+        <p>This is when your attention pays the most: nothing is written yet.</p>
 <pre><code>/scrumia-discovery:scrumia-brainstorm</code></pre>
       </div>
     </div>
@@ -122,9 +101,9 @@ Human     │ review PR, test → Done</code></pre>
     <div class="flow-step">
       <div class="flow-num">2</div>
       <div class="flow-body">
-        <h3>Scoping produces issues and a specs branch <span class="badge">agent</span></h3>
-        <p>Business features first, then app features — one per app, never two. Then the issues.</p>
-        <p>Specs ship on a <code>specs/&lt;slug&gt;</code> branch in an open PR: design gets reviewed in the same tool as code, and refinement starts from something fixed rather than a remembered conversation.</p>
+        <h3>The idea becomes rules and tickets <span class="badge">agent</span></h3>
+        <p>The agent writes what the product will have to do, then one ticket per app concerned.</p>
+        <p>These rules arrive in a pull request: you read them in the same place as the code.</p>
 <pre><code>/scrumia-discovery:scrumia-split</code></pre>
       </div>
     </div>
@@ -132,133 +111,135 @@ Human     │ review PR, test → Done</code></pre>
     <div class="flow-step">
       <div class="flow-num">3</div>
       <div class="flow-body">
-        <h3>Refinement makes the ticket executable <span class="badge">agent</span></h3>
-        <p>Four conditions, all checkable:</p>
+        <h3>The ticket is prepared <span class="badge">agent</span></h3>
+        <p>It is ready when four points are clear:</p>
         <ul>
-          <li>A feature it belongs to exists and is current</li>
-          <li>Acceptance criteria are written, identified <code>AC-n</code>, and can fail</li>
-          <li>The blast radius is known: which apps, which files</li>
+          <li>The feature it belongs to is written and up to date</li>
+          <li>Each criterion can be checked</li>
+          <li>The apps and files it reaches are known</li>
           <li>No open question blocks the start</li>
         </ul>
-        <p>Roles with the wider view get pulled in <strong>when their answer changes the ticket</strong> — not to rubber-stamp it. The ticket may split into sub-issues by context: one per app, since the implementation context differs.</p>
-<pre><code>/scrumia-github-project:scrumia-refine 42</code></pre>
+        <p>A role, business or tech for instance, is asked only when its answer can change the ticket.</p>
+<pre><code>/scrumia-github-project:refine 42</code></pre>
       </div>
     </div>
 
     <div class="flow-step flow-human">
       <div class="flow-num">4</div>
       <div class="flow-body">
-        <h3>A human signs off where it matters <span class="badge badge-human">human</span></h3>
-        <p>Escalated: a business rule had to be invented, the split changed the ask, the ticket is wide-reaching, or a role raised a reservation. Everything else moves to Ready for dev on its own.</p>
+        <h3>You sign off, when needed <span class="badge badge-human">human</span></h3>
+        <p>When an agent had to invent a rule, when the split changes your request, or when a role has a doubt. The rest goes on without you.</p>
       </div>
     </div>
 
     <div class="flow-step">
       <div class="flow-num">5</div>
       <div class="flow-body">
-        <h3>The manager builds the sprint <span class="badge">agent</span></h3>
-        <p>A batch of tickets that <strong>don't collide</strong> — two tickets on the same files either serialise or merge. The human approves the batch explicitly.</p>
+        <h3>The sprint is put together <span class="badge">agent</span></h3>
+        <p>Tickets that <strong>do not touch the same files</strong>, so they can move together. You approve the list before it starts.</p>
       </div>
     </div>
 
     <div class="flow-step">
       <div class="flow-num">6</div>
       <div class="flow-body">
-        <h3>Dynamic workflows consume the sprint <span class="badge">agent</span></h3>
-        <p>One workflow per ticket, in parallel, each in its own worktree. Each gets a ticket number and nothing else — it loads its own context.</p>
+        <h3>The agents build <span class="badge">agent</span></h3>
+        <p>One agent per ticket, each in its own folder. Each follows the same order:</p>
         <ol>
-          <li>Load context through the specs module</li>
-          <li><strong>Update the spec before the code</strong>, if behaviour changes</li>
-          <li>Implement <strong>following the app's implementation module and the modules plugged in beside it</strong> — specific beats generic</li>
-          <li>Cover each <code>AC-n</code> with a test that can fail, at the lowest level where it could</li>
-          <li>Self-review, then role review based on blast radius</li>
-          <li>Open the PR</li>
+          <li>Read the rules of the feature</li>
+          <li><strong>Correct the rule before the code</strong>, when the behaviour changes</li>
+          <li>Write the code, following the modules of the app</li>
+          <li>Write one test per criterion</li>
+          <li>Review its own work, then have the roles concerned review it</li>
+          <li>Open the pull request</li>
         </ol>
-<pre><code>/scrumia-teams:scrumia-sprint</code></pre>
+<pre><code>/scrumia-teams:sprint</code></pre>
       </div>
     </div>
 
     <div class="flow-step flow-human">
       <div class="flow-num">7</div>
       <div class="flow-body">
-        <h3>Human reviews and merges <span class="badge badge-human">human</span></h3>
-        <p>The PR carries the criterion-by-criterion mapping, the specs it changed, review verdicts, and open reservations with their issues. <strong>Agents don't merge</strong>, except for categories explicitly listed in config.</p>
+        <h3>You review and merge <span class="badge badge-human">human</span></h3>
+        <p>The pull request says which test proves each criterion, which rules changed, and what is still in doubt. <strong>Agents do not merge</strong>, except on the paths you allowed.</p>
       </div>
     </div>
   </div>
 
   <div class="note">
-    <span class="note-title">Why the spec goes first</span>
-    <p>Writing the spec first surfaces contradictions before they get encoded — where fixing them is cheapest. If one shows up against another feature, execution stops and asks the business role. It never settles a rule on its own: a rule invented mid-flight becomes everyone's reference without anyone having decided it.</p>
+    <span class="note-title">Why the rule first</span>
+    <p>A contradiction shows when you write it, before it is coded. When it touches another feature, the agent stops and asks: it never settles a rule alone.</p>
   </div>
 </section>
 
 <section id="gates">
-  <h2>Three gates</h2>
-  <p>Validation cost tracks risk, rather than being uniform.</p>
+  <h2>Three checks</h2>
+  <p>The riskier a change, the more it is reviewed.</p>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Gate</th><th>Who</th><th>When</th></tr></thead>
+      <thead><tr><th>Check</th><th>Who</th><th>When</th></tr></thead>
       <tbody>
-        <tr><td><strong>1 — Automatic</strong></td><td>CI, linter, the test levels the diff reaches</td><td>Always. Blocking, no human — all unit tests, only the impacted integration tests, and a level not run is named with its reason.</td></tr>
-        <tr><td><strong>2 — Agent</strong></td><td>The roles</td><td>Routed by the actual diff, not the declared label.</td></tr>
-        <tr><td><strong>3 — Human</strong></td><td>You</td><td>The merge, unless explicitly delegated.</td></tr>
+        <tr><td><strong>1. Automatic</strong></td><td>The tests and tools of the project</td><td>Always. A test that was not run is named, with the reason</td></tr>
+        <tr><td><strong>2. The agents</strong></td><td>The roles: business, tech, design</td><td>Depending on the files that really changed</td></tr>
+        <tr><td><strong>3. You</strong></td><td>A person</td><td>At the merge, except what you allowed</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="note">
     <span class="note-title">When two roles disagree</span>
-    <p>The disagreement is passed through as-is, not blended into an average. It's precisely the case that needs a human call — smoothing it destroys the signal.</p>
+    <p>You see both opinions as they are. It is precisely the case where a person has to decide.</p>
   </div>
 </section>
 
 <section id="autonomy">
-  <h2>Dialling autonomy</h2>
-  <p>An explicit setting in <code>.scrumia/config.yaml</code>, not an implicit property.</p>
+  <h2>Set the autonomy</h2>
+  <p>A setting written in <code>.scrumia/config.yaml</code>. Start with the first level, change when you feel confident.</p>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Level</th><th>Human approves</th><th>When to use it</th></tr></thead>
+      <thead><tr><th>Level</th><th>You approve</th><th>For</th></tr></thead>
       <tbody>
-        <tr><td><code>guided</code></td><td>Each ticket's scoping <em>and</em> each PR</td><td>Starting out, while calibrating</td></tr>
-        <tr><td><code>assisted</code></td><td>PRs only</td><td>The intended cruising mode</td></tr>
-        <tr><td><code>autonomous</code></td><td>PRs outside what <code>auto_merge</code> covers</td><td>Once trust is established</td></tr>
+        <tr><td><code>guided</code></td><td>Each ticket <em>and</em> each pull request</td><td>Starting out</td></tr>
+        <tr><td><code>assisted</code></td><td>Each pull request</td><td>Every day</td></tr>
+        <tr><td><code>autonomous</code></td><td>Pull requests outside the allowed paths</td><td>Once trust is there</td></tr>
       </tbody>
     </table>
   </div>
 
 <pre><code>autonomy:
   level: autonomous
-  auto_merge: docs-only   <span class="c"># a PR touching documentation and nothing else</span></code></pre>
+  merge_without_person:
+    allow: []   <span class="c"># empty: a person merges everything</span>
+    never: []</code></pre>
 
   <div class="note note-human">
-    <span class="note-title">One scalar, not a whitelist</span>
-    <p><code>auto_merge</code> is a single setting for the whole project, not a per-category list: <code>none</code> (nothing merges unattended, the default), <code>docs-only</code> (a PR touching documentation and nothing else), or <code>all</code>.</p>
+    <span class="note-title">Two lists, empty at first</span>
+    <p><code>allow</code> says which paths may merge without you, <code>never</code> which never may. One file outside <code>allow</code>, and the whole change waits for you. The rules of the product, the decisions and this setting always wait for you.</p>
   </div>
 </section>
 
 <section id="human">
-  <h2>What the human does</h2>
+  <h2>What is yours</h2>
 
-  <div class="grid grid-2">
-    <div class="card card-accent"><h3>1 — Scope and arbitrate</h3><p>The AI challenges and proposes; the human settles the blocking points.</p></div>
-    <div class="card card-accent"><h3>2 — Sign off on risky designs</h3><p>Where doubt, criticality or risk warrant it.</p></div>
-    <div class="card card-accent"><h3>3 — Approve the sprint batch</h3><p>Launching a sprint is a decision, not a consequence.</p></div>
-    <div class="card card-accent"><h3>4 — Review and merge</h3><p>The final call, unless a category is explicitly delegated.</p></div>
+  <div class="grid grid-2 summon">
+    <div class="card card-accent"><h3>Answer the questions</h3><p>The agent proposes and questions. You settle what blocks.</p></div>
+    <div class="card card-accent"><h3>Accept the risky choices</h3><p>When there is a doubt, or a mistake would cost a lot.</p></div>
+    <div class="card card-accent"><h3>Start the sprint</h3><p>You approve the list. Nothing starts by itself.</p></div>
+    <div class="card card-accent"><h3>Review and merge</h3><p>The last word, except on the allowed paths.</p></div>
   </div>
 
-  <p>Everywhere else, agents move on their own. If you find yourself doing something else, that's a signal about the composition — not about your discipline.</p>
+  <p>If you end up doing anything else, the composition needs another look.</p>
 
   <div class="note note-human">
-    <span class="note-title">On "prepare the next sprint while this one runs"</span>
-    <p>Not automatable within one session: a subagent can't spawn subagents, and agent teams are experimental with one team per session. Two Claude Code sessions on the same repo get you there — one consuming the current sprint, one refining the next. Since state lives in the tracker rather than in session memory, they stay consistent without coordinating.</p>
+    <span class="note-title">Prepare what comes next while a sprint runs</span>
+    <p>Open a second session of Claude Code on the same repository: one builds, the other prepares. Progress is in the tickets, so they understand each other.</p>
   </div>
 
   <div class="cta-row">
-    <a class="btn btn-primary" href="reference.html">Reference</a>
-    <a class="btn btn-ghost" href="index.html#install">Install</a>
+    <a class="btn btn-primary" href="start.html">Start on your project</a>
+    <a class="btn btn-ghost" href="reference.html">Reference</a>
   </div>
 </section>
 
@@ -266,8 +247,8 @@ Human     │ review PR, test → Done</code></pre>
 
 <footer>
   <div class="footer-inner">
-    <span>ScrumIA — one composition among many. Not yet proven on a real project; a pilot is the next step.</span>
-    <span><a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
+    <span>ScrumIA, one way of working among others. Free, under the MIT licence.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Download</a> · <a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
     <span>ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic. Claude Code is a trademark of Anthropic.</span>
   </div>
 </footer>

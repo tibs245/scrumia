@@ -17,7 +17,7 @@ module that already has findings against it. And it is not obliged to produce an
 is an answer rather than a failure to reach one.
 
 The rules are
-[`module-authoring`](https://github.com/tibs245/scrumia/blob/main/features/business/module-authoring/business.md)'s.
+[`module-authoring`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-authoring.md)'s.
 This skill applies them and defines none of them.
 
 ## A change is not a lighter path
@@ -27,15 +27,16 @@ skips the check is how a module that passed once stops passing without anyone no
 which is the failure the check exists to catch, arriving through the one door left open.
 
 What a change owes on top of that — the module's own findings read before anything is
-touched, and the type and scope its commit will carry — is `module-authoring`'s BR-4 and
-BR-5, and it is Step 0's. A move owes the same reading and the same commit line: it is a
-change to a module that already exists, and the only thing distinguishing it is that it
-must leave every file byte-identical.
+touched, and the type and scope its commit will carry — is stated by `module-authoring`'s
+rules `editing-is-the-same-pass` and `names-the-commit-signal`, and it is Step 0's. A move
+owes the same reading and the same commit line: it is a change to a module that already
+exists, and the only thing distinguishing it is that it must leave every file
+byte-identical.
 
 ## This file carries the pass, not the standard
 
 What a well-formed module contains is
-[`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/features/business/module-anatomy/business.md)'s,
+[`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)'s,
 and none of it is restated here — a second copy of a standard is the copy that drifts, and
 this one has a tool. Read the standard, and let the check name what is not met yet:
 
@@ -104,16 +105,16 @@ collides with:
 - the **source it is registered under**, so a same-named module from a different
   source is named rather than implied;
 - the `bin/` names each module declares under
-  [`modular-composition`](https://github.com/tibs245/scrumia/blob/main/features/business/modular-composition/business.md)
-  BR-11 that would resolve to the shadow rather than to the existing module. PATH is
-  one flat namespace, and a silent shadow lands there before the next reader runs
-  anything.
+  [`composition-check`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/composition-check.md)
+  (its rule `declares-what-it-runs`, `modular-composition/BR-11` in a finding) that would
+  resolve to the shadow rather than to the existing module. PATH is one flat namespace,
+  and a silent shadow lands there before the next reader runs anything.
 
 The two conformant paths the pass offers:
 
 - **rename first**, with the window
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md)
-  counts at lines 107–119. A published name a module renames sits inside that window;
+  [`withdraw-a-published-name`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/withdraw-a-published-name.md)
+  counts in releases. A published name a module renames sits inside that window;
   so does a whole module's name.
 - **pick a different destination.** A marketplace is one of three places; the other
   two do not collide.
@@ -126,6 +127,14 @@ already — so the old spelling is deprecated under the same two-release window.
 A module properly withdrawn under that window is no longer carried at the moment of
 the next promotion, and the rule does not refuse it.
 
+### Every file is reread before it reaches more people
+
+Look for a secret, for what points at a customer, and for what only concerns the project it
+comes from: an internal address, a person's name, a client's. Take it out here, in a change
+of its own, then move: the move itself rewrites nothing. Tell the person what you found and
+where, never its value, and that a secret has to be changed: the history of this project
+keeps it ([the rule](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/no-secret-in-what-is-shared.md)).
+
 ### Moving it between locations rewrites nothing
 
 A module moves when the reach of its need turns out to be wider or narrower than where it
@@ -133,7 +142,7 @@ sits — Step 3's table, read again on a module that already exists. The move ch
 things, and both of them are outside the module:
 
 - **where its directory sits**, one of the three places
-  [`local-extension`](https://github.com/tibs245/scrumia/blob/main/features/business/local-extension/business.md)
+  [`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)
   states;
 - **what declares it** — the `<source>:<module>` key in the configuration of every project
   that runs it and, where a marketplace is the destination, that marketplace's own
@@ -163,7 +172,7 @@ pass's to tidy away.
 
 The reverse direction is the same move and carries no extra ceremony. What it owes is owed
 to the projects that had adopted the module, and it is
-[`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md)'s
+[`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md)'s
 to state. Read it there. **Where it states none for this case, say so and notify through
 nothing of your own**: do not open an issue on an adopting project, do not message anyone,
 and do not add a field to the manifest saying where the module went. A gap named is a
@@ -174,7 +183,7 @@ finished report; a mechanism invented to fill it is the thing this refuses.
 Report the **type** and the **scope** the change's commit will carry, and stop there.
 
 What follows from them is
-[`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md)'s,
+[`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md)'s,
 and the level is read off the commit rather than chosen here. **Do not announce one** — not
 "this is a minor", not "this is a major": it asserts a conclusion from inputs that are not
 written yet, and below `1.0.0`, where every module still sits, the word names two different
@@ -215,7 +224,7 @@ chooses, stated as the rule it would be:
 - [`scrumia-place`](../scrumia-place/SKILL.md) — the tree that chooses. It states the
   destinations it chooses between; this file does not.
 - The shapes a project's own answer can take are
-  [`local-extension`](https://github.com/tibs245/scrumia/blob/main/features/business/local-extension/business.md)'s.
+  [`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)'s.
   They are stated there and nowhere else, this file included.
 
 Then stop. Report the need, the count that decided it, and the destination the tree named
@@ -236,7 +245,7 @@ Where you cannot, the slot is refused, and two answers are accepted in its place
 Creating the slot and noting the doubt is not among them. A slot nothing would fill
 differently is a question the composition already answers; what a slot is, and when one is
 justified, is
-[`modular-composition`](https://github.com/tibs245/scrumia/blob/main/features/business/modular-composition/business.md)'s.
+[`modular-composition`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/modular-composition.md)'s.
 
 ## Step 3 — The reach decides the location
 
@@ -253,7 +262,7 @@ from a sentence someone else wrote, and the human is the one who can contradict 
 default is the narrowest reach that covers the need.
 
 Where each place actually sits, and how a declaration there resolves, is
-[`local-extension`](https://github.com/tibs245/scrumia/blob/main/features/business/local-extension/business.md)'s
+[`local-extension`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/local-extension.md)'s
 — read it rather than assuming a path. A shared checkout in particular is resolved per
 machine, so its location is **never something to write into a file**: `scrumia-extends
 --help` names the variable it resolves through, and `--modules` reports where each module
@@ -264,7 +273,7 @@ use has adopters before it has evidence. Before creating anything there, state t
 obligations publishing carries and have them accepted:
 
 - **a version**, whose bumps
-  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md)
+  [`release-versioning`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md)
   governs and which is read off the commit rather than chosen;
 - **a deprecation window** before a renamed thing disappears, on the terms stated there.
 
@@ -299,8 +308,8 @@ In order:
    that grew without one composes, checks clean, and applies to nothing.
 4. **The extension data, for what the module actually opens, contributes and runs** — and
    for nothing else. Write a declaration and the call that reads it together, or write
-   neither: the check reports a register declared and never consulted, on
-   `modular-composition`'s BR-11. What each of the three files declares is
+   neither: the check reports a register declared and never consulted, as
+   `modular-composition/BR-11`. What each of the three files declares is
    [`scrumia-extend`](../scrumia-extend/SKILL.md)'s.
 
 Run the check as you go rather than at the end. A name under `bin/` never made executable,
@@ -336,9 +345,9 @@ reference reads as the first kind to whoever comes next.
 The reasoning is
 [ADR-0022](https://github.com/tibs245/scrumia/blob/main/docs/adr/0022-a-skill-carries-the-doc-it-needs.md),
 the rule is
-[`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/features/business/module-anatomy/business.md)'s
-BR-12, and neither is restated here beyond what the pass needs to apply it — which is this
-rule's own second case, marked as such. **The check does not
+[`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)'s
+`carries-the-docs-it-needs`, and neither is restated here beyond what the pass needs to
+apply it — which is this rule's own second case, marked as such. **The check does not
 catch this one**: a reference in prose is not a path it resolves, so this is read, not
 computed — which is why it is written here rather than left to Step 5.
 

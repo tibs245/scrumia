@@ -1,0 +1,35 @@
+{
+  "look": {
+    "icon": "landmark",
+    "colour": "gold"
+  },
+  "about": {
+    "group": "quality",
+    "says": "Code that stays easy to change."
+  },
+  "commands": {
+    "scrumia-solid-audit": {
+      "says": "Find what makes the code hard to change",
+      "group": "quality",
+      "with": "<folder>"
+    },
+    "scrumia-solid-refactor": {
+      "says": "Fix one design problem",
+      "group": "quality",
+      "with": "<problem>"
+    }
+  },
+  "documentation": {
+    "SOLID guides": "skills/scrumia-solid-principles/guides",
+    "SOLID decisions": "skills/scrumia-solid-principles/decisions"
+  },
+  "words": {
+    "fr": {
+      "Code that stays easy to change.": "Un code qui reste facile à changer.",
+      "Find what makes the code hard to change": "Trouver ce qui rend le code dur à changer",
+      "<folder>": "<dossier>",
+      "Fix one design problem": "Corriger un problème de conception",
+      "<problem>": "<problème>"
+    }
+  }
+}

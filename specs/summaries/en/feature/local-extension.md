@@ -1,0 +1,13 @@
+- `value` [98975dd1]: A project adds its own rules without copying all of ScrumIA, and still gets updates.
+- `measure` [acc02382]: Measurable: a single declaration should be enough for a module to be picked up.
+- `most-needs-are-smaller-than-a-module, home-of-what-fits-no-shape` [0e1f4ac3]: Most additions are smaller than a module. What fits none of the three shapes belongs to this feature.
+- `extended-without-a-module` [05d1a80e]: A project with only local material is correctly extended, and nothing treats it as holding a malformed module. Its configuration folder is not a module.
+- `precedence-is-elsewhere` [076a735f]: Where a local directive sits against a module's, and which one wins, is set by the feature on module composition.
+- `claims-stay-true-for-a-clone, declared-absence` [1e3df799]: What the project's `CLAUDE.md` says stays true for someone who copies the project without your local files. A module they cannot get is listed as missing, and that alone breaks nothing.
+- `the-cost-of-a-shared-checkout` [d4d3b6b1]: What is inside the project goes with it. A shared folder stays on your machine, so you cannot hand that part to someone else.
+- `a-clone-is-told-and-works` [d04b0d98]: A clone that cannot find a shared module reports it as absent, and the registers render without it, with no failure.
+- `only-local-material` [72a4dc73]: A project whose only extension is local directives is correctly extended, and its directives appear, with no finding of a missing or malformed module.
+- `a-directive-needs-no-installation` [2e5fadb7]: A directive added to a register appears with no module to create, version or install.
+- `contract-roots-are-not-local-material, contract-roots-beside-a-directive` [5912ad6d]: Contract roots are reported by the contracts that declare them, never as local material, with or without a directive, and no finding calls them malformed.
+- `the-bound-and-its-exclusion` [64504122]: The rules of local material name its three forms and exclude project content declared by another module's contract.
+- `same-verdict-from-two-locations` [abcc7cd5]: A module kept in the project is judged exactly as if it were published.

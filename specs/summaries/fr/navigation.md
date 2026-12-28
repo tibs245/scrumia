@@ -1,0 +1,82 @@
+- `choose-modules.title` [9746c2f5]: Choisir les modules d'un projet
+- `choose-modules.who` [cf2f462b]: Une personne qui visite le site
+- `choose-modules.goal` [be89eb6b]: Repartir avec un assemblage de modules qui convient à son projet
+- `choose-modules feature/site-hero.reading-order` [4603f038]: Lit ce que c'est, et continue.
+- `choose-modules feature/site-composer.implementation-is-per-app` [3242294b]: Choisit un module pour chaque besoin, et voit ce que coûte un besoin laissé vide.
+- `choose-modules feature/site-module-pages.two-sections-two-forms` [9868b88e]: Vérifie ce qu'un module complète avant de l'installer.
+- `choose-modules feature/site-start-page.one-step-one-action` [6dd157b0]: Installe, étape par étape.
+- `settle-and-share.title` [42c66420]: Trancher une question et partager la réponse
+- `settle-and-share.who` [ccad478d]: La personne qui décide, sans connaître git
+- `settle-and-share.goal` [9e52d2f3]: Répondre à ce qui l'attend, et donner la réponse aux autres
+- `settle-and-share feature/studio-home.to-do` [a2b0e2e6]: Voit ce qui attend, le plus pressé en premier.
+- `settle-and-share feature/decision-register.answer-first` [0fb9da32]: Lit la situation et les choix, puis tranche.
+- `settle-and-share feature/studio-branches.start-from-a-title` [3208a4c2]: Dit sur quoi porte ce travail. La réponse suit.
+- `settle-and-share feature/studio-branches.one-move-at-a-time` [3509ac99]: Enregistre, puis envoie.
+- `settle-and-share feature/studio-branches.draft-proposal` [4dfa4309]: La propose en brouillon, pour que les autres la lisent.
+- `settle-and-share feature/studio-sharing.share-button` [48310c84]: Donne à un collègue le lien vers la réponse.
+- `understand-a-feature.title` [b6161a7e]: Comprendre une fonctionnalité
+- `understand-a-feature.who` [1c0fe55c]: Une personne qui rejoint le projet
+- `understand-a-feature.goal` [f3c2ca4c]: Savoir ce que fait une fonctionnalité, et ce qu'un changement toucherait d'autre
+- `understand-a-feature feature/studio-home.tree` [a80df60f]: Trouve la fonctionnalité dans son domaine, parmi toutes les autres.
+- `understand-a-feature feature/studio-map.brick` [ca42ef39]: Lit pourquoi elle existe et tout ce qu'il y a à savoir.
+- `understand-a-feature feature/studio-map.lists-in-order` [4c374df5]: Lit les résumés, et ouvre les quelques règles dont les mots exacts comptent.
+- `understand-a-feature feature/studio-map.relations` [0505754b]: Voit ce qu'elle partage, et avec quelles fonctionnalités.
+- `understand-a-feature feature/studio-analysis.bar` [1278e188]: Voit ce qui prend de la place, et ce qu'est chaque partie.
+- `feature/decision-register > feature/studio-map` [8299517c]: on ouvre une brique que la réponse concerne
+- `feature/site-extends-map > feature/site-module-pages` [77c5019b]: on suit le lien vers le catalogue
+- `feature/site-hero > feature/site-start-page` [b03bc03a]: on choisit le bouton plein
+- `feature/site-home-page > feature/site-start-page` [b33ffcc6]: on choisit la première carte
+- `feature/site-home-page > feature/site-composer` [21e54834]: on choisit la deuxième carte
+- `feature/site-home-page > feature/site-studio-page` [2ab284ce]: on suit la partie des nouveautés
+- `feature/site-composer > feature/site-module-pages` [af499f62]: on choisit un module dans le catalogue, plus bas
+- `feature/site-composer > feature/site-start-page` [47193d1c]: on copie les commandes
+- `feature/site-start-page > feature/site-composer` [71da5501]: on préfère choisir ses modules soi-même
+- `feature/site-start-page > feature/site-studio-page` [d5dd0433]: on demande quel fichier télécharger
+- `feature/site-hero > feature/site-run-horizon` [e4c2f26b]: on descend dans la page
+- `feature/site-run-horizon > feature/site-slot-index` [e4c2f26b]: on descend dans la page
+- `feature/site-slot-index > feature/site-composer` [063c54d9]: on suit la carte qui choisit les modules, plus bas
+- `feature/studio-analysis > feature/studio-map` [3ad1cd8c]: on lit une fonctionnalité ou une de ses briques
+- `feature/studio-branches > feature/studio-map` [db464d84]: on ouvre une brique modifiée
+- `feature/studio-branches > feature/decision-register` [c9f19c8d]: on ouvre une décision de la branche
+- `feature/studio-contracts > feature/studio-editing` [156a8e8b]: on crée un contrat ou une donnée
+- `feature/studio-documentation > feature/studio-links` [ba60b502]: une page contient une adresse du projet
+- `feature/studio-editing > feature/studio-map` [0c5f4c97]: on enregistre ce qu'on a écrit, et on le lit
+- `feature/studio-editing > feature/studio-home` [e7276ffb]: on abandonne ce qu'on créait
+- `feature/studio-home > feature/studio-map` [2ca9afe9]: on lit une fonctionnalité en entier
+- `feature/studio-home > feature/decision-register` [7d50382e]: on ouvre une question en attente
+- `feature/studio-home > feature/studio-proposals` [dc4d1cc5]: on ouvre une idée en attente
+- `feature/studio-home > feature/studio-projects` [fdb8fac4]: il n'y a aucun projet à ouvrir
+- `feature/studio-home > feature/studio-editing` [1f5101af]: on crée quelque chose
+- `feature/studio-journeys > feature/studio-map` [8c6d38e8]: on ouvre un écran du parcours
+- `feature/studio-map > feature/studio-home` [f5a2f231]: on choisit le domaine de la fonctionnalité
+- `feature/studio-map > feature/studio-editing` [3b1c45e2]: on corrige une de ses phrases
+- `feature/studio-map > feature/studio-analysis` [51e628df]: on ouvre l'onglet de son analyse
+- `feature/studio-map > feature/studio-board` [3bc614d2]: on ouvre l'onglet de ses tickets
+- `feature/studio-map > feature/decision-register` [81efe921]: on ouvre une décision qui la concerne
+- `feature/studio-map > feature/studio-proposals` [a5509d00]: on ouvre une idée qui la concerne
+- `feature/studio-projects > feature/studio-home` [35ce6418]: on ouvre un projet
+- `feature/studio-projects > feature/studio-settings` [f11f76ed]: on veut les réglages du projet
+- `feature/studio-prompts > feature/studio-map` [41b3ebf2]: le prompt parle d'une fonctionnalité
+- `feature/studio-proposals > feature/studio-map` [707b61a9]: on ouvre une brique que l'idée modifie
+- `feature/studio-sharing > feature/studio-map` [73a9d3a5]: la page partagée est une fonctionnalité
+- `feature/studio-sharing > feature/decision-register` [26e6e77b]: la page partagée est une décision
+- `feature/studio-sharing > feature/studio-branches` [af335b25]: quelque chose n'est pas encore envoyé, ou la page est sur une autre branche
+- `feature/studio-sharing > feature/studio-projects` [b260883f]: le projet n'a jamais été ouvert ici
+- `understand-a-feature by-its-name.when` [58991421]: Elle connaît déjà un mot de son nom
+- `understand-a-feature by-its-name feature/studio-home.quick-search` [5923199f]: Le tape, depuis n'importe quel écran, et ouvre ce qui est trouvé.
+- `understand-a-feature no-rule-answers.when` [556e64b4]: Aucune règle ne répond à la question
+- `understand-a-feature no-rule-answers feature/studio-prompts.what-to-ask` [620a5fb9]: Prépare une demande pour un agent, qui nomme la fonctionnalité affichée.
+- `settle-and-share an-agent-already-chose.when` [9e4f2db2]: Un agent a déjà tranché, seul
+- `settle-and-share an-agent-already-chose feature/decision-register.confirm-or-choose-otherwise` [0f36b7b6]: Lit ses raisons, puis confirme ou choisit autre chose.
+- `settle-and-share a-check-refuses.when` [1201f030]: Les contrôles du projet refusent
+- `settle-and-share a-check-refuses feature/studio-branches.the-projects-checks-hold` [c91425d7]: Lit la raison. Rien n'a changé.
+- `settle-and-share both-sides-wrote.when` [1cc7d159]: Quelqu'un a changé les mêmes lignes entre-temps
+- `settle-and-share both-sides-wrote feature/studio-branches.conflicts-are-settled-elsewhere` [524ab14b]: Voit quels fichiers sont touchés, et les confie à quelqu'un qui connaît git.
+- `choose-modules reads-on-first.when` [9090acf3]: Elle veut voir comment ça marche avant de choisir
+- `choose-modules reads-on-first feature/site-run-horizon.the-section` [c9846962]: Voit les sept étapes, et les trois qui reviennent à une personne.
+- `choose-modules reads-on-first feature/site-slot-index.the-section` [c280ec57]: Voit ce que ce projet lui-même répond à chaque question.
+- `choose-modules nothing-fits.when` [42241a9d]: Aucun module ne couvre un des besoins
+- `choose-modules nothing-fits feature/site-composer.empty-is-an-offered-option` [b9ea416c]: Laisse le besoin vide, et lit ce que cette absence coûte.
+- `feature/studio-contracts > feature/studio-map` [9ac6bc72]: on lit un contrat ou une donnée en entier
+- `feature/studio-contracts > feature/studio-settings` [6aaee22d]: on choisit avec quoi les contrats sont réalisés
+- `feature/studio-analysis > feature/maturity` [9e4be5e1]: on choisit l'analyse des risques, si le projet la regarde

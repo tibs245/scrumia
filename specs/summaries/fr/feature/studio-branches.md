@@ -1,0 +1,41 @@
+# Le studio : travailler sur une branche et la partager [cd0fb401]
+
+- `### sharing` [8562a5c0]: Partager son travail: Quatre gestes séparés, d'une nouvelle branche à une proposition.
+- `### comparing` [f7011cc5]: Voir les changements: Ce que change chaque branche, et les marques sur ce qui n'est pas encore partagé.
+- `### conflicts` [824b4760]: Quand deux versions s'opposent: Comment vous êtes prévenu et qui tranche.
+- `### safety` [78476469]: Ne rien perdre: Ce qui est protégé pour qu'aucun travail ne se perde.
+
+- `value` [be9c4576]: Sans connaître git, vous travaillez à part et partagez avec les autres, sans peur de perdre quelque chose.
+- `measure` [87f2143d]: Pas mesuré : on regardera un débutant en git partager une décision.
+- `nothing-is-ever-lost` [262f41b3]: Rien n'est jamais forcé. On n'efface que ce qui existe aussi ailleurs. Ce qui n'est pas sûr est refusé, avec ce qu'il faut faire.
+- `deleted-only-when-kept-elsewhere, kept-work-is-not-deleted` [fc05e502]: Une branche ou un dossier ne se supprime que si son travail existe ailleurs. Sinon, c'est refusé. Rien n'est effacé sur le serveur.
+- `one-move-at-a-time` [0012ef18]: Quatre gestes séparés : recevoir, enregistrer, envoyer, proposer. Le mot de git est écrit à côté de chacun.
+- `everyones-branch-is-protected` [780100db]: Rien ne s'écrit d'ici sur la branche de tous. Vous commencez la vôtre, et vos changements suivent.
+- `conflicts-are-settled-elsewhere` [e98a86f5]: Quand la même ligne a changé des deux côtés, les fichiers sont nommés et rien ne bouge. Un agent règle cela avec vous.
+- `the-projects-checks-hold` [92fca667]: Les contrôles du projet valent ici aussi. Si l'un refuse, tout reste comme avant.
+- `where-you-are` [8ca317eb]: La page s'ouvre sur votre branche, et dit ce que chaque geste ferait maintenant.
+- `files-by-their-title` [9781c753]: Ce qui n'est pas enregistré est listé par titre, et vous choisissez ce qui en fait partie.
+- `start-from-a-title` [265ffb8f]: Vous dites en mots simples sur quoi vous allez travailler. Le nom de la branche en découle.
+- `always-in-sight` [7481c195]: Votre branche est toujours visible en couleur dans le menu. Un clic pour en changer ou en commencer une.
+- `kind-in-the-name` [b4fee8b2]: Vous dites à quoi sert la branche : spécifications, fonctionnalité, bug… Son nom commence par ce mot, comme `specs/`.
+- `where-it-starts, named-and-placed` [f3f326bc]: Une branche part de celle de tous, ou de la vôtre pour continuer.
+- `one-card-to-share, aimed-at-another` [09ba8fba]: Recevoir, envoyer et proposer sont dans une seule carte. Vous y choisissez la branche visée.
+- `filled-to-be-corrected, in-sight-and-filled` [001a4ae2]: Les textes à écrire sont déjà remplis d'après ce qui change. Vous n'avez qu'à corriger.
+- `all-the-branches` [bb3ee03e]: Les branches forment un arbre : chacune est sous celle dont elle part. On voit qui l'a touchée, ses décisions et les spécifications qu'elle change.
+- `one-kind-at-a-time, nothing-left-is-folded` [de364147]: Un bouton ne garde que les spécifications, ou un autre type. Les branches déjà réunies sont repliées.
+- `folders-side-by-side, folder-taken-away-safely` [c6607ede]: Une branche peut s'ouvrir dans son propre dossier, pour travailler sur deux à la fois.
+- `what-a-branch-changes` [e64c8158]: Vous lisez ce qu'une branche change sans y aller : décisions, règles, idées, changelogs et étapes.
+- `draft-proposal` [33196617]: Vous proposez votre branche aux autres en brouillon, avec un titre et un texte.
+- `needs` [7ba98a5d]: Il faut un git récent et, pour proposer, la commande de GitHub, connectée.
+- `whole-way-round` [07fbe251]: Du début d'une branche à son brouillon, les autres reçoivent les changements et la branche de tous ne bouge pas.
+- `received-from-someone-else` [259ad312]: Ce que quelqu'un d'autre a envoyé arrive ici.
+- `conflict-changes-nothing` [9d5ba874]: La même ligne écrite deux fois : le fichier est nommé, rien ne change.
+- `refused-check-leaves-all` [c2358798]: Un contrôle qui refuse laisse tout comme c'était.
+- `unrecorded-is-not-left-behind` [9c9152df]: On ne change pas de branche tant que quelque chose n'est pas enregistré.
+- `read-without-going` [fb56bf0d]: Lire une branche depuis une autre ne touche pas aux fichiers d'ici.
+- `only-the-chosen-files` [7bb39172]: Seuls les fichiers choisis sont enregistrés.
+- `mostly-new-marks-less, no-mark-on-everything` [01b5f8a8]: Sur une branche où presque tout est nouveau, seul ce qui n'est pas enregistré est marqué.
+- `marked-where-it-is-read, mark-says-where-it-stands` [fe36e4c4]: Ce qui n'est pas encore à tout le monde porte une marque partout : pas enregistré, ou seulement sur cette branche.
+- `see-only-what-changes, filter-keeps-the-marked` [ae47ca8c]: Un bouton ne garde que ce qui change.
+- `warned-of-a-conflict, clash-is-said-before-joining, no-clash-no-banner` [98adacf8]: Un bandeau vous prévient avant de réunir, seulement si deux versions s'opposent. Il dit avec qui et sur quels fichiers.
+- `request-for-an-agent` [226afa00]: Un bouton copie la demande pour un agent : montrer les deux textes, choisir avec vous, puis vérifier.

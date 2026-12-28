@@ -23,7 +23,16 @@
     window.setTimeout(function () { root.removeAttribute('data-theme-switching'); }, 0);
   }
 
+  /* A picture follows the system by itself, and only a script can make it follow the button. */
+  function pictures() {
+    var chosen = root.getAttribute('data-theme');
+    [].forEach.call(document.querySelectorAll('picture source'), function (s) {
+      s.media = !chosen ? '(prefers-color-scheme: dark)' : chosen === 'dark' ? 'all' : 'not all';
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    pictures();
     var btn = document.getElementById('theme');
     if (!btn) return;
 
@@ -35,6 +44,7 @@
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       freeze(function () { root.setAttribute('data-theme', next); });
+      pictures();
       press();
       try { localStorage.setItem('scrumia-theme', next); } catch (e) {}
     });

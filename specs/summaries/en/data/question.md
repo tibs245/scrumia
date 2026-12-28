@@ -1,0 +1,13 @@
+- `### content` [9c234b1e]: What a question says: The situation, the question itself and what it changes.
+- `### choice` [1f0ec668]: Answers and urgency: The answers offered, and whether the work is waiting.
+- `### lines` [0cf75c2d]: Where lines may break: Which texts must fit on one line.
+
+- `serves` [e398a6dd]: You can answer an agent's question later, without rereading the whole session.
+- `origin` [7502b702]: It was made so a model stops blocking the session on a choice that is yours.
+- `context, question, impact, blocks, suggested-answers` [f0cd2c3a]: Required: context, question, impact, blocking or not, and one to six suggested answers.
+- `linked-ticket` [bd9b4569]: Optional: the linked ticket.
+- `number` [8d8e1661]: Questions are numbered in order. A number is used once.
+- `single-lines` [4eed9b81]: The question and its answers each hold on one line, so that they never pass for yours.
+- `several-lines` [5249279e]: Context and impact may take several lines.
+- `older-shape` [d4fbb153]: A question in an older format still shows.
+- `parked-in-order, malformed-refused, older-shape-shows, line-break-refused, long-context-accepted` [368f3bca]: A question badly filled in is refused. An old or a long one shows well.

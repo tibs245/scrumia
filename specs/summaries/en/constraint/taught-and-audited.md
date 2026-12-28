@@ -1,0 +1,4 @@
+- `protects` [4bb34f5a]: Without it, developers miss a mistake that looks right, and the app's users are the ones who meet it.
+- `rules-say-why` [6c9a0c52]: Each rule says what is refused, what to write instead, why, and where it comes from. The rules do not cover every problem of the topic.
+- `design-and-audit` [2cee23f2]: The module teaches how to design and audit its topic, not only what it should be. The audit refuses the shape that would otherwise pass.
+- `reader-can-catch-it` [4a715036]: The reader leaves knowing the principle and how to spot the usual mistake of the topic.

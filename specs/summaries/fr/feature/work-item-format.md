@@ -1,0 +1,33 @@
+# Le format d'un ticket [b0df998a]
+
+- `### choosing` [cbd6757c]: Choisir une forme: Comment un projet choisit la forme de ses tickets.
+- `### judging` [1b75bb67]: Juger un ticket: Qui dit si un ticket est assez bon.
+- `### gaps` [e96841e2]: Quand il manque quelque chose: Qui décide, et ce qui reste écrit.
+- `### writing` [a0db5512]: Comment les règles s’écrivent: Une règle par fichier, et quand elle s'applique.
+
+- `value` [9f5d7a8a]: Les tickets se ressemblent, quel que soit l'agent ou l'outil. On les lit et les reprend sans surprise.
+- `measure` [eb894b52]: On compte les tickets sans résultat vérifiable ou lancés malgré une alerte.
+- `declared-by-a-module` [704d3475]: Le projet fixe la forme de ses tickets en choisissant un module qui la porte. L'outil de suivi l'affiche et lui demande son verdict.
+- `form-and-tracker-change-apart` [5fce025c]: Changer d'outil de suivi garde la même forme, et changer de forme garde le même outil.
+- `one-rule-per-file` [ddbc3392]: Chaque règle tient dans son propre fichier. Un projet en retire ou en ajoute sans en modifier aucune.
+- `judgement-ships-with-the-form` [ea267deb]: La forme décrit comment écrire un ticket et décide s'il la respecte, dans un seul module.
+- `judged-by-one-text` [e8646ef0]: Démarrer un ticket et l'exécuter répondent à la même question, écrite une seule fois.
+- `severity-from-the-caller` [231c91dd]: La forme signale ce qui manque, et l'appelant décide si cela l'arrête. L'affinage peut refuser un ticket que l'exécution lance quand une personne l'a accepté.
+- `someone-must-decide` [29ceaf2e]: La forme ne refuse jamais un travail, elle signale le manque. Il doit être comblé, ou une personne doit autoriser la suite.
+- `authorisation-is-human-and-specific, verdict-and-answer-recorded` [0bc70220]: Une autorisation vient d'une personne, pour un manque précis sur un ticket. Verdict et réponse restent notés sur le ticket.
+- `nobody-there-stops-the-work` [87509972]: Sans personne pour décider, le travail s'arrête et remonte le manque. Il ne continue jamais tout seul.
+- `condition-answerable-without-the-rule` [d62be95e]: Chaque règle dit quand elle s'applique, à partir de ce que le lecteur sait déjà : les modules du projet, un réglage, le ticket.
+- `unrecognised-condition-is-silent` [f34de66c]: Une condition que personne ne reconnaît laisse la règle inappliquée, sans erreur ni trou visible.
+- `bounded-by-title-body-labels` [b7184fee]: Une forme ne demande que titre, texte et étiquettes. Une forme plus riche est permise, mais elle le dit et ne vaut que pour certains outils.
+- `a-second-form-sits-beside` [7aaa26f9]: Ce que contient la forme de ce dépôt est dit ailleurs. Une seconde forme se placerait à côté, sans répéter ce que les deux doivent respecter.
+- `no-app` [f0967aa3]: Aucune application ne porte cette fonctionnalité : un module de forme s'en charge, et l'outil de suivi le consomme.
+- `survives-a-change-of-tracker, tracker-states-no-form` [fee1df79]: Après un changement d'outil de suivi, les nouveaux tickets gardent les mêmes sections, et l'outil n'en énonce aucune.
+- `file-with-two-rules-is-a-defect` [3c3ab64c]: Un fichier qui énonce deux règles est signalé comme défaut, jamais accepté comme groupe.
+- `one-text-at-both-moments` [fd158632]: Le texte qui autorise à démarrer un ticket est le même que celui qui autorise à l'exécuter.
+- `same-verdict-two-severities` [d70aeeee]: Un même manque donne le même verdict à l'affinage et à l'exécution. La suite, refus ou poursuite, ne vient pas de la forme.
+- `fixed-or-authorised` [7013148f]: Quand un manque est signalé, il est comblé, ou une personne a autorisé la suite en le nommant.
+- `unmet-condition-not-read, vague-condition-is-a-defect` [66a64e04]: Sans module de tests, la règle qui en dépend n'est pas remise. Une condition floue comme « quand c'est pertinent » est signalée comme défaut.
+- `nobody-to-decide` [b80ddc5d]: Sans personne disponible pour répondre, le travail s'arrête et remonte, sans autorisation déduite du silence.
+- `record-outlives-the-run` [c7973aa7]: Une exécution interrompue avant tout autre produit laisse le verdict et l'autorisation lisibles sur le ticket.
+- `too-rich-form-says-so` [19a98bfa]: Une forme qui demande plus que titre, texte et étiquettes dit quels outils la portent. Le projet en est averti à son assemblage.
+- `without-a-form, declared-and-not-read` [20fc7cb1]: Sans forme choisie, le minimum d'un ticket reste demandé, et le compte rendu le dit. Une forme illisible est soumise à une personne.

@@ -1,0 +1,29 @@
+- `### submitting` [b6c330da]: Before writing an idea: What is shown first, and when it gets written.
+- `### comparing` [e3773992]: How two texts compare: How the studio finds texts that say the same thing.
+- `### model` [57ce2deb]: Choosing and running a model: Which model compares the texts, and what happens without one.
+- `### privacy` [38f7cb58]: Keys and private text: Where your key and your text may go.
+
+- `serves` [d46dd6e6]: Before suggesting an idea, you learn whether it was already settled or refused, and why.
+- `origin` [a4964eff]: Refused ideas were kept nowhere, so they came back and were studied again.
+- `compared-on-entry` [63926456]: Each new idea is compared with all others, declined ones included, and with the rules, the journeys and the ADRs. What resembles it shows before anything is written.
+- `look-then-judge` [20f79bf9]: Whoever submits opens the resembling ones. If question and reasons hold, it is a known choice and they stop. Otherwise they give the unweighed reason and resubmit, naming those read.
+- `resembles-by-its-words` [d56317c1]: Without a model, two texts resemble each other by their rarer words, the words all specs share counting little.
+- `resembles-by-its-meaning` [904f6906]: With a model, texts that mean the same are close, whatever the words or the language.
+- `two-lists` [20b6f989]: Three decisions or ideas are shown, then five of the rest.
+- `never-refused-on-a-score` [638f038d]: The tool shows the nearest; the reader judges whether it is the same thing.
+- `closest-both-ways, said-to-differ` [373aeaba]: The studio shows two sentences only when each is the closest to the other, and more than usual. Rules that replace one another on purpose, or are linked already, are left out.
+- `what-is-indexed` [3d6567b7]: Each text is compared with its title, and a long document paragraph by paragraph.
+- `model-per-project, default-model` [3d9604db]: The project chooses the model and where it runs. Unless it says otherwise, it is `voyage-4-nano`, on your own machine, with Ollama.
+- `recommended-on-ovh` [cd91ace1]: Without a model on the machine, `Qwen3-Embedding-8B` at OVH is the one advised.
+- `said-in-other-words, a-miss-is-kept` [9e27cbb0]: Each decision and idea keeps other ways to say it. When a repetition is noticed too late, the words that missed it are added.
+- `key-outside-the-repository` [cc97da24]: A key is never written in the project, and goes only to the service it is for.
+- `leaving-the-machine-is-said` [6ba9772d]: A text leaves the machine only when the project chose a service elsewhere, and the answer says which.
+- `optional` [2d144d5c]: Without a model, words are compared, and the answer says so.
+- `cache-on-the-machine` [31de6dbb]: What the model read is kept on your machine: only what changed is read again.
+- `limit-other-words` [862f53d3]: Known limit: with a model, about one reworded idea in six is still not shown. Without one, it is rarely noticed.
+- `known-choice-is-shown, written-once-looked-at` [468a0399]: A settled idea shows its answer, who settled it and when, and nothing is written. Resubmitted with the decision looked at, it is written.
+- `never-over-another-file, never-over-another` [4cf99f61]: A name already taken is refused, and the file stays as it was.
+- `unrelated-goes-through` [4ca8e371]: Without a model, an idea that looks like nothing is written at once.
+- `other-words-are-shown, without-a-model, model-changed` [ec25f37c]: An idea already settled shows even in other words or another language. Without a model, the answer says words were compared. With another model, all is read again.
+- `rule-said-twice` [231aaffe]: One rule written in two features is found.
+- `key-kept-from-others` [f863f7ab]: A project that names another address does not get your key.

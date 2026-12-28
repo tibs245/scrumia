@@ -33,7 +33,7 @@ Don't ask what you can deduce. Inspect:
 
 - `apps/`, `packages/`, npm/pnpm workspaces, `turbo.json`, `Cargo.toml`, `go.work`
 - Which applications exist, and above all **on which stack** — that determines each app's implementation module
-- New project or existing one
+- New project or existing one, and whether it already holds specs: where, and in which shape
 - `git remote get-url origin` for the repo
 
 Present what you found in one pass, and ask for confirmation.
@@ -82,14 +82,15 @@ project:
 modules:
   "tibs245/scrumia:scrumia-specs":
     params:
-      root: "features"
-      strates: [business, app]
+      root: "specs/bricks"   # for a new project; existing specs keep the directory they are in
 
   "tibs245/scrumia:scrumia-github-project":
     params:
       autonomy:
         level: guided        # guided | assisted | autonomous — gates ticket-transition approval
-        auto_merge: none     # none | docs-only | all — checked before a merge, defaults to none
+        merge_without_person:  # path patterns; nothing in allow: a human merges everything, and never wins
+          allow: []
+          never: []
       project: "<board name>"
       # The board's number, columns and field/option ids are the tracker module's to add
       # in Step 4 — it reads the board, so it is the only thing that can. Where it writes
@@ -108,6 +109,7 @@ modules:
         # names carry no ordering and an inverted grid still parses and still runs.
         # Opus is the ceiling a seeded grid may name: fable bills at twice opus per
         # token, so a human opts into it per ticket rather than a cell doing it for them.
+        order: [sonnet, opus, fable]   # weakest first; scrumia-pick-model warns on a grid that descends it
         matrix:              # scope × risk → the model to run on, or split_or_<model> when the work is oversized
           S:  { low: sonnet,        medium: sonnet,        high: sonnet,        critical: opus }
           M:  { low: sonnet,        medium: opus,          high: opus,          critical: opus }
@@ -116,7 +118,7 @@ modules:
       escalation:
         to_human:
           - disagreement between roles
-          - missing business rule
+          - missing business rule          # once the business role, asked first, cannot answer
           - contract change consumed by another app
       sprint:
         max_tickets: 5       # caps the batch — beyond it, human review saturates
@@ -146,10 +148,13 @@ settings:
     roles:
       - name: manager
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: business
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
       - name: tech
         enabled: true
+        from: tibs245/scrumia:scrumia-teams
 ```
 
 **Every key is `<source>:<module>`, and a bare name is not one.** Three sources exist: a marketplace as `<owner>/<repo>`, `shared` for a directory of checkouts this machine holds, `local` for a module inside the project. A name with no source makes the file mean whatever happens to be installed, which is the failure the qualified key removes — the readers report it and resolve nothing for it, so writing one produces a file that parses and composes nothing.
@@ -168,7 +173,7 @@ A module's configuration resolves from three layers, each overriding the one bef
 
 **A block one module reads goes in that module's `params:`.** The rule that every key here carry a comment naming its reader existed because `settings:` was one flat bag in which nothing said who read what; under `params:` the key above the block says it, and a comment restating it is one more thing to keep in sync. What still earns a comment is a value whose *meaning* is not obvious — a grid's capability order, an enum's spelling — and every key left in `settings:`, where the reader is genuinely not written down.
 
-Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up (`features/business/modular-composition/`'s *Out of scope*, handing it to `features/business/module-anatomy/`). A comment in a consumer's config was a second answer free to drift from the first.
+Dropping those comments removes a copy, not the answer: what a module reads is declared in that module's own `README.md`, which is where a project looks it up ([`module-anatomy`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/module-anatomy.md)). A comment in a consumer's config was a second answer free to drift from the first.
 
 The cost of layer 3 is stated rather than hidden: two machines resolve different values from one repository. A composition is reproducible in its **modules**, which the qualified key guarantees, and not necessarily in its **values**.
 
@@ -180,7 +185,7 @@ The cost of layer 3 is stated rather than hidden: two machines resolve different
 
 ### Migrating a configuration that predates this shape
 
-Two retired shapes exist, and both are still read, with a warning on every call. How long that lasts is not this skill's to promise — the window is counted in releases by [`features/business/release-versioning/`](https://github.com/tibs245/scrumia/blob/main/features/business/release-versioning/business.md) § *What a module owes to be upgradable*, and the module's own changelog names the release that removes them. What is worth saying here is that leaving a project on a retired shape is not a neutral choice in the meantime: a warning that fires on every command is a warning nobody reads by the end of the week.
+Two retired shapes exist, and both are still read, with a warning on every call. How long that lasts is not this skill's to promise — the window is counted in releases by [`specs/bricks/mechanism/withdraw-a-published-name.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/withdraw-a-published-name.md), and the module's own changelog names the release that removes them. What is worth saying here is that leaving a project on a retired shape is not a neutral choice in the meantime: a warning that fires on every command is a warning nobody reads by the end of the week.
 
 | What the file carries | What it becomes |
 |---|---|
@@ -231,7 +236,7 @@ The alias in `extraKnownMarketplaces` is a **cross-check, not the source**. The 
 **Make sure the project's `.gitignore` excludes both, and create neither.** They are
 written by whoever installs on a machine, and a repository that commits either has put one
 machine's layout into a versioned file — which is the thing the `<source>:<module>` key
-exists to keep out of it (`features/business/local-extension/` BR-6). Their absence is the
+exists to keep out of it ([`module-location`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/data/module-location.md)). Their absence is the
 correct state of a fresh clone: a module declared `shared:` then reports as a declared
 absence, every register renders without it, and nothing fails.
 
@@ -249,6 +254,8 @@ The kernel does not know the modules' needs. For each plugged module, invoke its
 | `scrumia-teams` | `scrumia-team-setup` | Active roles, their models, escalation |
 
 A module without a setup skill has nothing to create — a module loaded when coding configures nothing. Never create in a module's place: the kernel must not know the specs format or the column names.
+
+What a setup skill hands back wins over the examples in this file. The specs one says which format the project has, new or former, the line for the table in Step 5, and the block to copy there.
 
 ## Step 5 — Write the composition into `CLAUDE.md`
 
@@ -268,7 +275,7 @@ it comes from, and a module named without one is not declared at all.
 
 | Module | What to know |
 |---|---|
-| `tibs245/scrumia:scrumia-specs` | Specs live in `features/`, per feature, as targeted files. |
+| `tibs245/scrumia:scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. Read them with `scrumia-spec find` and `show`. |
 | `tibs245/scrumia:scrumia-github-project` | Tickets, columns and PRs on GitHub. Nothing in the repo. |
 | `tibs245/scrumia:scrumia-teams` | Standing roles: manager, business, tech. |
 | `tibs245/scrumia:scrumia-discovery` | An idea goes through scoping before becoming a ticket. |
@@ -312,17 +319,17 @@ module changes it with nothing to rebuild.
 
 `scrumia-specs` — this project's specs module — describes itself with the block below.
 Read the file named by `acceptance_file` for its acceptance criteria, identifiers in
-`ac_id_format`; the file named by `global_index` at the root of `specs_root` lists every
-feature; the other per-feature files it may carry are listed under `catalog`.
+`ac_id_format`; `global_index` says how every feature is listed; what else a feature may
+carry is under `catalog`.
 
 ```
-specs_root: features/
-feature_index: index.md
-global_index: index.md
-acceptance_file: qa.md
-ac_id_format: AC-<n>
-changelog: CHANGELOG.md
-catalog: business.md, legal.md, archi.md, api-contract.md, tech.md, ux.md, security.md, devx.md
+specs_root: specs/bricks/
+feature_index: feature/<name>.md
+global_index: none, computed by `scrumia-spec list`
+acceptance_file: feature/<name>.md, section Criteria
+ac_id_format: <brick>.<criterion-name>
+changelog: none, git holds it
+catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
 
 ### Design contract
@@ -355,9 +362,9 @@ remote: claude-design
 
 Write only the lines of modules actually plugged in. A table naming an absent module sends agents to a skill that doesn't exist.
 
-**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `features/business/local-extension/`'s AC-7. Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
+**A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `the-key-states-the-source`, in [`claude-md-claims`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/claude-md-claims.md). Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
 
-**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in `docs/adr/0012-specs-contract.md`: consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
+**The `## Specs contract` block is copied, never composed.** If the `specs` slot is filled, open the plugged module's main `SKILL.md`, or the one its setup skill named in Step 4 when the module has several formats, find its own `## Composition block` section, and copy that block verbatim under `## Specs contract` — do not write it from memory of `scrumia-specs`'s shape, another module may occupy the slot with different keys' values. This is ADR-0009's documented-composition rule applied to a module's internal vocabulary, formalized in [ADR-0012](https://github.com/tibs245/scrumia/blob/main/docs/adr/0012-specs-contract.md): consumers (`scrumia-ticket`, `scrumia-split`, the team agents) read this block instead of hard-coding a specs module's file names.
 
 **The `## Design contract` block follows the same rule**, copied from the plugged design module's `## Composition block` (`scrumia-design`: `skills/scrumia-design-system/SKILL.md`). Same reason, same discipline — and same omission when the slot is empty.
 

@@ -1,0 +1,3 @@
+- `value` [60abb09d]: A project takes only the modules it needs, and can add its own rules.
+- `measure` [ddbcbd60]: Not measured yet: we ask how many installed modules go unused.
+- `making-one` [c798ab0d]: Writing and publishing a module is described apart.

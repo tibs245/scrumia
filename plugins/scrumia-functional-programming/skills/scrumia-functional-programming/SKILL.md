@@ -75,4 +75,4 @@ If `.scrumia/overrides/scrumia-functional-programming.md` exists, its content ta
 
 ## Scoping
 
-This module applies to the apps that list `scrumia-functional-programming` in their own `extends` in `.scrumia/config.yaml` — paradigm scoping is by app, not by file pattern. The module activates alone: a project declaring it and no other Functional-Programming-adjacent module receives the full paradigm rule set on `implement`, `review` and `find-spec`. A language-specific module extends, never replaces: its rules are the language-specific reading of the same paradigm principles.
+This module applies to the apps that list `scrumia-functional-programming` in their own `modules` in `.scrumia/config.yaml` — paradigm scoping is by app, not by file pattern. The module activates alone: a project declaring it and no other Functional-Programming-adjacent module receives the full paradigm rule set on `implement`, `review` and `find-spec`. A language-specific module extends, never replaces: its rules are the language-specific reading of the same paradigm principles.

@@ -1,0 +1,12 @@
+{
+  "write-spec": [
+    { "name": "A rule may name the aspect it answers", "type": "reference", "when": "optional",
+      "summary": "Security, performance, errors and the others: how a rule or a line of `Assessment` says so. Never asked for",
+      "read": "guides/the-written-format.md" }
+  ],
+  "refine": [
+    { "name": "Two optional lines on a bug", "type": "reference", "when": "optional",
+      "summary": "`Impact:` and `Probability:`, from 1 to 4, tell how serious a bug is. A bug without them is still counted",
+      "read": "guides/how-levels-are-computed.md" }
+  ]
+}

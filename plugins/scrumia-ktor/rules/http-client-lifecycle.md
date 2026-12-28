@@ -17,7 +17,9 @@ suspend fun fetchUser(id: String): User {
 Also refused: a client built once and never closed on shutdown, and
 `expectSuccess` left unstated — the default is `false`, so a 500 comes back as a
 response object and the failure only surfaces when the body fails to
-deserialise.
+deserialise. And a client with no `HttpTimeout`: a server that never answers
+holds the coroutine, and whoever waits behind it, for as long as the engine
+allows.
 
 ## What is written instead
 
@@ -29,6 +31,10 @@ val client = HttpClient(CIO) {
     expectSuccess = true            // stated, not inherited from a default nobody read
     install(ContentNegotiation) { json() }
     install(Logging) { level = LogLevel.INFO }
+    install(HttpTimeout) {          // the figures are the project's; having some is the rule
+        connectTimeoutMillis = 2_000
+        requestTimeoutMillis = 10_000
+    }
     install(HttpRequestRetry) {
         retryOnServerErrors(maxRetries = 3)
         exponentialDelay()
@@ -39,6 +45,11 @@ val client = HttpClient(CIO) {
 // and, wherever the application's lifetime ends:
 monitor.subscribe(ApplicationStopped) { client.close() }
 ```
+
+A wait that ends raises an `HttpRequestTimeoutException` or a
+`ConnectTimeoutException`: a failure of the network, mapped where the others are.
+Send again only what can be repeated safely — a payment that timed out may have
+gone through.
 
 `expectSuccess = true` turns a non-2xx into a `ResponseException`. Whether that
 exception is then caught and mapped is not this module's question — see
@@ -57,4 +68,5 @@ serializer are properties of the dependency, not of the call site.
 
 - `https://ktor.io/docs/client-create-and-configure.html` — creating a client, engines, closing it. Version pin: **Ktor 3.x**.
 - `https://ktor.io/docs/client-response-validation.html` — `expectSuccess` and `ResponseException`. Version pin: **Ktor 3.x**.
+- `https://ktor.io/docs/client-timeout.html` — `HttpTimeout` and its three limits. Version pin: **Ktor 3.x**.
 - `https://ktor.io/docs/client-retry.html` — `HttpRequestRetry`. Version pin: **Ktor 3.x**.

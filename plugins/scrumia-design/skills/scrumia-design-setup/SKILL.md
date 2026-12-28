@@ -15,19 +15,28 @@ That's a choice, not a given. It costs: designers review in a tool that mirrors 
 
 ## Step 1 — Read the configuration
 
-In `.scrumia/config.yaml`:
+This module's configuration sits under its own `params:` in `.scrumia/config.yaml`:
 
 ```yaml
-settings:
-  design:
-    root: "design"          # where the design system lives
-    remote: claude-design   # claude-design | none — read by scrumia-design-sync
-    project_id: null        # the claude.ai/design project UUID, once linked
+modules:
+  "tibs245/scrumia:scrumia-design":
+    params:
+      root: "design"          # where the design system lives
+      remote: none            # claude-design | none — read by scrumia-design-sync
+      project_id: null        # the claude.ai/design project UUID, once linked
 ```
 
-If `settings.design` is absent, propose these defaults and write them. An implicit setting is a setting you cannot change.
+Read it through the cascade, never out of the file:
 
-**`settings.design.root` is this module's own setup-time choice — not what consumers read.** The authoritative value other modules act on is the `## Design contract` block `scrumia-init` copies into `CLAUDE.md` from this module's `## Composition block` (`skills/scrumia-design-system/SKILL.md`). If this step sets `root` to something other than that block's `design_root`, update the `## Composition block` to match, or tell the user to re-run `scrumia-init` so `CLAUDE.md` catches up.
+```bash
+scrumia-extends --settings <this module's key> --legacy design
+```
+
+`settings.design` is where it sat before; the resolver still reads it.
+
+**Nothing written means not shared:** an absent `remote` is `none`. If `root` is absent, propose these defaults and write them under `params:`; write `claude-design` only when the user asks to share. An implicit setting is a setting you cannot change.
+
+**`params.root` is this module's own setup-time choice — not what consumers read.** The authoritative value other modules act on is the `## Design contract` block `scrumia-init` copies into `CLAUDE.md` from this module's `## Composition block` (`skills/scrumia-design-system/SKILL.md`). If this step sets `root` to something other than that block's `design_root`, update the `## Composition block` to match, or tell the user to re-run `scrumia-init` so `CLAUDE.md` catches up.
 
 ## Step 2 — Create the tree
 
@@ -77,14 +86,14 @@ This module ships `scrumia-designer`, and a role is only routable if it appears 
     roles:
       - name: designer
         enabled: true
-        from: scrumia-design    # names the providing module — see docs/adr/0014
+        from: tibs245/scrumia:scrumia-design    # the providing module's full key — see docs/adr/0014
 ```
 
-The `from:` key is what tells `scrumia-team-setup` this entry is not its own to remove. If `settings.team` is absent because no team module is plugged in, skip this step and say so: the role definition still works when invoked directly, it is only the automatic routing that is missing.
+A `from:` naming this module is what tells `scrumia-team-setup` the entry is not its own to remove. If `settings.team` is absent because no team module is plugged in, skip this step and say so: the role definition still works when invoked directly, it is only the automatic routing that is missing.
 
 ## Step 6 — Link the remote, if any
 
-Only if `settings.design.remote` is `claude-design`. Hand off to [scrumia-design-sync](../scrumia-design-sync/SKILL.md), Step 1: it lists the writable design-system projects, links or creates one, and writes `project_id` back into the configuration.
+Only if `remote`, read as in Step 1, is `claude-design`. Hand off to [scrumia-design-sync](../scrumia-design-sync/SKILL.md), Step 1: it lists the writable design-system projects, links or creates one, and writes `project_id` back into the configuration.
 
 A project can stay at `remote: none` indefinitely. Everything in this module works without an upstream — the sync adds review by humans in a rendering tool, nothing more.
 

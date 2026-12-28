@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrumIA Studio — see what your product does</title>
+<meta name="description" content="ScrumIA Studio: read what a product does, answer the agents, propose a change without knowing git. To download for Windows, Mac and Linux.">
+<link rel="canonical" href="https://tibs245.github.io/scrumia/studio.html">
+<link rel="alternate" hreflang="en" href="https://tibs245.github.io/scrumia/studio.html">
+<link rel="alternate" hreflang="fr" href="https://tibs245.github.io/scrumia/fr/studio.html">
+<link rel="alternate" hreflang="x-default" href="https://tibs245.github.io/scrumia/studio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScrumIA Studio">
+<meta property="og:description" content="ScrumIA Studio: read what a product does, answer the agents, propose a change without knowing git. To download for Windows, Mac and Linux.">
+<meta property="og:url" content="https://tibs245.github.io/scrumia/studio.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#000B1C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F5F0" media="(prefers-color-scheme: light)">
+<link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+/* Inline, and it has to stay that way: both decisions below are made before the
+   first paint, and an external file is a round trip the paint waits on.
+   1. The saved theme, or the reader watches one theme be replaced by the other.
+   2. The two gates the stylesheet reads. `.has-js` means a script is running, and
+      is what a capability may be gated on. `.js` means that *and* the reader wants
+      motion — so it may only hide pixels, never a control: a motion preference
+      that deletes a feature is an accessibility setting causing a functional loss. */
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem('scrumia-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  root.classList.add('has-js');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) root.classList.add('js');
+})();
+</script>
+<script defer src="assets/theme.js"></script>
+<script defer src="assets/motion.js"></script>
+<script defer src="assets/header.js"></script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- The light the whole page is lit by. Fixed and inert: the page scrolls past
+     it rather than carrying it along. -->
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="22" height="22">
+      Scrum<span>IA</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="start.html">Get started</a>
+      <a href="studio.html" aria-current="page">Studio</a>
+      <a href="compose.html">Compose</a>
+      <a href="workflow.html">Workflow</a>
+      <a href="reference.html">Reference</a>
+      <a href="https://github.com/tibs245/scrumia">GitHub</a>
+      <span class="nav-rail" aria-hidden="true"></span>
+      <span class="lang">
+        <a href="studio.html" aria-current="true" lang="en">EN</a>
+        <a href="fr/studio.html" lang="fr">FR</a>
+      </span>
+      <button class="theme-btn" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="page-head summon">
+  <p class="kicker">new in 1.0</p>
+  <h1>See what your product does</h1>
+  <p class="lead">Agents write fast. ScrumIA Studio lets you read, understand and decide, without opening a code editor. It works on the files of your project: no server, no account.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/releases/latest">Download the studio</a>
+    <a class="btn btn-ghost" href="#download">Which file to choose?</a>
+  </div>
+</header>
+
+<section id="tour" class="tour">
+  <h2>Take the tour</h2>
+  <p>Ten things one does in the studio. Choose yours, or slide the window.</p>
+  <nav class="tour-uses" aria-label="What you want to do">
+    <div>
+      <p class="label-register">Understand</p>
+      <ul>
+        <li><a href="#find">Find a feature</a></li>
+        <li><a href="#read">Understand a rule</a></li>
+        <li><a href="#journeys">See every path</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Decide</p>
+      <ul>
+        <li><a href="#decide">Answer the agents</a></li>
+        <li><a href="#agree">Agree between two apps</a></li>
+        <li><a href="#reach">Weigh a change</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="label-register">Move forward</p>
+      <ul>
+        <li><a href="#edit">Edit without an editor</a></li>
+        <li><a href="#share">Share without knowing git</a></li>
+        <li><a href="#weigh">Spot what is missing</a></li>
+        <li><a href="#apps">Set up each app</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="window" data-tour>
+    <div class="window-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="window-name" aria-live="polite" aria-atomic="true"><span class="window-title">ScrumIA Studio</span> <span class="window-count"></span></p>
+      <span class="window-moves">
+        <button type="button" data-move="-1" aria-label="Previous screen">←</button>
+        <button type="button" data-move="1" aria-label="Next screen">→</button>
+      </span>
+    </div>
+    <div class="window-track" role="region" tabindex="0" aria-label="The screens of the studio">
+      <figure class="window-view" id="find">
+        <picture>
+          <source srcset="assets/studio/features-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/features-en-light.webp" alt="The tree of features, sorted by area, with its filters." width="1200" height="700">
+        </picture>
+        <figcaption><h3>Find a feature</h3><p>Everything the product does, as a tree. You search in your own words, even with a typo.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="read">
+        <picture>
+          <source srcset="assets/studio/feature-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/feature-en-light.webp" alt="The page of a feature: its reason, its place in the tree and its state." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Understand a rule</h3><p>What the feature is for, how far it is, then its rules in plain words. Each rule says why it exists.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="journeys">
+        <picture>
+          <source srcset="assets/studio/journeys-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/journeys-en-light.webp" alt="A journey: screens as cards, linked by plain and dotted lines." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>See every path</h3><p>What a person goes through to reach their goal: the expected path, the detours, and when it fails.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="decide">
+        <picture>
+          <source srcset="assets/studio/question-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/question-en-light.webp" alt="A question of a sample shop: the advised answer, then each choice with its pros and cons." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Answer the agents</h3><p>An agent that hesitates asks its question and goes on elsewhere. You read the situation, the choices and its advice. Your answer is kept, with its reason.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="agree">
+        <picture>
+          <source srcset="assets/studio/contract-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/contract-en-light.webp" alt="The contract “Place an order” of the shop: what is sent, received and refused." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Agree between two apps</h3><p>What the site and the server send each other: each field, its type, its limits, and the possible refusals. Written before the code.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="reach">
+        <picture>
+          <source srcset="assets/studio/relations-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/relations-en-light.webp" alt="What a change reaches: ten other features, and the links leading to them." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Weigh a change</h3><p>Before changing, you see what depends on it: the other features, and the shared rules.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="edit">
+        <picture>
+          <source srcset="assets/studio/edit-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/edit-en-light.webp" alt="The same page being edited: each sentence has its pencil and its bin." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Edit without an editor</h3><p>You correct a sentence on the page itself. When the rule already exists elsewhere, the studio offers it.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="share">
+        <picture>
+          <source srcset="assets/studio/branches-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/branches-en-light.webp" alt="The page of the branches: what is left to record, and the exchanges with the others." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Share without knowing git</h3><p>Record, receive, send, propose. The message is already filled in, and nothing is ever forced.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="weigh">
+        <picture>
+          <source srcset="assets/studio/analysis-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/analysis-en-light.webp" alt="The analysis: the heaviest features, and those with no automatic test." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Spot what is missing</h3><p>What is too long, untested, or repeated. Each point leads to the page to correct.</p></figcaption>
+      </figure>
+      <figure class="window-view" id="apps">
+        <picture>
+          <source srcset="assets/studio/modules-en-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/studio/modules-en-light.webp" alt="The settings of a shop: three modules for the whole project, then those of web, api and mobile." width="1200" height="700" loading="lazy">
+        </picture>
+        <figcaption><h3>Set up each app</h3><p>One repository, several apps. At the top, the modules of the whole repository, yours included. Below, what each one adds.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="uses">
+  <h2>And also</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>You want to</th><th>In the studio</th></tr></thead>
+      <tbody>
+        <tr><td>Decide on an idea</td><td><strong>Roadmap</strong>: now, next, later or declined, with its reason</td></tr>
+        <tr><td>Choose and update the modules</td><td><strong>This project's settings</strong>. You read first what comes from a source you do not trust</td></tr>
+        <tr><td>Read in comfort</td><td><strong>My display</strong>: light or dark, the size, the colours, and a font for dyslexic readers</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="format">
+  <h2>Behind it, plain files</h2>
+  <p>A spec is a small text file, in your repository. Stop using the studio, and everything stays readable.</p>
+<pre><code># The questions inbox
+
+- uses: constraint/one-write-queue
+
+## Rules
+
+- `can-wait`: A question that can wait never stops the work.
+
+## Criteria
+
+- `answer-comes-back` proves `can-wait`:
+  Given a parked question, when the person answers,
+  then the agent gets the answer.</code></pre>
+  <p>A rule followed by several features is written once, and each includes it by name. Agents ask for the few sentences they need, instead of reading a whole folder.</p>
+</section>
+
+<section id="download">
+  <h2>Download the studio</h2>
+  <p>All the files are on the releases page of GitHub. Take the one for your machine:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Your machine</th><th>The file</th><th>The first opening</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td>The one ending in <code>-setup.exe</code></td><td>If Windows warns you: “More info”, then “Run anyway”</td></tr>
+        <tr><td>Mac</td><td>The one ending in <code>.dmg</code></td><td>If macOS refuses: System Settings, “Privacy &amp; Security”, then “Open Anyway”</td></tr>
+        <tr><td>Linux</td><td><code>.AppImage</code>, or <code>.deb</code> and <code>.rpm</code> depending on your system</td><td>For the <code>.AppImage</code>, make the file executable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/tibs245/scrumia/releases/latest">Open the releases page</a>
+  </div>
+  <div class="note">
+    <span class="note-title">Good to know</span>
+    <p>These files are not signed yet, which is why your system may warn you. The studio has only been tried on Linux. On Windows or Mac, <a href="https://github.com/tibs245/scrumia/issues">tell us what you see</a>.</p>
+  </div>
+  <h3>For your agents</h3>
+  <p>Agents read the same specs with a small command, <code>scrumia-spec</code>. It is on the same page: take the archive for your system and put the program in a folder of your <code>PATH</code>. Without it the specs stay readable files, but nothing checks them.</p>
+  <p><a href="https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it">Build both yourself</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>ScrumIA, one way of working among others. Free, under the MIT licence.</span>
+    <span><a href="https://github.com/tibs245/scrumia/releases/latest">Download</a> · <a href="about.html">About</a> · <a href="https://github.com/tibs245/scrumia">Repo</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Decisions</a></span>
+    <span>ScrumIA is an independent project, not affiliated with, sponsored by, or endorsed by Anthropic. Claude Code is a trademark of Anthropic.</span>
+  </div>
+</footer>
+
+<script defer src="assets/tour.js"></script>
+</body>
+</html>

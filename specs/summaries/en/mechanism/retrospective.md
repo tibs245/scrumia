@@ -1,0 +1,23 @@
+- `### held` [1172ff94]: When one is held: What makes it worth looking back.
+- `### reading` [3e885995]: What it reads: The written traces it starts from.
+- `### result` [80837402]: What it leaves: The changes it proposes and the trace it keeps.
+
+- `serves` [82a6ad58]: You learn from several finished tickets and fix a rule that keeps being wrong.
+- `origin` [e3f00b72]: ScrumIA dropped another method's compulsory meetings, from BMAD. This one came back because it starts from recorded facts.
+- `fired-by-recorded-facts` [fc88cdd8]: A person calls it, often at a sprint's end. It is worth it once one new fact is recorded, such as a deviation or a Blocked verdict.
+- `no-new-record-no-retrospective` [323881b5]: With nothing new written down, none is held unless a person asks for one.
+- `sprint-verdict-counts` [9f7455f4]: A fast sprint has one verdict, on its pull request, and a blocking one counts. With no verdict anywhere, the period is silent.
+- `reads-what-the-tracker-holds` [bcae462a]: It reads the records as the tracker holds them, all written before it starts. Nothing is rebuilt from anyone's memory.
+- `says-how-it-read-the-gaps` [3cbeacbd]: A report on the label-diff gap says how it read it. The tracker does not yet serve that gap across a period, so the reading is partial.
+- `what-it-leaves` [d14ac83d]: It proposes changes to the grid, a spec, a decision or a ticket. The human decides.
+- `leaves-a-mark` [2dbea953]: It leaves a mark of how far it read, even when nothing changes.
+- `asynchronous` [5647ba7c]: It is asynchronous: its inputs are already written, the agent prepares and proposes, and the human decides when to act.
+- `counts-on-a-cell` [5961096f]: Repetition is counted on a grid cell, never on the person named. It looks for a cell set wrongly, not a person in error.
+- `a-venue-not-a-reader` [92a3c3aa]: It is a place where deviations are read, without saying who counts, at what threshold to correct, or whether a deviation surfaces alone.
+- `nothing-recorded-nothing-held` [4cfdf4c3]: With nothing recorded since the last retrospective, none is held alone, and nobody writes that the period was clean.
+- `no-edit-still-leaves-its-mark` [c2902d5b]: A retrospective with nothing to change makes no change, but leaves a queryable mark of its reading.
+- `no-finding-about-a-person` [c67a95bd]: No finding concerns a person: a name cited twice is not a finding, and only a grid cell may be edited.
+- `the-three-questions-stay-open` [20bbc028]: Who counts deviations, at what threshold, and whether one surfaces alone stay open: a venue is not an accountable reader.
+- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [66f1fd69]: A Blocked on a fast sprint's pull request is read as a ticket's Blocked. With no verdict anywhere, the period is silent.
+- `asked-for-on-a-silent-period` [d066adac]: If a person asks for a retrospective on a silent period, it makes no edit on the claim that the period was clean.
+- `the-mark-has-no-venue-yet` [665f1761]: Where that mark is kept is not decided yet.

@@ -1,0 +1,18 @@
+- `### types` [2ab2ed6e]: The types one can write: Text, numbers, choices, dates and other data.
+- `### limits` [f6ef674d]: Limits both sides keep: What must be said so that nobody has to guess.
+
+- `serves` [ee85e376]: Whoever builds one side knows the size of each number, the length of each text and every possible value, without asking.
+- `origin` [5dd34f7f]: From a field named quantity, nobody could tell a small number from a large one or a decimal one.
+- `line` [108a8f75]: A field is one line: its name, its type with its limits, and what it is.
+- `text-type, integer-type, decimal-type` [e947309f]: A text has a shortest and a longest length. A whole number has a smallest and a largest, which say whether it is small, normal or large. A decimal also says how many decimals it keeps.
+- `choice-type` [e1a4ae8c]: A choice gives the exact list of its values. A list used in several places is written once.
+- `time-types, plain-types` [129af94f]: There is a day, an hour, a moment with its time zone, a yes or no, and an identifier.
+- `other-data` [6ee6dee4]: A field can hold another kind of data, or a list of them with the fewest and the most.
+- `marks` [a4cbfe24]: A field is always there unless it says it is optional. It can also say that no two are the same.
+- `limits-are-mandatory, missing-limit-refused` [4fed5b3d]: A limit left out is an error, and the message shows how to write it.
+- `no-technology` [b13cd0db]: These types belong to no technology. Whoever builds may loosen or tighten one knowingly; what is exchanged keeps the limits written here.
+- `same-thing-same-limits, other-limits-are-said` [14515c11]: The same thing has the same limits everywhere, or another name. A difference is pointed out.
+- `no-file-nor-pattern` [25713330]: No type says a file, nor the shape of a text such as an email. A sentence and an example do.
+- `each-type-with-its-limits` [190d7d42]: Every type is read with its limits.
+- `told-in-words` [afae84cf]: The studio says a type in a few words, in the person's language.
+- `said-in-words` [55cd0efa]: The studio says each type and its limits in a few words of your language.

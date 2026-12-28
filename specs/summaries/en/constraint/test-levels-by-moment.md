@@ -1,0 +1,30 @@
+- `### during-work` [5b9a92be]: Tests while you build: Which tests run during a ticket and at its first check.
+- `### choosing` [8286af37]: Choosing what runs: How the tests to run are picked from what changed.
+- `### sprint-end` [c5b25dd7]: The end of sprint run: Everything is run once before the sprint is merged.
+
+- `protects` [2a7fd80c]: Without it, a team waits hours for useless tests, or skips the one that would have found the fault.
+- `origin` [f3234c1a]: Before September 2026, "tests" were asked for without saying which ones.
+- `levels-defined-elsewhere` [567b3d4f]: What a test level is belongs to the app's testing module.
+- `three-moments, during-a-ticket` [e77c4097]: Levels run at three moments only. During a ticket, only the unit tests of the changed app run, continuously.
+- `at-gate-1` [2c2077fe]: At the first check and after each rebase, the unit tests of what changed and of what relies on it run.
+- `gate-1-never-asks-for-more` [2ebfd04d]: At that check, only the integration tests the change affects run, and no full journey.
+- `cadence-stated-once` [ce6b2e94]: This brick is the one statement of the cadence. The three skills cite it and restate no moment.
+- `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [852e57c7]: A gate picks what it runs from the changed files and a declared mapping, and names each skipped level and why.
+- `which-checks-run-at-all` [1096452d]: First match wins: a root build or shared core runs every check, without all the integration tests at that check, a server its checks, an app its own, documents only the guards.
+- `doubt-widens` [6c16a240]: A path no row covers runs all the unit tests, never all the integration tests. When in doubt, a unit test runs.
+- `no-command-in-a-skill` [98839acf]: No skill writes a test command: it lives in project data.
+- `no-paid-or-random-gate` [3e5c8672]: A non-deterministic, paid or model-based measurement never blocks a gate. It runs on demand and is reported.
+- `at-the-end-of-a-sprint` [62c57539]: At sprint end, before gate 3, every unit, integration and end-to-end test runs, after a rebase on the default branch.
+- `red-at-the-end` [41fc4371]: The end-of-sprint full run should never fail. If it does, fix the red, and the retrospective asks which mapping row missed it.
+- `red-journey-blocks-gate-3` [e122c1a7]: A red end-to-end run blocks gate 3 of the sprint's pull request, as the only check that covers the whole batch.
+- `manual-walk` [68e4a14a]: If end-to-end automation was deferred by a dated declaration, the manual walk runs at sprint end and the report says so.
+- `coverage-is-a-map` [ad5bb4da]: Coverage runs at sprint end, per level and as a union, summarized in the pull request. It is a map, never a gate.
+- `gate-1-runs-unit-and-impacted, gate-1-too-wide` [4be6225b]: The first check report shows the unit tests of what changed, only the affected integration tests, and no journey.
+- `selected-from-the-mapping, command-or-judgement-refused` [fa6d3efd]: Selection comes from the declared mapping, not a command or judgement, and a path no row answers for runs all the unit tests.
+- `skipped-integration-is-reported` [9f7b0f9a]: The report names each skipped integration level and its reason, never only the levels that ran.
+- `full-run-before-gate-3` [8af3f451]: Before gate 3, after a rebase, every level runs in full, with the manual walk in place of deferred end-to-end tests.
+- `red-asks-for-a-row` [6fbbe6f3]: A red end-of-sprint run is fixed, and the retrospective asks which mapping row missed it.
+- `red-journey-stops-the-human` [efbde789]: A red end-to-end run at sprint end keeps gate 3 of the sprint pull request blocked.
+- `evaluation-does-not-block, coverage-threshold-refused` [a65fec5e]: A paid or model-based evaluation is reported but never blocks a gate, and no coverage threshold may block one.
+- `coverage-in-the-sprint-pr` [ec57ea3a]: After the end-of-sprint run, coverage is reported per level and as a union, with the union summary in the sprint pull request.
+- `skills-cite-the-cadence` [ebd7ae4f]: The three skills cite this brick for their levels, restate no moment, and take what a level is from the testing module.

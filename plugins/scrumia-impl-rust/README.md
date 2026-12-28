@@ -29,12 +29,14 @@ reviewer's judgement is what enforces it.
 
 ## Settings it reads
 
-Under `settings.implementation.scrumia-impl-rust` in `.scrumia/config.yaml`:
+Under this module's own `params:` in `.scrumia/config.yaml`:
 `test_runner`, `clippy` profile, `coverage_threshold`, `msrv`.
+Read with `scrumia-extends --settings <this module's key> --app <app> --legacy implementation.scrumia-impl-rust`;
+`settings.implementation.scrumia-impl-rust`, where they sat before, is still read.
 
 ## What it expects to find
 
-An app that lists `scrumia-impl-rust` in its own `extends`; within it, `.rs` files and
+An app that lists `scrumia-impl-rust` in its own `modules`; within it, `.rs` files and
 `Cargo.toml` are what the guides apply to. An optional
 `.scrumia/overrides/scrumia-impl-rust.md` records a project's house exceptions without forking
 the module.

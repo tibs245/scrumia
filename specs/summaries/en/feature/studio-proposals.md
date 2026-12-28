@@ -1,0 +1,10 @@
+- `value` [5ae09839]: You see what each idea would change and cost, then you decide.
+- `measure` [f43a0dbd]: Not measured today: we will judge by preparing a sprint with it.
+- `board` [9e2993f9]: Columns in the order of a roadmap: next version, later, to decide, declined. Each card gives its reason and whether a question must be settled first.
+- `one-proposal` [ffe60488]: Each change shows today's text and the proposed text. It lists what blocks approval, the features to check again, and the tickets it would open.
+- `decide-here` [8ee76528]: You move a proposal with a reason, or approve it. Approval stays closed while a block remains, then shows the tickets.
+- `copy-is-read-only` [eeb3bce7]: The copy that opens in a browser shows the same thing and decides nothing.
+- `decided-in-the-window` [6e3845f2]: In a project's window, moving a proposal with a reason writes both the reason and the new state into its file.
+- `approved-in-the-window` [cfc5db9a]: An unblocked proposal, approved in the window, has its changes written into the bricks, its file deleted, and its tickets shown.
+- `blocked-in-the-window` [d45d1830]: A proposal with an open question shows that question when opened, and approval stays closed.
+- `decided-on-what-was-read, rewritten-meanwhile` [b9f2e0a4]: You decide on the text you read. If an agent rewrote it meanwhile, nothing is written and the new text shows.

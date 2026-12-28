@@ -4,6 +4,21 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+### Added
+- `studio.json` — ScrumIA Studio shows this module's own guides in its documentation, and
+  searches them.
+- `studio.json` gives this module its `look`: the icon and the colour that tell its rules and
+  its guides apart in the studio.
+- `studio.json` — ScrumIA Studio lists the official documentation this module relies on, in
+  its links and its quick search.
+- `studio.json` — ScrumIA Studio says what this module is for and its commands, in English and in
+  French (#490).
+
+### Fixed
+- The boundary with `scrumia-design` and the open question on a standing role cite rules by name and
+  by address, no longer by number, nor by a folder only one spec format has.
+
 ## [0.2.0] - 2026-11-03
 ### Added
 - `rules/navigation-stack-idempotent.md` — a gesture that opens a screen does not push

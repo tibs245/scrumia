@@ -1,0 +1,35 @@
+- `### wiring` [9b2e840e]: How Ktor is wired: How a server or a client is put together.
+- `### auditing` [1530e66c]: Rule files and audit: What a rule file says and how code is checked.
+- `### registers` [6e3cc111]: What each step receives: Which rules arrive when writing, reviewing or searching.
+- `### adopting` [8a4a051a]: Adopting the module: How a project takes the module and which version it follows.
+
+- `value` [3bd3f6a0]: Ktor, a tool for web exchanges, lets mistakes through without a word. Reviewers refuse them.
+- `measure` [a9bb89c8]: Not measured: these mistakes only show under heavy use.
+- `documentation-is-the-single-source` [e661f46d]: The rules follow the documentation of Ktor, version 3.
+- `no-surface-of-its-own` [341ad242]: The module has no screen. It adds no legal or security demand beyond what Ktor documents.
+- `taken-alone` [906a0794]: A project can use this module alone, for a server, an app or a command line tool.
+- `solid-http-wiring, anchored-in-the-library-seams` [1b464ce0]: HTTP wiring goes through the library's own installed features, such as authentication, logging and serialization, not improvised code.
+- `eight-families-and-a-ninth-rule` [df8ed23a]: Eight families of Ktor rules are written here, once. A ninth rule deals with HTTP status.
+- `server-or-client-named` [5594f699]: Each rule says if it is about the server or the client.
+- `status-is-not-effect-semantics` [6b7f67ed]: An HTTP status is not a domain outcome. Turning it into a failure is misplaced unless named, exhaustive and on the client side.
+- `not-the-build-wiring, not-the-typed-error-paradigm, not-the-kotlin-language, not-multiplatform-interop` [71fe2be1]: Error models, build files, Kotlin code and multiplatform setups each belong to other sources, not to this module.
+- `the-shape-is-elsewhere` [6b782124]: The form all modules share belongs to another feature.
+- `only-home-of-the-ktor-rules` [9046d60c]: The Ktor rules are written only in this module. The other modules keep to their own subjects.
+- `no-settings` [ee829b68]: This module reads no ScrumIA setting. Each configuration value it needs is named by its key and lives in the project's own files.
+- `three-registers` [5405c1f2]: The module adds rules to three registers. A project using none of them pays nothing.
+- `implement-entries, review-entries` [6ef1020d]: Writing code gets nine refusals and one audit, and reviewing gets the same nine for a reviewer.
+- `find-spec-entry` [625db330]: A search list links short words to the matching rule files.
+- `adopted-by-listing-it` [fb16a4d9]: A project adopts the module by naming it in its settings. Turning it on elsewhere gives no rules.
+- `a-rule-file, the-audit` [a6f06969]: Each rule file gives the refusal, its replacement, the reason and its sources. The audit asks nine questions in order and changes no code.
+- `the-audit-description, stops-on-another-major` [6e26f26c]: The audit says when to run it and targets Ktor 3.x. On Ktor 2.x, it stops at the version check and reports drift.
+- `declared-to-the-marketplace` [2b13cef9]: The module's name, version and texts are declared in its manifest, the marketplace and the site.
+- `tried-alone` [736ca2c1]: Each check runs on a plain JVM Ktor project that uses none of the three related modules.
+- `activates-alone` [0de51e31]: In a project using only this module, the listing shows it, and its rules reach the three registers.
+- `server-and-client-apart` [ab6027be]: Each rule names the server or the client it concerns, and content negotiation names each side's installation site and type.
+- `route-outside-the-tree, hand-rolled-parse, check-inside-the-handler, println-in-a-handler, literal-port-or-secret` [f23f1ece]: The audit flags each faulty server example under its own rule, and flags it again on a second run.
+- `per-call-client, status-turned-into-a-failure` [c25dedb0]: The audit flags a client built for one call or missing `expectSuccess`, and a status turned into a failure without naming the cases.
+- `real-port-test, protocol-that-does-not-fit` [dc7d4623]: The audit flags a test on a real port, a one-way websocket and an event stream that cannot resume.
+- `passes-the-anatomy-check` [b19bb2f2]: The module passes the structural check with no findings, and repository validation exits cleanly.
+- `paths-stay-inside, stated-in-one-feature` [91194cd9]: Every location the registers read stays inside this module, and a search of the specs finds the Ktor rules only in this feature.
+- `every-wait-has-an-end, client-without-a-limit` [7924eaf0]: Every call to another server says how long it waits. After that, it is a failure to handle.
+- `nobody-in-the-logs, token-in-a-log` [25059637]: Logs hold no name, no e-mail and no key.

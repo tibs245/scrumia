@@ -1,7 +1,7 @@
 {
   "name": "scrumia-specs",
-  "description": "The specs slot — per-feature, TDD-oriented specs as a contextual file catalog.",
-  "version": "0.5.0",
+  "description": "The specs slot — specs as small files that include each other, criteria written before the code. Also one directory per feature, for the projects that began that way.",
+  "version": "1.0.0",
   "author": {
     "name": "tibs245"
   },

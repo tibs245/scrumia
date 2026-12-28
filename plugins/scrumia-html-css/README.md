@@ -12,7 +12,7 @@ A web app that ships with this module asks the same question the same way on eve
 - **Element follows the purpose** — a `<div>` or `<span>` styled to look like a button, with `cursor: pointer` and an `onClick`, fails. The element must match the purpose, not the appearance.
 - **Tests query by accessibility role** — when vitest is present, a component test that queries through `data-testid` or a CSS-class selector fails. The accessibility-based selector is the default; the implementation-detail selector is the exception, and is commented to say why.
 
-Each rule is a short file under `rules/`: one paragraph, the source URL, the licence line.
+Each refusal is a file under `rules/`: what is refused, what is written instead, why, and its sources with their licences. `rules/element-catalog.md` and `rules/element-obsolete-to-avoid.md` are reference lists beside them.
 
 ## What it ships
 
@@ -24,7 +24,7 @@ The vitest detection is a shell script the plugin publishes under `bin/` (`bin/d
 
 ## Sources
 
-The plugin's authority is the W3C and Mozilla corpus, never opinion. Each rule cites one source; the licence travels with the citation.
+The plugin's authority is the W3C and Mozilla corpus, never opinion. Each rule cites its pages, and the rule on test queries cites Testing Library's as well; the licence travels with each citation.
 
 | Source | URL | Licence |
 |---|---|---|
@@ -33,6 +33,7 @@ The plugin's authority is the W3C and Mozilla corpus, never opinion. Each rule c
 | MDN — WAI-ARIA basics | `https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics` | MDN content is CC BY-SA 4.0 |
 | W3C — HTML | `https://www.w3.org/html/` | W3C documents ship under the W3C Document Licence |
 | W3C — ARIA Authoring Practices Guide (APG) | `https://www.w3.org/WAI/ARIA/apg/patterns/` | W3C documents ship under the W3C Document Licence |
+| Testing Library — Queries / ByRole | `https://testing-library.com/docs/queries/byrole` | MIT |
 
 A rule whose source URL has rotted is a finding against the plugin, not the project. The fix is to rewrite the rule's principle against a source that still resolves — not to remove the rule, which would leave the contribution without a citation.
 
@@ -46,4 +47,4 @@ An app that extends this module; within it, the JSX/TSX files are what the rules
 
 ## Decisions
 
-Three, `BR-1` through `BR-3` — one per refusal above, for a reviewer who wants the reasoning rather than just the rule. They live in `features/business/html-css-and-accessibility/business.md`, not in the plugin.
+One per refusal above: `semantic-over-aria`, `element-follows-purpose` and `tests-query-by-role`, each the name of its file under `rules/`. The reasoning behind them is in [this module's own spec](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/html-css-and-accessibility.md), for a reviewer who wants more than the rule.

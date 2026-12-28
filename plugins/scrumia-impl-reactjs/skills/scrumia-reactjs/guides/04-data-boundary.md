@@ -66,6 +66,10 @@ export default function Page() {
 
 ### Rule 2: Client Components do not fetch directly — they read a Promise with `use`
 
+This is for an app that lets React carry its data. When the app plugs in a module for a
+server-state library, that module says how a Client Component gets its data, and this rule
+and the next give way; the feature's `api.ts` stays the only place that knows the transport.
+
 When the data must arrive in a Client Component (because an interactive child renders it),
 React 19's answer is to start the fetch on the server and read the Promise in the
 client:

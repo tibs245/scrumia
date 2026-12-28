@@ -1,0 +1,35 @@
+- `### admission` [2d4cd201]: What earns a ceremony: The three tests an occasion must pass.
+- `### admitted` [890626b1]: What was kept or dropped: The occasions that passed the tests, and those that did not.
+- `### module` [3eb0ae66]: Why no module: Why these occasions have no module of their own.
+
+- `value` [4650e3ef]: Nobody holds meetings just because the calendar says so. Three questions show whether a meeting is worth the time.
+- `measure` [af3abf7e]: Not measured today: the three questions are applied by reading.
+- `what-a-ceremony-is` [0a3170c0]: A ceremony is a named occasion beside the tickets that reads several runs. A candidate failing one test is dropped.
+- `not-a-gate, not-a-standup` [fdc38b87]: Neither a gate, which decides one change in flight, nor convening the roles, which is only a question, is a ceremony.
+- `test-one-not-a-calendar, test-two-input-exists` [e30250ca]: No ceremony triggers on time alone, and each reads records written before it starts.
+- `test-three-its-own-artefact` [7a2685fd]: A ceremony with no artefact of its own, queryable afterwards, is dropped. A pull request does not count, since the ticket path already produces it.
+- `two-are-admitted` [b14021d1]: Two are kept: the retrospective and the debt audit.
+- `the-class-is-judged-not-the-run` [55bde901]: The tests judge the ceremony, not one run. A run finding nothing stays valid, provided it leaves a trace.
+- `sync-or-async-with-its-reason` [b78d9d6f]: Each ceremony chooses synchronous or asynchronous, with its reason. Asynchronous is expected, since written input needs nobody present at once.
+- `refactor-session-dropped` [d7dc3c24]: The session for tidying the code fails the third test: all it leaves is a change that a ticket already produces.
+- `refactor-skills-kept` [d1f9e626]: The `scrumia-tdd-refactor` and `scrumia-solid-refactor` tools stay, each for one named finding. No ticket is needed.
+- `no-work-called-a-session` [2487a85d]: The word session never names work: calling a ticket a session let it skip its acceptance criterion.
+- `sprint-gather-not-admitted` [b62edecd]: The closing gather of `scrumia-sprint` is not admitted: it copies records already written and survives nothing.
+- `batch-approval-is-a-gate` [efc11961]: The human's approval of the batch is a gate, not a ceremony: it decides on work in flight.
+- `no-module-no-slot` [80fdef52]: Ceremonies are specified here and carried out by the plugged-in modules. No `ceremonies` slot exists or is claimed, and `scrumia-ceremonies` is not built.
+- `reason-one-no-new-question` [fbe15bac]: First reason: a slot is a question, and no ceremony asks a new one.
+- `reason-two-cannot-degrade` [9d72471d]: Second reason: a module cannot assume another slot is filled, and without the tracker a ceremony has nothing to do.
+- `reason-three-slotless-is-no-way-out` [b93aa166]: Third reason: going without a slot is no way out, since nothing justifies a third kind of module.
+- `refusal-has-no-adr-yet` [5c2ea93d]: This refusal states no cost or reopen condition and has no written decision yet: this brick stands in for it.
+- `where-a-skill-would-land` [a70a09e7]: If it is automated one day, the tool goes in the module that has the knowledge, not where the result is filed.
+- `out-of-scope` [bdc8e5a8]: Out of scope: gates, what a deviation record holds and where it lives, and building ceremonies as skills.
+- `no-surface-of-its-own` [37d4b4fe]: These occasions have no screen or code of their own and only use the project's records.
+- `trigger-input-artefact-stated` [c71acc4a]: Each admitted ceremony states its trigger, what it reads and what it leaves: all three.
+- `asynchrony-stated-with-its-reason` [8fd7705c]: Each admitted ceremony names whether it is synchronous or asynchronous, and why.
+- `every-two-weeks-refused` [6bc88e74]: A ceremony set for every two weeks, with no recorded fact behind it, is refused at the first test. The calendar only bounds when to look.
+- `refactor-session-fails-test-three, gather-fails-test-three` [30db042b]: The refactor session and the closing gather of `scrumia-sprint` fail the third test and are dropped.
+- `named-finding-is-not-refused` [15272080]: A refactor skill opened on a named finding is never refused, wherever the finding was written.
+- `module-refused-on-a-named-reason` [feefbdf2]: A proposed `ceremonies` module or slot is refused, naming which of the three reasons it fails.
+- `new-question-reopens-the-answer` [7710c843]: A capability asking a new question, which keeps work to do without the tracker, is refused by none of the three reasons. Its module is reopened, not settled by precedent.
+- `refactoring-is-a-ticket` [202b71df]: Tidying the code is work, so it needs a ticket. If nobody wrote one, the debt audit does.
+- `what-each-would-need` [0d8e2606]: The debt audit would need the knowledge of the specs, and the retrospective that of the team.
