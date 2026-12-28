@@ -22,7 +22,7 @@
 - [x] Specs composed of bricks, with decisions and proposals beside them ([ADR-0027](adr/0027-specs-as-composed-bricks.md), [ADR-0028](adr/0028-proposals-live-beside-the-specs.md))
 - [x] ScrumIA Studio, and its command for agents
 - [x] What merges without a person, as two lists of paths ([ADR-0029](adr/0029-what-merges-alone-is-two-lists-of-paths.md))
-- [x] The `v0.6` branch keeps the former version for the time of a [migration](migrating-to-1.0.md)
+- [x] The `maintenance/v0.6` branch keeps the former version for the time of a [migration](migrating-to-1.0.md)
 
 ## Next milestone — validate on a pilot project
 

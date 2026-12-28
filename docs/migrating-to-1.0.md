@@ -16,13 +16,13 @@ What 1.0 changes for a project that already runs ScrumIA, what you must do, and 
 
 ## Staying on 0.6 meanwhile
 
-The `v0.6` branch keeps the former version for the time of a migration. In the project's `.claude/settings.json`, give the marketplace that branch:
+The `maintenance/v0.6` branch keeps the former version for the time of a migration. In the project's `.claude/settings.json`, give the marketplace that branch:
 
 ```json
 {
   "extraKnownMarketplaces": {
     "scrumia": {
-      "source": { "source": "github", "repo": "tibs245/scrumia", "ref": "v0.6" }
+      "source": { "source": "github", "repo": "tibs245/scrumia", "ref": "maintenance/v0.6" }
     }
   }
 }
@@ -31,7 +31,7 @@ The `v0.6` branch keeps the former version for the time of a migration. In the p
 A machine that had already added the marketplace may keep the one it knows. Add it again with its branch, then check with `/plugin` which versions are installed:
 
 ```
-/plugin marketplace add tibs245/scrumia#v0.6
+/plugin marketplace add tibs245/scrumia#maintenance/v0.6
 ```
 
 Remove `ref` the day the project moves.
