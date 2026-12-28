@@ -36,13 +36,14 @@ a tab.
 
 ## Where it appears
 
-The same file in the first two; drawn again, part by part, in the third, where it moves:
+The same file in the first two; drawn again in the studio, part by part in its opening, where it moves:
 
 | Placement | Class / attribute | Size |
 |---|---|---|
 | Masthead, inline | `.brand-mark` | 22px |
 | Favicon | `<link rel="icon">` | browser chrome size |
 | The studio's opening | `Opening.tsx` | 128px |
+| The studio, top right of every screen | `Logo.tsx` | 36px |
 
 ## In the studio's opening
 

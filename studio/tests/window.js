@@ -165,6 +165,20 @@ const reload = async () => {
   assert.equal(await js("return document.querySelectorAll('[data-tree] [data-area] > ul > li[data-id]:not([data-id^=\"constraint/\"], [data-id^=\"mechanism/\"], [data-id^=\"data/\"])').length"), features + 1);
   await shows("Not converted yet");
   await shot("tree");
+  // Here rather than in a browser: this engine does not count the height of a page as the others do.
+  for (const at of ["", "map", "relations", "todo", "decisions", "proposals", "analysis", "journeys", "project", "preferences", "brick/feature/roadmap"]) {
+    await go(`#/${at}`);
+    await until(`the menu beside the end of ${at || "the features"}`, () => js(`
+      const [page, menu, mark] = ["main > div", "nav[aria-label=Screens]", "main [data-logo]"].map((x) => document.querySelector(x));
+      if (page.getAnimations().length || !mark || arguments[0] !== location.hash) return false;
+      const room = document.querySelector("main").getBoundingClientRect().right - mark.getBoundingClientRect().right;
+      scrollTo(0, 1e6);
+      const [side, last] = [menu.getBoundingClientRect(), document.querySelector("main").getBoundingClientRect().bottom];
+      scrollTo(0, 0);
+      return side.top === 0 && side.height === innerHeight && (Math.abs(last - innerHeight) < 2 || document.documentElement.scrollHeight === innerHeight) && room < 40`, `#/${at}`));
+  }
+  await go("#/");
+  await shows("What the product does");
   // The real engine answers the quick search here; the exported copy has its own.
   await search();
   await type("#query", "two processes write at once");

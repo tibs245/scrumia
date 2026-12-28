@@ -18,6 +18,7 @@
 - part: feature/studio-projects
 - part: feature/studio-settings
 - part: feature/studio-preferences
+- part: feature/studio-machine
 - impact: 3
 - usage: 4
 

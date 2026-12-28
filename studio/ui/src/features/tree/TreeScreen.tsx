@@ -121,6 +121,13 @@ const TreeTitle = () => (
   </span>
 );
 
+const columns = css({
+  columns: { base: "auto", md: "4 330px" },
+  columnGap: "5",
+  // Each area holds its own hidden words: the engine of a Mac and of Linux would lay them far below the page.
+  "& > *": { position: "relative" },
+});
+
 /** The whole product, or one of its areas. */
 export function TreeScreen({ only }: { only?: string }) {
   const m = useProject();
@@ -215,7 +222,7 @@ export function TreeScreen({ only }: { only?: string }) {
         </Group>
       </Titled>
       {groups.length + legacy.length + shared.length > 0 ? (
-        <div className={css({ columns: { base: "auto", md: "4 330px" }, columnGap: "5" })} data-tree="">
+        <div className={columns} data-tree="">
           {groups.map(({ area: a, name: n, all: items }) => {
             const [title, text] = a ? m.areaWords(a) : [t("Without an area"), ""];
             return (

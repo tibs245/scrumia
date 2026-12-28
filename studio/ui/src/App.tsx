@@ -30,13 +30,14 @@ const page = css({
   display: "grid",
   alignItems: "start",
   minHeight: "100dvh",
-  gridTemplateColumns: { base: "minmax(0, 1fr)", md: "250px minmax(0, 1fr)" },
+  "--side": "250px",
+  gridTemplateColumns: { base: "minmax(0, 1fr)", md: "var(--side) minmax(0, 1fr)" },
 });
-const besides = css({ xl: { gridTemplateColumns: "250px minmax(0, 1fr) 440px" } });
-const slim = css({ md: { gridTemplateColumns: "68px minmax(0, 1fr)" } });
-const slimBesides = css({ xl: { gridTemplateColumns: "68px minmax(0, 1fr) 440px" } });
+const besides = css({ xl: { gridTemplateColumns: "var(--side) minmax(0, 1fr) 440px" } });
+const slim = css({ "--side": "68px" });
 const main = css({
   container: "main / inline-size",
+  gridColumnStart: { md: "2" },
   minWidth: "0",
   outline: "none",
   py: { base: "4", md: "5" },
@@ -74,7 +75,7 @@ function Studio({ m, route: asked }: { m: Model; route: Route }) {
   }, [key]);
   return (
     <ProjectContext value={m}>
-      <div className={cx(page, folded ? slim : undefined, beside && (folded ? slimBesides : besides))}>
+      <div className={cx(page, folded ? slim : undefined, beside && besides)}>
         <Menu route={route} folded={folded} />
         <main id="main" ref={at} tabIndex={-1} className={main}>
           <motion.div

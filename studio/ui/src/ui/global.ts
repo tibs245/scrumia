@@ -18,7 +18,8 @@ export const globalCss = defineGlobalStyles({
   // What is being written is not left under the bar that saves it.
   "html:has([data-save])": { scrollPaddingBottom: "160px" },
   "*, *::before, *::after": { boxSizing: "border-box" },
-  html: { colorScheme: "var(--color-scheme)" },
+  // A Mac would pull the page beyond its ends, and the menu with it.
+  html: { colorScheme: "var(--color-scheme)", overscrollBehavior: "none" },
   "[data-font=mono], [data-sample=mono]": { "--font-body": "var(--font-mono)", "--font-display": "var(--font-mono)" },
   "[data-font=opendyslexic], [data-sample=opendyslexic]": {
     "--font-body": '"OpenDyslexic", sans-serif',
