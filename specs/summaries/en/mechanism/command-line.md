@@ -28,3 +28,4 @@
 - `older-binary-refuses` [d1051d62]: A program too old refuses and says how to update it.
 - `binary-found` [9503a638]: The program is found even behind a script of the same name.
 - `spec-under-both-names` [7cd38e0d]: `scrumia spec` and `scrumia-spec` answer the same.
+- `every-system-in-the-release` [7f5efb49]: Every system has its file, and one line that installs it.
