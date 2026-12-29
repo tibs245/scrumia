@@ -21,7 +21,7 @@
 - `changelog-and-signal-agree` [f5efdfc5]: La liste des changements d'une spécification doit dire la même chose que le commit. En cas d'écart, la relecture avant la fusion tranche.
 - `enforced-by-nothing` [6c0e6a65]: Rien ne contrôle encore les commits : le respect tient à l'habitude, et qui modifie la fiche fixe le numéro.
 - `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [6d7e5512]: Pas traité ici : une étape de publication automatique, encore à décider, le contenu d'un commit, et la forme d'une liste des changements.
-- `studio-packaged-on-three-systems, a-person-publishes` [e1374204]: Poser l'étiquette d'une version prépare le studio et la commande `scrumia` dans un brouillon, qu'une personne publie. La commande existe aussi pour Linux ARM.
+- `studio-packaged-on-three-systems, a-person-publishes` [d6b66fcf]: Poser l'étiquette d'une version prépare le studio et la commande `scrumia` dans un brouillon, qu'une personne publie. La commande existe aussi pour Linux ARM.
 - `packages-not-signed` [412c4689]: Windows avertit à la première ouverture. Un Mac aussi, tant que le certificat Apple n'est pas donné.
 - `published-surface` [532e4fa6]: Ce qu'un module publie : ses réglages, son bloc de contrat, les noms de ses savoir-faire, ses scripts appelés et ses consignes.
 - `patch` [eb1448d8]: Un correctif ne bouge rien de publié : le projet n'a rien à faire et rien à lire.

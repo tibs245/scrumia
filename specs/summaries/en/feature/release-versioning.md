@@ -19,7 +19,7 @@
 - `changelog-and-signal-agree` [786e94f0]: A change list of a spec must tell the same story as the commit. If they differ, the review before the merge settles it.
 - `enforced-by-nothing` [4209d827]: Nothing yet checks commits: compliance is a habit, and whoever edits a manifest sets its number.
 - `release-slot-left-open, commit-content-is-elsewhere, changelog-format-is-elsewhere` [6385f712]: Not covered here: an automatic release step, still open, what a commit must contain, and how a change list is written.
-- `studio-packaged-on-three-systems, a-person-publishes` [59cd3b2f]: Tagging a version packages the studio and the `scrumia` command in a draft, which a person publishes. The command also exists for Linux on ARM.
+- `studio-packaged-on-three-systems, a-person-publishes` [c43b9444]: Tagging a version packages the studio and the `scrumia` command in a draft, which a person publishes. The command also exists for Linux on ARM.
 - `packages-not-signed` [88dab910]: Windows warns the first time. A Mac does too, until the certificate of Apple is given.
 - `published-surface` [188699f5]: What a module publishes: its settings, its contract block, the names of its skills, the scripts others call, and its instructions to agents.
 - `patch` [782e38b0]: A patch moves nothing published. The project owes nothing and has nothing to read.
