@@ -17,7 +17,7 @@
 - `a-library-for-each-domain`: Each domain is a Rust library of its own, holding its logic. The command line only reads its arguments and prints, and the studio calls the library, never a script.
 - `names-are-kept`: The names the modules publish under `bin/` are kept and run the binary, with the same arguments, output and exit codes, and each tells the binary its own name and the module it was called from. `scrumia-spec` stays a second name of `scrumia spec` for two releases.
 - `missing-binary-is-said`: The binary is required. A published name that finds none says how to install it, with one documented command for each system, and downloads nothing on its own.
-- `version-is-checked`: A published name passes the oldest version its module accepts; an older binary refuses, with the way to update it.
+- `version-is-checked`: A published name passes the oldest version its module accepts; an older binary refuses, with the way to update it. Known limit: the program `scrumia-spec` of a release, found on `PATH` before the module's name, answers without this check.
 - `binary-found-in-order`: A published name takes the binary `SCRUMIA_BIN` points at, then the first `scrumia` on `PATH` that is not a script, then the one in Cargo's folder. A `SCRUMIA_BIN` that leads to no program is passed over, and named when nothing else is found. `SCRUMIA_SPEC_BIN` still points `scrumia-spec` at a build of its own, whose version is not checked.
 - `refusals-by-exit-code`: No binary exits 127, a binary too old exits 1, and a command that does not exist exits 2.
 - `published-for-each-system`: A release publishes the command for Linux on x64 and ARM, macOS and Windows. The studio window is not published for Linux on ARM.
