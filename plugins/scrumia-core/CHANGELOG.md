@@ -6,6 +6,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `scrumia` on PATH runs the `scrumia` command, which is compiled and installed apart. Missing, or
   older than this module accepts, it says how to get it and downloads nothing.
+- Each release holds `scrumia` for Linux on x64 and ARM, macOS and Windows, and
+  [one line installs it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
+  on each.
 
 ## [0.5.1] - 2026-12-28
 ### Changed
