@@ -73,6 +73,6 @@
   "dl_note_p": "Ces fichiers ne sont pas encore signés : c'est pourquoi votre système peut prévenir. Chaque version est ouverte par une machine sous Windows et sur Mac avant de sortir, mais peu de gens l'y ont encore utilisée : <a href=\"https://github.com/tibs245/scrumia/issues\">dites-nous ce que vous voyez</a>.",
   "dl_cta": "Ouvrir la page des versions",
   "dl_agents_title": "Pour vos agents",
-  "dl_agents_p": "Les agents lisent les mêmes specs avec une petite commande, <code>scrumia-spec</code>. Elle est sur la même page : prenez l'archive de votre système et rangez le programme dans un dossier de votre <code>PATH</code>. Sans elle, les specs restent des fichiers lisibles, mais rien ne les vérifie.",
+  "dl_agents_p": "Les agents lisent les mêmes specs avec une petite commande, <code>scrumia</code>. Elle est sur la même page, pour Linux ARM aussi, et <a href=\"https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it\">une ligne l'installe</a> sur chaque système. Sans elle, les specs restent des fichiers lisibles, mais rien ne les vérifie.",
   "dl_build": "Construire les deux vous-même"
 }

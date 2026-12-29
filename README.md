@@ -192,7 +192,7 @@ ScrumIA/                              ← the repo is also the marketplace
 ├── docs/
 ├── site/                             ← static site, EN at root, FR under fr/
 ├── tools/validate.py                 ← marketplace validation, run by CI
-└── .github/workflows/                ← pages.yml (site), validate.yml (quality), release.yml (packages of the studio)
+└── .github/workflows/                ← pages.yml (site), validate.yml (quality), release.yml (packages of the studio, and the command)
 ```
 
 One repo for all modules ([ADR-0007](docs/adr/0007-single-base-repo.md)): a cross-cutting change fits in one atomic PR.

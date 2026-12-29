@@ -73,6 +73,6 @@
   "dl_note_p": "These files are not signed yet, which is why your system may warn you. Each version is opened by a machine on Windows and on a Mac before it comes out, but few people have used it there yet: <a href=\"https://github.com/tibs245/scrumia/issues\">tell us what you see</a>.",
   "dl_cta": "Open the releases page",
   "dl_agents_title": "For your agents",
-  "dl_agents_p": "Agents read the same specs with a small command, <code>scrumia-spec</code>. It is on the same page: take the archive for your system and put the program in a folder of your <code>PATH</code>. Without it the specs stay readable files, but nothing checks them.",
+  "dl_agents_p": "Agents read the same specs with a small command, <code>scrumia</code>. It is on the same page, for Linux on ARM too, and <a href=\"https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it\">one line installs it</a> on each system. Without it the specs stay readable files, but nothing checks them.",
   "dl_build": "Build both yourself"
 }
