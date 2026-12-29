@@ -50,5 +50,6 @@ said=$("$work/opened/scrumia" --version | tr -d '\r')
 [ "$said" = "scrumia $version" ] || { echo "The archive answers \`$said\`, and studio/Cargo.toml says $version" >&2; exit 1; }
 "$work/opened/scrumia" spec list >"$work/one"
 "$work/opened/scrumia-spec" list >"$work/other"
-[ -s "$work/one" ] && cmp "$work/one" "$work/other"
+[ -s "$work/one" ]
+cmp "$work/one" "$work/other"
 echo "$archive: $said"
