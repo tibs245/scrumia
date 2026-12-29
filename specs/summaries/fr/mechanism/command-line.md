@@ -13,7 +13,7 @@
 - `names-are-kept` [d6054848]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
 - `missing-binary-is-said` [157f50dd]: Le programme est obligatoire. S'il manque, on vous dit comment l'installer, et rien n'est téléchargé.
 - `version-is-checked` [3eb4fe55]: Un programme trop ancien est refusé, avec la façon de le mettre à jour.
-- `binary-found-in-order` [1261a6b1]: On peut dire quel programme utiliser. Sinon, ou s'il n'y est pas, il est cherché aux endroits habituels.
+- `binary-found-in-order` [5773249e]: On peut dire quel programme utiliser. Sinon, ou s'il n'y est pas, il est cherché aux endroits habituels.
 - `refusals-by-exit-code` [9ec0a5b0]: Un programme absent, un trop ancien et une commande inconnue ont chacun leur code de sortie.
 - `published-for-each-system` [55afbc7d]: La commande est publiée pour Linux, ARM compris, macOS et Windows.
 - `released-with-the-binary` [ba2a751b]: Un module qui a besoin du programme n'arrive dans votre projet qu'une fois celui-ci publié.
