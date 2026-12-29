@@ -5,7 +5,7 @@
 
 - `serves` [55f16e5d]: You learn at once that a link is broken or a script is missing from your module.
 - `origin` [aa9dda1e]: A module is mostly text, so nothing reported its mistakes.
-- `decides-from-the-tree` [59b31da6]: It judges what a program can see on its own: files present and readable, links and commands that work, nothing pointing outside.
+- `decides-from-the-tree` [df2a0581]: It judges what a program can see on its own: files and the `bin` folder present and readable, links and commands that work, nothing pointing outside.
 - `reads-nothing-else` [15762c3d]: It reads only the module's own folder, never the list of modules a project chose.
 - `what-it-cannot-see` [d029c158]: Out of scope: rules about the specs, or about two modules together, are checked elsewhere.
 - `what-is-a-module` [27c428fd]: A directory is a module if, and only if, it holds the `.claude-plugin/plugin.json` manifest. Otherwise it is refused.

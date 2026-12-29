@@ -20,9 +20,11 @@
 - `nothing-is-written` [eed8700d]: The checks write nothing: no repair, no created file. Module creation does that, with a human in front.
 - `nothing-is-ranked, a-finding` [1469b221]: A finding names the module, the file and the rule, with no severity. It does not mean the check itself failed.
 - `absences-are-rules-too, never-inside-a-module` [c04b3177]: Absences are checked like presences: no duplicated rule, broken link, missing script, or published name that cannot run.
+- `always-a-bin-folder` [f64aebac]: Every module ships a `bin` folder, even empty of commands. Without it, an installed module is not seen.
 - `shipped-data-is-checked` [07573a0a]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
 - `a-role-ships-its-agent` [00af483a]: A module that declares a standing role also delivers the agent for that role.
 - `unshipped-role-elsewhere` [88a8cd20]: Out of scope: a role turned on that no module delivers is reported when the team is gathered.
 - `four-runs-write-nothing` [f4bf75b5]: Four runs over a faulty module create, repair and reformat nothing, and each second run reports what the first did.
 - `the-gate-delegates, what-the-gate-keeps` [d9a59d12]: The marketplace gate takes each shared rule from a check, never verifies it twice, and keeps only what no check applies.
+- `a-module-without-bin` [b7c29d42]: A module with no `bin` folder is reported. The file that keeps the folder is not taken for a command.
 - `one-shape-for-both` [2ab2396a]: Findings from the check and from the audit share one shape: module, file, rule and one line, with no sign of their origin.

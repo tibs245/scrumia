@@ -90,6 +90,9 @@ recorded in `features/business/modular-composition/` as BR-7, beside it.
   (`~/.claude/plugins/cache/<marketplace>/<name>/<version>/bin`) alike. Nothing published
   promises it will stay. If it changes, the callers break loudly — the name is not found —
   rather than silently, which is strictly better than what they did before.
+- **Observed again on 2.1.358: only a `bin/` that exists is added.** The composition reads
+  the modules it runs out of PATH, so every module ships a `bin/`, with a `.gitkeep` when it
+  publishes no name.
 - **A bare name only resolves for an enabled plugin.** That is the same precondition the
   skill already had by being read at all, and it keeps `features/business/modular-composition/`'s
   BR-3 intact: a caller that cannot find the name says so, it does not guess a path.

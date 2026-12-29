@@ -31,7 +31,7 @@
 - `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
 - `location-in-json` [79d63268]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
 - `modules-in-json, no-outside-consumer-yet` [975e7503]: La sortie en données brutes donne une entrée par module déclaré, avec ses dossiers, sa version et la plus récente. Seul le studio la lit, elle ne promet donc rien aux autres.
-- `marketplace-tier, module-dir-override` [4aa11a0f]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, et `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
+- `marketplace-tier, module-dir-override` [6033212b]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, donc chaque module en livre un. `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
 - `shared-tier` [a43bd102]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
 - `local-tier` [646caa99]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.
 - `reading-the-env-file` [11ebdc5f]: Le fichier local se lit ligne à ligne, en `CLÉ=valeur`. Rien n'est développé ni interprété, et seule `SCRUMIA_SHARED_DIR` est lue.

@@ -35,6 +35,6 @@
 - `type-and-scope-no-level` [6c53e68e]: A change to what a skill tells the agent names the commit's type and scope, points to the versioning rule, and announces no level.
 - `one-rule-is-not-a-module, two-concerns-are-not-a-module` [31f61a7b]: One rule, two concerns, or a procedure no register asks for makes no module, and the tree names the destination.
 - `slot-refused` [09931f16]: A slot claimed without a real project to fill it is refused, and the pass offers one more capability or a module without a slot.
-- `three-absences` [824f1c4a]: A module with no register, no setting and no published name has no register file, no settings section and no empty heading. A dependencies file remains allowed.
+- `three-absences` [92ea7b15]: A module with no register, no setting and no published name has no register file, no settings section and no empty heading. A dependencies file remains allowed.
 - `created-nothing-is-a-result` [77de59d3]: When the pass finds no module warranted, it says so with its reason, changes nothing, and counts as a success.
 - `shadowing-move-refused, swap-refused` [88f3ddc0]: A promotion onto a taken name is refused before anything moves, and a name swap is refused until the new name is published at the destination.

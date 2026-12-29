@@ -7,7 +7,7 @@
 
 - `serves` [906b7043]: Vous apprenez tout de suite qu'un lien est cassé ou qu'un script manque dans votre module.
 - `origin` [45f6eca1]: Un module est surtout du texte : rien ne signalait ses erreurs.
-- `decides-from-the-tree` [2aeccc4f]: Il juge ce qu'un programme voit seul : fichiers présents et lisibles, liens et commandes qui marchent, rien qui sorte du module.
+- `decides-from-the-tree` [5fe877e9]: Il juge ce qu'un programme voit seul : fichiers et dossier `bin` présents et lisibles, liens et commandes qui marchent, rien qui sorte du module.
 - `reads-nothing-else` [eee27977]: Il ne lit que le dossier du module, jamais la liste des modules choisis par le projet.
 - `what-it-cannot-see` [cd7755e2]: Hors champ : les règles sur les spécifications, ou sur deux modules ensemble, sont vérifiées ailleurs.
 - `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.

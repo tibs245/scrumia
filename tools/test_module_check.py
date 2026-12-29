@@ -60,7 +60,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 def module(tmp: Path, name: str = "fixture", *, manifest: bool = True, **files) -> Path:
     """A module tree. Every fixture is minimal: what a test does not name is absent."""
     root = tmp / name
-    root.mkdir(parents=True, exist_ok=True)
+    write(root / "bin" / ".gitkeep", "")
     if manifest:
         # BR-13 names `description` as always-present, so the helper must carry it.
         write(root / ".claude-plugin" / "plugin.json",
@@ -328,6 +328,21 @@ def test_ac9_links_and_scripts(tmp: Path) -> None:
               for f in envelope["findings"]), messages(envelope))
 
 
+def test_a_module_ships_a_bin_folder(tmp: Path) -> None:
+    print("a module ships a bin/ folder, or the composition never sees it")
+    root = module(tmp / "nobin", **{"README.md": README})
+    shutil.rmtree(root / "bin")
+    _, envelope = verdict(root)
+    check("a module with no bin/ is a finding",
+          [(f["file"], f["rule"]) for f in envelope["findings"]] == [("bin/", "module-anatomy/BR-7")],
+          messages(envelope))
+
+    write(root / "bin" / ".gitkeep", "")
+    _, envelope = verdict(root)
+    check("the file that keeps the folder is enough, and is no published name",
+          envelope["findings"] == [], messages(envelope))
+
+
 # --------------------------------------------------------------------------- AC-10
 
 def test_ac10_extension_data(tmp: Path) -> None:
@@ -443,6 +458,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     (root / ".claude-plugin").mkdir(parents=True)
     fixture(body, name="ac22b")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     check("omitting repository and homepage is conformant, BR-13 marks them conditional",
           envelope["state"] == "clean" and envelope["findings"] == [],
@@ -459,6 +475,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     (root / ".claude-plugin").mkdir(parents=True)
     fixture(body, name="ac22c")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     check("author, license and keywords are schema fields and raise nothing",
           envelope["state"] == "clean" and envelope["findings"] == [],
@@ -472,6 +489,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     (root / ".claude-plugin").mkdir(parents=True)
     fixture(body, name="ac22t")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     check("`types`, the schema field naming a mod's own contract, raises nothing",
           envelope["state"] == "clean" and envelope["findings"] == [],
@@ -482,6 +500,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     fixture(json.dumps({"name": "fixture", "version": "0.1.0",
                         "description": "The fixture module.", "homepage": " "}), name="ac22blank")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     check("a blank homepage is a finding: an unpublished module carries no field",
           rules(envelope) == ["module-anatomy/BR-13"] and "homepage" in messages(envelope),
@@ -495,6 +514,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     (root / ".claude-plugin").mkdir(parents=True)
     fixture(body, name="ac22e")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     extras = [f for f in envelope["findings"]
               if f["file"] == ".claude-plugin/plugin.json"
@@ -518,6 +538,7 @@ def test_ac22_manifest_fields(tmp: Path) -> None:
     (root / ".claude-plugin").mkdir(parents=True)
     fixture(body, name="ac22d")
     (root / "README.md").write_text(README, encoding="utf-8")
+    write(root / "bin" / ".gitkeep", "")
     _, envelope = verdict(root)
     missing = [f for f in envelope["findings"]
                if f["file"] == ".claude-plugin/plugin.json"
@@ -560,6 +581,7 @@ def main() -> int:
         test_ac7_required_sections(tmp)
         test_ac8_containment(tmp)
         test_ac9_links_and_scripts(tmp)
+        test_a_module_ships_a_bin_folder(tmp)
         test_ac10_extension_data(tmp)
         test_ac11_not_a_module(tmp)
         test_ac16_one_finding_shape(tmp)

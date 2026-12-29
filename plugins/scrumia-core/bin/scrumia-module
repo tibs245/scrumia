@@ -348,7 +348,19 @@ class Checker:
         # symlinks, so the loop sees a symlink whatever its target, and the cases below
         # decide each on its own — `is_file()` follows links, which is why the dangling
         # case is read with `is_symlink` and `exists` first, not the other way around.
-        for entry in sorted((self.root / "bin").glob("*")) if (self.root / "bin").is_dir() else []:
+        folder = self.root / "bin"
+        if not folder.is_dir() or not any(folder.iterdir()):
+            # The harness puts on PATH only a bin/ that exists, and git keeps no empty one.
+            self.report(
+                "bin/",
+                "module-anatomy/BR-7",
+                "no bin/ folder, so the installed module is never found — add bin/.gitkeep "
+                "when it publishes no name",
+            )
+            return
+        for entry in sorted(folder.glob("*")):
+            if entry.name.startswith("."):
+                continue
             if entry.is_symlink() and not entry.exists():
                 # A symlink whose target is absent is not a file the platform could
                 # even try to execute; the second case below would not see it, because

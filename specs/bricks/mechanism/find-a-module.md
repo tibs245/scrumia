@@ -72,7 +72,7 @@
 
 ### finding
 
-- `marketplace-tier`: For `<owner>/<repo>`, every `…/bin` entry of `$PATH` whose parent holds `.claude-plugin/plugin.json`. Empty means no harness is running.
+- `marketplace-tier`: For `<owner>/<repo>`, every `…/bin` entry of `$PATH` whose parent holds `.claude-plugin/plugin.json`. Empty means no harness is running. The harness adds only a `bin/` that exists, so every published module ships one (`feature/module-anatomy.always-a-bin-folder`).
 - `shared-tier`: For `shared`, `$SCRUMIA_SHARED_DIR/<module>/`. Empty means the variable is unset, the ordinary state of a fresh clone.
 - `local-tier` [BR-1]: For `local`, `modules/<module>/` in the configuration's own directory. Empty means the project ships no module of its own. It is derived from the configuration's directory, not the working directory, so pointing `$SCRUMIA_CONFIG` at another project moves the local modules with it and the two cannot disagree.
 - `module-dir-override`: `$SCRUMIA_MODULE_DIR` replaces the `PATH` scan with a directory of checkouts, because CI and this repository run with no harness. It overrides the marketplace tier only, is credited to it, and says nothing about `shared` or `local`.

@@ -22,9 +22,11 @@
 - `nothing-is-written` [39bd8663]: Les contrôles n'écrivent rien : ni réparation, ni fichier créé. La création de module le fait, avec un humain devant.
 - `nothing-is-ranked, a-finding` [578beae2]: Un constat nomme le module, le fichier et la règle, sans gravité. Il ne signifie pas que le contrôle a échoué.
 - `absences-are-rules-too, never-inside-a-module` [06514946]: Une absence se vérifie comme une présence : pas de doublon, de lien cassé, de script manquant ni de nom publié qui ne tourne pas.
+- `always-a-bin-folder` [f6b788a0]: Tout module livre un dossier `bin`, même sans commande. Sans lui, un module installé n'est pas vu.
 - `shipped-data-is-checked` [01afa99a]: Les fichiers de données sont facultatifs. Ceux qui sont livrés se lisent, ne déclarent que ce qui existe et ne contiennent que des briques permises.
 - `a-role-ships-its-agent` [3f5b85e3]: Un module qui déclare un rôle permanent livre aussi l'agent de ce rôle.
 - `unshipped-role-elsewhere` [1f58bf4a]: Hors champ : un rôle activé qu'aucun module ne livre est signalé quand on réunit l'équipe.
 - `four-runs-write-nothing` [d0fbc6c0]: Quatre passages sur un module fautif ne créent, ne réparent ni ne reformatent rien, et chaque second passage redit le premier.
 - `the-gate-delegates, what-the-gate-keeps` [9d0bd254]: La porte du marché reprend chaque règle commune à un contrôle sans la vérifier deux fois, et garde seulement ce que personne d'autre n'applique.
+- `a-module-without-bin` [30a85822]: Un module sans dossier `bin` est signalé. Le fichier qui garde le dossier n'est pas pris pour une commande.
 - `one-shape-for-both` [41831126]: Les constats du contrôle et de l'audit ont la même forme : module, fichier, règle et une ligne, sans trace de leur origine.

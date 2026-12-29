@@ -75,7 +75,7 @@ No `scrumia-gradle-wrapper-helper` under `bin/`. The module's eight rules are
 shape-level — what the build script and the settings script look like — and a Gradle
 wrapper helper would reach for runtime state (the wrapper version, the daemon
 status) that no rule in this module currently checks. The audit reads the project's
-tree as text and the `bin/` directory is intentionally absent: adding one before a
+tree as text and `bin/` intentionally holds no command: adding one before a
 rule that needs it is the placeholder this section exists to forbid.
 
 No `scrumia-gradle-refactor` skill. An audit that finds a `.gradle` Groovy file or a
