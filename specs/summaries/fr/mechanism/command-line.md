@@ -25,7 +25,7 @@
 - `found-from-the-help` [e11c170d]: Chaque commande figure dans l'aide, avec un exemple sauf sous `scrumia spec`.
 - `no-module-answers` [5aa65cd3]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
-- `same-outside-a-session` [e62b2b2f]: Hors d'une session, on obtient les mêmes règles.
+- `same-outside-a-session` [df5b2869]: Hors d'une session, on obtient les mêmes règles.
 - `binary-absent` [e463bbe5]: Sans le programme, on vous dit comment l'installer.
 - `older-binary-refuses` [bf691dd9]: Un programme trop ancien refuse et dit comment le mettre à jour.
 - `binary-found` [40daaca0]: Le programme est trouvé même derrière un script du même nom.

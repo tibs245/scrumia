@@ -1,0 +1,8 @@
+compose-status.sh
+
+Prints this project's ScrumIA composition — the modules it runs, then app by app.
+A module is declared under `modules:`, keyed <source>:<module>; the retired `extends:`
+list and the older `composition:`/`practices:` keys are still read, with a warning on
+stderr. Takes no argument. Reads $SCRUMIA_CONFIG (default .scrumia/config.yaml) and
+$SCRUMIA_CONFIG_LOCAL (default .scrumia/config.local.yaml), and writes nothing. Colour
+is dropped when stdout is not a terminal, and when NO_COLOR is set to a non-empty value.

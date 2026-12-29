@@ -1,52 +1,42 @@
 #!/usr/bin/env bash
-# ScrumIA — keeps the yes of a person who read what a module from elsewhere says.
-#
-#   scrumia-accept-module <source>:<module> --said "<their words>" [--seen <mark>]
-#
-# It writes one file, .scrumia/read-modules.json, beside the configuration. It is meant to
-# be committed: one person reads for the team, and the review of that change shows it.
-#
-# --seen is the `mark` of `scrumia-extends --unread --json`: with it, a module that moved
-# since it was shown is refused.
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
+set -euo pipefail
 
-set -uo pipefail
+name=scrumia-accept-module
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=(modules accept) # what `scrumia` is asked when this name is run
 
-SELF=$(basename "$0")
-CONFIG="${SCRUMIA_CONFIG:-.scrumia/config.yaml}"
-KEPT=$(dirname -- "$CONFIG")/read-modules.json
-die() { echo "$SELF: $1" >&2; exit 1; }
-usage() { echo "usage: $SELF <source>:<module> --said \"<their words>\" [--seen <mark>]" >&2; exit 2; }
+# Nothing but the shell itself is started on the way: this runs often, and where little is installed.
+here=${BASH_SOURCE[0]}
+[[ $here == */* ]] || here=./$here
+module=$(CDPATH='' cd -P -- "${here%/*}/.." && pwd)
 
-KEY=""; SAID=""; SEEN=""
-while [ $# -gt 0 ]; do
-  case "$1" in
-    --said) [ $# -ge 2 ] || usage; SAID=$2; shift 2 ;;
-    --seen) [ $# -ge 2 ] || usage; SEEN=$2; shift 2 ;;
-    -*)     usage ;;
-    *)      [ -z "$KEY" ] || usage; KEY=$1; shift ;;
-  esac
+# A script is this launcher, or another copy of it: it would call itself for ever.
+compiled() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  local start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$1" || true
+  [ "$start" != '#!' ]
+}
+
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
+
+for binary in "${candidates[@]}"; do
+  compiled "$binary" || continue
+  exec "$binary" --called-from "$module" --called-as "$name" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
 done
-[ -n "$KEY" ] || usage
-SAID=$(printf '%s' "$SAID" | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//')
-[ -n "$SAID" ] || die "only a person accepts a module: show them what it says, then give their words with --said \"<what they said>\""
 
-# The sibling, by its name on PATH; beside this file when no harness put one there.
-EXTENDS=$(command -v scrumia-extends) || EXTENDS="$(dirname -- "$0")/scrumia-extends"
-ALL=$("$EXTENDS" --unread --json) || die "what waits to be read could not be listed"
-ONE=$(jq -c --arg k "$KEY" '[.[] | select(.key == $k)] | first // empty' <<<"$ALL")
-[ -n "$ONE" ] || die "'$KEY' does not wait to be read — \`scrumia-extends --unread\` lists what does"
-jq -e '.files != null' >/dev/null <<<"$ONE" || die "'$KEY' has a file whose content cannot be checked: its author has to repair it"
-[ -z "$SEEN" ] || [ "$SEEN" = "$(jq -r .mark <<<"$ONE")" ] ||
-  die "'$KEY' has changed since it was shown: read it again"
+[ -z "${SCRUMIA_BIN:-}" ] || echo "$name: SCRUMIA_BIN is $SCRUMIA_BIN, which is not a program built for this machine." >&2
+echo "$name: the command \`scrumia\` is not installed on this machine. Download it, and put it in a folder of the PATH:
 
-WAS='{}'
-if [ -f "$KEPT" ]; then
-  WAS=$(jq -c 'if type == "object" then . else error("no") end' "$KEPT" 2>/dev/null) ||
-    die "$KEPT could not be read: nothing was written"
-fi
-TMP=$(mktemp "$KEPT.XXXXXX") || die "$KEPT cannot be written"
-trap 'rm -f -- "$TMP"' EXIT
-jq -S --argjson one "$ONE" --arg said "$SAID" --arg on "$(date +%F)" \
-  '. + {($one.key): {read: $on, said: $said, files: $one.files}}' <<<"$WAS" >"$TMP" || die "nothing was written"
-chmod 644 "$TMP" && mv -f -- "$TMP" "$KEPT" || die "$KEPT cannot be written"
-echo "$KEY is read, as it is today: its instructions count from now on. Record $KEPT with the project."
+  https://github.com/tibs245/scrumia/releases/latest
+
+or, with Rust and Node 22 on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia scrumia
+
+or point SCRUMIA_BIN at a build of it. How, for each system: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it" >&2
+exit 127

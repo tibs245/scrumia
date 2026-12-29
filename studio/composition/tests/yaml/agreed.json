@@ -1,0 +1,102 @@
+{
+  "project": {
+    "name": "Démo — «shop»",
+    "repo": "acme/shop"
+  },
+  "quoted": [
+    "it's",
+    "tab\there",
+    "é é",
+    "a: b # not a comment"
+  ],
+  "plain": [
+    "a b",
+    "x-y",
+    "http://example.org/x",
+    "v1.2.3",
+    "1.2.3",
+    "-",
+    "#sprint"
+  ],
+  "numbers": [
+    0,
+    7,
+    -3,
+    3.5,
+    1.5e-3
+  ],
+  "booleans": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "nothing": [
+    null,
+    null
+  ],
+  "bare": null,
+  "words": [
+    "yes",
+    "no",
+    "on",
+    "null",
+    "1",
+    "true"
+  ],
+  "literal": "one\n  two\n\nthree\n",
+  "folded": "one two\nthree",
+  "kept": "end\n\n",
+  "plain-lines": "one two",
+  "flow": {
+    "a": 1,
+    "b": [
+      "x",
+      {
+        "c": "d"
+      }
+    ],
+    "e": null
+  },
+  "nested": [
+    "one",
+    [
+      "two",
+      "three"
+    ],
+    {
+      "four": 4,
+      "five": 5
+    }
+  ],
+  "anchors": {
+    "base": {
+      "tone": "warm",
+      "size": 1
+    },
+    "same": {
+      "tone": "warm",
+      "size": 1
+    },
+    "merged": {
+      "tone": "warm",
+      "size": 2
+    }
+  },
+  "modules": {
+    "acme/tools:acme-review": {
+      "params": {
+        "columns": [
+          "To do",
+          "Done"
+        ],
+        "limit": 10
+      }
+    },
+    "local:shop": {},
+    "shared:rules": null
+  },
+  "spaces": "around",
+  "empty": "",
+  "zeros": "007"
+}

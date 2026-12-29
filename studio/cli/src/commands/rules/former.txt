@@ -1,0 +1,60 @@
+scrumia-extends <register>              # the directives that extend this register
+scrumia-extends <register> --app <name> # …including the modules that app extends
+scrumia-extends <register> --path <f>   # …resolving the app from a file's path
+scrumia-extends <register> --json       # the same rows, unrendered
+scrumia-extends --list                  # every register opened here, and what reaches it
+scrumia-extends --modules [--json]      # every declared module, and where it resolved from
+scrumia-extends --check                 # declared dependencies that are not met
+scrumia-extends --unread [--json]       # modules from elsewhere nobody has read yet
+scrumia-extends --claims [<file>]       # what CLAUDE.md claims, against what resolves here
+scrumia-extends --settings [<key>]      # a module's configuration, the cascade applied
+scrumia-extends --settings <key> --legacy <nest>[=<key>]
+                                        # …reading the nest under `settings:` this module's
+                                        # configuration used to sit in, as the key it is
+                                        # now written under. Repeatable; a nest no layer
+                                        # carries resolves clean.
+
+A project declares the modules it runs under `modules:`, a mapping keyed
+<source>:<module> — <owner>/<repo> for a marketplace, `shared`, or `local`. A bare name
+is not a declaration and resolves to nothing. The retired `extends:` list and the older
+`composition:`/`practices:` keys are still read, with a warning.
+
+Each source is looked for in its own place, all three in one pass:
+
+  <owner>/<repo>  every "…/bin" entry of $PATH whose parent is a plugin root — the
+                  harness puts one there for every enabled plugin that ships a bin/.
+                  $SCRUMIA_MODULE_DIR
+                  stands in for this tier with a directory of <module>/ checkouts, for
+                  this repository and for CI, where no harness is running.
+  shared          $SCRUMIA_SHARED_DIR/<module>/, the variable read from .scrumia/.env.local
+                  (KEY=value, never committed) unless the environment already carries it.
+  local           .scrumia/modules/<module>/, beside the configuration that declares it.
+
+A declaration no root answers is a declared absence. Where this machine has fetched the
+marketplace of its source and the listing does not carry the module, it is withdrawn, and
+--check exits non-zero on it. One that two distinct roots answer
+is a conflict, named with both and bound to neither; --check exits non-zero on it. Only a
+bare name from the retired list can be answered in more than one place at once: there the
+narrowest wins and says so, so promoting a module never disables it.
+
+A module from another marketplace than ScrumIA's, or than this project's own, brings
+instructions somebody else wrote. Until a person has read them they are withheld: the
+module opens nothing and extends nothing, every surface says so, and --check exits
+non-zero. scrumia-accept-module writes their yes in .scrumia/read-modules.json, with a
+fingerprint of each file, so that only what is new or changed is asked about again.
+
+--claims reconciles what each scope's `CLAUDE.md` says about the composition against those
+states, so that a capability reachable only from one machine is not asserted to a reader
+who cloned without it. With no file named it walks the root `CLAUDE.md` and every
+`apps[].path/CLAUDE.md` that exists, reconciling each declaration against the file of its
+own scope — the root file for project-wide declarations, that app's stub for that app's.
+A file a caller names is still read on its own: one file in isolation, every declaration
+against it. It exits non-zero on two cases: a declaration no scope file mentions, and a
+`shared:` module the root file names by its bare name and nothing else binds. Absent from
+a marketplace or from inside the project, the module is what is missing rather than the
+sentence; naming the declaration key states the source and settles it either way.
+
+Reads $SCRUMIA_CONFIG (default .scrumia/config.yaml), $SCRUMIA_CONFIG_LOCAL (default
+.scrumia/config.local.yaml), each module's own extends.json, registers.json and
+dependencies.jsonl, .scrumia/read-modules.json, and the marketplaces the harness last
+fetched. Writes nothing, anywhere.

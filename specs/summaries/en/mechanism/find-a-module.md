@@ -29,7 +29,8 @@
 - `check-surface` [f95b60e8]: The check stays silent on a resolved module. It fails for a withdrawn or conflicting module, and names a `shadow` without counting it.
 - `location-in-json` [53285d34]: A JSON row carries `location` beside `source`: they agree for a resolved module, and a gap between them is a defect.
 - `modules-in-json, no-outside-consumer-yet` [e359a19e]: The raw data output gives one entry per declared module, with its folders, its version and the later one. Only the studio reads it, so it is not a promise to others.
-- `marketplace-tier, module-dir-override` [dc30618b]: The marketplace place searches the bin folders of published modules in the PATH, so each module ships one. `SCRUMIA_MODULE_DIR` replaces that search without touching the other two places.
+- `marketplace-tier, module-dir-override` [d493baa1]: The marketplace place searches the bin folders of published modules in the PATH, so each module ships one. `SCRUMIA_MODULE_DIR` replaces that search without touching the other two places.
+- `outside-a-session` [4ce7ed13]: In a terminal without an agent's session, Claude Code is asked which modules are enabled here, and the copy installed for this project comes first.
 - `shared-tier` [2059acc5]: The shared place is the folder named by `SCRUMIA_SHARED_DIR`, and it is empty when the variable is unset, the normal state of a fresh clone.
 - `local-tier` [06a28cda]: The local place is the `modules` folder beside the configuration, not the working folder.
 - `reading-the-env-file` [2b1d214d]: The local file is read line by line, as `KEY=value`. Nothing is expanded or interpreted, and only `SCRUMIA_SHARED_DIR` is read.
@@ -37,10 +38,11 @@
 - `rank-is-written` [79e516f7]: The priority `local`, `shared`, `marketplace` is written in the code, not taken from discovery order.
 - `five-outcomes` [ad31ffa1]: Each declaration has one state: `resolved`, `absent`, `withdrawn`, `shadow` or `conflict`, depending on the roots found and on what its marketplace lists.
 - `three-sets-of-roots` [5f2c424e]: Most reads follow the bound roots. Identity checks read a set reduced by name, preferring the bound root.
-- `no-new-dependency` [9c1214bb]: No new tool is needed: bash, jq and a YAML reader already present are enough.
-- `limit-ci` [00c9743c]: Known limit: CI only exercises the module folder override, never the PATH. The shared and local places are tested.
+- `no-new-dependency` [2d9d042a]: Nothing has to be installed to find the modules.
+- `limit-ci` [15f3773f]: Known limit: CI uses a stand-in for Claude Code, never a real session. The shared and local places are tested.
 - `limit-two-keys-one-root` [13f852e5]: Known limit: two keys pointing to one folder double its directives without saying so.
 - `limit-no-command-outside-a-marketplace` [72c03295]: Known limit: a module bound outside a marketplace cannot publish a command, yet the check accepts it anyway.
+- `found-without-a-session` [f5331bc9]: Outside a session, the modules enabled for this project bring their rules, each from the right copy. Without Claude Code, they are missing and nothing fails.
 - `shared-checkout-reaches-the-table` [b0e32718]: A module placed in the shared folder brings its directive after two steps, with no versioned path. A published module not declared changes nothing.
 - `in-project-module-reaches-the-table` [de1ebc26]: A module kept in the project and declared `local:` brings the same directive, and only the place shown differs.
 - `every-module-shows-its-location` [84ba3267]: The list shows each module's place and folder. An absent module is a declared absence, never a blank.

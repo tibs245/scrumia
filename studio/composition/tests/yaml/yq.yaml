@@ -1,0 +1,10 @@
+# Where PyYAML answers otherwise, or writes it otherwise, yq is followed.
+words: [yes, no, on, off, y, N, Yes, OFF]
+dates: [2024-01-02, 2024-01-02T03:04:05Z]
+exponent: 1e3
+hours: 12:30:45
+1: a number as a name
+true: a boolean as a name
+bases: [0o17, 0x1F]
+twice: first
+twice: last

@@ -10,11 +10,27 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   [one line installs it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
   on each.
 - `scrumia module check` gives the verdict of `scrumia-module check`.
+- Outside a session, `scrumia-extends` finds the modules Claude Code has enabled for the project, so a
+  terminal lists the same directives as an agent.
+- `scrumia rules`, `scrumia modules`, `scrumia modules unread`, `scrumia modules accept`,
+  `scrumia settings` and `scrumia status` answer what `scrumia-extends`, `scrumia-accept-module` and
+  the composition report answer.
 ### Changed
 - **Breaking**: `scrumia-module` runs the `scrumia` command, to install apart, and no longer needs
   Python. Missing, it exits 127 and says how to get it. Its findings, JSON and exit codes are the
   same, except that a file which cannot be read or is not JSON is explained in other words, and
   that `NaN` in a JSON file, which JSON does not have, is now refused.
+- **Breaking.** `scrumia-extends`, `scrumia-accept-module` and `compose-status.sh` need the `scrumia`
+  command: install it before taking this version. Their arguments, output and exit codes are the same,
+  the modules already read stay read, and `jq`, `yq` and PyYAML are no longer needed for them.
+- **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
+  true or false: they are now words, as they already were with `yq`. Write `true` or `false`.
+- A configuration in no known shape is an error everywhere: the composition report printed it as empty,
+  and an `extends:` written as a mapping was read. Settings or `params:` that are not names and values
+  are one too.
+### Fixed
+- The composition report shows `(no path)` for an app without one, where its columns were shifted, and
+  finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.
 
 ## [0.5.1] - 2026-12-28
 ### Changed

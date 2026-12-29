@@ -52,6 +52,7 @@ marketplace: `trusted` (nothing to read) or `read` (a person reads at each updat
 
 ## What it expects to find
 
-A git repository; the `scrumia` command, for `scrumia` and `scrumia-module`; `jq`; either `yq` or `python3` with PyYAML, to parse the config. A
-`gh`-authenticated remote if the tracker slot is filled by a GitHub-based module —
+A git repository, and the `scrumia` command: its published names run it, and say how to install it
+when it is missing. `jq`, for the hook alone. Outside a session, `claude` on `PATH`, which says
+which modules are installed. A `gh`-authenticated remote if the tracker slot is filled by a GitHub-based module —
 degrades to "no issues, no board" rather than failing if it isn't.
