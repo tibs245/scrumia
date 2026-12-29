@@ -21,9 +21,10 @@
 - `resolved-at-every-call, writes-nothing-anywhere` [169afced]: Each request reads the module files again and writes nothing at all.
 - `keyed-files-and-a-flat-one` [2178c2d4]: Instructions are grouped under the name of their list. The commands a module needs are written one per line.
 - `extends-not-jsonl` [7db204b6]: Writing one instruction per line was refused: the list name would be repeated much more, for almost no space saved.
-- `bash-and-jq-only` [641f64fb]: The tool needs only `bash` and `jq`, reads YAML with a tool already present, and adds no third dependency.
-- `bash-three-two` [439bf9dd]: On macOS, the old `bash` 3.2 misreads a closing parenthesis in a case pattern, so the code uses a suffix test.
+- `nothing-beside-the-command` [4b29239c]: The table needs the `scrumia` command and no other program.
+- `yaml-read-one-way` [479fd2cb]: The configuration is read the same way on every machine: `yes` is a word, and only `true` means true.
 - `empty-register-answers` [28998e4b]: With no contribution, a register gives an empty table, stated as such, and the skill goes on without error.
+- `same-yaml-as-before` [e9a8af13]: A configuration written before the command existed keeps the values `yq` gave it.
 - `two-openers-reported, many-contributors-accepted` [960ae60e]: Many contributions to one register are all accepted. Two modules opening the same register are reported by name, never picked.
 - `one-principle-three-registers` [3902aeb0]: A cross-cutting principle names only its register, and reaches implementation, review and audit without being copied.
 - `rendered-in-a-stated-order` [8f262898]: Each contribution appears once, in a stated order: the project's own, then the app's, then project-wide, required first.

@@ -23,7 +23,7 @@
 - `found-from-the-help` [e447728e]: Every command is listed in the help, with an example except under `scrumia spec`.
 - `no-module-answers` [52b394d4]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
-- `same-outside-a-session` [05835f28]: Outside a session, you get the same rules.
+- `same-outside-a-session` [680b3996]: Outside a session, you get the same rules.
 - `binary-absent` [0096b1eb]: Without the program, you are told how to install it.
 - `older-binary-refuses` [d1051d62]: A program too old refuses and says how to update it.
 - `binary-found` [9503a638]: The program is found even behind a script of the same name.

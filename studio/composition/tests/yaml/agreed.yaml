@@ -1,0 +1,47 @@
+# What a configuration may hold, read alike by yq and by PyYAML.
+project:
+  name: "Démo — «shop»"
+  repo: acme/shop
+quoted: ['it''s', "tab\there", "é \u00e9", "a: b # not a comment"]
+plain: [a b, x-y, http://example.org/x, v1.2.3, 1.2.3, '-', "#sprint"]
+numbers: [0, 7, -3, 3.5, 1.5e-3]
+booleans: [true, false, True, FALSE]
+nothing: [null, ~, ]
+bare:
+words: ["yes", "no", "on", "null", "1", "true"]
+literal: |
+  one
+    two
+
+  three
+folded: >-
+  one
+  two
+
+  three
+kept: |+
+  end
+
+plain-lines: one
+  two
+flow: {a: 1, b: [x, {c: d}], e: }
+nested:
+- one
+- - two
+  - three
+- four: 4
+  five: 5
+anchors:
+  base: &base {tone: warm, size: 1}
+  same: *base
+  merged:
+    <<: *base
+    size: 2
+modules:
+  acme/tools:acme-review:
+    params: {columns: ["To do", Done], limit: 10}
+  "local:shop": {}
+  shared:rules: # nothing after it
+spaces:    around
+empty: ""
+zeros: "007"

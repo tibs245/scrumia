@@ -23,9 +23,10 @@
 - `resolved-at-every-call, writes-nothing-anywhere` [e4eac34c]: Chaque demande relit les fichiers des modules et n'écrit rien du tout.
 - `keyed-files-and-a-flat-one` [7779be27]: Les consignes sont rangées sous le nom de leur liste. Les commandes dont un module a besoin sont écrites une par ligne.
 - `extends-not-jsonl` [2a57fcdd]: Écrire une consigne par ligne a été refusé : le nom de la liste serait bien plus répété, pour presque aucune place gagnée.
-- `bash-and-jq-only` [9109d1cf]: L'outil n'exige que `bash` et `jq`, lit le YAML avec un outil déjà présent, et n'ajoute aucune troisième dépendance.
-- `bash-three-two` [97168f92]: Sur macOS, l'ancien `bash` 3.2 lit mal une parenthèse fermante dans un motif `case` : le code utilise donc un test de suffixe.
+- `nothing-beside-the-command` [ab870f82]: Le tableau n'a besoin que de la commande `scrumia`, et d'aucun autre programme.
+- `yaml-read-one-way` [e3a9ff4a]: La configuration se lit de la même façon sur chaque machine : `yes` est un mot, et seul `true` veut dire vrai.
 - `empty-register-answers` [136f10c8]: Sans apport, un registre donne un tableau vide, annoncé comme tel, et le savoir-faire poursuit sans erreur.
+- `same-yaml-as-before` [eeac3d11]: Une configuration écrite avant la commande garde les valeurs que `yq` lui donnait.
 - `two-openers-reported, many-contributors-accepted` [472c5352]: Plusieurs apports à un même registre sont tous acceptés. Deux modules qui l'ouvrent sont signalés par leur nom, jamais départagés.
 - `one-principle-three-registers` [430b0cfa]: Un principe transversal ne nomme que son registre, et il atteint l'implémentation, la relecture et l'audit sans être recopié.
 - `rendered-in-a-stated-order` [c310a3ed]: Chaque apport figure une fois, dans un ordre énoncé : celui du projet, puis de l'application, puis de l'ensemble, obligatoires d'abord.

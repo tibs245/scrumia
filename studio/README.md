@@ -64,7 +64,7 @@ settings:
 
 `documentation` takes a folder of Markdown files, or one, inside the project.
 
-They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project, `jq`, and `yq` or Python with PyYAML. A packed window brings `jaq` for the last two; one run from here uses yours. The tickets also need `scrumia-github-project`, and a key for GitHub that may read projects.
+They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project and the `scrumia` command, in `SCRUMIA_BIN` or on `PATH`. The tickets also need `scrumia-github-project`, with `jq` and `yq` or Python with PyYAML (a packed window brings `jaq` for both), and a key for GitHub that may read projects.
 
 ## Tests
 
