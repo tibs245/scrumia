@@ -111,6 +111,20 @@ def as_the_binary() -> None:
         check("the binary answers in its place", run(file, "list") == run(binary(), "spec", "list"))
 
 
+def published() -> None:
+    print("each system has its archive, and the documentation one command that installs it")
+    systems = {"scrumia-linux-x64.tar.gz", "scrumia-linux-arm64.tar.gz", "scrumia-macos-universal.tar.gz", "scrumia-windows-x64.zip"}
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    gathered = re.search(r"for f in (scrumia-.*); do", release)
+    check("the release is refused without one of them", gathered is not None and set(gathered[1].split()) == systems, gathered)
+    # The window is made by the job `pack` alone.
+    arm = re.search(r"\n  command-linux-arm64:\n(.*?)\n  \w", release, re.S)
+    check("ARM has a job of its own, without the window", arm is not None and "tauri" not in arm[1] and "arm64" not in release.split("\n  command-linux-arm64:")[0], arm)
+    guide = (ROOT / "docs/studio.md").read_text(encoding="utf-8")
+    commands = re.findall(r"^.*releases/latest/download/([\w.-]+).*$", guide, re.M)
+    check("one command for each system", sorted(commands) == sorted(systems), commands)
+
+
 def main() -> int:
     if not binary().is_file():
         sys.exit(f"{binary()} is not there: cargo build --manifest-path studio/Cargo.toml")
@@ -124,6 +138,7 @@ def main() -> int:
         same_way(launcher)
     two_names()
     as_the_binary()
+    published()
     print(f"\n{len(FAILURES)} failure(s)" if FAILURES else "\nAll checks passed.")
     return 1 if FAILURES else 0
 
