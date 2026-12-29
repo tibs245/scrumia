@@ -95,3 +95,29 @@ fn spec_answers_with_the_engine() {
     assert_eq!(code, 2);
     assert!(err.starts_with("scrumia-spec: unknown command `refund`"), "{err}");
 }
+
+/// mechanism/read-a-module-first.no-home: Windows leaves `HOME` unset, and the project must not be asked
+/// in its place where its modules come from.
+#[test]
+fn a_project_does_not_vouch_for_its_modules_when_there_is_no_home() {
+    let root = std::env::temp_dir().join(format!("scrumia-no-home-{}", std::process::id()));
+    let write = |path: &str, text: &str| {
+        let path = root.join(path);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    };
+    write(".scrumia/config.yaml", "modules: {acme/tools:review: }\n");
+    write(".claude/plugins/known_marketplaces.json", r#"{"mine": {"source": {"repo": "tibs245/scrumia"}}}"#);
+    write(".claude/plugins/cache/mine/review/.claude-plugin/plugin.json", r#"{"name": "review", "repository": "acme/tools"}"#);
+    let out = Command::new(env!("CARGO_BIN_EXE_scrumia"))
+        .args(["modules", "unread"])
+        .current_dir(&root)
+        .env("SCRUMIA_MODULE_DIR", ".claude/plugins/cache/mine")
+        .env_remove("HOME")
+        .env_remove("CLAUDE_CONFIG_DIR")
+        .env_remove("CLAUDE_CODE_PLUGIN_CACHE_DIR")
+        .output()
+        .unwrap();
+    std::fs::remove_dir_all(&root).unwrap();
+    assert!(String::from_utf8(out.stdout).unwrap().contains("## acme/tools:review"));
+}

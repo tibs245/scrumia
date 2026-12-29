@@ -55,8 +55,8 @@
 - `pipeline`: Four steps, nothing stored in between: discover the module roots; keep the ones this project runs, for this app; collect from each `<root>/extends.json` the rows for the asked register; add the project's own `.scrumia/extends.json` and order everything. One table is printed.
 - `resolved-at-every-call`: A module's contributions are read from its own `extends.json` at every call, and a fragment's path, the module root joined with `read`, is worked out at print time. Every input is already on disk, so recomputing is cheap.
 - `writes-nothing-anywhere` answers `reliability`: The tool writes nothing: not a cache, not a temporary file, not a lock. It is therefore safe to call from inside any skill, at any point, including concurrently across the worktrees a sprint opens.
-- `nothing-beside-the-command`: The table is computed by the `scrumia` command and needs no other program, YAML reader included, because it is asked for in sessions where nothing else may be installed.
-- `yaml-read-one-way`: The configuration is read as YAML 1.2: only `true` and `false` are booleans, so `yes`, `no` and `on` are words, a date is a word, and of a key written twice the last counts. One file gives one composition on every machine.
+- `nothing-beside-the-command`: The table is computed by the `scrumia` command and needs no other program in a session, YAML reader included, because nothing else may be installed there. Outside one, Claude Code is asked for the modules (`mechanism/find-a-module`).
+- `yaml-read-one-way`: The configuration is read as YAML 1.2: only `true` and `false` are booleans, so `yes`, `no` and `on` are words, a date is a word, and of a key written twice the last counts. One file gives one composition on every machine. A whole number too long for 64 bits is refused.
 
 ## Criteria
 

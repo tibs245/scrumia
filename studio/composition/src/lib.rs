@@ -38,4 +38,4 @@ pub use found::{Location, Module};
 pub use place::Place;
 pub use rules::{Register, Rule};
 pub use settings::{Nest, Resolved};
-pub use unread::{accept, Moved, Refused, Unread};
+pub use unread::{accept, today, Moved, Refused, Unread};

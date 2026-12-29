@@ -77,6 +77,8 @@ pub enum Unreadable {
     Missing(PathBuf),
     NotYaml(PathBuf),
     NotAComposition(PathBuf, Shape),
+    /// `apps:` is not a list of apps.
+    NotApps(PathBuf),
     /// These settings are something else than names and values.
     NotSettings(String),
 }
@@ -92,6 +94,7 @@ impl std::fmt::Display for Unreadable {
                 file.display(),
                 shape.key()
             ),
+            Self::NotApps(file) => write!(f, "{}: 'apps:' is not a list of apps, each with its name, its path and its modules", file.display()),
             Self::NotSettings(whose) => write!(f, "{whose} is not a mapping of names and values: no setting is read from it"),
         }
     }
@@ -143,11 +146,10 @@ impl Configuration {
         };
         let project = project.ok_or_else(not_a_composition)?;
         let apps = match given(whole.get("apps")) {
-            None => Some(vec![]),
-            Some(Value::Array(all)) => all.iter().map(app).collect(),
-            Some(_) => None,
+            None => vec![],
+            Some(Value::Array(all)) => all.iter().map(app).collect::<Option<_>>().ok_or_else(not_a_composition)?,
+            Some(_) => return Err(Unreadable::NotApps(file)),
         };
-        let apps = apps.ok_or_else(not_a_composition)?;
 
         let mut read =
             Self { shape, project, apps, local: Map::new(), local_file: place.local.clone(), whole, notes: vec![], file: file.clone() };

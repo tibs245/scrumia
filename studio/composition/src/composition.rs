@@ -1,7 +1,7 @@
 //! What a project runs on this machine: its declarations, each with the module it leads to.
 
 use crate::binding::{bind, Binding, Bound, State};
-use crate::configuration::{Configuration, Declaration, Unreadable};
+use crate::configuration::{is_marketplace, Configuration, Declaration, Unreadable};
 use crate::found::{self, Location, Module};
 use crate::market::Markets;
 use crate::place::Place;
@@ -31,7 +31,8 @@ impl Composition {
     pub fn read(place: &Place) -> Result<Self, Unreadable> {
         let configuration = Configuration::read(place)?;
         let mut notes = configuration.notes.clone();
-        let modules = found::all(place, &mut notes);
+        let published = |d: &Declaration| d.retired || is_marketplace(&d.source);
+        let modules = found::all(place, configuration.declarations().any(published), &mut notes);
         let markets = Markets::known(place);
         let mut read = Self { place: place.clone(), configuration, modules, unread: vec![], notes, markets };
         read.declare_what_came_along();

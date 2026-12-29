@@ -10,7 +10,7 @@
 - `limit-what-claude-code-loads` [b6f44831]: Claude Code charge lui-même une partie d'un module une fois installé. Si vous ne connaissez pas son auteur, lisez-le avant de l'installer.
 - `nothing-counts-until-read, held-back-then-followed, its-rules-wait-too` [d2a94da4]: Tant que vous ne l'avez pas lu, le module ne donne rien à vos agents. Tout le reste marche.
 - `the-agent-says-it` [f848cb11]: L'agent vous dit qu'un module attend, et ne l'ouvre pas.
-- `real-source, false-name` [7f1e284b]: Un module qui fait semblant de venir de ScrumIA attend quand même.
+- `real-source, false-name` [3827fa5d]: Un module qui fait semblant de venir de ScrumIA attend quand même.
 - `two-levels, trusted-is-not-read` [d7fde9c9]: Chaque marketplace a un niveau. De confiance : rien à lire, mises à jour comprises. À lire : vous lisez le module, puis chaque mise à jour.
 - `cautious-by-default, unknown-level` [69a8b9e7]: ScrumIA est de confiance au départ. Toute autre marketplace est à lire.
 - `trust-is-shared, not-from-one-machine` [4a794381]: Le niveau vaut pour toute l'équipe. Une machine seule ne peut pas l'augmenter.
@@ -18,6 +18,7 @@
 - `trust-in-the-settings` [ffbb4504]: Vous choisissez le niveau dans les réglages du projet.
 - `levels-line, one-line-for-a-level` [68e6f956]: Le niveau est une ligne de la configuration du projet.
 - `only-a-person-says-yes` [a8d53610]: Seule une personne dit oui. Un agent doit citer vos mots.
+- `no-home` [a806aca5]: Un projet ne peut pas se porter garant de ses propres modules en livrant un registre de leur provenance.
 - `asked-again-for-what-moved, one-file-changed` [adbb3c70]: On vous redemande seulement si un fichier est nouveau ou a changé, et on ne montre que lui.
 - `yes-to-what-was-shown, moved-while-reading` [4671ed16]: Si le module change pendant que vous le lisez, votre oui est refusé et vous le relisez.
 - `one-reads-for-the-team` [1a6f648d]: Une personne lit pour toute l'équipe.

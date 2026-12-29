@@ -24,10 +24,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   command: install it before taking this version. Their arguments, output and exit codes are the same,
   the modules already read stay read, and `jq`, `yq` and PyYAML are no longer needed for them.
 - **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
-  true or false: they are now words, as they already were with `yq`. Write `true` or `false`.
-- A configuration in no known shape is an error everywhere: the composition report printed it as empty,
-  and an `extends:` written as a mapping was read. Settings or `params:` that are not names and values
-  are one too.
+  true or false: they are now words, as they already were with `yq`. Write `true` or `false`. A date, or
+  an hour such as `12:30`, is a word too, and `010` is ten: quote what is not a number.
+- **Breaking.** A configuration in no known shape is an error everywhere: the composition report printed
+  it as empty, and `extends:` or `apps:` written as a mapping was read. Write a list.
+  Settings or `params:` that are not names and values are one too.
 ### Fixed
 - The composition report shows `(no path)` for an app without one, where its columns were shifted, and
   finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.

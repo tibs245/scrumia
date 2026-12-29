@@ -206,6 +206,12 @@ pub fn accept(composition: &Composition, key: &str, said: &str, seen: Option<&st
     Ok(named)
 }
 
+/// Today where this machine is, or in UTC when it does not say.
+pub fn today() -> String {
+    let now = time::OffsetDateTime::now_local().unwrap_or_else(|_| time::OffsetDateTime::now_utc());
+    now.date().to_string()
+}
+
 /// Whole or not at all: another may be reading it.
 fn replace(at: &Path, text: &str) -> std::io::Result<()> {
     let mut new = at.as_os_str().to_owned();

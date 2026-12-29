@@ -89,9 +89,9 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 - **`gh` CLI, authenticated** (`gh auth status`) — required by the GitHub tracker module; without it you lose issues, board and PRs, nothing else.
 - **`jq`** — used by the tracker module's guard hook; without it the hook disables itself silently.
 
-`scrumia-init` checks all three and tells you what degrades if one is missing.
+`scrumia-init` checks them and tells you what degrades if one is missing.
 
-The `scrumia` command, which `scrumia-spec` runs, is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it the specs remain readable files, and nothing checks them.
+The `scrumia` command is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it no module is found and no setting is read; the specs remain readable files, and nothing checks them.
 
 ## What the installation writes
 
