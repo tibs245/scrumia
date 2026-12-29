@@ -1,9 +1,8 @@
 //! The README, which addresses whoever has not adopted the module.
 
-use crate::tree::Page;
 use crate::Flaw;
 
-const FILE: &str = "README.md";
+pub const FILE: &str = "README.md";
 const RULE: &str = "module-anatomy/BR-4";
 
 const REQUIRED: [&str; 3] = ["what it answers", "what it refuses", "what it ships"];
@@ -15,13 +14,13 @@ struct Heading<'a> {
     title: &'a str,
 }
 
-pub fn flaws(readme: Option<&Page>, module: &str) -> Vec<Flaw> {
+pub fn flaws(readme: Option<&str>, module: &str) -> Vec<Flaw> {
     let Some(readme) = readme else {
         return vec![flaw(
             "no README addressed to whoever has not adopted the module — the SKILL.md contract addresses the agent and never stands in for it",
         )];
     };
-    let lines: Vec<&str> = readme.text.lines().collect();
+    let lines: Vec<&str> = readme.lines().collect();
     let headings = headings(&lines);
     [name(&lines, &headings, module), sections(&headings), empty(&lines, &headings)].into_iter().flatten().collect()
 }

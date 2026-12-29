@@ -31,7 +31,7 @@
 - `route-outside-the-tree, hand-rolled-parse, check-inside-the-handler, println-in-a-handler, literal-port-or-secret` [c7b7ed74]: L'audit signale chaque mauvais exemple côté serveur sous sa propre règle, et le signale de nouveau au second passage.
 - `per-call-client, status-turned-into-a-failure` [25c2185a]: L'audit signale un client construit pour un seul appel ou sans `expectSuccess`, et un statut transformé en échec sans nommer les cas.
 - `real-port-test, protocol-that-does-not-fit` [eb3df315]: L'audit signale un test sur un vrai port, une websocket à sens unique et un flux d'événements qui ne peut pas reprendre.
-- `passes-the-anatomy-check` [77cd32c2]: Le module passe le contrôle de structure sans aucun constat, et la validation du dépôt se termine sans erreur.
+- `passes-the-anatomy-check` [bb12872f]: Le module passe le contrôle de structure sans aucun constat, et la validation du dépôt se termine sans erreur.
 - `paths-stay-inside, stated-in-one-feature` [7112f945]: Chaque emplacement lu par les registres reste dans ce module, et une recherche dans les spécifications ne trouve les règles Ktor que dans cette fonctionnalité.
 - `every-wait-has-an-end, client-without-a-limit` [876bd177]: Chaque appel à un autre serveur dit combien de temps il attend. Après, c'est une panne à traiter.
 - `nobody-in-the-logs, token-in-a-log` [6763e54a]: Les journaux ne contiennent ni nom, ni adresse mail, ni clé.

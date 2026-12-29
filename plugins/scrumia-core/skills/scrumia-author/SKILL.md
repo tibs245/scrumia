@@ -47,7 +47,8 @@ scrumia-module check <path-to-the-module>
 It reads that module's own tree and nothing else, which is what lets it answer on a module
 still being written and declared nowhere. Each finding names the file and the rule it
 missed. Read `scrumia-module --help` before branching on its exit status: it separates five
-states, and a non-zero exit is not a finding.
+states, and a non-zero exit is not a finding. `127` is none of the five: the `scrumia` command it
+runs is not installed, and the message says how to install it.
 
 The name is published by the module this skill ships in, so it is on `PATH` whenever this
 skill is loaded. Nothing here composes a path into another module

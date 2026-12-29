@@ -13,7 +13,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - **Breaking**: `scrumia-module` runs the `scrumia` command, to install apart, and no longer needs
   Python. Missing, it exits 127 and says how to get it. Its findings, JSON and exit codes are the
-  same; only the reason a file cannot be read or is not JSON is in other words.
+  same, except that a file which cannot be read or is not JSON is explained in other words, and
+  that `NaN` in a JSON file, which JSON does not have, is now refused.
 
 ## [0.5.1] - 2026-12-28
 ### Changed
