@@ -10,7 +10,7 @@
 - `a-library-for-each-domain` [895dbcf1]: The logic lives in shared parts, which the studio uses too.
 - `names-are-kept` [d710dab7]: The old command names still work. `scrumia-spec` stays for two releases.
 - `missing-binary-is-said` [af7fa61a]: The program is required. When it is missing, you are told how to install it, and nothing is downloaded.
-- `version-is-checked` [08ccf06c]: A program too old is refused, with the way to update it.
+- `version-is-checked` [91dcb296]: A program too old is refused, with the way to update it.
 - `binary-found-in-order` [a26d674d]: You can say which program to use. Otherwise, or if that one is not there, it is looked for in the usual places.
 - `refusals-by-exit-code` [1bdb5ed9]: A missing program, one too old and an unknown command each have their own exit code.
 - `published-for-each-system` [61f2d174]: The command is published for Linux, including ARM, macOS and Windows.
