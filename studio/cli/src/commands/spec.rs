@@ -5,7 +5,7 @@ pub const COMMAND: Command = Command {
     name: "spec",
     says: "Read, check and change the specs, and look at their maturity",
     example: "scrumia spec find refund",
-    does: Does::Run(run),
+    does: Does::RunWithItsHelp(run),
     under: &[],
 };
 

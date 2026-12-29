@@ -50,12 +50,14 @@ fn answer(launch: Launch) -> ExitCode {
         eprintln!("scrumia: unknown command `{first}`: `scrumia --help` lists them");
         return ExitCode::from(MISUSED);
     };
+    let former = launch.by_its_former_name();
+    let call = || Call { args: rest.to_vec(), called_from: launch.called_from.clone(), called_as: launch.called_as.clone() };
     match (asked.does, rest.first().map(String::as_str)) {
-        // It answers its own `--help`, as the published name it stands for always did.
-        (Does::Run(run), _) => run(Call { args: rest.to_vec(), called_from: launch.called_from }),
+        (Does::RunWithItsHelp(run), _) => run(call()),
+        (Does::Run(run), word) if former || !word.is_some_and(help::is_asked) => run(call()),
         (_, Some(word)) if help::is_asked(word) => say(&help::of(&names, asked)),
-        (Does::Group, None) => say(&help::of(&names, asked)),
-        (Does::Group, Some(word)) => {
+        (Does::Group | Does::Run(_), None) => say(&help::of(&names, asked)),
+        (Does::Group | Does::Run(_), Some(word)) => {
             eprintln!("{names}: unknown command `{word}`: `{names} --help` lists them");
             ExitCode::from(MISUSED)
         }

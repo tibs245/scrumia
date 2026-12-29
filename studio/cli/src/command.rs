@@ -19,7 +19,11 @@ pub enum Does {
     Group,
     /// Its tool is not ported yet.
     NotYet,
+    /// Its help is written here, unless it was asked by its former name, which keeps its own.
+    #[allow(dead_code)] // 2026-12-29: for the tools that are ported, none of which is here yet.
     Run(fn(Call) -> ExitCode),
+    /// The same, with a help of its own whatever the name.
+    RunWithItsHelp(fn(Call) -> ExitCode),
 }
 
 /// What a command is given.
@@ -29,6 +33,9 @@ pub struct Call {
     /// The module whose published name was run; none when the binary was run directly.
     #[allow(dead_code)] // 2026-12-29: read by the tools that are ported, none of which is here yet.
     pub called_from: Option<PathBuf>,
+    /// That name, such as `scrumia-module`: `scrumia` itself when the module published that one.
+    #[allow(dead_code)] // 2026-12-29: as above.
+    pub called_as: Option<String>,
 }
 
 /// The commands these words go through, the one asked for last, and the words left for it.
