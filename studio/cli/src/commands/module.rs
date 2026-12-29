@@ -7,7 +7,7 @@ pub const COMMAND: Command = Command {
     name: "module",
     says: "What one needs to write a module",
     example: "scrumia module check plugins/my-module",
-    does: Does::Run(run),
+    does: Does::GroupWithFormerName(former),
     under: &[CHECK],
 };
 
@@ -26,15 +26,13 @@ fn is_former(call: &Call) -> bool {
     call.called_as.as_deref() == Some(FORMER)
 }
 
-/// Asked for none of the commands under it, or for one it does not have.
-fn run(call: Call) -> ExitCode {
-    let word = call.args.first().map(String::as_str);
-    match word {
-        None if !is_former(&call) => return crate::say(&crate::help::of("scrumia module", &COMMAND)),
-        Some(word) if !is_former(&call) => eprintln!("scrumia module: unknown command `{word}`: `scrumia module --help` lists them"),
-        None | Some("-h" | "--help") => eprint!("{}", usage("scrumia-module check")),
-        Some(word) => eprint!("{FORMER}: unknown command: {word}\n{}", usage("scrumia-module check")),
-    }
+/// `scrumia-module`, asked for none of the commands under it, or for one it does not have.
+fn former(call: Call) -> ExitCode {
+    let why = match call.args.first().map(String::as_str) {
+        None | Some("-h" | "--help") => String::new(),
+        Some(word) => format!("{FORMER}: unknown command: {word}\n"),
+    };
+    eprint!("{why}{}", usage("scrumia-module check"));
     ExitCode::from(MISUSED)
 }
 

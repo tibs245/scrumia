@@ -46,24 +46,24 @@ fn answer(launch: Launch) -> ExitCode {
     }
     let (path, rest) = command::find(commands::ALL, &launch.words);
     let names = std::iter::once("scrumia").chain(path.iter().map(|c| c.name)).collect::<Vec<_>>().join(" ");
-    let Some(asked) = path.last() else {
-        eprintln!("scrumia: unknown command `{first}`: `scrumia --help` lists them");
-        return ExitCode::from(MISUSED);
-    };
+    let Some(asked) = path.last() else { return unknown(&names, first) };
     let former = launch.by_its_former_name();
     let call = || Call { args: rest.to_vec(), called_from: launch.called_from.clone(), called_as: launch.called_as.clone() };
     match (asked.does, rest.first().map(String::as_str)) {
         (Does::RunWithItsHelp(run), _) => run(call()),
-        (Does::Run(run), word) if former || !word.is_some_and(help::is_asked) => run(call()),
+        (Does::Run(run) | Does::GroupWithFormerName(run), _) if former => run(call()),
         (_, Some(word)) if help::is_asked(word) => say(&help::of(&names, asked)),
-        (Does::Group | Does::Run(_), None) => say(&help::of(&names, asked)),
-        (Does::Group | Does::Run(_), Some(word)) => {
-            eprintln!("{names}: unknown command `{word}`: `{names} --help` lists them");
-            ExitCode::from(MISUSED)
-        }
+        (Does::Run(run), _) => run(call()),
+        (Does::Group | Does::GroupWithFormerName(_), None) => say(&help::of(&names, asked)),
+        (Does::Group | Does::GroupWithFormerName(_), Some(word)) => unknown(&names, word),
         (Does::NotYet, _) => {
             eprintln!("{names}: not available yet");
             ExitCode::FAILURE
         }
     }
+}
+
+fn unknown(names: &str, word: &str) -> ExitCode {
+    eprintln!("{names}: unknown command `{word}`: `{names} --help` lists them");
+    ExitCode::from(MISUSED)
 }
