@@ -21,8 +21,8 @@
 - `resolved-at-every-call, writes-nothing-anywhere` [169afced]: Each request reads the module files again and writes nothing at all.
 - `keyed-files-and-a-flat-one` [2178c2d4]: Instructions are grouped under the name of their list. The commands a module needs are written one per line.
 - `extends-not-jsonl` [7db204b6]: Writing one instruction per line was refused: the list name would be repeated much more, for almost no space saved.
-- `nothing-beside-the-command` [4b29239c]: The table needs the `scrumia` command and no other program.
-- `yaml-read-one-way` [479fd2cb]: The configuration is read the same way on every machine: `yes` is a word, and only `true` means true.
+- `nothing-beside-the-command` [0587355b]: In a session, the table needs the `scrumia` command and no other program.
+- `yaml-read-one-way` [25d4f11b]: The configuration is read the same way on every machine: `yes` is a word, and only `true` means true.
 - `empty-register-answers` [28998e4b]: With no contribution, a register gives an empty table, stated as such, and the skill goes on without error.
 - `same-yaml-as-before` [e9a8af13]: A configuration written before the command existed keeps the values `yq` gave it.
 - `two-openers-reported, many-contributors-accepted` [960ae60e]: Many contributions to one register are all accepted. Two modules opening the same register are reported by name, never picked.

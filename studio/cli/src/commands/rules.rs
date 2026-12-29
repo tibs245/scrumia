@@ -1,6 +1,7 @@
 use crate::command::{Call, Command, Does};
+use crate::help;
 use ::composition::report::{self, Answer, Line, Names};
-use ::composition::{Composition, Place, Unreadable};
+use ::composition::{Composition, Configuration, Place, Unreadable};
 use std::io::Write;
 use std::process::ExitCode;
 
@@ -13,13 +14,20 @@ pub const COMMAND: Command = Command {
     name: "rules",
     says: "The rules that apply to what one is about to do, and the file that holds each",
     example: "scrumia rules implement --app studio",
-    does: Does::Run(run),
+    does: Does::RunWithItsHelp(run),
     under: &[],
 };
 
 const NAME: &str = "scrumia rules";
+const OPTIONS: &str = "  --list         every register there is, in the place of one
+  --app <name>   with the modules of this app
+  --path <file>  with those of the app this file belongs to
+  --json         the answer as JSON\n";
 
 fn run(call: Call) -> ExitCode {
+    if let Some(code) = helped(&call, NAME, &COMMAND, OPTIONS) {
+        return code;
+    }
     // `scrumia-extends` asked everything of a composition by one name, each thing by an option.
     if call.called_as.as_deref().is_some_and(|name| name != "scrumia") {
         return former::run(&call.args);
@@ -36,12 +44,23 @@ fn run(call: Call) -> ExitCode {
         NAME,
         read_here(NAME).map(|read| match asked {
             Some(register) => {
-                let app = app(&read, &words, NAME);
+                let app = app(&read.configuration, &words, NAME);
                 report::rules(&read, register, &app, words.has("--json"), Names::COMMAND)
             }
             None => report::registers(&read, words.has("--json")),
         }),
     )
+}
+
+/// The help of a command with its options, when it is asked; a former name keeps its own.
+pub(super) fn helped(call: &Call, names: &str, command: &Command, options: &str) -> Option<ExitCode> {
+    let former = call.called_as.as_deref().is_some_and(|name| name != "scrumia");
+    if former || !call.args.iter().any(|word| help::is_asked(word)) {
+        return None;
+    }
+    let mut out = std::io::stdout().lock();
+    let _ = out.write_all(format!("{}\n{options}", help::of(names, command)).as_bytes());
+    Some(ExitCode::SUCCESS)
 }
 
 /// The composition of the folder one is in; what it has to say of the way it is written is said.
@@ -52,11 +71,11 @@ pub(super) fn read_here(name: &str) -> Result<Composition, Unreadable> {
 }
 
 /// The app that is named, or the one a file belongs to; empty for the project as a whole.
-pub(super) fn app(read: &Composition, words: &Words, name: &str) -> String {
+pub(super) fn app(read: &Configuration, words: &Words, name: &str) -> String {
     let Some(path) = words.value("--path").filter(|p| !p.is_empty()) else { return words.value("--app").unwrap_or_default().into() };
-    let app = read.configuration.app_of(path);
+    let app = read.app_of(path);
     if app.is_none() {
-        eprintln!("{name}: no app in {} covers {path} — only the project-wide modules apply", read.configuration.file.display());
+        eprintln!("{name}: no app in {} covers {path} — only the project-wide modules apply", read.file.display());
     }
     app.unwrap_or_default().into()
 }

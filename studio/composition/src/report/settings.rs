@@ -1,13 +1,11 @@
 use super::Answer;
-use crate::composition::Composition;
-use crate::configuration::Unreadable;
+use crate::configuration::{Configuration, Unreadable};
 use crate::json::pretty;
 use crate::settings::Nest;
 
 /// The settings of a module with every layer read, and beside them the layers that said something.
-pub fn settings(composition: &Composition, key: &str, app: &str, nests: &[Nest]) -> Result<Answer, Unreadable> {
+pub fn settings(configuration: &Configuration, key: &str, app: &str, nests: &[Nest]) -> Result<Answer, Unreadable> {
     let mut answer = Answer::default();
-    let configuration = &composition.configuration;
     if !key.is_empty() && !configuration.declarations().any(|d| d.key == key) {
         answer.note(format!(
             "no module is declared under '{key}' in {} — resolving the layers that do not depend on it",

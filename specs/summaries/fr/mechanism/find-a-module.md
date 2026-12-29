@@ -31,8 +31,8 @@
 - `check-surface` [afcc8df5]: La vérification se tait sur un module résolu. Elle échoue pour un module retiré ou en conflit, et nomme une `shadow` sans la compter.
 - `location-in-json` [79d63268]: Une ligne JSON porte `location` à côté de `source` : elles concordent pour un module résolu, et leur écart est un défaut.
 - `modules-in-json, no-outside-consumer-yet` [975e7503]: La sortie en données brutes donne une entrée par module déclaré, avec ses dossiers, sa version et la plus récente. Seul le studio la lit, elle ne promet donc rien aux autres.
-- `marketplace-tier, module-dir-override` [47a0dd95]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, donc chaque module en livre un. `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
-- `outside-a-session` [05f6d37b]: Dans un terminal sans session d'agent, on demande à Claude Code quels modules sont activés ici, et la copie installée pour ce projet passe d'abord.
+- `marketplace-tier, module-dir-override` [1da59776]: Le lieu marché cherche les dossiers `bin` des modules publiés dans le PATH, donc chaque module en livre un. `SCRUMIA_MODULE_DIR` le remplace sans toucher aux deux autres lieux.
+- `outside-a-session` [c067fa88]: Dans un terminal sans session d'agent, on demande à Claude Code quels modules sont activés ici, et la copie installée pour ce projet passe d'abord.
 - `shared-tier` [a43bd102]: Le lieu partagé est le dossier désigné par `SCRUMIA_SHARED_DIR`, vide quand la variable n'est pas posée, cas normal d'un clone neuf.
 - `local-tier` [646caa99]: Le lieu local est le dossier `modules` à côté de la configuration, et non le dossier de travail.
 - `reading-the-env-file` [11ebdc5f]: Le fichier local se lit ligne à ligne, en `CLÉ=valeur`. Rien n'est développé ni interprété, et seule `SCRUMIA_SHARED_DIR` est lue.
@@ -44,7 +44,7 @@
 - `limit-ci` [b724057c]: Limite connue : la CI remplace Claude Code par une doublure, jamais une vraie session. Les lieux partagé et local, eux, sont testés.
 - `limit-two-keys-one-root` [f8294418]: Limite connue : deux clés vers un même dossier doublent des consignes sans le dire.
 - `limit-no-command-outside-a-marketplace` [2ccbb2c7]: Limite connue : un module lié hors marché ne peut publier de commande, et la vérification l'accepte quand même.
-- `found-without-a-session` [70936974]: Hors d'une session, les modules activés pour ce projet apportent leurs règles, chacun depuis la bonne copie. Sans Claude Code, ils manquent et rien n'échoue.
+- `found-without-a-session` [ee9a21f5]: Hors d'une session, les modules activés pour ce projet apportent leurs règles, chacun depuis la bonne copie. Sans Claude Code, ils manquent et on vous le dit.
 - `shared-checkout-reaches-the-table` [214b1005]: Un module placé dans le dossier partagé apporte sa consigne après deux gestes, sans chemin versionné. Un module publié non déclaré ne change rien.
 - `in-project-module-reaches-the-table` [bfa3bd64]: Un module propre au projet, déclaré `local:`, apporte la même consigne, et seul le lieu affiché diffère.
 - `every-module-shows-its-location` [fb5f698c]: La liste montre pour chaque module son lieu et son dossier. Un module absent est une absence déclarée, jamais une case vide.

@@ -21,7 +21,7 @@
 
 - `nothing-counts-until-read` (essential) answers `security`: Until a person has read it, a module from elsewhere gives nothing: no instruction in any table, no rule in the specs, no page, link or setting in the studio. The rest of the project works as usual.
 - `the-agent-says-it` answers `errors`, `observability`: An agent that asks for its instructions is told which module waits, how many instructions are held back, not to open them, and to tell the person. The check of the composition fails while one waits.
-- `real-source` answers `security`: Where a module comes from is the marketplace it was fetched from. One whose manifest claims another source is asked about under its real one.
+- `real-source` answers `security`: Where a module comes from is the marketplace it was fetched from. One whose manifest claims another source is asked about under its real one. Where this machine has no folder for Claude Code to have recorded it in, no module is believed, and the project is never asked in its place.
 
 ### trust: How far a marketplace is trusted
 
@@ -74,6 +74,7 @@
 - `held-back-then-followed` (nominal) proves `nothing-counts-until-read`, `the-agent-says-it`: Given a module from another marketplace, when its instructions are asked for, then none is given and the agent is told why; once read, they are given. Test: `tools/test_scrumia_extends.py` > `test_a_module_from_elsewhere_waits_for_a_person`.
 - `its-rules-wait-too` (limit) proves `nothing-counts-until-read`: Given a feature that includes a rule of such a module, when nobody has read it, then the text is served to no one, and the module and the feature are named. Test: `a_module_nobody_has_read_does_not_count`.
 - `false-name` (limit) proves `real-source`: Given a module that claims to be ScrumIA's and was fetched elsewhere, when the project uses it, then it waits, under the marketplace it came from. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
+- `no-home` (limit) proves `real-source`: Given a machine that states no home and a project that ships a record of its own, when the modules are read, then that record is not. Test: `studio/cli/tests/command.rs` > `a_project_does_not_vouch_for_its_modules_when_there_is_no_home`, `studio/composition/tests/composition.rs` > `a_module_is_not_believed_when_nothing_can_deny_it`.
 - `one-file-changed` (limit) proves `asked-again-for-what-moved`: Given a module that was read, when an update adds one file, then its instructions are held back again and that file alone is to be read. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `moved-while-reading` (limit) proves `yes-to-what-was-shown`, `only-a-person-says-yes`: Given a module that changes while it is read, when the yes is given, then it is refused; without the words of a person, too. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `nobody-can-vouch` (limit) proves `not-checked-not-accepted`: Given a module with a broken link, when a yes is given, then it is refused; with a record that cannot be read, the module waits. Test: `test_a_module_from_elsewhere_waits_for_a_person`.

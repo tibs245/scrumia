@@ -17,8 +17,9 @@ pub struct Place {
     pub checkouts: Option<PathBuf>,
     pub shared: Option<PathBuf>,
     pub path: OsString,
-    /// Where Claude Code keeps the modules it fetched.
-    pub plugins: PathBuf,
+    /// Where Claude Code keeps the modules it fetched, and which marketplace each came from.
+    /// Without it, no module is taken at its word about where it comes from.
+    pub plugins: Option<PathBuf>,
     /// Where the project says what it calls each marketplace.
     pub settings: PathBuf,
 }
@@ -36,7 +37,10 @@ impl Place {
         // Beside the configuration, never beside the working directory: a run pointed at another
         // project takes that project's modules and rules with it.
         let beside = folder_of(&config);
-        let claude = || path("CLAUDE_CONFIG_DIR").unwrap_or_else(|| PathBuf::from(set("HOME").unwrap_or_default()).join(".claude"));
+        // Not `HOME` alone, which Windows leaves unset: a folder made without it would be one
+        // of the project, which could then vouch for its own modules.
+        let home = || std::env::home_dir().filter(|h| h.is_absolute());
+        let claude = || path("CLAUDE_CONFIG_DIR").or_else(|| home().map(|h| h.join(".claude")));
         Self {
             root: root.into(),
             local: path("SCRUMIA_CONFIG_LOCAL").unwrap_or_else(|| beside.join("config.local.yaml")),
@@ -44,7 +48,7 @@ impl Place {
             checkouts: path("SCRUMIA_MODULE_DIR"),
             shared: path("SCRUMIA_SHARED_DIR"),
             path: std::env::var_os("PATH").unwrap_or_default(),
-            plugins: path("CLAUDE_CODE_PLUGIN_CACHE_DIR").unwrap_or_else(|| claude().join("plugins")),
+            plugins: path("CLAUDE_CODE_PLUGIN_CACHE_DIR").or_else(|| claude().map(|c| c.join("plugins"))),
             settings: path("SCRUMIA_SETTINGS").unwrap_or_else(|| ".claude/settings.json".into()),
             config,
         }

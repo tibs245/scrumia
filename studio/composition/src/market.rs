@@ -20,7 +20,8 @@ pub(crate) struct Market {
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Markets {
     all: Vec<Market>,
-    cache: PathBuf,
+    /// None when nothing says where a module was fetched from.
+    cache: Option<PathBuf>,
 }
 
 pub(crate) struct Offer {
@@ -59,7 +60,7 @@ impl Market {
 
 impl Markets {
     pub fn known(place: &Place) -> Self {
-        let plugins = place.at(&place.plugins);
+        let Some(plugins) = place.plugins.as_ref().map(|p| place.at(p)) else { return Self::default() };
         let known = read(&plugins.join("known_marketplaces.json"));
         let one = |(alias, said): (&String, &Value)| {
             let from = &said["source"];
@@ -71,13 +72,14 @@ impl Markets {
             }
         };
         let all = known.as_ref().and_then(Value::as_object).map(|k| k.iter().map(one).collect()).unwrap_or_default();
-        Self { all, cache: physical(&plugins).unwrap_or(plugins).join("cache") }
+        Self { all, cache: Some(physical(&plugins).unwrap_or(plugins).join("cache")) }
     }
 
     /// What a module claims of itself, unless the harness knows better: it kept the module under
     /// the marketplace it fetched it from.
     pub fn origin(&self, root: &Path, claimed: &str) -> String {
-        let alias = root.strip_prefix(&self.cache).ok().and_then(|r| r.components().next()).map(|a| a.as_os_str().to_string_lossy());
+        let Some(cache) = &self.cache else { return String::new() };
+        let alias = root.strip_prefix(cache).ok().and_then(|r| r.components().next()).map(|a| a.as_os_str().to_string_lossy());
         let fetched = alias.and_then(|a| self.all.iter().find(|m| m.alias == a)).map(|m| m.source.as_str()).filter(|s| !s.is_empty());
         fetched.unwrap_or(claimed).into()
     }

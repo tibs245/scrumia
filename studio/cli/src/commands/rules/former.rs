@@ -112,7 +112,7 @@ pub fn run(args: &[String]) -> ExitCode {
             Asked::Check => Ok(report::check(&read, names)),
             Asked::Unread => Ok(report::unread(&read, words.json, names)),
             Asked::Claims => Ok(report::claims(&read, Some(Path::new(&words.file)).filter(|f| !f.as_os_str().is_empty()))),
-            Asked::Settings => report::settings(&read, &words.key, &words.app, &words.nests),
+            Asked::Settings => report::settings(&read.configuration, &words.key, &words.app, &words.nests),
         },
     )
 }

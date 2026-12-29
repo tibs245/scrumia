@@ -51,7 +51,7 @@ impl Shop {
             checkouts: None,
             shared: None,
             path: "".into(),
-            plugins: self.0.join("plugins"),
+            plugins: Some(self.0.join("plugins")),
             settings: ".claude/settings.json".into(),
             root,
         }
@@ -106,7 +106,13 @@ fn outside_a_session_claude_code_says_where_the_modules_are() {
     assert_eq!(rules(&outside), ["cache/specs/2/specs", "cache/teams"]);
     assert_eq!(outside.rules("implement", ""), within.rules("implement", ""));
 
+    // A person who types `scrumia-extends` put the folder of one module there, and is in no session.
+    let path = std::env::join_paths([teams.join("bin"), programs]).unwrap();
+    let typed = Composition::read(&Place { path, ..shop.place() }).unwrap();
+    assert_eq!(typed.rules("implement", ""), within.rules("implement", ""));
+
     let alone = Composition::read(&shop.place()).unwrap();
+    assert!(alone.notes.iter().any(|n| n.contains("did not answer")), "{:?}", alone.notes);
     assert!(alone.bindings().iter().all(|b| b.state == State::Absent));
 }
 
@@ -147,6 +153,16 @@ fn a_module_counts_once_a_person_has_read_it_as_it_is() {
     let after = read();
     assert_eq!(after.unread[0].changed.iter().map(|m| (m.path.as_str(), m.is)).collect::<Vec<_>>(), [("rule.md", "new")]);
     assert!(after.unread[0].known);
+}
+
+/// A module says itself where it comes from, and only the record of Claude Code can deny it.
+#[test]
+fn a_module_is_not_believed_when_nothing_can_deny_it() {
+    let shop = Shop::of("claim", "modules: {tibs245/scrumia:specs: }\n");
+    shop.module("modules/specs", OURS);
+    assert_eq!(rules(&Composition::read(&shop.with_checkouts()).unwrap()), ["modules/specs"]);
+    let read = Composition::read(&Place { plugins: None, ..shop.with_checkouts() }).unwrap();
+    assert_eq!((rules(&read), read.unread.len()), (vec![], 1));
 }
 
 /// The record of a yes given before the command existed, written by `scrumia-accept-module`.
