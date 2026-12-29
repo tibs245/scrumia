@@ -67,7 +67,7 @@
   "dl_win_open": "Si Windows prévient : « Informations complémentaires », puis « Exécuter quand même »",
   "dl_mac_file": "Celui qui finit par <code>.dmg</code>",
   "dl_mac_open": "Si macOS refuse : Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même »",
-  "dl_linux_file": "<code>.AppImage</code>, ou <code>.deb</code> et <code>.rpm</code> selon votre système",
+  "dl_linux_file": "<code>.AppImage</code>, ou <code>.deb</code> et <code>.rpm</code> selon votre système. Pas de fenêtre pour Linux ARM, seulement la commande.",
   "dl_linux_open": "Pour l'<code>.AppImage</code>, rendez le fichier exécutable",
   "dl_note_title": "À savoir",
   "dl_note_p": "Ces fichiers ne sont pas encore signés : c'est pourquoi votre système peut prévenir. Chaque version est ouverte par une machine sous Windows et sur Mac avant de sortir, mais peu de gens l'y ont encore utilisée : <a href=\"https://github.com/tibs245/scrumia/issues\">dites-nous ce que vous voyez</a>.",
