@@ -67,7 +67,7 @@
   "dl_win_open": "If Windows warns you: “More info”, then “Run anyway”",
   "dl_mac_file": "The one ending in <code>.dmg</code>",
   "dl_mac_open": "If macOS refuses: System Settings, “Privacy &amp; Security”, then “Open Anyway”",
-  "dl_linux_file": "<code>.AppImage</code>, or <code>.deb</code> and <code>.rpm</code> depending on your system",
+  "dl_linux_file": "<code>.AppImage</code>, or <code>.deb</code> and <code>.rpm</code> depending on your system. There is no window for Linux on ARM, only the command.",
   "dl_linux_open": "For the <code>.AppImage</code>, make the file executable",
   "dl_note_title": "Good to know",
   "dl_note_p": "These files are not signed yet, which is why your system may warn you. Each version is opened by a machine on Windows and on a Mac before it comes out, but few people have used it there yet: <a href=\"https://github.com/tibs245/scrumia/issues\">tell us what you see</a>.",
