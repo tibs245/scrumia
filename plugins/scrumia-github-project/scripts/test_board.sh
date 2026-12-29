@@ -5,7 +5,8 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BOARD_SH="$HERE/../bin/scrumia-board"
+# SCRUMIA_TESTED: what to run in its place, such as the binary that replaces it.
+BOARD_SH="${SCRUMIA_TESTED:-$HERE/../bin/scrumia-board}"
 FAILURES=0
 
 check() {
