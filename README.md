@@ -200,7 +200,8 @@ One repo for all modules ([ADR-0007](docs/adr/0007-single-base-repo.md)): a cros
 ## Development
 
 ```bash
-# Validate before publishing
+# Validate before publishing, with the command built first (Rust, Node 22)
+cargo build --manifest-path studio/Cargo.toml
 python3 tools/validate.py
 claude plugin validate .
 

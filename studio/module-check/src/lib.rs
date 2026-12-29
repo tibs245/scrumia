@@ -38,8 +38,9 @@ pub fn check(at: &Path) -> Outcome {
 
 fn findings(tree: &Tree, manifest: &Manifest, module: &str) -> Result<Vec<Finding>, Unread> {
     let pages = tree.pages()?;
+    let readme = tree.path(readme::FILE).is_file().then(|| tree.text(readme::FILE)).transpose()?;
     let mut flaws = manifest.flaws();
-    flaws.extend(readme::flaws(pages.iter().find(|p| p.file == "README.md"), module));
+    flaws.extend(readme::flaws(readme.as_deref(), module));
     flaws.extend(references::flaws(tree, &pages));
     flaws.extend(published::flaws(tree)?);
     flaws.extend(extension::flaws(tree, &pages)?);
