@@ -187,7 +187,7 @@ def check_commands() -> None:
     known = {p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()}
     known |= {s.parent.name for s in (ROOT / "plugins").glob("*/skills/*/SKILL.md")}
     # A published bin/ name is a hand-off like any other, and rots the same way.
-    known |= {b.name for b in (ROOT / "plugins").glob("*/bin/*")}
+    known |= {b.name for b in (ROOT / "plugins").glob("*/bin/*") if not b.name.startswith(".")}
     for cmd_md in sorted((ROOT / "plugins").glob("*/commands/*.md")):
         rel = cmd_md.relative_to(ROOT)
         fields = frontmatter(cmd_md)

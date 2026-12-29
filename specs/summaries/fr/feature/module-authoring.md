@@ -37,6 +37,6 @@
 - `type-and-scope-no-level` [333d6fb4]: Changer ce qu'un savoir-faire demande à l'agent nomme le type et la portée du commit, renvoie à la règle de versions, et n'annonce aucun niveau.
 - `one-rule-is-not-a-module, two-concerns-are-not-a-module` [14587b35]: Une seule règle, deux préoccupations ou une procédure sans registre ne donnent aucun module, et l'arbre indique la destination.
 - `slot-refused` [1248a3a7]: Un créneau réclamé sans projet réel pour le remplir est refusé, et la passe propose une capacité ou un module sans créneau.
-- `three-absences` [22191ad2]: Un module sans registre, réglage ni nom publié n'a ni fichier de registre, ni section de réglages, ni titre vide. Un fichier de dépendances reste permis.
+- `three-absences` [72725127]: Un module sans registre, réglage ni nom publié n'a ni fichier de registre, ni section de réglages, ni titre vide. Un fichier de dépendances reste permis.
 - `created-nothing-is-a-result` [3746797a]: Si la passe conclut qu'aucun module n'est justifié, elle le dit avec sa raison, sans rien modifier, et c'est un succès.
 - `shadowing-move-refused, swap-refused` [ace97b5a]: Une promotion sur un nom déjà porté est refusée avant tout déplacement, et un échange l'est tant que le nouveau nom n'est pas publié à destination.

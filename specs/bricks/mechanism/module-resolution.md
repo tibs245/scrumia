@@ -24,5 +24,5 @@
 
 ## Technical
 
-- `path-is-load-bearing`: The harness prepends `<pluginRoot>/bin` to the session `PATH` for every enabled plugin, with the install path, version segment included, already resolved. A published name relies on that fact to be run; discovery reads it the other way round, to learn which modules are present. No module therefore needs to publish an executable in order to contribute, or to know where any other module lives (`docs/adr/0018`, `docs/adr/0020`), and `PATH` is load-bearing for the whole composition.
+- `path-is-load-bearing`: The harness prepends `<pluginRoot>/bin` to the session `PATH` for every enabled plugin that ships that folder, with the install path, version segment included, already resolved. A published name relies on that fact to be run; discovery reads it the other way round, to learn which modules are present. No module therefore needs to publish an executable in order to contribute, or to know where any other module lives (`docs/adr/0018`, `docs/adr/0020`), and `PATH` is load-bearing for the whole composition.
 - `app-of-a-file`: Which app a file belongs to is the longest `apps[].path` prefixing it, computed when `--path` is given.

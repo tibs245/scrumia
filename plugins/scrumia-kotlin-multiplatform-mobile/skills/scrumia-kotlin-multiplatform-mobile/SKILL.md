@@ -37,7 +37,7 @@ This module owns none of those concerns. The KMP-specific rule set covers what i
 
 - **It does not own Kotlin language rules.** Coroutine idioms, null-safety, language conventions are `scrumia-kotlin`'s.
 - **It does not own Gradle the tool.** The Kotlin DSL format, version catalogs, task configuration, the build cache, plugin management — those are `scrumia-gradle`'s. This module reads what `scrumia-gradle` exposes, and applies it to KMP-shaped wiring; it does not re-state the DSL rules.
-- **It does not ship an executable.** There is no `bin/` and no `dependencies.jsonl` — the pivot's only published name is what `extends.json` declares.
+- **It does not ship an executable.** `bin/` holds no command and there is no `dependencies.jsonl` — the pivot's only published name is what `extends.json` declares.
 - **It does not open a register named `init`.** No register at all — the module contributes to `implement`, `review` and `find-spec`, and leaves the register vocabulary to the consumer.
 
 ## Reading the rules

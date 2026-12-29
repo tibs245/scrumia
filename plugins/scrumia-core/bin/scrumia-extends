@@ -64,7 +64,8 @@ is not a declaration and resolves to nothing. The retired `extends:` list and th
 Each source is looked for in its own place, all three in one pass:
 
   <owner>/<repo>  every "…/bin" entry of $PATH whose parent is a plugin root — the
-                  harness puts one there for every enabled plugin. $SCRUMIA_MODULE_DIR
+                  harness puts one there for every enabled plugin that ships a bin/.
+                  $SCRUMIA_MODULE_DIR
                   stands in for this tier with a directory of <module>/ checkouts, for
                   this repository and for CI, where no harness is running.
   shared          $SCRUMIA_SHARED_DIR/<module>/, the variable read from .scrumia/.env.local

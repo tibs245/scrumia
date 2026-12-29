@@ -6,5 +6,5 @@
 - `retired-shape-said` [029fc198]: The `modules` key alone is read, with no warning. The older shapes are read too, with a migration warning.
 - `empty-composition-named` [1ad5bf13]: A configuration that declares nothing says so, instead of staying silent.
 - `retired-list-holds-bare-names` [7e91a8b1]: A bare name is not a declaration under `modules`, but the old `extends` list held them and still resolves them.
-- `path-is-load-bearing` [8700e826]: The harness adds each enabled module's bin folder to PATH, so no module has to publish an executable.
+- `path-is-load-bearing` [0e5f0f7b]: The harness adds the bin folder of each enabled module that has one to PATH, so no module has to publish an executable.
 - `app-of-a-file` [70efd31b]: A file belongs to the application with the longest path that contains it.

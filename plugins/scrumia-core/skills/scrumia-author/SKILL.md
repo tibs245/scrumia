@@ -283,9 +283,12 @@ rewrites no file it contains.
 
 ## Step 4 — Write what the module has, and nothing else
 
+One folder is always there: `bin/`, holding only a `.gitkeep` where the module publishes no
+name. An installed module is found through it.
+
 Where the pass has nothing to write, it writes nothing, and the absence is the statement.
 A register the module opens nothing on gets no declaration; a setting it reads none of
-gets no section; a name it publishes none of gets no `bin/`. Writing "none" under a
+gets no section; a name it publishes none of gets no `bin/` entry. Writing "none" under a
 heading says the same thing more expensively, and leaves the next reader something to
 prune.
 

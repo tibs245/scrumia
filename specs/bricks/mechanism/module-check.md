@@ -22,7 +22,7 @@
 ### judged: What gets judged
 
 - `what-is-a-module`: A directory is a module when it carries `.claude-plugin/plugin.json`: that file and only that file. A directory without it is refused as not a module instead of judged against every rule it happens not to meet.
-- `decides-from-the-tree` [BR-5]: It takes what a program can decide from one module's tree without reading for meaning: a README exists, the manifest carries the schema's fields, a link resolves, a script a skill invokes ships, a name under `bin/` can run, nothing resolves outside the module, and the extension data the module ships parses and names real things.
+- `decides-from-the-tree` [BR-5]: It takes what a program can decide from one module's tree without reading for meaning: a README exists, the manifest carries the schema's fields, a link resolves, a script a skill invokes ships, a `bin/` folder is there, a name under `bin/` can run, nothing resolves outside the module, and the extension data the module ships parses and names real things.
 - `reads-nothing-else`: It reads one module's own tree. It does not read `.scrumia/config.yaml`, does not ask which modules a project runs, nor whether the module is installed: conformity belongs to the module, not to the composition it sits in. That is what lets it run on a module being authored, before it is declared anywhere.
 
 ### answer: What the answer holds

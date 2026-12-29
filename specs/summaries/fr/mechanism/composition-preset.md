@@ -4,7 +4,7 @@
 - `one-key-for-a-stack` [7142c635]: Une sélection toute prête réunit des modules sans les dupliquer. Son module central apporte les règles qui n'existent que lorsque la pile est là.
 - `ships-like-any-module` [451187c5]: Elle se livre comme tout module : sa référence, ses consignes, son README, son journal et une ligne de cette spécification.
 - `brings-its-satellites` [4b698be0]: Elle liste dans ses dépendances les modules qu'elle amène. L'installer installe ces modules, et la déclarer les déclare.
-- `pivot-does-not-run` [121e0fb1]: Le module central n'ouvre aucun registre, n'a ni commande ni rôle, et ne s'exécute pas.
+- `pivot-does-not-run` [20952c4f]: Le module central n'ouvre aucun registre, n'a ni commande ni rôle, et ne s'exécute pas.
 - `dissociated-by-paths` [e91c7cf8]: Les seuls fichiers montrent la séparation : aucun module amené ne désigne le module central, et celui-ci n'en désigne aucun.
 - `kotlin-multiplatform-preset` [e6ae7bef]: La première sélection vise les projets Kotlin Multiplatform Mobile. Ils reçoivent les règles du module central et des six modules amenés, déclarées une seule fois.
 - `satellites-own` [06675b04]: Le module central ne traite pas : le langage Kotlin, Gradle, HTTP, les écrans Material 3, les effets et le style fonctionnel.

@@ -8,5 +8,5 @@
 - `retired-shape-said` [654cae2d]: La clé `modules` seule est lue, sans avertissement. Les anciennes formes le sont avec un avertissement de migration.
 - `empty-composition-named` [5b140c02]: Une configuration qui ne déclare rien le dit, au lieu de rester muette.
 - `retired-list-holds-bare-names` [9ecdc0c1]: Un nom nu n'est pas une déclaration sous `modules`, mais l'ancienne liste `extends` en portait, et la résout encore.
-- `path-is-load-bearing` [18c86ed2]: Le harnais ajoute le dossier bin de chaque module activé au PATH, sans que le module ait à publier un exécutable.
+- `path-is-load-bearing` [4cc583a6]: Le harnais ajoute le dossier bin de chaque module activé au PATH, sans que le module ait à publier un exécutable.
 - `app-of-a-file` [247da1c3]: Un fichier appartient à l'application dont le chemin est le plus long et qui le contient.

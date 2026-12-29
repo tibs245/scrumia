@@ -191,6 +191,8 @@ def produce(root: Path) -> Path:
     skill = root / "skills" / "acme-handover"
     skill.mkdir(parents=True)
     (skill / "SKILL.md").write_text(HANDOVER, encoding="utf-8")
+    (root / "bin").mkdir()
+    (root / "bin" / ".gitkeep").touch()
     return root
 
 
@@ -329,7 +331,7 @@ module = produce(TMP / "ac9")
 absent = {
     "registers.json": not (module / "registers.json").exists(),
     "extends.json": not (module / "extends.json").exists(),
-    "bin/": not (module / "bin").exists(),
+    "bin/": not [p for p in (module / "bin").glob("*") if not p.name.startswith(".")],
 }
 check("no declaration for a register it opens none of, nor for a name it publishes none of",
       all(absent.values()), absent)
@@ -339,7 +341,7 @@ check("and the module is clean with all three absent", verdict(module)[1]["state
 # The three above judge the fixture, which is this file's own construction.
 check("the pass states all three absences, and forbids the marker",
       all(s in SKILL.read_text().lower() for s in
-          ("gets no declaration", "gets no section", "gets no `bin/`",
+          ("gets no declaration", "gets no section", "gets no `bin/` entry",
            "no marker to be filled in later")))
 
 # An empty heading is the placeholder the criterion forbids, and it must be visible.

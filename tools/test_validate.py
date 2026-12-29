@@ -120,6 +120,8 @@ def write_module(root: Path, name: str = "scrumia-widget") -> Path:
     """A directory the procedural check will accept as a module and find nothing wrong with."""
     plugin = root / "plugins" / name
     write_manifest(plugin, "0.4.0")
+    (plugin / "bin").mkdir(exist_ok=True)
+    (plugin / "bin" / ".gitkeep").touch()
     (plugin / "README.md").write_text(CONFORMANT_README, encoding="utf-8")
     return plugin
 
@@ -146,7 +148,7 @@ def test_delegation_still_catches_what_the_gate_stopped_checking() -> None:
         install_checker(tmp)
         plugin = write_module(tmp)
         write_plugin_skill(tmp, "See [the other](../../../scrumia-other/README.md).\n")
-        (plugin / "bin").mkdir()
+        (plugin / "bin").mkdir(exist_ok=True)
         (plugin / "bin" / "scrumia-widget-tool").write_text("#!/bin/sh\n", encoding="utf-8")
         errors = run_check(tmp, "check_module_anatomy")
         check("the sibling reach is reported, qualified by the feature owning the rule",
@@ -227,7 +229,7 @@ def test_a_working_published_name_is_not_flagged() -> None:
     try:
         install_checker(tmp)
         plugin = write_module(tmp)
-        (plugin / "bin").mkdir()
+        (plugin / "bin").mkdir(exist_ok=True)
         (plugin / "bin" / "scrumia-real").write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
         (plugin / "bin" / "scrumia-real").chmod(0o755)
         errors = run_check(tmp, "check_module_anatomy")
