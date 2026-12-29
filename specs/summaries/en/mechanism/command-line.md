@@ -1,5 +1,3 @@
-# The tools as one command [35e349ac]
-
 - `value` [fa9c569c]: The tools work on any system with nothing to set up first, and give people and agents the same answer.
 - `one-binary` [361a7d2d]: All the tools are one program, `scrumia`, with one version for each system.
 - `commands-by-need` [9224552f]: Commands are named after what you want to do. You learn one name.
