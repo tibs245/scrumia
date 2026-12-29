@@ -63,7 +63,7 @@ New modules load only when a session opens. Stop here, and ask the person to clo
 
 Load the skill `scrumia-core:scrumia-init`. It writes `.scrumia/config.yaml`, lets each module set itself up, and writes in `CLAUDE.md` what the agents have to know. For the specs, propose the areas of the product yourself, three to six, from what you read.
 
-The specs are checked by a program apart, `scrumia-spec`. When `scrumia-spec check` says it is missing, offer to add it: the archive for this system is on the releases page, at the end. The specs can be written without it, but nothing checks them.
+The specs are checked by a program apart, `scrumia`. When `scrumia-spec check` says it is missing, offer to add it with [the line for this system](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it). The specs can be written without it, but nothing checks them.
 
 Offer to record this step in git before going on.
 
@@ -114,6 +114,6 @@ Say in a few lines what is installed, which specs exist, and which questions wai
 - [Get started](https://tibs245.github.io/scrumia/start.html): the same path, for a person
 - [The modules](https://tibs245.github.io/scrumia/reference.html): each with what it does and what it goes with
 - [The studio](https://tibs245.github.io/scrumia/studio.html): what one does in it, and how to install it
-- [Releases](https://github.com/tibs245/scrumia/releases/latest): the studio, and `scrumia-spec` for each system
+- [Releases](https://github.com/tibs245/scrumia/releases/latest): the studio, and the command `scrumia` for each system
 - [From 0.6 to 1.0](https://github.com/tibs245/scrumia/blob/main/docs/migrating-to-1.0.md): what to do in a project on the former version
 - [The code](https://github.com/tibs245/scrumia)

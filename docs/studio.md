@@ -73,7 +73,35 @@ Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases
 
 The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. On Windows and on a Mac, each version is opened by a machine before it comes out, not yet used by people: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
 
-**The command**, `scrumia`, which agents and checks need, and which `scrumia-spec` runs: take the archive named after your system, and put the program it holds in a folder of your `PATH`.
+**The command**, `scrumia`, which agents and checks need. One line installs it, and the same line updates it.
+
+Linux:
+
+```bash
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/tibs245/scrumia/releases/latest/download/scrumia-linux-x64.tar.gz | tar -xz -C ~/.local/bin
+```
+
+Linux on ARM, which has no window:
+
+```bash
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/tibs245/scrumia/releases/latest/download/scrumia-linux-arm64.tar.gz | tar -xz -C ~/.local/bin
+```
+
+Mac:
+
+```bash
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/tibs245/scrumia/releases/latest/download/scrumia-macos-universal.tar.gz | tar -xz -C ~/.local/bin
+```
+
+Windows, in PowerShell:
+
+```powershell
+mkdir -Force $HOME\.local\bin | Out-Null; curl.exe -fsSLo $env:TEMP\scrumia.zip https://github.com/tibs245/scrumia/releases/latest/download/scrumia-windows-x64.zip; Expand-Archive -Force $env:TEMP\scrumia.zip $HOME\.local\bin
+```
+
+Then `scrumia --version` answers. If it is not found, add the folder `.local/bin` of your account to your `PATH`: it is where Claude Code installs itself too. On Linux, it takes a system from 2022 or later (glibc 2.35).
+
+The archive also holds `scrumia-spec`, the former name of `scrumia spec`, for as long as that name is kept.
 
 ### What it needs
 
