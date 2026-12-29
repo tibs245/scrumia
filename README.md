@@ -71,7 +71,7 @@ Sitting beside `scrumia-core`, `scrumia-rules` fills no slot either: it is the r
 
 ## Specs, and a window to read them
 
-A project's specs are small files that include each other: a rule several features follow is written once, and changing it says which features it reaches. Agents read the few sentences they need through one command, `scrumia-spec`.
+A project's specs are small files that include each other: a rule several features follow is written once, and changing it says which features it reaches. Agents read the few sentences they need through one command, `scrumia spec`.
 
 People read them in **ScrumIA Studio**: features as a tree, each screen drawn, the paths through the product, the questions waiting for an answer, and sending work without knowing git. It runs on your machine, on your files. [Download it](https://github.com/tibs245/scrumia/releases/latest), and see [what one does with it](docs/studio.md).
 

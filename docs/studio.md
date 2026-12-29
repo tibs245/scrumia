@@ -1,6 +1,6 @@
 # ScrumIA Studio
 
-A window on a project's specs, for the people who do not read them in an editor. It shows what the product does, what was decided and why, and what waits for an answer. The agents read the same files through one command, `scrumia-spec`, whether the window is open or not.
+A window on a project's specs, for the people who do not read them in an editor. It shows what the product does, what was decided and why, and what waits for an answer. The agents read the same files through one command, `scrumia spec`, whether the window is open or not.
 
 It works on files in the repository. No server, no account, nothing leaves the machine unless you send it.
 
@@ -96,12 +96,12 @@ mkdir -p ~/.local/bin && curl -fsSL https://github.com/tibs245/scrumia/releases/
 Windows, in PowerShell:
 
 ```powershell
-mkdir -Force $HOME\.local\bin | Out-Null; curl.exe -fsSLo $env:TEMP\scrumia.zip https://github.com/tibs245/scrumia/releases/latest/download/scrumia-windows-x64.zip; Expand-Archive -Force $env:TEMP\scrumia.zip $HOME\.local\bin
+mkdir -Force $HOME\.local\bin | Out-Null; curl.exe -fsSLo $env:TEMP\scrumia.zip https://github.com/tibs245/scrumia/releases/latest/download/scrumia-windows-x64.zip; if ($?) { Expand-Archive -Force $env:TEMP\scrumia.zip $HOME\.local\bin }
 ```
 
 Then `scrumia --version` answers. If it is not found, add the folder `.local/bin` of your account to your `PATH`: it is where Claude Code installs itself too. On Linux, it takes a system from 2022 or later (glibc 2.35).
 
-The archive also holds `scrumia-spec`, the former name of `scrumia spec`, for as long as that name is kept.
+The archive also holds `scrumia-spec`, the former name of `scrumia spec`. That name is going away: write `scrumia spec`.
 
 ### What it needs
 
@@ -141,7 +141,7 @@ The window, from a clone; [what each system needs](../studio/README.md#window) i
 cargo run --release --manifest-path studio/Cargo.toml -p scrumia-studio -- <folder of the project>
 ```
 
-Without the window, `scrumia-spec export studio.html` writes the same screens in one read-only page to send to somebody.
+Without the window, `scrumia spec export studio.html` writes the same screens in one read-only page to send to somebody.
 
 ## Noticing what is already written
 
