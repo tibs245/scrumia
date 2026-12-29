@@ -6,7 +6,8 @@ here. What this gate keeps is what no surface applies — specs/bricks/feature/m
 BR-5, and main() names each residue where it sits.
 
 Run from the repo root: python3 tools/validate.py
-Exit code 0 when everything passes, 1 otherwise. No dependencies.
+Exit code 0 when everything passes, 1 otherwise. Needs the `scrumia` command, which
+`cargo build --manifest-path studio/Cargo.toml` builds and this finds by itself.
 """
 
 import json
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_features_index as bfi  # noqa: E402
+import started  # noqa: E402,F401 - points the published names at the binary built here
 
 ROOT = Path(__file__).resolve().parent.parent
 ERRORS: list[str] = []
@@ -126,6 +128,9 @@ def check_module_anatomy() -> None:
             error(f"{rel}: scrumia-module failed to run — {exc}")
             continue
         reason = result.stderr.strip() or "no reason given"
+        if result.returncode == 127:  # no binary: every other module would say so again
+            error(f"{reason}\nIn this repository: cargo build --manifest-path studio/Cargo.toml")
+            return
         try:
             verdict = json.loads(result.stdout)
         except json.JSONDecodeError:

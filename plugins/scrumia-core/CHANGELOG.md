@@ -9,6 +9,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - Each release holds `scrumia` for Linux on x64 and ARM, macOS and Windows, and
   [one line installs it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
   on each.
+- `scrumia module check` gives the verdict of `scrumia-module check`.
+### Changed
+- **Breaking**: `scrumia-module` runs the `scrumia` command, to install apart, and no longer needs
+  Python. Missing, it exits 127 and says how to get it. Its findings, JSON and exit codes are the
+  same; only the reason a file cannot be read or is not JSON is in other words.
 
 ## [0.5.1] - 2026-12-28
 ### Changed

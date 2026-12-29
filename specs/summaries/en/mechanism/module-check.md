@@ -11,16 +11,16 @@
 - `what-is-a-module` [27c428fd]: A directory is a module if, and only if, it holds the `.claude-plugin/plugin.json` manifest. Otherwise it is refused.
 - `not-a-linter-nor-the-gate, not-the-compositions-question` [867f3722]: Out of scope: it is not a language linter, nor the marketplace gate, and it does not say whether a module should be chosen.
 - `reported-with-the-rule-and-its-url` [a19aa4fd]: A finding cites its rule by qualified identifier, and any document cited by a full absolute address.
-- `the-command` [7053b4ee]: The `scrumia-module check` command judges one module, the working directory by default, and `--json` gives the same verdict unrendered.
+- `the-command` [c1fb7b60]: The `scrumia-module check` command judges one module, the working directory by default, and `--json` gives the same verdict unrendered. `scrumia module check` answers the same.
 - `reached-by-name` [43b683f5]: Callers use the name published on PATH, never a path to the module. Installing the module is enough.
 - `exit-0, exit-3` [6ec0d719]: Code 0 means a conforming module, code 3 a module fully read with findings.
-- `exit-1, exit-2, codes-not-free-to-reassign` [e419175a]: Code 1 means the tool failed, code 2 a bad call, as everywhere else. These codes are never reassigned.
+- `exit-1, exit-2, codes-not-free-to-reassign` [5bd365bb]: Code 1 means the tool failed or is too old, code 2 a bad call, as everywhere else. Code 127 means the command is not installed. These codes are never reassigned.
 - `exit-4` [fb710764]: Code 4 means the target has no module manifest. It must never pass as clean, nor count as a finding.
-- `non-zero-is-not-a-finding` [5ee660bd]: A non-zero code is not a finding: a missing tool and a faulty module mean opposite things.
+- `non-zero-is-not-a-finding` [0d0a52c4]: A non-zero code is not a finding: a missing command and a faulty module mean opposite things.
 - `the-envelope` [043327cb]: The JSON has fixed fields: `ok`, `state`, `module` and `findings`, each finding carrying module, file, rule and message.
 - `state-is-authoritative` [4ad3694d]: Only `state` gives the outcome. A caller never infers it from an empty findings list.
 - `only-the-process-boundary` [25ba6418]: The check is used only through its exit code and its JSON, never as a library.
-- `reached-in-ci` [156721ca]: On the automatic server, the command is built first, then the store's gate runs the check from this project's files.
+- `reached-in-ci` [3debd222]: On the automatic server, the command is built first, then the store's gate runs the check from this project's files. On your machine, it uses the command you built, or says how to build it.
 - `one-module-per-run` [5cedc7be]: The check runs on one module at a time, the loop lives in the caller, and code 4 or 1 never counts as a finding.
 - `five-outcomes` [e0c3aa7b]: The check tells five outcomes apart: conforming, faulty, not a module, bad call and tool failure, and the JSON names each.
 - `finds-something-on-malformed-modules` [d9c62319]: A module made faulty on purpose gets findings, each naming a module and a file that exist.

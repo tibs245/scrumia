@@ -30,6 +30,7 @@ marketplace's own manifests on demand, rather than by memorizing a table that go
 | `scrumia` | Published on `PATH`. Runs the `scrumia` command, compiled and installed apart: `scrumia --help` lists what it does. It is looked for in `SCRUMIA_BIN`, then on `PATH`, then in Cargo's folder; when it is missing or too old, this says how to get it and downloads nothing. |
 | `scrumia-extends` | Published on `PATH`. Prints, for one register, every directive the installed modules contribute — name, type, required or not, one line, the file to open. `--list` names every open register; `--modules` says where each declared module resolved from, of the three places one may live, its version and the later one its marketplace offers; `--check` reports a declared dependency nothing satisfies; `--claims` reconciles what `CLAUDE.md` says about the composition against what resolves for whoever runs it; `--unread` lists what a person has to read of a module from elsewhere, whose directives are withheld until then. |
 | `scrumia-accept-module` | Published on `PATH`. Keeps the yes of the person who read such a module, in their words, in `.scrumia/read-modules.json`. |
+| `scrumia-module` | Published on `PATH`. `scrumia-module check` says whether a module meets the anatomy a program can decide from its files. It runs `scrumia module check`, so it needs the `scrumia` command. |
 | `scrumia-module-audit` | Audits one module against the anatomy rules a program cannot decide from its tree — one concern per file, an index that carries content, and the README's optional sections against what the module actually reads and needs. Reports in the same finding shape as `scrumia-module check --json`. |
 | `scrumia-place` | Routes something learned during a run to exactly one destination — a module, this project, a feature, a ticket, the change itself, or agent memory — and bounds memory by the handover test. It names a destination; whatever owns it does the writing. |
 | `/next` | Reads the composition and the tracker, and recommends the next workflow step. Recommends; launches nothing. |
@@ -51,6 +52,6 @@ marketplace: `trusted` (nothing to read) or `read` (a person reads at each updat
 
 ## What it expects to find
 
-A git repository; `jq`; either `yq` or `python3` with PyYAML, to parse the config. A
+A git repository; the `scrumia` command, for `scrumia` and `scrumia-module`; `jq`; either `yq` or `python3` with PyYAML, to parse the config. A
 `gh`-authenticated remote if the tracker slot is filled by a GitHub-based module —
 degrades to "no issues, no board" rather than failing if it isn't.

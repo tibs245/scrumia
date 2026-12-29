@@ -13,16 +13,16 @@
 - `what-is-a-module` [324b8c0b]: Un dossier est un module si, et seulement si, il contient la fiche `.claude-plugin/plugin.json`. Sinon il est refusé.
 - `not-a-linter-nor-the-gate, not-the-compositions-question` [780dfc83]: Hors champ : le contrôle n'est ni un linter, ni la porte du marché, et ne dit pas si un module doit être choisi.
 - `reported-with-the-rule-and-its-url` [25e2e79e]: Un constat cite sa règle par son identifiant qualifié, et tout document cité par une adresse absolue complète.
-- `the-command` [2e2267a9]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme.
+- `the-command` [02979e75]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme. `scrumia module check` répond la même chose.
 - `reached-by-name` [21a3d0a4]: Un appelant utilise le nom publié sur PATH, jamais un chemin vers le module. Il suffit que le module soit installé.
 - `exit-0, exit-3` [23a07e34]: Le code 0 veut dire module conforme, le code 3 module lu en entier avec des constats.
-- `exit-1, exit-2, codes-not-free-to-reassign` [469818c4]: Le code 1 signifie échec de l'outil, le code 2 un mauvais appel, comme partout ailleurs. Ces codes ne sont jamais réaffectés.
+- `exit-1, exit-2, codes-not-free-to-reassign` [e88b7dd3]: Le code 1 signifie que l'outil a échoué ou qu'il est trop ancien, le code 2 un mauvais appel, comme partout ailleurs. Le code 127 signifie que la commande n'est pas installée. Ces codes ne sont jamais réaffectés.
 - `exit-4` [91f2826f]: Le code 4 signifie que la cible n'a pas de fiche de module. Elle ne doit jamais passer pour propre ni pour un constat.
-- `non-zero-is-not-a-finding` [72c8174d]: Un code non nul n'est pas un constat : un outil manquant et un module fautif ont des sens opposés.
+- `non-zero-is-not-a-finding` [0f0182ed]: Un code non nul n'est pas un constat : une commande manquante et un module fautif ont des sens opposés.
 - `the-envelope` [00d02c34]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.
 - `state-is-authoritative` [7f39aab1]: Seul `state` donne le résultat : un appelant ne le déduit jamais de l'absence de constats.
 - `only-the-process-boundary` [32a35449]: Le contrôle ne s'utilise que par son code de sortie et son JSON, jamais comme bibliothèque.
-- `reached-in-ci` [b3daf893]: Sur le serveur automatique, la commande est d'abord construite, puis la porte de la boutique lance le contrôle depuis les fichiers du projet.
+- `reached-in-ci` [3f2af61f]: Sur le serveur automatique, la commande est d'abord construite, puis la porte de la boutique lance le contrôle depuis les fichiers du projet. Sur votre machine, elle prend la commande que vous avez construite, ou dit comment la construire.
 - `one-module-per-run` [83638ba2]: Le contrôle tourne sur un module à la fois, la boucle est chez l'appelant, et un code 4 ou 1 n'est jamais compté comme constat.
 - `five-outcomes` [70172245]: Le contrôle distingue cinq issues : conforme, fautif, pas un module, mauvais appel et échec, et le JSON les nomme.
 - `finds-something-on-malformed-modules` [fe126412]: Un module fautif exprès reçoit des constats, et chacun nomme un module et un fichier qui existent.
