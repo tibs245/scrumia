@@ -12,10 +12,10 @@
 - uses: constraint/module-lanes
 - uses: constraint/kotlin-language-lane
 - uses: mechanism/composition-preset
+- uses: mechanism/command-line
 - implemented: plugins/scrumia-core
 - impact: 3
 - usage: 4
-- uses: mechanism/command-line
 
 ## Why
 
