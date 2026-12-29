@@ -24,7 +24,18 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Refuse a tag that is not the version of the studio
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' studio/Cargo.toml | head -1)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, and studio/Cargo.toml says $version"; exit 1; }
+
   pack:
+    needs: version
     strategy:
       fail-fast: false
       matrix:
@@ -39,11 +50,6 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Refuse a tag that is not the version of the studio
-        if: github.ref_type == 'tag'
-        run: |
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' studio/Cargo.toml | head -1)
-          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, and studio/Cargo.toml says $version"; exit 1; }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
@@ -145,6 +151,7 @@ jobs:
 
   # The command alone: the window is not published for this system.
   command-linux-arm64:
+    needs: version
     runs-on: ubuntu-22.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
