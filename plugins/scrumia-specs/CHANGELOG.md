@@ -9,6 +9,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   and exit codes are the same, and `SCRUMIA_SPEC_BIN` still points at a build of the engine.
 ### Deprecated
 - `scrumia-spec`: use `scrumia spec`. The name still works, and is removed two releases after this one.
+### Removed
+- The archives `scrumia-spec-<system>` of a release: take `scrumia-<system>`, which also holds
+  `scrumia-spec` until that name goes. A script that downloads the former ones has to change the address.
 
 ## [1.0.0] - 2026-12-28
 ### Added
