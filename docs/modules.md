@@ -40,7 +40,7 @@ Specs as small files that include each other, or one directory per feature for t
 | `scrumia-decision` | Records a question, its answer and why, and finds what was already settled |
 
 **What it assumes**: specs live in the repo, next to the code.
-**What it costs**: a command to build, [`scrumia-spec`](studio.md#installing-it), and care when a shared brick changes: it changes everywhere.
+**What it costs**: a command to install, [`scrumia`](studio.md#installing-it), and care when a shared brick changes: it changes everywhere.
 
 ## `scrumia-github-project` — `tracker` slot
 

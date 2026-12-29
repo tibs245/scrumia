@@ -78,7 +78,7 @@ def stand_in(shipped: Path, words: list[str], made: Path) -> Path:
         (copy / beside.name).symlink_to(beside)
     file = copy / shipped.name
     file.write_text(f'#!/bin/sh\nmodule=$(cd -- "${{0%/*}}/.." && pwd)\n'
-                    f'exec {shlex.quote(str(binary()))} --called-from "$module" {shlex.join(words)} "$@"\n', encoding="utf-8")
+                    f'exec {shlex.quote(str(binary()))} --called-from "$module" --called-as {shlex.quote(shipped.name)} {shlex.join(words)} "$@"\n', encoding="utf-8")
     file.chmod(0o755)
     return file
 

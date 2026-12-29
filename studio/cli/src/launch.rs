@@ -1,4 +1,4 @@
-//! What a published name says before the command: where it is, and the oldest binary it accepts.
+//! What a published name says before the command: what it is, where it is, and the oldest binary it accepts.
 
 use std::path::PathBuf;
 
@@ -6,7 +6,7 @@ const UPDATE: &str = "Update it from
 
   https://github.com/tibs245/scrumia/releases/latest
 
-or, with Rust on this machine:
+or, with Rust and Node 22 on this machine:
 
   cargo install --git https://github.com/tibs245/scrumia scrumia";
 
@@ -15,6 +15,7 @@ type Version = [u64; 3];
 #[derive(Default)]
 pub struct Launch {
     pub called_from: Option<PathBuf>,
+    pub called_as: Option<String>,
     needs: Option<Version>,
     /// The command and what follows it.
     pub words: Vec<String>,
@@ -28,6 +29,7 @@ impl Launch {
             let mut value = || words.next().ok_or(format!("{word} needs a value"));
             match word.as_str() {
                 "--called-from" => launch.called_from = Some(value()?.into()),
+                "--called-as" => launch.called_as = Some(value()?),
                 "--needs" => {
                     let oldest = value()?;
                     launch.needs = Some(version(&oldest).ok_or(format!("--needs takes a version such as 1.2.0, not `{oldest}`"))?);
@@ -39,6 +41,11 @@ impl Launch {
             }
         }
         Ok(launch)
+    }
+
+    /// Asked by a name that existed before `scrumia`, which keeps its own help and refusals.
+    pub fn by_its_former_name(&self) -> bool {
+        self.called_as.as_deref().is_some_and(|name| name != "scrumia")
     }
 
     /// Why this binary, of this version, does not answer; none when it does.
@@ -87,8 +94,15 @@ mod tests {
 
     #[test]
     fn the_words_of_a_command_are_left_to_it() {
-        let launch = asked("--called-from /a/scrumia-core rules --needs nothing");
+        let launch = asked("--called-from /a/scrumia-core --called-as scrumia-extends rules --needs nothing");
         assert_eq!(launch.words, ["rules", "--needs", "nothing"]);
         assert_eq!(launch.called_from, Some("/a/scrumia-core".into()));
+        assert!(launch.by_its_former_name());
+    }
+
+    #[test]
+    fn the_name_of_the_command_is_not_a_former_one() {
+        assert!(!asked("--called-as scrumia rules").by_its_former_name());
+        assert!(!asked("rules").by_its_former_name());
     }
 }

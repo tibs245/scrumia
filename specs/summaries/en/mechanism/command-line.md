@@ -1,6 +1,6 @@
 - `value` [fa9c569c]: The tools work on any system with nothing to set up first, and give people and agents the same answer.
 - `one-binary` [361a7d2d]: All the tools are one program, `scrumia`, with one version for each system.
-- `commands-by-need` [9224552f]: Commands are named after what you want to do. You learn one name.
+- `commands-by-need` [4d70b045]: Commands are named after what you want to do. You learn one name. `hook` is for the modules, not for you.
 - `help-at-every-level` [628ac49e]: Each level of help says what it does and what comes under it.
 - `readable-by-an-agent` [947c63e3]: Answers can be read by a program, and an error says what to run next.
 - `one-check` [27a8a4bc]: One command runs every check before sending work.
@@ -8,11 +8,11 @@
 - `through-the-composed-module` [1dc400d7]: A ticket command goes through the tracker your project chose, and says when there is none.
 - `a-tracker-declares-its-command` [4bf27439]: A tracker from another author says which of its commands answers. Two answers are refused.
 - `a-library-for-each-domain` [895dbcf1]: The logic lives in shared parts, which the studio uses too.
-- `names-are-kept` [dd06f399]: The old command names still work. `scrumia-spec` stays for two releases.
+- `names-are-kept` [d710dab7]: The old command names still work. `scrumia-spec` stays for two releases.
 - `missing-binary-is-said` [af7fa61a]: The program is required. When it is missing, you are told how to install it, and nothing is downloaded.
 - `version-is-checked` [08ccf06c]: A program too old is refused, with the way to update it.
-- `binary-found-in-order` [4ca1ceb6]: You can say which program to use. Otherwise it is looked for in the usual places.
-- `refusals-by-exit-code` [1bdb5ed9]: A missing program, one too old and an unknown command are told apart by a number.
+- `binary-found-in-order` [525d5ffe]: You can say which program to use. Otherwise, or if that one is not there, it is looked for in the usual places.
+- `refusals-by-exit-code` [1bdb5ed9]: A missing program, one too old and an unknown command each have their own exit code.
 - `published-for-each-system` [61f2d174]: The command is published for Linux, including ARM, macOS and Windows.
 - `released-with-the-binary` [2e42f328]: A module needing the program reaches your project only once the program is published.
 - `found-outside-a-session` [66931420]: The command finds the modules even outside an agent's session.
@@ -20,7 +20,7 @@
 - `small-scripts-too` [1fa0e0ff]: The small scripts are moved too.
 - `same-answer` [0b4de961]: A moved tool gives the same results as before.
 - `nothing-else-installed` [387a68be]: With the program and Git alone, a tool answers.
-- `found-from-the-help` [cead0573]: Every command is listed in the help with an example.
+- `found-from-the-help` [e447728e]: Every command is listed in the help, with an example except under `scrumia spec`.
 - `no-module-answers` [52b394d4]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
 - `same-outside-a-session` [05835f28]: Outside a session, you get the same rules.

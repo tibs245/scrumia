@@ -72,6 +72,6 @@ questions for the whole project; the mandatory four ignore it.
 ## What it expects to find
 
 Specs living in-repo, next to the code, not in a separate repository. For composed specs,
-the `scrumia-spec` engine. For the per-feature format, a global index at
+the `scrumia` command, which `scrumia-spec` runs. For the per-feature format, a global index at
 the root of `specs_root` — `scrumia-specs-find` falls back to walking the tree and reports
 the gap if it is missing.

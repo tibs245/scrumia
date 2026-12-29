@@ -2,7 +2,7 @@
 
 - `value` [cb225011]: Les outils marchent sur tout système sans rien préparer, et donnent la même réponse aux personnes et aux agents.
 - `one-binary` [5f91895b]: Tous les outils sont un seul programme, `scrumia`, avec une version par système.
-- `commands-by-need` [ecc1a915]: Les commandes portent le nom de ce qu'on veut faire. On apprend un seul nom.
+- `commands-by-need` [9b05bcbc]: Les commandes portent le nom de ce qu'on veut faire. On apprend un seul nom. `hook` sert aux modules, pas à vous.
 - `help-at-every-level` [f9e3ee06]: Chaque niveau d'aide dit ce qu'il fait et ce qu'il contient.
 - `readable-by-an-agent` [ebe27d00]: Les réponses sont lisibles par un programme, et une erreur dit quoi lancer ensuite.
 - `one-check` [157b18cc]: Une commande lance tous les contrôles avant d'envoyer le travail.
@@ -10,11 +10,11 @@
 - `through-the-composed-module` [b2646f5c]: Une commande de ticket passe par le suivi choisi par le projet, et dit quand il n'y en a pas.
 - `a-tracker-declares-its-command` [5ab8415a]: Le suivi d'un autre auteur dit laquelle de ses commandes répond. Deux réponses sont refusées.
 - `a-library-for-each-domain` [92fb92cb]: La logique vit dans des parties partagées, que le studio utilise aussi.
-- `names-are-kept` [67b7fad2]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
+- `names-are-kept` [d6054848]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
 - `missing-binary-is-said` [157f50dd]: Le programme est obligatoire. S'il manque, on vous dit comment l'installer, et rien n'est téléchargé.
 - `version-is-checked` [3eb4fe55]: Un programme trop ancien est refusé, avec la façon de le mettre à jour.
-- `binary-found-in-order` [914b14f9]: On peut dire quel programme utiliser. Sinon, il est cherché aux endroits habituels.
-- `refusals-by-exit-code` [79528cca]: Un programme absent, un trop ancien et une commande inconnue se distinguent par un numéro.
+- `binary-found-in-order` [1261a6b1]: On peut dire quel programme utiliser. Sinon, ou s'il n'y est pas, il est cherché aux endroits habituels.
+- `refusals-by-exit-code` [9ec0a5b0]: Un programme absent, un trop ancien et une commande inconnue ont chacun leur code de sortie.
 - `published-for-each-system` [55afbc7d]: La commande est publiée pour Linux, ARM compris, macOS et Windows.
 - `released-with-the-binary` [ba2a751b]: Un module qui a besoin du programme n'arrive dans votre projet qu'une fois celui-ci publié.
 - `found-outside-a-session` [80d2bc27]: La commande trouve les modules même hors d'une session d'agent.
@@ -22,7 +22,7 @@
 - `small-scripts-too` [8e5aefb0]: Les petits scripts sont déplacés aussi.
 - `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
 - `nothing-else-installed` [e4aca76d]: Avec le programme et Git seuls, un outil répond.
-- `found-from-the-help` [520a0716]: Chaque commande figure dans l'aide avec un exemple.
+- `found-from-the-help` [e11c170d]: Chaque commande figure dans l'aide, avec un exemple sauf sous `scrumia spec`.
 - `no-module-answers` [5aa65cd3]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
 - `same-outside-a-session` [e62b2b2f]: Hors d'une session, on obtient les mêmes règles.

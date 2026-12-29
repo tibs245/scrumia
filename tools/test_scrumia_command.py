@@ -19,7 +19,7 @@ from started import WORDS, binary, stand_in
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = "scrumia-specs/bin/scrumia-spec"
-OWN = re.compile(r"^(name=.*|needs=.*|words=.*)$", re.M)
+OWN = re.compile(r"\n# This name had a program of its own.*?\nif .*?\n", re.S)
 LAUNCHERS = sorted(p for p in ROOT.glob("plugins/*/*/*")
                    if p.is_file() and p.parent.name in ("bin", "scripts")
                    and re.search(r"^needs=", p.read_text(encoding="utf-8"), re.M))
@@ -35,7 +35,7 @@ def check(name: str, ok: bool, detail: object = "") -> None:
 def run(file: Path, *args: str, path: tuple = (), home: Path = Path("/nowhere"), **env: str) -> tuple[int, str, str]:
     """With nothing from this machine but the folders of the system."""
     folders = os.pathsep.join([*map(str, path), "/usr/bin", "/bin"])
-    done = subprocess.run([str(file), *args], cwd=ROOT, capture_output=True, text=True, timeout=60,
+    done = subprocess.run([str(file), *args], cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60,
                           env={"PATH": folders, "HOME": str(home), **env})
     return done.returncode, done.stdout, done.stderr
 
@@ -51,6 +51,10 @@ def binary_absent(launcher: Path, tmp: Path) -> None:
     check("without the binary it exits 127", (code, out) == (127, ""), (code, out))
     check("and says how to install it", "releases/latest" in err and "cargo install" in err, err)
     check("and starts nothing that downloads", not called.exists())
+    code, _, err = run(launcher, "check", path=(stubs,), home=tmp, SCRUMIA_BIN="/not/there")
+    check("a SCRUMIA_BIN that leads nowhere is named", code == 127 and "/not/there" in err, err)
+    name = re.search(r"^name=(.*)$", launcher.read_text(encoding="utf-8"), re.M)
+    check("it says its own name", name is not None and name[1] == launcher.name, name)
 
 
 def found(launcher: Path, tmp: Path) -> None:
@@ -80,7 +84,7 @@ def found(launcher: Path, tmp: Path) -> None:
 
 def same_way(launcher: Path) -> None:
     """The way to the binary is written once in each module, since none may reach into another."""
-    way = lambda p: OWN.sub("", p.read_text(encoding="utf-8")).split("module=$(", 1)[1].split("cat >&2", 1)[0]
+    way = lambda p: OWN.sub("", p.read_text(encoding="utf-8")).split("here=", 1)[1].split("\nor point", 1)[0]
     check("it looks for the binary as the others do", way(launcher) == way(ROOT / "plugins/scrumia-core/bin/scrumia"))
 
 
@@ -91,6 +95,9 @@ def two_names() -> None:
         check(" ".join(asked) or "no word", run(binary(), "spec", *asked) == run(engine, *asked))
     code, out, err = run(ROOT / "plugins" / SPEC, "list", SCRUMIA_SPEC_BIN=str(engine))
     check("SCRUMIA_SPEC_BIN still answers", code == 0 and "mechanism/command-line" in out, err)
+    launcher = ROOT / "plugins" / SPEC
+    code, _, _ = run(launcher, "list", SCRUMIA_SPEC_BIN=str(launcher))
+    check("SCRUMIA_SPEC_BIN at the launcher itself does not loop", code == 127, code)
 
 
 def as_the_binary() -> None:
