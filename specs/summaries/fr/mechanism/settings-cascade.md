@@ -27,11 +27,11 @@
 - `nest-closes-consumers-first` [049b74f7]: Une ancienne rubrique se ferme d'abord chez les modules qui la lisent, puis chez le résolveur, selon les règles de version.
 - `later-layer-wins` [a18b4d6b]: La couche locale l'emporte, puis les paramètres du module, puis les réglages communs. Cet ordre est écrit là où sont les couches.
 - `shared-key-stays-in-the-base` [436ac409]: Une clé que plusieurs modules lisent reste dans les réglages communs, et tous la voient sans qu'il faille la déplacer.
-- `raw-read-misses-overrides` [a1e7e813]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
-- `unresolved-says-so` [6f0b1708]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
-- `diagnostic-still-runs` [b8e20f5c]: Une commande de contrôle tourne encore quand les réglages sont illisibles, et signale le problème.
-- `shape-never-outranks-layer` [465c4739]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
-- `both-shapes-in-one-layer` [383c3c01]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.
-- `finished-migration-resolves` [3050881d]: Un module qui nomme une ancienne rubrique, que nulle couche ne porte, se résout quand même, sans rien en tirer.
-- `bare-key-defers, all-bare-layer-not-named` [aa300e79]: Une clé nue n'est pas une valeur : la couche dessous répond. Une couche de clés nues seules n'est pas citée parmi celles qui ont répondu.
+- `raw-read-misses-overrides` [3a89d08e]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
+- `unresolved-says-so` [2c67f411]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
+- `diagnostic-still-runs` [77c8af03]: Une commande de contrôle tourne encore quand les réglages sont illisibles, et signale le problème.
+- `shape-never-outranks-layer` [5d6727ee]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
+- `both-shapes-in-one-layer` [388b6a5a]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.
+- `finished-migration-resolves` [401b7e60]: Un module qui nomme une ancienne rubrique, que nulle couche ne porte, se résout quand même, sans rien en tirer.
+- `bare-key-defers, all-bare-layer-not-named` [fbba9041]: Une clé nue n'est pas une valeur : la couche dessous répond. Une couche de clés nues seules n'est pas citée parmi celles qui ont répondu.
 - `bare-cell-defers` [65ce6754]: Une cellule nue d'un tableau laisse répondre la couche dessous, alors qu'une cellule écrite vide, elle, répond.

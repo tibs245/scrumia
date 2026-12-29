@@ -16,8 +16,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "scrumia-maturity"
+COMMAND = started("scrumia-maturity/bin/scrumia-maturity")
 STUDIO = json.loads((PLUGIN / "studio.json").read_text(encoding="utf-8"))
 ASPECTS = ["contracts", "duplication", "security", "observability", "performance", "reliability",
            "maintainability", "personal-data", "accessibility", "errors"]
@@ -110,13 +113,13 @@ def run(*args: str, board: str | None = None, engine: bool = True) -> tuple[int,
             name("scrumia-spec", 'echo "$*"; case "$*" in *"--bugs -") cat ;; esac')
         if board is not None:
             name("scrumia-board", board)
-        done = subprocess.run(["/bin/bash", str(PLUGIN / "bin/scrumia-maturity"), *args], capture_output=True, text=True,
+        done = subprocess.run(["/bin/bash", str(COMMAND), *args], capture_output=True, text=True,
                               timeout=30, env={**os.environ, "PATH": tmp})
         return done.returncode, done.stdout, done.stderr
 
 
 def test_the_command() -> None:
-    check("it can be run", os.access(PLUGIN / "bin/scrumia-maturity", os.X_OK))
+    check("it can be run", os.access(COMMAND, os.X_OK))
     answer = '{"ok": true, "since": "2027-01-01T10:00:00Z", "bugs": []}'
     code, out, _ = run("feature/till", "--json", board=f"[ \"$*\" = 'bugs --recent' ] && echo '{answer}'")
     check("the recent bugs reach the engine", (code, out) == (0, f"maturity feature/till --json --bugs -\n{answer}\n"), out)

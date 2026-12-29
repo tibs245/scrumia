@@ -1,0 +1,10 @@
+[package]
+name = "code"
+description = "Where a file belongs, and the words the code uses"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

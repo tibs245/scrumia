@@ -1,0 +1,10 @@
+[package]
+name = "model-choice"
+description = "Which model a ticket runs on, from its size and its risk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

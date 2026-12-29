@@ -1,0 +1,19 @@
+[package]
+name = "scrumia"
+description = "The tools of ScrumIA as one command"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+# Every domain is here from the start: a tool is ported in its own library and its own command file.
+[dependencies]
+code = { path = "../code" }
+composition = { path = "../composition" }
+model-choice = { path = "../model-choice" }
+module-check = { path = "../module-check" }
+tracker = { path = "../tracker" }
+scrumia-spec = { path = "../engine" }

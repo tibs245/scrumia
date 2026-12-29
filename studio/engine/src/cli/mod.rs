@@ -4,11 +4,11 @@ mod read;
 mod verify;
 mod write;
 
-use scrumia_spec::index::Patience;
-use scrumia_spec::model::Model;
-use scrumia_spec::near::Written;
-use scrumia_spec::project::find_root;
-use scrumia_spec::{module, proposal, Project};
+use crate::index::Patience;
+use crate::model::Model;
+use crate::near::Written;
+use crate::project::find_root;
+use crate::{module, proposal, Project};
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -101,9 +101,8 @@ pub struct Args {
 }
 
 impl Args {
-    pub fn parse() -> Result<Self, String> {
+    fn parse(mut it: impl Iterator<Item = String>) -> Result<Self, String> {
         let mut a = Args { words: vec![], options: vec![], json: false, full: false, flat: false };
-        let mut it = std::env::args().skip(1);
         while let Some(w) = it.next() {
             match w.as_str() {
                 "--json" => a.json = true,
@@ -155,7 +154,7 @@ impl Call {
     pub fn written(&self, project: &Project, patience: Patience) -> Written {
         let told = |done: usize, all: usize| {
             // A line for each batch would fill the memory of the agent that called.
-            if done % 500 < scrumia_spec::model::AT_ONCE {
+            if done % 500 < crate::model::AT_ONCE {
                 let _ = writeln!(std::io::stderr(), "The model has read {done} of {all} sentences.");
             }
         };
@@ -167,7 +166,15 @@ impl Call {
     }
 }
 
-pub fn run(a: Args) -> Result<ExitCode, String> {
+/// What one is told and how it ends, for the words that follow the name of the command.
+pub fn answer(words: impl Iterator<Item = String>) -> ExitCode {
+    Args::parse(words).and_then(run).unwrap_or_else(|e| {
+        eprintln!("scrumia-spec: {e}");
+        ExitCode::from(2)
+    })
+}
+
+fn run(a: Args) -> Result<ExitCode, String> {
     let command = a.words.first().cloned().unwrap_or("help".into());
     if matches!(command.as_str(), "help" | "--help" | "-h") {
         say!("{HELP}");

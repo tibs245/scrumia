@@ -36,9 +36,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "scrumia-functional-programming"
-SCRIPT = PLUGIN / "bin" / "scrumia-functional-programming-check-vocabulary"
+SCRIPT = started("scrumia-functional-programming/bin/scrumia-functional-programming-check-vocabulary")
 EXTENDS = PLUGIN / "extends.json"
 SKILL_DIR = PLUGIN / "skills" / "scrumia-functional-programming"
 RULES_DIR = SKILL_DIR / "rules"

@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia` on PATH runs the `scrumia` command, which is compiled and installed apart. Missing, or
+  older than this module accepts, it says how to get it and downloads nothing. `scrumia spec` answers
+  today; the other commands say `not available yet`.
 
 ## [0.5.1] - 2026-12-28
 ### Changed

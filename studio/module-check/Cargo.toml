@@ -1,0 +1,10 @@
+[package]
+name = "module-check"
+description = "Holds a module to the anatomy every module has"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

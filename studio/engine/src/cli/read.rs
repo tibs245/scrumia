@@ -1,13 +1,13 @@
 //! What only reads the specs.
 
 use super::{clip, get_proposal, json, one, put, say, Call, Done, A_WHILE};
-use scrumia_spec::brick::{self, View};
-use scrumia_spec::decision::State;
-use scrumia_spec::index::Patience;
-use scrumia_spec::maturity::{Level, Recent};
-use scrumia_spec::near::{How, Near, OTHERS, RECORDS};
-use scrumia_spec::project::{fill, Included};
-use scrumia_spec::{
+use crate::brick::{self, View};
+use crate::decision::State;
+use crate::index::Patience;
+use crate::maturity::{Level, Recent};
+use crate::near::{How, Near, OTHERS, RECORDS};
+use crate::project::{fill, Included};
+use crate::{
     contract, decision, icon, language, maturity, module, navigation, news, person, proposal, search, standing, summary, weight, wording,
     Project,
 };
@@ -345,7 +345,7 @@ fn weigh_all(project: &Project) {
 pub fn state(c: &Call) -> Done {
     use standing::Stage;
     let project = &c.project()?;
-    let all = standing::all(project, &scrumia_spec::check::all(project));
+    let all = standing::all(project, &crate::check::all(project));
     let Some(wanted) = c.a.words.get(1) else {
         if c.a.json {
             return json(&all);

@@ -23,8 +23,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
-TOOL = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-module"
+TOOL = started("scrumia-core/bin/scrumia-module")
 FAILURES: list[str] = []
 
 CLEAN, TOOL_FAILED, BAD_USAGE, FINDINGS, NOT_A_MODULE = 0, 1, 2, 3, 4
@@ -78,7 +80,7 @@ def write(path: Path, body: str) -> None:
 
 
 def run(*args: str) -> tuple[int, str, str]:
-    result = subprocess.run([sys.executable, str(TOOL), *args],
+    result = subprocess.run([str(TOOL), *args],
                             capture_output=True, text=True, timeout=60)
     return result.returncode, result.stdout, result.stderr
 

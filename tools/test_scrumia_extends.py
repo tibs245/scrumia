@@ -25,10 +25,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
-TOOL = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-extends"
-MODULE_TOOL = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-module"
-STATUS_TOOL = ROOT / "plugins" / "scrumia-core" / "scripts" / "compose-status.sh"
+TOOL = started("scrumia-core/bin/scrumia-extends")
+MODULE_TOOL = started("scrumia-core/bin/scrumia-module")
+STATUS_TOOL = started("scrumia-core/scripts/compose-status.sh")
 FAILURES: list[str] = []
 
 
@@ -1274,8 +1276,8 @@ def test_a_file_named_like_a_library_is_not_run():
         readers = {
             "scrumia-extends": [TOOL, "--list"],
             "compose-status.sh": [STATUS_TOOL],
-            "scrumia-pick-model": [ROOT / "plugins/scrumia-teams/bin/scrumia-pick-model", "1"],
-            "scrumia-board": [ROOT / "plugins/scrumia-github-project/bin/scrumia-board", "list"],
+            "scrumia-pick-model": [started("scrumia-teams/bin/scrumia-pick-model"), "1"],
+            "scrumia-board": [started("scrumia-github-project/bin/scrumia-board"), "list"],
         }
         for name, command in readers.items():
             subprocess.run(["bash", *map(str, command)], cwd=project, env={**os.environ, "PATH": str(tools), "GH_TOKEN": ""},
@@ -1284,7 +1286,7 @@ def test_a_file_named_like_a_library_is_not_run():
             (project / "sprung").unlink(missing_ok=True)
 
 
-ACCEPT_TOOL = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-accept-module"
+ACCEPT_TOOL = started("scrumia-core/bin/scrumia-accept-module")
 
 
 def test_a_module_from_elsewhere_waits_for_a_person() -> None:

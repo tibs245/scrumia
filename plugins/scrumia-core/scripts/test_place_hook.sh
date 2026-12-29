@@ -5,7 +5,8 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOOK="$HERE/../hooks/place-memory-write.sh"
+# SCRUMIA_TESTED: what to run in its place, such as the binary that replaces it.
+HOOK="${SCRUMIA_TESTED:-$HERE/../hooks/place-memory-write.sh}"
 HOOKS_JSON="$HERE/../hooks/hooks.json"
 FAILURES=0
 BASH=$(command -v bash)

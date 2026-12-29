@@ -24,13 +24,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "scrumia-gradle"
 SKILL_DIR = PLUGIN / "skills" / "scrumia-gradle"
 GUIDES = SKILL_DIR / "guides"
 EXTENDS = PLUGIN / "extends.json"
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
-CHECKER = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-module"
+CHECKER = started("scrumia-core/bin/scrumia-module")
 
 FAILURES: list[str] = []
 
@@ -202,7 +204,7 @@ def ac_5() -> None:
 
     # The procedural check must return clean for this plugin.
     result = subprocess.run(
-        [sys.executable, str(CHECKER), "check", "--json", str(PLUGIN)],
+        [str(CHECKER), "check", "--json", str(PLUGIN)],
         capture_output=True, text=True, timeout=60,
     )
     try:

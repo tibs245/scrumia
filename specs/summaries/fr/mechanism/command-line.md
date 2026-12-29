@@ -13,6 +13,8 @@
 - `names-are-kept` [67b7fad2]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
 - `missing-binary-is-said` [157f50dd]: Le programme est obligatoire. S'il manque, on vous dit comment l'installer, et rien n'est téléchargé.
 - `version-is-checked` [3eb4fe55]: Un programme trop ancien est refusé, avec la façon de le mettre à jour.
+- `binary-found-in-order` [914b14f9]: On peut dire quel programme utiliser. Sinon, il est cherché aux endroits habituels.
+- `refusals-by-exit-code` [79528cca]: Un programme absent, un trop ancien et une commande inconnue se distinguent par un numéro.
 - `published-for-each-system` [55afbc7d]: La commande est publiée pour Linux, ARM compris, macOS et Windows.
 - `released-with-the-binary` [ba2a751b]: Un module qui a besoin du programme n'arrive dans votre projet qu'une fois celui-ci publié.
 - `found-outside-a-session` [80d2bc27]: La commande trouve les modules même hors d'une session d'agent.
@@ -20,8 +22,11 @@
 - `small-scripts-too` [8e5aefb0]: Les petits scripts sont déplacés aussi.
 - `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
 - `nothing-else-installed` [e4aca76d]: Avec le programme et Git seuls, un outil répond.
-- `found-from-the-help` [53916569]: Chaque commande figure dans l'aide avec un exemple.
+- `found-from-the-help` [520a0716]: Chaque commande figure dans l'aide avec un exemple.
 - `no-module-answers` [5aa65cd3]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
 - `same-outside-a-session` [e62b2b2f]: Hors d'une session, on obtient les mêmes règles.
-- `binary-absent` [73062145]: Sans le programme, on vous dit comment l'installer.
+- `binary-absent` [e463bbe5]: Sans le programme, on vous dit comment l'installer.
+- `older-binary-refuses` [bf691dd9]: Un programme trop ancien refuse et dit comment le mettre à jour.
+- `binary-found` [40daaca0]: Le programme est trouvé même derrière un script du même nom.
+- `spec-under-both-names` [2511e8a0]: `scrumia spec` et `scrumia-spec` répondent pareil.

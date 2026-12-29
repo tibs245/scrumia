@@ -1,8 +1,8 @@
 //! What looks for faults, and fails when it finds one.
 
 use super::{json, put, say, Call, Done};
-use scrumia_spec::project::git;
-use scrumia_spec::{branch, check, cross, Project};
+use crate::project::git;
+use crate::{branch, check, cross, Project};
 use std::process::ExitCode;
 
 pub fn all(c: &Call) -> Result<ExitCode, String> {

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
+set -euo pipefail
+
+name=scrumia
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=()    # what `scrumia` is asked when this name is run
+
+module=$(dirname -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")")
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
+
+for binary in "${candidates[@]}"; do
+  [ -f "$binary" ] && [ -x "$binary" ] || continue
+  # A script here is this launcher, or another copy of it: it would call itself for ever.
+  start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$binary" || true
+  [ "$start" = '#!' ] && continue
+  exec "$binary" --called-from "$module" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
+done
+
+cat >&2 <<MSG
+$name: the command \`scrumia\` is not installed on this machine. Download it, and put it in a folder of the PATH:
+
+  https://github.com/tibs245/scrumia/releases/latest
+
+or, with Rust and Node 22 on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia scrumia
+
+or point SCRUMIA_BIN at a build of it.
+MSG
+exit 127
