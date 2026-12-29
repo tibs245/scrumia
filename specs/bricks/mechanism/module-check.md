@@ -38,25 +38,25 @@
 
 ### running: Running the check
 
-- `the-command`: `scrumia-module check [<path>]` judges one module, by default the working directory; `scrumia-module check --json` gives the same verdict unrendered. `check` is a subcommand because `scrumia-board` already has some, and authoring will need a sibling on the same noun rather than a second binary answering about the same object.
+- `the-command`: `scrumia-module check [<path>]` judges one module, by default the working directory; `scrumia-module check --json` gives the same verdict unrendered. It runs `scrumia module check`, whose verdict and codes are the same. `check` is a subcommand because `scrumia-board` already has some, and authoring will need a sibling on the same noun rather than a second binary answering about the same object.
 - `reached-by-name` [BR-7]: `scrumia-core` publishes `scrumia-module` under its `bin/`, on `PATH` for every enabled plugin. A consumer invokes the name and never composes a path into the owning module (`docs/adr/0018-modules-reach-by-name.md`). It works in a project that never heard of this repository: the module being installed is enough.
 - `only-the-process-boundary` answers `maintainability`: The tool speaks through its exit status and `--json`, and a subprocess call is the only integration guaranteed. No consumer depends on the language it is written in. One wanting more than an exit status parses `--json`; importing it as a library would be reaching into another module, which the tool itself reports.
 
 ### exit-codes answers `contracts`: What each exit code means
 
 - `exit-0`: `0`, checked with no finding: the module meets the standard.
-- `exit-1`: `1`, the tool failed: a dependency is missing or an input could not be read.
+- `exit-1`: `1`, the tool failed: an input could not be read, or the binary is older than the module accepts. With no binary at all the name exits `127` (`mechanism/command-line.refusals-by-exit-code`).
 - `exit-2`: `2`, bad usage: an unknown flag or a missing argument.
 - `exit-3`: `3`, checked with findings: the module was fully read and does not meet the standard.
 - `exit-4`: `4`, not a module: the target carries no plugin manifest. A gate that treats it as clean passes the targets most likely to be broken; one that treats it as findings makes an unreadable directory look like a non-conformity.
 - `codes-not-free-to-reassign`: `1` and `2` keep the meaning every name published from a `plugins/*/bin/` gives them (`scrumia-extends` and `scrumia-board` exit `1` from `die()` and `2` from `usage()`), so the two states this tool adds take codes of their own.
-- `non-zero-is-not-a-finding`: A non-zero exit is not a finding: `1` on a missing `jq` and `3` on a malformed module mean opposite things. A gate that branches on truthiness reports a clean module as non-conformant the day a dependency goes missing.
+- `non-zero-is-not-a-finding`: A non-zero exit is not a finding: `127` on a missing binary and `3` on a malformed module mean opposite things. A gate that branches on truthiness reports a clean module as non-conformant the day the binary goes missing.
 
 ## Technical
 
 ### running
 
-- `reached-in-ci`: `tools/validate.py`, its only named consumer, runs in CI, where no harness puts a plugin's `bin/` on `PATH`. CI builds the binary first, and the gate runs the published name by its path in this repository, never by a bare name.
+- `reached-in-ci`: `tools/validate.py`, its only named consumer, runs in CI, where no harness puts a plugin's `bin/` on `PATH`. CI builds the binary first, and the gate runs the published name by its path in this repository, never by a bare name. On someone's machine it takes the binary built in `studio/`, and without one it fails once and says how to build it.
 - `one-module-per-run`: Checking many modules is the consumer's loop, not a batch flag. The gate runs the check once per module and aggregates; any `4` or `1` is a run that could not conclude, reported as such and not folded into the finding count.
 
 ## Criteria

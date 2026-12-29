@@ -20,7 +20,6 @@ pub enum Does {
     /// Its tool is not ported yet.
     NotYet,
     /// Its help is written here, unless it was asked by its former name, which keeps its own.
-    #[allow(dead_code)] // 2026-12-29: for the tools that are ported, none of which is here yet.
     Run(fn(Call) -> ExitCode),
     /// The same, with a help of its own whatever the name.
     RunWithItsHelp(fn(Call) -> ExitCode),
@@ -31,10 +30,9 @@ pub struct Call {
     /// The words after its own name.
     pub args: Vec<String>,
     /// The module whose published name was run; none when the binary was run directly.
-    #[allow(dead_code)] // 2026-12-29: read by the tools that are ported, none of which is here yet.
+    #[allow(dead_code)] // 2026-12-29: for the tools that look around the module, none of which is ported yet.
     pub called_from: Option<PathBuf>,
     /// That name, such as `scrumia-module`: `scrumia` itself when the module published that one.
-    #[allow(dead_code)] // 2026-12-29: as above.
     pub called_as: Option<String>,
 }
 

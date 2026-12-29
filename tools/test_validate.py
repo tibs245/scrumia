@@ -10,6 +10,7 @@ bar from both sides: a rule this gate stopped applying is shown coming back thro
 `scrumia-module`, and one it kept is shown not being asked twice.
 """
 
+import os
 import shutil
 import sys
 import tempfile
@@ -202,6 +203,23 @@ def test_the_gate_says_so_when_the_checker_is_missing() -> None:
         check("the missing checker is reported",
               any("scrumia-module" in e and "missing" in e for e in errors), str(errors))
     finally:
+        shutil.rmtree(tmp)
+
+
+def test_without_the_binary_the_gate_fails_once() -> None:
+    print("no binary to run the checks — an error that says what to do, once and not for each module")
+    tmp = Path(tempfile.mkdtemp())
+    kept = {name: os.environ.get(name) for name in ("SCRUMIA_BIN", "PATH", "HOME", "CARGO_HOME")}
+    try:
+        install_checker(tmp)
+        write_module(tmp)
+        write_module(tmp, "scrumia-other")
+        os.environ.update(SCRUMIA_BIN="/not/there", PATH="/usr/bin:/bin", HOME=str(tmp), CARGO_HOME=str(tmp))
+        errors = run_check(tmp, "check_module_anatomy")
+        check("one error, with the command to run", len(errors) == 1 and "cargo build" in errors[0], str(errors))
+    finally:
+        for name, value in kept.items():
+            os.environ.pop(name) if value is None else os.environ.update({name: value})
         shutil.rmtree(tmp)
 
 
@@ -1051,6 +1069,7 @@ def main() -> int:
                  test_a_conformant_module_produces_no_finding,
                  test_a_delegated_finding_fails_the_gate,
                  test_the_gate_says_so_when_the_checker_is_missing,
+                 test_without_the_binary_the_gate_fails_once,
                  test_a_published_name_resolving_nowhere_is_a_finding,
                  test_a_working_published_name_is_not_flagged,
                  test_a_run_that_could_not_conclude_is_not_read_as_clean,

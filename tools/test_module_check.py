@@ -135,7 +135,7 @@ def test_ac1_verdict_and_five_states(tmp: Path) -> None:
 
 # --------------------------------------------------------------------------- AC-3
 
-def test_ac3_the_owner_is_checked_like_any_other() -> None:
+def test_ac3_the_owner_is_checked_like_any_other(tmp: Path) -> None:
     print("AC-3 — the owner is checked like every other module")
     plugins = sorted(p for p in (ROOT / "plugins").iterdir()
                      if (p / ".claude-plugin" / "plugin.json").is_file())
@@ -150,8 +150,25 @@ def test_ac3_the_owner_is_checked_like_any_other() -> None:
           code in (CLEAN, FINDINGS) and envelope["state"] in ("clean", "findings"), str(code))
     check("a finding against it has the same shape as any other module's",
           all(set(f) == {"module", "file", "rule", "message"} for f in envelope["findings"]))
-    source = TOOL.read_text(encoding="utf-8")
-    check("the tool names no module of its own to skip", "scrumia-core" not in source)
+
+    # The owner itself, spoiled, and judged by the name it ships: then the same files under another name.
+    owner = tmp / "ac3" / "scrumia-core"
+    shutil.copytree(TOOL.parent.parent, owner)
+    (owner / "README.md").unlink()
+    write(owner / "skills" / "scrumia-init" / "SKILL.md", "[gone](nowhere.md)\n[out](../../../out.md)\n")
+    write(owner / "extends.json", "[]")
+    write(owner / "bin" / "scrumia-cannot-run", "")
+    done = subprocess.run([str(owner / "bin" / TOOL.name), "check", str(owner), "--json"],
+                          capture_output=True, text=True, timeout=60)
+    of_owner = json.loads(done.stdout)
+    check("spoiled, it gets a finding for each flaw, from its own copy of the check",
+          done.returncode == FINDINGS and {f["file"] for f in of_owner["findings"]}
+          >= {"README.md", "skills/scrumia-init/SKILL.md", "extends.json", "bin/scrumia-cannot-run"}, messages(of_owner))
+    manifest = json.loads((owner / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    write(owner / ".claude-plugin" / "plugin.json", json.dumps({**manifest, "name": "another"}))
+    _, of_another = verdict(owner)
+    check("the same files under another name get the same findings",
+          [{**f, "module": "another"} for f in of_owner["findings"]] == of_another["findings"], messages(of_another))
 
 
 # --------------------------------------------------------------------------- AC-4
@@ -577,7 +594,7 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="scrumia-module-check."))
     try:
         test_ac1_verdict_and_five_states(tmp)
-        test_ac3_the_owner_is_checked_like_any_other()
+        test_ac3_the_owner_is_checked_like_any_other(tmp)
         test_ac4_neither_surface_writes(tmp)
         test_ac6_no_readme_is_a_finding(tmp)
         test_ac7_required_sections(tmp)
