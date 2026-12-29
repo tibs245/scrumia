@@ -43,7 +43,7 @@
 
 ### commands
 
-- `reader-of-its-own`: The packed studio brings `jaq`, which answers as `jq` does and reads YAML. It passes for `jq` and `yq` for the studio alone, after those of the person, except on Windows. The agents keep using `jq`.
+- `reader-of-its-own`: The packed studio calls the libraries of the tools and brings no `jq` of its own.
 
 ## Criteria
 

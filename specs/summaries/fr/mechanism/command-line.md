@@ -1,0 +1,27 @@
+# Les outils en une seule commande [35e349ac]
+
+- `value` [cb225011]: Les outils marchent sur tout système sans rien préparer, et donnent la même réponse aux personnes et aux agents.
+- `one-binary` [5f91895b]: Tous les outils sont un seul programme, `scrumia`, avec une version par système.
+- `commands-by-need` [ecc1a915]: Les commandes portent le nom de ce qu'on veut faire. On apprend un seul nom.
+- `help-at-every-level` [f9e3ee06]: Chaque niveau d'aide dit ce qu'il fait et ce qu'il contient.
+- `readable-by-an-agent` [ebe27d00]: Les réponses sont lisibles par un programme, et une erreur dit quoi lancer ensuite.
+- `one-check` [157b18cc]: Une commande lance tous les contrôles avant d'envoyer le travail.
+- `says-why` [2b05302d]: Une commande dit ce qui ne va pas dans l'installation et comment réparer.
+- `through-the-composed-module` [b2646f5c]: Une commande de ticket passe par le suivi choisi par le projet, et dit quand il n'y en a pas.
+- `a-tracker-declares-its-command` [5ab8415a]: Le suivi d'un autre auteur dit laquelle de ses commandes répond. Deux réponses sont refusées.
+- `a-library-for-each-domain` [92fb92cb]: La logique vit dans des parties partagées, que le studio utilise aussi.
+- `names-are-kept` [67b7fad2]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
+- `missing-binary-is-said` [157f50dd]: Le programme est obligatoire. S'il manque, on vous dit comment l'installer, et rien n'est téléchargé.
+- `version-is-checked` [3eb4fe55]: Un programme trop ancien est refusé, avec la façon de le mettre à jour.
+- `published-for-each-system` [55afbc7d]: La commande est publiée pour Linux, ARM compris, macOS et Windows.
+- `released-with-the-binary` [ba2a751b]: Un module qui a besoin du programme n'arrive dans votre projet qu'une fois celui-ci publié.
+- `found-outside-a-session` [80d2bc27]: La commande trouve les modules même hors d'une session d'agent.
+- `one-tool-at-a-time` [218010ec]: Les outils sont déplacés un par un, et l'ancien script n'est pas gardé.
+- `small-scripts-too` [8e5aefb0]: Les petits scripts sont déplacés aussi.
+- `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
+- `nothing-else-installed` [e4aca76d]: Avec le programme et Git seuls, un outil répond.
+- `found-from-the-help` [53916569]: Chaque commande figure dans l'aide avec un exemple.
+- `no-module-answers` [5aa65cd3]: Sans suivi, une commande de ticket le dit.
+- `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
+- `same-outside-a-session` [e62b2b2f]: Hors d'une session, on obtient les mêmes règles.
+- `binary-absent` [73062145]: Sans le programme, on vous dit comment l'installer.

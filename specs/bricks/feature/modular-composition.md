@@ -15,6 +15,7 @@
 - implemented: plugins/scrumia-core
 - impact: 3
 - usage: 4
+- uses: mechanism/command-line
 
 ## Why
 

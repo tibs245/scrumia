@@ -1346,5 +1346,3 @@
   - Pas encore un projet ScrumIA ?
 - Or with commands, or with your agent
   - Ou avec des commandes, ou avec votre agent
-- Ship the tools as one Rust command shared with the studio
-  - Livrer les outils en une seule commande Rust partagée avec le studio

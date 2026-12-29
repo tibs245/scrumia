@@ -22,7 +22,7 @@
 - `the-envelope` [00d02c34]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.
 - `state-is-authoritative` [7f39aab1]: Seul `state` donne le résultat : un appelant ne le déduit jamais de l'absence de constats.
 - `only-the-process-boundary` [32a35449]: Le contrôle ne s'utilise que par son code de sortie et son JSON, jamais comme bibliothèque.
-- `reached-in-ci` [dafc88f1]: Sur le serveur automatique, la porte de la boutique lance le contrôle directement depuis les fichiers du projet.
+- `reached-in-ci` [b3daf893]: Sur le serveur automatique, la commande est d'abord construite, puis la porte de la boutique lance le contrôle depuis les fichiers du projet.
 - `one-module-per-run` [83638ba2]: Le contrôle tourne sur un module à la fois, la boucle est chez l'appelant, et un code 4 ou 1 n'est jamais compté comme constat.
 - `five-outcomes` [70172245]: Le contrôle distingue cinq issues : conforme, fautif, pas un module, mauvais appel et échec, et le JSON les nomme.
 - `finds-something-on-malformed-modules` [fe126412]: Un module fautif exprès reçoit des constats, et chacun nomme un module et un fichier qui existent.

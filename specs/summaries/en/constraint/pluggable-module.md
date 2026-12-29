@@ -10,12 +10,12 @@
 - `never-assumes-another` [547edadc]: A module never assumes another's capability is present: if it is missing, it says so, proposes the next step, and does not guess.
 - `cited-by-name` [d6e4af9d]: A module cites another by name, never by a relative path. Nothing turns that name into a module at runtime.
 - `reaches-nothing-outside, another-module-s-file` [a36e0998]: Every reference stays inside its module, or it does not resolve. A file of another module is reached by its published name, never by a path.
-- `running-a-name-is-not-resolving` [29811ef3]: Running a published name is not resolving at runtime: the name is written, fixed, and easy to search for.
+- `running-a-name-is-not-resolving` [f860956a]: Running a published name is not resolving at runtime: the name is written and fixed. `scrumia ticket` alone runs the name the project's tracker declares.
 - `own-configuration-elsewhere` [c59f425a]: Out of scope: a module that cannot read its own settings is a different case, and it stops.
 - `document-of-no-module` [78db5736]: A document belonging to no module is copied in, or cited by its absolute public address.
 - `own-home-rule-restated` [f8b35bfd]: A rule from the module's own project is written out before the link to it, since others may not have that text.
 - `resolves-in-either-layout` [be206e86]: From the installed root, every reference stays inside. Neither a green validator nor a session in the home repository proves anything.
 - `named-gap-then-continues` [506a4458]: A missing capability is reported in a precise message, and the work carries on in degraded mode, with no error and no guessed layout.
-- `reaches-another-by-name` [9e9d5c7f]: A skill reaching another module's capability names that module, never by a path or a runtime call.
+- `reaches-another-by-name` [8f6f7ab4]: A skill reaching another module's capability names that module, never by a path or a runtime call, `scrumia ticket` excepted.
 - `restated-for-a-consumer` [e99078c9]: Someone using the module elsewhere reads the rule in full, without needing the link.
 - `restated-at-home-too` [c0edac56]: Even in the module's own project, the rule is written out, and it matches the linked text.

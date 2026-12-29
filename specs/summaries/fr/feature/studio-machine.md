@@ -15,4 +15,4 @@
 - `another-server` [f4d69f97]: Sa limite : pour le GitHub propre à une entreprise, on se connecte avec la commande de GitHub.
 - `each-with-its-state` [9490fa01]: Une carte par commande : à quoi elle sert, si elle est prête, et sinon la ligne à copier.
 - `said-in-plain-words` [81f5fa34]: L'écran dit ce que le studio lit, écrit et envoie, et où autoriser un dossier.
-- `reader-of-its-own` [6f872335]: Le studio apporte ce qu'il lui faut pour lire les modules.
+- `reader-of-its-own` [77c07fbd]: Le studio partage le code des outils et n'apporte plus de lecteur à lui.

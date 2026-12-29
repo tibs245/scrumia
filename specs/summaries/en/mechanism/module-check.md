@@ -20,7 +20,7 @@
 - `the-envelope` [043327cb]: The JSON has fixed fields: `ok`, `state`, `module` and `findings`, each finding carrying module, file, rule and message.
 - `state-is-authoritative` [4ad3694d]: Only `state` gives the outcome. A caller never infers it from an empty findings list.
 - `only-the-process-boundary` [25ba6418]: The check is used only through its exit code and its JSON, never as a library.
-- `reached-in-ci` [ffd08aad]: On the automatic server, the store's gate runs the check straight from this project's files.
+- `reached-in-ci` [156721ca]: On the automatic server, the command is built first, then the store's gate runs the check from this project's files.
 - `one-module-per-run` [5cedc7be]: The check runs on one module at a time, the loop lives in the caller, and code 4 or 1 never counts as a finding.
 - `five-outcomes` [e0c3aa7b]: The check tells five outcomes apart: conforming, faulty, not a module, bad call and tool failure, and the JSON names each.
 - `finds-something-on-malformed-modules` [d9c62319]: A module made faulty on purpose gets findings, each naming a module and a file that exist.

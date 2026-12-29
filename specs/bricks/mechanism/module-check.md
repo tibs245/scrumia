@@ -56,7 +56,7 @@
 
 ### running
 
-- `reached-in-ci`: `tools/validate.py`, its only named consumer, runs in CI, where no harness puts a plugin's `bin/` on `PATH`. It reaches the tool by its path in this repository, never by a bare name.
+- `reached-in-ci`: `tools/validate.py`, its only named consumer, runs in CI, where no harness puts a plugin's `bin/` on `PATH`. CI builds the binary first, and the gate runs the published name by its path in this repository, never by a bare name.
 - `one-module-per-run`: Checking many modules is the consumer's loop, not a batch flag. The gate runs the check once per module and aggregates; any `4` or `1` is a run that could not conclude, reported as such and not folded into the finding count.
 
 ## Criteria

@@ -13,4 +13,4 @@
 - `another-server` [2b1d08d1]: Its limit: for a company's own GitHub, you sign in with GitHub's command.
 - `each-with-its-state` [c9c102f8]: One card per command: what it is for, whether it is ready, and the line to copy if not.
 - `said-in-plain-words` [1f08c854]: The screen says what the studio reads, writes and sends, and where to allow a folder.
-- `reader-of-its-own` [7c16fb64]: The studio brings what it needs to read the modules.
+- `reader-of-its-own` [aeb742e3]: The studio shares the tools' own code, and brings no reader of its own.

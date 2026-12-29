@@ -1,0 +1,27 @@
+# The tools as one command [35e349ac]
+
+- `value` [fa9c569c]: The tools work on any system with nothing to set up first, and give people and agents the same answer.
+- `one-binary` [361a7d2d]: All the tools are one program, `scrumia`, with one version for each system.
+- `commands-by-need` [9224552f]: Commands are named after what you want to do. You learn one name.
+- `help-at-every-level` [628ac49e]: Each level of help says what it does and what comes under it.
+- `readable-by-an-agent` [947c63e3]: Answers can be read by a program, and an error says what to run next.
+- `one-check` [27a8a4bc]: One command runs every check before sending work.
+- `says-why` [016d8252]: One command says what is wrong with the installation and how to repair it.
+- `through-the-composed-module` [1dc400d7]: A ticket command goes through the tracker your project chose, and says when there is none.
+- `a-tracker-declares-its-command` [4bf27439]: A tracker from another author says which of its commands answers. Two answers are refused.
+- `a-library-for-each-domain` [895dbcf1]: The logic lives in shared parts, which the studio uses too.
+- `names-are-kept` [dd06f399]: The old command names still work. `scrumia-spec` stays for two releases.
+- `missing-binary-is-said` [af7fa61a]: The program is required. When it is missing, you are told how to install it, and nothing is downloaded.
+- `version-is-checked` [08ccf06c]: A program too old is refused, with the way to update it.
+- `published-for-each-system` [61f2d174]: The command is published for Linux, including ARM, macOS and Windows.
+- `released-with-the-binary` [2e42f328]: A module needing the program reaches your project only once the program is published.
+- `found-outside-a-session` [66931420]: The command finds the modules even outside an agent's session.
+- `one-tool-at-a-time` [38c19308]: Tools are moved one at a time, and the old script is not kept.
+- `small-scripts-too` [1fa0e0ff]: The small scripts are moved too.
+- `same-answer` [0b4de961]: A moved tool gives the same results as before.
+- `nothing-else-installed` [387a68be]: With the program and Git alone, a tool answers.
+- `found-from-the-help` [150121ee]: Every command is listed in the help with an example.
+- `no-module-answers` [52b394d4]: Without a tracker, a ticket command says so.
+- `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
+- `same-outside-a-session` [05835f28]: Outside a session, you get the same rules.
+- `binary-absent` [23fe374b]: Without the program, you are told how to install it.
