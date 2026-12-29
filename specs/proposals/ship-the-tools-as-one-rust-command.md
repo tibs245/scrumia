@@ -6,6 +6,7 @@
 - touches: mechanism/find-a-module
 - touches: constraint/pluggable-module
 - touches: feature/studio-machine
+- touches: feature/release-versioning
 - other-words: Could the modules work without Python, bash or jq on the machine?
 - other-words: Peut-on remplacer les scripts par un programme Rust unique, utilisable en ligne de commande et par le studio ?
 
@@ -20,7 +21,7 @@
 - add `mechanism/command-line.one-check` in Rules: One command runs every check the composition has, before a push.
 - add `mechanism/command-line.says-why` in Rules: One command diagnoses the installation: what is missing or not found, why, and how to repair it.
 - add `mechanism/command-line.through-the-composed-module` in Rules: A command that depends on a module goes through the one the project composed: a ticket command supposes no tracker. With no module to answer, it fails and says so.
-- add `mechanism/command-line.a-tracker-declares-its-command` in Rules: A tracker module, of any author, declares the published name that answers `scrumia ticket`, its verbs and the shape of its answers being those of the tracker contract (tibs245/scrumia#409). The command runs the name declared by the module the composition names; two that answer are a conflict, and none is picked.
+- add `mechanism/command-line.a-tracker-declares-its-command` in Rules: A tracker module, of any author, declares the published name that answers `scrumia ticket`, its verbs and the shape of its answers being those of the tracker contract. The command runs the name declared by the module the composition names; two that answer are a conflict, and none is picked.
 - add `mechanism/command-line.a-library-for-each-domain` in Rules: Each domain is a Rust library of its own, holding its logic. The command line only reads its arguments and prints, and the studio calls the library, never a script.
 - add `mechanism/command-line.names-are-kept` in Rules: The names the modules publish under `bin/` are kept and run the binary, with the same arguments, output and exit codes, and each tells the binary which module it was called from. `scrumia-spec` stays a second name of `scrumia spec` for two releases.
 - add `mechanism/command-line.missing-binary-is-said` in Rules: The binary is required. A published name that finds none says how to install it, with one documented command for each system, and downloads nothing on its own.
@@ -39,3 +40,6 @@
 - add `mechanism/command-line.binary-absent` in Criteria (limit): Given no binary on the machine, when a published name is run, then it exits with a failure, says how to install it and downloads nothing.
 - change `constraint/pluggable-module.running-a-name-is-not-resolving` @29811ef3: Running a published name is not the dynamic resolution `docs/adr/0009` rejected: the name is written down, constant and greppable, which a relative path is not. One exception, `scrumia ticket`: it runs the name declared by the tracker module the composition names, which is read from what the project wrote and never guessed.
 - change `feature/studio-machine.reader-of-its-own` @7c16fb64: The packed studio calls the libraries of the tools and brings no `jq` of its own.
+- change `constraint/pluggable-module.reaches-another-by-name` @9e9d5c7f: Given two modules that need to interoperate, for example the tracker's ticket skill reading the specs module's acceptance-file vocabulary, when one module's skill reaches a capability the other provides, then it names the other module in its own prose, in a form the harness resolves, never a relative path, and there is no runtime call, verb, or registry that resolves the name to a module on the agent's behalf, except `scrumia ticket`, as `running-a-name-is-not-resolving` says. Test: none automated. Checked by reading the skill's prose.
+- change `feature/release-versioning.studio-packaged-on-three-systems` @2e1878e2: A tag `v<version>` packages the studio for Linux, macOS and Windows, and the `scrumia` command for these and for Linux on ARM, with `scrumia-spec` as its second name, with the sums that verify them. A tag that is not the version of the studio builds nothing.
+- change `mechanism/module-check.reached-in-ci` @ffd08aad: `tools/validate.py`, its only named consumer, runs in CI, where no harness puts a plugin's `bin/` on `PATH`. CI builds the binary first, and the gate runs the published name by its path in this repository, never by a bare name.
