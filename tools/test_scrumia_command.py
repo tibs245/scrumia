@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Tests the names that start `scrumia`, against mechanism/command-line.
+
+Every file under `bin/` or `scripts/` with a `needs=` line is one, so a tool that is ported is
+tested here without being added. A hook is not: without the binary it lets the write through. The binary itself is tested in studio/cli/tests.
+
+Run from the repo root, once `cargo build --manifest-path studio/Cargo.toml` is done:
+python3 tools/test_scrumia_command.py
+"""
+
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from started import WORDS, binary, stand_in
+
+ROOT = Path(__file__).resolve().parent.parent
+SPEC = "scrumia-specs/bin/scrumia-spec"
+OWN = re.compile(r"^(name=.*|needs=.*|words=.*)$", re.M)
+LAUNCHERS = sorted(p for p in ROOT.glob("plugins/*/*/*")
+                   if p.is_file() and p.parent.name in ("bin", "scripts")
+                   and re.search(r"^needs=", p.read_text(encoding="utf-8"), re.M))
+FAILURES: list[str] = []
+
+
+def check(name: str, ok: bool, detail: object = "") -> None:
+    print(f"  {'ok  ' if ok else 'FAIL'} {name}{'' if ok else f': {detail}'}")
+    if not ok:
+        FAILURES.append(name)
+
+
+def run(file: Path, *args: str, path: tuple = (), home: Path = Path("/nowhere"), **env: str) -> tuple[int, str, str]:
+    """With nothing from this machine but the folders of the system."""
+    folders = os.pathsep.join([*map(str, path), "/usr/bin", "/bin"])
+    done = subprocess.run([str(file), *args], cwd=ROOT, capture_output=True, text=True, timeout=60,
+                          env={"PATH": folders, "HOME": str(home), **env})
+    return done.returncode, done.stdout, done.stderr
+
+
+def binary_absent(launcher: Path, tmp: Path) -> None:
+    called = tmp / "called"
+    stubs = tmp / "stubs"
+    stubs.mkdir(exist_ok=True)
+    for tool in ("curl", "wget", "cargo", "git", "gh"):
+        (stubs / tool).write_text(f"#!/bin/sh\necho {tool} >> '{called}'\n", encoding="utf-8")
+        (stubs / tool).chmod(0o755)
+    code, out, err = run(launcher, "check", path=(stubs,), home=tmp)
+    check("without the binary it exits 127", (code, out) == (127, ""), (code, out))
+    check("and says how to install it", "releases/latest" in err and "cargo install" in err, err)
+    check("and starts nothing that downloads", not called.exists())
+
+
+def found(launcher: Path, tmp: Path) -> None:
+    """Asked for a version no binary has, the answer shows who called and what was asked for."""
+    module = tmp / launcher.parent.parent.name
+    copy = module / launcher.parent.name / launcher.name
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    copy.write_text(re.sub(r"^needs=\S+", "needs=9999.0.0", launcher.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    copy.chmod(0o755)
+    script, there, cargo = tmp / "script", tmp / "there", tmp / "cargo"
+    for folder in (script, there, cargo / "bin"):
+        folder.mkdir(parents=True, exist_ok=True)
+    (script / "scrumia").write_text("#!/bin/sh\necho a script answered\n", encoding="utf-8")
+    (script / "scrumia").chmod(0o755)
+    for folder in (there, cargo / "bin"):
+        if not (folder / "scrumia").exists():
+            (folder / "scrumia").symlink_to(binary())
+    for where, how in (("in SCRUMIA_BIN", {"SCRUMIA_BIN": str(binary())}),
+                       ("on PATH, behind a script of the same name", {"path": (script, there)}),
+                       ("in Cargo's folder", {"path": (script,), "CARGO_HOME": str(cargo)})):
+        code, out, err = run(copy, "check", **how)
+        check(f"the binary is found {where}, and refuses for the module that called it",
+              (code, out) == (1, "") and module.name in err and "9999.0.0" in err, (code, out, err))
+    code, _, err = run(launcher, "--help", SCRUMIA_BIN=str(binary()))
+    check("the binary built here is not too old for it", "or newer" not in err, err)
+
+
+def same_way(launcher: Path) -> None:
+    """The way to the binary is written once in each module, since none may reach into another."""
+    way = lambda p: OWN.sub("", p.read_text(encoding="utf-8")).split("module=$(", 1)[1].split("cat >&2", 1)[0]
+    check("it looks for the binary as the others do", way(launcher) == way(ROOT / "plugins/scrumia-core/bin/scrumia"))
+
+
+def two_names() -> None:
+    print("scrumia spec answers as scrumia-spec")
+    engine = binary().with_name("scrumia-spec")
+    for asked in (["help"], [], ["check"], ["check", "--json"], ["list"], ["show", "mechanism/command-line"], ["refund"], ["list", "--no"]):
+        check(" ".join(asked) or "no word", run(binary(), "spec", *asked) == run(engine, *asked))
+    code, out, err = run(ROOT / "plugins" / SPEC, "list", SCRUMIA_SPEC_BIN=str(engine))
+    check("SCRUMIA_SPEC_BIN still answers", code == 0 and "mechanism/command-line" in out, err)
+
+
+def as_the_binary() -> None:
+    print("a test may start a tool as the binary")
+    with tempfile.TemporaryDirectory() as made:
+        for at, (tool, words) in enumerate(WORDS.items()):
+            shipped = ROOT / "plugins" / tool
+            _, _, err = run(stand_in(shipped, words, Path(made, str(at))), "--help")
+            check(f"{shipped.name}: `scrumia {' '.join(words)}` is a command", "unknown command" not in err, err)
+        file = stand_in(ROOT / "plugins" / SPEC, ["spec"], Path(made, "asked"))
+        check("the binary answers in its place", run(file, "list") == run(binary(), "spec", "list"))
+
+
+def main() -> int:
+    if not binary().is_file():
+        sys.exit(f"{binary()} is not there: cargo build --manifest-path studio/Cargo.toml")
+    check("there are names that start the binary", len(LAUNCHERS) >= 2, LAUNCHERS)
+    for launcher in LAUNCHERS:
+        print(launcher.relative_to(ROOT / "plugins"))
+        with tempfile.TemporaryDirectory() as made:
+            tmp = Path(made).resolve()
+            binary_absent(launcher, tmp)
+            found(launcher, tmp)
+        same_way(launcher)
+    two_names()
+    as_the_binary()
+    print(f"\n{len(FAILURES)} failure(s)" if FAILURES else "\nAll checks passed.")
+    return 1 if FAILURES else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

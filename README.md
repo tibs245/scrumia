@@ -91,7 +91,7 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 
 `scrumia-init` checks all three and tells you what degrades if one is missing.
 
-The specs command, `scrumia-spec`, is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it the specs remain readable files, and nothing checks them.
+The `scrumia` command, which `scrumia-spec` runs, is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it the specs remain readable files, and nothing checks them.
 
 ## What the installation writes
 

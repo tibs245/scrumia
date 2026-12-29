@@ -25,11 +25,11 @@
 - `nest-closes-consumers-first` [b56f94e1]: A retired section closes in the modules that read it first, and in the resolver last, as the version rules set.
 - `later-layer-wins` [c58e8b93]: The local layer wins, then the module's parameters, then shared settings. This order is written where the layers are.
 - `shared-key-stays-in-the-base` [a56c5b3b]: A key several modules read stays in shared settings, and all of them see it without moving it.
-- `raw-read-misses-overrides` [0a3d138f]: A module reading the file itself sees only the shared value, and misses both the module and local overrides.
-- `unresolved-says-so` [df586167]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
-- `diagnostic-still-runs` [3f29334c]: A check-up command still runs when the settings cannot be read, and reports the problem.
-- `shape-never-outranks-layer` [3aa0ce8b]: The higher layer wins whatever shape it uses.
-- `both-shapes-in-one-layer` [095b3f11]: Within one layer, the current shape wins key by key, and the old shape only fills what remains.
-- `finished-migration-resolves` [695a12d3]: A module naming a retired section that no layer carries still resolves, carrying nothing from it.
-- `bare-key-defers, all-bare-layer-not-named` [dcb116c7]: A bare key is not a value, so the layer beneath answers. A layer of only bare keys is not named as having answered.
+- `raw-read-misses-overrides` [9bed33c0]: A module reading the file itself sees only the shared value, and misses both the module and local overrides.
+- `unresolved-says-so` [e2752c64]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
+- `diagnostic-still-runs` [88cf7e79]: A check-up command still runs when the settings cannot be read, and reports the problem.
+- `shape-never-outranks-layer` [638e2b84]: The higher layer wins whatever shape it uses.
+- `both-shapes-in-one-layer` [514262c6]: Within one layer, the current shape wins key by key, and the old shape only fills what remains.
+- `finished-migration-resolves` [952e1a0a]: A module naming a retired section that no layer carries still resolves, carrying nothing from it.
+- `bare-key-defers, all-bare-layer-not-named` [0c7b847f]: A bare key is not a value, so the layer beneath answers. A layer of only bare keys is not named as having answered.
 - `bare-cell-defers` [d30f4e5d]: A bare cell in a table lets the layer beneath answer, while a cell written empty is an answer.

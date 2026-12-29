@@ -60,9 +60,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
-CHECKER = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-module"
-RESOLVER = ROOT / "plugins" / "scrumia-core" / "bin" / "scrumia-extends"
+CHECKER = started("scrumia-core/bin/scrumia-module")
+RESOLVER = started("scrumia-core/bin/scrumia-extends")
 SKILL = ROOT / "plugins" / "scrumia-core" / "skills" / "scrumia-author" / "SKILL.md"
 
 FAILURES: list[str] = []
@@ -79,7 +81,7 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 
 def verdict(path: Path) -> tuple[int, dict]:
     run = subprocess.run(
-        [sys.executable, str(CHECKER), "check", str(path), "--json"],
+        [str(CHECKER), "check", str(path), "--json"],
         capture_output=True, text=True,
     )
     try:

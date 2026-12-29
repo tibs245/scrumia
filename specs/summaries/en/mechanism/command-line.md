@@ -11,6 +11,8 @@
 - `names-are-kept` [dd06f399]: The old command names still work. `scrumia-spec` stays for two releases.
 - `missing-binary-is-said` [af7fa61a]: The program is required. When it is missing, you are told how to install it, and nothing is downloaded.
 - `version-is-checked` [08ccf06c]: A program too old is refused, with the way to update it.
+- `binary-found-in-order` [4ca1ceb6]: You can say which program to use. Otherwise it is looked for in the usual places.
+- `refusals-by-exit-code` [1bdb5ed9]: A missing program, one too old and an unknown command are told apart by a number.
 - `published-for-each-system` [61f2d174]: The command is published for Linux, including ARM, macOS and Windows.
 - `released-with-the-binary` [2e42f328]: A module needing the program reaches your project only once the program is published.
 - `found-outside-a-session` [66931420]: The command finds the modules even outside an agent's session.
@@ -18,8 +20,11 @@
 - `small-scripts-too` [1fa0e0ff]: The small scripts are moved too.
 - `same-answer` [0b4de961]: A moved tool gives the same results as before.
 - `nothing-else-installed` [387a68be]: With the program and Git alone, a tool answers.
-- `found-from-the-help` [150121ee]: Every command is listed in the help with an example.
+- `found-from-the-help` [cead0573]: Every command is listed in the help with an example.
 - `no-module-answers` [52b394d4]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
 - `same-outside-a-session` [05835f28]: Outside a session, you get the same rules.
-- `binary-absent` [23fe374b]: Without the program, you are told how to install it.
+- `binary-absent` [0096b1eb]: Without the program, you are told how to install it.
+- `older-binary-refuses` [d1051d62]: A program too old refuses and says how to update it.
+- `binary-found` [9503a638]: The program is found even behind a script of the same name.
+- `spec-under-both-names` [7cd38e0d]: `scrumia spec` and `scrumia-spec` answer the same.

@@ -1,9 +1,9 @@
 //! What changes the files of the project.
 
 use super::{get_proposal, json, one, read::print_near, say, Call, Done, A_WHILE};
-use scrumia_spec::decision::Answer;
-use scrumia_spec::submit::Refused;
-use scrumia_spec::{act, edit, fresh, module, proposal, studio, summary, Project};
+use crate::decision::Answer;
+use crate::submit::Refused;
+use crate::{act, edit, fresh, module, proposal, studio, summary, Project};
 use std::path::Path;
 use std::process::ExitCode;
 

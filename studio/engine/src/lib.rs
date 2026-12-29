@@ -7,6 +7,7 @@ pub mod board;
 pub mod branch;
 pub mod brick;
 pub mod check;
+pub mod cli;
 pub mod contract;
 pub mod cross;
 pub mod decision;

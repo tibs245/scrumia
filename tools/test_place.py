@@ -14,8 +14,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "plugins" / "scrumia-solid-principles" / "bin" / "scrumia-place"
+SCRIPT = started("scrumia-solid-principles/bin/scrumia-place")
 
 FAILURES: list[str] = []
 
@@ -36,7 +38,7 @@ def place(files: dict[str, str], *args: str, env: dict | None = None, git: bool 
             path.write_text(text, encoding="utf-8")
         if git:
             subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
-        done = subprocess.run([sys.executable, str(SCRIPT), tmp, *args], capture_output=True, text=True,
+        done = subprocess.run([str(SCRIPT), tmp, *args], capture_output=True, text=True,
                               timeout=30, env={**os.environ, **(env or {})})
         return done.returncode, done.stdout, done.stderr
 

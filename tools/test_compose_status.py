@@ -13,8 +13,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "plugins" / "scrumia-core" / "scripts" / "compose-status.sh"
+SCRIPT = started("scrumia-core/scripts/compose-status.sh")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 FAILURES: list[str] = []
 

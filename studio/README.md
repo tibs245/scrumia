@@ -4,7 +4,9 @@ Experimental. Reads the specs written as composed bricks in `specs/`, and, in a 
 
 | Directory | What it is |
 |---|---|
-| `engine/` | The `scrumia-spec` library and command line. No system dependency. |
+| `cli/` | The `scrumia` command: it reads the words and prints. One file for each command, in `src/commands/`. |
+| `composition/`, `module-check/`, `tracker/`, `model-choice/`, `code/` | A library for each domain, with what its commands know. Empty until its tool is ported. |
+| `engine/` | The library of the specs, and `scrumia-spec`, the second name of `scrumia spec`. No system dependency. |
 | `ui/` | The interface, in React: [Panda CSS](https://panda-css.com) for its styles, on the values of `design/tokens.css`; [Ark UI](https://ark-ui.com) for what needs a keyboard and a focus; [TanStack](https://tanstack.com) Query, Form and Charts; [Motion](https://motion.dev). Its words in French are in `src/lib/`, its icons come from [Lucide](https://lucide.dev) ([ISC licence](ui/icons-LICENSE.txt)). |
 | `app/` | The window (Tauri 2) on that interface. |
 | `tests/` | What drives the exported page and the real window. |
@@ -18,7 +20,15 @@ cargo build --manifest-path studio/Cargo.toml
 ```
 
 ```bash
-studio/target/debug/scrumia-spec help
+studio/target/debug/scrumia --help
+```
+
+A module publishes a name that starts this command, such as [`bin/scrumia`](../plugins/scrumia-core/bin/scrumia): `needs` is the oldest version it accepts, `words` the command it stands for. `SCRUMIA_BIN` makes it run your build.
+
+To port a tool, write its logic in the library of its domain and its `run` in its file of `cli/src/commands/`, then run its tests against the binary before its script is replaced:
+
+```bash
+SCRUMIA_AS_BINARY=scrumia-module python3 tools/test_module_check.py
 ```
 
 ## Window
@@ -60,6 +70,10 @@ They are found with `scrumia-extends`, which needs `scrumia-core` installed for 
 
 ```bash
 cargo test --manifest-path studio/Cargo.toml
+```
+
+```bash
+python3 tools/test_scrumia_command.py
 ```
 
 ```bash

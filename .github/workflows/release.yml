@@ -1,11 +1,12 @@
 name: Release the studio
 
-# A tag makes a draft release, which a person reads and publishes. On `main` it only packs, to
+# A tag makes a draft release, which a person reads and publishes. On a branch it only packs, to
 # learn that a system refuses to before the day of the release.
 on:
   push:
     tags: ['v*']
-    branches: [main]
+    # `next/rust` holds what waits for the release of the `scrumia` command.
+    branches: [main, next/rust]
     paths:
       - '.github/workflows/release.yml'
       - 'studio/app/**'
@@ -84,6 +85,7 @@ jobs:
         run: |
           mkdir reader && cp studio/engine/src/reader/* reader/ && chmod +x reader/*
           export SCRUMIA_JQ=$(ls "$PWD"/studio/app/bin/scrumia-jq-*) PATH="$PWD/reader:$PATH"
+          cargo build --manifest-path studio/Cargo.toml -p scrumia
           python3 tools/test_scrumia_extends.py
           OS=Windows_NT python3 tools/test_scrumia_extends.py
       - name: Pack the window

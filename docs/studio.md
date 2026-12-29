@@ -73,7 +73,7 @@ Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases
 
 The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. On Windows and on a Mac, each version is opened by a machine before it comes out, not yet used by people: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
 
-**The command**, `scrumia-spec`, which agents and checks need: take the archive named after your system, and put the program it holds in a folder of your `PATH`.
+**The command**, `scrumia`, which agents and checks need, and which `scrumia-spec` runs: take the archive named after your system, and put the program it holds in a folder of your `PATH`.
 
 ### What it needs
 
@@ -104,7 +104,7 @@ The links of the screen open the page of GitHub with these rights already chosen
 Both need Rust, and Node 22 or newer with npm.
 
 ```bash
-cargo install --git https://github.com/tibs245/scrumia scrumia-spec
+cargo install --git https://github.com/tibs245/scrumia scrumia
 ```
 
 The window, from a clone; [what each system needs](../studio/README.md#window) is in the studio's own README.

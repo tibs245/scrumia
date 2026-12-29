@@ -3,7 +3,7 @@
 
 AC-17 and AC-18 of specs/bricks/feature/modular-composition.md, from the half that produces a
 configuration rather than the half that reads one. The reading side is asserted by
-tools/test_scrumia_extends.py and tools/test_settings_cascade.py; nothing there can fail
+tools/test_scrumia_extends.py and tools/test_settings_cascade_board.py; nothing there can fail
 when the installer writes a shape no reader accepts, which is what this file covers.
 
 Three kinds of assertion, in descending order of strength:
@@ -30,11 +30,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from started import started
+
 ROOT = Path(__file__).resolve().parent.parent
 INIT = ROOT / "plugins" / "scrumia-core" / "skills" / "scrumia-init" / "SKILL.md"
 CLAUDE_MD = ROOT / "CLAUDE.md"
 CONFIG = ROOT / ".scrumia" / "config.yaml"
-EXTENDS_BIN = ROOT / "plugins" / "scrumia-core" / "bin"
+EXTENDS_BIN = started("scrumia-core/bin/scrumia-extends").parent
 
 FAILURES: list[str] = []
 

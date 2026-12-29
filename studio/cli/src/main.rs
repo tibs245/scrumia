@@ -1,0 +1,67 @@
+//! The tools of ScrumIA as one command. It reads the words and prints; the libraries know.
+
+mod command;
+mod commands;
+mod help;
+mod launch;
+
+use command::{Call, Does};
+use launch::Launch;
+use std::process::ExitCode;
+
+/// What the published names expect of a command that was asked wrongly.
+const MISUSED: u8 = 2;
+
+/// A reader such as `head` may close the pipe early; that is not a failure.
+fn say(text: &str) -> ExitCode {
+    let _ = std::io::Write::write_all(&mut std::io::stdout(), text.as_bytes());
+    ExitCode::SUCCESS
+}
+
+fn main() -> ExitCode {
+    let words = std::env::args_os().skip(1).map(|w| w.into_string().map_err(|w| format!("{} is not readable text", w.display())));
+    let launch = match words.collect::<Result<Vec<_>, _>>().and_then(Launch::read) {
+        Ok(launch) => launch,
+        Err(e) => {
+            eprintln!("scrumia: {e}");
+            return ExitCode::from(MISUSED);
+        }
+    };
+    match launch.refusal(env!("CARGO_PKG_VERSION")) {
+        Some(why) => {
+            eprintln!("scrumia: {why}");
+            ExitCode::FAILURE
+        }
+        None => answer(launch),
+    }
+}
+
+fn answer(launch: Launch) -> ExitCode {
+    let first = launch.words.first().map_or("--help", String::as_str);
+    if help::is_asked(first) {
+        return say(&help::whole());
+    }
+    if matches!(first, "--version" | "-V") {
+        return say(concat!("scrumia ", env!("CARGO_PKG_VERSION"), "\n"));
+    }
+    let (path, rest) = command::find(commands::ALL, &launch.words);
+    let names = std::iter::once("scrumia").chain(path.iter().map(|c| c.name)).collect::<Vec<_>>().join(" ");
+    let Some(asked) = path.last() else {
+        eprintln!("scrumia: unknown command `{first}`: `scrumia --help` lists them");
+        return ExitCode::from(MISUSED);
+    };
+    match (asked.does, rest.first().map(String::as_str)) {
+        // It answers its own `--help`, as the published name it stands for always did.
+        (Does::Run(run), _) => run(Call { args: rest.to_vec(), called_from: launch.called_from }),
+        (_, Some(word)) if help::is_asked(word) => say(&help::of(&names, asked)),
+        (Does::Group, None) => say(&help::of(&names, asked)),
+        (Does::Group, Some(word)) => {
+            eprintln!("{names}: unknown command `{word}`: `{names} --help` lists them");
+            ExitCode::from(MISUSED)
+        }
+        (Does::NotYet, _) => {
+            eprintln!("{names}: not available yet");
+            ExitCode::FAILURE
+        }
+    }
+}
