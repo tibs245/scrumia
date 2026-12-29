@@ -23,7 +23,7 @@ cargo build --manifest-path studio/Cargo.toml
 studio/target/debug/scrumia --help
 ```
 
-A module publishes a name that starts this command, such as [`bin/scrumia`](../plugins/scrumia-core/bin/scrumia): `needs` is the oldest version it accepts, `words` the command it stands for. The command is told that name: a former one, such as `scrumia-module`, keeps its own help and refusals. `SCRUMIA_BIN` makes it run your build.
+A module publishes a name that starts this command, such as [`bin/scrumia`](../plugins/scrumia-core/bin/scrumia): `needs` is the oldest version it accepts, `words` the command it stands for. The command is told that name: a former one, such as `scrumia-module`, keeps its own help and refusals. A `run` set on a command that has others under it, such as `module`, also gets what names none of them, no word included: it answers for both names. `SCRUMIA_BIN` makes it run your build.
 
 To port a tool, write its logic in the library of its domain, which gives the text to print, JSON included, and its `run` in its file of `cli/src/commands/`, then run its tests against the binary before its script is replaced:
 
