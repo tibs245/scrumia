@@ -88,6 +88,8 @@ fn place(board: &Board, issue: &Value, answer: &Said) -> Place {
     }
     let here = list(&issue["projectItems"]["nodes"]).iter().find(|c| text(c["project"].get("number")) == board.number);
     match here {
+        // Without its status, the answer would say that nobody placed it.
+        Some(card) if !answer.well && card["fieldValueByName"].is_null() => Place::Unread(answer.explained()),
         Some(card) => Place::On {
             item: text(card.get("id")),
             project: text(card["project"].get("id")),

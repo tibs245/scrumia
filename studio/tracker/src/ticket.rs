@@ -2,9 +2,9 @@
 
 use serde_json::{json, Value};
 
-/// GitHub names a ticket by a number. Its own command would take a file or an address in its place.
+/// GitHub names a ticket by a number, `42` or `#42`. Its own command would take a file or an address in its place.
 pub fn number_of(ticket: &str) -> Result<u64, String> {
-    ticket.parse().map_err(|_| {
+    ticket.strip_prefix('#').unwrap_or(ticket).parse().map_err(|_| {
         format!("`{ticket}` is no ticket of GitHub, which names each by a number — `scrumia ticket issues --search <words>` finds it")
     })
 }
@@ -64,7 +64,7 @@ mod tests {
 
     #[test]
     fn only_a_number_names_a_ticket_of_github() {
-        assert_eq!(number_of("42"), Ok(42));
+        assert_eq!((number_of("42"), number_of("#42")), (Ok(42), Ok(42)));
         for other in ["SHOP-12", "@/etc/hosts", "https://github.com/acme/shop/issues/4", "-1", ""] {
             assert!(number_of(other).unwrap_err().contains(&format!("`{other}`")), "{other}");
         }

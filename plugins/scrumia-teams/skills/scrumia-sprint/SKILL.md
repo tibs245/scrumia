@@ -29,7 +29,7 @@ Then cross the footprints. Every ready ticket carries one under *Additional info
 scrumia-board overlap --milestone "<sprint>"
 ```
 
-It reports what only the tickets' meeting shows: a non-spec surface two tickets share, a retirement another ticket reuses, two identical creations, a surface that no longer exists, a ticket with no footprint. **It computes; Step 2b decides.** A shared surface is serialized or merged, never sent out twice; a stale footprint sends its ticket back to refinement; a missing one is not a ready ticket, whatever the column says. Pass a second `--milestone` for a sprint still in flight: a collision with running work is a collision.
+It reports what only the tickets' meeting shows: a non-spec surface two tickets share, a retirement another ticket reuses, two identical creations, a surface that no longer exists, a ticket with no footprint. **It computes; Step 2b decides.** A shared surface is serialized or merged, never sent out twice; a stale footprint sends its ticket back to refinement; a missing one is not a ready ticket, whatever the column says. `truncated: true` means that the sprint has more tickets than were crossed: say so, and conclude nothing about the others. Pass a second `--milestone` for a sprint still in flight: a collision with running work is a collision.
 
 The same name is the tracker's published one; a tracker module that answers the slot differently is asked in its own terms, and a name not found is never a cue to cross by hand.
 

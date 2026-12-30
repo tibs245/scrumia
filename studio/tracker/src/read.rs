@@ -181,6 +181,12 @@ pub fn read(repository: &Repository, board: &Board, scope: &Scope, notes: &mut N
         notes.push(format!("showing {count} of {} matching items — raise --limit, or narrow with --milestone or --query", found.total));
     }
     let issues = issues(repository, &found.items, scope.bodies)?;
+    let unread = found.items.iter().filter_map(number_of).filter(|n| !issues.states.contains_key(n)).count();
+    if unread > 0 {
+        notes.push(format!(
+            "the state of {unread} ticket(s) could not be read: theirs is null, and one that is closed may be among those in progress"
+        ));
+    }
     let sorted = sorted(&found.items, &issues, &board.done(), scope.bodies);
 
     let mut told = json!({

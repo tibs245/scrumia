@@ -94,7 +94,7 @@ fn a_cell_that_splits_gives_its_model_only_as_a_fallback() {
 fn an_answer_that_is_no_ticket_is_not_a_ticket_without_labels() {
     let read = |answer: &str| Ticket::read("SHOP-12", answer);
     let ticket =
-        read(r#"{"ok": true, "id": "SHOP-12", "shown": "SHOP-12", "title": "Refund", "labels": ["scope/S"], "status": null}"#).unwrap();
+        read(r#"{"ok": true, "id": "SHOP-12", "shown": "SHOP-12", "issue": "SHOP-12", "title": "Refund", "labels": ["scope/S"], "status": null}"#).unwrap();
     assert_eq!((ticket.id.as_str(), ticket.issue, ticket.labels), ("SHOP-12", None, vec!["scope/S".to_string()]));
     let why = |answer: &str| read(answer).unwrap_err().to_string();
     assert!(why(r#"{"ok": false, "error": "nobody is signed in"}"#)

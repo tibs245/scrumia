@@ -30,7 +30,7 @@
 - `how-it-is-run, exit-codes, checked-on-the-way` [502d8eec]: Les mots sont vérifiés, puis transmis tels quels. Une réponse incompréhensible est refusée, en nommant le module.
 - `only-grows` [dcdcdb67]: Ce qui est demandé à un outil peut grandir sans casser ceux qui existent déjà.
 - `a-ticket` [75837e59]: Un ticket a un nom, un titre, un état, des étiquettes, et une adresse si l'outil a des pages web.
-- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [8b3b388b]: Chaque demande a sa propre réponse, décrite en entier pour qui branche un outil.
+- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [5d2b0a45]: Chaque demande a sa propre réponse, décrite en entier pour qui branche un outil.
 - `answer-to-doctor` [c4805c40]: Le diagnostic donne la cause et ce qui la répare, en une phrase.
 - `the-shipped-one-too` [a7779566]: L'outil GitHub suit les mêmes règles, et ses anciennes versions marchent encore.
 - `no-circle` [36f678d7]: Un outil qui s'appellerait lui-même sans fin est refusé.

@@ -18,13 +18,15 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - **Breaking.** The lists of tickets in `scrumia-board bugs` (`by_feature[].tickets`, `unnamed`) and in
   `overlap` (`tickets`, `findings[].tickets`) hold ids, such as `"42"` in the place of `42`. What
   `overlap` said of each ticket under `tickets` is under `details`.
-- **Breaking.** `scrumia-board read` and `epic` are refused, with the reason, when the state of the
-  tickets or the tickets of the epic cannot be read. They answered a state of null, or an epic without tickets.
-- `scrumia-board find`, `move` and `epic` take a number alone, and refuse anything else before asking GitHub.
-- A merged pull request reads `CLOSED` and `COMPLETED` in `scrumia-board read`, where it read `MERGED`; a
-  ticket opened again has no `state_reason`, and a sprint without a date a `due` of null.
+- **Breaking.** `scrumia-board read` and `epic` are refused, with the reason, when no state of
+  the tickets, or none of the tickets of the epic, can be read. They answered a state of null, or an epic
+  without tickets. When only some states are missing, `read` answers, and says how many.
+- `scrumia-board find`, `move` and `epic` take a number, `42` or `#42`, and refuse anything else before asking GitHub.
+- **Breaking.** The `state` of a merged pull request is `CLOSED` in `scrumia-board read`, where it was
+  `MERGED`: read `state_reason`, which is `COMPLETED`.
+- In `scrumia-board read`, a ticket opened again has no `state_reason`, and a sprint without a date a `due` of null.
 - **Breaking.** `scrumia-board` needs the `scrumia` command: install it before taking this version.
-  Its arguments, output and exit codes are the same, and `jq`, `yq`, Python and `scrumia-extends` are
+  But for what is said here, its arguments, output and exit codes are the same, and `jq`, `yq`, Python and `scrumia-extends` are
   no longer needed for it. When the settings cannot be read, it names `scrumia settings` as what to run.
 - **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
   true or false: they are now words, as they already were with `yq`. Write `true` or `false`. A date, or
