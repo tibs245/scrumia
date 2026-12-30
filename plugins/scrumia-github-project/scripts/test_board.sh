@@ -504,7 +504,7 @@ check "tickets that cannot be read are a failure, not an empty list" "$([ "$OUT"
 echo
 
 # --- the hook against state files ---
-HOOK="$HERE/../hooks/no-state-files.sh"
+HOOK="${SCRUMIA_TESTED_HOOK:-$HERE/../hooks/no-state-files.sh}"
 GUARDED="$WORKDIR/guarded"; mkdir -p "$GUARDED/.scrumia"; git init -q "$GUARDED"; touch "$GUARDED/.scrumia/config.yaml"
 composed() { printf 'specs_root: specs/bricks/\nfeature_index: feature/<name>.md\n' > "$GUARDED/CLAUDE.md"; }
 former() { printf 'specs_root: features/\nfeature_index: index.md\n' > "$GUARDED/CLAUDE.md"; }
@@ -523,6 +523,12 @@ former
 hook features/business/pay/status.md 2 "one directory per feature: a state file inside is blocked as before"
 rm "$GUARDED/CLAUDE.md"
 hook specs/bricks/feature/backlog.md 2 "without a contract nothing tells a spec from a state file"
+hook src/widget.md 0 "any other file goes through"
+
+ALONE="$WORKDIR/git-alone"; mkdir -p "$ALONE"; ln -s "$(command -v git)" "$ALONE/git"; SHELL_ITSELF=$(command -v bash)
+WHY=$(cd "$GUARDED" && echo "{\"tool_input\": {\"file_path\": \"$GUARDED/backlog.md\"}}" | env PATH="$ALONE" "$SHELL_ITSELF" "$HOOK" 2>&1); code=$?
+check "with git and the binary alone, a state file is still refused" \
+  "$([ $code -eq 2 ] && [[ $WHY == *'state lives in the tracker'* ]] && echo true || echo false)" "got: exit $code, $WHY"
 
 echo
 

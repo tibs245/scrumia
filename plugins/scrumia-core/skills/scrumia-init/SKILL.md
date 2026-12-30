@@ -22,7 +22,6 @@ Before anything else:
 - **A git repository** (`git rev-parse --show-toplevel`). If not, stop: ScrumIA assumes a versioned repo.
 - **`gh` authenticated** (`gh auth status`) — only needed if the tracker slot will be GitHub-based. If missing, say what will be degraded (no issues, no board, no PRs) and continue.
 - **The `scrumia` command** (`scrumia --version`) — the modules and their settings are read with it. If missing, relay what it prints, which says how to install it, and stop until it is there.
-- **`jq` installed** — the tracker module's guard hook silently disables itself without it. If missing, say so; it is a one-line install.
 
 Report what's missing in one block. Degrade explicitly, never silently.
 

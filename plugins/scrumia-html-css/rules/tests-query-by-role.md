@@ -2,7 +2,7 @@ Tests query by accessibility role
 
 *Refusal.* A component test that queries the component through an implementation-detail selector when an accessibility-based selector would have reached the same target.
 
-*Activation.* This directive is conditional. The plugin's `bin/detect-vitest.sh` returns true when `vitest` is in the project's `devDependencies` and at least one `*.test.ts(x)` file exists in the source tree. When the detector returns false, this directive contributes nothing — silence is the plugin's statement.
+*Activation.* This directive is conditional. The plugin's `bin/detect-vitest.sh` returns true when `vitest` is in the project's `package.json` and at least one `*.test.ts(x)` file exists in the source tree. When the detector returns false, this directive contributes nothing — silence is the plugin's statement.
 
 ## What is refused
 

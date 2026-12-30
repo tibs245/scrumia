@@ -50,8 +50,9 @@ the target's major version first and reports the drift instead of the findings.
 
 ## What it expects to find
 
-A TypeScript codebase with Zod as a dependency. Nothing else — the rules are
-about where a schema sits, not about which framework surrounds it.
+A TypeScript codebase with Zod as a dependency, whatever framework surrounds it: the
+rules are about where a schema sits. The detector alone needs the `scrumia` command,
+[installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) apart.
 
 The default composition is an app that also runs `scrumia-impl-reactjs` or
 `scrumia-impl-solidjs`, and that scope is the consuming project's to declare in

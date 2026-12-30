@@ -1,6 +1,6 @@
 //! The words of one language in the rules of a module that must hold for all of them.
 
-use crate::Unanswered;
+use crate::{files, Unanswered};
 use regex::Regex;
 use serde::Serialize;
 use std::path::Path;
@@ -46,32 +46,12 @@ pub fn check(module: &Path) -> Result<Vocabulary, Unanswered> {
     if !module.is_dir() {
         return Err(Unanswered(format!("{} is not a folder", module.display())));
     }
-    let mut files = vec![];
-    rules(module, "", &mut files)?;
+    let files: Vec<_> = files::under(module, &[])?.into_iter().filter(|file| is_a_rule(file)).collect();
     let mut all = Vocabulary { found: vec![], read: files.len() };
     for file in files {
-        let text = std::fs::read(module.join(&file)).map_err(|e| Unanswered(format!("{file} could not be read: {e}")))?;
-        all.found.extend(of_one_language(&file, &String::from_utf8_lossy(&text)));
+        all.found.extend(of_one_language(&file, &files::text(&module.join(&file))?));
     }
     Ok(all)
-}
-
-/// The markdown under a folder, in order and without following a link.
-fn rules(module: &Path, inside: &str, files: &mut Vec<String>) -> Result<(), Unanswered> {
-    let not_read = |e: std::io::Error| Unanswered(format!("{} could not be read: {e}", module.join(inside).display()));
-    let mut entries = std::fs::read_dir(module.join(inside)).map_err(not_read)?.collect::<Result<Vec<_>, _>>().map_err(not_read)?;
-    entries.sort_by_key(std::fs::DirEntry::file_name);
-    for entry in entries {
-        let kind = entry.file_type().map_err(not_read)?;
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let path = if inside.is_empty() { name } else { format!("{inside}/{name}") };
-        if kind.is_dir() {
-            rules(module, &path, files)?;
-        } else if kind.is_file() && is_a_rule(&path) {
-            files.push(path);
-        }
-    }
-    Ok(())
 }
 
 /// What presents the module, tells its history or leads to its rules is none of them.

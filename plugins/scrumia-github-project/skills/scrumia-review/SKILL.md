@@ -167,9 +167,11 @@ Only at the `autonomous` level is there something to check. Read the setting off
 
 ```bash
 at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
-SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key> | jq .autonomy
+SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key>
 git log -c --no-renames --format= --name-only origin/<default>..<head of the PR> | sort -u
 ```
+
+In the settings, read `autonomy`:
 
 - `merge_without_person` holds `allow` and `never`, each a list of path patterns. Absent, or with nothing in `allow`: the human merges.
 - Anything else in it, a misspelt `nevr` or a single word included: say that it is malformed, and the human merges.

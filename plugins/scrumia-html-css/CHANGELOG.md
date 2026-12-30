@@ -3,6 +3,17 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia detect vitest [<folder>]` answers what `bin/detect-vitest.sh` answers, for one app of several
+  too, in words or with `--json`.
+### Changed
+- **Breaking.** `bin/detect-vitest.sh` needs the `scrumia` command: [install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
+  before taking this version. Missing, it exits 127, which is no answer about vitest.
+### Fixed
+- `bin/detect-vitest.sh` finds vitest in a project that has a `.scrumia/config.yaml`: it looked for
+  `package.json` inside `.scrumia/`, and always answered no. The refusal on test queries,
+  `tests-query-by-role`, therefore starts to apply in such a project.
+- Where no test is found and a folder cannot be read, it exits 2: it answered no.
 
 ## [0.2.1] - 2026-12-28
 ### Added

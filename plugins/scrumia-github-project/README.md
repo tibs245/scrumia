@@ -59,7 +59,7 @@ where to turn that on.
 
 ## What it expects to find
 
-The `scrumia` command, [installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) apart. `jq`, for the hook and the review alone. An authenticated `gh` with the `project` scope, a git repository with a GitHub remote, and
+The `scrumia` command, [installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) apart. Without it the hook against state files lets every write through and says why. An authenticated `gh` with the `project` scope, a git repository with a GitHub remote, and
 a GitHub Project (v2) board — `scrumia-board doctor` checks reachability. A specs module
 and a team module are each optional: every skill here degrades gracefully — spec updates
 skipped, review done solo — when one is absent.

@@ -52,6 +52,6 @@ sentence for an aspect of your own; `areas`, optional. Without `aspects` nothing
 
 ## What it expects to find
 
-Composed specs in `specs/bricks/`, and `scrumia-specs` with its engine, `scrumia-spec`: without
-them the command says what is missing. A tracker module that publishes `scrumia-board`, such as
+Composed specs in `specs/bricks/`, and the `scrumia` command, [installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
+apart: without them the command says what is missing. A tracker the project composes, such as
 `scrumia-github-project`, is optional. Without one, only stability is unknown.

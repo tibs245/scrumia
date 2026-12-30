@@ -3,6 +3,16 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia detect web-audience` answers what `scripts/detect-direct-tracker-calls.sh` answers, also with
+  `--json`.
+### Changed
+- **Breaking.** `scripts/detect-direct-tracker-calls.sh` needs the `scrumia` command:
+  [install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
+  before taking this version. Missing, it exits 127. Its arguments, output and exit codes are the same.
+### Fixed
+- A file or a folder that cannot be read exits 1 and lists nothing: it was passed over, as if it
+  called nothing.
 
 ## [0.2.0] - 2026-12-28
 ### Added

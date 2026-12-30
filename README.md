@@ -87,7 +87,6 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 
 - **git** — ScrumIA assumes a versioned repo.
 - **`gh` CLI, authenticated** (`gh auth status`) — required by the GitHub tracker module; without it you lose issues, board and PRs, nothing else.
-- **`jq`** — used by the tracker module's guard hook; without it the hook disables itself silently.
 
 `scrumia-init` checks them and tells you what degrades if one is missing.
 

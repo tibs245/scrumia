@@ -68,7 +68,7 @@ impl Place {
     }
 
     /// The project itself, as the configuration was named.
-    pub(crate) fn project(&self) -> PathBuf {
+    pub fn project(&self) -> PathBuf {
         folder_of(&self.folder())
     }
 }

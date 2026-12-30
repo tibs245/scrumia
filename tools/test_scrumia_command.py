@@ -2,12 +2,14 @@
 """Tests the names that start `scrumia`, against mechanism/command-line.
 
 Every file under `bin/` or `scripts/` with a `needs=` line is one, so a tool that is ported is
-tested here without being added. A hook is not: without the binary it lets the write through. The binary itself is tested in studio/cli/tests.
+tested here without being added. A hook is tested apart: without the binary it lets the write
+through. The binary itself is tested in studio/cli/tests.
 
 Run from the repo root, once `cargo build --manifest-path studio/Cargo.toml` is done:
 python3 tools/test_scrumia_command.py
 """
 
+import json
 import os
 import re
 import subprocess
@@ -23,6 +25,9 @@ OWN = re.compile(r"\n# This name had a program of its own.*?\nif .*?\n", re.S)
 LAUNCHERS = sorted(p for p in ROOT.glob("plugins/*/*/*")
                    if p.is_file() and p.parent.name in ("bin", "scripts")
                    and re.search(r"^needs=", p.read_text(encoding="utf-8"), re.M))
+# What each hook is asked about, then files that are none of its business.
+HOOKS = {"scrumia-core/hooks/place-memory-write.sh": (".claude/agent-memory/tech/a.md", "src/a.md", ".claude/agent-memory/tech/MEMORY.md"),
+         "scrumia-github-project/hooks/no-state-files.sh": ("backlog.md", "src/a.ts", "src/md")}
 FAILURES: list[str] = []
 
 
@@ -32,10 +37,10 @@ def check(name: str, ok: bool, detail: object = "") -> None:
         FAILURES.append(name)
 
 
-def run(file: Path, *args: str, path: tuple = (), home: Path = Path("/nowhere"), **env: str) -> tuple[int, str, str]:
+def run(file: Path, *args: str, path: tuple = (), home: Path = Path("/nowhere"), said: str = "", **env: str) -> tuple[int, str, str]:
     """With nothing from this machine but the folders of the system."""
     folders = os.pathsep.join([*map(str, path), "/usr/bin", "/bin"])
-    done = subprocess.run([str(file), *args], cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60,
+    done = subprocess.run([str(file), *args], cwd=ROOT, input=said, capture_output=True, text=True, timeout=60,
                           env={"PATH": folders, "HOME": str(home), **env})
     return done.returncode, done.stdout, done.stderr
 
@@ -88,6 +93,38 @@ def same_way(launcher: Path) -> None:
     check("it looks for the binary as the others do", way(launcher) == way(ROOT / "plugins/scrumia-core/bin/scrumia"))
 
 
+def hook_without_the_binary(hook: Path, concerned: str, others: list[str], tmp: Path) -> None:
+    project = tmp / "project"
+    (project / ".scrumia").mkdir(parents=True)
+    (project / ".scrumia" / "config.yaml").touch()
+    (project / "src").mkdir()
+
+    def asked(file: str, within: Path, launcher: Path = hook, **env: str) -> tuple[int, str, str]:
+        written = json.dumps({"transcript_path": "/home/me/.claude/projects/-shop/a.jsonl", "cwd": str(within), "tool_input": {
+            "file_path": str(within / file), "content": 'A memory/note.md": {"file_path": "/p/.claude/agent-memory/b.md"}'}})
+        return run(launcher, said=written, home=tmp, CLAUDE_PROJECT_DIR=str(within), **env)
+
+    for within in (project, project / "src"):
+        code, out, _ = asked(concerned, within)
+        why = json.loads(out).get("systemMessage", "") if out else ""
+        check("without the binary the write goes through, and the person is told why",
+              code == 0 and "is not installed" in why and "#installing-it" in why, (code, out))
+    for other in others:
+        check(f"it says nothing of {other}", asked(other, project) == (0, "", ""), asked(other, project))
+    code, out, _ = run(hook, said=json.dumps({"tool_input": {"file_path": "C:\\shop\\" + concerned.replace("/", "\\")}}), home=tmp, CLAUDE_PROJECT_DIR=str(project))
+    check("a path of Windows is read too", code == 0 and "is not installed" in out, out)
+    check("nor outside a composition", asked(concerned, tmp) == (0, "", ""))
+    # Exit code 2 alone would hold the write back.
+    late = tmp / hook.parent.parent.name / "hooks" / hook.name
+    late.parent.mkdir(parents=True)
+    late.write_text(re.sub(r"^needs=\S+", "needs=9999.0.0", hook.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    late.chmod(0o755)
+    code, out, err = asked(concerned, project, late, SCRUMIA_BIN=str(binary()))
+    check("a binary too old lets it through too, and says so", (code, out) == (1, "") and "9999.0.0" in err, (code, out, err))
+    search = lambda p: p.read_text(encoding="utf-8").split("here=", 1)[1].split("\ndone\n", 1)[0]
+    check("it looks for the binary as the others do", search(hook) == search(ROOT / "plugins/scrumia-core/bin/scrumia"))
+
+
 def two_names() -> None:
     print("scrumia spec answers as scrumia-spec")
     engine = binary().with_name("scrumia-spec")
@@ -136,6 +173,12 @@ def main() -> int:
             binary_absent(launcher, tmp)
             found(launcher, tmp)
         same_way(launcher)
+    shipped = {str(p.relative_to(ROOT / "plugins")) for p in ROOT.glob("plugins/*/hooks/*.sh")}
+    check("every hook that is a script is tested", shipped == set(HOOKS), shipped)
+    for hook, (concerned, *others) in HOOKS.items():
+        print(hook)
+        with tempfile.TemporaryDirectory() as made:
+            hook_without_the_binary(ROOT / "plugins" / hook, concerned, others, Path(made).resolve())
     two_names()
     as_the_binary()
     published()

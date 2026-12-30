@@ -10,8 +10,8 @@ The tracker is optional. It is read for one thing: the stability of a feature.
 
 The reason is one of these:
 
-- no module of the project publishes `scrumia-board`;
-- `scrumia-board` could not read the tickets: no access, no network, no repository;
+- the project composes no tracker, and no module publishes `scrumia-board`;
+- the tracker could not read the tickets: no access, no network, no repository;
 - there are too many tickets and only some were read. Bugs already found still count, and only a
   feature with none is unknown;
 - nobody asked yet. The studio reads the tickets when you ask it to, and `scrumia-maturity --no-bugs`

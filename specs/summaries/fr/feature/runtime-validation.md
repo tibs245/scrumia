@@ -17,7 +17,7 @@
 - `trust-boundary, inferred-type` [62421e5f]: Les frontières de confiance échappent au système de types, comme un appel réseau. Le type inféré est celui que produit un schéma.
 - `two-registers, scope-lives-in-the-composition` [86470e52]: Trois refus valent à l’écriture et à la relecture du code, et un audit est proposé. Le projet choisit le code visé.
 - `layout` [f81cc746]: Le module contient un fichier par règle, un script de détection, un audit et ses fiches de description.
-- `boundary-detector, detector-is-heuristic` [ece18fa6]: Un script classe chaque vérification : près de données entrantes, ou peut-être interne. Ce n’est qu’une piste à contrôler.
+- `boundary-detector, detector-is-heuristic` [2072798b]: Une commande classe chaque vérification : près de données entrantes, ou peut-être interne. Ce n’est qu’une piste à contrôler.
 - `newer-major-reported` [cd3e6fb8]: Les règles valent pour une version majeure de Zod. Sur une plus récente, l’audit le dit et demande une mise à jour.
 - `hand-written-twin-refused` [347f2d20]: Un constat est relevé quand un type écrit à la main répète la forme d'un schéma au lieu d'en découler.
 - `messages-at-a-user-boundary, internal-schema-needs-no-message` [54bee631]: Un schéma qui lit une saisie utilisateur doit donner des messages par champ, un schéma purement interne n'en a pas besoin.

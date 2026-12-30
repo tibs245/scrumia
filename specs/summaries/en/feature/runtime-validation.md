@@ -15,7 +15,7 @@
 - `trust-boundary, inferred-type` [86d2d9a8]: Trust boundaries are seams the type system cannot see, like network calls. The inferred type is the type a schema produces.
 - `two-registers, scope-lives-in-the-composition` [76609daf]: Three refusals apply while writing and reviewing code, and an audit is offered. The project chooses which code they cover.
 - `layout` [09a79ad8]: The module holds one file per rule, a detection script, an audit skill and its description files.
-- `boundary-detector, detector-is-heuristic` [62a716fd]: A script sorts each check: near incoming data, or possibly internal. It is only a hint for a person to verify.
+- `boundary-detector, detector-is-heuristic` [1ce24d8a]: A command sorts each check: near incoming data, or possibly internal. It is only a hint for a person to verify.
 - `newer-major-reported` [67f9426d]: The rules fit one major version of Zod. On a newer one, the audit says so and asks for an update.
 - `hand-written-twin-refused` [6df33bf1]: A finding is raised when a type written by hand repeats a schema's shape instead of being derived from it.
 - `messages-at-a-user-boundary, internal-schema-needs-no-message` [90c0a2fa]: A schema parsing user input needs field-targeted messages, but a schema used only internally does not.

@@ -1,0 +1,15 @@
+usage: detect-boundaries.sh [--json] [--window N] <path>...
+
+Reports each .parse()/.safeParse() call and whether a trust-boundary marker
+appears within N lines above it in the same file (default 25).
+
+  --json      emit one JSON object per call instead of a table
+  --window N  lines to look back for a boundary marker
+
+Verdicts are heuristic: this reads text, not data flow. See
+rules/validation-at-boundary.md.
+
+exit 0  every call sits near a boundary marker
+exit 1  the tool failed (unreadable input, missing dependency)
+exit 2  bad usage
+exit 3  at least one call looks internal

@@ -1,6 +1,11 @@
-//! What is asked of the code of an app: where a file belongs, and which words it uses.
+//! What is asked of the code of an app: where a file belongs, which words it uses, and
+//! what it is tested, checked and measured with.
 
+pub mod boundaries;
+mod files;
 pub mod place;
+pub mod tracker_calls;
+pub mod vitest;
 pub mod vocabulary;
 
 use regex::Regex;

@@ -79,10 +79,11 @@ ${CLAUDE_SKILL_DIR}/../../scripts/detect-boundaries.sh --json src
 
 It reports every `.parse` / `.safeParse` with a verdict of `boundary` or
 `internal-suspect`, and exits `3` when at least one looks internal (`0` clean,
-`1` tool failure, `2` bad usage).
+`1` tool failure, `2` bad usage). It runs the `scrumia` command: if that is missing, relay what it prints
+and sort the calls by hand.
 
 **The verdict is a heuristic and every finding carries `"heuristic": true`.** The
-script reads text, not data flow: a parse whose value crossed a boundary through
+detector reads text, not data flow: a parse whose value crossed a boundary through
 a helper in another file reads as `internal-suspect` and is not a finding. So
 `internal-suspect` is where the audit starts reading, not what it reports.
 
@@ -92,7 +93,7 @@ finding. If it arrived from network, file, user input, a queue, `process.env`, o
 across a published surface this codebase does not control, it is correct and the
 detector was wrong.
 
-Report each surviving finding in the script's own words — *this call appears to
+Report each surviving finding in the detector's own words — *this call appears to
 be internal; verify before removing it* — never as a certainty.
 
 Then run the question the detector cannot ask: **is there a boundary with no

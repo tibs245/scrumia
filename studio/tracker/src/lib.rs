@@ -71,6 +71,11 @@ impl Answer {
 /// What is said beside an answer, in the order it came up.
 type Notes = Vec<String>;
 
+/// Whether the project composes the tracker this library answers for.
+pub fn is_composed(place: &Place) -> bool {
+    settings::is_composed(place)
+}
+
 pub fn ask(place: &Place, module: Module, question: &Question) -> Answer {
     let mut notes = vec![];
     match answer(place, module, question, &mut notes) {

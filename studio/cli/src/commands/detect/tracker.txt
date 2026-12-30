@@ -1,0 +1,10 @@
+usage: detect-direct-tracker-calls.sh [--queue NAME] --module <dir> <source-root>
+
+Lists source files under <source-root> that mention the tracker's command queue
+and sit outside the measurement module <dir>. The queue is `_paq` unless
+--queue says otherwise.
+
+exit 0  no file outside the module mentions the queue
+exit 1  the tool failed (missing directory)
+exit 2  bad usage
+exit 3  at least one file outside the module mentions the queue

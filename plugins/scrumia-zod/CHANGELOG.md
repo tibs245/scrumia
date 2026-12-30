@@ -3,6 +3,15 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia detect zod` answers what `scripts/detect-boundaries.sh` answers.
+### Changed
+- **Breaking.** `scripts/detect-boundaries.sh` needs the `scrumia` command: [install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
+  before taking this version. Missing, it exits 127. Its arguments, output and exit codes are the same.
+### Fixed
+- A path that does not exist, or a file or a folder that cannot be read, exits 1 and lists nothing:
+  the detector passed over it, and could end as if nothing was wrong.
+- `--json` gives valid JSON for a line that holds a backslash or a tab.
 
 ## [0.2.0] - 2026-12-28
 ### Added

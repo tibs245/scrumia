@@ -19,8 +19,15 @@ fn say(text: &str) -> ExitCode {
 }
 
 fn main() -> ExitCode {
-    let words = std::env::args_os().skip(1).map(|w| w.into_string().map_err(|w| format!("{} is not readable text", w.display())));
-    let launch = match words.collect::<Result<Vec<_>, _>>().and_then(Launch::read) {
+    let words = match std::env::args_os().skip(1).map(std::ffi::OsString::into_string).collect::<Result<Vec<_>, _>>() {
+        Ok(words) => words,
+        // Not `MISUSED`: a hook gives the folder of its module, and that code would refuse every write.
+        Err(word) => {
+            eprintln!("scrumia: {} is not readable text", word.display());
+            return ExitCode::FAILURE;
+        }
+    };
+    let launch = match Launch::read(words) {
         Ok(launch) => launch,
         Err(e) => {
             eprintln!("scrumia: {e}");
