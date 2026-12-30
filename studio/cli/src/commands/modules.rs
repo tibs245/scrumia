@@ -40,8 +40,9 @@ fn all(call: Call) -> ExitCode {
     if let Some(code) = helped(&call, NAME, &COMMAND, JSON) {
         return code;
     }
-    match Words::read(call.args, &[], &["--json"], 0) {
+    match Words::read(call.args, &[], &["--json"], 1) {
         Err(why) => misused(NAME, &why),
+        Ok(Words { plain, .. }) if !plain.is_empty() => crate::unknown(NAME, &plain[0]),
         Ok(words) => answered(NAME, read_here(NAME).map(|read| report::modules(&read, words.has("--json"), Names::COMMAND))),
     }
 }

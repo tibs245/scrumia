@@ -58,9 +58,7 @@ pub(super) fn helped(call: &Call, names: &str, command: &Command, options: &str)
     if former || !call.args.iter().any(|word| help::is_asked(word)) {
         return None;
     }
-    let mut out = std::io::stdout().lock();
-    let _ = out.write_all(format!("{}\n{options}", help::of(names, command)).as_bytes());
-    Some(ExitCode::SUCCESS)
+    Some(crate::say(&format!("{}\n{options}", help::of(names, command))))
 }
 
 /// The composition of the folder one is in; what it has to say of the way it is written is said.
@@ -104,15 +102,13 @@ pub(super) fn answered(name: &str, answer: Result<Answer, Unreadable>) -> ExitCo
     }
 }
 
-const MISUSED: u8 = 2;
-
 pub(super) fn misused(name: &str, why: &str) -> ExitCode {
     eprintln!("{name}: {why}: `{name} --help` shows how");
-    ExitCode::from(MISUSED)
+    ExitCode::from(crate::MISUSED)
 }
 
 /// The usage a former name answers a wrong question with, as it always did.
 pub(super) fn usage(text: &str) -> ExitCode {
     eprint!("{text}");
-    ExitCode::from(MISUSED)
+    ExitCode::from(crate::MISUSED)
 }

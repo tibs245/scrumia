@@ -121,3 +121,12 @@ fn a_project_does_not_vouch_for_its_modules_when_there_is_no_home() {
     std::fs::remove_dir_all(&root).unwrap();
     assert!(String::from_utf8(out.stdout).unwrap().contains("## acme/tools:review"));
 }
+
+/// `scrumia modules` answers by itself, and is still refused like any command that has others under it.
+#[test]
+fn a_word_that_is_no_command_is_refused_in_the_same_words() {
+    let (code, _, why) = told(&["modules", "nope"]);
+    assert_eq!((code, why.as_str()), (2, "scrumia modules: unknown command `nope`: `scrumia modules --help` lists them\n"));
+    let (code, _, why) = told(&["rules", "implement", "nope"]);
+    assert_eq!((code, why.as_str()), (2, "scrumia rules: unexpected word `nope`: `scrumia rules --help` shows how\n"));
+}

@@ -22,7 +22,6 @@ pub enum Does {
     /// Its tool is not ported yet.
     NotYet,
     /// Its help is written here, unless it was asked by its former name, which keeps its own.
-    #[allow(dead_code)] // 2026-12-30: for the tools with no command under them, none of which is ported yet.
     Run(fn(Call) -> ExitCode),
     /// The same, with a help of its own whatever the name.
     RunWithItsHelp(fn(Call) -> ExitCode),

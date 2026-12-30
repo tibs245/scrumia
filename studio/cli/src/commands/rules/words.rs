@@ -21,7 +21,7 @@ impl Words {
             } else if word.starts_with('-') {
                 return Err(format!("unknown option `{word}`"));
             } else if read.plain.len() == most {
-                return Err(format!("unknown command `{word}`"));
+                return Err(format!("unexpected word `{word}`"));
             } else {
                 read.plain.push(word);
             }
@@ -62,7 +62,7 @@ mod tests {
         for (args, why) in [
             (&["--app"][..], "--app needs a value"),
             (&["--apps"], "unknown option `--apps`"),
-            (&["review", "too"], "unknown command `too`"),
+            (&["review", "too"], "unexpected word `too`"),
         ] {
             assert_eq!(read(args).err().unwrap(), why);
         }
