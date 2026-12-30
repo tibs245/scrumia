@@ -6,8 +6,8 @@
 
 - `value` [4e7f975a]: Vous voyez ce que le studio peut faire sur votre ordinateur, ce qui lui manque et quoi taper pour l'ajouter.
 - `measure` [3ca6d211]: Rien ne le mesure aujourd'hui : on compte les questions sur l'installation.
-- `as-few-as-possible, opened-as-packed` [7031e656]: Deux commandes à installer, pas plus : Git, et Claude Code pour les modules. Lire et écrire des specs marche sans.
-- `says-what-is-missing, old-git-is-told` [fe0e663f]: Une commande absente ou trop ancienne est nommée, avec la ligne à taper.
+- `as-few-as-possible, opened-as-packed, read-without-a-command` [ca3d0bd4]: Deux commandes à installer, pas plus : Git, et Claude Code pour les modules. Lire et écrire des specs marche sans.
+- `says-what-is-missing, old-git-is-told, silent-claude-blames-no-module` [3429d648]: Une commande absente ou trop ancienne est nommée, avec la ligne à taper. Quand Claude Code ne répond pas, le studio le dit, au lieu de croire qu'un module manque.
 - `finds-what-a-terminal-finds, click-or-terminal` [8e7cf6d2]: Ouvert d'un clic, le studio trouve les mêmes commandes que votre terminal.
 - `one-key-for-github, proposed-with-the-key` [8a8d6bd1]: Le studio parle lui-même à GitHub, avec la clé que vous lui donnez ou celle que votre ordinateur a déjà.
 - `kept-by-the-system, wrong-key-is-refused` [6b5ee10e]: Votre clé est essayée, puis gardée par votre système avec vos mots de passe. Vous pouvez la retirer.

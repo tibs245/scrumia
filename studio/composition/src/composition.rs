@@ -22,6 +22,8 @@ pub struct Composition {
     pub modules: Vec<Module>,
     /// Those nobody has read since they came or changed.
     pub unread: Vec<Unread>,
+    /// Claude Code did not say which modules it installed: one that is absent may well be here.
+    pub unlisted: bool,
     /// What a person should know of the way it was read.
     pub notes: Vec<String>,
     markets: Markets,
@@ -32,9 +34,9 @@ impl Composition {
         let configuration = Configuration::read(place)?;
         let mut notes = configuration.notes.clone();
         let published = |d: &Declaration| d.retired || is_marketplace(&d.source);
-        let modules = found::all(place, configuration.declarations().any(published), &mut notes);
+        let (modules, unlisted) = found::all(place, configuration.declarations().any(published), &mut notes);
         let markets = Markets::known(place);
-        let mut read = Self { place: place.clone(), configuration, modules, unread: vec![], notes, markets };
+        let mut read = Self { place: place.clone(), configuration, modules, unread: vec![], unlisted, notes, markets };
         read.declare_what_came_along();
         unread::withhold(&mut read);
         Ok(read)
@@ -138,5 +140,18 @@ fn grow(declared: &mut Vec<Declaration>, elsewhere: &[Declaration], modules: &[M
             return;
         }
         declared.append(&mut new);
+    }
+}
+
+impl Configuration {
+    /// What the project wrote is enough to say the settings of a module, unless it came along with
+    /// another: only finding the modules says so. `key` names that module, from what was written.
+    pub fn declaring(place: &Place, key: impl Fn(&Self) -> String) -> Result<Self, Unreadable> {
+        let written = Self::read(place)?;
+        let key = key(&written);
+        if key.is_empty() || written.declarations().any(|d| d.key == key) {
+            return Ok(written);
+        }
+        Composition::read(place).map(|read| Self { notes: read.notes, ..read.configuration })
     }
 }

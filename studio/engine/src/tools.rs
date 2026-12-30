@@ -41,36 +41,6 @@ pub fn reach() {
     }
 }
 
-/// Where the reader that comes with the studio is, for the script that passes for `jq`.
-const LENT: &str = "SCRUMIA_JQ";
-const AS_JQ: &str = include_str!("reader/jq");
-const AS_YQ: &str = include_str!("reader/yq");
-
-/// Puts the reader that comes with the studio where the modules look for `jq` and `yq`, so nobody
-/// has to install them. What the person has comes first, except on Windows, where the usual `jq`
-/// ends its lines in a way a bash does not understand. Only this process sees it.
-pub fn lend(reader: &Path, shelf: &Path) -> std::io::Result<()> {
-    std::fs::create_dir_all(shelf)?;
-    for (name, text) in [("jq", AS_JQ), ("yq", AS_YQ)] {
-        let at = shelf.join(name);
-        if std::fs::read(&at).is_ok_and(|now| now == text.as_bytes()) {
-            continue;
-        }
-        // Another window may be running it: it is replaced whole, never written over.
-        let new = shelf.join(format!("{name}.{}", std::process::id()));
-        std::fs::write(&new, text)?;
-        #[cfg(unix)]
-        std::fs::set_permissions(&new, std::os::unix::fs::PermissionsExt::from_mode(0o755))?;
-        std::fs::rename(&new, &at)?;
-    }
-    let now = std::env::var_os("PATH").unwrap_or_default();
-    let mut all: Vec<PathBuf> = std::env::split_paths(&now).filter(|p| p != shelf).collect();
-    all.insert(if cfg!(windows) { 0 } else { all.len() }, shelf.into());
-    std::env::set_var("PATH", std::env::join_paths(all).map_err(std::io::Error::other)?);
-    std::env::set_var(LENT, reader);
-    Ok(())
-}
-
 /// The shell is asked only when the system gave nothing but its own folders: its order then counts first.
 fn widened(now: &OsStr, usual: Vec<PathBuf>, shell: impl Fn() -> Option<OsString>) -> Vec<PathBuf> {
     let now: Vec<PathBuf> = std::env::split_paths(now).filter(|p| !p.as_os_str().is_empty()).collect();
@@ -135,53 +105,25 @@ fn said_by_shell() -> Option<OsString> {
 /// A command by its name, ready to run without a window of its own. What is not there fails when
 /// it is started, as usual.
 pub(crate) fn command(name: &str) -> Command {
-    command_in(name, &std::env::var_os("PATH").unwrap_or_default())
+    quiet(if cfg!(windows) { on_windows(name, &std::env::var_os("PATH").unwrap_or_default()) } else { Command::new(name) })
 }
 
-/// The same, looked for in these folders.
-pub(crate) fn command_in(name: &str, path: &OsStr) -> Command {
-    let mut c = if cfg!(windows) { on_windows(name, path) } else { Command::new(name) };
-    c.env("PATH", path);
-    quiet(c)
-}
-
-/// Windows starts an `.exe` by its name alone. `claude` may be a `.cmd`, and what a module
-/// publishes is a script, which the `bash` that comes with Git reads.
+/// Windows starts an `.exe` by its name alone, and `claude` may be a `.cmd`.
 fn on_windows(name: &str, path: &OsStr) -> Command {
     let folders: Vec<PathBuf> = std::env::split_paths(path).collect();
-    let there = |file: String| folders.iter().map(|d| d.join(&file)).find(|p| p.is_file());
-    if let Some(found) = ["exe", "cmd", "bat"].iter().find_map(|end| there(format!("{name}.{end}"))) {
-        return Command::new(found);
-    }
-    match (there(name.into()), bash(&folders)) {
-        (Some(script), Some(bash)) => {
-            let mut c = Command::new(bash);
-            c.arg(script);
-            c
-        }
-        _ => Command::new(name),
-    }
-}
-
-/// Git's own, never the one of Windows, which opens another system.
-fn bash(folders: &[PathBuf]) -> Option<PathBuf> {
-    let named = std::env::var_os("CLAUDE_CODE_GIT_BASH_PATH").map(PathBuf::from);
-    let beside =
-        folders.iter().filter(|d| d.join("git.exe").is_file()).flat_map(|d| d.ancestors().skip(1).take(2)).map(|d| d.join("bin/bash.exe"));
-    named.into_iter().chain(beside).find(|p| p.is_file())
+    let there = |end: &&str| folders.iter().map(|d| d.join(format!("{name}.{end}"))).find(|p| p.is_file());
+    Command::new(["exe", "cmd", "bat"].iter().find_map(there).unwrap_or_else(|| name.into()))
 }
 
 /// What a person can type here to have a command.
 fn cure(name: &str) -> Option<&'static str> {
     let (mac, windows, linux) = match name {
         "git" => ("xcode-select --install", "winget install --id Git.Git -e", None),
-        "claude" => (
+        _ => (
             "curl -fsSL https://claude.ai/install.sh | bash",
             "irm https://claude.ai/install.ps1 | iex",
             Some("curl -fsSL https://claude.ai/install.sh | bash"),
         ),
-        "jq" => ("brew install jq", "winget install --id jqlang.jq -e", None),
-        _ => ("brew install yq", "winget install --id MikeFarah.yq -e", None),
     };
     match std::env::consts::OS {
         "macos" => Some(mac),
@@ -199,7 +141,7 @@ fn says(name: &str, args: &[&str]) -> Option<String> {
 fn version(said: &str) -> Option<String> {
     let word = said
         .split_whitespace()
-        .map(|w| w.trim_start_matches(['v', 'j', 'q', '-']))
+        .map(|w| w.trim_start_matches('v'))
         .find(|w| w.starts_with(|c: char| c.is_ascii_digit()) && w.contains('.'))?;
     Some(word.trim_end_matches([',', ')']).to_string())
 }
@@ -223,14 +165,9 @@ pub fn all() -> Vec<Tool> {
         tool.cure = cure(name).filter(|_| tool.state != State::Ready);
         tool
     };
-    if std::env::var_os(LENT).is_some() {
-        return ["git", "claude"].map(one).into();
-    }
-    // Reading the modules takes either of two readers: the second is asked for only when both are missing.
-    let yaml = |t: &Tool| t.name != "yq" || t.state == State::Ready || says("python3", &["-c", "import yaml"]).is_none();
     std::thread::scope(|s| {
-        let asked = ["git", "claude", "jq", "yq"].map(|name| s.spawn(move || one(name)));
-        asked.into_iter().filter_map(|a| a.join().ok()).filter(yaml).collect()
+        let asked = ["git", "claude"].map(|name| s.spawn(move || one(name)));
+        asked.into_iter().filter_map(|a| a.join().ok()).collect()
     })
 }
 
@@ -269,29 +206,18 @@ mod tests {
 
     #[test]
     #[cfg(windows)]
-    fn a_script_of_a_module_is_read_by_the_bash_of_git() {
+    fn a_command_that_npm_installed_is_started() {
         let at = std::env::temp_dir().join(format!("tools-{}", std::process::id()));
         std::fs::create_dir_all(&at).unwrap();
-        std::fs::write(at.join("of-a-module"), "#!/usr/bin/env bash\nprintf 'heard %s' \"$1\"\n").unwrap();
         std::fs::write(at.join("as-npm-does.cmd"), "@echo heard %1\r\n").unwrap();
-        let mut folders = vec![at.clone()];
-        folders.extend(std::env::split_paths(&std::env::var_os("PATH").unwrap()));
-        let all = std::env::join_paths(folders).unwrap();
-        for name in ["of-a-module", "as-npm-does"] {
-            let out = command_in(name, &all).arg("it").output().unwrap();
-            assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "heard it", "{name}");
-        }
+        let out = on_windows("as-npm-does", at.as_os_str()).arg("it").output().unwrap();
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "heard it");
         std::fs::remove_dir_all(at).unwrap();
     }
 
     #[test]
     fn a_version_is_read_and_an_old_git_is_told() {
-        for (said, wanted) in [
-            ("git version 2.50.1 (Apple Git-155)", "2.50.1"),
-            ("jq-1.7.1", "1.7.1"),
-            ("2.1.358 (Claude Code)", "2.1.358"),
-            ("yq (https://github.com/mikefarah/yq/) version v4.44.3", "4.44.3"),
-        ] {
+        for (said, wanted) in [("git version 2.50.1 (Apple Git-155)", "2.50.1"), ("2.1.358 (Claude Code)", "2.1.358")] {
             assert_eq!(version(said).as_deref(), Some(wanted));
         }
         assert!(is_old("2.37.9") && !is_old("2.38.0") && !is_old("3.0.1"));

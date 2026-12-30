@@ -29,6 +29,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - **Breaking.** A configuration in no known shape is an error everywhere: the composition report printed
   it as empty, and `extends:` or `apps:` written as a mapping was read. Write a list.
   Settings or `params:` that are not names and values are one too.
+- ScrumIA Studio reads the modules of a project by itself: for that, it needs neither this module, nor the
+  `scrumia` command, nor a reader of JSON or YAML. When Claude Code does not say which modules are
+  installed, the studio says so and calls none of them missing.
 ### Fixed
 - The composition report shows `(no path)` for an app without one, where its columns were shifted, and
   finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.

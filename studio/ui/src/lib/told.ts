@@ -36,17 +36,12 @@ export const TOLD: Record<string, string> = {
     "Aucun module d'ici n'a été installé par Claude Code\u00a0: il n'y a nulle part où chercher.",
   "Nothing was kept: this module has changed since it was shown. Read it again.":
     "Rien n'a été gardé\u00a0: ce module a changé depuis qu'il a été affiché. Relisez-le.",
-  "What waits to be read could not be listed: {e}": "Ce qui attend d'être lu n'a pas pu être listé\u00a0: {e}",
   "`{m}` is not declared in `{CONFIG}`, and rules of it are used here.":
     "`{m}` n'est pas déclaré dans `{CONFIG}`, alors que ses règles servent ici.",
   "{who} {own} from the module {m}, which is not here": "{who} {own} du module {m}, qui n'est pas là",
   "Git is not installed on this machine.": "Git n'est pas installé sur cette machine.",
-  "Claude Code was not found on this machine: the modules of this project cannot be read.":
-    "Claude Code est introuvable sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
-  "`jq` is not installed on this machine: the modules of this project cannot be read.":
-    "`jq` n'est pas installé sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
-  "`yq` is not installed on this machine: the modules of this project cannot be read.":
-    "`yq` n'est pas installé sur cette machine\u00a0: les modules de ce projet ne peuvent pas être lus.",
+  "Claude Code was not found or did not answer: the modules it installed for this project do not all show.":
+    "Claude Code est introuvable ou n'a pas répondu\u00a0: les modules qu'il a installés pour ce projet n'apparaissent pas tous.",
   "Your system does not let the studio read this folder. On a Mac: System Settings, Privacy & Security, Files and Folders.":
     "Votre système ne laisse pas le studio lire ce dossier. Sur Mac\u00a0: Réglages Système, Confidentialité et sécurité, Fichiers et dossiers.",
   "This folder holds no project: neither specs nor a ScrumIA configuration. Your agent can add them: its prompt is in My projects.":

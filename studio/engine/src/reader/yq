@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# Written by ScrumIA Studio, for itself: as its modules ask it, `yq -o=json . <file>`.
-exec jq --from yaml "$2" "$3"

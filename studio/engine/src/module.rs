@@ -10,14 +10,12 @@ use crate::offer::{self, Offer};
 use crate::preferences::COLOURS;
 use crate::project::{walk, Files, Project};
 use crate::setup::{self, Folder, Marketplace};
-use crate::tools::{command, command_in};
 use crate::word::words;
-use serde::{Deserialize, Serialize};
+use composition::{Binding, Configuration, Place, State, Unreadable};
+use serde::Serialize;
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
-use std::ffi::OsString;
 use std::path::{Path, PathBuf};
-use std::process::Output;
 
 pub const CONFIG: &str = ".scrumia/config.yaml";
 
@@ -28,12 +26,6 @@ pub struct Module {
     /// Empty when its manifest does not say.
     pub version: String,
     pub root: PathBuf,
-}
-
-fn version(root: &Path) -> String {
-    let manifest = std::fs::read_to_string(root.join(".claude-plugin/plugin.json")).unwrap_or_default();
-    let manifest: Value = serde_json::from_str(&manifest).unwrap_or_default();
-    manifest["version"].as_str().unwrap_or_default().into()
 }
 
 words!(
@@ -132,58 +124,42 @@ pub struct Link {
     pub module: Option<String>,
 }
 
-#[derive(Deserialize)]
-struct Row {
-    module: String,
-    #[serde(default)]
-    source: String,
-    state: String,
-    #[serde(default)]
-    unread: bool,
-    /// The marketplace that was fetched, whatever the key says.
-    #[serde(default)]
-    from: Option<String>,
-    #[serde(default)]
-    version: String,
-    #[serde(default)]
-    available: Option<String>,
-    #[serde(default)]
-    looked: Option<String>,
-    roots: Vec<Place>,
-}
-#[derive(Deserialize)]
-struct Place {
-    root: PathBuf,
-}
-
 /// `<module>:<kind>/<name>` names a brick a module ships.
 pub fn split(id: &str) -> Option<(&str, &str)> {
     id.split_once(':')
 }
 
-/// Asks `scrumia-extends`, so the studio and the agents never disagree on what is installed.
+/// Read by the library the `scrumia` command reads it with, so the studio and the agents never
+/// disagree on what is installed.
 pub fn compose(root: &Path) -> Composition {
     if !root.join(CONFIG).is_file() {
         return Composition::default();
     }
-    match ask(root, &["--modules", "--json"], &[]) {
-        Ok(answer) => read_rows(&answer),
-        Err(e) => Composition {
-            problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")],
-            ..Composition::default()
-        },
-    }
+    compose_at(&Place::of(root))
 }
 
-pub fn read_rows(answer: &str) -> Composition {
-    let mut out = Composition::default();
-    let rows: Vec<Row> = match serde_json::from_str(answer) {
-        Ok(rows) => rows,
+/// The same, with this machine looked at where one says.
+pub fn compose_at(place: &Place) -> Composition {
+    let read = match composition::Composition::read(place) {
+        Ok(read) => read,
         Err(e) => {
-            out.problems.push(format!("The list of modules could not be read: {e}"));
-            return out;
+            return Composition {
+                problems: vec![format!("The modules of this project could not be read, so nothing they add shows. {e}")],
+                ..Composition::default()
+            }
         }
     };
+    let mut out = read_rows(read.versions());
+    if read.unlisted && out.missing.iter().any(|m| m.why == Gone::Absent) {
+        // Nobody can say they are not installed.
+        out.missing.retain(|m| m.why != Gone::Absent);
+        out.problems.push("Claude Code was not found or did not answer: the modules it installed for this project do not all show.".into());
+    }
+    out
+}
+
+pub fn read_rows(rows: Vec<Binding>) -> Composition {
+    let mut out = Composition::default();
     for row in rows {
         let from = row.from.as_ref().unwrap_or(&row.source);
         if from.contains('/') {
@@ -192,23 +168,24 @@ pub fn read_rows(answer: &str) -> Composition {
                 out.looked.insert(from.clone(), day.clone());
             }
         }
-        if let ("resolved" | "shadow", Some(at)) = (row.state.as_str(), row.roots.first()) {
-            let here = if row.version.is_empty() { version(&at.root) } else { row.version.clone() };
-            out.versions.insert(row.module.clone(), Version { root: at.root.clone(), here, next: row.available.clone() });
+        let used = row.roots.into_iter().next().filter(|_| row.state.is_used()).map(|r| r.root);
+        if let Some(root) = &used {
+            let here = row.version.clone().unwrap_or_default();
+            out.versions.insert(row.module.clone(), Version { root: root.clone(), here, next: row.available });
         }
-        let why = match (row.state.as_str(), row.roots.first()) {
-            ("resolved" | "shadow", Some(_)) if row.unread => Gone::Unread,
-            ("resolved" | "shadow", Some(at)) => {
-                let found =
-                    Module { version: out.versions[&row.module].here.clone(), name: row.module, source: row.source, root: at.root.clone() };
+        let why = match (row.state, used) {
+            (_, Some(_)) if row.unread => Gone::Unread,
+            (_, Some(root)) => {
+                let found = Module { name: row.module, source: row.source, version: row.version.unwrap_or_default(), root };
                 // One module declared by two apps is one module.
                 if !out.modules.iter().any(|m| m.name == found.name && m.root == found.root) {
                     out.modules.push(found);
                 }
                 continue;
             }
-            // Whatever a newer tool says of it, it is not here.
-            (state, _) => Gone::from_word(state).unwrap_or(Gone::Absent),
+            (State::Withdrawn, None) => Gone::Withdrawn,
+            (State::Conflict, None) => Gone::Conflict,
+            (State::Resolved | State::Shadow | State::Absent, None) => Gone::Absent,
         };
         let missing = Missing { module: row.module, source: row.source, why };
         if !out.missing.contains(&missing) {
@@ -225,17 +202,16 @@ pub fn project_settings(root: &Path, with_local: bool) -> Result<Map<String, Val
     if !root.join(CONFIG).is_file() {
         return Ok(Map::new());
     }
-    let without: &[(&str, &str)] = if with_local { &[] } else { &[("SCRUMIA_CONFIG_LOCAL", "/dev/null")] };
-    match settings(root, &["--settings"], without)?.get("studio") {
+    let mut place = Place::of(root);
+    if !with_local {
+        place.local = PathBuf::new();
+    }
+    let read = Configuration::read(&place).and_then(|c| c.settings("", "", &[]));
+    match read.map_err(|e: Unreadable| e.to_string())?.settings.get("studio") {
         None | Some(Value::Null) => Ok(Map::new()),
         Some(Value::Object(asked)) => Ok(asked.clone()),
         Some(_) => Err(format!("`settings.studio` in {CONFIG} is not a list of parts.")),
     }
-}
-
-fn settings(root: &Path, asked: &[&str], env: &[(&str, &str)]) -> Result<Value, String> {
-    let answer = ask(root, asked, env)?;
-    serde_json::from_str(&answer).map_err(|e| format!("The settings of this project could not be read: {e}"))
 }
 
 /// The settings of one module, `<source>:<module>`, this machine's own included.
@@ -243,13 +219,13 @@ pub fn params(root: &Path, key: &str) -> Result<Value, String> {
     if !root.join(CONFIG).is_file() {
         return Ok(Value::Null);
     }
-    settings(root, &["--settings", key], &[])
+    let read = Configuration::declaring(&Place::of(root), |_| key.into()).and_then(|c| c.settings(key, "", &[]));
+    Ok(Value::Object(read.map_err(|e: Unreadable| e.to_string())?.settings))
 }
 
 /// `<owner>/<name>`, empty when the project does not say. It names the repository: no layer changes it.
 pub fn repository(root: &Path) -> String {
-    let config = std::fs::read_to_string(root.join(CONFIG)).ok().and_then(|text| crate::yaml::read(&text).ok()).unwrap_or_default();
-    config["project"]["repo"].as_str().unwrap_or_default().into()
+    Configuration::read(&Place::of(root)).map(|c| c.repository().to_string()).unwrap_or_default()
 }
 
 /// Everything asked of the studio, the project's own first.
@@ -263,7 +239,7 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
     };
     match project {
         Ok(asked) => out.take(None, root, asked),
-        // The tool that lists the modules reads the settings too: its failure is said once.
+        // The modules are listed from the same file: its failure is said once.
         Err(e) if out.problems.iter().any(|p| p.contains(e.as_str())) => {}
         Err(e) => out.problems.push(e.clone()),
     }
@@ -295,7 +271,7 @@ pub fn parts(root: &Path, composition: &Composition, project: &Result<Map<String
     out.settle_tickets();
     match setup::folders(root, composition, &out.offers) {
         Ok(folders) => out.folders = folders,
-        // The tool that lists the modules reads the same file, and said so.
+        // The modules are listed from the same file, and that was said.
         Err(e) if out.problems.is_empty() => out.problems.push(e),
         Err(_) => {}
     }
@@ -479,60 +455,4 @@ pub fn bring(project: &mut Project, composition: &Composition) {
     // A fault in a brick nobody includes is its author's business, not this project's.
     let reached: Vec<_> = wrong.into_iter().filter(|(id, _)| project.is_reached(id)).collect();
     project.unreadable.extend(reached);
-}
-
-pub(crate) fn ask(root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<String, String> {
-    const TOOL: &str = "scrumia-extends";
-    let out = run(TOOL, "`scrumia-core`", root, args, env)?;
-    if !out.status.success() {
-        let said = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        let lacks = |what: &str| said.contains(what);
-        return Err(if lacks("jq not found") {
-            "`jq` is not installed on this machine: the modules of this project cannot be read.".into()
-        } else if lacks("need yq or python3+PyYAML") {
-            "`yq` is not installed on this machine: the modules of this project cannot be read.".into()
-        } else {
-            said
-        });
-    }
-    String::from_utf8(out.stdout).map_err(|e| format!("{TOOL}: {e}"))
-}
-
-/// Runs a command a module publishes. `owner` says what is missing when it is not there.
-pub(crate) fn run(tool: &str, owner: &str, root: &Path, args: &[&str], env: &[(&str, &str)]) -> Result<Output, String> {
-    let run = |path: Option<OsString>| {
-        let path = path.or_else(|| std::env::var_os("PATH")).unwrap_or_default();
-        command_in(tool, &path).current_dir(root).args(args).envs(env.iter().copied()).output()
-    };
-    let out = match run(None) {
-        // Opened by a person, not by an agent: Claude Code did not put the modules on PATH.
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => run(Some(path_of_plugins(root)?)),
-        other => other,
-    };
-    out.map_err(|e| {
-        if e.kind() == std::io::ErrorKind::NotFound {
-            format!("{owner} is not installed for this project.")
-        } else {
-            format!("{tool}: {e}")
-        }
-    })
-}
-
-fn path_of_plugins(root: &Path) -> Result<OsString, String> {
-    let out = command("claude")
-        .current_dir(root)
-        .args(["plugin", "list", "--json"])
-        .output()
-        .map_err(|_| "Claude Code was not found on this machine: the modules of this project cannot be read.".to_string())?;
-    let answer = String::from_utf8_lossy(&out.stdout);
-    let mut all = plugin_folders(&answer).ok_or("`claude plugin list` gave no list.")?;
-    all.extend(std::env::var_os("PATH").iter().flat_map(std::env::split_paths));
-    std::env::join_paths(all).map_err(|e| e.to_string())
-}
-
-/// Where each plugin enabled here publishes its commands.
-pub fn plugin_folders(answer: &str) -> Option<Vec<PathBuf>> {
-    let all: Vec<Value> = serde_json::from_str(answer).ok()?;
-    let at = |p: &Value| ["readFromFolder", "installPath"].iter().find_map(|k| p[*k].as_str()).map(|f| Path::new(f).join("bin"));
-    Some(all.iter().filter(|p| p["enabled"] == true).filter_map(at).collect())
 }

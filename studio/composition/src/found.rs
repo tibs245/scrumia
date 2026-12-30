@@ -56,14 +56,15 @@ pub struct Module {
 }
 
 /// Every one of them, and what kept some from being read. Published ones are looked for only when
-/// the project declares some: outside a session, that starts a program.
-pub(crate) fn all(place: &Place, declares_published: bool, notes: &mut Vec<String>) -> Vec<Module> {
+/// the project declares some: outside a session, that starts a program. With them, whether that
+/// program could not say which are installed.
+pub(crate) fn all(place: &Place, declares_published: bool, notes: &mut Vec<String>) -> (Vec<Module>, bool) {
     let shared = shared(place, notes);
     let mut roots: Vec<(Location, PathBuf)> = vec![];
-    let published = match &place.checkouts {
-        Some(folder) => under(place, folder),
+    let (published, unlisted) = match &place.checkouts {
+        Some(folder) => (under(place, folder), false),
         None if declares_published => published(place, notes),
-        None => vec![],
+        None => (vec![], false),
     };
     let everywhere = [
         (Location::Marketplace, published),
@@ -82,7 +83,7 @@ pub(crate) fn all(place: &Place, declares_published: bool, notes: &mut Vec<Strin
         let extends = declared(&place.at(&place.rules), &place.rules, notes);
         modules.push(Module { name: THIS_PROJECT.into(), extends, ..Module::empty(Location::Project, ".".into()) });
     }
-    modules
+    (modules, unlisted)
 }
 
 /// The name and the `<owner>/<repo>` the module in this folder says it has, the second empty when
@@ -106,8 +107,9 @@ fn under(place: &Place, folder: &Path) -> Vec<PathBuf> {
 }
 
 /// A session puts the `bin/` of every module it runs on `PATH`. One alone may be there because a
-/// person put it to type its commands, and none is no session: Claude Code is then asked.
-fn published(place: &Place, notes: &mut Vec<String>) -> Vec<PathBuf> {
+/// person put it to type its commands, and none is no session: Claude Code is then asked, and
+/// `true` says it gave no list.
+fn published(place: &Place, notes: &mut Vec<String>) -> (Vec<PathBuf>, bool) {
     let on_path = std::env::split_paths(&place.path).filter(|p| p.ends_with("bin")).filter_map(|p| p.parent().map(Path::to_path_buf));
     let mut found: Vec<PathBuf> = vec![];
     for root in on_path.map(|p| place.at(&p)).filter(|p| is_module(p)).filter_map(|p| physical(&p)) {
@@ -116,14 +118,14 @@ fn published(place: &Place, notes: &mut Vec<String>) -> Vec<PathBuf> {
         }
     }
     if found.len() > 1 {
-        return found;
+        return (found, false);
     }
     let listed = program::on_path("claude", &place.path)
         .and_then(|claude| program::answer(&claude, &["plugin", "list", "--json"], &place.path, &place.root))
         .and_then(|answer| serde_json::from_str::<Vec<Value>>(&answer).ok());
     let Some(listed) = listed else {
         notes.push("outside a session, `claude plugin list --json` says which modules are installed, and it did not answer: those of a marketplace may be missing below".into());
-        return found;
+        return (found, true);
     };
     let here = physical(&place.at(Path::new("."))).unwrap_or_default();
     let name = |root: &Path| object(&root.join(".claude-plugin/plugin.json")).map(|m| text(m.get("name"), ""));
@@ -131,7 +133,7 @@ fn published(place: &Place, notes: &mut Vec<String>) -> Vec<PathBuf> {
     let known: Vec<_> = found.iter().map(|p| name(p)).collect();
     let listed = installed(&listed, &here).into_iter().filter(|p| is_module(p)).filter_map(|p| physical(&p));
     found.extend(listed.filter(|p| !known.contains(&name(p))));
-    found
+    (found, false)
 }
 
 /// Where the modules enabled in this project are. The list names every project of the machine:

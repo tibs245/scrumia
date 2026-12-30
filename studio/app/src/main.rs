@@ -115,14 +115,7 @@ impl Asked {
         if let Some((_, answer)) = kept.as_ref().filter(|(s, _)| *s == stamp) {
             return Ok(answer.clone());
         }
-        // Each takes half a second: they are asked together.
-        let answer = std::thread::scope(|s| {
-            let settings = s.spawn(|| module::project_settings(root, true));
-            let model = s.spawn(|| Model::of(root));
-            let composition = module::compose(root);
-            let model = model.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into()));
-            (composition, settings.join().unwrap_or_else(|_| Err("The settings of this project could not be read.".into())), model)
-        });
+        let answer = (module::compose(root), module::project_settings(root, true), Model::of(root));
         *kept = Some((stamp, answer.clone()));
         Ok(answer)
     }
@@ -639,21 +632,9 @@ fn tools() -> Vec<scrumia_spec::tools::Tool> {
     scrumia_spec::tools::all()
 }
 
-/// The packed studio brings its own reader beside it. One built from the sources uses `jq`.
-fn lend_reader() {
-    let reader = std::env::current_exe().ok().map(|p| p.with_file_name(format!("scrumia-jq{}", std::env::consts::EXE_SUFFIX)));
-    let shelf = scrumia_spec::preferences::path().ok().map(|p| p.with_file_name("commands"));
-    if let (Some(reader), Some(shelf)) = (reader.filter(|r| r.is_file()), shelf) {
-        if let Err(e) = scrumia_spec::tools::lend(&reader, &shelf) {
-            eprintln!("The reader of the modules could not be put in place: {e}");
-        }
-    }
-}
-
 #[allow(clippy::expect_used)]
 fn main() {
     scrumia_spec::tools::reach();
-    lend_reader();
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
     let root = start.and_then(|p| find_project(&std::path::absolute(&p).unwrap_or(p)));
     let doubt = root.as_deref().and_then(doubt);

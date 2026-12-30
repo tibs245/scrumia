@@ -24,10 +24,10 @@ async function soon(read, expected, says) {
     page.on("request", (r) => /^(file|data|blob|about):/.test(r.url()) || errors.push(`asked for ${r.url()}`));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     const data = await page.goto(`file://${page_}`).then(() => page.evaluate(() => window.SNAPSHOT));
-    assert.ok(data.links.length, "export with scrumia-extends on PATH, or the links are not tried");
+    assert.ok(data.links.length, "export with SCRUMIA_MODULE_DIR set to plugins/, or the links are not tried");
     assert.ok(data.pages.length);
     const settings = ["project", "project/browse", "project/guide", "project/team", ...data.offers.map((o) => `project/browse/${o.module}`), ...new Set(data.folders.flatMap((f) => f.modules.map((x) => `project/installed/${x.module}`)))];
-    assert.ok(settings.length > 30, "export with scrumia-extends on PATH, or the modules are not tried");
+    assert.ok(settings.length > 30, "export with SCRUMIA_MODULE_DIR set to plugins/, or the modules are not tried");
     const routes = ["links", "documentation", ...settings, "journeys", ...data.areas.map((a) => `area/${encodeURIComponent(a.name)}`), ...data.journeys.map((j) => `journey/${j.id}`), ...data.pages.map((p) => `page/${encodeURIComponent(p.id)}`), "", "map", "relations", ...data.bricks.map((b) => `relations/${b.id}`), "todo", "preferences", "proposals", "decisions", "analysis", ...(data.maturity?.ready ? ["risks"] : []), "find/queue", ...data.decisions.map((d) => `decision/${d.id}`), ...data.bricks.map((b) => `analysis/${b.id}`), ...data.bricks.map((b) => `brick/${b.id}`), ...data.legacy.map((l) => `old/${l.id}`), ...data.proposals.map((p) => `proposal/${p.id}`)];
     // A rule and a criterion of each brick: every rule has its page, a quarter of them for each size and theme.
     const turn = i + (name === "wide" ? 0 : 2);

@@ -1,5 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)] // 2026-12-26: a test that cannot go on fails here, helpers included.
 
+use composition::{Binding, Location, Moved, Place, Root, State};
 use scrumia_spec::board;
 use scrumia_spec::index::Patience;
 use scrumia_spec::model::Model;
@@ -1509,19 +1510,70 @@ fn a_project_without_modules_is_asked_nothing() {
     assert!(parts.folders.iter().all(|f| f.modules.is_empty()));
 }
 
+/// What the library of the composition says of one declaration.
+fn bound(source: &str, module: &str, state: State, roots: &[impl AsRef<Path>]) -> Binding {
+    Binding {
+        key: format!("{source}:{module}"),
+        module: module.into(),
+        source: source.into(),
+        scope: "project-wide".into(),
+        state,
+        brought_by: None,
+        location: "marketplace".into(),
+        roots: roots.iter().map(|r| Root { location: Location::Marketplace, root: r.as_ref().into() }).collect(),
+        unread: false,
+        from: None,
+        marketplace: None,
+        version: None,
+        available: None,
+        looked: None,
+    }
+}
+
+/// A machine with these checkouts and no command at all.
+fn bare_machine(t: &Tree, checkouts: Option<&str>) -> Place {
+    Place {
+        checkouts: checkouts.map(|c| t.0.join(c)),
+        shared: None,
+        path: "".into(),
+        plugins: Some(t.0.join("plugins")),
+        ..Place::of(&t.0)
+    }
+}
+
+/// feature/studio-machine.read-without-a-command
+#[test]
+fn the_modules_are_read_with_no_command_on_the_machine() {
+    let t = Tree::new(&[
+        (".scrumia/config.yaml", "modules:\n  tibs245/scrumia:net:\n  acme/market:far:\n"),
+        ("modules/net/.claude-plugin/plugin.json", r#"{"name": "net", "version": "1.2.0", "repository": "tibs245/scrumia"}"#),
+        ("modules/far/.claude-plugin/plugin.json", r#"{"name": "far", "version": "1.0.0", "repository": "acme/market"}"#),
+    ]);
+    let c = module::compose_at(&bare_machine(&t, Some("modules")));
+    assert_eq!(c.problems, Vec::<String>::new());
+    assert_eq!(c.modules.iter().map(|m| (m.name.as_str(), m.version.as_str())).collect::<Vec<_>>(), [("net", "1.2.0")]);
+    assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("far", Gone::Unread)]);
+}
+
+/// feature/studio-machine.silent-claude-blames-no-module
+#[test]
+fn a_module_is_not_said_absent_when_claude_code_does_not_answer() {
+    let t = Tree::new(&[(".scrumia/config.yaml", "modules:\n  tibs245/scrumia:net:\n")]);
+    let c = module::compose_at(&bare_machine(&t, None));
+    assert!(c.missing.is_empty(), "{:?}", c.missing);
+    assert!(matches!(c.problems.as_slice(), [one] if one.contains("Claude Code was not found")), "{:?}", c.problems);
+}
+
 #[test]
 fn a_module_not_found_here_is_said_once() {
-    let row = |module: &str, state: &str, roots: &[&str]| json!({"module": module, "state": state, "roots": roots.iter().map(|r| json!({"root": r})).collect::<Vec<_>>()});
-    let c = module::read_rows(
-        &json!([
-            row("a", "resolved", &["/x/a"]),
-            row("a", "resolved", &["/x/a"]),
-            row("b", "absent", &[]),
-            row("b", "absent", &[]),
-            row("c", "conflict", &["/x/c", "/y/c"])
-        ])
-        .to_string(),
-    );
+    let row = |module: &str, state: State, roots: &[&str]| bound("acme/market", module, state, roots);
+    let c = module::read_rows(vec![
+        row("a", State::Resolved, &["/x/a"]),
+        row("a", State::Resolved, &["/x/a"]),
+        row("b", State::Absent, &[]),
+        row("b", State::Absent, &[]),
+        row("c", State::Conflict, &["/x/c", "/y/c"]),
+    ]);
     assert_eq!(c.modules.iter().map(|m| (m.name.as_str(), m.root.as_path())).collect::<Vec<_>>(), [("a", Path::new("/x/a"))]);
     assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("b", Gone::Absent), ("c", Gone::Conflict)]);
 }
@@ -1529,23 +1581,24 @@ fn a_module_not_found_here_is_said_once() {
 #[test]
 fn a_module_nobody_has_read_does_not_count() {
     let (t, _) = with_a_module();
-    let row = |unread: bool| json!([{"module": "net", "source": "acme/market", "state": "resolved", "unread": unread, "roots": [{"root": t.0.join("net")}]}]);
-    let c = module::read_rows(&row(true).to_string());
+    let row = |unread: bool| vec![Binding { unread, ..bound("acme/market", "net", State::Resolved, &[t.0.join("net")]) }];
+    let c = module::read_rows(row(true));
     assert!(c.modules.is_empty());
     let p = Project::open_with(&t.0, &c).unwrap();
     assert!(!p.bricks.contains_key("net:mechanism/retry"), "agents would be served its text");
     let said = check::all(&p).into_iter().find(|f| f.about == "net").unwrap();
     assert!(said.error && said.message.contains("nobody has read") && said.message.contains("`feature/pay`"), "{}", said.message);
     assert_eq!(module::parts(&t.0, &c, &Ok(Default::default())).unread, ["net"]);
-    assert_eq!(module::read_rows(&row(false).to_string()).modules.len(), 1);
+    assert_eq!(module::read_rows(row(false)).modules.len(), 1);
 }
 
 #[test]
 fn a_marketplace_is_trusted_by_one_line_of_the_configuration() {
     let config = "project:\n  repo: acme/shop   # ours\nmodules:\n  \"acme/market:net\": {}\n";
     let t = Tree::new(&[(".scrumia/config.yaml", config)]);
-    let row = |key: &str, from: &str, module: &str| json!({"key": key, "source": key, "from": from, "module": module, "state": "resolved", "roots": [{"root": t.0}]});
-    let c = module::read_rows(&json!([row("tibs245/scrumia", "acme/market", "net"), row("acme/shop", "acme/shop", "own")]).to_string());
+    let row =
+        |source: &str, from: &str, module: &str| Binding { from: Some(from.into()), ..bound(source, module, State::Resolved, &[&t.0]) };
+    let c = module::read_rows(vec![row("tibs245/scrumia", "acme/market", "net"), row("acme/shop", "acme/shop", "own")]);
     let all = || {
         let (all, wrong) = setup::marketplaces(&t.0, &c).unwrap();
         (all.into_iter().map(|m| (m.name, m.modules.join(" "), m.trusted)).collect::<Vec<_>>(), wrong.len())
@@ -1571,11 +1624,12 @@ fn a_marketplace_is_trusted_by_one_line_of_the_configuration() {
 fn each_module_says_its_version_and_the_later_one() {
     let t = Tree::new(&[(".scrumia/config.yaml", "modules:\n  \"acme/market:net\": {}\n  \"acme/market:far\": {}\n")]);
     let row = |unread: bool| {
-        json!([{"module": "net", "source": "acme/market", "state": "resolved", "unread": unread,
-        "version": "1.0.0", "available": "1.1.0", "looked": "2026-12-01", "roots": [{"root": t.0}]}])
+        let said = |text: &str| Some(text.to_string());
+        let (version, available, looked) = (said("1.0.0"), said("1.1.0"), said("2026-12-01"));
+        vec![Binding { unread, version, available, looked, ..bound("acme/market", "net", State::Resolved, &[&t.0]) }]
     };
     for (unread, state) in [(false, "update"), (true, "unread")] {
-        let parts = module::parts(&t.0, &module::read_rows(&row(unread).to_string()), &Ok(Default::default()));
+        let parts = module::parts(&t.0, &module::read_rows(row(unread)), &Ok(Default::default()));
         let all: Vec<_> =
             parts.folders[0].modules.iter().map(|m| (m.state.as_str(), m.version.as_deref(), m.available.as_deref())).collect();
         assert_eq!(all, [(state, Some("1.0.0"), Some("1.1.0")), ("absent", None, None)]);
@@ -1587,10 +1641,17 @@ fn each_module_says_its_version_and_the_later_one() {
 fn what_is_to_be_read_is_shown_whole_with_what_a_screen_hides() {
     let t =
         Tree::new(&[("net/a.png", "\0"), ("net/rules/b.md", "Send\u{200b} it \u{1f468}\u{200d}\u{1f4bb}.\n"), ("net/extends.json", "{}")]);
-    let moved = |path: &str, is: &str| json!({"path": path, "is": is});
-    let rows = json!([{"key": "acme/market:net", "module": "net", "root": t.0.join("net"), "known": true, "files": {}, "mark": "m",
-        "changed": [moved("a.png", "new"), moved("rules/b.md", "changed"), moved("extends.json", "new")]}]);
-    let all = unread::read_rows(&rows.to_string()).unwrap();
+    let moved = |path: &str, is: &'static str| Moved { path: path.into(), is };
+    let all = unread::read_rows(vec![composition::Unread {
+        key: "acme/market:net".into(),
+        module: "net".into(),
+        root: t.0.join("net"),
+        known: true,
+        files: Some(Default::default()),
+        changed: vec![moved("a.png", "new"), moved("rules/b.md", "changed"), moved("extends.json", "new")],
+        withheld: 0,
+        mark: "m".into(),
+    }]);
     let texts: Vec<_> = all[0].texts.iter().map(|x| (x.name.as_str(), x.text.as_str(), x.shown, x.changed, x.hides)).collect();
     assert_eq!(
         texts,
@@ -1607,8 +1668,8 @@ fn a_withdrawn_module_names_its_source_and_the_features_that_lose_its_rules() {
     let (t, _) = with_a_module();
     t.write("specs/bricks/mechanism/card.md", "# Card\n\n- uses: net:constraint/limit\n\n## Rules\n\n- `one`: One card.\n");
     t.write("specs/bricks/feature/refund.md", "# Refund\n\n- uses: mechanism/card\n\n## Why\n\n- `v`: For whoever paid.\n\n## Criteria\n\n- `c`: It is given back. Test: none automated.\n");
-    let row = |module: &str, state: &str| json!({"module": module, "source": "acme/market", "state": state, "roots": []});
-    let c = module::read_rows(&json!([row("net", "withdrawn"), row("spare", "withdrawn"), row("away", "absent")]).to_string());
+    let row = |module: &str, state: State| bound("acme/market", module, state, &[] as &[&str]);
+    let c = module::read_rows(vec![row("net", State::Withdrawn), row("spare", State::Withdrawn), row("away", State::Absent)]);
     let p = Project::open_with(&t.0, &c).unwrap();
     let lines: Vec<_> = check::all(&p).into_iter().filter(|f| f.about == module::CONFIG).map(|f| (f.error, f.message)).collect();
     let gone = |m: &str| {
@@ -1631,12 +1692,6 @@ fn a_list_of_modules_that_could_not_be_read_blames_none() {
     let (t, _) = with_a_module();
     let c = Composition { problems: vec!["No answer.".into()], ..Composition::default() };
     assert_eq!(Project::open_with(&t.0, &c).unwrap().missing, []);
-}
-
-#[test]
-fn plugins_are_found_when_a_person_opens_the_window() {
-    let list = json!([{"enabled": true, "installPath": "/cache/a", "readFromFolder": "/src/a"}, {"enabled": true, "installPath": "/cache/b"}, {"enabled": false, "installPath": "/cache/c"}]);
-    assert_eq!(module::plugin_folders(&list.to_string()).unwrap(), [PathBuf::from("/src/a/bin"), PathBuf::from("/cache/b/bin")]);
 }
 
 fn asks(t: &Tree, project: serde_json::Value, modules: &[(&str, serde_json::Value)]) -> Parts {

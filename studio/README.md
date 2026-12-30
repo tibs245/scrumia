@@ -64,7 +64,7 @@ settings:
 
 `documentation` takes a folder of Markdown files, or one, inside the project.
 
-They are found with `scrumia-extends`, which needs `scrumia-core` installed for the project and the `scrumia` command, in `SCRUMIA_BIN` or on `PATH`. The tickets also need `scrumia-github-project`, with `jq` and `yq` or Python with PyYAML (a packed window brings `jaq` for both), and a key for GitHub that may read projects.
+The library `composition/` finds them, as it does for the `scrumia` command: neither the engine nor the window runs a script of a module. Outside a session, it asks Claude Code which are installed. `SCRUMIA_MODULE_DIR` names a folder of checkouts to read instead, `plugins/` here. The tickets also need `scrumia-github-project`, declared by the project, and a key for GitHub that may read projects.
 
 ## Tests
 

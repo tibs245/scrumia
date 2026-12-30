@@ -28,7 +28,7 @@
 - `register-table` [0609e283]: A register's table shows resolved modules and `shadow` ones, without absent or conflicting ones, and never fails.
 - `check-surface` [f95b60e8]: The check stays silent on a resolved module. It fails for a withdrawn or conflicting module, and names a `shadow` without counting it.
 - `location-in-json` [53285d34]: A JSON row carries `location` beside `source`: they agree for a resolved module, and a gap between them is a defect.
-- `modules-in-json, no-outside-consumer-yet` [e359a19e]: The raw data output gives one entry per declared module, with its folders, its version and the later one. Only the studio reads it, so it is not a promise to others.
+- `modules-in-json, no-outside-consumer-yet` [1a9e3c11]: The raw data output gives one entry per declared module, with its folders, its version and the later one. No other app reads it, so it is not a promise to anyone.
 - `marketplace-tier, module-dir-override` [4ef7539e]: The marketplace place searches the bin folders of published modules in the PATH, so each module ships one. `SCRUMIA_MODULE_DIR` replaces that search without touching the other two places.
 - `outside-a-session` [da24a794]: In a terminal without an agent's session, Claude Code is asked which modules are enabled here, and the copy installed for this project comes first.
 - `shared-tier` [2059acc5]: The shared place is the folder named by `SCRUMIA_SHARED_DIR`, and it is empty when the variable is unset, the normal state of a fresh clone.

@@ -2,6 +2,7 @@
 //! what it writes, `.claude/settings.json`, is shared with the team like the rest.
 
 use crate::offer::{self, SOURCE};
+use composition::{Composition, Place};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -31,6 +32,10 @@ fn market(root: &Path) -> Result<Option<String>, String> {
     Ok(all.iter().find(ours).and_then(|m| m["name"].as_str()).map(Into::into))
 }
 
+fn has_base(root: &Path) -> bool {
+    Composition::read(&Place::of(root)).is_ok_and(|c| c.modules.iter().any(|m| m.name == BASE))
+}
+
 /// One that fails keeps no other from being installed, and is named.
 pub fn install(root: &Path, modules: &[&str]) -> Result<(), String> {
     modules.iter().try_for_each(|m| offer::official_one(m).map(|_| ()))?;
@@ -42,8 +47,8 @@ pub fn install(root: &Path, modules: &[&str]) -> Result<(), String> {
         }
     };
     let one = |m: &str| claude(root, &["plugin", "install", &format!("{m}@{known}"), "--scope", "project"]).map(|_| ());
-    // Without its base, a module is on the machine and nobody finds it.
-    if !modules.contains(&BASE) && crate::module::run("scrumia-extends", BASE, root, &["--help"], &[]).is_err() {
+    // Without its base, a module is on the machine and the agents never hear of it.
+    if !modules.contains(&BASE) && !has_base(root) {
         one(BASE)?;
     }
     all_told(modules.iter().filter_map(|m| one(m).err().map(|e| format!("`{m}`: {e}"))).collect())

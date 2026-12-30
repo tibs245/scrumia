@@ -48,7 +48,6 @@ const model = require("node:http").createServer(async (asked, answer) => {
     prefix: "edit",
     port: Number(process.env.STUDIO_TEST_PORT ?? 4470),
     env: {
-      PATH: [path.join(plugins, "scrumia-core/bin"), process.env.PATH].join(path.delimiter),
       SCRUMIA_MODULE_DIR: plugins,
       XDG_CACHE_HOME: path.join(project, "kept"),
       XDG_CONFIG_HOME: path.join(project, "settings"), LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8",
