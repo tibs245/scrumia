@@ -203,7 +203,7 @@ fn a_composition_that_cannot_be_read_says_what_to_run_next() {
 }
 
 #[test]
-fn the_yes_of_a_person_is_answered_in_json_too() {
+fn the_yes_of_a_person_is_answered_in_json_and_what_is_refused_all_the_same_is_shown() {
     let root = std::env::temp_dir().join(format!("scrumia-accept-{}", std::process::id()));
     let write = |path: &str, text: &str| {
         let path = root.join(path);
@@ -212,13 +212,19 @@ fn the_yes_of_a_person_is_answered_in_json_too() {
     };
     write(".scrumia/config.yaml", "modules: {acme/tools:review: }\n");
     write("fetched/review/.claude-plugin/plugin.json", r#"{"name": "review", "repository": "acme/tools"}"#);
-    let out = Command::new(env!("CARGO_BIN_EXE_scrumia"))
-        .args(["modules", "accept", "acme/tools:review", "--said", "I read it", "--json"])
-        .current_dir(&root)
-        .env("SCRUMIA_MODULE_DIR", "fetched")
-        .env("CLAUDE_CONFIG_DIR", root.join("claude"))
-        .output()
-        .unwrap();
+    write("fetched/review/registers.json", r#"{"review": {"skill": "review"}}"#);
+    write("fetched/review/extends.json", r#"{"review": [{"name": "Rule", "read": "../outside.md"}]}"#);
+    let run = |args: &[&str]| {
+        let mut asked = Command::new(env!("CARGO_BIN_EXE_scrumia"));
+        asked.args(args).current_dir(&root).env("SCRUMIA_MODULE_DIR", "fetched").env("CLAUDE_CONFIG_DIR", root.join("claude"));
+        asked.output().unwrap()
+    };
+    let out = run(&["modules", "accept", "acme/tools:review", "--said", "I read it", "--json"]);
+    for asked in [&["status"][..], &["status", "--json"], &["doctor"], &["check"]] {
+        let all = run(asked);
+        let all = String::from_utf8([all.stdout, all.stderr].concat()).unwrap();
+        assert!(all.contains("`../outside.md`"), "{asked:?}: {all}");
+    }
     let kept = root.join(".scrumia/read-modules.json").is_file();
     std::fs::remove_dir_all(&root).unwrap();
     let said = String::from_utf8(out.stdout).unwrap();

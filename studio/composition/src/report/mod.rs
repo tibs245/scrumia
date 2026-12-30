@@ -16,7 +16,7 @@ pub use modules::modules;
 pub use needs::{needs, unmet, Need};
 pub use rules::{registers, rules};
 pub use settings::settings;
-pub use status::{status, status_as_json, Look};
+pub use status::{status, status_as_json, told_of_modules, Look};
 pub use unread::{accepted, unread};
 
 /// What is asked for next, by the name the person knows the command under.

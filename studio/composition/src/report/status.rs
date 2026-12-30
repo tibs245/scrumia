@@ -1,4 +1,5 @@
 use super::{Answer, Names};
+use crate::composition::Composition;
 use crate::configuration::{Configuration, Declaration, Shape, Unreadable};
 use crate::found::shared;
 use crate::installed::Installed;
@@ -65,6 +66,7 @@ pub fn status_as_json(place: &Place) -> Result<Answer, Unreadable> {
     let modules = |all: &[Declaration]| -> Vec<Value> { all.iter().map(|d| json!({"key": d.key, "params": d.params})).collect() };
     let apps = configuration.apps.iter().map(|a| json!({"name": a.name, "path": a.path, "modules": modules(&a.modules)}));
     let mut notes = configuration.notes.clone();
+    notes.extend(told_of_modules(place)?);
     notes.extend(not_here(place, &configuration));
     notes.extend(of_this_machine(place));
     let mut answer = Answer::default();
@@ -76,6 +78,13 @@ pub fn status_as_json(place: &Place) -> Result<Answer, Unreadable> {
         "notes": notes,
     })));
     Ok(answer)
+}
+
+/// What finding the modules says beside what the configuration does, such as a directive that is
+/// refused. The report looks for none of them, so its former name never said it.
+pub fn told_of_modules(place: &Place) -> Result<Vec<String>, Unreadable> {
+    let written = Configuration::read(place)?.notes;
+    Ok(Composition::read(place)?.notes.into_iter().filter(|note| !written.contains(note)).collect())
 }
 
 fn of_this_machine(place: &Place) -> Option<String> {
