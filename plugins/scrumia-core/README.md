@@ -53,6 +53,6 @@ marketplace: `trusted` (nothing to read) or `read` (a person reads at each updat
 ## What it expects to find
 
 A git repository, and the `scrumia` command: its published names run it, and say how to install it
-when it is missing. `jq`, for the hook alone. Outside a session, `claude` on `PATH`, which says
+when it is missing. `jq`, for the hook alone. Outside a session, or when a declared module is not installed, `claude` on `PATH`, which says
 which modules are installed. A `gh`-authenticated remote if the tracker slot is filled by a GitHub-based module —
 degrades to "no issues, no board" rather than failing if it isn't.

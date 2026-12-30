@@ -100,8 +100,8 @@ fn outside_a_session_claude_code_says_where_the_modules_are() {
     std::fs::set_permissions(programs.join("claude"), std::fs::Permissions::from_mode(0o755)).unwrap();
 
     let outside = Composition::read(&Place { path: programs.clone().into(), ..shop.place() }).unwrap();
-    // A session puts the folders of the same modules on `PATH`, and nobody is asked.
-    let path = std::env::join_paths([specs.join("bin"), teams.join("bin")]).unwrap();
+    // A session puts the folders of the same modules on `PATH`, where Claude Code is too.
+    let path = std::env::join_paths([specs.join("bin"), teams.join("bin"), programs.clone()]).unwrap();
     let within = Composition::read(&Place { path, ..shop.place() }).unwrap();
     assert_eq!(rules(&outside), ["cache/specs/2/specs", "cache/teams"]);
     assert_eq!(outside.rules("implement", ""), within.rules("implement", ""));
@@ -115,6 +115,46 @@ fn outside_a_session_claude_code_says_where_the_modules_are() {
     assert!(alone.notes.iter().any(|n| n.contains("did not answer")), "{:?}", alone.notes);
     assert!(alone.bindings().iter().all(|b| b.state == State::Absent));
     assert!(alone.unlisted && !outside.unlisted && !within.unlisted);
+}
+
+/// mechanism/find-a-module.a-partial-path
+#[cfg(unix)]
+#[test]
+fn a_module_the_path_does_not_lead_to_is_looked_for_or_named() {
+    use std::os::unix::fs::PermissionsExt;
+    let shop = Shop::of("partial", "modules: {tibs245/scrumia:specs: , tibs245/scrumia:teams: }\napps: [{name: site, path: site, modules: {tibs245/scrumia:design: }}]\n");
+    let [specs, teams, fork, design, tokens] =
+        ["cache/specs", "cache/teams", "fork/design", "cache/design", "cache/tokens"].map(|folder| shop.module(folder, OURS));
+    let signed =
+        |name: &str, repository: &str, brings: &[&str]| json!({"name": name, "repository": repository, "dependencies": brings}).to_string();
+    write(&fork.join(".claude-plugin/plugin.json"), &signed("design", "acme/fork", &[]));
+    write(&design.join(".claude-plugin/plugin.json"), &signed("design", OURS, &["tokens"]));
+    let namesake = shop.module("fork/tokens", "acme/fork");
+    let read = |listed: &[&PathBuf], on_path: &[&PathBuf]| {
+        let listed: Vec<_> = listed.iter().map(|p| json!({"id": p, "enabled": true, "scope": "user", "installPath": p})).collect();
+        let programs = shop.0.join("programs");
+        let asked = shop.0.join("asked");
+        let _ = std::fs::remove_file(&asked);
+        write(&programs.join("claude"), &format!("#!/bin/sh\n: > '{}'\nprintf '%s' '{}'\n", asked.display(), json!(listed)));
+        std::fs::set_permissions(programs.join("claude"), std::fs::Permissions::from_mode(0o755)).unwrap();
+        let path = std::env::join_paths(on_path.iter().map(|p| p.join("bin")).chain([programs])).unwrap();
+        let read = Composition::read(&Place { path, ..shop.place() }).unwrap();
+        let absent: Vec<_> = read.bindings().into_iter().filter(|b| b.state == State::Absent).map(|b| b.module).collect();
+        (absent, asked.exists())
+    };
+    let every = [&specs, &teams, &design, &tokens];
+    // Two put there by hand look like a session, and a fork is not the module that is declared.
+    assert_eq!(read(&every, &[&specs, &teams, &fork]), (vec![], true));
+    // Only the list says that `design` brings `tokens`, and a namesake is not that one either.
+    assert_eq!(read(&every, &[&specs, &teams, &namesake]), (vec![], true));
+    // What comes with a declared module counts as declared.
+    assert_eq!(read(&every, &[&specs, &teams, &design]), (vec![], true));
+    assert_eq!(read(&every, &every), (vec![], false), "a whole session asks nobody");
+    assert_eq!(read(&[], &[&specs, &teams, &design]), (vec!["tokens".to_string()], true));
+
+    let path = std::env::join_paths([specs.join("bin"), teams.join("bin")]).unwrap();
+    let silent = Composition::read(&Place { path, ..shop.place() }).unwrap();
+    assert!(silent.notes.iter().any(|n| n.contains("did not answer") && n.contains("`tibs245/scrumia:design`")), "{:?}", silent.notes);
 }
 
 #[test]

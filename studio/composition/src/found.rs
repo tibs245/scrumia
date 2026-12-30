@@ -1,6 +1,8 @@
 //! The modules this machine has, wherever they are: published ones, checkouts it shares between
 //! projects, and those the project keeps itself.
 
+use crate::composition::{is_published, lacking};
+use crate::configuration::Configuration;
 use crate::json::{claimed, given, object, read, text};
 use crate::place::{physical, Place};
 use crate::program;
@@ -56,21 +58,26 @@ pub struct Module {
 }
 
 /// Every one of them, and what kept some from being read. Published ones are looked for only when
-/// the project declares some: outside a session, that starts a program. With them, whether that
-/// program could not say which are installed.
-pub(crate) fn all(place: &Place, declares_published: bool, notes: &mut Vec<String>) -> (Vec<Module>, bool) {
-    let shared = shared(place, notes);
+/// the project declares some: when `PATH` lacks one, that starts a program. With
+/// them, whether that program could not say which are installed.
+pub(crate) fn all(place: &Place, configuration: &Configuration, notes: &mut Vec<String>) -> (Vec<Module>, bool) {
+    let shared = shared(place, notes).map(|f| under(place, &f)).unwrap_or_default();
+    let local = under(place, &place.folder().join("modules"));
+    // A name alone, as it was written before, may be answered by any of the three.
+    let lacks = |published: &[PathBuf]| {
+        let everywhere = [(Location::Marketplace, published), (Location::Shared, &shared), (Location::Local, &local)];
+        let one = |(location, found): (Location, &[PathBuf])| -> Vec<Module> {
+            found.iter().map(|root| Module::read(location, root.clone(), &mut vec![])).collect()
+        };
+        lacking(configuration, &everywhere.into_iter().flat_map(one).collect::<Vec<_>>())
+    };
     let mut roots: Vec<(Location, PathBuf)> = vec![];
     let (published, unlisted) = match &place.checkouts {
         Some(folder) => (under(place, folder), false),
-        None if declares_published => published(place, notes),
+        None if configuration.declarations().any(is_published) => published(place, lacks, notes),
         None => (vec![], false),
     };
-    let everywhere = [
-        (Location::Marketplace, published),
-        (Location::Shared, shared.map(|f| under(place, &f)).unwrap_or_default()),
-        (Location::Local, under(place, &place.folder().join("modules"))),
-    ];
+    let everywhere = [(Location::Marketplace, published), (Location::Shared, shared), (Location::Local, local)];
     for (location, found) in everywhere {
         for root in found {
             if !roots.contains(&(location, root.clone())) {
@@ -107,9 +114,9 @@ fn under(place: &Place, folder: &Path) -> Vec<PathBuf> {
 }
 
 /// A session puts the `bin/` of every module it runs on `PATH`. One alone may be there because a
-/// person put it to type its commands, and none is no session: Claude Code is then asked, and
-/// `true` says it gave no list.
-fn published(place: &Place, notes: &mut Vec<String>) -> (Vec<PathBuf>, bool) {
+/// person put it to type its commands, and none is no session: Claude Code is then asked. So it
+/// is when a module the project runs is not there, whatever else is, and `true` says it gave no list.
+fn published(place: &Place, lacks: impl Fn(&[PathBuf]) -> Vec<String>, notes: &mut Vec<String>) -> (Vec<PathBuf>, bool) {
     let on_path = std::env::split_paths(&place.path).filter(|p| p.ends_with("bin")).filter_map(|p| p.parent().map(Path::to_path_buf));
     let mut found: Vec<PathBuf> = vec![];
     for root in on_path.map(|p| place.at(&p)).filter(|p| is_module(p)).filter_map(|p| physical(&p)) {
@@ -117,22 +124,41 @@ fn published(place: &Place, notes: &mut Vec<String>) -> (Vec<PathBuf>, bool) {
             found.push(root);
         }
     }
-    if found.len() > 1 {
+    let lacking = lacks(&found);
+    if found.len() > 1 && lacking.is_empty() {
         return (found, false);
     }
     let listed = program::on_path("claude", &place.path)
         .and_then(|claude| program::answer(&claude, &["plugin", "list", "--json"], &place.path, &place.root))
         .and_then(|answer| serde_json::from_str::<Vec<Value>>(&answer).ok());
     let Some(listed) = listed else {
-        notes.push("outside a session, `claude plugin list --json` says which modules are installed, and it did not answer: those of a marketplace may be missing below".into());
+        let missing = match lacking.as_slice() {
+            [] => "those of a marketplace may be".into(),
+            keys => format!("{} may be", keys.iter().map(|k| format!("`{k}`")).collect::<Vec<_>>().join(", ")),
+        };
+        notes.push(format!("`claude plugin list --json` says which modules are installed when `PATH` does not lead to all of them, and it did not answer: {missing} missing below"));
         return (found, true);
     };
     let here = physical(&place.at(Path::new("."))).unwrap_or_default();
     let name = |root: &Path| object(&root.join(".claude-plugin/plugin.json")).map(|m| text(m.get("name"), ""));
+    let listed: Vec<PathBuf> = installed(&listed, &here).into_iter().filter(|p| is_module(p)).filter_map(|p| physical(&p)).collect();
     // The copy on `PATH` is the one whose commands run.
     let known: Vec<_> = found.iter().map(|p| name(p)).collect();
-    let listed = installed(&listed, &here).into_iter().filter(|p| is_module(p)).filter_map(|p| physical(&p));
-    found.extend(listed.filter(|p| !known.contains(&name(p))));
+    found.extend(listed.iter().filter(|p| !known.contains(&name(p))).cloned());
+    // A namesake from elsewhere does not stand for the one the project runs. Each one added may
+    // bring others, which are then lacking in turn.
+    loop {
+        let lacking = lacks(&found);
+        let is_lacking = |root: &&PathBuf| {
+            let (name, source) = signed(root);
+            lacking.contains(&format!("{source}:{name}")) && !found.contains(root)
+        };
+        let more: Vec<PathBuf> = listed.iter().filter(is_lacking).cloned().collect();
+        if more.is_empty() {
+            break;
+        }
+        found.extend(more);
+    }
     (found, false)
 }
 

@@ -33,23 +33,12 @@ impl Composition {
     pub fn read(place: &Place) -> Result<Self, Unreadable> {
         let configuration = Configuration::read(place)?;
         let mut notes = configuration.notes.clone();
-        let published = |d: &Declaration| d.retired || is_marketplace(&d.source);
-        let (modules, unlisted) = found::all(place, configuration.declarations().any(published), &mut notes);
+        let (modules, unlisted) = found::all(place, &configuration, &mut notes);
         let markets = Markets::known(place);
         let mut read = Self { place: place.clone(), configuration, modules, unread: vec![], unlisted, notes, markets };
-        read.declare_what_came_along();
+        declare_what_came_along(&mut read.configuration, &read.modules);
         unread::withhold(&mut read);
         Ok(read)
-    }
-
-    /// Declaring a module declares those that come with it, from the same source and in the same
-    /// scope. What the project declares itself wins.
-    fn declare_what_came_along(&mut self) {
-        let written = self.configuration.project.clone();
-        grow(&mut self.configuration.project, &[], &self.modules);
-        for app in &mut self.configuration.apps {
-            grow(&mut app.modules, &written, &self.modules);
-        }
     }
 
     pub(crate) fn markets(&self) -> &Markets {
@@ -113,6 +102,33 @@ impl Composition {
             one.version = here;
         }
         all
+    }
+}
+
+/// It may be one that a marketplace publishes.
+pub(crate) fn is_published(declaration: &Declaration) -> bool {
+    declaration.retired || is_marketplace(&declaration.source)
+}
+
+/// The keys of the published modules the project runs that none of these answers, those that come
+/// with another included.
+pub(crate) fn lacking(configuration: &Configuration, modules: &[Module]) -> Vec<String> {
+    let mut configuration = configuration.clone();
+    declare_what_came_along(&mut configuration, modules);
+    let lacks = |d: &&Declaration| is_published(d) && bind(d, modules).roots.is_empty();
+    let mut keys: Vec<String> = configuration.declarations().filter(lacks).map(|d| d.key.clone()).collect();
+    keys.sort();
+    keys.dedup();
+    keys
+}
+
+/// Declaring a module declares those that come with it, from the same source and in the same
+/// scope. What the project declares itself wins.
+fn declare_what_came_along(configuration: &mut Configuration, modules: &[Module]) {
+    let written = configuration.project.clone();
+    grow(&mut configuration.project, &[], modules);
+    for app in &mut configuration.apps {
+        grow(&mut app.modules, &written, modules);
     }
 }
 
