@@ -19,10 +19,7 @@ pub enum Does {
     Group,
     /// The same, but the former name it is also asked by keeps its own help and refusals, given here.
     GroupWithFormerName(fn(Call) -> ExitCode),
-    /// Its tool is not ported yet.
-    NotYet,
     /// Its help is written here, unless it was asked by its former name, which keeps its own.
-    #[allow(dead_code)] // 2026-12-30: for the hooks, ported apart in #519; without them nothing builds it.
     Run(fn(Call) -> ExitCode),
     /// The same, with a help of its own whatever the name.
     RunWithItsHelp(fn(Call) -> ExitCode),

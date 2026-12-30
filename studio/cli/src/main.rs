@@ -63,10 +63,6 @@ fn answer(launch: Launch) -> ExitCode {
         (Does::Run(run), _) => run(call()),
         (Does::Group | Does::GroupWithFormerName(_), None) => say(&help::of(&names, asked)),
         (Does::Group | Does::GroupWithFormerName(_), Some(word)) => unknown(&names, word),
-        (Does::NotYet, _) => {
-            eprintln!("{names}: not available yet");
-            ExitCode::FAILURE
-        }
     }
 }
 
