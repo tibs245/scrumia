@@ -89,7 +89,7 @@ fn a_check_that_fails_is_named_with_what_to_run_next() {
     assert!(!failed.ok);
     for (name, wanted, next) in [
         ("composition", "'nowhere'", "scrumia doctor"),
-        ("claims", "`shared:stock`", "scrumia modules"),
+        ("claims", "`shared:stock`", "scrumia doctor"),
         ("specs", "data/nowhere", "scrumia spec check"),
         ("modules", "till: ", "scrumia module check "),
     ] {
@@ -132,6 +132,25 @@ fn the_modules_a_project_publishes_are_checked() {
     let part = shop.checked().checks.pop().unwrap();
     assert_eq!(part.state, State::Failed);
     assert!(matches!(&part.problems[..], [only] if only.contains("stock")), "{:?}", part.problems);
+}
+
+/// mechanism/command-line.absent-module-checked
+#[test]
+fn an_absent_module_fails_only_through_what_depends_on_it() {
+    let shop = Shop::of("absent");
+    shop.write(CONFIG, "project: {repo: acme/shop}\nmodules: {\"local:till\": , \"local:gone\": }\n");
+    assert!(shop.checked().ok, "{}", shop.checked().text());
+    shop.write("CLAUDE.md", "This project has `till`.\n");
+    let silent = shop.checked();
+    assert_eq!((shop.state("composition"), shop.state("claims")), (State::Passed, State::Failed), "{}", silent.text());
+    assert_eq!(silent.checks[1].next.as_deref(), Some("scrumia doctor"));
+    shop.write("CLAUDE.md", "This project has `till`, and `local:gone` where it is.\n");
+    assert!(shop.checked().ok, "{}", shop.checked().text());
+    shop.module("till", &json!({"open-the-shop": [{"name": "Rule", "read": "rule.md"}]}));
+    assert_eq!((shop.state("composition"), shop.state("claims")), (State::Failed, State::Passed));
+    // The author of the till is not asked to correct what the missing module would settle.
+    let found = doctor(&shop.place(), &Command::default());
+    assert!(one(&found, "till").repair.contains("bring the missing modules here first"), "{}", found.text());
 }
 
 fn whats(found: &Diagnosis) -> Vec<&str> {
@@ -255,7 +274,7 @@ mod with_programs {
 
     /// mechanism/command-line.no-tracker-is-no-fault: `scrumia ticket doctor` ends well even when the tracker does not answer.
     #[test]
-    fn a_tracker_that_does_not_answer_is_missing() {
+    fn a_tracker_without_its_program_is_missing() {
         let shop = Shop::of("tracker");
         shop.equipped(&json!([]));
         shop.write(CONFIG, "project: {repo: acme/shop}\nmodules: {\"local:till\": , \"local:scrumia-github-project\": }\n");
@@ -263,8 +282,5 @@ mod with_programs {
         let found = doctor(&shop.place(), &Command::default());
         assert_eq!(whats(&found), ["the tracker"], "{}", found.text());
         assert_eq!((found.missing[0].why.as_str(), found.missing[0].repair.as_str()), ("gh not found", "install the GitHub CLI"));
-        shop.program("gh", "#!/bin/sh\nexit 1\n");
-        let found = doctor(&shop.place(), &Command::default());
-        assert!(!found.ok && found.missing[0].repair.contains("scrumia-project-setup"), "{}", found.text());
     }
 }

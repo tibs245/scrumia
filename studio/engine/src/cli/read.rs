@@ -71,6 +71,12 @@ pub fn index(c: &Call) -> Done {
 
 pub fn list(c: &Call) -> Done {
     let project = &c.offered()?;
+    if c.a.json {
+        let bricks =
+            project.bricks.values().map(|b| serde_json::json!({"id": b.id, "title": b.title, "words": b.words(), "legacy": false}));
+        let legacy = project.legacy.iter().map(|l| serde_json::json!({"id": l.id, "title": l.title, "words": l.words, "legacy": true}));
+        return json(&bricks.chain(legacy).collect::<Vec<_>>());
+    }
     for b in project.bricks.values() {
         say!("{:<48} {:>5} words  {}", b.id, b.words(), b.title);
     }
@@ -263,7 +269,11 @@ fn views(name: Option<&str>) -> Result<Vec<View>, String> {
 
 pub fn icons(c: &Call) -> Done {
     let project = &c.project()?;
-    say!("{}", icon::free(project, &c.a.words[1..]).join(" "));
+    let free = icon::free(project, &c.a.words[1..]);
+    if c.a.json {
+        return json(&free);
+    }
+    say!("{}", free.join(" "));
     Ok(())
 }
 
@@ -308,8 +318,7 @@ pub fn languages(c: &Call) -> Done {
 pub fn weigh(c: &Call) -> Done {
     let project = &c.project()?;
     let Some(wanted) = c.a.words.get(1) else {
-        weigh_all(project);
-        return Ok(());
+        return weigh_all(project, c.a.json);
     };
     let id = one(project, wanted)?;
     let w = weight::weigh(project, &id);
@@ -327,9 +336,12 @@ pub fn weigh(c: &Call) -> Done {
     Ok(())
 }
 
-fn weigh_all(project: &Project) {
+fn weigh_all(project: &Project, as_json: bool) -> Done {
     let mut all: Vec<_> = project.bricks.keys().filter(|i| i.starts_with("feature/")).map(|i| (weight::weigh(project, i), i)).collect();
     all.sort_by_key(|(w, _)| std::cmp::Reverse(w.total));
+    if as_json {
+        return json(&all.iter().map(|(w, id)| serde_json::json!({"id": id, "weight": w})).collect::<Vec<_>>());
+    }
     for (w, id) in all {
         say!(
             "{:>5} words, {:>3} % its own, {} of {} criteria name a test  {id}",
@@ -339,6 +351,7 @@ fn weigh_all(project: &Project) {
             w.criteria
         );
     }
+    Ok(())
 }
 
 /// The features by state, or one of them with every point it lacks or owes.
@@ -477,6 +490,9 @@ pub fn dependents(c: &Call) -> Done {
     let project = &c.project()?;
     let id = one(project, c.a.word(1, "a brick")?)?;
     let all = project.dependents(&id);
+    if c.a.json {
+        return json(&all.iter().map(|(d, path)| serde_json::json!({"id": d, "through": path})).collect::<Vec<_>>());
+    }
     if all.is_empty() {
         say!("Nothing relies on {id}.");
     }
@@ -543,8 +559,11 @@ pub fn proposals(c: &Call) -> Done {
 pub fn one_proposal(c: &Call) -> Done {
     let project = &c.project()?;
     let p = get_proposal(project, &c.a)?;
-    put!("{}", proposal::render(p));
     let blockers = proposal::blockers(project, p);
+    if c.a.json {
+        return json(&serde_json::json!({"proposal": p, "blockers": blockers}));
+    }
+    put!("{}", proposal::render(p));
     say!(
         "\n{}",
         if blockers.is_empty() { "Can be approved.".into() } else { format!("Cannot be approved yet:\n- {}", blockers.join("\n- ")) }

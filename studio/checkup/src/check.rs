@@ -106,7 +106,7 @@ fn composed(read: &Composition) -> Part {
 
 fn claimed(read: &Composition) -> Part {
     match unfounded(read) {
-        Some(wrong) => Part::of(CLAIMS, "what CLAUDE.md says of the modules".into(), wrong, "scrumia modules"),
+        Some(wrong) => Part::of(CLAIMS, "what CLAUDE.md says of the modules".into(), wrong, "scrumia doctor"),
         None => Part::skipped(CLAIMS, "no CLAUDE.md, so nothing is claimed"),
     }
 }
