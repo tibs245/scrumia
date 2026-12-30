@@ -20,9 +20,11 @@
 - `asked-again-for-what-moved, one-file-changed` [49323b36]: You are asked again only when a file is new or has changed, and only that file is shown.
 - `yes-to-what-was-shown, moved-while-reading` [6141e66d]: If the module changes while you read it, your yes is refused and you read it again.
 - `one-reads-for-the-team` [c1b4c0a7]: One person reads for the whole team.
+- `reads-only-what-was-shown, reads-outside-what-was-read` [16504cc9]: An instruction that opens anything else than a file you were shown is refused, and the agent is told not to open it.
+- `a-link-counts-for-what-it-leads-to` [a608fb8a]: A link to a file kept elsewhere is followed: when that file changes, you are asked again.
 - `not-checked-not-accepted, nobody-can-vouch` [1e416385]: When a file cannot be checked, nobody can say yes.
 - `whole-texts, hidden-text-shows` [b7921b85]: Every text is shown whole, even the characters a screen hides.
 - `from-to-do, read-in-the-window` [da3c691d]: A button in To do, or in the settings, opens what there is to read.
-- `record` [053fb6ff]: The yes is kept in a file of the project, with a fingerprint of each text.
+- `record` [9d01f4e9]: The yes is kept in a file of the project, with a fingerprint of each text.
 - `one-gate` [454b6545]: The same code holds back and lists, for the agents and for the studio.
 - `one-writer` [86ee20ba]: That same code alone writes the yes.

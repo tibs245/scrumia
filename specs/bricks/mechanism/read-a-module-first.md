@@ -34,6 +34,7 @@
 
 - `only-a-person-says-yes` answers `security`: In the studio, their click. An agent that keeps the yes for them gives their words, without which nothing is written.
 - `asked-again-for-what-moved` answers `security`: The yes holds for the files as they were read. When one is new or has changed, the module waits again, and only that file is shown. A file taken away asks nothing.
+- `reads-only-what-was-shown` answers `security`: In a module a person reads, an instruction opens only a file that is among those they were shown, named as it is there. One that opens anything else (a path that climbs out or is absolute, a folder, what the list leaves out such as `.git`, a file that is not there) is refused alone: the agent is told which module and which path, and not to open it. It is said once the module is read, and not before.
 - `yes-to-what-was-shown` answers `reliability`: A module that moved between the reading and the yes is refused, and shown again.
 - `one-reads-for-the-team`: The yes is kept with the project and shared like the rest, so one person reads for everyone, and whoever reviews the change sees it.
 - `not-checked-not-accepted` answers `errors`: A file that cannot be checked, such as a broken link, leaves the module waiting: nobody can say yes to it. A record that cannot be read says yes to nothing, and is left as it is.
@@ -57,7 +58,7 @@
 
 ### yes
 
-- `record`: `.scrumia/read-modules.json`: for each `<source>:<module>`, the day (`read`), the words (`said`), and the SHA-256 of each file by its path (`files`).
+- `record`: `.scrumia/read-modules.json`: for each `<source>:<module>`, the day (`read`), the words (`said`), and the SHA-256 of each file by its path (`files`). A link counts for the content it leads to, and a linked folder is a file that cannot be checked. Left out: `.git` at any depth, and `.in_use` and `.orphaned_at` at the root of the module, which are not the author's.
 
 ## Technical
 
@@ -76,6 +77,8 @@
 - `false-name` (limit) proves `real-source`: Given a module that claims to be ScrumIA's and was fetched elsewhere, when the project uses it, then it waits, under the marketplace it came from. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `no-home` (limit) proves `real-source`: Given a machine that states no home and a project that ships a record of its own, when the modules are read, then that record is not. Test: `studio/cli/tests/command.rs` > `a_project_does_not_vouch_for_its_modules_when_there_is_no_home`, `studio/composition/tests/composition.rs` > `a_module_is_not_believed_when_nothing_can_deny_it`.
 - `one-file-changed` (limit) proves `asked-again-for-what-moved`: Given a module that was read, when an update adds one file, then its instructions are held back again and that file alone is to be read. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
+- `reads-outside-what-was-read` (limit) proves `reads-only-what-was-shown`: Given a module that was read, with instructions that open `../x.md`, an absolute path, a folder, `.git/x.md` and that same path in capitals, when its instructions are asked for, then none of these is given, each path is named once with the module, and the others are given. Test: `studio/composition/tests/composition.rs` > `a_directive_reads_only_what_a_person_was_shown`.
+- `a-link-counts-for-what-it-leads-to` (limit) proves `asked-again-for-what-moved`, `record`, `not-checked-not-accepted`: Given a module that was read and holds a link to a file kept elsewhere, when that file changes, then the module waits again; with a link to a folder, nobody can say yes. Test: `studio/composition/tests/composition.rs` > `a_link_is_read_again_when_what_it_leads_to_changes`.
 - `moved-while-reading` (limit) proves `yes-to-what-was-shown`, `only-a-person-says-yes`: Given a module that changes while it is read, when the yes is given, then it is refused; without the words of a person, too. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `nobody-can-vouch` (limit) proves `not-checked-not-accepted`: Given a module with a broken link, when a yes is given, then it is refused; with a record that cannot be read, the module waits. Test: `test_a_module_from_elsewhere_waits_for_a_person`.
 - `read-in-the-window` (nominal) proves `whole-texts`, `from-to-do`, `one-writer`: Given a module that waits, when it is opened from To do, read and accepted, then its rules show at once and the record is in the project. Test: `studio/tests/window.js`.

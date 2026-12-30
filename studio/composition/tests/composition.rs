@@ -36,6 +36,7 @@ impl Shop {
         let name = root.file_name().unwrap().to_str().unwrap().to_string();
         write(&root.join(".claude-plugin/plugin.json"), &json!({"name": name, "version": "1.0.0", "repository": repository}).to_string());
         write(&root.join("extends.json"), &json!({"implement": [{"name": folder, "read": "rule.md"}]}).to_string());
+        write(&root.join("rule.md"), "A rule.");
         write(&root.join("registers.json"), r#"{"implement": {"skill": "build"}}"#);
         std::fs::create_dir_all(root.join("bin")).unwrap();
         root
@@ -192,8 +193,74 @@ fn a_module_counts_once_a_person_has_read_it_as_it_is() {
 
     write(&module.join("rule.md"), "Something else.");
     let after = read();
-    assert_eq!(after.unread[0].changed.iter().map(|m| (m.path.as_str(), m.is)).collect::<Vec<_>>(), [("rule.md", "new")]);
+    assert_eq!(after.unread[0].changed.iter().map(|m| (m.path.as_str(), m.is)).collect::<Vec<_>>(), [("rule.md", "changed")]);
     assert!(after.unread[0].known);
+}
+
+/// mechanism/read-a-module-first.reads-outside-what-was-read
+#[test]
+fn a_directive_reads_only_what_a_person_was_shown() {
+    let shop = Shop::of("outside", "modules: {acme/tools:review: }\n");
+    let module = shop.module("modules/review", "acme/tools");
+    write(&module.join("guides/deep.md"), "Deep.");
+    write(&module.join("guides/.git/kept.md"), "Not in the list.");
+    write(&module.join(".git/x.md"), "Not in the list.");
+    write(&module.join(".in_use/x.md"), "Not in the list.");
+    write(&shop.0.join("outside.md"), "Not in the module.");
+    let absolute = module.join("rule.md").display().to_string();
+    let inside = ["rule.md", "./rule.md", "guides//deep.md"];
+    let outside = [
+        "../../outside.md",
+        "../review/rule.md",
+        "guides/../rule.md",
+        absolute.as_str(),
+        ".git/x.md",
+        ".GIT/x.md",
+        "guides/.git/kept.md",
+        ".in_use/x.md",
+        "guides",
+        ".",
+        "gone.md",
+    ];
+    let row = |read: &&str| json!({"name": read, "read": read});
+    let rows: Vec<_> =
+        inside.iter().chain(&outside).map(row).chain([json!({"name": "said"}), json!({"name": "list", "read": ["../a"]})]).collect();
+    write(&module.join("extends.json"), &json!({"implement": rows, "review": rows}).to_string());
+
+    let read = || Composition::read(&shop.with_checkouts()).unwrap();
+    accept(&read(), "acme/tools:review", "yes", None, "2026-12-30").unwrap();
+    let read = read();
+    let mut kept = rules(&read);
+    kept.sort();
+    assert_eq!(kept, ["./rule.md", "guides//deep.md", "rule.md", "said"]);
+    for path in outside {
+        let said =
+            read.notes.iter().filter(|n| n.contains("`acme/tools:review`") && n.contains(&format!("`{}`", path.escape_debug()))).count();
+        assert_eq!(said, 1, "{path}: {:?}", read.notes);
+    }
+}
+
+/// mechanism/read-a-module-first.a-link-counts-for-what-it-leads-to
+#[cfg(unix)]
+#[test]
+fn a_link_is_read_again_when_what_it_leads_to_changes() {
+    use std::os::unix::fs::symlink;
+    let shop = Shop::of("link", "modules: {acme/tools:review: }\n");
+    let module = shop.module("modules/review", "acme/tools");
+    let outside = shop.0.join("outside/rule.md");
+    write(&outside, "Before.");
+    std::fs::remove_file(module.join("rule.md")).unwrap();
+    symlink(&outside, module.join("rule.md")).unwrap();
+    let read = || Composition::read(&shop.with_checkouts()).unwrap();
+    accept(&read(), "acme/tools:review", "yes", None, "2026-12-30").unwrap();
+    assert_eq!(rules(&read()), ["modules/review"]);
+    write(&outside, "After.");
+    let after = read();
+    assert_eq!((rules(&after), after.unread[0].changed[0].path.as_str()), (vec![], "rule.md"));
+
+    // The files behind a linked folder are not in the list: nobody can say yes to such a module.
+    symlink(shop.0.join("outside"), module.join("linked")).unwrap();
+    assert_eq!(read().unread[0].files, None);
 }
 
 /// A module says itself where it comes from, and only the record of Claude Code can deny it.

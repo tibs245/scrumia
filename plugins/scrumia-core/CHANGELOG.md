@@ -40,6 +40,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - A listing is no longer partial without a word: when `PATH` leads to some of the modules the project
   runs and not to all, Claude Code is asked for the others, and a note names those that may be missing
   if it does not answer. In a session, this costs one start of `claude` while a declared module is not installed.
+### Security
+- In a module that a person has to read, a directive whose `read` is not one of the files they were shown
+  is refused, with the module and the path: a change to such a file was never asked about. That is a path
+  that climbs out of the module, an absolute one, a folder, a file under `.git`, a missing file, or a name
+  in other capitals than the file's.
 
 ## [0.5.1] - 2026-12-28
 ### Changed
