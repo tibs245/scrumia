@@ -792,6 +792,8 @@
   - Travailler sur celui-ci
 - Workflow
   - Déroulé
+- Writing and reviewing code has a module of its own
+  - Écrire et relire le code relève d'un module à part
 - Yes: it says why it exists
   - Oui : elle dit pourquoi elle existe
 - Menu: specs/clearer-inbox
