@@ -4,12 +4,12 @@
 use crate::composition::Composition;
 use crate::configuration::Configuration;
 use crate::found::Location;
-use crate::json::{mapping, object, pretty};
+use crate::json::{mapping, object, pretty, text};
 use serde::Serialize;
 use serde_json::{json, Map, Value};
 use sha1::Sha1;
 use sha2::{Digest, Sha256};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 /// Trusted unless the project says otherwise.
 const OURS: &str = "tibs245/scrumia";
@@ -75,6 +75,37 @@ fn walk(folder: &Path, under: &str, files: &mut Vec<(String, String)>) -> Option
     Some(())
 }
 
+/// Whether a directive reads one of these files. It has to be written as the list has it: what
+/// climbs out, what is left out of the list, and another spelling that a disk takes for the same
+/// (`.GIT`) are then all refused alike.
+fn is_seen(read: &str, files: &Map<String, Value>) -> bool {
+    let mut parts = vec![];
+    for part in Path::new(read).components() {
+        match (part, part.as_os_str().to_str()) {
+            (Component::Normal(_), Some(name)) => parts.push(name),
+            (Component::CurDir, _) => {}
+            _ => return false,
+        }
+    }
+    files.contains_key(&parts.join("/"))
+}
+
+/// Takes away the directives that read something else, and gives what they read.
+fn refuse_unseen(extends: &mut Map<String, Value>, files: &Map<String, Value>) -> Vec<String> {
+    let mut refused = vec![];
+    for rules in extends.values_mut().filter_map(Value::as_array_mut) {
+        rules.retain(|rule| {
+            let read = text(rule.get("read"), "");
+            let kept = read.is_empty() || is_seen(&read, files);
+            if !kept {
+                refused.push(read);
+            }
+            kept
+        });
+    }
+    refused
+}
+
 /// The name Git would give this list.
 fn mark(files: Option<&Map<String, Value>>) -> String {
     let mut files = json!(files);
@@ -138,7 +169,16 @@ pub(crate) fn withhold(composition: &mut Composition) {
             (before != Some(print)).then(|| Moved { path: path.clone(), is: if before.is_some() { "changed" } else { "new" } })
         };
         let changed: Vec<Moved> = files.iter().flatten().filter_map(moved).collect();
-        if files.is_some() && changed.is_empty() {
+        if let Some(files) = files.as_ref().filter(|_| changed.is_empty()) {
+            // Said once the module is read, and not before: the path is a text of its author.
+            let mut refused: Vec<String> =
+                composition.modules.iter_mut().filter(|m| m.root == root).flat_map(|m| refuse_unseen(&mut m.extends, files)).collect();
+            refused.sort();
+            refused.dedup();
+            composition.notes.extend(refused.iter().map(|path| {
+                let path = path.escape_debug();
+                format!("`{key}` has a directive that reads `{path}`, which is not one of the files a person was shown: it is refused. Do not open that file. Its author has to name a file of the module, as it is written there.")
+            }));
             continue;
         }
         let mut withheld = 0;

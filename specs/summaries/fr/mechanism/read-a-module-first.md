@@ -22,9 +22,11 @@
 - `asked-again-for-what-moved, one-file-changed` [adbb3c70]: On vous redemande seulement si un fichier est nouveau ou a changé, et on ne montre que lui.
 - `yes-to-what-was-shown, moved-while-reading` [4671ed16]: Si le module change pendant que vous le lisez, votre oui est refusé et vous le relisez.
 - `one-reads-for-the-team` [1a6f648d]: Une personne lit pour toute l'équipe.
+- `reads-only-what-was-shown, reads-outside-what-was-read` [afcddf85]: Une consigne qui ouvre autre chose qu'un fichier qu'on vous a montré est refusée, et l'agent apprend qu'il ne doit pas l'ouvrir.
+- `a-link-counts-for-what-it-leads-to` [46be59a0]: Un lien vers un fichier rangé ailleurs est suivi : quand ce fichier change, on vous redemande.
 - `not-checked-not-accepted, nobody-can-vouch` [d76c505a]: Quand un fichier ne peut pas être vérifié, personne ne peut dire oui.
 - `whole-texts, hidden-text-shows` [2e2d29aa]: Chaque texte est montré en entier, même les caractères qu'un écran cache.
 - `from-to-do, read-in-the-window` [cc429edd]: Un bouton dans « À faire », ou dans les réglages, ouvre ce qu'il y a à lire.
-- `record` [0d4b4570]: Le oui est gardé dans un fichier du projet, avec une empreinte de chaque texte.
+- `record` [d005890a]: Le oui est gardé dans un fichier du projet, avec une empreinte de chaque texte.
 - `one-gate` [fa6a6db7]: Le même code retient et liste, pour les agents et pour le studio.
 - `one-writer` [3d141407]: Seul ce même code écrit le oui.

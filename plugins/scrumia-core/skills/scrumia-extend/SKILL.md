@@ -87,7 +87,8 @@ being written three times.
 rather than rejected. What is *not* open is `read`: a path that leaves the module is
 refused by `tools/validate.py`, for the reason
 [ADR-0018](https://github.com/tibs245/scrumia/blob/main/docs/adr/0018-modules-reach-by-name.md)
-gives.
+gives. Name a file, never a folder, with the same capitals as the file: in a module that a person
+has to read first, any directive that reads something else than a file they were shown is refused.
 
 ### `dependencies` in `plugin.json` — the modules this one comes with
 
