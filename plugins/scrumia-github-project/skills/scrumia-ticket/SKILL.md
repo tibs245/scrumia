@@ -57,7 +57,7 @@ stating precisely what's missing, and point back to the Manager or to
 `scrumia-brainstorm`. **Do not guess the intent.** A ticket executed on an assumed
 intent produces a PR to throw away, and that costs more than asking for clarification.
 
-Then, if a team module is plugged in, ask what this ticket's size and risk imply. `scrumia-teams` ships the policy as a script it publishes by name on the session's PATH:
+Then, if a team module is plugged in, ask what this ticket's size and risk imply. `scrumia-teams` publishes the policy as a name on the session's PATH:
 
 ```bash
 scrumia-pick-model <n>
@@ -65,9 +65,9 @@ scrumia-pick-model <n>
 
 Run the name. This skill holds no path to that module and must not construct one: where it is installed is not knowable from here, which is the whole point of it publishing a name ([ADR-0018](https://github.com/tibs245/scrumia/blob/main/docs/adr/0018-modules-reach-by-name.md)).
 
-**If the name is not found** — a different team module fills the slot, or that module is not enabled — don't hunt for the file and don't reimplement the policy from the labels: execute on the current model and say so in the PR. This skill must not depend on another module's layout.
+**If the name is not found** — a different team module fills the slot, or that module is not enabled — don't hunt for the file and don't reimplement the policy from the labels: execute on the current model and say so in the PR. This skill must not depend on another module's layout. A name that is found and says the `scrumia` command is not installed, or too old, is another case, though a missing one exits 127 too: stop, and give the person that message.
 
-Do what `instruction` says; don't re-derive it from the labels. Three answers are possible:
+Do what `instruction` says; don't re-derive it from the labels. Three answers are possible, and `ok: false` is none of them: it chooses no model, so stop and report its `error`.
 
 - `decision: "model"` — execute here, on the model named.
 - `decision: "split_or_model"` — the ticket is oversized. **Try to split it first** (`scrumia-refine` Step 4, or the discovery module). Splitting is the preferred outcome, not a formality. If the work is genuinely indivisible — one migration, one contract that cannot be delivered by halves — execute it on the fallback model and record the refused split as a deviation, below. An oversized ticket is a reason to think again, not a wall.
