@@ -184,13 +184,14 @@ gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --j
    | join(" | "))'
 ```
 
-Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
+Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them. The second command adds what a merge inside the branch undoes, which the first does not show:
 
 ```bash
 git fetch origin <default> <base> "pull/<pr>/head"
 at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
 SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key>
-git log -c --no-renames --format= --name-only origin/<base>..<head> | sort -u
+{ git log -c --no-renames --format= --name-only origin/<base>..<head>
+  git diff --no-renames --name-only origin/<base>...<head>; } | sort -u
 ```
 
 In the settings, read `autonomy`:

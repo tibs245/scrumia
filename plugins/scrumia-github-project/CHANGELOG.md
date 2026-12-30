@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Fixed
+- A merge inside a branch that undid a change of its base, to a protected path too, is now seen by
+  `scrumia-review` before it merges without a person.
+
 ### Changed
 - **Breaking. The verdicts already written on tickets open no merge any more.** A role now writes its
   verdict on the pull request it judges, with the commit it read. For a change under way that was to merge
