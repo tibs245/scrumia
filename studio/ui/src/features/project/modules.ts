@@ -22,6 +22,12 @@ export const STATE: Record<ModuleState, [name: string, icon: string, colour: "ok
   withdrawn: ["Withdrawn", "circle-x", "human", "It is not published any more."],
   unread: ["To read", "eye", "human", "It comes from elsewhere. Your agents follow it once you have read what it tells them."],
   conflict: ["Two versions", "triangle-alert", "human", "Neither is chosen, so what it brings does not show."],
+  unknown: [
+    "Not known",
+    "circle-question-mark",
+    "human",
+    "This machine could not say whether it is installed. What waits for you says why.",
+  ],
 };
 
 const plain = (text: string) =>

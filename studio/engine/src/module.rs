@@ -150,9 +150,10 @@ pub fn compose_at(place: &Place) -> Composition {
         }
     };
     let mut out = read_rows(read.versions());
-    if read.unlisted && out.missing.iter().any(|m| m.why == Gone::Absent) {
-        // Nobody can say they are not installed.
-        out.missing.retain(|m| m.why != Gone::Absent);
+    // What Claude Code would have listed cannot be said to be missing. The rest is looked for without it.
+    let unsure = |m: &Missing| read.unlisted && m.why == Gone::Absent && !matches!(m.source.as_str(), "shared" | "local");
+    if out.missing.iter().any(unsure) {
+        out.missing.retain(|m| !unsure(m));
         out.problems.push("Claude Code was not found or did not answer: the modules it installed for this project do not all show.".into());
     }
     out

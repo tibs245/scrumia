@@ -47,8 +47,8 @@
 
 ## Criteria
 
-- `read-without-a-command` (nominal) proves `as-few-as-possible`, `reader-of-its-own`: Given a machine with no command at all, neither `scrumia` nor `jq`, when a project with modules on this machine is read, then they are found with their version, and one from elsewhere waits to be read. Test: `the_modules_are_read_with_no_command_on_the_machine`.
-- `silent-claude-blames-no-module` (limit) proves `says-what-is-missing`: Given Claude Code absent or without an answer, when the modules of a project are read, then that is said, and no module is said not to be installed. Test: `a_module_is_not_said_absent_when_claude_code_does_not_answer`.
+- `read-without-a-command` (nominal) proves `as-few-as-possible`, `reader-of-its-own`: Given a machine with no command at all, neither `scrumia` nor `jq`, when a project whose modules are in a folder of checkouts is read, then they are found with their version, and one from elsewhere waits to be read. Test: `the_modules_are_read_with_no_command_on_the_machine`.
+- `silent-claude-blames-no-module` (limit) proves `says-what-is-missing`: Given Claude Code absent or without an answer, when the modules of a project are read, then that is said, and those it would have listed show as not known, never as not installed. Test: `a_module_is_not_said_absent_when_claude_code_does_not_answer`.
 - `click-or-terminal` (nominal) proves `finds-what-a-terminal-finds`: Given a window opened with only the folders of the system, when a command is looked for, then the folders of the person's terminal are searched. Test: `a_window_opened_with_a_click_finds_what_a_terminal_finds`.
 - `opened-as-packed` (nominal) proves `as-few-as-possible`, `reader-of-its-own`, `each-with-its-state`: Given the packed studio, when it is opened on Windows, then it shows the modules of a project and asks for Git and Claude Code alone. Test: `studio/tests/opens.js`, by the workflow that packs it.
 - `old-git-is-told` (limit) proves `says-what-is-missing`: Given a git older than 2.38, when the commands are looked at, then it is said to be too old. Test: `a_version_is_read_and_an_old_git_is_told`.

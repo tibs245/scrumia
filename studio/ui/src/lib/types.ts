@@ -220,7 +220,7 @@ export type Setting = {
   usual: string | null;
   among: { value: string; says: string }[];
 };
-export type ModuleState = "ready" | "update" | "absent" | "withdrawn" | "conflict" | "unread";
+export type ModuleState = "ready" | "update" | "absent" | "withdrawn" | "conflict" | "unread" | "unknown";
 export type Folder = {
   /** None for the whole project. */
   name: string | null;

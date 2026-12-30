@@ -24,5 +24,5 @@
 - `whole-texts, hidden-text-shows` [b7921b85]: Every text is shown whole, even the characters a screen hides.
 - `from-to-do, read-in-the-window` [da3c691d]: A button in To do, or in the settings, opens what there is to read.
 - `record` [053fb6ff]: The yes is kept in a file of the project, with a fingerprint of each text.
-- `one-gate` [e7ac8eb3]: One command holds back and lists, for the agents and for the studio.
-- `one-writer` [cae22e18]: One command alone writes the yes.
+- `one-gate` [454b6545]: The same code holds back and lists, for the agents and for the studio.
+- `one-writer` [86ee20ba]: That same code alone writes the yes.
