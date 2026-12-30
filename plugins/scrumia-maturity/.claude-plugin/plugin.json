@@ -1,7 +1,7 @@
 {
   "name": "scrumia-maturity",
   "description": "Optional evaluations of composed specs — ten aspects a project switches on or off, the spec risk of each brick, the stability of each feature, and who confirmed it. Nothing it finds is an error, a debt or a condition to go on.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "tibs245"
   },

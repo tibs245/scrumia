@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-30
 ### Fixed
 - A merge inside a branch that undid a change of its base, to a protected path too, is now seen by
   `scrumia-review` before it merges without a person.

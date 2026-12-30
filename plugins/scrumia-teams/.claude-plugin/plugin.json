@@ -1,7 +1,7 @@
 {
   "name": "scrumia-teams",
   "description": "The team slot — configurable standing roles and sprint execution.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "author": {
     "name": "tibs245"
   },

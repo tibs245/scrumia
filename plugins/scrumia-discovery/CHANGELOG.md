@@ -4,6 +4,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-30
+### Fixed
+- Claude Code 2.1.358 and later finds this module, installed and enabled, instead of reporting it absent.
+
 ## [0.5.0] - 2026-12-28
 ### Added
 - `scrumia-split` hides a secret or a customer's details in the specs and tickets it writes, then

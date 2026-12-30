@@ -1,7 +1,7 @@
 {
   "name": "scrumia-ktor",
   "description": "HTTP server and client rules for a Ktor codebase: routing declared as a tree, content negotiation installed once, a long-lived HttpClient, named authentication providers, tests on the in-memory engine, configuration outside the code, and a stated choice between WebSockets and SSE. Pinned to Ktor 3.x.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "tibs245"
   },
