@@ -88,9 +88,9 @@ impl Claims<'_> {
             let verdict = self.verdict(b, named, text.is_some_and(|t| names(t, &b.key)));
             if verdict == "not claimed" {
                 let (file, key, state) = (file.display(), &b.key, b.state.word());
+                let repair = if b.state == State::Absent { "bring that module here" } else { "repair that first" };
                 let silent = if text.is_some() { "says nothing of" } else { "does not exist, so it says nothing of" };
-                self.wrong
-                    .push(format!("{file} {silent} `{key}`, which is {state} here: bring that module here, or name it there by this key"));
+                self.wrong.push(format!("{file} {silent} `{key}`, which is {state} here: {repair}, or name it there by this key"));
             }
             // In the file of an app, it is the app stating its own scope: said, and no more.
             if verdict == "claimed" && (scope == PROJECT_WIDE || scope == ONE_FILE) {
