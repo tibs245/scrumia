@@ -228,7 +228,8 @@ named by `specs/bricks/feature/dev-flow.md`:
 2. **The PR opened, blocked, or sent back to refinement.** The PR exists, or it does
    not — and the verdict is the role's, not the executor's word for it. A **Blocked**
    verdict lands on an open PR: the PR stays open, as a draft again if it was ready
-   (`gh pr ready <pr> --undo`), the card returns to `in_progress` if it had left it,
+   (`gh pr ready <pr> --undo`) with `Review awaited: scrumia-<role>` as the first line of its
+   description, the card returns to `in_progress` if it had left it,
    and the gather flags the ticket. Gate 3 keeps the merge regardless.
    The gather also reads the PR's base and body against the rule in
    [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and its

@@ -111,7 +111,7 @@ def test_prose_is_no_verdict() -> None:
 
 def test_a_verdict_badly_written_is_still_the_last_word_of_its_role() -> None:
     for body in ("**Verdict: Blocked — #17 — by scrumia-tech**", "Verdict: Blocked - #17 - by scrumia-tech",
-                 "**Verdict**: Blocked — #17 — by scrumia-tech", "Verdict : Blocked — #17 — by scrumia-tech",
+                 "**Verdict**: Blocked — #17 — by scrumia-tech", "__Verdict__: Blocked — #17 — by scrumia-tech", "Verdict : Blocked — #17 — by scrumia-tech",
                  "Verdict: Blocked — #17 — by `scrumia-tech`", "Verdict: Blocked — #17 — by **scrumia-tech**",
                  "## Verdict — Blocked, scrumia-tech", "Verdict: Approved — #17 — by scrumia-tech, except one",
                  "Second reading.\n\n" + said("Blocked"), "verdict: blocked — #17 — by Scrumia-Tech"):

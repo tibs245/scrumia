@@ -139,7 +139,7 @@ it is the union's components. The role's verdict carries **the sprint PR's numbe
 ticket's, because it names the artefact it sits on
 (`specs/bricks/data/github-role-verdict.md`).
 
-**Say each verdict in your own words, with a link to the role's comment.** The synthesis is a comment on the same pull request: a line copied from the role's would be read as one more verdict from it.
+**Say each verdict in your own words, with a link to the role's comment.** The synthesis is a comment on the same pull request: a line that starts with the word "Verdict" and names a role would be read as one more verdict from it.
 
 **Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself ([`review-names-what-ran`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
 
@@ -158,8 +158,8 @@ written by this skill would reopen the substitution the attribution closes.
 
 Then put the pull request where the reviews leave it. The ticket is the `<issue>` of Step 1a:
 
-- **One is Blocked**: `gh pr ready <n> --undo` if it was ready, and `scrumia-board move <issue> in_progress`. Write `Review awaited: scrumia-<role>` as the first line of its description, which is all there is where GitHub refuses drafts.
-- **None is Blocked, and its description starts with `Review awaited`**: finish as `scrumia-ticket` Step 7 says. Leave any other draft as it is: its author, or its sprint, keeps it so on purpose.
+- **One is Blocked**: `gh pr ready <n> --undo` if it was ready, and `scrumia-board move <issue> in_progress`. If it was ready, or already carried the line, its description starts with `Review awaited: scrumia-<role>`, which is all there is where GitHub refuses drafts. Never write it on a sprint's own, nor on a draft that did not carry it.
+- **None is Blocked, and its description starts with `Review awaited`**: finish as `scrumia-ticket` Step 7 says. Leave any other draft as it is, and a sprint's own whatever its description says: its author, or its sprint, keeps it so on purpose.
 
 A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
@@ -173,7 +173,7 @@ gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --j
   (.number as $pr | .headRefOid as $head | .comments | sort_by(.createdAt)[] | . as $comment
    | [.body | split("\n")[] | sub("[ \r]+$"; "")] as $lines
    | range($lines | length) as $at | $lines[$at]
-   | select(test("^[^a-z0-9>]*verdict\\b.*scrumia-"; "i"))
+   | select(test("^[^a-z0-9>]*verdict[^a-z].*scrumia-"; "i"))
    | [$comment.createdAt, $comment.author.login,
       "scrumia-" + (capture("scrumia-(?<role>[a-z0-9-]*)"; "i").role | ascii_downcase),
       if $comment.includesCreatedEdit then "edited since it was posted"

@@ -1044,8 +1044,10 @@
   - Comment écrit-on un contrat entre deux applications ?
 - One advisor for every step of a project
   - Un conseiller pour chaque étape d'un projet
-- What else holds back a merge without a person
-  - Ce qui retient encore une fusion sans personne
+- A badly written verdict is still the last word of its role
+  - Un avis mal écrit reste le dernier mot de son rôle
+- Changes requested on GitHub hold back a merge without a person
+  - Des modifications demandées sur GitHub retiennent une fusion sans personne
 - (crate) Check the stock
   - (caisse) Vérifier le stock
 - (hands) Place an order

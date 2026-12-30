@@ -39,8 +39,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `scrumia-ticket` opens the pull request before the reviews, as a draft while a role has to read it. It is
   marked ready, and its card moves to `in_review`, once each review is done and none blocks. A role that
-  cannot be reached is named in the description, and a person merges. Where GitHub refuses drafts, the
-  first line of the description says that the review is awaited.
+  cannot be reached is named in the description, and a person merges. The first
+  line of the description says which review is awaited, which is all there is where GitHub refuses drafts.
 - After a block, the correction goes to the same pull request, and the role reads it again there.
 - `scrumia-status` tells a draft whose review never ran.
 - `scrumia ticket` answers what `scrumia-board` answers, with a help for each command. Without this

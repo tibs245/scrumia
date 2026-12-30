@@ -71,8 +71,8 @@ the change again, or a person merges, and the skill says why it waits.
 
 The description of the pull request restates the verdict for a human reading the diff, and
 that echo is a courtesy: the executor writes it, so it cannot tell a review that ran from
-one that was skipped. No comment but the role's repeats the lines of a verdict: the gate
-would read them as one more.
+one that was skipped. No comment but the role's has a line that starts with the word
+"Verdict" and names a role: the gate would read it as one more.
 
 ## Sources
 
