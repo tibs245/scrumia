@@ -33,7 +33,7 @@ This is the format a new project starts with. One that has features in the per-f
 - One line per fact, however long: a name, an optional case (`nominal`, `limit`, `a11y`; `in` or `out` under `Scope`), for a criterion the rules it proves, then the text.
 - Sections, all optional: `Why`, `Scope`, `Rules`, `Screen`, `Contract`, `Data`, `Technical`, `Criteria`; and those of [contracts and data](#contracts-and-data). A feature needs a `Why` and one criterion, a constraint needs a `Why`.
 - A feature may name its place in the tree with `- area: Follow-up` under its title. Take one of those `specs/areas.md` lists, or add it there: `- repeat Follow-up (violet): What is under way.`, its icon taken from the same list. A shared brick has none.
-- `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia-spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
+- `icon` is the picture people find the brick by, so choose one for what this brick is about, not for its kind: `scrumia spec icons queue list` names the free ones holding those words. Two bricks never carry the same. Give one to every brick you create; the person may change it in the studio.
 - Including a brick with parameters gives each a value: `- uses: constraint/one-write-queue (store = "the inbox", things = "questions")`.
 - A feature with a screen says how one moves from it: see [The moves between screens](#the-moves-between-screens).
 - A rule or a criterion is cited by its name, in a ticket, a test or another brick: `feature/inbox.parallel-writes`. Renaming one means correcting what cites it.
@@ -90,12 +90,12 @@ Past six or seven rules, nobody reads a list. Gather those that answer one quest
 A feature with several screens, or more groups than one can hold in mind, is several features. Keep a parent above them:
 
 - The parent names each with `- part:`, says why the whole exists and where it stops, and holds only the rules that are true of the whole. It needs no criterion.
-- A part has one parent, in the same area. The person reads the short parent first, then opens a part, or lays it all flat: `scrumia-spec show <parent> --flat`.
+- A part has one parent, in the same area. The person reads the short parent first, then opens a part, or lays it all flat: `scrumia spec show <parent> --flat`.
 - Before adding a feature, look for the parent it goes under. Before adding a third neighbour with no parent, ask whether one is missing.
 
 ## How far a feature is
 
-`scrumia-spec state <feature>` says it, with what the next step lacks. It is computed: never write a state in a file, nor in place of the state of a ticket.
+`scrumia spec state <feature>` says it, with what the next step lacks. It is computed: never write a state in a file, nor in place of the state of a ticket.
 
 | State | What it takes |
 |---|---|
@@ -184,7 +184,7 @@ Then `unique`, `optional` or both. Without `optional`, it is always there. Ask t
 When you build one side:
 
 - Its limits are checked where data come in, and each example is a test. The technology asks for a looser or a tighter type in the code or the database: take it, and say so where the code does it. What is sent keeps the limits of the contract.
-- `scrumia-spec contracts openapi`, or `graphql`, writes the standard file. Use it to generate types or a client. Never correct it by hand: correct the contract, and write it again.
+- `scrumia spec contracts openapi`, or `graphql`, writes the standard file. Use it to generate types or a client. Never correct it by hand: correct the contract, and write it again.
 - `params: contracts` of this module says which of the two this project uses. Read it with `scrumia-extends --settings`.
 - An existing API nobody described: read the code to learn what it does, then ask what was meant. What the code does is not yet what was agreed.
 
@@ -211,7 +211,7 @@ A shared rule that does not suit one feature is not rewritten for everyone, and 
 ```
 
 - `last-one-wins` is a rule of this file. The one it replaces stays true wherever else the brick is included.
-- `scrumia-spec show` no longer gives the replaced rule to whoever reads this feature. Replace its criterion too when it tested it.
+- `scrumia spec show` no longer gives the replaced rule to whoever reads this feature. Replace its criterion too when it tested it.
 - In the summaries, give the replaced rule a line of its own: a sentence that sums it up with others would still tell it.
 - Two bricks read together that replace the same rule are an error: let one overwrite the other.
 - Two rules that contradict each other without this line are a mistake to report, not a choice to guess.
@@ -237,7 +237,7 @@ Two lines of the head, for a feature only, between `uses` and `sketch`. They inc
 - `leads`, as many as needed: from this screen one can go to that one, by doing what the parentheses say. Two ways to the same screen are two lines.
 - `reached`, once: `start` where people arrive, `anywhere` when every screen offers it, as a menu does. Never write in `leads` what a menu already gives.
 - You add, move or remove a link, a button or a menu entry that opens another screen: correct `leads` in the same change. A new screen needs one that leads to it.
-- `scrumia-spec sitemap` prints the screens from where people arrive, then those nothing leads to.
+- `scrumia spec sitemap` prints the screens from where people arrive, then those nothing leads to.
 
 ## The journeys
 
@@ -257,14 +257,14 @@ A journey is what one person goes through to get what they came for: `specs/jour
 
 - Two steps at least, in order. A step names a feature, or one rule of that same feature, and says what the person does there, not what the screen shows.
 - Write one when a goal takes several screens and losing the way would cost the person something. Not one per feature, nor one per path: a few that matter.
-- `scrumia-spec journeys` lists them, `scrumia-spec journeys <name>` reads one with the move that leads to each step. Before changing where a screen leads, `scrumia-spec show <feature>` names the journeys that cross it.
+- `scrumia spec journeys` lists them, `scrumia spec journeys <name>` reads one with the move that leads to each step. Before changing where a screen leads, `scrumia spec show <feature>` names the journeys that cross it.
 - The check warns when no written move offers a step. Either a `leads` is missing, or the product has a hole there: tell the person, do not write a move the screen does not have.
 
 ## The summary
 
 People read a brick through its summary first: `specs/summaries/<language>/<kind>/<name>.md`, one line for one rule, or for several that say one thing. `specs/languages.md` lists the languages, the main one marked; a project without that file has no summary to keep.
 
-You work from the rules, never from a summary: `scrumia-spec show` does not print them. Open one only to write it.
+You work from the rules, never from a summary: `scrumia spec show` does not print them. Open one only to write it.
 
 ```markdown
 - `nothing-lost`: What is written at the same moment is kept.
@@ -272,15 +272,15 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 
 - Plain, short sentences. Say the limits too. The summary of a shared brick speaks of no feature in particular.
 - When you change a rule, correct its summary in the main language, then in each other one. A translation starts with the title, `# <title>`, and holds the same lines in the same order.
-- After writing or correcting them, compare each line with its rules, then `scrumia-spec reread <brick>`, with `--language <code>` when you did only one. Never run it to silence the check: it says somebody compared them.
-- `scrumia-spec languages` lists what is missing or late in each. A whole language to add is work for the smallest model, one agent for a few bricks, read again by another.
+- After writing or correcting them, compare each line with its rules, then `scrumia spec reread <brick>`, with `--language <code>` when you did only one. Never run it to silence the check: it says somebody compared them.
+- `scrumia spec languages` lists what is missing or late in each. A whole language to add is work for the smallest model, one agent for a few bricks, read again by another.
 - Mark a rule `(essential)` after its name when, without it, the person loses something, is misled, or the feature is of no use. A few per feature.
 
 ## Before writing
 
-1. The rule may exist already, in other words than yours. Say it in one sentence: `scrumia-spec near <that sentence>`. One says the same: include its brick, or take it out of its feature into one that both include, and write nothing twice. Two that look alike may differ on purpose; when you cannot tell, ask the person. `find <words>` looks for the words themselves.
-2. `scrumia-spec show <brick> --view dev`: what it says, what it includes, and what was thought of and **not** approved.
-3. `scrumia-spec dependents <brick>`: what your change reaches. Read those features before changing a shared brick.
+1. The rule may exist already, in other words than yours. Say it in one sentence: `scrumia spec near <that sentence>`. One says the same: include its brick, or take it out of its feature into one that both include, and write nothing twice. Two that look alike may differ on purpose; when you cannot tell, ask the person. `find <words>` looks for the words themselves.
+2. `scrumia spec show <brick> --view dev`: what it says, what it includes, and what was thought of and **not** approved.
+3. `scrumia spec dependents <brick>`: what your change reaches. Read those features before changing a shared brick.
 4. `scrumia-extends write-spec`: what the project's other modules ask of a spec. An empty table means nothing more.
 5. Personal data, payment, a permission, or something that comes from outside? What it obliges or refuses is a rule, and a constraint when several features owe it. The questions to ask are those of [legal](../scrumia-feature/references/angles/legal/context.md) and [security](../scrumia-feature/references/angles/security/context.md); the files these pages describe belong to the other format. An obligation nobody checked is a question for the person, never a rule.
 
@@ -292,7 +292,7 @@ You work from the rules, never from a summary: `scrumia-spec show` does not prin
 
 ## Where a brick belongs
 
-What features share belongs as near to them as can be: to the only one that uses it, to the closest parent above several, or to their area. You never write that place: `scrumia-spec places` works it out from who includes what, so it follows when a feature moves or when one more uses the brick.
+What features share belongs as near to them as can be: to the only one that uses it, to the closest parent above several, or to their area. You never write that place: `scrumia spec places` works it out from who includes what, so it follows when a feature moves or when one more uses the brick.
 
 - The check warns about a brick used in several areas. Read both uses. The same rule for everyone: `- generic: <why it is for the whole product>` in its head. Two things that only look alike: give each feature its own.
 - A brick placed under one feature alone is a piece of it. Keep it apart only if it is worth reading alone.
@@ -321,11 +321,11 @@ What features share belongs as near to them as can be: to the only one that uses
 ## After writing
 
 ```bash
-scrumia-spec check
-scrumia-spec weigh <brick>
-scrumia-spec duplicates <brick>
-scrumia-spec places <brick>
-scrumia-spec state <feature>
+scrumia spec check
+scrumia spec weigh <brick>
+scrumia spec duplicates <brick>
+scrumia spec places <brick>
+scrumia spec state <feature>
 ```
 
 `duplicates` names the sentences of this brick that may say what another says already. Read both: most pairs are two different things. The same thing: keep one, as above.
@@ -334,7 +334,7 @@ scrumia-spec state <feature>
 
 `weigh` counts the words once everything it includes is brought in. A part that is large and included by one feature only gains nothing from being apart.
 
-Before merging beside other branches, `scrumia-spec cross <branch> <other>` reports contradictions git merges without a word.
+Before merging beside other branches, `scrumia spec cross <branch> <other>` reports contradictions git merges without a word.
 
 ## Composition block
 
@@ -343,11 +343,11 @@ This module's contract with the rest of ScrumIA, for a project whose specs are c
 ```
 specs_root: specs/bricks/
 feature_index: feature/<name>.md
-global_index: none, computed by `scrumia-spec list`
+global_index: none, computed by `scrumia spec list`
 acceptance_file: feature/<name>.md, section Criteria
 ac_id_format: <brick>.<criterion-name>
 changelog: none, git holds it
 catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
 
-The criteria of a feature are its own and those of what it includes: `scrumia-spec show <feature> --view test` gives both.
+The criteria of a feature are its own and those of what it includes: `scrumia spec show <feature> --view test` gives both.

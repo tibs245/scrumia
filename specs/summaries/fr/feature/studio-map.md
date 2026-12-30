@@ -58,4 +58,4 @@
 - `circles-are-shown, circle-said-once` [796131ba]: Des applications ou des données qui dépendent les unes des autres en boucle sont montrées une fois, avec une façon d'en sortir.
 - `advice-before-a-change, advice-has-its-reason` [f571b5b4]: Elle dit ensuite ce qu'il vaut mieux faire avant de changer, chaque fois avec la raison.
 - `half-written-file, broken-meanwhile` [f1a3675c]: Un fichier qu'un agent a laissé à moitié écrit ne vide pas la fenêtre : le reste s'affiche, et « À faire » dit quel fichier corriger.
-- `read-at-once, thousand-bricks` [25c25a11]: Même un très grand projet est lu en moins d'une seconde.
+- `read-at-once, thousand-bricks` [59b228f4]: Même un très grand projet est lu en moins d'une seconde.

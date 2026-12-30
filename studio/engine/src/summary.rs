@@ -382,7 +382,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
                 ));
             }
             if title_is_old(b, s) {
-                out.push((false, id.clone(), format!("the {lang} title of {id} has to be read again: the brick is called `{}`. Correct it, then `scrumia-spec reread {id}`", b.title)));
+                out.push((false, id.clone(), format!("the {lang} title of {id} has to be read again: the brick is called `{}`. Correct it, then `scrumia spec reread {id}`", b.title)));
             }
             if listed.is_some() && !silent(b, s).is_empty() {
                 out.push((
@@ -398,7 +398,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
                 out.push((
                     false,
                     id.clone(),
-                    format!("the {lang} words of the group `{}` of {id} have to be read again: its name changed, or the sentence it translates, or it is gone. Correct them, then `scrumia-spec reread {id}`", w.area),
+                    format!("the {lang} words of the group `{}` of {id} have to be read again: its name changed, or the sentence it translates, or it is gone. Correct them, then `scrumia spec reread {id}`", w.area),
                 ));
             }
             for l in s.lines.iter().filter(|l| is_old(p, b, lang, l)) {
@@ -416,7 +416,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
                     false,
                     id.clone(),
                     format!(
-                        "the {lang} summary of {id} on `{}` has to be read again: {why}. Correct it, then `scrumia-spec reread {id}`",
+                        "the {lang} summary of {id} on `{}` has to be read again: {why}. Correct it, then `scrumia spec reread {id}`",
                         l.facts.join(", ")
                     ),
                 ));
@@ -434,7 +434,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
                 false,
                 crate::area::PATH.into(),
                 format!(
-                    "the {lang} words of the area `{}` have to be read again: {why}. Correct them, then `scrumia-spec reread {AREAS}`",
+                    "the {lang} words of the area `{}` have to be read again: {why}. Correct them, then `scrumia spec reread {AREAS}`",
                     w.area
                 ),
             ));
@@ -448,7 +448,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
         }
         let (missing, old) = navigation_late(p, lang);
         for at in &old {
-            out.push((false, file.clone(), format!("the {lang} words of `{at}` have to be read again: the sentence changed since, or they were never compared. Correct them, then `scrumia-spec reread {NAVIGATION}`")));
+            out.push((false, file.clone(), format!("the {lang} words of `{at}` have to be read again: the sentence changed since, or they were never compared. Correct them, then `scrumia spec reread {NAVIGATION}`")));
         }
         if !missing.is_empty() {
             out.push((
@@ -474,7 +474,7 @@ pub fn findings(p: &Project) -> Vec<(bool, String, String)> {
             .collect();
         if !absent.is_empty() {
             let more = absent.len().saturating_sub(5);
-            let rest = if more > 0 { format!(" and {more} more, which `scrumia-spec languages` lists") } else { String::new() };
+            let rest = if more > 0 { format!(" and {more} more, which `scrumia spec languages` lists") } else { String::new() };
             out.push((
                 false,
                 language::PATH.into(),

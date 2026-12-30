@@ -52,7 +52,7 @@ pub fn settle(c: &Call) -> Done {
 pub fn archive(c: &Call) -> Done {
     let id = c.a.word(1, "a decision")?;
     act::archive(&c.root, id, true, None)?;
-    say!("{id} is put away. It asks and answers nothing any more; `scrumia-spec unarchive {id}` takes it out again.");
+    say!("{id} is put away. It asks and answers nothing any more; `scrumia spec unarchive {id}` takes it out again.");
     Ok(())
 }
 
@@ -118,8 +118,8 @@ pub fn submit(c: &Call) -> Result<ExitCode, String> {
             say!("Not written yet. This is what is nearest among what is already there:\n");
             print_near(&near, &how);
             let all: Vec<&str> = near.iter().map(|n| n.id.as_str()).chain(seen).collect();
-            say!("\nRead them: `scrumia-spec decision <id>`, `proposal <id>`, or `show <brick>` for a rule.");
-            say!("The same thing, for reasons that still hold: stop here, and `scrumia-spec also <id> \"<your words>\"` so that it is noticed sooner.");
+            say!("\nRead them: `scrumia spec decision <id>`, `proposal <id>`, or `show <brick>` for a rule.");
+            say!("The same thing, for reasons that still hold: stop here, and `scrumia spec also <id> \"<your words>\"` so that it is noticed sooner.");
             say!("Another thing, or a reason they did not weigh: say so in yours, and submit again with\n  --seen \"{}\"", all.join(","));
             Ok(ExitCode::FAILURE)
         }

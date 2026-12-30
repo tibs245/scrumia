@@ -142,7 +142,7 @@ pub fn show(c: &Call) -> Done {
     parts(project, &id, a.flat, &views);
     let decided = decision::of(project, &id);
     if !decided.is_empty() {
-        say!("\nDecided or still open (scrumia-spec decision <name>):");
+        say!("\nDecided or still open (scrumia spec decision <name>):");
         for d in decided {
             say!("  {}: {}", d.id, d.brief());
         }

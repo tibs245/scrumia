@@ -26,7 +26,7 @@ Use the key the project declares under `modules:` in `.scrumia/config.yaml`; its
 | `aspects` is already there | Write nothing over it. Say which are on, which are off, and which of the ten are not listed and therefore off. Change only what the person then asks for |
 | No `aspects` | Go on |
 
-`scrumia-spec check` tells whether the engine answers. When it is missing the command says how to
+`scrumia spec check` tells whether the engine answers. When it is missing the command says how to
 install it. Go on: the settings can be written without it, but nothing shows until it is there.
 
 ## Step 2 — Ask three things

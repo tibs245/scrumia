@@ -35,7 +35,7 @@ pub fn given(project: &Project, id: &str, icon: &str) -> Result<Edits, String> {
     }
     let brick = project.bricks.get(id).ok_or_else(|| format!("{id} does not exist"))?;
     if !family().contains_key(icon) {
-        return Err(format!("`{icon}` is not an icon of the studio: `scrumia-spec icons <words>` lists those nobody uses."));
+        return Err(format!("`{icon}` is not an icon of the studio: `scrumia spec icons <words>` lists those nobody uses."));
     }
     if let Some(other) = carrier(project, icon).filter(|b| b.id != id) {
         return Err(format!("`{icon}` is already the icon of {}.", other.id));

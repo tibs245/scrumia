@@ -23,12 +23,12 @@
 - `languages`: `specs/languages.md` lists those the project is read in, one line each: `- <code> <name>`, with `(main)` after the one the specs are written in. The others translate it. Adding a line adds a language.
 - `translated-title`: A translation starts with the title of the brick, `# <title> [<fingerprint>]`. The main language has none: the brick already gives it.
 - `areas-translated`: `specs/summaries/<language>/areas.md` holds the name of each area and what it covers.
-- `navigation-translated`: `specs/summaries/<language>/navigation.md` holds the sentences of the journeys and of the moves between screens, one line each: ``- `<journey>.title`: ``, the same for `who` and `goal`, ``- `<journey> <step>`: `` and ``- `<feature> > <feature>`: ``, each with its fingerprint. `scrumia-spec reread navigation` writes these.
+- `navigation-translated`: `specs/summaries/<language>/navigation.md` holds the sentences of the journeys and of the moves between screens, one line each: ``- `<journey>.title`: ``, the same for `who` and `goal`, ``- `<journey> <step>`: `` and ``- `<feature> > <feature>`: ``, each with its fingerprint. `scrumia spec reread navigation` writes these.
 
 ### upkeep: Knowing what is late
 
-- `fingerprint`: Computed from the text of the rules, and in a translation from every sentence of the main language that speaks of one of them, even grouped otherwise. `scrumia-spec reread <brick>` writes it once somebody has compared them, in every language, or in one with `--language`.
-- `where-each-stands`: `scrumia-spec languages` says for each language how many bricks are up to date, which to read again and which are missing.
+- `fingerprint`: Computed from the text of the rules, and in a translation from every sentence of the main language that speaks of one of them, even grouped otherwise. `scrumia spec reread <brick>` writes it once somebody has compared them, in every language, or in one with `--language`.
+- `where-each-stands`: `scrumia spec languages` says for each language how many bricks are up to date, which to read again and which are missing.
 
 ## Rules
 

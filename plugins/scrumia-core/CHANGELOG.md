@@ -40,6 +40,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - **Breaking.** The reminder after a note to agent memory runs the `scrumia` command, and no longer
   needs `jq`. Without the command the note is written, and you are told that nothing was asked of it.
 - `scrumia-init` no longer asks for `jq`.
+- `scrumia-init` writes `scrumia spec` in `CLAUDE.md`, in the place of `scrumia-spec`, which goes away.
 ### Fixed
 - The composition report shows `(no path)` for an app without one, where its columns were shifted, and
   finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.

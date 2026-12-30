@@ -571,7 +571,7 @@ async function soon(read, expected, says) {
   // Written in a prompt, the rule set aside would be followed.
   await other.locator("[data-prompt=brick]").click();
   const box = other.getByRole("textbox", { name: "The prompt" });
-  assert.match(await box.inputValue(), /`feature\/questions-inbox`[^]*scrumia-spec show feature\/questions-inbox --full`/);
+  assert.match(await box.inputValue(), /`feature\/questions-inbox`[^]*scrumia spec show feature\/questions-inbox --full`/);
   await other.getByRole("combobox", { name: "What the agent reads" }).selectOption("test");
   assert.match(await box.inputValue(), /--full --view test`/);
   await other.getByRole("combobox", { name: "What the agent reads" }).selectOption("all");

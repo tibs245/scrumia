@@ -20,17 +20,17 @@ Reading the whole tree cancels the entire benefit of the splitting. If you catch
 Ask the command before opening files. It searches both formats at once.
 
 ```bash
-scrumia-spec find <words>            # the few sentences that answer
-scrumia-spec near <a sentence>       # what says the same in other words, or in another language
-scrumia-spec show <brick> --view dev # one brick, and the list of what it includes
+scrumia spec find <words>            # the few sentences that answer
+scrumia spec near <a sentence>       # what says the same in other words, or in another language
+scrumia spec show <brick> --view dev # one brick, and the list of what it includes
 ```
 
 - **The feature that owns a rule**: `find` gives each sentence with its brick. Nothing fits: the specs may use other words, so say what you look for in one sentence to `near`.
 - **The context of a ticket**: it cites its criteria by name, `feature/inbox.parallel-writes`, and what comes before the dot is the brick. `show <feature> --view dev`, then `show <feature> --view test` for every criterion, those of what it includes too. `--view screen` when it touches a screen.
 - **What it includes**: `show` lists it with sizes. Open the bricks you lack with `--with <id,id>`; `--full` pours in everything and is rarely what you want.
-- **What depends on it**: `scrumia-spec dependents <brick>`, before changing a shared one.
-- **Why it is so**: `scrumia-spec decisions <words>`.
-- **Said twice**: `scrumia-spec duplicates <brick>`, or all the specs when no brick is named. Asked for a clean-up or a review of the specs only: it names candidates, and reading them decides.
+- **What depends on it**: `scrumia spec dependents <brick>`, before changing a shared one.
+- **Why it is so**: `scrumia spec decisions <words>`.
+- **Said twice**: `scrumia spec duplicates <brick>`, or all the specs when no brick is named. Asked for a clean-up or a review of the specs only: it names candidates, and reading them decides.
 
 What `show` prints under "Not approved, do not build" is exactly that.
 
@@ -81,7 +81,7 @@ A module the project runs may hold context a spec alone does not carry — the d
 
 Without launching an audit — just what you come across while searching:
 
-- Two features that say the same rule, alike or differently: a rule has one authority. Report it rather than picking the most plausible one. In composed specs, it is a brick both should include. `scrumia-spec near <the rule>` says whether there are others
+- Two features that say the same rule, alike or differently: a rule has one authority. Report it rather than picking the most plausible one. In composed specs, it is a brick both should include. `scrumia spec near <the rule>` says whether there are others
 - With one directory per feature: an App feature with no Business parent and no explicit justification, an `index.md` that lists absent files or omits some, a `draft` feature referenced by an active ticket
 
 Report, don't fix. An unrequested correction in a spec is a behavior change in disguise.

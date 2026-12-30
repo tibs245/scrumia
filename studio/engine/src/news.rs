@@ -149,15 +149,15 @@ pub fn brief(n: &News, since: &str) -> String {
     let mut out =
         format!("The specs changed since {since}. These are only the names: open what concerns your work, and carry on if nothing does.\n");
     if !n.decisions.is_empty() {
-        out += "\nDecisions (`scrumia-spec decision <name>` for the reasons)\n";
+        out += "\nDecisions (`scrumia spec decision <name>` for the reasons)\n";
         out.extend(n.decisions.iter().map(|(id, b)| format!("- {id}: {b}\n")));
     }
     if !n.rules.is_empty() {
-        out += "\nRules (`scrumia-spec show <brick>` for the text)\n";
+        out += "\nRules (`scrumia spec show <brick>` for the text)\n";
         out.extend(n.rules.iter().map(|(b, f)| format!("- {b}: {}\n", f.join(", "))));
     }
     if !n.journeys.is_empty() {
-        out += "\nJourneys (`scrumia-spec journeys <name>` for the steps)\n";
+        out += "\nJourneys (`scrumia spec journeys <name>` for the steps)\n";
         out.extend(n.journeys.iter().map(|(id, t)| format!("- {id}: {t}\n")));
     }
     if !n.proposals.is_empty() {

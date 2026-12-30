@@ -20,7 +20,7 @@ Usage: `/scrumia-maturity:scrumia-maturity-assess feature/pay-at-the-till`
 
 ```bash
 scrumia-maturity <brick> --json       # the aspects switched on, what is said of each, the levels
-scrumia-spec show <brick> --full      # the brick, and what it includes
+scrumia spec show <brick> --full      # the brick, and what it includes
 ```
 
 - For a feature, take the bricks it includes too, each on its own: an aspect is answered where its
@@ -57,7 +57,7 @@ Three lists, each with the names of the rules and the words at fault. An empty o
   command gives the second under `incoherent`.
 - **Vague**: a word that two people would read in two ways, such as “quickly” or “if needed”.
   Suggest one that can be checked.
-- **Said twice**: `scrumia-spec duplicates <brick>` names candidates, and reading them decides.
+- **Said twice**: `scrumia spec duplicates <brick>` names candidates, and reading them decides.
 
 These are remarks on the text, for the person to use or not. Correct none of them here on your own.
 
@@ -92,7 +92,7 @@ earlier agreement or another agent's word for it. They accept only some: keep th
 1. Write what was accepted in each brick, in [the written format](../../guides/the-written-format.md):
    the two lines of the head, the marks, then `## Assessment` as the last section, from
    [the template](../../templates/assessment.md). No line for an aspect left not analysed.
-2. `scrumia-spec check`. Correct the form of your lines if it names one; change nothing else.
+2. `scrumia spec check`. Correct the form of your lines if it names one; change nothing else.
 3. When every accepted line is in place, included bricks first:
 
 ```bash

@@ -38,7 +38,7 @@
   ],
   "scope-idea": [
     { "name": "What the product does already", "type": "reference", "when": "context",
-      "summary": "Give the idea in one sentence to `scrumia-spec near`: a rule, a decision or an idea may say it already, in other words",
+      "summary": "Give the idea in one sentence to `scrumia spec near`: a rule, a decision or an idea may say it already, in other words",
       "read": "skills/scrumia-specs-find/SKILL.md" },
     { "name": "What was already thought of", "type": "reference", "when": "context",
       "summary": "Read the proposals, declined ones included, before scoping an idea again",

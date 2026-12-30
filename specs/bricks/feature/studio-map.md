@@ -111,7 +111,7 @@
 - `rule-page-shows-its-use` (nominal) proves `one-rule-one-page`, `read-by-subject`, `general-view-then-flat`, `where-it-belongs`: Given a rule of a constraint several features include, when it is opened from a subject of one of them, then its page names its criteria and all these features. Given a part, when its page opens, then it is marked in the tree there, which leads to its parent. Given a parent feature, when it is laid flat, then the rules of its parts are on its page, and a brick only they share says it belongs there. Test: `studio/tests/page.js`.
 - `tree-and-group-in-sight` (nominal) proves `place-in-the-tree`, `one-group-one-page`: Given a feature with groups, when its page opens, then the tree shows its parent and its groups with nothing to unfold, and choosing a group opens a page with every rule it holds. Test: `studio/tests/page.js`.
 - `broken-meanwhile` (limit) proves `half-written-file`: Given a project on screen, when an agent leaves one of its files half written, then the features are still there and To do names the file; when the file is finished, then To do says nothing of it. Test: `studio/tests/window.js`.
-- `thousand-bricks` (limit) proves `read-at-once`: Given a project of a thousand bricks, when it is checked by the released engine, then the answer comes within a second. Test: none automated. Time `scrumia-spec check` on such a project.
+- `thousand-bricks` (limit) proves `read-at-once`: Given a project of a thousand bricks, when it is checked by the released engine, then the answer comes within a second. Test: none automated. Time `scrumia spec check` on such a project.
 
 ## Assessment
 

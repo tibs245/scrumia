@@ -280,7 +280,7 @@ pub fn apply(project: &Project, p: &Proposal) -> Result<Project, String> {
             Change::Change { name, seen, .. } | Change::Remove { name, seen, .. } => {
                 let at = b.facts.iter().position(|f| f.name == *name).ok_or(format!("{target} does not exist"))?;
                 match seen {
-                    None => return Err(format!("{target}: not stamped, run `scrumia-spec stamp {}`", p.id)),
+                    None => return Err(format!("{target}: not stamped, run `scrumia spec stamp {}`", p.id)),
                     Some(s) if *s != fingerprint(&b.facts[at].text) => {
                         return Err(format!("{target} was reworded since the proposal was written"))
                     }

@@ -1,7 +1,7 @@
 # What is written in a brick
 
 All of it is optional. A brick with none of it is complete as far as this module is concerned,
-and `scrumia-spec check` never asks for it. It checks only that what is written is well formed.
+and `scrumia spec check` never asks for it. It checks only that what is written is well formed.
 
 Three things can be written.
 

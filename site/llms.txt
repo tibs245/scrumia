@@ -63,7 +63,7 @@ New modules load only when a session opens. Stop here, and ask the person to clo
 
 Load the skill `scrumia-core:scrumia-init`. It writes `.scrumia/config.yaml`, lets each module set itself up, and writes in `CLAUDE.md` what the agents have to know. For the specs, propose the areas of the product yourself, three to six, from what you read.
 
-The specs are checked by a program apart, `scrumia`. When `scrumia-spec check` says it is missing, offer to add it with [the line for this system](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it). The specs can be written without it, but nothing checks them.
+The specs are checked by a program apart, `scrumia`. When `scrumia spec check` says it is missing, offer to add it with [the line for this system](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it). The specs can be written without it, but nothing checks them.
 
 Offer to record this step in git before going on.
 
@@ -79,7 +79,7 @@ Offer to record this step in git before going on.
 
 1. **List.** Go through the screens, the routes, the commands, the scheduled work, the tests and the documents. Make one list: each feature named by what a person gets from it, in one sentence, with the files it comes from, sorted by area. Show it. The person corrects it, and says where to begin.
 2. **Write one.** Load `scrumia-specs:scrumia-brick` and write a single feature. Let the person read it, and agree on its tone and its detail before the others.
-3. **Write the others, one area at a time.** A rule that two features follow is written once and included by both. After each area run `scrumia-spec check`, say what was written, and let the person read before the next. The list says how much is left. They may stop anywhere: a part of the specs already helps.
+3. **Write the others, one area at a time.** A rule that two features follow is written once and included by both. After each area run `scrumia spec check`, say what was written, and let the person read before the next. The list says how much is left. They may stop anywhere: a part of the specs already helps.
 
 The code shows what is done, not what was wanted:
 

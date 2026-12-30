@@ -96,7 +96,7 @@ fn openapi(p: &Project, all: &[&Brick]) -> Value {
     let schemas: Map<String, Value> = carried(p, all).into_iter().map(|b| (pascal(&b.id), component(b))).collect();
     json!({
         "openapi": "3.1.0",
-        "info": {"title": "Contracts", "version": "1.0.0", "description": "Written from the specs by `scrumia-spec contracts openapi`. Change the contracts, not this file."},
+        "info": {"title": "Contracts", "version": "1.0.0", "description": "Written from the specs by `scrumia spec contracts openapi`. Change the contracts, not this file."},
         "paths": paths,
         "components": {"schemas": schemas},
     })
@@ -179,7 +179,7 @@ fn plain(s: &Shape) -> Value {
 
 /// GraphQL has no limits: they are written above each field, for whoever builds to check.
 fn graphql(p: &Project, all: &[&Brick]) -> String {
-    let mut out = String::from("# Written from the specs by `scrumia-spec contracts graphql`. Change the contracts, not this file.\n\nscalar Date\nscalar Time\nscalar DateTime\nscalar Decimal\nscalar Long\n");
+    let mut out = String::from("# Written from the specs by `scrumia spec contracts graphql`. Change the contracts, not this file.\n\nscalar Date\nscalar Time\nscalar DateTime\nscalar Decimal\nscalar Long\n");
     let (mut asks, mut does) = (String::new(), String::new());
     let mut choices = String::new();
     for c in all {

@@ -695,7 +695,7 @@ def check_global_index_drift() -> None:
     know if the committed file is current, so the gate recomputes rather than trusts it.
     """
     if not (ROOT / "features").is_dir():
-        return  # every feature is composed: `scrumia-spec check` is their gate
+        return  # every feature is composed: `scrumia spec check` is their gate
     index_path = ROOT / "features" / "index.md"
     if not index_path.exists():
         error(f"{index_path.relative_to(ROOT)}: missing — run python3 tools/build_features_index.py")

@@ -1691,8 +1691,8 @@ export const FR: Record<string, string> = {
   "Join the two sides with what I chose, without rewriting or forcing anything.":
     "Réunis les deux côtés avec ce que j'ai choisi, sans rien réécrire ni forcer.",
   "Then finish joining the two sides.": "Termine ensuite la réunion des deux côtés.",
-  "At the end, run the checks of the project (`scrumia-spec check` for the specs) and tell me what changed.":
-    "À la fin, lance les vérifications du projet (`scrumia-spec check` pour les spécifications) et dis-moi ce qui a changé.",
+  "At the end, run the checks of the project (`scrumia spec check` for the specs) and tell me what changed.":
+    "À la fin, lance les vérifications du projet (`scrumia spec check` pour les spécifications) et dis-moi ce qui a changé.",
   "The request is copied. Paste it to your agent.": "La demande est copiée. Collez-la à votre agent.",
   "Copying was refused here.": "La copie a été refusée ici.",
   "Two versions disagree": "Deux versions s'opposent",

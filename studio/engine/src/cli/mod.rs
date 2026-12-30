@@ -25,7 +25,7 @@ macro_rules! say {
 }
 use {put, say};
 
-const HELP: &str = "scrumia-spec <command> [--root <dir>] [--json]
+const HELP: &str = "scrumia spec <command> [--root <dir>] [--json]
 
 Read
   find <words…>                  the few sentences that answer, in both formats
@@ -189,7 +189,7 @@ pub fn maturity(words: impl Iterator<Item = String>, bugs: impl FnOnce() -> Stri
 
 fn ended(answer: Result<ExitCode, String>) -> ExitCode {
     answer.unwrap_or_else(|e| {
-        eprintln!("scrumia-spec: {e}");
+        eprintln!("scrumia spec: {e}");
         ExitCode::from(2)
     })
 }
@@ -258,7 +258,7 @@ fn one(project: &Project, wanted: &str) -> Result<String, String> {
     let mut found = project.resolve(wanted);
     match found.len() {
         1 => Ok(found.remove(0)),
-        0 => Err(format!("no brick `{wanted}`: try `scrumia-spec find {wanted}`")),
+        0 => Err(format!("no brick `{wanted}`: try `scrumia spec find {wanted}`")),
         _ => Err(format!("`{wanted}` is several bricks: {}", found.join(", "))),
     }
 }

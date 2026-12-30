@@ -6,10 +6,10 @@
 - `conversion-is-reviewed` [e6a94c92]: Each conversion keeps every rule and criterion, and someone who did not write it compares both versions before the old one goes.
 - `parts-by-need` [198c9ddd]: A reader may ask only for the part they need: product, developer, screen or test. A program gets the same answer in its own format.
 - `general-then-flat` [43d34f27]: A feature made of others is read short, with the list of its parts, or laid flat with everything they hold.
-- `drawings-and-titles-translated` [0174c4eb]: The words of the drawings and the titles of decisions and ideas are translated once for everyone. What is missing is read in the main language.
+- `drawings-and-titles-translated` [cb2fadd6]: The words of the drawings and the titles of decisions and ideas are translated once for everyone. What is missing is read in the main language.
 - `places-on-request` [358071b7]: One command says where each shared brick belongs, and which features use it.
 - `state-on-request` [cba96bd1]: One command says how far each feature is, what it lacks and what it owes.
-- `one-door` [6339c070]: Agents read with one command, even with the studio closed. They write the files, then run its check. The studio and the checks give the same answers.
+- `one-door` [a073d484]: Agents read with one command, even with the studio closed. They write the files, then run its check. The studio and the checks give the same answers.
 - `includes-are-listed` [6861c54c]: Showing a feature lists its bricks with sizes, not their text, and naming one shows its text with this feature's values.
 - `reach-is-given-with-its-path` [4d184335]: When dependents of a brick are asked for, each comes with the path that leads to it, even through another brick.
 - `empty-project-is-sound` [73d82d25]: Specs just set up, still empty, pass the check.
