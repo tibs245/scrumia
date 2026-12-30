@@ -17,7 +17,8 @@ pub(crate) fn runs(file: &Path) -> bool {
 /// Windows starts what ends in one of these, and keeps a script of the same name beside them.
 const ENDS: &[&str] = if cfg!(windows) { &[".exe", ".cmd", ".bat", ""] } else { &[""] };
 
-pub(crate) fn on_path(name: &str, path: &OsStr) -> Option<PathBuf> {
+/// Where a program of this name is, as this machine would start it.
+pub fn on_path(name: &str, path: &OsStr) -> Option<PathBuf> {
     std::env::split_paths(path).flat_map(|dir| ENDS.iter().map(move |end| dir.join(format!("{name}{end}")))).find(|p| runs(p))
 }
 

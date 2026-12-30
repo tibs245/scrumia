@@ -21,7 +21,7 @@
 - `same-answer` [0b4de961]: A moved tool gives the same results as before.
 - `nothing-else-installed` [387a68be]: With the program and Git alone, a tool answers.
 - `found-from-the-help` [e447728e]: Every command is listed in the help, with an example except under `scrumia spec`.
-- `no-module-answers` [52b394d4]: Without a tracker, a ticket command says so.
+- `no-module-answers` [03bc5cc6]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
 - `same-outside-a-session` [680b3996]: Outside a session, you get the same rules.
 - `binary-absent` [0096b1eb]: Without the program, you are told how to install it.

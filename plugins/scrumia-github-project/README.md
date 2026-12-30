@@ -31,7 +31,7 @@ truncating it at 30 items.
 | `scrumia-ticket` | Executes one ticket end to end — isolated worktree, spec first, implementation, tests, review, PR. Never merges. |
 | `scrumia-review` | Reviews an open PR by routing to the reviewers its diff actually calls for. |
 | `scrumia-status` | A snapshot of the board, the features and the gaps between them — computed live, nothing stored. Once a sprint has merged, it also corrects the tickets GitHub left behind. |
-| `scrumia-board` | Published on `PATH`. The only way any skill or human talks to the tracker: `move`, `find`, `read`, `ready`, `epic`, `doctor` — and `issues`, which searches issues in every state and deliberately never touches the board, because something already settled has left it. |
+| `scrumia-board` | Published on `PATH`. Runs `scrumia ticket`, of the `scrumia` command, compiled and installed apart; when that one is missing or too old, it says how to get it and downloads nothing. The only way any skill or human talks to the tracker: `move`, `find`, `read`, `ready`, `epic`, `doctor` — and `issues`, which searches issues in every state and deliberately never touches the board, because something already settled has left it. |
 | `/refine`, `/ticket`, `/review`, `/status` | Slash commands — each loads the matching skill above and passes its arguments through. |
 
 ## Settings it reads
@@ -59,7 +59,7 @@ where to turn that on.
 
 ## What it expects to find
 
-An authenticated `gh` with the `project` scope, a git repository with a GitHub remote, and
+The `scrumia` command, [installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) apart. `jq`, for the hook and the review alone. An authenticated `gh` with the `project` scope, a git repository with a GitHub remote, and
 a GitHub Project (v2) board — `scrumia-board doctor` checks reachability. A specs module
 and a team module are each optional: every skill here degrades gracefully — spec updates
 skipped, review done solo — when one is absent.

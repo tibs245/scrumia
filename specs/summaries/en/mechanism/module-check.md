@@ -14,7 +14,7 @@
 - `the-command` [c1fb7b60]: The `scrumia-module check` command judges one module, the working directory by default, and `--json` gives the same verdict unrendered. `scrumia module check` answers the same.
 - `reached-by-name` [43b683f5]: Callers use the name published on PATH, never a path to the module. Installing the module is enough.
 - `exit-0, exit-3` [6ec0d719]: Code 0 means a conforming module, code 3 a module fully read with findings.
-- `exit-1, exit-2, codes-not-free-to-reassign` [5bd365bb]: Code 1 means the tool failed or is too old, code 2 a bad call, as everywhere else. Code 127 means the command is not installed. These codes are never reassigned.
+- `exit-1, exit-2, codes-not-free-to-reassign` [7813d8cf]: Code 1 means the tool failed or is too old, code 2 a bad call, as everywhere else. Code 127 means the command is not installed. These codes are never reassigned.
 - `exit-4` [fb710764]: Code 4 means the target has no module manifest. It must never pass as clean, nor count as a finding.
 - `non-zero-is-not-a-finding` [0d0a52c4]: A non-zero code is not a finding: a missing command and a faulty module mean opposite things.
 - `the-envelope` [043327cb]: The JSON has fixed fields: `ok`, `state`, `module` and `findings`, each finding carrying module, file, rule and message.

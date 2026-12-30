@@ -23,7 +23,7 @@
 - `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
 - `nothing-else-installed` [e4aca76d]: Avec le programme et Git seuls, un outil répond.
 - `found-from-the-help` [e11c170d]: Chaque commande figure dans l'aide, avec un exemple sauf sous `scrumia spec`.
-- `no-module-answers` [5aa65cd3]: Sans suivi, une commande de ticket le dit.
+- `no-module-answers` [9e590e45]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
 - `same-outside-a-session` [df5b2869]: Hors d'une session, on obtient les mêmes règles.
 - `binary-absent` [e463bbe5]: Sans le programme, on vous dit comment l'installer.
