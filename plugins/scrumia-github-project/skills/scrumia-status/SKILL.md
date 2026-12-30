@@ -47,7 +47,7 @@ Short. Three blocks, in this order.
 
 ### In progress
 
-The open PRs and the assigned tickets. For each PR: how long it's been there, and what it's waiting for (agent review, human validation, CI). A PR waiting on the human for more than two days is a point to flag, not a table row.
+The open PRs and the assigned tickets. For each PR: how long it's been there, and what it's waiting for (agent review, human validation, CI). A ticket's draft with no role-signed verdict among its comments, or a description that starts with `Review awaited`, is a review that has not run: say so, since the run that opened it may have died. A PR waiting on the human for more than two days is a point to flag, not a table row.
 
 ### Ready to go
 

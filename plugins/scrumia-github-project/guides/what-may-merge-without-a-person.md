@@ -21,7 +21,9 @@ This page is advice. Nothing refuses or reports a setting that does without it.
 
 ## Who may sign the review
 
-A change merges alone only when a role reviewed it, and said so in a comment on GitHub. `verdict_from`, beside `level`, says whose account may post that comment:
+A change merges alone only when each role it needs, and one at least, approved it in a comment on its pull request, on the very version that would merge. A commit added after waits for the role to read it, or for you. So does a review written on the ticket, as they used to be.
+
+`verdict_from`, beside `level`, says whose account may post that comment:
 
 ```yaml
 autonomy:

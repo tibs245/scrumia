@@ -3,18 +3,15 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
-### Added
-- `scrumia ticket` answers what `scrumia-board` answers, with a help for each command. Without this
-  module in the project, it says that there is no tracker.
-- `scrumia-board find` says where a ticket stands: `status`, null for a card nobody placed, and `found`,
-  false for a ticket without a card. It also gives its `state`, `labels`, `milestone` and `body`, even to
-  an account that cannot read the board: `found` is then null.
-- Every answer names a ticket by `id`, a text, and says how to write it, `shown`: `42` and `#42`.
-  `number` and `issue` are still there.
-- `scrumia-board read --milestone` reads one sprint, and each column says its `step`.
-- `scrumia-board move` takes the step `backlog`: the column `Backlog`, or the one `board.flow` names.
-- `scrumia-board overlap` says `truncated` when a sprint has more tickets than it read.
 ### Changed
+- **Breaking. The verdicts already written on tickets open no merge any more.** A role now writes its
+  verdict on the pull request it judges, with the commit it read. For a change under way that was to merge
+  without you, have the roles read its pull request again, or merge it yourself. The former verdicts stay
+  where they are.
+- **Breaking.** A change merges without a person only when each role it needs, and one at least, approved
+  the very commit that would merge. A commit added since, another target branch, an edited verdict, or a
+  last verdict that is not an approval: a person merges. `scrumia-review` says why it waits.
+- `scrumia-review` merges with `--match-head-commit`: a commit pushed meanwhile is refused by GitHub.
 - **Breaking.** The lists of tickets in `scrumia-board bugs` (`by_feature[].tickets`, `unnamed`) and in
   `overlap` (`tickets`, `findings[].tickets`) hold ids, such as `"42"` in the place of `42`. What
   `overlap` said of each ticket under `tickets` is under `details`.
@@ -39,6 +36,23 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   without `jq` it refused nothing. Without the command every file goes through, and you are told so at
   each Markdown file written.
 - `scrumia-review` no longer needs `jq`.
+### Added
+- `scrumia-ticket` opens the pull request before the reviews, as a draft while a role has to read it. It is
+  marked ready, and its card moves to `in_review`, once each review is done and none blocks. A role that
+  cannot be reached is named in the description, and a person merges. Where GitHub refuses drafts, the
+  first line of the description says that the review is awaited.
+- After a block, the correction goes to the same pull request, and the role reads it again there.
+- `scrumia-status` tells a draft whose review never ran.
+- `scrumia ticket` answers what `scrumia-board` answers, with a help for each command. Without this
+  module in the project, it says that there is no tracker.
+- `scrumia-board find` says where a ticket stands: `status`, null for a card nobody placed, and `found`,
+  false for a ticket without a card. It also gives its `state`, `labels`, `milestone` and `body`, even to
+  an account that cannot read the board: `found` is then null.
+- Every answer names a ticket by `id`, a text, and says how to write it, `shown`: `42` and `#42`.
+  `number` and `issue` are still there.
+- `scrumia-board read --milestone` reads one sprint, and each column says its `step`.
+- `scrumia-board move` takes the step `backlog`: the column `Backlog`, or the one `board.flow` names.
+- `scrumia-board overlap` says `truncated` when a sprint has more tickets than it read.
 ### Removed
 - **Breaking.** `scripts/board.sh`, deprecated in 0.5.0: run `scrumia-board`.
 ### Fixed

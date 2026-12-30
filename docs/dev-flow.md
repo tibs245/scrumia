@@ -94,8 +94,8 @@ The outline:
 2. **Update the spec before the code**, if the behavior changes
 3. Implement **per the app's implementation module**
 4. Cover each criterion with a test that can fail
-5. Self-review, then review by the roles according to the diff's actual scope
-6. Open the PR
+5. Self-review, then open the PR, as a draft while a role has to read it
+6. Review by the roles on that PR, according to the diff's actual scope, then mark it ready
 
 > **Modules** — `scrumia-teams` orchestrates, `scrumia-impl-*` says how to code in each app, `scrumia-github-project` carries the PRs.
 
@@ -103,7 +103,7 @@ The outline:
 
 ## 7. The human validates and merges
 
-The PR carries the criterion-by-criterion mapping, the modified specs, the review verdicts, and the open reservations with their issues.
+The PR carries the criterion-by-criterion mapping, the modified specs, the review verdicts, and the open reservations with their issues. Each role writes its verdict in a comment on the PR, with the commit it read: a commit added after it was read by nobody.
 
 **Agents do not merge**, except on the paths you allow in `autonomy.merge_without_person`, under the tracker module's own `params:`, and only when [everything that merge asks for](../specs/bricks/constraint/unattended-merge.md) holds. By default, nothing is allowed. [What to write there](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
 

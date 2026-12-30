@@ -30,7 +30,7 @@
 - `record-that-cannot-be-written` [87fc63e4]: If the tracker does not say how to comment, a run that owes a note stops before writing code.
 - `open-after-the-merge` [729ac7f2]: A delivered ticket still open is closed. One whose sprint has not landed stays in review.
 - `autonomy-written-twice, never-left-behind` [24707249]: A setting left in the former place never lets a change merge unseen.
-- `signature-is-not-the-account` [a6c9ded0]: A comment signed with a role’s name is judged by the account that posted it.
+- `signature-is-not-the-account` [20befada]: A comment signed with a role’s name is judged by the account that posted it.
 - `interrupted-before-the-verdict` [3524cb2f]: If an agent stops midway, the draft keeps its work, and nothing merges.
 - `blocked-then-approved` [781a39c1]: Blocked, corrected, then approved: one pull request with both verdicts, and the last one counts.
 - `no-draft-allowed` [931774bf]: Without drafts, nothing merges alone before the verdict either.

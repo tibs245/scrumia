@@ -117,7 +117,7 @@ mutation {
       {name: "Ready for dev", color: BLUE,   description: "Refined: criteria written, scope and risk set"}
       {name: "To dev",        color: PURPLE, description: "Selected into the current sprint"}
       {name: "In progress",   color: YELLOW, description: "Being executed in its own worktree"}
-      {name: "In review",     color: ORANGE, description: "PR open, awaiting review"}
+      {name: "In review",     color: ORANGE, description: "PR ready, awaiting the merge"}
       {name: "Done",          color: GREEN,  description: "Merged"}
     ]
   }) { projectV2Field { ... on ProjectV2SingleSelectField { options { id name } } } }

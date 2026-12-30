@@ -32,7 +32,7 @@
 - `record-that-cannot-be-written` [bd9d9f22]: Si l'outil de suivi ne dit pas comment commenter, une exécution qui doit une note s'arrête avant d'écrire du code.
 - `open-after-the-merge` [e2d8f505]: Un ticket livré encore ouvert est fermé. Celui dont le sprint n'est pas arrivé reste en revue.
 - `autonomy-written-twice, never-left-behind` [26eb7f18]: Un réglage resté à l'ancien endroit ne laisse jamais un changement fusionner sans être vu.
-- `signature-is-not-the-account` [cb91ddf9]: Un commentaire signé du nom d'un rôle est jugé d'après le compte qui l'a posté.
+- `signature-is-not-the-account` [17977f27]: Un commentaire signé du nom d'un rôle est jugé d'après le compte qui l'a posté.
 - `interrupted-before-the-verdict` [abbbaefa]: Si un agent s'arrête en route, le brouillon garde son travail, et rien ne fusionne.
 - `blocked-then-approved` [900652f7]: Bloqué, corrigé, puis approuvé : une seule pull request avec les deux avis, et le dernier compte.
 - `no-draft-allowed` [a7e01a6e]: Sans brouillon, rien ne fusionne seul avant l'avis non plus.

@@ -4,24 +4,26 @@ Where the verdict lives and how the gate reads it. The vocabulary and the format
 are kept separately (`role-verdict-format.md`, beside it); this file states the
 carrier and the read.
 
-## The venue is a comment on the ticket's own issue
+## The venue is a comment on the pull request it judges
 
-`specs/bricks/feature/dev-flow.md` requires that a ticket at gate 2 carry the outcome
-of its review as a record that survives the executor's death — one of `run`,
-`not_required`, or `not_run` with a cause. Three properties no other carrier
-has: **unfalsifiable by omission** (no role-signed comment = no review, whatever
-the executor's report says), **survives the executor** between review and PR,
-and **machine-readable** for the gather. Here is what that becomes on GitHub.
+The verdict of a role is a comment on the pull request it read, wherever the ticket is kept,
+and never on the ticket. It is **unfalsifiable by omission** (no role-signed
+comment = no review, whatever the executor's report says), it **survives the executor**,
+and the gather can read it.
 
-## Why an issue comment
+On the pull request, GitHub says which account posted the comment, what that account may do
+on the repository, and which commits came after it. A ticket says none of the last, and may
+be kept in another tool.
+
+## Why a comment
 
 A label is queryable and carries no verdict, and the verdict is the substance.
 A Projects v2 field is structured but moves the record into board-side state,
 against ADR-0009's "documented composition, no dynamic resolution". A structured
 field in the agent's return dies with the session and is written by the
 executor — exactly the failure mode the role-posted verdict exists to remove.
-A comment carries the verdict, lives beside the ticket, survives the run, and
-reuses a carrier the project already writes to rather than inventing a third.
+A comment is only that, a comment (`gh pr comment`): a verdict in the text of a GitHub
+review, or in the description, is not found.
 
 ## Who posts it
 
@@ -36,33 +38,41 @@ the substitution path closes.
 
 ## How it is read back
 
-One ticket: `gh issue view <n> --json comments`, the same read a deviation
-record uses. Across the project — which is what the gather needs:
+One pull request: `gh pr view <pr> --json comments`. A verdict counts only when its account
+may write to the repository, and the last one of a role is the one that counts. Before a
+merge without a person, more is asked: `scrumia-review` Step 6 has the commands and the
+order. Across the project — which is what a retrospective needs:
 
 ```bash
 gh search issues --repo <owner>/<repo> --limit 1000 --match comments 'Verdict:' 'by scrumia-*'
 gh search prs    --repo <owner>/<repo> --limit 1000 --match comments 'Verdict:' 'by scrumia-*'
 ```
 
-Both are needed: the first never returns a pull request, and a `sprint-fast` sprint's
-verdict is on the sprint's own. Without `--limit`, each stops at 30 results and says
+Both are needed: a verdict is on its pull request, which the first never returns, and those
+written before this rule are on tickets. Without `--limit`, each stops at 30 results and says
 nothing. At 1000 results, which is as far as GitHub goes, some may be missing: say so, or
 ask again by period with `--created`.
 
 The two terms are ANDed, and the `by scrumia-*` token is what discriminates a
 role verdict from a comment that happens to match the prefix; without it, a
-search over `Verdict:` alone returns every issue that quotes the word. The exact
+search over `Verdict:` alone returns everything that quotes the word. The exact
 failure mode if the qualifier is folded into the query string is the same as
 the deviation record's: GitHub discards what it cannot parse and answers with
 the whole repository, exit code 0, no warning.
 
-## The PR body echoes it, and stops being the record
+## A verdict written on a ticket
 
-A PR whose ticket carries a role verdict restates it for a human reading the
-diff, and that echo is a courtesy. The comment on the issue is what a later
-reader queries, and the PR body is a copy of it. Five PR bodies were the whole
-record once, in the sprint whose repeated overrides on the same cell went
-uncounted for it; the comment is now the record and the PR is its copy.
+That was the place before. Such a verdict stays where it is, and the retrospective still
+counts it. It opens no merge any more: with none on the pull request, the review is
+`not_run`, with the cause "verdict on the ticket, not on its pull request". The role reads
+the change again, or a person merges, and the skill says why it waits.
+
+## The description echoes it, and is not the record
+
+The description of the pull request restates the verdict for a human reading the diff, and
+that echo is a courtesy: the executor writes it, so it cannot tell a review that ran from
+one that was skipped. No comment but the role's repeats the lines of a verdict: the gate
+would read them as one more.
 
 ## Sources
 
@@ -72,7 +82,9 @@ text above.
 
 | What it owns | Where |
 |---|---|
-| The venue, why an issue comment, who posts it, the read-back query | `specs/bricks/data/github-role-verdict.md` |
+| The venue, who posts it, the former place | `specs/bricks/data/github-role-verdict.md` |
+| Why a comment, the read-back query | `specs/bricks/mechanism/find-a-record-by-its-tokens.md` |
+| Which verdict counts, and what else a merge without a person reads | `specs/bricks/feature/github-pull-requests.md`, `specs/bricks/constraint/unattended-merge.md` |
 | Why the record must outlive the executor | `specs/bricks/data/github-deviation-record.md` |
 | The vocabulary the carrier carries | `rules/role-verdict-format.md` (beside this file) |
 

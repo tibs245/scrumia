@@ -12,7 +12,7 @@
 - `sprint-fast-names-the-pull-request` [b2afe004]: In a fast sprint the verdict sits on the sprint's pull request and names it, not a ticket's.
 - `sprint-fast-read-once` [d5d6aac1]: This verdict is read once, and it counts for every ticket of the sprint.
 - `shape` [6dce8b1d]: Two lines: the verdict with the number of its pull request, then the version that was read.
-- `in-the-role-format` [9fc43b09]: A reviewed pull request has a comment from the role itself, with the verdict, its number, the version read and the signature.
-- `read-by-attribution` [df90e233]: The gather finds the verdict by its prefix and the role's signature, not by what the executor says.
-- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [56b059ae]: Read as absent: a verdict only in the body, with no role signature, or with the number of a ticket or of another pull request.
+- `in-the-role-format` [5cff0e4e]: A reviewed pull request has a comment from the role itself, with the verdict, its number, the version read and the signature.
+- `read-by-attribution` [db19699e]: The gather finds the verdict by its prefix and the role's signature, not by what the executor says.
+- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [3c410906]: Read as absent: a verdict only in the body, with no role signature, or with the number of a ticket or of another pull request.
 - `verdict-on-the-ticket-alone` [34942c50]: A verdict on the ticket alone counts as a review that did not run.

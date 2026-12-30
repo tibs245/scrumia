@@ -95,7 +95,7 @@ Use the heredoc, not `--body '…'`: a reason is English prose and the first apo
 - `by` is `human` and the handle whose decision it was for an override; for a refused split it is you — name this skill.
 - **`Reason:` is mandatory.** A deviation with no reason cannot be reviewed and cannot be told apart from a mistake; a record missing it is non-compliant, not a note to complete later.
 
-Now, not at PR time: the record has to survive a run that dies before opening one. The PR echoes it in Step 7 for a human reading the diff, and the echo is a copy — this comment is the record. Prose in five PR bodies is exactly what this replaces.
+Now, not at PR time: the record has to survive a run that dies before opening one. The PR echoes it in Step 6 for a human reading the diff, and the echo is a copy — this comment is the record. Prose in five PR bodies is exactly what this replaces.
 
 **If the comment cannot be posted, stop** — same discipline as any other failing `gh` call in this step, and for a sharper reason: a deviation that runs unrecorded is the exact failure this record exists to end, and it is invisible afterwards. Report it and let the human decide.
 
@@ -185,7 +185,7 @@ The rule, and what counts as yielding control, are stated once in [`specs/bricks
 
 This sits before Step 3 because Step 2 is where the branch starts existing and Step 3 can already yield. The steps that name it — 3, 5, 6, and *When you're blocked* — are where it bites in practice, not the extent of it.
 
-**The base that Step 2 computed is what Step 6's diff and Step 7's PR read.**
+**The base that Step 2 computed is what Step 6's diff and its pull request read.**
 Storing it once and reusing it — rather than re-resolving per step — is what keeps
 the two surfaces consistent. The rule and the fallback are stated in
 [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md); this skill
@@ -225,7 +225,7 @@ The order the table prints is the precedence: this project's own `.scrumia/exten
 
 Whether an implementation module is plugged in or not: if a specs module is documented, cover each criterion the ticket owes, as `acceptance_file` and `ac_id_format` name them, with a test that can fail — and where the spec writes a criterion's test beside it, put the name of the real one; in every case, run the project's tests and linter.
 
-**Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the PR of Step 7, and again after every rebase — the unit tests of the features and code your diff touches and of what relies on them, in whichever app they are, plus only the integration tests your diff impacts. A test it cannot concern is left out; in doubt, it runs. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
+**Which tests, and when, is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md): inside the cycle you run the touched app's unit suite continuously, and at gate 1 — the pull request of Step 6, and again after every rebase — the unit tests of the features and code your diff touches and of what relies on them, in whichever app they are, plus only the integration tests your diff impacts. A test it cannot concern is left out; in doubt, it runs. No full integration suite and no end-to-end journey belongs to a ticket's gate. The per-level commands and the path-to-test mapping are the project's own, declared under the params of whichever module the app extends for its testing practice; the `implement` table above is what names that module, and a level you did not run is named with its reason in what you report.
 
 Stay within the ticket's scope. What you notice in passing that exceeds it is not an extra line of diff: it becomes an undecided proposal where the specs module keeps them, or a ticket when it is technical debt knowingly left. A PR that overflows is hard to validate — and human validation is the system's bottleneck.
 
@@ -237,7 +237,11 @@ Fix what you find. What you can't fix here becomes an explicit note in the PR.
 
 Commit those fixes before going further, per *Commit before you yield* above.
 
-## Step 6 — Agent review according to the diff
+## Step 6 — Open the pull request, and have it reviewed there
+
+The roles read the pull request and write their verdict on it, so it opens before them. In this order: find which roles the diff needs, open the pull request, have it read.
+
+### Which roles the diff needs
 
 **Do not spawn a role while the working tree is dirty** — spawning one is a yield, per *Commit before you yield* above. Check it:
 
@@ -269,42 +273,25 @@ This is the same table `scrumia-review` applies at gate 2, deliberately: the two
 gh issue comment <issue> --body "Scoping signal: label <label> — review routed <roles> — axis question <1|2|3> answers yes on <what>"
 ```
 
-Now, not at PR time, and on the issue rather than in the PR body: the retrospective's trigger counts these gaps and a run that dies before `gh pr create` must still leave one behind — the same reason Step 0's deviation record lives there. Step 7 echoes it in the PR for a human reading the diff, and that echo is a copy.
+Now, not at PR time, and on the issue rather than in the PR body: the retrospective's trigger counts these gaps and a run that dies before `gh pr create` must still leave one behind — the same reason Step 0's deviation record lives there. The description of the pull request echoes it for a human reading the diff, and that echo is a copy.
 
 **Apply the same role-consultation rule as refinement.** The condition is in [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md). If the refinement recorded an answer on the ticket that still conditions the change, the execution references it rather than re-asking ([`execution-reuses-the-answer`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-19). If the ticket's blocker is a question the execution meets first, the execution consults and records on the ticket — same condition, same reporting.
 
 Apart from that small and obvious change, the table has no scope tier in it, `scope/XL` included: ADR-0015 sends an `XL` ticket back to scoping rather than into execution, and where Step 0's split was refused as genuinely indivisible so it executed anyway on the fallback model (`specs/bricks/feature/execution-policy.md`), its diff routes its review like every other diff's. No tier is left without a stated review, because no tier states one.
 
-Spawn the role by its agent type — `scrumia-teams:scrumia-tech`, `scrumia-teams:scrumia-business`. If the type does not resolve, the module that ships it was installed or updated without a restart since; say so rather than reviewing anyway, and fall back to a subprocess, prompt on stdin:
+### Open it, as a draft while a role has to read it
+
+Push the branch. If it already has an open pull request, from a run that stopped or a review that blocked, go on with that one and never open a second:
 
 ```bash
-claude -p --agent scrumia-teams:scrumia-tech \
-  --allowedTools "Read,Glob,Grep,Bash" < review-prompt.txt
+git push -u origin HEAD
+gh pr list --head <branch> --state open --json number,isDraft,url
+gh pr create --draft --base <base> --title "<type>(<scope>): <expected outcome>" --body-file <description>
 ```
 
-Both run the actual role. [The roles' doc](https://github.com/tibs245/scrumia/blob/main/docs/agents.md) carries the restart rule and why the failure is silent.
-
-A **Blocked** review gets fixed before opening the PR — and the fix is committed before the role is asked again, which is another yield. An **Approved with reservations** review goes out as is, with the reservations carried into the PR description and turned into issues.
-
-**The role posts its own verdict.** The executor is the convener of the review, not its author — "the author reviews their own work" was never the defect, and the fix is not to make the executor write one. At the end of the role review, the role's agent writes its verdict on the ticket's issue, in a fixed format a later reader can find:
-
-```
-Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>
-```
-
-The executor does not write the verdict on the role's behalf — the role's name is the attribution, and the substitution path a structured field written by the executor's return would reopen is the one the attribution clause closes. The pull-request body echoes the verdict for a human reading the diff, but the echo is a courtesy: the record is on the issue, where a run that dies between review and PR still leaves it behind. The vocabulary and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the venue and the read-back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md). This step states only that the role posts it and the executor does not.
-
-**If the role's agent type does not resolve**, the verdict is `not_run` with cause "agent type did not resolve" — and the PR body says the review did not run as that role. A general agent handed the role's `.md` file is not that role, and the difference is measured ([`review-not-run-as-the-role-says-so`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)); a fallback that reads as the real thing is worse than a fallback that names itself.
-
-Without a team module plugged in, your self-review from step 5 is the only review before the human. Say so explicitly in the PR: the reviewer must know what was checked and by whom.
-
-The same holds when the role itself could not be reached. Handing your own general agent the role's `.md` file is not that role, and the difference is measured: on one sprint's five PRs, self-applied reviews returned five approvals and two reservations where the actual roles returned one blocker and nine. Report which one ran. A fallback that reads as the real thing is worse than a fallback that names itself.
-
-## Step 7 — Open the PR
-
-```bash
-gh pr create --base <base> --title "<type>(<scope>): <expected outcome>" --body "..."
-```
+- **No role is needed, no team module is plugged in, or the ticket carries `process/sprint-fast`**: leave `--draft` out. There is no review to wait for here, so go to Step 7.
+- **GitHub refuses a draft for this repository**: open it without `--draft`, and write as the first line of the description: `Review awaited: scrumia-<role>`, with each role it waits for. The card stays at `in_progress`, and nothing merges it alone before the verdict.
+- Any other refusal is a `gh` that fails: report it, do not go on without a pull request.
 
 **`<base>` is what Step 2 resolved.** The rule is in
 [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and the
@@ -315,25 +302,67 @@ Same `<type>` vocabulary as the branch and the commits, same mandatory scope.
 
 The description contains: what was done, the criterion-by-criterion mapping (each
 acceptance identifier in `ac_id_format` → its test, if a specs module is documented),
-the specs modified, the verdict of the agent reviews — echoing the label/diff gap
-Step 6 recorded, where there was one, the comment on the issue being the record and
-this its copy — and the open reservations with their issues.
+the specs modified, and the label/diff gap recorded above, where there was one, the
+comment on the issue being the record and this its copy. Step 7 adds what the reviews said.
 
-**The description names the roles consulted during execution, their answers, and where the answer is recorded — or states that no role was needed and which condition did not apply.** A review that ran as a fallback because the agent type did not resolve is named as such, never reported as the role itself.
+**The description names the roles consulted during execution, their answers, and where the answer is recorded — or states that no role was needed and which condition did not apply.**
 
 If Step 0 recorded a deviation, echo it here — kind, cell, what the policy chose, what ran, why — for a human reading the diff. The echo, not the record: the comment on the issue is what a later reader queries, and the PR body is a copy of it.
 
-Then comment on the issue with the PR link, and move the card to the `in_review` step:
+Then comment on the issue with the PR link. The card does not move yet: a draft is still work in progress.
+
+### Have it read by the roles
+
+Spawn the role by its agent type — `scrumia-teams:scrumia-tech`, `scrumia-teams:scrumia-business`. If the type does not resolve, the module that ships it was installed or updated without a restart since; say so rather than reviewing anyway, and fall back to a subprocess, prompt on stdin:
 
 ```bash
+claude -p --agent scrumia-teams:scrumia-tech \
+  --allowedTools "Read,Glob,Grep,Bash" < review-prompt.txt
+```
+
+Both run the actual role. [The roles' doc](https://github.com/tibs245/scrumia/blob/main/docs/agents.md) carries the restart rule and why the failure is silent.
+
+**The role posts its own verdict, on the pull request.** You convene the review and are not its author. Give the role the number of the pull request, its branch and its base, and ask it to end with a comment (`gh pr comment <pr>`) that starts with these two lines:
+
+```
+Verdict: Approved | Reservations | Blocked — #<pr> — by scrumia-<role>
+Commit: <the last commit it read, in full>
+```
+
+- `#<pr>` is the pull request, never the ticket: a verdict that names another number is read as absent.
+- The commit is the one the role read, not the one it finds when it posts. It reads the head and the base (`gh pr view <pr> --json headRefOid,baseRefName`) before it starts and again before it posts. If the base has changed in between, it reads the change again.
+- What it found follows, below the two lines.
+
+Never write the verdict for the role, nor copy those lines into a comment of yours: the gate would read them as the role's. If the role ran and posted nothing, ask it to post. The words and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the place and how it is read back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md).
+
+**Blocked**: correct on the same branch, commit, push, and ask the role to read the same pull request again. It stays a draft until that role no longer blocks. If it was already ready, make it a draft again (`gh pr ready <pr> --undo`) and move the card back with `scrumia-board move <n> in_progress`.
+
+**Reservations**: each one becomes an issue, or is settled now. A commit pushed after a verdict was read by nobody: ask the role to read again, or say in the description which commits came after, for the person who merges.
+
+**If the role's agent type does not resolve**, or the role cannot be reached for any other reason, the review is `not_run`, and the description names the role, the cause and what ran in its place. A general agent handed the role's `.md` file is not that role, and the difference is measured: on one sprint's five PRs, self-applied reviews returned five approvals and two reservations where the actual roles returned one blocker and nine ([`review-not-run-as-the-role-says-so`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)). A fallback that reads as the real thing is worse than a fallback that names itself.
+
+Without a team module plugged in, your self-review from step 5 is the only review before the human. Say so explicitly in the description: the reviewer must know what was checked and by whom.
+
+## Step 7 — Mark it ready
+
+Only when each review the change needs is done, or said not to have run with its cause, and none is Blocked. A role still blocking leaves the draft as it is: see *When you're blocked*.
+
+1. Complete the description: the verdict of each role, in your own words with a link to its comment, the open reservations with their issues, and each review that did not run. Take out the line `Review awaited`, if it was there.
+2. Mark it ready, unless it already is, then move the card to the `in_review` step:
+
+```bash
+gh pr edit <pr> --body-file <description>
+gh pr ready <pr>
 scrumia-board move <n> in_review
 ```
+
+A review that did not run does not hold the pull request back as a draft: it goes to a person, who merges knowing it.
 
 If the move fails, continue anyway and say so in the final report: a dead column is not a blocked ticket.
 
 ## Step 8 — Stop
 
-**You do not merge.** Final validation belongs to the human, unless everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together. The paths a project allows are in `autonomy.merge_without_person`, none by default. How to read them, the files of the change and the account that signed the verdict: `scrumia-review`, Step 6.
+**You do not merge.** Final validation belongs to the human, unless everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together. The paths a project allows are in `autonomy.merge_without_person`, none by default. How to read them, the files of the change, the verdicts and the accounts that signed them, and the command that merges only what was read: `scrumia-review`, Step 6.
 
 **You do not move the card to `done`.** The merge closes the ticket and GitHub moves its card ([the lifecycle](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-ticket-lifecycle.md)).
 
@@ -345,4 +374,4 @@ for `git worktree remove` would otherwise infer that the executor is the one to 
 
 ## When you're blocked
 
-Commit what you have first: stopping hands the next move to a human, and a branch left in place with an uncommitted tree carries nothing. Then comment on the issue with: what you tried, what's blocking, and the options you see. Leave the branch in place. Do not open a half-done PR — an incomplete PR costs more to review than a clear comment.
+Commit what you have first: stopping hands the next move to a human, and a branch left in place with an uncommitted tree carries nothing. Then comment on the issue with: what you tried, what's blocking, and the options you see. Leave the branch in place. Do not open a half-done PR — an incomplete PR costs more to review than a clear comment. One already open stays a draft, and its description says what stops it.
