@@ -17,6 +17,8 @@
 - `gate-3-ignores-the-labels` [84381ff8]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
 - `gate-3-reads-who-posted` [712847c0]: The accounts are read on GitHub: the name written in a comment proves nothing.
 - `gate-3-reads-the-signed-verdict` [78f23cb0]: Gate 3 reads the last verdict of each role, on the pull request. A block always holds the merge back, and an edited verdict opens none.
+- `badly-written-is-the-last-word` [426bc5f5]: A comment that starts like a role's verdict but is badly written still counts as its last word: the change waits.
+- `draft-says-it-waits` [0b407a60]: A draft awaiting a role says so on its first line. Without that line, no review marks it ready.
 - `opened-before-the-review` [ee04fa83]: The pull request opens as a draft, the roles read it there, then it is marked ready. If a review could not run, it says so and a person merges.
 - `corrected-on-the-same-one` [3af5c1a1]: A blocked change is corrected on the same pull request and read again.
 - `where-drafts-are-refused` [d9aed925]: Where GitHub refuses drafts, the first line says that the review is awaited.
@@ -36,3 +38,5 @@
 - `no-draft-allowed` [931774bf]: Without drafts, nothing merges alone before the verdict either.
 - `merges-alone-on-any-tracker` [f954aba8]: A change may merge alone even if its ticket is outside GitHub, under the same conditions.
 - `review-that-cannot-run` [1a228a65]: If a role cannot be reached, the pull request names it and says why, and a person merges.
+- `blocked-in-the-wrong-form` [ba2a7914]: A role approves, then writes a block badly: a person merges.
+- `unfinished-draft-is-left` [4ae3e81c]: A draft its author has not finished stays a draft, even after an approval.
