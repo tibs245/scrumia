@@ -39,7 +39,7 @@ apply unchanged:
 not by `scrumia-ticket`, because the orchestrator is the one that decided this
 is a sprint-fast sprint. The label is what tells the gather and the
 retrospective where to find the gate-2 record (the sprint PR, not each
-ticket's issue), and the absence of it is the failure
+ticket's own), and the absence of it is the failure
 [`missed-label-reads-as-not-run`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-fast.md)
 names. Add the label here, before any ticket worktree is cut.
 
@@ -75,7 +75,7 @@ ticket number. The branch is named after the ticket's final intent per ADR-0017
 **Tell each execution: skip the per-ticket role review at Step 6.** The ticket
 skill normally spawns a role review by the diff's actual scope
 (`scrumia-ticket` Step 6); `sprint-fast` skips it, and a ticket's PR is
-expected to land with no role-signed verdict on its issue. The ticket skill
+expected to open ready and to land with no role-signed verdict on it. The ticket skill
 itself is not modified — it always reads a clean verdict at Step 6 if its scope
 requires one. This skill's instruction overrides that for the run by setting
 the ticket's effective review policy to "none, the verdict will land on the
@@ -88,7 +88,7 @@ sprint PR." The instruction travels with the dispatch, in the deviation slot
 It is said in words: `scrumia-ticket` takes a ticket number and no option. The execution runs its diff through the role routing logic and
 records the result in the gate-2 trace, but does not spawn the role review;
 the trace's `not_run` cause is "sprint-fast review skipped, verdict on sprint
-PR". The trace is internal — the issue carries no verdict comment, and the
+PR". The trace is internal — the ticket's PR carries no verdict comment, and the
 gate-2 completeness check ([`outcome-is-recorded`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) reads the
 sprint PR for the carrier instead.
 
@@ -249,7 +249,7 @@ level that did not run with its reason where one was skipped — a level absent 
 the body reads as a level that passed.
 
 The PR body also carries the role-signed verdict from the post-squash global
-review — `Verdict: … — #<sprint-pr> — by scrumia-<role>` — for the human
+review — `Verdict: … — #<sprint-pr> — by scrumia-<role>`, then `Commit: <hash>` — for the human
 reading the diff. The verdict is on the PR as a **comment**, posted by the
 role's agent at the end of Step 10's re-check, and the body echo is a
 courtesy: the comment is the record. Without the comment, the gather reads
@@ -280,8 +280,8 @@ of the sprint is checked, and what the platform missed is corrected.
 ## What this skill does not do
 
 - It does not weaken the normal sprint. `scrumia-sprint` is unchanged in its
-  review policy: a per-ticket role review and a per-issue verdict remain its
-  path. Anything that copies that prose here is restating a rule
+  review policy: a per-ticket role review and a verdict on each ticket's pull
+  request remain its path. Anything that copies that prose here is restating a rule
   `specs/bricks/feature/dev-flow.md` already states, which is the drift
   the "stated once" form exists to refuse.
 - It does not merge unattended. Gate 3 is human on the sprint PR, whatever

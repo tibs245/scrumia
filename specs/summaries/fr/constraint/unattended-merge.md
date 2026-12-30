@@ -31,8 +31,8 @@
 - `advice-content` [3d077541]: Le conseil : commencez petit. Avec une liste large, interdisez les parties sensibles, les contrôles et les consignes des agents. Laisser signer tout compte, c'est croire les agents sur parole.
 - `all-four-hold` [b430b2b0]: Un changement qui remplit les quatre conditions fusionne sans personne.
 - `one-is-not-enough, no-verdict-blocks` [53871b82]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
-- `pushed-after-approval` [57b46358]: Un commit envoyé après l'approbation fait attendre le changement jusqu'à une nouvelle lecture du rôle.
-- `each-role-read-this-commit` [1813dbf4]: Si l'un des deux rôles n'a lu qu'une version antérieure, ou rien, une personne fusionne.
+- `pushed-after-approval` [a48665b4]: Un commit envoyé après l'approbation fait attendre le changement jusqu'à une nouvelle lecture du rôle.
+- `each-role-read-this-commit` [950c5be0]: Si l'un des deux rôles n'a lu qu'une version antérieure, ou rien, une personne fusionne.
 - `lower-level-keeps-the-human` [eb4d8a8b]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
 - `value-space-is-a-list` [789cec77]: Le réglage est toujours montré comme deux listes, jamais comme un seul mot.
 - `defined-once` [d43596cd]: On trouve les conditions à un seul endroit, et les autres textes y renvoient.

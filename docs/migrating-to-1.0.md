@@ -112,7 +112,7 @@ autonomy:
     never: []
 ```
 
-`allow` says what may merge without you, `never` what may not, and `never` wins. The review that lets a change merge alone now has to come from another GitHub account than the author's, unless you write `verdict_from: any_account` beside `level`. [What to write in them](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
+`allow` says what may merge without you, `never` what may not, and `never` wins. The review that lets a change merge alone now has to come from another GitHub account than the author's, unless you write `verdict_from: any_account` beside `level`. It is written on the pull request, with the commit it read: one left on a ticket lets nothing merge. [What to write in them](../plugins/scrumia-github-project/guides/what-may-merge-without-a-person.md).
 
 ## GitHub moves the merged cards
 

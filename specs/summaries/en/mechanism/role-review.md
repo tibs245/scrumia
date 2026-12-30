@@ -35,7 +35,7 @@
 - `not-run-is-said-with-its-cause` [215dab1f]: A review that did not take place is shown as "not run" with its cause, never as an absence that looks like approval.
 - `small-scope-needs-none` [ceec93d0]: A small and obvious change is declared "not required" by the gathering, which says what makes it obvious.
 - `asserted-not-required-refused` [cc1927b8]: A ticket where the executor declares "not required" while the labels, the diff or a doubt call for a review is non-compliant.
-- `unsigned-verdict-is-absent` [7e7de2d8]: A verdict on the pull request that does not carry the role's signature is treated as absent, so "not run".
+- `unsigned-verdict-is-absent` [3bb6a4e2]: A verdict on the pull request that does not carry the role's signature is treated as absent, so "not run".
 - `net-returns-blocked` [017ca983]: A blocking verdict posted on the pull request leaves it open, returns the card to in progress, and has the gathering flag the ticket.
 - `executor-writes-no-record` [341aebda]: The agent who did the work never writes the verdict, not even to say there was no review.
 - `blocked-keeps-it-open` [70a44eb4]: A blocking verdict keeps the change waiting, as a draft, sends the card back to work and warns you.

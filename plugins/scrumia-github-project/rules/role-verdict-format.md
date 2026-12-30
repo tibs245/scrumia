@@ -40,14 +40,24 @@ writes its own verdict, in a form a later reader can find without re-running the
 review. The format is:
 
 ```
-Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>
+Verdict: Approved | Reservations | Blocked — #<pr> — by scrumia-<role>
+Commit: <hash>
 ```
 
-`Approved`, `Reservations` and `Blocked` are the three outcomes the role can
-sign; the ticket number ties the verdict to its work item; the `by scrumia-*`
-token names the role that produced it. The format is not negotiated per role or
-per ticket — it is the vocabulary the gate reads, and a verdict that does not
-match the format is read as absent (`not_run`).
+These are the first two lines of the comment, with nothing around them. What the role
+found follows.
+
+- `Approved`, `Reservations` and `Blocked` are the three outcomes the role can sign.
+- `#<pr>` is the pull request the comment sits on, a sprint's own in a `sprint-fast`
+  sprint. A verdict that names a ticket or another pull request is read as absent.
+- `by scrumia-<role>` names the role that produced it.
+- `Commit:` names the last commit the role read, in full. The verdict speaks of the change
+  up to there: what was pushed after was read by nobody.
+
+The format is not negotiated per role or per ticket — it is the vocabulary the gate
+reads, and a verdict that does not match the format is read as absent (`not_run`).
+A role that changes its mind posts a new comment and leaves the former one as it is: one
+that was edited lets nothing merge alone.
 
 ## Attribution is required
 
@@ -65,6 +75,8 @@ text above.
 
 | What it owns | Where |
 |---|---|
+| The line of the verdict | `specs/bricks/feature/agent-team.md` |
+| The commit it names, and the number it carries | `specs/bricks/data/github-role-verdict.md` |
 | The three states, the cause requirement, the self-applied clause | `specs/bricks/mechanism/role-review.md` |
 | Why the role posts its own verdict, not the executor | `specs/bricks/mechanism/role-review.md` |
 | Acceptance criteria that close the rule | `specs/bricks/mechanism/role-review.md`, `specs/bricks/feature/agent-team.md` |

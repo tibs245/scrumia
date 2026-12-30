@@ -3,10 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
-### Added
-- `scrumia ticket model` answers what `scrumia-pick-model` answers.
-- `scrumia-pick-model` also gives the `id` of the ticket and how it is written, `shown`. `issue` is still there.
 ### Changed
+- **Breaking. The verdicts already written on tickets are not read by the gather any more.** It reads those of
+  the ticket's pull request, where the roles now write them, with the commit they read. Take this version
+  together with that of `scrumia-github-project` that says the same.
 - **Breaking.** `scrumia-pick-model` asks the project's tracker for the ticket, and never GitHub itself. A
   project without a tracker module gets no model for a ticket, and is told so: add the tracker, or give
   `--scope` and `--risk`. A ticket need not be a number any more: the tracker says whether it knows it.
@@ -15,8 +15,13 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   too old, it exits 1 and says how to update. Its arguments, answers and exit codes are the same, but
   for what is said here and for two ticket numbers at once, now refused. `jq`, `yq`, PyYAML and
   `scrumia-extends` are no longer needed for it.
+- `scrumia-sprint` says which commits came after the verdict of a role, makes a blocked pull request a draft
+  again, and marks ready the draft whose review it had to run itself.
 - `scrumia-sprint` and `scrumia-sprint-fast` leave out a ticket that gets no model, and say why.
 - `scrumia-sprint` no longer needs `jq`.
+### Added
+- `scrumia ticket model` answers what `scrumia-pick-model` answers.
+- `scrumia-pick-model` also gives the `id` of the ticket and how it is written, `shown`. `issue` is still there.
 ### Removed
 - **Breaking.** `scripts/pick-model.sh`, deprecated in 0.5.0: run `scrumia-pick-model`.
 ### Fixed

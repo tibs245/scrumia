@@ -181,8 +181,8 @@ Each execution follows the same outline:
 2. Update the spec if the behavior changes — before the code
 3. Implement per the implementation module of the app concerned
 4. Cover each acceptance criterion with a test, at the level that can fail on it
-5. Self-review, then review by the roles according to scope
-6. Open the PR
+5. Self-review, then open the PR, a draft while a role has to read it
+6. Review by the roles on that PR, according to scope, then mark it ready
 
 **Which test level each of those steps runs is stated once** in [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md) — inside the cycle, the touched app's unit suite; at the
 ticket's gate 1 and after every rebase, the unit tests of the features and code the diff touches and of
@@ -193,7 +193,7 @@ commands and path mapping, come from the module the app extends for its testing 
 
 The modules carrying these steps are the ones the project's `extends` names. Where nothing covers a step, it is simplified, not silently skipped: say so in the PR.
 
-Step 5's role review spawns the role by its agent type — the execution is itself a subagent spawned by the orchestrator, so the orchestrator (the session that runs the sprint) is the agent that may spawn subagents. If the type does not resolve, the module was installed or updated without a restart since ([`rules/agent-restart-after-install.md`](../../rules/agent-restart-after-install.md)); fall back to a subprocess, prompt on stdin:
+Step 6's role review spawns the role by its agent type — the execution is itself a subagent spawned by the orchestrator, so the orchestrator (the session that runs the sprint) is the agent that may spawn subagents. If the type does not resolve, the module was installed or updated without a restart since ([`rules/agent-restart-after-install.md`](../../rules/agent-restart-after-install.md)); fall back to a subprocess, prompt on stdin:
 
 ```bash
 claude -p --agent scrumia-teams:scrumia-business \
@@ -204,11 +204,13 @@ If a role cannot be reached either way, the PR says the review did not run as th
 
 ## Step 5 — Gather
 
-For each ticket, in this order, the gather reads the ticket's issue and the rules
+For each ticket, in this order, the gather reads the ticket's pull request and the rules
 named by `specs/bricks/feature/dev-flow.md`:
 
-1. **The verdict.** Read the ticket's issue comments for a `Verdict: … by scrumia-*`
-   token, attributable to a role. The role's verdict is the record; the executor's
+1. **The verdict.** Read the comments of the ticket's pull request (`gh pr view <pr> --json
+   comments`) for a `Verdict: … — #<pr> — by scrumia-*` line, attributable to a role and
+   posted by an account that may write to the repository, and the `Commit:` it names. Of several from one role, the last one counts. One that names another
+   number is absent, and so is one written on the ticket: that was the former place. The role's verdict is the record; the executor's
    report is not. The verdict is one of three states:
    - `run` — the role review ran as the role, with a verdict attached (`Approved`,
      `Reservations`, `Blocked`).
@@ -221,16 +223,21 @@ named by `specs/bricks/feature/dev-flow.md`:
    - `not_run` — a required review did not run as its role. **Cause is mandatory**:
      `skipped`, `unreachable`, `agent type did not resolve`, `self-applied`,
      whatever the case is. A `not_run` without a cause is non-compliant.
+
+   Where the pull request has commits after the one the verdict names, say so: nobody read them.
 2. **The PR opened, blocked, or sent back to refinement.** The PR exists, or it does
    not — and the verdict is the role's, not the executor's word for it. A **Blocked**
-   verdict lands on an open PR: the PR stays open, the card returns to `in_progress`,
+   verdict lands on an open PR: the PR stays open, as a draft again if it was ready
+   (`gh pr ready <pr> --undo`), the card returns to `in_progress` if it had left it,
    and the gather flags the ticket. Gate 3 keeps the merge regardless.
    The gather also reads the PR's base and body against the rule in
    [`specs/bricks/mechanism/sprint-branch.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/sprint-branch.md) and its
    materialisation in [`specs/bricks/mechanism/github-reference-and-close.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/github-reference-and-close.md), and reports the drift.
-3. **The net.** If the ticket's issue carries no role-signed verdict at gate 3, the
+3. **The net.** If the ticket's pull request carries no role-signed verdict at gate 3, the
    orchestrator runs the role review on that absence — a checkable fact, not a
-   declaration by the executor. The net is the immune system to the executor's
+   declaration by the executor. The role posts its verdict there. Once each review the
+   ticket needs is done and none is Blocked, a draft is marked ready and its card moves to
+   `in_review`. The net is the immune system to the executor's
    report failing twice.
 
 The sprint branch's state is read alongside the per-ticket verdict under the same
@@ -239,7 +246,7 @@ the gather is the surface that names it when the rule is broken.
 
 The gather's report carries, per ticket: the verdict state, the role (or `not_required`),
 and the cause for `not_run` — never silence. A ticket whose verdict is absent is
-reported as `not_run` with cause "no role-signed comment on the issue", so the
+reported as `not_run` with cause "no role-signed comment on the pull request", so the
 absence is named and the substitution path is closed.
 
 Flag what needs human attention: any `not_run` outcome, review reservations, business

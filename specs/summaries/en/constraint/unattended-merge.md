@@ -29,8 +29,8 @@
 - `advice-content` [5d30fbff]: The advice: start small. With a wide list, forbid sensitive parts, the checks and the agents’ instructions. Letting any account sign trusts the agents’ word.
 - `all-four-hold` [4dfc48b4]: A change that meets all four conditions merges without a person.
 - `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
-- `pushed-after-approval` [d33e898d]: A commit pushed after the approval makes the change wait until the role reads it again.
-- `each-role-read-this-commit` [bd234261]: If one of two roles read only an earlier version, or nothing, a person merges.
+- `pushed-after-approval` [4d599a51]: A commit pushed after the approval makes the change wait until the role reads it again.
+- `each-role-read-this-commit` [b7dd605d]: If one of two roles read only an earlier version, or nothing, a person merges.
 - `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
 - `value-space-is-a-list` [b034fb02]: The setting is always shown as two lists, never as a single word.
 - `defined-once` [ac9836e6]: Readers find the conditions in one place, and other texts point to it.

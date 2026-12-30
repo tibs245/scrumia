@@ -37,7 +37,7 @@
 - `not-run-is-said-with-its-cause` [914c1348]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.
 - `small-scope-needs-none` [55ccd7c1]: Un petit changement évident est déclaré « non requis » par le bilan, qui dit ce qui le rend évident.
 - `asserted-not-required-refused` [3bdf5245]: Un ticket où l'exécutant déclare « non requis » alors que les étiquettes, le diff ou un doute exigent une relecture est non conforme.
-- `unsigned-verdict-is-absent` [3112962d]: Un verdict sur la pull request qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
+- `unsigned-verdict-is-absent` [40409ba3]: Un verdict sur la pull request qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
 - `net-returns-blocked` [a9a4cea1]: Un verdict bloquant posté sur la pull request la laisse ouverte, renvoie la carte en cours et fait signaler le ticket par le bilan.
 - `executor-writes-no-record` [adb1045a]: L'agent qui a fait le travail n'écrit jamais l'avis, pas même pour dire qu'il n'y a pas eu de relecture.
 - `blocked-keeps-it-open` [e68cf3d5]: Un avis bloquant laisse le changement en attente, en brouillon, renvoie la carte au travail et vous prévient.

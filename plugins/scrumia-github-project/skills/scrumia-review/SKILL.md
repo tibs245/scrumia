@@ -73,7 +73,7 @@ gh issue comment <issue> --body "Scoping signal: label <label> — review routed
 
 Step 5's synthesis then echoes it, and that echo is a copy. The record has to outlive the review: Step 6 publishes with `gh pr comment`, and the retrospective's trigger counts these gaps by reading records against tickets, not pull-request threads. Same record/echo split `scrumia-ticket` applies at its own Step 6 — the two implementations of gate 2 must not disagree about this any more than about who owed the review.
 
-Never trust a commit SHA a review brief or ticket names as the tip: run `git log --oneline origin/<branch>..HEAD` and `git status --short` in the worktree first. The brief's named commit, the worktree `HEAD` and `origin/<branch>` can all differ — reviewing the named SHA can reproduce findings the author already fixed, and reviewing without checking `origin` can let a verdict land on bytes the PR does not contain. Report an unpushed tip as a precondition on the verdict.
+Never trust a commit SHA a review brief or ticket names as the tip: run `git log --oneline origin/<branch>..HEAD` and `git status --short` in the worktree first. The brief's named commit, the worktree `HEAD` and `origin/<branch>` can all differ — reviewing the named SHA can reproduce findings the author already fixed, and reviewing without checking `origin` can let a verdict land on bytes the PR does not contain. Report an unpushed tip as a precondition on the verdict. The commit a verdict names is the one its role read, and it lets a change merge alone only while it is still the head of the pull request.
 
 **If `gh` fails** — not authenticated: say so and point to `gh auth login`; the human runs it, this skill doesn't. Network or API error: retry once, then report and stop, don't loop on a flaky call. No repo or no remote: name the missing prerequisite (`.git`, a GitHub remote) and stop. If the PR's branch is checked out locally, fall back to a local diff against the base branch instead of `gh pr diff` — the review can still happen; publishing the synthesis (`gh pr comment`) and merging stay out of reach until `gh` is back.
 
@@ -135,11 +135,11 @@ Deliver a synthesis, not a compilation. The human must be able to decide in one 
 List the ticket PRs whose file sets drew each reviewer — a reader two months
 later needs to see which tickets put each role on the union, because the
 verdict is one record for the whole sprint and the audit trail that reaches
-it is the union's components. The synthesis carries the verdict in the same
-`Verdict: … — #<sprint-pr> — by scrumia-*` format the per-ticket venue uses;
-the ticket number in the format is **the sprint PR's number**, not any
-ticket's, because the carrier names the artefact the verdict sits on
+it is the union's components. The role's verdict carries **the sprint PR's number**, not any
+ticket's, because it names the artefact it sits on
 (`specs/bricks/data/github-role-verdict.md`).
+
+**Say each verdict in your own words, with a link to the role's comment.** The synthesis is a comment on the same pull request: a line copied from the role's would be read as one more verdict from it.
 
 **Name which role ran each verdict, or name the fallback.** When the agent type did not resolve — or any other condition of [`rules/when-a-role-must-be-consulted.md`](../../rules/when-a-role-must-be-consulted.md) § *Unreachable roles* applies — the synthesis says so and names what did run; a general agent handed the role's `.md` is reported as such, never as the role itself ([`review-names-what-ran`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/consult-a-role.md), formerly AC-20). This is the same rule the skill that opens the PR applies to its own description; the two must not disagree about who was asked and who answered.
 
@@ -149,26 +149,48 @@ When Business and Tech diverge, that is first-order information: it's exactly th
 
 Post the synthesis as a comment on the PR (`gh pr comment`). Blocking objections go into a GitHub review on the relevant lines, where they'll be read in the right place.
 
-**For a sprint-level review, the role-signed verdict is posted by the role's
-agent, not by this skill.** The verdict — `Verdict: … — #<sprint-pr> — by
-scrumia-<role>` — is the gate-2 record for every ticket of the sprint, and the
-carrier is a comment on the sprint PR. This skill posts the synthesis and any
-blocking-objection review threads; the role's agent posts the verdict, in the
-same way `scrumia-ticket` Step 6 has the role post its verdict on the
-ticket's issue and not in the executor's report. The substitution path the
-attribution clause closes is the one a verdict written by this skill would
-reopen.
+**The verdict is posted by the role's agent on the pull request it read, not by this
+skill**, in the two lines of [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md):
+the word, the number of that pull request and the role, then the commit it read. Ask
+each role for it as `scrumia-ticket` Step 6 does. On a sprint-level review it is one
+comment on the sprint PR, the gate-2 record of every ticket of the sprint. A verdict
+written by this skill would reopen the substitution the attribution closes.
+
+Then put the pull request where the reviews leave it. The ticket is the `<issue>` of Step 1a:
+
+- **One is Blocked**: `gh pr ready <n> --undo` if it was ready, and `scrumia-board move <issue> in_progress`. Where GitHub refuses drafts, write `Review awaited: scrumia-<role>` as the first line of its description.
+- **None is Blocked, and it is a draft or its description says that a review is awaited**: finish as `scrumia-ticket` Step 7 says. Not a sprint's own draft, which its sprint marks ready.
 
 A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
 **Do not merge**, and do not approve the PR in the GitHub sense in the human's place: that would consume the only guarantee the system leaves them. The one way out is a change for which everything [`specs/bricks/constraint/unattended-merge.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/unattended-merge.md) asks for holds together: level, paths, CI and verdict. Reservations or a block always fall back to the human, whatever the setting says.
 
-Only at the `autonomous` level is there something to check. Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
+Only at the `autonomous` level is there something to check, and never on the own pull request of a `sprint-fast` sprint, which always waits for the human. Take the head of the pull request first, and check that one commit all along. The block also reads the verdicts:
+
+```bash
+gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --jq '
+  "head \(.headRefOid)", "base \(.baseRefName)", "draft \(.isDraft)", "opened by \(.author.login)",
+  (.number as $pr | .headRefOid as $head | .comments | sort_by(.createdAt)[] | . as $comment
+   | [.body | split("\n")[] | sub("[ \r]+$"; "")] as $lines
+   | range($lines | length) as $at | $lines[$at]
+   | select(test("^[ *_#`-]*verdict:.*by scrumia-"; "i"))
+   | [$comment.createdAt, $comment.author.login,
+      "scrumia-" + (capture("by scrumia-(?<role>[a-z0-9-]*)"; "i").role | ascii_downcase),
+      if $comment.includesCreatedEdit then "edited since it was posted"
+      elif $at > 0 or (test("^Verdict: (Approved|Reservations|Blocked) — #\($pr) — by scrumia-[a-z0-9-]+$") | not)
+      then "not in the format of a verdict on this pull request"
+      elif $lines[1] == "Commit: \($head)" then "\(split(" ")[1]), this commit"
+      else "\(split(" ")[1]), another commit" end]
+   | join(" | "))'
+```
+
+Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
 
 ```bash
 at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
 SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key>
-git log -c --no-renames --format= --name-only origin/<default>..<head of the PR> | sort -u
+git fetch origin <base> "pull/<pr>/head"
+git log -c --no-renames --format= --name-only origin/<base>..<head> | sort -u
 ```
 
 In the settings, read `autonomy`:
@@ -179,15 +201,39 @@ In the settings, read `autonomy`:
 - The paths that wait without being written are in the rule. Check them too.
 - `verdict_from` says which account may have signed the verdict: `another_account`, also when it is absent, or `any_account`. Any other value: say that it is malformed, and the human merges.
 
-Then read who posted the verdict, never the name written in it:
+A draft is not merged: a review is awaited, or blocks.
+
+Each line of verdict gives when, the account that posted it, the role it signs for and what it says. The account is GitHub's, whatever the signature says. Ask what each may do:
 
 ```bash
-gh pr view <pr> --json author --jq .author.login
-gh issue view <n> --json comments --jq '.comments[] | select(.body | test("Verdict:.*by scrumia-")) | [.author.login, .body] | @tsv'
-gh api repos/<owner>/<repo>/collaborators/<who posted it>/permission --jq .permission
+gh api repos/<owner>/<repo>/collaborators/<account>/permission --jq .permission
 ```
 
-- `admin` or `write`: this account belongs to the project. Anything else, an error included: it is no verdict, whatever `verdict_from` says, and the human merges.
-- Without `any_account`, the account that opened the pull request cannot sign: the human merges.
+1. Leave out every line whose account is not `admin` or `write`, an error included: it is no verdict, whatever `verdict_from` says.
+2. Keep the last line of each role. Never go back to an earlier one because the last is unusable.
+3. A role whose last line is anything but `Approved`, needed or not: the human merges. A block holds even when its account could not have signed an approval.
+4. Each role the diff needs by Step 2's table, and one at least, has to say `Approved, this commit`. A role with no line has not read the change: `not_run`, and the human merges.
+5. Without `any_account`, the account that opened the pull request cannot have signed any of these: the human merges.
+
+Then what a commit does not show, and the checks:
+
+```bash
+gh api "repos/<owner>/<repo>/issues/<pr>/timeline" --paginate \
+  --jq '.[] | select(.event == "base_ref_changed" or .event == "automatic_base_change_succeeded") | .created_at'
+gh pr checks <pr>
+```
+
+- The pull request was made to target another branch after one of these verdicts: it was read against something else, and the human merges.
+- `gh pr checks` exits with anything but 0, for a check that fails, one still running or none at all: do not merge.
+
+**Say why it waits.** Name what is missing: a commit added since the verdict, a role that has not read it, an account that may not sign. With no verdict on the pull request, look on the ticket (`gh issue view <issue> --json comments`): one written there, as they were before, opens no merge any more. Say so, and that the role has to read the change again, or a person merges.
+
+When everything holds, merge the commit you checked and nothing else, with the merge method the project uses:
+
+```bash
+gh pr merge <pr> --match-head-commit <head> --merge   # or --squash, or --rebase
+```
+
+GitHub refuses when another commit came in between: start this check again from its first command. Never `--auto`, which merges later what nobody checked, nor `--admin`, which goes past what the repository asks for.
 
 If you do merge, move no card: the merge closes the tickets, and GitHub moves them.
