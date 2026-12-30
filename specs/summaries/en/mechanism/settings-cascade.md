@@ -26,7 +26,7 @@
 - `later-layer-wins` [c58e8b93]: The local layer wins, then the module's parameters, then shared settings. This order is written where the layers are.
 - `shared-key-stays-in-the-base` [a56c5b3b]: A key several modules read stays in shared settings, and all of them see it without moving it.
 - `raw-read-misses-overrides` [9bed33c0]: A module reading the file itself sees only the shared value, and misses both the module and local overrides.
-- `unresolved-says-so` [e2752c64]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
+- `unresolved-says-so` [79695761]: A module that cannot resolve its settings names what is missing and which module needs it, then stops, never falling back on defaults.
 - `diagnostic-still-runs` [88cf7e79]: A check-up command still runs when the settings cannot be read, and reports the problem.
 - `shape-never-outranks-layer` [638e2b84]: The higher layer wins whatever shape it uses.
 - `both-shapes-in-one-layer` [514262c6]: Within one layer, the current shape wins key by key, and the old shape only fills what remains.

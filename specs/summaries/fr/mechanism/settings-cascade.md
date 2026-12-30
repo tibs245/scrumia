@@ -28,7 +28,7 @@
 - `later-layer-wins` [a18b4d6b]: La couche locale l'emporte, puis les paramètres du module, puis les réglages communs. Cet ordre est écrit là où sont les couches.
 - `shared-key-stays-in-the-base` [436ac409]: Une clé que plusieurs modules lisent reste dans les réglages communs, et tous la voient sans qu'il faille la déplacer.
 - `raw-read-misses-overrides` [3a89d08e]: Un module qui lit le fichier lui-même ne voit que la valeur commune, et rate les surcharges du module comme celles de la couche locale.
-- `unresolved-says-so` [2c67f411]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
+- `unresolved-says-so` [a1f55b02]: Un module qui ne peut résoudre ses réglages nomme ce qui manque et le module concerné, puis s'arrête, sans reprendre ses défauts.
 - `diagnostic-still-runs` [77c8af03]: Une commande de contrôle tourne encore quand les réglages sont illisibles, et signale le problème.
 - `shape-never-outranks-layer` [5d6727ee]: La couche la plus haute l'emporte, quelle que soit la forme qu'elle utilise.
 - `both-shapes-in-one-layer` [388b6a5a]: Dans une même couche, la forme actuelle gagne clé par clé, et l'ancienne ne sert que pour le reste.

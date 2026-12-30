@@ -3,6 +3,20 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia ticket model` answers what `scrumia-pick-model` answers.
+### Changed
+- **Breaking.** `scrumia-pick-model` needs the `scrumia` command: install it before taking this
+  version. Missing, it exits 127 and [says how to get it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it);
+  too old, it exits 1 and says how to update. Its arguments, answers and exit codes are the same, but
+  for the fix below and for two ticket numbers at once, now refused. `jq`, `yq`, PyYAML and
+  `scrumia-extends` are no longer needed for it. The GitHub CLI still is, to read a ticket.
+- `scrumia-sprint` and `scrumia-sprint-fast` leave out a ticket that gets no model, and say why.
+### Fixed
+- **Breaking.** A ticket that cannot be read gets no model: `scrumia-pick-model` answers `ok: false` and
+  exits 1. It answered the `unlabeled` model, as if the ticket carried no label, when the ticket did not
+  exist, the network was down, nobody was signed in or `project.repo` was missing.
+- On macOS, a grid out of capability order is reported with its faulty cells: the list was empty.
 
 ## [0.7.1] - 2026-12-28
 ### Changed

@@ -85,6 +85,13 @@ pub(crate) fn all(place: &Place, declares_published: bool, notes: &mut Vec<Strin
     modules
 }
 
+/// The name and the `<owner>/<repo>` the module in this folder says it has, the second empty when
+/// it says none.
+pub fn signed(root: &Path) -> (String, String) {
+    let module = Module::read(Location::Marketplace, root.into(), &mut vec![]);
+    (module.name, module.source)
+}
+
 fn is_module(root: &Path) -> bool {
     root.join(".claude-plugin/plugin.json").is_file()
 }

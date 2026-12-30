@@ -26,7 +26,7 @@ apply unchanged:
 - **Step 1 — Build the batch.** `scrumia-board ready --milestone "<sprint>"`,
   discard the conflicts, run `scrumia-pick-model <n>` on each surviving ticket.
   A `split_or_model` ticket enters on its fallback model, with the refused split
-  recorded on the ticket. A `split` ticket returns to refinement.
+  recorded on the ticket. A `split` ticket returns to refinement. A ticket that gets no model stays out.
 - **Step 2 — Load what this project batches against.** `scrumia-extends sprint`.
 - **Step 2b — Design the sprint.** One analysis of the batch, seams first then per
   app; durable decisions as spec edits on the sprint branch, the ephemeral part as the

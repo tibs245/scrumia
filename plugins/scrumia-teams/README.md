@@ -26,7 +26,7 @@ starts, and how many tickets a sprint can run at once without saturating human r
 | `scrumia-sprint` | Assembles a batch of ready, non-conflicting tickets, gets human validation, then launches one isolated worktree per ticket. |
 | `scrumia-sprint-fast` | A `sprint-fast` mode for a small batch — each ticket merges on gate 1 alone, one global review at the end, fixups autosquashed under the orchestrator. |
 | `scrumia-team-setup` | Configures which roles are active, on which models, and the execution-policy matrix. |
-| `scrumia-pick-model` | Published on `PATH`. Given a ticket, reads its scope and risk labels and returns which model runs it, or that it should split. |
+| `scrumia-pick-model` | Published on `PATH`. Given a ticket, reads its scope and risk labels and returns which model runs it, or that it should split. Runs the `scrumia` command, compiled and installed apart; missing or too old, this says how to get it. |
 | `scrumia-manager` (agent) | Owns the board, ticket routing, sprint cadence; arbitrates business vs. tech and escalates what it cannot resolve. |
 | `scrumia-business` (agent) | Owns business rules, vocabulary consistency, legal and compliance constraints. |
 | `scrumia-tech` (agent) | Owns cross-app architecture, API contracts, technical debt, implementation review. |
@@ -44,13 +44,13 @@ read it.
 
 `scrumia-pick-model` resolves `execution` through the composition's settings cascade rather
 than reading the configuration file, so an override typed into `.scrumia/config.local.yaml`
-reaches it — in either shape, because the module names its retired nest when it asks and the
-resolver reconciles the two inside each layer, leaving the cascade's order to decide between
+reaches it — in either shape, because the two are reconciled inside each layer, leaving the cascade's order to decide between
 layers. It finds the key in this module's own `params:` once a project has migrated there.
 
 **The grid is the one setting it will not stand in for.** When no layer carries a matrix it
 answers no model at all and says so — a model name taken from a built-in default is
-indistinguishable from one taken from the grid. The values around it (`unlabeled`,
+indistinguishable from one taken from the grid. The same goes for a ticket it cannot read,
+which is not a ticket without labels. The values around it (`unlabeled`,
 `unrated_risk`, the label prefixes) do have built-in defaults, and it names each one that
 stood in.
 
@@ -58,4 +58,6 @@ stood in.
 
 A tracker module publishing a `scrumia-board`-style name on `PATH` — this module never
 hardcodes a path into one. `CLAUDE.md`'s specs contract, if a specs module is present, so
-the roles read spec files rather than guessing at them.
+the roles read spec files rather than guessing at them. The
+[`scrumia` command](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it),
+and the GitHub CLI signed in, for `scrumia-pick-model`.

@@ -34,7 +34,7 @@ pub mod yaml;
 pub use binding::{Binding, Root, State};
 pub use composition::Composition;
 pub use configuration::{App, Configuration, Declaration, Shape, Unreadable};
-pub use found::{Location, Module};
+pub use found::{signed, Location, Module};
 pub use place::Place;
 pub use rules::{Register, Rule};
 pub use settings::{Nest, Resolved};

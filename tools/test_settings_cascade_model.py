@@ -4,7 +4,7 @@
 AC-18's consuming half, AC-19, AC-20 and AC-21 of
 specs/bricks/feature/modular-composition.md, and AC-22 of
 specs/bricks/feature/execution-policy.md: a module resolves its configuration through
-`scrumia-extends --settings` rather than out of the raw config, the layer decides which
+every layer rather than out of the raw config, the layer decides which
 value answers and the shape never does, a key written bare is an absence at any depth, and
 a module that cannot resolve stops instead of answering from its own defaults.
 
@@ -12,9 +12,10 @@ Run from the repo root: python3 tools/test_settings_cascade_model.py
 Exit code 0 when everything passes, 1 otherwise.
 """
 
+import shutil
 import sys
 
-from settings_cascade import (BASE_PROJECT, EXTENDS, MIGRATED_SHAPE, RETIRED_SHAPE, TEAMS_KEY, TRACKER_KEY, as_json, check, run, run_all, write)
+from settings_cascade import (BASE_PROJECT, EXTENDS, MIGRATED_SHAPE, RETIRED_SHAPE, ROOT, TEAMS_KEY, TMP, TRACKER_KEY, as_json, check, run, run_all, write)
 from started import started
 
 PICK = started("scrumia-teams/bin/scrumia-pick-model")
@@ -173,17 +174,62 @@ settings:
           code == 0 and "no layer carries" not in err, f"{code} {out} {err}")
 
 
-def test_no_resolver_stops_the_tool() -> None:
-    """The failure this ticket exists for: no resolver must never mean "use my defaults"."""
+def test_nothing_of_a_session_is_needed() -> None:
+    """The command reads the layers itself: no resolver can be missing any more."""
     cfg = write("noresolver.yaml", RETIRED_SHAPE)
+    code, out, err = run(PICK, ["--scope", "L", "--risk", "medium"], cfg, resolver=False)
+    check("the grid answers with no scrumia-extends on PATH",
+          code == 0 and (as_json(out) or {}).get("model") == "opus", f"{code} {out} {err}")
 
-    code, out, err = run(PICK, ["--scope", "L", "--risk", "low"], cfg, resolver=False)
+
+def test_settings_that_cannot_be_read_stop_the_tool() -> None:
+    cfg = write("unreadable.yaml", BASE_PROJECT + "modules: [scrumia-teams]\n")
+    code, out, err = run(PICK, ["--scope", "L", "--risk", "low"], cfg)
     answer = as_json(out) or {}
-    check("AC-22: scrumia-pick-model refuses to answer when the resolver is unreachable",
-          code != 0 and answer.get("ok") is False and "model" not in answer,
+    check("AC-22: a configuration in no known shape answers no model, and is named",
+          code != 0 and answer.get("ok") is False and "model" not in answer
+          and "unreadable.yaml" in (answer.get("error") or ""), f"{code} {out} {err}")
+
+
+def test_a_ticket_that_cannot_be_read_gets_no_model() -> None:
+    """The `gh` of these tests always fails: that is not a ticket without labels."""
+    code, out, err = run(PICK, ["42"], write("unreadticket.yaml", RETIRED_SHAPE))
+    answer = as_json(out) or {}
+    check("an unread ticket answers no model, and says what the tracker said",
+          code == 1 and answer.get("ok") is False and "model" not in answer
+          and "#42" in answer.get("error", "") and "refusing to reach the network" in answer.get("error", ""), f"{code} {out} {err}")
+
+
+def test_a_ticket_is_read_with_its_labels() -> None:
+    tools = TMP / "answers"
+    tools.mkdir()
+    (tools / "gh").write_text("""#!/bin/sh
+[ "$*" = "issue view 42 --repo acme/widgets --json labels,title" ] || exit 1
+echo '{"title": "Refund", "labels": [{"name": "bug"}, {"name": "risk/critical"}, {"name": "scope/S"}]}'
+""", encoding="utf-8")
+    (tools / "gh").chmod(0o755)
+    code, out, err = run(PICK, ["42"], write("readticket.yaml", RETIRED_SHAPE),
+                         extra_env={"PATH": f"{tools}:{EXTENDS.parent}:/usr/bin:/bin"})
+    answer = as_json(out) or {}
+    check("a ticket is answered from the cell its labels give",
+          code == 0 and [answer.get(k) for k in ("issue", "title", "scope", "risk", "model")] == [42, "Refund", "S", "critical", "opus"],
           f"{code} {out} {err}")
-    check("AC-19: and it names scrumia-extends as what it could not reach",
-          "scrumia-extends" in (answer.get("error") or ""), answer.get("error"))
+
+
+def test_the_policy_is_the_one_of_the_module_that_asks() -> None:
+    """Another team module publishes the name, and its manifest says nothing of where it is from."""
+    team = TMP / "my-team"
+    (team / ".claude-plugin").mkdir(parents=True)
+    (team / ".claude-plugin" / "plugin.json").write_text('{"name": "my-team"}', encoding="utf-8")
+    (team / "bin").mkdir()
+    shutil.copy(ROOT / "plugins/scrumia-teams/bin/scrumia-pick-model", team / "bin")
+    cfg = write("myteam.yaml", BASE_PROJECT + """modules:
+  "local:my-team": { params: { execution: { matrix: { L: { low: opus } } } } }
+  "tibs245/scrumia:scrumia-teams": { params: { execution: { matrix: { L: { low: haiku } } } } }
+""")
+    code, out, err = run(team / "bin" / "scrumia-pick-model", ["--scope", "L", "--risk", "low"], cfg)
+    check("the grid of that module answers, not the one of scrumia-teams",
+          code == 0 and (as_json(out) or {}).get("model") == "opus", f"{code} {out} {err}")
 
 
 def test_no_policy_at_all_stops_the_tool() -> None:
@@ -340,7 +386,11 @@ if __name__ == "__main__":
         test_a_partial_migration_keeps_both_halves,
         test_a_stale_local_layer_outranks_a_migrated_repository,
         test_a_bare_key_below_the_top_level_does_not_erase_the_layer_beneath,
-        test_no_resolver_stops_the_tool,
+        test_nothing_of_a_session_is_needed,
+        test_settings_that_cannot_be_read_stop_the_tool,
+        test_a_ticket_that_cannot_be_read_gets_no_model,
+        test_a_ticket_is_read_with_its_labels,
+        test_the_policy_is_the_one_of_the_module_that_asks,
         test_no_policy_at_all_stops_the_tool,
         test_an_empty_policy_block_is_not_a_policy,
         test_a_policy_without_its_defaults_says_so,
