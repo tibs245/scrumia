@@ -47,7 +47,9 @@ fn config(file: &str) -> Result<Config, Unanswered> {
     let not_read = |why: String| Unanswered(format!("{file} could not be read: {why}"));
     let text = std::fs::read_to_string(file).map_err(|e| not_read(e.to_string()))?;
     let text = imports::without_comments(text.trim_start_matches('\u{feff}'));
-    serde_json::from_str(&TRAILING_COMMA.replace_all(&text, "$1$2")).map_err(|e| not_read(e.to_string()))
+    // A mapping first: a list would be taken for the values of its fields.
+    let said: Map<String, Value> = serde_json::from_str(&TRAILING_COMMA.replace_all(&text, "$1$2")).map_err(|e| not_read(e.to_string()))?;
+    serde_json::from_value(Value::Object(said)).map_err(|e| not_read(e.to_string()))
 }
 
 /// Its own, or those of the nearest it extends that has some.

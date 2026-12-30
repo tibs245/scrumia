@@ -6,7 +6,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - **Breaking**: `scrumia-functional-programming-check-vocabulary` needs the `scrumia` command: install
   it before taking this version. Missing, it exits 127 and says how to get it.
-- `scrumia code vocabulary <folder>` asks the same of the rules of any module, and takes `--json`.
+- `scrumia code vocabulary <folder>` asks the same of another paradigm module, and takes
+  `--json`.
 ### Fixed
 - The vocabulary check names the right line, and quotes it, after a `Verified in:` line.
 

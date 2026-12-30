@@ -76,10 +76,11 @@ fn placed(call: Call) -> ExitCode {
     answered(name, read.and_then(|p| Ok((if words.has("--json") { p.json()? } else { p.text() }, p.all_in_place()))))
 }
 
-/// `--generic=ui` as `--generic ui`.
+/// `--generic=ui` as `--generic ui`, and nothing for the `--` that may come before the folder.
 fn apart(word: String) -> Vec<String> {
     match word.split_once('=') {
         Some((option @ ("--generic" | "--assembles"), folder)) => vec![option.into(), folder.into()],
+        _ if word == "--" => vec![],
         _ => vec![word],
     }
 }

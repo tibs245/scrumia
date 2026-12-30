@@ -23,7 +23,7 @@ A rule that can only be stated in one language's terms is misplaced: the languag
 |---|---|
 | `scrumia-functional-programming` | The reference — six principles, one file per principle, each stated in language-neutral terms with a `Verified in:` footer. Load before writing code in an app that extends this module. |
 
-The vocabulary gate is a name the plugin publishes under `bin/`, which runs the `scrumia` command, installed apart: without it, the gate exits 127 and says how to get it. The CI calls it through `tools/validate.py`. `scrumia code vocabulary <folder>` asks the same of any module. The gate reads the plugin's own rule fragments for syntax tokens of a single language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is what enforces, on the text, that a rule holds in every language.
+The vocabulary gate is a name the plugin publishes under `bin/`, which runs the `scrumia` command, installed apart: without it, the gate exits 127 and says how to get it. The CI calls it through `tools/validate.py`. `scrumia code vocabulary <folder>` asks the same of another paradigm module. The gate reads the plugin's own rule fragments for syntax tokens of a single language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is what enforces, on the text, that a rule holds in every language.
 
 ## Settings it reads
 

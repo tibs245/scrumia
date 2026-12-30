@@ -14,7 +14,7 @@ The token is the tell. A rule's wording that names a type from one language, a s
 
 A rule's body mentions a token from one language — a syntax keyword, a type name, an effect-system identifier — that does not generalise. The rule's preamble names the token; the rule's body uses it; the rule's `Verified in:` footer names the language the rule was written against, and no second language.
 
-The CI gate catches the drift before review. The script greps every rule fragment for syntax tokens of one language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is the textual enforcement of the principle.
+The CI gate catches the drift before review. The gate reads every rule fragment for syntax tokens of one language, skips `README.md` and `Verified in:` lines, and exits non-zero with a one-line message naming each occurrence. A passing CI run is the textual enforcement of the principle.
 
 ## What is done instead
 
