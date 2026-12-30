@@ -28,6 +28,10 @@ fn run(call: Call) -> ExitCode {
     match Words::read(call.args, &[], &["--json"], 0) {
         Err(why) => misused(NAME, &why),
         Ok(words) if words.has("--json") => answered(NAME, report::status_as_json(&place)),
-        Ok(_) => drawn(NAME, Names::COMMAND),
+        Ok(_) => {
+            // A configuration that cannot be read is said by the report itself.
+            report::told_of_modules(&place).unwrap_or_default().iter().for_each(|note| eprintln!("{NAME}: {note}"));
+            drawn(NAME, Names::COMMAND)
+        }
     }
 }
