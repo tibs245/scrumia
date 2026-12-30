@@ -265,6 +265,10 @@ def test_every_rule_has_verified_in_footer_with_two_languages() -> None:
               f"unknown={unknown}, allowed={sorted(CITED_LANGUAGES)}")
 
 
+for name, scenario in list(globals().items()):
+    if name.startswith("test_"):
+        scenario()
+
 # ---------------------------------------------------------------- summary
 
 if FAILURES:
