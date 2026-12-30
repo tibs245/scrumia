@@ -7,7 +7,7 @@
 
 - `value` [781e84a2]: Vous voyez et réglez les modules du projet sans avoir à connaître ses fichiers.
 - `measure` [73edcd79]: Rien ne le mesure aujourd'hui : on demande si chacun ouvre encore la configuration à la main.
-- `installs-then-writes, failed-installation-writes-nothing` [0da55e16]: Ajouter un module l'installe, puis l'écrit dans la configuration. Si l'installation échoue, rien n'est écrit et la raison s'affiche.
+- `installs-then-writes, failed-installation-writes-nothing` [c03c03ea]: Ajouter un module l'installe, puis l'écrit dans la configuration. Si l'installation échoue, rien n'est écrit et la raison s'affiche.
 - `missing-ones-in-one-click, without-the-button, all-that-is-missing` [209d1cca]: Un clic installe tous les modules qui manquent sur cette machine. Vous pouvez aussi copier les commandes, ou un prompt pour votre agent.
 - `one-line-at-a-time, unreadable-configuration-stays` [934ec682]: Un changement ne touche que ses propres lignes. Un fichier que le studio ne comprend pas reste comme il est.
 - `official-ones-only` [29c27a1d]: Seuls les modules de ScrumIA s'ajoutent et se règlent sur cet écran. Tous peuvent être mis à jour.

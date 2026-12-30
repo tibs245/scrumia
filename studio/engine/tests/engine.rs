@@ -1558,9 +1558,13 @@ fn the_modules_are_read_with_no_command_on_the_machine() {
 /// feature/studio-machine.silent-claude-blames-no-module
 #[test]
 fn a_module_is_not_said_absent_when_claude_code_does_not_answer() {
-    let t = Tree::new(&[(".scrumia/config.yaml", "modules:\n  tibs245/scrumia:net:\n")]);
+    let t = Tree::new(&[(".scrumia/config.yaml", "modules:\n  tibs245/scrumia:net:\n  local:own:\n")]);
     let c = module::compose_at(&bare_machine(&t, None));
-    assert!(c.missing.is_empty(), "{:?}", c.missing);
+    // Its folder is in the project: Claude Code has no say in that one.
+    assert_eq!(c.missing.iter().map(|m| (m.module.as_str(), m.why)).collect::<Vec<_>>(), [("own", Gone::Absent)]);
+    let parts = module::parts(&t.0, &c, &Ok(Default::default()));
+    let shown: Vec<_> = parts.folders[0].modules.iter().map(|m| (m.module.as_str(), m.state.as_str())).collect();
+    assert_eq!(shown, [("net", "unknown"), ("own", "absent")]);
     assert!(matches!(c.problems.as_slice(), [one] if one.contains("Claude Code was not found")), "{:?}", c.problems);
 }
 

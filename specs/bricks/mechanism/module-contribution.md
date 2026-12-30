@@ -23,7 +23,7 @@
 - `parts-ship-with-the-studio` answers `security`: What needs code is part of the studio and does nothing until something asks for it. A module never brings code to the window, and nobody compiles anything to add one: a part that is missing is added to the studio, for every module.
 - `a-module-configures`: A module names the parts it wants and gives their settings. The project asks for the same parts in the same way for itself, and what it asks comes first.
 - `unknown-part-named` answers `errors`: A part that this studio does not have is named with the module that asks for it, and everything else still shows.
-- `data-only` answers `security`: What a module ships for the specs and the studio is read, never run. Trust in what a module says never covers what it could do on the machine. To find, accept and install modules, the studio runs three commands, by name, and none that a module chooses: `scrumia-extends`, `scrumia-accept-module` and `claude plugin`.
+- `data-only` answers `security`: What a module ships for the specs and the studio is read, never run. Trust in what a module says never covers what it could do on the machine. To find and install modules, the studio runs one command, `claude plugin`, and none that a module chooses.
 
 ### missing answers `observability`: When a module is missing
 
@@ -43,7 +43,7 @@
 
 ### parts
 
-- `same-answer-as-the-agents` answers `duplication`: The modules and the settings are asked of `scrumia-extends`, the command agents use, so the two never disagree. A window opened by a person has no plugin on its `PATH`: it asks `claude plugin list` where they are. The window asks again when the configuration of the project moves, or when it is opened again.
+- `same-answer-as-the-agents` answers `duplication`: The modules and the settings are read by the library of the `scrumia` command, which agents use, so the two never disagree. A window opened by a person has no plugin on its `PATH`: the library asks `claude plugin list` where they are. The window asks again when the configuration of the project moves, or when it is opened again.
 
 ## Criteria
 

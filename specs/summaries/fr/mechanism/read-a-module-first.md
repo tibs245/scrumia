@@ -26,5 +26,5 @@
 - `whole-texts, hidden-text-shows` [2e2d29aa]: Chaque texte est montré en entier, même les caractères qu'un écran cache.
 - `from-to-do, read-in-the-window` [cc429edd]: Un bouton dans « À faire », ou dans les réglages, ouvre ce qu'il y a à lire.
 - `record` [0d4b4570]: Le oui est gardé dans un fichier du projet, avec une empreinte de chaque texte.
-- `one-gate` [06358d9e]: Une seule commande retient et liste, pour les agents et pour le studio.
-- `one-writer` [c6d1963a]: Une seule commande écrit le oui.
+- `one-gate` [fa6a6db7]: Le même code retient et liste, pour les agents et pour le studio.
+- `one-writer` [3d141407]: Seul ce même code écrit le oui.

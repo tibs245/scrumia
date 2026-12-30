@@ -4,8 +4,8 @@
 
 - `value` [a905725e]: You see what the studio may do on your computer, what it lacks and what to type to add it.
 - `measure` [5c7b8f22]: Nothing measures it today: we count the questions about installing.
-- `as-few-as-possible, opened-as-packed, read-without-a-command` [cf47fb6a]: Only two commands to install: Git, and Claude Code for the modules. Reading and writing specs needs neither.
-- `says-what-is-missing, old-git-is-told, silent-claude-blames-no-module` [7cdc8ca7]: A missing or too old command is named, with the line to type. When Claude Code does not answer, the studio says so rather than calling a module missing.
+- `as-few-as-possible, opened-as-packed, read-without-a-command` [22b3a338]: Only two commands to install: Git, and Claude Code for the modules. Reading and writing specs needs neither.
+- `says-what-is-missing, old-git-is-told, silent-claude-blames-no-module` [270dc2e8]: A missing or too old command is named, with the line to type. When Claude Code does not answer, the studio says so rather than calling a module missing.
 - `finds-what-a-terminal-finds, click-or-terminal` [32a5b081]: Opened with a click, the studio finds the same commands as your terminal.
 - `one-key-for-github, proposed-with-the-key` [e9ff7442]: The studio speaks to GitHub itself, with the key you gave it or one your computer already has.
 - `kept-by-the-system, wrong-key-is-refused` [cb4a9f93]: Your key is tried, then kept by your system with your passwords. You can take it back.

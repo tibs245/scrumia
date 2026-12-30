@@ -63,11 +63,11 @@
 
 ### asking
 
-- `one-gate` answers `duplication`: `scrumia-extends` holds back, `--unread` lists what waits, and the studio asks it: the agents and the window cannot disagree.
+- `one-gate` answers `duplication`: One library holds back and lists what waits, for `scrumia-extends` and for the studio: the agents and the window cannot disagree.
 
 ### yes
 
-- `one-writer`: `scrumia-accept-module` alone writes the record, for the studio too.
+- `one-writer`: The same library alone writes the record, for `scrumia-accept-module` and for the studio.
 
 ## Criteria
 

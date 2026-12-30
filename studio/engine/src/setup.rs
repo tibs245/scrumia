@@ -13,7 +13,7 @@ use std::path::Path;
 
 words!(
     /// Whether what a project declares can be used on this machine.
-    State { Ready = "ready", Update = "update", Absent = "absent", Withdrawn = "withdrawn", Conflict = "conflict", Unread = "unread" }
+    State { Ready = "ready", Update = "update", Absent = "absent", Withdrawn = "withdrawn", Conflict = "conflict", Unread = "unread", Unknown = "unknown" }
 );
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -92,6 +92,8 @@ fn state(module: &str, composition: &Composition, late: bool) -> State {
         Some(Gone::Withdrawn) => State::Withdrawn,
         Some(Gone::Conflict) => State::Conflict,
         Some(Gone::Unread) => State::Unread,
+        // Nobody could look for it: it may well be here.
+        None if !composition.problems.is_empty() => State::Unknown,
         _ => State::Absent,
     }
 }

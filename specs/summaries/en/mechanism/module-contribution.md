@@ -9,13 +9,13 @@
 - `bricks` [7273a50e]: A module ships constraints, data and mechanisms, never a feature. The project includes them by name, prefixed by the module, and reads their text from the installed version.
 - `changed-at-its-source` [362949e4]: A module's brick is not changed in the project: a proposal rewording it is refused, and its page says which module brings it.
 - `offered-then-shown` [a356a914]: The command line offers every brick of the installed modules to the writer, and the screens show only those the project includes.
-- `data-only` [b18b3b89]: What a module brings is read, never run. To find, accept and install modules, the studio runs three known commands only.
+- `data-only` [8c4e98e5]: What a module brings is read, never run. To find and install modules, the studio runs one known command only.
 - `missing-module-names-who-loses` [881a08f4]: A missing module is told in one line, with why and which features lose rules. If the list cannot be read, none is blamed.
 - `nothing-when-absent` [a2212519]: Without the module, its bricks, links and screens do not exist.
 - `files` [3f98fc14]: The module declares its parts in `studio.json`, maturity among them, with its bricks and their summaries in each language. The project sets its own under `settings.studio`.
 - `says-of-itself` [18432eb6]: A module says what it is for, its commands and its settings, in each language.
 - `look` [8a4dd673]: Each module gives an icon and a colour. Without them, or if unknown, it shows in grey.
-- `same-answer-as-the-agents` [f33746ef]: Modules and settings are read by the agents' command, so they never disagree. A window opened by hand reads them another way, and updates when the configuration changes.
+- `same-answer-as-the-agents` [02614ca8]: Modules and settings are read by the code of the agents' command, so they never disagree. A window opened by hand asks Claude Code where they are, and updates when the configuration changes.
 - `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.
 - `unknown-part-is-said` [09c56055]: A module asking for a part this studio lacks is named with it, and everything else shows.
 - `not-installed-is-said` [4d1aa792]: A module declared but absent from this machine is named once, and a feature including one of its bricks is an error the check reports.

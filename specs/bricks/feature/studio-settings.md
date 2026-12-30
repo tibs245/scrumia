@@ -23,7 +23,7 @@
 
 ### modules: Adding a module
 
-- `installs-then-writes` answers `reliability`, `errors`: Adding a module installs it on this machine, for this project, then writes its line in the configuration. `scrumia-core`, without which no module is found, comes with the first one. When the installation fails nothing is written, and what Claude Code answered is shown.
+- `installs-then-writes` answers `reliability`, `errors`: Adding a module installs it on this machine, for this project, then writes its line in the configuration. `scrumia-core`, without which the agents are given nothing of a module, comes with the first one. When the installation fails nothing is written, and what Claude Code answered is shown.
 - `missing-ones-in-one-click` answers `errors`: The modules this machine lacks are told together, here and in what waits for the person, with one button that installs all those of ScrumIA. The configuration, which names them already, does not move. One that fails keeps no other from coming, and is named.
 - `without-the-button`: The same place gives the commands to type, and a prompt that has an agent do it. For a module of another marketplace only the prompt is there, and it asks before it adds that marketplace.
 - `one-line-at-a-time` answers `errors`: A change touches the lines it concerns and no other: comments, order and spacing stay. A configuration written in a way the studio does not understand is refused and left as it is.

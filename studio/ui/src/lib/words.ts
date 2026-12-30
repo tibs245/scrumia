@@ -1081,6 +1081,9 @@ export const FR: Record<string, string> = {
   Ready: "Prêt",
   Update: "Mise à jour",
   "Not on this machine": "Pas sur cette machine",
+  "Not known": "Inconnu",
+  "This machine could not say whether it is installed. What waits for you says why.":
+    "Cette machine n'a pas pu dire s'il est installé. Ce qui vous attend dit pourquoi.",
   Withdrawn: "Retiré",
   "Two versions": "Deux versions",
   "Until it is installed, what it brings does not show.": "Tant qu'il n'est pas installé, ce qu'il apporte ne s'affiche pas.",

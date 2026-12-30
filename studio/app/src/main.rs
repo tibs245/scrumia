@@ -116,7 +116,8 @@ impl Asked {
             return Ok(answer.clone());
         }
         let answer = (module::compose(root), module::project_settings(root, true), Model::of(root));
-        *kept = Some((stamp, answer.clone()));
+        // What could not be read is asked again: no file says when Claude Code answers.
+        *kept = answer.0.problems.is_empty().then(|| (stamp, answer.clone()));
         Ok(answer)
     }
     fn parts(&self, root: &Path) -> Result<Parts, String> {

@@ -11,13 +11,13 @@
 - `bricks` [bcd24aaa]: Un module livre contraintes, données et mécanismes, jamais une fonctionnalité. Le projet les inclut par leur nom, préfixé du module, et lit leur texte dans la version installée.
 - `changed-at-its-source` [090a0db2]: Une brique d'un module ne se modifie pas dans le projet : une proposition qui la réécrit est refusée, et sa page dit quel module l'apporte.
 - `offered-then-shown` [4ddd4297]: La ligne de commande propose à qui écrit toutes les briques des modules installés, et les écrans ne montrent que celles que le projet inclut.
-- `data-only` [d984f9c7]: Ce qu'un module apporte est lu, jamais exécuté. Pour trouver, accepter et installer les modules, le studio lance seulement trois commandes connues.
+- `data-only` [9c72a09e]: Ce qu'un module apporte est lu, jamais exécuté. Pour trouver et installer les modules, le studio lance une seule commande connue.
 - `missing-module-names-who-loses` [6e08e9bd]: Un module absent est dit en une ligne, avec la raison et les fonctionnalités qui perdent des règles. Si la liste est illisible, aucun n'est accusé.
 - `nothing-when-absent` [d030064e]: Sans le module, ses briques, ses liens et ses écrans n'existent pas.
 - `files` [c25c8873]: Le module déclare ses pièces dans `studio.json`, dont la maturité, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
 - `says-of-itself` [292b4217]: Un module dit à quoi il sert, ses commandes et ses réglages, dans chaque langue.
 - `look` [72220365]: Chaque module donne une icône et une couleur. Sans elles, ou si elles sont inconnues, il apparaît en gris.
-- `same-answer-as-the-agents` [7b551582]: Les modules et réglages sont lus par la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main lit autrement, et la relit au changement de configuration.
+- `same-answer-as-the-agents` [4aae5fe7]: Les modules et réglages sont lus par le code de la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main demande à Claude Code où ils sont, et les relit au changement de configuration.
 - `absent-leaves-no-trace` [e70d5a3f]: Un projet sans module, et sans rien nommer lui-même, ne demande rien à aucun outil et n'affiche aucune pièce.
 - `unknown-part-is-said` [6f69d161]: Un module qui demande une pièce absente de ce studio est nommé avec elle, et tout le reste s'affiche.
 - `not-installed-is-said` [d2254bf1]: Un module déclaré mais absent de cette machine est nommé une fois, et une fonctionnalité qui inclut une de ses briques est une erreur que le contrôle signale.
