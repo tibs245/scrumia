@@ -16,7 +16,7 @@
 - `the-command` [02979e75]: La commande `scrumia-module check` juge un module, le dossier courant par défaut, et `--json` donne le même verdict, sans mise en forme. `scrumia module check` répond la même chose.
 - `reached-by-name` [21a3d0a4]: Un appelant utilise le nom publié sur PATH, jamais un chemin vers le module. Il suffit que le module soit installé.
 - `exit-0, exit-3` [23a07e34]: Le code 0 veut dire module conforme, le code 3 module lu en entier avec des constats.
-- `exit-1, exit-2, codes-not-free-to-reassign` [e88b7dd3]: Le code 1 signifie que l'outil a échoué ou qu'il est trop ancien, le code 2 un mauvais appel, comme partout ailleurs. Le code 127 signifie que la commande n'est pas installée. Ces codes ne sont jamais réaffectés.
+- `exit-1, exit-2, codes-not-free-to-reassign` [2b333ed7]: Le code 1 signifie que l'outil a échoué ou qu'il est trop ancien, le code 2 un mauvais appel, comme partout ailleurs. Le code 127 signifie que la commande n'est pas installée. Ces codes ne sont jamais réaffectés.
 - `exit-4` [91f2826f]: Le code 4 signifie que la cible n'a pas de fiche de module. Elle ne doit jamais passer pour propre ni pour un constat.
 - `non-zero-is-not-a-finding` [0f0182ed]: Un code non nul n'est pas un constat : une commande manquante et un module fautif ont des sens opposés.
 - `the-envelope` [00d02c34]: Le JSON a des champs fixes : `ok`, `state`, `module` et `findings`, chaque constat portant module, fichier, règle et message.

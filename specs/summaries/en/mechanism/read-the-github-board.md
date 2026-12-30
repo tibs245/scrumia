@@ -18,7 +18,7 @@
 - `empty-filtered-read-is-suspect` [cebaa587]: An empty filtered read on a non-empty board is marked suspect. "Nothing to do" is never concluded without that signal.
 - `short-read-after-a-write` [f242ea7d]: A read taken just after cards moved, and too short, is told apart from a read at rest and is not presented as complete.
 - `past-the-page-size-is-partial` [1ac25ca3]: A board larger than the page read without a filter is said to be truncated, with the count returned. No consumer presents it as the whole board.
-- `card-found-through-its-issue, right-board-of-two` [97c153ff]: A card is found through its ticket's link, without scanning the board. If that ticket sits on two boards, only the card of the configured board counts.
+- `card-found-through-its-issue, right-board-of-two` [e02f4254]: A card is found through its ticket's link, without scanning the board. If that ticket sits on two boards, only the card of the configured board counts.
 - `closed-is-not-in-progress` [7ebfa4ed]: A ticket closed as "won't fix" while its card still carries the `Ready for dev` status is not counted as work in progress.
 - `discussion-is-not-waiting-work` [837819cb]: A discussion does not count as waiting work, and the status and next-step readings do not suggest refining it.
 - `discussion-still-returned` [71d04ddb]: Read directly, a discussion is returned in its own group, counted there, and the totals take it into account.

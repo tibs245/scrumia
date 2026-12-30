@@ -49,7 +49,7 @@
 - `exit-2`: `2`, bad usage: an unknown flag or a missing argument.
 - `exit-3`: `3`, checked with findings: the module was fully read and does not meet the standard.
 - `exit-4`: `4`, not a module: the target carries no plugin manifest. A gate that treats it as clean passes the targets most likely to be broken; one that treats it as findings makes an unreadable directory look like a non-conformity.
-- `codes-not-free-to-reassign`: `1` and `2` keep the meaning every name published from a `plugins/*/bin/` gives them (`scrumia-extends` and `scrumia-board` exit `1` from `die()` and `2` from `usage()`), so the two states this tool adds take codes of their own.
+- `codes-not-free-to-reassign`: `1` and `2` keep the meaning every name published from a `plugins/*/bin/` gives them (`scrumia-extends` and `scrumia-board` exit `1` when they cannot answer and `2` when they are asked wrongly), so the two states this tool adds take codes of their own.
 - `non-zero-is-not-a-finding`: A non-zero exit is not a finding: `127` on a missing binary and `3` on a malformed module mean opposite things. A gate that branches on truthiness reports a clean module as non-conformant the day the binary goes missing.
 
 ## Technical

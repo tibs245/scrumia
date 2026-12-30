@@ -211,29 +211,34 @@ def test_a_layer_of_bare_keys_is_not_named_among_those_that_answered() -> None:
           answer.get("project_number") == 22, f"{code} {out} {err}")
 
 
-def test_no_resolver_stops_the_tool() -> None:
-    """The failure this ticket exists for: no resolver must never mean "use my defaults"."""
-    cfg = write("noresolver.yaml", RETIRED_SHAPE)
+# A project whose settings cannot be read. The resolver is part of the command, so it cannot be
+# missing any more: this is how it fails.
+UNRESOLVED = BASE_PROJECT + "extends:\n  - scrumia-github-project\nsettings: nothing that can be read\n"
+
+
+def test_unresolved_settings_stop_the_tool() -> None:
+    """Settings that cannot be read must never mean "use my defaults"."""
+    cfg = write("unresolved.yaml", UNRESOLVED)
 
     # `doctor` is the deliberate exception, covered by its own test below.
-    code, out, err = run(BOARD, ["read"], cfg, resolver=False)
+    code, out, err = run(BOARD, ["read"], cfg)
     answer = as_json(out) or {}
-    check("AC-19: scrumia-board refuses to run when the resolver is unreachable",
+    check("AC-19: scrumia-board refuses to run when its settings are unresolved, and names the module",
           code != 0 and answer.get("ok") is False
-          and "scrumia-extends" in (answer.get("error") or ""),
+          and f"settings for {TRACKER_KEY} are unresolved" in (answer.get("error") or ""),
           f"{code} {out} {err}")
 
 
 def test_doctor_diagnoses_rather_than_dies() -> None:
     """The one command whose contract is "tell me what is broken" must survive it."""
-    cfg = write("doctor.yaml", RETIRED_SHAPE)
-    code, out, err = run(BOARD, ["doctor"], cfg, resolver=False)
+    cfg = write("doctor.yaml", UNRESOLVED)
+    code, out, err = run(BOARD, ["doctor"], cfg)
     answer = as_json(out) or {}
     check("AC-19: doctor reports the unresolved composition as a failed check",
           answer.get("checks", {}).get("settings_resolved") is False
           and answer.get("ok") is False, f"{code} {out} {err}")
     check("AC-19: and names it as the cause, ahead of the symptoms it produces",
-          "scrumia-extends" in (answer.get("detail") or ""), answer.get("detail"))
+          "are unresolved" in (answer.get("detail") or ""), answer.get("detail"))
 
 
 def test_doctor_does_not_certify_an_empty_board() -> None:
@@ -249,12 +254,12 @@ def test_doctor_does_not_certify_an_empty_board() -> None:
 
 def test_the_soft_gate_is_not_environment_settable() -> None:
     """Only the doctor dispatch may lift the gate; the environment may not."""
-    cfg = write("softgate.yaml", RETIRED_SHAPE)
+    cfg = write("softgate.yaml", UNRESOLVED)
     env_extra = {"SOFT_SETTINGS": "yes"}
-    code, out, err = run(BOARD, ["find", "1"], cfg, resolver=False, extra_env=env_extra)
+    code, out, err = run(BOARD, ["find", "1"], cfg, extra_env=env_extra)
     answer = as_json(out) or {}
     check("AC-19: SOFT_SETTINGS from the environment does not let a command past the gate",
-          code != 0 and "scrumia-extends" in (answer.get("error") or ""), f"{code} {out} {err}")
+          code != 0 and "are unresolved" in (answer.get("error") or ""), f"{code} {out} {err}")
 
 
 def test_board_settings_gate_before_the_api() -> None:
@@ -294,7 +299,7 @@ if __name__ == "__main__":
         test_within_one_layer_the_current_shape_wins,
         test_a_retired_nest_no_layer_carries_resolves_clean,
         test_a_layer_of_bare_keys_is_not_named_among_those_that_answered,
-        test_no_resolver_stops_the_tool,
+        test_unresolved_settings_stop_the_tool,
         test_doctor_diagnoses_rather_than_dies,
         test_doctor_does_not_certify_an_empty_board,
         test_the_soft_gate_is_not_environment_settable,

@@ -20,7 +20,7 @@
 - `empty-filtered-read-is-suspect` [a3c25113]: Un filtre sans résultat sur un tableau non vide est marqué suspect. « Rien à faire » ne se conclut jamais sans ce signal.
 - `short-read-after-a-write` [de8e3826]: Une lecture faite juste après des déplacements de cartes, trop courte, se distingue d'une lecture au repos et n'est pas présentée comme complète.
 - `past-the-page-size-is-partial` [ca5b9aa5]: Un tableau plus grand que la page lue sans filtre est dit tronqué, avec le nombre renvoyé. Aucun consommateur ne le présente comme le tableau entier.
-- `card-found-through-its-issue, right-board-of-two` [7e084e91]: Une carte se retrouve par le lien de son ticket, sans parcourir le tableau. Si ce ticket figure sur deux tableaux, seule la carte du tableau configuré compte.
+- `card-found-through-its-issue, right-board-of-two` [4f82a4ea]: Une carte se retrouve par le lien de son ticket, sans parcourir le tableau. Si ce ticket figure sur deux tableaux, seule la carte du tableau configuré compte.
 - `closed-is-not-in-progress` [11782738]: Un ticket fermé comme « ne sera pas fait » alors que sa carte garde le statut `Ready for dev` n'est pas compté comme travail en cours.
 - `discussion-is-not-waiting-work` [cc1a7c1e]: Une discussion ne compte pas comme travail en attente, et les lectures de statut et de prochaine étape ne proposent pas de l'affiner.
 - `discussion-still-returned` [4e5053fb]: Lue directement, une discussion est renvoyée dans son groupe à part, comptée là, et les totaux en tiennent compte.

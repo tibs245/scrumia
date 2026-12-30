@@ -3,9 +3,20 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia ticket` answers what `scrumia-board` answers, with a help for each command. Without this
+  module in the project, it says that there is no tracker.
 ### Changed
+- **Breaking.** `scrumia-board` needs the `scrumia` command: install it before taking this version.
+  Its arguments, output and exit codes are the same, and `jq`, `yq`, Python and `scrumia-extends` are
+  no longer needed for it. When the settings cannot be read, it names `scrumia settings` as what to run.
+- **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
+  true or false: they are now words, as they already were with `yq`.
 - `scrumia-ticket` stops when `scrumia-pick-model` chooses no model, or says the `scrumia` command is
   not installed or too old, and reports why.
+### Fixed
+- `scrumia-board read --query`, `read --limit` and `ready --milestone` with nothing after them are
+  refused, where they never ended.
 
 ## [0.7.0] - 2026-12-28
 ### Added

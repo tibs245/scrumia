@@ -38,6 +38,11 @@ impl Words {
         self.options.iter().rev().find(|(name, _)| name == option).map(|(_, value)| value.as_str())
     }
 
+    /// The value of the last one given of several that replace one another; empty for one that takes none.
+    pub fn last_of(&self, options: &[&str]) -> Option<&str> {
+        self.options.iter().rev().find(|(name, _)| options.contains(&name.as_str())).map(|(_, value)| value.as_str())
+    }
+
     pub fn values<'a>(&'a self, option: &'a str) -> impl Iterator<Item = &'a str> {
         self.options.iter().filter(move |(name, _)| name == option).map(|(_, value)| value.as_str())
     }

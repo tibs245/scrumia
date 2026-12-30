@@ -5,7 +5,7 @@ Experimental. Reads the specs written as composed bricks in `specs/`, and, in a 
 | Directory | What it is |
 |---|---|
 | `cli/` | The `scrumia` command: it reads the words and prints. One file for each command, in `src/commands/`. |
-| `composition/`, `module-check/`, `tracker/`, `model-choice/`, `code/` | A library for each domain, with what its commands know. `tracker/` is empty until its tool is ported. |
+| `composition/`, `module-check/`, `tracker/`, `model-choice/`, `code/` | A library for each domain, with what its commands know. |
 | `engine/` | The library of the specs, and `scrumia-spec`, the second name of `scrumia spec`. No system dependency. |
 | `ui/` | The interface, in React: [Panda CSS](https://panda-css.com) for its styles, on the values of `design/tokens.css`; [Ark UI](https://ark-ui.com) for what needs a keyboard and a focus; [TanStack](https://tanstack.com) Query, Form and Charts; [Motion](https://motion.dev). Its words in French are in `src/lib/`, its icons come from [Lucide](https://lucide.dev) ([ISC licence](ui/icons-LICENSE.txt)). |
 | `app/` | The window (Tauri 2) on that interface. |

@@ -1,0 +1,31 @@
+scrumia-board <command> [args]
+
+  doctor                        Check config, auth, board reachability, and whether a closed
+                                ticket reaches the done column on its own
+  columns                       Status field id and its option ids
+  find <issue>                  Resolve a card's item-id
+  move <issue> <step|column>    Move a card: ready, selected, in_progress, in_review, done,
+                                or a column by its name
+  read [--query Q] [--limit N]  Read the board, grouped by status
+  ready [--milestone M]         Tickets ready for dev, optionally one sprint
+  overlap --milestone M [--milestone M2]
+                                Cross the footprints of a milestone's open tickets against the tree
+  epic <issue>                  An epic and its native sub-issues
+  issues --search <terms> [--limit N]
+                                Search issues in every state — not the board
+  bugs [<feature>]              Open issues labelled as bugs, counted by the feature they name
+  bugs --recent [<feature>]     Bugs created in the last 120 hours, open or closed
+
+`read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text and the labels' colours too.
+`overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
+`issues` searches issues, never the board: a board read is scoped to live work, which is
+why it takes no --state flag and always covers open and closed alike. --limit defaults to
+30 and the answer reports truncated when it is reached.
+`bugs` takes any label that says bug (`bug`, `type: bug`). Those that name no feature are under
+`unnamed`: they count for none until someone says which. With --recent, each also carries
+`impact` and `probability`, read from its lines `Impact: 1-4` and `Probability: 1-4`, null without
+one; a bug closed as not planned or as a duplicate is left out.
+`read` lifts items labelled "discussion" out of `columns` into `discussions`: they are
+not work waiting to be started. They are still returned and still counted.
+A ticket closed outside the done column, or closed as not planned or as a duplicate
+wherever its card is, is under `closed_without_pr`: it was not merged.
