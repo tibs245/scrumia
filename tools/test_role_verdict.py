@@ -9,6 +9,7 @@ specs/bricks/feature/github-pull-requests.md.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -136,7 +137,7 @@ def test_the_account_is_the_one_of_the_comment() -> None:
 
 def the_listing() -> str:
     skill = (MODULE / "skills/scrumia-review/SKILL.md").read_text(encoding="utf-8")
-    found = re.findall(r"^\{ git log -c .*?\| sort -u$", skill, re.M | re.S)
+    found = re.findall(r"^\{ git [^\n]*log -c .*?\| sort -u$", skill, re.M | re.S)
     if len(found) != 1:
         sys.exit("scrumia-review no longer holds one command that lists the files")
     return found[0]
@@ -167,6 +168,39 @@ def test_the_files_listed_hold_what_a_merge_undid_and_what_was_reverted() -> Non
         command = the_listing().replace("<base>", "main").replace("<head>", "change")
         listed = subprocess.run(["sh", "-c", command], cwd=at, check=True, capture_output=True, text=True).stdout.split()
         check("the files listed", listed == ["protected", "reverted"], listed)
+
+
+def test_a_change_undone_is_listed_with_two_merge_bases() -> None:
+    with tempfile.TemporaryDirectory() as at:
+        def git(*args: str, day: int = 1) -> str:
+            when = f"2026-01-0{day}T00:00:00Z"
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                                   "-c", "core.hooksPath=/dev/null", *args], cwd=at, check=True, capture_output=True,
+                                  text=True, env={**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+                                  ).stdout.strip()
+
+        def commit(name: str, text: str, day: int) -> str:
+            (Path(at) / name).write_text(text)
+            git("add", name, day=day)
+            git("commit", "-m", name, day=day)
+            return git("rev-parse", "HEAD")
+
+        git("init", "-b", "main")
+        commit("protected", "before", 1)
+        git("switch", "-c", "change")
+        git("switch", "main")
+        fixed = commit("protected", "fixed on the base", 2)
+        git("switch", "change")
+        first = commit("a", "a", 3)
+        git("switch", "main")
+        git("merge", "--no-ff", first, "-m", "take a", day=4)
+        git("switch", "change")
+        git("merge", "-s", "ours", fixed, "-m", "keep ours", day=5)
+        commit("b", "b", 6)
+        git("update-ref", "refs/remotes/origin/main", "main")
+        command = the_listing().replace("<base>", "main").replace("<head>", "change")
+        listed = subprocess.run(["sh", "-c", command], cwd=at, check=True, capture_output=True, text=True).stdout.split()
+        check("the files listed with two merge bases", listed == ["b", "protected"], listed)
 
 
 def test_every_merge_names_the_commit_that_was_read() -> None:

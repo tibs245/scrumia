@@ -184,14 +184,16 @@ gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --j
    | join(" | "))'
 ```
 
-Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them. The second command adds what a merge inside the branch undoes, which the first does not show:
+Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them. The last command compares the base with what the merge would give, so what a merge inside the branch undoes is there too. If the block says it cannot list the files, or prints an error or a warning, the human merges:
 
 ```bash
 git fetch origin <default> <base> "pull/<pr>/head"
 at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
 SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key>
-{ git log -c --no-renames --format= --name-only origin/<base>..<head>
-  git diff --no-renames --name-only origin/<base>...<head>; } | sort -u
+{ git -c core.quotePath=false log -c --no-renames --format= --name-only origin/<base>..<head> &&
+  tree=$(git merge-tree --write-tree origin/<base> <head>) &&
+  git -c core.quotePath=false diff --no-renames --name-only origin/<base> "$tree" ||
+  echo "THE FILES CANNOT BE LISTED"; } | sort -u
 ```
 
 In the settings, read `autonomy`:

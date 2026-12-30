@@ -15,7 +15,7 @@
 - `done-when-the-merge-does-not-close` [a4d210a1]: Quand la fusion ne ferme pas le ticket toute seule, un agent le ferme ensuite et dit lequel. Jamais avant que le changement arrive sur la branche principale.
 - `autonomy-is-shared` [66279468]: Jusqu'où les agents vont seuls se règle à un seul endroit pour tout le projet.
 - `two-autonomies-wait` [c56729c5]: L'ancien endroit est encore lu pendant deux versions. S'ils se contredisent, ou s'il y reste quelque chose ensuite, une personne fusionne et on lui dit quoi déplacer.
-- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [d5dd3dc2]: Le contrôle 3 compte chaque fichier touché par les commits, même annulé depuis, pas les étiquettes ni les messages.
+- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [361ea882]: Le contrôle 3 compte chaque fichier touché par les commits, même annulé depuis, pas les étiquettes ni les messages. Il compte aussi tout ce que la fusion changerait.
 - `gate-3-ignores-the-labels` [720d3675]: Le contrôle 3 ignore les étiquettes de périmètre et de risque : seul compte ce que le changement touche.
 - `gate-3-reads-who-posted` [ae773409]: Les comptes sont lus sur GitHub : le nom écrit dans un commentaire ne prouve rien.
 - `gate-3-reads-the-signed-verdict` [7508adb9]: Le contrôle 3 lit le dernier avis de chaque rôle, sur la pull request. Un blocage retient toujours la fusion, et un avis modifié n'en ouvre aucune.
