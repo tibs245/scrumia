@@ -28,7 +28,8 @@ Rule: [`one-module-declarative-markup`](../../rules/one-module-declarative-marku
 ${CLAUDE_SKILL_DIR}/../../scripts/detect-direct-tracker-calls.sh --module <module-dir> <source-root>
 ```
 
-Exit `3` lists files outside the module that mention the queue; each is a finding.
+Exit `3` lists files outside the module that mention the queue; each is a finding. It runs the
+`scrumia` command: if that is missing, relay what it prints and search for the queue by hand.
 Add `--queue NAME` for a tracker whose queue is not `_paq`, or `--queue <collection
 path>` for a module that sends directly. Then check that a test makes the same rule
 fail, and that the pages declare events by attribute.

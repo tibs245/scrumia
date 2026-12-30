@@ -1,60 +1,44 @@
 #!/usr/bin/env bash
-# ScrumIA — project state lives in the tracker, not in the repo.
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
+set -euo pipefail
 
-set -uo pipefail
+name=no-state-files.sh
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=(hook state-files) # what `scrumia` is asked when this name is run
 
-# Must never break a session, even silently: no jq, no check, but say so.
-command -v jq >/dev/null || { echo "scrumia guard: jq not found, state-file check skipped" >&2; exit 0; }
+# Nothing but the shell itself is started on the way: this runs often, and where little is installed.
+here=${BASH_SOURCE[0]}
+[[ $here == */* ]] || here=./$here
+module=$(CDPATH='' cd -P -- "${here%/*}/.." && pwd)
 
-file_path=$(jq -r '.tool_input.file_path // empty' 2>/dev/null) || exit 0
-[ -n "$file_path" ] || exit 0
+# A script is this launcher, or another copy of it: it would call itself for ever.
+compiled() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  local start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$1" || true
+  [ "$start" != '#!' ]
+}
 
-project_dir=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
-[ -f "$project_dir/.scrumia/config.yaml" ] || exit 0
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
 
-# Match --show-toplevel's symlink resolution, or a symlinked cwd (e.g. macOS /tmp) breaks the prefix match below.
-resolved_dir=$(cd "$(dirname "$file_path")" 2>/dev/null && pwd -P) || resolved_dir=""
-if [ -n "$resolved_dir" ]; then
-  file_path="$resolved_dir/$(basename "$file_path")"
-fi
+for binary in "${candidates[@]}"; do
+  compiled "$binary" || continue
+  exec "$binary" --called-from "$module" --called-as "$name" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
+done
 
-case "$file_path" in
-  "$project_dir"/*) rel_path=${file_path#"$project_dir"/} ;;
-  *) rel_path=$file_path ;;
-esac
-
-case "$rel_path" in
-  docs/*|.scrumia/*) exit 0 ;;
-esac
-
-# Where a spec file is named after its feature, `feature/backlog.md` is a spec, not a state file.
-contract="$project_dir/CLAUDE.md"
-if grep -q '^feature_index:.*<name>\.md' "$contract" 2>/dev/null; then
-  specs=$(sed -n 's/^specs_root:[[:space:]]*\([^[:space:]]*\).*/\1/p' "$contract" | head -1)
-  specs=${specs#./}
-  specs=${specs%/}
-  specs=${specs%/bricks} # summaries, journeys and decisions sit beside the bricks
-  if [ -n "$specs" ]; then
-    case "$rel_path" in
-      "$specs"/*/*) exit 0 ;;
-    esac
-  fi
-fi
-
-basename_lower=$(basename "$file_path" | tr '[:upper:]' '[:lower:]')
-
-case "$basename_lower" in
-  sprint-status.md|sprint_status.md|backlog.md|sprint.md|roadmap-status.md|todo.md|tasks.md|plan.md|progress.md|status.md|board.md)
-    cat >&2 <<EOF
-ScrumIA blocks "$basename_lower": state lives in the tracker, not in a versioned file.
-
-  - work to do / progress -> open an issue: gh issue create
-  - spec-related state    -> see the specs contract in CLAUDE.md
-
-Not state? Rename it, or place it under docs/ or .scrumia/ (exempt).
-EOF
-    exit 2
-    ;;
-esac
-
-exit 0
+# Without it the write goes on, and the person is told what nothing did: in a project composed with
+# ScrumIA alone, and for such a file alone.
+at=${CLAUDE_PROJECT_DIR:-$PWD}
+until [ -f "$at/.scrumia/config.yaml" ]; do
+  [[ $at == */* ]] || exit 0
+  at=${at%/*}
+done
+# The file it is about, among all that Claude Code describes: the text written may name others.
+named='"file_path"[[:space:]]*:[[:space:]]*"([^"]*)"'
+[[ $(cat) =~ $named ]] || exit 0
+file=/${BASH_REMATCH[1]//\\\\//}
+[[ $file == *.[mM][dD] ]] || exit 0
+echo '{"systemMessage": "scrumia-github-project: nothing checked whether this file keeps the state of the project in the repository, because the command `scrumia` is not installed on this machine. How to install it: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it"}'

@@ -394,8 +394,17 @@ fn owed(n: usize) -> String {
     }
 }
 
+/// The bugs of the last days, from the file that is named.
+pub fn recent(c: &Call) -> Result<Recent, String> {
+    Ok(match c.a.option("--bugs") {
+        None => Recent::of(vec![], Some("The tickets were not read.".into())),
+        Some("-") => Recent::read(&std::io::read_to_string(std::io::stdin()).map_err(|e| e.to_string())?),
+        Some(file) => Recent::read(&std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?),
+    })
+}
+
 /// Every brick measured, the highest risk first, or one with each of its aspects.
-pub fn maturity(c: &Call) -> Done {
+pub fn maturity(c: &Call, recent: impl FnOnce() -> Result<Recent, String>) -> Done {
     let composition = module::compose(&c.root);
     let parts = module::parts(&c.root, &composition, &module::project_settings(&c.root, true));
     let chosen = parts.maturity.filter(|m| m.ready).ok_or(
@@ -403,11 +412,7 @@ pub fn maturity(c: &Call) -> Done {
     )?;
     let project = &Project::open_with(&c.root, &composition)?;
     let all = maturity::measure(project, &chosen);
-    let recent = match c.a.option("--bugs") {
-        None => Recent::of(vec![], Some("The tickets were not read.".into())),
-        Some("-") => Recent::read(&std::io::read_to_string(std::io::stdin()).map_err(|e| e.to_string())?),
-        Some(file) => Recent::read(&std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?),
-    };
+    let recent = recent()?;
     let Some(wanted) = c.a.words.get(1) else {
         if c.a.json {
             return json(&serde_json::json!({ "maturity": all, "recent": recent }));

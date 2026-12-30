@@ -21,7 +21,7 @@ Each refusal is a file under `rules/`: what is refused, what is written instead,
 |---|---|
 | `html-css-audit` | The audit against the rules above. Reports; rewrites nothing without agreement. |
 
-The vitest detection is a shell script the plugin publishes under `bin/` (`bin/detect-vitest.sh`); the conditional directive `tests-query-by-role` activates on zero and otherwise contributes nothing.
+The vitest detection is a name the plugin publishes under `bin/` (`bin/detect-vitest.sh`), which runs `scrumia detect vitest`; the conditional directive `tests-query-by-role` activates on zero and otherwise contributes nothing.
 
 ## Sources
 
@@ -45,6 +45,8 @@ None — the module is configuration-free. The vitest detection is a runtime che
 ## What it expects to find
 
 An app that extends this module; within it, the JSX/TSX files are what the rules apply to. A project that does not run either React or SolidJS — a server-rendered app, a static site, an HTML-only prototype — takes the module standalone and the rules apply to the rendered HTML and CSS, regardless of framework.
+
+The `scrumia` command, [installed](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) apart, for the vitest detection alone.
 
 ## Decisions
 

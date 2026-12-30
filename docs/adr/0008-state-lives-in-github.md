@@ -43,7 +43,7 @@ A `PreToolUse` hook actively blocks the creation of `sprint-status.md`, `backlog
 - *Hard dependency on GitHub.* Without an authenticated `gh`, this module does not work. Owned: that is already where the code and the PRs live.
 - *No offline state.* A session without network cannot read the board.
 - *The GitHub API has rate limits.* No effect at this scale.
-- *The hook can block a legitimate file* that bears one of these names without being state. The message says so and suggests renaming. The hook only activates if `.scrumia/config.yaml` exists, and does nothing without `jq` — a safeguard must never break a session.
+- *The hook can block a legitimate file* that bears one of these names without being state. The message says so and suggests renaming. The hook only activates if `.scrumia/config.yaml` exists, and lets every write through without the `scrumia` command, which it says — a safeguard must never break a session.
 
 ## Rejected alternatives
 

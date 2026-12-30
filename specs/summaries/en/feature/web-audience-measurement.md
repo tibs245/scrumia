@@ -27,12 +27,12 @@
 - `exemption` [a6d582e1]: The authority's exemption allows measuring without consent, when its conditions are met.
 - `catalogue, template` [a4fe88fa]: The closed list of events and their values, and the address with its variable part replaced by a placeholder.
 - `implement-entries, review-entries` [30cfd3b7]: The module adds to `implement` nine refusals, a checklist and the optional audit, and to `review` three refusals and the checklist.
-- `detector-command` [06248fc6]: The command `detect-direct-tracker-calls.sh` reports files outside the module that name the queue, `_paq` by default.
+- `detector-command` [19b9a0df]: The command `detect-direct-tracker-calls.sh` reports files outside the module that name the queue, `_paq` by default.
 - `layout` [760ccf92]: The module keeps everything in its own folder: rules, script, audit, description files and change log.
 - `detector-limit` [028fbb09]: The detector reads text only, so a call made through an alias goes unseen, and the audit says so.
 - `dated-by-the-audit` [f6bec133]: The audit asks when the authority's texts were last read. Without an answer, the project rereads them before its answers count.
 - `event-outside-the-catalogue` [5f319868]: An event in the code but absent from the list is reported with its file and its rule.
-- `call-outside-the-module` [b48c68c1]: The script reports each page outside the module that calls the queue, and exits with code 3.
+- `call-outside-the-module` [f85664b9]: The script reports each page outside the module that calls the queue, and exits with code 3.
 - `raw-address` [818eaaa6]: An address sent with its query, fragment or variable part, or read by the tracker, is reported.
 - `literal-identifier-or-ignored-signal` [700c79bf]: A site identifier written in the code, or a tracker loaded despite the browser's signal, is reported. An empty identifier is not.
 - `opt-out-too-short` [3f16cfa0]: A refusal shorter than the measurement, a send despite an unreadable marker, or a missing control in the policy, is reported.

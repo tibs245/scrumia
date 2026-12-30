@@ -17,7 +17,7 @@
 - `aria-role` [b0a4e9bc]: An ARIA role lets a non-semantic element follow that same contract, but by hand.
 - `two-registers` [a392c8f1]: Three refusals apply while writing code, and two during review. By default this is for React and SolidJS, and each finding names its source.
 - `contribution-fields` [b641e160]: Two refusals are always required. The third depends on a small script that looks for tests.
-- `conditional-on-vitest` [33bd969e]: The rule on tests applies only when the vitest tool and a test file are found. The other two always apply.
+- `conditional-on-vitest` [a2756c51]: The rule on tests applies only when the vitest tool and a test file are found. The other two always apply.
 - `layout` [5b242c13]: The module is one folder: a script, rules, two lists of page elements, an audit skill and its description files.
 - `one-file-per-refusal` [ed9ce514]: Each refusal has its own file: what is refused, what to write, why, and its sources.
 - `semantic-over-aria` [d932afe2]: A button built from a clickable `div` is flagged by the audit, with its rule, a one-line reason and an MDN citation.

@@ -86,6 +86,10 @@ fn no_tracker(place: &Place) -> String {
     )
 }
 
+pub fn is_composed(place: &Place) -> bool {
+    composed(place).is_ok_and(|(_, key)| key.is_some())
+}
+
 /// The configuration, and the key the tracker is under when it composes one.
 fn composed(place: &Place) -> Result<(Configuration, Option<String>), Unreadable> {
     let key = |read: &Configuration| {

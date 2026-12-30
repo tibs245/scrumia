@@ -5,6 +5,7 @@ mod verify;
 mod write;
 
 use crate::index::Patience;
+use crate::maturity::Recent;
 use crate::model::Model;
 use crate::near::Written;
 use crate::project::find_root;
@@ -139,6 +140,14 @@ pub struct Call {
 }
 
 impl Call {
+    fn new(a: Args) -> Result<Self, String> {
+        let here = std::env::current_dir().map_err(|e| e.to_string())?;
+        let root = match a.option("--root") {
+            Some(r) => r.into(),
+            None => find_root(&here).ok_or("no specs/bricks here or above")?,
+        };
+        Ok(Self { root, a })
+    }
     pub fn project(&self) -> Result<Project, String> {
         Project::open(&self.root)
     }
@@ -168,7 +177,18 @@ impl Call {
 
 /// What one is told and how it ends, for the words that follow the name of the command.
 pub fn answer(words: impl Iterator<Item = String>) -> ExitCode {
-    Args::parse(words).and_then(run).unwrap_or_else(|e| {
+    ended(Args::parse(words).and_then(run))
+}
+
+/// The same for `maturity`, with the recent bugs as the tracker gives them. They are asked for
+/// once it is known that something is measured here.
+pub fn maturity(words: impl Iterator<Item = String>, bugs: impl FnOnce() -> String) -> ExitCode {
+    let told = |a| read::maturity(&Call::new(a)?, || Ok(Recent::read(&bugs())));
+    ended(Args::parse(words).and_then(told).map(|()| ExitCode::SUCCESS))
+}
+
+fn ended(answer: Result<ExitCode, String>) -> ExitCode {
+    answer.unwrap_or_else(|e| {
         eprintln!("scrumia-spec: {e}");
         ExitCode::from(2)
     })
@@ -180,12 +200,7 @@ fn run(a: Args) -> Result<ExitCode, String> {
         say!("{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
-    let here = std::env::current_dir().map_err(|e| e.to_string())?;
-    let root: PathBuf = match a.option("--root") {
-        Some(r) => r.into(),
-        None => find_root(&here).ok_or("no specs/bricks here or above")?,
-    };
-    let c = &Call { root, a };
+    let c = &Call::new(a)?;
     // These say by their exit code what they found.
     match command.as_str() {
         "check" => return verify::all(c),
@@ -203,7 +218,7 @@ fn run(a: Args) -> Result<ExitCode, String> {
         "show" => read::show(c),
         "weigh" => read::weigh(c),
         "state" => read::state(c),
-        "maturity" => read::maturity(c),
+        "maturity" => read::maturity(c, || read::recent(c)),
         "confirm" => write::confirm(c),
         "dependents" => read::dependents(c),
         "places" => read::places(c),

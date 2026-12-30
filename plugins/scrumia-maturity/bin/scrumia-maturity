@@ -1,63 +1,42 @@
 #!/usr/bin/env bash
-# Shows and confirms the optional evaluations of the specs. The engine computes them all; this
-# only brings it the recent bugs, which it does not read itself.
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
 set -euo pipefail
 
-usage() {
-  cat <<'MSG'
-scrumia-maturity [<brick>] [--json] [--no-bugs]   What the project chose to look at, for one brick or for all
-scrumia-maturity confirm <brick> <who>            Write who confirmed the assessment of a brick, and when
+name=scrumia-maturity
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=(spec maturity) # what `scrumia` is asked when this name is run
 
-Everything it shows is optional: nothing here is an error, a debt or a condition to go on.
---no-bugs leaves the tracker alone: stability is then unknown.
-MSG
-}
-wrong() { echo "scrumia-maturity: $1" >&2; usage >&2; exit 2; }
-engine() {
-  command -v scrumia-spec >/dev/null 2>&1 || {
-    echo "scrumia-maturity: scrumia-spec not found. It comes with the module scrumia-specs: enable it, then restart the session." >&2
-    exit 127
-  }
-  scrumia-spec "$@"
-}
+# Nothing but the shell itself is started on the way: this runs often, and where little is installed.
+here=${BASH_SOURCE[0]}
+[[ $here == */* ]] || here=./$here
+module=$(CDPATH='' cd -P -- "${here%/*}/.." && pwd)
 
-# The recent bugs, or why there are none to read: the engine then says that stability is unknown.
-bugs() {
-  local answer
-  if ! command -v scrumia-board >/dev/null 2>&1; then
-    echo '{"ok":false,"error":"No module here reads tickets, such as scrumia-github-project."}'
-    return
-  fi
-  answer=$(scrumia-board bugs --recent 2>/dev/null) || true
-  case "$answer" in
-    # An older one takes `--recent` for a feature, and finds no bug: that would read as stable.
-    *'"ok":'*'"since":'* | *'"ok":false'* | *'"ok": false'*) printf '%s\n' "$answer" ;;
-    *) echo '{"ok":false,"error":"scrumia-board did not give the recent bugs. An older scrumia-github-project cannot: update it."}' ;;
-  esac
+# A script is this launcher, or another copy of it: it would call itself for ever.
+compiled() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  local start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$1" || true
+  [ "$start" != '#!' ]
 }
 
-if [ "${1:-}" = confirm ]; then
-  shift
-  [ $# -ge 2 ] || wrong "confirm needs a brick and the name of the person"
-  engine confirm "$@"
-  exit
-fi
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
 
-asked=(maturity)
-with_bugs=yes brick=""
-for arg in "$@"; do
-  case "$arg" in
-    -h | --help) usage; exit 0 ;;
-    --json) asked+=(--json) ;;
-    --no-bugs) with_bugs=no ;;
-    -*) wrong "\`$arg\` is not an option" ;;
-    *) [ -z "$brick" ] || wrong "one brick at a time, or none for all"
-       brick="$arg"; asked+=("$arg") ;;
-  esac
+for binary in "${candidates[@]}"; do
+  compiled "$binary" || continue
+  exec "$binary" --called-from "$module" --called-as "$name" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
 done
 
-if [ "$with_bugs" = no ]; then
-  engine "${asked[@]}"
-else
-  engine "${asked[@]}" --bugs - <<<"$(bugs)"
-fi
+[ -z "${SCRUMIA_BIN:-}" ] || echo "$name: SCRUMIA_BIN is $SCRUMIA_BIN, which is not a program built for this machine." >&2
+echo "$name: the command \`scrumia\` is not installed on this machine. Download it, and put it in a folder of the PATH:
+
+  https://github.com/tibs245/scrumia/releases/latest
+
+or, with Rust and Node 22 on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia scrumia
+
+or point SCRUMIA_BIN at a build of it. How, for each system: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it" >&2
+exit 127

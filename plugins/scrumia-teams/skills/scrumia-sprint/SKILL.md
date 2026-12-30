@@ -61,10 +61,10 @@ One analysis of the batch, made once, before any worktree — so that executors 
 Convene the roles the batch's surfaces draw — tech always, business when a rule moves, design when a screen does — through `scrumia-standup`, with the batch, the crossing's report and the specs the footprints cite. **The model that writes the design is the project's, not the role's frontmatter**: resolve it through the cascade and pass it as the agent's model override —
 
 ```bash
-scrumia-extends --settings "<this module's key>" --legacy team.sprint=sprint | jq -r '.sprint.design.model // empty'
+scrumia-extends --settings "<this module's key>" --legacy team.sprint=sprint
 ```
 
-An empty answer means no layer carries `sprint.design.model`: `opus` stands in, and the presentation of Step 3 says so — a model nobody configured must never read like a policy. The tech role's agent type writes the page on that model; the other roles drawn are convened on the same model, each on the seams its domain owns. Above `opus` (`fable`, at twice the price) is a value a project writes deliberately into its own configuration, never a default — `scrumia-team-setup` Step 4b.
+It is `sprint.design.model` in the answer. When that is not there, no layer carries it: `opus` stands in, and the presentation of Step 3 says so — a model nobody configured must never read like a policy. The tech role's agent type writes the page on that model; the other roles drawn are convened on the same model, each on the seams its domain owns. Above `opus` (`fable`, at twice the price) is a value a project writes deliberately into its own configuration, never a default — `scrumia-team-setup` Step 4b.
 
 One page comes out, in this order:
 

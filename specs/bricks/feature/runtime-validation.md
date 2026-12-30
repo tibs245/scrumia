@@ -61,7 +61,7 @@
 
 ### auditing: How calls are sorted
 
-- `boundary-detector`: The shell script `detect-boundaries.sh` classifies each `.parse` or `.safeParse` call: `boundary` when a marker of a trust boundary appears within 25 lines above it in the same file, `internal-suspect` otherwise. `--window` changes that distance. Exit codes: `0` none suspect, `1` tool failure, `2` bad usage, `3` at least one call looks internal.
+- `boundary-detector`: The name `detect-boundaries.sh`, which runs `scrumia detect zod`, classifies each `.parse` or `.safeParse` call: `boundary` when a marker of a trust boundary appears within 25 lines above it in the same file, `internal-suspect` otherwise. `--window` changes that distance. Exit codes: `0` none suspect, `1` tool failure, a path that does not exist included, `2` bad usage, `3` at least one call looks internal.
 - `detector-is-heuristic`: The detector's verdict is a starting point, not a proof, and the audit reports it as such ("this call appears to be internal; verify before removing it"). A project's review accepts or rejects the finding by hand.
 
 ## Criteria

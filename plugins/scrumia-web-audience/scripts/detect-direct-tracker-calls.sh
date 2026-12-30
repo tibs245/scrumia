@@ -1,64 +1,42 @@
 #!/usr/bin/env bash
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
 set -euo pipefail
 
-usage() {
-	cat >&2 <<'USAGE'
-usage: detect-direct-tracker-calls.sh [--queue NAME] --module <dir> <source-root>
+name=detect-direct-tracker-calls.sh
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=(detect web-audience) # what `scrumia` is asked when this name is run
 
-Lists source files under <source-root> that mention the tracker's command queue
-and sit outside the measurement module <dir>. The queue is `_paq` unless
---queue says otherwise.
+# Nothing but the shell itself is started on the way: this runs often, and where little is installed.
+here=${BASH_SOURCE[0]}
+[[ $here == */* ]] || here=./$here
+module=$(CDPATH='' cd -P -- "${here%/*}/.." && pwd)
 
-exit 0  no file outside the module mentions the queue
-exit 1  the tool failed (missing directory)
-exit 2  bad usage
-exit 3  at least one file outside the module mentions the queue
-USAGE
-	exit 2
+# A script is this launcher, or another copy of it: it would call itself for ever.
+compiled() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  local start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$1" || true
+  [ "$start" != '#!' ]
 }
 
-QUEUE='_paq'
-MODULE=''
-ROOT=''
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
 
-while [ $# -gt 0 ]; do
-	case "$1" in
-	--queue)
-		[ $# -ge 2 ] || usage
-		QUEUE="$2"
-		shift
-		;;
-	--module)
-		[ $# -ge 2 ] || usage
-		MODULE="$2"
-		shift
-		;;
-	-h | --help) usage ;;
-	-*) usage ;;
-	*) ROOT="$1" ;;
-	esac
-	shift
+for binary in "${candidates[@]}"; do
+  compiled "$binary" || continue
+  exec "$binary" --called-from "$module" --called-as "$name" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
 done
 
-[ -n "$MODULE" ] && [ -n "$ROOT" ] || usage
-[ -d "$MODULE" ] || { printf 'detect-direct-tracker-calls: no such directory: %s\n' "$MODULE" >&2; exit 1; }
-[ -d "$ROOT" ] || { printf 'detect-direct-tracker-calls: no such directory: %s\n' "$ROOT" >&2; exit 1; }
+[ -z "${SCRUMIA_BIN:-}" ] || echo "$name: SCRUMIA_BIN is $SCRUMIA_BIN, which is not a program built for this machine." >&2
+echo "$name: the command \`scrumia\` is not installed on this machine. Download it, and put it in a folder of the PATH:
 
-module_abs="$(cd "$MODULE" && pwd)"
-found=0
+  https://github.com/tibs245/scrumia/releases/latest
 
-while IFS= read -r file; do
-	file_abs="$(cd "$(dirname "$file")" && pwd)/$(basename "$file")"
-	case "$file_abs" in
-	"$module_abs"/*) continue ;;
-	esac
-	if grep -Fq -- "$QUEUE" "$file"; then
-		printf '%s\n' "$file"
-		found=1
-	fi
-done < <(
-	find "$ROOT" \( -name node_modules -o -name dist -o -name .git \) -prune -o \
-		-type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' -o -name '*.astro' -o -name '*.vue' -o -name '*.svelte' -o -name '*.html' \) -print | sort
-)
+or, with Rust and Node 22 on this machine:
 
-[ "$found" -eq 0 ] || exit 3
+  cargo install --git https://github.com/tibs245/scrumia scrumia
+
+or point SCRUMIA_BIN at a build of it. How, for each system: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it" >&2
+exit 127

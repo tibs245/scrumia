@@ -18,7 +18,7 @@
   "before1": "Les agents travaillent dedans. Les commandes de cette page se tapent là",
   "before2": "Votre projet doit être un dépôt git",
   "before3": "Connecté, pour les tickets et les relectures sur GitHub. Sans lui, vous perdez cela, rien d'autre",
-  "before4": "Pour le contrôle qui garde l'avancement hors du dépôt",
+  "before4": "La commande qui trouve les modules et lit leurs réglages. Sans elle, l'étape 2 s'arrête",
   "before_note": "L'étape 2 vérifie tout cela, et vous dit ce qui manque.",
   "install_title": "Cinq étapes",
   "step1_title": "Ajouter ScrumIA à Claude Code",

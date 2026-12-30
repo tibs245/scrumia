@@ -13,7 +13,9 @@ workspace = true
 [dependencies]
 code = { path = "../code" }
 composition = { path = "../composition" }
+hooks = { path = "../hooks" }
 model-choice = { path = "../model-choice" }
 module-check = { path = "../module-check" }
 tracker = { path = "../tracker" }
 scrumia-spec = { path = "../engine" }
+serde_json.workspace = true

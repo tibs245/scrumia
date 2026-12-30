@@ -17,9 +17,17 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   be in quotes, as `scrumia-project-setup` writes it: without them the configuration cannot be read.
 - `scrumia-ticket` stops when `scrumia-pick-model` chooses no model, or says the `scrumia` command is
   not installed or too old, and reports why.
+- **Breaking.** The hook against state files runs the `scrumia` command, and no longer needs `jq`:
+  without `jq` it refused nothing. Without the command every file goes through, and you are told so at
+  each Markdown file written.
+- `scrumia-review` no longer needs `jq`.
+### Removed
+- **Breaking.** `scripts/board.sh`, deprecated in 0.5.0: run `scrumia-board`.
 ### Fixed
 - `scrumia-board read --query`, `read --limit` and `ready --milestone` with nothing after them are
   refused, where they never ended.
+- The hook against state files leaves alone a file under `docs/` or `.scrumia/` whose folder does not
+  exist yet, also when the project is reached through a link.
 
 ## [0.7.0] - 2026-12-28
 ### Added

@@ -112,7 +112,7 @@ Reading and writing specs needs nothing else. For the rest, the screen **This ma
 | `git`, 2.38 or newer | no history, no branches |
 | `claude` | the modules cannot be found, installed nor updated |
 
-Nothing else: the window reads the modules with the code of the command `scrumia`, which it does not need installed. The agents, in Claude Code, need that command, `jq` and `gh`, and on Windows [Git for Windows](https://git-scm.com/download/win), whose `bash` runs the names the modules publish.
+Nothing else: the window reads the modules with the code of the command `scrumia`, which it does not need installed. The agents, in Claude Code, need that command, `gh` for the tickets, and on Windows [Git for Windows](https://git-scm.com/download/win), whose `bash` runs the names the modules publish.
 
 On a Mac, the system asks before the studio reads Documents, the Desktop or Downloads. To change the answer: System Settings, “Privacy & Security”, “Files and Folders”.
 

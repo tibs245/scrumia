@@ -1,0 +1,5 @@
+scrumia-maturity [<brick>] [--json] [--no-bugs]   What the project chose to look at, for one brick or for all
+scrumia-maturity confirm <brick> <who>            Write who confirmed the assessment of a brick, and when
+
+Everything it shows is optional: nothing here is an error, a debt or a condition to go on.
+--no-bugs leaves the tracker alone: stability is then unknown.

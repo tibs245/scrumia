@@ -42,7 +42,8 @@ are its whole reach, and memory kept anywhere else is never asked about. An inde
 (`MEMORY.md`) is navigation rather than an entry, and draws nothing; neither does any
 other write. It runs after the write and refuses nothing — a project that does not install
 this module simply never sees it, and `scrumia-place` stays reachable by hand. It is
-silent without `jq`, and outside a directory holding `.scrumia/config.yaml`.
+silent outside a project holding `.scrumia/config.yaml`. Without the `scrumia` command it
+asks nothing, and says why at each such write.
 
 ## Settings it reads
 
@@ -53,6 +54,6 @@ marketplace: `trusted` (nothing to read) or `read` (a person reads at each updat
 ## What it expects to find
 
 A git repository, and the `scrumia` command: its published names run it, and say how to install it
-when it is missing. `jq`, for the hook alone. Outside a session, or when a declared module is not installed, `claude` on `PATH`, which says
+when it is missing. Outside a session, or when a declared module is not installed, `claude` on `PATH`, which says
 which modules are installed. A `gh`-authenticated remote if the tracker slot is filled by a GitHub-based module —
 degrades to "no issues, no board" rather than failing if it isn't.

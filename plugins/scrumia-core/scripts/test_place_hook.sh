@@ -159,12 +159,10 @@ out=$(jq -n --arg p "$BARE/.claude/agent-memory/some-agent/x.md" --arg cwd "$BAR
 check "AC-16 outside a ScrumIA composition it says nothing" \
   "$([ -z "$out" ] && [ $status -eq 0 ] && echo true || echo false)" "exit $status, out: $out"
 
-NO_JQ="$WORKDIR/no-jq"
-mkdir -p "$NO_JQ"
-for tool in cat dirname; do ln -s "$(command -v "$tool")" "$NO_JQ/$tool"; done
-out=$(write_payload "$ROLE_ENTRY" | hook env PATH="$NO_JQ" "$BASH" "$HOOK"); status=$?
-check "without jq it disables itself rather than the session" \
-  "$([ -z "$out" ] && [ $status -eq 0 ] && echo true || echo false)" "exit $status, out: $out"
+mkdir -p "$WORKDIR/nothing"
+out=$(write_payload "$ROLE_ENTRY" | hook env PATH="$WORKDIR/nothing" CLAUDE_PROJECT_DIR="$PROJECT" "$BASH" "$HOOK"); status=$?
+check "it needs no other program, jq included" \
+  "$([[ $out == *scrumia-place* ]] && [ $status -eq 0 ] && echo true || echo false)" "exit $status, out: $out"
 
 mkdir -p "$BARE/deep/deeper"
 out=$(jq -n --arg p "$BARE/.claude/agent-memory/some-agent/x.md" --arg cwd "$BARE/deep/deeper" \

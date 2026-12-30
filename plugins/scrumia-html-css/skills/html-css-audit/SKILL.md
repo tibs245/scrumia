@@ -17,7 +17,7 @@ Read the plugin's three rules, each in `rules/<name>.md`:
 
 Two lists sit beside them as references: `rules/element-catalog.md`, the current elements and what each is for, and `rules/element-obsolete-to-avoid.md`, opened when a tag in the code is not in the catalog.
 
-When `tests-query-by-role` is in scope, the run starts with the plugin's `bin/detect-vitest.sh`. If the detector returns 1, the rule is out of scope for this audit and the report says so.
+When `tests-query-by-role` is in scope, the run starts with the plugin's `bin/detect-vitest.sh`. For one app of several, run `scrumia detect vitest <folder of the app>`. If the detector returns 1 and prints no error, the rule is out of scope for this audit and the report says so. Any error it prints is no answer: relay it, and look for vitest in `package.json` yourself.
 
 ## Step 2 — Sweep, then look
 

@@ -51,7 +51,7 @@
 
 - `two-registers`: The plugin contributes three refusals to `implement` (opened by `scrumia-github-project` through `scrumia-ticket`) and, to `review` (through `scrumia-review`), two refusals: one that points at the audit skill, and `contrast-measured`. The default scope, React and SolidJS, is set by the project's composition. A finding against any of these rules names the source it cites.
 - `contribution-fields`: The three `implement` contributions are the refusals written in `rules/semantic-over-aria.md`, `rules/element-follows-purpose.md` and `rules/tests-query-by-role.md`; the contrast one, for `review`, is in `rules/contrast-incomplete-is-unmeasured.md`. Of the three, the first two are `required`; the `when` of the third is the script `bin/detect-vitest.sh`.
-- `conditional-on-vitest`: `tests-query-by-role` activates only when `bin/detect-vitest.sh` finds `vitest` in the project's `package.json` and at least one `*.test.ts(x)` file in the source tree. When it returns false the table omits the row. The other two rules are unconditional.
+- `conditional-on-vitest`: `tests-query-by-role` activates only when `bin/detect-vitest.sh`, which runs `scrumia detect vitest`, finds `vitest` in the project's `package.json` and at least one `*.test.ts(x)` file in the source tree. When it returns false the table omits the row. The other two rules are unconditional.
 
 ## Technical
 

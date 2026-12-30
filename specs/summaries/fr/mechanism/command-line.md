@@ -15,18 +15,20 @@
 - `version-is-checked` [45545283]: Un programme trop ancien est refusé, avec la façon de le mettre à jour.
 - `binary-found-in-order` [5773249e]: On peut dire quel programme utiliser. Sinon, ou s'il n'y est pas, il est cherché aux endroits habituels.
 - `refusals-by-exit-code` [9ec0a5b0]: Un programme absent, un trop ancien et une commande inconnue ont chacun leur code de sortie.
+- `hook-without-the-binary` [e44d8a43]: Sans le programme, un hook n'arrête rien et vous dit ce qu'il n'a pas contrôlé.
 - `published-for-each-system` [55afbc7d]: La commande est publiée pour Linux, ARM compris, macOS et Windows.
 - `released-with-the-binary` [ba2a751b]: Un module qui a besoin du programme n'arrive dans votre projet qu'une fois celui-ci publié.
 - `found-outside-a-session` [80d2bc27]: La commande trouve les modules même hors d'une session d'agent.
 - `one-tool-at-a-time` [218010ec]: Les outils sont déplacés un par un, et l'ancien script n'est pas gardé.
 - `small-scripts-too` [8e5aefb0]: Les petits scripts sont déplacés aussi.
 - `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
-- `nothing-else-installed` [e4aca76d]: Avec le programme et Git seuls, un outil répond.
+- `nothing-else-installed` [869582f3]: Avec le programme et Git seuls, un outil répond.
 - `found-from-the-help` [e11c170d]: Chaque commande figure dans l'aide, avec un exemple sauf sous `scrumia spec`.
 - `no-module-answers` [9e590e45]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
 - `same-outside-a-session` [df5b2869]: Hors d'une session, on obtient les mêmes règles.
 - `binary-absent` [e463bbe5]: Sans le programme, on vous dit comment l'installer.
+- `hook-lets-through` [c5dc6f87]: Sans le programme, le fichier est écrit et on vous dit qu'il n'a pas été contrôlé.
 - `older-binary-refuses` [bf691dd9]: Un programme trop ancien refuse et dit comment le mettre à jour.
 - `binary-found` [40daaca0]: Le programme est trouvé même derrière un script du même nom.
 - `spec-under-both-names` [2511e8a0]: `scrumia spec` et `scrumia-spec` répondent pareil.

@@ -1,25 +1,42 @@
 #!/usr/bin/env bash
-set -uo pipefail
+# Runs the `scrumia` command, which is compiled and therefore installed apart from this module.
+set -euo pipefail
 
-CONFIG="${SCRUMIA_CONFIG:-.scrumia/config.yaml}"
-if [ -f "$CONFIG" ]; then
-  ROOT=$(dirname -- "$CONFIG")
-else
-  ROOT="."
-fi
+name=detect-vitest.sh
+needs=1.0.1 # the oldest `scrumia` this module accepts
+words=(detect vitest) # what `scrumia` is asked when this name is run
 
-[ -f "$ROOT/package.json" ] || exit 1
+# Nothing but the shell itself is started on the way: this runs often, and where little is installed.
+here=${BASH_SOURCE[0]}
+[[ $here == */* ]] || here=./$here
+module=$(CDPATH='' cd -P -- "${here%/*}/.." && pwd)
 
-if ! grep -q '"vitest"\s*:' "$ROOT/package.json" 2>/dev/null; then
-  exit 1
-fi
+# A script is this launcher, or another copy of it: it would call itself for ever.
+compiled() {
+  [ -f "$1" ] && [ -x "$1" ] || return 1
+  local start=""
+  LC_ALL=C IFS= read -r -n 2 start 2>/dev/null <"$1" || true
+  [ "$start" != '#!' ]
+}
 
-# Skip caches and VCS so a stray fixture under node_modules does not count.
-if find "$ROOT" \
-     \( -name node_modules -o -name .git -o -name dist -o -name build -o -name .next \) \
-     -prune -o \( -name '*.test.ts' -o -name '*.test.tsx' \) -print \
-     -quit 2>/dev/null | grep -q .; then
-  exit 0
-fi
+candidates=()
+[ -n "${SCRUMIA_BIN:-}" ] && candidates+=("$SCRUMIA_BIN")
+while IFS= read -r found; do candidates+=("$found"); done < <(type -aP scrumia 2>/dev/null || true)
+candidates+=("${CARGO_HOME:-${HOME:-}/.cargo}/bin/scrumia")
 
-exit 1
+for binary in "${candidates[@]}"; do
+  compiled "$binary" || continue
+  exec "$binary" --called-from "$module" --called-as "$name" --needs "$needs" ${words[@]+"${words[@]}"} "$@"
+done
+
+[ -z "${SCRUMIA_BIN:-}" ] || echo "$name: SCRUMIA_BIN is $SCRUMIA_BIN, which is not a program built for this machine." >&2
+echo "$name: the command \`scrumia\` is not installed on this machine. Download it, and put it in a folder of the PATH:
+
+  https://github.com/tibs245/scrumia/releases/latest
+
+or, with Rust and Node 22 on this machine:
+
+  cargo install --git https://github.com/tibs245/scrumia scrumia
+
+or point SCRUMIA_BIN at a build of it. How, for each system: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it" >&2
+exit 127

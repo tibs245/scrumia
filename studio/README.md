@@ -5,7 +5,7 @@ Experimental. Reads the specs written as composed bricks in `specs/`, and, in a 
 | Directory | What it is |
 |---|---|
 | `cli/` | The `scrumia` command: it reads the words and prints. One file for each command, in `src/commands/`. |
-| `composition/`, `module-check/`, `tracker/`, `model-choice/`, `code/` | A library for each domain, with what its commands know. |
+| `composition/`, `module-check/`, `tracker/`, `model-choice/`, `code/`, `hooks/` | A library for each domain, with what its commands know. |
 | `engine/` | The library of the specs, and `scrumia-spec`, the second name of `scrumia spec`. No system dependency. |
 | `ui/` | The interface, in React: [Panda CSS](https://panda-css.com) for its styles, on the values of `design/tokens.css`; [Ark UI](https://ark-ui.com) for what needs a keyboard and a focus; [TanStack](https://tanstack.com) Query, Form and Charts; [Motion](https://motion.dev). Its words in French are in `src/lib/`, its icons come from [Lucide](https://lucide.dev) ([ISC licence](ui/icons-LICENSE.txt)). |
 | `app/` | The window (Tauri 2) on that interface. |
@@ -23,7 +23,7 @@ cargo build --manifest-path studio/Cargo.toml
 studio/target/debug/scrumia --help
 ```
 
-A module publishes a name that starts this command, such as [`bin/scrumia`](../plugins/scrumia-core/bin/scrumia): `needs` is the oldest version it accepts, `words` the command it stands for. The command is told that name: a former one, such as `scrumia-module`, keeps its own help and refusals. A `run` set on a command that has others under it, such as `module`, also gets what names none of them, no word included: it answers for both names. `SCRUMIA_BIN` makes it run your build.
+A module publishes a name that starts this command, such as [`bin/scrumia`](../plugins/scrumia-core/bin/scrumia): `needs` is the oldest version it accepts, `words` the command it stands for. The command is told that name: a former one, such as `scrumia-module`, keeps its own help and refusals. A hook is started the same way, but lets the write through without the binary, and says why: `tools/test_scrumia_command.py` lists them. A `run` set on a command that has others under it, such as `module`, also gets what names none of them, no word included: it answers for both names. `SCRUMIA_BIN` makes it run your build.
 
 To port a tool, write its logic in the library of its domain, which gives the text to print, JSON included, and its `run` in its file of `cli/src/commands/`, then run its tests against the binary before its script is replaced:
 

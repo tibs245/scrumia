@@ -12,6 +12,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   for the fix below and for two ticket numbers at once, now refused. `jq`, `yq`, PyYAML and
   `scrumia-extends` are no longer needed for it. The GitHub CLI still is, to read a ticket.
 - `scrumia-sprint` and `scrumia-sprint-fast` leave out a ticket that gets no model, and say why.
+- `scrumia-sprint` no longer needs `jq`.
+### Removed
+- **Breaking.** `scripts/pick-model.sh`, deprecated in 0.5.0: run `scrumia-pick-model`.
 ### Fixed
 - **Breaking.** A ticket that cannot be read gets no model: `scrumia-pick-model` answers `ok: false` and
   exits 1. It answered the `unlabeled` model, as if the ticket carried no label, when the ticket did not

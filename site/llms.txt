@@ -30,7 +30,6 @@ Change nothing yet. Check, and say in one list what is missing and what is lost 
 
 - `git`, and a git repository. Without one, offer `git init`.
 - The `scrumia` command (`scrumia --version`): the modules cannot be read without it. How to install it: https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it
-- `jq`, and `yq` or Python 3 with PyYAML: only for tickets and the choice of the model.
 - `gh`, signed in: only for tickets and reviews on GitHub.
 - A clean `git status`. If it is not, ask the person to record their work first, so that yours can be told apart.
 

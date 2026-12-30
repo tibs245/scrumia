@@ -13,18 +13,20 @@
 - `version-is-checked` [91dcb296]: A program too old is refused, with the way to update it.
 - `binary-found-in-order` [a26d674d]: You can say which program to use. Otherwise, or if that one is not there, it is looked for in the usual places.
 - `refusals-by-exit-code` [1bdb5ed9]: A missing program, one too old and an unknown command each have their own exit code.
+- `hook-without-the-binary` [9aa205b5]: Without the program, a hook stops nothing and tells you what it did not check.
 - `published-for-each-system` [61f2d174]: The command is published for Linux, including ARM, macOS and Windows.
 - `released-with-the-binary` [2e42f328]: A module needing the program reaches your project only once the program is published.
 - `found-outside-a-session` [66931420]: The command finds the modules even outside an agent's session.
 - `one-tool-at-a-time` [38c19308]: Tools are moved one at a time, and the old script is not kept.
 - `small-scripts-too` [1fa0e0ff]: The small scripts are moved too.
 - `same-answer` [0b4de961]: A moved tool gives the same results as before.
-- `nothing-else-installed` [387a68be]: With the program and Git alone, a tool answers.
+- `nothing-else-installed` [536573cc]: With the program and Git alone, a tool answers.
 - `found-from-the-help` [e447728e]: Every command is listed in the help, with an example except under `scrumia spec`.
 - `no-module-answers` [03bc5cc6]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
 - `same-outside-a-session` [680b3996]: Outside a session, you get the same rules.
 - `binary-absent` [0096b1eb]: Without the program, you are told how to install it.
+- `hook-lets-through` [59ecff87]: Without the program, the file is written and you are told it was not checked.
 - `older-binary-refuses` [d1051d62]: A program too old refuses and says how to update it.
 - `binary-found` [9503a638]: The program is found even behind a script of the same name.
 - `spec-under-both-names` [7cd38e0d]: `scrumia spec` and `scrumia-spec` answer the same.

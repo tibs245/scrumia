@@ -29,12 +29,12 @@
 - `exemption` [d447b829]: La dispense de l'autorité permet de mesurer sans consentement, si ses conditions sont réunies.
 - `catalogue, template` [427043e2]: La liste fermée des événements et de leurs valeurs, et l'adresse dont la partie variable est remplacée par un repère.
 - `implement-entries, review-entries` [6ea266be]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
-- `detector-command` [751e653c]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
+- `detector-command` [64703ded]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
 - `layout` [6e42f6ca]: Le module garde tout dans son dossier : règles, script, audit, fiches de description et journal des changements.
 - `detector-limit` [7f67ccc9]: Le détecteur lit du texte seulement : un appel passé par un alias lui échappe, et l'audit le signale.
 - `dated-by-the-audit` [4f53c452]: L'audit demande quand les textes de l'autorité ont été relus pour la dernière fois. Sans réponse, le projet les relit avant que ses réponses comptent.
 - `event-outside-the-catalogue` [0ee91811]: Un événement du code absent de la liste est signalé avec son fichier et sa règle.
-- `call-outside-the-module` [58c5498e]: Le script signale chaque page hors du module qui appelle la file, et sort avec le code 3.
+- `call-outside-the-module` [6aaa7d66]: Le script signale chaque page hors du module qui appelle la file, et sort avec le code 3.
 - `raw-address` [2460ba55]: Une adresse envoyée avec sa requête, son fragment ou sa partie variable, ou lue par le traqueur, est signalée.
 - `literal-identifier-or-ignored-signal` [4eccb1af]: Un identifiant écrit en dur, ou un traceur chargé malgré le signal du navigateur, est signalé. Un identifiant vide ne l'est pas.
 - `opt-out-too-short` [17f71733]: Un refus plus court que la mesure, un envoi malgré un marqueur illisible, ou un contrôle absent de la politique, est signalé.

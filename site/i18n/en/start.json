@@ -18,7 +18,7 @@
   "before1": "The agents work in it. The commands of this page are typed there",
   "before2": "Your project has to be a git repository",
   "before3": "Signed in, for tickets and reviews on GitHub. Without it you lose those, nothing else",
-  "before4": "For the check that keeps progress out of the repository",
+  "before4": "The command that finds the modules and reads their settings. Without it, step 2 stops",
   "before_note": "Step 2 checks all of this, and tells you what is missing.",
   "install_title": "Five steps",
   "step1_title": "Add ScrumIA to Claude Code",
