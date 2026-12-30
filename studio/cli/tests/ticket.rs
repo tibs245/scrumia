@@ -64,6 +64,13 @@ fn without_a_tracker_every_ticket_command_says_so() {
         assert!(out.starts_with("{\"ok\":false,\"error\":\"this project has no tracker: "), "{asked:?}: {out}");
     }
     assert!(!without.join("moved").exists());
+    std::fs::remove_file(without.join("gh")).unwrap();
+    let (_, out, _) = told(&without, NEW, &["doctor"]);
+    assert!(out.contains("no tracker"), "a `gh` that is missing is not what to repair first: {out}");
+
+    let unsourced = project("unsourced", "project: { repo: acme/shop }\nmodules: { scrumia-github-project: {} }\n");
+    let (_, out, err) = told(&unsourced, NEW, &["read"]);
+    assert!(out.contains("no tracker") && err.contains("'scrumia-github-project' is not a declaration"), "{out}{err}");
 }
 
 #[test]
@@ -97,7 +104,9 @@ fn the_former_name_keeps_its_help_and_its_refusals() {
     let (code, out, usage) = told(&here, FORMER, &[]);
     assert_eq!((code, out.as_str()), (2, ""));
     assert!(usage.starts_with("scrumia-board <command> [args]\n"), "{usage}");
-    for asked in [&["--help"][..], &["refund"], &["find"], &["move", "4"], &["read", "x"], &["read", "--help"], &["bugs", "a", "b"]] {
+    for asked in
+        [&["--help"][..], &["refund"], &["find"], &["move", "4"], &["read", "x"], &["read", "--help"], &["bugs", "a", "b"], &["model", "4"]]
+    {
         assert_eq!(told(&here, FORMER, asked), (2, String::new(), usage.clone()), "{asked:?}");
     }
     // They waited for ever before.
@@ -141,4 +150,11 @@ fn both_names_give_one_answer_from_the_configured_board() {
     assert_eq!(told(&here, NEW, &["find", "4", "--json"]), new);
     let former = told(&here, FORMER, &["find", "4"]);
     assert_eq!((former.0, former.1), (new.0, new.1));
+
+    // Declared twice, it is the same one for both.
+    let first = "modules:\n  \"zed/z:scrumia-github-project\": { params: { project_number: 1 } }\n";
+    let two = project("two", &COMPOSED.replace("modules:\n", first).replace("local:", "acme/a:"));
+    let new = told(&two, NEW, &["find", "4"]);
+    assert!(new.1.contains("\"item_id\": \"I\""), "{new:?}");
+    assert_eq!(told(&two, FORMER, &["find", "4"]).1, new.1);
 }

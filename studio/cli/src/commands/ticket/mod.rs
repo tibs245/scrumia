@@ -41,7 +41,7 @@ const MOVE: Command = Command {
 
 const READY: Command = Command {
     name: "ready",
-    says: "The tickets that can start now",
+    says: "The tickets ready for dev",
     example: "scrumia ticket ready",
     does: Does::RunWithItsHelp(|call| answer(call, &READY_ASKED)),
     under: &[],

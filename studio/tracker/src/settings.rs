@@ -3,7 +3,7 @@
 use crate::json::text;
 use crate::{Module, Notes};
 use composition::report::{self, Line};
-use composition::{Composition, Configuration, Nest, Place, Unreadable};
+use composition::{signed, Composition, Configuration, Nest, Place, Unreadable};
 use serde_json::{Map, Value};
 
 /// The module this library answers for, and where it is published.
@@ -40,13 +40,8 @@ impl Settings {
         let resolved = match module {
             Module::At(root) => match Configuration::read(place) {
                 Ok(read) => {
-                    let key = read.key_of(root).unwrap_or_default();
-                    if key.is_empty() {
-                        notes.push(format!(
-                            "cannot derive this module's key from {} or its own manifest — resolving without its params: layer",
-                            place.config.display()
-                        ));
-                    }
+                    let (name, source) = signed(root);
+                    let key = read.key_of(&name, &source);
                     let resolved = Board::read(&read, &key, &repository);
                     // Its callers were always told which layers answered.
                     let from = report::settings(&read, &key, "", &nests()).map(|a| a.lines).unwrap_or_default();
@@ -57,12 +52,12 @@ impl Settings {
                 Err(why) => Err(unresolved(MODULE, &why)),
             },
             Module::Composed => match composed(place) {
-                Ok(Some((read, key))) => {
-                    let resolved = Board::read(&read, &key, &repository);
+                Ok((read, key)) => {
+                    let resolved = key.map(|key| Board::read(&read, &key, &repository));
+                    // They may say why a tracker that is written there is not one.
                     notes.extend(read.notes);
-                    resolved
+                    resolved.ok_or_else(|| no_tracker(place))?
                 }
-                Ok(None) => return Err(no_tracker(place)),
                 Err(why) => Err(unresolved(MODULE, &why)),
             },
         };
@@ -91,21 +86,21 @@ fn no_tracker(place: &Place) -> String {
     )
 }
 
-/// The configuration that composes the tracker, and the key it is under.
-fn composed(place: &Place) -> Result<Option<(Configuration, String)>, Unreadable> {
+/// The configuration, and the key the tracker is under when it composes one.
+fn composed(place: &Place) -> Result<(Configuration, Option<String>), Unreadable> {
     let key = |read: &Configuration| {
-        let declared = read.project.iter().find(|d| d.module == MODULE && !d.is_refused())?;
+        let declared = read.project.iter().filter(|d| d.module == MODULE && !d.is_refused()).min_by_key(|d| &d.key)?;
         // A name alone says no source, and what a machine sets is under the whole key.
         Some(if declared.retired { PUBLISHED.into() } else { declared.key.clone() })
     };
     let written = Configuration::read(place)?;
     if let Some(key) = key(&written) {
-        return Ok(Some((written, key)));
+        return Ok((written, Some(key)));
     }
     // It may come along with a module that is declared, which only finding the modules says.
     let read = Composition::read(place)?.configuration;
     let key = key(&read);
-    Ok(key.map(|key| (read, key)))
+    Ok((read, key))
 }
 
 impl Repository {
