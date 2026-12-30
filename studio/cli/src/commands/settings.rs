@@ -1,4 +1,4 @@
-use super::rules::{answered, app, helped, misused, read_here, Words};
+use super::rules::{answered, app, helped, misused, Words};
 use crate::command::{Call, Command, Does};
 use ::composition::{report, Configuration, Nest, Place, Unreadable};
 use std::process::ExitCode;
@@ -33,14 +33,9 @@ fn run(call: Call) -> ExitCode {
     answered(NAME, answer)
 }
 
-/// What the project wrote is enough, unless the module came along with another: only finding the
-/// modules says so.
+/// What the project wrote, with what it has to say of the way it is written.
 pub(super) fn read(name: &str, key: impl Fn(&Configuration) -> String) -> Result<Configuration, Unreadable> {
-    let written = Configuration::read(&Place::of("".as_ref()))?;
-    let key = key(&written);
-    if !key.is_empty() && !written.declarations().any(|d| d.key == key) {
-        return read_here(name).map(|read| read.configuration);
-    }
-    written.notes.iter().for_each(|note| eprintln!("{name}: {note}"));
-    Ok(written)
+    let read = Configuration::declaring(&Place::of("".as_ref()), key)?;
+    read.notes.iter().for_each(|note| eprintln!("{name}: {note}"));
+    Ok(read)
 }

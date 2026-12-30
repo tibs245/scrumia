@@ -5,8 +5,6 @@ import type { Tone } from "~/ui/Tag";
 export const USED_FOR: Record<string, [title: string, what: string]> = {
   git: ["Git", "Keeps the history. Without it: no branches, nothing recorded, nothing sent."],
   claude: ["Claude Code", "Finds, installs and updates the modules, and translates a decision when you ask."],
-  jq: ["Reading the modules", "Reads what the modules of a project bring. Without it, the studio shows the specs alone."],
-  yq: ["Reading the settings", "Reads the settings of a project. Without it, its modules do not show."],
 };
 export const STATES: Record<Tool["state"], [label: string, tone: Tone, icon: string, todo: string]> = {
   ready: ["Ready", "done", "check", ""],

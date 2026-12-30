@@ -97,12 +97,6 @@ export const FR: Record<string, string> = {
     "Garde l'historique. Sans lui\u00a0: pas de branches, rien d'enregistré, rien d'envoyé.",
   "Finds, installs and updates the modules, and translates a decision when you ask.":
     "Trouve, installe et met à jour les modules, et traduit une décision quand vous le demandez.",
-  "Reading the modules": "Lire les modules",
-  "Reads what the modules of a project bring. Without it, the studio shows the specs alone.":
-    "Lit ce que les modules d'un projet apportent. Sans elle, le studio ne montre que les specs.",
-  "Reading the settings": "Lire les réglages",
-  "Reads the settings of a project. Without it, its modules do not show.":
-    "Lit les réglages d'un projet. Sans elle, ses modules n'apparaissent pas.",
   "Not found": "Introuvable",
   "Too old": "Trop ancien",
   "Type this in a terminal, then come back here:": "Tapez ceci dans un terminal, puis revenez ici\u00a0:",

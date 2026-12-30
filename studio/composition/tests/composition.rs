@@ -114,6 +114,7 @@ fn outside_a_session_claude_code_says_where_the_modules_are() {
     let alone = Composition::read(&shop.place()).unwrap();
     assert!(alone.notes.iter().any(|n| n.contains("did not answer")), "{:?}", alone.notes);
     assert!(alone.bindings().iter().all(|b| b.state == State::Absent));
+    assert!(alone.unlisted && !outside.unlisted && !within.unlisted);
 }
 
 #[test]

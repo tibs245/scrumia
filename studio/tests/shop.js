@@ -55,8 +55,7 @@ function prepare() {
 function exported(name) {
   const plugins = path.join(__dirname, "../../plugins");
   const page = path.join(at, `${name}.html`);
-  const PATH = [path.join(plugins, "scrumia-core/bin"), process.env.PATH].join(path.delimiter);
-  execFileSync(engine, ["export", page], { cwd: shop, stdio: "pipe", env: { ...process.env, PATH, SCRUMIA_MODULE_DIR: plugins } });
+  execFileSync(engine, ["export", page], { cwd: shop, stdio: "pipe", env: { ...process.env, SCRUMIA_MODULE_DIR: plugins } });
   return page;
 }
 

@@ -76,36 +76,17 @@ jobs:
           if [ -n "$missing" ]; then echo "::notice::Not signed by Apple: these secrets are not set:$missing"; exit 0; fi
           for n in $names; do { echo "$n<<__end__"; printf '%s\n' "${!n}"; echo __end__; } >> "$GITHUB_ENV"; done
           echo "APPLE_SIGNING_IDENTITY=Developer ID Application" >> "$GITHUB_ENV"
-      - name: Build the reader that comes with it
-        env:
-          VERSION: 3.2.0
-        run: |
-          host=$(rustc -vV | sed -n 's/^host: //p'); mkdir -p studio/app/bin; [ "$RUNNER_OS" = Windows ] && end=.exe || end=""
-          for t in $([ "$RUNNER_OS" = macOS ] && echo x86_64-apple-darwin aarch64-apple-darwin || echo "$host"); do
-            cargo install jaq --version "$VERSION" --locked --target "$t" --root "$RUNNER_TEMP/$t"
-            cp "$RUNNER_TEMP/$t/bin/jaq$end" "studio/app/bin/scrumia-jq-$t$end"
-          done
-          [ "$RUNNER_OS" != macOS ] || lipo -create -output studio/app/bin/scrumia-jq-universal-apple-darwin studio/app/bin/scrumia-jq-{x86_64,aarch64}-apple-darwin
-      - name: Check that it answers as the usual one does
-        if: runner.os == 'Linux'
-        # The way of Windows too, which passes what is long through files.
-        run: |
-          mkdir reader && cp studio/engine/src/reader/* reader/ && chmod +x reader/*
-          export SCRUMIA_JQ=$(ls "$PWD"/studio/app/bin/scrumia-jq-*) PATH="$PWD/reader:$PATH"
-          cargo build --manifest-path studio/Cargo.toml -p scrumia
-          python3 tools/test_scrumia_extends.py
-          OS=Windows_NT python3 tools/test_scrumia_extends.py
       - name: Pack the window
         working-directory: studio/app
         # The page is written there by the build itself, but the folder is looked for before.
         run: |
           mkdir -p dist
-          npx --yes @tauri-apps/cli@2.13.1 build --config tauri.pack.conf.json ${{ matrix.target && format('--target {0}', matrix.target) }}
+          npx --yes @tauri-apps/cli@2.13.1 build ${{ matrix.target && format('--target {0}', matrix.target) }}
       - name: Open it, and read a project in it
         if: runner.os == 'Windows'
         # The same program with a door for the trial. The packages are made: they do not have it.
         run: |
-          (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.pack.conf.json --config tauri.trial.conf.json)
+          (cd studio/app && npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config tauri.trial.conf.json)
           mkdir -p shots
           node studio/tests/opens.js studio/target/release/scrumia-studio.exe shots
       - name: Open it as with a click, and take a picture

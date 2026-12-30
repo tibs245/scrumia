@@ -1,10 +1,9 @@
 //! What a module from elsewhere tells the agents, for a person to read before they follow it.
-//! `scrumia-core` says what waits and keeps the yes: the agents ask it the same thing.
+//! The library of the composition says what waits and keeps the yes, for the agents as for here.
 
-use crate::module::{ask, run};
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use std::path::{Path, PathBuf};
+use composition::{Composition, Place, Refused};
+use serde::Serialize;
+use std::path::Path;
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Unread {
@@ -32,22 +31,6 @@ pub struct Said {
     pub hides: bool,
 }
 
-#[derive(Deserialize)]
-struct Row {
-    key: String,
-    module: String,
-    root: PathBuf,
-    known: bool,
-    files: Value,
-    changed: Vec<Moved>,
-    mark: String,
-}
-#[derive(Deserialize)]
-struct Moved {
-    path: String,
-    is: String,
-}
-
 /// Left alone: the joiner and the selectors that make up a picture, and a mark that opens a file.
 fn is_hidden(c: char) -> bool {
     matches!(c, '\u{ad}' | '\u{200b}' | '\u{200c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'
@@ -65,9 +48,8 @@ fn rank(name: &str) -> bool {
     !(name.ends_with(".md") || name == "extends.json")
 }
 
-pub fn read_rows(answer: &str) -> Result<Vec<Unread>, String> {
-    let rows: Vec<Row> = serde_json::from_str(answer).map_err(|e| format!("What waits to be read could not be listed: {e}"))?;
-    let one = |row: Row| {
+pub fn read_rows(rows: Vec<composition::Unread>) -> Vec<Unread> {
+    let one = |row: composition::Unread| {
         let mut texts: Vec<Said> = row
             .changed
             .into_iter()
@@ -80,25 +62,24 @@ pub fn read_rows(answer: &str) -> Result<Vec<Unread>, String> {
             })
             .collect();
         texts.sort_by(|a, b| (rank(&a.name), &a.name).cmp(&(rank(&b.name), &b.name)));
-        Unread { key: row.key, module: row.module, known: row.known, sound: !row.files.is_null(), mark: row.mark, texts }
+        Unread { key: row.key, module: row.module, known: row.known, sound: row.files.is_some(), mark: row.mark, texts }
     };
-    Ok(rows.into_iter().map(one).collect())
+    rows.into_iter().map(one).collect()
+}
+
+fn read(root: &Path) -> Result<Composition, String> {
+    Composition::read(&Place::of(root)).map_err(|e| e.to_string())
 }
 
 pub fn all(root: &Path) -> Result<Vec<Unread>, String> {
-    read_rows(&ask(root, &["--unread", "--json"], &[])?)
+    Ok(read_rows(read(root)?.unread))
 }
 
 /// A yes to what was shown. What moved meanwhile is refused, and asked about again.
 pub fn accept(root: &Path, key: &str, mark: &str) -> Result<(), String> {
-    const TOOL: &str = "scrumia-accept-module";
-    let out = run(TOOL, "`scrumia-core`", root, &[key, "--seen", mark, "--said", "Read in ScrumIA Studio"], &[])?;
-    if out.status.success() {
-        return Ok(());
-    }
-    let why = String::from_utf8_lossy(&out.stderr);
-    if why.contains("has changed since it was shown") {
-        return Err("Nothing was kept: this module has changed since it was shown. Read it again.".into());
-    }
-    Err(why.trim().to_string())
+    let kept = composition::accept(&read(root)?, key, "Read in ScrumIA Studio", Some(mark), &composition::today());
+    kept.map(|_| ()).map_err(|why| match why {
+        Refused::Changed(_) => "Nothing was kept: this module has changed since it was shown. Read it again.".into(),
+        why => why.to_string(),
+    })
 }

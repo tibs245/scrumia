@@ -3077,6 +3077,7 @@ dependencies = [
 name = "scrumia-spec"
 version = "1.0.1"
 dependencies = [
+ "composition",
  "rustls",
  "serde",
  "serde-saphyr",

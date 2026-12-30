@@ -42,7 +42,7 @@ put("machine/market/net/.claude-plugin/plugin.json", '{ "name": "net", "version"
 put("specs/bricks/feature/window-lost.md", "# Loses a rule in the window test\n\n- area: Specs and studio\n- uses: left:constraint/calm\n\n## Why\n\n- `value`: For this test.\n\n## Criteria\n\n- `holds` (limit): Given this test, when it runs, then it holds. Test: `window.js`.\n");
 // A GitHub that is only this server: it wants the key `gh` holds, and gives two pages.
 const plugins = path.join(__dirname, "../../plugins");
-fs.symlinkSync(path.join(plugins, "scrumia-github-project"), path.join(project, "modules/scrumia-github-project"));
+for (const name of ["scrumia-core", "scrumia-github-project"]) fs.symlinkSync(path.join(plugins, name), path.join(project, "modules", name));
 const card = (number, title, status, { labels = [], ...more } = {}) => ({ isArchived: false, fieldValueByName: { name: status }, content: { __typename: "Issue", number, title, url: `https://github.com/acme/shop/issues/${number}`, body: "", state: "OPEN", stateReason: null, milestone: null, labels: { nodes: labels }, ...more } });
 let cards = [];
 const heard = [];
@@ -103,7 +103,7 @@ const address = "https://github.com/acme/shop";
 git(project, "remote", "add", "origin", address);
 git(project, "config", `url.${origin_}.insteadOf`, address);
 git(project, "fetch", "origin");
-const PATH = [path.join(project, "bin"), path.join(plugins, "scrumia-core/bin"), process.env.PATH].join(path.delimiter);
+const PATH = [path.join(project, "bin"), process.env.PATH].join(path.delimiter);
 // Its own settings folder: a test never touches the preferences of whoever runs it.
 const settings = path.join(project, "settings");
 let session, js, until, click, type, press, shows, go, shot;

@@ -135,8 +135,6 @@ jobs:
   window:
     # Ubuntu 26.04 no longer packages webkit2gtk-driver, which the window test needs.
     runs-on: ubuntu-24.04
-    env:
-      SCRUMIA_BIN: ${{ github.workspace }}/studio/target/debug/scrumia
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -161,7 +159,7 @@ jobs:
       - name: Open every screen of the exported page
         run: |
           cargo build --manifest-path studio/Cargo.toml --workspace
-          PATH="$PWD/plugins/scrumia-core/bin:$PATH" SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
+          SCRUMIA_MODULE_DIR="$PWD/plugins" studio/target/debug/scrumia-spec export "$RUNNER_TEMP/studio.html"
           NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/page.js "$RUNNER_TEMP/studio.html"
       - name: Read the contracts and the data of the example shop
         run: NODE_PATH="$RUNNER_TEMP/node_modules" node studio/tests/shop.js studio/target/debug/scrumia-spec
