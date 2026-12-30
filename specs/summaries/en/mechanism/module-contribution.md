@@ -15,7 +15,7 @@
 - `files` [3f98fc14]: The module declares its parts in `studio.json`, maturity among them, with its bricks and their summaries in each language. The project sets its own under `settings.studio`.
 - `says-of-itself` [18432eb6]: A module says what it is for, its commands and its settings, in each language.
 - `look` [8a4dd673]: Each module gives an icon and a colour. Without them, or if unknown, it shows in grey.
-- `same-answer-as-the-agents` [02614ca8]: Modules and settings are read by the code of the agents' command, so they never disagree. A window opened by hand asks Claude Code where they are, and updates when the configuration changes.
+- `same-answer-as-the-agents` [180c969b]: Modules and settings are read by the code of the agents' command, so they never disagree. A window opened by hand asks Claude Code where they are, and updates when the configuration changes or while something could not be read.
 - `absent-leaves-no-trace` [154b41f9]: A project with no module, and naming nothing itself, asks no tool anything and shows no part.
 - `unknown-part-is-said` [09c56055]: A module asking for a part this studio lacks is named with it, and everything else shows.
 - `not-installed-is-said` [4d1aa792]: A module declared but absent from this machine is named once, and a feature including one of its bricks is an error the check reports.

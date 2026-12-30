@@ -43,7 +43,7 @@
 
 ### parts
 
-- `same-answer-as-the-agents` answers `duplication`: The modules and the settings are read by the library of the `scrumia` command, which agents use, so the two never disagree. A window opened by a person has no plugin on its `PATH`: the library asks `claude plugin list` where they are. The window asks again when the configuration of the project moves, or when it is opened again.
+- `same-answer-as-the-agents` answers `duplication`: The modules and the settings are read by the library of the `scrumia` command, which agents use, so the two never disagree. A window opened by a person has no plugin on its `PATH`: the library asks `claude plugin list` where they are. The window asks again when the configuration of the project moves, when it is opened again, and as long as something could not be read.
 
 ## Criteria
 

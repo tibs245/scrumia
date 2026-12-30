@@ -17,7 +17,7 @@
 - `files` [c25c8873]: Le module déclare ses pièces dans `studio.json`, dont la maturité, avec ses briques et leurs résumés par langue. Le projet règle les siennes sous `settings.studio`.
 - `says-of-itself` [292b4217]: Un module dit à quoi il sert, ses commandes et ses réglages, dans chaque langue.
 - `look` [72220365]: Chaque module donne une icône et une couleur. Sans elles, ou si elles sont inconnues, il apparaît en gris.
-- `same-answer-as-the-agents` [4aae5fe7]: Les modules et réglages sont lus par le code de la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main demande à Claude Code où ils sont, et les relit au changement de configuration.
+- `same-answer-as-the-agents` [3b7c8e9b]: Les modules et réglages sont lus par le code de la commande des agents, pour ne jamais diverger. Une fenêtre ouverte à la main demande à Claude Code où ils sont, et les relit au changement de configuration, ou tant que quelque chose n'a pas pu être lu.
 - `absent-leaves-no-trace` [e70d5a3f]: Un projet sans module, et sans rien nommer lui-même, ne demande rien à aucun outil et n'affiche aucune pièce.
 - `unknown-part-is-said` [6f69d161]: Un module qui demande une pièce absente de ce studio est nommé avec elle, et tout le reste s'affiche.
 - `not-installed-is-said` [d2254bf1]: Un module déclaré mais absent de cette machine est nommé une fois, et une fonctionnalité qui inclut une de ses briques est une erreur que le contrôle signale.
