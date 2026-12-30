@@ -3,8 +3,10 @@
 - `commands-by-need` [4d70b045]: Commands are named after what you want to do. You learn one name. `hook` is for the modules, not for you.
 - `help-at-every-level` [628ac49e]: Each level of help says what it does and what comes under it.
 - `readable-by-an-agent` [947c63e3]: Answers can be read by a program, and an error says what to run next.
-- `one-check` [27a8a4bc]: One command runs every check before sending work.
-- `says-why` [016d8252]: One command says what is wrong with the installation and how to repair it.
+- `one-check` [d343ceec]: One command, `scrumia check`, runs every check before sending work and says what to run next.
+- `nothing-to-check-is-no-fault` [8aed8387]: What your project does not have is skipped, and is no fault.
+- `says-why` [2aa70d5a]: One command, `scrumia doctor`, says what is missing on your machine, why, and how to repair it. It changes nothing.
+- `check-and-doctor-differ` [27c7c214]: A module missing from your machine is for the second command to say: it does not stop you from sending work.
 - `through-the-composed-module` [1dc400d7]: A ticket command goes through the tracker your project chose, and says when there is none.
 - `a-tracker-declares-its-command` [4bf27439]: A tracker from another author says which of its commands answers. Two answers are refused.
 - `a-library-for-each-domain` [895dbcf1]: The logic lives in shared parts, which the studio uses too.
@@ -22,6 +24,11 @@
 - `same-answer` [0b4de961]: A moved tool gives the same results as before.
 - `nothing-else-installed` [536573cc]: With the program and Git alone, a tool answers.
 - `found-from-the-help` [e447728e]: Every command is listed in the help, with an example except under `scrumia spec`.
+- `one-check-fails` [5619085d]: The check that fails is named, with what to run next, and the others still run.
+- `nothing-to-check` [dac1ddf0]: With nothing to check, nothing fails.
+- `repair-is-named` [80b3c3f9]: Each missing thing comes with its reason and its repair.
+- `no-tracker-is-no-fault` [0fef02f0]: Having no tracker is no fault. One that does not answer is.
+- `json-everywhere` [b31a5ab5]: Every answer about your modules can be read by a program.
 - `no-module-answers` [03bc5cc6]: Without a tracker, a ticket command says so.
 - `other-tracker` [371a20fd]: A tracker from another author answers ticket commands.
 - `same-outside-a-session` [680b3996]: Outside a session, you get the same rules.

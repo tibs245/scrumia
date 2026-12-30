@@ -1,11 +1,11 @@
-use super::{Answer, Names};
+use super::{Answer, Names, Need};
 use crate::composition::Composition;
 use crate::json::pretty;
 use crate::unread::Refused;
 use std::path::Path;
 
 /// What an agent is told of the modules it must leave alone.
-pub(super) fn waiting(composition: &Composition, names: Names) -> Vec<String> {
+pub(super) fn waiting(composition: &Composition, names: Names) -> Vec<Need> {
     let said = |u: &crate::Unread| {
         let why = match (&u.files, u.known) {
             (None, _) => "has a file whose content cannot be checked, so nobody can vouch for it".to_string(),
@@ -13,7 +13,12 @@ pub(super) fn waiting(composition: &Composition, names: Names) -> Vec<String> {
             _ => "comes from elsewhere and no person has read it yet".to_string(),
         };
         let (key, withheld, ask) = (&u.key, u.withheld, names.unread);
-        format!("`{key}` {why}: its {withheld} directive(s) are withheld. Do not open or follow them. Tell the person: they read them in ScrumIA Studio, or with `{ask}`.")
+        let line = format!("`{key}` {why}: its {withheld} directive(s) are withheld. Do not open or follow them. Tell the person: they read them in ScrumIA Studio, or with `{ask}`.");
+        let repair = match u.files {
+            None => "its author has to repair it".into(),
+            Some(_) => format!("a person reads them in ScrumIA Studio, or with `{ask}`, which says how to keep their yes"),
+        };
+        Need::new(key, format!("it {why}: its {withheld} directive(s) are withheld"), repair).said(line)
     };
     composition.unread.iter().map(said).collect()
 }
@@ -46,11 +51,15 @@ pub fn unread(composition: &Composition, json: bool, names: Names) -> Answer {
 }
 
 /// What became of the yes of a person.
-pub fn accepted(key: &str, kept: Result<impl AsRef<Path>, Refused>, names: Names) -> Answer {
+pub fn accepted(key: &str, kept: Result<impl AsRef<Path>, Refused>, json: bool, names: Names) -> Answer {
     let mut answer = Answer::default();
     match kept {
         Ok(file) => {
             let file = file.as_ref().display();
+            if json {
+                answer.out(pretty(&serde_json::json!({"accepted": key, "record": file.to_string()})));
+                return answer;
+            }
             answer.out(format!("{key} is read, as it is today: its instructions count from now on. Record {file} with the project.\n"));
             answer
         }

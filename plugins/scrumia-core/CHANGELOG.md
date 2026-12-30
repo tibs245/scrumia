@@ -15,6 +15,11 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia rules`, `scrumia modules`, `scrumia modules unread`, `scrumia modules accept`,
   `scrumia settings` and `scrumia status` answer what `scrumia-extends`, `scrumia-accept-module` and
   the composition report answer.
+- `scrumia check` runs every check of a project before a push: the composition, what `CLAUDE.md`
+  claims of it, the specs, and the modules the project holds. It exits 1 when one fails.
+- `scrumia doctor` names what is missing on a machine, why, and how to repair it: the command itself,
+  Git, the modules the project declares, and the tracker.
+- `scrumia status` and `scrumia modules accept` take `--json`, as every command that answers.
 ### Changed
 - **Breaking**: `scrumia-module` runs the `scrumia` command, to install apart, and no longer needs
   Python. Missing, it exits 127 and says how to get it. Its findings, JSON and exit codes are the

@@ -4,7 +4,8 @@ use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub(crate) fn runs(file: &Path) -> bool {
+/// Whether this machine can start it.
+pub fn runs(file: &Path) -> bool {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -19,7 +20,13 @@ const ENDS: &[&str] = if cfg!(windows) { &[".exe", ".cmd", ".bat", ""] } else { 
 
 /// Where a program of this name is, as this machine would start it.
 pub fn on_path(name: &str, path: &OsStr) -> Option<PathBuf> {
-    std::env::split_paths(path).flat_map(|dir| ENDS.iter().map(move |end| dir.join(format!("{name}{end}")))).find(|p| runs(p))
+    all_on_path(name, path).into_iter().next()
+}
+
+/// Every program of this name, the one this machine would start first.
+pub fn all_on_path(name: &str, path: &OsStr) -> Vec<PathBuf> {
+    let named = |dir: PathBuf| ENDS.iter().map(move |end| dir.join(format!("{name}{end}")));
+    std::env::split_paths(path).flat_map(named).filter(|p| runs(p)).collect()
 }
 
 /// What it wrote, once it ended well.

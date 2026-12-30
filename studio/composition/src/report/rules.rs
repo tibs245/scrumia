@@ -1,4 +1,5 @@
-use super::{conflicts, shadows, unread::waiting, Answer, Names};
+use super::needs::{conflicts, shadows};
+use super::{unread::waiting, Answer, Names};
 use crate::composition::Composition;
 use crate::json::pretty;
 use crate::rules::Rule;
@@ -11,7 +12,7 @@ pub fn rules(composition: &Composition, register: &str, app: &str, json: bool, n
     }
     // Said on every table: one made shorter by a conflict looks like a right one.
     let all = composition.bindings();
-    conflicts(&all).into_iter().chain(shadows(&all)).chain(waiting(composition, names)).for_each(|line| answer.note(line));
+    conflicts(&all).into_iter().chain(shadows(&all)).chain(waiting(composition, names)).for_each(|need| answer.note(need.line));
     let rules = composition.rules(register, app);
     if json {
         answer.out(pretty(&rules));

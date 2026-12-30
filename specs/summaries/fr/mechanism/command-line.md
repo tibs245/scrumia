@@ -5,8 +5,10 @@
 - `commands-by-need` [9b05bcbc]: Les commandes portent le nom de ce qu'on veut faire. On apprend un seul nom. `hook` sert aux modules, pas à vous.
 - `help-at-every-level` [f9e3ee06]: Chaque niveau d'aide dit ce qu'il fait et ce qu'il contient.
 - `readable-by-an-agent` [ebe27d00]: Les réponses sont lisibles par un programme, et une erreur dit quoi lancer ensuite.
-- `one-check` [157b18cc]: Une commande lance tous les contrôles avant d'envoyer le travail.
-- `says-why` [2b05302d]: Une commande dit ce qui ne va pas dans l'installation et comment réparer.
+- `one-check` [2fa4d116]: Une commande, `scrumia check`, lance tous les contrôles avant d'envoyer le travail et dit quoi lancer ensuite.
+- `nothing-to-check-is-no-fault` [dcf015c1]: Ce que votre projet n'a pas est passé, et n'est pas une faute.
+- `says-why` [61686eb4]: Une commande, `scrumia doctor`, dit ce qui manque sur votre machine, pourquoi, et comment le réparer. Elle ne change rien.
+- `check-and-doctor-differ` [5a2fc581]: Un module absent de votre machine est dit par la seconde commande : il n'empêche pas d'envoyer le travail.
 - `through-the-composed-module` [b2646f5c]: Une commande de ticket passe par le suivi choisi par le projet, et dit quand il n'y en a pas.
 - `a-tracker-declares-its-command` [5ab8415a]: Le suivi d'un autre auteur dit laquelle de ses commandes répond. Deux réponses sont refusées.
 - `a-library-for-each-domain` [92fb92cb]: La logique vit dans des parties partagées, que le studio utilise aussi.
@@ -24,6 +26,11 @@
 - `same-answer` [c715c225]: Un outil déplacé donne les mêmes résultats qu'avant.
 - `nothing-else-installed` [869582f3]: Avec le programme et Git seuls, un outil répond.
 - `found-from-the-help` [e11c170d]: Chaque commande figure dans l'aide, avec un exemple sauf sous `scrumia spec`.
+- `one-check-fails` [0b3b9bd0]: Le contrôle qui échoue est nommé, avec ce qu'il faut lancer ensuite, et les autres tournent quand même.
+- `nothing-to-check` [60e3f322]: Quand il n'y a rien à contrôler, rien n'échoue.
+- `repair-is-named` [fd9f4761]: Chaque chose qui manque vient avec sa raison et sa réparation.
+- `no-tracker-is-no-fault` [4643f3aa]: Ne pas avoir de suivi n'est pas une faute. En avoir un qui ne répond pas en est une.
+- `json-everywhere` [8809ac5a]: Toute réponse sur vos modules peut être lue par un programme.
 - `no-module-answers` [9e590e45]: Sans suivi, une commande de ticket le dit.
 - `other-tracker` [dca1f85b]: Le suivi d'un autre auteur répond aux commandes de ticket.
 - `same-outside-a-session` [df5b2869]: Hors d'une session, on obtient les mêmes règles.

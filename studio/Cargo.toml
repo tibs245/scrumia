@@ -1,8 +1,8 @@
 [workspace]
-members = ["engine", "composition", "module-check", "tracker", "model-choice", "code", "hooks", "cli", "app"]
+members = ["engine", "composition", "module-check", "tracker", "model-choice", "code", "hooks", "checkup", "cli", "app"]
 # The window needs system display libraries; the rest needs none. A plain `cargo build`
 # must therefore work on a machine that only wants the command line.
-default-members = ["engine", "composition", "module-check", "tracker", "model-choice", "code", "hooks", "cli"]
+default-members = ["engine", "composition", "module-check", "tracker", "model-choice", "code", "hooks", "checkup", "cli"]
 resolver = "2"
 
 [workspace.package]

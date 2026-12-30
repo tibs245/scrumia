@@ -4,6 +4,7 @@
 use crate::composition::{is_published, lacking};
 use crate::configuration::Configuration;
 use crate::json::{claimed, given, object, read, text};
+use crate::market::publishes;
 use crate::place::{physical, Place};
 use crate::program;
 use serde::Serialize;
@@ -98,6 +99,19 @@ pub(crate) fn all(place: &Place, configuration: &Configuration, notes: &mut Vec<
 pub fn signed(root: &Path) -> (String, String) {
     let module = Module::read(Location::Marketplace, root.into(), &mut vec![]);
     (module.name, module.source)
+}
+
+/// The modules this project holds: those it keeps for itself, then those it publishes. The second
+/// may name a folder where there is none.
+pub fn own(place: &Place) -> Vec<PathBuf> {
+    let mut all = under(place, &place.folder().join("modules"));
+    for published in publishes(&place.at(&place.project())) {
+        let at = physical(&published).unwrap_or(published);
+        if !all.contains(&at) {
+            all.push(at);
+        }
+    }
+    all
 }
 
 fn is_module(root: &Path) -> bool {

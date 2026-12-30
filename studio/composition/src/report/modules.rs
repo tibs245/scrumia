@@ -1,4 +1,5 @@
-use super::{conflicts, shadows, unread::waiting, withdrawn, Answer, Names};
+use super::needs::{conflicts, shadows, withdrawn};
+use super::{unread::waiting, Answer, Names};
 use crate::binding::{Binding, State};
 use crate::composition::Composition;
 use crate::json::pretty;
@@ -32,7 +33,7 @@ reachable from here, every register renders without it, and the location above i
 where it would come from.\n",
     );
     let said = conflicts(&all).into_iter().chain(withdrawn(&all)).chain(shadows(&all)).chain(waiting(composition, names));
-    said.for_each(|line| answer.note(line));
+    said.for_each(|need| answer.note(need.line));
     answer
 }
 

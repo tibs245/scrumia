@@ -11,6 +11,7 @@ workspace = true
 
 # Every domain is here from the start: a tool is ported in its own library and its own command file.
 [dependencies]
+checkup = { path = "../checkup" }
 code = { path = "../code" }
 composition = { path = "../composition" }
 hooks = { path = "../hooks" }

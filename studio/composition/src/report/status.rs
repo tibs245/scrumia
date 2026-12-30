@@ -1,10 +1,10 @@
 use super::{Answer, Names};
 use crate::configuration::{Configuration, Declaration, Shape, Unreadable};
 use crate::found::shared;
-use crate::json::{plain, read};
-use crate::place::{physical, Place};
-use crate::program;
-use serde_json::Value;
+use crate::installed::Installed;
+use crate::json::{plain, pretty};
+use crate::place::Place;
+use serde_json::{json, Value};
 use std::io::IsTerminal;
 use std::path::Path;
 
@@ -48,23 +48,41 @@ enum Tone {
 pub fn status(place: &Place, look: &Look, names: Names) -> Result<Answer, Unreadable> {
     let configuration = Configuration::read(place)?;
     let mut page = Page { look, answer: Answer::default() };
-    if let Some(why) = configuration.retired() {
-        page.warn(&why);
-    }
-    for why in not_here(place, &configuration) {
-        page.warn(&why);
-    }
+    configuration.retired().into_iter().chain(not_here(place, &configuration)).for_each(|why| page.warn(&why));
     page.draw(&configuration);
-    if place.at(&place.local).is_file() {
-        page.warn(&format!(
-            "a local layer is in effect: {} overrides settings: and each module's params:. It is not versioned, so another machine resolves this composition's values differently.",
-            place.local.display()
-        ));
+    if let Some(why) = of_this_machine(place) {
+        page.warn(&why);
     }
     page.fold("  ", Tone::Dim, &format!("What each module contributes, and to which register: {}.", names.registers));
     page.fold("  ", Tone::Dim, "Change any of this with /scrumia-core:scrumia-compose.");
     page.line("");
     Ok(page.answer)
+}
+
+/// The same as data, with what is said beside the report under `notes`.
+pub fn status_as_json(place: &Place) -> Result<Answer, Unreadable> {
+    let configuration = Configuration::read(place)?;
+    let modules = |all: &[Declaration]| -> Vec<Value> { all.iter().map(|d| json!({"key": d.key, "params": d.params})).collect() };
+    let apps = configuration.apps.iter().map(|a| json!({"name": a.name, "path": a.path, "modules": modules(&a.modules)}));
+    let mut notes = configuration.notes.clone();
+    notes.extend(not_here(place, &configuration));
+    notes.extend(of_this_machine(place));
+    let mut answer = Answer::default();
+    answer.out(pretty(&json!({
+        "name": configuration.name(),
+        "repository": configuration.repository(),
+        "modules": modules(&configuration.project),
+        "apps": apps.collect::<Vec<_>>(),
+        "notes": notes,
+    })));
+    Ok(answer)
+}
+
+fn of_this_machine(place: &Place) -> Option<String> {
+    place.at(&place.local).is_file().then(|| format!(
+        "a local layer is in effect: {} overrides settings: and each module's params:. It is not versioned, so another machine resolves this composition's values differently.",
+        place.local.display()
+    ))
 }
 
 fn scopes(configuration: &Configuration) -> impl Iterator<Item = &[Declaration]> {
@@ -224,58 +242,28 @@ fn not_here(place: &Place, configuration: &Configuration) -> Vec<String> {
     // What is wrong with the file of this machine is said where the modules are looked for.
     let shared = shared(place, &mut vec![]);
     let is_module = |folder: &Path| place.at(folder).join(".claude-plugin/plugin.json").is_file();
-    let mut listed: Option<Option<Vec<Value>>> = None;
+    let mut listed: Option<Option<Installed>> = None;
     let mut notes = vec![];
     for key in declared {
         let (source, module) = key.split_once(':').unwrap_or((key, key));
-        let absent = |cure: &str| format!("declared module '{key}' is not installed here — {cure}");
-        match source {
-            "local" if key.contains(':') => {
-                if !is_module(&place.folder().join("modules").join(module)) {
-                    notes.push(absent(&format!("place it at .scrumia/modules/{module}/ on this machine")));
-                }
-            }
-            "shared" if key.contains(':') => {
-                if !shared.as_ref().is_some_and(|s| is_module(&s.join(module))) {
-                    notes.push(absent(&format!("drop a checkout in $SCRUMIA_SHARED_DIR/{module}/")));
-                }
-            }
+        let is_here = match source {
+            "local" if key.contains(':') => is_module(&place.folder().join("modules").join(module)),
+            "shared" if key.contains(':') => shared.as_ref().is_some_and(|s| is_module(&s.join(module))),
             _ => {
                 // Asked once, and only when a module of a marketplace is declared.
-                let Some(listed) = listed.get_or_insert_with(|| installed(place)) else { continue };
-                let cure = match alias_of(place, source) {
-                    Some(alias) => format!("run `claude plugin install {module}@{alias} --scope project`"),
-                    None => format!("register the marketplace '{source}' under extraKnownMarketplaces, then run `claude plugin install {module}@<alias> --scope project`"),
-                };
-                match for_this_project(listed, module, place) {
-                    None => notes.push(absent(&cure)),
-                    Some(one) if !one["installPath"].as_str().is_some_and(|p| Path::new(p).is_dir()) => {
-                        notes.push(format!("declared module '{key}' has no installPath on disk — {cure}"));
+                let Some(listed) = listed.get_or_insert_with(|| Installed::read(place)) else { continue };
+                match listed.of(place, module) {
+                    Some(false) => {
+                        notes.push(format!("declared module '{key}' has no installPath on disk — {}", Installed::cure(place, key)));
+                        true
                     }
-                    Some(_) => {}
+                    found => found.is_some(),
                 }
             }
+        };
+        if !is_here {
+            notes.push(format!("declared module '{key}' is not installed here — {}", Installed::cure(place, key)));
         }
     }
     notes
-}
-
-/// None without Claude Code: nothing is then said of what it would have installed.
-fn installed(place: &Place) -> Option<Vec<Value>> {
-    let claude = program::on_path("claude", &place.path)?;
-    serde_json::from_str(&program::answer(&claude, &["plugin", "list", "--json"], &place.path, &place.root)?).ok()
-}
-
-fn for_this_project<'v>(listed: &'v [Value], module: &str, place: &Place) -> Option<&'v Value> {
-    let here = physical(&place.at(Path::new("."))).unwrap_or_default();
-    let is_it = |p: &Value| p["id"].as_str().and_then(|id| id.strip_prefix(module)).is_some_and(|rest| rest.starts_with('@'));
-    let reaches = |p: &Value| p["scope"] == "user" || p["projectPath"].as_str().is_some_and(|at| !at.is_empty() && here.starts_with(at));
-    listed.iter().find(|p| is_it(p) && p["enabled"] == true && reaches(p))
-}
-
-/// What the project calls the marketplace of this source.
-fn alias_of(place: &Place, source: &str) -> Option<String> {
-    let settings = read(&place.at(&place.settings))?;
-    let mut known = settings["extraKnownMarketplaces"].as_object()?.iter();
-    known.find(|(_, m)| m["source"]["repo"] == source).map(|(alias, _)| alias.clone())
 }

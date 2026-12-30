@@ -130,3 +130,96 @@ fn a_word_that_is_no_command_is_refused_in_the_same_words() {
     let (code, _, why) = told(&["rules", "implement", "nope"]);
     assert_eq!((code, why.as_str()), (2, "scrumia rules: unexpected word `nope`: `scrumia rules --help` shows how\n"));
 }
+
+/// A project of its own for each test, with nothing around it but itself.
+fn within(test: &str, configuration: &str, args: &[&str]) -> (i32, String, String) {
+    let root = std::env::temp_dir().join(format!("scrumia-{test}-{}", std::process::id()));
+    std::fs::create_dir_all(root.join(".scrumia")).unwrap();
+    std::fs::write(root.join(".scrumia/config.yaml"), configuration).unwrap();
+    let mut asked = Command::new(env!("CARGO_BIN_EXE_scrumia"));
+    asked.args(args).current_dir(&root);
+    for (name, _) in std::env::vars().filter(|(name, _)| name.starts_with("SCRUMIA_")) {
+        asked.env_remove(name);
+    }
+    let out = asked.env("PATH", root.join("programs")).env("CLAUDE_CONFIG_DIR", root.join("claude")).output().unwrap();
+    std::fs::remove_dir_all(&root).unwrap();
+    (out.status.code().unwrap(), String::from_utf8(out.stdout).unwrap(), String::from_utf8(out.stderr).unwrap())
+}
+
+const SHOP: &str = "project: {name: Shop, repo: acme/shop}\nmodules: {\"local:gone\": {params: {root: here}}}\n";
+
+/// mechanism/command-line.one-check-fails, mechanism/command-line.repair-is-named
+#[test]
+fn the_check_and_the_diagnosis_say_by_their_exit_code_what_they_found() {
+    // A module that is declared and absent fails no check, and is what the diagnosis is for.
+    let (code, out, _) = within("sound", SHOP, &["check"]);
+    assert_eq!(code, 0, "{out}");
+    let (code, out, _) = within("absent", SHOP, &["doctor"]);
+    assert_eq!(code, 1, "{out}");
+    assert!(out.contains("local:gone") && out.contains(".scrumia/modules/gone/"), "{out}");
+    let (code, out, _) = within("broken", "modules: [\n", &["check"]);
+    assert_eq!(code, 1, "{out}");
+    for asked in ["check", "status", "doctor"] {
+        let (code, out, why) = told(&[asked, "nope"]);
+        assert_eq!((code, out.as_str()), (2, ""));
+        assert!(why.contains(&format!("`scrumia {asked} --help`")), "{why}");
+        assert!(told(&[asked, "--help"]).1.contains("--json"), "{asked}");
+    }
+}
+
+/// mechanism/command-line.json-everywhere
+#[test]
+fn what_answers_answers_in_json_too() {
+    let asked: [&[&str]; 8] = [
+        &["check"],
+        &["doctor"],
+        &["status"],
+        &["modules"],
+        &["modules", "unread"],
+        &["rules", "implement"],
+        &["rules", "--list"],
+        &["settings", "local:gone"],
+    ];
+    for asked in asked {
+        let (_, out, why) = within("json", SHOP, &[asked, &["--json"]].concat());
+        assert!(out.starts_with(['{', '[']) && out.trim_end().ends_with(['}', ']']), "{asked:?}: {out}{why}");
+    }
+    let (_, out, _) = within("report", SHOP, &["status", "--json"]);
+    for wanted in ["\"key\": \"local:gone\"", "\"root\": \"here\"", "place it at .scrumia/modules/gone/"] {
+        assert!(out.contains(wanted), "{wanted}: {out}");
+    }
+}
+
+#[test]
+fn a_composition_that_cannot_be_read_says_what_to_run_next() {
+    for asked in [&["rules", "implement"][..], &["modules"], &["settings"], &["status"]] {
+        let (code, _, why) = within("unreadable", "modules: [\n", asked);
+        assert_eq!(code, 1);
+        assert!(why.contains("`scrumia doctor`"), "{why}");
+    }
+    let (_, _, why) = within("former", "modules: [\n", &["--called-as", "scrumia-extends", "rules", "implement"]);
+    assert_eq!(why, "scrumia-extends: .scrumia/config.yaml is empty or not valid YAML\n");
+}
+
+#[test]
+fn the_yes_of_a_person_is_answered_in_json_too() {
+    let root = std::env::temp_dir().join(format!("scrumia-accept-{}", std::process::id()));
+    let write = |path: &str, text: &str| {
+        let path = root.join(path);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    };
+    write(".scrumia/config.yaml", "modules: {acme/tools:review: }\n");
+    write("fetched/review/.claude-plugin/plugin.json", r#"{"name": "review", "repository": "acme/tools"}"#);
+    let out = Command::new(env!("CARGO_BIN_EXE_scrumia"))
+        .args(["modules", "accept", "acme/tools:review", "--said", "I read it", "--json"])
+        .current_dir(&root)
+        .env("SCRUMIA_MODULE_DIR", "fetched")
+        .env("CLAUDE_CONFIG_DIR", root.join("claude"))
+        .output()
+        .unwrap();
+    let kept = root.join(".scrumia/read-modules.json").is_file();
+    std::fs::remove_dir_all(&root).unwrap();
+    let said = String::from_utf8(out.stdout).unwrap();
+    assert!(kept && said.contains("\"accepted\": \"acme/tools:review\"") && said.contains("read-modules.json"), "{said}");
+}

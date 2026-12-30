@@ -40,11 +40,7 @@ impl Market {
     fn offer(&self, module: &str, place: &Place) -> Option<Offer> {
         let listing = self.listing()?;
         let entry = listing["plugins"].as_array()?.iter().find(|p| p["name"] == module)?;
-        let folder = entry["source"].as_str().map(|s| match text(listing["metadata"].get("pluginRoot"), "") {
-            under if under.is_empty() => s.to_string(),
-            under => format!("{under}/{s}"),
-        });
-        let folder = folder.filter(|f| !f.is_empty());
+        let folder = folder(&listing, entry);
         let at = self.at.as_ref()?;
         let there = folder.as_ref().filter(|_| at.is_dir()).map(|f| version_at(&at.join(f)));
         let version = there.filter(|v| !v.is_empty()).unwrap_or_else(|| text(entry.get("version"), ""));
@@ -56,6 +52,22 @@ impl Market {
         };
         Some(Offer { version, looked: self.looked.clone() })
     }
+}
+
+/// Where the marketplace holds this module itself; none when it takes it from elsewhere.
+fn folder(listing: &Value, entry: &Value) -> Option<String> {
+    let folder = entry["source"].as_str().map(|s| match text(listing["metadata"].get("pluginRoot"), "") {
+        under if under.is_empty() => s.to_string(),
+        under => format!("{under}/{s}"),
+    });
+    folder.filter(|f| !f.is_empty())
+}
+
+/// The folders of the modules a project publishes from its own files.
+pub(crate) fn publishes(project: &Path) -> Vec<PathBuf> {
+    let listing = read(&project.join(".claude-plugin/marketplace.json")).unwrap_or_default();
+    let all = listing["plugins"].as_array().into_iter().flatten();
+    all.filter_map(|entry| folder(&listing, entry)).map(|f| project.join(f)).collect()
 }
 
 impl Markets {
