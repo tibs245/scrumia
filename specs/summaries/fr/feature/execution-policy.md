@@ -55,4 +55,4 @@
 - `venue-is-the-trackers` [c018b574]: L'outil de suivi décide où ces notes sont gardées.
 - `without-a-grid-no-model` [0a325711]: Sans aucune grille, aucun modèle n'est donné, et on vous dit quoi réparer.
 - `stand-ins-are-named` [e34890d4]: Quand un réglage manque, l'outil prend sa propre valeur et vous dit laquelle.
-- `unread-is-not-unlabeled, unread-ticket-no-model` [69d445f2]: Un ticket impossible à lire ne reçoit aucun modèle, et on vous dit pourquoi. Il n'est pas pris pour un ticket sans étiquettes.
+- `unread-is-not-unlabeled, unread-ticket-no-model` [5cff676c]: Un ticket impossible à lire ne reçoit aucun modèle, et on vous dit pourquoi. Il n'est pas pris pour un ticket sans étiquettes.

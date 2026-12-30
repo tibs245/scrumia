@@ -447,13 +447,13 @@ JSON
 bugs() { FIXTURE_DIR="$BUGS_DIR" PATH="$BUGS_DIR:$PATH" SCRUMIA_CONFIG="$WORKDIR/.scrumia/config.yaml" "$BOARD_SH" bugs "$@"; }
 OUT=$(bugs | jq -c '[.count, .by_feature, .unnamed, .truncated]')
 check "bugs are counted by the feature they name, and those that name none are set apart" \
-  "$([ "$OUT" = '[3,[{"feature":"feature/pay","count":2,"tickets":[1,2]},{"feature":"feature/basket","count":1,"tickets":[2]}],[3],false]' ] && echo true || echo false)" "got: $OUT"
+  "$([ "$OUT" = '[3,[{"feature":"feature/pay","count":2,"tickets":["1","2"]},{"feature":"feature/basket","count":1,"tickets":["2"]}],["3"],false]' ] && echo true || echo false)" "got: $OUT"
 OUT=$(bugs basket | jq -c '[.count, .by_feature[].feature, .bugs[].number]')
 check "one feature can be asked for by its short name" \
   "$([ "$OUT" = '[1,"feature/basket",2]' ] && echo true || echo false)" "got: $OUT"
 jq '. + [range(6; 101) | {number: ., title: "Other", labels: [], body: ""}]' "$BUGS_DIR/issues.json" > "$BUGS_DIR/full.json" && mv "$BUGS_DIR/full.json" "$BUGS_DIR/issues.json"
 OUT=$(bugs pay | jq -c '[.by_feature[0].tickets, .truncated]')
-check "a full page is followed by the next one" "$([ "$OUT" = '[[1,2,101],false]' ] && echo true || echo false)" "got: $OUT"
+check "a full page is followed by the next one" "$([ "$OUT" = '[["1","2","101"],false]' ] && echo true || echo false)" "got: $OUT"
 
 # --- the bugs of the last 120 hours ---
 RECENT_DIR="$WORKDIR/recent"; mkdir -p "$RECENT_DIR"
@@ -482,7 +482,7 @@ jq -n '
    bug(1; 121; {})]' > "$RECENT_DIR/page-1.json"
 OUT=$(recent --recent | jq -c '[.states, .truncated, .unnamed, [.bugs[] | [.number, .state, .features[0], .impact, .probability]]]')
 check "the bugs of the last 120 hours, open or closed, with their levels" \
-  "$([ "$OUT" = '["all",false,[5],[[9,"open","feature/pay",3,2],[8,"closed","feature/pay",null,null],[5,"open",null,null,null],[2,"open","feature/basket",null,null]]]' ] && echo true || echo false)" "got: $OUT"
+  "$([ "$OUT" = '["all",false,["5"],[[9,"open","feature/pay",3,2],[8,"closed","feature/pay",null,null],[5,"open",null,null,null],[2,"open","feature/basket",null,null]]]' ] && echo true || echo false)" "got: $OUT"
 OUT=$(recent --recent basket | jq -c '[.unnamed, [.bugs[].number]]')
 check "one feature can be asked for among the recent ones" "$([ "$OUT" = '[[],[2]]' ] && echo true || echo false)" "got: $OUT"
 OUT=$(recent --recent | jq -r '.since as $s | (now - ($s | fromdate) | . / 3600 | round), (.bugs | all(.created_at >= $s))' | paste -sd' ' -)

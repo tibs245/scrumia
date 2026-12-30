@@ -4,6 +4,7 @@
 use crate::gh::gh;
 use crate::json::names;
 use crate::settings::Repository;
+use crate::ticket::{id, ids, shown};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use time::{Duration, OffsetDateTime};
@@ -65,7 +66,7 @@ struct Bug<'a> {
 }
 
 fn unnamed(bugs: &[Bug]) -> Vec<Value> {
-    bugs.iter().filter(|b| b.features.is_empty()).map(|b| b.bug["number"].clone()).collect()
+    bugs.iter().filter(|b| b.features.is_empty()).map(|b| id(&b.bug["number"])).collect()
 }
 
 fn open(bugs: &[Bug], wanted: &str, truncated: bool) -> Value {
@@ -77,8 +78,8 @@ fn open(bugs: &[Bug], wanted: &str, truncated: bool) -> Value {
     }
     let mut by_feature: Vec<_> = by_feature.into_iter().collect();
     by_feature.sort_by_key(|(_, tickets)| std::cmp::Reverse(tickets.len()));
-    let one = |(feature, tickets): &(&str, Vec<&Value>)| json!({"feature": feature, "count": tickets.len(), "tickets": tickets});
-    let told = |b: &Bug| json!({"number": b.bug["number"], "title": b.bug["title"], "url": b.bug["html_url"], "features": b.features});
+    let one = |(feature, tickets): &(&str, Vec<&Value>)| json!({"feature": feature, "count": tickets.len(), "tickets": ids(tickets.iter().copied())});
+    let told = |b: &Bug| json!({"id": id(&b.bug["number"]), "shown": shown(&b.bug["number"]), "number": b.bug["number"], "title": b.bug["title"], "url": b.bug["html_url"], "features": b.features});
     json!({"ok": true, "surface": "issues", "states": "open", "count": bugs.len(), "truncated": truncated,
            "by_feature": by_feature.iter().map(one).collect::<Vec<_>>(), "unnamed": unnamed(bugs),
            "bugs": bugs.iter().map(told).collect::<Vec<_>>()})
@@ -89,7 +90,7 @@ fn latest(bugs: Vec<Bug>, since: &str, truncated: bool) -> Value {
     let counts = |b: &Bug| created(b.bug) >= since && !["not_planned", "duplicate"].iter().any(|why| b.bug["state_reason"] == *why);
     let bugs: Vec<Bug> = bugs.into_iter().filter(counts).collect();
     let told = |b: &Bug| {
-        json!({"number": b.bug["number"], "title": b.bug["title"], "url": b.bug["html_url"], "state": b.bug["state"],
+        json!({"id": id(&b.bug["number"]), "shown": shown(&b.bug["number"]), "number": b.bug["number"], "title": b.bug["title"], "url": b.bug["html_url"], "state": b.bug["state"],
                "created_at": b.bug["created_at"], "features": b.features,
                "impact": level(body(b.bug), "impact"), "probability": level(body(b.bug), "probability")})
     };

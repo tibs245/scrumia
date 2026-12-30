@@ -16,7 +16,7 @@ A view computed on demand. Nothing is written to disk: a persisted state diverge
    scrumia-board read
    ```
 
-   It returns the items grouped by status, already filtered to `-status:Done`. Each item carries its type (`Issue` or `PullRequest`), so one read covers tickets and open PRs together. Scope it further when the question is narrower — `--query 'milestone:"Sprint 12"'` for one sprint, `--milestone` via `scrumia-board ready` for what's ready to start.
+   It returns the items grouped by status, without what is done. Each item carries its type (`Issue` or `PullRequest`), so one read covers tickets and open PRs together. Scope it further when the question is narrower — `--milestone "Sprint 12"` for one sprint, on `scrumia-board ready` too for what's ready to start.
 
    Items labelled `discussion` come back under `discussions`, out of `columns`: an issue holding something unresolved is not work waiting to be started, and counting it as one is how a backlog stops being readable. Report them as a count, in one line, and never in **Ready to go** or **Points of attention** — a discussion with no acceptance criterion and no movement is not a finding. The subtraction is the board read's, so the same one applies here and to the next-step reading (`specs/bricks/data/github-labels.md`); the fallback in 3 is the one path where it is yours to apply.
 

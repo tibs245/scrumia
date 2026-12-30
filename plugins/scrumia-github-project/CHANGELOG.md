@@ -6,7 +6,23 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Added
 - `scrumia ticket` answers what `scrumia-board` answers, with a help for each command. Without this
   module in the project, it says that there is no tracker.
+- `scrumia-board find` says where a ticket stands: `status`, null for a card nobody placed, and `found`,
+  false for a ticket without a card. It also gives its `state`, `labels`, `milestone` and `body`, even to
+  an account that cannot read the board: `found` is then null.
+- Every answer names a ticket by `id`, a text, and says how to write it, `shown`: `42` and `#42`.
+  `number` and `issue` are still there.
+- `scrumia-board read --milestone` reads one sprint, and each column says its `step`.
+- `scrumia-board move` takes the step `backlog`: the column `Backlog`, or the one `board.flow` names.
+- `scrumia-board overlap` says `truncated` when a sprint has more tickets than it read.
 ### Changed
+- **Breaking.** The lists of tickets in `scrumia-board bugs` (`by_feature[].tickets`, `unnamed`) and in
+  `overlap` (`tickets`, `findings[].tickets`) hold ids, such as `"42"` in the place of `42`. What
+  `overlap` said of each ticket under `tickets` is under `details`.
+- **Breaking.** `scrumia-board read` and `epic` are refused, with the reason, when the state of the
+  tickets or the tickets of the epic cannot be read. They answered a state of null, or an epic without tickets.
+- `scrumia-board find`, `move` and `epic` take a number alone, and refuse anything else before asking GitHub.
+- A merged pull request reads `CLOSED` and `COMPLETED` in `scrumia-board read`, where it read `MERGED`; a
+  ticket opened again has no `state_reason`, and a sprint without a date a `due` of null.
 - **Breaking.** `scrumia-board` needs the `scrumia` command: install it before taking this version.
   Its arguments, output and exit codes are the same, and `jq`, `yq`, Python and `scrumia-extends` are
   no longer needed for it. When the settings cannot be read, it names `scrumia settings` as what to run.
@@ -24,6 +40,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Removed
 - **Breaking.** `scripts/board.sh`, deprecated in 0.5.0: run `scrumia-board`.
 ### Fixed
+- `scrumia-refine` can tell a card without a status, which it had to and no command said.
+- `scrumia-board read` leaves out what is done on a board whose last column is not called `Done`.
+- `scrumia-board move` answers the column as the board spells it.
+- `scrumia-board find` no longer answers a card of any board when the settings name none.
 - `scrumia-board read --query`, `read --limit` and `ready --milestone` with nothing after them are
   refused, where they never ended.
 - The hook against state files leaves alone a file under `docs/` or `.scrumia/` whose folder does not

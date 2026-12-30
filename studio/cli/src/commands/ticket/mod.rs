@@ -1,7 +1,7 @@
 use super::rules::{helped, misused, Words};
 use crate::command::{Call, Command, Does};
 use ::composition::{Configuration, Place};
-use ::tracker::{ask, Answer, Module, Question, Scope};
+use ::tracker::{ask, Answer, Cards, Module, Question, Scope};
 use std::process::ExitCode;
 
 mod former;
@@ -120,11 +120,12 @@ const NO_WORDS: Asked =
 
 const READ_ASKED: Asked = Asked {
     command: &READ,
-    options: "  --query <words>  in the words of GitHub's search, `-status:Done` without it
-  --all            every card, those that are done too
-  --limit <n>      200 without it
-  --bodies         with the text of each, and the colours of the labels\n",
-    valued: &["--query", "--limit"],
+    options: "  --query <words>     in the words of GitHub's search, those that are not done without it
+  --all               every card, those that are done too
+  --milestone <name>  of this sprint alone
+  --limit <n>         200 without it
+  --bodies            with the text of each, and the colours of the labels\n",
+    valued: &["--query", "--milestone", "--limit"],
     alone: &["--all", "--bodies"],
     question: |words| Question::Read(scope(words)),
     ..NO_WORDS
@@ -135,7 +136,7 @@ const FIND_ASKED: Asked =
 
 const MOVE_ASKED: Asked = Asked {
     command: &MOVE,
-    options: "  The step is ready, selected, in_progress, in_review or done, or a column by its name\n",
+    options: "  The step is backlog, ready, selected, in_progress, in_review or done, or a column by its name\n",
     plain: &["ticket", "step"],
     required: 2,
     question: |words| Question::Move { ticket: word(words, 0), step: word(words, 1) },
@@ -186,10 +187,13 @@ const DOCTOR_ASKED: Asked = NO_WORDS;
 
 fn scope(words: &Words) -> Scope {
     let usual = Scope::default();
-    let query = words.last_of(&["--query", "--all"]);
     Scope {
-        explicit: words.has("--query"),
-        query: query.map_or(usual.query, Into::into),
+        cards: match words.last_of(&["--query", "--all"]) {
+            None => usual.cards,
+            Some("") => Cards::All,
+            Some(query) => Cards::Matching(query.into()),
+        },
+        milestone: value(words, "--milestone"),
         limit: words.value("--limit").map_or(usual.limit, Into::into),
         bodies: words.has("--bodies"),
     }

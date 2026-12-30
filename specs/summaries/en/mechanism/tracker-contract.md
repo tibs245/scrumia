@@ -38,7 +38,7 @@
 - `model-without-github` [c1eb5e5f]: The model for a ticket is chosen even on a machine without GitHub.
 - `check-holds-with-another` [5df47018]: The project check passes with another tracker, whether the GitHub one is installed or not.
 - `same-keys` [3cbded27]: The GitHub tracker and another give answers of the same form.
-- `older-shipped-one-answers` [b816c746]: A GitHub tracker not updated yet answers as before.
+- `older-shipped-one-answers` [a6e9b514]: A GitHub tracker not updated yet answers as before.
 - `free-from-end-to-end` [148fa8e9]: `SHOP-12` stays `SHOP-12` everywhere, from the board to the commits.
 - `neighbour-is-not-the-same` [5a7b45a4]: The work of `SHOP-1` is never mixed with that of `SHOP-12`.
 - `odd-identifier` [c41a77ac]: An empty or misleading name is refused, and an unusual one is passed on safely.

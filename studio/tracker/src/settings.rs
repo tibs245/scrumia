@@ -11,6 +11,8 @@ const MODULE: &str = "scrumia-github-project";
 const PUBLISHED: &str = "tibs245/scrumia:scrumia-github-project";
 /// Where its settings used to be, under `settings:`.
 const FORMER_NEST: &str = "tracker";
+/// What a ticket goes through, in this order.
+const STEPS: [&str; 6] = ["backlog", "ready", "selected", "in_progress", "in_review", "done"];
 
 pub struct Repository {
     /// `<owner>/<name>`.
@@ -81,7 +83,7 @@ fn unresolved(key: &str, why: &Unreadable) -> String {
 
 fn no_tracker(place: &Place) -> String {
     format!(
-        "this project has no tracker: no module in {} answers `scrumia ticket`. {PUBLISHED} does, for a board on GitHub — run /scrumia-core:scrumia-compose to add it",
+        "this project has no tracker: no module in {} answers `scrumia ticket` — run /scrumia-core:scrumia-compose to add one",
         place.config.display()
     )
 }
@@ -160,23 +162,38 @@ impl Board {
         let named = if named.is_empty() { step.into() } else { named };
         // A board set up before a step existed has the column and not its name.
         match named.as_str() {
+            "backlog" => "Backlog".into(),
             "ready" => "Ready for dev".into(),
             "selected" => "To dev".into(),
             _ => named,
         }
     }
 
-    /// The identifier GitHub gave to a column.
-    pub fn option_of(&self, column: &str, notes: &mut Notes) -> Result<String, String> {
+    /// The column of what is finished, by the name GitHub gives it on a new board when none is said.
+    pub fn done(&self) -> String {
+        Some(self.column_of("done")).filter(|named| named != "done").unwrap_or_else(|| "Done".into())
+    }
+
+    /// The step a column stands for. One the project wrote comes before one that is only assumed.
+    pub fn step_of(&self, column: &str) -> Option<&'static str> {
+        let flow = self.part("flow");
+        let is_written = |step: &str| !text(flow.and_then(|flow| flow.get(step))).is_empty();
+        let named =
+            |written: bool| STEPS.into_iter().find(|step| is_written(step) == written && self.column_of(step).eq_ignore_ascii_case(column));
+        named(true).or_else(|| named(false))
+    }
+
+    /// The column as the board names it, and the identifier GitHub gave it.
+    pub fn option_of(&self, column: &str, notes: &mut Notes) -> Result<(String, String), String> {
         let none = Map::new();
         let options = self.part("options").unwrap_or(&none);
         let exact = text(options.get(column));
         if !exact.is_empty() {
-            return Ok(exact);
+            return Ok((column.into(), exact));
         }
         // GitHub ships `In Progress`; a board made by hand may read `IN PROGRESS`.
-        let near = text(options.iter().find(|(name, _)| name.eq_ignore_ascii_case(column)).map(|(_, id)| id));
-        if !near.is_empty() {
+        let near = options.iter().find(|(name, _)| name.eq_ignore_ascii_case(column)).map(|(name, id)| (name.clone(), text(Some(id))));
+        if let Some(near) = near.filter(|(_, id)| !id.is_empty()) {
             notes.push(format!("column '{column}' matched case-insensitively — config and board disagree on casing"));
             return Ok(near);
         }

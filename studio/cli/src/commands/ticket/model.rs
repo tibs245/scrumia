@@ -1,9 +1,10 @@
-use super::former;
+use super::{former, Question};
 use crate::command::{Call, Command, Does};
 use crate::commands::rules::{answered, helped, misused, usage, Words};
 use crate::commands::settings;
-use ::composition::{signed, Configuration};
+use ::composition::{signed, Configuration, Place};
 use ::model_choice::{answer, refusal, Asked};
+use ::tracker::{ask, Module};
 use std::process::ExitCode;
 
 pub const COMMAND: Command = Command {
@@ -44,7 +45,7 @@ fn run(call: Call) -> ExitCode {
     let (module, source) = call.called_from.filter(|_| former).map(|root| signed(&root)).unwrap_or((MODULE.0.into(), MODULE.1.into()));
     let key = |read: &Configuration| read.key_of(&module, &source);
     match settings::read(reader, key) {
-        Ok(read) => answered(name, Ok(answer(&read, &key(&read), &asked, reader))),
+        Ok(read) => answered(name, Ok(answer(&read, &key(&read), &asked, reader, find))),
         Err(why) => {
             let _ = crate::say(&refusal(&why.into())); // A refusal has its own exit code.
             if !former {
@@ -56,11 +57,17 @@ fn run(call: Call) -> ExitCode {
 }
 
 fn read(words: &Words) -> Result<Asked, String> {
-    let ticket = words.plain.first().map(|word| word.parse().map_err(|_| format!("`{word}` is not the number of a ticket"))).transpose()?;
+    let ticket = words.plain.first().cloned();
     let value = |option| words.value(option).unwrap_or_default().to_string();
     let asked = Asked { ticket, scope: value("--scope"), risk: value("--risk") };
-    if asked.ticket.is_none() && asked.scope.is_empty() {
+    // An empty one comes from a variable that was never set, and is not a ticket nobody named.
+    if asked.ticket.as_ref().map_or(asked.scope.is_empty(), String::is_empty) {
         return Err("name a ticket, or a size with --scope".into());
     }
     Ok(asked)
+}
+
+/// The ticket as the tracker of the project gives it, in JSON.
+fn find(ticket: &str) -> String {
+    ask(&Place::of("".as_ref()), Module::Composed, &Question::Find { ticket: ticket.into() }).text
 }

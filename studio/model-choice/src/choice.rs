@@ -16,6 +16,10 @@ pub enum Decision {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Choice {
     pub ok: bool,
+    /// The ticket, by the name its tracker gives it.
+    pub id: Option<String>,
+    pub shown: Option<String>,
+    /// Its number, where it has one.
     pub issue: Option<u64>,
     pub title: Option<String>,
     pub scope: Option<String>,

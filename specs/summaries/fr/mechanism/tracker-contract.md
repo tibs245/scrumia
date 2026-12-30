@@ -40,7 +40,7 @@
 - `model-without-github` [cec4c2e7]: Le modèle d'un ticket est choisi même sur une machine sans GitHub.
 - `check-holds-with-another` [eea89593]: Le contrôle du projet passe avec un autre outil, que celui de GitHub soit installé ou non.
 - `same-keys` [7ad89c23]: L'outil GitHub et un autre donnent des réponses de même forme.
-- `older-shipped-one-answers` [d7ba1ea8]: Un outil GitHub pas encore mis à jour répond comme avant.
+- `older-shipped-one-answers` [c4da1096]: Un outil GitHub pas encore mis à jour répond comme avant.
 - `free-from-end-to-end` [b88ed5a4]: `SHOP-12` reste `SHOP-12` partout, du tableau aux commits.
 - `neighbour-is-not-the-same` [661aa25c]: Le travail de `SHOP-1` n'est jamais mêlé à celui de `SHOP-12`.
 - `odd-identifier` [e218a663]: Un nom vide ou trompeur est refusé, et un nom inhabituel est transmis sans danger.

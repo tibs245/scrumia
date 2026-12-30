@@ -29,7 +29,7 @@ pub fn examined(settings: &Settings) -> Value {
     let detail = unresolved
         .or_else(|| (!auth.well).then(|| "gh not authenticated — run: gh auth login".into()))
         .or_else(|| {
-            (!reached && !board.number.is_empty()).then(|| format!("project {} unreachable under owner {}", board.number, board.owner))
+            (!reached && !board.number.is_empty()).then(|| format!("project {} unreachable under owner {} — check that this account can open the board, and that `owner` and `project_number` in `scrumia settings` are its own", board.number, board.owner))
         })
         .or_else(|| (!scoped).then(|| "gh lacks the 'project' scope — run: gh auth refresh -s project".into()));
 
