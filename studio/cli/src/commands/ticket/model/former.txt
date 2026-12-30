@@ -1,4 +1,4 @@
-scrumia-pick-model <issue-number>
+scrumia-pick-model <ticket>
 scrumia-pick-model --scope S|M|L|XL [--risk low|medium|high|critical]
 
 Resolves this module's execution policy through the composition's settings cascade —

@@ -28,7 +28,7 @@
 - `how-it-is-run, exit-codes, checked-on-the-way` [a9d6cfe5]: The words are checked, then given as they are. An answer that cannot be understood is refused, naming the module.
 - `only-grows` [f87c4f02]: What is asked of a tracker may grow without breaking those already written.
 - `a-ticket` [2596d538]: A ticket has a name, a title, a state, labels, and an address if the tool has web pages.
-- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [943619cf]: Each request has its own answer, written in full for those who connect a tool.
+- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [e8801f79]: Each request has its own answer, written in full for those who connect a tool.
 - `answer-to-doctor` [790b746c]: The diagnosis gives the cause and what repairs it, in one sentence.
 - `the-shipped-one-too` [5ca24215]: The GitHub tracker follows the same rules, and its older versions still work.
 - `no-circle` [96400810]: A tracker that would call itself for ever is refused.

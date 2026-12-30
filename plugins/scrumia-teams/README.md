@@ -57,8 +57,9 @@ stood in.
 
 ## What it expects to find
 
-A tracker module publishing a `scrumia-board`-style name on `PATH` — this module never
-hardcodes a path into one. `CLAUDE.md`'s specs contract, if a specs module is present, so
+A tracker module, asked by the sprint through the `scrumia-board` it publishes on `PATH`, and by
+`scrumia-pick-model` through `scrumia ticket`, which for now knows `scrumia-github-project` alone —
+this module never hardcodes a path into one. `CLAUDE.md`'s specs contract, if a specs module is present, so
 the roles read spec files rather than guessing at them. The
 [`scrumia` command](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it),
 for `scrumia-pick-model`, which asks the tracker for a ticket and never GitHub itself. What the

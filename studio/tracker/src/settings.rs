@@ -38,32 +38,37 @@ pub struct Settings {
 
 impl Settings {
     pub fn read(place: &Place, module: Module, notes: &mut Notes) -> Result<Self, String> {
-        let repository = Repository::read(place)?;
-        let resolved = match module {
-            Module::At(root) => match Configuration::read(place) {
-                Ok(read) => {
-                    let (name, source) = signed(root);
-                    let key = read.key_of(&name, &source);
-                    let resolved = Board::read(&read, &key, &repository);
-                    // Its callers were always told which layers answered.
-                    let from = report::settings(&read, &key, "", &nests()).map(|a| a.lines).unwrap_or_default();
-                    notes.extend(read.notes);
-                    notes.extend(from.into_iter().filter_map(|line| if let Line::Note(note) = line { Some(note) } else { None }));
-                    resolved
-                }
-                Err(why) => Err(unresolved(MODULE, &why)),
-            },
+        match module {
+            Module::At(root) => {
+                let repository = Repository::read(place)?;
+                let resolved = match Configuration::read(place) {
+                    Ok(read) => {
+                        let (name, source) = signed(root);
+                        let key = read.key_of(&name, &source);
+                        let resolved = Board::read(&read, &key, &repository);
+                        // Its callers were always told which layers answered.
+                        let from = report::settings(&read, &key, "", &nests()).map(|a| a.lines).unwrap_or_default();
+                        notes.extend(read.notes);
+                        notes.extend(from.into_iter().filter_map(|line| if let Line::Note(note) = line { Some(note) } else { None }));
+                        resolved
+                    }
+                    Err(why) => Err(unresolved(MODULE, &why)),
+                };
+                Ok(Self { repository, resolved })
+            }
             Module::Composed => match composed(place) {
-                Ok((read, key)) => {
-                    let resolved = key.map(|key| Board::read(&read, &key, &repository));
+                Ok((mut read, key)) => {
                     // They may say why a tracker that is written there is not one.
-                    notes.extend(read.notes);
-                    resolved.ok_or_else(|| no_tracker(place))?
+                    notes.append(&mut read.notes);
+                    // Before anything a tracker would need: a project that has none lacks nothing of it.
+                    let key = key.ok_or_else(|| no_tracker(place))?;
+                    let repository = Repository::read(place)?;
+                    let resolved = Board::read(&read, &key, &repository);
+                    Ok(Self { repository, resolved })
                 }
-                Err(why) => Err(unresolved(MODULE, &why)),
+                Err(why) => Ok(Self { repository: Repository::read(place)?, resolved: Err(unresolved(MODULE, &why)) }),
             },
-        };
-        Ok(Self { repository, resolved })
+        }
     }
 
     /// The board, or why nothing can be asked of it: running on values nobody chose would answer

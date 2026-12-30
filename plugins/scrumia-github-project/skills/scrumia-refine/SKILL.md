@@ -33,8 +33,9 @@ Don't assume the card starts in `Backlog`. A card added to a board arrives with 
 
 - `found: true` with a `status`: the card is placed, go on.
 - `found: true` with `status: null`: nobody placed it. Set it (`scrumia-board move <n> backlog`) before refining, so the transition at Step 8 moves it from a real state rather than from nothing.
-- `found: false`: the ticket has no card, and no move can work. Add one first (`gh project item-add <number> --owner <owner> --url <the ticket's address>`), then set it as above.
+- `found: false`: the ticket has no card, and no move can work. Add one first (`gh project item-add <project number> --owner <owner> --url <the ticket's address>`), then set it as above.
 - `found: null`: the board could not be read, and nothing says where the ticket is. Say so in your report with the reason it gives, and refine without moving it.
+- `ok: false`, or no answer at all: the settings, the tracker or the `scrumia` command is at fault, not the ticket. Give its `error` in your report, and refine without moving it.
 
 **If `gh` fails** — not authenticated: say so and point to `gh auth login`; the human runs it, this skill doesn't. Network or API error: retry once, then report and stop, don't loop on a flaky call. No repo or no remote: name the missing prerequisite (`.git`, a GitHub remote) and stop. Refinement starts by reading the ticket — without it there's nothing to refine, so stop here rather than guess the intent from memory.
 

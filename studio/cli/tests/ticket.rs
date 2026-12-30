@@ -253,6 +253,12 @@ fn a_ticket_whose_board_cannot_be_read_is_still_given() {
     let (code, out, _) = told(&here, NEW, &["move", "4", "Doing"]);
     assert!(code == 1 && out.contains("issue #4 is not moved, since the board could not be read"), "{out}");
 
+    // The card is given and its status refused: that is not a card nobody placed.
+    let hidden = issue(r#"{"id":"I","project":{"id":"P","number":7,"title":"Shop"},"fieldValueByName":null}"#);
+    let hidden = hidden.replacen('{', r#"{"errors":[{"type":"FORBIDDEN"}],"#, 1);
+    let said = read(&answering("hidden-status", "", &[("api graphql", &hidden)]), &["find", "#4"]);
+    assert_eq!((&said["found"], &said["id"]), (&Value::Null, &json!("4")), "{said}");
+
     // Without a board in the settings, one of the ticket's would be taken for it.
     let any = issue(r#"{"id":"X","project":{"id":"PX","number":1,"title":"Other"},"fieldValueByName":{"name":"Done"}}"#);
     let boardless = answering("boardless", "", &[("projectItems", &any)]);
@@ -288,7 +294,7 @@ fn the_model_is_chosen_from_what_the_tracker_answers() {
     let (code, _, err) = told(&here, NEW, &["model", "", "--scope", "S"]);
     assert!(code == 2 && err.contains("name a ticket"), "{err}");
 
-    let teams = "project: { repo: acme/shop }\nmodules:\n  \"tibs245/scrumia:scrumia-teams\": { params: { execution: { matrix: { S: { critical: opus } } } } }\n";
+    let teams = "project: { name: shop }\nmodules:\n  \"tibs245/scrumia:scrumia-teams\": { params: { execution: { matrix: { S: { critical: opus } } } } }\n";
     let without = project("model-without-tracker", teams);
     let out = refused(&without, NEW, "SHOP-12");
     assert!(out.contains("this project has no tracker") && !out.to_lowercase().contains("github"), "{out}");
@@ -328,6 +334,11 @@ fn the_board_is_read_by_step_and_by_sprint() {
     assert_eq!(ticket(1), four);
     assert_eq!(json!([ticket(3)["state"], ticket(3)["state_reason"]]), json!(["CLOSED", "COMPLETED"]), "merged");
     assert_eq!(json!([ticket(0)["id"], ticket(0)["shown"]]), json!([null, null]), "a draft has no name");
+
+    let partial = r#"{"data":{"repository":{"a":{"number":4,"state":"OPEN"},"b":null,"c":null}},"errors":[]}"#;
+    let partial = answering("some-states", "options: { INBOX: i }", &[("project item-list", BOARD), ("api graphql", partial)]);
+    let (code, _, err) = told(&partial, NEW, &["read", "--all"]);
+    assert!(code == 0 && err.contains("the state of 2 ticket(s) could not be read"), "{err}");
 
     let blind = answering("stateless", "options: { INBOX: i }", &[("project item-list", BOARD)]);
     let (code, out, _) = told(&blind, NEW, &["read", "--all"]);

@@ -1,20 +1,24 @@
 //! What the tracker says of one ticket.
 
 use crate::Refused;
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct Ticket {
     pub id: String,
     pub shown: String,
-    /// Its number, which GitHub alone gives.
-    #[serde(default)]
+    /// Its number, which GitHub alone gives. What another tracker puts there is its own affair.
+    #[serde(default, deserialize_with = "number")]
     pub issue: Option<u64>,
     #[serde(default)]
     pub title: String,
     /// Where its size and its risk are. An answer without them is not a ticket without labels.
     pub labels: Vec<String>,
+}
+
+fn number<'de, D: Deserializer<'de>>(from: D) -> Result<Option<u64>, D::Error> {
+    Value::deserialize(from).map(|said| said.as_u64())
 }
 
 impl Ticket {
