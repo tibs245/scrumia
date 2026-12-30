@@ -7,18 +7,18 @@
 - `card-only-for-work` [9dc32249]: An issue that is work has a card, and one that is not takes none. Without a card, it appears in no board reading.
 - `reservation-needs-its-card` [b9fa4980]: A reservation raised in review is handled only once its ticket carries a card.
 - `no-status-is-its-own-group` [469dce59]: A newly added card has no status at all, not even Backlog, until someone places it. The board shows it apart.
-- `flow-step-not-column` [3d3c8079]: The agent moves a card by flow step, never by column, except the first placement in Backlog.
+- `flow-step-not-column` [6d4e9ec3]: The agent moves a card by flow step, never by column.
 - `state-tells-live-work` [c37a08cc]: Whether a ticket is still work is read from its state, open or closed, not from its column.
 - `selection-may-not-show, no-column-for-the-selection` [e8e033e8]: A board without a column for picked tickets stays as it is: the sprint goes on, and you are told.
 - `moved-by-the-platform` [7f8b322e]: No one moves a card to Done at merge: GitHub does it. A person turns this on once per project.
 - `checked-after-each-sprint` [e6eefcf5]: After each sprint, an agent checks every ticket, closes the delivered ones left open, fixes what was missed and says what it changed.
 - `done-is-not-merged` [0e25ee41]: A ticket given up may also end in Done. That column does not prove the work was merged.
-- `columns` [4cfd9a39]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
-- `flow-steps` [24dc9f53]: Five flow steps: ready, picked for the sprint, in progress, in review, done. Each points to one column.
-- `to-backlog` [b060006f]: A created ticket enters Backlog by its name, once, with no flow step.
+- `columns` [b8662ae5]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
+- `flow-steps` [68566c80]: Six flow steps: to refine, ready, picked for the sprint, in progress, in review, done. Each points to one column.
+- `to-backlog` [ee9c6407]: A created ticket enters Backlog once, by its own step.
 - `to-ready` [cd9579c9]: Refinement moves the ticket to Ready for dev once its four conditions are met.
 - `to-to-dev` [e41ee4cb]: When you launch a sprint, its tickets move to To dev. One taken out before it starts goes back.
-- `to-in-progress, to-in-review` [65cd173a]: The ticket moves to In progress when its work starts, then to In review when its pull request opens.
+- `to-in-progress, to-in-review` [68130dde]: The ticket moves to In progress when its work starts, and stays there while its pull request is a draft. It moves to In review when the reviews are done, or said not to have run, and none blocks.
 - `back-to-ready` [03b3b432]: When a person stops a sprint, an unfinished ticket goes back to the tickets ready to start.
 - `to-done` [77f7a819]: Outside a sprint, the merge closes the ticket and GitHub moves its card to Done.
 - `to-done-with-the-sprint` [7c558eba]: In a sprint, the card waits. GitHub moves it when the whole sprint reaches the main branch.

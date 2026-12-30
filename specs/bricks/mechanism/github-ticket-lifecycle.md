@@ -21,7 +21,7 @@
 - `card-only-for-work`: A card is what makes an issue visible as work: an issue that is work takes one, an issue that is not takes none. `scrumia-board read` and `ready` only see cards, so a ticket without one is as forgotten as no ticket: it reaches no status reading, no sprint and no reviewer. An issue nobody intends to start takes none, because a card with no Status is work someone has to triage.
 - `reservation-needs-its-card`: A reservation raised during a review is not handled until its ticket has a card.
 - `no-status-is-its-own-group` answers `observability`: A card just added (`gh issue create --project` or `gh project item-add`) carries no Status at all, not `Backlog`, until someone places it. `scrumia-board read` reports it in a `(no status)` group instead of folding it into `Backlog`: a card nobody placed is worth seeing.
-- `flow-step-not-column` answers `maintainability`: Skills move a card by naming a flow step, never a column. `settings.tracker.board.flow` in `.scrumia/config.yaml` maps each step to this board's column, so ScrumIA adopts an existing board without renaming anything or touching a skill. The one exception is the first placement: `Backlog` is entered by its literal name, once, at filing.
+- `flow-step-not-column` answers `maintainability`: Skills move a card by naming a flow step, never a column. `settings.tracker.board.flow` in `.scrumia/config.yaml` maps each step to this board's column, so ScrumIA adopts an existing board without renaming anything or touching a skill.
 - `state-tells-live-work`: Whether a ticket is still live work is read from the issue's own `state` (open or closed), not from its card's Status.
 
 ### moves: Moving across the board
@@ -38,16 +38,16 @@
 
 ### cards
 
-- `columns`: Six, in order: `Backlog` (raw intent, not refined), `Ready for dev` (refined: criteria written, scope and risk set), `To dev` (selected into the current sprint), `In progress` (being executed), `In review` (pull request open, awaiting review), `Done` (merged).
-- `flow-steps`: Five exist in the configuration: `ready`, `selected`, `in_progress`, `in_review`, `done`.
+- `columns`: Six, in order: `Backlog` (raw intent, not refined), `Ready for dev` (refined: criteria written, scope and risk set), `To dev` (selected into the current sprint), `In progress` (being executed), `In review` (pull request ready, awaiting the merge), `Done` (merged).
+- `flow-steps`: Six: `backlog`, `ready`, `selected`, `in_progress`, `in_review`, `done`. A configuration that says nothing of `backlog` has it in the column `Backlog`.
 
 ### moves
 
-- `to-backlog`: No status to `Backlog`: a ticket is filed. No flow step, the column is named directly, once.
+- `to-backlog`: No status to `Backlog`: a ticket is filed. Step `backlog`, once.
 - `to-ready`: `Backlog` to `Ready for dev`: `scrumia-refine` judges its four readiness conditions met. Step `ready`.
 - `to-to-dev`: `Ready for dev` to `To dev`: a ticket is selected into a sprint's batch, once the person has launched it and before any of its tickets starts. Step `selected`, moved by the skill that runs the sprint. A ticket taken out of the batch before it starts goes back by the step `ready`.
 - `to-in-progress`: `To dev` to `In progress`: execution starts on the ticket. Step `in_progress`.
-- `to-in-review`: `In progress` to `In review`: the pull request opens. Step `in_review`.
+- `to-in-review`: `In progress` to `In review`: the pull request is ready: the reviews it needs are done, or said not to have run, and none is Blocked. While it is a draft, the ticket stays in `In progress`. Step `in_review`.
 - `back-to-ready`: `To dev`, `In progress` or `In review` to `Ready for dev`: a person stops the sprint, and the ticket is not finished (`feature/dev-flow.stopped-sprint-goes-back`). Step `ready`.
 
 ### done

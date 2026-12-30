@@ -7,7 +7,7 @@
 - `name, order` [f75cc1d1]: A sprint has a non-empty name that identifies it, and an integer order unique in the project.
 - `source` [2131af4a]: The source has a kind among milestone, tickets, column or other, with a non-empty reference.
 - `objective, testable` [bea3b932]: The objective is non-empty text. The testable list shows what a person can really try once the sprint is over, not just what is coded.
-- `tickets` [d8f31351]: The ticket list is not empty. Each ticket has a positive number unique in the sprint, a title, a description and its status.
+- `tickets` [969b2b52]: The ticket list is not empty. Each ticket has an identifier unique in the sprint, a title, a description and its status.
 - `state` [2d4ef88f]: A sprint is planned, running or done.
 - `overwrite` [25090bf1]: Says the state wins over tickets that contradict it. Never given otherwise.
 - `resolved` [5ebe0e47]: The module itself notes when the sprint was last updated. The agent never gives it.
@@ -17,6 +17,6 @@
 - `recorded-by-name` [990f393d]: A sprint recorded under an existing name replaces it whole. Under a new name it is added. Each recording resets the time.
 - `older-shape` [51f81069]: A sprint stored in an older, incomplete shape shows what it has and says what is missing, without failing.
 - `replaced-by-name` [013f0b4a]: A sprint recorded again under the same name shows only its latest objective, and both sprints stay visible.
-- `malformed-refused, same-order-refused` [cddaf1b4]: A malformed call, or a name taking an order already used, is refused with its reason, and nothing is stored.
+- `malformed-refused, same-order-refused` [e7170229]: A malformed call, or a name taking an order already used, is refused with its reason, and nothing is stored.
 - `nothing-testable-said` [56025b81]: An empty testable list must say nothing is testable, or it is refused. The pane then says so in words.
 - `older-shape-draws` [96d94e57]: A sprint stored with only a name, an order and an objective shows, saying its source and testable list are missing.

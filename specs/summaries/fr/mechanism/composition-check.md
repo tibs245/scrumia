@@ -17,7 +17,7 @@
 - `limit-check-not-automatic` [028e4d2a]: Limite connue : le contrôle ne tourne pas seul chez un projet consommateur, si bien qu'un module activé sans redémarrage n'apporte rien, en silence.
 - `limit-grep-matches-a-string` [32b68340]: Limite connue : la recherche qui vérifie un appel repère un texte, et renommer l'outil ou passer par une variable la déjoue.
 - `error-in-both` [52cef674]: Le contrôle du projet et le validateur signalent tous deux en erreur un nom que rien ne publie, ou publié par une autre source.
-- `error-in-the-project-check` [b1d02235]: Seul le contrôle du projet signale en erreur une contribution à un registre que personne n'ouvre, ou deux modules ouvrant le même registre.
+- `error-in-the-project-check` [e228bf83]: Seul le contrôle du projet signale en erreur une contribution à un registre que personne n'ouvre, deux modules ouvrant le même registre, ou deux outils de suivi. Seuls comptent les modules choisis par le projet.
 - `error-in-the-validator` [34c8be51]: Seul le validateur signale en erreur les défauts propres à un module : chemin hors de lui, fichier absent, registre mal relié.
 - `softer-in-the-project` [7ee083b1]: Une commande sans source indiquée passe dans votre projet, mais elle est refusée chez celui qui écrit le module. Un fournisseur sans source est seulement signalé.
 - `nothing-for-an-empty-register` [98bc06cf]: Un registre que rien n'alimente ne signale rien : un tableau vide est une réponse.

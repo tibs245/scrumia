@@ -8,6 +8,7 @@
 - `not-a-ticket` [4884df5e]: Le code, les liens, les entités, les numéros commençant par zéro et ceux de plus de six chiffres ne comptent jamais comme tickets.
 - `limit-colours` [a213c019]: Limite connue : hors code, une couleur écrite avec des chiffres seuls, sans zéro au début, est lue comme un ticket.
 - `limit-final-text` [dd247861]: Limite connue : un ticket cité dans un texte écrit avant un outil, au même tour, est manqué.
+- `another-tracker-not-detected` [2b030ff5]: Avec un autre outil que GitHub, les tickets ne sont pas repérés dans ce qui est écrit. Le tableau le dit : demandez à l'agent de les ajouter.
 - `reminder-once` [732e54c8]: Un message tapé qui nomme de nouveaux tickets demande à l'agent de les enregistrer, une seule fois.
 - `no-number-no-reminder` [0bab1a5e]: Un message tapé sans numéro de ticket passe sans changement.
 - `refused-prompt-keeps-the-reminder` [3339a3b8]: Si le message est refusé plus loin, le rappel repart avec le suivant.
@@ -19,3 +20,4 @@
 - `agent-names-a-ticket, reminder-for-the-agents-ticket` [0caffe66]: Un ticket cité seul par l'agent entre comme non évalué, et donne un rappel au premier message tapé seulement.
 - `unfinished-turn-not-read` [027fe2e5]: Un tour interrompu ou en échec n'ajoute rien à la table.
 - `leading-zero` [d861adac]: Un dièse suivi d'un numéro commençant par zéro n'est pas un ticket.
+- `hash-of-another-tool` [ee2f553e]: Sur un tel projet, nommer un ticket n'ajoute rien tout seul, et le tableau dit pourquoi.

@@ -6,14 +6,14 @@
 
 - `value` [225021cb]: Après une longue session, vous voyez où en est chaque ticket cité, sans tout relire.
 - `measure` [0ec21ea6]: Pas encore mesuré : la valeur se vérifie en essayant la table dans une session.
-- `one-tool` [91415109]: L'agent enregistre chaque ticket avec un seul outil : numéro, prise en compte, statut et ce qui reste.
+- `one-tool` [36afb5ba]: L'agent enregistre chaque ticket avec un seul outil : identifiant, prise en compte, statut et ce qui reste.
 - `reported-not-read, told-to-read-the-board` [3045f44b]: L'agent doit lire le statut sur le tableau, puis le déclarer. Le module ne relit jamais le tableau et ne vérifie rien.
 - `tied-to-the-session-id` [a8c934b7]: La table suit l'identifiant de la session. Après `/clear` ou une reprise sous un nouvel identifiant, elle repart vide.
 - `thirty-sessions` [4d3258ac]: Les trente sessions touchées le plus récemment gardent leur table. Les plus anciennes sont effacées.
 - `what-it-is-not` [91d5a073]: Ce n'est pas le module de suivi : la table ne déplace aucun ticket sur le tableau. Des autres modules, elle ne lit que les colonnes.
 - `the-pane` [6356fd5e]: `/issues` ouvre un volet qui montre la table, dans le terminal et dans l'application de bureau. Quand aucun ticket n'est nommé, le volet le dit.
 - `where-statuses-come-from` [55455add]: Le volet indique toujours d'où viennent les statuts : les colonnes du suivi, ou les valeurs par défaut, et pourquoi elles servent.
-- `open-first` [b0e7e159]: Les tickets ouverts passent avant ceux de la colonne terminée, chacun dans l'ordre des numéros, sous une ligne de résumé.
+- `open-first` [81460d5c]: Les tickets ouverts passent avant ceux de la colonne terminée, chacun dans l'ordre des identifiants, sous une ligne de résumé.
 - `names` [6c995086]: Le module s'appelle `scrumia-issues`, et son outil `mcp__scrumia-issues__track_issue`.
 - `tests` [5fdef863]: Chaque critère, y compris ceux des briques incluses, nomme le test qui le prouve.
 - `recorded` [cd068650]: Un ticket enregistré avec son statut et ce qui reste est accepté et compté ouvert.

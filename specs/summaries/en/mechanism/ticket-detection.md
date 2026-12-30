@@ -6,6 +6,7 @@
 - `not-a-ticket` [0dbefa24]: Code, links, entities, numbers starting with zero and numbers longer than six digits never count as tickets.
 - `limit-colours` [176444ad]: Known limit: a colour written with digits only, not starting with zero, is read as a ticket, outside code.
 - `limit-final-text` [2d8e45ac]: Known limit: a ticket named in text written before a tool call, within the same turn, is missed.
+- `another-tracker-not-detected` [66ed1310]: With a tool other than GitHub, tickets are not picked up from what is written. The table says so: ask the agent to add them.
 - `reminder-once` [ccf061c6]: A typed message naming new tickets asks the agent to record them, once.
 - `no-number-no-reminder` [5c7080a0]: A typed message with no ticket number passes unchanged.
 - `refused-prompt-keeps-the-reminder` [a0dec79f]: If the message is refused further on, the reminder goes with the next one.
@@ -17,3 +18,4 @@
 - `agent-names-a-ticket, reminder-for-the-agents-ticket` [393c7ffc]: A ticket the agent names alone enters as not assessed, and gives a reminder to the first typed message only.
 - `unfinished-turn-not-read` [7038cb88]: A turn that was interrupted or failed adds nothing to the table.
 - `leading-zero` [4fce71a0]: A hash followed by a number starting with zero is not a ticket.
+- `hash-of-another-tool` [cb80aafe]: On such a project, naming a ticket adds nothing by itself, and the table says why.

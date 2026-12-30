@@ -19,7 +19,7 @@
 - `steps-then-what-lacks, step-is-marked, each-question-answered` [76b0e9f2]: Une carte montre les quatre étapes de haut en bas. Chacune dit combien de ses questions ont leur réponse, et ce qui manque mène là où il se règle.
 - `state-changed-from-the-card, sent-away-and-kept` [7bfef7ba]: Les boutons de la carte la marquent comme implémentée, la remettent en brouillon, la marquent obsolète ou la gardent.
 - `state-in-figures, last-change-is-recorded` [02eabc71]: Sous les étapes : la dette, la couverture de tests, ce qui manque aux specs, ce qui est en conflit et la dernière modification.
-- `bugs-are-asked-for` [37ba9a8c]: Les bugs ouverts se comptent à la demande, parce qu'ils se lisent sur le réseau.
+- `bugs-are-asked-for` [9295f3a5]: Les bugs ouverts se comptent à la demande, parce qu'ils se lisent sur le réseau. Si le studio ne sait pas lire l'outil qui les garde, il le dit et indique où chercher.
 - `states-counted` [32802a56]: L'analyse compte les fonctionnalités à chaque étape et nomme celles qui ont le plus de dette.
 - `big-beside-the-others` [93cc2b87]: Une taille se compare à la fonctionnalité du milieu du projet, non à une limite fixée d'avance.
 - `a-named-test-is-not-a-run-test` [45a38179]: Personne ne vérifie que le test nommé existe vraiment ou qu'il réussit.

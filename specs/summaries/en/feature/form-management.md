@@ -12,7 +12,7 @@
 - `no-dependency-on-zod` [f4a712d6]: No particular checking library is required. Zod is the one to try first.
 - `no-surface-of-its-own` [abea32dc]: The module has no screen and no personal data of its own. It gives no special access.
 - `resolver, registered-input` [e8a2e977]: A resolver links a schema to the form library. The library owns registered inputs, and the developer owns controlled ones.
-- `two-registers` [1b02acd7]: Three refusals apply while writing code, and one during review. The project chooses where, usually with React.
+- `two-registers` [9f256c08]: Three refusals apply while writing code, and one during review. The project chooses where, usually with React.
 - `contribution-fields` [04eb85bb]: The three refusals are about checks, fields and reading the form. All are required.
 - `layout` [dc1a608d]: The module keeps one file per rule, an audit skill, its description files and a change log.
 - `registration-detector, third-case-by-hand` [780e19bc]: A detector sorts each input by who manages it. The genuinely controlled case is marked for manual review, not refused.

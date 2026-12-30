@@ -6,12 +6,13 @@
 
 - `protects` [60dbea92]: Aucun changement faux ou jamais relu ne passe seul, et un agent ne peut pas desserrer ses propres limites.
 - `origin` [12fd171e]: Un agent peut se tromper en ayant l'air d'avoir raison. Seuls des cas écrits d'avance passent sans une personne.
-- `trace-is-the-trackers` [8267b54e]: Hors sujet : la façon de lire l’avis et la liste des fichiers dans l’outil de suivi.
+- `trace-is-the-trackers` [22f833a1]: Hors sujet : la façon de lire l’avis et la liste des fichiers sur la pull request.
 - `four-conditions` [2b76c782]: Une fusion sans personne exige quatre conditions, et aucune ne compense une autre. Si l'une manque, une personne fusionne.
 - `condition-level` [ec073e6a]: Le niveau d'autonomie doit être autonome. Guidé et assisté gardent toujours une personne au contrôle 3.
 - `condition-every-path, eligible-change` [5b2a8842]: Chaque fichier changé doit être autorisé et non interdit. Un seul autre fichier envoie tout le changement à une personne.
 - `condition-ci-green` [1dba7c91]: Les vérifications automatiques doivent être vertes. Une seule rouge bloque toujours la fusion.
-- `condition-verdict-on-record, silence-is-no-verdict` [83a85456]: Un avis favorable, attribué à un relecteur, doit figurer au dossier. Un avis absent, même si un contrôle n'a pas tourné, vaut un refus.
+- `condition-verdict-on-record, silence-is-no-verdict` [258ea62b]: Chaque rôle dont le changement a besoin doit avoir approuvé, sur la pull request, la version exacte qui fusionnerait. Un avis absent, même si un contrôle n'a pas tourné, vaut un refus.
+- `changed-since-it-was-read` [0c43decd]: Ce qui s'ajoute après l'approbation n'a été lu par personne. Viser une autre branche compte de même. Le changement est relu, ou une personne fusionne. Les nouveautés de la branche visée ne comptent pas.
 - `signed-by-an-account-of-the-project` [554ec895]: Le compte qui a posté l'avis doit pouvoir écrire dans le dépôt. Le commentaire de quelqu'un d'autre ne compte pas.
 - `who-may-sign` [22124120]: Le projet choisit qui peut signer : un autre compte que celui de l'auteur, c'est le choix par défaut, ou n'importe quel compte du projet.
 - `criteria-read-the-rule` [dca9d3d7]: Ces exemples se jugent sur ce que dit la règle, même si aucun outil ne fait encore le contrôle.
@@ -26,13 +27,15 @@
 - `malformed-setting-is-reported` [535d3355]: Un réglage mal écrit est signalé, et rien ne fusionne seul.
 - `former-setting-allows-nothing` [4a3753ad]: L’ancien réglage n’est plus lu. Le projet apprend ce qui le remplace.
 - `unknown-signer-is-reported` [ad3c2baf]: Une valeur inconnue est signalée, et rien ne fusionne seul.
-- `advice-is-documentation` [219b4952]: Les conseils pour ces réglages sont sur une seule page de documentation. Les autres textes y renvoient.
+- `advice-is-documentation` [77525431]: Les conseils pour ces réglages sont sur une seule page de documentation. Les autres textes y renvoient.
 - `advice-content` [3d077541]: Le conseil : commencez petit. Avec une liste large, interdisez les parties sensibles, les contrôles et les consignes des agents. Laisser signer tout compte, c'est croire les agents sur parole.
 - `all-four-hold` [b430b2b0]: Un changement qui remplit les quatre conditions fusionne sans personne.
 - `one-is-not-enough, no-verdict-blocks` [53871b82]: Si une seule des quatre conditions tient, ou si l'avis manque, rien ne fusionne sans personne.
+- `pushed-after-approval` [57b46358]: Un commit envoyé après l'approbation fait attendre le changement jusqu'à une nouvelle lecture du rôle.
+- `each-role-read-this-commit` [1813dbf4]: Si l'un des deux rôles n'a lu qu'une version antérieure, ou rien, une personne fusionne.
 - `lower-level-keeps-the-human` [eb4d8a8b]: Avec un niveau guidé ou assisté, une personne fusionne, quelles que soient les autres conditions.
 - `value-space-is-a-list` [789cec77]: Le réglage est toujours montré comme deux listes, jamais comme un seul mot.
-- `defined-once` [a1924c5a]: On trouve les conditions à un seul endroit, et les autres textes y renvoient.
+- `defined-once` [d43596cd]: On trouve les conditions à un seul endroit, et les autres textes y renvoient.
 - `no-allow-merges-nothing` [0cfe85b0]: Un projet sans liste d’autorisés ne fusionne rien seul.
 - `everything-but-a-folder` [c938736c]: Si tout est autorisé sauf un dossier, un changement hors de ce dossier fusionne seul.
 - `one-forbidden-file-holds-all` [f7c834b8]: Un seul fichier interdit suffit à faire attendre tout le changement.

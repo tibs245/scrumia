@@ -21,22 +21,22 @@
 - `skip-is-a-cause` [f7861faf]: "Skipped" and "unreachable" are causes of "not run", not states.
 - `self-review-is-not-run` [3cb442c0]: A review done by the executor itself does not count as a role review, and stays "not run".
 - `same-decision-whatever-the-cause` [a14b562b]: Faced with a required and missing review, the human takes the same decision at merge, whatever the cause.
-- `the-role-records-it` [a37a92e8]: The role writes its own verdict on the ticket. In a fast sprint, it writes it on the sprint's pull request.
+- `the-role-records-it` [0dd53053]: The role writes its own verdict on the pull request it read, wherever the tickets are kept. In a fast sprint, that is the sprint's.
 - `attributable-or-absent` [e4323763]: An unsigned verdict counts as missing, and the ticket is not complete.
-- `orchestrator-net` [2fb2d31c]: If a role's verdict is missing at gate 3, the orchestrator triggers the review itself, on a verifiable absence.
-- `who-says-the-rest` [4c57d800]: The words of a verdict and where it sits are set elsewhere.
+- `orchestrator-net` [5de6b0b9]: If a role's verdict is missing at gate 3, the orchestrator triggers the review itself, on a verifiable absence.
+- `who-says-the-rest` [d7d5d092]: The words of a verdict and where it sits are set elsewhere.
 - `small-label-business-diff` [34ba0273]: A size S ticket whose diff changes something for the business is reviewed by the business role, with tech, whatever the label.
 - `obvious-spec-edit-needs-none` [5427ac2c]: A size S ticket at low risk that adds a label required by the accessibility rules is reviewed by no role.
 - `small-but-risky-is-reviewed` [ff3ed3b1]: A size S ticket at high risk, such as a change to sign-in, is reviewed, even if it looks obvious.
 - `understated-label-is-signalled` [e90f7763]: A size S ticket that changes a rule used elsewhere should have been larger: the gap is signalled to the manager and recorded on the work.
 - `signal-only-in-the-run-fails` [247051ac]: A signal that exists only inside the run, with no trace after it, fails this criterion: a gap nobody can read is not reported.
 - `correct-label-no-signal` [70d9a89c]: A size M ticket touching business specifications, whose rule serves only its own feature, is reviewed without a signal: the label was right.
-- `signed-verdict-completes` [d93cdf04]: A verdict signed by the role and posted on the ticket makes the ticket complete, with the role and the verdict cited.
-- `not-run-is-said-with-its-cause` [8cc7a9fa]: A review that did not take place is shown as "not run" with its cause, never as an absence that looks like approval.
+- `signed-verdict-completes` [f711fe65]: A verdict signed by the role and posted on the pull request makes the ticket complete, with the role and the verdict cited.
+- `not-run-is-said-with-its-cause` [215dab1f]: A review that did not take place is shown as "not run" with its cause, never as an absence that looks like approval.
 - `small-scope-needs-none` [ceec93d0]: A small and obvious change is declared "not required" by the gathering, which says what makes it obvious.
 - `asserted-not-required-refused` [cc1927b8]: A ticket where the executor declares "not required" while the labels, the diff or a doubt call for a review is non-compliant.
-- `unsigned-verdict-is-absent` [37ba7802]: A verdict on the ticket that does not carry the role's signature is treated as absent, so "not run".
+- `unsigned-verdict-is-absent` [7e7de2d8]: A verdict on the pull request that does not carry the role's signature is treated as absent, so "not run".
 - `net-returns-blocked` [017ca983]: A blocking verdict posted on the pull request leaves it open, returns the card to in progress, and has the gathering flag the ticket.
 - `executor-writes-no-record` [341aebda]: The agent who did the work never writes the verdict, not even to say there was no review.
-- `blocked-keeps-it-open` [d5ba4cff]: A blocking verdict keeps the change waiting, sends the card back to work and warns you.
+- `blocked-keeps-it-open` [70a44eb4]: A blocking verdict keeps the change waiting, as a draft, sends the card back to work and warns you.
 - `absence-triggers-the-review` [46930a9a]: With no signed comment, the review is started, whatever the agent said.

@@ -1,0 +1,38 @@
+- `value` [7f6e08ad]: Keep your tickets where you like. Your code on GitHub is built, proposed and reviewed in the same way.
+- `measure` [682182d5]: Not measured yet: a ticket from another tool brought to its pull request would show that it works.
+- `tickets-are-the-trackers` [d1e26b6d]: Out of scope: refining, moving, commenting on or closing a ticket. The tracker says how.
+- `code-elsewhere` [31d9cdbc]: Out of scope: code that is not on GitHub, or that has no pull request. Another module could do it, none exists.
+- `what-it-holds` [b94e4997]: One module holds what writes the code of a ticket, reviews a change and takes stock of the project.
+- `opens-four-registers` [ca858fc7]: The rules the other modules give for writing code still arrive, with nothing to change in them.
+- `one-module-writes-code` [472d5851]: A project has one such module. With two, neither is picked.
+- `asks-the-tracker` [8262cc25]: It reads and moves a ticket through one command, whatever tool holds it.
+- `no-record-no-go-on` [49d211ed]: If something has to be noted on a ticket and cannot be, the work stops and says so.
+- `without-a-tracker` [2ff95208]: Without a tracker no ticket is carried out, but a change can still be reviewed.
+- `sprint-asks-it` [58bf4744]: A sprint uses these same skills for each of its tickets and for its own pull request.
+- `each-step-has-its-github-artefact` [4b91c7f6]: What is proposed is a pull request linked to its ticket. Progress shows as a move of the ticket.
+- `done-when-the-merge-does-not-close` [b985f66d]: When merging does not close the ticket by itself, an agent closes it afterwards and says which. Never before the change reaches the main branch.
+- `autonomy-is-shared` [b9bf2fd6]: How far agents go alone is set in one place for the whole project.
+- `two-autonomies-wait` [35294a1d]: The former place is still read for two releases. If both disagree, or something is left there after that, a person merges and is told what to move.
+- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [ff39da08]: Gate 3 counts every file the commits touched, even if reverted since, but not labels or commit messages.
+- `gate-3-ignores-the-labels` [84381ff8]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
+- `gate-3-reads-who-posted` [712847c0]: The accounts are read on GitHub: the name written in a comment proves nothing.
+- `gate-3-reads-the-signed-verdict` [78f23cb0]: Gate 3 reads the last verdict of each role, on the pull request. A block always holds the merge back, and an edited verdict opens none.
+- `opened-before-the-review` [ee04fa83]: The pull request opens as a draft, the roles read it there, then it is marked ready. If a review could not run, it says so and a person merges.
+- `corrected-on-the-same-one` [3af5c1a1]: A blocked change is corrected on the same pull request and read again.
+- `where-drafts-are-refused` [d9aed925]: Where GitHub refuses drafts, the first line says that the review is awaited.
+- `merges-what-was-read` [2e183ff4]: What merges alone is exactly what was checked. If something arrived meanwhile, all is checked again.
+- `comes-with-the-tracker` [0f610f39]: For two releases an existing project has nothing to do. After that it adds one line, given to it from the start.
+- `changes-hands-at-once` [956ce2f2]: If the tracker was not updated along with this module, the check says to update it.
+- `former-names-lead-here` [9dbfec38]: The former command names still work for two releases, and the short ones do not change.
+- `ticket-kept-elsewhere` [7e87028f]: A ticket kept in another tool gets its pull request, and moves to In review in that tool.
+- `nothing-changes-for-a-project` [e78a5b5e]: An existing project is updated, touches nothing else, and works as before.
+- `older-tracker-beside, module-missing-after-the-window, tracker-left-in-the-window` [5be85576]: When a module is too old or missing, the check says exactly what to do.
+- `record-that-cannot-be-written` [87fc63e4]: If the tracker does not say how to comment, a run that owes a note stops before writing code.
+- `open-after-the-merge` [729ac7f2]: A delivered ticket still open is closed. One whose sprint has not landed stays in review.
+- `autonomy-written-twice, never-left-behind` [24707249]: A setting left in the former place never lets a change merge unseen.
+- `signature-is-not-the-account` [a6c9ded0]: A comment signed with a role’s name is judged by the account that posted it.
+- `interrupted-before-the-verdict` [3524cb2f]: If an agent stops midway, the draft keeps its work, and nothing merges.
+- `blocked-then-approved` [781a39c1]: Blocked, corrected, then approved: one pull request with both verdicts, and the last one counts.
+- `no-draft-allowed` [931774bf]: Without drafts, nothing merges alone before the verdict either.
+- `merges-alone-on-any-tracker` [f954aba8]: A change may merge alone even if its ticket is outside GitHub, under the same conditions.
+- `review-that-cannot-run` [1a228a65]: If a role cannot be reached, the pull request names it and says why, and a person merges.

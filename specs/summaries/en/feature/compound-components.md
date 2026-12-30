@@ -16,7 +16,7 @@
 - `no-surface-of-its-own` [47b29519]: The module has no interface, no personal data and no privileged access of its own.
 - `compound-component` [4a197e1c]: A compound is a parent that exposes its parts through one API, not a list of components imported separately.
 - `context-equivalent` [19a5c9fd]: The context equivalent is what a framework offers to make a value reach its descendants without props.
-- `one-register` [3b183c6b]: The module adds three refusals, used only while the code is written.
+- `one-register` [e73eefa4]: The module adds three refusals, used only while the code is written.
 - `contribution-fields` [203cbc2c]: Each of the three refusals has its own rule file and is always required.
 - `layout` [cac9e358]: The module is one folder: rules, framework pages, audit skill, description files and change log.
 - `audit-follows-the-framework` [7e7792e5]: The docs state the same principle in each idiom, and the audit uses the one matching the reviewed file.

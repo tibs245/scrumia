@@ -6,7 +6,7 @@
 
 - `serves` [a2f2a4b2]: Quand vous demandez ce qui est prêt, vous avez tous les tickets, ou on vous dit qu'il en manque.
 - `origin` [3a16e8a0]: GitHub peut ne rendre qu'une partie du tableau, sans le dire.
-- `through-scrumia-board` [1c6ea115]: Personne ne lit le tableau avec `gh project` : il s'arrête à trente cartes sans le dire. La commande du module signale toute coupure.
+- `through-scrumia-board` [21022f10]: Personne ne lit le tableau avec `gh project` : il s'arrête à trente cartes sans le dire. La commande du module signale toute coupure.
 - `filter-not-a-bigger-limit` [b1c792e3]: Une lecture se restreint par jalon, par statut ou par requête. Monter la limite ne sert qu'une fois : le tableau la dépasse vite.
 - `subtract-not-drop` [05220b34]: Ce qu'une lecture retire des colonnes arrive dans un groupe à part, nommé et compté. Une lecture qui renvoie silencieusement moins que le tableau mentirait.
 - `discussion-subtracted-once` [28cdee37]: Les tickets étiquetés `discussion` sont retirés dans la lecture du tableau, et non dans chaque lecture, qui pourraient l'oublier.

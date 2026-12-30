@@ -4,7 +4,7 @@
 
 - `serves` [349b135e]: Whoever asks what is ready gets every ticket, or is told that some are missing.
 - `origin` [39a322eb]: GitHub can return only part of the board without saying so.
-- `through-scrumia-board` [9bd00092]: No one reads the board with `gh project`: it stops at thirty cards without saying so. The module's command reports any cut.
+- `through-scrumia-board` [665000f3]: No one reads the board with `gh project`: it stops at thirty cards without saying so. The module's command reports any cut.
 - `filter-not-a-bigger-limit` [907a5634]: A read is narrowed by milestone, status or query. Raising the limit helps once only: the board outgrows it fast.
 - `subtract-not-drop` [d786f627]: What a read takes out of the columns arrives in its own group, named and counted. A read that silently returned fewer items than the board holds would lie.
 - `discussion-subtracted-once` [66b373a8]: Issues labelled `discussion` are removed in the board read, not in each reading, which could forget them.

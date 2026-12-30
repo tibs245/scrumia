@@ -1,5 +1,7 @@
 # The tools as one command
 
+- uses: mechanism/tracker-contract
+
 ## Why
 
 - `value`: For whoever runs ScrumIA, on any system: the tools work without a shell, jq, a YAML reader or Python being set up first, and the studio and the agents get the same answer from the same code.
@@ -15,7 +17,7 @@
 - `says-why`: One command, `scrumia doctor`, diagnoses the installation: what is missing or not found, why, and how to repair it. It looks for the command itself, Git, the modules the project declares and the tracker, changes nothing, and exits 1 when something is to repair. A project without a tracker lacks nothing.
 - `absent-is-no-failure-by-itself`: A declared module that is not on this machine is no failure of `scrumia check` by itself. What depends on it still fails, as `mechanism/composition-check` says, and so does a `CLAUDE.md` that does not name it, as `mechanism/claude-md-claims` says: the check then leads to `scrumia doctor`, which names the module and what brings it here.
 - `through-the-composed-module`: A command that depends on a module goes through the one the project composed: a ticket command supposes no tracker. With no module to answer, it fails and says so.
-- `a-tracker-declares-its-command`: A tracker module, of any author, declares the published name that answers `scrumia ticket`, its verbs and the shape of its answers being those of the tracker contract. The command runs the name declared by the module the composition names; two that answer are a conflict, and none is picked.
+- `a-tracker-declares-its-command`: `scrumia ticket` runs the command of the tracker the project composes, of any author. How a tracker declares it, and what it answers, is `mechanism/tracker-contract`'s.
 - `a-library-for-each-domain`: Each domain is a Rust library of its own, holding its logic. The command line only reads its arguments and prints, and the studio calls the library, never a script.
 - `names-are-kept`: The names the modules publish under `bin/` are kept and run the binary, with the same arguments, output and exit codes, and each tells the binary its own name and the module it was called from. `scrumia-spec` stays a second name of `scrumia spec` for two releases.
 - `missing-binary-is-said`: The binary is required. A published name that finds none says how to install it, with one documented command for each system, and downloads nothing on its own.

@@ -51,7 +51,7 @@
 ### stability: Stability
 
 - `stability`: Stability is of a feature. It counts the bugs that name it, as `data/github-labels.a-bug-names-its-feature` says, created in the last 120 hours, open or closed, except those closed as not planned or duplicate: none is stable, one is to watch, two is not stable, three or more is unstable. A single bug with a spec risk of 9 or more makes it unstable.
-- `stability-unknown` answers `reliability`, `errors`: When no tracker is composed or its tickets cannot be read, stability is unknown, never stable, and the reason is said.
+- `stability-unknown` answers `reliability`, `errors`: When no tracker is composed or its tickets cannot be read, stability is unknown, never stable, and the reason is said. With a tracker the studio cannot read, it offers no count and says: "Unknown. Stability is counted from bugs, and the studio cannot read those kept in Acme yet. Nothing is broken: `scrumia spec maturity`, in a terminal, gives the answer if Acme can list its bugs."
 - `stability-waits-for-the-tickets`: The studio reads the tracker for the stability at the same moment as for the open bugs, when the person asks: until then it says it is not read yet. The command reads the tracker when it is run.
 
 ### module: A module of its own

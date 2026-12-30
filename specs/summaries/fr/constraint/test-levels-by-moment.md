@@ -10,7 +10,7 @@
 - `three-moments, during-a-ticket` [eb08ba1d]: Les niveaux ne tournent qu'à trois moments : pendant un ticket, seuls les tests unitaires de l'application modifiée tournent, en continu.
 - `at-gate-1` [b026800a]: Au premier contrôle et après chaque rebase, les tests unitaires de ce qui change, et de ce qui en dépend, sont lancés.
 - `gate-1-never-asks-for-more` [6f8a71a2]: À ce contrôle, seuls les tests d’intégration touchés par le changement sont lancés, sans parcours complet.
-- `cadence-stated-once` [326d8a83]: Cette brique est l'unique énoncé du rythme. Les trois savoir-faire la citent et ne redisent aucun moment.
+- `cadence-stated-once` [1ca0ddae]: Cette brique est l'unique énoncé du rythme. Les trois savoir-faire la citent et ne redisent aucun moment.
 - `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [bec43143]: Un contrôle choisit ce qu'il lance d'après les fichiers modifiés et une correspondance déclarée, et il nomme chaque niveau sauté, avec sa raison.
 - `which-checks-run-at-all` [d318ce61]: Premier cas trouvé : le build racine ou le cœur partagé lance tous les contrôles, sans tous les tests d’intégration à ce moment, un serveur ses contrôles, une application les siens, les documents seulement les garde-fous.
 - `doubt-widens` [c13159e5]: Un chemin qu'aucune ligne ne couvre lance tous les tests unitaires, jamais tous les tests d'intégration. Dans le doute, un test unitaire est lancé.

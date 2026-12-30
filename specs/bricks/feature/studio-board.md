@@ -33,11 +33,15 @@
 
 ## Screen
 
+- `another-tracker-is-said`: When the project keeps its tickets with a tracker the studio cannot read, the page of the tickets and the tab of a feature are there, and say in the place of the tickets: "This project keeps its tickets in Acme. The studio can only show tickets kept on GitHub for now. Nothing is broken: open them in Acme, or run `scrumia ticket read` in a terminal." It is said as information, never as an error. No empty column is drawn, and nothing offers to read again.
+- `no-ticket-yet`: A board that holds no ticket at all, finished ones included, says: "There is no ticket here yet. If this project kept its tickets in another tool before, they are still there: they were not copied."
+- `no-key-asked-for-nothing`: With such a tracker, the settings of the project say that its tickets are in Acme, which the studio cannot show yet, and the studio does not ask for a GitHub key to read tickets.
+
 ### showing
 
 - `by-sprint`: By sprint, the nearest date comes first and tickets without a sprint last. A ticket shows its number, its labels, and its sprint or its column, whichever the page is not sorted by.
 - `labels-as-on-the-tracker`: A label wears the colour the tracker gives it. By night the same hue is only a tint, with the text light enough to read. A label whose colour is not known stays plain.
-- `tickets-of-a-feature`: Beside its reading and its analysis, a feature or a shared brick has its tickets, with their column and their sprint. When none names it, the page says what to write in one. Without a tracker module this tab does not exist.
+- `tickets-of-a-feature`: Beside its reading and its analysis, a feature or a shared brick has its tickets, with their column and their sprint. When none names it, the page says what to write in one. Without a tracker module this tab does not exist; with one the studio cannot read, it says so.
 
 ### reading
 
@@ -51,6 +55,8 @@
 - `setting`: `tickets`, with `from` (`github`) given by the module and `shown` (`board` or `sprints`), which the project may choose under `settings.studio`.
 
 ## Technical
+
+- `which-tracker`: The studio knows that there is another tracker, and its name, from what that module declares in `answers.json`, which it reads and never runs.
 
 ### reading
 
@@ -69,6 +75,8 @@
 - `recheck-is-not-its-work` (limit) proves `tied-by-name`: Given a ticket opened by a proposal on a shared brick, which lists the features to check again, when it is read, then it belongs to the shared brick and to none of those features. Test: `a_ticket_belongs_to_the_bricks_it_names_as_its_work`.
 - `read-to-the-last-page` (nominal) proves `its-own-reader`: Given a board of several pages, when it is read, then the tickets of every page are there, each with its column, its labels and its sprint. Test: `a_board_is_read_page_after_page`.
 - `no-key-is-said` (limit) proves `a-key-already-there`: Given a machine with no key for GitHub, or one that may not read projects, when the tickets are opened, then the page says which is the case and what to do, and GitHub was sent nothing else. Test: `without_a_key_the_studio_says_what_to_do`, `studio/tests/window.js`.
+- `other-tracker-explained` (nominal) proves `another-tracker-is-said`, `which-tracker`: Given a project whose tickets are in Acme, when the tickets are opened, then the page names Acme, says why its tickets are not shown and where to see them, and GitHub was asked nothing. Test: none automated yet. Run with a stand-in tracker and read the result.
+- `empty-board-explained` (limit) proves `no-ticket-yet`: Given a board on GitHub without a ticket, when the tickets are opened, then the page says so and that the tickets of a former tracker were not copied. Test: none automated yet. Run with a stand-in tracker and read the result.
 
 ## Assessment
 

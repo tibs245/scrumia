@@ -6,12 +6,12 @@
 - `origin` [4ab00b53]: On a real project, work that passed separately broke once merged together.
 - `what-it-does-not-prevent` [4f02a6d6]: Out of scope: a removed name used again in a file created during the sprint. No footprint can see it.
 - `one-analysis-before-the-sprint` [34bccf6d]: The sprint design is made once, between the batch and the launch, by the roles concerned. Executors apply it without redoing it.
-- `footprints-are-the-input, crossed-by-a-tool` [2e3a6583]: Every ticket carries a footprint. The tool crosses them with today's code and flags clashes: it computes, the design decides.
+- `footprints-are-the-input, crossed-by-a-tool` [eb1a0a21]: Every ticket carries a footprint. The tool crosses them with today's code and flags clashes: it computes, the design decides. If the tracker cannot cross them, the design says so.
 - `model-the-project-names` [3f4c3a45]: The project picks the model that writes the page. Without a choice, the module's ceiling applies, and the presentation says so.
 - `validated-with-the-batch` [971b554f]: A person validates the batch and the design together, at the same moment. Launching stays their decision, and the design adds no gate.
 - `seams-first, then-one-section-per-app` [a328a6a6]: The design opens with what crosses several apps. Then it has one section per app, on the files that app touches.
 - `bounded` [0d7daadf]: The design names surfaces, an order and shared decisions, never the inside of a ticket. One page, one meeting.
-- `sprint-design-stated-once` [f9001390]: The rule is written in one place only. Other texts point to it without repeating it.
+- `sprint-design-stated-once` [8ec05f27]: The rule is written in one place only. Other texts point to it without repeating it.
 - `durable-decisions-are-spec-edits` [fd5cf4ce]: Lasting decisions are written in the specs, on the sprint branch, before any working copy is made.
 - `the-spec-is-the-record` [aa3b38ad]: A decision written only in the page is not made: the specification is the record.
 - `the-rest-is-the-draft-pr` [ab7f7294]: What holds only for this sprint, such as its order, goes in the sprint’s pull request.

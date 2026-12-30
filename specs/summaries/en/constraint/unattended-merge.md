@@ -4,12 +4,13 @@
 
 - `protects` [93465c55]: No wrong or unexamined change goes through alone, and an agent cannot loosen its own limits.
 - `origin` [01e14d0a]: An agent can be wrong while looking right. Only cases written in advance go through without a person.
-- `trace-is-the-trackers` [530d386b]: Out of scope: how the verdict and the file list are read on the tracker.
+- `trace-is-the-trackers` [8008c9ee]: Out of scope: how the verdict and the file list are read on the pull request.
 - `four-conditions` [db534eeb]: An unattended merge needs four conditions, and none makes up for another. If one is missing, a person merges.
 - `condition-level` [6795b5f1]: The autonomy level must be autonomous. Guided and assisted always keep a person at gate 3.
 - `condition-every-path, eligible-change` [4186d226]: Every changed file must be allowed and not forbidden. One other file sends the whole change to a person.
 - `condition-ci-green` [d4d52c33]: The automatic checks must be green. A single red one always blocks the merge.
-- `condition-verdict-on-record, silence-is-no-verdict` [a4f6c92f]: A favorable verdict, attributed to a reviewer, must be on record. A missing verdict, even if a check did not run, is a refusal.
+- `condition-verdict-on-record, silence-is-no-verdict` [7f7fc63a]: Each role the change needs must have approved, on the pull request, the exact version that would merge. A missing verdict, even if a check did not run, is a refusal.
+- `changed-since-it-was-read` [1f030b76]: What is added after the approval was read by nobody. So is a change of target branch. It is read again, or a person merges. New work on the target branch itself does not count.
 - `signed-by-an-account-of-the-project` [41510bb5]: The account that posted the verdict must be allowed to write to the repository. A comment from anyone else does not count.
 - `who-may-sign` [60afe8e9]: The project chooses who may sign: another account than the author’s, which is the default, or any account of the project.
 - `criteria-read-the-rule` [8a7b1291]: These examples are judged on what the rule says, even if nothing runs the check yet.
@@ -24,13 +25,15 @@
 - `malformed-setting-is-reported` [f9d59ca2]: A badly written setting is reported, and nothing merges alone.
 - `former-setting-allows-nothing` [5585643a]: The old setting is no longer read. The project is told what replaces it.
 - `unknown-signer-is-reported` [a2efa8b4]: An unknown value is reported, and nothing merges alone.
-- `advice-is-documentation` [dadef8a4]: Advice on these settings is written on one documentation page, which other texts point to.
+- `advice-is-documentation` [7a28b451]: Advice on these settings is written on one documentation page, which other texts point to.
 - `advice-content` [5d30fbff]: The advice: start small. With a wide list, forbid sensitive parts, the checks and the agents’ instructions. Letting any account sign trusts the agents’ word.
 - `all-four-hold` [4dfc48b4]: A change that meets all four conditions merges without a person.
 - `one-is-not-enough, no-verdict-blocks` [9d88f1f4]: If only one of the four conditions holds, or the verdict is missing, nothing merges without a person.
+- `pushed-after-approval` [d33e898d]: A commit pushed after the approval makes the change wait until the role reads it again.
+- `each-role-read-this-commit` [bd234261]: If one of two roles read only an earlier version, or nothing, a person merges.
 - `lower-level-keeps-the-human` [cc5aed2c]: With a guided or assisted level, a person merges, whatever the other conditions say.
 - `value-space-is-a-list` [b034fb02]: The setting is always shown as two lists, never as a single word.
-- `defined-once` [c151e86f]: Readers find the conditions in one place, and other texts point to it.
+- `defined-once` [ac9836e6]: Readers find the conditions in one place, and other texts point to it.
 - `no-allow-merges-nothing` [afe26266]: A project with no allowed list merges nothing alone.
 - `everything-but-a-folder` [09fbb937]: With everything allowed but one folder, a change outside that folder merges alone.
 - `one-forbidden-file-holds-all` [0559f8ef]: One forbidden file is enough to make the whole change wait.

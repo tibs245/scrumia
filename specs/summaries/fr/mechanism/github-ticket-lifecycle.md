@@ -9,18 +9,18 @@
 - `card-only-for-work` [8000fe19]: Un ticket qui est du travail a une carte, un autre n’en a pas. Sans carte, il n’apparaît dans aucune lecture du tableau.
 - `reservation-needs-its-card` [5e35a119]: Une réserve posée en revue n’est traitée qu’une fois son ticket porté par une carte.
 - `no-status-is-its-own-group` [74e7f22d]: Une carte fraîchement ajoutée n’a aucun statut, pas même Backlog, tant que personne ne la place. Le tableau la range à part.
-- `flow-step-not-column` [449de385]: L’agent déplace une carte par étape du flux, jamais par colonne, sauf au premier classement dans Backlog.
+- `flow-step-not-column` [0a0e2e18]: L’agent déplace une carte par étape du flux, jamais par colonne.
 - `state-tells-live-work` [385c4d4c]: Qu’un ticket soit encore du travail se lit sur son état, ouvert ou fermé, et non sur sa colonne.
 - `selection-may-not-show, no-column-for-the-selection` [7e1c6282]: Un tableau sans colonne pour les tickets choisis reste tel quel : le sprint continue, et vous êtes prévenu.
 - `moved-by-the-platform` [f8efa39f]: Personne ne met la carte dans Done à la fusion : GitHub le fait. Une personne l’active une fois par projet.
 - `checked-after-each-sprint` [1b9d9fe7]: Après chaque sprint, un agent vérifie chaque ticket, ferme ceux qui sont livrés et restés ouverts, répare les oublis et dit ce qu’il a changé.
 - `done-is-not-merged` [6fe3d32c]: Un ticket abandonné peut aussi finir dans Done. Cette colonne ne prouve pas que le travail a été fusionné.
-- `columns` [fa8da529]: Le tableau a six colonnes, de l’idée brute au travail fusionné : Backlog, Ready for dev, To dev, In progress, In review, Done.
-- `flow-steps` [0a9a5b15]: Cinq étapes : prêt, choisi pour le sprint, en cours, en revue, fini. Chacune pointe vers une colonne.
-- `to-backlog` [187eed84]: Le ticket créé entre dans Backlog par son nom, une seule fois, sans étape du flux.
+- `columns` [da4b10d5]: Le tableau a six colonnes, de l’idée brute au travail fusionné : Backlog, Ready for dev, To dev, In progress, In review, Done.
+- `flow-steps` [ec026c42]: Six étapes : à affiner, prêt, choisi pour le sprint, en cours, en revue, fini. Chacune pointe vers une colonne.
+- `to-backlog` [31a6a8a0]: Le ticket créé entre dans Backlog une seule fois, par sa propre étape.
 - `to-ready` [2d7e20a6]: Le raffinage fait passer le ticket dans Ready for dev quand ses quatre conditions sont réunies.
 - `to-to-dev` [53935934]: Quand vous lancez un sprint, ses tickets passent dans To dev. Un ticket retiré avant de démarrer revient en arrière.
-- `to-in-progress, to-in-review` [01926930]: Le ticket passe à In progress quand son exécution démarre, puis à In review quand sa pull request s’ouvre.
+- `to-in-progress, to-in-review` [aef16555]: Le ticket passe à In progress quand son exécution démarre, et y reste tant que sa pull request est un brouillon. Il passe à In review quand les relectures sont faites, ou dites non exécutées, et qu'aucune ne bloque.
 - `back-to-ready` [84750ee8]: Quand une personne arrête un sprint, un ticket pas fini retourne parmi les tickets prêts à commencer.
 - `to-done` [fa7acd2f]: Hors sprint, la fusion ferme le ticket et GitHub met sa carte dans Done.
 - `to-done-with-the-sprint` [4085467a]: Dans un sprint, la carte attend. GitHub la déplace quand tout le sprint arrive sur la branche principale.

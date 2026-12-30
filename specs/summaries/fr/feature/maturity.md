@@ -28,7 +28,7 @@
 - `highest-risk-is-of-the-spec` [451a2ba8]: Le plus haut risque d'une brique vient de sa spécification seule. Les bugs comptent pour la stabilité.
 - `where-risks-live` [ecf65148]: Les risques et les manques acceptés sont écrits dans la spécification. Les bugs et les failles sont des tickets, jugés sur la même échelle.
 - `stability` [b4fb6462]: On compte les bugs d'une fonctionnalité sur les 120 dernières heures : aucun, stable ; un, à surveiller ; deux, pas stable ; trois, instable. Un seul bug grave suffit pour instable.
-- `stability-unknown` [e635b67b]: Si les tickets sont illisibles, la stabilité est inconnue, jamais stable, et on vous dit pourquoi.
+- `stability-unknown` [8b80e841]: Si les tickets sont illisibles, la stabilité est inconnue, jamais stable, et on vous dit pourquoi. Avec un outil que le studio ne sait pas lire, il le nomme et dit comment avoir la réponse.
 - `stability-waits-for-the-tickets` [489240a0]: Le studio lit les tickets seulement à votre demande. D'ici là, il dit que la stabilité n'est pas encore lue.
 - `own-module` [4dc3fa7c]: Tout cela est un module à part. Sans lui, rien de tout cela n'existe et les spécifications sont vérifiées comme avant.
 - `its-skills` [44a598c0]: Il apporte une aide pour le régler, un agent qui lit les briques et n'écrit qu'après votre accord, et une commande.

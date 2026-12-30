@@ -15,7 +15,7 @@
 - `discussion-stays-findable` [09436983]: Une recherche de l’étiquette retrouve toutes les discussions, ouvertes ou fermées : c’est le seul moyen de voir ce qui reste en suspens.
 - `scope, risk` [88040a19]: `scope/*` et `risk/*` forment les deux axes de la matrice d’exécution, lus par le choix du modèle.
 - `epic` [d8647144]: L’étiquette `epic` n’est lue par aucun script : elle sert de repère à qui parcourt le tableau.
-- `sprint-fast` [18bc3074]: `process/sprint-fast` est lue par le bilan et par la rétrospective : elle signale un verdict porté par la pull request du sprint.
+- `sprint-fast` [99d80693]: `process/sprint-fast` est lue par le bilan et par la rétrospective : elle signale un verdict porté par la pull request du sprint.
 - `discussion` [d7ff6eec]: `discussion` est la seule étiquette lue par soustraction : elle écarte des statuts les points ouverts qui ne sont pas du travail.
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [88dfb18c]: Une discussion créée sans carte n’apparaît dans aucune colonne ni lecture du tableau : une carte posée dessus est une faute.
 - `where-discussions-come-from` [32d83c3d]: Ce qui fait d'un sujet un point ouvert est fixé ailleurs.

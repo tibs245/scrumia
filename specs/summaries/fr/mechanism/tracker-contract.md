@@ -1,0 +1,48 @@
+# Ce que répond un outil de suivi, quel que soit son auteur [8d5f5c25]
+
+- `serves` [cb0ac3a1]: Qui branche un autre outil de tickets trouve à un seul endroit ce qu'il doit répondre.
+- `origin` [18e09dde]: Un seul module avait toujours gardé les tickets : essayé avec un autre, plusieurs choses cassaient.
+- `code-cycle` [b57978c3]: Hors sujet : les branches, les pull requests et les relectures, qui relèvent du module qui écrit le code.
+- `writing-by-command` [52d0a9e7]: Hors sujet : une commande pour créer, commenter ou fermer un ticket.
+- `the-studio, statuses-of-the-mods` [2e45bba4]: Pour l'instant, le studio ne montre pas les tickets d'un autre outil, ni les volets ses colonnes. Chacun le dit sur place.
+- `declared-in-a-file` [3bab33ba]: Un module dit dans un petit fichier qu'il est un outil de suivi, avec sa commande et le nom que les gens connaissent.
+- `composed-and-read, its-own-program` [79802769]: Seul l'outil choisi par le projet, et lu par une personne quand il le faut, est lancé, jamais un programme qui porte juste le même nom.
+- `one-at-a-time` [43b0b100]: Deux outils de suivi dans un projet sont un conflit : les deux sont nommés, aucun n'est lancé.
+- `changing-tracker` [a6de1147]: Changer d'outil ne copie aucun ticket : les anciens restent où ils étaient, et on vous prévient avant.
+- `said-where-it-is-looked-for` [4ce57cd4]: Ce qui n'est pas disponible est expliqué là où vous le chercheriez, comme une limite et non une panne, avec l'endroit où le trouver.
+- `empty-is-explained` [a7bf371f]: Un outil vide dit que les anciens tickets gardés ailleurs n'ont pas été copiés.
+- `without-a-tracker` [62112f05]: Sans outil de suivi, ce qui en a besoin le dit et le reste continue.
+- `always-answered` [29d89cae]: Tout outil de suivi sait lire, trouver et déplacer des tickets, lister ceux qui sont prêts, les chercher et dire s'il marche.
+- `may-be-left-out` [6c03545b]: Grands sujets, bugs et recoupements sont facultatifs. S'ils manquent, on vous dit que ce n'est pas regardé, jamais qu'il n'y a rien.
+- `only-the-shipped-one` [6eb9560f]: La liste des colonnes et la recherche propre à GitHub ne concernent que l'outil GitHub.
+- `model-is-not-asked` [4366ab6d]: Le modèle d'un ticket est choisi d'après la taille et le risque que donne l'outil.
+- `labels-are-common-words` [3abbc3a9]: Un outil sans étiquettes donne ses propres champs avec les mots habituels : taille, risque, bug, discussion.
+- `says-how-to-write` [f3be1733]: L'outil dit comment créer, commenter et fermer un ticket, et ce qu'il ne sait pas faire. Les avis des relectures ne le concernent pas.
+- `a-free-identifier` [2157c00d]: Un ticket est nommé comme son outil le nomme, par un numéro ou non.
+- `one-spelling` [55f9fe70]: Deux tickets sont le même seulement si leurs noms sont identiques à la lettre près.
+- `shown-in-a-text` [6e983deb]: L'outil dit comment un ticket s'écrit dans un commit ou à l'écran, pour qu'il ne soit jamais pris pour un ticket de GitHub.
+- `in-a-branch-name` [ae632292]: Dans un nom de branche, les caractères inhabituels deviennent des tirets. Le travail d'un ticket se retrouve par ses commits, pas par le nom de la branche.
+- `steps-not-columns` [aae1c498]: Un ticket avance par étape, et l'outil connaît le nom qu'il donne à chacune.
+- `options` [1b566068]: Une lecture peut se limiter à un sprint, et laisse de côté les tickets finis sauf demande.
+- `asked-through-the-command` [d8f2570b]: Les autres modules passent tous par une seule commande, quel que soit l'outil.
+- `opens-two-registers, skill-found-by-its-register` [d78cc997]: Un outil de suivi apporte de quoi affiner un ticket et écrire dessus. Les autres le trouvent par ce qu'il fait, pas par son nom.
+- `refused-rather-than-short` [13a79b14]: Ce qui n'a pas pu être lu est refusé, et une réponse incomplète le dit.
+- `how-it-is-run, exit-codes, checked-on-the-way` [502d8eec]: Les mots sont vérifiés, puis transmis tels quels. Une réponse incompréhensible est refusée, en nommant le module.
+- `only-grows` [dcdcdb67]: Ce qui est demandé à un outil peut grandir sans casser ceux qui existent déjà.
+- `a-ticket` [75837e59]: Un ticket a un nom, un titre, un état, des étiquettes, et une adresse si l'outil a des pages web.
+- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [8b3b388b]: Chaque demande a sa propre réponse, décrite en entier pour qui branche un outil.
+- `answer-to-doctor` [c4805c40]: Le diagnostic donne la cause et ce qui la répare, en une phrase.
+- `the-shipped-one-too` [a7779566]: L'outil GitHub suit les mêmes règles, et ses anciennes versions marchent encore.
+- `no-circle` [36f678d7]: Un outil qui s'appellerait lui-même sans fin est refusé.
+- `its-settings` [75d9a44a]: Un outil travaille depuis le dossier où on l'appelle, avec les réglages du projet.
+- `two-composed, namesake-is-not-run, unread-is-not-run` [f4968dbc]: Deux outils, un homonyme ou un outil que personne n'a encore lu : aucun n'est lancé, et on vous dit pourquoi.
+- `left-out-is-said` [e539918f]: Ce qu'un outil ne sait pas faire est dit, avec son nom.
+- `model-without-github` [cec4c2e7]: Le modèle d'un ticket est choisi même sur une machine sans GitHub.
+- `check-holds-with-another` [eea89593]: Le contrôle du projet passe avec un autre outil, que celui de GitHub soit installé ou non.
+- `same-keys` [7ad89c23]: L'outil GitHub et un autre donnent des réponses de même forme.
+- `older-shipped-one-answers` [d7ba1ea8]: Un outil GitHub pas encore mis à jour répond comme avant.
+- `free-from-end-to-end` [b88ed5a4]: `SHOP-12` reste `SHOP-12` partout, du tableau aux commits.
+- `neighbour-is-not-the-same` [661aa25c]: Le travail de `SHOP-1` n'est jamais mêlé à celui de `SHOP-12`.
+- `odd-identifier` [e218a663]: Un nom vide ou trompeur est refusé, et un nom inhabituel est transmis sans danger.
+- `missing-is-explained-in-place` [c8a716d2]: Dans le studio et dans les volets, chaque chose qui manque est expliquée. Aucun n'affiche une liste vide comme s'il n'y avait rien.
+- `nothing-yet-is-not-nothing-ever` [e6057434]: Un outil neuf et vide rappelle que les anciens tickets n'ont pas été copiés.

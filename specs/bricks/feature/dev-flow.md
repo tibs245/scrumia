@@ -27,7 +27,7 @@
 
 - `not-the-model` (out): Out of scope: which model executes a ticket (`scope/*` and `risk/*` through `scrumia-pick-model`). `feature/execution-policy` specifies it.
 - `not-the-ceremonies` (out): Out of scope: the ceremonies (retrospective, refactor session, debt audit), their trigger, cadence, artefact and which are admitted at all. `feature/ceremonies` specifies them. A gate is a decision point inside the path, not a ceremony, and stays here.
-- `not-the-artefacts` (out): Out of scope: the concrete artefacts the cycle is traced through (the pull request, the board column, the milestone, the spellings of a commit's reference and of the closing keyword). Whichever feature fills the tracker slot specifies them, today `feature/github-tracking`; none redefines the process.
+- `not-the-artefacts` (out): Out of scope: the concrete artefacts the cycle is traced through (the pull request, the board column, the milestone, the spellings of a commit's reference and of the closing keyword). The tracker's feature specifies those of the ticket, today `feature/github-tracking`, and `feature/github-pull-requests` those of the code; none redefines the process.
 - `not-the-roles` (out): Out of scope: who the roles are and what each owns, the manager included. `feature/agent-team` specifies it.
 
 ## Rules
@@ -61,7 +61,7 @@
 
 ## Technical
 
-- `enacted-by-the-plugins`: No app code implements this feature: the plugin composition enacts it directly (`scrumia-discovery`, `scrumia-github-project`, `scrumia-teams`).
+- `enacted-by-the-plugins`: No app code implements this feature: the plugin composition enacts it directly (`scrumia-discovery`, `scrumia-github-project`, `scrumia-github-pull-requests`, `scrumia-teams`).
 
 ## Criteria
 

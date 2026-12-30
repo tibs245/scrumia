@@ -7,7 +7,7 @@
 
 - `value` [57f7dfa3]: Vous savez qui décide quoi : le manager, par exemple, ne choisit jamais les règles du métier.
 - `measure` [ea7d834f]: Pas mesuré : on le vérifie seulement en relisant les règles et les échanges.
-- `words-in-an-arbitration, verdict-line` [1b2d0568]: Un verdict est la réponse explicite d'un rôle : approuvé, avec réserves ou bloqué, signé sur le ticket.
+- `words-in-an-arbitration, verdict-line` [bdfbbdbe]: Un verdict est la réponse explicite d'un rôle : approuvé, avec réserves ou bloqué, signé sur la pull request.
 - `standing-roles, every-role-refuses-something` [dfd5c9db]: Quatre rôles permanents portent l'exécution, et chacun énonce son périmètre et son refus explicite.
 - `manager` [cce6a536]: Le manager tient le tableau, route les tickets et arbitre entre métier et tech. Il ne tranche ni règle métier, ni architecture, ni une fusion que vous n'avez pas permise d'avance.
 - `business` [8430f1e1]: Le métier garde les règles métier et leurs critères d'acceptation. Il laisse l'architecture au tech et les priorités au manager.
@@ -22,7 +22,7 @@
 - `two-sessions-for-two-sprints` [2c653cb8]: Préparer le sprint suivant pendant l'exécution demande une seconde session, et les deux ne se parlent que par le tableau.
 - `last-writer-wins` [6badd227]: L'état partagé n'a ni verrou ni réservation : la dernière écriture reste, sans erreur, et chaque session relit avant de décider.
 - `out-of-scope` [0a2dcde3]: Ne sont pas traités ici : le choix du modèle d'un ticket, le blocage des écritures simultanées, les données personnelles, de paiement ou des utilisateurs.
-- `the-gate-is-elsewhere` [a2693618]: Quels changements sont relus, qui publie l'avis et où il est gardé sont fixés ailleurs.
+- `the-gate-is-elsewhere` [d0de73a8]: Quels changements sont relus, qui publie l'avis et où il est gardé sont fixés ailleurs.
 - `where-the-roles-live, who-calls-them` [456a722a]: Les rôles sont des définitions d'agent, appelées par la relecture du ticket, jamais par son étape initiale.
 - `business-asked-on-its-trigger, contract-only-leaves-business-out` [567f27c0]: Un ticket L qui change une règle métier appelle le métier à l'entrée, pas un simple contrat entre applications.
 - `manager-delegates-the-substance` [9e19b395]: Le manager ne répond jamais lui-même à une question d'architecture ou de dépendance : il la confie au tech.
@@ -31,7 +31,7 @@
 - `one-session-cannot-prepare-the-next` [a5399590]: Une session qui exécute un sprint ne prépare pas le suivant : une seconde session s'en charge, par le tableau.
 - `foreign-role-survives-a-reconfiguration` [4d33bfc5]: Un rôle venu d'un autre module reste actif et intact après une reconfiguration.
 - `disabled-tech-is-not-replaced, empty-design-slot-offers-no-designer` [2feea62a]: Un rôle désactivé n'est jamais remplacé. Sans designer, la lacune est dite au lieu d'être comblée au goût.
-- `review-not-run-as-the-role-says-so` [004cac2e]: Si l'agent d'un rôle ne peut être appelé, le verdict le dit, et un agent général ne passe jamais pour ce rôle.
+- `review-not-run-as-the-role-says-so` [486290c1]: Si l'agent d'un rôle ne peut être appelé, le verdict le dit, et un agent général ne passe jamais pour ce rôle.
 - `last-write-stands, stale-write-accepted` [e8b946b1]: Deux sessions écrivent sur une même carte : la seconde écriture est acceptée, même si elle repose sur une lecture ancienne.
 - `unscoped-stays-out` [c2df4f44]: Pour un sprint, le manager prend les tickets prêts et écarte ceux sans étiquette de taille.
 - `business-asked-by-the-manager` [9700eaeb]: Le manager peut aussi consulter le métier sur une règle floue ou une question juridique, hors de tout ticket.

@@ -17,7 +17,7 @@
 - `no-surface-of-its-own` [075fb266]: Cette fonctionnalité n'apporte ni interface, ni donnée personnelle, ni accès privilégié.
 - `semantics` [39d52173]: Un élément tient un contrat avec les technologies d'assistance : annonce, activation au clavier, gestion du focus.
 - `aria-role` [6ad4e608]: Un rôle ARIA permet à un élément non sémantique de suivre ce contrat, mais il faut le faire à la main.
-- `two-registers` [028e36c5]: Trois refus s’appliquent à l’écriture du code, et deux à la relecture. Par défaut pour React et SolidJS, et chaque constat nomme sa source.
+- `two-registers` [8195bdca]: Trois refus s’appliquent à l’écriture du code, et deux à la relecture. Par défaut pour React et SolidJS, et chaque constat nomme sa source.
 - `contribution-fields` [06bf5c03]: Deux refus sont toujours obligatoires. Le troisième dépend d’un petit script qui cherche des tests.
 - `conditional-on-vitest` [2e42bd8c]: La règle sur les tests ne vaut que si l’outil vitest et un fichier de test sont trouvés. Les deux autres valent toujours.
 - `layout` [2208fc38]: Le module est un dossier : un script, des règles, deux listes d’éléments de page, un audit et ses fiches de description.

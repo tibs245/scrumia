@@ -40,7 +40,7 @@
 
 ### card
 
-- `cards` [BR-r4]: The pane lists the sprints in order, each as a bordered card: its state, its objective, what is testable at its end, and its tickets, each with number, title, description and a colour for its status. The person can narrow the view to one state.
+- `cards` [BR-r4]: The pane lists the sprints in order, each as a bordered card: its state, its objective, what is testable at its end, and its tickets, each with identifier, title, description and a colour for its status. The person can narrow the view to one state.
 - `status-colours` [BR-r5]: The done column takes the success colour, `Unknown` the error colour, the columns after the first and before the done column the warning colour, the others are dim.
 - `resolved-time` [BR-r6]: A sprint shows its progress and when it was last resolved from its source.
 - `remove` [BR-r7]: The person may remove a sprint they no longer want on the roadmap, from the pane; it is gone, its number of order free for another.

@@ -26,7 +26,7 @@
 
 ### recording: How tickets are recorded
 
-- `one-tool` [BR-i1] answers `contracts`: The agent records a ticket with one tool: the number, whether the session took it into account, its status and what remains, and optionally a short title.
+- `one-tool` [BR-i1] answers `contracts`: The agent records a ticket with one tool: its identifier, whether the session took it into account, its status and what remains, and optionally a short title.
 - `reported-not-read` [BR-i7] answers `observability`: The agent reports the status; the mod does not read the board and makes no network call. It therefore cannot tell a status that is stale or wrong from one that is right: the table is what the agent said, which is why `remaining` is written as a sentence the person can check.
 - `told-to-read-the-board` [BR-i7]: The tool's description tells the agent to read the ticket's status from the board first (for example with `scrumia-board` when it is available, that command belonging to the tracker module and possibly absent) and to report that.
 
@@ -41,7 +41,7 @@
 
 - `the-pane` [BR-i14]: `/issues` opens a pane showing the table, drawn on the terminal and on the desktop app. With no ticket named, the pane says so.
 - `where-statuses-come-from` [BR-i14] answers `errors`: The pane always says where its statuses come from: the tracker's columns, or the defaults and why they serve.
-- `open-first` [BR-i14]: Open tickets are listed before the ones in the done column, each in number order, under a summary line (tickets named, taken into account, open).
+- `open-first` [BR-i14]: Open tickets are listed before the ones in the done column, each in the order of their identifiers, `SHOP-9` before `SHOP-10`, under a summary line (tickets named, taken into account, open).
 
 ## Contract
 

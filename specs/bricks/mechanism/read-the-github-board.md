@@ -17,7 +17,7 @@
 
 ### complete: Getting a complete answer
 
-- `through-scrumia-board` answers `reliability`: No skill composes a `gh project` call to read the board. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read of a skill or an agent goes through `scrumia-board`, which always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.
+- `through-scrumia-board` answers `reliability`: No skill composes a `gh project` call to read the board. `gh project item-list` returns its first 30 items by default, with no error and no warning, shaped exactly like a complete answer. Every board read of a skill or an agent goes through `scrumia ticket`, which `scrumia-board` also names; it always passes an explicit limit, compares the result with GitHub's own `totalCount` and reports `truncated: true` as soon as the two disagree.
 - `filter-not-a-bigger-limit`: A read is narrowed by milestone, by status or by query. Raising `--limit` is a workaround for one read: a bigger board outgrows it again.
 - `empty-is-suspect` answers `reliability`, `observability`: A filtered read that returns nothing while the board holds items is flagged `filter_suspect`. Nothing is reported as nothing to do before that flag is checked.
 

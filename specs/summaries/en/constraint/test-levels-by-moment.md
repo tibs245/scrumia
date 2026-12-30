@@ -8,7 +8,7 @@
 - `three-moments, during-a-ticket` [e77c4097]: Levels run at three moments only. During a ticket, only the unit tests of the changed app run, continuously.
 - `at-gate-1` [2c2077fe]: At the first check and after each rebase, the unit tests of what changed and of what relies on it run.
 - `gate-1-never-asks-for-more` [2ebfd04d]: At that check, only the integration tests the change affects run, and no full journey.
-- `cadence-stated-once` [ce6b2e94]: This brick is the one statement of the cadence. The three skills cite it and restate no moment.
+- `cadence-stated-once` [9b5a4c7d]: This brick is the one statement of the cadence. The three skills cite it and restate no moment.
 - `derived-from-the-diff, mapping-is-declared, skipped-level-is-named` [852e57c7]: A gate picks what it runs from the changed files and a declared mapping, and names each skipped level and why.
 - `which-checks-run-at-all` [1096452d]: First match wins: a root build or shared core runs every check, without all the integration tests at that check, a server its checks, an app its own, documents only the guards.
 - `doubt-widens` [6c16a240]: A path no row covers runs all the unit tests, never all the integration tests. When in doubt, a unit test runs.

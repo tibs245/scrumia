@@ -9,7 +9,7 @@
 - `measure` [653d3f9c]: Pas mesuré : on le vérifie à la main, ticket par ticket.
 - `not-the-model` [fa3134ff]: Hors champ : le modèle qui exécute un ticket, réglé par la politique d'exécution.
 - `not-the-ceremonies` [686dd314]: Hors champ : les cérémonies, comme la rétrospective ou l'audit de dette, et leur calendrier. Un contrôle reste ici, car c'est un point de décision.
-- `not-the-artefacts` [9d4fd9cb]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil de suivi ne redéfinit le processus.
+- `not-the-artefacts` [264e501d]: Hors champ : les objets où le cycle se trace, comme la pull request, la colonne du tableau ou le jalon. Aucun outil ne redéfinit le processus.
 - `not-the-roles` [696326b1]: Hors champ : qui sont les rôles permanents et ce que chacun possède, le manager compris.
 - `two-paths` [75174313]: Deux voies restent séparées : le remue-méninges, mené par l'humain, mène à un ticket, et l'exécution, menée par l'agent, mène à une pull request que l'humain valide.
 - `human-decides-in-brainstorming` [e4df112b]: Au remue-méninges, l'humain décide si l'idée avance, sa portée, sa priorité et toute règle métier inventée en chemin.
@@ -28,7 +28,7 @@
 - `gate-2` [a0949db4]: Le contrôle 2, fait par les rôles, dépend de la portée réelle du diff. Il bloque sur un verdict bloquant.
 - `gate-3` [c047b64a]: Une personne fusionne, sauf si les quatre conditions pour fusionner seul sont toutes vraies.
 - `autonomy-level` [e259b2d3]: Le niveau d’autonomie règle la part de la personne. Le niveau guidé ajoute un accord avant de commencer. Aucun niveau ne supprime le contrôle de fusion.
-- `enacted-by-the-plugins` [f1005d4b]: Aucun code de l'application ne porte ce flux : les modules choisis par le projet l'appliquent directement.
+- `enacted-by-the-plugins` [47313cd6]: Aucun code de l'application ne porte ce flux : les modules choisis par le projet l'appliquent directement.
 - `agent-proposes-human-decides` [1a09591d]: L'agent propose un verdict sur une idée, mais aucun agent ne la ferme ni ne la réachemine sans la décision de l'humain.
 - `refusal-keeps-its-reason` [f3324f4a]: Un refus cite la règle contredite, et son motif reste noté pour un nouvel examen.
 - `incomplete-idea-is-pending` [0e7341b9]: Une idée sans critère vérifiable, ou sans fonctionnalité, passe en attente et non en refus, et l'agent dit ce qui manque.

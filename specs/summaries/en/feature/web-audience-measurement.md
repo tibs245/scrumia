@@ -26,7 +26,7 @@
 - `legal-file-is-the-projects` [14e56f0c]: The module has no legal text of its own. Each project writes its legal rules in its own specification.
 - `exemption` [a6d582e1]: The authority's exemption allows measuring without consent, when its conditions are met.
 - `catalogue, template` [a4fe88fa]: The closed list of events and their values, and the address with its variable part replaced by a placeholder.
-- `implement-entries, review-entries` [30cfd3b7]: The module adds to `implement` nine refusals, a checklist and the optional audit, and to `review` three refusals and the checklist.
+- `implement-entries, review-entries` [3c945cae]: The module adds to `implement` nine refusals, a checklist and the optional audit, and to `review` three refusals and the checklist.
 - `detector-command` [19b9a0df]: The command `detect-direct-tracker-calls.sh` reports files outside the module that name the queue, `_paq` by default.
 - `layout` [760ccf92]: The module keeps everything in its own folder: rules, script, audit, description files and change log.
 - `detector-limit` [028fbb09]: The detector reads text only, so a call made through an alias goes unseen, and the audit says so.

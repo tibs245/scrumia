@@ -8,7 +8,7 @@
 - `says-why` [2aa70d5a]: One command, `scrumia doctor`, says what is missing on your machine, why, and how to repair it. It changes nothing.
 - `absent-is-no-failure-by-itself` [c02bd932]: A module missing from your machine is no fault by itself. What needs it still fails, and so does a `CLAUDE.md` that does not name it.
 - `through-the-composed-module` [1dc400d7]: A ticket command goes through the tracker your project chose, and says when there is none.
-- `a-tracker-declares-its-command` [4bf27439]: A tracker from another author says which of its commands answers. Two answers are refused.
+- `a-tracker-declares-its-command` [27901e07]: `scrumia ticket` runs the command of the tracker the project chose, whoever wrote it.
 - `a-library-for-each-domain` [895dbcf1]: The logic lives in shared parts, which the studio uses too.
 - `names-are-kept` [d710dab7]: The old command names still work. `scrumia-spec` stays for two releases.
 - `missing-binary-is-said` [af7fa61a]: The program is required. When it is missing, you are told how to install it, and nothing is downloaded.

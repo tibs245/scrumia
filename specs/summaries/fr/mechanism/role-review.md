@@ -23,22 +23,22 @@
 - `skip-is-a-cause` [12233616]: « Sautée » et « injoignable » sont des causes de « non exécutée », et non des états.
 - `self-review-is-not-run` [ea6e0d3c]: Une relecture faite par l'exécutant lui-même ne compte pas comme relecture de rôle, et reste « non exécutée ».
 - `same-decision-whatever-the-cause` [e5012c0d]: Devant une relecture requise et absente, l'humain prend à la fusion la même décision, quelle qu'en soit la cause.
-- `the-role-records-it` [48ab3340]: Le rôle écrit lui-même son avis sur le ticket. Dans un sprint rapide, il l'écrit sur la demande de fusion du sprint.
+- `the-role-records-it` [20fcab36]: Le rôle écrit lui-même son avis sur la pull request qu'il a lue, où que soient les tickets. Dans un sprint rapide, c'est celle du sprint.
 - `attributable-or-absent` [5b6f7e06]: Un avis non signé compte comme absent, et le ticket n'est pas complet.
-- `orchestrator-net` [7e897e4a]: Si le verdict d'un rôle manque au contrôle 3, l'orchestrateur lance lui-même la relecture, sur une absence vérifiable.
-- `who-says-the-rest` [2a3bd6dd]: Les mots d'un avis et l'endroit où il se trouve sont fixés ailleurs.
+- `orchestrator-net` [032e523f]: Si le verdict d'un rôle manque au contrôle 3, l'orchestrateur lance lui-même la relecture, sur une absence vérifiable.
+- `who-says-the-rest` [29bd24bb]: Les mots d'un avis et l'endroit où il se trouve sont fixés ailleurs.
 - `small-label-business-diff` [27921106]: Un ticket de taille S dont le diff change quelque chose pour le métier est relu par le métier, avec le tech, quelle que soit l'étiquette.
 - `obvious-spec-edit-needs-none` [a2f6c370]: Un ticket S à risque faible qui ajoute un libellé exigé par les règles d'accessibilité n'est relu par aucun rôle.
 - `small-but-risky-is-reviewed` [0e8af010]: Un ticket S à risque élevé, comme une modification de la connexion, est relu, même s'il paraît évident.
 - `understated-label-is-signalled` [8665eb55]: Un ticket S qui change une règle utilisée ailleurs aurait dû être plus grand : l'écart est signalé au manager et consigné sur le travail.
 - `signal-only-in-the-run-fails` [3f7c2b0d]: Un signal qui n'existe que dans l'exécution, sans trace après elle, fait échouer ce critère : un écart que personne ne peut lire n'est pas signalé.
 - `correct-label-no-signal` [c41a8990]: Un ticket M qui touche les spécifications métier, mais dont la règle ne sert qu'à sa fonctionnalité, est relu sans signal : l'étiquette était juste.
-- `signed-verdict-completes` [2eebabfc]: Un verdict signé par le rôle, posté sur le ticket, rend le ticket complet, avec le rôle et le verdict cités.
-- `not-run-is-said-with-its-cause` [85a48393]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.
+- `signed-verdict-completes` [07687827]: Un verdict signé par le rôle, posté sur la pull request, rend le ticket complet, avec le rôle et le verdict cités.
+- `not-run-is-said-with-its-cause` [914c1348]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.
 - `small-scope-needs-none` [55ccd7c1]: Un petit changement évident est déclaré « non requis » par le bilan, qui dit ce qui le rend évident.
 - `asserted-not-required-refused` [3bdf5245]: Un ticket où l'exécutant déclare « non requis » alors que les étiquettes, le diff ou un doute exigent une relecture est non conforme.
-- `unsigned-verdict-is-absent` [c065b2e9]: Un verdict sur le ticket qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
+- `unsigned-verdict-is-absent` [3112962d]: Un verdict sur la pull request qui ne porte pas la signature du rôle est traité comme absent, donc « non exécutée ».
 - `net-returns-blocked` [a9a4cea1]: Un verdict bloquant posté sur la pull request la laisse ouverte, renvoie la carte en cours et fait signaler le ticket par le bilan.
 - `executor-writes-no-record` [adb1045a]: L'agent qui a fait le travail n'écrit jamais l'avis, pas même pour dire qu'il n'y a pas eu de relecture.
-- `blocked-keeps-it-open` [9ffbfca2]: Un avis bloquant laisse le changement en attente, renvoie la carte au travail et vous prévient.
+- `blocked-keeps-it-open` [e68cf3d5]: Un avis bloquant laisse le changement en attente, en brouillon, renvoie la carte au travail et vous prévient.
 - `absence-triggers-the-review` [aa86e783]: Sans commentaire signé, la relecture est lancée, quoi que l'agent ait dit.

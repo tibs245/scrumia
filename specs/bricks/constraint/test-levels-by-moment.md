@@ -21,7 +21,7 @@
 - `during-a-ticket`: During a ticket, inside the TDD cycle: the touched app's unit suite, continuously; no integration test, no end-to-end.
 - `at-gate-1` [AC-56]: At every gate 1 of a ticket or a lot, and after every rebase, the unit tests of the features and of the code the change touches run, with those of what relies on them, in whichever app they are. A test the change cannot concern is left out.
 - `gate-1-never-asks-for-more` [AC-56] answers `performance`: At gate 1, only the integration tests the change impacts run, and no end-to-end: the full integration suite is never required. Taking the shared lock for a change that reaches nothing behind it holds the lock away from the lot that needs it.
-- `cadence-stated-once` [AC-62] answers `duplication`: This is the one statement of the cadence. `scrumia-github-project:scrumia-ticket` (gate 1 of a ticket), `scrumia-teams:scrumia-sprint` (its execution outline and its gather) and `scrumia-teams:scrumia-sprint-fast` (its per-ticket merge, its autosquash and its post-squash re-check) cite it and restate no moment beside the citation. A skill whose cadence differs is the one that must change.
+- `cadence-stated-once` [AC-62] answers `duplication`: This is the one statement of the cadence. `scrumia-github-pull-requests:scrumia-ticket` (gate 1 of a ticket), `scrumia-teams:scrumia-sprint` (its execution outline and its gather) and `scrumia-teams:scrumia-sprint-fast` (its per-ticket merge, its autosquash and its post-squash re-check) cite it and restate no moment beside the citation. A skill whose cadence differs is the one that must change.
 
 ### choosing: Choosing what runs
 

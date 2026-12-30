@@ -73,7 +73,7 @@
 
 ### shipping: What the module ships
 
-- `implement-entries`: The plugin `scrumia-web-audience` contributes to `implement`, opened by `scrumia-github-project` through `scrumia-ticket`: nine refusals, the checklist as one norm, and the audit as one optional method.
+- `implement-entries`: The plugin `scrumia-web-audience` contributes to `implement`, opened by `scrumia-github-pull-requests` through `scrumia-ticket`: nine refusals, the checklist as one norm, and the audit as one optional method.
 - `review-entries`: It contributes to `review`, opened through `scrumia-review`: the three refusals a diff can break, and the checklist as one norm.
 
 ## Technical

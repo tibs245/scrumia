@@ -21,7 +21,7 @@
 - `nothing-is-ranked, a-finding` [1469b221]: A finding names the module, the file and the rule, with no severity. It does not mean the check itself failed.
 - `absences-are-rules-too, never-inside-a-module` [c04b3177]: Absences are checked like presences: no duplicated rule, broken link, missing script, or published name that cannot run.
 - `always-a-bin-folder` [f64aebac]: Every module ships a `bin` folder, even empty of commands. Without it, an installed module is not seen.
-- `shipped-data-is-checked` [07573a0a]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
+- `shipped-data-is-checked` [fa0811d2]: Extension data files are optional. Those shipped must parse, declare only what exists, and hold only permitted bricks.
 - `a-role-ships-its-agent` [00af483a]: A module that declares a standing role also delivers the agent for that role.
 - `unshipped-role-elsewhere` [88a8cd20]: Out of scope: a role turned on that no module delivers is reported when the team is gathered.
 - `four-runs-write-nothing` [f4bf75b5]: Four runs over a faulty module create, repair and reformat nothing, and each second run reports what the first did.

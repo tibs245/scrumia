@@ -15,7 +15,7 @@
 - `no-dependency-on-forms` [d017e4b8]: Les formulaires relèvent d’une autre fonctionnalité. Zod peut servir sans eux.
 - `no-privileged-surface` [07752e1c]: La bibliothèque de vérification n’a ni écran, ni donnée personnelle, ni accès particulier.
 - `trust-boundary, inferred-type` [62421e5f]: Les frontières de confiance échappent au système de types, comme un appel réseau. Le type inféré est celui que produit un schéma.
-- `two-registers, scope-lives-in-the-composition` [86470e52]: Trois refus valent à l’écriture et à la relecture du code, et un audit est proposé. Le projet choisit le code visé.
+- `two-registers, scope-lives-in-the-composition` [ee0e7f97]: Trois refus valent à l’écriture et à la relecture du code, et un audit est proposé. Le projet choisit le code visé.
 - `layout` [f81cc746]: Le module contient un fichier par règle, un script de détection, un audit et ses fiches de description.
 - `boundary-detector, detector-is-heuristic` [2072798b]: Une commande classe chaque vérification : près de données entrantes, ou peut-être interne. Ce n’est qu’une piste à contrôler.
 - `newer-major-reported` [cd3e6fb8]: Les règles valent pour une version majeure de Zod. Sur une plus récente, l’audit le dit et demande une mise à jour.

@@ -52,7 +52,7 @@
 ### markers: Labels that flag tickets
 
 - `epic`: `epic`, read by no script: a marker for a human scanning the board.
-- `sprint-fast`: `process/sprint-fast`, read by the gather at gate 3 and by the retrospective's trigger: a ticket of a `sprint-fast` sprint, whose gate-2 verdict lives on the sprint's pull request and not on its own issue.
+- `sprint-fast`: `process/sprint-fast`, read by the gather at gate 3 and by the retrospective's trigger: a ticket of a `sprint-fast` sprint, whose gate-2 verdict lives on the sprint's pull request and not on its own.
 
 ## Criteria
 

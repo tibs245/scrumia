@@ -11,7 +11,10 @@
 - `labels-as-on-the-tracker` [256237a1]: A label has the same colour as on GitHub, softened at night. Without a known colour it stays plain.
 - `read-time-said` [a8408cd3]: The page says when it was read and offers to read again. If a reread fails, it says why and keeps what it had, with its time.
 - `nothing-silently-missing` [16e8eeb7]: Finished tickets stay hidden until asked, and the page says so. Closed-unfinished tickets and discussions stay apart under their own name. A partial reading keeps both numbers.
-- `tickets-of-a-feature` [c4200eea]: A feature or shared brick shows its tickets with column and sprint, or says what to write to link one. Without a tracker module, this tab does not exist.
+- `tickets-of-a-feature` [d3a5efa2]: A feature or shared brick shows its tickets with column and sprint, or says what to write to link one. Without a tracker module, this tab does not exist. With one the studio cannot read, it says so.
+- `another-tracker-is-said, which-tracker, other-tracker-explained` [ed81986c]: If your tickets are in another tool than GitHub, the page names it, says the studio cannot show them yet, that nothing is broken, and where to see them.
+- `no-ticket-yet, empty-board-explained` [7afde661]: An empty board says that tickets kept in another tool before are still there and were not copied.
+- `no-key-asked-for-nothing` [346b6b9f]: With such a tool, the project settings say so too, and no GitHub key is asked for to read tickets.
 - `setting` [edb15430]: Tickets come from GitHub, supplied by the module, and the project chooses board or sprints in the studio settings.
 - `no-tracker-no-view` [b004626b]: Without a tracker module, no view mentions tickets, even if the project chose how to show them.
 - `nothing-asked-before` [c15de477]: Opening the studio and reading other screens does not ask the tracker.

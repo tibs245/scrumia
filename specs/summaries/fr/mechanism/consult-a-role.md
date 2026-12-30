@@ -10,5 +10,5 @@
 - `refinement-asks-the-owner` [5137fc97]: Quand un affinage est bloqué par une question d'un rôle, la réponse est sur le ticket, ou le rapport nomme le rôle injoignable.
 - `none-consulted-says-why` [ef632b0a]: Un affinage sans consultation nomme les rôles qu'il aurait pu consulter et la condition qui ne s'appliquait pas.
 - `execution-reuses-the-answer` [8ced34e7]: Une exécution réutilise la réponse déjà notée sur le ticket, sans la redemander, ou dit pourquoi elle ne tient plus.
-- `review-names-what-ran` [7b1a32b5]: Si un rôle est injoignable pour la relecture, la pull request le dit et nomme le remplaçant, jamais présenté comme le rôle.
+- `review-names-what-ran` [c0d04c9b]: Si un rôle est injoignable pour la relecture, la pull request le dit et nomme le remplaçant, jamais présenté comme le rôle.
 - `one-consultation-per-pass` [f9e9b358]: Deux tickets d'un même passage bloqués par un même domaine ne consultent le rôle qu'une fois, le second citant la réponse.

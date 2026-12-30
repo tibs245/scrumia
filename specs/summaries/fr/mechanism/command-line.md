@@ -10,7 +10,7 @@
 - `says-why` [61686eb4]: Une commande, `scrumia doctor`, dit ce qui manque sur votre machine, pourquoi, et comment le réparer. Elle ne change rien.
 - `absent-is-no-failure-by-itself` [3701aa10]: Un module absent de votre machine n'est pas une faute en soi. Ce qui en a besoin échoue quand même, comme un `CLAUDE.md` qui ne le nomme pas.
 - `through-the-composed-module` [b2646f5c]: Une commande de ticket passe par le suivi choisi par le projet, et dit quand il n'y en a pas.
-- `a-tracker-declares-its-command` [5ab8415a]: Le suivi d'un autre auteur dit laquelle de ses commandes répond. Deux réponses sont refusées.
+- `a-tracker-declares-its-command` [cbc503e5]: `scrumia ticket` lance la commande de l'outil de suivi choisi par le projet, quel que soit son auteur.
 - `a-library-for-each-domain` [92fb92cb]: La logique vit dans des parties partagées, que le studio utilise aussi.
 - `names-are-kept` [d6054848]: Les anciens noms de commande marchent encore. `scrumia-spec` reste pendant deux versions.
 - `missing-binary-is-said` [157f50dd]: Le programme est obligatoire. S'il manque, on vous dit comment l'installer, et rien n'est téléchargé.

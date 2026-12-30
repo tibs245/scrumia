@@ -18,12 +18,12 @@
 
 ## Rules
 
-- `sprint-closes-every-ticket`: The body of the sprint's own pull request carries one `Closes #<n>` line per ticket of the sprint, and they take effect when it merges.
+- `sprint-closes-every-ticket`: The body of the sprint's own pull request names each ticket of the sprint once, as its tracker writes it: with a closing keyword where the merge closes the ticket, such as `Closes #<n>`, and `Refs: <ticket>` elsewhere. A close takes effect when it merges.
 - `opened-as-a-draft-at-design`: The draft that `mechanism/sprint-design` asks for is opened with `gh pr create --draft --base <default> --head sprint/<milestone-slug>`.
-- `completed-at-the-gather`: When the sprint is gathered, the `Closes #<n>` lines are added to that same body and the draft is marked ready. The number does not change, so a ticket's executor and gate 3 read the same artefact.
+- `completed-at-the-gather`: When the sprint is gathered, the lines that name the tickets are added to that same body and the draft is marked ready. The number does not change, so a ticket's executor and gate 3 read the same artefact.
 
 ## Criteria
 
-- `one-close-per-ticket` (nominal) [AC-40] proves `sprint-closes-every-ticket`: Given a sprint whose ticket pull requests have all merged into `sprint/<milestone-slug>` and whose own pull request into the default branch is about to be marked ready, when its body is completed, then it carries `Closes #<n>` once per ticket of the sprint, one line per number. Test: none automated. Compare the lines with the milestone's tickets.
-- `close-doubled-or-missing` (limit) [AC-40] proves `sprint-closes-every-ticket`: Given that body with a closing keyword twice for one ticket, or without one of the tickets, when it is read, then it is non-conforming: GitHub acts on that count. Test: none automated. Compare the lines with the milestone's tickets.
-- `same-pull-request-at-the-gather` (nominal) [AC-44] proves `completed-at-the-gather`: Given the sprint's draft pull request, when the sprint is gathered, then the same pull request gains one `Closes #<n>` line per ticket and is marked ready for review; a second sprint pull request opened at the gather is a failure. Test: none automated. Count the pull requests opened from the sprint branch.
+- `one-close-per-ticket` (nominal) [AC-40] proves `sprint-closes-every-ticket`: Given a sprint whose ticket pull requests have all merged into `sprint/<milestone-slug>` and whose own pull request into the default branch is about to be marked ready, when its body is completed, then it names each ticket of the sprint once, one line each, with a closing keyword on GitHub and `Refs: <ticket>` with a tracker the merge does not close. Test: none automated. Compare the lines with the milestone's tickets.
+- `close-doubled-or-missing` (limit) [AC-40] proves `sprint-closes-every-ticket`: Given that body that names one ticket twice, or without one of the tickets, when it is read, then it is non-conforming: the close, by GitHub or by the stocktaking, follows those lines. Test: none automated. Compare the lines with the milestone's tickets.
+- `same-pull-request-at-the-gather` (nominal) [AC-44] proves `completed-at-the-gather`: Given the sprint's draft pull request, when the sprint is gathered, then the same pull request gains one line per ticket and is marked ready for review; a second sprint pull request opened at the gather is a failure. Test: none automated. Count the pull requests opened from the sprint branch.
