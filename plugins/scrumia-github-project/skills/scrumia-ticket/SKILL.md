@@ -334,7 +334,7 @@ Commit: <the last commit it read, in full>
 - The commit is the one the role read, not the one it finds when it posts. It reads the head and the base (`gh pr view <pr> --json headRefOid,baseRefName`) before it starts and again before it posts. If the base has changed in between, it reads the change again.
 - What it found follows, below the two lines.
 
-Never write the verdict for the role, nor copy those lines into a comment of yours: the gate would read them as the role's. If the role ran and posted nothing, ask it to post. The words and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the place and how it is read back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md).
+Never write the verdict for the role, nor start a line of a comment of yours with the word "Verdict" and the name of a role: the gate would read it as the role's. If the role ran and posted nothing, ask it to post. The words and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the place and how it is read back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md).
 
 **Blocked**: correct on the same branch, commit, push, and ask the role to read the same pull request again. It stays a draft until that role no longer blocks. If it was already ready, make it a draft again (`gh pr ready <pr> --undo`), put the line `Review awaited` back, and move the card back with `scrumia-board move <n> in_progress`.
 
