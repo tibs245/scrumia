@@ -1,7 +1,7 @@
 {
   "name": "scrumia-zod",
   "description": "Runtime validation at trust boundaries with Zod: the schema is the source of truth, errors are part of the schema where a user reads them, and parsing happens where untrusted data enters — not on every internal call. Pinned to Zod v4.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "tibs245"
   },

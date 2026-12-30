@@ -3,7 +3,7 @@
 set -euo pipefail
 
 name=scrumia-place
-needs=1.0.1 # the oldest `scrumia` this module accepts
+needs=1.1.0 # the oldest `scrumia` this module accepts
 words=(code place) # what `scrumia` is asked when this name is run
 
 # Nothing but the shell itself is started on the way: this runs often, and where little is installed.

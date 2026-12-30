@@ -1,7 +1,7 @@
 {
   "name": "scrumia-kotlin-multiplatform-mobile",
   "description": "The Kotlin Multiplatform Mobile implementation slot — a composition preset carrying KMP-specific rules: expect/actual across source sets, source-set layout (commonMain, androidMain, iosMain, the JVM desktop target), iOS/Android split, Cocoapods and Swift interop, target declaration, KMP-shaped Gradle wiring. Brings six satellites with it (scrumia-kotlin, scrumia-gradle, scrumia-ktor, scrumia-material3, scrumia-effect, scrumia-functional-programming). Plugs in app by app.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "tibs245"
   },

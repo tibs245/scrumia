@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-30
 ### Changed
 - **Breaking. The verdicts already written on tickets open no merge any more**, and the gather of a sprint no
   longer reads them. It reads those of each ticket's pull request, where the roles now write them, with the

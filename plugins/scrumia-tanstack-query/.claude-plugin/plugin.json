@@ -1,7 +1,7 @@
 {
   "name": "scrumia-tanstack-query",
   "description": "TanStack Query, situated for an agent — query keys, the queryOptions() factory, useQuery through testing, and a step-by-step scaffold skill. Applies app by app, stack-agnostic across TanStack Query adapters.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "tibs245"
   },

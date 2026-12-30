@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-30
 ### Changed
 - **Breaking**: `scrumia-place` needs the `scrumia` command: install it before taking this version.
   Missing, it exits 127 and says how to get it. Python and `scrumia-extends` are no longer needed
