@@ -39,7 +39,7 @@ Then ask the execution policy about each surviving ticket:
 scrumia-pick-model <n>
 ```
 
-A ticket answering `split_or_model` doesn't enter the sprint as-is: try to split it first, and only carry it in on its fallback model if the work proves indivisible. A refusal decided here is a **deviation**: keep the reason the work could not be divided, and pass it to the execution in Step 4 so it lands on the ticket's own record. A ticket answering `split` goes back to refinement. Keep each ticket's returned model — Step 4 needs it.
+A ticket answering `split_or_model` doesn't enter the sprint as-is: try to split it first, and only carry it in on its fallback model if the work proves indivisible. A refusal decided here is a **deviation**: keep the reason the work could not be divided, and pass it to the execution in Step 4 so it lands on the ticket's own record. A ticket answering `split` goes back to refinement. Any answer that is not `ok: true` chooses no model — `ok: false`, or a message that the `scrumia` command is missing or too old: the ticket doesn't enter the sprint, and you report what was said. Keep each ticket's returned model — Step 4 needs it.
 
 `sprint.max_tickets`, under this module's own `params:` in `.scrumia/config.yaml` and read with `scrumia-extends --settings <this module's key> --legacy team.sprint=sprint`, caps the batch — 5 by default. It's not a technical limit: beyond that, human review saturates and parallelism stops paying off.
 

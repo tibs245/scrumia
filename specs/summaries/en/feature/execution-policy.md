@@ -25,7 +25,7 @@
 - `no-scope-label, no-cell` [d9e1d4ba]: With no size label, or no cell for the pair, the default model runs and the gap is said.
 - `no-risk-label` [6a0fd388]: Without a risk label, the default runs, and the answer names the risk it assumed.
 - `a-project-keeps-its-words, aliases-add-no-level` [2ba5c5c8]: A project does not rename its backlog. It sets a prefix and aliases per axis, adding no level.
-- `out-of-scope` [11fadd77]: Not covered here: how the tool that applies the rules is built, and which model a role uses.
+- `out-of-scope` [8688b83d]: Not covered here: how the tool that applies the rules is built, and which model a role uses.
 - `a-wrong-routing-costs-a-rerun` [7902b9fc]: No private or payment data is handled here. A wrong choice costs a second run, nothing more.
 - `no-reason-non-compliant, stated-at-decision-time` [e9788b70]: A deviation without its reason is non-compliant and is not completed later. The reason is given in the message that announces the deviation.
 - `one-venue-for-both-kinds` [e5d2f740]: Both kinds of departure are written down in the same place.
@@ -35,16 +35,16 @@
 - `fielded-not-prose` [64e39667]: The record has fixed fields, so it can be counted by a search.
 - `never-read-back` [b5e4e149]: A past departure never changes the answer: it is a reason to edit the grid.
 - `who-enacts-it` [cdf7afb3]: The command `scrumia-pick-model`, supplied by the module that fills this role, applies the policy. The sprint and the first step of the ticket consult it.
-- `small-but-critical` [ee18b704]: A small change to a payment rule, size S and risk critical, follows its own cell, without inferring the risk from the size.
+- `small-but-critical` [101b9c51]: A small change to a payment rule, size S and risk critical, follows its own cell, without inferring the risk from the size.
 - `caller-follows-the-instruction` [b4b0c8d3]: The caller asks the policy and follows its answer, without reading the grid or deriving the model from the labels.
 - `indivisible-runs-on-the-fallback, divisible-is-split` [062698a8]: Truly indivisible work takes the fallback, with its refused split recorded. Divisible work is split and never takes that fallback.
-- `missing-scope-is-said, assumed-risk-is-named` [16daae01]: Without a size label, the answer says it is missing. Without a risk label, it names the risk it assumed.
-- `hole-is-reported` [0c403b81]: A size and risk pair with no cell gets the default, the gap is reported, and no neighbouring cell is chosen.
-- `own-labels-resolve` [6d6ea90e]: With prefixes and aliases set, labels such as `size:S` and `risk:red` are read normally. No fifth level enters through a synonym.
+- `missing-scope-is-said, assumed-risk-is-named` [e16b21af]: Without a size label, the answer says it is missing. Without a risk label, it names the risk it assumed.
+- `hole-is-reported` [83db0119]: A size and risk pair with no cell gets the default, the gap is reported, and no neighbouring cell is chosen.
+- `own-labels-resolve` [97775aed]: With prefixes and aliases set, labels such as `size:S` and `risk:red` are read normally. No fifth level enters through a synonym.
 - `inverted-grid-not-executed, split-cell-is-no-descent, inverted-fallbacks-reported` [40047e8e]: A grid that descends as risk climbs is reported and not executed, fallbacks included. A split cell is not a descent.
 - `missing-order-reported` [ad7875d7]: A grid with no declared order is reported, and is not assumed sound.
 - `above-the-ceiling-not-executed` [e3c047ee]: A cell above the ceiling, direct or as a fallback, is reported and not executed. Only a human decision, recorded as a deviation, leads there.
-- `no-grid-no-model, built-in-values-are-named` [a5947b08]: Without a readable grid, the policy gives no model and says what to fix. A built-in value used in place of a missing setting is named.
+- `no-grid-no-model, built-in-values-are-named` [c98f9359]: Without a readable grid, the policy gives no model and says what to fix. A built-in value used in place of a missing setting is named.
 - `reason-missing-is-reported` [053614a7]: A deviation recorded without its reason is reported as non-compliant, even when choice and model are given.
 - `both-kinds-one-record, countable-by-query` [fc7ea30c]: Both kinds of deviation sit in the same place, each named, and a query by cell gathers them.
 - `history-changes-no-answer` [d5f8e962]: A cell whose deviations all lean one way still answers what it says. Consulting the history would be a second policy.
@@ -53,3 +53,4 @@
 - `venue-is-the-trackers` [1ccb32bc]: The tracking tool decides where these notes are kept.
 - `without-a-grid-no-model` [ce658d0a]: With no grid at all, no model is given, and you are told what to fix.
 - `stand-ins-are-named` [7fecc726]: When a setting is missing, the tool uses its own value and tells you which.
+- `unread-is-not-unlabeled, unread-ticket-no-model` [602be1da]: A ticket that cannot be read gets no model, and you are told why. It is not taken for a ticket without labels.

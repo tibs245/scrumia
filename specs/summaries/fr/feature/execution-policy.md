@@ -27,7 +27,7 @@
 - `no-scope-label, no-cell` [d2288250]: Sans étiquette de taille, ou sans case pour le couple, le modèle par défaut travaille et le manque est signalé.
 - `no-risk-label` [7cf5bedf]: Sans étiquette de risque, la valeur par défaut tourne, et la réponse nomme le risque supposé.
 - `a-project-keeps-its-words, aliases-add-no-level` [6a3cffa1]: Un projet ne renomme pas son backlog. Il règle un préfixe et des alias par axe, sans ajouter de niveau.
-- `out-of-scope` [ce90c46c]: Ne sont pas traités ici : la fabrication de l'outil qui applique les règles, et le modèle utilisé par un rôle.
+- `out-of-scope` [c636ff8a]: Ne sont pas traités ici : la fabrication de l'outil qui applique les règles, et le modèle utilisé par un rôle.
 - `a-wrong-routing-costs-a-rerun` [da856926]: Aucune donnée privée ou de paiement n'est traitée ici. Un mauvais choix coûte une relance, rien de plus.
 - `no-reason-non-compliant, stated-at-decision-time` [e8a44686]: Un écart noté sans raison n'est pas conforme, et ne se complète pas plus tard. La raison se donne dans le message qui annonce l'écart.
 - `one-venue-for-both-kinds` [1aeb4e57]: Les deux sortes d'écart sont notées au même endroit.
@@ -37,16 +37,16 @@
 - `fielded-not-prose` [d67190aa]: La note a des champs fixes, pour être comptée par une recherche.
 - `never-read-back` [c482d372]: Un écart passé ne change jamais la réponse : c'est une raison de modifier la grille.
 - `who-enacts-it` [9105f043]: La commande `scrumia-pick-model`, fournie par le module qui tient ce rôle, applique la politique. Le sprint et la première étape du ticket la consultent.
-- `small-but-critical` [ed67e58d]: Un petit changement de règle de paiement, taille S et risque critique, suit sa propre case, sans que le risque soit déduit de la taille.
+- `small-but-critical` [7292e1b4]: Un petit changement de règle de paiement, taille S et risque critique, suit sa propre case, sans que le risque soit déduit de la taille.
 - `caller-follows-the-instruction` [c0bf756b]: L'appelant demande la politique et suit sa réponse, sans lire la grille ni déduire le modèle des étiquettes.
 - `indivisible-runs-on-the-fallback, divisible-is-split` [d38d21ba]: Un travail vraiment indivisible prend la solution de repli, avec son refus noté. Un travail divisible se découpe et ne prend jamais ce repli.
-- `missing-scope-is-said, assumed-risk-is-named` [2663b541]: Sans étiquette de taille, la réponse dit qu'elle manque. Sans étiquette de risque, elle nomme le risque supposé.
-- `hole-is-reported` [dbfaa464]: Un couple taille et risque sans case reçoit la valeur par défaut, le manque est signalé, et aucune case voisine n'est choisie.
-- `own-labels-resolve` [7d4b9c2a]: Avec préfixes et alias réglés, des étiquettes `size:S` et `risk:red` se lisent normalement. Aucun cinquième niveau n'entre par un synonyme.
+- `missing-scope-is-said, assumed-risk-is-named` [a0d47ee3]: Sans étiquette de taille, la réponse dit qu'elle manque. Sans étiquette de risque, elle nomme le risque supposé.
+- `hole-is-reported` [6b2aa5ac]: Un couple taille et risque sans case reçoit la valeur par défaut, le manque est signalé, et aucune case voisine n'est choisie.
+- `own-labels-resolve` [8bb8bac5]: Avec préfixes et alias réglés, des étiquettes `size:S` et `risk:red` se lisent normalement. Aucun cinquième niveau n'entre par un synonyme.
 - `inverted-grid-not-executed, split-cell-is-no-descent, inverted-fallbacks-reported` [6865f7a4]: Une grille qui descend quand le risque monte est signalée et non exécutée, solutions de repli comprises. Une case à découpe n'est pas un recul.
 - `missing-order-reported` [d8bffa35]: Une grille sans ordre déclaré est signalée, et n'est pas supposée saine.
 - `above-the-ceiling-not-executed` [6f331020]: Une case au-dessus du plafond, directe ou de repli, est signalée et non exécutée. Seule une décision humaine, notée comme écart, y mène.
-- `no-grid-no-model, built-in-values-are-named` [183aab8f]: Sans grille lisible, la politique ne donne aucun modèle et dit quoi corriger. Une valeur intégrée prise à la place d'un réglage absent est nommée.
+- `no-grid-no-model, built-in-values-are-named` [82f02f5c]: Sans grille lisible, la politique ne donne aucun modèle et dit quoi corriger. Une valeur intégrée prise à la place d'un réglage absent est nommée.
 - `reason-missing-is-reported` [5b67c1bb]: Un écart noté sans raison est signalé comme non conforme, même si le choix et le modèle sont donnés.
 - `both-kinds-one-record, countable-by-query` [2a92f5f2]: Les deux sortes d'écarts sont au même endroit, chacune nommée, et une requête par case les regroupe.
 - `history-changes-no-answer` [3837a135]: Une case dont les écarts vont tous dans le même sens répond toujours ce qu'elle dit. Consulter l'historique serait une seconde politique.
@@ -55,3 +55,4 @@
 - `venue-is-the-trackers` [c018b574]: L'outil de suivi décide où ces notes sont gardées.
 - `without-a-grid-no-model` [0a325711]: Sans aucune grille, aucun modèle n'est donné, et on vous dit quoi réparer.
 - `stand-ins-are-named` [e34890d4]: Quand un réglage manque, l'outil prend sa propre valeur et vous dit laquelle.
+- `unread-is-not-unlabeled, unread-ticket-no-model` [48ea6722]: Un ticket impossible à lire ne reçoit aucun modèle, et on vous dit pourquoi. Il n'est pas pris pour un ticket sans étiquettes.

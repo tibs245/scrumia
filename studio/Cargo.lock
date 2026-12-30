@@ -2109,6 +2109,11 @@ dependencies = [
 [[package]]
 name = "model-choice"
 version = "1.0.1"
+dependencies = [
+ "composition",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "module-check"

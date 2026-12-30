@@ -1,0 +1,7 @@
+scrumia-pick-model <issue-number>
+scrumia-pick-model --scope S|M|L|XL [--risk low|medium|high|critical]
+
+Resolves this module's execution policy through the composition's settings cascade —
+`settings:`, then this module's `params:`, then .scrumia/config.local.yaml — and returns
+the model to run a ticket on, or, for oversized work, an instruction to split first.
+Answers nothing when the policy cannot be resolved.

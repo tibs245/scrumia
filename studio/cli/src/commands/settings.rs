@@ -29,17 +29,18 @@ fn run(call: Call) -> ExitCode {
         return misused(NAME, "--legacy needs a path: --legacy <nest>[=<key>]");
     };
     let key = words.plain.first().map(String::as_str).unwrap_or_default();
-    let answer = read(key).and_then(|read| report::settings(&read, key, &app(&read, &words, NAME), &nests));
+    let answer = read(NAME, |_| key.into()).and_then(|read| report::settings(&read, key, &app(&read, &words, NAME), &nests));
     answered(NAME, answer)
 }
 
 /// What the project wrote is enough, unless the module came along with another: only finding the
 /// modules says so.
-fn read(key: &str) -> Result<Configuration, Unreadable> {
+pub(super) fn read(name: &str, key: impl Fn(&Configuration) -> String) -> Result<Configuration, Unreadable> {
     let written = Configuration::read(&Place::of("".as_ref()))?;
+    let key = key(&written);
     if !key.is_empty() && !written.declarations().any(|d| d.key == key) {
-        return read_here(NAME).map(|read| read.configuration);
+        return read_here(name).map(|read| read.configuration);
     }
-    written.notes.iter().for_each(|note| eprintln!("{NAME}: {note}"));
+    written.notes.iter().for_each(|note| eprintln!("{name}: {note}"));
     Ok(written)
 }

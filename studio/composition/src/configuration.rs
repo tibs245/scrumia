@@ -222,6 +222,17 @@ impl Configuration {
         self.whole.get("project").and_then(|p| p.get(key)).and_then(Value::as_str).unwrap_or_default()
     }
 
+    /// The key this project declares the module of that name under, wherever it says it comes from;
+    /// from `source` when it declares none, or its name alone without one.
+    pub fn key_of(&self, name: &str, source: &str) -> String {
+        let declared = self.project.iter().filter(|d| !d.retired && d.module == name).map(|d| d.key.as_str()).min();
+        match declared {
+            Some(key) => key.into(),
+            None if source.is_empty() => name.into(),
+            None => format!("{source}:{name}"),
+        }
+    }
+
     /// The app a file belongs to: the longest path that leads to it, so that a nested app wins
     /// over the one it sits inside.
     pub fn app_of(&self, file: &str) -> Option<&str> {
