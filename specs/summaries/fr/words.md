@@ -1044,6 +1044,8 @@
   - Comment écrit-on un contrat entre deux applications ?
 - One advisor for every step of a project
   - Un conseiller pour chaque étape d'un projet
+- What else holds back a merge without a person
+  - Ce qui retient encore une fusion sans personne
 - (crate) Check the stock
   - (caisse) Vérifier le stock
 - (hands) Place an order
