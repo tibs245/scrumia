@@ -47,6 +47,7 @@ fn both_names_of_place_give_one_verdict() {
     assert_eq!((new.0, new.2.as_str()), (1, ""));
     assert!(new.1.contains(r#""move_to": "b""#) && new.1.contains(r"b/\u00e9.ts") && !new.1.contains("ui/y.ts"), "{}", new.1);
     assert_eq!(told(FORMER_PLACE, &asked), new);
+    assert_eq!(told(FORMER_PLACE, &["--generic", "ui", "--json", "--", asked[0]]), new);
 }
 
 #[test]
@@ -57,11 +58,13 @@ fn an_unknown_folder_is_not_a_verdict() {
 }
 
 #[test]
-fn a_configuration_that_extends_itself_is_said() {
-    let made = folder("circle", &[("tsconfig.json", r#"{"extends": "./tsconfig"}"#), ("a.ts", "")]);
-    assert!(Command::new("git").args(["init", "-q"]).current_dir(&made).status().unwrap().success());
-    let (code, _, err) = told(PLACE, &[made.to_str().unwrap()]);
-    assert!(code == 2 && err.contains("tsconfig.json extends itself"), "{code} {err}");
+fn a_configuration_that_cannot_be_followed_is_no_verdict() {
+    for (name, config, why) in [("circle", r#"{"extends": "./tsconfig"}"#, "extends itself"), ("list", "[]", "could not be read")] {
+        let made = folder(name, &[("tsconfig.json", config), ("a.ts", "")]);
+        assert!(Command::new("git").args(["init", "-q"]).current_dir(&made).status().unwrap().success());
+        let (code, _, err) = told(PLACE, &[made.to_str().unwrap()]);
+        assert!(code == 2 && err.contains(&format!("tsconfig.json {why}")), "{code} {err}");
+    }
 }
 
 #[test]
