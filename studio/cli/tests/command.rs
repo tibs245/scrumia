@@ -192,7 +192,8 @@ fn what_answers_answers_in_json_too() {
 
 #[test]
 fn a_composition_that_cannot_be_read_says_what_to_run_next() {
-    for asked in [&["rules", "implement"][..], &["modules"], &["settings"], &["status"], &["ticket", "columns"]] {
+    for asked in [&["rules", "implement"][..], &["modules"], &["settings"], &["status"], &["ticket", "columns"], &["ticket", "model", "1"]]
+    {
         let (code, _, why) = within("unreadable", "modules: [\n", asked);
         assert_eq!(code, 1);
         assert!(why.contains("`scrumia doctor`"), "{why}");

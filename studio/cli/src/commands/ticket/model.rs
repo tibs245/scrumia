@@ -47,6 +47,9 @@ fn run(call: Call) -> ExitCode {
         Ok(read) => answered(name, Ok(answer(&read, &key(&read), &asked, reader))),
         Err(why) => {
             let _ = crate::say(&refusal(&why.into())); // A refusal has its own exit code.
+            if !former {
+                eprintln!("{NAME}: `scrumia doctor` says how to repair the configuration");
+            }
             ExitCode::FAILURE
         }
     }
