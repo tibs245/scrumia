@@ -40,6 +40,8 @@
 - `corrected-on-the-same-one`: After a Blocked verdict the correction is pushed to the same pull request, still a draft, and the role reads it again. No second pull request is opened.
 - `where-drafts-are-refused`: Where GitHub refuses a draft for the repository, the pull request opens as an ordinary one and its first line says that the review is awaited. The ticket stays at `in_progress` until the review is done, and nothing merges it alone before.
 - `merges-what-was-read`: A merge without a person names the commit that was checked (`gh pr merge --match-head-commit <hash>`). When GitHub refuses because another came since, gate 3 is read again.
+- `badly-written-is-the-last-word`: A comment that starts as a verdict of a role and does not follow the format is no verdict, and is still the last word of that role: no earlier approval counts in its place, and the change waits until the role posts again.
+- `draft-says-it-waits`: A draft that waits for a role says so in the first line of its description. A draft without that line is its author's, or its sprint's, and no review marks it ready.
 
 ## Technical
 
@@ -64,3 +66,5 @@
 - `no-draft-allowed` (limit) proves `where-drafts-are-refused`: Given a repository where GitHub refuses drafts, when a ticket is executed, then its pull request is open, says first that the review is awaited, and does not merge alone before the verdict. Test: none automated yet. Run on a project in that state and read the result.
 - `merges-alone-on-any-tracker` (nominal) proves `gate-3-reads-the-signed-verdict`, `gate-3-reads-who-posted`, `done-when-the-merge-does-not-close`: Given a ticket `SHOP-12` kept outside GitHub, and a change that meets the level, the paths and the checks, approved on its pull request by an account that may sign, when gate 3 is read, then it merges without a person, and `SHOP-12` is closed and `done` as its tracker says. With the same words written in the other tool alone, it waits for a person. Test: none automated yet. Run on a project in that state and read the result.
 - `review-that-cannot-run` (limit) proves `opened-before-the-review`: Given a project where the role a change needs cannot be reached, when its ticket is executed, then the pull request is ready, its description names the role and the cause, its ticket is at `in_review`, and a person merges. Test: none automated yet. Run on a project in that state and read the result.
+- `blocked-in-the-wrong-form` (limit): Given a commit a role approved, then a comment of the same role on it that says Blocked in another form, when gate 3 is read, then a person merges. Test: `tools/test_role_verdict.py`.
+- `unfinished-draft-is-left` (limit): Given a draft its author keeps unfinished, when a review approves it, then it is still a draft. Test: none automated. Read the pull request after the review.

@@ -19,6 +19,8 @@
 - `gate-3-ignores-the-labels` [720d3675]: Le contrôle 3 ignore les étiquettes de périmètre et de risque : seul compte ce que le changement touche.
 - `gate-3-reads-who-posted` [ae773409]: Les comptes sont lus sur GitHub : le nom écrit dans un commentaire ne prouve rien.
 - `gate-3-reads-the-signed-verdict` [7508adb9]: Le contrôle 3 lit le dernier avis de chaque rôle, sur la pull request. Un blocage retient toujours la fusion, et un avis modifié n'en ouvre aucune.
+- `badly-written-is-the-last-word` [0311bfa3]: Un commentaire qui commence comme l'avis d'un rôle mais qui est mal écrit reste son dernier mot : le changement attend.
+- `draft-says-it-waits` [8bf7a160]: Un brouillon qui attend un rôle le dit à sa première ligne. Sans cette ligne, aucune relecture ne le marque prêt.
 - `opened-before-the-review` [4bb62fbd]: La pull request s'ouvre en brouillon, les rôles la lisent là, puis elle est marquée prête. Si une relecture n'a pas pu avoir lieu, elle le dit et une personne fusionne.
 - `corrected-on-the-same-one` [48b74bf8]: Un changement bloqué est corrigé sur la même pull request, puis relu.
 - `where-drafts-are-refused` [44700c0c]: Là où GitHub refuse les brouillons, la première ligne dit que la relecture est attendue.
@@ -38,3 +40,5 @@
 - `no-draft-allowed` [a7e01a6e]: Sans brouillon, rien ne fusionne seul avant l'avis non plus.
 - `merges-alone-on-any-tracker` [531bdb4f]: Un changement peut fusionner seul même si son ticket est hors de GitHub, aux mêmes conditions.
 - `review-that-cannot-run` [775482ce]: Si un rôle est injoignable, la pull request le nomme et dit pourquoi, et une personne fusionne.
+- `blocked-in-the-wrong-form` [3496c841]: Un rôle approuve, puis écrit mal un blocage : une personne fusionne.
+- `unfinished-draft-is-left` [8f18c76c]: Un brouillon que son auteur n'a pas fini reste un brouillon, même après une approbation.
