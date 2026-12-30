@@ -40,8 +40,9 @@ const TRACKER: &str = "the tracker";
 
 fn tickets(place: &Place, missing: &mut Vec<Need>, notes: &mut Vec<String>) {
     if !is_composed(place) {
-        return notes
-            .push("no module of this project answers `scrumia ticket`; /scrumia-core:scrumia-compose adds one, if it needs tickets".into());
+        return notes.push(
+            "no module of this project answers `scrumia ticket`; /scrumia-core:scrumia-compose adds one, if it needs tickets".into(),
+        );
     }
     let answer = ask(place, Module::Composed, &Question::Doctor);
     // What it says beside its answer was read from the same configuration, and is said already.
