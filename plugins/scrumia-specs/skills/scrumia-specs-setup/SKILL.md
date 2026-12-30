@@ -22,7 +22,7 @@ That's a choice, not a given. It costs: the repository grows, and the specs foll
 | Both | A conversion under way. The contract is the composed one, and the per-feature directories stay until each is converted |
 | Neither, or a `features/` tree with no feature in it | **Composed**, unless the person asks for the other |
 
-Composed specs are read and checked by the `scrumia` command, installed apart. Run `scrumia spec check`: when it is missing or too old, the command says how to install it. Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
+Composed specs are read and checked by the `scrumia` command, installed apart. Run `scrumia spec check`: when the command is missing or too old, [here is how to install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it). Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
 
 ## Step 2 — Create the tree
 
