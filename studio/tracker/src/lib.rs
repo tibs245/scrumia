@@ -80,8 +80,8 @@ pub fn ask(place: &Place, module: Module, question: &Question) -> Answer {
 }
 
 fn answer(place: &Place, module: Module, question: &Question, notes: &mut Notes) -> Result<String, String> {
-    composition::on_path("gh", &place.path).ok_or("gh not found — install the GitHub CLI")?;
     let settings = Settings::read(place, module, notes)?;
+    composition::on_path("gh", &place.path).ok_or("gh not found — install the GitHub CLI")?;
     let repository = &settings.repository;
     let said: Value = match question {
         // The one question an unresolved composition does not stop: it is asked to find out.

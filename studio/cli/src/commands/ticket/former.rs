@@ -6,7 +6,7 @@ use crate::commands::rules::usage;
 use ::tracker::{Answer, Module};
 use std::process::ExitCode;
 
-const NAME: &str = "scrumia-board";
+pub const NAME: &str = "scrumia-board";
 const USAGE: &str = include_str!("former.txt");
 
 pub fn is(call: &Call) -> bool {

@@ -11,7 +11,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   Its arguments, output and exit codes are the same, and `jq`, `yq`, Python and `scrumia-extends` are
   no longer needed for it. When the settings cannot be read, it names `scrumia settings` as what to run.
 - **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
-  true or false: they are now words, as they already were with `yq`.
+  true or false: they are now words, as they already were with `yq`. Write `true` or `false`. A date, or
+  an hour such as `12:30`, is a word too, and `010` is ten: quote what is not a number.
+- **Breaking.** A column id under `board.options` that looks like a number, such as `12e45678`, has to
+  be in quotes, as `scrumia-project-setup` writes it: without them the configuration cannot be read.
 - `scrumia-ticket` stops when `scrumia-pick-model` chooses no model, or says the `scrumia` command is
   not installed or too old, and reports why.
 ### Fixed

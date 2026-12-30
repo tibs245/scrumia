@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scrumia-board's cmd_read, cmd_issues, cmd_move, cmd_doctor, cmd_overlap and cmd_bugs — the criteria are named per check. `gh`
+# Tests scrumia-board's read, issues, move, doctor, overlap and bugs — the criteria are named per check. `gh`
 # is stubbed with a fixture: no network call, no dependency on the live board.
 
 set -uo pipefail
@@ -109,7 +109,7 @@ WORKDIR2=$(mktemp -d)
 trap 'rm -rf "$WORKDIR" "$WORKDIR2"' EXIT
 
 # Calls 1/2/3 simulate the index catching up: 4 items, then 5, then 5 again
-# — two consecutive equal counts is what cmd_read treats as "at rest".
+# — two consecutive equal counts is what read treats as "at rest".
 cat > "$WORKDIR2/gh" <<'STUB'
 #!/usr/bin/env bash
 case "$1 $2" in
@@ -292,7 +292,7 @@ check "an unfiltered issue list is refused rather than answered as a search" \
 
 echo
 
-# --- cmd_move: the step a sprint's selection takes ---
+# --- move: the step a sprint's selection takes ---
 MOVES="$WORKDIR/moves"; mkdir -p "$MOVES/.scrumia"
 cat > "$MOVES/gh" <<'STUB'
 #!/usr/bin/env bash
@@ -355,7 +355,7 @@ check "it is reported under closed_without_pr, counted, with the reason it was c
 check "the duplicate is reported beside it, with its own reason" \
   "$([ "$(jq -c '[.closed_without_pr[1].number, .closed_without_pr[1].state_reason]' <<<"$OUT")" = '[703,"DUPLICATE"]' ] && echo true || echo false)" "got: $(jq -c '.closed_without_pr' <<<"$OUT")"
 
-# --- cmd_doctor: the automation that puts a closed ticket in Done ---
+# --- doctor: the automation that puts a closed ticket in Done ---
 DOCTOR="$WORKDIR/doctor"; mkdir -p "$DOCTOR/.scrumia"
 cp "$WORKDIR/.scrumia/config.yaml" "$DOCTOR/.scrumia/config.yaml"
 cat > "$DOCTOR/gh" <<'STUB'
@@ -384,7 +384,7 @@ OUT=$(doctor '')
 check "an automation that cannot be read is said, and fails nothing" \
   "$([ "$(said)" = '[true,"unreadable"]' ] && [ "$(jq '.automation.detail' <<<"$OUT")" != null ] && echo true || echo false)" "got: $OUT"
 
-# --- cmd_overlap: footprints cite specs by name or by path, whichever format the project has ---
+# --- overlap: footprints cite specs by name or by path, whichever format the project has ---
 CROSS="$WORKDIR/cross"; mkdir -p "$CROSS/.scrumia" "$CROSS/specs/bricks/feature" "$CROSS/features/business/pay" "$CROSS/src"
 cp "$WORKDIR/.scrumia/config.yaml" "$CROSS/.scrumia/config.yaml"
 touch "$CROSS/specs/bricks/feature/pay.md" "$CROSS/features/business/pay/business.md" "$CROSS/src/pay.ts"

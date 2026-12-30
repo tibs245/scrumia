@@ -21,7 +21,6 @@ mod composition;
 mod configuration;
 mod found;
 mod json;
-mod key;
 mod market;
 mod place;
 mod program;

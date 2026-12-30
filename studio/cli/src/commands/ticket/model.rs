@@ -1,3 +1,4 @@
+use super::former;
 use crate::command::{Call, Command, Does};
 use crate::commands::rules::{answered, helped, misused, usage, Words};
 use crate::commands::settings;
@@ -23,6 +24,10 @@ const FORMER_USAGE: &str = include_str!("model/former.txt");
 const MODULE: (&str, &str) = ("scrumia-teams", "tibs245/scrumia");
 
 fn run(call: Call) -> ExitCode {
+    // The board never had this one: it has a former name of its own.
+    if call.called_as.as_deref() == Some(former::NAME) {
+        return former::none_of_them(call);
+    }
     if let Some(code) = helped(&call, NAME, &COMMAND, OPTIONS) {
         return code;
     }
