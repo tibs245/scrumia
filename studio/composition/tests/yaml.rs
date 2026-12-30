@@ -31,3 +31,18 @@ fn what_is_not_one_document_is_refused() {
         assert_eq!(read(nothing).unwrap(), Value::Null, "{nothing:?}");
     }
 }
+
+/// mechanism/directive-table.a-word-too-large-for-a-number
+#[test]
+fn a_word_that_looks_like_too_large_a_number_stays_that_word() {
+    let text = "é: «ü» # ünï\ncolumns: {todo: 12e45678, done: \"12e45678\"}\nlist:\n  - &id 98E76543\n  - *id\n  - -1.5e999 # after\n12e45678: 7\nhigh: 1e3\n";
+    let expected = serde_json::json!({
+        "é": "«ü»", "columns": {"todo": "12e45678", "done": "12e45678"}, "list": ["98E76543", "98E76543", "-1.5e999"], "12e45678": 7, "high": 1e3
+    });
+    assert_eq!(read(text).unwrap(), expected);
+    assert_eq!(read(&text.replace('\n', "\r\n")).unwrap(), expected);
+    assert_eq!(read(&format!("\u{feff}{text}")).unwrap(), expected);
+    for refused in ["a: .inf", "a: !!float 12e45678"] {
+        assert!(read(refused).is_err(), "{refused}");
+    }
+}
