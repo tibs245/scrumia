@@ -69,7 +69,7 @@ and the read.
 gh issue comment <issue> --body "Scoping signal: label <label> — review routed <roles> — axis question <1|2|3> answers yes on <what>"
 ```
 
-**`<issue>` is the ticket's number, not `<n>`.** You were invoked on a pull request; the ticket is the one its body closes, which the `gh pr view` above already fetched — read `Closes #<issue>` out of that body. The two are not interchangeable and substituting the PR number fails silently rather than loudly: GitHub numbers pull requests and issues in one sequence and treats a pull request as an issue, so `gh issue comment <pr>` posts onto the pull request and exits zero. That leaves an echo with no record behind it, which is the failure state the record exists to prevent. If the body carries no closing keyword, say so in the synthesis and record nothing rather than guessing a number.
+**`<issue>` is the ticket's number, not `<n>`.** You were invoked on a pull request; the ticket is the one its body closes, which the `gh pr view` above already fetched — read `Closes #<issue>` out of that body, or `Refs: #<issue>` when its base is a `sprint/*` branch. The two are not interchangeable and substituting the PR number fails silently rather than loudly: GitHub numbers pull requests and issues in one sequence and treats a pull request as an issue, so `gh issue comment <pr>` posts onto the pull request and exits zero. That leaves an echo with no record behind it, which is the failure state the record exists to prevent. If the body names no ticket that way, say so in the synthesis and record nothing rather than guessing a number.
 
 Step 5's synthesis then echoes it, and that echo is a copy. The record has to outlive the review: Step 6 publishes with `gh pr comment`, and the retrospective's trigger counts these gaps by reading records against tickets, not pull-request threads. Same record/echo split `scrumia-ticket` applies at its own Step 6 — the two implementations of gate 2 must not disagree about this any more than about who owed the review.
 
@@ -158,8 +158,8 @@ written by this skill would reopen the substitution the attribution closes.
 
 Then put the pull request where the reviews leave it. The ticket is the `<issue>` of Step 1a:
 
-- **One is Blocked**: `gh pr ready <n> --undo` if it was ready, and `scrumia-board move <issue> in_progress`. Where GitHub refuses drafts, write `Review awaited: scrumia-<role>` as the first line of its description.
-- **None is Blocked, and it is a draft or its description says that a review is awaited**: finish as `scrumia-ticket` Step 7 says. Not a sprint's own draft, which its sprint marks ready.
+- **One is Blocked**: `gh pr ready <n> --undo` if it was ready, and `scrumia-board move <issue> in_progress`. Write `Review awaited: scrumia-<role>` as the first line of its description, which is all there is where GitHub refuses drafts.
+- **None is Blocked, and its description starts with `Review awaited`**: finish as `scrumia-ticket` Step 7 says. Leave any other draft as it is: its author, or its sprint, keeps it so on purpose.
 
 A reservation's ticket is not done at `gh issue create`: a bare `gh issue create` lands the issue with no board card at all, and `gh issue create --project "<title>"` lands one with no Status — either way `scrumia-board find <n>` must report `found: true` before the reservation counts as handled. Why a card is what makes an issue count as work is [`specs/bricks/feature/github-tracking.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/github-tracking.md)'s, in its ticket lifecycle — a reservation is work, so it takes one. The part that is this skill's: a card with no Status is still invisible to a sprint prepared from `ready`, so finding the card is not the end of it. If the card is missing, add it (`gh project item-add`) before calling the reservation closed.
 
@@ -173,9 +173,9 @@ gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --j
   (.number as $pr | .headRefOid as $head | .comments | sort_by(.createdAt)[] | . as $comment
    | [.body | split("\n")[] | sub("[ \r]+$"; "")] as $lines
    | range($lines | length) as $at | $lines[$at]
-   | select(test("^[ *_#`-]*verdict:.*by scrumia-"; "i"))
+   | select(test("^[^a-z0-9>]*verdict\\b.*scrumia-"; "i"))
    | [$comment.createdAt, $comment.author.login,
-      "scrumia-" + (capture("by scrumia-(?<role>[a-z0-9-]*)"; "i").role | ascii_downcase),
+      "scrumia-" + (capture("scrumia-(?<role>[a-z0-9-]*)"; "i").role | ascii_downcase),
       if $comment.includesCreatedEdit then "edited since it was posted"
       elif $at > 0 or (test("^Verdict: (Approved|Reservations|Blocked) — #\($pr) — by scrumia-[a-z0-9-]+$") | not)
       then "not in the format of a verdict on this pull request"
@@ -187,9 +187,9 @@ gh pr view <pr> --json number,author,isDraft,baseRefName,headRefOid,comments --j
 Read the setting off the default branch, never off the change you are judging, and list every path its commits touch, not only what is left of them:
 
 ```bash
+git fetch origin <default> <base> "pull/<pr>/head"
 at=$(mktemp -d) && git show origin/<default>:.scrumia/config.yaml > "$at/config.yaml"
 SCRUMIA_CONFIG="$at/config.yaml" scrumia-extends --settings <this module's key>
-git fetch origin <base> "pull/<pr>/head"
 git log -c --no-renames --format= --name-only origin/<base>..<head> | sort -u
 ```
 

@@ -236,8 +236,9 @@ named by `specs/bricks/feature/dev-flow.md`:
 3. **The net.** If the ticket's pull request carries no role-signed verdict at gate 3, the
    orchestrator runs the role review on that absence — a checkable fact, not a
    declaration by the executor. The role posts its verdict there. Once each review the
-   ticket needs is done and none is Blocked, a draft is marked ready and its card moves to
-   `in_review`. The net is the immune system to the executor's
+   ticket needs is done, or said in the description not to have run, with the role and the
+   cause, and none is Blocked: the line `Review awaited` leaves the description, a draft is
+   marked ready (`gh pr ready <pr>`), and the card moves to `in_review`. The net is the immune system to the executor's
    report failing twice.
 
 The sprint branch's state is read alongside the per-ticket verdict under the same
