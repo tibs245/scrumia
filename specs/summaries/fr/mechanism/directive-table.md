@@ -24,7 +24,7 @@
 - `keyed-files-and-a-flat-one` [7779be27]: Les consignes sont rangées sous le nom de leur liste. Les commandes dont un module a besoin sont écrites une par ligne.
 - `extends-not-jsonl` [2a57fcdd]: Écrire une consigne par ligne a été refusé : le nom de la liste serait bien plus répété, pour presque aucune place gagnée.
 - `nothing-beside-the-command` [c69456d5]: Dans une session, le tableau n'a besoin que de la commande `scrumia`, et d'aucun autre programme.
-- `yaml-read-one-way` [eaf6ec7a]: La configuration se lit de la même façon sur chaque machine : `yes` est un mot, et seul `true` veut dire vrai.
+- `yaml-read-one-way, a-word-too-large-for-a-number` [baace417]: La configuration se lit de la même façon sur chaque machine : `yes` est un mot, seul `true` veut dire vrai, et un identifiant comme `12e45678` reste un mot.
 - `empty-register-answers` [136f10c8]: Sans apport, un registre donne un tableau vide, annoncé comme tel, et le savoir-faire poursuit sans erreur.
 - `same-yaml-as-before` [eeac3d11]: Une configuration écrite avant la commande garde les valeurs que `yq` lui donnait.
 - `two-openers-reported, many-contributors-accepted` [472c5352]: Plusieurs apports à un même registre sont tous acceptés. Deux modules qui l'ouvrent sont signalés par leur nom, jamais départagés.

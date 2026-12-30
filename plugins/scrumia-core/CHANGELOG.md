@@ -35,6 +35,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Fixed
 - The composition report shows `(no path)` for an app without one, where its columns were shifted, and
   finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.
+- An unquoted value such as `12e45678`, which a column id may be, is read as that word, where it made the
+  whole configuration unreadable.
 
 ## [0.5.1] - 2026-12-28
 ### Changed
