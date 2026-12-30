@@ -54,7 +54,8 @@ impl Place {
         }
     }
 
-    pub(crate) fn at(&self, path: &Path) -> PathBuf {
+    /// Where this path leads from the folder of the project.
+    pub fn at(&self, path: &Path) -> PathBuf {
         self.root.join(path)
     }
 

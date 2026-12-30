@@ -10,7 +10,16 @@ const ONE_FILE: &str = "single-file";
 /// What the instructions of the project claim of its modules, against what is found here.
 /// `file` holds everything against one file; without it, each scope is held against its own.
 pub fn claims(composition: &Composition, file: Option<&Path>) -> Answer {
-    let mut told = Claims { composition, all: composition.bindings(), answer: Answer::default(), failed: 0, unbacked: vec![] };
+    reconciled(composition, file).0
+}
+
+/// What makes the claims of the project fail, a line for each; none when it claims nothing.
+pub fn unfounded(composition: &Composition) -> Option<Vec<String>> {
+    reconciled(composition, None).1
+}
+
+fn reconciled(composition: &Composition, file: Option<&Path>) -> (Answer, Option<Vec<String>>) {
+    let mut told = Claims { composition, all: composition.bindings(), answer: Answer::default(), wrong: vec![], unbacked: vec![] };
     let project = composition.place.project();
     let mut files = vec![];
     match file {
@@ -22,28 +31,30 @@ pub fn claims(composition: &Composition, file: Option<&Path>) -> Answer {
             // With no file at any scope, nobody was told anything that could be wrong.
             if !files.iter().any(|(f, _)| composition.place.at(f).exists()) {
                 told.answer.out("No CLAUDE.md in this project: it claims nothing, so there is nothing to reconcile.\n");
-                return told.answer;
+                return (told.answer, None);
             }
         }
     }
     for (file, scope) in files {
         if let Err(why) = told.reconcile(&file, scope) {
-            return told.answer.fail(why);
+            told.wrong.push(why.clone());
+            return (told.answer.fail(why), Some(told.wrong));
         }
     }
-    let Claims { mut answer, failed, unbacked, .. } = told;
-    if failed == 0 {
-        return answer;
+    let Claims { mut answer, wrong, unbacked, .. } = told;
+    if wrong.is_empty() {
+        return (answer, Some(wrong));
     }
     unbacked.into_iter().for_each(|line| answer.beside(line));
-    answer.fail(format!("{failed} claim(s) this checkout cannot honour"))
+    (answer.fail(format!("{} claim(s) this checkout cannot honour", wrong.len())), Some(wrong))
 }
 
 struct Claims<'a> {
     composition: &'a Composition,
     all: Vec<Binding>,
     answer: Answer,
-    failed: usize,
+    /// Everything that fails, a line for each.
+    wrong: Vec<String>,
     /// Said after the tables, so that the verdict is read before its reason.
     unbacked: Vec<String>,
 }
@@ -76,13 +87,17 @@ impl Claims<'_> {
             let named = text.is_some_and(|t| names(t, &b.module));
             let verdict = self.verdict(b, named, text.is_some_and(|t| names(t, &b.key)));
             if verdict == "not claimed" {
-                self.failed += 1;
+                let (file, key, state) = (file.display(), &b.key, b.state.word());
+                self.wrong.push(format!(
+                    "{file} says nothing of `{key}`, which is {state} here: name it by this key, or take it out of the configuration"
+                ));
             }
             // In the file of an app, it is the app stating its own scope: said, and no more.
             if verdict == "claimed" && (scope == PROJECT_WIDE || scope == ONE_FILE) {
-                self.failed += 1;
                 let (file, module, state, key) = (file.display(), &b.module, b.state.word(), &b.key);
-                self.unbacked.push(format!("{file} claims '{module}', which is {state} here and comes from a shared checkout this machine has no path to — a reader of that file is told it has a capability it cannot reach. Name it '{key}', so the file states where it would come from, or make no claim about it."));
+                let line = format!("{file} claims '{module}', which is {state} here and comes from a shared checkout this machine has no path to — a reader of that file is told it has a capability it cannot reach. Name it '{key}', so the file states where it would come from, or make no claim about it.");
+                self.wrong.push(line.clone());
+                self.unbacked.push(line);
             }
             let named = if named { "yes" } else { "no" };
             rows += &format!("| `{}` | {} | {} | {named} | {verdict} |\n", b.key, b.location, b.state.word());

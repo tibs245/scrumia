@@ -82,7 +82,9 @@ pub(super) fn answered(name: &str, answer: Result<Answer, Unreadable>) -> ExitCo
     let answer = match answer {
         Ok(answer) => answer,
         Err(why) => {
-            eprintln!("{name}: {why}");
+            // A former name says what it always said.
+            let next = if name.starts_with("scrumia ") { ": `scrumia doctor` says how to repair it" } else { "" };
+            eprintln!("{name}: {why}{next}");
             return ExitCode::FAILURE;
         }
     };

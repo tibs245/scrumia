@@ -14,6 +14,7 @@ mod status;
 mod ticket;
 
 use crate::command::Command;
+use std::process::ExitCode;
 
 pub const ALL: &[Command] = &[
     rules::COMMAND,
@@ -29,3 +30,13 @@ pub const ALL: &[Command] = &[
     detect::COMMAND,
     hook::COMMAND,
 ];
+
+/// An answer that says by its exit code whether all is well.
+fn verdict(well: bool, text: &str) -> ExitCode {
+    let said = crate::say(text);
+    if well {
+        said
+    } else {
+        ExitCode::FAILURE
+    }
+}
