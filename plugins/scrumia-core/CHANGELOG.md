@@ -37,6 +37,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   finds `config.local.yaml` beside the configuration when `SCRUMIA_CONFIG` names another.
 - An unquoted value such as `12e45678`, which a column id may be, is read as that word, where it made the
   whole configuration unreadable.
+- A listing is no longer partial without a word: when `PATH` leads to some of the modules the project
+  runs and not to all, Claude Code is asked for the others, and a note names those that may be missing
+  if it does not answer. In a session, this costs one start of `claude` while a declared module is not installed.
 
 ## [0.5.1] - 2026-12-28
 ### Changed
