@@ -7,7 +7,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - **Breaking.** `scrumia-maturity` needs the `scrumia` command: [install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
   before taking this version. Its arguments, output and exit codes are the same. It no longer looks for
   `scrumia-spec` on PATH.
-- The skills and guides say `scrumia spec` in the place of `scrumia-spec`, which goes away.
+- The skills and guides say `scrumia spec` in the place of `scrumia-spec`, which goes away. Update
+  `scrumia-core` with this version: it publishes `scrumia`.
 - The recent bugs are read from `scrumia-github-project` when the project composes it. Otherwise a
   `scrumia-board` on PATH answers, as before.
 
