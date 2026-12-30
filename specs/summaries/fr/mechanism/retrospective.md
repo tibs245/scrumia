@@ -20,6 +20,6 @@
 - `no-edit-still-leaves-its-mark` [25134727]: Une rétrospective sans rien à modifier ne produit aucun changement, mais laisse une marque consultable de sa lecture.
 - `no-finding-about-a-person` [4d5f3e89]: Aucun constat ne porte sur une personne : une personne citée deux fois ne compte pas, seule une cellule peut être modifiée.
 - `the-three-questions-stay-open` [0f46b01e]: Qui compte les écarts, à quel seuil, et si un écart remonte seul restent ouverts : un lieu n'est pas un lecteur responsable.
-- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [7d33dabb]: Un Bloqué sur la pull request d'un sprint rapide se lit comme un Bloqué de ticket. Sans avis nulle part, la période est silencieuse.
+- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [3889503a]: Un Bloqué sur la pull request d'un sprint rapide se lit comme un Bloqué de ticket. Sans avis nulle part, la période est silencieuse.
 - `asked-for-on-a-silent-period` [b3a8a870]: Si une personne demande une rétrospective sur une période silencieuse, elle ne produit aucune modification au motif que la période était propre.
 - `the-mark-has-no-venue-yet` [626a0795]: L'endroit où garder cette marque n'est pas encore décidé.

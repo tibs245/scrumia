@@ -47,7 +47,7 @@
 
 ### shipping: What the module ships
 
-- `one-register`: The plugin `scrumia-compound-design` contributes three refusals to the `implement` register only, which `scrumia-github-project` opens through `scrumia-ticket`.
+- `one-register`: The plugin `scrumia-compound-design` contributes three refusals to the `implement` register only, which `scrumia-github-pull-requests` opens through `scrumia-ticket`.
 - `contribution-fields`: The three contributions are the refusals written in `rules/children-reach-parent-through-context.md`, `rules/sub-components-co-located.md` and `rules/compound-consumed-as-unit.md`. Each is `required`.
 
 ## Technical

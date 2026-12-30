@@ -13,7 +13,10 @@
 - `labels-as-on-the-tracker` [d5ec8537]: Une étiquette a la même couleur que sur GitHub, adoucie la nuit. Si sa couleur n'est pas connue, elle reste neutre.
 - `read-time-said` [4c21fdf5]: La page dit quand elle a été lue et propose de relire. Si la relecture échoue, elle dit pourquoi et garde ce qu'elle avait, avec son heure.
 - `nothing-silently-missing` [fd084bb0]: Les tickets finis sont cachés jusqu'à demande, et la page le dit. Fermés non aboutis et discussions restent à part, sous leur nom. Une lecture partielle garde les deux nombres.
-- `tickets-of-a-feature` [90a338e7]: Une fonctionnalité ou brique partagée affiche ses tickets avec colonne et sprint, ou dit quoi écrire pour en rattacher un. Sans module de suivi, cet onglet n'existe pas.
+- `tickets-of-a-feature` [30632658]: Une fonctionnalité ou brique partagée affiche ses tickets avec colonne et sprint, ou dit quoi écrire pour en rattacher un. Sans module de suivi, cet onglet n'existe pas. Avec un module que le studio ne sait pas lire, il le dit.
+- `another-tracker-is-said, which-tracker, other-tracker-explained` [ab3a4c36]: Si vos tickets sont dans un autre outil que GitHub, la page le nomme, dit que le studio ne sait pas encore les montrer, que rien n'est cassé, et où les voir.
+- `no-ticket-yet, empty-board-explained` [97c482a9]: Un tableau vide dit que les tickets gardés avant dans un autre outil y sont toujours et n'ont pas été copiés.
+- `no-key-asked-for-nothing` [d5092a28]: Avec un tel outil, les réglages du projet le disent aussi, et aucune clé GitHub n'est demandée pour lire des tickets.
 - `setting` [0570a88e]: Les tickets viennent de GitHub, fournis par le module, et le projet choisit tableau ou sprints dans les réglages du studio.
 - `no-tracker-no-view` [d38fe601]: Sans module de suivi, aucune vue ne parle de tickets, même si le projet a choisi leur affichage.
 - `nothing-asked-before` [1bb6b812]: Ouvrir le studio et lire les autres écrans ne sollicite pas le suivi.

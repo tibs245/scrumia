@@ -330,8 +330,6 @@
   - Faut-il relire chaque module extérieur à chaque mise à jour ?
 - Does a person read the instructions of an outside module first?
   - Une personne relit-elle d'abord les consignes d'un module extérieur ?
-- What a tracker answers, whoever wrote it
-  - Ce que répond un outil de suivi, quel que soit son auteur
 - What becomes of the unfinished tickets when a sprint is stopped?
   - Que deviennent les tickets pas finis quand on arrête un sprint ?
 - Who may approve a proposal?
@@ -792,8 +790,6 @@
   - Travailler sur celui-ci
 - Workflow
   - Déroulé
-- Writing and reviewing code has a module of its own
-  - Écrire et relire le code relève d'un module à part
 - Yes: it says why it exists
   - Oui : elle dit pourquoi elle existe
 - Menu: specs/clearer-inbox

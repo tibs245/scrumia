@@ -1,8 +1,7 @@
 # The role's review verdict on GitHub
 
 - icon: badge-check
-- uses: constraint/record-on-the-issue (record = "a role's verdict on one ticket, except in a sprint-fast sprint,")
-- uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one ticket", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
+- uses: mechanism/find-a-record-by-its-tokens (record = "a role's verdict on one pull request", substance = "verdict", terms = "'Verdict:' 'by scrumia-*'", token = "the `by scrumia-*` token beside the `Verdict:` prefix")
 - impact: 4
 - usage: 3
 
@@ -17,6 +16,10 @@
 
 ## Rules
 
+- `on-the-pull-request`: The verdict is a comment on the pull request it judges, wherever the ticket is kept and never on the ticket: there, GitHub says which account posted it and what that account may do on the repository.
+- `names-what-was-read`: A second line, `Commit: <hash>`, names the last commit the role read, in full. The verdict speaks of the change up to there.
+- `former-place`: A verdict written on a ticket before this rule stays there and is still found by the retrospective. It no longer opens a merge: the change is read again, or a person merges, and the skill says why it waits.
+
 ### posting: The verdict comment
 
 - `fixed-format` answers `contracts`, `reliability`: The format is not negotiated per role or per ticket: it is the vocabulary the gate reads. A verdict that does not match it is read as absent, `not_run`.
@@ -25,22 +28,23 @@
 
 ### sprint-fast: In a fast sprint
 
-- `sprint-fast-names-the-pull-request`: In a `sprint-fast` sprint the verdict sits on the sprint's pull request (`mechanism/sprint-fast.verdict-on-the-sprint-pr`). The number in that comment is the sprint's pull request number, not a ticket's: the verdict names the artefact it sits on, and one verdict lives on one artefact.
+- `sprint-fast-names-the-pull-request`: In a `sprint-fast` sprint the verdict sits on the sprint's pull request (`mechanism/sprint-fast.verdict-on-the-sprint-pr`) and names it, not a ticket's.
 - `sprint-fast-read-once`: The gather reads it once, by the same prefix and token, and the answer, or the absence, holds for every ticket of the sprint.
 
 ## Data
 
 ### posting
 
-- `shape` [AC-16]: The line is `feature/agent-team.verdict-line`; its number is the ticket's, or the sprint's pull request's in a `sprint-fast` sprint.
+- `shape` [AC-16]: Two lines: `feature/agent-team.verdict-line`, whose number is that of the pull request it sits on, then `Commit: <hash>`.
 
 ## Criteria
 
-- `in-the-role-format` (limit) [AC-16, agent-team/AC-22] proves `fixed-format`, `posted-by-the-role`, `shape`: Given a ticket whose review ran as the role and produced a verdict, when its issue is read, then the comment is the role's and not the executor's, in the role's format, `Verdict: … — #<n> — by scrumia-<role>`. Test: none automated. Read the comments of a reviewed ticket.
-- `read-by-attribution` (limit) [AC-17] proves `reported-from-the-comment`, `mechanism/find-a-record-by-its-tokens.trust-the-token`: Given a ticket whose role review posted a verdict on the issue, when the gather reads it, then it is found by the `Verdict:` prefix and the `by scrumia-*` token, so the role is identified and the verdict attributable; an executor's summary that the review ran is not what the gate reads. Test: none automated. Compare what the gather reports with the issue's comments.
+- `in-the-role-format` (limit) [AC-16, agent-team/AC-22] proves `fixed-format`, `posted-by-the-role`, `shape`: Given a ticket whose review ran as the role and produced a verdict, when its pull request is read, then the comment is the role's and not the executor's, in the role's format, `Verdict: … — #<n> — by scrumia-<role>`, with the number of that pull request and the commit it read. Test: none automated. Read the comments of a reviewed pull request.
+- `read-by-attribution` (limit) [AC-17] proves `reported-from-the-comment`, `mechanism/find-a-record-by-its-tokens.trust-the-token`: Given a ticket whose role review posted a verdict on the pull request, when the gather reads it, then it is found by the `Verdict:` prefix and the `by scrumia-*` token, so the role is identified and the verdict attributable; an executor's summary that the review ran is not what the gate reads. Test: none automated. Compare what the gather reports with the comments of the pull request.
 - `sprint-fast-body-only` (limit) [AC-43] proves `reported-from-the-comment`: Given that verdict written in the pull request's body and in no comment on it, when the gather reads, then it is reported absent: the body is an echo of the record, not the record. Test: none automated. Gather a sprint whose verdict is in the body only.
 - `sprint-fast-unsigned` (limit) [AC-43] proves `fixed-format`, `mechanism/find-a-record-by-its-tokens.trust-the-token`: Given that verdict in the right format without the `by scrumia-*` attribution, when the gather reads it, then it is absent and the state is `not_run`: an unattributed verdict is the substitution `feature/dev-flow` refuses. Test: none automated. Gather a sprint whose verdict is unsigned.
-- `sprint-fast-wrong-number` (limit) [AC-43] proves `sprint-fast-names-the-pull-request`: Given a verdict on the sprint's pull request that names a ticket's number instead of the pull request's, when the gather reads, then it is reported absent from this carrier: the format names the artefact the verdict sits on. Test: none automated. Gather a sprint whose verdict names a ticket.
+- `sprint-fast-wrong-number` (limit) [AC-43] proves `sprint-fast-names-the-pull-request`: Given a verdict on a pull request, a sprint's or a ticket's, that names the number of a ticket or of another pull request, when the gather reads, then it is reported absent from this carrier: the format names the artefact the verdict sits on. Test: none automated. Gather a pull request whose verdict names a ticket.
+- `verdict-on-the-ticket-alone` (limit) proves `on-the-pull-request`, `former-place`: Given a verdict in the right format on a ticket and none on its pull request, when gate 3 is read, then the review is `not_run`, and a person merges or the role reads the change. Test: none automated. Read from the comments and the commits of such a pull request.
 
 ## Assessment
 

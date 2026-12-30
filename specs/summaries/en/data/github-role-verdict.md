@@ -6,9 +6,13 @@
 - `the-gate-is-elsewhere` [984d3c57]: When a verdict is owed, the role review step says so. Here we only say where it sits and how it is read.
 - `fixed-format` [fcfcfcc7]: The format is fixed for every role and ticket. A verdict that does not follow it is read as absent.
 - `posted-by-the-role, reported-from-the-comment` [74d57234]: The reviewing role's agent posts the verdict at the end of its review, never the executor, and never the pull request body alone.
-- `sprint-fast-names-the-pull-request` [6125387f]: In a fast sprint the verdict sits on the sprint's pull request and carries that number, not a ticket's.
+- `on-the-pull-request` [c709522a]: The verdict is on the pull request, wherever the tickets are kept: there, GitHub says who wrote it and what that account may do.
+- `names-what-was-read` [7e25bc17]: It names the last version of the change the role read, and speaks of nothing added since.
+- `former-place` [d3648707]: Older verdicts written on tickets are still found, but no longer let a change merge alone. The person is told why it waits.
+- `sprint-fast-names-the-pull-request` [b2afe004]: In a fast sprint the verdict sits on the sprint's pull request and names it, not a ticket's.
 - `sprint-fast-read-once` [d5d6aac1]: This verdict is read once, and it counts for every ticket of the sprint.
-- `shape` [8e7754c4]: The number is the ticket's, or the sprint's pull request's in a fast sprint.
-- `in-the-role-format` [d3b90ada]: A reviewed ticket has a comment from the role itself, with the verdict, the number and the signature.
-- `read-by-attribution` [eede60bf]: The gather finds the verdict by its prefix and the role's signature, not by what the executor says.
-- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [59385e1a]: Read as absent: a verdict only in the body, with no role signature, or with a ticket's number.
+- `shape` [6dce8b1d]: Two lines: the verdict with the number of its pull request, then the version that was read.
+- `in-the-role-format` [9fc43b09]: A reviewed pull request has a comment from the role itself, with the verdict, its number, the version read and the signature.
+- `read-by-attribution` [df90e233]: The gather finds the verdict by its prefix and the role's signature, not by what the executor says.
+- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [56b059ae]: Read as absent: a verdict only in the body, with no role signature, or with the number of a ticket or of another pull request.
+- `verdict-on-the-ticket-alone` [34942c50]: A verdict on the ticket alone counts as a review that did not run.

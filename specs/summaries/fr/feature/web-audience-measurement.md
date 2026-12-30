@@ -28,7 +28,7 @@
 - `legal-file-is-the-projects` [1658ea93]: Le module n’a pas de texte juridique à lui. Chaque projet écrit ses règles juridiques dans sa propre spécification.
 - `exemption` [d447b829]: La dispense de l'autorité permet de mesurer sans consentement, si ses conditions sont réunies.
 - `catalogue, template` [427043e2]: La liste fermée des événements et de leurs valeurs, et l'adresse dont la partie variable est remplacée par un repère.
-- `implement-entries, review-entries` [6ea266be]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
+- `implement-entries, review-entries` [ba1c576b]: Le module ajoute à `implement` neuf refus, une liste de contrôle et l'audit facultatif, et à `review` trois refus et la liste.
 - `detector-command` [64703ded]: La commande `detect-direct-tracker-calls.sh` signale les fichiers hors du module qui citent la file d'attente, `_paq` par défaut.
 - `layout` [6e42f6ca]: Le module garde tout dans son dossier : règles, script, audit, fiches de description et journal des changements.
 - `detector-limit` [7f67ccc9]: Le détecteur lit du texte seulement : un appel passé par un alias lui échappe, et l'audit le signale.

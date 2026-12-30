@@ -50,7 +50,7 @@
 
 ### shipping
 
-- `two-registers`: The plugin `scrumia-rhf` contributes three refusals to `implement` (opened by `scrumia-github-project` through `scrumia-ticket`) and, to `review` (through `scrumia-review`), one refusal that points at the audit skill. The rules apply where the project's composition lists the module, the default being beside `scrumia-impl-reactjs`.
+- `two-registers`: The plugin `scrumia-rhf` contributes three refusals to `implement` (opened by `scrumia-github-pull-requests` through `scrumia-ticket`) and, to `review` (through `scrumia-review`), one refusal that points at the audit skill. The rules apply where the project's composition lists the module, the default being beside `scrumia-impl-reactjs`.
 - `contribution-fields`: The three `implement` contributions are `form-has-resolver`, `inputs-are-registered` and `state-through-library`, each `required`.
 
 ## Technical

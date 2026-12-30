@@ -12,7 +12,7 @@
 - `state-against-tickets` [78a031fb]: Un état qui contredit ses tickets est refusé, sauf si l'agent écrit que l'état l'emporte, avec `overwrite: "tickets"`.
 - `overwrite-is-shown` [2f08ad53]: La carte affiche ce choix, avec l'écart. Un sprint plus ancien affiche seulement l'écart.
 - `overwrite-has-a-reason-to-be` [56daaaa4]: Sans contradiction, ce choix est refusé : il cacherait la prochaine.
-- `cards` [48983111]: Le volet liste les sprints dans l'ordre, en cartes avec état, objectif, essais possibles et tickets. Vous pouvez filtrer par état.
+- `cards` [5602180b]: Le volet liste les sprints dans l'ordre, en cartes avec état, objectif, essais possibles et tickets. Vous pouvez filtrer par état.
 - `status-colours` [174af593]: La colonne terminée est en vert, `Unknown` en rouge, les colonnes après la première et avant elle en orange, et les autres estompées.
 - `resolved-time` [3148f3f4]: Chaque sprint affiche sa progression et le moment de sa dernière mise à jour depuis sa source.
 - `remove` [c24fe31d]: Vous pouvez retirer un sprint du volet : il disparaît et son numéro d'ordre redevient libre.

@@ -7,7 +7,7 @@
 - `measure` [323c5924]: Not measured: it is checked by hand, ticket by ticket.
 - `not-the-model` [f965b0eb]: Out of scope: the model that runs a ticket, which the execution policy sets.
 - `not-the-ceremonies` [2feeb252]: Out of scope: the ceremonies, such as the retrospective or the debt audit, and their schedule. A check stays here, since it is a decision point.
-- `not-the-artefacts` [914d5611]: Out of scope: the objects the cycle is traced through, such as the pull request, the board column or the milestone. No tracker redefines the process.
+- `not-the-artefacts` [75ad131d]: Out of scope: the objects the cycle is traced through, such as the pull request, the board column or the milestone. No tool redefines the process.
 - `not-the-roles` [8c3d02c7]: Out of scope: who the standing roles are and what each owns, the manager included.
 - `two-paths` [bb4b6a92]: Two paths stay apart: brainstorming, led by the human, leads to a ticket, and execution, led by the agent, leads to a pull request that the human validates.
 - `human-decides-in-brainstorming` [a27cf539]: In brainstorming, the human decides whether the idea goes on, its scope, its priority and any business rule invented along the way.
@@ -26,7 +26,7 @@
 - `gate-2` [d6185c9e]: Check 2, by the roles, depends on the real scope of the diff. It blocks on a blocking verdict.
 - `gate-3` [9511ca5d]: A person merges, unless all four conditions for merging alone are true.
 - `autonomy-level` [8868c59e]: The autonomy level sets the human’s share. Guided adds a check before the start. No level removes the merge check.
-- `enacted-by-the-plugins` [cdf85392]: No application code carries this flow: the modules chosen by the project apply it directly.
+- `enacted-by-the-plugins` [1495666b]: No application code carries this flow: the modules chosen by the project apply it directly.
 - `agent-proposes-human-decides` [0880e678]: The agent proposes a verdict on an idea, but no agent closes or reroutes it without the human's decision.
 - `refusal-keeps-its-reason` [070ec2e1]: A refusal cites the rule contradicted, and its reason stays recorded for a later review.
 - `incomplete-idea-is-pending` [50b958a3]: An idea with no verifiable criterion, or no feature, is set pending rather than refused, and the agent says what is missing.

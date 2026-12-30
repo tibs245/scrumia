@@ -13,7 +13,7 @@
 - `discussion-stays-findable` [12708a23]: A search on the label finds every discussion, open or closed: the only way to see what stays unresolved.
 - `scope, risk` [483626b0]: `scope/*` and `risk/*` are the two axes of the execution matrix, read by the model choice.
 - `epic` [830535cb]: The `epic` label is read by no script: it marks the ticket for people scanning the board.
-- `sprint-fast` [dbffce2e]: `process/sprint-fast` is read by the gather and the retrospective: it flags a verdict held on the sprint's pull request.
+- `sprint-fast` [0618e9bf]: `process/sprint-fast` is read by the gather and the retrospective: it flags a verdict held on the sprint's pull request.
 - `discussion` [15dddccf]: `discussion` is the only label read by subtraction: it removes open points that are not work from status readings.
 - `discussion-filed-without-a-card, carded-discussion-is-a-failure` [34c29b86]: A discussion created without a card appears in no column or board reading: a card placed on it is a failure.
 - `where-discussions-come-from` [46de16d5]: What makes something an open point is set elsewhere.

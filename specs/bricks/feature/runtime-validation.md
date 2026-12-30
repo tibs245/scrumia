@@ -46,7 +46,7 @@
 
 ### shipping: What the module ships
 
-- `two-registers`: The plugin `scrumia-zod` contributes three refusals to `implement` (opened by `scrumia-github-project` through `scrumia-ticket`) and to `review` (through `scrumia-review`): those of `rules/schema-as-source-of-truth.md`, `rules/errors-carry-a-message.md` and `rules/validation-at-boundary.md`, each `required`. `implement` also carries the audit as an `optional` method.
+- `two-registers`: The plugin `scrumia-zod` contributes three refusals to `implement` (opened by `scrumia-github-pull-requests` through `scrumia-ticket`) and to `review` (through `scrumia-review`): those of `rules/schema-as-source-of-truth.md`, `rules/errors-carry-a-message.md` and `rules/validation-at-boundary.md`, each `required`. `implement` also carries the audit as an `optional` method.
 - `scope-lives-in-the-composition` [BR-1, BR-2]: The default scope is not written in `extends.json` and cannot be, since a contribution names no consumer. It is realised in the consuming project's composition (the app's own module list in `.scrumia/config.yaml`) and documented for a human in the plugin's README; nothing in the plugin enforces it, so nothing has to be edited to depart from it.
 
 ## Technical

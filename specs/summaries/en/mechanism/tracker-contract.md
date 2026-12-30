@@ -1,0 +1,46 @@
+- `serves` [588ee1db]: Whoever connects another ticket tool finds in one place what it must answer.
+- `origin` [b6f545bc]: One module had always held the tickets: tried with another, several things broke.
+- `code-cycle` [745e4000]: Out of scope: branches, pull requests and reviews, which belong to the module that writes the code.
+- `writing-by-command` [d3938185]: Out of scope: a command to create, comment on or close a ticket.
+- `the-studio, statuses-of-the-mods` [c45c110e]: For now the studio does not show another tool's tickets, nor the panes its columns. Each says so on the spot.
+- `declared-in-a-file` [446890e7]: A module says in a small file that it is a tracker, with its command and the name people know.
+- `composed-and-read, its-own-program` [158c40d9]: Only the tracker the project chose, and a person read when needed, is run, never a program that merely has the same name.
+- `one-at-a-time` [61d942a2]: Two trackers in one project are a conflict: both are named, neither is run.
+- `changing-tracker` [af0406ce]: Changing tool copies no ticket: the old ones stay where they were, and you are told before.
+- `said-where-it-is-looked-for` [7c16211f]: What is not available is explained where you would look for it, as a limit and not a fault, with where to find it.
+- `empty-is-explained` [8d709f11]: An empty tracker says that older tickets kept elsewhere were not copied.
+- `without-a-tracker` [ed215e0e]: Without a tracker, what needs one says so and the rest goes on.
+- `always-answered` [46fe8204]: Every tracker can read, find and move tickets, list those that are ready, search them and say whether it works.
+- `may-be-left-out` [91169b22]: Large subjects, bugs and overlaps are optional. If missing, you are told it was not looked at, never that there is nothing.
+- `only-the-shipped-one` [380f156f]: The column list and GitHub's own search belong to the GitHub tracker alone.
+- `model-is-not-asked` [9e0a7d0f]: The model for a ticket is chosen from the size and the risk the tracker gives.
+- `labels-are-common-words` [71004906]: A tool without labels gives its own fields as the usual words: size, risk, bug, discussion.
+- `says-how-to-write` [ec575d8c]: The tracker says how to create, comment on and close a ticket, and what it cannot do. Reviews' verdicts are not its concern.
+- `a-free-identifier` [139b37e6]: A ticket is named as its tool names it, a number or not.
+- `one-spelling` [62f97207]: Two tickets are the same only if their names match letter for letter.
+- `shown-in-a-text` [da4f0655]: The tool says how a ticket is written in a commit or on screen, so that it is never taken for one of GitHub's.
+- `in-a-branch-name` [a6ed2d80]: In a branch name, unusual characters become dashes. A ticket's work is found by its commits, not by the branch name.
+- `steps-not-columns` [9d3ee903]: A ticket moves by step, and the tool knows its own name for each.
+- `options` [36e0bdba]: A reading can be limited to a sprint, and leaves out finished tickets unless asked.
+- `asked-through-the-command` [924de67a]: The other modules all ask through one command, whatever the tool.
+- `opens-two-registers, skill-found-by-its-register` [21fe088a]: A tracker brings what refines a ticket and what writes on one. The others find it by what it does, not by its name.
+- `refused-rather-than-short` [006f6373]: What could not be read is refused, and an incomplete answer says so.
+- `how-it-is-run, exit-codes, checked-on-the-way` [a9d6cfe5]: The words are checked, then given as they are. An answer that cannot be understood is refused, naming the module.
+- `only-grows` [f87c4f02]: What is asked of a tracker may grow without breaking those already written.
+- `a-ticket` [2596d538]: A ticket has a name, a title, a state, labels, and an address if the tool has web pages.
+- `answer-to-read, answer-to-find, answer-to-move, answer-to-issues, answer-to-epic, answer-to-bugs, answer-to-overlap` [943619cf]: Each request has its own answer, written in full for those who connect a tool.
+- `answer-to-doctor` [790b746c]: The diagnosis gives the cause and what repairs it, in one sentence.
+- `the-shipped-one-too` [5ca24215]: The GitHub tracker follows the same rules, and its older versions still work.
+- `no-circle` [96400810]: A tracker that would call itself for ever is refused.
+- `its-settings` [0a8379b8]: A tracker works from the folder where it was asked, with the project's settings.
+- `two-composed, namesake-is-not-run, unread-is-not-run` [665355a7]: Two trackers, a namesake or one nobody read yet: none is run, and you are told why.
+- `left-out-is-said` [3b72fdc8]: What a tracker cannot do is said, with its name.
+- `model-without-github` [c1eb5e5f]: The model for a ticket is chosen even on a machine without GitHub.
+- `check-holds-with-another` [5df47018]: The project check passes with another tracker, whether the GitHub one is installed or not.
+- `same-keys` [3cbded27]: The GitHub tracker and another give answers of the same form.
+- `older-shipped-one-answers` [b816c746]: A GitHub tracker not updated yet answers as before.
+- `free-from-end-to-end` [148fa8e9]: `SHOP-12` stays `SHOP-12` everywhere, from the board to the commits.
+- `neighbour-is-not-the-same` [5a7b45a4]: The work of `SHOP-1` is never mixed with that of `SHOP-12`.
+- `odd-identifier` [c41a77ac]: An empty or misleading name is refused, and an unusual one is passed on safely.
+- `missing-is-explained-in-place` [23fbe186]: In the studio and in the panes, each thing that is missing is explained. Nothing shows an empty list as if there were nothing.
+- `nothing-yet-is-not-nothing-ever` [9ecffdc7]: A new, empty tracker reminds you that the former tickets were not copied.

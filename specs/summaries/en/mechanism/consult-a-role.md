@@ -8,5 +8,5 @@
 - `refinement-asks-the-owner` [6d3068a7]: When a refinement is blocked by a role's question, the answer is on the ticket, or the report names the unreachable role.
 - `none-consulted-says-why` [deeb7407]: A refinement that consults no role names the roles it could have asked and the condition that did not apply.
 - `execution-reuses-the-answer` [df080ecf]: An execution reuses the answer already noted on the ticket, without asking again, or says why it no longer holds.
-- `review-names-what-ran` [b7cd0f4b]: If a role cannot review a pull request, the description says so and names the stand-in, never presented as the role.
+- `review-names-what-ran` [879be38d]: If a role cannot review a pull request, the description says so and names the stand-in, never presented as the role.
 - `one-consultation-per-pass` [24d57297]: Two tickets of one pass blocked by the same lane consult the role once, the second citing the answer.

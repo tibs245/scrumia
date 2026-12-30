@@ -8,9 +8,13 @@
 - `the-gate-is-elsewhere` [b88443c1]: Quand un verdict est dû, la relecture par rôle le dit. Ici, on dit seulement où il se trouve et comment on le lit.
 - `fixed-format` [b8ede040]: Le format est fixe pour tous les rôles et tous les tickets. Un verdict qui ne le suit pas est lu comme absent.
 - `posted-by-the-role, reported-from-the-comment` [8d30e7de]: C’est l’agent du rôle relecteur qui poste le verdict en fin de revue, jamais l’exécutant, et jamais le seul corps de la pull request.
-- `sprint-fast-names-the-pull-request` [9d190a14]: En sprint rapide, le verdict est sur la pull request du sprint et porte son numéro, pas celui d'un ticket.
+- `on-the-pull-request` [9bdc17a2]: Le verdict est sur la pull request, où que soient les tickets : là, GitHub dit qui l'a écrit et ce que ce compte a le droit de faire.
+- `names-what-was-read` [40bff5a8]: Il nomme la dernière version du changement que le rôle a lue, et ne dit rien de ce qui s'ajoute ensuite.
+- `former-place` [d2637f72]: Les anciens verdicts écrits sur des tickets se retrouvent encore, mais ne laissent plus un changement fusionner seul. On dit à la personne pourquoi il attend.
+- `sprint-fast-names-the-pull-request` [b3d9912b]: En sprint rapide, le verdict est sur la pull request du sprint et la nomme, pas celle d'un ticket.
 - `sprint-fast-read-once` [414c1c61]: Cet avis est lu une fois, et il vaut pour tous les tickets du sprint.
-- `shape` [aa030e85]: Le numéro est celui du ticket, ou de la demande de fusion du sprint en sprint rapide.
-- `in-the-role-format` [9537e47e]: Un ticket relu porte un commentaire du rôle lui-même, avec l'avis, le numéro et la signature.
-- `read-by-attribution` [0e17c3ca]: Le bilan retrouve le verdict par son préfixe et par la signature du rôle, pas par ce que dit l’exécutant.
-- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [0a02d1e7]: Est lu comme absent un verdict seulement dans le corps, sans signature du rôle, ou au numéro d’un ticket.
+- `shape` [439074a9]: Deux lignes : le verdict avec le numéro de sa pull request, puis la version qui a été lue.
+- `in-the-role-format` [abd876b9]: Une pull request relue porte un commentaire du rôle lui-même, avec l'avis, son numéro, la version lue et la signature.
+- `read-by-attribution` [92b855fe]: Le bilan retrouve le verdict par son préfixe et par la signature du rôle, pas par ce que dit l’exécutant.
+- `sprint-fast-body-only, sprint-fast-unsigned, sprint-fast-wrong-number` [09e03b52]: Est lu comme absent un verdict seulement dans le corps, sans signature du rôle, ou au numéro d’un ticket ou d'une autre pull request.
+- `verdict-on-the-ticket-alone` [24c52f18]: Un verdict sur le ticket seul compte comme une relecture qui n'a pas eu lieu.

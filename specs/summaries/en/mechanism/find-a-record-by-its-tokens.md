@@ -3,7 +3,7 @@
 - `why-a-comment` [df464b49]: A comment carries the content beside the ticket, where a label carries none and a board field would move state onto the board.
 - `trust-the-token` [77cf1bbb]: Across the project, a record is recognised by its token, because its prefix alone also matches the prose that talks about it.
 - `qualifier-never-folded` [a601c888]: The comments filter is its own option, never optional: folded into the query, it returns every issue with no warning.
-- `read-one-ticket, search-the-project` [d04f6cd3]: For one ticket, read its comments. Across the project, search their text for two terms that must both be present.
-- `pull-requests-too, limit-is-asked-for, on-both-carriers` [f3fe9216]: Tickets and pull requests are searched apart, and past the first 30 results. Otherwise some are missing, with no warning.
+- `read-one-ticket, search-the-project` [821e75a4]: For one record, read the comments of the ticket or of the pull request that holds it. Across the project, search their text for two terms that must both be present.
+- `pull-requests-too, limit-is-asked-for, on-both-carriers` [f4fd313b]: Tickets and pull requests are searched apart, and past the first 30 results. Otherwise some are missing, with no warning.
 - `found-without-opening-tickets` [db53f044]: A record is found by its tokens without scanning the board. A term matching nothing returns nothing. A search returning the whole repository fails.
 - `full-page-is-not-the-end, limit-reached` [74a1072d]: When a search is full, the report says that some results may be missing.

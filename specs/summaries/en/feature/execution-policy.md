@@ -53,4 +53,4 @@
 - `venue-is-the-trackers` [1ccb32bc]: The tracking tool decides where these notes are kept.
 - `without-a-grid-no-model` [ce658d0a]: With no grid at all, no model is given, and you are told what to fix.
 - `stand-ins-are-named` [7fecc726]: When a setting is missing, the tool uses its own value and tells you which.
-- `unread-is-not-unlabeled, unread-ticket-no-model` [602be1da]: A ticket that cannot be read gets no model, and you are told why. It is not taken for a ticket without labels.
+- `unread-is-not-unlabeled, unread-ticket-no-model` [ace642ca]: A ticket that cannot be read gets no model, and you are told why. It is not taken for a ticket without labels.

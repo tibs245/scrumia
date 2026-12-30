@@ -18,7 +18,7 @@
 ## Scope
 
 - `out-of-scope` (out): Not here: the grid and the mechanics of `scrumia-pick-model`, and which model executes a ticket (`feature/execution-policy`); any mechanism that claims or enforces concurrent writes (session tags, leases, locks); personal data, payment or user content, which the team's own workflow does not touch.
-- `the-gate-is-elsewhere` (out): Which changes are reviewed, who posts the verdict, the states a review's record may take and what happens when it is missing are `mechanism/role-review`'s. Where the verdict sits and how it is read back are the tracker's, `data/github-role-verdict` on GitHub.
+- `the-gate-is-elsewhere` (out): Which changes are reviewed, who posts the verdict, the states a review's record may take and what happens when it is missing are `mechanism/role-review`'s. Where the verdict sits and how it is read back are `data/github-role-verdict`'s, whatever the tracker.
 
 ## Rules
 
@@ -57,7 +57,7 @@
 ## Data
 
 - `words-in-an-arbitration`: A verdict is a role's explicit answer: approved or blocked, compliant or non-compliant, or their "with reservations" variants.
-- `verdict-line`: `Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>`. One of the three outcomes a role can sign, the ticket the verdict belongs to, and the role that produced it.
+- `verdict-line`: `Verdict: Approved | Reservations | Blocked — #<n> — by scrumia-<role>`. One of the three outcomes a role can sign, the pull request it was read on, and the role that produced it.
 
 ## Technical
 
@@ -76,7 +76,7 @@
 - `one-session-cannot-prepare-the-next` (limit) [AC-7] proves `two-sessions-for-two-sprints`: Given a single Claude Code session executing sprint N's tickets as subagents, when it is asked to also scope and prepare sprint N+1, then it cannot, and preparing N+1 takes a second session on the same repository, consistent with the first through the board and not through direct coordination. Test: none automated. Checked by reading the transcripts.
 - `foreign-role-survives-a-reconfiguration` (limit) [AC-8] proves `mechanism/convene-a-role.reconfiguration-keeps-foreign-roles`: Given `team.roles` carries an entry with `from: tibs245/scrumia:scrumia-design`, when `scrumia-team-setup` is run again to adjust the team, then the entry is reported as active and left untouched, not dropped as unknown to the team module. Test: none automated. Checked by reading the configuration before and after.
 - `empty-design-slot-offers-no-designer` (limit) [AC-9] proves `empty-slot-no-role`, `constraint/no-silent-substitute.the-gap-is-said`: Given a project whose design slot is null, when a question about visual identity arises, then no designer role is invoked, and the missing capability is stated instead of the question being answered on taste. Test: none automated. Checked by reading the transcript.
-- `review-not-run-as-the-role-says-so` (limit) [AC-10] proves `mechanism/consult-a-role.unreachable-is-reported`, `constraint/no-silent-substitute.a-stand-in-is-named`: Given a sprint executing a ticket that reaches its role review, when the role's agent type does not resolve, then the verdict reports that the review did not run as that role, and a general agent handed the role's definition is never reported as the role. Test: none automated. Checked by reading the ticket's issue.
+- `review-not-run-as-the-role-says-so` (limit) [AC-10] proves `mechanism/consult-a-role.unreachable-is-reported`, `constraint/no-silent-substitute.a-stand-in-is-named`: Given a sprint executing a ticket that reaches its role review, when the role's agent type does not resolve, then the verdict reports that the review did not run as that role, and a general agent handed the role's definition is never reported as the role. Test: none automated. Checked by reading the ticket's pull request.
 - `last-write-stands` (limit) [AC-15] proves `last-writer-wins`: Given two sessions that target the same ticket's card, when both write to it one after the other, then the write executed last stands, and the shared state raises no error and no lock. Test: none automated. Checked by reading the card.
 - `stale-write-accepted` (limit) [AC-16] proves `last-writer-wins`: Given a session that decided its write from a read no longer current, when it writes anyway, then the write is accepted whatever state was read. Test: none automated. Checked by reading the card.
 

@@ -19,9 +19,9 @@
 
 ## Technical
 
-- `read-one-ticket`: For one ticket: `gh issue view <n> --json comments`.
+- `read-one-ticket`: For one record: `gh issue view <n> --json comments` where it is kept on the ticket, `gh pr view <n> --json comments` where it is kept on the pull request.
 - `search-the-project`: Across the project, two searches: `gh search issues --repo <owner>/<repo> --limit 1000 --match comments {terms}`, then the same with `gh search prs`. The two terms are ANDed.
-- `pull-requests-too`: `gh search issues` never returns a pull request, and one kind of record is left there: a `sprint-fast` sprint's verdict. One search alone gives a list that looks whole.
+- `pull-requests-too`: `gh search issues` never returns a pull request, and one kind of record is left there: the verdict of a role. One search alone gives a list that looks whole.
 - `limit-is-asked-for`: Without `--limit`, `gh` stops at 30 results and says nothing.
 
 ## Criteria

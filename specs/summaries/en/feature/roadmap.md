@@ -10,7 +10,7 @@
 - `state-against-tickets` [c02c2384]: A state that contradicts its tickets is refused, unless the agent says the state wins with `overwrite: "tickets"`.
 - `overwrite-is-shown` [b832a5dc]: The card shows that choice, with the gap. An older sprint shows the gap alone.
 - `overwrite-has-a-reason-to-be` [aa37bed1]: Without a contradiction, this choice is refused: it would hide the next one.
-- `cards` [c29f0fd3]: The pane lists sprints in order, as cards with state, objective, testable items and tickets. You can filter by state.
+- `cards` [a5e74f31]: The pane lists sprints in order, as cards with state, objective, testable items and tickets. You can filter by state.
 - `status-colours` [db2eaf44]: The done column is green, `Unknown` red, the columns after the first and before done orange, and the others dimmed.
 - `resolved-time` [af71e099]: Each sprint shows its progress and when it was last updated from its source.
 - `remove` [3cd32c0b]: You can remove a sprint from the pane: it disappears and its order number becomes free.

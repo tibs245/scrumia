@@ -17,7 +17,7 @@
 - `steps-then-what-lacks, step-is-marked, each-question-answered` [28bd7553]: A card shows the four steps from top to bottom. Each says how many of its questions are answered, and what is missing leads where it can be settled.
 - `state-changed-from-the-card, sent-away-and-kept` [1e11638d]: Buttons on the card mark it as implemented, send it back to draft, mark it obsolete or keep it.
 - `state-in-figures, last-change-is-recorded` [2922f571]: Under the steps: debt, test coverage, what the specs lack, what is in conflict and the last change.
-- `bugs-are-asked-for` [e88dfee5]: Open bugs are counted when one asks, because they are read on the network.
+- `bugs-are-asked-for` [f71896fc]: Open bugs are counted when one asks, because they are read on the network. If the studio cannot read the tool that holds them, it says so and where to look.
 - `states-counted` [8e58447f]: The analysis counts the features at each step and names those that owe the most.
 - `big-beside-the-others` [8c6a5e1d]: A size is compared with the middle feature of the project, not with a limit set in advance.
 - `a-named-test-is-not-a-run-test` [43260763]: Nobody checks that the test named really exists or passes.

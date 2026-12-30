@@ -1,9 +1,9 @@
 - `protects` [f53cb7fa]: Nobody follows an outdated copy of a rule. Changing ticket tool does not lose the way of working.
 - `process-is-owned-by-dev-flow, process-governs` [9b596166]: Only the process spec sets how a ticket becomes a reviewable change, and where a tracker disagrees, the process rule governs.
-- `tracker-traces-it` [c4694f52]: The tracker shows each process step as a concrete artefact on its tool, and does not define the process.
-- `replacement-test` [da530c9c]: Imagine a file-based tracker with no pull request and no board. A rule that still holds is process, one that becomes meaningless is tracker.
+- `tracker-traces-it` [9370c64b]: The tracker shows each process step among its tickets, and the tool that holds the code shows it on the pull request. Neither defines the process.
+- `replacement-test` [74f81a37]: Imagine tickets in files and code with no pull request. A rule that still holds is process. One that means nothing without the board is the tracker's, and without the pull request, the code tool's.
 - `one-statement-at-a-time, one-side-only` [1f2b7306]: Apply this test to one statement at a time, splitting any rule with two answers, and write each rule on one side only.
-- `examples-of-process, examples-of-tracker` [eefb9480]: Process examples like one branch per ticket and review before merge stay true, while tracker examples like pull requests and column moves become meaningless.
-- `specs-not-modules` [9c53d0a1]: This is about spec files, not modules. A tracker module can implement the cycle while the process spec still describes it.
+- `examples-of-process, examples-of-tracker` [9c8b4556]: One branch per ticket and review before merge stay true. Column moves mean nothing without a board, nor does linking a pull request to its ticket without pull requests.
+- `specs-not-modules` [18d61b3f]: This is about spec files, not modules. Each feature says which module holds it.
 - `the-tracker-is-corrected` [e4242a79]: When a tracker contradicts the process, the process rule stands and the tracker rule is corrected.
-- `filed-on-one-side` [38c00fb4]: A new rule is filed on one side only, the process side if it holds word for word, else the tracker side.
+- `filed-on-one-side` [3d025826]: A new rule is filed in one place only: the process if it holds word for word, else the one tool without which it means nothing.

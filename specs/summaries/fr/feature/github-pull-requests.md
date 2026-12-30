@@ -1,0 +1,40 @@
+# Le code par les pull requests GitHub [bbe3b0d7]
+
+- `value` [7d7a4556]: Gardez vos tickets où vous voulez. Votre code sur GitHub est écrit, proposé et relu de la même façon.
+- `measure` [840c465a]: Pas encore mesuré : un ticket d'un autre outil mené jusqu'à sa pull request montrerait que cela marche.
+- `tickets-are-the-trackers` [92da1bfe]: Hors sujet : affiner, déplacer, commenter ou fermer un ticket. L'outil de suivi dit comment.
+- `code-elsewhere` [79e80be3]: Hors sujet : du code hors de GitHub, ou sans pull request. Un autre module pourrait s'en charger, aucun n'existe.
+- `what-it-holds` [a7c735ad]: Un seul module porte ce qui écrit le code d'un ticket, relit un changement et fait le point sur le projet.
+- `opens-four-registers` [a0170c7c]: Les règles que les autres modules donnent pour écrire du code arrivent toujours, sans rien y changer.
+- `one-module-writes-code` [02dc90f7]: Un projet a un seul module de ce genre. S'il y en a deux, aucun n'est choisi.
+- `asks-the-tracker` [fd446236]: Il lit et déplace un ticket par une seule commande, quel que soit l'outil qui le garde.
+- `no-record-no-go-on` [3f941901]: Si une chose doit être notée sur un ticket et ne peut pas l'être, le travail s'arrête et le dit.
+- `without-a-tracker` [45117d7e]: Sans outil de suivi, aucun ticket n'est exécuté, mais un changement peut encore être relu.
+- `sprint-asks-it` [9e183334]: Un sprint utilise ces mêmes savoir-faire pour chacun de ses tickets et pour sa propre pull request.
+- `each-step-has-its-github-artefact` [9c7d0b56]: Ce qui est proposé est une pull request reliée à son ticket. L'avancement se voit au déplacement du ticket.
+- `done-when-the-merge-does-not-close` [a4d210a1]: Quand la fusion ne ferme pas le ticket toute seule, un agent le ferme ensuite et dit lequel. Jamais avant que le changement arrive sur la branche principale.
+- `autonomy-is-shared` [66279468]: Jusqu'où les agents vont seuls se règle à un seul endroit pour tout le projet.
+- `two-autonomies-wait` [c56729c5]: L'ancien endroit est encore lu pendant deux versions. S'ils se contredisent, ou s'il y reste quelque chose ensuite, une personne fusionne et on lui dit quoi déplacer.
+- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [8ebfde6d]: Le contrôle 3 compte chaque fichier touché par les commits, même annulé depuis, pas les étiquettes ni les messages.
+- `gate-3-ignores-the-labels` [720d3675]: Le contrôle 3 ignore les étiquettes de périmètre et de risque : seul compte ce que le changement touche.
+- `gate-3-reads-who-posted` [ae773409]: Les comptes sont lus sur GitHub : le nom écrit dans un commentaire ne prouve rien.
+- `gate-3-reads-the-signed-verdict` [7508adb9]: Le contrôle 3 lit le dernier avis de chaque rôle, sur la pull request. Un blocage retient toujours la fusion, et un avis modifié n'en ouvre aucune.
+- `opened-before-the-review` [4bb62fbd]: La pull request s'ouvre en brouillon, les rôles la lisent là, puis elle est marquée prête. Si une relecture n'a pas pu avoir lieu, elle le dit et une personne fusionne.
+- `corrected-on-the-same-one` [48b74bf8]: Un changement bloqué est corrigé sur la même pull request, puis relu.
+- `where-drafts-are-refused` [44700c0c]: Là où GitHub refuse les brouillons, la première ligne dit que la relecture est attendue.
+- `merges-what-was-read` [1812be7c]: Ce qui fusionne seul est exactement ce qui a été vérifié. Si quelque chose est arrivé entre-temps, tout est revérifié.
+- `comes-with-the-tracker` [09c72ade]: Pendant deux versions, un projet existant n'a rien à faire. Ensuite il ajoute une ligne, qui lui est donnée dès le début.
+- `changes-hands-at-once` [f06bd388]: Si l'outil de suivi n'a pas été mis à jour avec ce module, le contrôle dit de le faire.
+- `former-names-lead-here` [2597a8f0]: Les anciens noms de commandes marchent encore pendant deux versions, et les noms courts ne changent pas.
+- `ticket-kept-elsewhere` [e8511096]: Un ticket gardé dans un autre outil obtient sa pull request, et passe en revue dans cet outil.
+- `nothing-changes-for-a-project` [f2f0c0e5]: Un projet existant est mis à jour, ne touche à rien d'autre et marche comme avant.
+- `older-tracker-beside, module-missing-after-the-window, tracker-left-in-the-window` [531b3376]: Quand un module est trop ancien ou manque, le contrôle dit exactement quoi faire.
+- `record-that-cannot-be-written` [bd9d9f22]: Si l'outil de suivi ne dit pas comment commenter, une exécution qui doit une note s'arrête avant d'écrire du code.
+- `open-after-the-merge` [e2d8f505]: Un ticket livré encore ouvert est fermé. Celui dont le sprint n'est pas arrivé reste en revue.
+- `autonomy-written-twice, never-left-behind` [26eb7f18]: Un réglage resté à l'ancien endroit ne laisse jamais un changement fusionner sans être vu.
+- `signature-is-not-the-account` [cb91ddf9]: Un commentaire signé du nom d'un rôle est jugé d'après le compte qui l'a posté.
+- `interrupted-before-the-verdict` [abbbaefa]: Si un agent s'arrête en route, le brouillon garde son travail, et rien ne fusionne.
+- `blocked-then-approved` [900652f7]: Bloqué, corrigé, puis approuvé : une seule pull request avec les deux avis, et le dernier compte.
+- `no-draft-allowed` [a7e01a6e]: Sans brouillon, rien ne fusionne seul avant l'avis non plus.
+- `merges-alone-on-any-tracker` [531bdb4f]: Un changement peut fusionner seul même si son ticket est hors de GitHub, aux mêmes conditions.
+- `review-that-cannot-run` [775482ce]: Si un rôle est injoignable, la pull request le nomme et dit pourquoi, et une personne fusionne.

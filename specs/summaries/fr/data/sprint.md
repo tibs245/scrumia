@@ -9,7 +9,7 @@
 - `name, order` [5d63a007]: Un sprint a un nom non vide qui le désigne, et un numéro d'ordre entier, unique dans le projet.
 - `source` [694e8828]: La source est de type jalon, tickets, colonne ou autre, avec une référence non vide.
 - `objective, testable` [ed5b0561]: L'objectif est un texte non vide. La liste des essais montre ce qu'une personne pourra vraiment tester, pas seulement ce qui est codé.
-- `tickets` [9ac56568]: La liste de tickets n'est pas vide. Chaque ticket a un numéro positif unique dans le sprint, un titre, une description et son statut.
+- `tickets` [27511856]: La liste de tickets n'est pas vide. Chaque ticket a un identifiant unique dans le sprint, un titre, une description et son statut.
 - `state` [ba680866]: Un sprint est prévu, en cours ou terminé.
 - `overwrite` [3a37f70b]: Dit que l'état l'emporte sur des tickets qui le contredisent. Jamais donné autrement.
 - `resolved` [05cf3d7c]: Le module note lui-même la dernière mise à jour. L’agent ne la donne jamais.
@@ -19,6 +19,6 @@
 - `recorded-by-name` [1bdedbd9]: Un sprint enregistré sous un nom existant remplace l'ancien en entier. Sous un nouveau nom, il est ajouté. Chaque enregistrement remet l'heure à jour.
 - `older-shape` [a5934b12]: Un sprint stocké dans une ancienne forme, incomplète, affiche ce qu'il a et dit ce qui manque, sans échouer.
 - `replaced-by-name` [86eff863]: Un sprint enregistré à nouveau sous le même nom n'affiche que son dernier objectif, et les deux sprints restent visibles.
-- `malformed-refused, same-order-refused` [8031221e]: Un appel mal formé, ou un nom qui prend un numéro déjà utilisé, est refusé avec sa raison, sans rien stocker.
+- `malformed-refused, same-order-refused` [f2d8d859]: Un appel mal formé, ou un nom qui prend un numéro déjà utilisé, est refusé avec sa raison, sans rien stocker.
 - `nothing-testable-said` [690c69fa]: Une liste d'essais vide doit dire que rien n'est testable, sinon elle est refusée. Le volet l'écrit alors en mots.
 - `older-shape-draws` [d82ae852]: Un sprint stocké avec seulement un nom, un ordre et un objectif s'affiche, en disant que sa source et ses essais manquent.

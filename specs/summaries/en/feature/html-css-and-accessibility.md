@@ -15,7 +15,7 @@
 - `no-surface-of-its-own` [7390ff38]: This capability adds no interface, no personal data and no privileged access.
 - `semantics` [62d0dc1e]: An element keeps a contract with assistive technology: what is announced, keyboard activation and focus handling.
 - `aria-role` [b0a4e9bc]: An ARIA role lets a non-semantic element follow that same contract, but by hand.
-- `two-registers` [a392c8f1]: Three refusals apply while writing code, and two during review. By default this is for React and SolidJS, and each finding names its source.
+- `two-registers` [c0b0c888]: Three refusals apply while writing code, and two during review. By default this is for React and SolidJS, and each finding names its source.
 - `contribution-fields` [b641e160]: Two refusals are always required. The third depends on a small script that looks for tests.
 - `conditional-on-vitest` [a2756c51]: The rule on tests applies only when the vitest tool and a test file are found. The other two always apply.
 - `layout` [5b242c13]: The module is one folder: a script, rules, two lists of page elements, an audit skill and its description files.

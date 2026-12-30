@@ -15,7 +15,7 @@
 - `limit-check-not-automatic` [5b4bd18d]: Known limit: the check does not run on its own in a consuming project, so a module enabled without restart adds nothing, silently.
 - `limit-grep-matches-a-string` [a1884526]: Known limit: the search that checks a call matches a string, so renaming the tool or using a variable defeats it.
 - `error-in-both` [4d22e938]: The project check and the validator both flag as an error a name nothing publishes, or published by another source.
-- `error-in-the-project-check` [dbf5aec6]: Only the project check makes an error of a contribution to a register nobody opens, or of two modules opening one register.
+- `error-in-the-project-check` [7892af71]: Only the project check makes an error of a contribution to a register nobody opens, of two modules opening one register, or of two trackers. Only the modules the project chose count.
 - `error-in-the-validator` [95a9da50]: Only the validator reports a module's own defects as errors: a path leaving the module, a missing file, a register wrongly linked.
 - `softer-in-the-project` [f40ce935]: A command with no stated source passes in your project but is refused when the module is written. A provider with no source is only noted.
 - `nothing-for-an-empty-register` [2a003d40]: A register nothing feeds raises no error: an empty table is an answer.

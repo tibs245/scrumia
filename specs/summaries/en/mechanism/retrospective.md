@@ -18,6 +18,6 @@
 - `no-edit-still-leaves-its-mark` [c2902d5b]: A retrospective with nothing to change makes no change, but leaves a queryable mark of its reading.
 - `no-finding-about-a-person` [c67a95bd]: No finding concerns a person: a name cited twice is not a finding, and only a grid cell may be edited.
 - `the-three-questions-stay-open` [20bbc028]: Who counts deviations, at what threshold, and whether one surfaces alone stay open: a venue is not an accountable reader.
-- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [66f1fd69]: A Blocked on a fast sprint's pull request is read as a ticket's Blocked. With no verdict anywhere, the period is silent.
+- `sprint-level-blocked-is-read, no-verdict-anywhere-is-silent` [0d9ae636]: A Blocked on a fast sprint's pull request is read as a ticket's Blocked. With no verdict anywhere, the period is silent.
 - `asked-for-on-a-silent-period` [d066adac]: If a person asks for a retrospective on a silent period, it makes no edit on the claim that the period was clean.
 - `the-mark-has-no-venue-yet` [665f1761]: Where that mark is kept is not decided yet.

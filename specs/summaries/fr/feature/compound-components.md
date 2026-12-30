@@ -18,7 +18,7 @@
 - `no-surface-of-its-own` [4161af4f]: Le module n'a ni interface, ni donnée personnelle, ni accès privilégié qui lui soit propre.
 - `compound-component` [08802bd7]: Un composé est un parent qui expose ses pièces par une seule API, et non une liste de composants à importer séparément.
 - `context-equivalent` [31cc36c7]: L'équivalent du contexte est ce qu'un framework offre pour rendre une valeur accessible aux descendants sans props.
-- `one-register` [9e2792dc]: Le module ajoute trois refus, utilisés seulement pendant l’écriture du code.
+- `one-register` [0d6829bd]: Le module ajoute trois refus, utilisés seulement pendant l’écriture du code.
 - `contribution-fields` [b000f673]: Chacun des trois refus a son fichier de règle et reste toujours obligatoire.
 - `layout` [0d6ea9e6]: Le module tient en un dossier : règles, pages par outil, audit, fiches de description et journal des changements.
 - `audit-follows-the-framework` [b77e83bc]: Les documents disent le même principe dans chaque idiome, et l'audit emploie celui du fichier relu.

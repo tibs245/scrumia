@@ -14,7 +14,7 @@
 - `no-dependency-on-zod` [8d61b436]: Aucune bibliothèque de vérification n’est imposée. Zod est celle à essayer en premier.
 - `no-surface-of-its-own` [61e14580]: Le module n’a ni écran ni donnée personnelle. Il ne donne aucun accès particulier.
 - `resolver, registered-input` [2da5490c]: Un adaptateur de validation relie un schéma à la bibliothèque de formulaires. La bibliothèque possède les champs enregistrés, et le développeur possède les champs contrôlés.
-- `two-registers` [4a9edb0f]: Trois refus s’appliquent à l’écriture du code, et un à la relecture. Le projet choisit où, en général avec React.
+- `two-registers` [2f1d06da]: Trois refus s’appliquent à l’écriture du code, et un à la relecture. Le projet choisit où, en général avec React.
 - `contribution-fields` [d369fdca]: Les trois refus portent sur les vérifications, les champs et la lecture du formulaire. Tous sont obligatoires.
 - `layout` [16a8527f]: Le module garde un fichier par règle, un audit, ses fiches de description et un journal des changements.
 - `registration-detector, third-case-by-hand` [93d45234]: Un détecteur classe chaque champ selon qui le gère. Le cas vraiment contrôlé est « à relire à la main », pas refusé.

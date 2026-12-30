@@ -26,7 +26,7 @@
 - `highest-risk-is-of-the-spec` [9d47c3e1]: The highest risk of a brick comes from its spec only. Bugs count for stability.
 - `where-risks-live` [424a532a]: Risks and accepted gaps are written in the spec. Bugs and flaws are tickets, judged on the same scale.
 - `stability` [ca431230]: It counts a feature's bugs from the last 120 hours: none is stable, one to watch, two not stable, three unstable. One grave bug is enough to be unstable.
-- `stability-unknown` [e70d316b]: If the tickets cannot be read, stability is unknown, never stable, and you are told why.
+- `stability-unknown` [b7a58667]: If the tickets cannot be read, stability is unknown, never stable, and you are told why. With a tool the studio cannot read, it names it and says how to get the answer.
 - `stability-waits-for-the-tickets` [d4d78ba6]: The studio reads the tickets only when you ask. Until then, it says stability is not read yet.
 - `own-module` [675afe43]: All this is a module of its own. Without it, nothing of it exists and the specs are checked as before.
 - `its-skills` [6b8faae2]: It brings a way to set it up, an agent that reads the bricks and writes only once you confirm, and a command.

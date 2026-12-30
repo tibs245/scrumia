@@ -4,14 +4,14 @@
 
 - `value` [e0c74f20]: After a long session, you see where each named ticket stands, without rereading everything.
 - `measure` [33bad05f]: Not measured yet: the value is checked by trying the table in a session.
-- `one-tool` [3fcfdfa4]: The agent records each ticket with one tool: number, whether it was covered, status and what remains.
+- `one-tool` [4be4d2a5]: The agent records each ticket with one tool: identifier, whether it was covered, status and what remains.
 - `reported-not-read, told-to-read-the-board` [c90d2950]: The agent must read the status on the board, then report it. The module never rereads the board and checks nothing.
 - `tied-to-the-session-id` [84a594a6]: The table follows the session's id. After `/clear`, or a resume under a new id, it starts empty.
 - `thirty-sessions` [e5055e63]: The thirty most recently touched sessions keep their table. Older ones are dropped.
 - `what-it-is-not` [ee5c1c36]: It is not the tracking module: the table moves no ticket on the board. From other modules, it reads only the columns.
 - `the-pane` [8fd3873f]: `/issues` opens a pane showing the table, in the terminal and the desktop app. When no ticket is named, the pane says so.
 - `where-statuses-come-from` [c940a2ec]: The pane always says where its statuses come from: the tracker's columns, or the defaults and why they serve.
-- `open-first` [69bfdeaf]: Open tickets are listed before those in the done column, each in number order, under a summary line.
+- `open-first` [0debd355]: Open tickets are listed before those in the done column, each in the order of their identifiers, under a summary line.
 - `names` [165bd4c6]: The module is called `scrumia-issues`, and its tool `mcp__scrumia-issues__track_issue`.
 - `tests` [371ce87f]: Each criterion, including those of the included bricks, names the test that proves it.
 - `recorded` [fcfabce9]: A ticket recorded with its status and what remains is accepted and counted as open.

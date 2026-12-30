@@ -8,12 +8,12 @@
 - `origin` [fd0a7edc]: Sur un projet réel, des travaux réussis chacun de leur côté ont cassé une fois réunis.
 - `what-it-does-not-prevent` [f323de2c]: Hors sujet : un nom retiré puis repris dans un fichier créé pendant le sprint. Aucune empreinte ne le voit.
 - `one-analysis-before-the-sprint` [ebb57c02]: La conception du sprint se fait une fois, entre le lot et le lancement, par les rôles concernés. Les exécutants l'appliquent sans la refaire.
-- `footprints-are-the-input, crossed-by-a-tool` [b8d85768]: Chaque ticket porte une empreinte. L'outil la croise avec le code tel qu'il est aujourd'hui et signale les conflits : il calcule, la conception décide.
+- `footprints-are-the-input, crossed-by-a-tool` [a7afda7e]: Chaque ticket porte une empreinte. L'outil la croise avec le code tel qu'il est aujourd'hui et signale les conflits : il calcule, la conception décide. Si l'outil de suivi ne sait pas le faire, la conception le dit.
 - `model-the-project-names` [9609339e]: Le projet choisit le modèle qui écrit la page. Sans choix, le plafond du module s'applique, et la présentation le dit.
 - `validated-with-the-batch` [c463bf5c]: Une personne valide le lot et la conception ensemble, au même moment. Le lancement reste sa décision, et la conception n'ajoute aucun contrôle.
 - `seams-first, then-one-section-per-app` [47785e01]: La conception ouvre sur ce qui traverse les applications. Puis elle prévoit une section par application, sur les fichiers qu'elle touche.
 - `bounded` [7b9f54f9]: La conception nomme des surfaces, un ordre et des décisions partagées, jamais l'intérieur d'un ticket. Une seule page, une seule réunion.
-- `sprint-design-stated-once` [24200ad2]: La règle n'est écrite qu'à un seul endroit. Les autres textes y renvoient sans la répéter.
+- `sprint-design-stated-once` [66e4027f]: La règle n'est écrite qu'à un seul endroit. Les autres textes y renvoient sans la répéter.
 - `durable-decisions-are-spec-edits` [a2cc66f8]: Les décisions durables sont écrites dans les specs, sur la branche du sprint, avant toute copie de travail.
 - `the-spec-is-the-record` [291cb8b2]: Une décision écrite seulement dans la page n'est pas prise : la spécification fait foi.
 - `the-rest-is-the-draft-pr` [82aec4d6]: Ce qui ne vaut que pour ce sprint, comme son ordre, va dans la pull request du sprint.

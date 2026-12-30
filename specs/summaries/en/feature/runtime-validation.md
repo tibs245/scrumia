@@ -13,7 +13,7 @@
 - `no-dependency-on-forms` [0537b64d]: Forms belong to another feature. Zod can be used without them.
 - `no-privileged-surface` [4ea45fed]: The checking library has no screen, personal data or special access.
 - `trust-boundary, inferred-type` [86d2d9a8]: Trust boundaries are seams the type system cannot see, like network calls. The inferred type is the type a schema produces.
-- `two-registers, scope-lives-in-the-composition` [76609daf]: Three refusals apply while writing and reviewing code, and an audit is offered. The project chooses which code they cover.
+- `two-registers, scope-lives-in-the-composition` [87cef27c]: Three refusals apply while writing and reviewing code, and an audit is offered. The project chooses which code they cover.
 - `layout` [09a79ad8]: The module holds one file per rule, a detection script, an audit skill and its description files.
 - `boundary-detector, detector-is-heuristic` [1ce24d8a]: A command sorts each check: near incoming data, or possibly internal. It is only a hint for a person to verify.
 - `newer-major-reported` [67f9426d]: The rules fit one major version of Zod. On a newer one, the audit says so and asks for an update.
