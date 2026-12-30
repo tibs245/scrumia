@@ -13,6 +13,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   [install it](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it)
   before taking this version. Missing, it exits 127. Its arguments, output and exit codes are the same.
 ### Fixed
+- Claude Code 2.1.358 and later finds this module, installed and enabled, instead of reporting it absent.
 - A file or a folder that cannot be read exits 1 and lists nothing: it was passed over, as if it
   called nothing.
 
