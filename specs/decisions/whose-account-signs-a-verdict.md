@@ -7,7 +7,7 @@
 - domain: technical
 - moment: design
 - about: constraint/unattended-merge.who-may-sign
-- about: feature/github-tracking.gate-3-reads-who-posted
+- about: data/github-role-verdict.posted-by-the-role
 - settled: 2026-12-27
 - by: tibs245
 - said: On peux en faire une option ?
