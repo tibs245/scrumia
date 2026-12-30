@@ -34,8 +34,9 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - **Breaking.** On a machine that read the configuration with PyYAML, `yes`, `no`, `on` and `off` were
   true or false: they are now words, as they already were with `yq`. Write `true` or `false`. A date, or
   an hour such as `12:30`, is a word too, and `010` is ten: quote what is not a number.
-- **Breaking.** A column id under `board.options` that looks like a number, such as `12e45678`, has to
-  be in quotes, as `scrumia-project-setup` writes it: without them the configuration cannot be read.
+- **Breaking.** A column id under `board.options` that looks like a number, such as `12e00005` or
+  `00123456`, is in quotes, as `scrumia-project-setup` writes it: without them it may be read as
+  another number.
 - `scrumia-ticket` stops when `scrumia-pick-model` chooses no model, or says the `scrumia` command is
   not installed or too old, and reports why.
 - **Breaking.** The hook against state files runs the `scrumia` command, and no longer needs `jq`:
