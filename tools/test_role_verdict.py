@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests what `scrumia-review` reads of the verdicts before a merge without a person.
+"""Tests what `scrumia-review` reads of the verdicts and files before a merge without a person.
 
 The filter is taken out of the skill and run on made-up pull requests, so what is tested is
 what an agent runs. Rules: specs/bricks/data/github-role-verdict.md and
@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,6 +132,41 @@ def test_an_edited_verdict_approves_nothing() -> None:
 
 def test_the_account_is_the_one_of_the_comment() -> None:
     check("the account", read(comment(said(), who="stranger"))[0][1] == "stranger")
+
+
+def the_listing() -> str:
+    skill = (MODULE / "skills/scrumia-review/SKILL.md").read_text(encoding="utf-8")
+    found = re.findall(r"^\{ git log -c .*?\| sort -u$", skill, re.M | re.S)
+    if len(found) != 1:
+        sys.exit("scrumia-review no longer holds one command that lists the files")
+    return found[0]
+
+
+def test_the_files_listed_hold_what_a_merge_undid_and_what_was_reverted() -> None:
+    with tempfile.TemporaryDirectory() as at:
+        def git(*args: str) -> None:
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                            "-c", "core.hooksPath=/dev/null", *args], cwd=at, check=True, capture_output=True)
+
+        def commit(name: str, text: str) -> None:
+            (Path(at) / name).write_text(text)
+            git("add", name)
+            git("commit", "-m", name)
+
+        git("init", "-b", "main")
+        commit("protected", "before")
+        git("switch", "-c", "change")
+        commit("reverted", "there")
+        git("rm", "reverted")
+        git("commit", "-m", "revert")
+        git("switch", "main")
+        commit("protected", "fixed on the base")
+        git("switch", "change")
+        git("merge", "-s", "ours", "main", "-m", "keep ours")
+        git("update-ref", "refs/remotes/origin/main", "main")
+        command = the_listing().replace("<base>", "main").replace("<head>", "change")
+        listed = subprocess.run(["sh", "-c", command], cwd=at, check=True, capture_output=True, text=True).stdout.split()
+        check("the files listed", listed == ["protected", "reverted"], listed)
 
 
 def test_every_merge_names_the_commit_that_was_read() -> None:

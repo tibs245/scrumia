@@ -13,7 +13,7 @@
 - `done-when-the-merge-does-not-close` [b985f66d]: When merging does not close the ticket by itself, an agent closes it afterwards and says which. Never before the change reaches the main branch.
 - `autonomy-is-shared` [b9bf2fd6]: How far agents go alone is set in one place for the whole project.
 - `two-autonomies-wait` [35294a1d]: The former place is still read for two releases. If both disagree, or something is left there after that, a person merges and is told what to move.
-- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [ff39da08]: Gate 3 counts every file the commits touched, even if reverted since, but not labels or commit messages.
+- `gate-3-reads-the-full-file-set, gate-3-reads-the-branch` [2f17f361]: Gate 3 counts every file the commits touched, even if reverted since, but not labels or commit messages.
 - `gate-3-ignores-the-labels` [84381ff8]: Gate 3 ignores the scope and risk labels: only what the change touches counts.
 - `gate-3-reads-who-posted` [712847c0]: The accounts are read on GitHub: the name written in a comment proves nothing.
 - `gate-3-reads-the-signed-verdict` [78f23cb0]: Gate 3 reads the last verdict of each role, on the pull request. A block always holds the merge back, and an edited verdict opens none.
@@ -32,6 +32,7 @@
 - `record-that-cannot-be-written` [87fc63e4]: If the tracker does not say how to comment, a run that owes a note stops before writing code.
 - `open-after-the-merge` [729ac7f2]: A delivered ticket still open is closed. One whose sprint has not landed stays in review.
 - `autonomy-written-twice, never-left-behind` [24707249]: A setting left in the former place never lets a change merge unseen.
+- `merge-undoes-a-protected-file` [291bba47]: A merge inside the branch undoes a change to a protected file: it is listed, and a person merges.
 - `signature-is-not-the-account` [4e2f668a]: A comment signed with a role’s name is judged by the account that posted it.
 - `interrupted-before-the-verdict` [3524cb2f]: If an agent stops midway, the draft keeps its work, and nothing merges.
 - `blocked-then-approved` [781a39c1]: Blocked, corrected, then approved: one pull request with both verdicts, and the last one counts.
