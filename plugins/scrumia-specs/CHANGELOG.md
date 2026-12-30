@@ -3,10 +3,13 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia-spec list`, `weigh`, `dependents`, `icons` and `proposal` take `--json`, as the other commands
+  that read the specs. They ignored it.
 ### Changed
 - **Breaking**: `scrumia-spec` runs the `scrumia` command, to install in the place of the
   `scrumia-spec` engine: `scrumia-spec` says how when it is missing or too old. Its commands, answers
-  and exit codes are the same, and `SCRUMIA_SPEC_BIN` still points at a build of the engine.
+  and exit codes are otherwise the same, and `SCRUMIA_SPEC_BIN` still points at a build of the engine.
 ### Deprecated
 - `scrumia-spec`: use `scrumia spec`. The name still works, and is removed two releases after this one.
 ### Removed

@@ -175,7 +175,11 @@ fn registers(composition: &Composition, needs: &mut Vec<Need>) {
         for register in registers.into_iter().filter(|r| !composition.is_open(r)) {
             let why = format!("{} extends the register '{register}', which no installed module opens", m.name);
             let line = format!("{why} — those directives reach nothing");
-            let repair = format!("add the module that opens it, or correct the name in the `extends.json` of {}", m.name);
+            let repair = if composition.bindings().iter().any(|b| b.state == State::Absent) {
+                "bring the missing modules here first: one of them may open it".to_string()
+            } else {
+                format!("add the module that opens it, or correct the name in the `extends.json` of {}", m.name)
+            };
             needs.push(Need::new(&m.name, why, repair).said(line));
         }
     }
@@ -213,7 +217,8 @@ fn absent(composition: &Composition) -> Vec<Need> {
     if published.is_empty() {
         return once(needs.into_iter());
     }
-    let Some(installed) = Installed::read(place) else {
+    let listed = if composition.unlisted { None } else { Installed::read(place) };
+    let Some(installed) = listed else {
         let which = published.iter().map(|b| format!("`{}`", b.key)).collect::<Vec<_>>().join(", ");
         let why = format!("`claude plugin list --json` did not answer, so nothing says whether these are installed: {which}");
         needs.push(Need::new("Claude Code", why, "install Claude Code, or put `claude` on the PATH, then run `scrumia doctor` again"));

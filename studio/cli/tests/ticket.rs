@@ -158,3 +158,19 @@ fn both_names_give_one_answer_from_the_configured_board() {
     assert!(new.1.contains("\"item_id\": \"I\""), "{new:?}");
     assert_eq!(told(&two, FORMER, &["find", "4"]).1, new.1);
 }
+
+/// mechanism/command-line.no-tracker-is-no-fault. Here and not beside the diagnosis: `gh` is started from the `PATH` of the process.
+#[test]
+fn the_diagnosis_counts_a_tracker_that_does_not_answer_and_only_says_a_right_that_is_not_listed() {
+    let shop = project("diagnosis", COMPOSED);
+    std::fs::create_dir_all(shop.join(".scrumia/modules/scrumia-github-project/.claude-plugin")).unwrap();
+    let manifest = r#"{"name": "scrumia-github-project"}"#;
+    std::fs::write(shop.join(".scrumia/modules/scrumia-github-project/.claude-plugin/plugin.json"), manifest).unwrap();
+    std::fs::write(shop.join("gh"), "#!/bin/sh\nexit 0\n").unwrap();
+    let (_, out, _) = told(&shop, &["doctor"], &[]);
+    assert!(!out.contains("the tracker") && out.contains("- gh lacks the 'project' scope"), "{out}");
+    std::fs::write(shop.join("gh"), "#!/bin/sh\nexit 1\n").unwrap();
+    let (code, out, _) = told(&shop, &["doctor"], &[]);
+    assert_eq!(code, 1);
+    assert!(out.contains("\nthe tracker\n") && out.contains("Repair: run: gh auth login"), "{out}");
+}

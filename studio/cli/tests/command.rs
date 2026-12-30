@@ -192,7 +192,7 @@ fn what_answers_answers_in_json_too() {
 
 #[test]
 fn a_composition_that_cannot_be_read_says_what_to_run_next() {
-    for asked in [&["rules", "implement"][..], &["modules"], &["settings"], &["status"]] {
+    for asked in [&["rules", "implement"][..], &["modules"], &["settings"], &["status"], &["ticket", "columns"]] {
         let (code, _, why) = within("unreadable", "modules: [\n", asked);
         assert_eq!(code, 1);
         assert!(why.contains("`scrumia doctor`"), "{why}");
@@ -222,4 +222,31 @@ fn the_yes_of_a_person_is_answered_in_json_too() {
     std::fs::remove_dir_all(&root).unwrap();
     let said = String::from_utf8(out.stdout).unwrap();
     assert!(kept && said.contains("\"accepted\": \"acme/tools:review\"") && said.contains("read-modules.json"), "{said}");
+}
+
+/// mechanism/command-line.json-everywhere
+#[test]
+fn the_specs_are_read_in_json_too() {
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
+    let one = "mechanism/command-line";
+    let asked: [&[&str]; 14] = [
+        &["list"],
+        &["find", "tracker"],
+        &["show", one],
+        &["weigh"],
+        &["weigh", one],
+        &["state"],
+        &["dependents", one],
+        &["places"],
+        &["icons", "cart"],
+        &["journeys"],
+        &["sitemap"],
+        &["proposals"],
+        &["proposal", "check-the-composition-at-session-start"],
+        &["check"],
+    ];
+    for asked in asked {
+        let (_, out, why) = told(&[&["spec"], asked, &["--root", root, "--json"]].concat());
+        assert!(out.starts_with(['{', '[']) && out.trim_end().ends_with(['}', ']']), "{asked:?}: {out}{why}");
+    }
 }

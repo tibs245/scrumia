@@ -57,9 +57,11 @@ fn tickets(place: &Place, missing: &mut Vec<Need>, notes: &mut Vec<String>) {
         "`scrumia settings` shows what is read"
     };
     let detail = said["detail"].as_str();
-    if let Some(detail) = detail.or_else(|| (said["ok"] != true).then_some("it does not answer")) {
-        return missing.push(told(detail, otherwise));
+    if said["ok"] != true {
+        return missing.push(told(detail.unwrap_or("it does not answer"), otherwise));
     }
+    // It answers all the same: a token may have a right that `gh` does not list.
+    notes.extend(detail.map(Into::into));
     notes.extend(said["automation"]["detail"].as_str().map(Into::into));
 }
 

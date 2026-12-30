@@ -1,6 +1,6 @@
 use super::rules::{helped, misused, Words};
 use crate::command::{Call, Command, Does};
-use ::composition::Place;
+use ::composition::{Configuration, Place};
 use ::tracker::{ask, Answer, Module, Question, Scope};
 use std::process::ExitCode;
 
@@ -213,7 +213,13 @@ fn answer(call: Call, asked: &Asked) -> ExitCode {
     if let Some(missing) = asked.plain[..asked.required].iter().enumerate().find(|(at, _)| word(&words, *at).is_empty()) {
         return misused(&name, &format!("name the {}", missing.1));
     }
-    say(&name, Module::Composed, &(asked.question)(&words))
+    let place = Place::of("".as_ref());
+    let answer = ask(&place, Module::Composed, &(asked.question)(&words));
+    let code = print(&name, &answer);
+    if answer.failed && Configuration::read(&place).is_err() {
+        eprintln!("{name}: `scrumia doctor` says how to repair the configuration");
+    }
+    code
 }
 
 fn say(name: &str, module: Module, question: &Question) -> ExitCode {
