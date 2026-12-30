@@ -21,7 +21,7 @@
 - `only-what-a-module-names` [9f1205b2]: Vous voyez les réglages que le module nomme, et aucune autre valeur du fichier.
 - `usual-value-when-empty, set-up-from-the-drawer` [c07dde3c]: Videz un réglage, et sa valeur habituelle revient.
 - `four-tabs` [23791651]: Quatre onglets : installés, parcourir, guide, équipe et langues.
-- `installed-by-folder, state-of-each` [fc9ed4ab]: Les modules de tout le projet, puis de chaque dossier, avec ce que chacun fait et s'il est présent sur cette machine, ou s'il attend que vous le lisiez.
+- `installed-by-folder, state-of-each` [7773bbe0]: Les modules de tout le projet, puis de chaque dossier, avec ce que chacun fait et s'il est présent sur cette machine, si elle ne peut pas le dire, ou s'il attend que vous le lisiez.
 - `one-module-in-a-drawer` [d98e3d40]: Choisissez un module : ses réglages, ses commandes, ses pages et ses dossiers s'ouvrent à côté.
 - `names-its-file` [195e7a1b]: Quand une chose se change dans un fichier, l'écran donne son nom.
 - `browse-by-need` [38abfd42]: Les modules de ScrumIA, rangés selon ce que vous cherchez.

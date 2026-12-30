@@ -19,7 +19,7 @@
 - `only-what-a-module-names` [203f4e84]: You see the settings a module names, and no other value of the file.
 - `usual-value-when-empty, set-up-from-the-drawer` [c2f73266]: Empty a setting, and its usual value comes back.
 - `four-tabs` [f6b9756e]: Four tabs: installed, browse, guide, team and languages.
-- `installed-by-folder, state-of-each` [8a1c9343]: The modules of the whole project, then of each folder, with what each does and whether this machine has it, or waits for you to read it.
+- `installed-by-folder, state-of-each` [4f9dab8e]: The modules of the whole project, then of each folder, with what each does and whether this machine has it, cannot say, or waits for you to read it.
 - `one-module-in-a-drawer` [93275299]: Choose a module: its settings, its commands, its pages and its folders open beside.
 - `names-its-file` [d64e8585]: When something must be changed in a file, the screen gives its name.
 - `browse-by-need` [0747981f]: The modules of ScrumIA, grouped by what you look for.
