@@ -8,3 +8,9 @@ repository.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+composition = { path = "../composition" }
+regex = { version = "1", default-features = false, features = ["std", "unicode-case", "unicode-perl"] }
+serde.workspace = true
+serde_json.workspace = true

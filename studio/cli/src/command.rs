@@ -32,7 +32,6 @@ pub struct Call {
     /// The words after its own name.
     pub args: Vec<String>,
     /// The module whose published name was run; none when the binary was run directly.
-    #[allow(dead_code)] // 2026-12-29: for the tools that look around the module, none of which is ported yet.
     pub called_from: Option<PathBuf>,
     /// That name, such as `scrumia-module`: `scrumia` itself when the module published that one.
     pub called_as: Option<String>,

@@ -41,8 +41,8 @@ And whether each file is stored where its users are: one rule,
 Give `scrumia-place` the app's folder: its paths, and the generic ones, start there, and users
 outside it are not seen. It reads JavaScript and TypeScript imports, with the `paths` aliases
 of the nearest `tsconfig.json`; it counts the other files and does not read them. Tests and
-stories do not count as users. It needs Python 3 and git, and `scrumia-extends` in a project
-that has a ScrumIA configuration.
+stories do not count as users. It needs git and the `scrumia` command, which is installed apart:
+without it, `scrumia-place` exits 127 and says how to get it. `scrumia code place` is the same check.
 
 ## Settings it reads
 

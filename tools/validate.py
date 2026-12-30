@@ -370,10 +370,10 @@ def check_functional_programming_vocabulary() -> None:
     """scrumia-functional-programming's bin/ vocabulary gate runs against this repo.
 
     AC-6 of #450: a paradigm module's rule that can only be stated in one language's
-    terms is misplaced, and the CI gate is the textual enforcement. The script
-    greps the plugin's own rule fragments, skips README.md and the `Verified in:`
+    terms is misplaced, and the CI gate is the textual enforcement. The tool
+    reads the plugin's own rule fragments, skips README.md and the `Verified in:`
     footer lines, and exits non-zero with a one-line message naming each
-    occurrence. The plugin ships the script under its own bin/; tools/validate.py
+    occurrence. The plugin ships its name under its own bin/; tools/validate.py
     discovers it the same way scrumia-extends is discovered — by path, not by PATH.
     """
     tool = ROOT / "plugins" / "scrumia-functional-programming" / "bin" / "scrumia-functional-programming-check-vocabulary"

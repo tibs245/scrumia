@@ -134,25 +134,24 @@ check("outside git it could not run, exit 2", code == 2 and "git rev-parse" in e
 code, _, err = place({"tsconfig.json": "{ nope", "x.ts": ""})
 check("an unreadable tsconfig exits 2", code == 2 and "tsconfig.json" in err, (code, err))
 
-# The setting is read through scrumia-extends: a stand-in answers as the real one does.
-with tempfile.TemporaryDirectory() as tools:
-    fake = Path(tools, "scrumia-extends")
-    fake.write_text('#!/bin/sh\ncase "$1" in\n'
-                    '  --modules) echo \'[{"key": "o/r:scrumia-solid-principles", "module": "scrumia-solid-principles"}]\' ;;\n'
-                    '  --settings) [ "$2" = o/r:scrumia-solid-principles ] && echo "$GENERIC" ;;\n'
-                    'esac\n')
-    fake.chmod(0o755)
-    project = {".scrumia/config.yaml": "", **SHARED}
-    path = f"{tools}{os.pathsep}{os.environ['PATH']}"
-    code, out, err = place(project, env={"PATH": path, "GENERIC": '{"generic": ["ui"]}'})
-    check("`generic` comes from the module's settings", code == 0, (code, out, err))
-    code, out, _ = place({".scrumia/config.yaml": "", "app/r.ts": use("../a/S"), "a/S.ts": ""},
-                         env={"PATH": path, "GENERIC": '{"assembles": ["app"]}'})
-    check("`assembles` comes from the module's settings", code == 0, (code, out))
-    for wrong in ('"ui"', "[1]"):
-        code, _, err = place(project, env={"PATH": path, "GENERIC": f'{{"generic": {wrong}}}'})
-        check(f"`generic: {wrong}` is not a list of folders, exit 2",
-              code == 2 and "must be a list of folders" in err, (code, err))
+# The settings are read by the real cascade: the script asks `scrumia-extends` for them, the binary
+# reads them itself, and one written configuration is what both can be given.
+CORE = {"PATH": f"{ROOT / 'plugins/scrumia-core/bin'}{os.pathsep}{os.environ['PATH']}"}
+
+
+def configured(params: str, files: dict[str, str]) -> dict[str, str]:
+    said = f"modules:\n  o/r:scrumia-solid-principles:\n    params: {params}\n"
+    return {".scrumia/config.yaml": said, **files}
+
+
+code, out, err = place(configured('{"generic": ["ui"]}', SHARED), env=CORE)
+check("`generic` comes from the module's settings", code == 0, (code, out, err))
+code, out, _ = place(configured('{"assembles": ["app"]}', {"app/r.ts": use("../a/S"), "a/S.ts": ""}), env=CORE)
+check("`assembles` comes from the module's settings", code == 0, (code, out))
+for wrong in ('"ui"', "[1]"):
+    code, _, err = place(configured(f'{{"generic": {wrong}}}', SHARED), env=CORE)
+    check(f"`generic: {wrong}` is not a list of folders, exit 2",
+          code == 2 and "must be a list of folders" in err, (code, err))
 
 print(f"\n{len(FAILURES)} failed" if FAILURES else "\nall passed")
 sys.exit(1 if FAILURES else 0)
