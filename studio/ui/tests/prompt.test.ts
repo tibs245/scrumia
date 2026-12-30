@@ -42,7 +42,7 @@ test("what the person has to complete comes last", () => {
   const text = promptOf(project([shared, page]), about, tasks(about)[0]!, "all", false);
   expect(text.endsWith(": ")).toBe(true);
   expect(text).toContain("> The page writes one at a time.");
-  expect(text).toContain("scrumia-spec show feature/page --full");
+  expect(text).toContain("scrumia spec show feature/page --full");
 });
 
 test("a value at the start of a sentence takes its capital, and an unknown name stays", () => {
@@ -57,5 +57,5 @@ test("a feature made of others brings the rules of its parts, once", () => {
   const about = { of: "brick", b: top } as const;
   const whole = promptOf(m, about, tasks(about)[0]!, "all", true);
   for (const said of ["Of the whole.", "Here, all at once.", "Its own."]) expect(whole.split(said)).toHaveLength(2);
-  expect(promptOf(m, about, tasks(about)[0]!, "all", false)).toContain("scrumia-spec show feature/top --flat --full");
+  expect(promptOf(m, about, tasks(about)[0]!, "all", false)).toContain("scrumia spec show feature/top --flat --full");
 });

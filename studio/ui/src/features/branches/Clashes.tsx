@@ -25,7 +25,7 @@ export function clashRequest(c: Clash, w: Workspace) {
       t("Do not choose alone. For each place, show me the two texts side by side, and say in plain words what each protects."),
       t("Then propose one text, or both when they do not contradict each other, and wait for my answer."),
       c.with ? t("Join the two sides with what I chose, without rewriting or forcing anything.") : t("Then finish joining the two sides."),
-      t("At the end, run the checks of the project (`scrumia-spec check` for the specs) and tell me what changed."),
+      t("At the end, run the checks of the project (`scrumia spec check` for the specs) and tell me what changed."),
     ].join("\n"),
   ].join("\n\n");
 }

@@ -22,7 +22,7 @@
 
 ### looks: Pictures, areas and drawings
 
-- `icon`: A name of the studio's family of pictures, chosen for what the brick is about. `scrumia-spec icons <words>` lists those nobody carries, `scrumia-spec icon <brick> <name>` writes one. Without it, a brick shows the picture of its kind.
+- `icon`: A name of the studio's family of pictures, chosen for what the brick is about. `scrumia spec icons <words>` lists those nobody carries, `scrumia spec icon <brick> <name>` writes one. Without it, a brick shows the picture of its kind.
 - `drawing`: A sketch is a fragment of HTML in `specs/sketches/`. An element that draws a rule names it with `data-rule`: a fact of the brick, or `kind/name.fact` for one it includes.
 - `sizes`: Among `phone`, `half` (half a computer screen) and `computer`, in that order. Without this line, a drawing is looked at in all three.
 - `areas`: `specs/areas.md` lists the areas in the order they are shown, one line each: `- <icon> <name> (<colour>): <what it covers>`. The icon is a name of the same family, or a character such as an emoji. The colours are violet, gold, pink, green and slate. Without this file, areas are shown by name.

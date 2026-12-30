@@ -11,8 +11,8 @@ No `specs/bricks` directory in this project? Then there is no register: ask the 
 
 ## You want to do it another way
 
-1. `scrumia-spec decisions <your idea in one sentence>` gives the five nearest decisions and ideas, in a few lines each. Nearest is not close: most often none is your question. When the answer ends with “Compared by words only”, try once more in other words.
-2. One is close? `scrumia-spec decision <name>` for its reasons, and the options it set aside.
+1. `scrumia spec decisions <your idea in one sentence>` gives the five nearest decisions and ideas, in a few lines each. Nearest is not close: most often none is your question. When the answer ends with “Compared by words only”, try once more in other words.
+2. One is close? `scrumia spec decision <name>` for its reasons, and the options it set aside.
 3. The reasons still hold: it is a known choice. Follow it, and do not raise it again.
 4. You have a reason it did not weigh, or one of its reasons is no longer true: say that one thing to the person, or submit a new question that names it.
 
@@ -76,12 +76,12 @@ A situation the reader can picture, the answer, then the reasons, then the rest:
 Then submit it instead of writing the file yourself:
 
 ```bash
-scrumia-spec submit decision when-the-sprint-pull-request-opens draft.md
+scrumia spec submit decision when-the-sprint-pull-request-opens draft.md
 ```
 
 It is refused with what is missing, or shows what is nearest: three decisions or ideas, then five rules, journeys or ADRs. No score says it is the same: read them as above, and only then submit again with `--seen <names>`.
 
-A repetition you notice once it is written: keep the first one, delete the other, and `scrumia-spec also <the first> <the words that missed it>`, so that it is found next time.
+A repetition you notice once it is written: keep the first one, delete the other, and `scrumia spec also <the first> <the words that missed it>`, so that it is found next time.
 
 ## Asking the person
 
@@ -91,13 +91,13 @@ A repetition you notice once it is written: keep the first one, delete the other
 
 ## The person answers
 
-- `scrumia-spec deciders` says who decides on what: name them when you put a question to the person. It locks nothing.
-- `scrumia-spec archive <name>` puts away a decision that serves no more, when the person asks for it. It keeps its reasons.
-- `scrumia-spec settle <name> <option> --said "<their words>"`, with `--by <GitHub account>` when they gave theirs; with an answer of their own, `--own "<it>"`. Only words they wrote: never settle for them, never read silence as a yes.
+- `scrumia spec deciders` says who decides on what: name them when you put a question to the person. It locks nothing.
+- `scrumia spec archive <name>` puts away a decision that serves no more, when the person asks for it. It keeps its reasons.
+- `scrumia spec settle <name> <option> --said "<their words>"`, with `--by <GitHub account>` when they gave theirs; with an answer of their own, `--own "<it>"`. Only words they wrote: never settle for them, never read silence as a yes.
 - They can also decide in the studio.
-- Then write what it changes into the bricks named by `about`, and run `scrumia-spec check`.
+- Then write what it changes into the bricks named by `about`, and run `scrumia spec check`.
 
 ## Telling the agents at work
 
-- You are working and something may have moved: `scrumia-spec changes --since <the commit you started from> --for <your feature>`.
-- You coordinate others: send them `scrumia-spec changes --since <commit>` as it is. It holds names, not answers: each opens what concerns it.
+- You are working and something may have moved: `scrumia spec changes --since <the commit you started from> --for <your feature>`.
+- You coordinate others: send them `scrumia spec changes --since <commit>` as it is. It holds names, not answers: each opens what concerns it.

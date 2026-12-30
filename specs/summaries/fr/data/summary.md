@@ -12,9 +12,9 @@
 - `group-line` [bb99e724]: Un groupe a sa propre ligne : son nom, et une phrase sur ce que ses règles font ensemble.
 - `translated-title` [578e2051]: Une traduction donne aussi le titre de la brique.
 - `areas-translated` [967faffd]: Les noms des domaines, et ce qu'ils couvrent, sont traduits aussi.
-- `navigation-translated` [f093e1b6]: Les parcours et les passages entre écrans sont traduits aussi.
-- `fingerprint` [4bab80a6]: Chaque ligne garde une trace du texte auquel elle a été comparée. C'est ainsi qu'un changement se voit.
-- `where-each-stands` [bd2d233f]: Une commande dit, pour chaque langue, ce qui est à jour, en retard ou manquant.
+- `navigation-translated` [85cfb16b]: Les parcours et les passages entre écrans sont traduits aussi.
+- `fingerprint` [48bdb499]: Chaque ligne garde une trace du texte auquel elle a été comparée. C'est ainsi qu'un changement se voit.
+- `where-each-stands` [b6676d66]: Une commande dit, pour chaque langue, ce qui est à jour, en retard ou manquant.
 - `the-rule-wins` [5a3b226d]: Un résumé ne décide de rien. S'il diffère de sa règle, c'est la règle qui a raison.
 - `plain-words` [89b5cd6b]: Une ou deux phrases courtes, avec des mots que tout le monde connaît.
 - `true-for-all` [b7f0d218]: Le résumé d'une brique partagée reste général, car plusieurs fonctionnalités l'affichent.

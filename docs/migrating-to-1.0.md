@@ -75,7 +75,7 @@ One feature at a time, over weeks if needed. Both formats are searched together 
 2. Run `/scrumia-specs:scrumia-specs-setup` and say you are moving to composed specs. It creates `specs/` and leaves `features/` alone.
 3. Ask for one feature: "convert `features/business/orders` with scrumia-brick". Take one that several others rely on: its shared rules serve the next ones.
 4. Have somebody else, or another agent, compare both versions rule by rule. **Do not skip this**: it found something in every conversion made so far.
-5. Delete the former directory, repoint what cited it, and run `scrumia-spec check`.
+5. Delete the former directory, repoint what cited it, and run `scrumia spec check`.
 6. After the first one, run `/scrumia-core:scrumia-init`. It shows that the specs contract in `CLAUDE.md` changed: accept the new one, and the other modules follow.
 
 Criteria are now cited by name, `feature/orders.paid-once`, no longer by number. The former number stays in brackets beside the criterion, so older tickets can still be followed.

@@ -9,7 +9,7 @@
 - `serves` [46117ae6]: Qui écrit ou lit les spécifications trouve chaque information toujours au même endroit.
 - `origin` [9a5e7fc3]: La même règle était écrite plusieurs fois : en corriger une laissait les autres fausses.
 - `file, head` [41f5795b]: Une brique est un fichier Markdown de l'une des cinq sortes. Son en-tête porte un titre, puis des lignes facultatives : image, domaine, paramètres, brique incluse, où mène son écran, croquis et ses tailles, brouillon, impact et usage. Un contrat ajoute qui répond et qui demande.
-- `icon` [ae718ecd]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
+- `icon` [fa151d37]: Une image vient de la famille d'images du studio, choisie pour le sujet de la brique. Sans elle, la brique montre l'image de sa sorte.
 - `drawing` [dd6d76fe]: Un croquis est un fragment HTML dont chaque élément nomme la règle qu'il dessine, de la brique ou d'une brique incluse.
 - `areas` [084c3654]: Le projet liste ses domaines dans l'ordre d'affichage, une ligne chacun avec icône, nom, couleur et périmètre. Sans cette liste, les domaines s'affichent par leur nom.
 - `facts` [08e5dcee]: Chaque fait est une ligne sous une section : un nom, un cas facultatif, les anciens identifiants, pour un critère les règles qu'il vérifie, puis le texte. Une règle peut aussi nommer les aspects auxquels elle répond. Une ligne par fait évite les conflits entre branches.

@@ -10,7 +10,7 @@ export type Subject =
   | { of: "proposal"; p: Proposal }
   | { of: "journey"; j: Journey };
 
-/** The parts of a brick as `scrumia-spec show --view` calls them. */
+/** The parts of a brick as `scrumia spec show --view` calls them. */
 export const PARTS = {
   all: "Everything",
   product: "What it does",
@@ -115,15 +115,15 @@ const named = (m: Model, s: Subject) => {
 const command = (s: Subject, part: PartName) => {
   switch (s.of) {
     case "brick":
-      return `scrumia-spec show ${s.b.id} ${s.b.parts.length ? "--flat " : ""}--full${part === "all" ? "" : ` --view ${part}`}`;
+      return `scrumia spec show ${s.b.id} ${s.b.parts.length ? "--flat " : ""}--full${part === "all" ? "" : ` --view ${part}`}`;
     case "rule":
-      return `scrumia-spec show ${s.here.id} --full`;
+      return `scrumia spec show ${s.here.id} --full`;
     case "decision":
-      return `scrumia-spec decision ${s.d.id}`;
+      return `scrumia spec decision ${s.d.id}`;
     case "proposal":
-      return `scrumia-spec proposal ${s.p.id}`;
+      return `scrumia spec proposal ${s.p.id}`;
     case "journey":
-      return `scrumia-spec journeys ${s.j.id}`;
+      return `scrumia spec journeys ${s.j.id}`;
   }
 };
 

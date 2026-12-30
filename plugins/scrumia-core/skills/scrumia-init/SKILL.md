@@ -275,7 +275,7 @@ it comes from, and a module named without one is not declared at all.
 
 | Module | What to know |
 |---|---|
-| `tibs245/scrumia:scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. Read them with `scrumia-spec find` and `show`. |
+| `tibs245/scrumia:scrumia-specs` | Specs live in `specs/bricks/`, as small files that include each other. Read them with `scrumia spec find` and `scrumia spec show`. |
 | `tibs245/scrumia:scrumia-github-project` | Tickets, columns and PRs on GitHub. Nothing in the repo. |
 | `tibs245/scrumia:scrumia-teams` | Standing roles: manager, business, tech. |
 | `tibs245/scrumia:scrumia-discovery` | An idea goes through scoping before becoming a ticket. |
@@ -325,7 +325,7 @@ carry is under `catalog`.
 ```
 specs_root: specs/bricks/
 feature_index: feature/<name>.md
-global_index: none, computed by `scrumia-spec list`
+global_index: none, computed by `scrumia spec list`
 acceptance_file: feature/<name>.md, section Criteria
 ac_id_format: <brick>.<criterion-name>
 changelog: none, git holds it

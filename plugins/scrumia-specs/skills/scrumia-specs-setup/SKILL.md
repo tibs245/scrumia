@@ -22,7 +22,7 @@ That's a choice, not a given. It costs: the repository grows, and the specs foll
 | Both | A conversion under way. The contract is the composed one, and the per-feature directories stay until each is converted |
 | Neither, or a `features/` tree with no feature in it | **Composed**, unless the person asks for the other |
 
-Composed specs are read and checked by the `scrumia` command, installed apart, which `scrumia-spec` runs. Run `scrumia-spec check`: when it is missing or too old, the command says how to install it. Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
+Composed specs are read and checked by the `scrumia` command, installed apart. Run `scrumia spec check`: when it is missing or too old, the command says how to install it. Tell the person, and go on: the files are plain Markdown and can be written without it, but nothing checks them until it is there.
 
 ## Step 2 — Create the tree
 
@@ -74,7 +74,7 @@ This module describes itself in `CLAUDE.md`. Return to `scrumia-init` the line t
 
 | Format | Line | Block |
 |---|---|---|
-| Composed | `Specs live in specs/bricks/, as small files that include each other. Read them with scrumia-spec find and show.` | *Composition block* of the `scrumia-brick` skill |
+| Composed | `Specs live in specs/bricks/, as small files that include each other. Read them with scrumia spec find and scrumia spec show.` | *Composition block* of the `scrumia-brick` skill |
 | Per-feature | `Specs live in features/, one directory per feature, as targeted files.` | *Composition block* of the `scrumia-feature` skill |
 
 That block is what every other module reads to find the specs, so `root` in `params:` and `specs_root` in the block must name the same place. Where they differ, correct the block.

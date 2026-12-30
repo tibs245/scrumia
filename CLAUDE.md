@@ -69,23 +69,23 @@ format, kept so older tickets can still be followed.
 ```
 specs_root: specs/bricks/
 feature_index: feature/<name>.md
-global_index: none, computed by `scrumia-spec list`
+global_index: none, computed by `scrumia spec list`
 acceptance_file: feature/<name>.md, section Criteria
 ac_id_format: <brick>.<criterion-name>
 changelog: none, git holds it
 catalog: sections Why, Scope, Rules, Screen, Contract, Data, Technical
 ```
 
-- Read with `scrumia-spec find <words>` and `scrumia-spec show <brick>`; `scrumia-spec dependents <brick>` before changing a shared one.
+- Read with `scrumia spec find <words>` and `scrumia spec show <brick>`; `scrumia spec dependents <brick>` before changing a shared one.
 - `specs/summaries/<language>/` holds what people read first, in plain words, in the languages
   of `specs/languages.md`: English, then French. Work from the rules, never from there. When you
-  change a rule, correct its summary in each, then `scrumia-spec reread <brick>`;
-  `scrumia-spec languages` says what is late.
-- `specs/decisions/` holds questions and why they were answered so: `scrumia-spec decisions <words>` before proposing another way.
+  change a rule, correct its summary in each, then `scrumia spec reread <brick>`;
+  `scrumia spec languages` says what is late.
+- `specs/decisions/` holds questions and why they were answered so: `scrumia spec decisions <words>` before proposing another way.
 - `specs/proposals/` holds what was thought of and not approved. Nothing there is to be built.
-- `scrumia-spec check` runs before pushing, beside `tools/validate.py`.
+- `scrumia spec check` runs before pushing, beside `tools/validate.py`.
 - The engine is `studio/engine`: `cargo build --manifest-path studio/Cargo.toml`, then
-  `SCRUMIA_SPEC_BIN=$PWD/studio/target/debug/scrumia-spec`.
+  `SCRUMIA_BIN=$PWD/studio/target/debug/scrumia`.
 
 ### Design contract
 

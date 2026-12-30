@@ -110,7 +110,7 @@ only says which part it wants, and with what. Nothing here is executed. The part
 
 Beside them, `look` tells this module from the others wherever the studio names it:
 `{ "icon": "flask-conical", "colour": "pink" }`. The icon is one of those
-`scrumia-spec icons` lists; the colour is teal, red, blue, ink, violet, gold, pink, green or
+`scrumia spec icons` lists; the colour is teal, red, blue, ink, violet, gold, pink, green or
 slate. A person may choose others for themselves.
 
 ```json

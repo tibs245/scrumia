@@ -8,10 +8,10 @@
 - `conversion-is-reviewed` [b90e9570]: Chaque conversion garde chaque règle et chaque critère, et une personne qui ne l'a pas faite compare les deux versions avant de supprimer l'ancienne.
 - `parts-by-need` [09bc0ad5]: On peut ne demander que la partie utile : produit, développement, écran ou test. Un programme reçoit la même réponse dans son format.
 - `general-then-flat` [c6fdb7b7]: Une fonctionnalité faite de plusieurs autres se lit en court, avec la liste de ses parties, ou mise à plat avec tout leur contenu.
-- `drawings-and-titles-translated` [70d619be]: Les mots des dessins et les titres des décisions et des idées sont traduits une fois pour tous. Ce qui manque se lit dans la langue principale.
+- `drawings-and-titles-translated` [b2f24cf3]: Les mots des dessins et les titres des décisions et des idées sont traduits une fois pour tous. Ce qui manque se lit dans la langue principale.
 - `places-on-request` [28efec91]: Une commande dit où chaque brique partagée a sa place, et quelles fonctionnalités l'utilisent.
 - `state-on-request` [4dd53223]: Une commande dit où en est chaque fonctionnalité, ce qui lui manque et ce qui reste dû.
-- `one-door` [91b0e062]: Les agents lisent avec une seule commande, même studio fermé. Ils écrivent les fichiers, puis lancent son contrôle. Le studio et les contrôles donnent les mêmes réponses.
+- `one-door` [43c88e1e]: Les agents lisent avec une seule commande, même studio fermé. Ils écrivent les fichiers, puis lancent son contrôle. Le studio et les contrôles donnent les mêmes réponses.
 - `includes-are-listed` [7a25ad47]: Afficher une fonctionnalité liste ses briques avec leur taille, sans leur texte. Demandée par son nom, une brique montre son texte avec les valeurs de cette fonctionnalité.
 - `reach-is-given-with-its-path` [5dc16c82]: Quand vous demandez ce qui dépend d'une brique, chacun arrive avec le chemin qui y mène, même à travers une autre brique.
 - `empty-project-is-sound` [ccc49a8d]: Des spécifications tout juste installées, encore vides, passent la vérification.

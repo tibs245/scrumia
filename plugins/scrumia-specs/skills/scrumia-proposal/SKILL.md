@@ -15,7 +15,7 @@ Take the first line that applies.
 
 | Situation | What to do |
 |---|---|
-| `scrumia-spec decisions <the idea>` gives a declined or postponed proposal, or a decision whose reasons still hold | Do not build it |
+| `scrumia spec decisions <the idea>` gives a declined or postponed proposal, or a decision whose reasons still hold | Do not build it |
 | A criterion of the ticket cannot be met without it | Build it, and say so in the pull request |
 | Leaving it out leaks data, loses data or stops the service | Stop and ask the person |
 | The project's rules already require it | It is not an addition: apply them |
@@ -43,13 +43,13 @@ Take the first line that applies.
 - Also available: `` create `mechanism/lock`: Its title ``, `` use `feature/inbox` -> mechanism/lock (what = "…") ``, `` remove `brick.fact` ``. `- touches: feature/inbox` names a brick it concerns without rewording it, such as the one a question is about; `- touches: features/business/<name>`, a feature still in the per-feature format.
 - `other-words`: two to four lines, each saying the same idea as somebody who never read this file would, in the languages of the project. They are how it is found when it comes back.
 - A `question` is what only the person can answer. It blocks approval.
-- Submit it: `scrumia-spec submit proposal <name> <file>`. It shows first what is nearest: ideas and decisions, declined ones included, then rules, journeys and ADRs. One of them says it already: stop there. Otherwise submit again with `--seen <names>`.
-- Then `scrumia-spec stamp <name>` records which wording it was written against, and `scrumia-spec check`.
+- Submit it: `scrumia spec submit proposal <name> <file>`. It shows first what is nearest: ideas and decisions, declined ones included, then rules, journeys and ADRs. One of them says it already: stop there. Otherwise submit again with `--seen <names>`.
+- Then `scrumia spec stamp <name>` records which wording it was written against, and `scrumia spec check`.
 
 ## Browsing and deciding
 
-- Looking for ideas, or scoping one: `scrumia-spec proposals` reads them all, declined ones included.
-- `scrumia-spec decide <name> <undecided|next|later|declined> <reason>`. **The decision is the person's.** Never decline, postpone or approve on your own judgment.
+- Looking for ideas, or scoping one: `scrumia spec proposals` reads them all, declined ones included.
+- `scrumia spec decide <name> <undecided|next|later|declined> <reason>`. **The decision is the person's.** Never decline, postpone or approve on your own judgment.
 - A declined proposal stays in the folder. Deleting it is how the same idea gets studied again.
 
 ## Approving, when a sprint takes it
@@ -60,8 +60,8 @@ In the studio, their click is one.
 
 On the sprint's branch, once they have said so:
 
-1. `scrumia-spec proposal <name>` says what still blocks it.
-2. `scrumia-spec approve <name> --said "<their words>"` writes its changes into the bricks, deletes the proposal, and prints the tickets, which carry those words. Never write words they did not say.
+1. `scrumia spec proposal <name>` says what still blocks it.
+2. `scrumia spec approve <name> --said "<their words>"` writes its changes into the bricks, deletes the proposal, and prints the tickets, which carry those words. Never write words they did not say.
 3. Complete each ticket by hand (code files, size, risk, order against others), then create them the way the tracker module does.
 4. Commit the bricks and the deletion together. The tickets say how to find the proposal again in git.
 

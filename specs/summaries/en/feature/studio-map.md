@@ -56,4 +56,4 @@
 - `circles-are-shown, circle-said-once` [b328cc32]: Apps or data that depend on each other in a circle are shown once, with a way to undo it.
 - `advice-before-a-change, advice-has-its-reason` [eee91c03]: It then says what is better done before the change, each time with the reason.
 - `half-written-file, broken-meanwhile` [f891d4db]: A file an agent left half written does not empty the window: the rest is shown, and To do says which file is wrong.
-- `read-at-once, thousand-bricks` [dc853798]: Even a very large project is read in less than a second.
+- `read-at-once, thousand-bricks` [e7d1fc5f]: Even a very large project is read in less than a second.

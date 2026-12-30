@@ -252,7 +252,7 @@ pub fn brief(v: &View) -> String {
     };
     let parts: [(&str, Vec<String>); 6] = [
         ("Waiting for a person", v.waiting.iter().map(|d| d.id.clone()).collect()),
-        ("Decisions (`scrumia-spec decision <name>` once on the branch)", v.decisions.iter().map(decision).collect()),
+        ("Decisions (`scrumia spec decision <name>` once on the branch)", v.decisions.iter().map(decision).collect()),
         ("Rules (`--json` for both wordings)", v.bricks.iter().map(brick).collect()),
         ("Ideas, not to be built", v.proposals.iter().map(|p| format!("{} [{}, {}]", p.title, p.what, p.state)).collect()),
         ("Contradictions", v.contradictions.clone()),

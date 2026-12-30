@@ -21,7 +21,7 @@ Is each rule written in one place, and included wherever it applies?
 
 - **A rule that answers it**: “Prices are rounded as `constraint/rounded-prices` says, and nowhere
   else.” Including the shared brick is often enough.
-- **Not relevant**: the brick has nothing in common with another. `scrumia-spec duplicates <brick>`
+- **Not relevant**: the brick has nothing in common with another. `scrumia spec duplicates <brick>`
   helps to tell.
 
 ## `security`

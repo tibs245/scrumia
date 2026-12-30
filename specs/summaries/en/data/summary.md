@@ -10,9 +10,9 @@
 - `group-line` [8b1e7186]: A group has a line of its own: its name, and one sentence on what its rules do together.
 - `translated-title` [fc14d8e8]: A translation also gives the title of the brick.
 - `areas-translated` [b7b09710]: The names of the areas, and what they cover, are translated too.
-- `navigation-translated` [85ec0d33]: The journeys and the ways between screens are translated too.
-- `fingerprint` [d9951467]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
-- `where-each-stands` [127d783b]: One command says, for each language, what is up to date, late or missing.
+- `navigation-translated` [b605a9ce]: The journeys and the ways between screens are translated too.
+- `fingerprint` [2240f246]: Each line keeps a trace of the text it was compared with. That is how a change is noticed.
+- `where-each-stands` [4870ecc2]: One command says, for each language, what is up to date, late or missing.
 - `the-rule-wins` [af1d9135]: A summary decides nothing. When it differs from its rule, the rule is right.
 - `plain-words` [2f958e26]: One or two short sentences, in words anybody knows.
 - `true-for-all` [d0fc4b3c]: The summary of a shared brick stays general, since several features show it.

@@ -50,7 +50,7 @@ And where each feature has its directory:
 | `scrumia-specs-setup` | Installs the specs tree, in the format the project has or will have, and hands `scrumia-init` this module's composition line. |
 | `scrumia-proposal` | Decides what to do with something no ticket asked for, and keeps ideas tied to the specs, declined ones included. |
 | `scrumia-decision` | Records a question and its answer, answer first, finds what was already settled, and tells agents at work what changed. |
-| `scrumia-spec` | On PATH: runs `scrumia spec`, which reads, checks and changes composed specs. The `scrumia` command is installed apart; without it, or with one too old, `scrumia-spec` says how to get it. |
+| `scrumia-spec` | On PATH, deprecated: the former name of `scrumia spec`, which reads, checks and changes composed specs. Without the `scrumia` command, or with one too old, it says how to get it. |
 | `/feature` | Slash command — loads the skill of the project's format and passes its argument through. |
 
 ## Settings it reads
@@ -72,6 +72,6 @@ questions for the whole project; the mandatory four ignore it.
 ## What it expects to find
 
 Specs living in-repo, next to the code, not in a separate repository. For composed specs,
-the `scrumia` command, which `scrumia-spec` runs. For the per-feature format, a global index at
+the `scrumia` command, installed apart: the skills run `scrumia spec`. For the per-feature format, a global index at
 the root of `specs_root` — `scrumia-specs-find` falls back to walking the tree and reports
 the gap if it is missing.

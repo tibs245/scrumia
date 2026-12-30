@@ -46,7 +46,7 @@ impl How {
         Some(match &self.lack {
             Some(why) => format!("Compared by words only: the same idea said otherwise is missed. {why}"),
             None if self.read < self.all => {
-                format!("Compared by words for now: {} of {} sentences read. `scrumia-spec index` reads the rest.", self.read, self.all)
+                format!("Compared by words for now: {} of {} sentences read. `scrumia spec index` reads the rest.", self.read, self.all)
             }
             None => "Compared by words only, as this project asks.".into(),
         })

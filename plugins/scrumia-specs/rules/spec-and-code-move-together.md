@@ -4,9 +4,9 @@ A behaviour and the spec that describes it change in the same pull request.
 
 What to look for in a review, since the diff alone shows neither:
 
-- **The behaviour changed and no spec did.** Find the rule that owned it: `scrumia-spec find <words>` where specs are composed, the feature's index otherwise. The rule is now false, or the change was not asked for.
+- **The behaviour changed and no spec did.** Find the rule that owned it: `scrumia spec find <words>` where specs are composed, the feature's index otherwise. The rule is now false, or the change was not asked for.
 - **The spec changed and no code did.** Fine for a rule that was already true and only better said. Otherwise the spec describes something that is not built.
-- **The rule is shared.** In composed specs, `scrumia-spec dependents <brick>` names every feature the change reaches. Each must still be true.
+- **The rule is shared.** In composed specs, `scrumia spec dependents <brick>` names every feature the change reaches. Each must still be true.
 - **A criterion moved and its test did not**, or the reverse.
 - **A rule moved and the criteria that prove it did not.** In composed specs they name it after `proves`: each must still be able to fail on it.
 - **A rule asks for nothing.** One that only says what a brick does not cover goes under `Scope`, marked `(out)`.

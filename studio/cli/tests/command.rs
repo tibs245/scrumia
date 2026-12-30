@@ -93,7 +93,7 @@ fn spec_answers_with_the_engine() {
     assert!(out.contains("mechanism/command-line"), "{out}");
     let (code, _, err) = told(&["spec", "refund", "--root", root]);
     assert_eq!(code, 2);
-    assert!(err.starts_with("scrumia-spec: unknown command `refund`"), "{err}");
+    assert!(err.starts_with("scrumia spec: unknown command `refund`"), "{err}");
 }
 
 /// mechanism/read-a-module-first.no-home: Windows leaves `HOME` unset, and the project must not be asked
