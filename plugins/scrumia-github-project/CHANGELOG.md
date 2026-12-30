@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- `scrumia-ticket` stops when `scrumia-pick-model` chooses no model, or says the `scrumia` command is
+  not installed or too old, and reports why.
 
 ## [0.7.0] - 2026-12-28
 ### Added
