@@ -4,9 +4,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 
 ## [Unreleased]
 ### Changed
-- **Breaking. The verdicts already written on tickets are not read by the gather any more.** It reads those of
-  the ticket's pull request, where the roles now write them, with the commit they read. Take this version
-  together with that of `scrumia-github-project` that says the same.
+- **Breaking. The verdicts already written on tickets open no merge any more**, and the gather of a sprint no
+  longer reads them. It reads those of each ticket's pull request, where the roles now write them, with the
+  commit they read. A ticket under way whose verdict is on the ticket comes out as `not_run`, and its review
+  runs again. Take this version together with that of `scrumia-github-project` that says the same.
 - **Breaking.** `scrumia-pick-model` asks the project's tracker for the ticket, and never GitHub itself. A
   project without a tracker module gets no model for a ticket, and is told so: add the tracker, or give
   `--scope` and `--risk`. A ticket need not be a number any more: the tracker says whether it knows it.
@@ -15,6 +16,7 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   too old, it exits 1 and says how to update. Its arguments, answers and exit codes are the same, but
   for what is said here and for two ticket numbers at once, now refused. `jq`, `yq`, PyYAML and
   `scrumia-extends` are no longer needed for it.
+- `scrumia-sprint-fast` merges a ticket's pull request on the commit whose checks were green, and no other.
 - `scrumia-sprint` says which commits came after the verdict of a role, makes a blocked pull request a draft
   again, and marks ready the draft whose review it had to run itself.
 - `scrumia-sprint` and `scrumia-sprint-fast` leave out a ticket that gets no model, and say why.

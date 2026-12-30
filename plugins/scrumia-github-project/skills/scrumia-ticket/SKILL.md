@@ -290,7 +290,8 @@ gh pr create --draft --base <base> --title "<type>(<scope>): <expected outcome>"
 ```
 
 - **No role is needed, no team module is plugged in, or the ticket carries `process/sprint-fast`**: leave `--draft` out. There is no review to wait for here, so go to Step 7.
-- **GitHub refuses a draft for this repository**: open it without `--draft`, and write as the first line of the description: `Review awaited: scrumia-<role>`, with each role it waits for. The card stays at `in_progress`, and nothing merges it alone before the verdict.
+- **A role has to read it**: the first line of the description is `Review awaited: scrumia-<role>`, with each role it waits for. It tells this draft from one a person keeps unfinished.
+- **GitHub refuses a draft for this repository**: open it without `--draft`, with that same first line. The card stays at `in_progress`, and nothing merges it alone before the verdict.
 - Any other refusal is a `gh` that fails: report it, do not go on without a pull request.
 
 **`<base>` is what Step 2 resolved.** The rule is in
@@ -335,7 +336,7 @@ Commit: <the last commit it read, in full>
 
 Never write the verdict for the role, nor copy those lines into a comment of yours: the gate would read them as the role's. If the role ran and posted nothing, ask it to post. The words and the attribution are in [`rules/role-verdict-format.md`](../../rules/role-verdict-format.md); the place and how it is read back are in [`rules/role-verdict-venue.md`](../../rules/role-verdict-venue.md).
 
-**Blocked**: correct on the same branch, commit, push, and ask the role to read the same pull request again. It stays a draft until that role no longer blocks. If it was already ready, make it a draft again (`gh pr ready <pr> --undo`) and move the card back with `scrumia-board move <n> in_progress`.
+**Blocked**: correct on the same branch, commit, push, and ask the role to read the same pull request again. It stays a draft until that role no longer blocks. If it was already ready, make it a draft again (`gh pr ready <pr> --undo`), put the line `Review awaited` back, and move the card back with `scrumia-board move <n> in_progress`.
 
 **Reservations**: each one becomes an issue, or is settled now. A commit pushed after a verdict was read by nobody: ask the role to read again, or say in the description which commits came after, for the person who merges.
 
@@ -347,7 +348,7 @@ Without a team module plugged in, your self-review from step 5 is the only revie
 
 Only when each review the change needs is done, or said not to have run with its cause, and none is Blocked. A role still blocking leaves the draft as it is: see *When you're blocked*.
 
-1. Complete the description: the verdict of each role, in your own words with a link to its comment, the open reservations with their issues, and each review that did not run. Take out the line `Review awaited`, if it was there.
+1. Complete the description: the verdict of each role, in your own words with a link to its comment, the open reservations with their issues, and each review that did not run. Take out the line `Review awaited`.
 2. Mark it ready, unless it already is, then move the card to the `in_review` step:
 
 ```bash

@@ -94,7 +94,7 @@ sprint PR for the carrier instead.
 
 ## Step 6 — Wait for every ticket to merge into the sprint branch
 
-Each ticket's PR targets `sprint/<slug>` per `specs/bricks/mechanism/sprint-branch.md` and merges on green CI alone. Until the global review has run, a merged ticket is reported as `pending global review`, in those words, never as approved. **Green means gate 1 at the levels
+Each ticket's PR targets `sprint/<slug>` per `specs/bricks/mechanism/sprint-branch.md` and merges on green CI alone, naming the commit whose checks were green (`gh pr merge <pr> --match-head-commit <hash>`): when GitHub refuses because another came since, its checks are read again. Until the global review has run, a merged ticket is reported as `pending global review`, in those words, never as approved. **Green means gate 1 at the levels
 that gate runs**: the unit tests of the features and code the diff touches and of what relies on
 them, in whichever app they are, and of the integration tests only those it impacts — no full integration suite and no journey here, per [`specs/bricks/constraint/test-levels-by-moment.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/constraint/test-levels-by-moment.md). Same after a rebase: a lot that rebases on the sprint
 branch re-runs that same selection, and a level it skipped is named with its reason in
@@ -264,7 +264,8 @@ the sprint PR is open — is the normal sprint's behaviour and is cited, not
 restated.
 
 The gather at the sprint's PR reads one role-signed verdict and reports every
-ticket of the sprint as `run` at gate 2; an absent verdict reports every
+ticket of the sprint as `run` at gate 2; an absent verdict, or one that names
+another number than the sprint PR's, reports every
 ticket as `not_run` with the cause "no role-signed comment on the sprint PR".
 The gate-2 completeness check ([`signed-verdict-completes`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/role-review.md)) applies to the whole batch
 from one read.

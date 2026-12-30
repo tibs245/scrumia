@@ -56,6 +56,8 @@ found follows.
 
 The format is not negotiated per role or per ticket — it is the vocabulary the gate
 reads, and a verdict that does not match the format is read as absent (`not_run`).
+The role then has to post again: before a merge without a person, an earlier approval does
+not count in the place of a later verdict that is badly written.
 A role that changes its mind posts a new comment and leaves the former one as it is: one
 that was edited lets nothing merge alone.
 
