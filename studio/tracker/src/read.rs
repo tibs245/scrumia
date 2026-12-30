@@ -1,24 +1,36 @@
 //! The board, by column, with what is no work waiting to be started set apart.
 
-use crate::gh::{gh, graphql, Said};
+use crate::gh::{gh, graphql};
 use crate::json::list;
 use crate::settings::{Board, Repository};
+use crate::ticket::Said;
 use crate::Notes;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
+/// The number of cards read when nobody says.
 const LIMIT: &str = "200";
 /// What waits for an answer and not for work: `specs/bricks/data/github-labels.md`.
 const DISCUSSION: &str = "discussion";
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Cards {
+    /// Those that are not done.
+    Live,
+    /// Those at the step `ready`.
+    Ready,
+    All,
+    /// In the words of GitHub's search.
+    Matching(String),
+}
+
 /// Which cards are read.
 #[derive(Clone, Debug)]
 pub struct Scope {
-    /// In the words of GitHub's search; empty for every card.
-    pub query: String,
-    /// The caller wrote it.
-    pub explicit: bool,
+    pub cards: Cards,
+    /// Of this sprint alone; empty for all of them.
+    pub milestone: String,
     pub limit: String,
     /// With the text of each, and the colours of their labels.
     pub bodies: bool,
@@ -26,14 +38,28 @@ pub struct Scope {
 
 impl Default for Scope {
     fn default() -> Self {
-        Self { query: "-status:Done".into(), explicit: false, limit: LIMIT.into(), bodies: false }
+        Self { cards: Cards::Live, milestone: String::new(), limit: LIMIT.into(), bodies: false }
     }
 }
 
 impl Scope {
-    pub(crate) fn ready(board: &Board, milestone: &str) -> Self {
-        let within = if milestone.is_empty() { String::new() } else { format!(" milestone:\"{milestone}\"") };
-        Self { query: format!("status:\"{}\"{within}", board.column_of("ready")), explicit: true, ..Self::default() }
+    pub(crate) fn ready(milestone: &str) -> Self {
+        Self { cards: Cards::Ready, milestone: milestone.into(), ..Self::default() }
+    }
+
+    /// In the words of GitHub's search; empty for every card.
+    fn query(&self, board: &Board) -> String {
+        let cards = match &self.cards {
+            Cards::All => String::new(),
+            Cards::Matching(words) => words.clone(),
+            Cards::Ready => format!("status:\"{}\"", board.column_of("ready")),
+            Cards::Live => match board.done() {
+                done if done.contains(char::is_whitespace) => format!("-status:\"{done}\""),
+                done => format!("-status:{done}"),
+            },
+        };
+        let sprint = if self.milestone.is_empty() { String::new() } else { format!("milestone:\"{}\"", self.milestone) };
+        [cards, sprint].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join(" ")
     }
 }
 
@@ -43,7 +69,7 @@ struct Items {
     total: u64,
 }
 
-fn asked(board: &Board, query: &str, limit: &str) -> Said {
+fn asked(board: &Board, query: &str, limit: &str) -> crate::gh::Said {
     let mut args = vec!["project", "item-list", &board.number, "--owner", &board.owner, "--limit", limit];
     if !query.is_empty() {
         args.extend(["--query", query]);
@@ -52,8 +78,8 @@ fn asked(board: &Board, query: &str, limit: &str) -> Said {
     gh(&args)
 }
 
-fn items(board: &Board, scope: &Scope) -> Result<Items, String> {
-    let said = asked(board, &scope.query, &scope.limit).json()?;
+fn items(board: &Board, query: &str, limit: &str) -> Result<Items, String> {
+    let said = asked(board, query, limit).json()?;
     Ok(Items { items: list(&said["items"]).to_vec(), total: said["totalCount"].as_u64().unwrap_or(0) })
 }
 
@@ -67,12 +93,12 @@ fn patience() -> (u32, f64) {
 
 /// The search can be late on what was just written, and a list too short looks complete: it is
 /// asked again until two answers agree.
-fn settled(board: &Board, scope: &Scope, first: Items, notes: &mut Notes) -> Items {
+fn settled(board: &Board, query: &str, limit: &str, first: Items, notes: &mut Notes) -> Items {
     let (most, mut delay) = patience();
     let mut last = first;
     for again in 1..=most {
         std::thread::sleep(Duration::try_from_secs_f64(delay).unwrap_or_default());
-        let next = match items(board, scope) {
+        let next = match items(board, query, limit) {
             Ok(next) => next,
             Err(why) => {
                 notes.push(format!("confirmation retry failed, keeping the prior read: {why}"));
@@ -84,8 +110,8 @@ fn settled(board: &Board, scope: &Scope, first: Items, notes: &mut Notes) -> Ite
             break;
         }
         notes.push(format!(
-            "query '{}' moved from {before} to {} items on retry {again} — the project search index may still be catching up",
-            scope.query, last.total
+            "query '{query}' moved from {before} to {} items on retry {again} — the project search index may still be catching up",
+            last.total
         ));
         delay *= 2.0;
     }
@@ -94,10 +120,10 @@ fn settled(board: &Board, scope: &Scope, first: Items, notes: &mut Notes) -> Ite
 
 /// A filter that is wrong and one that matches nothing both answer nothing: only asking without
 /// it tells them apart.
-fn is_suspect(board: &Board, scope: &Scope, notes: &mut Notes) -> bool {
+fn is_suspect(board: &Board, query: &str, notes: &mut Notes) -> bool {
     let whole = asked(board, "", "1").json().ok().and_then(|said| said["totalCount"].as_u64()).unwrap_or(0);
     if whole > 0 {
-        notes.push(format!("query '{}' matched 0 of {whole} items — a typo, an unknown column or milestone, and a genuinely empty result all look like this; verify before reporting nothing to do", scope.query));
+        notes.push(format!("query '{query}' matched 0 of {whole} items — a typo, an unknown column or milestone, and a genuinely empty result all look like this; verify before reporting nothing to do"));
     }
     whole > 0
 }
@@ -115,11 +141,11 @@ fn number_of(item: &Value) -> Option<u64> {
 
 /// The column of a card stays after its issue is closed, so the issues are asked too: in one
 /// request, not one each.
-fn issues(repository: &Repository, items: &[Value], colours: bool, notes: &mut Notes) -> Issues {
+fn issues(repository: &Repository, items: &[Value], colours: bool) -> Result<Issues, String> {
     let is_one = |i: &&Value| ["Issue", "PullRequest"].iter().any(|kind| i["content"]["type"] == *kind);
     let numbers: BTreeSet<u64> = items.iter().filter(is_one).filter_map(number_of).collect();
     if numbers.is_empty() {
-        return Issues::default();
+        return Ok(Issues::default());
     }
     let labels = if colours { "labels(first:20){ nodes { name color } }" } else { "" };
     let one = |n| {
@@ -129,41 +155,38 @@ fn issues(repository: &Repository, items: &[Value], colours: bool, notes: &mut N
     let query = format!("query($owner:String!,$repo:String!){{ repository(owner:$owner,name:$repo){{{fields} }} }}");
     let (owner, repo) = (format!("owner={}", repository.owner), format!("repo={}", repository.name));
     // One issue that cannot be read is an error, and the others are still in the answer.
-    let said: Value = serde_json::from_str(&graphql(&query, &[("-f", &owner), ("-f", &repo)]).out).unwrap_or_default();
-    let Some(all) = said["data"]["repository"].as_object() else {
-        notes.push("issue state lookup failed — items will report state:null, closed tickets may read as live".into());
-        return Issues::default();
-    };
+    let answer = graphql(&query, &[("-f", &owner), ("-f", &repo)]);
+    let said: Value = serde_json::from_str(&answer.out).unwrap_or_default();
+    // Without them, a closed ticket would read as work in progress.
+    let all = said["data"]["repository"].as_object();
+    let all = all.ok_or_else(|| format!("the state of the issues could not be read: {}", answer.all()))?;
     let state = |i: &Value| Some((i["number"].as_u64()?, (i["state"].clone(), i["stateReason"].clone())));
     let painted = all.values().flat_map(|i| list(&i["labels"]["nodes"]));
-    Issues {
+    Ok(Issues {
         states: all.values().filter_map(state).collect(),
         colours: painted.filter_map(|l| Some((l["name"].as_str()?.into(), l["color"].clone()))).collect(),
-    }
+    })
 }
 
 pub fn read(repository: &Repository, board: &Board, scope: &Scope, notes: &mut Notes) -> Result<Value, String> {
     board.needed_number()?;
-    let filtered = !scope.query.is_empty();
-    let first = items(board, scope).map_err(|why| format!("item-list failed: {why}"))?;
-    let found = if filtered && !first.items.is_empty() { settled(board, scope, first, notes) } else { first };
+    let query = &scope.query(board);
+    let filtered = !query.is_empty();
+    let first = items(board, query, &scope.limit).map_err(|why| format!("item-list failed: {why}"))?;
+    let found = if filtered && !first.items.is_empty() { settled(board, query, &scope.limit, first, notes) } else { first };
     let count = found.items.len();
-    let suspect = filtered && count == 0 && is_suspect(board, scope, notes);
+    let suspect = filtered && count == 0 && is_suspect(board, query, notes);
     let truncated = (count as u64) < found.total;
     if truncated {
-        notes.push(format!("showing {count} of {} matching items — raise --limit or narrow --query", found.total));
+        notes.push(format!("showing {count} of {} matching items — raise --limit, or narrow with --milestone or --query", found.total));
     }
-    let issues = issues(repository, &found.items, scope.bodies, notes);
-    let done = match board.column_of("done") {
-        done if done == "done" => "Done".into(),
-        done => done,
-    };
-    let sorted = sorted(&found.items, &issues, &done, scope.bodies);
+    let issues = issues(repository, &found.items, scope.bodies)?;
+    let sorted = sorted(&found.items, &issues, &board.done(), scope.bodies);
 
     let mut told = json!({
         "ok": true,
-        "query": filtered.then_some(&scope.query),
-        "query_was_explicit": scope.explicit,
+        "query": filtered.then_some(query),
+        "query_was_explicit": matches!(scope.cards, Cards::Ready | Cards::Matching(_)),
         "count": count,
         "total_matching": found.total,
         "truncated": truncated,
@@ -172,7 +195,8 @@ pub fn read(repository: &Repository, board: &Board, scope: &Scope, notes: &mut N
         "discussion_count": sorted.discussions.len(),
         "order": board.order(),
         "columns": sorted.columns.into_iter().map(|(status, items)| {
-            json!({"status": status.as_deref().unwrap_or(NO_STATUS), "count": items.len(), "items": items})
+            let step = status.as_deref().and_then(|column| board.step_of(column));
+            json!({"status": status.as_deref().unwrap_or(NO_STATUS), "step": step, "count": items.len(), "items": items})
         }).collect::<Vec<_>>(),
         "discussions": sorted.discussions,
         "closed_without_pr": sorted.unmerged
@@ -199,12 +223,21 @@ fn sorted(items: &[Value], issues: &Issues, done: &str, bodies: bool) -> Sorted 
     let unknown = (Value::Null, Value::Null);
     for item in items {
         let (state, reason) = number_of(item).and_then(|n| issues.states.get(&n)).unwrap_or(&unknown);
-        let labels: Vec<&Value> = list(&item["labels"]).iter().collect();
-        let mut told = json!({
-            "number": item["content"]["number"], "title": item["title"], "type": item["content"]["type"], "labels": labels,
-            "state": state, "state_reason": reason, "url": item["content"]["url"],
-            "milestone": item["milestone"]["title"], "due": item["milestone"]["dueOn"]
-        });
+        let labels: Vec<&str> = list(&item["labels"]).iter().filter_map(Value::as_str).collect();
+        let is_discussion = labels.contains(&DISCUSSION);
+        let (content, sprint) = (&item["content"], &item["milestone"]);
+        let ticket = Said {
+            number: &content["number"],
+            title: &item["title"],
+            kind: &content["type"],
+            labels,
+            state,
+            reason,
+            url: &content["url"],
+            milestone: &sprint["title"],
+            due: &sprint["dueOn"],
+        };
+        let mut told = ticket.told();
         if bodies {
             told["body"] = item["content"]["body"].as_str().unwrap_or_default().into();
         }
@@ -213,7 +246,7 @@ fn sorted(items: &[Value], issues: &Issues, done: &str, bodies: bool) -> Sorted 
         let given_up = reason == "NOT_PLANNED" || reason == "DUPLICATE";
         // The label first: a settled discussion is closed and never had a pull request, so its
         // state alone would file it as an abandoned ticket.
-        let apart = if labels.iter().any(|l| *l == DISCUSSION) {
+        let apart = if is_discussion {
             &mut sorted.discussions
         } else if state == "CLOSED" && (status != Some(done) || given_up) {
             &mut sorted.unmerged

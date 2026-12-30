@@ -3,10 +3,11 @@ scrumia-board <command> [args]
   doctor                        Check config, auth, board reachability, and whether a closed
                                 ticket reaches the done column on its own
   columns                       Status field id and its option ids
-  find <issue>                  Resolve a card's item-id
-  move <issue> <step|column>    Move a card: ready, selected, in_progress, in_review, done,
-                                or a column by its name
-  read [--query Q] [--limit N]  Read the board, grouped by status
+  find <issue>                  A ticket, its labels, and its status on the board
+  move <issue> <step|column>    Move a card: backlog, ready, selected, in_progress, in_review,
+                                done, or a column by its name
+  read [--query Q] [--milestone M] [--limit N]
+                                Read the board, grouped by status
   ready [--milestone M]         Tickets ready for dev, optionally one sprint
   overlap --milestone M [--milestone M2]
                                 Cross the footprints of a milestone's open tickets against the tree
@@ -16,7 +17,7 @@ scrumia-board <command> [args]
   bugs [<feature>]              Open issues labelled as bugs, counted by the feature they name
   bugs --recent [<feature>]     Bugs created in the last 120 hours, open or closed
 
-`read` defaults to "-status:Done"; pass --all to lift it, and --bodies to get each text and the labels' colours too.
+`read` leaves out what is done; pass --all to lift it, and --bodies to get each text and the labels' colours too.
 `overlap` computes what only the tickets' meeting shows (specs/bricks/mechanism/sprint-design.md) and decides nothing; run it from the repository root so surfaces resolve.
 `issues` searches issues, never the board: a board read is scoped to live work, which is
 why it takes no --state flag and always covers open and closed alike. --limit defaults to

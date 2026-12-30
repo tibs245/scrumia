@@ -34,6 +34,11 @@ impl Said {
         format!("{}{}", self.out, self.err).trim_end().into()
     }
 
+    /// Why it refused, without the rest of what it answered.
+    pub fn explained(&self) -> String {
+        Some(self.err.trim_end()).filter(|err| !err.is_empty()).map_or_else(|| self.all(), Into::into)
+    }
+
     /// Its answer, or why there is none.
     pub fn json(&self) -> Result<Value, String> {
         if !self.well {

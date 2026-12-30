@@ -5,8 +5,12 @@ use crate::footprint::Footprint;
 use crate::gh::gh;
 use crate::json::list;
 use crate::settings::Repository;
+use crate::ticket::{id, ids, shown};
 use serde_json::{json, Value};
 use std::path::Path;
+
+/// How many tickets of one sprint are read.
+const LIMIT: &str = "200";
 
 /// The issues are read and not the board: what a ticket already started changes counts too.
 /// Surfaces are looked for from the working directory, which has to be the root of the project.
@@ -15,21 +19,24 @@ pub fn crossed(repository: &Repository, milestones: &[String]) -> Result<Value, 
         return Err("overlap: --milestone <sprint> is required — the whole backlog is not a batch".into());
     }
     let mut issues: Vec<Value> = vec![];
+    let mut truncated = false;
     for milestone in milestones {
         let fields = "number,title,body,milestone";
-        let args = ["issue", "list", "--repo", &repository.path, "--milestone", milestone, "--state", "open", "--limit", "200"];
+        let args = ["issue", "list", "--repo", &repository.path, "--milestone", milestone, "--state", "open", "--limit", LIMIT];
         let said = gh(&[&args[..], &["--json", fields]].concat()).json();
-        issues.extend_from_slice(list(&said.map_err(|why| format!("issue list failed for milestone '{milestone}': {why}"))?));
+        let said = said.map_err(|why| format!("issue list failed for milestone '{milestone}': {why}"))?;
+        truncated |= LIMIT.parse().is_ok_and(|limit: usize| list(&said).len() >= limit);
+        issues.extend_from_slice(list(&said));
     }
     let specs = specs_root();
     let mut findings = vec![];
     let mut read: Vec<(&Value, Footprint)> = vec![];
-    let mut tickets = vec![];
+    let mut details = vec![];
     for issue in &issues {
         let number = &issue["number"];
         let footprint = Footprint::read(issue["body"].as_str().unwrap_or_default());
-        tickets.push(
-            json!({"number": number, "title": issue["title"], "milestone": issue["milestone"]["title"], "footprint": footprint.is_some()}),
+        details.push(
+            json!({"id": id(number), "shown": shown(number), "number": number, "title": issue["title"], "milestone": issue["milestone"]["title"], "footprint": footprint.is_some()}),
         );
         let Some(mut footprint) = footprint else {
             findings.push(found("no_footprint", &[number], "no Footprint section in the issue body".into()));
@@ -45,11 +52,13 @@ pub fn crossed(repository: &Repository, milestones: &[String]) -> Result<Value, 
             findings.extend(between(a, b));
         }
     }
-    Ok(json!({"ok": true, "surface": "issues", "tickets": tickets, "count": tickets.len(), "findings": findings, "decides": "nothing"}))
+    let tickets = ids(issues.iter().map(|issue| &issue["number"]));
+    Ok(json!({"ok": true, "surface": "issues", "count": tickets.len(), "tickets": tickets, "truncated": truncated,
+              "details": details, "findings": findings, "decides": "nothing"}))
 }
 
 fn found(kind: &str, tickets: &[&Value], detail: String) -> Value {
-    json!({"kind": kind, "tickets": tickets, "detail": detail})
+    json!({"kind": kind, "tickets": ids(tickets.iter().copied()), "detail": detail})
 }
 
 type Ticket<'a> = (&'a Value, Footprint);

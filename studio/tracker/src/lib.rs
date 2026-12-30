@@ -22,13 +22,14 @@ mod json;
 mod overlap;
 mod read;
 mod settings;
+mod ticket;
 
 use composition::Place;
 use serde_json::{json, Value};
 use settings::Settings;
 use std::path::Path;
 
-pub use read::Scope;
+pub use read::{Cards, Scope};
 
 /// Whose settings say which board it is.
 #[derive(Clone, Copy, Debug)]
@@ -104,10 +105,10 @@ fn answer(place: &Place, module: Module, question: &Question, notes: &mut Notes)
             epic::told(repository, ticket)?
         }
         Question::Columns => card::columns(settings.board()?)?,
-        Question::Find { ticket } => card::find(repository, settings.board()?, ticket, notes)?.told(),
+        Question::Find { ticket } => card::told(repository, settings.board()?, ticket, notes)?,
         Question::Move { ticket, step } => card::moved(repository, settings.board()?, ticket, step, notes)?,
         Question::Read(scope) => read::read(repository, settings.board()?, scope, notes)?,
-        Question::Ready { milestone } => read::read(repository, settings.board()?, &Scope::ready(settings.board()?, milestone), notes)?,
+        Question::Ready { milestone } => read::read(repository, settings.board()?, &Scope::ready(milestone), notes)?,
     };
     Ok(json::laid_out(&said, b"  "))
 }

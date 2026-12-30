@@ -10,9 +10,9 @@ Read by: whoever maintains `scrumia-board`. Called by: `scrumia-ticket`, `scrumi
 |---|---|
 | `scrumia-board doctor` | Is auth, scope and board reachability in order, and does a closed ticket reach `Done` on its own? |
 | `scrumia-board columns` | The Status field id and every option id |
-| `scrumia-board find <issue>` | Which card is this issue, on which project? |
+| `scrumia-board find <issue>` | What is this ticket, and where does it stand on the board? |
 | `scrumia-board move <issue> <step>` | Move a card to a flow step |
-| `scrumia-board read [--query Q] [--limit N]` | The board, grouped by status, filtered |
+| `scrumia-board read [--query Q] [--milestone M] [--limit N]` | The board, grouped by status, filtered |
 | `scrumia-board ready [--milestone M]` | What is ready to start, optionally for one sprint |
 | `scrumia-board epic <issue>` | An epic and its native sub-issues |
 | `scrumia-board issues --search <terms>` | Issues in every state — **not** the board |
@@ -20,6 +20,12 @@ Read by: whoever maintains `scrumia-board`. Called by: `scrumia-ticket`, `scrumi
 | `scrumia-board bugs --recent [<feature>]` | Bugs created in the last 120 hours, open or closed, with their impact and probability — **not** the board |
 
 Every command prints JSON on stdout and diagnostics on stderr. `SCRUMIA_CONFIG` overrides the config path.
+
+What each answer holds is the same whatever the tracker, and is written in [`specs/bricks/mechanism/tracker-contract.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/tracker-contract.md). A ticket is named by its `id`, a text, and written `shown`: `42` and `#42` here. `number`, or `issue` in what `find` and `move` answer, is the same as a number, which only this tracker gives. Lists of tickets, such as `unnamed` or the `tickets` of a finding, hold ids.
+
+`find` tells three cases apart. `found: true` with `status: null` is a card nobody placed; `found: false` is a ticket without a card; `found: null` says that the board could not be read, which an account allowed to read the tickets and not the boards meets. The rest of the ticket is given in all three.
+
+Each column of `read` carries its `step`, null for a column that stands for none.
 
 `issues` leaves Projects v2 alone, as `bugs` does, and the distinction is the point rather than an implementation detail: a board read is scoped to live work — `Done` filtered out by default, and a discussion issue never carded at all — so a board search for something already settled comes back empty and reads as "never raised". It takes no `--state` flag — a search reaching only what is open cannot answer the question it exists for — and its answer carries `surface` and `states` so a board read can never be mistaken for it. It needs `project.repo` and nothing the board contributes, so it still answers on a project whose board ids are unresolved.
 
@@ -39,7 +45,7 @@ The step `done` is used once per sprint, by the check `scrumia-status` makes aft
 
 ## Flow steps, not column names
 
-Skills name a step — `ready`, `selected`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `board.flow`, under this module's own `params:`, and only `scrumia-board` consults it.
+Skills name a step — `backlog`, `ready`, `selected`, `in_progress`, `in_review`, `done`. The board names a column, and it may name it anything. The mapping lives in `board.flow`, under this module's own `params:`, and only `scrumia-board` consults it.
 
 This is what lets ScrumIA adopt an existing board. On a board created by `scrumia-project-setup` the two sides read the same and the mapping looks redundant; on a board that already exists, with columns called `TODO`, `Ready to Dev` and `IN PROGRESS`, it is the only reason the skills keep working without renaming anything.
 
@@ -60,7 +66,7 @@ Filter *values*, by contrast, are case-insensitive: `-status:DONE` and `-status:
 **4. A card added to a board has no Status at all.** `gh issue create --project "<title>"` and `gh project item-add` both put the card on the board and leave its Status empty — not `Backlog`, empty. It shows up in no column, and `read` groups it under `(no status)`. So the first column is not a default anything lands in: it has to be set, once, per card.
 
 ```bash
-scrumia-board move <n> Backlog     # right after creating the issue
+scrumia-board move <n> backlog     # right after creating the issue
 ```
 
 This is why `scrumia-board read` reports `(no status)` as its own group rather than folding those cards into the first column — a card nobody placed is a fact worth seeing, not one to paper over.
@@ -76,7 +82,9 @@ gh api graphql -f query='
   query($owner:String!,$repo:String!,$number:Int!){
     repository(owner:$owner,name:$repo){
       issue(number:$number){
-        projectItems(first:20){ nodes{ id project{ id number title } } }
+        number title state body milestone{ title } labels(first:100){ nodes{ name } }
+        projectItems(first:20){ nodes{ id project{ id number title }
+          fieldValueByName(name:"Status"){ ... on ProjectV2ItemFieldSingleSelectValue{ name } } } }
       }
     }
   }' -F owner=<owner> -F repo=<repo> -F number=<n>
@@ -148,4 +156,4 @@ Two behaviours worth keeping in mind, both observed rather than assumed:
 - A freshly created project ships `Todo` / `In Progress` / `Done` — note the capital P, which is exactly why the case-insensitive fallback exists.
 - `totalCount` tracks the filtered count, so `truncated` is exact rather than inferred from whether the page came back full.
 
-What is still unverified: the `workflows` read of `doctor`, written from the API's documentation and tested on a stub only. What is untested elsewhere is board **creation** with custom columns — `updateProjectV2Field` exists and can redefine the Status options, but `scrumia-project-setup` has not been run against a real board yet.
+What is still unverified: `find` with an account that may read the tickets and not the boards, tested on a stub only, and the `workflows` read of `doctor`, written from the API's documentation and tested on a stub only. What is untested elsewhere is board **creation** with custom columns — `updateProjectV2Field` exists and can redefine the Status options, but `scrumia-project-setup` has not been run against a real board yet.

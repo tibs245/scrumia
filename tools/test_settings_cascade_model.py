@@ -204,8 +204,9 @@ def test_a_ticket_is_read_with_its_labels() -> None:
     tools = TMP / "answers"
     tools.mkdir()
     (tools / "gh").write_text("""#!/bin/sh
-[ "$*" = "issue view 42 --repo acme/widgets --json labels,title" ] || exit 1
-echo '{"title": "Refund", "labels": [{"name": "bug"}, {"name": "risk/critical"}, {"name": "scope/S"}]}'
+case "$*" in "api graphql "*" -f owner=acme -f repo=widgets -F number=42") ;; *) exit 1 ;; esac
+echo '{"data": {"repository": {"issue": {"number": 42, "title": "Refund", "projectItems": {"nodes": []},
+  "labels": {"nodes": [{"name": "bug"}, {"name": "risk/critical"}, {"name": "scope/S"}]}}}}}'
 """, encoding="utf-8")
     (tools / "gh").chmod(0o755)
     code, out, err = run(PICK, ["42"], write("readticket.yaml", RETIRED_SHAPE),

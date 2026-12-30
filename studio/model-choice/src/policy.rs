@@ -106,7 +106,9 @@ impl Policy {
         let risk = if risk_rated { given_risk } else { self.unrated_risk.clone() };
         let told = |decision, model: &str, instruction: String, because: String, note: Option<String>| Choice {
             ok: true,
-            issue: ticket.map(|t| t.number),
+            id: ticket.map(|t| t.id.clone()),
+            shown: ticket.map(|t| t.shown.clone()),
+            issue: ticket.and_then(|t| t.issue),
             title: ticket.map(|t| t.title.clone()).filter(|t| !t.is_empty()),
             scope: Some(scope.clone()).filter(|s| !s.is_empty()),
             risk: risk.clone(),

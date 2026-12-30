@@ -18,7 +18,13 @@ fn policy(name: &str, execution: &str) -> Policy {
 }
 
 fn chosen(policy: &Policy, labels: &[&str]) -> Result<Choice, Refused> {
-    let ticket = Ticket { number: 42, title: "Refund".into(), labels: labels.iter().map(ToString::to_string).collect() };
+    let ticket = Ticket {
+        id: "42".into(),
+        shown: "#42".into(),
+        issue: Some(42),
+        title: "Refund".into(),
+        labels: labels.iter().map(ToString::to_string).collect(),
+    };
     let (scope, risk) = policy.rated(&ticket);
     policy.choose(Some(&ticket), &scope, &risk)
 }
@@ -81,4 +87,19 @@ fn a_cell_that_splits_gives_its_model_only_as_a_fallback() {
     assert_eq!((fallback.decision, fallback.model.as_str()), (Decision::SplitOrModel, "opus"));
     let refused = chosen(&policy, &["scope/XL", "risk/low"]).unwrap();
     assert_eq!((refused.decision, refused.model.as_str()), (Decision::Split, ""));
+}
+
+/// feature/execution-policy.unread-ticket-no-model
+#[test]
+fn an_answer_that_is_no_ticket_is_not_a_ticket_without_labels() {
+    let read = |answer: &str| Ticket::read("SHOP-12", answer);
+    let ticket =
+        read(r#"{"ok": true, "id": "SHOP-12", "shown": "SHOP-12", "title": "Refund", "labels": ["scope/S"], "status": null}"#).unwrap();
+    assert_eq!((ticket.id.as_str(), ticket.issue, ticket.labels), ("SHOP-12", None, vec!["scope/S".to_string()]));
+    let why = |answer: &str| read(answer).unwrap_err().to_string();
+    assert!(why(r#"{"ok": false, "error": "nobody is signed in"}"#)
+        .contains("SHOP-12 could not be read, and no model is chosen: nobody is signed in"));
+    for answer in ["", "SHOP-12 is open", r#"{"ok": true, "id": "SHOP-12", "shown": "SHOP-12"}"#] {
+        assert!(why(answer).contains("something else than a ticket"), "{answer}");
+    }
 }

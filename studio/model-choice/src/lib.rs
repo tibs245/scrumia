@@ -19,7 +19,8 @@ use serde_json::{json, Value};
 /// What is asked: a ticket, or a size and a risk said by hand. A ticket has its own, which win.
 #[derive(Clone, Debug, Default)]
 pub struct Asked {
-    pub ticket: Option<u64>,
+    /// By the name its tracker gives it, a number or not.
+    pub ticket: Option<String>,
     pub scope: String,
     pub risk: String,
 }
@@ -32,9 +33,8 @@ pub enum Refused {
     NoGrid(String),
     /// The cell of the ticket breaks the order or the ceiling, in these words.
     Unsound(String),
-    NoRepository(String),
-    NoTrackerCommand,
-    UnreadTicket(u64, String),
+    /// The ticket, and why, in the words of the tracker.
+    UnreadTicket(String, String),
 }
 
 impl std::fmt::Display for Refused {
@@ -44,9 +44,7 @@ impl std::fmt::Display for Refused {
             Self::Unreadable(why) => write!(f, "the execution policy is unresolved, and no model is chosen: {why}"),
             Self::NoGrid(key) => write!(f, "no execution grid in the resolved settings for {key} — looked for 'execution.matrix' and the retired '{}.matrix', and no layer of the cascade carries either. Run scrumia-team-setup; no model is chosen, because one taken from this tool's defaults would read like one taken from the grid", policy::RETIRED),
             Self::Unsound(fault) => write!(f, "the cell this ticket falls in is not executed: {fault}. Correct execution.matrix (scrumia-team-setup), or have a person name the model for this ticket and record it as a deviation"),
-            Self::NoRepository(file) => write!(f, "project.repo missing from {file} — write <owner>/<repo> there"),
-            Self::NoTrackerCommand => f.write_str("gh not found — install the GitHub CLI"),
-            Self::UnreadTicket(number, why) => write!(f, "issue #{number} unreadable, and no model is chosen: {why} — check its number, and `gh auth status`"),
+            Self::UnreadTicket(ticket, why) => write!(f, "ticket {ticket} could not be read, and no model is chosen: {why}. `scrumia ticket doctor` says whether the tracker answers; --scope and --risk choose a model without it"),
         }
     }
 }
@@ -58,11 +56,12 @@ impl From<Unreadable> for Refused {
     }
 }
 
-/// The answer as JSON, with what a person should know beside it. `key` is the one of the module
+/// The answer as JSON, with what a person should know beside it. `find` asks the tracker for a
+/// ticket, and gives the JSON it answers: `specs/bricks/mechanism/tracker-contract.md`. `key` is the one of the module
 /// whose policy it is, and `reader` the command that reads settings, which signs what is said of them.
-pub fn answer(configuration: &Configuration, key: &str, asked: &Asked, reader: &str) -> Answer {
+pub fn answer(configuration: &Configuration, key: &str, asked: &Asked, reader: &str, find: impl Fn(&str) -> String) -> Answer {
     let mut lines = vec![];
-    let said = chosen(configuration, key, asked, reader, &mut lines);
+    let said = chosen(configuration, key, asked, reader, find, &mut lines);
     let failed = said.is_err();
     lines.push(Line::Out(match said {
         Ok(choice) => serde_json::to_string_pretty(&choice).unwrap_or_default() + "\n",
@@ -76,7 +75,14 @@ pub fn refusal(why: &Refused) -> String {
     json!({"ok": false, "error": why.to_string()}).to_string() + "\n"
 }
 
-fn chosen(configuration: &Configuration, key: &str, asked: &Asked, reader: &str, lines: &mut Vec<Line>) -> Result<Choice, Refused> {
+fn chosen(
+    configuration: &Configuration,
+    key: &str,
+    asked: &Asked,
+    reader: &str,
+    find: impl Fn(&str) -> String,
+    lines: &mut Vec<Line>,
+) -> Result<Choice, Refused> {
     let nests: Vec<Nest> = Nest::read(NEST).into_iter().collect();
     let beside = report::settings(configuration, key, "", &nests)?.lines.into_iter().filter_map(|line| match line {
         Line::Note(note) => Some(Line::Beside(format!("{}: {note}", reader))),
@@ -85,10 +91,7 @@ fn chosen(configuration: &Configuration, key: &str, asked: &Asked, reader: &str,
     lines.extend(beside);
     let policy = Policy::read(configuration, key)?;
     lines.extend(policy.notes().into_iter().map(Line::Note));
-    let ticket = match asked.ticket {
-        Some(number) => Some(Ticket::read(configuration, number)?),
-        None => None,
-    };
+    let ticket = asked.ticket.as_ref().map(|ticket| Ticket::read(ticket, &find(ticket))).transpose()?;
     let (scope, risk) = match &ticket {
         Some(ticket) => policy.rated(ticket),
         None => (asked.scope.clone(), asked.risk.clone()),
