@@ -1,0 +1,14 @@
+usage: scrumia-place [-h] [--generic GENERIC] [--assembles ASSEMBLES] [--json]
+                     [folder]
+
+Say which files are not stored where their users are.
+
+positional arguments:
+  folder                the app's folder (default: here)
+
+options:
+  -h, --help            show this help message and exit
+  --generic GENERIC     a folder for all, from <folder>; repeatable
+  --assembles ASSEMBLES
+                        a folder that puts the others together; repeatable
+  --json

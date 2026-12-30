@@ -3,6 +3,12 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- **Breaking**: `scrumia-place` needs the `scrumia` command: install it before taking this version.
+  Missing, it exits 127 and says how to get it. Python and `scrumia-extends` are no longer needed
+  for it. Its findings, JSON and exit codes are the same. A wrong option is refused in other words,
+  and an option is written whole: `--gen` no longer stands for `--generic`.
+- `scrumia code place` gives the same answer.
 
 ## [0.5.0] - 2026-12-28
 ### Added
