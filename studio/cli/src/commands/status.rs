@@ -19,7 +19,7 @@ fn run(call: Call) -> ExitCode {
     let (name, names) = if former { ("compose-status.sh", Names::FORMER) } else { ("scrumia status", Names::COMMAND) };
     match call.args.first() {
         Some(_) if former => usage(FORMER_USAGE),
-        Some(word) => misused(name, &format!("unknown command `{word}`")),
+        Some(word) => misused(name, &format!("unexpected word `{word}`")),
         None => answered(name, report::status(&Place::of("".as_ref()), &Look::of_terminal(name), names)),
     }
 }
