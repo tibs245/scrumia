@@ -213,7 +213,7 @@ A spec contains only **its current version**.
 **A feature file must contain:**
 - The current rule or behavior, stated in the present tense
 - A live ownership pointer to another spec or ADR that is the current authority on
-  something the file states (e.g. "the type vocabulary is ADR-0017's") — that's
+  something the file states (e.g. "which module may merge alone is ADR-NNNN's") — that's
   ownership, not history
 - In `qa.md` specifically: testable criteria identified by `AC-n` — the other files
   carry no obligation to
