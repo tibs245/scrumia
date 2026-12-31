@@ -2,6 +2,7 @@
 
 **Status**: accepted — 2026-08-10
 **Supersedes**: one accepted cost of [0001](0001-distribution-as-plugins.md) — see *Relation to 0001*
+**Partly superseded by**: [0030](0030-commit-types-live-in-the-spec.md) — 2026-12-31. The type table of section 3 now lives in `specs/bricks/feature/release-versioning.md`, and the cost of freezing it here is no longer paid. Nothing else here was edited.
 
 ## Context
 

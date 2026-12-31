@@ -157,7 +157,7 @@ French.
 
 A commit is `<type>(<scope>): <subject>` with a `Refs: #<n>` trailer, and its type comes
 from the one vocabulary that also names branches and titles PRs — defined in
-`docs/adr/0017-version-bump-and-commit-signal.md`, cited here and enumerated nowhere else.
+`specs/bricks/feature/release-versioning.md`, cited here and enumerated nowhere else.
 The scope is mandatory: a module's version bump is derived from it. What each bump
 promises is `specs/bricks/feature/release-versioning.md`'s; where the close is written is
 `specs/bricks/feature/github-tracking.md`'s.
