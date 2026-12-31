@@ -39,5 +39,10 @@
   "related_bmad_title": "BMAD Method",
   "related_bmad_p": "The method ScrumIA takes the idea of modules from. Wider, and for several tools.",
   "license_title": "Licence",
-  "license_p": "MIT. Copy it, trim it, replace what does not suit you."
+  "license_p": "MIT, free and open source. Copy it, trim it, replace what does not suit you, for work too, as long as its notice stays with it.",
+  "author_title": "Who makes it",
+  "author_p": "ScrumIA is made and maintained by <a href=\"https://github.com/tibs245\">Thibault Barske (tibs245)</a>, a freelance developer. <a href=\"https://tibs245.github.io/tibs245/\">Their site</a>.",
+  "author_help": "A problem or a question goes to <a href=\"https://github.com/tibs245/scrumia/issues\">GitHub</a>. The <a href=\"https://github.com/tibs245/scrumia/releases\">page of the versions</a> gives the date of each one and what it changes.",
+  "warranty_title": "Without warranty",
+  "warranty_p": "ScrumIA is provided as it is, without warranty of any kind. No result is promised, and its authors are not liable for what comes of its use. What your agents write stays yours to read and check. This is a summary: only the <a href=\"https://github.com/tibs245/scrumia/blob/main/LICENSE\">text of the licence</a> counts."
 }

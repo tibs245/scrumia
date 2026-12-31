@@ -174,7 +174,47 @@
     <span class="note-title">{{dl_note_title}}</span>
     <p>{{dl_note_p}}</p>
   </div>
-  <h3>{{dl_agents_title}}</h3>
+</section>
+
+<section id="install">
+  <h2>{{how_title}}</h2>
+  <p>{{how_p}}</p>
+  <h3 id="install-windows">Windows</h3>
+  <ol>
+    <li>{{how_win1}}</li>
+    <li>{{how_win2}}</li>
+    <li>{{how_win3}}</li>
+  </ol>
+  <p>{{how_win_after}}</p>
+  <h3 id="install-mac">Mac</h3>
+  <ol>
+    <li>{{how_mac1}}</li>
+    <li>{{how_mac2}}</li>
+    <li>{{how_mac3}}</li>
+  </ol>
+  <p>{{how_mac_after}}</p>
+  <h3 id="install-linux">Linux</h3>
+  <p>{{how_linux_p}}</p>
+  <p>{{how_linux_deb}}</p>
+<pre><code>sudo apt install ./ScrumIA.Studio_*_amd64.deb</code></pre>
+  <p>{{how_linux_rpm}}</p>
+<pre><code>sudo dnf install ./ScrumIA.Studio-*.x86_64.rpm</code></pre>
+  <p>{{how_linux_app}}</p>
+<pre><code>chmod +x ScrumIA.Studio_*_amd64.AppImage
+./ScrumIA.Studio_*_amd64.AppImage</code></pre>
+  <p>{{how_linux_after}}</p>
+  <h3 id="check">{{check_title}}</h3>
+  <p>{{check_p}}</p>
+<pre><code># Linux
+sha256sum --ignore-missing -c SHA256SUMS
+# Mac
+shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
+  <p>{{check_win}}</p>
+<pre><code>Get-FileHash .\ScrumIA.Studio_*_x64-setup.exe</code></pre>
+</section>
+
+<section id="agents">
+  <h2>{{dl_agents_title}}</h2>
   <p>{{dl_agents_p}}</p>
   <p><a href="https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it">{{dl_build}}</a></p>
 </section>
