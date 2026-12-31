@@ -29,6 +29,7 @@ REPO = Path(__file__).resolve().parent.parent
 PAGES = {"en": REPO / "site" / "compose.html", "fr": REPO / "site" / "fr" / "compose.html"}
 COMPOSER_JS = REPO / "site" / "assets" / "composer.js"
 STYLE_CSS = REPO / "site" / "assets" / "style.css"
+MARKETPLACE_JSON = REPO / ".claude-plugin" / "marketplace.json"
 MODULES_JSON = REPO / "site" / "modules.json"
 KERNEL = "scrumia-core"
 
@@ -214,6 +215,19 @@ def test_ac3_config_block_matches_the_rows() -> None:
         check(f"{lang}: one apps[] entry per checked stack",
               names == [APPS[s]["name"] for s in stacks],
               f"{names} != {[APPS[s]['name'] for s in stacks]}")
+
+
+def test_ac3_every_stack_installs_a_module_that_exists() -> None:
+    print("AC-3 every stack a row offers is one the script knows, and its module is published")
+    market = json.loads(MARKETPLACE_JSON.read_text(encoding="utf-8"))
+    published = {p["name"] for p in market["plugins"]}
+    for stack, app in APPS.items():
+        check(f"{stack} names a published module, or none",
+              app["impl"] is None or app["impl"] in published, str(app["impl"]))
+    for lang, page in PAGES.items():
+        offered = [i["value"] for i in read(page).inputs if i["name"] == "c-impl"]
+        check(f"{lang}: the row offers exactly the stacks the script knows",
+              sorted(offered) == sorted(APPS), f"{offered} != {list(APPS)}")
 
 
 def test_no_stack_is_chosen_at_load() -> None:
@@ -477,6 +491,7 @@ def test_no_control_is_gated_on_the_motion_class() -> None:
 def main() -> int:
     for test in (test_ac3_install_block_matches_the_rows,
                  test_ac3_config_block_matches_the_rows,
+                 test_ac3_every_stack_installs_a_module_that_exists,
                  test_no_stack_is_chosen_at_load,
                  test_presets_set_the_method_only,
                  test_ac3_every_key_is_source_qualified,

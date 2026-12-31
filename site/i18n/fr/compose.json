@@ -30,7 +30,7 @@
   "comp_add_key_label": "clé du module",
   "comp_add_key_refused": "non ajouté — une clé porte sa source : local:, shared: ou owner/repo:",
   "comp_app_empty_yaml": "# aucun module pour cette app — les agents suivent le code voisin",
-  "comp_apps_empty_yaml": "# aucune app déclarée — les agents suivent le code voisin",
+  "comp_apps_empty_yaml": "# aucune app — les agents suivent le code voisin",
   "comp_out_install_role": "à lancer dans Claude Code",
   "comp_out_config_role": "commitez-le, puis scrumia-init le vérifie au lieu de redemander",
   "comp_c_marketplace": "# ajouter la place de marché une seule fois",
