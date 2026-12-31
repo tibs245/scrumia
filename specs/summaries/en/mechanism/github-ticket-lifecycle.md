@@ -10,7 +10,7 @@
 - `flow-step-not-column` [6d4e9ec3]: The agent moves a card by flow step, never by column.
 - `state-tells-live-work` [c37a08cc]: Whether a ticket is still work is read from its state, open or closed, not from its column.
 - `selection-may-not-show, no-column-for-the-selection` [e8e033e8]: A board without a column for picked tickets stays as it is: the sprint goes on, and you are told.
-- `refinement-keeps-a-started-card` [c6e44706]: Before refining a ticket already started, the agent asks you. Its card goes back only if you say so.
+- `refinement-keeps-a-started-card` [c6e44706]: Before refining a ticket already started, the agent asks you. Its card goes back only if you say so. With nobody to ask, nothing changes.
 - `moved-by-the-platform` [7f8b322e]: No one moves a card to Done at merge: GitHub does it. A person turns this on once per project.
 - `checked-after-each-sprint` [e6eefcf5]: After each sprint, an agent checks every ticket, closes the delivered ones left open, fixes what was missed and says what it changed.
 - `done-is-not-merged` [0e25ee41]: A ticket given up may also end in Done. That column does not prove the work was merged.
@@ -29,4 +29,4 @@
 - `merged-ticket-reaches-done` [9b0889cc]: After a merge by hand, the card is in Done although no one moved it.
 - `missed-card-is-put-right` [53137e77]: If the automatic move was off, the check after the sprint closes and moves the tickets, and names them.
 - `automation-off-is-said` [72a1f087]: The diagnosis tool says when the automatic move is off, and where to turn it on.
-- `started-ticket-is-asked-about` [6eb6323b]: Refining a started ticket asks you first, and leaves its card where it is.
+- `started-ticket-is-asked-about` [6eb6323b]: Refining a started ticket asks you first, and never sends its card back on its own.

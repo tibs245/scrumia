@@ -38,7 +38,7 @@ Don't assume the card starts in `Backlog`. A card added to a board arrives with 
 - `ok: false` whose `error` says that the ticket does not exist, or that GitHub refused the call or could not be reached: stop, as in the paragraph on `gh` below. There is no ticket to refine.
 - any other `ok: false`, or no answer at all: the settings, the tracker or the `scrumia` command is at fault, not the ticket. Give the `error` in your report, and refine without moving it.
 
-**A card past `ready` is work already started, or finished.** The columns of the two steps are in `board.flow`, read with `scrumia-extends --settings <this module's key>`; the column of `backlog` is `Backlog` when `flow` does not name it. A column that is neither counts as past `ready`, one `flow` does not name included. Before you change anything, on the ticket, the specs or the board, tell the person the column and ask which they want, whatever the autonomy level:
+**A card past `ready` is work already started, or finished.** The columns of the two steps are in `board.flow`, read with `scrumia-extends --settings <this module's key>`; when `flow` does not name them, the column of `backlog` is `Backlog` and that of `ready` is `Ready for dev`. A column that is neither counts as past `ready`, one `flow` does not name included. Before you change anything, on the ticket, the specs or the board, tell the person the column and ask which they want, whatever the autonomy level:
 
 - refine it and leave the card where it is;
 - send it back to `ready`: Step 8 moves it, if the ticket meets the four conditions;
@@ -167,7 +167,7 @@ Escalate to the human when:
 - The ticket is `scope/L` or touches a contract consumed by other apps
 - A role gave an opinion with reservations
 
-Otherwise, move the ticket to `Ready for dev` directly. The configured autonomy level (`autonomy.level`, under this module's own `params:` in `.scrumia/config.yaml`, read with `scrumia-extends --settings <this module's key>`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
+Otherwise, no validation is needed: go on to Step 8, which alone says whether the card moves. The configured autonomy level (`autonomy.level`, under this module's own `params:` in `.scrumia/config.yaml`, read with `scrumia-extends --settings <this module's key>`) widens or narrows what you can decide alone: in `guided`, the human validates every transition; in `assisted` and above, only the cases above get escalated.
 
 ## Step 8 — Report back
 
