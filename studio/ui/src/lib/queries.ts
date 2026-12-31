@@ -8,6 +8,7 @@ const keys = {
   studio: { all: ["studio"] as const, unread: ["studio", "unread"] as const },
   preferences: { all: ["preferences"] as const },
   tools: { all: ["tools"] as const },
+  about: { all: ["about"] as const, published: ["about", "published"] as const },
   github: { all: ["github"] as const },
   projects: { all: ["projects"] as const, waiting: ["projects", "waiting"] as const },
   workspace: { all: ["workspace"] as const },
@@ -217,6 +218,12 @@ export const speakFirst = () => applyPreferences(live ? {} : stored().chosen);
 /** Asked again each time: a person installs a command and comes back. */
 export const toolQueries = {
   all: () => queryOptions({ queryKey: keys.tools.all, queryFn: () => ask("tools"), staleTime: 0, enabled: live }),
+};
+export const aboutQueries = {
+  all: () =>
+    queryOptions({ queryKey: keys.about.all, queryFn: () => ask("about_studio"), staleTime: Number.POSITIVE_INFINITY, enabled: live }),
+  /** Never on its own: the studio reaches the network when it is asked to. */
+  published: () => queryOptions({ queryKey: keys.about.published, queryFn: () => ask("published"), enabled: false, retry: false }),
 };
 export const githubQueries = {
   key: () => queryOptions({ queryKey: keys.github.all, queryFn: () => ask("github_key"), staleTime: 0, enabled: live }),

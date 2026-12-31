@@ -280,6 +280,8 @@ export const TOLD: Record<string, string> = {
   "GitHub cannot be reached: {e}": "GitHub est injoignable : {e}",
   "GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.":
     "GitHub demande d'attendre : cette clé a trop demandé, ou n'a pas le droit de demander. Réessayez dans quelques minutes.",
+  "GitHub was asked too much from here. Try again in an hour, or open the page of the versions.":
+    "GitHub a reçu trop de demandes d'ici. Réessayez dans une heure, ou ouvrez la page des versions.",
   "GitHub did not answer: it said {other}.": "GitHub n'a pas répondu : il a dit {other}.",
   "GitHub shows no board number {number} for `{owner}` to this key. Look at the number in the configuration, and at whether the key may read projects.":
     "GitHub ne montre à cette clé aucun tableau numéro {number} pour `{owner}`. Vérifiez le numéro dans la configuration, et que la clé peut lire les projets.",

@@ -25,7 +25,7 @@ export const MAY: [icon: string, title: string, says: string][] = [
   [
     "globe",
     "Reach the network when you ask",
-    "To send, receive, propose, read tickets, update a module or translate. Opening the page of your branch also asks GitHub whether it was already proposed. If the project names an outside service to compare texts, that service receives the specs.",
+    "To send, receive, propose, read tickets, update a module, look for a later version or translate. Opening the page of your branch also asks GitHub whether it was already proposed. If the project names an outside service to compare texts, that service receives the specs.",
   ],
   ["key-round", "Speak to GitHub with one key", "The one you give it above, or the one this machine already has. It goes to GitHub alone."],
 ];

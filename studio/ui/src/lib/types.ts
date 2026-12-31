@@ -394,6 +394,13 @@ export type Tool = {
   oldest: string | null;
   page: string | null;
 };
+/** What this studio is, and the pages about it, as `about.rs` gives them. */
+export type About = {
+  version: string;
+  dated: string | null;
+  pages: Record<"site" | "help" | "source" | "versions" | "problem" | "licence" | "developer" | "developer_site", string>;
+};
+export type Published = { version: string; published: string | null; later: boolean };
 export type Changed = { path: string; what: What; specs: boolean };
 export type What = "added" | "changed" | "removed";
 export type Workspace = {

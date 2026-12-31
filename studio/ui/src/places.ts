@@ -104,6 +104,14 @@ const ALL = {
     icon: "laptop",
     there: () => live,
   },
+  about: {
+    under: FOR_ALL,
+    name: "About",
+    href: "#/about",
+    note: "The version, who makes it, where to find help, and the licence",
+    icon: "info",
+    there: () => live,
+  },
 } satisfies Record<string, Told>;
 export type PlaceName = keyof typeof ALL;
 export const PLACES: Record<PlaceName, Told> = ALL;

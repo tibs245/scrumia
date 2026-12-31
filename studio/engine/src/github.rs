@@ -80,6 +80,41 @@ impl PullRequest {
     }
 }
 
+/// A version of a project, as it was published.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Release {
+    pub version: String,
+    /// The day, or nothing when GitHub does not say it.
+    pub published: Option<String>,
+}
+impl Release {
+    fn read(said: &Value) -> Option<Self> {
+        let published = said["published_at"].as_str().and_then(|d| d.get(..10)).map(String::from);
+        Some(Self { version: said["tag_name"].as_str()?.trim_start_matches('v').to_string(), published })
+    }
+}
+
+/// The last version of a public project. Asked without a key: GitHub is not told who asks.
+pub fn latest(repository: &str) -> Result<Release, String> {
+    let open = GitHub { address: address(), key: None };
+    let asked = open.agent().get(format!("{}/repos/{repository}/releases/latest", open.address));
+    let asked = asked.header("user-agent", "scrumia-studio").header("accept", "application/vnd.github+json");
+    let mut heard = asked.call().map_err(|e| format!("GitHub cannot be reached: {e}"))?;
+    match heard.status().as_u16() {
+        200 => {
+            let said = heard.body_mut().with_config().limit(1 << 20).read_to_string().map_err(|_| unread())?;
+            Release::read(&serde_json::from_str(&said).unwrap_or_default()).ok_or_else(unread)
+        }
+        403 | 429 => Err(BUSY.into()),
+        other => Err(format!("GitHub did not answer: it said {other}.")),
+    }
+}
+
+/// Where the interface of github.com answers.
+fn address() -> String {
+    std::env::var(PLAYED).ok().filter(|a| a.starts_with("http://127.0.0.1:")).unwrap_or_else(|| "https://api.github.com".into())
+}
+
 enum Asks<'a> {
     Read(&'a [(&'a str, &'a str)]),
     Send(String),
@@ -166,10 +201,8 @@ impl GitHub {
     /// The GitHub of one server. A company may run its own: only `gh` can say it is one, and the
     /// keys of github.com are never sent to it.
     pub fn at(host: &str, own: Option<String>) -> Self {
-        let played = std::env::var(PLAYED).ok().filter(|a| a.starts_with("http://127.0.0.1:"));
         if host == HERE {
-            let address = played.unwrap_or_else(|| "https://api.github.com".into());
-            return Self { address, key: key(own).map(|(_, k)| k) };
+            return Self { address: address(), key: key(own).map(|(_, k)| k) };
         }
         let address = if host.ends_with(".ghe.com") { format!("https://api.{host}") } else { format!("https://{host}/api/v3") };
         Self { address, key: of_gh(host).and_then(filled) }
@@ -357,6 +390,8 @@ const REFUSED: &str =
     "GitHub refused the key of this machine: it is too old, or was withdrawn. Give another to the studio in “This machine”.";
 const WAIT: &str = "GitHub asks to wait: this key asked too much, or may not ask. Try again in a few minutes.";
 
+const BUSY: &str = "GitHub was asked too much from here. Try again in an hour, or open the page of the versions.";
+
 fn unread() -> String {
     "The answer of GitHub could not be read.".into()
 }
@@ -394,4 +429,16 @@ fn of_git() -> Option<String> {
     let said = String::from_utf8_lossy(&out.stdout);
     let found = said.lines().find_map(|l| l.strip_prefix("password=")).map(String::from);
     found.filter(|_| out.status.success())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_published_version_is_read_with_its_day() {
+        let said = json!({ "tag_name": "v1.10.0", "published_at": "2026-12-31T16:01:12Z" });
+        assert_eq!(Release::read(&said), Some(Release { version: "1.10.0".into(), published: Some("2026-12-31".into()) }));
+        assert_eq!(Release::read(&json!({ "message": "Not Found" })), None);
+    }
 }
