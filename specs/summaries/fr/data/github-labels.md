@@ -3,6 +3,7 @@
 - `### axes` [b023d1a3]: Taille et risque: Les deux étiquettes qui guident qui consulter et quel modèle travaille.
 - `### discussion` [51523177]: Points ouverts, pas du travail: Comment un sujet en suspens reste à l'écart du travail à faire.
 - `### bugs` [57465a19]: Les bugs, comptés par fonctionnalité: Comment voir où quelque chose ne tient pas.
+- `### features` [fc355a27]: Les tickets par fonctionnalité: Comment lister sur GitHub les tickets d’une fonctionnalité.
 - `### markers` [9533fcc5]: Étiquettes repères: Les étiquettes qui signalent un grand objectif ou un sprint rapide.
 
 - `serves` [2a46f943]: Vous savez ce que change chaque étiquette, et qui la lit.
@@ -21,4 +22,13 @@
 - `where-discussions-come-from` [32d83c3d]: Ce qui fait d'un sujet un point ouvert est fixé ailleurs.
 - `a-bug-names-its-feature` [0e1fe54e]: Un ticket est un bug quand quelque chose de promis ne tient pas. Il dit quelle fonctionnalité.
 - `bugs-counted-by-feature, bugs-by-name` [0edb5486]: Une commande compte les bugs ouverts de chaque fonctionnalité. Ceux qui n'en nomment aucune sont listés à part. Pour la stabilité, elle donne aussi les bugs des 120 dernières heures, ouverts ou fermés.
-- `bug` [981af903]: L'étiquette `bug` est lue par ce compte, par le point d'avancement et par le studio.
+- `bug` [ee9351a0]: L'étiquette `bug` est lue par ce compte, par le point d'avancement et par le studio. Celle d'une fonctionnalité n'est jamais prise pour elle.
+- `label-per-feature` [44f83580]: Sur GitHub, un ticket porte une étiquette par fonctionnalité à laquelle il appartient, comme `f/checkout`. Attendre une fonctionnalité n'est pas lui appartenir.
+- `name-comes-first, label-missing-is-harmless` [257ab928]: L'étiquette est tirée du nom écrit dans le ticket, qui compte toujours en premier : s'ils se contredisent, c'est l'étiquette qu'on corrige. Un ticket sans étiquette se retrouve encore par ce nom.
+- `created-by-its-first-ticket, first-ticket-of-a-feature` [13d6f4b7]: L'étiquette est créée avec le premier ticket de la fonctionnalité. Sur un projet qui a déjà des tickets, rien n'est étiqueté sans l'accord d'une personne.
+- `neighbours-read-first, same-need-is-told` [a4484ccc]: Avant de raffiner un ticket, ceux encore ouverts sur la même fonctionnalité sont lus. Si l'un demande la même chose, on vous le dit, sans jamais le fermer à votre place.
+- `same-feature-is-no-conflict` [bfd7ebb9]: Deux tickets sur une même fonctionnalité peuvent avancer ensemble : ce qu'ils modifient est comparé à part.
+- `three-features-is-too-many` [2564963a]: Un ticket sur plus de deux fonctionnalités est proposé au découpage.
+- `no-specs-no-feature-label, no-specs-module` [4b5c1527]: Sans specs, aucune fonctionnalité n'est nommée, donc pas d'étiquette.
+- `feature` [83e9b52d]: L'étiquette `f/` est lue par le raffinage, et par qui filtre le tableau.
+- `a-feature-is-not-a-bug` [f1e11bba]: Une fonctionnalité dont le nom contient le mot bug ne fait pas de ses tickets des bugs.
