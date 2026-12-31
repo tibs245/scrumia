@@ -1,0 +1,17 @@
+- `### writing` [f1c50e29]: Writing the note: When it is posted and how it is laid out.
+- `### reading` [7d5a14b7]: Reading it back: How the notes are found again.
+
+- `serves` [b57ce6c7]: You can find every ticket that was sized too small, across the whole project.
+- `origin` [22f8e224]: The note had no fixed form, so nobody could count them.
+- `when-it-is-owed` [200835b9]: When the note is owed, to whom and how often is set elsewhere. Here is only how it looks on GitHub.
+- `posted-when-found` [64a942a2]: The note about a badly sized ticket is posted on the ticket as soon as it is found.
+- `reads-the-ticket-first` [0b448dbb]: Before posting, the ticket is read: the same gap already noted is not written again.
+- `first-line-decides` [272b7977]: Only a comment whose first line has the full form counts. A ticket that merely quotes it does not.
+- `first-line` [8d33ca39]: The first line is fixed and ends with `for scrumia-manager`. What was touched follows below.
+- `label` [096aff6d]: The size the ticket had, as `S`, `M` or `L`.
+- `measured` [ca198929]: The size the change really calls for.
+- `question` [1f36ae9e]: Which of the three sizing questions gives the higher size.
+- `roles` [9ef0cc75]: Who was asked to review, or `none`.
+- `found-across-the-project` [2c3eb4e1]: A search of the project returns the tickets that carry the note, and not everything.
+- `quoted-is-not-a-signal` [fa416a80]: A comment that only quotes the form is not counted.
+- `second-reader-writes-nothing` [23775815]: Reviewing the same change twice leaves one note.
