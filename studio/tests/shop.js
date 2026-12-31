@@ -263,6 +263,44 @@ async function stability(file, browser, errors) {
   }
 }
 
+/** A link clicked while the studio was closed: no project is on screen, and the one it names opens once asked for. */
+async function startedByALink(file, browser, errors) {
+  const page = await browser.newPage({ locale: "en-US" });
+  page.setDefaultTimeout(8000);
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.addInitScript((at) => {
+    let open = false;
+    let link = `scrumia://github.com/acme/shop?at=${at}`;
+    window.asked = 0;
+    const answers = {
+      studio: () => {
+        window.asked++;
+        if (!open) throw "No project is open yet.";
+        return window.SNAPSHOT;
+      },
+      preferences: () => ({ path: null, chosen: { language: "en" } }),
+      projects: () => [],
+      branches: () => [],
+      workspace: () => ({ root: "/shop", name: "shop", git: true, branch: "main", main: "main", remote: true, published: true, ahead: 0, behind: 0, changed: [], clashes: [] }),
+      clicked_link: () => [link, (link = null)][0],
+      follow: () => ({ project: "shop", address: "https://github.com/acme/shop", at, branch: open ? "main" : null, root: "/shop", name: "shop", open, on: open ? "main" : null, known: open, behind: 0, offline: null }),
+      open: () => (open = true),
+    };
+    window.__TAURI__ = { core: { invoke: async (name) => (answers[name] ?? (() => null))() }, event: { listen: async () => () => {} } };
+  }, "decisions/");
+  await page.goto(`file://${file}`);
+  const button = page.getByRole("button", { name: "Open this project" });
+  await button.waitFor();
+  await page.waitForTimeout(1500);
+  assert.ok(await button.isVisible(), "the screen of the link went away");
+  assert.ok((await page.evaluate(() => window.asked)) < 5, "the project is read again and again");
+  assert.match(await page.locator("main").innerText(), /The studio will show shop\./);
+  await button.click();
+  await page.waitForURL(/#\/decisions\/$/);
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await page.close();
+}
+
 let browser;
 (async () => {
   const pages = prepare();
@@ -270,7 +308,7 @@ let browser;
   const errors = [];
   const sizes = Object.entries({ wide: { width: 1440, height: 900 }, narrow: { width: 390, height: 844 } });
   await Promise.all(sizes.flatMap((size) => ["light", "dark"].map((scheme) => drive(pages.page, browser, errors, size, scheme))));
-  await Promise.all([apart(pages, browser, errors), stability(pages.page, browser, errors)]);
+  await Promise.all([apart(pages, browser, errors), stability(pages.page, browser, errors), startedByALink(pages.page, browser, errors)]);
   assert.deepEqual(errors, []);
   console.log("shop: contracts, data, impact, marks and what is optional, at two sizes and in two themes");
 })()

@@ -166,7 +166,7 @@ export function App() {
           <Studio m={m} route={route} />
         ) : (
           <main id="main" className={cx(main, inside, css({ maxWidth: "76ch", mx: "auto" }))}>
-            {route.screen === "shared" ? <SharedScreen link={route.rest} /> : <WhichProject why={reason(studio.error)} />}
+            {route.screen === "shared" ? <SharedScreen link={route.rest} none /> : <WhichProject why={reason(studio.error)} />}
           </main>
         )}
       </Opening>
