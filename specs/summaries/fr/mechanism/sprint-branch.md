@@ -5,7 +5,7 @@
 - `### ticket-merge` [4857dca7]: Relire, fusionner et fermer: Ce que devient un ticket jusqu’à l’arrivée du sprint.
 
 - `serves` [c78d0a0b]: Les tickets d'un sprint se rassemblent à part avant le code principal, et chacun est relu seul.
-- `the-types-are-the-adrs` [a9a8c279]: Hors sujet : la liste des types de branche, fixée par une décision du dépôt.
+- `the-types-are-release-versionings` [d2c4fd84]: Hors sujet : la liste des types de branche, fixée par les règles des versions.
 - `the-autosquash-is-sprint-fasts` [a27af974]: Hors sujet : la seule réécriture permise, fixée par le sprint rapide.
 - `one-integration-branch` [07f24778]: Chaque sprint a sa branche d'intégration, prise sur la branche principale et poussée avant la première copie de travail. Deux sprints ne partagent jamais une branche.
 - `slug` [92beb4bc]: La branche prend le titre du jalon en minuscules, chaque suite de caractères spéciaux devenant un tiret. Tous les outils le calculent pareil.

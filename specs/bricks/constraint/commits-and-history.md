@@ -20,7 +20,7 @@
 ### writing: Writing a commit
 
 - `type-and-scope` [AC-16]: Every commit carries a type and a scope: `<type>(<scope>): <subject>`. The scope is mandatory here, on top of a standard that makes it optional, because which modules a change touches has to be readable from history without opening a diff.
-- `vocabulary-lives-in-the-adr`: Which types exist, which four namespaces a scope may draw its token from, and what each is worth for a version are defined once in `docs/adr/0017-version-bump-and-commit-signal.md` and enumerated in no spec.
+- `vocabulary-is-written-once`: Which types exist and what each is worth for a version are written once, in `feature/release-versioning`. The four namespaces a scope may draw its token from are written once, in section 2 of `docs/adr/0017-version-bump-and-commit-signal.md`. Nothing else lists either.
 - `one-list-three-uses`: The same vocabulary of types names the branch and titles the reviewable proposal, so a branch prefix that appears in no type list cannot exist.
 
 ### scopes: Naming what changed

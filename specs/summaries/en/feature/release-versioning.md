@@ -11,7 +11,9 @@
 - `shifted-below-one` [d9124330]: Below 1.0.0, a major moves the minor and a minor moves the patch. A minor then means act, and a patch may hide a feature.
 - `reaching-one-lifts-the-shift` [033784b4]: Below 1.0.0, the number does not separate features from fixes: read the changelog. The shift ends at 1.0.0, decided module by module.
 - `read-off-the-commit` [9e1cb455]: The number is read off the commit, never chosen: its type and the module it names decide it.
-- `one-definition-of-the-types` [c97e5f81]: Each type's level is set in the versioning decision, the only definition of the vocabulary. The changelog category is only a proposal.
+- `one-definition-of-the-types` [69aac164]: The list of commit types, with the level and journal heading of each, is written here and nowhere else. The heading is only a proposal.
+- `types-change-here` [d9b1bbd3]: A type is added or removed by changing this list. Numbers already published do not move.
+- `specs-type-names-no-module` [bf5446d1]: A commit that changes a rule of a specification never names a module, so it moves no number.
 - `type-against-the-surface` [8e418db9]: The type follows what the module publishes, not the files touched. Changing an agent's instructions is never neutral.
 - `breaking-signal-is-owed` [857ed4d4]: A change that makes a project act carries the breaking signal, whatever its type: it is owed, not optional.
 - `act-means-to-keep-working` [3d52fe71]: Making a project act means breaking an old project, even when its commits stay valid and its settings stay intact.
@@ -25,9 +27,21 @@
 - `patch` [782e38b0]: A patch moves nothing published. The project owes nothing and has nothing to read.
 - `minor` [138369d0]: A minor adds or changes what is seen without stopping anything. The project owes nothing, but reads the changelog.
 - `major` [f5f29e6c]: A major says something the project depends on changed shape. The project must act, and the changelog names the replacement.
+- `type-feat` [e0cbc65c]: A new capability: a minor.
+- `type-fix` [6182a0e9]: A repaired defect: a patch.
+- `type-refactor` [3daad396]: Reorganised without changing behaviour: a patch.
+- `type-docs` [8859cf89]: Text that explains without giving orders: a patch.
+- `type-chore` [ec9ec859]: Upkeep nobody reads or runs: a patch, nothing in the journal.
+- `type-design` [9fd60007]: What you see changes: a minor.
+- `type-specs` [9c657030]: A rule of a specification changes: no level of its own.
+- `type-test` [a9d9df54]: Only the tests change: a patch, nothing in the journal.
+- `type-ci` [c63fc609]: Only the automatic checks and publishing change: a patch, nothing in the journal.
+- `type-style` [959bd433]: Only the layout of the code changes: a patch, nothing in the journal. What you see is `design`.
+- `type-revert` [16ad2541]: A change is undone: a patch. Removing something already published is flagged as breaking.
 - `instruction-typed-as-prose` [a784b3e4]: A commit typed as neutral that changes an agent's instructions is mistyped and non-conforming.
 - `module-at-fault` [25f51ffd]: When a project breaks after taking a version promised to owe nothing, the module is at fault.
 - `scope-without-a-module, two-modules-named` [4356a1f8]: Only the named modules move, at the same level. A commit on an app or a feature moves no number, as intended.
 - `breaking-below-one, minor-below-one-obliges` [60d6cfa1]: Below 1.0.0, a breaking signal raises the minor without reaching 1.0.0, and that minor obliges action as a major does.
 - `commit-decides-breakage` [640b38f6]: If the specs changelog contradicts the commits, the commit decides, and review reconciles both without keeping the last written.
 - `signal-withheld, future-runs-only-owe-no-signal` [b0a74c50]: Without a breaking signal, renaming, removing or changing an instruction a project follows is non-conforming. An effect limited to future runs is exempt.
+- `unlisted-type` [13f906ed]: A commit of a type that is not in the list is non-conforming until the list takes it.

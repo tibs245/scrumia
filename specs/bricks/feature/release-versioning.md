@@ -31,9 +31,11 @@
 
 - `the-module-is-the-unit`: The unit that bumps is the module, never the repository: a project pinning one module is not moved by another's release.
 - `read-off-the-commit`: The bump is read off the commit, not chosen. Two things decide it: the type, and whether the scope names a module.
-- `one-definition-of-the-types` answers `duplication`: Each type's level is in the table of `docs/adr/0017-version-bump-and-commit-signal.md`, the vocabulary's one definition, where a type is admitted. It is cited here and enumerated nowhere, since a second copy is a second definition. The changelog category it carries beside each level is a proposal: the entry is a human's sentence to a consumer.
+- `one-definition-of-the-types` answers `duplication`: The `type-*` lines under `Data` are the one definition of the commit types, each with its level and its changelog category. Every other surface cites them and lists none, since a second copy is a second definition. The category is a proposal: the entry is a human's sentence to a consumer.
+- `types-change-here`: A type is added, changed or withdrawn by changing those lines. The change applies to the commits written after it: no number already published is computed again.
 - `no-module-no-bump`: A bump happens only where the scope names a module. A commit scoped to an app, a feature or the repository moves no number, whatever its type; a change to a spec bumps nothing, since a feature carries no version.
 - `every-named-module-and-no-other`: A commit naming several modules bumps every module it names, at the same level, and no other. Inferring the modules from the paths touched would bump modules whose only change is their own version line.
+- `specs-type-names-no-module`: A `specs` commit is scoped to a feature or to `repo`, never to a module, so that no commit is both a bump and none.
 - `type-against-the-surface`: The type is chosen against the published surface, not against the files touched. A change that adds something a project can use is a feature; one that makes existing behaviour do what it was already meant to do is a fix; the types that move nothing a consumer reads or runs are for changes that do exactly that. Editing what a skill instructs is never one of those.
 - `enforced-by-nothing`: Known limit: no validator reads a commit message, no script derives a number, and no release run exists. Until a gate does, conformance is a habit, and a module's version is moved by whoever edits its manifest.
 
@@ -59,10 +61,25 @@
 - `minor`: Promises that something is available that was not, or something the project sees changed, and that nothing it already does stops working. The project owes nothing, and reads the changelog to learn what moved.
 - `major`: Says that something the project depends on changed shape. The project acts; the changelog names the change and its replacement.
 
+### from-commits
+
+- `type-feat`: `feat`, a capability the module did not have. Minor. Filed under `Added`.
+- `type-fix`: `fix`, a defect in behaviour that already existed. Patch. Filed under `Fixed`.
+- `type-refactor`: `refactor`, the shape changed and the behaviour did not. Patch. Filed under `Changed`.
+- `type-docs`: `docs`, prose that describes without instructing, such as a README or a rationale. Patch. Filed under `Changed`.
+- `type-chore`: `chore`, tooling and housekeeping, nothing a consumer reads or runs. Patch. No entry.
+- `type-design`: `design`, what a user sees changes: a token, a component, a page. Minor. Filed under `Changed`.
+- `type-specs`: `specs`, a rule under the specs root changes. No level, since a spec carries no version. No module entry: a project that keeps a spec changelog writes it there.
+- `type-test`: `test`, only tests and what runs them change. Patch. No entry.
+- `type-ci`: `ci`, only the automation that checks or publishes changes. Patch. No entry.
+- `type-style`: `style`, only the layout of the source changes, neither what runs nor what is seen. Patch. No entry. A change in what a user sees is `design`.
+- `type-revert`: `revert`, an earlier commit is undone. Patch. Filed under `Removed` or `Changed`, with no entry where what it undoes was never released. Taking away something released owes the breaking signal; bringing back something removed is typed as what it brings.
+
 ## Criteria
 
 - `instruction-typed-as-prose` (nominal) [AC-1] proves `type-against-the-surface`: Given a commit typed as one that moves nothing a consumer reads or runs (prose, housekeeping, a reshaping) whose diff changes what a skill instructs an agent to do, when it is checked, then the type is wrong and the commit non-conforming: the type had to be the one whose level matches what the change does to the published surface. Test: none automated. The commit is read against its diff.
 - `module-at-fault` (nominal) [AC-2] proves `under-stated-is-a-defect`, `published-surface`: Given a module released at a level whose promise is "nothing owed", when a project that already used it takes the update and one of its config keys, skill names, contract keys, invoked script paths or skill instructions no longer works, then the module is at fault, not the project, and the release should have carried the level that obliges one, read through the shift below `1.0.0`. Being named or behaving differently is not by itself "no longer works". Test: none automated. The manifest, the changelog and the commits are read.
+- `unlisted-type` (limit) proves `one-definition-of-the-types`, `types-change-here`: Given a commit typed with a word that no `type-*` line gives, `perf` for one, when it is checked, then it is non-conforming until the line is added here. Test: none automated. The commit is read.
 - `scope-without-a-module` (limit) [AC-3] proves `no-module-no-bump`: Given a commit with a level-bearing type whose scope names an app, a feature under the specs root or the repository, when versions are derived, then no module's version moves, and that is the correct outcome rather than a change that went unversioned. Test: none automated. The commit is read.
 - `two-modules-named` (limit) [AC-4] proves `every-named-module-and-no-other`, `the-module-is-the-unit`: Given one atomic change across two modules, both named in its scope, when versions are derived, then exactly those two bump, at the same level, and no module moves for merely sitting in the same repository. Test: none automated. The commit and the manifests are read.
 - `breaking-below-one` (limit) [AC-5] proves `shifted-below-one`, `reaching-one-lifts-the-shift`: Given a module at `0.4.0` and a commit carrying the breaking signal, when its next version is derived, then it is `0.5.0` and not `1.0.0`, which is a per-module decision nothing about this change makes. Test: none automated. The manifest is read.
