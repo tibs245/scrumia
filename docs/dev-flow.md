@@ -135,6 +135,6 @@ Everywhere else, the agents move forward on their own. If the human ends up doin
 
 It cannot be automated within one session: a subagent cannot spawn others, and agent teams are experimental with a single team per session ([ADR-0002](adr/0002-standing-roles.md)).
 
-Two Claude Code sessions on the same repo give the same result — one consumes the current sprint, the other refines the next one. Since state lives in the tracker module and not in session memory, both stay consistent without coordinating.
+Two Claude Code sessions on the same repo give the same result — one consumes the current sprint, the other refines the next one. State lives in the tracker module and not in session memory, so each reads it fresh where it decides. That does not keep the two from colliding: a ticket's column is all that says it is taken, nothing locks or claims it, and when both write to the same card no error comes back and the last write stands ([`last-writer-wins`](../specs/bricks/feature/agent-team.md)).
 
 It is a constraint of the current tooling, not a design choice.

@@ -164,4 +164,4 @@ The active roles and their models, those that were disabled and what the project
 
 These roles are not running processes. They are agent definitions, whose continuity comes from two things: persistent memory at project scale (`memory: project`), and the state kept by the tracker module.
 
-This has a practical consequence: any session rebuilds the context by reading the tracker. Two parallel sessions — one executing, the other scoping — therefore stay consistent without coordinating.
+This has a practical consequence: any session rebuilds the context by reading the tracker. Two parallel sessions — one executing, the other scoping — therefore share what is written there, but nothing locks or claims a ticket: when both write to the same card, the last write stands, with no error ([`last-writer-wins`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)).

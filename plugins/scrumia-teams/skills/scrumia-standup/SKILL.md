@@ -35,7 +35,7 @@ contribution and no agent file is a finding to report, not a role to invent.
 
 ## Step 3 — Bring them up
 
-The roles are not processes waiting to be attached to. Each convocation is a fresh one that rebuilds its context from the tracker, which is exactly why two sessions stay consistent without coordinating.
+The roles are not processes waiting to be attached to. Each convocation is a fresh one that rebuilds its context from the tracker, so a second session sees what the first has written there. Nothing stops both from writing to the same card: the last write stands, with no error ([`last-writer-wins`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)).
 
 Spawn each enabled role by its agent type — `scrumia-teams:scrumia-manager` and its siblings.
 

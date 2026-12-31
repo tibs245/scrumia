@@ -283,6 +283,6 @@ If the session ends first, say in your last message that the check is still to b
 
 This can't be automated within one session: a subagent can't spawn others, and agent teams are experimental with a single team per session.
 
-In practice, two Claude Code sessions on the same repo give the same result — one consumes the current sprint, the other refines the next one with the manager. Since the living state is in the tracker module and not in session memory, the two stay consistent without coordinating.
+In practice, two Claude Code sessions on the same repo give the same result — one consumes the current sprint, the other refines the next one with the manager. The living state is in the tracker module and not in session memory, so each reads it fresh where it decides. That does not keep the two from colliding: a ticket's column is all that says it is taken, nothing locks or claims it, and when both write to the same card no error comes back and the last write stands ([`last-writer-wins`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/agent-team.md)).
 
 It's a constraint of the current tooling, not a design choice. See `docs/adr/0002-standing-roles.md`.
