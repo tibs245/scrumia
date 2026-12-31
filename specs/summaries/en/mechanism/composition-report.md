@@ -2,7 +2,7 @@
 - `unmet-dependencies-elsewhere` [ed7fdb61]: Not covered here: an installed module that lacks something it needs.
 - `read-never-remembered, checked-against-the-runtime` [436b42a1]: The modules a project and its apps chose are read from its configuration, never from memory, then checked against what the machine has.
 - `each-source-in-its-place, every-scope-and-folder` [e00318c8]: A shared or local module is looked for in its own folder, not among installed ones. The modules of each app are checked too.
-- `closes-by-running-the-script` [f2083476]: Skills that show the modules end by running the status script, without retyping its table.
+- `closes-by-running-the-script` [12038ab9]: Skills that show the modules end by running the status script, without retyping its table. It also lists the paths that are part of the product and are no app.
 - `reporting-is-not-resolving` [23322674]: Nothing calls the script to find out who provides what, and it never resolves a name for an agent.
 - `two-streams` [78a38c5e]: The script writes the configuration to standard output, unchanged, and the state of your machine to standard error.
 - `four-signals` [35cc14f5]: A declared module counts as absent when its entry is missing, disabled, from another project, or its folder is gone.

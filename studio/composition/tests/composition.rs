@@ -181,6 +181,10 @@ fn what_is_no_app_is_listed_when_the_project_says_so() {
     };
     assert_eq!(status("project: {name: shop, extra_paths: [docs, prompts]}\nmodules: {}\n"), ("docs prompts".into(), true));
     assert_eq!(status("project: {name: shop}\nmodules: {}\n"), (String::new(), false));
+
+    let shop = Shop::of("lone-word", "project: {extra_paths: docs}\nmodules: {}\n");
+    let read = Configuration::read(&shop.place()).unwrap();
+    assert!(read.notes.iter().any(|n| n.contains("project.extra_paths takes a list")), "{:?}", read.notes);
 }
 
 /// Before the command, a value that is no mapping was answered with nothing and a success.

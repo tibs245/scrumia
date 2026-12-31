@@ -49,7 +49,12 @@ enum Tone {
 pub fn status(place: &Place, look: &Look, names: Names) -> Result<Answer, Unreadable> {
     let configuration = Configuration::read(place)?;
     let mut page = Page { look, answer: Answer::default() };
-    configuration.retired().into_iter().chain(not_here(place, &configuration)).for_each(|why| page.warn(&why));
+    configuration
+        .retired()
+        .into_iter()
+        .chain(configuration.wrong_extra_paths())
+        .chain(not_here(place, &configuration))
+        .for_each(|why| page.warn(&why));
     page.draw(&configuration);
     if let Some(why) = of_this_machine(place) {
         page.warn(&why);
