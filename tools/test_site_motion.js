@@ -57,6 +57,22 @@ const unseen = () =>
     }));
   }));
 
+  // A preset is a control, not an effect: asking for less movement keeps it.
+  for (const name of ["compose.html", "fr/compose.html"]) {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const composer = await context.newPage();
+    await composer.goto(`file://${join(site, name)}`);
+    const config = () => composer.evaluate(() => document.querySelector("#composer").innerText);
+    const found = [];
+    if (await composer.locator(".preset").first().isVisible()) {
+      const before = await config();
+      await composer.click('[data-preset="solo"]');
+      if ((await config()) === before) found.push("applies nothing");
+    } else found.push("hidden");
+    check(`less movement, ${name}: a preset is offered and applies`, found);
+    await context.close();
+  }
+
   // The window of the studio slides when asked, and says where one is.
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(`file://${join(site, "studio.html")}`);

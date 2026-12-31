@@ -1002,7 +1002,7 @@ tbody tr:last-child td { border-bottom: 0; }
  */
 
 .presets { display: none; }
-.js .presets {
+.has-js .presets {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   margin: 0 0 var(--space-2);
 }

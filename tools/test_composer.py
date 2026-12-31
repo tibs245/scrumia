@@ -396,6 +396,9 @@ def test_ac11_the_free_entry_is_the_only_thing_gated_on_script() -> None:
     arrows = ".has-js .window-moves"
     check("the arrows of the studio window are the one gate outside the composer", gated.count(arrows) == 1)
     gated.remove(arrows)
+    presets = ".has-js .presets"
+    check("the presets are the other capability behind it", gated.count(presets) == 1)
+    gated.remove(presets)
     check("the capability gate is used", bool(gated))
     # The class, not the instances: anything else put behind this gate later fails
     # here, because the six rows and the known additions must keep working alone.
@@ -430,6 +433,21 @@ def test_ac11_the_free_entry_is_the_only_thing_gated_on_script() -> None:
               any("key-entry-label" in e["class"] for e in c.additions))
 
 
+def test_no_control_is_gated_on_the_motion_class() -> None:
+    print("`.js` may hide or move pixels, never give back a control")
+    css = re.sub(r"/\*.*?\*/", "", STYLE_CSS.read_text(encoding="utf-8"), flags=re.DOTALL)
+    hidden, revealed = set(), set()
+    for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        for selector in (s.strip() for s in selectors.split(",")):
+            if re.search(r"(?<![\w-])(display:\s*none|visibility:\s*hidden)", body):
+                hidden.add(selector)
+            elif selector.startswith(".js ") and re.search(r"(?<![\w-])(display|visibility):", body):
+                revealed.add(selector[len(".js "):])
+    check("no rule under `.js` shows what is otherwise hidden",
+          not hidden & revealed, str(sorted(hidden & revealed)))
+    check("the presets are shown to any reader with a script", ".has-js .presets {" in css)
+
+
 def main() -> int:
     for test in (test_ac3_install_block_matches_the_rows,
                  test_ac3_config_block_matches_the_rows,
@@ -440,7 +458,8 @@ def main() -> int:
                  test_ac9_the_additions_block_is_a_shelf_not_an_eighth_row,
                  test_ac10_the_visitors_own_module_reaches_the_config_and_only_the_config,
                  test_ac10_a_key_with_no_source_is_refused,
-                 test_ac11_the_free_entry_is_the_only_thing_gated_on_script):
+                 test_ac11_the_free_entry_is_the_only_thing_gated_on_script,
+                 test_no_control_is_gated_on_the_motion_class):
         test()
     print()
     if FAILURES:
