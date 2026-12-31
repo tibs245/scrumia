@@ -228,11 +228,12 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
 }
 
 /// Opens a link in the person's own browser, where their sessions are. Only a link the
-/// project or its modules name, a page of a module of ScrumIA, a ticket on screen or a pull request: the page cannot have any other
+/// project or its modules name, a page of ScrumIA or of one of its modules, a ticket on screen or a pull request: the page cannot have any other
 /// address opened.
 #[tauri::command(async)]
 fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
     if !github::NEW_KEYS.contains(&address.as_str())
+        && address != scrumia_spec::tools::INSTALLING
         && !offer::holds(&address)
         && !seen.holds(&address)?
         && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address)
@@ -627,7 +628,7 @@ fn forget_github_key() -> Result<(), String> {
     key::forget()
 }
 
-/// The commands this machine has among those the studio runs, and what to type for the others.
+/// The commands this machine has among those the studio or the agents run, and what to type for the others.
 #[tauri::command(async)]
 fn tools() -> Vec<scrumia_spec::tools::Tool> {
     scrumia_spec::tools::all()

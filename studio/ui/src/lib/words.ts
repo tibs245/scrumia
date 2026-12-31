@@ -97,11 +97,17 @@ export const FR: Record<string, string> = {
     "Garde l'historique. Sans lui\u00a0: pas de branches, rien d'enregistré, rien d'envoyé.",
   "Finds, installs and updates the modules, and translates a decision when you ask.":
     "Trouve, installe et met à jour les modules, et traduit une décision quand vous le demandez.",
+  "The command of the agents": "La commande des agents",
+  "Your agents need it to find the modules, read their settings and check the specs. The studio works without it.":
+    "Vos agents en ont besoin pour trouver les modules, lire leurs réglages et vérifier les specs. Le studio marche sans.",
+  "How to install it, for each system": "Comment l'installer, pour chaque système",
+  "Your agents also need the command `scrumia` to read these modules. It is installed apart.":
+    "Vos agents ont aussi besoin de la commande `scrumia` pour lire ces modules. Elle s'installe à part.",
   "Not found": "Introuvable",
   "Too old": "Trop ancien",
   "Type this in a terminal, then come back here:": "Tapez ceci dans un terminal, puis revenez ici\u00a0:",
-  "Version 2.38 or a later one is needed. Type this in a terminal, then come back here:":
-    "Il faut la version 2.38 ou une plus récente. Tapez ceci dans un terminal, puis revenez ici\u00a0:",
+  "Version {version} or a later one is needed. Type this in a terminal, then come back here:":
+    "Il faut la version {version} ou une plus récente. Tapez ceci dans un terminal, puis revenez ici\u00a0:",
   "Read the project you open": "Lire le projet que vous ouvrez",
   "Its specs, its settings and its documentation, the modules Claude Code installed, and the folders you name in its settings. Nothing else.":
     "Ses specs, ses réglages et sa documentation, les modules installés par Claude Code, et les dossiers que vous nommez dans ses réglages. Rien d'autre.",

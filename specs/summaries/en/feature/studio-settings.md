@@ -7,6 +7,7 @@
 - `measure` [52532ea5]: Nothing measures it today: ask whether people still open the configuration by hand.
 - `installs-then-writes, failed-installation-writes-nothing` [27eb266e]: Adding a module installs it, then writes it in the configuration. If the installation fails, nothing is written and the reason shows.
 - `missing-ones-in-one-click, without-the-button, all-that-is-missing` [2dcbb8af]: One click installs all the modules this machine lacks. You can also copy the commands, or a prompt for your agent.
+- `command-told-with-them, without-the-command` [7c4eff68]: If the command `scrumia` is missing too, you are told there: your agents need it to read the modules, and the line to type is beside.
 - `one-line-at-a-time, unreadable-configuration-stays` [80a05ed9]: A change touches only its own lines. A file the studio does not understand is left as it is.
 - `official-ones-only` [d05745aa]: Only ScrumIA modules are added and set up on this screen. Every module can be updated.
 - `nothing-is-sent` [524cd254]: What you change stays in the project until you share it.

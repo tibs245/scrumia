@@ -1,7 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
 import { plural, t } from "~/lib/language";
 import { useProject } from "~/lib/model";
-import { useInstallModules } from "~/lib/queries";
+import { toolQueries, useInstallModules } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import type { Finding } from "~/lib/types";
 import { live } from "~/lib/window";
@@ -9,7 +10,8 @@ import { Button } from "~/ui/controls";
 import { Fold } from "~/ui/Fold";
 import { Panel, Row, Stack } from "~/ui/layout";
 import { OriginTag } from "~/ui/Marks";
-import { Soft } from "~/ui/text";
+import { Prose, Soft } from "~/ui/text";
+import { Cure } from "./machine/Cure";
 import { CONFIG } from "./project/modules";
 import { ToCopy } from "./ToCopy";
 
@@ -19,6 +21,8 @@ export const isAbsence = (f: Finding) => /^`[^`]+` is not installed on this mach
 /** What the project runs and this machine lacks: one click for the modules of ScrumIA, or what to type or to ask. */
 export function MissingModules() {
   const { folders } = useProject().data;
+  const { data: tools } = useQuery(toolQueries.all());
+  const command = tools?.find((x) => x.name === "scrumia" && x.state !== "ready");
   const install = useInstallModules({
     onSuccess: () => say(t("Installed on this machine. A session of Claude Code that was already open has to be started again.")),
     onError: failed,
@@ -78,6 +82,14 @@ export function MissingModules() {
         <Fold title={t("With your agent")} open={!ours.length} data-ask-agent="">
           <ToCopy prose text={prompt} name={t("Copy the prompt")} says={t("The prompt is copied. Paste it to your agent.")} />
         </Fold>
+        {command && (
+          <Stack gap={2} data-tool={command.name} data-state={command.state}>
+            <p>
+              <Prose>{t("Your agents also need the command `scrumia` to read these modules. It is installed apart.")}</Prose>
+            </p>
+            <Cure tool={command} />
+          </Stack>
+        )}
       </Stack>
     </Panel>
   );
