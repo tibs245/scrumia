@@ -11,7 +11,7 @@
 - `vocabulary-is-written-once` [e0955b33]: The commit types are written once, in the versioning rules, and the families of names once, in a repository decision.
 - `one-list-three-uses` [fece5150]: The same types name the branch and title the pull request, so no branch prefix sits outside that list.
 - `one-commit-per-scope` [f2f09ad1]: A commit touching several scopes is split into one per scope by default. Where that makes no sense, it lists its scopes comma-separated, from any family.
-- `only-modules-bump` [31b2b82b]: Only the module tokens named bump, at the level the decision sets. An app, feature or repo token alongside adds nothing.
+- `only-modules-bump` [ab3fbd5d]: Only the module tokens named bump, at the level the versioning rules set. An app, feature or repo token alongside adds nothing.
 - `star-is-an-escape-hatch` [86fbdbb5]: The asterisk is not a family: it says a commit touches too many scopes to name each. A judgement, with no fixed threshold, often past three.
 - `star-hides-no-module` [e3dfb4f7]: The asterisk derives no bump and never stands for a module: each module changed is named, comma-separated, even alongside it.
 - `every-commit-references-its-item` [14eb6836]: Every commit on a branch references its ticket. Redundancy is fine, omission is not: a partial lookup reads complete, worse than an empty one.
@@ -22,5 +22,5 @@
 - `partial-references-refused` [e2d479b4]: A branch citing its ticket in only some commits is non-conforming. Citing every commit is redundant, not wrong.
 - `own-branch-only` [47c10f59]: A rewrite is allowed on the ticket's own branch, run by its executor, and refused on the default branch or one another run reads.
 - `two-namespaces-in-one-commit` [753b26f5]: An indivisible commit touching a repository file and an app file carries both scopes, comma-separated, without refusal.
-- `bump-from-the-module-token` [a35e097c]: When a scope lists a module with an app, feature or repo, only the named module bumps, at the level the decision sets.
+- `bump-from-the-module-token` [ee5c440e]: When a scope lists a module with an app, feature or repo, only the named module bumps, at the level the versioning rules set.
 - `star-past-three` [c112a3f4]: Past three scopes, a lone asterisk is allowed and bumps no version. A module that must bump is named beside it.

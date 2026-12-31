@@ -15,7 +15,7 @@
 - `files-by-their-title` [c15f5a32]: What is not recorded is listed by title, and you choose what goes in.
 - `start-from-a-title` [57e13386]: You say in plain words what you will work on. The name of the branch follows.
 - `always-in-sight` [6d06047e]: Your branch always shows in colour in the menu. One click to change it or start one.
-- `kind-in-the-name` [9472d053]: You say what the branch is for: specs, a feature, a bug… Its name starts with that word, like `specs/`.
+- `kind-in-the-name` [8e7aeaa7]: You say what the branch is for: specs, a feature, a bug… Its name starts with that word, like `specs/`. The studio offers only some of the types.
 - `where-it-starts, named-and-placed` [d8578b26]: A branch starts from everyone's, or from yours to go on.
 - `one-card-to-share, aimed-at-another` [fea61399]: Receiving, sending and proposing are in one card. There you choose the branch you aim at.
 - `filled-to-be-corrected, in-sight-and-filled` [0bffa923]: The texts to write are already filled from what changes. You only correct them.

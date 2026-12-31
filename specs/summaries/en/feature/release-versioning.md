@@ -37,7 +37,7 @@
 - `type-test` [a9d9df54]: Only the tests change: a patch, nothing in the journal.
 - `type-ci` [c63fc609]: Only the automatic checks and publishing change: a patch, nothing in the journal.
 - `type-style` [959bd433]: Only the layout of the code changes: a patch, nothing in the journal. What you see is `design`.
-- `type-revert` [16ad2541]: A change is undone: a patch. Removing something already published is flagged as breaking.
+- `type-revert` [65839249]: A change never published is undone: a patch, nothing in the journal. Undoing a published one takes the type of its real effect, flagged as breaking only if something breaks.
 - `instruction-typed-as-prose` [a784b3e4]: A commit typed as neutral that changes an agent's instructions is mistyped and non-conforming.
 - `module-at-fault` [25f51ffd]: When a project breaks after taking a version promised to owe nothing, the module is at fault.
 - `scope-without-a-module, two-modules-named` [4356a1f8]: Only the named modules move, at the same level. A commit on an app or a feature moves no number, as intended.
