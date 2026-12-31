@@ -4,7 +4,7 @@ use crate::json::{given, mapping, plain, text};
 use crate::place::Place;
 use crate::yaml;
 use serde_json::{Map, Value};
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 
 /// Three forms have existed. The first that is there is the one read, so that a half-migrated
 /// file never comes to nothing.
@@ -181,7 +181,7 @@ impl Configuration {
 
     fn on_its_form(&self) -> Vec<String> {
         let file = self.file.display();
-        let mut notes: Vec<String> = self.retired().into_iter().collect();
+        let mut notes: Vec<String> = self.retired().into_iter().chain(self.wrong_extra_paths()).collect();
         if self.shape == Shape::Nothing {
             notes.push(format!("warning: {file} declares no 'modules:' — this composition is empty, so every register renders empty"));
         }
@@ -222,6 +222,30 @@ impl Configuration {
     pub fn extra_paths(&self) -> Vec<&str> {
         let all = self.whole.get("project").and_then(|p| p.get("extra_paths")).and_then(Value::as_array);
         all.into_iter().flatten().filter_map(Value::as_str).collect()
+    }
+
+    /// What `project.extra_paths` says that is not what it takes.
+    pub(crate) fn wrong_extra_paths(&self) -> Option<String> {
+        let said = self.whole.get("project").and_then(|p| p.get("extra_paths")).filter(|v| !v.is_null())?;
+        let inside = |path: &str| {
+            let mut depth = 0;
+            Path::new(path).components().all(|c| match c {
+                Component::Normal(_) => {
+                    depth += 1;
+                    true
+                }
+                Component::ParentDir => {
+                    depth -= 1;
+                    depth >= 0
+                }
+                Component::CurDir => true,
+                Component::RootDir | Component::Prefix(_) => false,
+            })
+        };
+        let good = said.as_array().is_some_and(|all| all.iter().all(|v| v.as_str().is_some_and(inside)));
+        (!good).then(|| {
+            format!("warning: {}: project.extra_paths takes a list of paths inside the project, such as [docs]", self.file.display())
+        })
     }
 
     fn of_project(&self, key: &str) -> &str {
