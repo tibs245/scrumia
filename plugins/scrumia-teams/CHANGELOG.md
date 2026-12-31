@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Fixed
+- `scrumia-sprint`, `scrumia-standup` and `scrumia-team-setup` no longer say that two sessions stay
+  consistent without coordinating. Nothing locks or claims a ticket beyond its column: when both write to the
+  same card, the last write stands, with no error. Do not give two sessions the same ticket.
 
 ## [0.8.0] - 2026-12-30
 ### Changed
