@@ -229,3 +229,9 @@ The generated pages are committed; CI rebuilds and fails if they drift. The `.gi
 Design settled, working skeleton, **not yet proven on a real project**. The next milestone is a pilot — see [the roadmap](docs/roadmap.md) for the questions it must answer.
 
 One point deserves flagging: as long as a single module fills a slot, nothing proves that slot is truly replaceable. Writing a second `tracker` module is the real test of the architecture.
+
+## Licence, and no warranty
+
+[MIT](LICENSE): free and open source, for work too, as long as its notice stays with it. ScrumIA is provided as it is, without warranty of any kind. No result is promised, and its authors are not liable for what comes of its use. What your agents write stays yours to read and check. This is a summary: only the text of the licence counts.
+
+Made and maintained by [Thibault Barske (tibs245)](https://github.com/tibs245). An independent project, neither affiliated with Anthropic nor endorsed by it. A problem or a question: [the issues](https://github.com/tibs245/scrumia/issues).

@@ -17,3 +17,4 @@
 - `slides-on-demand, follows-the-window` [b00c0268]: La fenêtre glisse quand vous le demandez, jamais seule. Souris, doigt et clavier marchent.
 - `says-where-one-is` [eba1d24a]: La barre dit quel écran vous voyez, et combien il y en a.
 - `readable-when-projected` [943ab66c]: La fenêtre est assez grande pour être lue par toute une salle.
+- `step-by-step, installed-by-following` [07001290]: Pour chaque système, les étapes du fichier au premier projet, puis comment le mettre à jour, l'enlever et le vérifier.

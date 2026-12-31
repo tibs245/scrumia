@@ -33,11 +33,13 @@
 
 - `release-page`: Every download leads to the latest release on GitHub, where the files and their checksums are. The site hosts none and names no version number in a link.
 - `which-file`: A table says, for each system, how the name of its file ends and what to do the first time.
+- `step-by-step`: For Windows, a Mac and Linux, the page gives the steps from the file to the first project, then how to update, how to remove it, and how to check the file with its sum.
 - `honest-about-the-state` answers `security`: The page says that the files are not signed, that the system may warn, and which systems were tried. It is corrected the day one of these changes.
 - `agents-command-too`: The command agents need is on the same page of GitHub, and the section says so: the studio alone does not let them check specs.
 
 ## Criteria
 
+- `installed-by-following` (nominal) proves `step-by-step`: Given somebody with the file of their system, when they follow its steps, then the studio opens on their project. Test: none automated. Followed by a person on each system.
 - `finds-the-file` (nominal) proves `one-window-ten-needs`, `release-page`, `which-file`: Given a visitor on Windows, on a Mac or on Linux, when they reach the end of the page, then they know which file to take and one click opens the page holding it. Test: none automated. Checked by a person once a release is published.
 - `names-match-the-release` (limit) proves `which-file`, `agents-command-too`: Given the files `.github/workflows/release.yml` gathers, when their names are compared with the table, then each system finds its own. Test: `tools/test_build_site.py`, `test_the_files_named_are_the_ones_released`.
 - `pictures-in-every-form` (limit) proves `real-screens`: Given a picture of the page, when its files are looked for, then it exists in both languages and both themes. Test: `tools/test_build_site.py`, `test_every_picture_exists`.

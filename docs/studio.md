@@ -24,6 +24,7 @@ It works on files in the repository. No server, no account, nothing leaves the m
 | Go back | **Previous**, at the top: it names the page you came from |
 | Agree on what two apps send each other | **Contracts and data**: each field with its type and its limits, the reasons to refuse, the examples that become tests |
 | See what a change reaches | **Relations**: the features, the apps, the contracts, what goes round in a circle, and what to do first |
+| Know which version you have, or ask for help | **About**, at the foot of the menu |
 | Tell what is not everyone's yet | The marks “Not recorded” and “New on this branch”, wherever you read, and the button that keeps nothing else |
 | Follow what a person goes through | **Journeys**: every path on one screen, the good one, the ones that go wrong and the detours |
 | Answer what the agents ask | **To do**, then the question: the situation, the answer advised, the reasons |
@@ -72,6 +73,54 @@ Two programs, on [the releases page](https://github.com/tibs245/scrumia/releases
 | Linux | `.AppImage`, `.deb` or `.rpm` | make the `.AppImage` executable |
 
 The files are not signed yet, which is why the system may warn. `SHA256SUMS`, beside them, tells whether a file arrived whole. On Windows and on a Mac, each version is opened by a machine before it comes out, not yet used by people: [say what you see](https://github.com/tibs245/scrumia/issues) on another one.
+
+#### Windows
+
+1. Open the `-setup.exe`. If Windows warns, “More info”, then “Run anyway”.
+2. Follow the installer: the licence, the folder, then “Install”. It asks for no administrator account.
+3. Open ScrumIA Studio from the Start menu, and choose the folder of your project.
+
+To update, install the newer file over it. To remove it: Settings, “Apps”, “Installed apps”.
+
+#### Mac
+
+1. Open the `.dmg`, and drag ScrumIA Studio into Applications. One file serves Apple and Intel processors.
+2. Open it from Applications. If macOS refuses: System Settings, “Privacy & Security”, then “Open Anyway”, once.
+3. Choose the folder of your project.
+
+To update, drag the newer one over it. To remove it, put it in the Bin.
+
+#### Linux
+
+In the folder of the file, on a system from 2022 or later. Debian, Ubuntu and Mint:
+
+```bash
+sudo apt install ./ScrumIA.Studio_*_amd64.deb
+```
+
+Fedora, and others with `dnf`:
+
+```bash
+sudo dnf install ./ScrumIA.Studio-*.x86_64.rpm
+```
+
+Any other, with nothing to install:
+
+```bash
+chmod +x ScrumIA.Studio_*_amd64.AppImage && ./ScrumIA.Studio_*_amd64.AppImage
+```
+
+To update, do the same with the newer file. To remove it, use the software manager of your system, or delete the AppImage.
+
+#### Checking the file
+
+With `SHA256SUMS` beside it: `sha256sum --ignore-missing -c SHA256SUMS` on Linux, `shasum -a 256 --ignore-missing -c SHA256SUMS` on a Mac. On Windows, `Get-FileHash` gives the number to compare with its line.
+
+#### Which version you have
+
+**About**, at the foot of the menu, gives it with its date, the help, the licence, and a button that asks GitHub whether a later one is out. Nothing is asked before you press it, and nothing is installed by itself.
+
+### The command
 
 **The command**, `scrumia`, which agents and checks need. One line installs it, and the same line updates it.
 

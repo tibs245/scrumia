@@ -255,7 +255,47 @@
     <span class="note-title">À savoir</span>
     <p>Ces fichiers ne sont pas encore signés : c'est pourquoi votre système peut prévenir. Chaque version est ouverte par une machine sous Windows et sur Mac avant de sortir, mais peu de gens l'y ont encore utilisée : <a href="https://github.com/tibs245/scrumia/issues">dites-nous ce que vous voyez</a>.</p>
   </div>
-  <h3>Pour vos agents</h3>
+</section>
+
+<section id="install">
+  <h2>L'installer, étape par étape</h2>
+  <p>Trois étapes sous Windows ou sur Mac, une ligne ou deux sous Linux. Windows ne demande pas de compte administrateur.</p>
+  <h3 id="install-windows">Windows</h3>
+  <ol>
+    <li>Téléchargez le fichier et ouvrez-le. Si Windows prévient, choisissez « Informations complémentaires », puis « Exécuter quand même ».</li>
+    <li>Suivez l'installateur : la licence, le dossier, puis « Installer ».</li>
+    <li>Ouvrez ScrumIA Studio depuis le menu Démarrer, et choisissez le dossier de votre projet.</li>
+  </ol>
+  <p>Pour mettre à jour, installez le nouveau fichier par-dessus. Pour l'enlever : Paramètres, « Applications », « Applications installées ».</p>
+  <h3 id="install-mac">Mac</h3>
+  <ol>
+    <li>Ouvrez l'image, et glissez ScrumIA Studio dans Applications. Le même fichier sert aux processeurs Apple et Intel.</li>
+    <li>Ouvrez-le depuis Applications. Si macOS refuse, allez dans Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même » : une fois suffit.</li>
+    <li>Choisissez le dossier de votre projet. macOS peut demander si le studio a le droit de lire Documents ou le Bureau : dites oui si votre projet s'y trouve.</li>
+  </ol>
+  <p>Pour mettre à jour, glissez le nouveau par-dessus. Pour l'enlever, mettez-le à la Corbeille.</p>
+  <h3 id="install-linux">Linux</h3>
+  <p>Il faut un système de 2022 ou plus récent. Dans le dossier du fichier, tapez les lignes de votre système, puis ouvrez ScrumIA Studio depuis vos applications.</p>
+  <p>Debian, Ubuntu, Mint</p>
+<pre><code>sudo apt install ./ScrumIA.Studio_*_amd64.deb</code></pre>
+  <p>Fedora et les autres avec <code>dnf</code></p>
+<pre><code>sudo dnf install ./ScrumIA.Studio-*.x86_64.rpm</code></pre>
+  <p>Tout autre système, sans rien installer : la dernière ligne l'ouvre</p>
+<pre><code>chmod +x ScrumIA.Studio_*_amd64.AppImage
+./ScrumIA.Studio_*_amd64.AppImage</code></pre>
+  <p>Pour mettre à jour, refaites de même avec le nouveau fichier. Pour l'enlever, passez par le gestionnaire de logiciels de votre système, ou supprimez l'AppImage.</p>
+  <h3 id="check">Vérifier le fichier reçu</h3>
+  <p>Prenez <code>SHA256SUMS</code> sur la même page, mettez-le à côté de votre fichier, puis comparez. Cela montre que le fichier est arrivé entier, pas qui l'a fait.</p>
+<pre><code># Linux
+sha256sum --ignore-missing -c SHA256SUMS
+# Mac
+shasum -a 256 --ignore-missing -c SHA256SUMS</code></pre>
+  <p>Sous Windows, comparez ceci avec la ligne de votre fichier</p>
+<pre><code>Get-FileHash .\ScrumIA.Studio_*_x64-setup.exe</code></pre>
+</section>
+
+<section id="agents">
+  <h2>Pour vos agents</h2>
   <p>Les agents lisent les mêmes specs avec une petite commande, <code>scrumia</code>. Elle est sur la même page, pour Linux ARM aussi, et <a href="https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it">une ligne l'installe</a> sur chaque système. Sans elle, les specs restent des fichiers lisibles, mais rien ne les vérifie.</p>
   <p><a href="https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it">Construire les deux vous-même</a></p>
 </section>
@@ -264,7 +304,7 @@
 
 <footer>
   <div class="footer-inner">
-    <span>ScrumIA, une façon de travailler parmi d'autres. Libre, sous licence MIT.</span>
+    <span>ScrumIA, une façon de travailler parmi d'autres. Libre, sous licence MIT, sans garantie.</span>
     <span><a href="https://github.com/tibs245/scrumia/releases/latest">Télécharger</a> · <a href="about.html">À propos</a> · <a href="https://github.com/tibs245/scrumia">Dépôt</a> · <a href="https://github.com/tibs245/scrumia/tree/main/docs/adr">Décisions</a></span>
     <span>ScrumIA est un projet indépendant, non affilié à Anthropic, ni sponsorisé ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.</span>
   </div>

@@ -15,3 +15,4 @@
 - `slides-on-demand, follows-the-window` [ceddcdbb]: The window slides when you ask, never by itself. Mouse, finger and keyboard all work.
 - `says-where-one-is` [40f6f789]: The bar says which screen you see, and how many there are.
 - `readable-when-projected` [d189d2ae]: The window is large enough to be read by a whole room.
+- `step-by-step, installed-by-following` [72717ed2]: For each system, the steps from the file to your first project, then how to update, remove and check it.
