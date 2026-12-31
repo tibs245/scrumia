@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.9.0] - 2026-12-31
 ### Added
 - A label per feature on tickets, `f/checkout` for `feature/checkout`, to filter the board. `scrumia-refine`
   creates and puts it, then tells you when an open ticket of the same feature asks for the same thing.
@@ -21,8 +23,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
   `CLAUDE.md` states for the paths that are no app.
 
 ### Fixed
-- `scrumia-board bugs` no longer takes a feature label such as `f/bug-report` for a bug, with a `scrumia`
-  command built after this change.
+- `scrumia-board bugs` no longer takes a feature label such as `f/bug-report` for a bug, with `scrumia` 1.2.0
+  or later.
 - `scrumia-refine` asks you before touching a ticket whose card is past `ready`, and no longer sends
   that card back on its own. With nobody to ask, it changes nothing.
 - `scrumia-refine` stops when the ticket does not exist or GitHub cannot be reached, instead of going

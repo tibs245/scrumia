@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.8.1] - 2026-12-31
 ### Changed
 - `scrumia-sprint` and `scrumia-sprint-fast` name a ticket branch with the commit types of the
   release-versioning spec, which now also admits `test`, `ci`, `style` and `revert`.

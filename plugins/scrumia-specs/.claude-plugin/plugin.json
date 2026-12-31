@@ -1,7 +1,7 @@
 {
   "name": "scrumia-specs",
   "description": "The specs slot — specs as small files that include each other, criteria written before the code. Also one directory per feature, for the projects that began that way.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": {
     "name": "tibs245"
   },
