@@ -9,7 +9,7 @@
 - `value` [28dd0e2e]: Le visiteur compose son propre choix et repart avec les commandes pour l'installer.
 - `measure` [c4a465f8]: Pas mesuré : on ne sait pas jusqu'où les visiteurs vont.
 - `what-it-does-not-own` [e5aaa6dc]: Hors champ : ce que ce projet utilise lui-même, les sept étapes et le catalogue des modules. Cet écran applique les règles sans les recopier.
-- `not-executed-by-ci` [8981c406]: Le composeur n'est pas exécuté en intégration continue. Ce qui le vérifie à la place est décrit dans la fonctionnalité de socle.
+- `run-by-ci-in-part` [a609d5c8]: L'intégration continue n'exécute qu'une partie du composeur. Ce qui vérifie le reste est décrit dans la fonctionnalité de socle.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [47f75fe9]: Chaque emplacement peut rester vide, et son prix est dit, sans jamais laisser croire que les agents tombent en panne. Pour le code, vous ne cochez rien. Un emplacement jamais proposé n'est jamais une absence choisie.
 - `additions-are-offered-not-asked` [38aa3c2c]: Les modules sans emplacement sont proposés après les six. N'en choisir aucun reste complet. Le noyau n'en fait pas partie.
 - `no-custom-slot` [e17bd7fe]: Aucun emplacement libre n'existe : une étape propre passe par une consigne dans un registre, sans module.

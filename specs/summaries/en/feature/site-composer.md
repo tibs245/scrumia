@@ -7,7 +7,7 @@
 - `value` [ecc87c1a]: Visitors build their own setup and leave with the commands to install it.
 - `measure` [56c43a64]: Not measured: we do not know how far visitors get.
 - `what-it-does-not-own` [ea703c36]: Not covered: what this project itself uses, the seven steps and the catalogue of modules. This screen applies the rules without copying them.
-- `not-executed-by-ci` [4afcbc4d]: The composer does not run in continuous integration. What checks it instead is described in the site foundation feature.
+- `run-by-ci-in-part` [772db2f9]: Continuous integration runs only part of the composer. What checks the rest is described in the site foundation feature.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [91707514]: Every slot can stay empty, and its cost is said, without ever suggesting that agents break. For the code slot, you tick nothing. A slot you were not asked about is never a chosen absence.
 - `additions-are-offered-not-asked` [418feb3c]: Modules that fill no slot are offered after the six. Choosing none still gives a complete setup. The kernel is not among them.
 - `no-custom-slot` [9bf2ac5f]: No free slot exists: a visitor's own step goes in as a directive in a register, with no module.
