@@ -105,7 +105,8 @@ pub struct Folder {
     pub unkept: Vec<String>,
 }
 
-/// What a branch is for, said by the word its name starts with. `docs/adr/0017` keeps the list.
+/// What a branch is for, said by the word its name starts with. These are the commit types the studio offers;
+/// `specs/bricks/feature/release-versioning.md` defines them all.
 pub const KINDS: [&str; 7] = ["specs", "feat", "fix", "design", "docs", "refactor", "chore"];
 
 /// The last thing recorded on a branch.

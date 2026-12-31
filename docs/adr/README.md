@@ -22,7 +22,7 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0014](0014-roles-ship-with-their-capability.md) | A standing role ships with the module that gives it something to guard | accepted |
 | [0015](0015-scope-measures-reach.md) | The scope axis measures reach, not medium | accepted |
 | [0016](0016-global-feature-index.md) | The specs contract gains a global index; keys stop freezing values | accepted |
-| [0017](0017-version-bump-and-commit-signal.md) | What a version bump promises, and the commit signal it derives from | accepted |
+| [0017](0017-version-bump-and-commit-signal.md) | What a version bump promises, and the commit signal it derives from | accepted — its type vocabulary superseded by [0030](0030-commit-types-live-in-the-spec.md) |
 | [0018](0018-modules-reach-by-name.md) | A module reaches another by a published name, never by a path | accepted — extended by [0020](0020-skill-extension-protocol.md), second mechanism amended by [0022](0022-a-skill-carries-the-doc-it-needs.md) |
 | [0019](0019-extends-replaces-composition-and-practices.md) | `extends` replaces `composition:`, and folds `practices` into it | accepted — its `extends:` key superseded by [0021](0021-modules-keyed-by-source.md) |
 | [0020](0020-skill-extension-protocol.md) | A skill is extended by data, and the table is computed when asked | accepted |
@@ -35,6 +35,7 @@ Each ADR freezes a decision, its reasoning and what was rejected. An accepted AD
 | [0027](0027-specs-as-composed-bricks.md) | Specs are composed of bricks, read by an engine in Rust | accepted |
 | [0028](0028-proposals-live-beside-the-specs.md) | Proposals live beside the specs, declined ones included | accepted — amends [0008](0008-state-lives-in-github.md) |
 | [0029](0029-what-merges-alone-is-two-lists-of-paths.md) | What merges without a person is two lists of paths | accepted — amends [0005](0005-validation-gates.md) |
+| [0030](0030-commit-types-live-in-the-spec.md) | The commit types live in the release-versioning spec | accepted |
 
 ## Scope of the decisions
 
@@ -50,7 +51,7 @@ Not all carry the same weight. Some commit the whole project, others commit only
 | **The `design` module** | 0014 (a role ships with its capability) |
 | **The `implementation` slot, plus `scrumia-core`** | 0011 (rules hierarchy — it argues in the vocabulary of its date; 0024 retired that word without rewriting the record) |
 | **The `specs` module, plus its consumers (`tracker`, `discovery`, `team`) and `scrumia-core`** | 0016 (specs contract, superseding 0012) |
-| **The project** — every module it ships, and every project consuming one | 0017 (what a version bump promises, and the commit signal) |
+| **The project** — every module it ships, and every project consuming one | 0017 (what a version bump promises, and the commit signal), 0030 (where its types are defined) |
 | **The project** — every module it ships | 0018 (a module reaches another by name, refining 0009) |
 | **The project** — every project's `.scrumia/config.yaml` | 0019 (`extends` replaces `composition:`, folding in the `practices` slot, superseding 0010) |
 | **The project** — every module it ships, and what an agent reads before acting | 0020 (a skill is extended by data, amending 0009 and extending 0018) |
@@ -72,7 +73,7 @@ A module decision is contested by writing another module, not by debating this o
 - **0025** — after three sprints designed this way on a consuming project: does the crossing find what a reviewer finds, and is the per-app section read
 - **0013** — as soon as a project needs its issues in one tool and its PRs in GitHub; that case is blocked until the slot splits
 - **0018** — if the harness stops putting every enabled plugin's `bin/` on the session PATH, or publishes a contract that supersedes the observation this rests on
-- **0017** — when the first module reaches `1.0.0`, which lifts the `0.x` shift; or the first time a type in daily use is missing from its vocabulary, since admitting one takes a superseding ADR
+- **0017** — when the first module reaches `1.0.0`, which lifts the `0.x` shift
 - **0020** — if the harness publishes a contract for plugin PATH, or withdraws the behaviour: this one and 0018 move together
 - **0022** — if a doc turns out to be needed unchanged by several modules at once, ask `module-authoring`'s threshold question — whether it is a module of its own — not whether the direction was right
 - **0019** — if folding `practices` into `extends` loses an override granularity a project actually needed, that is #184's "rule addressability" wave, not a reason to reopen 0019
