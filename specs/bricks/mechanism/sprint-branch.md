@@ -10,7 +10,7 @@
 
 ## Scope
 
-- `the-types-are-the-adrs` (out): Which types exist is ADR-0017 section 3's. Here is only which one a ticket branch takes.
+- `the-types-are-release-versionings` (out): Which types exist is `feature/release-versioning`'s. Here is only which one a ticket branch takes.
 - `the-autosquash-is-sprint-fasts` (out): The one autosquash allowed on the sprint branch, and its conditions, are in `mechanism/sprint-fast`.
 
 ## Rules

@@ -3,7 +3,7 @@
 - `### ticket-merge` [cce86a99]: Review, merge and closing: What happens to a ticket until the sprint lands.
 
 - `serves` [dc744f4b]: A sprint's tickets gather apart from the main code, and each is reviewed alone.
-- `the-types-are-the-adrs` [f096a7d2]: Out of scope: the list of branch types, which a repository decision sets.
+- `the-types-are-release-versionings` [93d5ecdb]: Out of scope: the list of branch types, which the versioning rules set.
 - `the-autosquash-is-sprint-fasts` [d462455b]: Out of scope: the one allowed rewrite, which the fast sprint sets.
 - `one-integration-branch` [71f92582]: Each sprint has its own integration branch, cut from the default branch and pushed before the first working copy. Two sprints never share a branch.
 - `slug` [780d298a]: The branch name comes from the milestone title in lowercase, each run of special characters becoming one dash. Every tool must compute it the same way.

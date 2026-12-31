@@ -10,7 +10,7 @@
 - `spellings-are-the-trackers` [d5014a9c]: L'écriture de la référence et du mot de fermeture, et ce que l'outil exécute, relèvent de la fonctionnalité qui tient le suivi, et ne sont pas redites ici.
 - `worth-is-release-versionings` [40c3fb18]: Hors sujet : ce que vaut chaque type et chaque nom pour le numéro de version. Les règles de publication le fixent.
 - `type-and-scope` [e57794c5]: Chaque commit porte un type et un périmètre, obligatoire ici, pour que l'historique montre les modules touchés.
-- `vocabulary-lives-in-the-adr` [04b84c34]: Les types de commit et les familles de noms sont écrits une seule fois, dans une décision du dépôt. Aucune spec ne les recopie.
+- `vocabulary-is-written-once` [7f9b5ed1]: Les types de commit sont écrits une seule fois, dans les règles des versions, et les familles de noms une seule fois, dans une décision du dépôt.
 - `one-list-three-uses` [7978ab3e]: Les mêmes types nomment la branche et titrent la pull request, donc aucun préfixe de branche ne sort de cette liste.
 - `one-commit-per-scope` [c6ad64de]: Un commit touchant plusieurs périmètres se découpe par défaut en un par périmètre. Si cela n'a pas de sens, il liste ses périmètres par virgules, de toute famille.
 - `only-modules-bump` [a7be7b80]: Seuls les modules nommés montent de version, au niveau fixé par la décision. Une application, une fonctionnalité ou `repo` accolé n'y change rien.

@@ -8,7 +8,7 @@
 - `spellings-are-the-trackers` [61860917]: The spelling of the reference and closing word, and what the tool runs, belong to the tracker's feature and are not restated here.
 - `worth-is-release-versionings` [6acedcc3]: Out of scope: what each type and name is worth for a version number, which the release rules set.
 - `type-and-scope` [878109cc]: Every commit carries a type and a scope, required here, so history shows which modules a change touches.
-- `vocabulary-lives-in-the-adr` [0771627d]: The commit types and the families of names are written once, in a repository decision. No spec copies them.
+- `vocabulary-is-written-once` [e0955b33]: The commit types are written once, in the versioning rules, and the families of names once, in a repository decision.
 - `one-list-three-uses` [fece5150]: The same types name the branch and title the pull request, so no branch prefix sits outside that list.
 - `one-commit-per-scope` [f2f09ad1]: A commit touching several scopes is split into one per scope by default. Where that makes no sense, it lists its scopes comma-separated, from any family.
 - `only-modules-bump` [31b2b82b]: Only the module tokens named bump, at the level the decision sets. An app, feature or repo token alongside adds nothing.

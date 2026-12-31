@@ -13,7 +13,9 @@
 - `shifted-below-one` [8139c0e5]: Avant 1.0.0, une majeure bouge la mineure et une mineure le correctif. Une mineure oblige alors à agir, un correctif peut cacher une nouveauté.
 - `reaching-one-lifts-the-shift` [a9416840]: Avant 1.0.0, le numéro ne sépare pas nouveauté et correctif : lisez le journal. Le décalage cesse à 1.0.0, décidé module par module.
 - `read-off-the-commit` [b372c2d0]: Le numéro se lit sur le commit, il ne se choisit pas : son type et le module nommé le décident.
-- `one-definition-of-the-types` [a208c7c0]: Le niveau de chaque type se lit dans la décision sur les versions, seule définition du vocabulaire. La catégorie du journal n'est qu'une proposition.
+- `one-definition-of-the-types` [c732b720]: La liste des types de commit, avec le niveau et la rubrique du journal de chacun, est écrite ici et nulle part ailleurs. La rubrique n'est qu'une proposition.
+- `types-change-here` [6acf3b7a]: On ajoute ou retire un type en modifiant cette liste. Les numéros déjà publiés ne bougent pas.
+- `specs-type-names-no-module` [9de0a45d]: Un commit qui change une règle d'une spécification ne nomme jamais un module : il ne bouge aucun numéro.
 - `type-against-the-surface` [52aafe54]: Le type suit ce que le module publie, non les fichiers touchés. Modifier une consigne d'agent n'est jamais neutre.
 - `breaking-signal-is-owed` [771be0c9]: Un changement qui oblige à agir porte le signal de rupture, quel que soit son type : c'est une obligation, non une option.
 - `act-means-to-keep-working` [5702ac61]: Obliger à agir veut dire casser un ancien projet, même si ses commits restent valides et ses réglages intacts.
@@ -27,9 +29,21 @@
 - `patch` [eb1448d8]: Un correctif ne bouge rien de publié : le projet n'a rien à faire et rien à lire.
 - `minor` [717c9a4f]: Une mineure ajoute ou change ce qui se voit sans rien arrêter : le projet ne doit rien, mais lit le journal.
 - `major` [20e6ca39]: Une majeure dit qu'une chose dont dépend le projet a changé de forme : il doit agir, et le journal nomme le remplacement.
+- `type-feat` [8edca27d]: Une nouvelle capacité : une mineure.
+- `type-fix` [72aa1f36]: Un défaut réparé : un correctif.
+- `type-refactor` [22509cae]: Réorganisé sans changer le comportement : un correctif.
+- `type-docs` [474f4a8d]: Un texte qui explique sans donner d'ordre : un correctif.
+- `type-chore` [3957c08b]: Un entretien que personne ne lit ni n'exécute : un correctif, rien au journal.
+- `type-design` [ab037d6e]: Ce qu'on voit change : une mineure.
+- `type-specs` [d88c6351]: Une règle d'une spécification change : aucun niveau propre.
+- `type-test` [290afa7d]: Seuls les tests changent : un correctif, rien au journal.
+- `type-ci` [8e4179e5]: Seuls les contrôles et la publication automatiques changent : un correctif, rien au journal.
+- `type-style` [22dca5af]: Seule la présentation du code change : un correctif, rien au journal. Ce qu'on voit relève de `design`.
+- `type-revert` [7b28e906]: Un changement est annulé : un correctif. Retirer une chose déjà publiée se signale comme une rupture.
 - `instruction-typed-as-prose` [5b820504]: Un commit typé comme neutre, qui change une consigne d'agent, est mal typé et non conforme.
 - `module-at-fault` [9e8142bc]: Quand un projet casse après avoir pris une version annoncée sans obligation, c'est le module qui est en faute.
 - `scope-without-a-module, two-modules-named` [38ff6f88]: Seuls les modules nommés bougent, au même niveau. Un commit sur une application ou une fonctionnalité ne bouge aucun numéro, et c'est voulu.
 - `breaking-below-one, minor-below-one-obliges` [7c7b025d]: Avant 1.0.0, un signal de rupture monte la mineure sans passer à 1.0.0, et cette mineure oblige à agir comme une majeure.
 - `commit-decides-breakage` [c2c6866c]: En cas de contradiction avec le journal des spécifications, le commit décide, et la relecture réconcilie les deux sans préférer le dernier écrit.
 - `signal-withheld, future-runs-only-owe-no-signal` [d8a40400]: Sans signal de rupture, renommer, retirer ou changer une consigne suivie est non conforme. Un effet limité aux exécutions futures en dispense.
+- `unlisted-type` [b9984ddf]: Un commit d'un type absent de la liste est non conforme tant que la liste ne l'a pas pris.
