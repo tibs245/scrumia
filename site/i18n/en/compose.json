@@ -30,7 +30,7 @@
   "comp_add_key_label": "module key",
   "comp_add_key_refused": "not added — a key needs its source: local:, shared:, or owner/repo:",
   "comp_app_empty_yaml": "# no module of its own — agents follow the code next to it",
-  "comp_apps_empty_yaml": "# no app yet — agents follow the neighbouring code",
+  "comp_apps_empty_yaml": "# no app — agents follow the neighbouring code",
   "comp_out_install_role": "run these in Claude Code",
   "comp_out_config_role": "commit it, then scrumia-init verifies it instead of asking again",
   "comp_c_marketplace": "# add the marketplace once",
