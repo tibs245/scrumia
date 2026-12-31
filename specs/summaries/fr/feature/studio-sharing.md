@@ -8,10 +8,14 @@
 - `share-button` [631d8c0c]: Un bouton en haut de chaque page montre le lien et le copie.
 - `pasted-in-the-search` [c4013ed7]: Collez le lien dans la recherche, puis appuyez sur Entrée.
 - `what-stands-between` [4563c221]: La page s'ouvre tout de suite, ou l'écran dit ce qui manque et propose de le régler.
-- `not-opened-by-a-click` [84417b20]: Cliquer sur un lien n'ouvre pas encore le studio : vous le collez.
 - `form` [a94de07d]: Le lien dit quel projet, quel dossier, quelle branche et quelle page.
 - `found-on-another-machine` [3b0585bc]: Un lien fait sur une machine retrouve le projet et la branche sur une autre.
 - `there-and-back` [864259eb]: Une décision partagée depuis une branche se rouvre grâce à son lien.
 - `no-secret-in-a-link` [a9a19b31]: Une clé gardée dans l'adresse du dépôt n'entre jamais dans le lien.
 - `unknown-project-is-said` [585ef36d]: Un projet jamais ouvert ici est nommé, avec son adresse.
 - `unsent-is-said` [87a2357f]: Si quelque chose n'est pas encore envoyé, vous l'apprenez avant de copier le lien.
+- `not-with-the-appimage` [b785ff7a]: Avec l'AppImage, ou depuis les sources, un clic n'ouvre rien : collez le lien.
+- `a-click-only-shows` [41cef360]: N'importe quel site peut contenir un lien : cliquer montre seulement où il mène.
+- `opened-by-a-click` [a0ec34a9]: Cliquez sur un lien n'importe où : le studio déjà ouvert le montre, ou il démarre.
+- `declared-to-the-system` [4ad72776]: Installer le studio apprend à votre système que ces liens sont les siens.
+- `clicked-elsewhere, a-link-is-no-folder, packages-say-so` [c5682844]: Un clic ne laisse pas de deuxième fenêtre et n'est pas pris pour un dossier, et les paquets sont vérifiés.

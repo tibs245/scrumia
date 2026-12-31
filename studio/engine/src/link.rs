@@ -4,6 +4,7 @@
 use crate::workspace::Repo;
 use crate::{git::git, projects, workspace};
 use serde::Serialize;
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 const START: &str = "scrumia://";
@@ -68,6 +69,12 @@ impl Link {
         let found = Repo::open(root).ok().and_then(|repo| Some((of(root)?, repo.prefix)));
         found.is_some_and(|(project, folder)| project.eq_ignore_ascii_case(&self.project) && folder == self.folder)
     }
+}
+
+/// The link the system gives the program when one is clicked. It comes from any page of the web:
+/// it is only recognised here, and read as any other before it leads anywhere.
+pub fn given(args: impl IntoIterator<Item = OsString>) -> Option<String> {
+    args.into_iter().next()?.into_string().ok().filter(|a| a.starts_with(START))
 }
 
 /// The link to one page of the studio, as this project is now.
@@ -203,6 +210,15 @@ mod tests {
         ] {
             assert_eq!(address(remote), None, "{remote}");
         }
+    }
+
+    #[test]
+    fn a_link_given_by_the_system_is_told_from_a_folder() {
+        let given = |args: &[&str]| given(args.iter().map(OsString::from));
+        assert_eq!(given(&["scrumia://github.com/acme/shop?at=todo"]).as_deref(), Some("scrumia://github.com/acme/shop?at=todo"));
+        assert_eq!(given(&["/home/ana/shop"]), None);
+        assert_eq!(given(&["/home/ana/shop", "scrumia://github.com/acme/shop"]), None);
+        assert_eq!(given(&[]), None);
     }
 
     #[test]

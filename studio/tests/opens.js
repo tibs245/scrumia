@@ -18,7 +18,7 @@ const nothing = path.join(project, "no-settings");
 fs.writeFileSync(nothing, "");
 
 (async () => {
-  const { js, until, shows, go, shot, press, end } = await require("./driver.js")(binary, {
+  const { js, until, shows, go, shot, press, end, clicked } = await require("./driver.js")(binary, {
     project,
     shots,
     port: Number(process.env.STUDIO_TEST_PORT ?? 4470),
@@ -50,6 +50,10 @@ fs.writeFileSync(nothing, "");
     await go("#/preferences");
     await until("a choice", () => js("const x = document.querySelector('input[name=theme][value=dark]'); x?.click(); return !!x"));
     await until("the choice is written", async () => fs.existsSync(path.join(settings, "scrumia/preferences.json")));
+    await clicked("scrumia://example.org/acme/clicked?at=todo");
+    await shows("clicked");
+    await until("the link leads to its screen", () => js("return location.hash.startsWith('#/shared/')"));
+    await shot("clicked");
     console.log("the program opens, reads the modules, finds its commands and writes");
   } finally {
     await end();

@@ -818,6 +818,7 @@ export const FR: Record<string, string> = {
   "Already on this computer?": "Déjà sur cet ordinateur\u00a0?",
   "Open its folder once: the link then leads to its page.": "Ouvrez son dossier une fois\u00a0: le lien mène ensuite à sa page.",
   "This page is in another project": "Cette page est dans un autre projet",
+  "The studio will show {name}.": "Le studio affichera {name}.",
   "The studio will show {name} in place of the project on screen.": "Le studio affichera {name} à la place du projet à l'écran.",
   "Open this project": "Ouvrir ce projet",
   "This page is on another branch": "Cette page est sur une autre branche",

@@ -111,7 +111,21 @@ jobs:
           for w in ours { print(w["kCGWindowOwnerName"]!, w["kCGWindowBounds"]!) }
           precondition(ours.contains { (($0["kCGWindowBounds"] as! [String: Any])["Height"] as! Double) > 300 }, "no window of ScrumIA Studio on screen")
           EOF
+          # A link clicked elsewhere: the one that runs takes it, and the picture shows its screen.
+          open -a "$PWD/$app" "scrumia://example.org/acme/clicked?at=todo"
+          sleep 5
+          [ "$(pgrep -f "ScrumIA Studio.app/Contents/MacOS" | wc -l)" -eq 1 ] || { echo "::error::The link opened a second one"; exit 1; }
+          screencapture -x shots/clicked.png
           pkill -f "ScrumIA Studio.app/Contents/MacOS"
+      - name: Check that the packages declare the links of the studio
+        if: runner.os != 'Windows'
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes' studio/target/universal-apple-darwin/release/bundle/macos/*.app/Contents/Info.plist | grep -w scrumia
+          else
+            dpkg-deb -x studio/target/release/bundle/deb/*.deb opened
+            grep -r 'x-scheme-handler/scrumia' opened/usr/share/applications
+          fi
       - name: Open the image it is installed from, and take a picture
         if: runner.os == 'macOS'
         run: |

@@ -56,6 +56,8 @@ type Commands = {
   duplicates: () => Compared<[Near, Near][]>;
   share: (x: { at: string }) => string;
   follow: (x: { link: string }) => Followed;
+  /** The link clicked in another program, given once. */
+  clicked_link: () => string | null;
   preferences: () => Kept;
   tools: () => Tool[];
   about_studio: () => About;
@@ -112,6 +114,7 @@ declare global {
     ICONS: Record<string, string>;
     __TAURI__?: {
       core: { invoke: (name: string, args?: object) => Promise<unknown> };
+      event: { listen: (name: string, hear: () => void) => Promise<() => void> };
       window: {
         getCurrentWindow: () => { onCloseRequested: (hear: (e: { preventDefault: () => void }) => Promise<void>) => Promise<() => void> };
       };
@@ -127,4 +130,15 @@ export const beforeClosing = (may: () => Promise<boolean>) =>
   window.__TAURI__?.window.getCurrentWindow().onCloseRequested(async (e) => {
     if (!(await may())) e.preventDefault();
   });
+/** Hears each link clicked in another program, the one that started the window first. */
+export function onLinkClicked(hear: (link: string) => void, failed: (e: unknown) => void): () => void {
+  const take = () =>
+    ask("clicked_link")
+      .then((link) => link && hear(link))
+      .catch(failed);
+  const heard = window.__TAURI__?.event.listen("clicked", take);
+  // Asked once listening: one that came before is not missed.
+  heard?.then(take).catch(failed);
+  return () => void heard?.then((stop) => stop()).catch(() => {});
+}
 export const ICONS = window.ICONS;

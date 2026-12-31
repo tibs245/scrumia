@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod clicked;
 mod key;
 
 use scrumia_spec::board::{self, Board, Place};
@@ -649,15 +650,23 @@ fn published() -> Result<about::Published, String> {
 #[allow(clippy::expect_used)]
 fn main() {
     scrumia_spec::tools::reach();
+    let link = link::given(std::env::args_os().skip(1));
     let start = std::env::args_os().nth(1).map(PathBuf::from).or_else(|| std::env::current_dir().ok());
+    // Started by a link, no folder was asked for: the page says which project it takes.
+    let start = start.filter(|_| link.is_none());
     let root = start.and_then(|p| find_project(&std::path::absolute(&p).unwrap_or(p)));
     let doubt = root.as_deref().and_then(doubt);
     let root = root.filter(|_| doubt.is_none());
     if let Some(root) = &root {
         remember(root);
     }
-    tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
+    let app = tauri::Builder::default();
+    #[cfg(not(target_os = "macos"))]
+    let first = clicked::first();
+    #[cfg(not(target_os = "macos"))]
+    let app = if first.is_some() || link.is_some() { app.plugin(clicked::one_at_a_time()) } else { app };
+    app.plugin(tauri_plugin_dialog::init())
+        .manage(clicked::Clicked::new(link))
         .manage(Root(Mutex::new(root)))
         .manage(Waiting(Mutex::new(doubt)))
         .manage(Asked(Mutex::new(None)))
@@ -726,8 +735,18 @@ fn main() {
             propose,
             pull_request,
             share,
-            follow
+            follow,
+            clicked::clicked_link
         ])
-        .run(tauri::generate_context!())
-        .expect("the window opens");
+        .build(tauri::generate_context!())
+        .expect("the window opens")
+        .run(|_app, _event| {
+            // A Mac never starts a second one: it tells the one that runs.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = _event {
+                if let Some(link) = link::given(urls.iter().map(|u| u.as_str().into())) {
+                    clicked::hear(_app, link);
+                }
+            }
+        });
 }
