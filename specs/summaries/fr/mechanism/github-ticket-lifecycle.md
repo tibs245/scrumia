@@ -15,6 +15,7 @@
 - `moved-by-the-platform` [f8efa39f]: Personne ne met la carte dans Done à la fusion : GitHub le fait. Une personne l’active une fois par projet.
 - `checked-after-each-sprint` [1b9d9fe7]: Après chaque sprint, un agent vérifie chaque ticket, ferme ceux qui sont livrés et restés ouverts, répare les oublis et dit ce qu’il a changé.
 - `done-is-not-merged` [6fe3d32c]: Un ticket abandonné peut aussi finir dans Done. Cette colonne ne prouve pas que le travail a été fusionné.
+- `refinement-keeps-a-started-card` [8baaabc0]: Avant de raffiner un ticket déjà commencé, l’agent vous demande. Sa carte ne recule que si vous le dites.
 - `columns` [da4b10d5]: Le tableau a six colonnes, de l’idée brute au travail fusionné : Backlog, Ready for dev, To dev, In progress, In review, Done.
 - `flow-steps` [ec026c42]: Six étapes : à affiner, prêt, choisi pour le sprint, en cours, en revue, fini. Chacune pointe vers une colonne.
 - `to-backlog` [31a6a8a0]: Le ticket créé entre dans Backlog une seule fois, par sa propre étape.
@@ -22,6 +23,7 @@
 - `to-to-dev` [53935934]: Quand vous lancez un sprint, ses tickets passent dans To dev. Un ticket retiré avant de démarrer revient en arrière.
 - `to-in-progress, to-in-review` [aef16555]: Le ticket passe à In progress quand son exécution démarre, et y reste tant que sa pull request est un brouillon. Il passe à In review quand les relectures sont faites, ou dites non exécutées, et qu'aucune ne bloque.
 - `back-to-ready` [84750ee8]: Quand une personne arrête un sprint, un ticket pas fini retourne parmi les tickets prêts à commencer.
+- `sent-back-by-refinement` [1ec1f47e]: Un ticket commencé ne revient dans Ready for dev que si vous le demandez en le raffinant.
 - `to-done` [fa7acd2f]: Hors sprint, la fusion ferme le ticket et GitHub met sa carte dans Done.
 - `to-done-with-the-sprint` [4085467a]: Dans un sprint, la carte attend. GitHub la déplace quand tout le sprint arrive sur la branche principale.
 - `new-card-has-no-status` [881d28d3]: Une carte créée sans statut figure dans son propre groupe « sans statut », pas dans Backlog.
@@ -29,3 +31,4 @@
 - `merged-ticket-reaches-done` [6a12a954]: Après une fusion à la main, la carte est dans Done sans que personne l’ait déplacée.
 - `missed-card-is-put-right` [c849c19a]: Si le déplacement automatique était éteint, le contrôle après sprint ferme et déplace les tickets, et les nomme.
 - `automation-off-is-said` [54ef7b8f]: L’outil de diagnostic signale un déplacement automatique éteint, et où l’allumer.
+- `started-ticket-is-asked-about` [bc64cad9]: Raffiner un ticket commencé vous interroge d’abord, et laisse sa carte où elle est.
