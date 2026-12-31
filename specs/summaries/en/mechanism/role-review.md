@@ -9,10 +9,10 @@
 - `small-and-obvious-needs-none` [4c48bc1f]: No role review when the ticket is size S, at low or medium risk, with no business impact, and a rule or a practice already gives the answer.
 - `business-impact-is-reviewed` [e244f025]: Any business change, whether a rule, a term, an amount or a legal commitment, is read by the business role with tech, even if small.
 - `in-doubt-it-is-reviewed` [0522d249]: If any of the three conditions is in doubt, the review happens. The executor may ask for it, but never goes without it alone.
-- `when-the-gap-is-a-signal` [0eef9fa3]: A gap becomes a scoping signal if the scope questions, asked of what was touched, would give a higher size than the label.
+- `when-the-gap-is-a-signal` [632f623e]: A gap becomes a scoping signal if the scope questions give a higher size than the label. Only a ticket sized S or M can get one.
 - `signal-goes-to-the-manager` [fa5fcfe8]: The warning goes to the manager, who chose the size label.
 - `signal-is-recorded` [eaa62701]: The warning is written on the work item, not just said, so it can be counted later.
-- `recorded-once` [abad291e]: One gap on a ticket is noted once, unless it grows.
+- `recorded-once` [a066699e]: A ticket's gap is noted once per label. Finding it again, or measuring lower, adds nothing.
 - `nothing-owed-on-receipt` [6b1133bb]: What the manager owes on receiving the signal is written nowhere, on purpose, and is not inferred from receiving it.
 - `signal-venue-is-the-trackers` [f8415585]: Where the warning is kept is decided by the tracking tool.
 - `outcome-is-recorded` [8ced4073]: A ticket is complete at gate 2 only when its review outcome is recorded: run, not required, or not run.
@@ -31,7 +31,7 @@
 - `small-but-risky-is-reviewed` [ff3ed3b1]: A size S ticket at high risk, such as a change to sign-in, is reviewed, even if it looks obvious.
 - `understated-label-is-signalled` [e90f7763]: A size S ticket that changes a rule used elsewhere should have been larger: the gap is signalled to the manager and recorded on the work.
 - `signal-only-in-the-run-fails` [247051ac]: A signal that exists only inside the run, with no trace after it, fails this criterion: a gap nobody can read is not reported.
-- `same-gap-once` [c2f15047]: Running the review again on the same gap writes no second note.
+- `same-gap-once` [ff122540]: Reviewing again writes no second note, whether it finds the gap or a smaller size.
 - `correct-label-no-signal` [70d9a89c]: A size M ticket touching business specifications, whose rule serves only its own feature, is reviewed without a signal: the label was right.
 - `signed-verdict-completes` [f711fe65]: A verdict signed by the role and posted on the pull request makes the ticket complete, with the role and the verdict cited.
 - `not-run-is-said-with-its-cause` [215dab1f]: A review that did not take place is shown as "not run" with its cause, never as an absence that looks like approval.
