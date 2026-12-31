@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `scrumia-split` puts the label of its feature on each ticket it creates, where the tracker module keeps such
+  labels.
 
 ## [0.5.1] - 2026-12-30
 ### Fixed

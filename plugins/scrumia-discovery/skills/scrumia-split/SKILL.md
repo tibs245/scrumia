@@ -82,6 +82,7 @@ One ticket per executable unit of work, and one per app when several implement t
 - The acceptance criteria involved, by their identifiers in `ac_id_format` (`feature/checkout.vat-by-country`), those of included specs too, if a specs module is documented
 - The footprint, at the grain a split can know: which apps, which shared surfaces this unit **creates for the units after it** and which it **reuses** from the units before; refinement completes the four entries (reuses, creates, retires, surfaces)
 - A `scope/*` label — apply the tracker module's grid: how many apps, whether a rule read beyond one feature or app changes, whether an interface contract changes. It measures what a change reaches, not which files it edits
+- The label of its feature, where a specs module is documented and the tracker module keeps such labels: `f/checkout` with `scrumia-github-project`, whose `scrumia-project-setup` says how to spell and create it
 - The `bug` label when it repairs what a rule already promises
 
 A ticket without an acceptance criterion will not be executable. Create it anyway if needed, but leave it without a `scope/*` label: it will show up as unscoped in `scrumia-status`, which is exactly the intended signal.
