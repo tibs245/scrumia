@@ -595,6 +595,10 @@ const reload = async () => {
   await shows("Get other first");
   await shows("https://example.org/acme/other");
   await shot("shared-unknown");
+  // The same from another program: the studio that runs shows it, and no second window stays.
+  await go("#/branches");
+  await session.clicked("scrumia://example.org/acme/clicked?at=todo");
+  await shows("Get clicked first");
   await go("#/branches");
   await click('[data-branch=main] button');
   await shows("You are now on main");

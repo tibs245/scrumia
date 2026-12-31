@@ -11,17 +11,18 @@ import { Drawer, useBeside } from "./features/brick/Drawer";
 import { Leaving } from "./features/edit/Leaving";
 import { Trust } from "./features/project/Trust";
 import { StartBranch } from "./features/StartBranch";
+import { SharedScreen } from "./features/share/SharedScreen";
 import { t } from "./lib/language";
 import { type Model, modelOf, ProjectContext } from "./lib/model";
 import { chose } from "./lib/preferences";
 import { preferenceQueries, studioQueries } from "./lib/queries";
-import { say, status } from "./lib/say";
+import { failed, say, status } from "./lib/say";
 import { useStore } from "./lib/store";
 import { reason } from "./lib/told";
-import { live } from "./lib/window";
+import { live, onLinkClicked } from "./lib/window";
 import { closeDrawer, drawn, openDrawer } from "./openedDrawer";
 import { WhichProject } from "./ProjectsScreen";
-import { type Route, routeOf, useHash } from "./router";
+import { go, type Route, routeOf, sharedAt, useHash } from "./router";
 import { Search, toggleSearch } from "./Search";
 import { goBack, whatWasLeft } from "./steps";
 import { Prose } from "./ui/text";
@@ -151,6 +152,7 @@ export function App() {
   const studio = useQuery(studioQueries.all());
   const chosen = preferences.data?.chosen;
   useKeys();
+  useEffect(() => onLinkClicked((link) => go(sharedAt(link)), failed), []);
   useEffect(() => {
     if (preferences.error) say(`${t("Your preferences could not be read.")} ${reason(preferences.error)}`);
   }, [preferences.error]);
@@ -164,7 +166,7 @@ export function App() {
           <Studio m={m} route={route} />
         ) : (
           <main id="main" className={cx(main, inside, css({ maxWidth: "76ch", mx: "auto" }))}>
-            <WhichProject why={reason(studio.error)} />
+            {route.screen === "shared" ? <SharedScreen link={route.rest} /> : <WhichProject why={reason(studio.error)} />}
           </main>
         )}
       </Opening>

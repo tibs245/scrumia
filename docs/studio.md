@@ -116,6 +116,10 @@ To update, do the same with the newer file. To remove it, use the software manag
 
 With `SHA256SUMS` beside it: `sha256sum --ignore-missing -c SHA256SUMS` on Linux, `shasum -a 256 --ignore-missing -c SHA256SUMS` on a Mac. On Windows, `Get-FileHash` gives the number to compare with its line.
 
+#### Links to a page
+
+**Share**, at the top of each page, copies its link, `scrumia://…`. Once the studio is installed, clicking one opens it at that page. With the AppImage, paste it in the search, Ctrl K. Following a link changes nothing: another project or another branch opens only when you say so.
+
 #### Which version you have
 
 **About**, at the foot of the menu, gives it with its date, the help, the licence, and a button that asks GitHub whether a later one is out. Nothing is asked before you press it, and nothing is installed by itself.

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useEffect } from "react";
 import { SwitchTo } from "~/features/SwitchTo";
 import { plural, rich, t } from "~/lib/language";
-import { browse, linkQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
+import { browse, linkQueries, studioQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import { reason } from "~/lib/told";
 import type { Followed } from "~/lib/types";
@@ -46,9 +46,15 @@ function NotHere({ f }: { f: Followed }) {
 
 function Elsewhere({ f }: { f: Followed }) {
   const open = useOpenProject({ onError: failed });
+  // Started by a link, the studio shows no project yet.
+  const none = !useQuery(studioQueries.all()).data;
   return (
     <Titled title={t("This page is in another project")}>
-      <Soft measure>{rich("The studio will show {name} in place of the project on screen.", { name: <Named>{f.name}</Named> })}</Soft>
+      <Soft measure>
+        {rich(none ? "The studio will show {name}." : "The studio will show {name} in place of the project on screen.", {
+          name: <Named>{f.name}</Named>,
+        })}
+      </Soft>
       <Row>
         <Button look="go" icon="folder-open" disabled={open.isPending} onClick={() => open.mutate({ path: f.root! })}>
           {t("Open this project")}

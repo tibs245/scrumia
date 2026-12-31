@@ -102,6 +102,12 @@ module.exports = async (binary, { project, shots, port, env, prefix }) => {
     await until("the driver answers", () => call("GET", "/status").then(() => true), 120);
     session = (await call("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: path.resolve(binary), args: [project] } } } })).sessionId;
   } catch (e) { await end(); throw e; }
+  /** A link clicked in another program: the system starts the studio again with it, and that one hands it over and stops. */
+  const clicked = (link) => until(`${link} handed over`, () => new Promise((done, refuse) => {
+    const second = spawn(path.resolve(binary), [link], { stdio: "inherit", env: { ...process.env, ...env } });
+    const late = setTimeout(() => { second.kill(); refuse(new Error("it opened a window of its own")); }, 15000);
+    second.on("exit", (code) => { clearTimeout(late); code === 0 ? done(true) : refuse(new Error(`it stopped with ${code}`)); });
+  }), 40);
   const size = (width, height) => call("POST", `/session/${session}/window/rect`, { width, height });
-  return { size, js, until, click, type, press, keys, tabTo, shows, go, shot, end };
+  return { size, js, until, click, type, press, keys, tabTo, shows, go, shot, end, clicked };
 };

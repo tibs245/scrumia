@@ -6,10 +6,14 @@
 - `share-button` [0dd78495]: A button at the top of each page shows the link and copies it.
 - `pasted-in-the-search` [bb62ee11]: Paste the link in the search, then press Enter.
 - `what-stands-between` [64c3d4d5]: The page opens at once, or the screen says what is missing and offers to settle it.
-- `not-opened-by-a-click` [fe2f035f]: Clicking a link does not open the studio yet: you paste it.
 - `form` [b8a31392]: The link says which project, folder, branch and page.
 - `found-on-another-machine` [877900e8]: A link made on one machine finds the project and the branch on another.
 - `there-and-back` [359f7f4b]: A decision shared from a branch opens again from its link.
 - `no-secret-in-a-link` [e158c4fb]: A key kept in the address of the repository never enters the link.
 - `unknown-project-is-said` [cc6a24d1]: A project never opened here is named, with its address.
 - `unsent-is-said` [c0378625]: If something is not sent yet, you learn it before you copy the link.
+- `not-with-the-appimage` [e401c334]: With the AppImage, or from the sources, a click opens nothing: paste the link.
+- `a-click-only-shows` [5ec6ee80]: Any site can hold a link: clicking one only shows where it leads.
+- `opened-by-a-click` [1d7c3dae]: Click a link anywhere: the studio you have open shows it, or one starts.
+- `declared-to-the-system` [ea10d4c7]: Installing the studio tells your system that these links are its own.
+- `clicked-elsewhere, a-link-is-no-folder, packages-say-so` [3b5b23d3]: A click leaves no second window and is not taken for a folder, and the packages are checked.
