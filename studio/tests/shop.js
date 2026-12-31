@@ -250,7 +250,7 @@ async function stability(file, browser, errors) {
         beside: () => ({ near: [], how: { by_meaning: true, lack: null, sent_to: null, read: 0, all: 0 } }),
         tickets: () => recent ? board : Promise.reject("No key here."),
       };
-      window.__TAURI__ = { core: { invoke: async (name) => (answers[name] ?? (() => null))() } };
+      window.__TAURI__ = { core: { invoke: async (name) => (answers[name] ?? (() => null))() }, event: { listen: async () => () => {} } };
     }, recent);
     await page.goto(`file://${file}#/${BASKET}`);
     const line = page.locator("[data-further] [data-measure=anchor]");
