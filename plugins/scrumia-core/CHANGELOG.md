@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.6.1] - 2026-12-31
 ### Added
 - `project.extra_paths` in `.scrumia/config.yaml` lists what is part of the product and is no app.
   `scrumia-init` writes one sentence per path under the apps table of `CLAUDE.md`, on every run, and
