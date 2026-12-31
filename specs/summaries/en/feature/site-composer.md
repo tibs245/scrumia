@@ -9,6 +9,7 @@
 - `what-it-does-not-own` [ea703c36]: Not covered: what this project itself uses, the seven steps and the catalogue of modules. This screen applies the rules without copying them.
 - `run-by-ci-in-part` [772db2f9]: Continuous integration runs only part of the composer. What checks the rest is described in the site foundation feature.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [91707514]: Every slot can stay empty, and its cost is said, without ever suggesting that agents break. For the code slot, you tick nothing. A slot you were not asked about is never a chosen absence.
+- `preset-is-method-only, no-stack-at-load` [1bcee92c]: A ready-made choice sets the method only: it never touches the code modules or the additions. No language is ticked when the page opens.
 - `additions-are-offered-not-asked` [418feb3c]: Modules that fill no slot are offered after the six. Choosing none still gives a complete setup. The kernel is not among them.
 - `no-custom-slot` [9bf2ac5f]: No free slot exists: a visitor's own step goes in as a directive in a register, with no module.
 - `honest-install-claim, unknown-module-never-installed` [8a1f90c5]: No command reads the generated file: the site describes the real steps. For an unknown module, it gives no command and says so.
@@ -18,6 +19,7 @@
 - `told-apart-by-colour` [84fe53b4]: Fills in the overview stay muted grey. Those in the composer, which record choices, use the human colour.
 - `consequence-said-three-times` [9552a550]: A declared slot left empty states its cost three times: in the option, in the row, and as a file comment, the only one that survives pasting.
 - `keyboard-reaches-everything` [f8ba1d4d]: Everything can be chosen and copied with the keyboard alone. A visible outline shows where you are, in both themes.
+- `presets-say-their-reach` [ff237030]: A sentence beside the ready-made choices says they set the method only, and where the code is chosen.
 - `shelf-without-a-row` [7a8e8367]: Additions look like a shelf, with no sign, leader, fill or detail, so they do not pass for a row.
 - `shelf-has-a-heading` [113409a8]: The additions shelf has a heading, so it is not read as the options of an open row.
 - `own-module-is-one-field` [d4ae8570]: The visitor's own module fits one field, which takes the whole key `source:module`.
@@ -28,11 +30,12 @@
 - `no-settings-no-params` [1a3a99b8]: The composer writes no settings and no parameters: each module fills them in when set up.
 - `addition-is-an-ordinary-key, key-emitted-once` [a2b0950f]: A module with no slot is an ordinary entry, written once. The same key under another source is another module.
 - `absence-is-a-comment, empty-composition-still-emitted` [a622b248]: An empty slot becomes a note in the file that says its cost. An application with no module has one too, but not one that keeps a code module. With everything emptied, the modules part keeps its notes and no entry.
+- `no-app-is-written` [0d4b7bca]: With no application chosen, the file says so with an empty list and what it costs, rather than staying silent.
 - `shelf-is-derived` [66632bcd]: The shelf is built from the module list, kernel excluded. A new module appears without touching the script.
 - `choosing-needs-no-script` [b3e93da1]: Choosing needs no script: native elements and the stylesheet do it. The script writes only the two results, already pre-rendered.
 - `free-entry-needs-script, presets-need-script` [348d0408]: Without script, the free field and the ready-made choices stay hidden. Asking for less movement hides neither of them.
 - `a-composition-assembles` [768d9ad3]: Six index rows, with no form or step numbers, and each fill reflects the composition as it stands.
-- `empty-is-a-choice-with-its-cost, no-silent-absence` [8d9227c0]: Opening a row shows the empty choice and its price. A chosen absence is always written down, never silent.
+- `empty-is-a-choice-with-its-cost, no-silent-absence` [0d0f00e5]: Opening a row shows the empty choice and its price. A chosen absence is always written down, never silent.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [5eecf443]: Each absence comment starts with a hash, and an application keeping only its implementation carries none.
 - `artifacts-match-the-rows` [b1a736f0]: The commands and the file match what you chose, plus the core module in the commands. Nothing is listed for an empty slot, and both show without script.
 - `keyboard-and-both-languages` [415fcd23]: A keyboard user can go through the whole composer, arrows staying within one slot, in English and in French.
@@ -43,3 +46,5 @@
 - `extended-past-the-six` [a960e7f0]: Past the six, modules that fill no slot are offered as additions, without a row. Choosing one updates both results, and choosing none stays complete.
 - `refusal-says-how-to-write-it, refused-key-explained` [f60a0d13]: A module name that is refused says why, and shows how to write it.
 - `presets-survive-reduced-motion` [73c6c3fd]: A visitor who asks for less movement still sees the ready-made choices and can use them.
+- `preset-leaves-the-code-alone` [ab11b6de]: Whichever ready-made choice you take, the languages you had ticked stay as they were.
+- `nothing-ticked-at-load` [23690331]: When the page opens, no language is ticked, and the file lists no application, with or without script.

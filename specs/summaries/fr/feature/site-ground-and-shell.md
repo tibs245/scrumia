@@ -28,7 +28,7 @@
 - `no-second-palette` [717344b4]: Aucune palette de repli n'est écrite, elle dupliquerait les couleurs. Si le seuil tombe, un outil de génération développera les paires.
 - `new-token-says-what-for` [59b60fa1]: Chaque nouvelle valeur commune du design dit dans une note à quoi elle sert.
 - `pairs-declared-with-their-use` [af950c08]: Chaque nouvelle paire de couleurs superposées s'ajoute à l'outil de contraste, dans la même demande.
-- `scripts-run-by-one-ci-check, every-script-is-parsed` [d7413a2c]: La CI n'exécute les scripts du site que par un seul contrôle dans un navigateur, pour ce qu'il vérifie ; le reste peut encore casser sans être vu. Elle vérifie aussi que chaque fichier de script se lit.
+- `scripts-run-by-one-ci-check, every-script-is-parsed` [e2a5154d]: La CI n'exécute les scripts du site que par un seul contrôle dans un navigateur, pour ce qu'il vérifie ; le reste peut encore casser sans être vu. Elle vérifie aussi que chaque fichier de script se lit.
 - `no-dom-stub` [9ef00044]: Tester les scripts sur une fausse page de navigateur, imitée, est refusé.
 - `blocks-are-not-generated-from-the-script` [46a6729e]: Les textes déjà prêts du composeur ne sont pas fabriqués à partir de son script, pour que l'un puisse vérifier l'autre.
 - `when-to-reopen` [9116aae2]: Un vrai navigateur s'imposera si une seconde application embarque du JavaScript, ou si le composeur possède ce qu'un lecteur sans JavaScript ne reçoit pas.

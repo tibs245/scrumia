@@ -97,8 +97,8 @@ variant.
 - **A `<select>` for the choice.** The native popup escapes both the theme and
   the drawing, and reads as a form control in a section whose whole argument is
   that it is not a form.
-- **A "not yet chosen" state.** The choosable index loads with a composition
-  already decided. A third empty-ish state would need a third drawing, and a
+- **A "not yet chosen" state.** Every row of the choosable index loads filled or
+  empty; `implementation` loads empty, because a stack is never presumed. A third empty-ish state would need a third drawing, and a
   slot only reports what was decided.
 - **JavaScript for open/close.** `<details name="slot">` is the accordion;
   anything reaching for a script to expand a row is solving an already-solved

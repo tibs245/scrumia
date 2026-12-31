@@ -11,6 +11,7 @@
 - `what-it-does-not-own` [e5aaa6dc]: Hors champ : ce que ce projet utilise lui-même, les sept étapes et le catalogue des modules. Cet écran applique les règles sans les recopier.
 - `run-by-ci-in-part` [a609d5c8]: L'intégration continue n'exécute qu'une partie du composeur. Ce qui vérifie le reste est décrit dans la fonctionnalité de socle.
 - `empty-is-an-offered-option, never-asked-is-never-emitted` [47f75fe9]: Chaque emplacement peut rester vide, et son prix est dit, sans jamais laisser croire que les agents tombent en panne. Pour le code, vous ne cochez rien. Un emplacement jamais proposé n'est jamais une absence choisie.
+- `preset-is-method-only, no-stack-at-load` [061a7e1c]: Un choix tout prêt ne règle que la méthode : il ne touche ni aux modules de code, ni aux ajouts. Aucun langage n'est coché à l'ouverture de la page.
 - `additions-are-offered-not-asked` [38aa3c2c]: Les modules sans emplacement sont proposés après les six. N'en choisir aucun reste complet. Le noyau n'en fait pas partie.
 - `no-custom-slot` [e17bd7fe]: Aucun emplacement libre n'existe : une étape propre passe par une consigne dans un registre, sans module.
 - `honest-install-claim, unknown-module-never-installed` [7c79f44a]: Aucune commande ne lit le fichier généré : le site décrit les vraies étapes. Pour un module inconnu, il ne donne aucune commande et le signale.
@@ -20,6 +21,7 @@
 - `told-apart-by-colour` [dd39c9e0]: Les remplissages du sommaire restent en gris atténué. Ceux du composeur, qui notent les choix, sont en couleur humaine.
 - `consequence-said-three-times` [3d307387]: Un emplacement déclaré vide dit son coût trois fois : dans l'option, dans la ligne, et en commentaire du fichier, seul à survivre au collage.
 - `keyboard-reaches-everything` [638dce70]: Tout se choisit et se copie avec le clavier seul. Un contour visible montre où vous êtes, dans les deux thèmes.
+- `presets-say-their-reach` [97f1cb8c]: Une phrase à côté des choix tout prêts dit qu'ils ne règlent que la méthode, et où se choisit le code.
 - `shelf-without-a-row` [966a1e42]: Les ajouts ont l'allure d'une étagère, sans signe, repère, remplissage ni détail, pour ne pas passer pour une ligne.
 - `shelf-has-a-heading` [c6e6136a]: L'étagère des ajouts porte un titre, pour ne pas être lue comme les options d'une ligne ouverte.
 - `own-module-is-one-field` [e9ef1724]: Le module propre du visiteur tient dans un seul champ, qui reçoit la clé complète `source:module`.
@@ -30,11 +32,12 @@
 - `no-settings-no-params` [a562f6fc]: Le composeur n'écrit ni réglages ni paramètres : chaque module les remplit à son installation.
 - `addition-is-an-ordinary-key, key-emitted-once` [b63eb47b]: Un module sans emplacement est une entrée comme les autres, écrite une seule fois. La même clé sous une autre source est un autre module.
 - `absence-is-a-comment, empty-composition-still-emitted` [57835d9b]: Un emplacement vide devient une note dans le fichier, qui dit son prix. Une application sans module en a une aussi, mais pas celle qui garde un module de code. Si tout est vidé, la partie des modules garde ses notes et aucune entrée.
+- `no-app-is-written` [9fdfbc85]: Sans application choisie, le fichier le dit par une liste vide et son prix, au lieu de se taire.
 - `shelf-is-derived` [c7f20258]: L'étagère est construite à partir de la liste des modules, noyau exclu. Un nouveau module y apparaît sans toucher au script.
 - `choosing-needs-no-script` [a7dec40c]: Le choix se fait sans script, par les éléments natifs et la feuille de style. Le script n'écrit que les deux résultats, déjà préremplis.
 - `free-entry-needs-script, presets-need-script` [fc48229b]: Sans script, le champ libre et les choix tout prêts restent cachés. Demander moins de mouvement ne cache ni l'un ni les autres.
 - `a-composition-assembles` [6ecc6588]: Six lignes d'index, sans formulaire ni numéros d'étape, et chaque remplissage reflète la composition en cours.
-- `empty-is-a-choice-with-its-cost, no-silent-absence` [283bd50d]: En ouvrant une ligne, vous voyez le choix vide et son prix. Une absence choisie est toujours écrite, jamais passée sous silence.
+- `empty-is-a-choice-with-its-cost, no-silent-absence` [b69bfa72]: En ouvrant une ligne, vous voyez le choix vide et son prix. Une absence choisie est toujours écrite, jamais passée sous silence.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [ef4858b0]: Chaque commentaire d'absence commence par un dièse, et une application qui ne garde que son implémentation n'en porte aucun.
 - `artifacts-match-the-rows` [774abc84]: Les commandes et le fichier correspondent à vos choix, avec le module de base en plus dans les commandes. Rien n'est listé pour un emplacement vide, et les deux s'affichent sans script.
 - `keyboard-and-both-languages` [ca75e70e]: Au clavier, on parcourt tout le composeur, les flèches restant dans un seul emplacement, en anglais comme en français.
@@ -45,3 +48,5 @@
 - `extended-past-the-six` [9a9fdf91]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
 - `refusal-says-how-to-write-it, refused-key-explained` [657cf10c]: Un nom de module refusé dit pourquoi, et montre comment l'écrire.
 - `presets-survive-reduced-motion` [c1f569b1]: Un visiteur qui demande moins de mouvement voit toujours les choix tout prêts et peut les utiliser.
+- `preset-leaves-the-code-alone` [e0f56d7d]: Quel que soit le choix tout prêt, les langages que vous aviez cochés restent tels quels.
+- `nothing-ticked-at-load` [34419393]: À l'ouverture de la page, aucun langage n'est coché et le fichier ne liste aucune application, avec ou sans script.
