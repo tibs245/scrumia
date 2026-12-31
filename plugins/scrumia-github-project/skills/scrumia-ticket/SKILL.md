@@ -219,7 +219,7 @@ scrumia-extends implement --path <the file you are about to edit>
 
 It prints every directive the modules this project runs contribute to `implement`, for that file's app: name, type, whether it is `required`, one line of what it says, and the file to open. **Open every `required` row before writing code.** `optional` rows are offered — take the ones the change calls for.
 
-An empty table is an answer, not a gap: no module the project runs speaks for that file.
+An empty table is an answer, not a gap: no module the project runs speaks for that file, so the conventions of the neighbouring code apply.
 
 For a file the project's app table does not match, the conventions of the neighbouring code apply, beside what the table above prints; where the composition names paths that are no app in `CLAUDE.md`, read what it states for them.
 
