@@ -42,6 +42,7 @@
 
 ### connecting: How modules connect
 
+- `paths-outside-apps`: What is part of the product and is no app, the project lists in `project.extra_paths`. The composing skill writes from that list, on every run, one sentence per path, the path as written, saying it follows the conventions of the neighbouring code, as an app with no module of its own does. No list, no sentence.
 - `documentation-and-data`: Modules connect to each other through documentation and data, never through a lookup that hides who answered.
 - `claude-md-table`: The `CLAUDE.md` table is what an agent needs before it knows what it is doing: which modules are plugged in, and the one sentence about each that saves opening it. It is written once, at composition time, and read as ordinary project context.
 - `directive-table-later`: The directive table is what an agent needs once the task is known: for this register, in this project, which fragments to open and which are required. It is computed when asked, because the `CLAUDE.md` table cannot carry it without becoming the document nobody reads (`docs/adr/0020`).
@@ -68,6 +69,7 @@
 
 - `third-party-plugs-in` (nominal) [AC-15, BR-5] proves `one-repo-one-marketplace`, `constraint/pluggable-module.three-things`, `mechanism/directive-table.open-vocabulary`: Given no ScrumIA-authored module answers a project's need, when a project or a third party writes that module, then it ships from its own repository, declared in `marketplace.json` through a `github`, `git-subdir`, `npm` or `archive` source instead of a relative path; it may open a register no ScrumIA module had; and it needs only the three things any module owes (a `SKILL.md`, never assuming another module is present, every reference resolving inside itself) to be composable. The extension data files are a separate list: a module that ships none is composable and contributes nothing. Test: none automated. Checked by reading what a third-party module had to provide to be composed.
 - `role-found-through-one-list` (nominal) [AC-16] proves `role-ships-with-its-capability`: Given a module providing a capability and shipping the standing role that guards it, whose definition lives in that module rather than in the team module's agents directory, when the composition is read to find out which roles are active, then the role appears in the single `settings.team.roles` list, carrying a `from:` naming its provider, and routing needs no knowledge of where the definition lives. Test: none automated. Checked by reading `settings.team.roles` in a project that runs such a module.
+- `paths-outside-apps-are-declared` (limit) proves `paths-outside-apps`: Given a project that lists `docs` and `prompts` in `project.extra_paths`, and one with no list, when each is composed again, then the first one's `CLAUDE.md` holds one sentence for each of the two paths under its apps table and the second's holds none. Test: none automated for the sentences, written by an agent: checked by reading them. `what_is_no_app_is_listed_when_the_project_says_so` proves the list is read.
 
 ## Assessment
 

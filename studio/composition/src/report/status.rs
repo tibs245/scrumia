@@ -75,6 +75,7 @@ pub fn status_as_json(place: &Place) -> Result<Answer, Unreadable> {
         "repository": configuration.repository(),
         "modules": modules(&configuration.project),
         "apps": apps.collect::<Vec<_>>(),
+        "extra_paths": configuration.extra_paths(),
         "notes": notes,
     })));
     Ok(answer)
@@ -229,6 +230,11 @@ impl Page<'_> {
                     self.line(&format!("  {}", row([app, path, modules])));
                 }
             }
+        }
+        let extra = configuration.extra_paths();
+        if !extra.is_empty() {
+            self.line("");
+            self.fold("  ", Tone::Plain, &format!("Part of the product, and no app: {}", extra.join(", ")));
         }
         self.line("");
     }

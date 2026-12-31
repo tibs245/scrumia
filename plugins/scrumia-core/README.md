@@ -47,7 +47,7 @@ asks nothing, and says why at each such write.
 
 ## Settings it reads
 
-`.scrumia/config.yaml` itself — `project.name`, `project.repo`, `extends`, and each app's
+`.scrumia/config.yaml` itself — `project.name`, `project.repo`, `project.extra_paths`, `extends`, and each app's
 `name`/`path`/`type`/`extends` — and `settings.marketplaces`, how far the project trusts each
 marketplace: `trusted` (nothing to read) or `read` (a person reads at each update). The schema is `scrumia-init`'s.
 

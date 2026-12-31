@@ -169,6 +169,20 @@ fn the_settings_alone_need_no_module() {
     assert_eq!(resolved.layers, ["settings:", "params: of a/b:c", "params: of a/b:c in app site", ".scrumia/config.local.yaml"]);
 }
 
+/// feature/modular-composition.paths-outside-apps-are-declared
+#[test]
+fn what_is_no_app_is_listed_when_the_project_says_so() {
+    let status = |config: &str| {
+        let shop = Shop::of(&format!("extra-{}", config.len()), config);
+        let look = report::Look { name: "status".into(), width: 80, colour: false };
+        let read = Configuration::read(&shop.place()).unwrap();
+        let drawn = report::status(&shop.place(), &look, Names::COMMAND).unwrap();
+        (read.extra_paths().join(" "), format!("{:?}", drawn.lines).contains("Part of the product, and no app: docs, prompts"))
+    };
+    assert_eq!(status("project: {name: shop, extra_paths: [docs, prompts]}\nmodules: {}\n"), ("docs prompts".into(), true));
+    assert_eq!(status("project: {name: shop}\nmodules: {}\n"), (String::new(), false));
+}
+
 /// Before the command, a value that is no mapping was answered with nothing and a success.
 #[test]
 fn settings_that_are_no_mapping_are_an_error() {

@@ -7,6 +7,7 @@
 - `value` [4347b94b]: Un projet prend seulement les modules dont il a besoin, pas toute la méthode.
 - `measure` [def9d724]: Pas mesuré : personne ne compte quels modules les projets utilisent.
 - `routing-first` [36c41284]: La liste des modules montre à l'agent où trouver l'essentiel, pour qu'il lise peu.
+- `paths-outside-apps` [6a1ed5ff]: Ce qui fait partie du produit sans être une application est listé dans les réglages. Chaque chemin listé reçoit une phrase : suivre le code voisin.
 - `documentation-and-data, no-capability-registry` [5f43e271]: Les modules se relient par la documentation et les données, jamais par une recherche cachée, comme un registre de capacités.
 - `claude-md-table, directive-table-later` [eddeec03]: Le tableau de `CLAUDE.md` liste les modules branchés, écrit une seule fois. Le tableau des consignes se calcule à la demande, une fois la tâche connue.
 - `declared-not-copied, native-marketplace` [4a2c6be7]: Un projet prend un module en l'inscrivant, sans jamais le copier. La boutique de Claude Code livre les modules.
@@ -23,3 +24,4 @@
 - `lives-in-the-kernel` [526decc0]: Le mécanisme vit dans le module noyau. Chaque module déclare ses ouvertures et ses apports dans ses propres fichiers.
 - `third-party-plugs-in` [3147b942]: Un module tiers se livre depuis son propre dépôt et ne suppose aucun autre module. Il peut aussi ouvrir un registre qu'aucun module n'avait.
 - `role-found-through-one-list` [caa1b111]: Le rôle permanent d'un module figure dans la liste unique des rôles, avec le module qui le fournit.
+- `paths-outside-apps-are-declared` [280001e3]: Un projet qui liste des chemins obtient une phrase pour chacun. Un projet sans liste n'en obtient aucune.

@@ -34,6 +34,7 @@ Don't ask what you can deduce. Inspect:
 - `apps/`, `packages/`, npm/pnpm workspaces, `turbo.json`, `Cargo.toml`, `go.work`
 - Which applications exist, and above all **on which stack** — that determines each app's implementation module
 - New project or existing one, and whether it already holds specs: where, and in which shape
+- Which top-level paths hold part of the deliverable without being an app (documentation, prompts, plugins): they go to `project.extra_paths`
 - `git remote get-url origin` for the repo
 
 Present what you found in one pass, and ask for confirmation.
@@ -76,6 +77,8 @@ If a slot the user wants is not installed, give the command (`/plugin install <m
 project:
   name: "<name>"
   repo: "<owner>/<repo>"
+  # Part of the product and no app: folders or files, relative to the root, inside it.
+  extra_paths: []          # e.g. ["docs"]
 
 # The modules this project runs, keyed <source>:<module>. Unordered, present modules only.
 # A module's own configuration sits under its `params:` — the key names its reader.
@@ -294,6 +297,10 @@ them per-machine.
 | `web` | `apps/web` | `tibs245/scrumia:scrumia-impl-solidjs`, `tibs245/scrumia:scrumia-tdd` |
 | `api` | `apps/api` | `tibs245/scrumia:scrumia-impl-rust`, `tibs245/scrumia:scrumia-tdd`, `tibs245/scrumia:scrumia-solid-principles` |
 
+An app with no module of its own follows the conventions of the neighbouring code.
+
+`docs` is part of the product and is no app: it follows the conventions of the neighbouring code.
+
 ### What rules apply, and where they are written
 
 Do not work this out from the tables above, and do not take one module's word for what
@@ -364,6 +371,8 @@ remote: claude-design
 ````
 
 Write only the lines of modules actually plugged in. A table naming an absent module sends agents to a skill that doesn't exist.
+
+**The sentences under the `### Per app` table come from the configuration, on every run.** An app whose `modules` is empty shows `none` in the table. Keep the first sentence only when there is such an app. Write the second once for each entry of `project.extra_paths`, in the order listed, with the path verbatim and the rest of the sentence unchanged. No list, or an empty one: none of it. A sentence written there by hand about such a path is replaced: before the first replacement, offer to add its path to `project.extra_paths`.
 
 **A module declared `shared:` is named in this table by its declaration key, never by its bare name.** That is the one location whose files travel with nobody: this section is written on one machine and read on every other, so a row saying `acme-conventions` claims a capability whoever clones may simply not have, while `shared:acme-conventions` states the module and where it would come from, which a reader can check. The rule is `the-key-states-the-source`, in [`claude-md-claims`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/mechanism/claude-md-claims.md). Apply it while writing, not by checking afterwards — on this machine the checkout resolves, so nothing run here can see the difference.
 
