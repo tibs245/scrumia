@@ -6,6 +6,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - `scrumia-sprint` and `scrumia-sprint-fast` name a ticket branch with the commit types of the
   release-versioning spec, which now also admits `test`, `ci`, `style` and `revert`.
+- The manager role knows that the tracker module says what a scoping signal's record looks like and how
+  to find it across the project.
 
 ### Fixed
 - `scrumia-sprint`, `scrumia-standup` and `scrumia-team-setup` no longer say that two sessions stay
