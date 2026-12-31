@@ -398,7 +398,7 @@ def test_ac11_the_free_entry_is_the_only_thing_gated_on_script() -> None:
     gated.remove(arrows)
     presets = ".has-js .presets"
     check("the presets are the other capability behind it", gated.count(presets) == 1)
-    gated.remove(presets)
+    gated = [s for s in gated if s != presets]
     check("the capability gate is used", bool(gated))
     # The class, not the instances: anything else put behind this gate later fails
     # here, because the six rows and the known additions must keep working alone.
