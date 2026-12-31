@@ -13,6 +13,7 @@
 - `moved-by-the-platform` [7f8b322e]: No one moves a card to Done at merge: GitHub does it. A person turns this on once per project.
 - `checked-after-each-sprint` [e6eefcf5]: After each sprint, an agent checks every ticket, closes the delivered ones left open, fixes what was missed and says what it changed.
 - `done-is-not-merged` [0e25ee41]: A ticket given up may also end in Done. That column does not prove the work was merged.
+- `refinement-keeps-a-started-card` [c6e44706]: Before refining a ticket already started, the agent asks you. Its card goes back only if you say so.
 - `columns` [b8662ae5]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
 - `flow-steps` [68566c80]: Six flow steps: to refine, ready, picked for the sprint, in progress, in review, done. Each points to one column.
 - `to-backlog` [ee9c6407]: A created ticket enters Backlog once, by its own step.
@@ -20,6 +21,7 @@
 - `to-to-dev` [e41ee4cb]: When you launch a sprint, its tickets move to To dev. One taken out before it starts goes back.
 - `to-in-progress, to-in-review` [68130dde]: The ticket moves to In progress when its work starts, and stays there while its pull request is a draft. It moves to In review when the reviews are done, or said not to have run, and none blocks.
 - `back-to-ready` [03b3b432]: When a person stops a sprint, an unfinished ticket goes back to the tickets ready to start.
+- `sent-back-by-refinement` [bf394077]: A started ticket goes back to Ready for dev only when you ask for it while refining it.
 - `to-done` [77f7a819]: Outside a sprint, the merge closes the ticket and GitHub moves its card to Done.
 - `to-done-with-the-sprint` [7c558eba]: In a sprint, the card waits. GitHub moves it when the whole sprint reaches the main branch.
 - `new-card-has-no-status` [d4aad2c9]: A card created without status appears in its own no-status group, not in Backlog.
@@ -27,3 +29,4 @@
 - `merged-ticket-reaches-done` [9b0889cc]: After a merge by hand, the card is in Done although no one moved it.
 - `missed-card-is-put-right` [53137e77]: If the automatic move was off, the check after the sprint closes and moves the tickets, and names them.
 - `automation-off-is-said` [72a1f087]: The diagnosis tool says when the automatic move is off, and where to turn it on.
+- `started-ticket-is-asked-about` [6eb6323b]: Refining a started ticket asks you first, and leaves its card where it is.

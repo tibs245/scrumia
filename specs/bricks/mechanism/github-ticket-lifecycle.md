@@ -28,6 +28,8 @@
 
 - `selection-may-not-show` answers `errors`: A board with no column for selected tickets loses only that: the move is refused, the sprint goes on, and the person is told that the board does not show it. A board that names no column for the step but has `To dev` uses it.
 
+- `refinement-keeps-a-started-card`: Refining a ticket whose card is past `ready` starts by asking the person: refine it where it is, send it back to `ready`, or stop. A column that is neither `Backlog` nor the one of `ready` counts as past it. The card goes back only if the person says so, and with nobody to ask nothing is changed.
+
 ### done: Reaching the Done column
 
 - `moved-by-the-platform`: Nobody and no skill moves a card to `Done` at the merge: GitHub does. The pull request closes the ticket, `mechanism/github-reference-and-close` says how, and the automation "Item closed" of the GitHub project puts a closed ticket in `Done`. It is turned on once per project, by a person, on GitHub: `scrumia-board doctor` says when it is off, and the setup says where to turn it on.
@@ -49,6 +51,7 @@
 - `to-in-progress`: `To dev` to `In progress`: execution starts on the ticket. Step `in_progress`.
 - `to-in-review`: `In progress` to `In review`: the pull request is ready: the reviews it needs are done, or said not to have run, and none is Blocked. While it is a draft, the ticket stays in `In progress`. Step `in_review`.
 - `back-to-ready`: `To dev`, `In progress` or `In review` to `Ready for dev`: a person stops the sprint, and the ticket is not finished (`feature/dev-flow.stopped-sprint-goes-back`). Step `ready`.
+- `sent-back-by-refinement`: Past `ready` to `Ready for dev`: a person refining a started ticket asks for it (`refinement-keeps-a-started-card`). Step `ready`.
 
 ### done
 
@@ -58,6 +61,7 @@
 ## Criteria
 
 - `new-card-has-no-status` (nominal) [AC-1] proves `no-status-is-its-own-group`: Given a ticket created with `gh issue create --project` or `gh project item-add`, when its card is read before anyone sets a status, then it is reported in its own `(no status)` group, not folded into `Backlog`. Test: none automated. Create a card and read the board before placing it.
+- `started-ticket-is-asked-about` (limit) proves `refinement-keeps-a-started-card`: Given a ticket whose card is past `ready`, when it is refined, then the person is asked before anything changes, and its card does not go back on its own. Test: none automated. Refine a ticket in `In progress` and read the board.
 - `selected-shows-on-the-board` (nominal) proves `selection-may-not-show`, `to-to-dev`: Given a ticket picked for a sprint, when its card is moved by the step `selected`, then it sits in the column the configuration names for it, else in `To dev`. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
 - `no-column-for-the-selection` (limit) proves `selection-may-not-show`: Given a board with neither, when the same move is asked for, then it is refused with the known columns, and no card moves. Test: `plugins/scrumia-github-project/scripts/test_board.sh`.
 - `merged-ticket-reaches-done` (nominal) proves `moved-by-the-platform`: Given a project whose automation is on, when a pull request that closes a ticket merges by hand on GitHub, then the card is in `Done` and no skill moved it. Test: none automated. Read who moved the card in the ticket's timeline.

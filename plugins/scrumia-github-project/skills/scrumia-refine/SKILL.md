@@ -31,11 +31,20 @@ A ticket that doesn't meet all four stays in the backlog. Moving it forward anyw
 
 Don't assume the card starts in `Backlog`. A card added to a board arrives with **no Status** — `gh issue create --project` does not place it in the first column, it places it in none. Ask `scrumia-board find <n>`, which gives `found` and `status`:
 
-- `found: true` with a `status`: the card is placed, go on.
+- `found: true` with a `status`: the card is placed. In the column of the step `backlog` or `ready`, go on. In any other, it is past `ready`: see below.
 - `found: true` with `status: null`: nobody placed it. Set it (`scrumia-board move <n> backlog`) before refining, so the transition at Step 8 moves it from a real state rather than from nothing.
 - `found: false`: the ticket has no card, and no move can work. Add one first (`gh project item-add <project number> --owner <owner> --url <the ticket's address>`), then set it as above.
 - `found: null`: the board could not be read, and nothing says where the ticket is. Say so in your report with the reason it gives, and refine without moving it.
-- `ok: false`, or no answer at all: the settings, the tracker or the `scrumia` command is at fault, not the ticket. Give its `error` in your report, and refine without moving it.
+- `ok: false` whose `error` says that the ticket does not exist, or that GitHub refused the call or could not be reached: stop, as in the paragraph on `gh` below. There is no ticket to refine.
+- any other `ok: false`, or no answer at all: the settings, the tracker or the `scrumia` command is at fault, not the ticket. Give the `error` in your report, and refine without moving it.
+
+**A card past `ready` is work already started, or finished.** The columns of the two steps are in `board.flow`, read with `scrumia-extends --settings <this module's key>`; the column of `backlog` is `Backlog` when `flow` does not name it. A column that is neither counts as past `ready`, one `flow` does not name included. Before you change anything, on the ticket, the specs or the board, tell the person the column and ask which they want, whatever the autonomy level:
+
+- refine it and leave the card where it is;
+- send it back to `ready`: Step 8 moves it, if the ticket meets the four conditions;
+- stop.
+
+With nobody to ask, stop: change nothing, and report the column.
 
 **If `gh` fails** — not authenticated: say so and point to `gh auth login`; the human runs it, this skill doesn't. Network or API error: retry once, then report and stop, don't loop on a flaky call. No repo or no remote: name the missing prerequisite (`.git`, a GitHub remote) and stop. Refinement starts by reading the ticket — without it there's nothing to refine, so stop here rather than guess the intent from memory.
 
@@ -166,7 +175,7 @@ On the issue: what was clarified, the specs updated, the sub-issues created, the
 
 **The report names the roles consulted, their answers, and where the answer is recorded — or states that no role was needed and which condition of the rule did not apply.** A silent report has not consulted, regardless of whether one was reached.
 
-Then move the card to the `ready` step — or leave it in `Backlog` and say what's missing:
+Then move the card to the `ready` step — or leave it in `Backlog` and say what's missing. A card Step 1 found past `ready` moves only if the person chose to send it back; otherwise it stays where it is, and you say so:
 
 ```bash
 scrumia-board move <n> ready

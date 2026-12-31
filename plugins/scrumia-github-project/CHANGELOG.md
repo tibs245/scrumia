@@ -7,6 +7,12 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - `scrumia-ticket` says that a file of no app follows the neighbouring code, and reads what
   `CLAUDE.md` states for the paths that are no app.
 
+### Fixed
+- `scrumia-refine` asks you before touching a ticket whose card is past `ready`, and no longer sends
+  that card back on its own. With nobody to ask, it changes nothing.
+- `scrumia-refine` stops when the ticket does not exist or GitHub cannot be reached, instead of going
+  on to refine it.
+
 ## [0.8.0] - 2026-12-30
 ### Fixed
 - A merge inside a branch that undid a change of its base, to a protected path too, is now seen by
