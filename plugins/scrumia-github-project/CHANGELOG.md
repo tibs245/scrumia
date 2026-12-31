@@ -7,7 +7,8 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 - A label per feature on tickets, `f/checkout` for `feature/checkout`, to filter the board. `scrumia-refine`
   creates and puts it, then tells you when an open ticket of the same feature asks for the same thing.
   The name written in the ticket still counts first, and a project without specs gets no such label.
-- `scrumia-project-setup` proposes these labels for the tickets you already have, and puts none without your yes.
+- `scrumia-project-setup` proposes these labels for the tickets you already have, and puts none of them without your yes.
+  Refining or splitting still labels its own tickets. It also says what to do when a feature is renamed.
 
 ### Changed
 - `scrumia-ticket` reads the commit types from the release-versioning spec, which now also admits

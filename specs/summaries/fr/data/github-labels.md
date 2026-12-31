@@ -25,10 +25,11 @@
 - `bug` [ee9351a0]: L'étiquette `bug` est lue par ce compte, par le point d'avancement et par le studio. Celle d'une fonctionnalité n'est jamais prise pour elle.
 - `label-per-feature` [44f83580]: Sur GitHub, un ticket porte une étiquette par fonctionnalité à laquelle il appartient, comme `f/checkout`. Attendre une fonctionnalité n'est pas lui appartenir.
 - `name-comes-first, label-missing-is-harmless` [257ab928]: L'étiquette est tirée du nom écrit dans le ticket, qui compte toujours en premier : s'ils se contredisent, c'est l'étiquette qu'on corrige. Un ticket sans étiquette se retrouve encore par ce nom.
-- `created-by-its-first-ticket, first-ticket-of-a-feature` [13d6f4b7]: L'étiquette est créée avec le premier ticket de la fonctionnalité. Sur un projet qui a déjà des tickets, rien n'est étiqueté sans l'accord d'une personne.
-- `neighbours-read-first, same-need-is-told` [a4484ccc]: Avant de raffiner un ticket, ceux encore ouverts sur la même fonctionnalité sont lus. Si l'un demande la même chose, on vous le dit, sans jamais le fermer à votre place.
+- `created-by-its-first-ticket, first-ticket-of-a-feature` [3fcc0f8a]: L'étiquette est créée avec le premier ticket de la fonctionnalité. Raffiner ou découper étiquette ses propres tickets sans vous demander.
+- `asked-before-labelling-in-bulk, no-leaves-the-tickets-alone` [c995d249]: Sur un projet qui a déjà des tickets, l'installation demande avant de les étiqueter tous d'un coup. Si vous dites non, elle n'en touche aucun ; le raffinage et le découpage étiquettent toujours les leurs.
+- `neighbours-read-first, same-need-is-told, more-than-read-is-said` [27bf0cbd]: Avant de raffiner un ticket, ceux encore ouverts sur la même fonctionnalité sont cherchés par étiquette et par nom, jusqu'à 200 chaque fois ; au-delà, on vous dit que certains n'ont pas été lus. Si l'un demande la même chose, on vous le dit, sans jamais le fermer à votre place.
 - `same-feature-is-no-conflict` [bfd7ebb9]: Deux tickets sur une même fonctionnalité peuvent avancer ensemble : ce qu'ils modifient est comparé à part.
-- `three-features-is-too-many` [2564963a]: Un ticket sur plus de deux fonctionnalités est proposé au découpage.
+- `three-features-is-too-many` [06ed8880]: Un ticket sur plus de deux fonctionnalités est proposé au découpage, jamais découpé pour cette seule raison.
 - `no-specs-no-feature-label, no-specs-module` [4b5c1527]: Sans specs, aucune fonctionnalité n'est nommée, donc pas d'étiquette.
 - `feature` [83e9b52d]: L'étiquette `f/` est lue par le raffinage, et par qui filtre le tableau.
 - `a-feature-is-not-a-bug` [f1e11bba]: Une fonctionnalité dont le nom contient le mot bug ne fait pas de ses tickets des bugs.
