@@ -69,8 +69,8 @@ The first ticket worktree runs only after the push returns.
 Step 4b of `scrumia-sprint` applies unchanged: each worktree is `.worktrees/<branch>`
 relative to the orchestrator's cwd, cut with `git worktree add .worktrees/<branch>
 -b <branch> sprint/<milestone-slug>`, and dispatched as `scrumia-ticket` on its
-ticket number. The branch is named after the ticket's final intent per ADR-0017
-§3; the worktree's `.lock` retry policy is the same.
+ticket number. The branch is named after the ticket's final intent, with a type of
+[`specs/bricks/feature/release-versioning.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md); the worktree's `.lock` retry policy is the same.
 
 **Tell each execution: skip the per-ticket role review at Step 6.** The ticket
 skill normally spawns a role review by the diff's actual scope

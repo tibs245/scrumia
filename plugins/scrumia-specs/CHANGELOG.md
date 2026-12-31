@@ -3,6 +3,8 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- `scrumia-feature` no longer gives the commit types as its example of a rule an ADR owns.
 
 ## [2.0.0] - 2026-12-30
 ### Added

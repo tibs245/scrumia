@@ -139,7 +139,7 @@ calling agent was supposed to provide so the next reader can fix the call rather
 guessing one.
 
 The branch naming follows the project's commit-type vocabulary from
-[`docs/adr/0017-version-bump-and-commit-signal.md`](https://github.com/tibs245/scrumia/blob/main/docs/adr/0017-version-bump-and-commit-signal.md) § *The type vocabulary* —
+[`specs/bricks/feature/release-versioning.md`](https://github.com/tibs245/scrumia/blob/main/specs/bricks/feature/release-versioning.md) —
 `<type>/<n>-<slug>` — but writing that branch is the orchestrator's job, not this skill's.
 
 **Resolve the base once, here, before any step that reads a diff.** The rule, the
