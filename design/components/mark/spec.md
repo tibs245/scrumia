@@ -44,6 +44,8 @@ The same file in the first two; drawn again in the studio, part by part in its o
 | Favicon | `<link rel="icon">` | browser chrome size |
 | The studio's opening | `Opening.tsx` | 128px |
 | The studio, at the top of its menu | `Logo.tsx` | 28px |
+| The studio, on its About screen | `Logo.tsx` | 64px |
+| The installers | `../installer/preview.html` | 33 to 64px |
 
 ## In the studio's opening
 

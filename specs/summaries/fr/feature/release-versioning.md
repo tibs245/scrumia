@@ -47,3 +47,5 @@
 - `commit-decides-breakage` [c2c6866c]: En cas de contradiction avec le journal des spécifications, le commit décide, et la relecture réconcilie les deux sans préférer le dernier écrit.
 - `signal-withheld, future-runs-only-owe-no-signal` [d8a40400]: Sans signal de rupture, renommer, retirer ou changer une consigne suivie est non conforme. Un effet limité aux exécutions futures en dispense.
 - `unlisted-type` [b9984ddf]: Un commit d'un type absent de la liste est non conforme tant que la liste ne l'a pas pris.
+- `installers-look-like-the-studio, image-is-laid-out` [61e2589c]: Les installateurs portent l'apparence de ScrumIA et disent qui le publie. Celui de Windows montre d'abord la licence.
+- `message-from-a-template, message-names-the-files` [15ffbba0]: Le message d'une version part d'un modèle : ce qui est nouveau, ce qu'il faut faire, quel fichier prendre. Une personne le complète avant de publier.

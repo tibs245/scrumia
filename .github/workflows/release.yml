@@ -78,6 +78,9 @@ jobs:
           echo "APPLE_SIGNING_IDENTITY=Developer ID Application" >> "$GITHUB_ENV"
       - name: Pack the window
         working-directory: studio/app
+        env:
+          # On a CI, Tauri leaves the window of the Mac image bare unless it is told not to.
+          TAURI_BUNDLER_DMG_IGNORE_CI: "true"
         # The page is written there by the build itself, but the folder is looked for before.
         run: |
           mkdir -p dist
@@ -109,6 +112,16 @@ jobs:
           precondition(ours.contains { (($0["kCGWindowBounds"] as! [String: Any])["Height"] as! Double) > 300 }, "no window of ScrumIA Studio on screen")
           EOF
           pkill -f "ScrumIA Studio.app/Contents/MacOS"
+      - name: Open the image it is installed from, and take a picture
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/scrumia-image studio/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          [ -f /tmp/scrumia-image/.DS_Store ] || { echo "::error::The window of the image was not laid out"; exit 1; }
+          ls /tmp/scrumia-image/.background
+          open /tmp/scrumia-image
+          sleep 5
+          screencapture -x shots/image.png
+          hdiutil detach -force /tmp/scrumia-image
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && runner.os != 'Linux'
         with:
@@ -179,6 +192,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release
@@ -186,4 +200,7 @@ jobs:
       - name: Draft the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "ScrumIA $GITHUB_REF_NAME" --generate-notes
+        # The list GitHub makes comes after the message.
+        run: |
+          sed "s/{version}/${GITHUB_REF_NAME#v}/g" .github/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "ScrumIA $GITHUB_REF_NAME" --notes-file notes.md --generate-notes
