@@ -354,8 +354,8 @@ remote: claude-design
 - Project state lives in the tracker, not in the repo.
 - A spec contains only its current version; history lives in git and the tickets.
 - The composition's configuration is in `.scrumia/config.yaml`.
-- Read and move tickets through `scrumia ticket`, never by calling the tracker yourself: a
-  call composed by hand can come back cut short and look complete. With no tracker module,
+- Read the board and move tickets through `scrumia ticket`, never by a call to the board
+  composed by hand: it can come back cut short and look complete. With no tracker module,
   the command says so.
 - Before applying a rule that belongs to another module, ask `scrumia-extends <register>`
   for it. Never restate it from one module's prose about another, and never infer it from
