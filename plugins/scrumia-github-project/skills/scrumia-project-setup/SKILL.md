@@ -56,6 +56,7 @@ If absent, propose these values and write them. The columns reflect the real flo
 | `risk/low` `risk/medium` `risk/high` `risk/critical` | What it costs to get this wrong | `scrumia-pick-model` |
 | `needs-<role>` | Escalation requested to a role — one per active role in `settings.team.roles`, including those a non-team module provides (`needs-design`) | `scrumia-manager` |
 | `bug` | Marks an issue that says something promised does not hold | `scrumia-board bugs`, which counts them by feature, and ScrumIA Studio |
+| `f/<feature>` | Says which feature a ticket belongs to, one label each. Only where a specs module is plugged in | `scrumia-refine`, which looks for a ticket that already asks for the same thing, and whoever filters the board |
 | `epic` | Marks a unit of value; its children are **native sub-issues** | no script — a marker for a person scanning the board |
 | `process/sprint-fast` | Marks a ticket of a `sprint-fast` sprint, whose gate-2 verdict sits on the sprint's pull request | the gather and the retrospective |
 | `discussion` | Marks an issue holding something unresolved rather than work to start | `scrumia-board read`, which **subtracts** it on behalf of `scrumia-status` and the next-step reading |
@@ -65,6 +66,27 @@ If absent, propose these values and write them. The columns reflect the real flo
 ```bash
 gh label create "bug" --color d73a4a --description "Something promised does not hold: it names its feature"
 ```
+
+### One label per feature, created by its first ticket
+
+Skip this without a `## Specs contract` section in `CLAUDE.md`: nothing names the features.
+
+The label is `f/` in the place of `feature/` in the name `scrumia-board bugs` counts by, which leaves out what follows a `--`. Its description is the feature as the specs name it:
+
+| The ticket names | Label | Description |
+|---|---|---|
+| `feature/checkout` | `f/checkout` | `feature/checkout` |
+| `features/business/checkout` | `f/checkout` | `features/business/checkout` |
+
+```bash
+gh label create "f/checkout" --color bfdadc --description "feature/checkout"
+```
+
+GitHub refuses a label past 50 characters and a description past 100: cut the name at a whole word, and keep in the description what finds the feature.
+
+**On a new project, create none.** `scrumia-refine` and `scrumia-split` create each one with the first ticket that needs it. A label for every feature would fill the filter with names that lead to nothing.
+
+**On a project that already has open tickets**, list the features they name, with the labels to create and the tickets to put them on, and ask the person before you create or put any. A ticket that names no feature goes in the list as such: do not guess. The name written in the ticket stays what ties it to its feature, so nothing is lost if they say no.
 
 ### `discussion` is the one label spelled verbatim because a query selects on it
 

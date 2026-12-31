@@ -72,6 +72,22 @@ Three possible outcomes:
 - **The spec must evolve** → refinement produces the spec update, not just the ticket
 - **The spec contradicts the ticket** → escalate, don't settle it
 
+### Label its feature, and read its neighbours
+
+A ticket carries one label per feature it belongs to, `f/checkout` for `feature/checkout`. It is made from the name written in the ticket, so write that name first if it is missing: the label never replaces it. A feature the ticket only waits for, or asks to check again, gets none.
+
+```bash
+gh label create "f/checkout" --color bfdadc --description "feature/checkout"   # "already exists" is fine
+gh issue edit <n> --add-label "f/checkout"
+scrumia-board issues --search 'label:"f/checkout" state:open'
+```
+
+How the label is spelled for a feature that is a directory, or a long name: [`scrumia-project-setup`](../scrumia-project-setup/SKILL.md), Step 3.
+
+Read the titles the last command gives, and open those that look close. One asks for the same thing: tell the person both numbers and ask which one stays, and close neither yourself. Two tickets on one feature are otherwise normal, and may run side by side: when a sprint takes both, `scrumia-board overlap` says whether they change the same places.
+
+A label that names another feature than the ticket does is corrected. If creating or putting one fails, go on and say so: the ticket is still found by the name it carries.
+
 ## Step 4 — Call on the roles whose domain owns the blocker
 
 The condition under which a role must be consulted — not an invitation, a check —
@@ -94,10 +110,11 @@ A ticket splits into sub-issues when:
 - It touches several apps — one sub-issue per app, because the implementation context differs
 - It mixes a spec change and an implementation
 - Its parts can be delivered separately without breaking each other
+- It carries more than two `f/` labels: it probably holds several needs
 
 It does **not** split because it looks big. A splitting that produces pieces that can't be delivered independently adds coordination without reducing risk.
 
-Each sub-issue gets its feature, its identifier in `ac_id_format`, its scope and its label. The parent becomes the tracking point and carries the `epic` label.
+Each sub-issue gets its feature, its identifier in `ac_id_format`, its scope and its labels, that of its feature included. The parent becomes the tracking point and carries the `epic` label.
 
 Link them as **native sub-issues**, not as a checklist in the parent's body:
 
