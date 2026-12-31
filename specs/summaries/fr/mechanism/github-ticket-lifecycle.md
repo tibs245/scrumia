@@ -12,7 +12,7 @@
 - `flow-step-not-column` [0a0e2e18]: L’agent déplace une carte par étape du flux, jamais par colonne.
 - `state-tells-live-work` [385c4d4c]: Qu’un ticket soit encore du travail se lit sur son état, ouvert ou fermé, et non sur sa colonne.
 - `selection-may-not-show, no-column-for-the-selection` [7e1c6282]: Un tableau sans colonne pour les tickets choisis reste tel quel : le sprint continue, et vous êtes prévenu.
-- `refinement-keeps-a-started-card` [8baaabc0]: Avant de raffiner un ticket déjà commencé, l’agent vous demande. Sa carte ne recule que si vous le dites.
+- `refinement-keeps-a-started-card` [6fe2d2eb]: Avant de raffiner un ticket déjà commencé, l’agent vous demande. Sa carte ne recule que si vous le dites. Sans personne à qui demander, rien ne change.
 - `moved-by-the-platform` [f8efa39f]: Personne ne met la carte dans Done à la fusion : GitHub le fait. Une personne l’active une fois par projet.
 - `checked-after-each-sprint` [1b9d9fe7]: Après chaque sprint, un agent vérifie chaque ticket, ferme ceux qui sont livrés et restés ouverts, répare les oublis et dit ce qu’il a changé.
 - `done-is-not-merged` [6fe3d32c]: Un ticket abandonné peut aussi finir dans Done. Cette colonne ne prouve pas que le travail a été fusionné.
@@ -31,4 +31,4 @@
 - `merged-ticket-reaches-done` [6a12a954]: Après une fusion à la main, la carte est dans Done sans que personne l’ait déplacée.
 - `missed-card-is-put-right` [c849c19a]: Si le déplacement automatique était éteint, le contrôle après sprint ferme et déplace les tickets, et les nomme.
 - `automation-off-is-said` [54ef7b8f]: L’outil de diagnostic signale un déplacement automatique éteint, et où l’allumer.
-- `started-ticket-is-asked-about` [bc64cad9]: Raffiner un ticket commencé vous interroge d’abord, et laisse sa carte où elle est.
+- `started-ticket-is-asked-about` [3b26195c]: Raffiner un ticket commencé vous interroge d’abord, et ne fait jamais reculer sa carte de lui-même.
