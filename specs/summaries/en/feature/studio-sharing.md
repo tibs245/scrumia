@@ -17,3 +17,4 @@
 - `opened-by-a-click` [1d7c3dae]: Click a link anywhere: the studio you have open shows it, or one starts.
 - `declared-to-the-system` [ea10d4c7]: Installing the studio tells your system that these links are its own.
 - `clicked-elsewhere, a-link-is-no-folder, packages-say-so` [3b5b23d3]: A click leaves no second window and is not taken for a folder, and the packages are checked.
+- `clicked-while-closed` [2fc85001]: Click with the studio closed: it starts, names the project, and waits for your yes.

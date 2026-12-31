@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useEffect } from "react";
 import { SwitchTo } from "~/features/SwitchTo";
 import { plural, rich, t } from "~/lib/language";
-import { browse, linkQueries, studioQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
+import { browse, linkQueries, useOpenProject, useReceive, workspaceQueries } from "~/lib/queries";
 import { failed, say } from "~/lib/say";
 import { reason } from "~/lib/told";
 import type { Followed } from "~/lib/types";
@@ -44,10 +44,8 @@ function NotHere({ f }: { f: Followed }) {
   );
 }
 
-function Elsewhere({ f }: { f: Followed }) {
+function Elsewhere({ f, none }: { f: Followed; none?: boolean }) {
   const open = useOpenProject({ onError: failed });
-  // Started by a link, the studio shows no project yet.
-  const none = !useQuery(studioQueries.all()).data;
   return (
     <Titled title={t("This page is in another project")}>
       <Soft measure>
@@ -111,7 +109,8 @@ const Gone = ({ f }: { f: Followed }) => (
   </Titled>
 );
 
-export function SharedScreen({ link }: { link: string }) {
+/** `none` is told, not asked here: reading a project that is not there takes this screen away, which would then ask again, without end. */
+export function SharedScreen({ link, none }: { link: string; none?: boolean }) {
   const found = useQuery(linkQueries.follow(link));
   const f = found.data;
   const ready = f && !found.isFetching && isReady(f);
@@ -127,7 +126,7 @@ export function SharedScreen({ link }: { link: string }) {
     );
   if (!f || ready) return <Soft>{t("Following the link…")}</Soft>;
   if (!f.root) return <NotHere f={f} />;
-  if (!f.open) return <Elsewhere f={f} />;
+  if (!f.open) return <Elsewhere f={f} none={none} />;
   if (!f.known) return <Gone f={f} />;
   return f.branch && f.branch !== f.on ? <OtherBranch f={f} /> : <Behind f={f} />;
 }

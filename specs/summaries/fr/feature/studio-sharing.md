@@ -19,3 +19,4 @@
 - `opened-by-a-click` [a0ec34a9]: Cliquez sur un lien n'importe où : le studio déjà ouvert le montre, ou il démarre.
 - `declared-to-the-system` [4ad72776]: Installer le studio apprend à votre système que ces liens sont les siens.
 - `clicked-elsewhere, a-link-is-no-folder, packages-say-so` [c5682844]: Un clic ne laisse pas de deuxième fenêtre et n'est pas pris pour un dossier, et les paquets sont vérifiés.
+- `clicked-while-closed` [418efa18]: Cliquez avec le studio fermé : il démarre, nomme le projet et attend votre accord.
