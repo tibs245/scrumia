@@ -269,11 +269,7 @@ This is the same table `scrumia-review` applies at gate 2, deliberately: the two
 
 **Do not gate this on the `scope/*` label alone.** The label says which review to *expect*, and comparing the two is worth a line in the PR — but a wrong label is precisely the failure a review exists to catch, so it cannot by itself decide that no review runs. Where the diff's row asks for more than the label implied, and **only when the axis's own questions would have answered higher**, report that gap as a scoping signal — the questions and the reach-not-medium reading are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md). The label reads a rule's reach; the exit grid reads the diff's paths. They disagree routinely and correctly — a specs-only diff whose rule nothing beyond its feature consumes is a correct `scope/M` that still draws a business reviewer — and calling that a mislabel fires on a whole class of correctly-labelled ticket.
 
-**Where the signal is owed, comment it on the issue now, addressed to the manager** — the role that set the label and routes on it. Name the label the ticket carries, what the diff's row asked for, and which of the axis's questions would have answered higher:
-
-```bash
-gh issue comment <issue> --body "Scoping signal: label <label> — review routed <roles> — axis question <1|2|3> answers yes on <what>"
-```
+**Where the signal is owed, comment it on the issue now, addressed to the manager** — the role that set the label and routes on it. Write it as *The record* in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md) says: its first line is fixed, and a ticket that already carries the same gap gets nothing more.
 
 Now, not at PR time, and on the issue rather than in the PR body: the retrospective's trigger counts these gaps and a run that dies before `gh pr create` must still leave one behind — the same reason Step 0's deviation record lives there. The description of the pull request echoes it for a human reading the diff, and that echo is a copy.
 

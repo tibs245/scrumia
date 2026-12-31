@@ -57,6 +57,53 @@ that dies before the pull request exists must still leave one behind, because th
 retrospective's trigger counts these gaps by reading records against tickets, not
 pull-request threads. The echo is a copy; the record is the artefact.
 
+## The record
+
+A comment on the issue. Its **first line is fixed**; what was touched follows below it:
+
+```
+Scoping signal: label <S|M|L> — measured <M|L|XL> — question <1|2|3> — routed <roles> — for scrumia-manager
+Touched: <what makes the question answer higher>
+```
+
+- `label` is the size the ticket carries and `measured` the one the three questions give, in
+  the axis's own letters (`L`), not the project's label spelling.
+- `question` is the one that answers higher; several are joined by `+` (`1+3`).
+- `routed` is the roles the review goes to (`tech`, `tech, business`), or `none`.
+- `for scrumia-manager` is written as is, on every signal: it is what a search finds it by.
+
+**One gap, one record.** A change is reviewed more than once, so read the ticket first:
+
+```bash
+gh issue view <issue> --json comments \
+  --jq '.comments[].body | split("\n")[0] | select(startswith("Scoping signal: label <label> — measured <size> —"))'
+```
+
+A line printed means the gap is recorded: write nothing. Nothing printed, post it, with the
+heredoc so that an apostrophe in the prose does not break the command:
+
+```bash
+gh issue comment <issue> --body-file - <<'EOF'
+Scoping signal: label S — measured L — question 2 — routed tech, business — for scrumia-manager
+Touched: <what makes the question answer higher>
+EOF
+```
+
+If either command fails, retry once, then say in your report that the signal is not recorded.
+
+## Reading it back, across the project
+
+```bash
+gh search issues --repo <owner>/<repo> --limit 1000 --match comments 'Scoping signal:' 'for scrumia-manager' --json number
+```
+
+`--match comments` and `--limit` are never left out: without the first, `gh` can answer with
+every issue of the repository; without the second, it stops at 30. 1000 results may not be
+all of them: ask again by period (`--created`). The search also returns tickets that only
+quote the shape, so read each one's comments (`gh issue view <n> --json comments`) and count
+a comment only when **its first line** has the whole shape. Its `createdAt` says whether it
+is newer than the last retrospective.
+
 ## Sources
 
 Transcribed here rather than linked, so this module carries what its skills apply. Open
@@ -67,7 +114,7 @@ these to argue with the rule, never to apply it — what runs is the text above.
 | The decision to adopt this axis, and the label table | `docs/adr/0015-scope-measures-reach.md` |
 | The live statement of question 2 — reach, not medium | `specs/bricks/data/scope-label.md` |
 | When the signal is owed, and to whom | `specs/bricks/mechanism/role-review.md` |
-| The record's venue, and the echo | `specs/bricks/feature/github-tracking.md` |
+| The record's shape, and how it is found | `specs/bricks/data/github-scoping-signal.md` |
 | Why the retrospective needs the record | `specs/bricks/feature/ceremonies.md` |
 | That the exit grid reads the diff and no label | `docs/adr/0005-validation-gates.md` |
 
