@@ -6,6 +6,10 @@ All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepacha
 ### Changed
 - `scrumia-ticket` reads the commit types from the release-versioning spec, which now also admits
   `test`, `ci`, `style` and `revert`.
+- **Breaking.** The scoping signal that `scrumia-ticket` and `scrumia-review` comment on a ticket has a
+  fixed first line, ending in `for scrumia-manager`, so a retrospective can find every one across the
+  project; it is written once per gap. Signals written before are not found by that search: read them on
+  their tickets.
 - `scrumia-ticket` says that a file of no app follows the neighbouring code, and reads what
   `CLAUDE.md` states for the paths that are no app.
 

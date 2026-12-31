@@ -63,11 +63,7 @@ and the read.
 
 **The gap becomes a reportable scoping signal only when the axis's own three questions — how many apps, does a rule consumed beyond one feature or app change, does an interface contract change — would have answered higher than the label carries.** The two grids disagree routinely and correctly, so a disagreement on its own reports nothing; calling every one of them a mislabel fires on a whole class of correctly-labelled ticket. The questions, the label conditions and the reach-not-medium reading of question 2 are in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md) — read it before deciding, not after.
 
-**Where it is owed, record it on the issue, addressed to the manager** — the role that set the label and routes on it — before Step 5 rather than inside it:
-
-```bash
-gh issue comment <issue> --body "Scoping signal: label <label> — review routed <roles> — axis question <1|2|3> answers yes on <what>"
-```
+**Where it is owed, record it on the issue, addressed to the manager** — the role that set the label and routes on it — before Step 5 rather than inside it. Write it as *The record* in [`rules/gate-2-scoping-signal.md`](../../rules/gate-2-scoping-signal.md) says: its first line is fixed, and the ticket is read first, so that the signal its execution or an earlier review already wrote is not written twice.
 
 **`<issue>` is the ticket's number, not `<n>`.** You were invoked on a pull request; the ticket is the one its body closes, which the `gh pr view` above already fetched — read `Closes #<issue>` out of that body, or `Refs: #<issue>` when its base is a `sprint/*` branch. The two are not interchangeable and substituting the PR number fails silently rather than loudly: GitHub numbers pull requests and issues in one sequence and treats a pull request as an issue, so `gh issue comment <pr>` posts onto the pull request and exits zero. That leaves an echo with no record behind it, which is the failure state the record exists to prevent. If the body names no ticket that way, say so in the synthesis and record nothing rather than guessing a number.
 
