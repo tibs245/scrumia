@@ -19,6 +19,8 @@ Read all of https://tibs245.github.io/scrumia/llms.txt (with curl, not a summary
 
 It installs the modules, sets them up and writes the first specs with you. By hand, it goes like this.
 
+First install the `scrumia` command, without which no module can be read: [one line, for each system](docs/studio.md#installing-it). `scrumia --version` then answers.
+
 In Claude Code:
 
 ```

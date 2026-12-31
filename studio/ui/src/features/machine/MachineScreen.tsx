@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { css } from "styled-system/css";
-import { ToCopy } from "~/features/ToCopy";
 import { rich, t } from "~/lib/language";
 import { toolQueries } from "~/lib/queries";
 import { reason } from "~/lib/told";
@@ -10,11 +9,12 @@ import { Icon } from "~/ui/Icon";
 import { Lead, Panel, Part, Row, Stack, Titled } from "~/ui/layout";
 import { Tag } from "~/ui/Tag";
 import { H3, Soft } from "~/ui/text";
+import { Cure } from "./Cure";
 import { GitHubKey } from "./GitHubKey";
 import { MAY, STATES, USED_FOR } from "./tools";
 
 function OneTool({ tool }: { tool: Tool }) {
-  const [label, tone, icon, todo] = STATES[tool.state];
+  const [label, tone, icon] = STATES[tool.state];
   const [title, what] = USED_FOR[tool.name]!;
   return (
     <Panel aria-label={t(title)} data-tool={tool.name} data-state={tool.state}>
@@ -29,10 +29,7 @@ function OneTool({ tool }: { tool: Tool }) {
           </Soft>
         </Row>
         <p>{t(what)}</p>
-        {todo && <p>{t(tool.cure ? todo : "Install it from its site, then come back here.")}</p>}
-        {tool.cure && (
-          <ToCopy text={tool.cure} name={t("Copy {command}", { command: tool.cure })} says={t("Copied. Paste it in a terminal.")} />
-        )}
+        <Cure tool={tool} />
       </Stack>
     </Panel>
   );

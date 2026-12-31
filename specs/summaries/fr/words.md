@@ -1320,6 +1320,10 @@
   - Pull requests : écrire. Issues : lire. Projects : lire.
 - Read the project you open. Write in it when you save. Reach the network when you ask.
   - Lire le projet que vous ouvrez. Y écrire quand vous enregistrez. Aller sur le réseau quand vous le demandez.
+- Reads the modules for them
+  - Lit les modules pour eux
+- The command of the agents
+  - La commande des agents
 - The commands it uses
   - Les commandes qu'il utilise
 - This machine
@@ -1328,6 +1332,8 @@
   - L'essayer et la garder
 - What it may do here
   - Ce qu'il peut faire ici
+- Your agents also need the command scrumia
+  - Vos agents ont aussi besoin de la commande scrumia
 - Your GitHub account
   - Votre compte GitHub
 - not found

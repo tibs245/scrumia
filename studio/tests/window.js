@@ -86,6 +86,8 @@ case "$2 $3" in
   *) exit 1;;
 esac
 `, 0o755);
+// A program that never answers, ahead of the `scrumia` whoever runs this may have.
+fs.copyFileSync("/bin/false", path.join(project, "bin/scrumia"));
 const other = path.join(project, "other");
 fs.cpSync(path.join(project, "specs/bricks/constraint"), path.join(other, "specs/bricks/constraint"), { recursive: true });
 // Kept in git, shared with an `origin` that is only a folder.
@@ -124,7 +126,7 @@ const reload = async () => {
     shots,
     port: Number(process.env.STUDIO_TEST_PORT ?? 4460),
     prefix: "window",
-    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, ...keyless, SCRUMIA_COMPARE: "words", CLAUDE_CONFIG_DIR: path.join(project, "machine") },
+    env: { PATH, SCRUMIA_MODULE_DIR: path.join(project, "modules"), XDG_CONFIG_HOME: settings, ...keyless, SCRUMIA_COMPARE: "words", CLAUDE_CONFIG_DIR: path.join(project, "machine"), SCRUMIA_BIN: "" },
   });
   ({ js, until, click, type, press, shows, go, shot } = session);
 
@@ -641,6 +643,9 @@ const reload = async () => {
   await js("for (const d of document.querySelectorAll('[data-missing] details')) d.open = true");
   const toCopy = await js("return [document.querySelector('[data-commands] code').textContent, document.querySelector('[data-ask-agent] p').textContent]");
   for (const x of lacks) assert.ok(toCopy[0].includes(`claude plugin install ${x}@scrumia --scope project`) && toCopy[1].includes(`\`${x}\``), toCopy.join("\n"));
+  // The agents need the command too, which this machine does not have.
+  await until("the command is told with them", () => js("return !!document.querySelector('[data-missing] [data-tool=scrumia][data-state=absent] a[href$=\"#installing-it\"]')"));
+  assert.match(await js("return document.querySelector('[data-missing] [data-tool=scrumia] code + button').previousElementSibling.textContent"), /^mkdir -p ~\/\.local\/bin && curl .*scrumia-linux-/);
   await shot("missing-modules");
   await click("[data-install-all]");
   await shows("no room left");

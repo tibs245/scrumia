@@ -40,8 +40,8 @@ fs.writeFileSync(nothing, "");
     const states = await until("the commands of this machine", () => js("const all = [...document.querySelectorAll('[data-tool]')].map((x) => [x.dataset.tool, x.dataset.state]); return all.length && Object.fromEntries(all)"));
     console.log(JSON.stringify(states));
     assert.equal(states.git, "ready");
-    // It reads the modules itself, and asks for nothing else.
-    assert.deepEqual(Object.keys(states).sort(), ["claude", "git"]);
+    // It reads the modules itself: `scrumia` is looked for on behalf of the agents.
+    assert.deepEqual(Object.keys(states).sort(), ["claude", "git", "scrumia"]);
     await shot("machine");
     await until("no key is told", () => js("return !!document.querySelector('[data-key=none]')"));
     await js("document.querySelector('[data-key]').closest('section').scrollIntoView({ behavior: 'instant' })");

@@ -5,11 +5,15 @@ import type { Tone } from "~/ui/Tag";
 export const USED_FOR: Record<string, [title: string, what: string]> = {
   git: ["Git", "Keeps the history. Without it: no branches, nothing recorded, nothing sent."],
   claude: ["Claude Code", "Finds, installs and updates the modules, and translates a decision when you ask."],
+  scrumia: [
+    "The command of the agents",
+    "Your agents need it to find the modules, read their settings and check the specs. The studio works without it.",
+  ],
 };
 export const STATES: Record<Tool["state"], [label: string, tone: Tone, icon: string, todo: string]> = {
   ready: ["Ready", "done", "check", ""],
   absent: ["Not found", "waits", "triangle-alert", "Type this in a terminal, then come back here:"],
-  old: ["Too old", "waits", "triangle-alert", "Version 2.38 or a later one is needed. Type this in a terminal, then come back here:"],
+  old: ["Too old", "waits", "triangle-alert", "Version {version} or a later one is needed. Type this in a terminal, then come back here:"],
 };
 export const MAY: [icon: string, title: string, says: string][] = [
   [

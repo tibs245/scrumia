@@ -63,7 +63,7 @@ New modules load only when a session opens. Stop here, and ask the person to clo
 
 Load the skill `scrumia-core:scrumia-init`. It writes `.scrumia/config.yaml`, lets each module set itself up, and writes in `CLAUDE.md` what the agents have to know. For the specs, propose the areas of the product yourself, three to six, from what you read.
 
-The specs are checked by a program apart, `scrumia`. When `scrumia spec check` says it is missing, offer to add it with [the line for this system](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it). The specs can be written without it, but nothing checks them.
+This step needs the `scrumia` command of step 1: without it no module is found, no setting is read and nothing checks the specs. If `scrumia --version` does not answer, offer to install it with [the line for this system](https://github.com/tibs245/scrumia/blob/main/docs/studio.md#installing-it) before going on.
 
 Offer to record this step in git before going on.
 
