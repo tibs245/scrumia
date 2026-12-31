@@ -82,11 +82,22 @@ The label is `f/` in the place of `feature/` in the name `scrumia-board bugs` co
 gh label create "f/checkout" --color bfdadc --description "feature/checkout"
 ```
 
-GitHub refuses a label past 50 characters and a description past 100: cut the name at a whole word, and keep in the description what finds the feature.
+**Too long.** GitHub refuses a label past 50 characters, `f/` included: cut at the last `-` that keeps it within 50, and drop that `-`; with no `-` to cut at, keep the first 50. Of a description past 100, keep the last 100. Everyone who cuts this way gets the same label.
+
+**Two features with the same last name**, such as `features/business/checkout` and `features/app/checkout`, or two long names cut to the same one, share the label. Leave its description as it is: the name in each ticket tells them apart, as it does for `scrumia-board bugs`.
+
+**A feature is renamed.** Rename its label, which GitHub then changes on every ticket, and correct the name in the open tickets that say it, labelled or not. Otherwise the label is put back to the former name, which the ticket still says:
+
+```bash
+gh label edit "f/checkout" --name "f/payment" --description "feature/payment"
+scrumia-board issues --search '"feature/checkout" state:open' --limit 200   # the tickets to correct
+```
+
+Where another feature shares the label, do not rename it: create the new one, and put it on the tickets of the renamed feature.
 
 **On a new project, create none.** `scrumia-refine` and `scrumia-split` create each one with the first ticket that needs it. A label for every feature would fill the filter with names that lead to nothing.
 
-**On a project that already has open tickets**, list the features they name, with the labels to create and the tickets to put them on, and ask the person before you create or put any. A ticket that names no feature goes in the list as such: do not guess. The name written in the ticket stays what ties it to its feature, so nothing is lost if they say no.
+**On a project that already has open tickets**, list the features they name, with the labels to create and the tickets to put them on, and ask the person before you create or put any. Say in the question that a no covers this bulk labelling only: `scrumia-refine` and `scrumia-split` go on labelling the tickets they work on. A ticket that names no feature goes in the list as such: do not guess. The name written in the ticket stays what ties it to its feature, so nothing is lost if they say no.
 
 ### `discussion` is the one label spelled verbatim because a query selects on it
 

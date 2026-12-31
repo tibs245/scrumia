@@ -8,7 +8,6 @@
 - moment: design
 - about: feature/studio-board.tied-by-name
 - about: data/github-labels.label-per-feature
-- about: data/github-labels.name-comes-first
 - settled: 2026-12-31
 - said: Oui, ajouter les labels
 - other-words: How does a page list the work items linked to a given topic?
@@ -19,11 +18,13 @@
 ## Why
 
 - On GitHub, a click gives every ticket of a feature, and those that ask for the same thing show side by side.
-- The label is made from the name, so one place still says which feature it is, and a ticket without a label is still found by its name.
+- The name in the ticket keeps working, so a ticket without a label is not lost.
 
 ## Context
 
-- The name alone was the answer at first. It cannot be picked as a filter on GitHub, and two tickets on the same feature did not see each other.
+- On 2026-12-25 the person chose the name: “Oui tu peux relié au feature par le nom.” The labels are added to that answer, which still holds.
+- Not said by the person, and still to be confirmed: when the label and the name disagree, the name wins and the label is corrected (`data/github-labels.name-comes-first`). The agent that built the labels chose it.
+- A name cannot be picked as a filter on GitHub, and two tickets on the same feature did not see each other.
 
 ## Options
 

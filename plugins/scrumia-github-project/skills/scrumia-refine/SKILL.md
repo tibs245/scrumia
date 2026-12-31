@@ -79,12 +79,15 @@ A ticket carries one label per feature it belongs to, `f/checkout` for `feature/
 ```bash
 gh label create "f/checkout" --color bfdadc --description "feature/checkout"   # "already exists" is fine
 gh issue edit <n> --add-label "f/checkout"
-scrumia-board issues --search 'label:"f/checkout" state:open'
+scrumia-board issues --search 'label:"f/checkout" state:open' --limit 200
+scrumia-board issues --search '"feature/checkout" state:open' --limit 200
 ```
 
 How the label is spelled for a feature that is a directory, or a long name: [`scrumia-project-setup`](../scrumia-project-setup/SKILL.md), Step 3.
 
-Read the titles the last command gives, and open those that look close. One asks for the same thing: tell the person both numbers and ask which one stays, and close neither yourself. Two tickets on one feature are otherwise normal, and may run side by side: when a sprint takes both, `scrumia-board overlap` says whether they change the same places.
+The second search finds the tickets nobody labelled, so run both, whatever the first gives. For a feature that is a directory, search its path. When an answer says `truncated: true`, say in your report that some tickets were not read.
+
+Leave out the ticket itself, read the other titles, and open those that look close. One asks for the same thing: tell the person their numbers and ask which one stays, and close none yourself. Two tickets on one feature are otherwise normal, and may run side by side: when a sprint takes both, `scrumia-board overlap` says whether they change the same places.
 
 A label that names another feature than the ticket does is corrected. If creating or putting one fails, go on and say so: the ticket is still found by the name it carries.
 
@@ -110,7 +113,8 @@ A ticket splits into sub-issues when:
 - It touches several apps — one sub-issue per app, because the implementation context differs
 - It mixes a spec change and an implementation
 - Its parts can be delivered separately without breaking each other
-- It carries more than two `f/` labels: it probably holds several needs
+
+A ticket with more than two `f/` labels probably holds several needs: propose a split to the person, and do not split it for that reason alone.
 
 It does **not** split because it looks big. A splitting that produces pieces that can't be delivered independently adds coordination without reducing risk.
 

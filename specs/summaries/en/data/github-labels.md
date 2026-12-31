@@ -23,10 +23,11 @@
 - `bug` [a307c805]: The `bug` label is read by that count, by the status report and by the studio. A feature's label is never taken for it.
 - `label-per-feature` [ccc98149]: On GitHub, a ticket has one label per feature it belongs to, such as `f/checkout`. Waiting for a feature is not belonging to it.
 - `name-comes-first, label-missing-is-harmless` [a2d8f148]: The label is made from the name written in the ticket, which still counts first: where they disagree, the label is corrected. A ticket without the label is still found by that name.
-- `created-by-its-first-ticket, first-ticket-of-a-feature` [10187cee]: The label is created with the first ticket of the feature. On a project that already has tickets, nothing is labelled before a person agrees.
-- `neighbours-read-first, same-need-is-told` [90967604]: Before refining a ticket, the open ones of the same feature are read. One that asks for the same thing is told to you, never closed for you.
+- `created-by-its-first-ticket, first-ticket-of-a-feature` [92e0e6c1]: The label is created with the first ticket of the feature. Refining or splitting labels its own tickets without asking you.
+- `asked-before-labelling-in-bulk, no-leaves-the-tickets-alone` [f41bfb9a]: On a project that already has tickets, the setup asks before labelling them all at once. If you say no, it touches none; refining and splitting still label their own.
+- `neighbours-read-first, same-need-is-told, more-than-read-is-said` [0e3bbe84]: Before refining a ticket, the open ones of the same feature are looked for by label and by name, up to 200 each; beyond that, you are told some were not read. One that asks for the same thing is told to you, never closed for you.
 - `same-feature-is-no-conflict` [0299bdc8]: Two tickets on one feature can still be done at the same time: what they change is compared apart.
-- `three-features-is-too-many` [2569561d]: A ticket on more than two features is proposed for a split.
+- `three-features-is-too-many` [3d8f8134]: A ticket on more than two features is proposed for a split, never split for that alone.
 - `no-specs-no-feature-label, no-specs-module` [b89fd3c5]: Without specs there are no features to name, so no such label.
 - `feature` [28abf778]: The `f/` label is read by the refinement, and by whoever filters the board.
 - `a-feature-is-not-a-bug` [a3dc827f]: A feature whose name holds the word bug does not make its tickets bugs.
