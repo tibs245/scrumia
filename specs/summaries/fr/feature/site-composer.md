@@ -32,7 +32,7 @@
 - `absence-is-a-comment, empty-composition-still-emitted` [57835d9b]: Un emplacement vide devient une note dans le fichier, qui dit son prix. Une application sans module en a une aussi, mais pas celle qui garde un module de code. Si tout est vidé, la partie des modules garde ses notes et aucune entrée.
 - `shelf-is-derived` [c7f20258]: L'étagère est construite à partir de la liste des modules, noyau exclu. Un nouveau module y apparaît sans toucher au script.
 - `choosing-needs-no-script` [a7dec40c]: Le choix se fait sans script, par les éléments natifs et la feuille de style. Le script n'écrit que les deux résultats, déjà préremplis.
-- `free-entry-needs-script, presets-need-script` [a8efc0c7]: Sans script, le champ libre et les choix tout prêts restent cachés. Demander moins de mouvement ne cache pas le champ libre.
+- `free-entry-needs-script, presets-need-script` [fc48229b]: Sans script, le champ libre et les choix tout prêts restent cachés. Demander moins de mouvement ne cache ni l'un ni les autres.
 - `a-composition-assembles` [6ecc6588]: Six lignes d'index, sans formulaire ni numéros d'étape, et chaque remplissage reflète la composition en cours.
 - `empty-is-a-choice-with-its-cost, no-silent-absence` [283bd50d]: En ouvrant une ligne, vous voyez le choix vide et son prix. Une absence choisie est toujours écrite, jamais passée sous silence.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [ef4858b0]: Chaque commentaire d'absence commence par un dièse, et une application qui ne garde que son implémentation n'en porte aucun.
@@ -44,3 +44,4 @@
 - `fills-read-as-decisions` [15a42fa8]: Les remplissages du sommaire et ceux du composeur ont des couleurs distinctes, en thème clair comme en sombre.
 - `extended-past-the-six` [9a9fdf91]: Au-delà des six, les modules sans emplacement sont offerts comme ajouts, sans rang. En choisir un met à jour les deux résultats, et n'en choisir aucun reste complet.
 - `refusal-says-how-to-write-it, refused-key-explained` [657cf10c]: Un nom de module refusé dit pourquoi, et montre comment l'écrire.
+- `presets-survive-reduced-motion` [c1f569b1]: Un visiteur qui demande moins de mouvement voit toujours les choix tout prêts et peut les utiliser.

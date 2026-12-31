@@ -30,7 +30,7 @@
 - `absence-is-a-comment, empty-composition-still-emitted` [a622b248]: An empty slot becomes a note in the file that says its cost. An application with no module has one too, but not one that keeps a code module. With everything emptied, the modules part keeps its notes and no entry.
 - `shelf-is-derived` [66632bcd]: The shelf is built from the module list, kernel excluded. A new module appears without touching the script.
 - `choosing-needs-no-script` [b3e93da1]: Choosing needs no script: native elements and the stylesheet do it. The script writes only the two results, already pre-rendered.
-- `free-entry-needs-script, presets-need-script` [7afed3b8]: Without script, the free field and the ready-made choices stay hidden. Asking for less movement does not hide the free field.
+- `free-entry-needs-script, presets-need-script` [348d0408]: Without script, the free field and the ready-made choices stay hidden. Asking for less movement hides neither of them.
 - `a-composition-assembles` [768d9ad3]: Six index rows, with no form or step numbers, and each fill reflects the composition as it stands.
 - `empty-is-a-choice-with-its-cost, no-silent-absence` [8d9227c0]: Opening a row shows the empty choice and its price. A chosen absence is always written down, never silent.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [5eecf443]: Each absence comment starts with a hash, and an application keeping only its implementation carries none.
@@ -42,3 +42,4 @@
 - `fills-read-as-decisions` [516f70b4]: Fills in the overview and in the composer have different colours, in light and dark themes.
 - `extended-past-the-six` [a960e7f0]: Past the six, modules that fill no slot are offered as additions, without a row. Choosing one updates both results, and choosing none stays complete.
 - `refusal-says-how-to-write-it, refused-key-explained` [f60a0d13]: A module name that is refused says why, and shows how to write it.
+- `presets-survive-reduced-motion` [73c6c3fd]: A visitor who asks for less movement still sees the ready-made choices and can use them.
