@@ -8,7 +8,7 @@
 - `no-new-record-no-retrospective` [323881b5]: With nothing new written down, none is held unless a person asks for one.
 - `sprint-verdict-counts` [9f7455f4]: A fast sprint has one verdict, on its pull request, and a blocking one counts. With no verdict anywhere, the period is silent.
 - `reads-what-the-tracker-holds` [bcae462a]: It reads the records as the tracker holds them, all written before it starts. Nothing is rebuilt from anyone's memory.
-- `says-how-it-read-the-gaps` [3cbeacbd]: A report on the label-diff gap says how it read it. The tracker does not yet serve that gap across a period, so the reading is partial.
+- `says-how-it-read-the-gaps` [e11e8db1]: A report on the label-diff gap says how it read it. A tracker that cannot find those notes over a period gives a partial reading; GitHub can.
 - `what-it-leaves` [d14ac83d]: It proposes changes to the grid, a spec, a decision or a ticket. The human decides.
 - `leaves-a-mark` [2dbea953]: It leaves a mark of how far it read, even when nothing changes.
 - `asynchronous` [5647ba7c]: It is asynchronous: its inputs are already written, the agent prepares and proposes, and the human decides when to act.

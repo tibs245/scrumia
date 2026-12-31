@@ -14,6 +14,7 @@
 - `when-the-gap-is-a-signal` [6dc07a10]: Un écart devient un signal de cadrage si les questions de portée, posées à ce qui a été touché, donneraient une taille plus haute que l'étiquette.
 - `signal-goes-to-the-manager` [35831a82]: L'alerte va au manager, qui a choisi l'étiquette de taille.
 - `signal-is-recorded` [ae9e308d]: L'alerte est écrite sur le ticket, pas seulement dite, pour être comptée ensuite.
+- `recorded-once` [a9515fc4]: Un même écart sur un ticket est noté une seule fois, sauf s'il grandit.
 - `nothing-owed-on-receipt` [b9e92095]: Ce que le manager doit faire à la réception n'est écrit nulle part, volontairement, et ne se déduit pas de la réception.
 - `signal-venue-is-the-trackers` [2c780f22]: L'endroit où l'alerte est gardée dépend de l'outil de suivi.
 - `outcome-is-recorded` [843ea697]: Un ticket n'est complet au contrôle 2 que si le résultat de sa relecture est noté, en trois états : exécutée, non requise, non exécutée.
@@ -32,6 +33,7 @@
 - `small-but-risky-is-reviewed` [0e8af010]: Un ticket S à risque élevé, comme une modification de la connexion, est relu, même s'il paraît évident.
 - `understated-label-is-signalled` [8665eb55]: Un ticket S qui change une règle utilisée ailleurs aurait dû être plus grand : l'écart est signalé au manager et consigné sur le travail.
 - `signal-only-in-the-run-fails` [3f7c2b0d]: Un signal qui n'existe que dans l'exécution, sans trace après elle, fait échouer ce critère : un écart que personne ne peut lire n'est pas signalé.
+- `same-gap-once` [81ea238a]: Relancer la relecture sur le même écart n'écrit pas de seconde note.
 - `correct-label-no-signal` [c41a8990]: Un ticket M qui touche les spécifications métier, mais dont la règle ne sert qu'à sa fonctionnalité, est relu sans signal : l'étiquette était juste.
 - `signed-verdict-completes` [07687827]: Un verdict signé par le rôle, posté sur la pull request, rend le ticket complet, avec le rôle et le verdict cités.
 - `not-run-is-said-with-its-cause` [914c1348]: Une relecture qui n'a pas eu lieu est affichée « non exécutée » avec sa cause, jamais comme une absence qui ressemble à une approbation.

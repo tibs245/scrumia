@@ -10,7 +10,7 @@
 - `no-new-record-no-retrospective` [680bb6f5]: Sans rien de nouveau noté, il n'y en a pas, sauf si une personne la demande.
 - `sprint-verdict-counts` [a43bd7b6]: Un sprint rapide a un seul avis, sur sa demande de fusion, et un avis bloquant compte. Sans aucun avis, la période est muette.
 - `reads-what-the-tracker-holds` [052fece0]: Elle lit les enregistrements tels que le suivi les garde, tous écrits avant son début. Rien ne se reconstruit de la mémoire de quiconque.
-- `says-how-it-read-the-gaps` [aa124710]: Un rapport sur l'écart entre étiquette et code dit comment il l'a lu. Le suivi ne le sert pas encore sur une période : la lecture reste partielle.
+- `says-how-it-read-the-gaps` [803fdb4a]: Un rapport sur l'écart entre étiquette et code dit comment il l'a lu. Un suivi qui ne retrouve pas ces notes sur une période donne une lecture partielle ; GitHub le peut.
 - `what-it-leaves` [ecfba1d6]: Elle propose des changements dans la grille, une spécification, une décision ou un ticket. C'est l'humain qui décide.
 - `leaves-a-mark` [6df40ed5]: Elle laisse une marque de ce qu'elle a lu, même quand rien ne change.
 - `asynchronous` [02ced29c]: Elle est asynchrone : ses entrées sont déjà écrites, l'agent prépare et propose, et l'humain décide quand il s'en occupe.
