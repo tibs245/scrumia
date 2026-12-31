@@ -24,12 +24,13 @@
     <!-- The four situations the composer used to ask about as question 1. They
          are shortcuts that check the rows below, never a state of their own —
          so they only exist where a script can apply them. -->
-    <div class="presets">
-      <span class="label-register presets-label">{{comp_presets}}</span>
+    <div class="presets" role="group" aria-labelledby="presets-label" aria-describedby="presets-note">
+      <span class="label-register presets-label" id="presets-label">{{comp_presets}}</span>
       <button type="button" class="preset" data-preset="solo">{{comp_preset_solo}}</button>
       <button type="button" class="preset" data-preset="exploring">{{comp_preset_exploring}}</button>
       <button type="button" class="preset" data-preset="production">{{comp_preset_production}}</button>
       <button type="button" class="preset" data-preset="othertracker">{{comp_preset_othertracker}}</button>
+      <p class="presets-note" id="presets-note">{{comp_presets_note}}</p>
     </div>
 
     <!-- The same six rows as #slots, in their choosable state: <details> owns
@@ -168,11 +169,11 @@
         </summary>
         <div class="shelf" role="group" aria-labelledby="cq-impl">
           <label class="opt opt-1 opt-mod">
-            <input type="checkbox" name="c-impl" value="rust" checked>
+            <input type="checkbox" name="c-impl" value="rust">
             <b>Rust</b><span>{{comp_impl_rust_d}}</span>
           </label>
           <label class="opt opt-2 opt-mod">
-            <input type="checkbox" name="c-impl" value="solidjs" checked>
+            <input type="checkbox" name="c-impl" value="solidjs">
             <b>SolidJS</b><span>{{comp_impl_solidjs_d}}</span>
           </label>
           <label class="opt opt-3 opt-mod">
@@ -280,8 +281,6 @@
 /plugin install scrumia-teams@scrumia
 /plugin install scrumia-discovery@scrumia
 /plugin install scrumia-design@scrumia
-/plugin install scrumia-impl-rust@scrumia
-/plugin install scrumia-impl-solidjs@scrumia
 
 <span class="c">{{comp_c_then}}</span>
 /scrumia-core:scrumia-init</pre>
@@ -305,17 +304,7 @@ modules:
   "tibs245/scrumia:<span class="m">scrumia-discovery</span>": {}
   "tibs245/scrumia:<span class="m">scrumia-design</span>": {}
 
-apps:
-  - name: api
-    path: apps/api
-    type: backend
-    modules:
-      "tibs245/scrumia:<span class="m">scrumia-impl-rust</span>": {}
-  - name: web
-    path: apps/web
-    type: frontend
-    modules:
-      "tibs245/scrumia:<span class="m">scrumia-impl-solidjs</span>": {}</pre>
+apps: []   <span class="c">{{comp_apps_empty_yaml}}</span></pre>
     </div>
   </div>
 
@@ -337,7 +326,8 @@ apps:
        data-note-own-tracker="{{comp_note_own_tracker}}"
        data-note-own-impl="{{comp_note_own_impl}}"
        data-note-own-module="{{comp_note_own_module}}"
-       data-app-empty="{{comp_app_empty_yaml}}"></div>
+       data-app-empty="{{comp_app_empty_yaml}}"
+       data-apps-empty="{{comp_apps_empty_yaml}}"></div>
 </section>
 
 <section id="modules">

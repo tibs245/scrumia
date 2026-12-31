@@ -1,6 +1,7 @@
 {
   "comp_title": "Your answers",
   "comp_presets": "Start from",
+  "comp_presets_note": "They set the method only. Your code is yours to choose: tick its languages in the <b>implementation</b> row.",
   "comp_empty": "Leave it empty",
   "comp_specs_d": "Small files that include each other, criteria written before the code, and a studio to read it all.",
   "comp_specs_empty": "Agents work from the text of the ticket alone. What was decided is kept nowhere else.",
@@ -29,6 +30,7 @@
   "comp_add_key_label": "module key",
   "comp_add_key_refused": "not added — a key needs its source: local:, shared:, or owner/repo:",
   "comp_app_empty_yaml": "# no module of its own — agents follow the code next to it",
+  "comp_apps_empty_yaml": "# no app yet — agents follow the neighbouring code",
   "comp_out_install_role": "run these in Claude Code",
   "comp_out_config_role": "commit it, then scrumia-init verifies it instead of asking again",
   "comp_c_marketplace": "# add the marketplace once",
