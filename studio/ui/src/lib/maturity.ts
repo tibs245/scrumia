@@ -19,6 +19,9 @@ export function ranked<T extends { id: string }>(all: T[], of: Measured["bricks"
   return { known: some.filter((r) => r.x.highest > 0), unknown: some.filter((r) => !r.x.highest) };
 }
 
+/** `bug`, `type: bug`, and not `debug`, nor `f/bug-report`, which names a feature. */
+export const saysBug = (label: string) => !label.startsWith("f/") && /(^|[^a-z])bugs?([^a-z]|$)/i.test(label);
+
 /** What the bugs of the last days say of a feature. Null while the tracker was not asked. */
 export function stabilityOf(recent: Recent | null | undefined, id: string) {
   if (!recent) return null;

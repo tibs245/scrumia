@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { aspectsOf } from "~/features/aspects";
 import { isToSetUp } from "~/features/project/modules";
-import { levelOf, lookedAt, measuredIn, ranked, stabilityOf } from "~/lib/maturity";
+import { levelOf, lookedAt, measuredIn, ranked, saysBug, stabilityOf } from "~/lib/maturity";
 import { waitingCount } from "~/lib/model";
 import { applyPreferences } from "~/lib/preferences";
 import { reason } from "~/lib/told";
@@ -113,4 +113,10 @@ test("an aspect is read in the words of its module, and one of the project as it
   expect(reason("`security` is ignored, and yet a rule answers it: `a`, `b`")).toBe(
     "`security` est laissé de côté exprès, et pourtant une règle y répond\u00a0: `a`, `b`",
   );
+});
+
+/** `data/github-labels.a-feature-is-not-a-bug` */
+test("the label of a feature is not taken for a bug", () => {
+  expect(["bug", "type: Bug", "bugs"].every(saysBug)).toBe(true);
+  expect(["debug", "f/bug-report"].some(saysBug)).toBe(false);
 });

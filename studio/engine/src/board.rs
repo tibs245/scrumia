@@ -126,9 +126,10 @@ pub fn recent(github: &GitHub, place: &Place, now: u64) -> Recent {
     }
 }
 
-/// `bug`, `type: bug`, and not `debug`.
+/// `bug`, `type: bug`, and not `debug`, nor `f/bug-report`, which names a feature.
 fn says_bug(label: &str) -> bool {
-    label.split(|c: char| !c.is_ascii_alphabetic()).any(|w| w.eq_ignore_ascii_case("bug") || w.eq_ignore_ascii_case("bugs"))
+    !label.starts_with("f/")
+        && label.split(|c: char| !c.is_ascii_alphabetic()).any(|w| w.eq_ignore_ascii_case("bug") || w.eq_ignore_ascii_case("bugs"))
 }
 
 fn sorted(items: Vec<Item>, total: usize, place: &Place, finished: bool) -> Board {

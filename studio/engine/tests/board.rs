@@ -150,6 +150,7 @@ fn the_bugs_of_the_last_hours_are_read_from_the_tickets_not_the_board() {
     let first = vec![
         issue(9, "2027-01-06T09:00:00Z", "type: bug", "Brick: `feature/till`, data/amount\nImpact: 3\nProbability: 3"),
         issue(8, "2027-01-06T08:00:00Z", "debug", "feature/till"),
+        issue(7, "2027-01-06T07:00:00Z", "f/bug-report", "feature/bug-report"),
         dropped,
     ];
     let last = vec![issue(3, "2027-01-01T10:00:00Z", "bug", "feature/basket"), issue(2, "2027-01-01T09:59:59Z", "bug", "feature/old")];
