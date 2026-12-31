@@ -12,10 +12,10 @@
 - `flow-step-not-column` [0a0e2e18]: L’agent déplace une carte par étape du flux, jamais par colonne.
 - `state-tells-live-work` [385c4d4c]: Qu’un ticket soit encore du travail se lit sur son état, ouvert ou fermé, et non sur sa colonne.
 - `selection-may-not-show, no-column-for-the-selection` [7e1c6282]: Un tableau sans colonne pour les tickets choisis reste tel quel : le sprint continue, et vous êtes prévenu.
+- `refinement-keeps-a-started-card` [8baaabc0]: Avant de raffiner un ticket déjà commencé, l’agent vous demande. Sa carte ne recule que si vous le dites.
 - `moved-by-the-platform` [f8efa39f]: Personne ne met la carte dans Done à la fusion : GitHub le fait. Une personne l’active une fois par projet.
 - `checked-after-each-sprint` [1b9d9fe7]: Après chaque sprint, un agent vérifie chaque ticket, ferme ceux qui sont livrés et restés ouverts, répare les oublis et dit ce qu’il a changé.
 - `done-is-not-merged` [6fe3d32c]: Un ticket abandonné peut aussi finir dans Done. Cette colonne ne prouve pas que le travail a été fusionné.
-- `refinement-keeps-a-started-card` [8baaabc0]: Avant de raffiner un ticket déjà commencé, l’agent vous demande. Sa carte ne recule que si vous le dites.
 - `columns` [da4b10d5]: Le tableau a six colonnes, de l’idée brute au travail fusionné : Backlog, Ready for dev, To dev, In progress, In review, Done.
 - `flow-steps` [ec026c42]: Six étapes : à affiner, prêt, choisi pour le sprint, en cours, en revue, fini. Chacune pointe vers une colonne.
 - `to-backlog` [31a6a8a0]: Le ticket créé entre dans Backlog une seule fois, par sa propre étape.

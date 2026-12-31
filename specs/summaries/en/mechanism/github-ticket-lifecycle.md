@@ -10,10 +10,10 @@
 - `flow-step-not-column` [6d4e9ec3]: The agent moves a card by flow step, never by column.
 - `state-tells-live-work` [c37a08cc]: Whether a ticket is still work is read from its state, open or closed, not from its column.
 - `selection-may-not-show, no-column-for-the-selection` [e8e033e8]: A board without a column for picked tickets stays as it is: the sprint goes on, and you are told.
+- `refinement-keeps-a-started-card` [c6e44706]: Before refining a ticket already started, the agent asks you. Its card goes back only if you say so.
 - `moved-by-the-platform` [7f8b322e]: No one moves a card to Done at merge: GitHub does it. A person turns this on once per project.
 - `checked-after-each-sprint` [e6eefcf5]: After each sprint, an agent checks every ticket, closes the delivered ones left open, fixes what was missed and says what it changed.
 - `done-is-not-merged` [0e25ee41]: A ticket given up may also end in Done. That column does not prove the work was merged.
-- `refinement-keeps-a-started-card` [c6e44706]: Before refining a ticket already started, the agent asks you. Its card goes back only if you say so.
 - `columns` [b8662ae5]: The board has six columns, from raw idea to merged work: Backlog, Ready for dev, To dev, In progress, In review, Done.
 - `flow-steps` [68566c80]: Six flow steps: to refine, ready, picked for the sprint, in progress, in review, done. Each points to one column.
 - `to-backlog` [ee9c6407]: A created ticket enters Backlog once, by its own step.
