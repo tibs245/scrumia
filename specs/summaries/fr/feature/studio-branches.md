@@ -17,7 +17,7 @@
 - `files-by-their-title` [9781c753]: Ce qui n'est pas enregistré est listé par titre, et vous choisissez ce qui en fait partie.
 - `start-from-a-title` [265ffb8f]: Vous dites en mots simples sur quoi vous allez travailler. Le nom de la branche en découle.
 - `always-in-sight` [7481c195]: Votre branche est toujours visible en couleur dans le menu. Un clic pour en changer ou en commencer une.
-- `kind-in-the-name` [b4fee8b2]: Vous dites à quoi sert la branche : spécifications, fonctionnalité, bug… Son nom commence par ce mot, comme `specs/`.
+- `kind-in-the-name` [e42f7779]: Vous dites à quoi sert la branche : spécifications, fonctionnalité, bug… Son nom commence par ce mot, comme `specs/`. Le studio ne propose qu'une partie des types.
 - `where-it-starts, named-and-placed` [f3f326bc]: Une branche part de celle de tous, ou de la vôtre pour continuer.
 - `one-card-to-share, aimed-at-another` [09ba8fba]: Recevoir, envoyer et proposer sont dans une seule carte. Vous y choisissez la branche visée.
 - `filled-to-be-corrected, in-sight-and-filled` [001a4ae2]: Les textes à écrire sont déjà remplis d'après ce qui change. Vous n'avez qu'à corriger.

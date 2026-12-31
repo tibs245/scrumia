@@ -13,7 +13,7 @@
 - `vocabulary-is-written-once` [7f9b5ed1]: Les types de commit sont écrits une seule fois, dans les règles des versions, et les familles de noms une seule fois, dans une décision du dépôt.
 - `one-list-three-uses` [7978ab3e]: Les mêmes types nomment la branche et titrent la pull request, donc aucun préfixe de branche ne sort de cette liste.
 - `one-commit-per-scope` [c6ad64de]: Un commit touchant plusieurs périmètres se découpe par défaut en un par périmètre. Si cela n'a pas de sens, il liste ses périmètres par virgules, de toute famille.
-- `only-modules-bump` [a7be7b80]: Seuls les modules nommés montent de version, au niveau fixé par la décision. Une application, une fonctionnalité ou `repo` accolé n'y change rien.
+- `only-modules-bump` [c377ee86]: Seuls les modules nommés montent de version, au niveau fixé par les règles des versions. Une application, une fonctionnalité ou `repo` accolé n'y change rien.
 - `star-is-an-escape-hatch` [100c4e45]: L'astérisque n'est pas une famille : elle dit que trop de périmètres sont touchés pour tous les nommer. C'est un jugement sans seuil fixe, souvent au-delà de trois.
 - `star-hides-no-module` [2b404db1]: L'astérisque ne fait monter aucune version et ne remplace jamais un module : chaque module touché est nommé, par virgules, même avec l'astérisque.
 - `every-commit-references-its-item` [8b63bc74]: Chaque commit d'une branche référence le ticket auquel il appartient. Le doublon est permis, l'oubli non : une recherche incomplète paraît complète, pire qu'une recherche vide.
@@ -24,5 +24,5 @@
 - `partial-references-refused` [1f640095]: Une branche qui ne cite son ticket que dans certains commits est non conforme. Citer chaque commit est superflu, pas faux.
 - `own-branch-only` [ca8c050b]: Une réécriture est permise sur la branche propre au ticket, par son exécutant, et refusée sur la branche par défaut ou lue par une autre exécution.
 - `two-namespaces-in-one-commit` [9a7dfe16]: Un commit indivisible touchant un fichier du dépôt et un fichier d'application porte les deux périmètres, séparés par une virgule, sans refus.
-- `bump-from-the-module-token` [432d9603]: Quand un périmètre liste un module avec une application, une fonctionnalité ou `repo`, seul le module nommé monte de version, au niveau fixé par la décision.
+- `bump-from-the-module-token` [9c20ec35]: Quand un périmètre liste un module avec une application, une fonctionnalité ou `repo`, seul le module nommé monte de version, au niveau fixé par les règles des versions.
 - `star-past-three` [b0e07f48]: Au-delà de trois périmètres, l'astérisque seul est permis, et ne fait monter aucune version. Un module qui doit monter de version se nomme à côté de l'astérisque.

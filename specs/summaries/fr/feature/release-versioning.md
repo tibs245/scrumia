@@ -39,7 +39,7 @@
 - `type-test` [290afa7d]: Seuls les tests changent : un correctif, rien au journal.
 - `type-ci` [8e4179e5]: Seuls les contrôles et la publication automatiques changent : un correctif, rien au journal.
 - `type-style` [22dca5af]: Seule la présentation du code change : un correctif, rien au journal. Ce qu'on voit relève de `design`.
-- `type-revert` [7b28e906]: Un changement est annulé : un correctif. Retirer une chose déjà publiée se signale comme une rupture.
+- `type-revert` [6b954b66]: Un changement jamais publié est annulé : un correctif, rien au journal. Annuler un changement publié prend le type de son effet réel, signalé comme rupture seulement si quelque chose casse.
 - `instruction-typed-as-prose` [5b820504]: Un commit typé comme neutre, qui change une consigne d'agent, est mal typé et non conforme.
 - `module-at-fault` [9e8142bc]: Quand un projet casse après avoir pris une version annoncée sans obligation, c'est le module qui est en faute.
 - `scope-without-a-module, two-modules-named` [38ff6f88]: Seuls les modules nommés bougent, au même niveau. Un commit sur une application ou une fonctionnalité ne bouge aucun numéro, et c'est voulu.

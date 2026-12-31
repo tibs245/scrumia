@@ -73,7 +73,7 @@
 - `type-test`: `test`, only tests and what runs them change. Patch. No entry.
 - `type-ci`: `ci`, only the automation that checks or publishes changes. Patch. No entry.
 - `type-style`: `style`, only the layout of the source changes, neither what runs nor what is seen. Patch. No entry. A change in what a user sees is `design`.
-- `type-revert`: `revert`, an earlier commit is undone. Patch. Filed under `Removed` or `Changed`, with no entry where what it undoes was never released. Taking away something released owes the breaking signal; bringing back something removed is typed as what it brings.
+- `type-revert`: `revert`, an earlier commit that was never released is undone. Patch. No entry. Undoing something released is not a `revert`: it is typed by what it does to the published surface, with the breaking signal only where something breaks.
 
 ## Criteria
 
