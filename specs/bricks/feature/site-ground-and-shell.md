@@ -74,7 +74,7 @@
 
 ### checks: What automatic checks cover
 
-- `scripts-run-by-one-ci-check` answers `observability`: CI runs the site's scripts only through `tools/test_site_motion.js`, for what that file checks: what stays visible and still on the French pages, the studio window, and the composer's presets under reduced motion. The rest of what `composer.js`, `header.js`, `motion.js`, `theme.js` and the inline `<head>` script do can break unseen. The gap is accepted, not closed.
+- `scripts-run-by-one-ci-check` answers `observability`: CI runs the site's scripts only through `tools/test_site_motion.js`, for what that file checks: what stays visible and still on the French pages, the studio window, the composer's presets under reduced motion, and the two files the composer writes at load and once a stack is ticked. The rest of what `composer.js`, `header.js`, `motion.js`, `theme.js` and the inline `<head>` script do can break unseen. The gap is accepted, not closed.
 - `every-script-is-parsed` answers `observability`: `node --check` runs on every `site/assets/*.js`, one file per invocation, because a single glob stops after the first file and still exits 0. The inline `<head>` script is not covered. It proves the file parses, not what it does, and Node accepts more syntax than the browser floor.
 - `no-dom-stub`: A DOM stub or a `node --test` suite running `configParts()` is refused: it would become a small selector engine more likely to misreport a good script than the code it tests.
 - `blocks-are-not-generated-from-the-script`: Generating the composer's pre-rendered blocks from the source `composer.js` reads is refused: two statements kept independently would become one, and the artifact checks of `tools/test_composer.py` tautologies.

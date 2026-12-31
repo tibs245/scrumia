@@ -684,6 +684,8 @@
   - Thème
 - They open in your own browser.
   - Ils s'ouvrent dans votre navigateur.
+- They set the method only
+  - Ils ne règlent que la méthode
 - This page is on another branch
   - Cette page est sur une autre branche
 - This project
@@ -836,6 +838,8 @@
   - Vous posez le problème…
 - [ ] One write queue
   - [ ] Une seule file d'écriture
+- [ ] Rust &nbsp; [ ] SolidJS &nbsp; [ ] React &nbsp; [ ] Something else…
+  - [ ] Rust &nbsp; [ ] SolidJS &nbsp; [ ] React &nbsp; [ ] Autre chose…
 - [ ] scrumia-rules &nbsp; [ ] scrumia-tdd &nbsp; [ ] …
   - [ ] scrumia-rules &nbsp; [ ] scrumia-tdd &nbsp; [ ] …
 - [a module]
@@ -848,8 +852,6 @@
   - [v] Décidé : non
 - [x] A module of your own
   - [x] Un module à vous
-- [x] Rust &nbsp; [x] SolidJS &nbsp; [ ] React &nbsp; [ ] Something else…
-  - [x] Rust &nbsp; [x] SolidJS &nbsp; [ ] React &nbsp; [ ] Autre chose…
 - [x] The questions inbox
   - [x] La boîte à questions
 - a question that waits is opened
@@ -952,8 +954,8 @@
   - ········ scrumia-discovery
 - ········ scrumia-github-project
   - ········ scrumia-github-project
-- ········ scrumia-impl-rust, scrumia-impl-solidjs
-  - ········ scrumia-impl-rust, scrumia-impl-solidjs
+- ········ nothing installed
+  - ········ rien d'installé
 - ········ scrumia-specs
   - ········ scrumia-specs
 - ········ scrumia-teams
