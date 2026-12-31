@@ -27,7 +27,6 @@
 ### moves: Moving across the board
 
 - `selection-may-not-show` answers `errors`: A board with no column for selected tickets loses only that: the move is refused, the sprint goes on, and the person is told that the board does not show it. A board that names no column for the step but has `To dev` uses it.
-
 - `refinement-keeps-a-started-card`: Refining a ticket whose card is past `ready` starts by asking the person: refine it where it is, send it back to `ready`, or stop. A column that is neither `Backlog` nor the one of `ready` counts as past it. The card goes back only if the person says so, and with nobody to ask nothing is changed.
 
 ### done: Reaching the Done column
