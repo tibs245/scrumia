@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Fixed
+- The `### Shared rules` that `scrumia-init` writes into `CLAUDE.md` now say to read and move
+  tickets through `scrumia ticket`, never by calling the tracker by hand.
 
 ## [0.6.0] - 2026-12-30
 ### Added
