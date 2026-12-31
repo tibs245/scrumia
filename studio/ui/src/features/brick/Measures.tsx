@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { css } from "styled-system/css";
 import { isTested } from "~/features/ContractForms";
 import { dayOf, number, plural, t } from "~/lib/language";
+import { saysBug } from "~/lib/maturity";
 import { isProvable, useProject } from "~/lib/model";
 import { ticketQueries } from "~/lib/queries";
 import type { Brick, Standing } from "~/lib/types";
@@ -36,9 +37,7 @@ const percent = (n: number, all: number) => `${number(Math.floor((100 * n) / all
 /** The tracker is on the network: it is asked when the person says so, and its answer is kept. */
 function Bugs({ of }: { of: Set<string> }) {
   const { data, error, isFetching, refetch } = useQuery({ ...ticketQueries.list(false), enabled: false });
-  const all = data?.columns
-    .flatMap((c) => c.tickets)
-    .filter((x) => x.bricks.some((id) => of.has(id)) && x.labels.some((l) => /(^|[^a-z])bugs?([^a-z]|$)/i.test(l)));
+  const all = data?.columns.flatMap((c) => c.tickets).filter((x) => x.bricks.some((id) => of.has(id)) && x.labels.some(saysBug));
   if (!live) return <Measure icon="bug" name={t("Open bugs")} says={<Soft small>{t("Read in the window")}</Soft>} />;
   if (!all)
     return (

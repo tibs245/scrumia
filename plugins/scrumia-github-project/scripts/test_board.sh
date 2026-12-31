@@ -440,7 +440,7 @@ cat > "$BUGS_DIR/issues.json" <<'JSON'
   {"number": 2, "title": "Wrong total", "html_url": "u2", "labels": [{"name": "type: Bug"}],
    "body": "See specs/bricks/feature/pay.md and features/business/basket/business.md, not myfeature/other"},
   {"number": 3, "title": "It is slow", "html_url": "u3", "labels": [{"name": "bug"}], "body": null},
-  {"number": 4, "title": "Pay by card in feature/pay", "labels": [{"name": "debug"}], "body": ""},
+  {"number": 4, "title": "Pay by card in feature/pay", "labels": [{"name": "debug"}, {"name": "f/bug-report"}], "body": ""},
   {"number": 5, "title": "Mend feature/pay", "labels": [{"name": "bug"}], "body": "", "pull_request": {}}
 ]
 JSON
@@ -476,7 +476,7 @@ jq -n '
    bug(7; 3; {state: "closed", state_reason: "not_planned"}),
    bug(6; 4; {state: "closed", state_reason: "duplicate"}),
    bug(5; 5; {title: "It is slow", body: null}),
-   bug(4; 6; {labels: [{name: "debug"}]}),
+   bug(4; 6; {labels: [{name: "debug"}, {name: "f/bug-report"}]}),
    bug(3; 7; {pull_request: {}}),
    bug(2; 119; {title: "feature/basket", body: "The impact: 4 of them. Impact: 1-4"}),
    bug(1; 121; {})]' > "$RECENT_DIR/page-1.json"

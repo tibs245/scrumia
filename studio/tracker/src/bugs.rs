@@ -98,9 +98,10 @@ fn latest(bugs: Vec<Bug>, since: &str, truncated: bool) -> Value {
            "bugs": bugs.iter().map(told).collect::<Vec<_>>(), "unnamed": unnamed(&bugs)})
 }
 
-/// `bug`, `type: Bug`, `bugs`, and not `debug`.
+/// `bug`, `type: Bug`, `bugs`, and not `debug`, nor `f/bug-report`, which names a feature.
 fn says_bug(label: &str) -> bool {
-    label.split(|c: char| !c.is_ascii_alphabetic()).any(|word| word.eq_ignore_ascii_case("bug") || word.eq_ignore_ascii_case("bugs"))
+    !label.starts_with("f/")
+        && label.split(|c: char| !c.is_ascii_alphabetic()).any(|word| word.eq_ignore_ascii_case("bug") || word.eq_ignore_ascii_case("bugs"))
 }
 
 /// The features a text names, as `feature/pay`, `feature/pay.once` or `features/business/pay`.
