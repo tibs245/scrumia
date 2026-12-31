@@ -26,7 +26,7 @@
 - `no-second-palette` [f9d45138]: No fallback palette is written, since it would duplicate the colours. If the floor drops, a build step would expand the pairs.
 - `new-token-says-what-for` [e159cc12]: Each new shared design value says in a note what it is for.
 - `pairs-declared-with-their-use` [f611f374]: Each new pair of stacked colours is added to the contrast tool in the same change.
-- `no-script-executed-by-ci, parsing-is-all-that-is-checked` [8cdd1fb4]: CI runs no site script. It only checks that they parse, not what they do.
+- `scripts-run-by-one-ci-check, every-script-is-parsed` [a4763c53]: CI runs the site scripts only through one browser check, for what it looks at; the rest can still break unseen. It also checks that each script file parses.
 - `no-dom-stub` [aa2d0315]: Testing the scripts against a fake, imitation browser page is refused.
 - `blocks-are-not-generated-from-the-script` [5a288cbc]: The composer's ready-made texts are not built from its script, so that one can check the other.
 - `when-to-reopen` [f09b7e63]: A real browser becomes necessary if a second app ships JavaScript, or if the composer owns what a reader without JavaScript cannot get.

@@ -22,7 +22,7 @@
 ## Scope
 
 - `what-it-does-not-own` (out): The section reporting this repository's own composition is `feature/site-slot-index`, the run is `feature/site-run-horizon`, and the catalogue of modules under it is `feature/site-module-pages`. It applies the rules of `feature/modular-composition` to one screen and copies none.
-- `not-executed-by-ci` (out): Whether `composer.js` runs under CI, and what is checked instead, is in `feature/site-ground-and-shell`.
+- `run-by-ci-in-part` (out): What CI runs of `composer.js`, and what is checked instead, is in `feature/site-ground-and-shell`.
 
 ## Rules
 
@@ -115,6 +115,6 @@
 
 - `security` (irrelevant): It takes in no secret and changes nothing on a server: the choices only write two texts in the visitor's own browser.
 - `performance` (irrelevant): It handles six rows and a short list of modules on the visitor's machine, so nobody waits for it.
-- `reliability` (treated): No automatic check runs the composer script, so it can break unseen (feature/site-ground-and-shell, no-script-executed-by-ci). Probability 2.
+- `reliability` (treated): CI runs the composer script only through `tools/test_site_motion.js`, for what that file checks, so the rest of it can break unseen (feature/site-ground-and-shell, scripts-run-by-one-ci-check). Probability 2.
 - `personal-data` (irrelevant): Nothing about a person is kept or sent: the choices stay on the page and in what the visitor copies.
 - `accessibility` (treated): Keyboard use is only checked by a person, with no automatic test. Probability 2.
