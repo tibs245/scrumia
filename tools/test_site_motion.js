@@ -71,6 +71,31 @@ const unseen = () =>
     } else found.push("hidden");
     check(`less movement, ${name}: a preset is offered and applies`, found);
     await context.close();
+
+    const files = (p) => p.evaluate(() => ["install", "config"].map((f) => document.getElementById(`composer-${f}`).textContent));
+    const [still, live] = await Promise.all([false, true].map(async (javaScriptEnabled) => {
+      const p = await (await browser.newContext({ javaScriptEnabled })).newPage();
+      await p.goto(`file://${join(site, name)}`);
+      return p;
+    }));
+    const ticked = () => live.evaluate(() => [...document.querySelectorAll('[name="c-impl"]:checked')].map((i) => i.value).join());
+    const before = await files(still);
+    const loaded = await files(live);
+    check(`${name}: the script writes the files the page already shows`, before.filter((text, i) => text !== loaded[i]));
+    check(`${name}: no stack is ticked at load`, [await ticked()].filter(Boolean));
+
+    await live.locator('[name="c-impl"][value="rust"]').evaluate((box) => box.click());
+    for (const preset of ["solo", "exploring", "production", "othertracker"]) {
+      await live.click(`[data-preset="${preset}"]`);
+      const [install, yaml] = await files(live);
+      const wrong = [];
+      if ((await ticked()) !== "rust") wrong.push(await ticked() || "nothing ticked");
+      if (!install.includes("/plugin install scrumia-impl-rust@scrumia")) wrong.push("not installed");
+      if (!yaml.includes("\napps:\n  - name: api\n") || yaml.includes("apps: []")
+        || !yaml.endsWith('    modules:\n      "tibs245/scrumia:scrumia-impl-rust": {}')) wrong.push("app not declared");
+      check(`${name}: ${preset} leaves the ticked stack alone`, wrong);
+    }
+    await Promise.all([still, live].map((p) => p.context().close()));
   }
 
   // The window of the studio slides when asked, and says where one is.

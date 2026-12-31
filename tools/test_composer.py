@@ -215,14 +215,40 @@ def test_ac3_config_block_matches_the_rows() -> None:
               names == [APPS[s]["name"] for s in stacks],
               f"{names} != {[APPS[s]['name'] for s in stacks]}")
 
-        # An app declares its own stack and nothing another app chose.
-        for stack, app in zip(stacks, apps, strict=True):
-            impl = APPS[stack]["impl"]
-            app_type = app.get("type")
-            want = [source_key(impl)] if impl else []
-            got = list((app.get("modules") or {}).keys())
-            check(f"{lang}: the {app_type} app declares its own stack and nothing else",
-                  got == want, f"{got} != {want}")
+
+def test_no_stack_is_chosen_at_load() -> None:
+    print("no stack is presumed: nothing ticked, and the config says no app is declared")
+    for lang, page in PAGES.items():
+        c = read(page)
+        offered = [i for i in c.inputs if i["name"] == "c-impl"]
+        check(f"{lang}: implementations are offered", bool(offered))
+        check(f"{lang}: none is ticked", not c.checked("c-impl"), str(c.checked("c-impl")))
+        config = c.pre["composer-config"]
+        check(f"{lang}: the config holds an empty list of apps",
+              yaml.safe_load(config).get("apps") == [], config[-160:])
+        note = c.strings.get("apps-empty", "")
+        check(f"{lang}: its cost is a comment on the same line",
+              note.startswith("#") and f"\napps: []   {note}" in config, config[-160:])
+
+
+def test_presets_set_the_method_only() -> None:
+    print("a preset answers the five single-module slots, never the stack, and the page says so")
+    presets = js_object("PRESETS")
+    for name, answers in presets.items():
+        check(f"{name} answers exactly the five", sorted(answers) == sorted(SINGLE), str(answers))
+    for lang, page in PAGES.items():
+        c = read(page)
+        html = page.read_text(encoding="utf-8")
+        offered = re.findall(r'data-preset="(\w+)"', html)
+        check(f"{lang}: the page offers the presets the script knows",
+              sorted(offered) == sorted(presets), str(offered))
+        for name, answers in presets.items():
+            unknown = [s for s, v in answers.items()
+                       if not any(i["name"] == "c-" + s and i["value"] == v for i in c.inputs)]
+            check(f"{lang}: every answer of {name} is an option of its row", not unknown, str(unknown))
+        row = re.search(r'<div class="presets".*?</div>', html, re.DOTALL)
+        check(f"{lang}: the sentence on their reach stands with them, naming the row of the code",
+              bool(row) and bool(re.search(r'class="presets-note"[^>]*>[^{]*implementation', row.group(0))))
 
 
 def test_ac3_every_key_is_source_qualified() -> None:
@@ -281,7 +307,7 @@ def test_ac6_no_slot_is_answered_without_being_asked() -> None:
 
         # Every #composer-strings entry the script writes into a YAML line; the
         # rest of that element is prose for the notes paragraph, which is not one.
-        for key in ("marketplace", "install", "then-init", "config", "project", "app-empty"):
+        for key in ("marketplace", "install", "then-init", "config", "project", "app-empty", "apps-empty"):
             value = c.strings.get(key, "")
             check(f"{lang}: composer-strings' {key} is a YAML comment",
                   value.startswith("#"), repr(value[:40]))
@@ -451,6 +477,8 @@ def test_no_control_is_gated_on_the_motion_class() -> None:
 def main() -> int:
     for test in (test_ac3_install_block_matches_the_rows,
                  test_ac3_config_block_matches_the_rows,
+                 test_no_stack_is_chosen_at_load,
+                 test_presets_set_the_method_only,
                  test_ac3_every_key_is_source_qualified,
                  test_ac5_the_two_indexes_stay_two_accordions,
                  test_ac6_no_slot_is_answered_without_being_asked,

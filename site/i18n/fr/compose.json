@@ -1,6 +1,7 @@
 {
   "comp_title": "Vos réponses",
   "comp_presets": "Partir de",
+  "comp_presets_note": "Ils ne règlent que la méthode. Le code, c'est à vous de le choisir : cochez ses langages à la ligne <b>implementation</b>.",
   "comp_empty": "Le laisser vide",
   "comp_specs_d": "De petits fichiers qui s'incluent, des critères écrits avant le code, et un studio pour tout lire.",
   "comp_specs_empty": "Les agents partent du seul texte du ticket. Ce qui a été décidé n'est gardé nulle part ailleurs.",
@@ -29,6 +30,7 @@
   "comp_add_key_label": "clé du module",
   "comp_add_key_refused": "non ajouté — une clé porte sa source : local:, shared: ou owner/repo:",
   "comp_app_empty_yaml": "# aucun module pour cette app — les agents suivent le code voisin",
+  "comp_apps_empty_yaml": "# aucune app déclarée — les agents suivent le code voisin",
   "comp_out_install_role": "à lancer dans Claude Code",
   "comp_out_config_role": "commitez-le, puis scrumia-init le vérifie au lieu de redemander",
   "comp_c_marketplace": "# ajouter la place de marché une seule fois",

@@ -93,12 +93,13 @@
     <!-- The four situations the composer used to ask about as question 1. They
          are shortcuts that check the rows below, never a state of their own —
          so they only exist where a script can apply them. -->
-    <div class="presets">
-      <span class="label-register presets-label">Start from</span>
+    <div class="presets" role="group" aria-labelledby="presets-label" aria-describedby="presets-note">
+      <span class="label-register presets-label" id="presets-label">Start from</span>
       <button type="button" class="preset" data-preset="solo">Solo script</button>
       <button type="button" class="preset" data-preset="exploring">Exploring an idea</button>
       <button type="button" class="preset" data-preset="production">Production backlog</button>
       <button type="button" class="preset" data-preset="othertracker">Team on Jira / other</button>
+      <p class="presets-note" id="presets-note">They set the method only. Your code is yours to choose: tick its languages in the <b>implementation</b> row.</p>
     </div>
 
     <!-- The same six rows as #slots, in their choosable state: <details> owns
@@ -237,11 +238,11 @@
         </summary>
         <div class="shelf" role="group" aria-labelledby="cq-impl">
           <label class="opt opt-1 opt-mod">
-            <input type="checkbox" name="c-impl" value="rust" checked>
+            <input type="checkbox" name="c-impl" value="rust">
             <b>Rust</b><span>Typed errors, one test per guarantee.</span>
           </label>
           <label class="opt opt-2 opt-mod">
-            <input type="checkbox" name="c-impl" value="solidjs" checked>
+            <input type="checkbox" name="c-impl" value="solidjs">
             <b>SolidJS</b><span>Without the habits of React, tests on what is seen.</span>
           </label>
           <label class="opt opt-3 opt-mod">
@@ -420,8 +421,6 @@
 /plugin install scrumia-teams@scrumia
 /plugin install scrumia-discovery@scrumia
 /plugin install scrumia-design@scrumia
-/plugin install scrumia-impl-rust@scrumia
-/plugin install scrumia-impl-solidjs@scrumia
 
 <span class="c"># then, inside the repo to set up</span>
 /scrumia-core:scrumia-init</pre>
@@ -445,17 +444,7 @@ modules:
   "tibs245/scrumia:<span class="m">scrumia-discovery</span>": {}
   "tibs245/scrumia:<span class="m">scrumia-design</span>": {}
 
-apps:
-  - name: api
-    path: apps/api
-    type: backend
-    modules:
-      "tibs245/scrumia:<span class="m">scrumia-impl-rust</span>": {}
-  - name: web
-    path: apps/web
-    type: frontend
-    modules:
-      "tibs245/scrumia:<span class="m">scrumia-impl-solidjs</span>": {}</pre>
+apps: []   <span class="c"># no app yet — agents follow the neighbouring code</span></pre>
     </div>
   </div>
 
@@ -477,7 +466,8 @@ apps:
        data-note-own-tracker="What a tracker module has to do is written down: making one for Jira or Linear is a short job. Until then the ticket commands answer in text."
        data-note-own-impl="No module for this language: the app follows the neighbouring code. That is normal, and you can write your own."
        data-note-own-module="Your module is in the configuration, but not in the commands: the site does not know how it is installed. Install it, then run scrumia-init."
-       data-app-empty="# no module of its own — agents follow the code next to it"></div>
+       data-app-empty="# no module of its own — agents follow the code next to it"
+       data-apps-empty="# no app yet — agents follow the neighbouring code"></div>
 </section>
 
 <section id="modules">

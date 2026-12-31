@@ -47,6 +47,7 @@
     other: { name: 'app', path: 'apps/app', type: 'backend', impl: null }
   };
 
+  // The method alone, never a stack: a situation cannot tell which languages an app uses.
   var PRESETS = {
     solo: { specs: 'scrumia-specs', tracker: '', team: '', discovery: '', design: '' },
     exploring: { specs: 'scrumia-specs', tracker: '', team: '', discovery: 'scrumia-discovery', design: '' },
@@ -210,6 +211,9 @@
           entry(parts, 6, module);
         });
       });
+    } else {
+      // Written rather than left out: a missing key reads like a forgotten one.
+      parts.push('\napps: []   ', { t: S.appsEmpty, c: 'c' });
     }
     return parts;
   }
