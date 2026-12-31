@@ -36,10 +36,9 @@ them per-machine.
 | `tools` | `tools` | none |
 | `studio` | `studio` | `scrumia-impl-reactjs`, `scrumia-tanstack-query`, `scrumia-compound-design` and `scrumia-html-css` for `ui/`, `scrumia-impl-rust` for the rest; `scrumia-tdd`, `scrumia-solid-principles` and `scrumia-functional-programming` for both |
 
-`site` and `tools` declare no module of their own, so follow the conventions of the
-neighbouring code there. No module covers Panda CSS, TanStack Form and Charts, or Motion:
-in `studio/ui`, follow what is already written. `plugins/` is the product itself — markdown, not code — and is deliberately absent
-from this table: no module speaks for it.
+An app with no module of its own follows the conventions of the neighbouring code.
+
+`plugins` is part of the product and is no app: it follows the conventions of the neighbouring code.
 
 ### What rules apply, and where they are written
 
@@ -127,6 +126,9 @@ a finding, not an exception.
 <!-- scrumia:end -->
 
 ## Working on this repo
+
+No module covers Panda CSS, TanStack Form and Charts, or Motion: in `studio/ui`, follow what
+is already written.
 
 The deliverable is prose that an agent executes. A skill that reads well but sends an
 agent to a file that doesn't exist is broken, so `python3 tools/validate.py` gates the

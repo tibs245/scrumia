@@ -5,6 +5,7 @@
 - `value` [48940fd9]: A project takes only the modules it needs, not the whole method.
 - `measure` [7b161a2d]: Not measured: nobody counts which modules projects use.
 - `routing-first` [9a532c71]: The list of modules shows the agent where to find essentials, so it reads little.
+- `paths-outside-apps` [72d1a30c]: What is part of the product without being an app is listed in the settings. Each listed path gets a sentence saying to follow the neighbouring code.
 - `documentation-and-data, no-capability-registry` [d27046e2]: Modules connect through documentation and data, never through a hidden lookup such as a registry of capabilities.
 - `claude-md-table, directive-table-later` [a9a8ad0d]: The `CLAUDE.md` table lists the plugged modules, written once. The directive table is computed on request, once the task is known.
 - `declared-not-copied, native-marketplace` [d43e5ab9]: A project takes a module by listing it, never by copying it. Claude Code's own store delivers the modules.
@@ -21,3 +22,4 @@
 - `lives-in-the-kernel` [4edff3ab]: The mechanism lives in the core module. Each module declares its openings and contributions in its own data files.
 - `third-party-plugs-in` [1f27295b]: A third-party module ships from its own repository and assumes no other module. It may also open a register that no module had.
 - `role-found-through-one-list` [ad0a6ef5]: A module's standing role appears in the one list of roles, naming the module that provides it.
+- `paths-outside-apps-are-declared` [0de07d7a]: A project with listed paths gets one sentence for each. A project with no list gets none.

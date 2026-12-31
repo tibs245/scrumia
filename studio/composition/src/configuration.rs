@@ -218,6 +218,12 @@ impl Configuration {
         self.of_project("name")
     }
 
+    /// What is part of the product and is no app, as `project.extra_paths` lists it.
+    pub fn extra_paths(&self) -> Vec<&str> {
+        let all = self.whole.get("project").and_then(|p| p.get("extra_paths")).and_then(Value::as_array);
+        all.into_iter().flatten().filter_map(Value::as_str).collect()
+    }
+
     fn of_project(&self, key: &str) -> &str {
         self.whole.get("project").and_then(|p| p.get(key)).and_then(Value::as_str).unwrap_or_default()
     }

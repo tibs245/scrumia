@@ -92,6 +92,7 @@ See [ADR-0009](adr/0009-documented-composition.md).
 project:
   name: "my-project"
   repo: "tibs245/my-project"
+  extra_paths: [docs]   # part of the product and no app: follows the neighbouring code
 
 modules:
   "tibs245/scrumia:scrumia-specs":

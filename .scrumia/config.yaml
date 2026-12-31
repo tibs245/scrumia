@@ -1,6 +1,7 @@
 project:
   name: "ScrumIA"
   repo: "tibs245/scrumia"
+  extra_paths: [plugins]   # the product itself, and no app
 
 modules:
   "tibs245/scrumia:scrumia-specs":

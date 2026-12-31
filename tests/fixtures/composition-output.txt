@@ -35,6 +35,8 @@ tibs245/scrumia
     tibs245/scrumia:scrumia-impl-rust, tibs245/scrumia:scrumia-solid-principles,
     tibs245/scrumia:scrumia-tanstack-query, tibs245/scrumia:scrumia-tdd
 
+  Part of the product, and no app: plugins
+
   What each module contributes, and to which register: scrumia-extends --list.
   Change any of this with /scrumia-core:scrumia-compose.
 

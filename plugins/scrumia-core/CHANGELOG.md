@@ -3,6 +3,10 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- `project.extra_paths` in `.scrumia/config.yaml` lists what is part of the product and is no app.
+  `scrumia-init` writes one sentence per path under the apps table of `CLAUDE.md`, on every run, and
+  `scrumia status` lists them.
 ### Fixed
 - The `### Shared rules` that `scrumia-init` writes into `CLAUDE.md` now say to read the board
   and move tickets through `scrumia ticket`, never by a call to the board composed by hand.
