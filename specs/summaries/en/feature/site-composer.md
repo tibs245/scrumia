@@ -37,7 +37,7 @@
 - `a-composition-assembles` [768d9ad3]: Six index rows, with no form or step numbers, and each fill reflects the composition as it stands.
 - `empty-is-a-choice-with-its-cost, no-silent-absence` [0d0f00e5]: Opening a row shows the empty choice and its price. A chosen absence is always written down, never silent.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [5eecf443]: Each absence comment starts with a hash, and an application keeping only its implementation carries none.
-- `artifacts-match-the-rows` [b1a736f0]: The commands and the file match what you chose, plus the core module in the commands. Nothing is listed for an empty slot, and both show without script.
+- `artifacts-match-the-rows` [9786d172]: The commands and the file match what you chose, plus the core module in the commands. Nothing is listed for an empty slot, and both show without script.
 - `keyboard-and-both-languages` [415fcd23]: A keyboard user can go through the whole composer, arrows staying within one slot, in English and in French.
 - `two-accordions` [3050c031]: Opening a row in one index never closes a row in the other.
 - `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [aa62f4c3]: A module of your own appears only in the file, with no install command. A tracker of your own stays a commented absence, not a refusal.

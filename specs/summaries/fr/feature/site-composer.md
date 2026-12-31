@@ -39,7 +39,7 @@
 - `a-composition-assembles` [6ecc6588]: Six lignes d'index, sans formulaire ni numéros d'étape, et chaque remplissage reflète la composition en cours.
 - `empty-is-a-choice-with-its-cost, no-silent-absence` [b69bfa72]: En ouvrant une ligne, vous voyez le choix vide et son prix. Une absence choisie est toujours écrite, jamais passée sous silence.
 - `comments-start-with-a-hash, no-note-beside-a-present-module` [ef4858b0]: Chaque commentaire d'absence commence par un dièse, et une application qui ne garde que son implémentation n'en porte aucun.
-- `artifacts-match-the-rows` [774abc84]: Les commandes et le fichier correspondent à vos choix, avec le module de base en plus dans les commandes. Rien n'est listé pour un emplacement vide, et les deux s'affichent sans script.
+- `artifacts-match-the-rows` [232b8cea]: Les commandes et le fichier correspondent à vos choix, avec le module de base en plus dans les commandes. Rien n'est listé pour un emplacement vide, et les deux s'affichent sans script.
 - `keyboard-and-both-languages` [ca75e70e]: Au clavier, on parcourt tout le composeur, les flèches restant dans un seul emplacement, en anglais comme en français.
 - `two-accordions` [3c53f14d]: Ouvrir une ligne du sommaire ou du composeur ne ferme jamais une ligne de l'autre.
 - `tracker-of-your-own-is-a-gap, own-module-only-in-the-config` [63469858]: Un module propre n'apparaît que dans le fichier, sans commande d'installation. Un outil de suivi propre reste une absence commentée, et non un refus.

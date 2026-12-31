@@ -47,8 +47,8 @@ what colour the fill carries.
 
 The empty state is unchanged in meaning: `.slot-empty` for a reported absence,
 and `:has(.opt-empty input:checked)` for a chosen one. Both draw the same row,
-because a slot only ever knows decided states — and both draw their fill at
-body weight, because bold on the word `nothing installed` sends two signals at
+because they cost the project the same — as does a row that loads empty and
+nobody touched — and both draw their fill at body weight, because bold on the word `nothing installed` sends two signals at
 once.
 
 ### The gap idiom
@@ -98,8 +98,9 @@ variant.
   the drawing, and reads as a form control in a section whose whole argument is
   that it is not a form.
 - **A "not yet chosen" state.** Every row of the choosable index loads filled or
-  empty; `implementation` loads empty, because a stack is never presumed. A third empty-ish state would need a third drawing, and a
-  slot only reports what was decided.
+  empty; `implementation` loads empty, because a stack is never presumed. A row
+  nobody touched and a row somebody emptied are drawn alike: they cost the
+  project the same, and a third drawing would say nothing more.
 - **JavaScript for open/close.** `<details name="slot">` is the accordion;
   anything reaching for a script to expand a row is solving an already-solved
   problem.

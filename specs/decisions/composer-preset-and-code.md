@@ -26,7 +26,7 @@
 ## Options
 
 - `method-only`: No: it sets the method, the page says so, and no language is ticked on arrival.
-  - for: The file holds nothing the visitor did not choose.
+  - for: The file lists no app the visitor did not choose.
   - against: The first file one sees is shorter, and shows no app.
 - `whole-composition`: Yes: each ready-made choice comes with a language and an app.
   - for: One press gives a complete example.
