@@ -264,6 +264,8 @@
   - Les agents joignent-ils le studio par une commande, ou par un serveur d'outils local ?
 - Documentation
   - Documentation
+- Does a ready-made choice on the page that composes a project also pick the code modules?
+  - Un choix tout prêt, sur la page qui compose un projet, choisit-il aussi les modules de code ?
 - Does the Kotlin preset bring its six companion modules by itself?
   - Le préréglage Kotlin amène-t-il de lui-même ses six modules compagnons ?
 - Does the dependency check fail when a module was withdrawn?
