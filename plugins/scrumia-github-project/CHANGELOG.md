@@ -3,6 +3,9 @@
 All notable changes to this module, on [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- `scrumia-ticket` says that a file of no app follows the neighbouring code, and reads what
+  `CLAUDE.md` states for the paths that are no app.
 
 ## [0.8.0] - 2026-12-30
 ### Fixed
