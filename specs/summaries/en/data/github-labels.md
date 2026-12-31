@@ -1,6 +1,7 @@
 - `### axes` [1850e0f7]: Size and risk labels: The two labels that guide who is asked and which model works.
 - `### discussion` [1a741698]: Open points, not work: How a subject left open is kept out of the work to do.
 - `### bugs` [3712d89f]: Bugs, counted by feature: How to see where something does not hold.
+- `### features` [2671d25d]: Tickets by feature: How to list the tickets of one feature on GitHub.
 - `### markers` [10ab1498]: Labels that flag tickets: Labels that mark a big goal or a fast sprint.
 
 - `serves` [3cdcc46a]: You know what each label changes, and who reads it.
@@ -19,4 +20,13 @@
 - `where-discussions-come-from` [46de16d5]: What makes something an open point is set elsewhere.
 - `a-bug-names-its-feature` [b1fb6d74]: A ticket is a bug when something promised does not hold. It says which feature.
 - `bugs-counted-by-feature, bugs-by-name` [560ac145]: One command counts the open bugs of each feature. Those that name no feature are listed apart. For stability, it also gives the bugs of the last 120 hours, open or closed.
-- `bug` [bc448040]: The `bug` label is read by that count, by the status report and by the studio.
+- `bug` [a307c805]: The `bug` label is read by that count, by the status report and by the studio. A feature's label is never taken for it.
+- `label-per-feature` [ccc98149]: On GitHub, a ticket has one label per feature it belongs to, such as `f/checkout`. Waiting for a feature is not belonging to it.
+- `name-comes-first, label-missing-is-harmless` [a2d8f148]: The label is made from the name written in the ticket, which still counts first: where they disagree, the label is corrected. A ticket without the label is still found by that name.
+- `created-by-its-first-ticket, first-ticket-of-a-feature` [10187cee]: The label is created with the first ticket of the feature. On a project that already has tickets, nothing is labelled before a person agrees.
+- `neighbours-read-first, same-need-is-told` [90967604]: Before refining a ticket, the open ones of the same feature are read. One that asks for the same thing is told to you, never closed for you.
+- `same-feature-is-no-conflict` [0299bdc8]: Two tickets on one feature can still be done at the same time: what they change is compared apart.
+- `three-features-is-too-many` [2569561d]: A ticket on more than two features is proposed for a split.
+- `no-specs-no-feature-label, no-specs-module` [b89fd3c5]: Without specs there are no features to name, so no such label.
+- `feature` [28abf778]: The `f/` label is read by the refinement, and by whoever filters the board.
+- `a-feature-is-not-a-bug` [a3dc827f]: A feature whose name holds the word bug does not make its tickets bugs.
