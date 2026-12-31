@@ -587,6 +587,9 @@ def test_the_files_named_are_the_ones_released() -> None:
         section = (REPO / page).read_text(encoding="utf-8").split('id="download"')[1]
         named = set(re.findall(r"<code>([.-][\w.-]+)</code>", section))
         check(f"{page}: every file, and no other", named == gathered, f"{named} / {gathered}")
+    message = (REPO / ".github/release-notes.md").read_text(encoding="utf-8")
+    named = set(re.findall(r"^\|.*\[`([.-][\w.-]+)`\]", message, re.M))
+    check("the release message: every file, and no other", named == gathered, f"{named} / {gathered}")
 
 
 def test_the_prompts_are_the_ones_of_the_studio() -> None:

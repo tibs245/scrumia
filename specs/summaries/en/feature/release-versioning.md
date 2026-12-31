@@ -45,3 +45,5 @@
 - `commit-decides-breakage` [640b38f6]: If the specs changelog contradicts the commits, the commit decides, and review reconciles both without keeping the last written.
 - `signal-withheld, future-runs-only-owe-no-signal` [b0a74c50]: Without a breaking signal, renaming, removing or changing an instruction a project follows is non-conforming. An effect limited to future runs is exempt.
 - `unlisted-type` [13f906ed]: A commit of a type that is not in the list is non-conforming until the list takes it.
+- `installers-look-like-the-studio, image-is-laid-out` [5cdf8fe5]: The installers carry the look of ScrumIA and say who publishes it. The one of Windows shows the licence first.
+- `message-from-a-template, message-names-the-files` [8bc79e36]: The message of a release starts from a template: what is new, what to do, which file to take. A person fills it in before publishing.

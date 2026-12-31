@@ -13,7 +13,28 @@
     "targets": ["deb", "rpm", "appimage", "app", "dmg", "nsis"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
     "category": "DeveloperTool",
+    "publisher": "tibs245",
+    "homepage": "https://tibs245.github.io/scrumia/",
+    "copyright": "© 2026 tibs245. MIT licence, without warranty.",
+    "license": "MIT",
     "shortDescription": "The window on a project's specs",
-    "macOS": { "signingIdentity": "-", "files": { "Resources/fr.lproj/InfoPlist.strings": "mac/fr.lproj/InfoPlist.strings" } }
+    "longDescription": "Read what a product does, see what a change reaches, answer the questions that wait and write the specs, on the files of your project. Free and open source, under the MIT licence, without warranty.",
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/windows-header.bmp",
+        "sidebarImage": "installer/windows-sidebar.bmp",
+        "languages": ["English", "French"]
+      }
+    },
+    "macOS": {
+      "dmg": {
+        "background": "installer/dmg-background.png",
+        "windowSize": { "width": 660, "height": 448 },
+        "appPosition": { "x": 180, "y": 232 },
+        "applicationFolderPosition": { "x": 480, "y": 232 }
+      },
+      "signingIdentity": "-", "files": { "Resources/fr.lproj/InfoPlist.strings": "mac/fr.lproj/InfoPlist.strings" }
+    }
   }
 }
