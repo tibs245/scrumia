@@ -178,7 +178,7 @@ fn version(said: &str) -> Option<String> {
     Some(word.trim_end_matches([',', ')']).to_string())
 }
 
-fn is_older(version: &str, than: &str) -> bool {
+pub(crate) fn is_older(version: &str, than: &str) -> bool {
     let numbers = |v: &str| v.split('.').map_while(|x| x.parse::<u32>().ok()).collect::<Vec<_>>();
     numbers(version) < numbers(than)
 }

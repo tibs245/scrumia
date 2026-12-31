@@ -14,7 +14,7 @@ use scrumia_spec::project::find_project;
 use scrumia_spec::unread;
 use scrumia_spec::workspace::Branching;
 use scrumia_spec::{
-    act, branch, contract, documentation, fresh, hand, install, link, news, offer, preferences, projects, proposal, search, studio,
+    about, act, branch, contract, documentation, fresh, hand, install, link, news, offer, preferences, projects, proposal, search, studio,
     translate, workspace, Project,
 };
 use serde::Serialize;
@@ -234,6 +234,7 @@ fn tickets(root: State<Root>, asked: State<Asked>, seen: State<Seen>, finished: 
 fn browse(root: State<Root>, asked: State<Asked>, seen: State<Seen>, address: String) -> Result<(), String> {
     if !github::NEW_KEYS.contains(&address.as_str())
         && address != scrumia_spec::tools::INSTALLING
+        && !about::PAGES.holds(&address)
         && !offer::holds(&address)
         && !seen.holds(&address)?
         && !asked.parts(&root.get()?)?.links.iter().any(|l| l.address == address)
@@ -634,6 +635,17 @@ fn tools() -> Vec<scrumia_spec::tools::Tool> {
     scrumia_spec::tools::all()
 }
 
+/// The day comes from `build.rs`.
+#[tauri::command]
+fn about_studio() -> about::About {
+    about::about(option_env!("SCRUMIA_DATED"))
+}
+
+#[tauri::command(async)]
+fn published() -> Result<about::Published, String> {
+    about::published()
+}
+
 #[allow(clippy::expect_used)]
 fn main() {
     scrumia_spec::tools::reach();
@@ -672,6 +684,8 @@ fn main() {
             approve,
             preferences,
             tools,
+            about_studio,
+            published,
             github_key,
             keep_github_key,
             forget_github_key,

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AboutScreen } from "~/features/about/AboutScreen";
 import { AnalysisScreen } from "~/features/analysis/AnalysisScreen";
 import { BrickAnalysis } from "~/features/analysis/BrickAnalysis";
 import { RisksScreen } from "~/features/analysis/RisksScreen";
@@ -127,6 +128,7 @@ export const SCREENS: Record<string, Screen> = {
   projects: { place: "projects", draw: () => <ProjectsScreen /> },
   preferences: { place: "preferences", draw: () => <PreferencesScreen /> },
   machine: { place: "machine", draw: () => <MachineScreen /> },
+  about: { place: "about", draw: () => <AboutScreen /> },
   find: { title: () => t("Search"), draw: (rest) => <FindScreen words={rest} />, name: (_, rest) => rest },
   shared: { title: () => t("Shared with you"), draw: (rest) => <SharedScreen link={rest} />, there: live },
 };

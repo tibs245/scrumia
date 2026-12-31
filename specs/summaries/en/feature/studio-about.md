@@ -1,0 +1,12 @@
+- `### version` [d9ae60f9]: Which version it is: Its number, its day, and whether a later one is out.
+- `### licence` [ecc1701e]: What is promised: The licence in short, and no warranty.
+
+- `value` [1c66e03e]: You know which version you have, who makes the studio, where to ask for help, and what is not promised.
+- `measure` [176567ad]: Nothing measures it today: we count the problems reported without a version.
+- `version-and-day, no-day-without-history` [793607f8]: The screen gives the version and the day of its code. When the day is not known, it says none.
+- `asked-on-demand, published-version-is-read` [24735773]: The studio asks GitHub for the latest version only when you press the button, and does not say who you are.
+- `never-installs-itself, told-and-not-installed` [71b4bdbd]: A later version is announced, never installed for you: you download it from its page.
+- `summary-is-not-the-licence, licence-within-reach` [88a3bef8]: Free and open source, provided as it is, without warranty. This is a summary, and the licence is one click away.
+- `four-parts` [26a51166]: Four parts: this version, help, who makes it, licence and warranty.
+- `independent` [a5f06d62]: The project does not depend on Anthropic, and the screen says so.
+- `pages-are-named-once, only-its-pages` [e6b05a60]: This screen opens only the pages it names.

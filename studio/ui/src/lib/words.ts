@@ -115,8 +115,8 @@ export const FR: Record<string, string> = {
   "Its specs and its settings. Your own choices stay in a folder of yours, outside the project.":
     "Ses specs et ses réglages. Vos choix personnels restent dans un dossier à vous, hors du projet.",
   "Reach the network when you ask": "Aller sur le réseau quand vous le demandez",
-  "To send, receive, propose, read tickets, update a module or translate. Opening the page of your branch also asks GitHub whether it was already proposed. If the project names an outside service to compare texts, that service receives the specs.":
-    "Pour envoyer, recevoir, proposer, lire les tickets, mettre à jour un module ou traduire. Ouvrir la page de votre branche demande aussi à GitHub si elle est déjà proposée. Si le projet nomme un service extérieur pour comparer les textes, ce service reçoit les specs.",
+  "To send, receive, propose, read tickets, update a module, look for a later version or translate. Opening the page of your branch also asks GitHub whether it was already proposed. If the project names an outside service to compare texts, that service receives the specs.":
+    "Pour envoyer, recevoir, proposer, lire les tickets, mettre à jour un module, chercher une version plus récente ou traduire. Ouvrir la page de votre branche demande aussi à GitHub si elle est déjà proposée. Si le projet nomme un service extérieur pour comparer les textes, ce service reçoit les specs.",
 
   // The menu
   Features: "Fonctionnalités",
@@ -1840,4 +1840,39 @@ export const FR: Record<string, string> = {
   "Look for updates": "Chercher des mises à jour",
   "Update all": "Tout mettre à jour",
   "Asking the marketplaces…": "Consultation des marketplaces…",
+  About: "À propos",
+  "The version, who makes it, where to find help, and the licence": "La version, qui le fait, où trouver de l'aide, et la licence",
+  "Look for a later version": "Chercher une version plus récente",
+  "See the versions and what changed": "Voir les versions et ce qui a changé",
+  "Version {version} is out": "La version {version} est sortie",
+  "You have the latest version": "Vous avez la dernière version",
+  "Published on {day}": "Publiée le {day}",
+  "Download it from the page of the versions and install it over this one. Your projects and your choices stay.":
+    "Téléchargez-la depuis la page des versions et installez-la par-dessus celle-ci. Vos projets et vos choix restent.",
+  "The guide of the studio": "Le guide du studio",
+  "What each screen is for, how to install it and what it needs.":
+    "À quoi sert chaque écran, comment l'installer et ce qu'il lui faut. En anglais.",
+  "The site of ScrumIA": "Le site de ScrumIA",
+  "What it is, how to begin, and all the modules.": "Ce que c'est, comment commencer, et tous les modules.",
+  "Report a problem, or ask a question": "Signaler un problème, ou poser une question",
+  "On GitHub, in public: leave out what is private to your project.":
+    "Sur GitHub, en public\u00a0: n'y mettez rien de privé sur votre projet.",
+  "The window on a project's specs. It works on your files: no account, no server.":
+    "La fenêtre sur les specs d'un projet. Elle travaille sur vos fichiers\u00a0: ni compte, ni serveur.",
+  "This version": "Cette version",
+  "From the code of {day}": "Issue du code du {day}",
+  Help: "Aide",
+  "Who makes it": "Qui le fait",
+  "ScrumIA is made and maintained by {name}, a freelance developer.": "ScrumIA est créé et maintenu par {name}, développeur freelance.",
+  "Their site": "Son site",
+  "An independent project, neither affiliated with Anthropic nor endorsed by it. Claude Code is a trademark of Anthropic.":
+    "Un projet indépendant, ni affilié à Anthropic, ni approuvé par cette dernière. Claude Code est une marque d'Anthropic.",
+  "Licence and warranty": "Licence et garantie",
+  "Free and open source, under the MIT licence: use it, change it and share it, for work too, as long as its notice stays with it.":
+    "Libre et open source, sous licence MIT\u00a0: utilisez-le, modifiez-le et partagez-le, au travail aussi, tant que sa notice l'accompagne.",
+  "It is provided as it is, without warranty of any kind. No result is promised, and its authors are not liable for what comes of its use. What your agents write stays yours to read and check.":
+    "Il est fourni tel quel, sans aucune garantie. Aucun résultat n'est promis, et ses auteurs ne sont pas responsables des suites de son usage. Ce que vos agents écrivent reste à relire et à vérifier par vous.",
+  "Read the licence": "Lire la licence",
+  "Read the source": "Lire le code source",
+  "This is a summary: only the text of the licence counts.": "Ceci est un résumé\u00a0: seul le texte de la licence, en anglais, fait foi.",
 };

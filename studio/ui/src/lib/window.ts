@@ -1,4 +1,5 @@
 import type {
+  About,
   AreaSent,
   Asking,
   Board,
@@ -12,6 +13,7 @@ import type {
   Holder,
   KnownProject,
   Near,
+  Published,
   PullRequest,
   Sent,
   SettingValue,
@@ -56,6 +58,9 @@ type Commands = {
   follow: (x: { link: string }) => Followed;
   preferences: () => Kept;
   tools: () => Tool[];
+  about_studio: () => About;
+  /** Asks GitHub which version is the last one. */
+  published: () => Published;
   github_key: () => Holder | null;
   keep_github_key: (asked: { key: string }) => string;
   forget_github_key: () => void;

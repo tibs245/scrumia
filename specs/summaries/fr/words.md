@@ -1358,3 +1358,33 @@
   - Pas encore un projet ScrumIA ?
 - Or with commands, or with your agent
   - Ou avec des commandes, ou avec votre agent
+- Free, open source, without warranty.
+  - Libre, open source, sans garantie.
+- From the code of 31 December 2026
+  - Issue du code du 31 décembre 2026
+- Help
+  - Aide
+- Independent of Anthropic.
+  - Indépendant d'Anthropic.
+- Licence and warranty
+  - Licence et garantie
+- Look for a later version
+  - Chercher une version plus récente
+- Read the licence
+  - Lire la licence
+- Report a problem
+  - Signaler un problème
+- ScrumIA Studio 1.2.0
+  - ScrumIA Studio 1.2.0
+- See the versions
+  - Voir les versions
+- The developer, and their site.
+  - La personne qui le développe, et son site.
+- The guide
+  - Le guide
+- The site
+  - Le site
+- This version
+  - Cette version
+- Who makes it
+  - Qui le fait

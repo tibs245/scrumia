@@ -47,8 +47,13 @@ const card = (number, title, status, { labels = [], ...more } = {}) => ({ isArch
 let cards = [];
 const heard = [];
 const proposed = [];
+const versionsAsked = [];
 const github = require("node:http").createServer(async (asked, answer) => {
   const said = (await asked.toArray()).join("");
+  if (asked.url === "/repos/tibs245/scrumia/releases/latest") {
+    versionsAsked.push(asked.headers.authorization);
+    return answer.end('{ "tag_name": "v99.0.0", "published_at": "2027-01-15T10:00:00Z" }');
+  }
   if (asked.url === "/user") return answer.writeHead(asked.headers.authorization === "Bearer key-pasted" ? 200 : 401).end('{ "login": "ana" }');
   if (asked.url.startsWith("/repos/acme/shop/pulls")) {
     if (asked.method === "POST") proposed.push({ ...JSON.parse(said), key: asked.headers.authorization });
@@ -279,6 +284,16 @@ const reload = async () => {
   await shows("Send the receipt");
   await shot("tickets-unread");
   put("gh-key", "key-of-the-test\n");
+
+  // What the studio is: it asks for a later version only when told to, and without a key.
+  await go("#/about");
+  await shows("without warranty of any kind");
+  await until("the version is told", () => js("return !!document.querySelector('[data-version]')?.dataset.version"));
+  assert.deepEqual(versionsAsked, [], "GitHub was asked before anybody pressed");
+  await click("[data-look-for-later]");
+  await shows("Version 99.0.0 is out");
+  assert.deepEqual(versionsAsked, [undefined], "asked once, and without a key");
+  await shot("about");
 
   await go("#/links");
   await shows("Net guide");
