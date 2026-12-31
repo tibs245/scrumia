@@ -23,7 +23,7 @@
 ## Context
 
 - On 2026-12-25 the person chose the name: “Oui tu peux relié au feature par le nom.” The labels are added to that answer, which still holds.
-- Not said by the person, and still to be confirmed: when the label and the name disagree, the name wins and the label is corrected (`data/github-labels.name-comes-first`). The agent that built the labels chose it.
+- The agent that built the labels chose that the name wins when the label and the name disagree, and that the label is corrected (`data/github-labels.name-comes-first`). On 2026-12-31 the person confirmed the choices listed to them, that one among them: “Je confirme les choix listés”.
 - A name cannot be picked as a filter on GitHub, and two tickets on the same feature did not see each other.
 
 ## Options
