@@ -4,7 +4,7 @@
     "name": "tibs245"
   },
   "description": "A composition of Claude Code modules to run a project: specs, tracking, an agent team, per-stack implementation modules. Every module is replaceable.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "plugins": [
     {
       "name": "scrumia-core",

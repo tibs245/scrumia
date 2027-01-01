@@ -1,44 +1,70 @@
-# ScrumIA
+<h1 align="center">
+  <img src="site/assets/mark.svg" width="72" height="72" alt=""><br>
+  ScrumIA
+</h1>
 
-My AI workflow, as modules you can replace.
+<p align="center">
+  <strong>Write specs in ScrumIA Studio. Build from the same files with Claude Code.</strong><br>
+  Choose the modules your team needs, from shaping an idea to reviewing a pull request.
+</p>
 
-Running a project with an AI raises a handful of questions — where specs live, how work is tracked, who decides what, how code is written. None has a universal answer. ScrumIA separates them and gives each one a replaceable Claude Code module.
+<p align="center">
+  <a href="https://github.com/tibs245/scrumia/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tibs245/scrumia?color=3B7CAD"></a>
+  <a href="https://github.com/tibs245/scrumia/actions/workflows/validate.yml"><img alt="Quality checks on main" src="https://github.com/tibs245/scrumia/actions/workflows/validate.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0D766E"></a>
+</p>
 
-This is the composition I use. Yours will likely differ, and that is the point.
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="https://github.com/tibs245/scrumia/releases/latest"><strong>Download Studio</strong></a> ·
+  <a href="https://tibs245.github.io/scrumia/">Documentation</a> ·
+  <a href="https://tibs245.github.io/scrumia/fr/">Français</a>
+</p>
 
-**📖 [Documentation site](https://tibs245.github.io/scrumia/)** — [English](https://tibs245.github.io/scrumia/) · [Français](https://tibs245.github.io/scrumia/fr/)
-**🪟 [Download ScrumIA Studio](https://github.com/tibs245/scrumia/releases/latest)**, the window to read a product, answer the agents and propose a change
+<a href="docs/studio.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/studio/edit-en-dark.webp">
+    <img src="site/assets/studio/edit-en-light.webp" width="100%" alt="Editing the Questions inbox feature in ScrumIA Studio, with its purpose, product area and screen rules visible.">
+  </picture>
+</a>
+
+Change a rule once and see which features depend on it. Studio saves your edits in the repository, so your team can review the spec alongside the code in the same pull request.
 
 ## Quick start
 
-The shortest way is to let your agent do it. Open Claude Code in the folder of your project, new or not, and paste:
+### Guided setup
 
-```
+Open Claude Code in a new or existing Git repository and paste this prompt.
+
+```text
 Read all of https://tibs245.github.io/scrumia/llms.txt (with curl, not a summary) and follow it to add ScrumIA to this project. Ask me before you install or write anything, one question at a time.
 ```
 
-It installs the modules, sets them up and writes the first specs with you. By hand, it goes like this.
+If Claude Code asks you to restart after installing plugins, reopen it in the same folder and paste the prompt again.
 
-First install the `scrumia` command, without which no module can be read: [one line, for each system](docs/studio.md#installing-it). `scrumia --version` then answers.
+### Manual setup
 
-In Claude Code:
+[Install the `scrumia` CLI](docs/studio.md#the-command) and check that `scrumia --version` works. To start with specs, run these commands from the repository root in your terminal.
 
+```bash
+claude plugin marketplace add tibs245/scrumia --scope project
+claude plugin install scrumia-core@scrumia --scope project
+claude plugin install scrumia-specs@scrumia --scope project
 ```
-/plugin marketplace add tibs245/scrumia
-/plugin install scrumia-core@scrumia
-```
 
-Then, in the repository to set up:
+Open or restart Claude Code in that folder, then run
 
 ```
 /scrumia-core:scrumia-init
 ```
 
-It looks at your apps, proposes modules and asks before writing. In a monorepo, some modules hold for the whole repository, yours included, and each app adds its own. Restart Claude Code once it is done, since modules load when a session opens, then describe a first feature:
+Review the proposed apps and modules. If you install more plugins, restart Claude Code after setup. Try describing your first feature.
 
 ```
 /scrumia-specs:feature sign in with a link
 ```
+
+Open the same folder in [ScrumIA Studio](docs/studio.md) to review the feature and edit its rules.
 
 Already on ScrumIA? [How to update, or stay on 0.6](docs/migrating-to-1.0.md#updating).
 
@@ -46,11 +72,7 @@ Lost? `/scrumia-core:next` reads where the project stands and names one step.
 
 ## Where it comes from
 
-Six months of building with Claude Code and BMAD. BMAD taught me a lot, and plenty of it remains here: a modular base, versioned installations, tooling kept separate from the projects that use it.
-
-What changed is the starting assumption. I don't believe there is a single right answer to how a project should be run with an AI — not BMAD's, not mine. What I can share is a set of separable parts, each with its reasoning, so you keep what fits and replace the rest.
-
-**What aims to be reusable is the composition — not the answers I put in it.**
+After six months of building with Claude Code and BMAD, I wanted to keep the parts of my workflow that worked and change the others independently. With ScrumIA, for example, you can adopt the specs format while keeping your existing tracker and coding conventions.
 
 ## The slots
 
@@ -62,7 +84,7 @@ A slot is a question. A module is one answer.
 | `tracker` | Where does state live: tickets, columns, PRs? | `scrumia-github-project` |
 | `team` | Which standing roles, with what scope? | `scrumia-teams` |
 | `discovery` | How does an idea become framed work? | `scrumia-discovery` |
-| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-reactjs`, `scrumia-impl-solidjs`, `scrumia-kotlin` |
+| `implementation` | How we code — **per app** | `scrumia-impl-rust`, `scrumia-impl-reactjs`, `scrumia-impl-solidjs`, `scrumia-kotlin`, `scrumia-kotlin-multiplatform-mobile` |
 | `design` | Where does the design system live? | `scrumia-design` |
 
 An empty slot is not a failure: it is a capability the project doesn't have, and agents adapt what they propose.
@@ -71,13 +93,11 @@ An empty slot is not a failure: it is a capability the project doesn't have, and
 
 Sitting beside `scrumia-core`, `scrumia-rules` fills no slot either: it is the rules-hierarchy format — index, guides, decisions — that lets a module's knowledge skill, or a project's own conventions, load only the guide a task routes to instead of one growing file. See [ADR-0011](docs/adr/0011-rules-hierarchy.md).
 
-## Specs, and a window to read them
+## Working with specs
 
-A project's specs are small files that include each other: a rule several features follow is written once, and changing it says which features it reaches. Agents read the few sentences they need through one command, `scrumia spec`.
+Each feature can refer to smaller files called **bricks**. For example, sign-in and password reset can share one rule about when a link expires. Claude Code reads the relevant bricks with `scrumia spec`.
 
-People read them in **ScrumIA Studio**: features as a tree, each screen drawn, the paths through the product, the questions waiting for an answer, and sending work without knowing git. It runs on your machine, on your files. [Download it](https://github.com/tibs245/scrumia/releases/latest), and see [what one does with it](docs/studio.md).
-
-Coming from 0.6? [What changes and how to wait](docs/migrating-to-1.0.md).
+In [ScrumIA Studio](docs/studio.md), open **Features** to edit the rule, **Relations** to trace dependencies and **To do** to answer questions from agents. Studio works locally on your Git checkout.
 
 ## How modules connect
 
@@ -87,18 +107,15 @@ A design based on declared verbs and dynamic resolution was rejected: the agent 
 
 ## Prerequisites
 
-- **git** — ScrumIA assumes a versioned repo.
-- **`gh` CLI, authenticated** (`gh auth status`) — required by the GitHub tracker module; without it you lose issues, board and PRs, nothing else.
-
-`scrumia-init` checks them and tells you what degrades if one is missing.
-
-The `scrumia` command is [downloaded apart](docs/studio.md#installing-it), like the studio. Without it no module is found and no setting is read; the specs remain readable files, and nothing checks them.
+- **Git** and a project repository for the specs.
+- **Claude Code** and the [`scrumia` CLI](docs/studio.md#the-command) for the plugin workflow.
+- **GitHub CLI** (`gh auth status` to check your sign-in) for the GitHub tracker, board and pull requests.
 
 ## What the installation writes
 
 `scrumia-init` maps your apps, proposes a composition, offers the install command for each module the composition needs, lets each module install what it requires, and writes the composition into `CLAUDE.md`. Newly enabled plugins load at the next session — finish the init, then restart. Re-run, it verifies instead of overwriting.
 
-The project versions only its selection, in a committed file:
+The module selection lives in `.scrumia/config.yaml`. Commit the project plugin settings in `.claude/settings.json` too, so teammates can install the same plugins. Here is a minimal example.
 
 ```json
 {
@@ -127,9 +144,9 @@ Each step of the workflow has a command, carried by the module that owns that st
 /scrumia-github-project:review 49   # review an open PR
 ```
 
-Start with `next` when you don't know which applies: it reads the composition and the board, then names one step instead of listing them all. None of these merge — that stays with you.
+Start with `next` when you don't know which applies: it reads the composition and the board, then names one step instead of listing them all. For a single ticket, `/scrumia-github-project:ticket` stops at the pull request.
 
-The remaining skills are reached by name. They run once, or on demand, and don't belong in a flow:
+You can also call individual skills directly.
 
 ```
 /scrumia-discovery:scrumia-brainstorm   # frame an idea until it can be split
@@ -144,7 +161,7 @@ Roles are convened by `standup`, asked for in natural language — "ask the tech
 claude --agent scrumia-teams:scrumia-manager
 ```
 
-Installing or updating a module that ships agents requires a **restart**: `/reload-plugins` refreshes skills but not the roles, and the failure is silent — see `docs/agents.md`.
+Installing or updating a module that ships agents requires a **restart**: `/reload-plugins` refreshes skills but not the roles, and the failure is silent — see [the roles guide](docs/agents.md).
 
 ## Composing differently
 
@@ -203,7 +220,7 @@ One repo for all modules ([ADR-0007](docs/adr/0007-single-base-repo.md)): a cros
 ```bash
 # Validate before publishing, with the command built first (Rust, Node 22)
 cargo build --manifest-path studio/Cargo.toml
-python3 tools/validate.py
+SCRUMIA_BIN="$PWD/studio/target/debug/scrumia" python3 tools/validate.py
 claude plugin validate .
 
 # Test without installing
@@ -212,7 +229,7 @@ claude --plugin-dir ./plugins/scrumia-core
 
 ### The site
 
-Static pages generated from one template per page plus one string file per language — no dependency beyond Python's standard library. English at the root, French under `fr/`; a key missing in either language fails the build, which is the anti-divergence guard.
+Static pages generated from one template per page plus one string file per language — with Python and either `yq` or PyYAML. English at the root, French under `fr/`; a key missing in either language fails the build, which is the anti-divergence guard.
 
 ```bash
 # edit site/templates/*.html and site/i18n/{en,fr}/*.json, then:
@@ -222,13 +239,13 @@ python3 tools/build_site.py
 python3 -m http.server -d site 8000
 ```
 
-The generated pages are committed; CI rebuilds and fails if they drift. The `.github/workflows/pages.yml` workflow deploys on every push to `main` touching `site/`. To enable it once the repo is published: **Settings → Pages → Source: GitHub Actions**. Adding a language = one folder under `site/i18n/` and one entry in `LANGS` in `tools/build_site.py`.
+The generated pages are committed. CI rebuilds them and fails if they drift. [GitHub Pages](.github/workflows/pages.yml) deploys changes to `site/` on `main`.
 
 ## Status
 
-Design settled, working skeleton, **not yet proven on a real project**. The next milestone is a pilot — see [the roadmap](docs/roadmap.md) for the questions it must answer.
+ScrumIA uses its own [specs](specs/) and [module configuration](.scrumia/config.yaml). See the [latest release](https://github.com/tibs245/scrumia/releases/latest) for published builds.
 
-One point deserves flagging: as long as a single module fills a slot, nothing proves that slot is truly replaceable. Writing a second `tracker` module is the real test of the architecture.
+The GitHub tracker still handles both tickets and pull requests. Using Jira for tickets and GitHub for PRs would require a new tracker module. [ADR-0013](docs/adr/0013-tracker-stays-one-slot.md) explains why.
 
 ## Licence, and no warranty
 

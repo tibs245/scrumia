@@ -130,8 +130,9 @@ const model = require("node:http").createServer(async (asked, answer) => {
   await until("it is saved and left", () => js("return !location.hash.startsWith('#/edit')"));
   assert.equal(read(pay), byHand.replace("however long the basket is.", "however long the basket is. Always."));
   fs.writeFileSync(file(pay), byHand);
-  await js("location.reload()");
-  await until("the project is read again", () => js("return !!document.querySelector('main h1')"));
+  // The old page still has a heading until the reload commits. Wait for the new document.
+  await js("document.documentElement.dataset.reloading = 1; location.reload()");
+  await until("the project is read again", () => js("return !document.documentElement.dataset.reloading && !!document.querySelector('main h1')"));
 
   // The same thing in other words is noticed before it is saved, and what is there can be used instead.
   const visible = "The sum is visible while the basket is long.";
